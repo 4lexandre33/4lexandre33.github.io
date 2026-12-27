@@ -1,0 +1,109 @@
+{
+ "fontes": [],
+ "regras": [
+  {
+   "id": "sobrenatural",
+   "resposta": "sim: mutantes, a Força Fênix, deuses asgardianos, simbiontes e alienígenas como Skrulls, Kree e Shi'ar",
+   "fontes": [
+    "wp-xtas",
+    "wp-emh",
+    "wp-espetacular"
+   ],
+   "sistemas": [
+    "poderes-animacao"
+   ]
+  },
+  {
+   "id": "fonte-do-poder",
+   "resposta": "mutação de nascença (X-Men), a picada de aranha e experimentos (Homem-Aranha), tecnologia (Homem de Ferro) e origem divina (Thor); cada série segue a sua",
+   "fontes": [
+    "wp-xtas",
+    "wp-espetacular",
+    "wp-emh"
+   ],
+   "sistemas": [
+    "poderes-animacao"
+   ]
+  },
+  {
+   "id": "aquisicao",
+   "resposta": "mutantes nascem com poderes; Peter ganha os dele por acidente; o simbionte dá poderes a quem ele toma",
+   "fontes": [
+    "wp-xtas",
+    "wp-espetacular"
+   ]
+  },
+  {
+   "id": "custo",
+   "resposta": "os mutantes são caçados por Sentinelas e por grupos humanos; o simbionte domina quem o veste; a Fênix toma Jean",
+   "fontes": [
+    "wp-xtas",
+    "wp-espetacular"
+   ]
+  },
+  {
+   "id": "limites",
+   "resposta": "a fonte não descreve limites gerais; o Pesadelo Neogênico mexe com as mutações de Peter",
+   "fontes": [
+    "wp-aranha-94"
+   ]
+  },
+  {
+   "id": "quem-pode",
+   "resposta": "mutantes, heróis com origens variadas e deuses de Asgard",
+   "fontes": [
+    "wp-xtas",
+    "wp-emh"
+   ]
+  },
+  {
+   "id": "heranca",
+   "resposta": "Nathan, filho de Ciclope com Madelyne (clone de Jean), herda o legado mutante e vira Cable",
+   "fontes": [
+    "wp-x-men-97"
+   ]
+  },
+  {
+   "id": "tecnologia",
+   "resposta": "Sentinelas, as armaduras do Homem de Ferro, Ultron e os Caçadores de Aranha de Smythe",
+   "fontes": [
+    "wp-xtas",
+    "wp-emh",
+    "wp-aranha-94"
+   ]
+  },
+  {
+   "id": "morte",
+   "resposta": "nem sempre definitiva: Morfo morre e volta com a mente controlada por Sinistro; Gambit morre em X-Men '97",
+   "fontes": [
+    "wp-xtas",
+    "wp-x-men-97"
+   ]
+  },
+  {
+   "id": "tempo-e-dimensoes",
+   "resposta": "Kang viaja no tempo, Nathan é mandado ao futuro, os X-Men de '97 terminam espalhados pelo tempo e o Homem-Aranha de 1994 termina no multiverso",
+   "fontes": [
+    "wp-emh",
+    "wp-x-men-97",
+    "wp-aranha-94"
+   ]
+  },
+  {
+   "id": "divindades",
+   "resposta": "Thor, Loki e Surtur vêm dos Nove Reinos; Galactus é uma ameaça cósmica",
+   "fontes": [
+    "wp-emh"
+   ]
+  },
+  {
+   "id": "especies",
+   "resposta": "humanos, mutantes, asgardianos, Shi'ar, Skrulls, Kree e simbiontes",
+   "fontes": [
+    "wp-xtas",
+    "wp-emh",
+    "wp-espetacular"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,113 @@
+{
+ "gatilhos": [
+  {
+   "id": "marvel-filmes:reunir-as-joias",
+   "nivel": 3,
+   "universo": "marvel-filmes",
+   "nome": "reunir as joias",
+   "def": "um vilão junta artefatos espalhados pelo universo para um poder absoluto",
+   "pais": [
+    "artefato-encontrado",
+    "fim-do-mundo-iminente"
+   ],
+   "exemplos": [
+    "ev-thanos-asgard",
+    "ev-vormir",
+    "ev-estalo"
+   ],
+   "fontes": [
+    "wp-mcu"
+   ]
+  },
+  {
+   "id": "marvel-filmes:assalto-no-tempo",
+   "nivel": 3,
+   "universo": "marvel-filmes",
+   "nome": "o assalto no tempo",
+   "def": "os heróis voltam a momentos já vividos para desfazer uma derrota",
+   "pais": [
+    "regressao-no-tempo",
+    "sacrificio-por-ele"
+   ],
+   "exemplos": [
+    "ev-assalto-tempo",
+    "fx-dias-futuro"
+   ],
+   "fontes": [
+    "wp-mcu"
+   ]
+  },
+  {
+   "id": "marvel-filmes:variantes",
+   "nivel": 3,
+   "universo": "marvel-filmes",
+   "nome": "as variantes",
+   "def": "outras versões de alguém, vindas de outras linhas do tempo, se encontram",
+   "pais": [
+    "viajante-entre-mundos",
+    "memorias-de-outra-vida"
+   ],
+   "exemplos": [
+    "ev-avt",
+    "ev-tres-peters",
+    "ev-void"
+   ],
+   "fontes": [
+    "wp-mcu"
+   ]
+  },
+  {
+   "id": "marvel-filmes:acordos",
+   "nivel": 3,
+   "universo": "marvel-filmes",
+   "nome": "os heróis sob controle",
+   "def": "o governo quer vigiar os heróis, e a equipe se divide",
+   "pais": [
+    "lei-injusta",
+    "grupo-dividido"
+   ],
+   "exemplos": [
+    "ev-lagos",
+    "ev-aeroporto"
+   ],
+   "fontes": [
+    "wp-mcu"
+   ]
+  },
+  {
+   "id": "marvel-filmes:herdeiro-do-trono",
+   "nivel": 3,
+   "universo": "marvel-filmes",
+   "nome": "o herdeiro desafiado",
+   "def": "um parente esquecido volta para tomar o trono",
+   "pais": [
+    "golpe-de-estado",
+    "segredo-de-familia"
+   ],
+   "exemplos": [
+    "ev-killmonger"
+   ],
+   "fontes": [
+    "wp-mcu"
+   ]
+  },
+  {
+   "id": "marvel-filmes:ia-rebelde",
+   "nivel": 3,
+   "universo": "marvel-filmes",
+   "nome": "a IA rebelde",
+   "def": "uma inteligência criada para proteger decide que a humanidade é a ameaça",
+   "pais": [
+    "vilao-revela-plano",
+    "sincronia-com-maquina"
+   ],
+   "exemplos": [
+    "ev-ultron-nasce",
+    "ev-sokovia"
+   ],
+   "fontes": [
+    "wp-mcu"
+   ]
+  }
+ ]
+}

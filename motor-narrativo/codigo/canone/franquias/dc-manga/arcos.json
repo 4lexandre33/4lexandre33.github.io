@@ -1,0 +1,25 @@
+{
+ "arcos": [
+  {
+   "id": "arco-ninja",
+   "nome": "Batman Ninja",
+   "ordem": 1,
+   "obra": "batman-ninja",
+   "eventos": [
+    "bn-arkham",
+    "bn-catwoman",
+    "bn-batcaverna",
+    "bn-cla",
+    "bn-traicao",
+    "bn-treino",
+    "bn-lorde-coringa",
+    "bn-deus-morcego",
+    "bn-volta",
+    "bn-yakuza"
+   ],
+   "fontes": [
+    "wp-batman-ninja"
+   ]
+  }
+ ]
+}

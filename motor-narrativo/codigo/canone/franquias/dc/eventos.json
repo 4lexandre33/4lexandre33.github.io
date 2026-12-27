@@ -1,0 +1,1096 @@
+{
+ "eventos": [
+  {
+   "id": "ev-presenca",
+   "titulo": "a Presença cria toda a realidade, e os Monitores passam a reger o multiverso",
+   "ordem": 1,
+   "era": "era-presenca",
+   "participantes": [
+    "presenca"
+   ],
+   "causas": [],
+   "gatilhos": [
+    "verdade-do-mundo",
+    "deus-ou-ser-superior-intervem"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-dc-universo"
+   ]
+  },
+  {
+   "id": "ev-jsa",
+   "titulo": "a Sociedade da Justiça estreia (1940)",
+   "ordem": 2,
+   "era": "era-ouro",
+   "participantes": [],
+   "causas": [
+    "ev-presenca"
+   ],
+   "gatilhos": [
+    "grupo-formado"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-dc-universo"
+   ]
+  },
+  {
+   "id": "ev-liga",
+   "titulo": "Superman, Batman, Mulher-Maravilha, Aquaman, Flash, Lanterna Verde e Caçador de Marte fundam a Liga da Justiça na montanha de Happy Harbor (1960)",
+   "ordem": 10,
+   "era": "pre-crise",
+   "participantes": [
+    "superman",
+    "batman",
+    "wonder-woman",
+    "aquaman",
+    "flash-barry",
+    "hal",
+    "caçador",
+    "snapper"
+   ],
+   "causas": [
+    "ev-jsa"
+   ],
+   "gatilhos": [
+    "grupo-formado"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-liga-justica"
+   ],
+   "arco": "arco-liga",
+   "lugar": "happy-harbor"
+  },
+  {
+   "id": "ev-multiverso",
+   "titulo": "The Flash #123 apresenta o multiverso, com Terra-1 e Terra-2 (1961)",
+   "ordem": 11,
+   "era": "pre-crise",
+   "participantes": [
+    "flash-barry"
+   ],
+   "causas": [
+    "ev-liga"
+   ],
+   "gatilhos": [
+    "viajante-entre-mundos",
+    "verdade-do-mundo"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-dc-universo"
+   ],
+   "arco": "arco-liga"
+  },
+  {
+   "id": "ev-novos-membros",
+   "titulo": "Arqueiro Verde, Átomo e Gavião Negro entram na Liga, que encontra a Sociedade da Justiça pela primeira vez (1963)",
+   "ordem": 12,
+   "era": "pre-crise",
+   "participantes": [
+    "arqueiro",
+    "atom",
+    "gaviao-negro"
+   ],
+   "causas": [
+    "ev-multiverso"
+   ],
+   "gatilhos": [
+    "aliado-improvavel"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-liga-justica"
+   ],
+   "arco": "arco-liga"
+  },
+  {
+   "id": "ev-satelite",
+   "titulo": "a Liga se muda para um satélite (1970)",
+   "ordem": 13,
+   "era": "pre-crise",
+   "participantes": [
+    "superman",
+    "batman"
+   ],
+   "causas": [
+    "ev-novos-membros"
+   ],
+   "gatilhos": [
+    "era-mudou"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-liga-justica"
+   ],
+   "arco": "arco-liga",
+   "lugar": "satelite-jl"
+  },
+  {
+   "id": "ev-detroit",
+   "titulo": "a Liga se refaz em Detroit com Vixen, Vibe e Gypsy, ao lado do Caçador de Marte (1984)",
+   "ordem": 14,
+   "era": "pre-crise",
+   "participantes": [
+    "vixen",
+    "vibe",
+    "gypsy",
+    "caçador"
+   ],
+   "causas": [
+    "ev-satelite"
+   ],
+   "gatilhos": [
+    "grupo-formado",
+    "lider-cai"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-liga-justica"
+   ],
+   "arco": "arco-liga",
+   "lugar": "detroit"
+  },
+  {
+   "id": "ev-crise",
+   "titulo": "o Antimonitor funde o multiverso; Supergirl e Barry Allen morrem (1985–86)",
+   "ordem": 20,
+   "era": "nova-terra",
+   "participantes": [
+    "anti-monitor",
+    "supergirl",
+    "flash-barry"
+   ],
+   "causas": [
+    "ev-detroit",
+    "ev-multiverso"
+   ],
+   "gatilhos": [
+    "fim-do-mundo-iminente",
+    "sacrificio-por-ele",
+    "mundo-novo"
+   ],
+   "muda": [
+    {
+     "personagem": "supergirl",
+     "campo": "vivo",
+     "valor": false
+    },
+    {
+     "personagem": "flash-barry",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-dc-eventos",
+    "wp-dc-universo"
+   ],
+   "arco": "arco-liga"
+  },
+  {
+   "id": "ev-lendas",
+   "titulo": "Darkseid e Glorioso Godfrey minam a fé nos heróis; o Capitão Marvel volta e nasce a Liga da Justiça Internacional (1986)",
+   "ordem": 21,
+   "era": "nova-terra",
+   "participantes": [
+    "darkseid",
+    "godfrey",
+    "shazam"
+   ],
+   "causas": [
+    "ev-crise"
+   ],
+   "gatilhos": [
+    "injustica-social",
+    "grupo-formado"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-dc-eventos",
+    "wp-liga-justica"
+   ],
+   "arco": "arco-liga"
+  },
+  {
+   "id": "ev-invasao",
+   "titulo": "os Dominadores se aliam para invadir a Terra por causa dos meta-humanos (1988)",
+   "ordem": 22,
+   "era": "nova-terra",
+   "participantes": [],
+   "causas": [
+    "ev-lendas"
+   ],
+   "gatilhos": [
+    "invasao"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-dc-eventos"
+   ],
+   "arco": "arco-liga"
+  },
+  {
+   "id": "ev-lugar-solitario",
+   "titulo": "Batman fica imprudente, e Dick Grayson tenta trazê-lo de volta (1989)",
+   "ordem": 23,
+   "era": "nova-terra",
+   "participantes": [
+    "batman",
+    "dick"
+   ],
+   "causas": [
+    "ev-invasao"
+   ],
+   "gatilhos": [
+    "morte-de-amigo",
+    "reconciliacao"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-dc-eventos"
+   ],
+   "arco": "arco-liga",
+   "lugar": "gotham"
+  },
+  {
+   "id": "ev-guerra-deuses",
+   "titulo": "Circe incrimina Themyscira, e a Mulher-Maravilha fica no meio de uma guerra de panteões (1991)",
+   "ordem": 24,
+   "era": "nova-terra",
+   "participantes": [
+    "circe",
+    "wonder-woman"
+   ],
+   "causas": [
+    "ev-lugar-solitario"
+   ],
+   "gatilhos": [
+    "guerra-declarada",
+    "deus-ou-ser-superior-intervem"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-dc-eventos"
+   ],
+   "arco": "arco-liga",
+   "lugar": "themyscira"
+  },
+  {
+   "id": "ev-knightfall",
+   "titulo": "Bane aleija Bruce Wayne; Jean-Paul Valley vira Batman até Bruce voltar (1993)",
+   "ordem": 30,
+   "era": "nova-terra",
+   "participantes": [
+    "bane",
+    "batman",
+    "azrael"
+   ],
+   "causas": [
+    "ev-guerra-deuses"
+   ],
+   "gatilhos": [
+    "lider-cai",
+    "aposentado-volta-a-ativa"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-dc-eventos"
+   ],
+   "arco": "arco-anos-90",
+   "lugar": "gotham"
+  },
+  {
+   "id": "ev-zero-hora",
+   "titulo": "Extant e Parallax refazem o multiverso numa nova linha do tempo (1994)",
+   "ordem": 31,
+   "era": "nova-terra",
+   "participantes": [
+    "extant"
+   ],
+   "causas": [
+    "ev-knightfall"
+   ],
+   "gatilhos": [
+    "efeito-borboleta",
+    "mundo-novo"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-dc-eventos"
+   ],
+   "arco": "arco-anos-90"
+  },
+  {
+   "id": "ev-neron",
+   "titulo": "Neron oferece poderes aos vilões em troca de suas almas (1995)",
+   "ordem": 32,
+   "era": "nova-terra",
+   "participantes": [
+    "neron"
+   ],
+   "causas": [
+    "ev-zero-hora"
+   ],
+   "gatilhos": [
+    "negociacao",
+    "maldicao"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-dc-eventos"
+   ],
+   "arco": "arco-anos-90"
+  },
+  {
+   "id": "ev-noite-final",
+   "titulo": "um Devorador de Sóis ameaça o Sol, e Hal Jordan se sacrifica (1996)",
+   "ordem": 33,
+   "era": "nova-terra",
+   "participantes": [
+    "hal"
+   ],
+   "causas": [
+    "ev-neron"
+   ],
+   "gatilhos": [
+    "sacrificio-por-ele",
+    "fim-do-mundo-iminente"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-dc-eventos"
+   ],
+   "arco": "arco-anos-90"
+  },
+  {
+   "id": "ev-genese",
+   "titulo": "a Onda Gênese de Darkseid altera ou anula poderes de muitos seres (1997)",
+   "ordem": 34,
+   "era": "nova-terra",
+   "participantes": [
+    "darkseid"
+   ],
+   "causas": [
+    "ev-noite-final"
+   ],
+   "gatilhos": [
+    "perda-de-poder"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-dc-eventos"
+   ],
+   "arco": "arco-anos-90"
+  },
+  {
+   "id": "ev-jla",
+   "titulo": "a JLA volta com Wally West e Kyle Rayner no lugar do Flash e do Lanterna Verde originais e se muda para a Torre de Vigia na Lua (1997)",
+   "ordem": 35,
+   "era": "nova-terra",
+   "participantes": [
+    "wally",
+    "kyle",
+    "superman",
+    "batman"
+   ],
+   "causas": [
+    "ev-genese"
+   ],
+   "gatilhos": [
+    "grupo-formado",
+    "heranca"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-liga-justica"
+   ],
+   "arco": "arco-anos-90",
+   "lugar": "torre-vigia"
+  },
+  {
+   "id": "ev-dia-juizo",
+   "titulo": "forças demoníacas ameaçam a Terra, e Hal Jordan vira o Espectro (1999)",
+   "ordem": 36,
+   "era": "nova-terra",
+   "participantes": [
+    "hal"
+   ],
+   "causas": [
+    "ev-jla"
+   ],
+   "gatilhos": [
+    "portal-para-outro-reino",
+    "morte-e-mundo-espiritual"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-dc-eventos"
+   ],
+   "arco": "arco-anos-90"
+  },
+  {
+   "id": "ev-imperiex",
+   "titulo": "Imperiex ataca a Terra em Nossos Mundos em Guerra (2001)",
+   "ordem": 40,
+   "era": "nova-terra",
+   "participantes": [
+    "imperiex",
+    "superman"
+   ],
+   "causas": [
+    "ev-dia-juizo"
+   ],
+   "gatilhos": [
+    "invasao",
+    "guerra-declarada"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-dc-eventos"
+   ],
+   "arco": "arco-anos-2000"
+  },
+  {
+   "id": "ev-lex-presidente",
+   "titulo": "Lex Luthor vira presidente (2001)",
+   "ordem": 41,
+   "era": "nova-terra",
+   "participantes": [
+    "lex"
+   ],
+   "causas": [
+    "ev-imperiex"
+   ],
+   "gatilhos": [
+    "ascensao-ao-poder"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-dc-eventos"
+   ],
+   "arco": "arco-anos-2000"
+  },
+  {
+   "id": "ev-crise-identidade",
+   "titulo": "Sue Dibny é assassinada, e vêm à tona segredos do Homem-Elástico, do Doutor Luz e de Batman (2004)",
+   "ordem": 42,
+   "era": "nova-terra",
+   "participantes": [
+    "sue-dibny",
+    "homem-elastico",
+    "doutor-luz",
+    "batman"
+   ],
+   "causas": [
+    "ev-lex-presidente"
+   ],
+   "gatilhos": [
+    "assassinato-testemunhado",
+    "segredo-guardado"
+   ],
+   "muda": [
+    {
+     "personagem": "sue-dibny",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-dc-eventos"
+   ],
+   "arco": "arco-anos-2000"
+  },
+  {
+   "id": "ev-crise-infinita",
+   "titulo": "Kal-L, Superboy Primordial e outros tentam refazer o universo (2005)",
+   "ordem": 43,
+   "era": "nova-terra",
+   "participantes": [
+    "kal-l",
+    "superboy-prime"
+   ],
+   "causas": [
+    "ev-crise-identidade"
+   ],
+   "gatilhos": [
+    "mundo-novo",
+    "vilao-revela-plano"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-dc-eventos"
+   ],
+   "arco": "arco-anos-2000"
+  },
+  {
+   "id": "ev-sinestro",
+   "titulo": "os Lanternas Verdes, entre eles Hal Jordan e Kyle Rayner, enfrentam a Tropa Sinestro (2007)",
+   "ordem": 44,
+   "era": "nova-terra",
+   "participantes": [
+    "hal",
+    "kyle",
+    "sinestro"
+   ],
+   "causas": [
+    "ev-crise-infinita"
+   ],
+   "gatilhos": [
+    "guerra-declarada",
+    "rival-mais-forte"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-dc-eventos"
+   ],
+   "arco": "arco-anos-2000"
+  },
+  {
+   "id": "ev-crise-final",
+   "titulo": "Darkseid conquista a realidade, Batman parece morrer e o Caçador de Marte é assassinado (2008)",
+   "ordem": 45,
+   "era": "nova-terra",
+   "participantes": [
+    "darkseid",
+    "batman",
+    "caçador"
+   ],
+   "causas": [
+    "ev-sinestro"
+   ],
+   "gatilhos": [
+    "fim-do-mundo-iminente",
+    "morte-anunciada"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-dc-eventos"
+   ],
+   "arco": "arco-anos-2000"
+  },
+  {
+   "id": "ev-noite-mais-densa",
+   "titulo": "heróis e vilões vivos enfrentam a Tropa dos Lanternas Negros (2009)",
+   "ordem": 46,
+   "era": "nova-terra",
+   "participantes": [
+    "hal"
+   ],
+   "causas": [
+    "ev-crise-final"
+   ],
+   "gatilhos": [
+    "inimigo-volta",
+    "morte-e-mundo-espiritual"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-dc-eventos"
+   ],
+   "arco": "arco-anos-2000"
+  },
+  {
+   "id": "ev-volta-bruce",
+   "titulo": "Bruce Wayne volta a Gotham depois da Crise Final (2010)",
+   "ordem": 47,
+   "era": "nova-terra",
+   "participantes": [
+    "batman"
+   ],
+   "causas": [
+    "ev-crise-final"
+   ],
+   "gatilhos": [
+    "volta-para-casa",
+    "aposentado-volta-a-ativa"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-dc-eventos"
+   ],
+   "arco": "arco-anos-2000",
+   "lugar": "gotham"
+  },
+  {
+   "id": "ev-ponto-ignicao",
+   "titulo": "o Flash altera a história, e o conserto leva aos Novos 52, com Ciborgue entre os fundadores da Liga (2011)",
+   "ordem": 50,
+   "era": "novos-52",
+   "participantes": [
+    "cyborg"
+   ],
+   "causas": [
+    "ev-volta-bruce"
+   ],
+   "gatilhos": [
+    "efeito-borboleta",
+    "mundo-novo"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-dc-eventos",
+    "wp-liga-justica"
+   ],
+   "arco": "arco-novos-52"
+  },
+  {
+   "id": "ev-corujas",
+   "titulo": "a Corte das Corujas desafia Batman e sua família (2012)",
+   "ordem": 51,
+   "era": "novos-52",
+   "participantes": [
+    "batman",
+    "dick"
+   ],
+   "causas": [
+    "ev-ponto-ignicao"
+   ],
+   "gatilhos": [
+    "segredo-guardado",
+    "ataque-surpresa"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-dc-eventos"
+   ],
+   "arco": "arco-novos-52",
+   "lugar": "gotham"
+  },
+  {
+   "id": "ev-morte-familia",
+   "titulo": "o Coringa volta e mira a família Batman (2012–13)",
+   "ordem": 52,
+   "era": "novos-52",
+   "participantes": [
+    "joker",
+    "batman"
+   ],
+   "causas": [
+    "ev-corujas"
+   ],
+   "gatilhos": [
+    "inimigo-volta",
+    "ameaca-a-familia"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-dc-eventos"
+   ],
+   "arco": "arco-novos-52",
+   "lugar": "gotham"
+  },
+  {
+   "id": "ev-trono-atlantida",
+   "titulo": "o Mestre do Oceano enfrenta Aquaman e a Liga (2012–13)",
+   "ordem": 53,
+   "era": "novos-52",
+   "participantes": [
+    "mestre-oceano",
+    "aquaman"
+   ],
+   "causas": [
+    "ev-ponto-ignicao"
+   ],
+   "gatilhos": [
+    "rivalidade-de-irmaos",
+    "invasao"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-dc-eventos"
+   ],
+   "arco": "arco-novos-52",
+   "lugar": "atlantida"
+  },
+  {
+   "id": "ev-damian",
+   "titulo": "a família Batman reage à morte de Damian Wayne (2013)",
+   "ordem": 54,
+   "era": "novos-52",
+   "participantes": [
+    "damian",
+    "batman"
+   ],
+   "causas": [
+    "ev-morte-familia"
+   ],
+   "gatilhos": [
+    "morte-de-filho"
+   ],
+   "muda": [
+    {
+     "personagem": "damian",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-dc-eventos"
+   ],
+   "arco": "arco-novos-52",
+   "lugar": "gotham"
+  },
+  {
+   "id": "ev-guerra-trindade",
+   "titulo": "Superman, Batman e Mulher-Maravilha são jogados uns contra os outros; segue-se Eterno Mal (2013–14)",
+   "ordem": 55,
+   "era": "novos-52",
+   "participantes": [
+    "superman",
+    "batman",
+    "wonder-woman"
+   ],
+   "causas": [
+    "ev-trono-atlantida"
+   ],
+   "gatilhos": [
+    "grupo-dividido",
+    "amigo-feito-inimigo"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-dc-eventos"
+   ],
+   "arco": "arco-novos-52"
+  },
+  {
+   "id": "ev-convergencia",
+   "titulo": "mundos de antes dos Novos 52 colidem, e Convergência confirma que o multiverso existe (2015)",
+   "ordem": 56,
+   "era": "novos-52",
+   "participantes": [],
+   "causas": [
+    "ev-guerra-trindade"
+   ],
+   "gatilhos": [
+    "viajante-entre-mundos",
+    "fim-do-mundo-iminente"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-dc-eventos",
+    "wp-dc-universo"
+   ],
+   "arco": "arco-novos-52"
+  },
+  {
+   "id": "ev-guerra-darkseid",
+   "titulo": "a Liga enfrenta as forças de Darkseid (2015–16)",
+   "ordem": 57,
+   "era": "novos-52",
+   "participantes": [
+    "darkseid"
+   ],
+   "causas": [
+    "ev-convergencia"
+   ],
+   "gatilhos": [
+    "guerra-declarada"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-dc-eventos"
+   ],
+   "arco": "arco-novos-52",
+   "lugar": "apokolips"
+  },
+  {
+   "id": "ev-renascimento",
+   "titulo": "os títulos voltam ao número 1, e uma parte perdida do Universo DC é revelada (2016)",
+   "ordem": 60,
+   "era": "renascimento",
+   "participantes": [],
+   "causas": [
+    "ev-guerra-darkseid"
+   ],
+   "gatilhos": [
+    "segredo-guardado",
+    "era-mudou"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-dc-eventos"
+   ],
+   "arco": "arco-renascimento"
+  },
+  {
+   "id": "ev-relogio",
+   "titulo": "Batman e Flash investigam um botão sujo de sangue, e o Relógio do Juízo Final explica a invasão do Doutor Manhattan, com Superman no centro (2017–19)",
+   "ordem": 61,
+   "era": "renascimento",
+   "participantes": [
+    "batman",
+    "manhattan",
+    "superman"
+   ],
+   "causas": [
+    "ev-renascimento"
+   ],
+   "gatilhos": [
+    "misterio",
+    "deus-ou-ser-superior-intervem"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-dc-eventos"
+   ],
+   "arco": "arco-renascimento"
+  },
+  {
+   "id": "ev-metal",
+   "titulo": "Batman investiga o metal Nth, e o Multiverso Sombrio ameaça (2017–18)",
+   "ordem": 62,
+   "era": "renascimento",
+   "participantes": [
+    "batman",
+    "batman-que-ri"
+   ],
+   "causas": [
+    "ev-renascimento"
+   ],
+   "gatilhos": [
+    "portal-para-outro-reino",
+    "invasao"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-dc-eventos"
+   ],
+   "arco": "arco-renascimento"
+  },
+  {
+   "id": "ev-heroes-crise",
+   "titulo": "assassinatos no Santuário envolvem Arlequina, Hera Venenosa e Wally West (2018–19)",
+   "ordem": 63,
+   "era": "renascimento",
+   "participantes": [
+    "harley",
+    "ivy",
+    "wally"
+   ],
+   "causas": [
+    "ev-metal"
+   ],
+   "gatilhos": [
+    "assassinato-testemunhado",
+    "misterio"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-dc-eventos"
+   ],
+   "arco": "arco-renascimento",
+   "lugar": "santuario"
+  },
+  {
+   "id": "ev-death-metal",
+   "titulo": "a Liga enfrenta o Batman que Ri e seus Cavaleiros das Trevas (2020)",
+   "ordem": 64,
+   "era": "renascimento",
+   "participantes": [
+    "batman-que-ri",
+    "batman",
+    "superman",
+    "wonder-woman"
+   ],
+   "causas": [
+    "ev-heroes-crise"
+   ],
+   "gatilhos": [
+    "fim-do-mundo-iminente"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-dc-eventos"
+   ],
+   "arco": "arco-renascimento"
+  },
+  {
+   "id": "ev-guerra-coringa",
+   "titulo": "Batman e o Coringa travam guerra total em Gotham (2020)",
+   "ordem": 65,
+   "era": "renascimento",
+   "participantes": [
+    "batman",
+    "joker"
+   ],
+   "causas": [
+    "ev-death-metal"
+   ],
+   "gatilhos": [
+    "guerra-declarada",
+    "inimigo-volta"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-dc-eventos"
+   ],
+   "arco": "arco-renascimento",
+   "lugar": "gotham"
+  },
+  {
+   "id": "ev-dark-crisis",
+   "titulo": "Pária parece matar a Liga, e a Grande Escuridão ameaça (2022)",
+   "ordem": 66,
+   "era": "renascimento",
+   "participantes": [
+    "pariah"
+   ],
+   "causas": [
+    "ev-guerra-coringa"
+   ],
+   "gatilhos": [
+    "morte-anunciada",
+    "fim-do-mundo-iminente"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-dc-eventos"
+   ],
+   "arco": "arco-renascimento"
+  },
+  {
+   "id": "ev-absolute-power",
+   "titulo": "Amanda Waller e o Esquadrão Suicida tentam tirar os poderes dos meta-humanos (2024)",
+   "ordem": 67,
+   "era": "renascimento",
+   "participantes": [
+    "amanda-waller"
+   ],
+   "causas": [
+    "ev-dark-crisis"
+   ],
+   "gatilhos": [
+    "lei-injusta",
+    "perda-de-poder"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-dc-eventos"
+   ],
+   "arco": "arco-renascimento"
+  },
+  {
+   "id": "ev-dc-ko",
+   "titulo": "os heróis disputam um torneio para enfrentar Darkseid (2025–26)",
+   "ordem": 68,
+   "era": "renascimento",
+   "participantes": [
+    "darkseid"
+   ],
+   "causas": [
+    "ev-absolute-power"
+   ],
+   "gatilhos": [
+    "torneio-de-artes-marciais",
+    "jogo-mortal-anunciado"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-dc-eventos"
+   ],
+   "arco": "arco-renascimento"
+  },
+  {
+   "id": "ev-superboys",
+   "titulo": "Superman some; Superboy Primordial o substitui enquanto Caçador de Marte, Mary Marvel e Gladiador Dourado o procuram (2026)",
+   "ordem": 69,
+   "era": "renascimento",
+   "participantes": [
+    "superboy-prime",
+    "caçador",
+    "mary-marvel",
+    "booster"
+   ],
+   "causas": [
+    "ev-dc-ko"
+   ],
+   "gatilhos": [
+    "misterio",
+    "lider-cai"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-dc-eventos"
+   ],
+   "arco": "arco-renascimento"
+  },
+  {
+   "id": "t2-mundo",
+   "titulo": "numa Terra-2 que morre, Zod, Batman, Lanterna Verde e Flash enfrentam Apokolips (2014–15)",
+   "ordem": 100,
+   "era": "novos-52",
+   "participantes": [
+    "zod"
+   ],
+   "causas": [],
+   "gatilhos": [
+    "fim-do-mundo-iminente",
+    "invasao"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-dc-eventos"
+   ],
+   "cont": "terra-2"
+  },
+  {
+   "id": "t2-primeiro-contato",
+   "titulo": "a Caçadora e a Poderosa da Terra-2 conhecem o Batman e o Superman da Terra-1 (2014)",
+   "ordem": 99,
+   "era": "novos-52",
+   "participantes": [
+    "huntress",
+    "power-girl"
+   ],
+   "causas": [],
+   "gatilhos": [
+    "viajante-entre-mundos"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-dc-eventos"
+   ],
+   "cont": "terra-2"
+  },
+  {
+   "id": "t3-waller",
+   "titulo": "Amanda Waller invade a Terra-3, lar do Sindicato do Crime (2022)",
+   "ordem": 110,
+   "era": "renascimento",
+   "participantes": [
+    "amanda-waller"
+   ],
+   "causas": [],
+   "gatilhos": [
+    "invasao"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-dc-eventos"
+   ],
+   "cont": "terra-3"
+  },
+  {
+   "id": "fp-thomas",
+   "titulo": "o Batman Thomas Wayne volta ao seu universo do Ponto de Ignição (2022)",
+   "ordem": 120,
+   "era": "renascimento",
+   "participantes": [
+    "thomas-wayne"
+   ],
+   "causas": [],
+   "gatilhos": [
+    "volta-para-casa"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-dc-eventos"
+   ],
+   "cont": "ponto-de-ignicao"
+  }
+ ]
+}

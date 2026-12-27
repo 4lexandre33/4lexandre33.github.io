@@ -1,0 +1,532 @@
+{
+ "personagens": [
+  {
+   "id": "yu",
+   "nome": "Yu Komori (Homem-Aranha)",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-spider-man-manga"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "mei",
+   "nome": "tia Mei",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-spider-man-manga"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "editor-sm",
+   "nome": "editor que odeia o Homem-Aranha",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-spider-man-manga"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "electro-jp",
+   "nome": "o Electro japonês",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-spider-man-manga"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "lagarto-jp",
+   "nome": "o Lagarto japonês",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-spider-man-manga"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "mysterio-jp",
+   "nome": "o Mysterio japonês",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-spider-man-manga"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "canguru-jp",
+   "nome": "o Canguru japonês",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-spider-man-manga"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "tony",
+   "nome": "Tony Stark (Homem de Ferro)",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-marvel-anime"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "yinsen",
+   "nome": "Ho Yinsen (Homem de Ferro Dio)",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "zodiaco"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-marvel-anime"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "chika",
+   "nome": "Dra. Chika Tanaka",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-marvel-anime"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "kuroda",
+   "nome": "Ministro Kuroda (Rasetsu)",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-marvel-anime"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "nanami",
+   "nome": "Nanami Ōta",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-marvel-anime"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "pepper",
+   "nome": "Pepper Potts",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-marvel-anime"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "sakurai",
+   "nome": "Capitão Nagato Sakurai (Ramon Zero)",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "fajd"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-marvel-anime"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "logan",
+   "nome": "Logan (Wolverine)",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "x-men"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-marvel-anime"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "mariko",
+   "nome": "Mariko Yashida",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-marvel-anime"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "shingen",
+   "nome": "Shingen Yashida",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "kuzuryu"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-marvel-anime"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "hideki",
+   "nome": "Hideki Kurohagi",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-marvel-anime"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "yukio",
+   "nome": "Yukio",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-marvel-anime"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "omega-red",
+   "nome": "Ômega Vermelho",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-marvel-anime"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "kikyo",
+   "nome": "Kikyo Mikage",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-marvel-anime"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "cyclops",
+   "nome": "Ciclope",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "x-men"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-marvel-anime"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "xavier",
+   "nome": "Professor X",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "x-men"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-marvel-anime"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "storm",
+   "nome": "Tempestade",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "x-men"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-marvel-anime"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "beast",
+   "nome": "Fera",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "x-men"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-marvel-anime"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "armor",
+   "nome": "Armadura (Hisako Ichiki)",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "x-men"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-marvel-anime"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "jean",
+   "nome": "Jean Grey (Fênix Negra)",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "x-men"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-marvel-anime"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "emma",
+   "nome": "Emma Frost",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "circulo-interno"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-marvel-anime"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "mastermind",
+   "nome": "Mestre Mental (Jun Sanada)",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "circulo-interno"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-marvel-anime"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "sublime",
+   "nome": "Sublime (Jake)",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "u-men"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-marvel-anime"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "blade",
+   "nome": "Blade (Eric Brooks)",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-marvel-anime"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "frost",
+   "nome": "Deacon Frost",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "existence"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-marvel-anime"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "tara",
+   "nome": "Tara Brooks",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-marvel-anime"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "makoto",
+   "nome": "Makoto",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-marvel-anime"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "noah",
+   "nome": "Noah van Helsing",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-marvel-anime"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "lucius",
+   "nome": "Lucius Isaac",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "existence"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-marvel-anime"
+   ],
+   "genero": "m"
+  }
+ ]
+}

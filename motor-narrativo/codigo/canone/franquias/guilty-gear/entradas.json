@@ -1,0 +1,40 @@
+{
+ "entradas": [
+  {
+   "id": "lutador-do-torneio",
+   "nome": "entrar como lutador do Segundo Torneio da Sacra Ordem",
+   "modos": [
+    "insercao",
+    "reencarnacao"
+   ],
+   "quando": "ev-testament",
+   "fontes": [
+    "wp-gg"
+   ]
+  },
+  {
+   "id": "pirata-agua-viva",
+   "nome": "acordar a bordo da nave dos Piratas Água-Viva",
+   "modos": [
+    "insercao",
+    "transmigracao"
+   ],
+   "quando": "ev-dizzy-piratas",
+   "fontes": [
+    "wp-gg"
+   ]
+  },
+  {
+   "id": "corpo-de-sol",
+   "nome": "ser Frederick Bulsara antes de criar os Gears",
+   "modos": [
+    "transmigracao"
+   ],
+   "quando": "ev-magia",
+   "corpo": "sol",
+   "fontes": [
+    "wp-gg"
+   ]
+  }
+ ]
+}

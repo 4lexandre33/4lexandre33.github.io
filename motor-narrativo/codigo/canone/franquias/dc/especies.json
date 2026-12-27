@@ -1,0 +1,121 @@
+{
+ "especies": [
+  {
+   "id": "humano",
+   "nome": "humano",
+   "fontes": [
+    "wp-dc-universo"
+   ]
+  },
+  {
+   "id": "metahumano",
+   "nome": "meta-humano",
+   "descricao": "humano com o metagene ativo",
+   "fontes": [
+    "wp-dc-universo",
+    "wp-dc-eventos"
+   ]
+  },
+  {
+   "id": "kryptoniano",
+   "nome": "kryptoniano",
+   "descricao": "ganha poderes da energia solar; quase todos morreram com Krypton",
+   "fontes": [
+    "wp-dc-universo"
+   ]
+  },
+  {
+   "id": "marciano",
+   "nome": "marciano",
+   "descricao": "metamorfo",
+   "fontes": [
+    "wp-dc-universo"
+   ]
+  },
+  {
+   "id": "marciano-branco",
+   "nome": "marciano branco",
+   "descricao": "subespécie dos marcianos",
+   "fontes": [
+    "wp-dc-universo"
+   ]
+  },
+  {
+   "id": "amazona",
+   "nome": "amazona",
+   "descricao": "vive em Themyscira",
+   "fontes": [
+    "wp-dc-universo"
+   ]
+  },
+  {
+   "id": "atlante",
+   "nome": "atlante",
+   "descricao": "sobrevivente de Atlântida",
+   "fontes": [
+    "wp-dc-universo"
+   ]
+  },
+  {
+   "id": "gorila-telepata",
+   "nome": "gorila telepata",
+   "descricao": "de Cidade dos Gorilas",
+   "fontes": [
+    "wp-dc-universo"
+   ]
+  },
+  {
+   "id": "guardiao",
+   "nome": "Guardião do Universo",
+   "fontes": [
+    "wp-dc-universo"
+   ]
+  },
+  {
+   "id": "novo-deus",
+   "nome": "Novo Deus",
+   "descricao": "do Quarto Mundo",
+   "fontes": [
+    "wp-dc-universo"
+   ]
+  },
+  {
+   "id": "dominador",
+   "nome": "Dominador",
+   "fontes": [
+    "wp-dc-universo",
+    "wp-dc-eventos"
+   ]
+  },
+  {
+   "id": "khund",
+   "nome": "Khund",
+   "fontes": [
+    "wp-dc-universo"
+   ]
+  },
+  {
+   "id": "thanagariano",
+   "nome": "thanagariano",
+   "descricao": "povo de Gavião Negro",
+   "fontes": [
+    "wp-dc-eventos"
+   ]
+  },
+  {
+   "id": "czarniano",
+   "nome": "czarniano",
+   "descricao": "como Lobo e os de Brainiac",
+   "fontes": [
+    "wp-dc-eventos"
+   ]
+  },
+  {
+   "id": "demonio",
+   "nome": "demônio",
+   "fontes": [
+    "wp-dc-eventos"
+   ]
+  }
+ ]
+}

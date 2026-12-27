@@ -1,0 +1,38 @@
+{
+ "arcos": [
+  {
+   "id": "arco-komori",
+   "nome": "O Homem-Aranha de Yu Komori",
+   "ordem": 1,
+   "obra": "spider-man-manga",
+   "eventos": [
+    "sm-picada",
+    "sm-culpa",
+    "sm-fotografo",
+    "sm-vilões",
+    "sm-hirai",
+    "sm-segredo"
+   ],
+   "fontes": [
+    "wp-spider-man-manga"
+   ]
+  },
+  {
+   "id": "arco-madhouse",
+   "nome": "Marvel Anime",
+   "ordem": 2,
+   "obra": "marvel-anime",
+   "eventos": [
+    "ma-dio",
+    "ma-yinsen",
+    "ma-mariko",
+    "ma-x-men",
+    "ma-u-men",
+    "ma-blade"
+   ],
+   "fontes": [
+    "wp-marvel-anime"
+   ]
+  }
+ ]
+}

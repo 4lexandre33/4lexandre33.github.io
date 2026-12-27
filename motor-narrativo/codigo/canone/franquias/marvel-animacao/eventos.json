@@ -1,0 +1,705 @@
+{
+ "eventos": [
+  {
+   "id": "xt-sentinelas",
+   "titulo": "conspiradores humanos constroem Sentinelas para exterminar mutantes; Morfo morre e Fera é preso",
+   "ordem": 1,
+   "era": "anos-90",
+   "participantes": [
+    "morph",
+    "beast",
+    "cyclops",
+    "wolverine",
+    "rogue",
+    "storm",
+    "jubilee"
+   ],
+   "causas": [],
+   "gatilhos": [
+    "injustica-social",
+    "morte-de-amigo"
+   ],
+   "muda": [
+    {
+     "personagem": "morph",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-xtas"
+   ],
+   "arco": "arco-xtas"
+  },
+  {
+   "id": "xt-kelly",
+   "titulo": "Apocalipse arma o assassinato do senador Kelly para jogar humanos contra mutantes, e Magneto quer guerra",
+   "ordem": 2,
+   "era": "anos-90",
+   "participantes": [
+    "apocalipse",
+    "kelly",
+    "magneto"
+   ],
+   "causas": [
+    "xt-sentinelas"
+   ],
+   "gatilhos": [
+    "vilao-revela-plano",
+    "guerra-declarada"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-xtas"
+   ],
+   "arco": "arco-xtas"
+  },
+  {
+   "id": "xt-sinistro",
+   "titulo": "Ciclope e Jean, casados, viram alvo do Senhor Sinistro, que quer o DNA deles",
+   "ordem": 3,
+   "era": "anos-90",
+   "participantes": [
+    "cyclops",
+    "jean",
+    "sinistro"
+   ],
+   "causas": [
+    "xt-kelly"
+   ],
+   "gatilhos": [
+    "ameaca-a-familia"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-xtas"
+   ],
+   "arco": "arco-xtas"
+  },
+  {
+   "id": "xt-morfo-volta",
+   "titulo": "Sinistro devolve Morfo com a mente controlada, e ele divide o grupo",
+   "ordem": 4,
+   "era": "anos-90",
+   "participantes": [
+    "morph",
+    "sinistro"
+   ],
+   "causas": [
+    "xt-sinistro"
+   ],
+   "gatilhos": [
+    "amigo-feito-inimigo",
+    "inimigo-volta"
+   ],
+   "muda": [
+    {
+     "personagem": "morph",
+     "campo": "vivo",
+     "valor": true
+    }
+   ],
+   "fontes": [
+    "wp-xtas"
+   ],
+   "arco": "arco-xtas",
+   "lugar": "mansao-x"
+  },
+  {
+   "id": "xt-terra-selvagem",
+   "titulo": "Xavier e Magneto ficam presos juntos na Terra Selvagem",
+   "ordem": 5,
+   "era": "anos-90",
+   "participantes": [
+    "xavier",
+    "magneto"
+   ],
+   "causas": [
+    "xt-sinistro"
+   ],
+   "gatilhos": [
+    "aliado-improvavel",
+    "exilio"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-xtas"
+   ],
+   "arco": "arco-xtas",
+   "lugar": "terra-selvagem"
+  },
+  {
+   "id": "xt-fenix",
+   "titulo": "a Força Fênix se funde a Jean e a torna a Fênix Negra; o Império Shi'ar de Lilandra tenta detê-la",
+   "ordem": 6,
+   "era": "anos-90",
+   "participantes": [
+    "jean",
+    "lilandra",
+    "gladiator",
+    "cyclops"
+   ],
+   "causas": [
+    "xt-morfo-volta"
+   ],
+   "gatilhos": [
+    "despertar-de-poder",
+    "exame-ou-prova"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-xtas"
+   ],
+   "arco": "arco-xtas",
+   "lugar": "imperio-shiar"
+  },
+  {
+   "id": "x97-magneto",
+   "titulo": "um ano depois, Xavier quase morto vai ao Império Shi'ar, e pelo testamento dele Magneto passa a liderar os X-Men",
+   "ordem": 10,
+   "era": "anos-2020",
+   "participantes": [
+    "xavier",
+    "magneto",
+    "cyclops",
+    "storm"
+   ],
+   "causas": [
+    "xt-fenix"
+   ],
+   "gatilhos": [
+    "lider-cai",
+    "heranca",
+    "aliado-improvavel"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-x-men-97"
+   ],
+   "arco": "arco-x97",
+   "lugar": "mansao-x"
+  },
+  {
+   "id": "x97-nathan",
+   "titulo": "Madelyne Pryor, clone de Jean feito por Sinistro, tem Nathan, filho de Ciclope; infectado, o bebê vai ao futuro e vira Cable",
+   "ordem": 11,
+   "era": "anos-2020",
+   "participantes": [
+    "madelyne",
+    "nathan",
+    "cyclops",
+    "sinistro"
+   ],
+   "causas": [
+    "x97-magneto"
+   ],
+   "gatilhos": [
+    "segredo-de-familia",
+    "crianca-sob-cuidado"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-x-men-97"
+   ],
+   "arco": "arco-x97"
+  },
+  {
+   "id": "x97-gambit",
+   "titulo": "Gambit morre no fim do quinto episódio",
+   "ordem": 12,
+   "era": "anos-2020",
+   "participantes": [
+    "gambit",
+    "rogue",
+    "emma",
+    "shaw"
+   ],
+   "causas": [
+    "x97-nathan"
+   ],
+   "gatilhos": [
+    "morte-de-amigo",
+    "massacre-da-familia"
+   ],
+   "muda": [
+    {
+     "personagem": "gambit",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-x-men-97"
+   ],
+   "arco": "arco-x97",
+   "lugar": "genosha"
+  },
+  {
+   "id": "x97-bastion",
+   "titulo": "Bastion e a Operação: Tolerância Zero usam um programa de Sentinelas contra os mutantes",
+   "ordem": 13,
+   "era": "anos-2020",
+   "participantes": [
+    "bastion",
+    "magneto",
+    "wolverine",
+    "bishop"
+   ],
+   "causas": [
+    "x97-gambit"
+   ],
+   "gatilhos": [
+    "injustica-social",
+    "vilao-revela-plano"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-x-men-97"
+   ],
+   "arco": "arco-x97"
+  },
+  {
+   "id": "x97-xavier",
+   "titulo": "Xavier volta para ajudar, e a temporada termina com os X-Men espalhados pelo tempo",
+   "ordem": 14,
+   "era": "anos-2020",
+   "participantes": [
+    "xavier",
+    "cyclops",
+    "jean",
+    "nightcrawler"
+   ],
+   "causas": [
+    "x97-bastion"
+   ],
+   "gatilhos": [
+    "aposentado-volta-a-ativa",
+    "viajante-entre-mundos"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-x-men-97"
+   ],
+   "arco": "arco-x97"
+  },
+  {
+   "id": "s94-lagarto",
+   "titulo": "na universidade, Peter enfrenta o Lagarto e depois o traje alienígena que vira Venom",
+   "ordem": 20,
+   "era": "anos-90",
+   "participantes": [
+    "peter-94",
+    "lizard-94",
+    "venom-94",
+    "mj",
+    "jameson"
+   ],
+   "causas": [],
+   "gatilhos": [
+    "criatura-encontrada",
+    "identidade-dupla"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-aranha-94"
+   ],
+   "arco": "arco-aranha-94",
+   "lugar": "universidade-es",
+   "cont": "aranha-94"
+  },
+  {
+   "id": "s94-hobgoblin",
+   "titulo": "o Duende Macabro surge num episódio duplo",
+   "ordem": 21,
+   "era": "anos-90",
+   "participantes": [
+    "peter-94",
+    "hobgoblin",
+    "kingpin",
+    "harry-94"
+   ],
+   "causas": [
+    "s94-lagarto"
+   ],
+   "gatilhos": [
+    "inimigo-volta"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-aranha-94"
+   ],
+   "arco": "arco-aranha-94",
+   "lugar": "nova-york",
+   "cont": "aranha-94"
+  },
+  {
+   "id": "s94-neogenico",
+   "titulo": "a segunda temporada, Pesadelo Neogênico, mexe com as mutações de Peter",
+   "ordem": 22,
+   "era": "anos-90",
+   "participantes": [
+    "peter-94",
+    "morbius",
+    "felicia",
+    "smythe"
+   ],
+   "causas": [
+    "s94-hobgoblin"
+   ],
+   "gatilhos": [
+    "perda-de-poder"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-aranha-94"
+   ],
+   "arco": "arco-aranha-94",
+   "cont": "aranha-94"
+  },
+  {
+   "id": "s94-pecados",
+   "titulo": "a terceira temporada, Os Pecados dos Pais, traz o Duende Verde e Carnificina",
+   "ordem": 23,
+   "era": "anos-90",
+   "participantes": [
+    "peter-94",
+    "carnage",
+    "doc-ock-94",
+    "harry-94"
+   ],
+   "causas": [
+    "s94-neogenico"
+   ],
+   "gatilhos": [
+    "segredo-de-familia"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-aranha-94"
+   ],
+   "arco": "arco-aranha-94",
+   "cont": "aranha-94"
+  },
+  {
+   "id": "s94-guerras",
+   "titulo": "na quinta temporada há o casamento, as Guerras Secretas e as Guerras Aranha",
+   "ordem": 24,
+   "era": "anos-90",
+   "participantes": [
+    "peter-94",
+    "mj",
+    "aunt-may"
+   ],
+   "causas": [
+    "s94-pecados"
+   ],
+   "gatilhos": [
+    "jogo-mortal-anunciado",
+    "triangulo-amoroso"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-aranha-94"
+   ],
+   "arco": "arco-aranha-94",
+   "cont": "aranha-94"
+  },
+  {
+   "id": "s94-fim",
+   "titulo": "o final, \"Adeus, Homem-Aranha\", deixa Peter à procura de Mary Jane pelo multiverso",
+   "ordem": 25,
+   "era": "anos-90",
+   "participantes": [
+    "peter-94",
+    "mj"
+   ],
+   "causas": [
+    "s94-guerras"
+   ],
+   "gatilhos": [
+    "viajante-entre-mundos",
+    "tempo-se-esgotando"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-aranha-94"
+   ],
+   "arco": "arco-aranha-94",
+   "cont": "aranha-94"
+  },
+  {
+   "id": "sp-tombstone",
+   "titulo": "Tombstone, com Norman Osborn, Octavius e Cabeça de Martelo, manda criminosos atrás do Homem-Aranha",
+   "ordem": 30,
+   "era": "anos-2000",
+   "participantes": [
+    "peter-sp",
+    "tombstone",
+    "norman-sp",
+    "octavius-sp",
+    "hammerhead"
+   ],
+   "causas": [],
+   "gatilhos": [
+    "vilao-revela-plano",
+    "identidade-dupla"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-espetacular"
+   ],
+   "arco": "arco-espetacular",
+   "lugar": "midtown",
+   "cont": "espetacular"
+  },
+  {
+   "id": "sp-duende",
+   "titulo": "o Duende Verde tenta dominar o submundo",
+   "ordem": 31,
+   "era": "anos-2000",
+   "participantes": [
+    "goblin-sp",
+    "peter-sp",
+    "tombstone"
+   ],
+   "causas": [
+    "sp-tombstone"
+   ],
+   "gatilhos": [
+    "golpe-de-estado"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-espetacular"
+   ],
+   "arco": "arco-espetacular",
+   "lugar": "nova-york",
+   "cont": "espetacular"
+  },
+  {
+   "id": "sp-venom",
+   "titulo": "um simbionte toma o corpo de Peter; ele se livra, e Eddie Brock vira Venom",
+   "ordem": 32,
+   "era": "anos-2000",
+   "participantes": [
+    "peter-sp",
+    "eddie-sp",
+    "connors-sp"
+   ],
+   "causas": [
+    "sp-duende"
+   ],
+   "gatilhos": [
+    "amigo-feito-inimigo",
+    "maldicao"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-espetacular"
+   ],
+   "arco": "arco-espetacular",
+   "cont": "espetacular"
+  },
+  {
+   "id": "sp-gwen-liz",
+   "titulo": "Gwen e Liz se declaram, Harry volta e Norman vira mentor de Peter",
+   "ordem": 33,
+   "era": "anos-2000",
+   "participantes": [
+    "peter-sp",
+    "gwen",
+    "liz-sp",
+    "harry-sp",
+    "norman-sp"
+   ],
+   "causas": [
+    "sp-venom"
+   ],
+   "gatilhos": [
+    "triangulo-amoroso"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-espetacular"
+   ],
+   "arco": "arco-espetacular",
+   "lugar": "midtown",
+   "cont": "espetacular"
+  },
+  {
+   "id": "sp-guerra",
+   "titulo": "uma guerra de gangues entre Tombstone, o Mestre Planejador e Silvermane termina no confronto final com o Duende Verde",
+   "ordem": 34,
+   "era": "anos-2000",
+   "participantes": [
+    "tombstone",
+    "octavius-sp",
+    "silvermane",
+    "goblin-sp",
+    "peter-sp"
+   ],
+   "causas": [
+    "sp-gwen-liz"
+   ],
+   "gatilhos": [
+    "guerra-declarada",
+    "identidade-do-vilao"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-espetacular"
+   ],
+   "arco": "arco-espetacular",
+   "lugar": "nova-york",
+   "cont": "espetacular"
+  },
+  {
+   "id": "emh-fuga",
+   "titulo": "uma fuga em massa das quatro prisões, armada por Loki, une os heróis como Vingadores",
+   "ordem": 40,
+   "era": "anos-2000",
+   "participantes": [
+    "homem-de-ferro",
+    "hulk",
+    "thor",
+    "homem-formiga",
+    "wasp",
+    "loki"
+   ],
+   "causas": [],
+   "gatilhos": [
+    "grupo-formado",
+    "ataque-surpresa"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-emh"
+   ],
+   "arco": "arco-emh",
+   "lugar": "prisoes",
+   "cont": "emh"
+  },
+  {
+   "id": "emh-mestres",
+   "titulo": "Loki usa a Encantor para formar os Mestres do Mal com Zemo e distrair os Vingadores",
+   "ordem": 41,
+   "era": "anos-2000",
+   "participantes": [
+    "loki",
+    "enchantress",
+    "zemo"
+   ],
+   "causas": [
+    "emh-fuga"
+   ],
+   "gatilhos": [
+    "vilao-revela-plano"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-emh"
+   ],
+   "arco": "arco-emh",
+   "cont": "emh"
+  },
+  {
+   "id": "emh-capitao",
+   "titulo": "Capitão América, Pantera Negra e Gavião Arqueiro entram no grupo, que enfrenta Kang e Ultron",
+   "ordem": 42,
+   "era": "anos-2000",
+   "participantes": [
+    "capitao",
+    "pantera",
+    "gaviao",
+    "kang",
+    "ultron"
+   ],
+   "causas": [
+    "emh-mestres"
+   ],
+   "gatilhos": [
+    "grupo-formado",
+    "inimigo-volta"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-emh"
+   ],
+   "arco": "arco-emh",
+   "cont": "emh"
+  },
+  {
+   "id": "emh-loki-asgard",
+   "titulo": "Loki tenta conquistar os Nove Reinos, Asgard entre eles",
+   "ordem": 43,
+   "era": "anos-2000",
+   "participantes": [
+    "loki",
+    "thor"
+   ],
+   "causas": [
+    "emh-mestres"
+   ],
+   "gatilhos": [
+    "golpe-de-estado",
+    "rivalidade-de-irmaos"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-emh"
+   ],
+   "arco": "arco-emh",
+   "lugar": "asgard",
+   "cont": "emh"
+  },
+  {
+   "id": "emh-skrulls",
+   "titulo": "na segunda temporada, Miss Marvel e Visão entram, e os Vingadores enfrentam Destino, os Skrulls, os Kree e Galactus",
+   "ordem": 44,
+   "era": "anos-2000",
+   "participantes": [
+    "ms-marvel",
+    "visao",
+    "doom",
+    "galactus"
+   ],
+   "causas": [
+    "emh-capitao"
+   ],
+   "gatilhos": [
+    "invasao",
+    "espiao-no-grupo"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-emh"
+   ],
+   "arco": "arco-emh",
+   "cont": "emh"
+  },
+  {
+   "id": "emh-surtur",
+   "titulo": "a série insinua a fuga de Surtur de Muspelheim, preparando o Ragnarok",
+   "ordem": 45,
+   "era": "anos-2000",
+   "participantes": [
+    "surtur",
+    "thor"
+   ],
+   "causas": [
+    "emh-loki-asgard"
+   ],
+   "gatilhos": [
+    "profecia",
+    "fim-do-mundo-iminente"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-emh"
+   ],
+   "arco": "arco-emh",
+   "lugar": "muspelheim",
+   "cont": "emh"
+  }
+ ]
+}

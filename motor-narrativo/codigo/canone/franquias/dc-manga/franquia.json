@@ -1,0 +1,76 @@
+{
+ "formato": 1,
+ "fontes": [
+  {
+   "id": "wp-batman-ninja",
+   "titulo": "Batman Ninja — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Batman_Ninja"
+  },
+  {
+   "id": "fandompost-justice-buster",
+   "titulo": "'Batman – Justice Buster' Manga Ending Scheduled — The Fandom Post",
+   "url": "https://www.fandompost.com/2024/05/17/batman-justice-buster-manga-by-eiichi-shimizu-tomohiro-shimoguchi-ending-scheduled"
+  },
+  {
+   "id": "whakoom-justice-buster",
+   "titulo": "Batman: Justice Buster (ECC) — Whakoom",
+   "url": "https://en.whakoom.com/ediciones/647424/batman_justice_buster-rustica_200_pp"
+  },
+  {
+   "id": "abebooks-justice-buster",
+   "titulo": "Batman: Justice Buster Vol. 4 — AbeBooks",
+   "url": "https://www.abebooks.co.uk/Batman-Justice-Buster-Vol-4-Eiichi/32236031948/bd"
+  }
+ ],
+ "obras": [
+  {
+   "id": "batman-ninja",
+   "titulo": "Batman Ninja",
+   "tipo": "anime",
+   "anos": "2018, 2025",
+   "cont": "batman-ninja"
+  },
+  {
+   "id": "justice-buster",
+   "titulo": "Batman: Justice Buster",
+   "tipo": "manga",
+   "anos": "2023–2024",
+   "cont": "justice-buster"
+  }
+ ],
+ "continuidades": [
+  {
+   "id": "batman-ninja",
+   "nome": "Batman Ninja",
+   "canonicidade": "principal"
+  },
+  {
+   "id": "justice-buster",
+   "nome": "Batman: Justice Buster",
+   "canonicidade": "secundaria"
+  }
+ ],
+ "generos": [
+  "super-herois",
+  "acao"
+ ],
+ "tags": [
+  "manga"
+ ],
+ "id": "dc-manga",
+ "nome": "DC em mangá",
+ "criadores": [
+  "Kamikaze Douga",
+  "Eiichi Shimizu",
+  "Tomohiro Shimoguchi",
+  "Kodansha"
+ ],
+ "referencias": {
+  "arcos": [
+   "Batman Ninja"
+  ],
+  "fonte": "wp-batman-ninja",
+  "personagensNomeados": 20,
+  "personagensNomeadosNota": "elenco de Batman Ninja e os dois protagonistas de Justice Buster; Superman vs. Meshi e o mangá da Liga não tiveram fonte acessível"
+ }
+}

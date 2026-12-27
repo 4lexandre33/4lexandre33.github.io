@@ -1,0 +1,66 @@
+{
+ "organizacoes": [
+  {
+   "id": "zodiaco",
+   "nome": "Zodíaco",
+   "fontes": [
+    "wp-marvel-anime"
+   ]
+  },
+  {
+   "id": "kuzuryu",
+   "nome": "sindicato Kuzuryu",
+   "lideres": [
+    "shingen"
+   ],
+   "fontes": [
+    "wp-marvel-anime"
+   ]
+  },
+  {
+   "id": "u-men",
+   "nome": "U-Men",
+   "fontes": [
+    "wp-marvel-anime"
+   ]
+  },
+  {
+   "id": "circulo-interno",
+   "nome": "Círculo Interno",
+   "fontes": [
+    "wp-marvel-anime"
+   ]
+  },
+  {
+   "id": "existence",
+   "nome": "Existence",
+   "fontes": [
+    "wp-marvel-anime"
+   ]
+  },
+  {
+   "id": "x-men",
+   "nome": "X-Men",
+   "lideres": [
+    "xavier"
+   ],
+   "fontes": [
+    "wp-marvel-anime"
+   ]
+  },
+  {
+   "id": "aim",
+   "nome": "I.M.A.",
+   "fontes": [
+    "wp-marvel-anime"
+   ]
+  },
+  {
+   "id": "fajd",
+   "nome": "Forças de Autodefesa do Japão",
+   "fontes": [
+    "wp-marvel-anime"
+   ]
+  }
+ ]
+}

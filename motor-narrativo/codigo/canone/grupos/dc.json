@@ -1,0 +1,19 @@
+{
+ "id": "dc",
+ "nome": "DC",
+ "membros": [
+  "dc",
+  "dc-filmes",
+  "dc-animacao",
+  "dc-manga"
+ ],
+ "fontes": [
+  {
+   "id": "wp-dc-universo",
+   "titulo": "DC Universe — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/DC_Universe"
+  }
+ ],
+ "pontes": [],
+ "nota": "cada mídia é uma franquia, e cada série, filme ou linha paralela é uma continuidade; a fonte não registra encontros oficiais entre essas mídias"
+}

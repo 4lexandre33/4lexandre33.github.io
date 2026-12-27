@@ -1,0 +1,20 @@
+{
+ "sistemas": [
+  {
+   "id": "poderes-dc-manga",
+   "nome": "recursos",
+   "recurso": "tecnologia, ninjutsu e robôs-castelo",
+   "regras": [
+    "Batman treina a família em ninjutsu",
+    "os castelos dos vilões viram robôs gigantes"
+   ],
+   "limites": [
+    "o Motor do Terremoto precisa de conversores de energia"
+   ],
+   "niveis": [],
+   "fontes": [
+    "wp-batman-ninja"
+   ]
+  }
+ ]
+}

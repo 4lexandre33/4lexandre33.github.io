@@ -730,19 +730,19 @@ Módulos fora do caminho da geração (usados pela análise de texto do site, pe
 | CB-R39 | Regras do mundo de chobits | undefined | concluida |
 | CB-R40 | Regras do mundo de fullmetal-alchemist | undefined | concluida |
 | CB-D01 | Núcleo canônico de Cowboy Bebop (anime (principal), filme Knockin' on Heaven's Door, dois mangás, série live-action da Netflix) | undefined | concluida |
-| CB-D02 | Núcleo canônico de Blade & Soul (jogo MMORPG (principal), anime de 2014, Blade & Soul Revolution e quadrinhos) | undefined | pendente |
-| CB-D03 | Núcleo canônico de Mushoku Tensei (web novel e light novel (principal), mangá, anime) | undefined | pendente |
-| CB-D04 | Núcleo canônico de Guilty Gear (jogos de luta (principal, de Guilty Gear a Strive), anime Strive: Dual Rulers, romances e dramas) | undefined | pendente |
-| CB-D05 | Núcleo canônico de Harry Potter (os sete livros (principal), os oito filmes, Animais Fantásticos e A Criança Amaldiçoada) | undefined | pendente |
+| CB-D02 | Núcleo canônico de Blade & Soul (jogo MMORPG (principal), anime de 2014, Blade & Soul Revolution e quadrinhos) | undefined | concluida |
+| CB-D03 | Núcleo canônico de Mushoku Tensei (web novel e light novel (principal), mangá, anime) | undefined | concluida |
+| CB-D04 | Núcleo canônico de Guilty Gear (jogos de luta (principal, de Guilty Gear a Strive), anime Strive: Dual Rulers, romances e dramas) | undefined | concluida |
+| CB-D05 | Núcleo canônico de Harry Potter (os sete livros (principal), os oito filmes, Animais Fantásticos e A Criança Amaldiçoada) | undefined | concluida |
 | CB-D06 | Núcleo canônico de Matrix (os quatro filmes (principal), Animatrix, jogos (Enter the Matrix, The Matrix Online, Path of Neo) e quadrinhos) | undefined | concluida |
-| CB-D07 | Núcleo canônico de Marvel (quadrinhos) (Terra-616 (principal), Ultimate (Terra-1610 e Terra-6160) e outras Terras) | undefined | pendente |
-| CB-D08 | Núcleo canônico de Marvel nos filmes (MCU e outros) (MCU (Terra-199999, filmes e séries, fases e sagas), X-Men da Fox, Homem-Aranha da Sony) | undefined | pendente |
-| CB-D09 | Núcleo canônico de Marvel em animação (X-Men: The Animated Series e X-Men '97, Spider-Man (1994), The Spectacular Spider-Man, Avengers: Earth's Mightiest Heroes, filmes animados) | undefined | pendente |
-| CB-D10 | Núcleo canônico de Marvel em mangá (Spider-Man (mangá de Ikegami), X-Men (mangá), Marvel Anime e outras versões em mangá) | undefined | pendente |
-| CB-D11 | Núcleo canônico de DC (quadrinhos) (Terra principal (Nova Terra, Novos 52, Renascimento e Infinite Frontier), Crises e Terras do multiverso) | undefined | pendente |
-| CB-D12 | Núcleo canônico de DC nos filmes (DCEU, DCU e outros) (DCEU (2013–2023), DCU (desde 2025), trilogia Batman de Nolan e outros filmes) | undefined | pendente |
-| CB-D13 | Núcleo canônico de DC em animação (DCAU (Batman: TAS, Superman: TAS, Liga da Justiça), Young Justice, Teen Titans, DCAMU e outras) | undefined | pendente |
-| CB-D14 | Núcleo canônico de DC em mangá (Batman: Justice Buster, Batman Ninja, Superman vs. Meshi, Batman e a Liga da Justiça (mangá) e outros) | undefined | pendente |
+| CB-D07 | Núcleo canônico de Marvel (quadrinhos) (Terra-616 (principal), Ultimate (Terra-1610 e Terra-6160) e outras Terras) | undefined | concluida |
+| CB-D08 | Núcleo canônico de Marvel nos filmes (MCU e outros) (MCU (Terra-199999, filmes e séries, fases e sagas), X-Men da Fox, Homem-Aranha da Sony) | undefined | concluida |
+| CB-D09 | Núcleo canônico de Marvel em animação (X-Men: The Animated Series e X-Men '97, Spider-Man (1994), The Spectacular Spider-Man, Avengers: Earth's Mightiest Heroes, filmes animados) | undefined | concluida |
+| CB-D10 | Núcleo canônico de Marvel em mangá (Spider-Man (mangá de Ikegami), X-Men (mangá), Marvel Anime e outras versões em mangá) | undefined | concluida |
+| CB-D11 | Núcleo canônico de DC (quadrinhos) (Terra principal (Nova Terra, Novos 52, Renascimento e Infinite Frontier), Crises e Terras do multiverso) | undefined | concluida |
+| CB-D12 | Núcleo canônico de DC nos filmes (DCEU, DCU e outros) (DCEU (2013–2023), DCU (desde 2025), trilogia Batman de Nolan e outros filmes) | undefined | concluida |
+| CB-D13 | Núcleo canônico de DC em animação (DCAU (Batman: TAS, Superman: TAS, Liga da Justiça), Young Justice, Teen Titans, DCAMU e outras) | undefined | concluida |
+| CB-D14 | Núcleo canônico de DC em mangá (Batman: Justice Buster, Batman Ninja, Superman vs. Meshi, Batman e a Liga da Justiça (mangá) e outros) | undefined | concluida |
 | CB-D15 | Núcleo canônico de Kamen Rider (1971) (série de TV de 1971 (principal), filmes, especiais e mangás) | undefined | pendente |
 | CB-D16 | Núcleo canônico de Kamen Rider V3 (série de TV de 1973 (principal), filmes, especiais e mangás) | undefined | pendente |
 | CB-D17 | Núcleo canônico de Kamen Rider X (série de TV de 1974 (principal), filmes, especiais e mangás) | undefined | pendente |
@@ -782,19 +782,19 @@ Módulos fora do caminho da geração (usados pela análise de texto do site, pe
 | CB-D51 | Núcleo canônico de Kamen Rider MY-TH (série de TV de 2026 (principal), filmes, especiais e mangás) | undefined | pendente |
 | CB-D52 | Núcleo canônico de Tojima Tanzaburo Wants to Be a Kamen Rider (mangá (principal) e anime (2025–2026)) | undefined | pendente |
 | CB-E01 | Aprofundar Cowboy Bebop: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | concluida |
-| CB-E02 | Aprofundar Blade & Soul: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | pendente |
-| CB-E03 | Aprofundar Mushoku Tensei: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | pendente |
-| CB-E04 | Aprofundar Guilty Gear: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | pendente |
-| CB-E05 | Aprofundar Harry Potter: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | pendente |
+| CB-E02 | Aprofundar Blade & Soul: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | concluida |
+| CB-E03 | Aprofundar Mushoku Tensei: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | concluida |
+| CB-E04 | Aprofundar Guilty Gear: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | concluida |
+| CB-E05 | Aprofundar Harry Potter: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | concluida |
 | CB-E06 | Aprofundar Matrix: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | concluida |
-| CB-E07 | Aprofundar Marvel (quadrinhos): personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | pendente |
-| CB-E08 | Aprofundar Marvel nos filmes (MCU e outros): personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | pendente |
-| CB-E09 | Aprofundar Marvel em animação: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | pendente |
-| CB-E10 | Aprofundar Marvel em mangá: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | pendente |
-| CB-E11 | Aprofundar DC (quadrinhos): personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | pendente |
-| CB-E12 | Aprofundar DC nos filmes (DCEU, DCU e outros): personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | pendente |
-| CB-E13 | Aprofundar DC em animação: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | pendente |
-| CB-E14 | Aprofundar DC em mangá: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | pendente |
+| CB-E07 | Aprofundar Marvel (quadrinhos): personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | concluida |
+| CB-E08 | Aprofundar Marvel nos filmes (MCU e outros): personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | concluida |
+| CB-E09 | Aprofundar Marvel em animação: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | concluida |
+| CB-E10 | Aprofundar Marvel em mangá: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | concluida |
+| CB-E11 | Aprofundar DC (quadrinhos): personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | concluida |
+| CB-E12 | Aprofundar DC nos filmes (DCEU, DCU e outros): personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | concluida |
+| CB-E13 | Aprofundar DC em animação: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | concluida |
+| CB-E14 | Aprofundar DC em mangá: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | concluida |
 | CB-E15 | Aprofundar Kamen Rider (1971): personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | pendente |
 | CB-E16 | Aprofundar Kamen Rider V3: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | pendente |
 | CB-E17 | Aprofundar Kamen Rider X: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | pendente |

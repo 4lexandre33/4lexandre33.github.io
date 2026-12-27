@@ -1,0 +1,42 @@
+# Lote Kamen Rider Saber (2020–2021) (CB-D45). Fontes: Wikipedia e lista de personagens.
+import sys, os; sys.path.insert(0, os.path.dirname(__file__)); from _kr import KRL, KR, regras, lugares
+S='wp-kr-saber'; LC='wp-kr-saber-personagens'
+L=KRL('kamen-rider-saber','Kamen Rider Saber',S,'https://en.wikipedia.org/wiki/Kamen_Rider_Saber','Kamen Rider Saber — Wikipedia','reiwa','2020–2021')
+L.src(LC,'List of Kamen Rider Saber characters — Wikipedia','https://en.wikipedia.org/wiki/List_of_Kamen_Rider_Saber_characters')
+L.plano('mundo-maravilha','Mundo Maravilha','o reino dos Wonder Ride Books, guardado por Tassel',LC)
+L.plano('vazio','Vazio','o reino onde Luna ficou presa',LC)
+L.lei('livro-onipotente','Livro Onipotente','relíquia capaz de destruir ou refazer os mundos',LC)
+L.esp('megid','Megid','monstros que ameaçam os mundos',LC)
+L.sis('poderes-kamen-rider-saber','Wonder Ride Books e Seiken','livros e espadas sagradas',['os Riders se transformam com um Wonder Ride Book e uma Seiken ou um cinto','livros do mesmo elemento do Rider dão mais poder','a SworDriver combina até três livros'],['o Primitive Dragon possuía Touma até ele fazer amizade com o livro','os Megid se regeneram até os Alter Ride Books serem destruídos'],['Wonder Rider','Wonder Combo'],LC)
+L.lugar('base-norte','Base Norte',f=LC); L.lugar('base-sul','Base Sul',f=LC); L.lugar('livraria-kamiyama','Livraria Fantásica Kamiyama',f=LC); L.lugar('escola-kagari','Escola Primária Kagari',f=LC); L.lugar('biblio-utopia','Editora Biblio Utopia',f=LC); L.lugar('mundo-maravilha-l','Mundo Maravilha',f=LC)
+for i,n,l in [('espada-logos','Espada de Logos',['isaac']),('megids-org','os Megid',['storious'])]: L.org(i,n,None,l,LC)
+L.fem=set('mei luna sophia reika legeiel'.split())
+L.elenco([('touma','Touma Kamiyama (Saber)','herói',['espada-logos']),('mei','Mei Sudo','aliado',[]),('rintaro','Rintaro Shindo (Blades)','herói',['espada-logos']),('kento','Kento Fukamiya (Espada)','herói',['espada-logos']),('luna','Luna','aliado',[]),('daichi','Daichi Kamijo (Calibur)','vilão',[]),('hayato','Hayato Fukamiya','neutro',[]),('sophia','Sophia','aliado',['espada-logos']),('tassel','Tassel','aliado',[]),('ryo','Ryo Ogami (Buster)','herói',['espada-logos']),
+ ('ren','Ren Akamichi (Kenzan)','herói',['espada-logos']),('tetsuo','Tetsuo Daishinji (Slash)','herói',['espada-logos']),('isaac','Isaac','vilão',['espada-logos']),('reika','Reika Shindai (Sabela)','neutro',['espada-logos']),('ryoga','Ryoga Shindai (Durendal)','neutro',['espada-logos']),('storious','Storious','vilão',['megids-org'],'megid'),('legeiel','Legeiel','vilão',['megids-org'],'megid'),('zooous','Zooous','vilão',['megids-org'],'megid'),('desast','Desast (Falchion)','neutro',[],'megid'),('bahato','Bahato','vilão',[])],[S,LC])
+L.linha('O espadachim escritor',[
+ ('ev-livro','o romancista Touma Kamiyama recebe um Wonder Ride Book vermelho de Daichi Kamijo depois que Hayato Fukamiya rapta Luna',['touma','daichi','hayato','luna'],['artefato-encontrado','ameaca-a-familia']),
+ ('ev-livraria','Touma perde a maior parte das lembranças de infância, guarda pesadelos com Luna e abre a Livraria Fantásica Kamiyama',['touma'],['perda-de-memoria'],'livraria-kamiyama'),
+ ('ev-saber','um monstro do Mundo Maravilha ataca a cidade, e Touma vira Kamen Rider Saber',['touma'],['despertar-de-poder','invasao']),
+ ('ev-calibur','Touma descobre que Daichi virou Calibur e traiu a Espada de Logos; Kento parece morrer, e Touma recupera a memória',['daichi','kento','touma'],['traicao-da-organizacao','renascer-com-memorias']),
+ ('ev-traidor','a Base Sul acusa Touma de traidor, e ele foge com Mei e Yuri até os aliados saberem a verdade',['touma','mei'],['lei-injusta','exilio'],'base-sul'),
+ ('ev-luna','Touma resgata Luna do Vazio, e ela o torna guardião do Mundo Maravilha, papel que arrisca fazê-lo sumir',['touma','luna'],['guardiao-escolhido','tempo-se-esgotando']),
+ ('ev-storious','Touma ganha o Wonder Almighty, vence Storious, se revive e depois se aposenta para escrever',['touma','storious'],['primeira-vitoria','aposentado-volta-a-ativa'],None,[('storious','vivo',False)]),
+ ('ev-kento','Kento vira Calibur por um tempo e volta ao normal ao saber que Hayato sobrevive como espírito guardião do Mundo Maravilha',['kento','hayato'],['segredo-de-familia','reconciliacao']),
+ ('ev-conselho','Luna se sacrifica, e a Espada de Logos troca a liderança por um conselho',['luna','sophia'],['sacrificio-por-ele','era-mudou'],'base-norte',[('luna','vivo',False)])],[S,LC])
+g=L.gat
+g('escritor-heroi','o escritor herói',3,'um romancista vira espadachim e protege o mundo das histórias',['despertar-de-poder'],['ev-livraria','ev-saber'])
+g('amiga-de-infancia-perdida','a amiga de infância perdida',3,'o herói esqueceu a amiga raptada e luta para resgatá-la',['perda-de-memoria','ameaca-a-familia'],['ev-livro','ev-luna'])
+g('espadachim-traidor','o espadachim traidor',3,'um espadachim da ordem trai os companheiros',['traicao-da-organizacao'],['ev-calibur'])
+g('ordem-corrupta','a ordem corrupta',3,'a própria ordem do herói o acusa e esconde segredos',['lei-injusta','governo-mundial-esconde'],['ev-traidor','ev-conselho'])
+g('mundo-dos-livros','o mundo dos livros',3,'existe um mundo feito de histórias, e seus livros dão poderes',['portal-para-outro-reino','verdade-do-mundo'],['ev-saber','ev-luna'])
+L.entrada('cliente-livraria','frequentar a Livraria Fantásica Kamiyama',['insercao','reencarnacao'],'ev-livraria')
+L.entrada('espadachim-logos','ser espadachim da Espada de Logos',['insercao'],'ev-calibur')
+L.entrada('corpo-de-touma','ser Touma Kamiyama antes do ataque',['transmigracao'],'ev-livraria',corpo='touma')
+L.termos([('saber-t','Kamen Rider Saber','Kamen Rider Saber','a forma de Touma'),('wonder-ride-book','Wonder Ride Book','Wonder Ride Book','a fonte das transformações'),('seiken','Seiken','Seiken','as 11 espadas sagradas elementais'),('sworddriver','SworDriver','SworDriver','cinto que segura até três livros'),('wonder-rider','Wonder Rider','Wonder Rider','forma de um livro só'),('wonder-combo','Wonder Combo','Wonder Combo','forma de vários livros'),('megid-t','Megid','Megid','monstros que ameaçam os mundos'),
+ ('alter-ride-book','Alter Ride Book','Alter Ride Book','livro que cria e mantém os combatentes Megid'),('livro-onipotente-t','Livro Onipotente','Almighty Book','relíquia que destrói ou refaz os mundos'),('tomo','Tomo da Onisciência','Tome of Omniscience','a origem do Livro Onipotente'),('mestre-logos','Mestre Logos','Master Logos','título do líder da Espada de Logos'),('calibur-t','Calibur','Calibur','título do Espadachim das Trevas'),('kurayami','Ankokuken Kurayami','Ankokuken Kurayami','a espada de Calibur'),('jaou-dragon','Jaou Dragon','Jaou Dragon','o livro da forma final de Daichi'),
+ ('brave-dragon','Brave Dragon','Brave Dragon','o livro principal de Touma'),('primitive-dragon','Primitive Dragon','Primitive Dragon','o livro da superforma de Touma'),('xross-saber','Haouken Xross Saber','Haouken Xross Saber','dá a Touma acesso a todas as Seiken'),('falchion-t','Falchion','Falchion','título do Espadachim do Vazio'),('livro-ruina','Livro da Ruína','Book of Ruin','livro que sela Bahato'),('grimorio','Grimório','Grimoire','o livro com que Storious tenta destruir os mundos'),('shimii','Shimii','Shimii','soldados invocados pelos Megid')],[S,LC])
+regras(L,{'sobrenatural':'sim: o Mundo Maravilha é feito de histórias, e livros mágicos dão poderes','fonte-do-poder':'os Wonder Ride Books, usados com as Seiken ou um cinto',
+ 'aquisicao':'recebendo um livro e uma Seiken; os Megid nascem de Alter Ride Books','custo':'ser guardião do Mundo Maravilha arrisca fazer Touma sumir; o Eternal Phoenix acelera a morte de Desast','limites':'livros de elemento diferente dão menos poder; o selo do Jaou Dragon só se desfaz se o dono for ferido de morte ou vencido',
+ 'quem-pode':'os espadachins da Espada de Logos e quem tem livros e espadas','heranca':'os títulos de Calibur e Falchion passam entre portadores; Kento herda o caminho do pai','tecnologia':'a fonte trata livros e espadas como magia; há o Dooms Driver Buckle',
+ 'morte':'Storious e Luna morrem; Touma se revive com o Wonder Almighty; Hayato sobrevive como espírito','tempo-e-dimensoes':'há o Mundo Maravilha e o Vazio; Ryoga é o Espadachim do Tempo','divindades':'a fonte não descreve deuses; o Livro Onipotente pode refazer os mundos','especies':'humanos e Megid'},[S,LC])
+L.nomeados(20); L.fechar()

@@ -1,0 +1,1448 @@
+{
+ "personagens": [
+  {
+   "id": "superman",
+   "nome": "Superman",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "liga-justica"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-liga-justica"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "batman",
+   "nome": "Batman (Bruce Wayne)",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "liga-justica"
+    },
+    {
+     "org": "familia-morcego"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-liga-justica",
+    "wp-dc-eventos"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "wonder-woman",
+   "nome": "Mulher-Maravilha",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "liga-justica"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-liga-justica",
+    "wp-dc-eventos"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "aquaman",
+   "nome": "Aquaman",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "liga-justica"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-liga-justica",
+    "wp-dc-eventos"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "flash-barry",
+   "nome": "Flash (Barry Allen)",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "liga-justica"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-liga-justica",
+    "wp-dc-eventos"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "hal",
+   "nome": "Lanterna Verde (Hal Jordan)",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "liga-justica"
+    },
+    {
+     "org": "tropa-lanternas"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-liga-justica",
+    "wp-dc-eventos"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "caçador",
+   "nome": "Caçador de Marte",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "liga-justica"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-liga-justica",
+    "wp-dc-eventos"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "snapper",
+   "nome": "Snapper Carr",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "liga-justica"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-liga-justica"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "arqueiro",
+   "nome": "Arqueiro Verde",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "liga-justica"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-liga-justica",
+    "wp-dc-eventos"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "atom",
+   "nome": "Átomo",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "liga-justica"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-liga-justica"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "gaviao-negro",
+   "nome": "Gavião Negro",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "liga-justica"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-liga-justica",
+    "wp-dc-eventos"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "vixen",
+   "nome": "Vixen",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "liga-justica"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-liga-justica"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "vibe",
+   "nome": "Vibe",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "liga-justica"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-liga-justica"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "gypsy",
+   "nome": "Gypsy",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "liga-justica"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-liga-justica"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "wally",
+   "nome": "Flash (Wally West)",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "liga-justica"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-liga-justica",
+    "wp-dc-eventos"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "kyle",
+   "nome": "Lanterna Verde (Kyle Rayner)",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "liga-justica"
+    },
+    {
+     "org": "tropa-lanternas"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-liga-justica",
+    "wp-dc-eventos"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "cyborg",
+   "nome": "Ciborgue",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "liga-justica"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-liga-justica",
+    "wp-dc-eventos"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "lex",
+   "nome": "Lex Luthor",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "legiao-do-mal"
+    },
+    {
+     "org": "lexcorp"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-liga-justica",
+    "wp-dc-eventos"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "charada",
+   "nome": "Charada",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "legiao-do-mal"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-liga-justica"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "sinestro",
+   "nome": "Sinestro",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "legiao-do-mal"
+    },
+    {
+     "org": "tropa-sinestro"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-liga-justica",
+    "wp-dc-eventos"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "arraia",
+   "nome": "Arraia Negra",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "legiao-do-mal"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-liga-justica"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "grodd",
+   "nome": "Gorila Grodd",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "legiao-do-mal"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-liga-justica"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "cheetah",
+   "nome": "Mulher-Leopardo",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "legiao-do-mal"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-liga-justica"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "darkseid",
+   "nome": "Darkseid",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-liga-justica",
+    "wp-dc-eventos",
+    "wp-dc-universo"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "starro",
+   "nome": "Starro",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-liga-justica"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "presenca",
+   "nome": "a Presença",
+   "papel": "entidade",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-dc-universo"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "highfather",
+   "nome": "Pai Celestial",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-dc-universo",
+    "wp-dc-eventos"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "anti-monitor",
+   "nome": "Antimonitor",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-dc-eventos"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "supergirl",
+   "nome": "Supergirl (Kara)",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-dc-eventos"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "godfrey",
+   "nome": "Glorioso Godfrey",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-dc-eventos"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "shazam",
+   "nome": "Capitão Marvel",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-dc-eventos"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "amanda-waller",
+   "nome": "Amanda Waller",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "esquadrao-suicida"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-dc-eventos"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "dick",
+   "nome": "Dick Grayson (Asa Noturna)",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "familia-morcego"
+    },
+    {
+     "org": "titas"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-dc-eventos"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "monarca",
+   "nome": "Monarca",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-dc-eventos"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "circe",
+   "nome": "Circe",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-dc-eventos"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "eclipso",
+   "nome": "Eclipso",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-dc-eventos"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "lar-gand",
+   "nome": "Lar Gand",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-dc-eventos"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "bane",
+   "nome": "Bane",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-dc-eventos"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "azrael",
+   "nome": "Jean-Paul Valley (Azrael)",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "familia-morcego"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-dc-eventos"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "time-trapper",
+   "nome": "Senhor do Tempo",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-dc-eventos"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "cosmic-boy",
+   "nome": "Cósmico",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "legiao"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-dc-eventos"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "extant",
+   "nome": "Extant",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-dc-eventos"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "guy",
+   "nome": "Guy Gardner",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "tropa-lanternas"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-dc-eventos"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "lobo",
+   "nome": "Lobo",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-dc-eventos"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "neron",
+   "nome": "Neron",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-dc-eventos"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "ras",
+   "nome": "Ra's al Ghul",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-dc-eventos"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "solaris",
+   "nome": "Solaris",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-dc-eventos"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "joker",
+   "nome": "Coringa",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-dc-eventos"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "bizarro",
+   "nome": "Bizarro",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-dc-eventos"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "superboy",
+   "nome": "Superboy",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-dc-eventos"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "gordon",
+   "nome": "Comissário Gordon",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-dc-eventos"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "vesper",
+   "nome": "Vesper Fairchild",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-dc-eventos"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "jason",
+   "nome": "Jason Todd",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "familia-morcego"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-dc-eventos"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "sue-dibny",
+   "nome": "Sue Dibny",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-dc-eventos"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "homem-elastico",
+   "nome": "Homem-Elástico",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-dc-eventos"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "doutor-luz",
+   "nome": "Doutor Luz",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-dc-eventos"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "kal-l",
+   "nome": "Kal-L (Superman da Terra-2)",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-dc-eventos"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "superboy-prime",
+   "nome": "Superboy Primordial",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-dc-eventos"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "zatanna",
+   "nome": "Zatanna",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-dc-eventos"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "senhor-milagre",
+   "nome": "Senhor Milagre",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-dc-eventos"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "hippolyta",
+   "nome": "Hipólita",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-dc-eventos"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "jonathan-kent",
+   "nome": "Jonathan Kent",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-dc-eventos"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "apocalypse-dc",
+   "nome": "Apocalypse (Doomsday)",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-dc-eventos"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "steel",
+   "nome": "Aço",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-dc-eventos"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "superman-ciborgue",
+   "nome": "Superman Ciborgue",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-dc-eventos"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "imperiex",
+   "nome": "Imperiex",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-dc-eventos"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "cain",
+   "nome": "Caim",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-dc-eventos"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "monstro-pantano",
+   "nome": "Monstro do Pântano",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-dc-eventos"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "homem-animal",
+   "nome": "Homem-Animal",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-dc-eventos"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "exterminador",
+   "nome": "Exterminador",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-dc-eventos"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "mestre-oceano",
+   "nome": "Mestre do Oceano",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-dc-eventos"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "damian",
+   "nome": "Damian Wayne",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "familia-morcego"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-dc-eventos"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "barbara",
+   "nome": "Barbara Gordon",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "familia-morcego"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-dc-eventos"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "huntress",
+   "nome": "Caçadora (Terra-2)",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-dc-eventos"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "power-girl",
+   "nome": "Poderosa",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-dc-eventos"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "zod",
+   "nome": "Zod",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-dc-eventos"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "vandal",
+   "nome": "Vandal Savage",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-dc-eventos"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "mr-oz",
+   "nome": "Sr. Oz",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-dc-eventos"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "manhattan",
+   "nome": "Doutor Manhattan",
+   "papel": "entidade",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-dc-eventos"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "harley",
+   "nome": "Arlequina",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-dc-eventos"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "ivy",
+   "nome": "Hera Venenosa",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-dc-eventos"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "hecate",
+   "nome": "Hécate",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-dc-eventos"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "lois",
+   "nome": "Lois Lane",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-dc-eventos"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "jimmy",
+   "nome": "Jimmy Olsen",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-dc-eventos"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "batman-que-ri",
+   "nome": "Batman que Ri",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "cavaleiros-sombrios"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-dc-eventos"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "starfire",
+   "nome": "Estelar",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "titas"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-dc-eventos"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "booster",
+   "nome": "Gladiador Dourado",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-dc-eventos"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "catwoman",
+   "nome": "Mulher-Gato",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-dc-eventos"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "nubia",
+   "nome": "Núbia",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-dc-eventos"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "thomas-wayne",
+   "nome": "Thomas Wayne (Batman do Ponto de Ignição)",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-dc-eventos"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "pariah",
+   "nome": "Pária",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-dc-eventos"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "deadman",
+   "nome": "Desafiador",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-dc-eventos"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "insomnia",
+   "nome": "Insônia",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-dc-eventos"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "mutano",
+   "nome": "Mutano",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "titas"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-dc-eventos"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "brainiac",
+   "nome": "Brainiac",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-dc-eventos"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "mary-marvel",
+   "nome": "Mary Marvel",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-dc-eventos"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "kara-n52",
+   "nome": "Supergirl (Novos 52)",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-dc-eventos"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "h-el",
+   "nome": "H'El",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-dc-eventos"
+   ],
+   "genero": "m"
+  }
+ ]
+}

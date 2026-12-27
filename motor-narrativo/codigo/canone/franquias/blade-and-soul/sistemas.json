@@ -1,0 +1,22 @@
+{
+ "sistemas": [
+  {
+   "id": "chi",
+   "nome": "chi e artes marciais",
+   "recurso": "chi",
+   "regras": [
+    "o chi é a energia vital usada no combate e na cura",
+    "a raça limita as classes que o personagem pode escolher",
+    "as técnicas Hongmoon são ensinadas no Tomo Marcial"
+   ],
+   "limites": [
+    "o chi negro dá poder mas transforma em demônio"
+   ],
+   "niveis": [],
+   "fontes": [
+    "tvt-bns",
+    "fd-bns-tomo"
+   ]
+  }
+ ]
+}

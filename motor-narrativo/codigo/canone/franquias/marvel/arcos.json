@@ -1,0 +1,102 @@
+{
+ "arcos": [
+  {
+   "id": "arco-fundacao",
+   "nome": "A fundação dos grupos",
+   "ordem": 1,
+   "obra": "hq-616",
+   "eventos": [
+    "ev-quarteto",
+    "ev-vingadores",
+    "ev-hulk-sai",
+    "ev-capitao-volta",
+    "ev-x-men",
+    "ev-quarteto-kooky"
+   ],
+   "fontes": [
+    "wp-vingadores",
+    "wp-x-men"
+   ]
+  },
+  {
+   "id": "arco-anos-80",
+   "nome": "Kree-Skrull e Guerras Secretas",
+   "ordem": 2,
+   "obra": "hq-616",
+   "eventos": [
+    "ev-kree-skrull",
+    "ev-thunderbird",
+    "ev-guerras-secretas",
+    "ev-guerras-secretas-2",
+    "ev-massacre-mutante",
+    "ev-inferno",
+    "ev-atos-vinganca"
+   ],
+   "fontes": [
+    "wp-marvel-eventos"
+   ]
+  },
+  {
+   "id": "arco-infinito",
+   "nome": "O Infinito e o Apocalipse",
+   "ordem": 3,
+   "obra": "hq-616",
+   "eventos": [
+    "ev-manopla",
+    "ev-guerra-infinita",
+    "ev-cruzada-infinita",
+    "ev-era-apocalipse",
+    "ev-massacre",
+    "ev-heroes-reborn"
+   ],
+   "fontes": [
+    "wp-marvel-eventos"
+   ]
+  },
+  {
+   "id": "arco-registro",
+   "nome": "Dinastia M, Guerra Civil e Invasão",
+   "ordem": 4,
+   "obra": "hq-616",
+   "eventos": [
+    "ev-queda-vingadores",
+    "ev-dinastia-m",
+    "ev-guerra-civil",
+    "ev-aniquilacao",
+    "ev-guerra-mundial-hulk",
+    "ev-invasao-secreta",
+    "ev-cerco",
+    "ev-terra-das-sombras",
+    "ev-medo",
+    "ev-avx"
+   ],
+   "fontes": [
+    "wp-marvel-eventos"
+   ]
+  },
+  {
+   "id": "arco-recente",
+   "nome": "Guerras Secretas de 2015 em diante",
+   "ordem": 5,
+   "obra": "hq-616",
+   "eventos": [
+    "ev-infinito",
+    "ev-inumanidade",
+    "ev-pecado-original",
+    "ev-axis",
+    "ev-guerras-secretas-2015",
+    "ev-guerra-civil-2",
+    "ev-imperio-secreto",
+    "ev-guerra-reinos",
+    "ev-krakoa",
+    "ev-rei-de-preto",
+    "ev-juizo-final",
+    "ev-destino-imperador",
+    "ev-rainha-de-preto"
+   ],
+   "fontes": [
+    "wp-marvel-eventos"
+   ]
+  }
+ ]
+}

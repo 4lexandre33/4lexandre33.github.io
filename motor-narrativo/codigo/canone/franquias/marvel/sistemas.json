@@ -1,0 +1,23 @@
+{
+ "sistemas": [
+  {
+   "id": "poderes-marvel",
+   "nome": "fontes de poder",
+   "recurso": "várias",
+   "regras": [
+    "mutantes têm o gene X",
+    "os Inumanos ganham poderes com a Névoa Terrígena, criada por um experimento Kree",
+    "há forças cósmicas (Poder Cósmico, Força Fênix), dimensões extras (Força Sombria, Força da Luz), magia e tecnologia avançada"
+   ],
+   "limites": [
+    "alguns poderes precisam de gatilho externo, como radiação",
+    "os poderes são em geral aleatórios, menos os psiônicos"
+   ],
+   "niveis": [],
+   "fontes": [
+    "wp-marvel-universo",
+    "wp-x-men"
+   ]
+  }
+ ]
+}

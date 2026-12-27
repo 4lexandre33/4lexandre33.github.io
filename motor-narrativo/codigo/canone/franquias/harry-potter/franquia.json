@@ -1,0 +1,144 @@
+{
+ "formato": 1,
+ "fontes": [
+  {
+   "id": "wp-hp-serie",
+   "titulo": "Harry Potter — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Harry_Potter"
+  },
+  {
+   "id": "wp-hp-magia",
+   "titulo": "Magic in Harry Potter — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Magic_in_Harry_Potter"
+  },
+  {
+   "id": "wp-hp-animais",
+   "titulo": "Fantastic Beasts — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Fantastic_Beasts"
+  },
+  {
+   "id": "wp-hp-crianca",
+   "titulo": "Harry Potter and the Cursed Child — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Harry_Potter_and_the_Cursed_Child"
+  },
+  {
+   "id": "wp-hp1",
+   "titulo": "Harry Potter and the Philosopher's Stone — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Harry_Potter_and_the_Philosopher%27s_Stone"
+  },
+  {
+   "id": "wp-hp2",
+   "titulo": "Harry Potter and the Chamber of Secrets — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Harry_Potter_and_the_Chamber_of_Secrets"
+  },
+  {
+   "id": "wp-hp3",
+   "titulo": "Harry Potter and the Prisoner of Azkaban — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Harry_Potter_and_the_Prisoner_of_Azkaban"
+  },
+  {
+   "id": "wp-hp4",
+   "titulo": "Harry Potter and the Goblet of Fire — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Harry_Potter_and_the_Goblet_of_Fire"
+  },
+  {
+   "id": "wp-hp5",
+   "titulo": "Harry Potter and the Order of the Phoenix — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Harry_Potter_and_the_Order_of_the_Phoenix"
+  },
+  {
+   "id": "wp-hp6",
+   "titulo": "Harry Potter and the Half-Blood Prince — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Harry_Potter_and_the_Half-Blood_Prince"
+  },
+  {
+   "id": "wp-hp7",
+   "titulo": "Harry Potter and the Deathly Hallows — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Harry_Potter_and_the_Deathly_Hallows"
+  }
+ ],
+ "obras": [
+  {
+   "id": "livros",
+   "titulo": "Harry Potter (sete livros)",
+   "tipo": "livro",
+   "anos": "1997–2007",
+   "cont": "livros"
+  },
+  {
+   "id": "filmes",
+   "titulo": "Harry Potter (oito filmes)",
+   "tipo": "filme",
+   "anos": "2001–2011",
+   "cont": "filmes"
+  },
+  {
+   "id": "animais-fantasticos",
+   "titulo": "Animais Fantásticos (três filmes)",
+   "tipo": "filme",
+   "anos": "2016–2022",
+   "cont": "animais-fantasticos"
+  },
+  {
+   "id": "crianca-amaldicoada",
+   "titulo": "Harry Potter e a Criança Amaldiçoada (peça)",
+   "tipo": "peca",
+   "anos": "2016",
+   "cont": "crianca-amaldicoada"
+  }
+ ],
+ "continuidades": [
+  {
+   "id": "livros",
+   "nome": "livros",
+   "canonicidade": "principal"
+  },
+  {
+   "id": "filmes",
+   "nome": "filmes",
+   "canonicidade": "secundaria",
+   "semDivergenciaRegistrada": {
+    "fonte": "wp-hp-serie",
+    "nota": "a página só registra a série de oito filmes"
+   }
+  },
+  {
+   "id": "animais-fantasticos",
+   "nome": "Animais Fantásticos (1926–1945)",
+   "canonicidade": "secundaria"
+  },
+  {
+   "id": "crianca-amaldicoada",
+   "nome": "A Criança Amaldiçoada (19 anos depois)",
+   "canonicidade": "secundaria"
+  }
+ ],
+ "generos": [
+  "fantasia",
+  "escola-de-magia",
+  "aventura"
+ ],
+ "tags": [
+  "magia",
+  "escola"
+ ],
+ "id": "harry-potter",
+ "nome": "Harry Potter",
+ "criadores": [
+  "J. K. Rowling"
+ ],
+ "referencias": {
+  "arcos": [
+   "A Pedra Filosofal",
+   "A Câmara Secreta",
+   "O Prisioneiro de Azkaban",
+   "O Cálice de Fogo",
+   "A Ordem da Fênix",
+   "O Enigma do Príncipe",
+   "As Relíquias da Morte"
+  ],
+  "fonte": "wp-hp-serie",
+  "personagensNomeados": 62,
+  "personagensNomeadosNota": "nomes que aparecem nos enredos dos sete livros, de Animais Fantásticos e de A Criança Amaldiçoada nas páginas citadas"
+ }
+}

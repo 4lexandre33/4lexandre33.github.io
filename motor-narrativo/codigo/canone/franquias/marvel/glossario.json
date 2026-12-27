@@ -1,0 +1,277 @@
+{
+ "termos": [
+  {
+   "id": "terra-616-t",
+   "termo": "Terra-616",
+   "original": "Earth-616",
+   "def": "a continuidade principal da Marvel",
+   "fontes": [
+    "wp-marvel-universo"
+   ]
+  },
+  {
+   "id": "multiverso-t",
+   "termo": "Multiverso",
+   "original": "Multiverse",
+   "def": "incontáveis continuidades paralelas",
+   "fontes": [
+    "wp-marvel-universo"
+   ]
+  },
+  {
+   "id": "omniverso",
+   "termo": "Omniverso",
+   "original": "Omniverse",
+   "def": "tudo o que existe, de toda ficção e realidade",
+   "fontes": [
+    "wp-marvel-universo"
+   ]
+  },
+  {
+   "id": "gene-x-t",
+   "termo": "gene X",
+   "original": "X-gene",
+   "def": "a origem genética dos poderes mutantes",
+   "fontes": [
+    "wp-marvel-universo",
+    "wp-x-men"
+   ]
+  },
+  {
+   "id": "mutante-t",
+   "termo": "mutante",
+   "original": "mutant",
+   "def": "humano que nasce com o gene X",
+   "fontes": [
+    "wp-x-men"
+   ]
+  },
+  {
+   "id": "nevoa-terrigena",
+   "termo": "Névoa Terrígena",
+   "original": "Terrigen Mist",
+   "def": "o que dá poderes aos Inumanos",
+   "fontes": [
+    "wp-marvel-universo"
+   ]
+  },
+  {
+   "id": "poder-cosmico",
+   "termo": "Poder Cósmico",
+   "original": "Power Cosmic",
+   "def": "força cósmica como a de Galactus",
+   "fontes": [
+    "wp-marvel-universo"
+   ]
+  },
+  {
+   "id": "forca-fenix",
+   "termo": "Força Fênix",
+   "original": "Phoenix Force",
+   "def": "entidade cósmica de fogo",
+   "fontes": [
+    "wp-marvel-universo",
+    "wp-marvel-eventos"
+   ]
+  },
+  {
+   "id": "forca-sombria",
+   "termo": "Força Sombria",
+   "original": "Darkforce",
+   "def": "energia de uma dimensão extra",
+   "fontes": [
+    "wp-marvel-universo"
+   ]
+  },
+  {
+   "id": "forca-luz",
+   "termo": "Força da Luz",
+   "original": "Lightforce",
+   "def": "energia de uma dimensão extra",
+   "fontes": [
+    "wp-marvel-universo"
+   ]
+  },
+  {
+   "id": "joias-infinito",
+   "termo": "Joias do Infinito",
+   "original": "Infinity Gems",
+   "def": "as joias que Thanos usa para virar Ser Supremo",
+   "fontes": [
+    "wp-marvel-eventos"
+   ]
+  },
+  {
+   "id": "dizimacao",
+   "termo": "Dizimação",
+   "original": "Decimation",
+   "def": "quando a Feiticeira Escarlate tirou os poderes de 98% dos mutantes",
+   "fontes": [
+    "wp-x-men"
+   ]
+  },
+  {
+   "id": "krakoa-t",
+   "termo": "Krakoa",
+   "original": "Krakoa",
+   "def": "a ilha-nação dos mutantes",
+   "fontes": [
+    "wp-x-men"
+   ]
+  },
+  {
+   "id": "sentinela-robo",
+   "termo": "Sentinelas",
+   "original": "Sentinels",
+   "def": "robôs caçadores de mutantes criados por Bolivar Trask",
+   "fontes": [
+    "wp-x-men"
+   ]
+  },
+  {
+   "id": "lei-registro",
+   "termo": "Lei de Registro de Super-Humanos",
+   "original": "Superhuman Registration Act",
+   "def": "a lei que divide os heróis na Guerra Civil",
+   "fontes": [
+    "wp-marvel-eventos"
+   ]
+  },
+  {
+   "id": "mundo-batalha-t",
+   "termo": "Mundo de Batalha",
+   "original": "Battleworld",
+   "def": "o planeta formado dos restos dos universos em 2015",
+   "fontes": [
+    "wp-marvel-eventos"
+   ]
+  },
+  {
+   "id": "linha-flutuante-t",
+   "termo": "linha do tempo flutuante",
+   "original": "floating timeline",
+   "def": "a cronologia que mantém as histórias atuais",
+   "fontes": [
+    "wp-marvel-universo"
+   ]
+  },
+  {
+   "id": "celestiais-t",
+   "termo": "Celestiais",
+   "original": "Celestials",
+   "def": "seres cósmicos que mexeram nos primeiros humanos",
+   "fontes": [
+    "wp-marvel-universo"
+   ]
+  },
+  {
+   "id": "tribunal-t",
+   "termo": "Tribunal Vivo",
+   "original": "Living Tribunal",
+   "def": "quem mantém o equilíbrio do Multiverso",
+   "fontes": [
+    "wp-marvel-universo"
+   ]
+  },
+  {
+   "id": "vigias-t",
+   "termo": "Vigias",
+   "original": "Watchers",
+   "def": "seres que observam o universo, como Uatu",
+   "fontes": [
+    "wp-marvel-universo"
+   ]
+  },
+  {
+   "id": "mago-supremo",
+   "termo": "Mago Supremo",
+   "original": "Sorcerer Supreme",
+   "def": "o maior mago da Terra, título que Destino toma",
+   "fontes": [
+    "wp-marvel-eventos"
+   ]
+  },
+  {
+   "id": "simbionte",
+   "termo": "simbionte",
+   "original": "symbiote",
+   "def": "os seres de Knull",
+   "fontes": [
+    "wp-marvel-eventos"
+   ]
+  },
+  {
+   "id": "onda-aniquiladora",
+   "termo": "Onda Aniquiladora",
+   "original": "Annihilation Wave",
+   "def": "o exército de Annihilus",
+   "fontes": [
+    "wp-marvel-eventos"
+   ]
+  },
+  {
+   "id": "morlocks",
+   "termo": "Morlocks",
+   "original": "Morlocks",
+   "def": "mutantes que vivem nos subterrâneos",
+   "fontes": [
+    "wp-x-men"
+   ]
+  },
+  {
+   "id": "construtores",
+   "termo": "Construtores",
+   "original": "Builders",
+   "def": "os inimigos cósmicos de Infinito",
+   "fontes": [
+    "wp-marvel-eventos"
+   ]
+  },
+  {
+   "id": "psionico",
+   "termo": "poder psiônico",
+   "original": "psionic",
+   "def": "poder mental, que não é aleatório",
+   "fontes": [
+    "wp-marvel-universo"
+   ]
+  },
+  {
+   "id": "dez-reinos",
+   "termo": "Dez Reinos",
+   "original": "Ten Realms",
+   "def": "os mundos de onde vem o exército de Malekith",
+   "fontes": [
+    "wp-marvel-eventos"
+   ]
+  },
+  {
+   "id": "sintezoide-t",
+   "termo": "sintezoide",
+   "original": "synthezoid",
+   "def": "ser artificial como o Visão",
+   "fontes": [
+    "wp-vingadores"
+   ]
+  },
+  {
+   "id": "heroes-reborn-t",
+   "termo": "Heroes Reborn",
+   "original": "Heroes Reborn",
+   "def": "o relançamento de 1996 num universo paralelo",
+   "fontes": [
+    "wp-marvel-comics",
+    "wp-vingadores"
+   ]
+  },
+  {
+   "id": "ultimate-t",
+   "termo": "universo Ultimate",
+   "original": "Ultimate universe",
+   "def": "a continuidade Ultimate, destruída em 2015",
+   "fontes": [
+    "wp-marvel-eventos"
+   ]
+  }
+ ]
+}

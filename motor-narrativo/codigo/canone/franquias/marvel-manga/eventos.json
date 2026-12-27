@@ -1,0 +1,299 @@
+{
+ "eventos": [
+  {
+   "id": "sm-picada",
+   "titulo": "numa demonstração de ciências, uma aranha radioativa pica o tímido Yu Komori",
+   "ordem": 1,
+   "era": "era-70",
+   "participantes": [
+    "yu"
+   ],
+   "causas": [],
+   "gatilhos": [
+    "despertar-de-poder"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-spider-man-manga"
+   ],
+   "arco": "arco-komori",
+   "lugar": "escola-yu"
+  },
+  {
+   "id": "sm-culpa",
+   "titulo": "Yu usa mal os poderes, mata alguém sem querer e, por culpa, vira o justiceiro mascarado Homem-Aranha",
+   "ordem": 2,
+   "era": "era-70",
+   "participantes": [
+    "yu"
+   ],
+   "causas": [
+    "sm-picada"
+   ],
+   "gatilhos": [
+    "culpa-por-morte",
+    "identidade-dupla"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-spider-man-manga"
+   ],
+   "arco": "arco-komori"
+  },
+  {
+   "id": "sm-fotografo",
+   "titulo": "Yu trabalha como fotógrafo para um jornal cujo dono é contra o Homem-Aranha",
+   "ordem": 3,
+   "era": "era-70",
+   "participantes": [
+    "yu",
+    "editor-sm",
+    "mei"
+   ],
+   "causas": [
+    "sm-culpa"
+   ],
+   "gatilhos": [
+    "identidade-dupla",
+    "segredo-guardado"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-spider-man-manga"
+   ],
+   "arco": "arco-komori",
+   "lugar": "jornal"
+  },
+  {
+   "id": "sm-vilões",
+   "titulo": "os primeiros arcos trazem versões japonesas de Electro, Lagarto, Mysterio e Canguru",
+   "ordem": 4,
+   "era": "era-70",
+   "participantes": [
+    "yu",
+    "electro-jp",
+    "lagarto-jp",
+    "mysterio-jp",
+    "canguru-jp"
+   ],
+   "causas": [
+    "sm-fotografo"
+   ],
+   "gatilhos": [
+    "inimigo-volta"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-spider-man-manga"
+   ],
+   "arco": "arco-komori"
+  },
+  {
+   "id": "sm-hirai",
+   "titulo": "Kazumasa Hirai assume a partir da sexta história e leva o enredo a temas mais adultos e violentos",
+   "ordem": 5,
+   "era": "era-70",
+   "participantes": [
+    "yu"
+   ],
+   "causas": [
+    "sm-vilões"
+   ],
+   "gatilhos": [
+    "era-mudou"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-spider-man-manga"
+   ],
+   "arco": "arco-komori"
+  },
+  {
+   "id": "sm-segredo",
+   "titulo": "o segredo pesa nas relações de Yu na escola",
+   "ordem": 6,
+   "era": "era-70",
+   "participantes": [
+    "yu",
+    "mei"
+   ],
+   "causas": [
+    "sm-hirai"
+   ],
+   "gatilhos": [
+    "segredo-guardado"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-spider-man-manga"
+   ],
+   "arco": "arco-komori",
+   "lugar": "escola-yu"
+  },
+  {
+   "id": "ma-dio",
+   "titulo": "Tony vai ao Japão mostrar uma usina de reator arc e o protótipo Homem de Ferro Dio, que enlouquece",
+   "ordem": 10,
+   "era": "era-madhouse",
+   "participantes": [
+    "tony",
+    "chika",
+    "pepper",
+    "sakurai"
+   ],
+   "causas": [],
+   "gatilhos": [
+    "sincronia-com-maquina",
+    "ataque-surpresa"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-marvel-anime"
+   ],
+   "arco": "arco-madhouse",
+   "lugar": "usina-arc",
+   "cont": "marvel-anime"
+  },
+  {
+   "id": "ma-yinsen",
+   "titulo": "Tony descobre que Ho Yinsen, que julgava morto, está vivo e pilota o Dio para o Zodíaco",
+   "ordem": 11,
+   "era": "era-madhouse",
+   "participantes": [
+    "tony",
+    "yinsen",
+    "kuroda"
+   ],
+   "causas": [
+    "ma-dio"
+   ],
+   "gatilhos": [
+    "inimigo-volta",
+    "amigo-feito-inimigo"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-marvel-anime"
+   ],
+   "arco": "arco-madhouse",
+   "cont": "marvel-anime"
+  },
+  {
+   "id": "ma-mariko",
+   "titulo": "Logan vai a Tóquio resgatar Mariko, que o pai, Shingen, quer casar com o chefe yakuza Hideki Kurohagi",
+   "ordem": 12,
+   "era": "era-madhouse",
+   "participantes": [
+    "logan",
+    "mariko",
+    "shingen",
+    "hideki",
+    "yukio",
+    "omega-red",
+    "kikyo"
+   ],
+   "causas": [
+    "ma-dio"
+   ],
+   "gatilhos": [
+    "ameaca-a-familia",
+    "triangulo-amoroso"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-marvel-anime"
+   ],
+   "arco": "arco-madhouse",
+   "lugar": "toquio",
+   "cont": "marvel-anime"
+  },
+  {
+   "id": "ma-x-men",
+   "titulo": "depois da morte de Jean, controlada pela Fênix Negra sob o Círculo Interno, Xavier reúne os X-Men",
+   "ordem": 13,
+   "era": "era-madhouse",
+   "participantes": [
+    "xavier",
+    "cyclops",
+    "storm",
+    "beast",
+    "logan",
+    "jean"
+   ],
+   "causas": [
+    "ma-mariko"
+   ],
+   "gatilhos": [
+    "morte-do-amor",
+    "grupo-formado"
+   ],
+   "muda": [
+    {
+     "personagem": "jean",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-marvel-anime"
+   ],
+   "arco": "arco-madhouse",
+   "cont": "marvel-anime"
+  },
+  {
+   "id": "ma-u-men",
+   "titulo": "no Japão, atrás de Armadura, os X-Men enfrentam os U-Men, que raptam jovens mutantes, e descobrem a Síndrome Damon Hall",
+   "ordem": 14,
+   "era": "era-madhouse",
+   "participantes": [
+    "armor",
+    "sublime",
+    "cyclops",
+    "emma",
+    "mastermind"
+   ],
+   "causas": [
+    "ma-x-men"
+   ],
+   "gatilhos": [
+    "crianca-sob-cuidado",
+    "misterio"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-marvel-anime"
+   ],
+   "arco": "arco-madhouse",
+   "lugar": "toquio",
+   "cont": "marvel-anime"
+  },
+  {
+   "id": "ma-blade",
+   "titulo": "Blade, meio-vampiro, vai ao Japão atrás de Deacon Frost, que matou sua mãe, e enfrenta a organização Existence",
+   "ordem": 15,
+   "era": "era-madhouse",
+   "participantes": [
+    "blade",
+    "frost",
+    "tara",
+    "makoto",
+    "noah",
+    "lucius",
+    "kikyo"
+   ],
+   "causas": [
+    "ma-u-men"
+   ],
+   "gatilhos": [
+    "juramento-de-vinganca",
+    "massacre-da-familia"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-marvel-anime"
+   ],
+   "arco": "arco-madhouse",
+   "cont": "marvel-anime"
+  }
+ ]
+}

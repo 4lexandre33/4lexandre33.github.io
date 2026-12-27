@@ -1,0 +1,129 @@
+{
+ "regras": [
+  {
+   "id": "sobrenatural",
+   "resposta": "sim: magia das artes místicas, deuses asgardianos, mutantes, Joias do Infinito e tecnologia muito avançada",
+   "fontes": [
+    "wp-sem-volta",
+    "wp-guerra-infinita",
+    "wp-mcu"
+   ],
+   "sistemas": [
+    "magia-mcu",
+    "joias-do-infinito"
+   ]
+  },
+  {
+   "id": "fonte-do-poder",
+   "resposta": "soro do supersoldado, armaduras com reator arc, a erva-coração de Wakanda, as Joias do Infinito, magia e o gene mutante",
+   "fontes": [
+    "wp-primeiro-vingador",
+    "wp-homem-de-ferro",
+    "wp-pantera-negra",
+    "wp-guerra-infinita"
+   ],
+   "sistemas": [
+    "soro-supersoldado",
+    "tecnologia-stark",
+    "vibranium"
+   ]
+  },
+  {
+   "id": "aquisicao",
+   "resposta": "por experimento (Steve com o soro de Erskine), por invenção (Tony na caverna), por herança e ritual (a erva-coração dos reis de Wakanda) ou por artefatos como o cetro de Loki",
+   "fontes": [
+    "wp-primeiro-vingador",
+    "wp-homem-de-ferro",
+    "wp-pantera-negra",
+    "wp-era-de-ultron"
+   ]
+  },
+  {
+   "id": "custo",
+   "resposta": "a Joia da Alma pede o sacrifício de quem se ama; usar todas as Joias juntas mata Tony; a última dose do soro some com Erskine",
+   "fontes": [
+    "wp-guerra-infinita",
+    "wp-ultimato",
+    "wp-primeiro-vingador"
+   ],
+   "sistemas": [
+    "joias-do-infinito"
+   ]
+  },
+  {
+   "id": "limites",
+   "resposta": "as armaduras dependem do reator arc; um feitiço corrompido puxa gente de outros universos; Thanos precisa de todas as seis Joias para o estalo",
+   "fontes": [
+    "wp-homem-de-ferro",
+    "wp-sem-volta",
+    "wp-guerra-infinita"
+   ]
+  },
+  {
+   "id": "quem-pode",
+   "resposta": "humanos modificados, inventores, asgardianos, magos treinados, mutantes e quem empunha as Joias",
+   "fontes": [
+    "wp-mcu",
+    "wp-guerra-infinita"
+   ]
+  },
+  {
+   "id": "heranca",
+   "resposta": "o trono e os poderes do Pantera Negra passam pela erva-coração; ser mutante é de nascença (Kamala Khan é a primeira mutante do MCU)",
+   "fontes": [
+    "wp-pantera-negra",
+    "wp-mcu"
+   ]
+  },
+  {
+   "id": "tecnologia",
+   "resposta": "armaduras Stark, IA como J.A.R.V.I.S. e Ultron, o sintezoide Visão, naves Chitauri e a tecnologia de vibranium de Wakanda",
+   "fontes": [
+    "wp-homem-de-ferro",
+    "wp-era-de-ultron",
+    "wp-vingadores-2012",
+    "wp-pantera-negra"
+   ]
+  },
+  {
+   "id": "morte",
+   "resposta": "em geral definitiva (Tony, Natasha, Visão), mas o estalo é desfeito cinco anos depois; variantes de outras épocas podem voltar, como o Loki de 2012",
+   "fontes": [
+    "wp-ultimato",
+    "wp-guerra-infinita",
+    "wp-loki-serie"
+   ]
+  },
+  {
+   "id": "tempo-e-dimensoes",
+   "resposta": "o Reino Quântico permite viajar no tempo; mudar o passado cria outra realidade; a AVT vigia a Linha do Tempo Sagrada, que se parte num multiverso; há a Terra-838, a Terra-10005, o Vazio e a Dimensão Espelho",
+   "fontes": [
+    "wp-ultimato",
+    "wp-loki-serie",
+    "wp-mcu",
+    "wp-deadpool-wolverine",
+    "wp-sem-volta"
+   ]
+  },
+  {
+   "id": "divindades",
+   "resposta": "os asgardianos (Thor, Loki, Frigga, Heimdall) são tratados como deuses; Aquele que Permanece comanda a AVT de fora do tempo",
+   "fontes": [
+    "wp-guerra-infinita",
+    "wp-ultimato",
+    "wp-loki-serie"
+   ]
+  },
+  {
+   "id": "especies",
+   "resposta": "humanos, asgardianos, mutantes, Kree, Chitauri, titãs, Flora colossus como Groot, IA e sintezoides",
+   "fontes": [
+    "wp-mcu",
+    "wp-guardioes",
+    "wp-vingadores-2012",
+    "wp-guerra-infinita",
+    "wp-era-de-ultron"
+   ]
+  }
+ ]
+}

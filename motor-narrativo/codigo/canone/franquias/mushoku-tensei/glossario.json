@@ -1,0 +1,293 @@
+{
+ "termos": [
+  {
+   "id": "sete-grandes-poderes",
+   "termo": "Sete Grandes Poderes",
+   "original": "七大列強",
+   "def": "os sete guerreiros mais fortes do mundo",
+   "fontes": [
+    "fd-mt-sete-poderes"
+   ]
+  },
+  {
+   "id": "deus-tecnica",
+   "termo": "Deus da Técnica",
+   "original": "Technique God",
+   "def": "o primeiro dos Sete Grandes Poderes, que nomeou os outros",
+   "fontes": [
+    "fd-mt-sete-poderes"
+   ]
+  },
+  {
+   "id": "deus-dragao",
+   "termo": "Deus Dragão",
+   "original": "Dragon God",
+   "def": "o título de Orsted",
+   "fontes": [
+    "fd-mt-sete-poderes"
+   ]
+  },
+  {
+   "id": "deus-luta",
+   "termo": "Deus da Luta",
+   "original": "Fighting God",
+   "def": "o título de quem veste a Armadura do Deus da Luta",
+   "fontes": [
+    "fd-mt-sete-poderes"
+   ]
+  },
+  {
+   "id": "deus-demonio",
+   "termo": "Deus Demônio",
+   "original": "Demon God",
+   "def": "a metade demoníaca de Laplace, selada",
+   "fontes": [
+    "fd-mt-sete-poderes"
+   ]
+  },
+  {
+   "id": "deus-morte",
+   "termo": "Deus da Morte",
+   "original": "Death God",
+   "def": "o título de Randolph Marianne",
+   "fontes": [
+    "fd-mt-sete-poderes"
+   ]
+  },
+  {
+   "id": "deus-espada",
+   "termo": "Deus da Espada",
+   "original": "Sword God",
+   "def": "o título de Gal Farion",
+   "fontes": [
+    "fd-mt-sete-poderes"
+   ]
+  },
+  {
+   "id": "deus-norte",
+   "termo": "Deus do Norte",
+   "original": "North God",
+   "def": "o título de Aleksander Rybak",
+   "fontes": [
+    "fd-mt-sete-poderes"
+   ]
+  },
+  {
+   "id": "iniciante",
+   "termo": "Iniciante",
+   "original": "Beginner",
+   "def": "o primeiro ranque de magia",
+   "fontes": [
+    "fd-mt-cura"
+   ]
+  },
+  {
+   "id": "intermediario",
+   "termo": "Intermediário",
+   "original": "Intermediate",
+   "def": "o segundo ranque de magia",
+   "fontes": [
+    "fd-mt-cura"
+   ]
+  },
+  {
+   "id": "avancado",
+   "termo": "Avançado",
+   "original": "Advanced",
+   "def": "o terceiro ranque de magia",
+   "fontes": [
+    "fd-mt-cura"
+   ]
+  },
+  {
+   "id": "santo",
+   "termo": "Santo",
+   "original": "Saintly",
+   "def": "o quarto ranque de magia",
+   "fontes": [
+    "fd-mt-cura"
+   ]
+  },
+  {
+   "id": "rei",
+   "termo": "Rei",
+   "original": "Kingly",
+   "def": "o quinto ranque de magia",
+   "fontes": [
+    "fd-mt-cura"
+   ]
+  },
+  {
+   "id": "imperador",
+   "termo": "Imperador",
+   "original": "Imperial",
+   "def": "o sexto ranque de magia",
+   "fontes": [
+    "fd-mt-cura"
+   ]
+  },
+  {
+   "id": "divino",
+   "termo": "Divino",
+   "original": "Divine",
+   "def": "o sétimo ranque de magia",
+   "fontes": [
+    "fd-mt-cura"
+   ]
+  },
+  {
+   "id": "magia-cura",
+   "termo": "magia de cura",
+   "original": "Healing Magic",
+   "def": "a magia usada para curar",
+   "fontes": [
+    "fd-mt-cura"
+   ]
+  },
+  {
+   "id": "sem-encantamento",
+   "termo": "magia sem encantamento",
+   "original": "silent casting",
+   "def": "lançar magia sem recitar, como Rudeus faz",
+   "fontes": [
+    "wp-mt-t1"
+   ]
+  },
+  {
+   "id": "calamidade-mana",
+   "termo": "calamidade de mana",
+   "original": "Mana Calamity",
+   "def": "o desastre que espalhou Fittoa pelo mundo",
+   "fontes": [
+    "wp-mt-t1"
+   ]
+  },
+  {
+   "id": "nuvem-mana",
+   "termo": "nuvem de mana",
+   "original": "mana cloud",
+   "def": "o sinal no céu antes da calamidade",
+   "fontes": [
+    "wp-mt-t1"
+   ]
+  },
+  {
+   "id": "dead-end-t",
+   "termo": "Dead End",
+   "original": "Dead End",
+   "def": "o grupo de aventureiros de Rudeus, Eris e Ruijerd",
+   "fontes": [
+    "wp-mt-t1"
+   ]
+  },
+  {
+   "id": "superd-t",
+   "termo": "Superd",
+   "original": "Superd",
+   "def": "a raça de Ruijerd, temida por causa da maldição de Laplace",
+   "fontes": [
+    "wp-mt-t1",
+    "wp-mt-personagens"
+   ]
+  },
+  {
+   "id": "apostolo",
+   "termo": "apóstolo do Deus Humano",
+   "original": "apostle",
+   "def": "quem o Deus Humano usa; Orsted acha que Rudeus é um",
+   "fontes": [
+    "wp-mt-t1"
+   ]
+  },
+  {
+   "id": "labirinto-t",
+   "termo": "Labirinto do Teletransporte",
+   "original": "Teleport Labyrinth",
+   "def": "o labirinto de Begaritt onde Zenith estava",
+   "fontes": [
+    "wp-mt-t2"
+   ]
+  },
+  {
+   "id": "hidra-manatita",
+   "termo": "hidra de manatita",
+   "original": "Manatite Hydra",
+   "def": "o monstro que guardava Zenith",
+   "fontes": [
+    "wp-mt-t2"
+   ]
+  },
+  {
+   "id": "circulo-teletransporte",
+   "termo": "círculo de teletransporte",
+   "original": "teleportation circle",
+   "def": "o círculo secreto de Nanahoshi que leva a Begaritt",
+   "fontes": [
+    "wp-mt-t2"
+   ]
+  },
+  {
+   "id": "counter-arrow-t",
+   "termo": "Counter Arrow",
+   "original": "Counter Arrow",
+   "def": "o grupo de aventureiros do norte",
+   "fontes": [
+    "wp-mt-personagens"
+   ]
+  },
+  {
+   "id": "stepped-leader-t",
+   "termo": "Stepped Leader",
+   "original": "Stepped Leader",
+   "def": "o grupo de Soldat",
+   "fontes": [
+    "wp-mt-personagens"
+   ]
+  },
+  {
+   "id": "rei-espada",
+   "termo": "Rei da Espada",
+   "original": "Sword King",
+   "def": "o título de Ghislaine",
+   "fontes": [
+    "wp-mt-personagens"
+   ]
+  },
+  {
+   "id": "imperador-norte",
+   "termo": "Imperador do Norte",
+   "original": "North Emperor",
+   "def": "o título de Auber Corvette",
+   "fontes": [
+    "wp-mt-personagens"
+   ]
+  },
+  {
+   "id": "deusa-agua",
+   "termo": "Deus da Água",
+   "original": "Water God",
+   "def": "o título de Reida Lia",
+   "fontes": [
+    "wp-mt-personagens"
+   ]
+  },
+  {
+   "id": "fitz",
+   "termo": "Fitz",
+   "original": "Fitz",
+   "def": "o nome que Sylphie usa como guarda-costas de Ariel",
+   "fontes": [
+    "wp-mt-t2"
+   ]
+  },
+  {
+   "id": "olhos-demoniacos",
+   "termo": "olhos demoníacos",
+   "original": "magic eyes",
+   "def": "o poder de Kishirika",
+   "fontes": [
+    "wp-mt-personagens"
+   ]
+  }
+ ]
+}

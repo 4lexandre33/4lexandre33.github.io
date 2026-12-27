@@ -1,0 +1,951 @@
+{
+ "personagens": [
+  {
+   "id": "batman",
+   "nome": "Batman (Bruce Wayne)",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "liga-dcau"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-dcau"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "alfred",
+   "nome": "Alfred",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-dcau"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "gordon",
+   "nome": "Comissário Gordon",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-dcau"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "dick",
+   "nome": "Dick Grayson (Robin)",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-dcau"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "barbara",
+   "nome": "Barbara Gordon (Batgirl)",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-dcau"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "joker",
+   "nome": "Coringa",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-dcau"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "harley",
+   "nome": "Arlequina",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-dcau"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "ivy",
+   "nome": "Hera Venenosa",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-dcau"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "freeze",
+   "nome": "Sr. Frio",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-dcau"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "zatanna",
+   "nome": "Zatanna",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-dcau"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "jonah-hex",
+   "nome": "Jonah Hex",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-dcau"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "superman",
+   "nome": "Superman",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "liga-dcau"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-dcau"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "lois",
+   "nome": "Lois Lane",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-dcau"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "jimmy",
+   "nome": "Jimmy Olsen",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-dcau"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "darkseid",
+   "nome": "Darkseid",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-dcau",
+    "wp-justica-jovem",
+    "wp-dcamu"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "lobo",
+   "nome": "Lobo",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-dcau"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "steel",
+   "nome": "Aço",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-dcau"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "etrigan",
+   "nome": "Etrigan",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-dcau"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "creeper",
+   "nome": "Rastejante",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-dcau"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "terry",
+   "nome": "Terry McGinnis (Batman do Futuro)",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-dcau",
+    "wp-dcamu"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "dana",
+   "nome": "Dana Tan",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-dcau"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "zeta",
+   "nome": "Zeta",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-dcau"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "static",
+   "nome": "Virgil Hawkins (Static)",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-dcau"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "mulher-maravilha",
+   "nome": "Mulher-Maravilha",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "liga-dcau"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-dcau"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "wally-dcau",
+   "nome": "Flash (Wally West)",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "liga-dcau"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-dcau"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "john-stewart",
+   "nome": "Lanterna Verde (John Stewart)",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "liga-dcau"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-dcau"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "cacador",
+   "nome": "Caçador de Marte",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "liga-dcau"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-dcau"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "hawkgirl",
+   "nome": "Mulher-Gavião",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "liga-dcau"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-dcau"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "metamorfo",
+   "nome": "Metamorfo",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-dcau"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "robin-yj",
+   "nome": "Robin (Dick Grayson, Justiça Jovem)",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "equipe-yj"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-justica-jovem"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "wally-yj",
+   "nome": "Kid Flash (Wally West)",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "equipe-yj"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-justica-jovem"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "aqualad",
+   "nome": "Aqualad (Kaldur'ahm)",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "equipe-yj"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-justica-jovem"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "conner",
+   "nome": "Superboy (Conner Kent)",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "equipe-yj"
+    },
+    {
+     "org": "outsiders"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-justica-jovem"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "miss-martian",
+   "nome": "Miss Marte (M'gann)",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "equipe-yj"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-justica-jovem"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "artemis",
+   "nome": "Artemis Crock",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "equipe-yj"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-justica-jovem"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "barbara-yj",
+   "nome": "Barbara Gordon (Justiça Jovem)",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "equipe-yj"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-justica-jovem"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "garfield",
+   "nome": "Garfield Logan",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "equipe-yj"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-justica-jovem"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "besouro",
+   "nome": "Besouro Azul",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "equipe-yj"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-justica-jovem"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "lagoon",
+   "nome": "Garoto Lagoa",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "equipe-yj"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-justica-jovem"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "arraia-yj",
+   "nome": "Arraia Negra",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "luz"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-justica-jovem"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "robin-tt",
+   "nome": "Robin (Jovens Titãs)",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "titas"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-jovens-titas"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "starfire",
+   "nome": "Estelar",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "titas"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-jovens-titas"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "cyborg-tt",
+   "nome": "Ciborgue",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "titas"
+    },
+    {
+     "org": "titas-leste"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-jovens-titas"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "raven",
+   "nome": "Ravena",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "titas"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-jovens-titas"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "beast-boy",
+   "nome": "Mutano",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "titas"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-jovens-titas"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "slade",
+   "nome": "Slade",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-jovens-titas"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "terra",
+   "nome": "Terra",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "titas"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-jovens-titas"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "irmao-sangue",
+   "nome": "Irmão Sangue",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "colmeia"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-jovens-titas"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "trigon",
+   "nome": "Trigon",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-jovens-titas"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "aqualad-tt",
+   "nome": "Aqualad (Titãs Leste)",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "titas-leste"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-jovens-titas"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "speedy",
+   "nome": "Ricardito",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "titas-leste"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-jovens-titas"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "bumblebee",
+   "nome": "Abelha",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "titas-leste"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-jovens-titas"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "saico-tek",
+   "nome": "Saico-Tek",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-jovens-titas"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "brushogun",
+   "nome": "Brushogun",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-jovens-titas"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "batman-mu",
+   "nome": "Batman (filmes animados)",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "liga-dcamu"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-dcamu"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "superman-mu",
+   "nome": "Superman (filmes animados)",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "liga-dcamu"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-dcamu"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "wonder-woman-mu",
+   "nome": "Mulher-Maravilha (filmes animados)",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "liga-dcamu"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-dcamu"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "flash-mu",
+   "nome": "Flash (Barry Allen)",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "liga-dcamu"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-dcamu"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "constantine",
+   "nome": "John Constantine",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-dcamu"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "cyborg-mu",
+   "nome": "Ciborgue (filmes animados)",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "liga-dcamu"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-dcamu"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "lex-mu",
+   "nome": "Lex Luthor",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-dcamu"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "exterminador-mu",
+   "nome": "Exterminador",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-dcamu"
+   ],
+   "genero": "m"
+  }
+ ]
+}

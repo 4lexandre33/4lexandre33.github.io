@@ -1,0 +1,287 @@
+{
+ "termos": [
+  {
+   "id": "mcu-t",
+   "termo": "Universo Cinematográfico Marvel",
+   "original": "Marvel Cinematic Universe",
+   "def": "a franquia de filmes e séries da Marvel Studios",
+   "fontes": [
+    "wp-mcu"
+   ]
+  },
+  {
+   "id": "saga-infinito",
+   "termo": "Saga do Infinito",
+   "original": "Infinity Saga",
+   "def": "as Fases Um a Três, de 2008 a 2019",
+   "fontes": [
+    "wp-mcu-lista"
+   ]
+  },
+  {
+   "id": "saga-multiverso-t",
+   "termo": "Saga do Multiverso",
+   "original": "Multiverse Saga",
+   "def": "as Fases Quatro a Seis, desde 2021",
+   "fontes": [
+    "wp-mcu-lista"
+   ]
+  },
+  {
+   "id": "fase",
+   "termo": "fase",
+   "original": "phase",
+   "def": "bloco de filmes e séries do MCU",
+   "fontes": [
+    "wp-mcu-lista"
+   ]
+  },
+  {
+   "id": "joias-t",
+   "termo": "Joias do Infinito",
+   "original": "Infinity Stones",
+   "def": "as seis joias que Thanos reúne",
+   "fontes": [
+    "wp-guerra-infinita"
+   ]
+  },
+  {
+   "id": "manopla",
+   "termo": "Manopla do Infinito",
+   "original": "Infinity Gauntlet",
+   "def": "a luva que une as joias",
+   "fontes": [
+    "wp-guerra-infinita"
+   ]
+  },
+  {
+   "id": "estalo",
+   "termo": "o estalo",
+   "original": "the Snap",
+   "def": "quando Thanos apaga metade da vida",
+   "fontes": [
+    "wp-guerra-infinita",
+    "wp-ultimato"
+   ]
+  },
+  {
+   "id": "tesseract-t",
+   "termo": "Tesseract",
+   "original": "Tesseract",
+   "def": "o cubo que guarda a Joia do Espaço",
+   "fontes": [
+    "wp-primeiro-vingador",
+    "wp-vingadores-2012"
+   ]
+  },
+  {
+   "id": "cetro",
+   "termo": "cetro de Loki",
+   "original": "scepter",
+   "def": "guarda a Joia da Mente",
+   "fontes": [
+    "wp-vingadores-2012",
+    "wp-era-de-ultron"
+   ]
+  },
+  {
+   "id": "acordos-sokovia",
+   "termo": "Acordos de Sokovia",
+   "original": "Sokovia Accords",
+   "def": "a lei da ONU para vigiar os Vingadores",
+   "fontes": [
+    "wp-guerra-civil"
+   ]
+  },
+  {
+   "id": "avt-t",
+   "termo": "AVT",
+   "original": "TVA",
+   "def": "a burocracia fora do tempo que vigia a Linha do Tempo Sagrada",
+   "fontes": [
+    "wp-loki-serie"
+   ]
+  },
+  {
+   "id": "variante-t",
+   "termo": "variante",
+   "original": "variant",
+   "def": "versão de alguém que fugiu da linha do tempo",
+   "fontes": [
+    "wp-loki-serie"
+   ]
+  },
+  {
+   "id": "linha-sagrada-t",
+   "termo": "Linha do Tempo Sagrada",
+   "original": "Sacred Timeline",
+   "def": "a linha que a AVT protege",
+   "fontes": [
+    "wp-loki-serie"
+   ]
+  },
+  {
+   "id": "reino-quantico-t",
+   "termo": "Reino Quântico",
+   "original": "Quantum Realm",
+   "def": "dimensão que permite viajar no tempo",
+   "fontes": [
+    "wp-ultimato"
+   ]
+  },
+  {
+   "id": "particulas-pym",
+   "termo": "Partículas Pym",
+   "original": "Pym Particles",
+   "def": "o que permite encolher e entrar no Reino Quântico",
+   "fontes": [
+    "wp-ultimato"
+   ]
+  },
+  {
+   "id": "vibranium-t",
+   "termo": "vibranium",
+   "original": "vibranium",
+   "def": "o metal de Wakanda",
+   "fontes": [
+    "wp-pantera-negra"
+   ]
+  },
+  {
+   "id": "erva-coracao",
+   "termo": "erva-coração",
+   "original": "heart-shaped herb",
+   "def": "dá os poderes do Pantera Negra",
+   "fontes": [
+    "wp-pantera-negra"
+   ]
+  },
+  {
+   "id": "reator-arc",
+   "termo": "reator arc",
+   "original": "arc reactor",
+   "def": "a fonte de energia no peito de Tony",
+   "fontes": [
+    "wp-homem-de-ferro"
+   ]
+  },
+  {
+   "id": "soro-t",
+   "termo": "soro do supersoldado",
+   "original": "super-soldier serum",
+   "def": "o que transformou Steve",
+   "fontes": [
+    "wp-primeiro-vingador"
+   ]
+  },
+  {
+   "id": "soldado-invernal",
+   "termo": "Soldado Invernal",
+   "original": "Winter Soldier",
+   "def": "Bucky com a mente controlada pela Hidra",
+   "fontes": [
+    "wp-guerra-civil"
+   ]
+  },
+  {
+   "id": "palavras-gatilho",
+   "termo": "palavras de ativação",
+   "original": "trigger words",
+   "def": "as palavras que ativam a programação de Bucky",
+   "fontes": [
+    "wp-guerra-civil"
+   ]
+  },
+  {
+   "id": "stormbreaker",
+   "termo": "Rompe-Tormentas",
+   "original": "Stormbreaker",
+   "def": "o machado forjado em Nidavellir",
+   "fontes": [
+    "wp-guerra-infinita"
+   ]
+  },
+  {
+   "id": "mjolnir",
+   "termo": "Mjolnir",
+   "original": "Mjolnir",
+   "def": "o martelo de Thor",
+   "fontes": [
+    "wp-ultimato"
+   ]
+  },
+  {
+   "id": "bifrost",
+   "termo": "Bifrost",
+   "original": "Bifröst",
+   "def": "a ponte que leva o Hulk à Terra",
+   "fontes": [
+    "wp-guerra-infinita"
+   ]
+  },
+  {
+   "id": "anel-de-funda",
+   "termo": "anel de funda",
+   "original": "sling ring",
+   "def": "abre portais",
+   "fontes": [
+    "wp-sem-volta"
+   ]
+  },
+  {
+   "id": "destruidor-tempo",
+   "termo": "Destruidor de Tempo",
+   "original": "Time Ripper",
+   "def": "a máquina de Paradox para acelerar o fim da Terra-10005",
+   "fontes": [
+    "wp-deadpool-wolverine"
+   ]
+  },
+  {
+   "id": "tempad",
+   "termo": "TemPad",
+   "original": "TemPad",
+   "def": "aparelho da AVT para viajar",
+   "fontes": [
+    "wp-deadpool-wolverine"
+   ]
+  },
+  {
+   "id": "ser-ancora-t",
+   "termo": "ser-âncora",
+   "original": "anchor being",
+   "def": "quem sustenta um universo",
+   "fontes": [
+    "wp-deadpool-wolverine"
+   ]
+  },
+  {
+   "id": "terra-199999",
+   "termo": "Terra-199999",
+   "original": "Earth-199999",
+   "def": "designação antiga do MCU",
+   "fontes": [
+    "wp-mcu"
+   ]
+  },
+  {
+   "id": "terra-838",
+   "termo": "Terra-838",
+   "original": "Earth-838",
+   "def": "outro universo em Multiverso da Loucura",
+   "fontes": [
+    "wp-mcu"
+   ]
+  },
+  {
+   "id": "terra-10005-t",
+   "termo": "Terra-10005",
+   "original": "Earth-10005",
+   "def": "o universo dos X-Men da Fox",
+   "fontes": [
+    "wp-mcu",
+    "wp-x-men-filmes"
+   ]
+  }
+ ]
+}

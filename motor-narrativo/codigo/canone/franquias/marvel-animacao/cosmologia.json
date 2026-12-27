@@ -1,0 +1,77 @@
+{
+ "eras": [
+  {
+   "id": "era-quadrinhos",
+   "nome": "Os quadrinhos de origem",
+   "ancora": "antes-da-obra",
+   "ordem": 0,
+   "descricao": "as séries adaptam os X-Men, o Homem-Aranha e os Vingadores dos quadrinhos Marvel",
+   "fontes": [
+    "wp-xtas",
+    "wp-aranha-94",
+    "wp-emh"
+   ]
+  },
+  {
+   "id": "anos-90",
+   "nome": "Anos 1990",
+   "ancora": "obra",
+   "ordem": 1,
+   "descricao": "X-Men e Homem-Aranha na Fox Kids",
+   "fontes": [
+    "wp-xtas",
+    "wp-aranha-94"
+   ]
+  },
+  {
+   "id": "anos-2000",
+   "nome": "Fim dos anos 2000 e 2010",
+   "ancora": "obra",
+   "ordem": 2,
+   "descricao": "O Espetacular Homem-Aranha e Os Vingadores",
+   "fontes": [
+    "wp-espetacular",
+    "wp-emh"
+   ]
+  },
+  {
+   "id": "anos-2020",
+   "nome": "Anos 2020",
+   "ancora": "obra",
+   "ordem": 3,
+   "descricao": "X-Men '97 retoma a série de 1992",
+   "fontes": [
+    "wp-x-men-97"
+   ]
+  }
+ ],
+ "planos": [
+  {
+   "id": "terra-animada",
+   "nome": "Terra de cada série",
+   "descricao": "cada série é um universo próprio",
+   "fontes": [
+    "wp-xtas"
+   ]
+  },
+  {
+   "id": "reinos",
+   "nome": "os Nove Reinos",
+   "descricao": "os reinos que Loki quer conquistar, entre eles Asgard",
+   "fontes": [
+    "wp-emh"
+   ]
+  }
+ ],
+ "leis": [
+  {
+   "id": "odio-mutante",
+   "nome": "ódio aos mutantes",
+   "descricao": "humanos constroem Sentinelas e grupos como os Amigos da Humanidade caçam mutantes",
+   "fontes": [
+    "wp-xtas",
+    "wp-x-men-97"
+   ]
+  }
+ ]
+}

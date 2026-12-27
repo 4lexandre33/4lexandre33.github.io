@@ -1,0 +1,53 @@
+{
+ "lugares": [
+  {
+   "id": "heavens-reach",
+   "nome": "Heaven's Reach",
+   "fontes": [
+    "tvt-bns"
+   ]
+  },
+  {
+   "id": "escola-hongmoon",
+   "nome": "Escola Hongmoon",
+   "fontes": [
+    "tvt-bns"
+   ]
+  },
+  {
+   "id": "vila-bambu",
+   "nome": "Vila do Bambu",
+   "fontes": [
+    "tvt-bns"
+   ]
+  },
+  {
+   "id": "brightstone",
+   "nome": "Vila Brightstone",
+   "fontes": [
+    "tvt-bns"
+   ]
+  },
+  {
+   "id": "skyhaven",
+   "nome": "Skyhaven",
+   "fontes": [
+    "tvt-bns"
+   ]
+  },
+  {
+   "id": "solak",
+   "nome": "continente de Solak",
+   "fontes": [
+    "tvt-bns"
+   ]
+  },
+  {
+   "id": "pousada-tomon",
+   "nome": "Pousada Tomon",
+   "fontes": [
+    "pv-bns"
+   ]
+  }
+ ]
+}

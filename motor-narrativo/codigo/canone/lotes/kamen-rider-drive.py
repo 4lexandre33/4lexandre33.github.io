@@ -1,0 +1,42 @@
+# Lote Kamen Rider Drive (2014–2015) (CB-D39). Fontes: Wikipedia e lista de personagens.
+import sys, os; sys.path.insert(0, os.path.dirname(__file__)); from _kr import KRL, KR, regras, lugares
+S='wp-kr-drive'; LC='wp-kr-drive-personagens'
+L=KRL('kamen-rider-drive','Kamen Rider Drive',S,'https://en.wikipedia.org/wiki/Kamen_Rider_Drive','Kamen Rider Drive — Wikipedia','heisei','2014–2015')
+L.src(LC,'List of Kamen Rider Drive characters — Wikipedia','https://en.wikipedia.org/wiki/List_of_Kamen_Rider_Drive_characters')
+L.plano('japao-drive','Japão depois do Congelamento Global','os Roidmudes congelaram boa parte do mundo seis meses antes da série',LC)
+L.lei('peso','Peso','campo dos Roidmudes que deixa tudo em volta mais lento',LC)
+L.esp('roidmude','Roidmude','androide que desacelera o tempo',LC)
+L.sis('poderes-kamen-rider-drive','Drive Driver e Shift Cars','Core Driviars',['Mr. Belt escolhe Shinnosuke','cada Shift Car dá velocidade, força, inteligência ou armas'],['as formas Dead Zone e Dead Heat arriscam perda de controle','a Type Formula arrisca choque mecânico'],['Type Speed','Type Wild','Type Technic','Type Formula','Type Tridoron'],LC)
+L.lugar('centro-kuruma','Centro de Habilitação Kuruma',f=LC); L.lugar('policia-metro','Polícia Metropolitana',f=LC); L.lugar('kaishima','Kaishima',f=LC); L.lugar('nordeste-asiatico','Nordeste da Ásia',f=LC); L.lugar('estados-unidos','Estados Unidos',f=LC)
+for i,n,l in [('sid','Divisão de Investigações Especiais',['honganji']),('roidmudes-org','os Roidmudes',['heart'])]: L.org(i,n,None,l,LC)
+L.fem=set('kiriko rinna medic yukari'.split())
+L.elenco([('shinnosuke','Shinnosuke Tomari (Drive)','herói',['sid']),('belt','Mr. Belt (Krim Steinbelt)','aliado',['sid']),('kiriko','Kiriko Shijima','aliado',['sid']),('go','Go Shijima (Mach)','herói',[]),('chase','Chase (Chaser)','herói',[],'roidmude'),('honganji','Jun Honganji','aliado',['sid']),('rinna','Rinna Sawagami','aliado',['sid']),('saijo','Kyu Saijo','aliado',['sid']),('otta','Genpachiro Otta','aliado',[]),('hayase','Akira Hayase','aliado',[]),
+ ('heart','Heart','vilão',['roidmudes-org'],'roidmude'),('brain','Brain','vilão',['roidmudes-org'],'roidmude'),('medic','Medic','vilão',['roidmudes-org'],'roidmude'),('freeze','Freeze','vilão',['roidmudes-org'],'roidmude'),('banno','Tenjuro Banno (Gold Drive)','vilão',[]),('nira','Mitsuhide Nira','vilão',[]),('eisuke','Eisuke Tomari','aliado',[]),('nishihori','Koya Nishihori','neutro',[]),('yukari','Yukari Karasawa','neutro',[]),('eiji','Eiji Tomari','aliado',[]),('paradox','Paradox','vilão',[],'roidmude')],[S,LC])
+L.ev('ev-congelamento','uns seis meses antes da série, os Roidmudes, androides que desaceleram o tempo, provocam o Congelamento Global',1,'era-antes',part=['heart','brain','medic'],lugar='nordeste-asiatico',gat=['ataque-surpresa','fim-do-mundo-iminente'],f=LC)
+L.linha('Drive contra os Roidmudes',[
+ ('ev-hayase','o detetive Shinnosuke Tomari deixa sem querer o parceiro Akira Hayase gravemente ferido, perde a motivação e vai para a Divisão de Investigações Especiais',['shinnosuke','hayase'],['culpa-por-morte','queda-em-desgraca'],'centro-kuruma'),
+ ('ev-belt','Mr. Belt, IA que foi o cientista Krim Steinbelt antes de ser morto pelos Roidmudes, escolhe Shinnosuke para ser Kamen Rider Drive',['belt','shinnosuke'],['guardiao-escolhido','despertar-de-poder']),
+ ('ev-secreto','Drive luta contra os Roidmudes em segredo, com o apoio da divisão',['shinnosuke','kiriko','honganji','rinna','saijo'],['identidade-dupla','grupo-formado']),
+ ('ev-mach','Go Shijima, irmão de Kiriko, vira Kamen Rider Mach',['go','kiriko'],['aliado-improvavel']),
+ ('ev-chase','Chase, ex-Roidmude, rompe com eles, ganha emoções humanas e é ajudado por Kiriko',['chase','kiriko'],['rival-deserta','reconciliacao']),
+ ('ev-banno','Tenjuro Banno volta como Gold Drive e tenta um segundo Congelamento Global com o Sigma Circular; Go e Chase o detêm, e Chase se sacrifica',['banno','go','chase'],['vilao-revela-plano','sacrificio-por-ele'],None,[('chase','vivo',False)]),
+ ('ev-brain-heart','Brain se sacrifica para salvar Medic; Heart morre em paz, acreditando que humanos e Roidmudes podem conviver',['brain','medic','heart'],['sacrificio-por-ele','reconciliacao'],None,[('brain','vivo',False),('heart','vivo',False)]),
+ ('ev-final','no final, a maioria dos Roidmudes é destruída, a divisão se desfaz, Mr. Belt é selado e Shinnosuke é promovido',['shinnosuke','belt'],['primeira-vitoria','partida-de-alguem'],'policia-metro'),
+ ('ev-filhos','em filmes posteriores, Shinnosuke se casa com Kiriko e eles têm um filho, Eiji',['shinnosuke','kiriko','eiji'],['reconciliacao'])],[S,LC])
+g=L.gat
+g('policial-heroi','o policial herói',3,'um detetive culpado ganha uma segunda chance como herói',['culpa-por-morte','identidade-dupla'],['ev-hayase','ev-belt'])
+g('mentor-no-cinto','o mentor no cinto',3,'o cientista morto vive como inteligência artificial no cinto do herói',['guardiao-escolhido','morte-do-mentor'],['ev-belt'])
+g('maquina-com-coracao','a máquina com coração',3,'um androide inimigo ganha emoções e vira aliado',['rival-deserta','reconciliacao'],['ev-chase','ev-brain-heart'])
+g('congelar-o-mundo','congelar o mundo',3,'o vilão para o tempo em escala global',['fim-do-mundo-iminente'],['ev-congelamento','ev-banno'])
+g('cientista-louco','o cientista louco',3,'o criador dos androides volta para repetir a catástrofe',['inimigo-volta','vilao-revela-plano'],['ev-banno'])
+L.entrada('detetive-sid','ser detetive da Divisão de Investigações Especiais',['insercao','reencarnacao'],'ev-secreto')
+L.entrada('vitima-congelamento','ter vivido o Congelamento Global',['insercao','reencarnacao'],'ev-hayase')
+L.entrada('corpo-de-shinnosuke','ser Shinnosuke Tomari depois de ferir o parceiro',['transmigracao'],'ev-hayase',corpo='shinnosuke')
+L.termos([('congelamento-t','Congelamento Global','Global Freeze','o ataque que congelou boa parte do mundo'),('roidmude-t','Roidmude','Roidmude','androide que desacelera o tempo'),('peso-t','Peso','Heavy Acceleration','campo que deixa tudo mais lento'),('super-peso','Super Peso','Super Heavy Acceleration','campo mais forte da modificação de Medic'),('core-driviars','Core Driviars','Core Driviars','tecnologia dos Shift Cars e do Tridoron'),('drive-driver','Drive Driver','Drive Driver','o cinto de Drive'),('shift-brace','Shift Brace','Shift Brace','o bracelete de Drive'),
+ ('shift-car','Shift Car','Shift Car','carrinho que dá poderes a Drive'),('signal-bike','Signal Bike','Signal Bike','moto de Mach e Chaser'),('tridoron','Tridoron','Tridoron','o carro esportivo de Shinnosuke'),('viral-core','Viral Core','Viral Core','aparelho que sustenta e faz evoluir os Roidmudes'),('core','núcleo','Core','a essência de um Roidmude'),('estagios','estágios dos Roidmudes','Plain / Advanced / Giant Roidmude','as fases de evolução'),('super-evoluido','forma superevoluída','Over-Evolved Form','a evolução final dourada'),
+ ('neo-viral','Neo Viral Core','Neo Viral Core','permite fundir Roidmude e humano'),('dead-zone','Dead Zone','Dead Zone','poder descontrolado que fere quem usa'),('troca-pneu','Troca de Pneu','Tire Exchange','técnica de trocar habilidades'),('mistura-pneu','Mistura de Pneus','Tire Blending','fusão de três carros'),('sigma','Sigma Circular','Sigma Circular','a máquina de Banno'),('banno-driver','Banno Driver','Banno Driver','imitação do Drive Driver'),('mach-driver','Mach Driver Honoh','Mach Driver Honoh','cinto de Mach e Chaser')],[S,LC])
+regras(L,{'sobrenatural':'não; os Roidmudes são androides, e os poderes vêm da tecnologia Core Driviars','fonte-do-poder':'a tecnologia Core Driviars de Krim Steinbelt: Drive Driver, Shift Cars e Signal Bikes',
+ 'aquisicao':'Mr. Belt escolhe Shinnosuke; Go e Chase usam o Mach Driver Honoh','custo':'as formas Dead Zone e Dead Heat arriscam perda de controle e dano','limites':'a Type Formula arrisca choque mecânico; o Peso dos Roidmudes deixa tudo mais lento',
+ 'quem-pode':'quem o cinto escolhe ou quem tem um Signal Bike','heranca':'Krim Steinbelt vive como IA no cinto de Drive','tecnologia':'Core Driviars, Shift Cars, Tridoron, Viral Cores e o Sigma Circular',
+ 'morte':'Krim morreu e vive como IA; Chase, Brain e Heart morrem; os núcleos dos Roidmudes sobrevivem à perda do corpo','tempo-e-dimensoes':'os Roidmudes desaceleram o tempo; há um Roidmude que viaja no tempo, Paradox','divindades':'a fonte não descreve deuses','especies':'humanos e Roidmudes'},[S,LC])
+L.nomeados(21); L.fechar()

@@ -1,0 +1,82 @@
+{
+ "organizacoes": [
+  {
+   "id": "liga-dcau",
+   "nome": "Liga da Justiça (DCAU)",
+   "lideres": [
+    "batman"
+   ],
+   "fontes": [
+    "wp-dcau"
+   ]
+  },
+  {
+   "id": "equipe-yj",
+   "nome": "a Equipe (Justiça Jovem)",
+   "lideres": [
+    "robin-yj"
+   ],
+   "fontes": [
+    "wp-justica-jovem"
+   ]
+  },
+  {
+   "id": "luz",
+   "nome": "a Luz",
+   "fontes": [
+    "wp-justica-jovem"
+   ]
+  },
+  {
+   "id": "titas",
+   "nome": "Jovens Titãs",
+   "lideres": [
+    "robin-tt"
+   ],
+   "fontes": [
+    "wp-jovens-titas"
+   ]
+  },
+  {
+   "id": "titas-leste",
+   "nome": "Titãs Leste",
+   "lideres": [
+    "cyborg-tt"
+   ],
+   "fontes": [
+    "wp-jovens-titas"
+   ]
+  },
+  {
+   "id": "colmeia",
+   "nome": "C.O.L.M.E.I.A.",
+   "lideres": [
+    "irmao-sangue"
+   ],
+   "fontes": [
+    "wp-jovens-titas"
+   ]
+  },
+  {
+   "id": "irmandade-mal",
+   "nome": "Irmandade do Mal",
+   "fontes": [
+    "wp-jovens-titas"
+   ]
+  },
+  {
+   "id": "liga-dcamu",
+   "nome": "Liga da Justiça (filmes animados)",
+   "fontes": [
+    "wp-dcamu"
+   ]
+  },
+  {
+   "id": "outsiders",
+   "nome": "Renegados",
+   "fontes": [
+    "wp-justica-jovem"
+   ]
+  }
+ ]
+}

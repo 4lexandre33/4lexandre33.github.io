@@ -1,0 +1,94 @@
+{
+ "organizacoes": [
+  {
+   "id": "greyrat",
+   "nome": "família Greyrat",
+   "lideres": [
+    "paul"
+   ],
+   "fontes": [
+    "wp-mt-personagens"
+   ]
+  },
+  {
+   "id": "boreas",
+   "nome": "casa Boreas",
+   "lideres": [
+    "sauros"
+   ],
+   "fontes": [
+    "wp-mt-personagens"
+   ]
+  },
+  {
+   "id": "dead-end",
+   "nome": "grupo Dead End",
+   "lideres": [
+    "ruijerd"
+   ],
+   "fontes": [
+    "wp-mt-t1"
+   ]
+  },
+  {
+   "id": "counter-arrow",
+   "nome": "Counter Arrow",
+   "lideres": [
+    "suzanne"
+   ],
+   "fontes": [
+    "wp-mt-personagens"
+   ]
+  },
+  {
+   "id": "stepped-leader",
+   "nome": "Stepped Leader",
+   "lideres": [
+    "soldat"
+   ],
+   "fontes": [
+    "wp-mt-personagens"
+   ]
+  },
+  {
+   "id": "universidade",
+   "nome": "Universidade de Magia de Ranoa",
+   "lideres": [
+    "jinas"
+   ],
+   "fontes": [
+    "wp-mt-personagens"
+   ]
+  },
+  {
+   "id": "faccao-ariel",
+   "nome": "facção de Ariel",
+   "lideres": [
+    "ariel"
+   ],
+   "fontes": [
+    "wp-mt-personagens"
+   ]
+  },
+  {
+   "id": "santuario-org",
+   "nome": "Santuário da Espada",
+   "lideres": [
+    "gal-farion"
+   ],
+   "fontes": [
+    "wp-mt-personagens"
+   ]
+  },
+  {
+   "id": "perugius-org",
+   "nome": "os familiares de Perugius",
+   "lideres": [
+    "perugius"
+   ],
+   "fontes": [
+    "wp-mt-personagens"
+   ]
+  }
+ ]
+}

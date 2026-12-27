@@ -1,0 +1,131 @@
+{
+ "organizacoes": [
+  {
+   "id": "liga-justica",
+   "nome": "Liga da Justiça",
+   "lideres": [
+    "superman"
+   ],
+   "fontes": [
+    "wp-liga-justica",
+    "wp-dc-universo"
+   ]
+  },
+  {
+   "id": "sociedade-justica",
+   "nome": "Sociedade da Justiça",
+   "fontes": [
+    "wp-dc-universo"
+   ]
+  },
+  {
+   "id": "titas",
+   "nome": "Jovens Titãs",
+   "fontes": [
+    "wp-dc-universo"
+   ]
+  },
+  {
+   "id": "esquadrao-suicida",
+   "nome": "Esquadrão Suicida",
+   "lideres": [
+    "amanda-waller"
+   ],
+   "fontes": [
+    "wp-dc-universo",
+    "wp-dc-eventos"
+   ]
+  },
+  {
+   "id": "legiao",
+   "nome": "Legião dos Super-Heróis",
+   "fontes": [
+    "wp-dc-universo",
+    "wp-dc-eventos"
+   ]
+  },
+  {
+   "id": "tropa-lanternas",
+   "nome": "Tropa dos Lanternas Verdes",
+   "lideres": [
+    "hal"
+   ],
+   "fontes": [
+    "wp-dc-eventos"
+   ]
+  },
+  {
+   "id": "legiao-do-mal",
+   "nome": "Legião do Mal",
+   "lideres": [
+    "lex"
+   ],
+   "fontes": [
+    "wp-liga-justica",
+    "wp-dc-eventos"
+   ]
+  },
+  {
+   "id": "sindicato-crime",
+   "nome": "Sindicato do Crime",
+   "fontes": [
+    "wp-liga-justica",
+    "wp-dc-eventos"
+   ]
+  },
+  {
+   "id": "tropa-sinestro",
+   "nome": "Tropa Sinestro",
+   "lideres": [
+    "sinestro"
+   ],
+   "fontes": [
+    "wp-dc-eventos"
+   ]
+  },
+  {
+   "id": "tropa-lanternas-negros",
+   "nome": "Tropa dos Lanternas Negros",
+   "fontes": [
+    "wp-dc-eventos"
+   ]
+  },
+  {
+   "id": "corte-corujas",
+   "nome": "Corte das Corujas",
+   "fontes": [
+    "wp-dc-eventos"
+   ]
+  },
+  {
+   "id": "familia-morcego",
+   "nome": "família Batman",
+   "lideres": [
+    "batman"
+   ],
+   "fontes": [
+    "wp-dc-eventos"
+   ]
+  },
+  {
+   "id": "cavaleiros-sombrios",
+   "nome": "Cavaleiros das Trevas",
+   "lideres": [
+    "batman-que-ri"
+   ],
+   "fontes": [
+    "wp-dc-eventos"
+   ]
+  },
+  {
+   "id": "lexcorp",
+   "nome": "LexCorp",
+   "lideres": [
+    "lex"
+   ],
+   "fontes": [
+    "wp-dc-eventos"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,43 @@
+# Lote Kamen Rider Ryuki (2002–2003) (CB-D26). Fonte: Wikipedia. O filme e o especial são finais alternativos.
+import sys, os; sys.path.insert(0, os.path.dirname(__file__)); from _kr import KRL, KR, regras, lugares
+S='wp-kr-ryuki'
+L=KRL('kamen-rider-ryuki','Kamen Rider Ryuki',S,'https://en.wikipedia.org/wiki/Kamen_Rider_Ryuki','Kamen Rider Ryuki — Wikipedia','heisei','2002–2003')
+L.plano('mundo-espelho','Mundo do Espelho','dimensão paralela de monstros onde só os Riders podem existir',S)
+L.lei('so-um-rider','só um Rider sobrevive','a regra única do criador: só um Rider pode restar, e o vencedor ganha um desejo',S)
+L.esp('monstro-espelho','Monstro do Espelho','puxa pessoas para o Mundo do Espelho para se alimentar',S)
+L.sis('poderes-kamen-rider-ryuki','Card Deck e contrato','a força do monstro contratado',['quem recebe um Card Deck faz contrato com um Monstro do Espelho e usa a força dele','os Advent Cards invocam monstros e ativam habilidades'],['o monstro precisa ser alimentado com a vida das criaturas que o Rider destrói','só os Riders existem no Mundo do Espelho'],[],S)
+lugares(L,['ORE Journal','apartamento de espelhos cobertos','loja de antiguidades','escola','trem vazio','Quarto 401'],S)
+for i,n,l in [('ore-journal','ORE Journal',None),('luta-riders','Luta dos Riders',['shiro'])]: L.org(i,n,None,l,S)
+L.fem=set('yui miho megumi'.split())
+L.elenco([('shinji','Shinji Kido (Ryuki)','herói',['ore-journal','luta-riders']),('ren','Ren Akiyama (Knight)','herói',['luta-riders']),('yui','Yui Kanzaki','aliado',[]),('shiro','Shiro Kanzaki','vilão',['luta-riders']),('kitaoka','Shuichi Kitaoka (Zolda)','neutro',['luta-riders']),('asakura','Takeshi Asakura (Ouja)','vilão',['luta-riders']),('sakakibara','Koichi Sakakibara (Ryuki anterior)','herói',['luta-riders']),('raia','Raia','neutro',['luta-riders']),('scissors','Scissors','vilão',['luta-riders']),
+ ('ryuga','Ryuga','vilão',['luta-riders']),('miho','Miho Kirishima (Femme)','neutro',['luta-riders']),('odin','Odin','vilão',['luta-riders']),('dragreder','Dragreder','aliado',[],'monstro-espelho'),('mispider','Mispider','vilão',[],'monstro-espelho'),('verde','Verde','vilão',['luta-riders']),('abyss','Abyss','vilão',['luta-riders']),('goro','Goro Yura','neutro',[]),('sudo','Masashi Sudo','neutro',[]),('tojo','Satoru Tojo','neutro',[]),('megumi','Megumi Asano','neutro',[]),('kagawa','Hideyuki Kagawa','neutro',[])],S)
+L.linha('A Luta dos Riders',[
+ ('ev-sumicos','o estagiário Shinji Kido, do ORE Journal, investiga pessoas que somem pela cidade',['shinji'],['misterio']),
+ ('ev-deck','ele acha um Card Deck num apartamento de espelhos cobertos e é puxado para o Mundo do Espelho',['shinji'],['artefato-encontrado','portal-para-outro-reino'],'apartamento-de-espelhos-cobertos'),
+ ('ev-dragreder','o dragão Dragreder quase o mata, até Ren Akiyama (Knight) intervir',['shinji','dragreder','ren'],['aliado-improvavel','rival-mais-forte']),
+ ('ev-yui','Ren trabalha com Yui Kanzaki, que procura o irmão desaparecido, Shiro, organizador da Luta dos Riders',['ren','yui','shiro'],['segredo-de-familia']),
+ ('ev-proteger','Shinji entra na luta para proteger civis e impedir que os Riders se matem',['shinji'],['jogo-mortal-anunciado']),
+ ('ev-rivais','na luta, Shinji enfrenta outros Riders, como Zolda (Shuichi Kitaoka) e Ouja (Takeshi Asakura), e Riders como Raia e Scissors são derrotados',['shinji','kitaoka','asakura','raia','scissors'],['rival-mais-forte','desafio-de-rival']),
+ ('ev-licao','ele aprende que algumas pessoas não podem ser salvas e que às vezes é preciso lutar para acabar com a luta',['shinji','kitaoka','asakura'],['culpa-por-morte']),
+ ('ev-regra','a série termina com a regra de que só um Kamen Rider pode restar',['shinji','ren','shiro'],['jogo-mortal-anunciado','verdade-do-mundo'])],S)
+L.ev('fl-tres-dias','no filme, restam seis Riders, que precisam encerrar a luta em três dias; Shinji descobre a verdade sobre Yui e o Mundo do Espelho e encontra o sósia Ryuga',40,'era-serie',part=['shinji','yui','ryuga','miho'],gat=['tempo-se-esgotando','segredo-de-familia'],f=S,cont='filme')
+L.ev('es-sakakibara','no especial, Koichi Sakakibara, o Ryuki anterior, é ferido e passa o deck a Shinji',50,'era-serie',part=['sakakibara','shinji','mispider'],gat=['heranca'],f=S,cont='especial')
+L.ev('es-ren','Ren morre depois de dar seu deck a Shinji, e o deck de Shinji é destruído',51,'era-serie',part=['ren','shinji','verde'],causas=['es-sakakibara'],gat=['sacrificio-por-ele','perda-de-poder'],muda=[('ren','vivo',False)],f=S,cont='especial')
+L.ev('es-finais','o especial tem dois finais, escolhidos por votação: Shinji contra os Riders restantes, ou o reinício da Luta dos Riders',52,'era-serie',part=['shinji'],causas=['es-ren'],gat=['o-enredo-diverge','mundo-novo'],f=S,cont='especial')
+g=L.gat
+g('batalha-real','a batalha real',3,'os heróis são postos para lutar entre si até restar um, com um desejo de prêmio',['jogo-mortal-anunciado'],['ev-proteger','ev-regra'])
+g('mundo-no-espelho','o mundo no espelho',3,'os espelhos são portas para um mundo de monstros',['portal-para-outro-reino'],['ev-deck'])
+g('contrato-com-monstro','o contrato com o monstro',3,'o poder do herói vem de um monstro que ele precisa alimentar',['negociacao','maldicao'],['ev-dragreder'])
+g('irmao-organizador','o irmão organizador',3,'quem procura um parente descobre que ele organiza o jogo mortal',['segredo-de-familia'],['ev-yui','fl-tres-dias'])
+g('final-escolhido','o final escolhido',3,'a história tem finais diferentes conforme a escolha',['o-enredo-diverge'],['es-finais'])
+L.entrada('colega-ore','ser colega de Shinji no ORE Journal',['insercao','reencarnacao'],'ev-sumicos')
+L.entrada('rider-novo','receber um Card Deck e entrar na Luta dos Riders',['insercao'],'ev-proteger')
+L.entrada('corpo-de-shinji','ser Shinji Kido antes de achar o deck',['transmigracao'],'ev-sumicos',corpo='shinji')
+L.termos([('luta-t','Luta dos Riders','Rider Fight','a batalha real dos Riders'),('mundo-espelho-t','Mundo do Espelho','Mirror World','a dimensão de monstros'),('card-deck','Card Deck','Card Deck','o aparelho que liga o Rider a um monstro'),('advent','Advent Card','Advent Card','carta que invoca monstros e habilidades'),('contrato-t','Monstro Contratado','Contract Monster','o monstro ligado a um Rider'),('monstro-t','Monstro do Espelho','Mirror Monster','puxa pessoas para se alimentar'),('ryuki-t','Ryuki','Ryuki','o Rider de Shinji'),
+ ('knight-t','Knight','Knight','o Rider de Ren'),('zolda-t','Zolda','Zolda','o Rider de Kitaoka'),('ouja-t','Ouja','Ouja','o Rider de Asakura'),('ryuga-t','Ryuga','Ryuga','o sósia de Shinji no espelho'),('odin-t','Odin','Odin','o Rider dos Visors'),('visor','Visor','Visor','o equipamento de Odin'),('slash-visor','Slash Visor','Slash Visor','um item visor'),('survive','Survive','Survive','forma reforçada das histórias S.I.C.'),('alternative','Alternative','Alternative','Riders alternativos do filme'),
+ ('time-vent','Time Vent','Time Vent','carta de habilidade ligada ao tempo'),('imperer','Imperer','Imperer','Rider citado no episódio 41'),('femme-t','Femme','Femme','a Rider do filme'),('verde-t','Verde','Verde','o décimo terceiro Rider'),('abyss-t','Abyss','Abyss','Rider da continuação de 2019')],S)
+regras(L,{'sobrenatural':'sim: o Mundo do Espelho é uma dimensão de monstros, e os Riders fazem contrato com eles','fonte-do-poder':'o contrato com um Monstro do Espelho, feito por meio de um Card Deck',
+ 'aquisicao':'recebendo um Card Deck e fazendo contrato com um monstro','custo':'o monstro precisa ser alimentado com a vida das criaturas que o Rider destrói; os Riders são forçados a lutar entre si','limites':'só os Riders existem no Mundo do Espelho; só um Rider pode sobreviver',
+ 'quem-pode':'quem recebe um Card Deck','heranca':'no especial, o Ryuki anterior, Koichi Sakakibara, passa o deck a Shinji','tecnologia':'Card Decks, Advent Cards e os Visors de Odin',
+ 'morte':'os Riders morrem na luta; no especial, Ren morre; um dos finais reinicia a luta','tempo-e-dimensoes':'o Mundo do Espelho é uma dimensão paralela; há a carta Time Vent ligada ao tempo','divindades':'a fonte não descreve deuses; Shiro Kanzaki é o criador da luta','especies':'humanos e Monstros do Espelho'},S)
+L.nomeados(21); L.fechar(cont_extra=[({'id':'filme','titulo':'Kamen Rider Ryuki: Episode Final','tipo':'filme','anos':'2002','cont':'filme'},{'id':'filme','nome':'filme (final alternativo)','canonicidade':'secundaria'}),({'id':'especial','titulo':'Kamen Rider Ryuki Special: 13 Riders','tipo':'tokusatsu','anos':'2002','cont':'especial'},{'id':'especial','nome':'especial 13 Riders (final alternativo)','canonicidade':'secundaria'})])

@@ -1,0 +1,68 @@
+{
+ "especies": [
+  {
+   "id": "humano",
+   "nome": "humano",
+   "fontes": [
+    "wp-mt-personagens"
+   ]
+  },
+  {
+   "id": "elfo",
+   "nome": "elfo",
+   "fontes": [
+    "wp-mt-personagens"
+   ]
+  },
+  {
+   "id": "anao",
+   "nome": "anão",
+   "fontes": [
+    "wp-mt-personagens"
+   ]
+  },
+  {
+   "id": "demonio",
+   "nome": "raça demoníaca",
+   "fontes": [
+    "wp-mt-personagens"
+   ]
+  },
+  {
+   "id": "superd",
+   "nome": "Superd",
+   "fontes": [
+    "wp-mt-personagens"
+   ]
+  },
+  {
+   "id": "migurd",
+   "nome": "Migurd",
+   "descricao": "povo que fala por telepatia",
+   "fontes": [
+    "wp-mt-personagens"
+   ]
+  },
+  {
+   "id": "fera",
+   "nome": "raça das feras",
+   "fontes": [
+    "wp-mt-personagens"
+   ]
+  },
+  {
+   "id": "dragao",
+   "nome": "raça dos dragões",
+   "fontes": [
+    "wp-mt-personagens"
+   ]
+  },
+  {
+   "id": "celeste",
+   "nome": "raça celeste",
+   "fontes": [
+    "wp-mt-personagens"
+   ]
+  }
+ ]
+}

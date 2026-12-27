@@ -1,0 +1,143 @@
+{
+ "eras": [
+  {
+   "id": "era-antiga",
+   "nome": "Antes dos heróis",
+   "ancora": "antes-da-obra",
+   "ordem": 1,
+   "descricao": "cinco tribos africanas disputam o vibranium e uma delas funda Wakanda",
+   "fontes": [
+    "wp-pantera-negra"
+   ]
+  },
+  {
+   "id": "era-guerra",
+   "nome": "Segunda Guerra Mundial",
+   "ancora": "antes-da-obra",
+   "ordem": 2,
+   "descricao": "a Hidra busca o Tesseract e nasce o Capitão América",
+   "fontes": [
+    "wp-primeiro-vingador"
+   ]
+  },
+  {
+   "id": "fase-1",
+   "nome": "Fase Um (2008–2012)",
+   "ancora": "obra",
+   "ordem": 3,
+   "descricao": "do Homem de Ferro à Batalha de Nova York",
+   "fontes": [
+    "wp-mcu-lista",
+    "wp-homem-de-ferro",
+    "wp-vingadores-2012"
+   ]
+  },
+  {
+   "id": "fase-2",
+   "nome": "Fase Dois (2013–2015)",
+   "ancora": "obra",
+   "ordem": 4,
+   "descricao": "Hidra infiltrada na S.H.I.E.L.D., Guardiões da Galáxia e Ultron",
+   "fontes": [
+    "wp-mcu-lista",
+    "wp-mcu",
+    "wp-era-de-ultron",
+    "wp-guardioes"
+   ]
+  },
+  {
+   "id": "fase-3",
+   "nome": "Fase Três (2016–2019)",
+   "ancora": "obra",
+   "ordem": 5,
+   "descricao": "Acordos de Sokovia, Pantera Negra, o estalo de Thanos e o Ultimato",
+   "fontes": [
+    "wp-mcu-lista",
+    "wp-guerra-civil",
+    "wp-guerra-infinita",
+    "wp-ultimato"
+   ]
+  },
+  {
+   "id": "saga-multiverso",
+   "nome": "Saga do Multiverso (2021–)",
+   "ancora": "obra",
+   "ordem": 6,
+   "descricao": "a AVT, o Multiverso, os mutantes e o Doutor Destino",
+   "fontes": [
+    "wp-mcu-lista",
+    "wp-mcu",
+    "wp-loki-serie"
+   ]
+  }
+ ],
+ "planos": [
+  {
+   "id": "terra-616-mcu",
+   "nome": "Terra-616 (MCU)",
+   "descricao": "o universo principal do MCU; o guia oficial de 2008 o chamava de Terra-199999",
+   "fontes": [
+    "wp-mcu"
+   ]
+  },
+  {
+   "id": "terra-10005",
+   "nome": "Terra-10005",
+   "descricao": "o universo dos filmes X-Men da Fox",
+   "fontes": [
+    "wp-mcu",
+    "wp-x-men-filmes"
+   ]
+  },
+  {
+   "id": "reino-quantico",
+   "nome": "Reino Quântico",
+   "descricao": "onde o tempo passa de outro jeito: cinco anos lá fora são cinco horas lá dentro",
+   "fontes": [
+    "wp-ultimato"
+   ]
+  },
+  {
+   "id": "o-vazio",
+   "nome": "o Vazio",
+   "descricao": "para onde a AVT manda o que poda das linhas do tempo",
+   "fontes": [
+    "wp-deadpool-wolverine"
+   ]
+  },
+  {
+   "id": "dimensao-espelho",
+   "nome": "Dimensão Espelho",
+   "descricao": "onde Peter prende o Doutor Estranho",
+   "fontes": [
+    "wp-sem-volta"
+   ]
+  }
+ ],
+ "leis": [
+  {
+   "id": "linha-sagrada",
+   "nome": "Linha do Tempo Sagrada",
+   "descricao": "a AVT vigia uma linha do tempo e poda as variantes que fogem dela",
+   "fontes": [
+    "wp-loki-serie"
+   ]
+  },
+  {
+   "id": "passado-nao-muda",
+   "nome": "mudar o passado cria outra realidade",
+   "descricao": "segundo Banner, alterar o passado cria realidades alternativas sem mudar o presente",
+   "fontes": [
+    "wp-ultimato"
+   ]
+  },
+  {
+   "id": "ser-ancora",
+   "nome": "ser-âncora",
+   "descricao": "um universo depende de um ser-âncora; quando ele morre, o universo começa a ruir",
+   "fontes": [
+    "wp-deadpool-wolverine"
+   ]
+  }
+ ]
+}

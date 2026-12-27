@@ -1,0 +1,64 @@
+{
+ "especies": [
+  {
+   "id": "humano",
+   "nome": "humano",
+   "fontes": [
+    "wp-aranha-94"
+   ]
+  },
+  {
+   "id": "mutante",
+   "nome": "mutante",
+   "fontes": [
+    "wp-xtas"
+   ]
+  },
+  {
+   "id": "asgardiano",
+   "nome": "asgardiano",
+   "fontes": [
+    "wp-emh"
+   ]
+  },
+  {
+   "id": "shiar",
+   "nome": "Shi'ar",
+   "fontes": [
+    "wp-xtas"
+   ]
+  },
+  {
+   "id": "skrull",
+   "nome": "Skrull",
+   "fontes": [
+    "wp-emh"
+   ]
+  },
+  {
+   "id": "kree",
+   "nome": "Kree",
+   "fontes": [
+    "wp-emh"
+   ]
+  },
+  {
+   "id": "simbionte",
+   "nome": "simbionte",
+   "descricao": "o ser alienígena que vira Venom",
+   "fontes": [
+    "wp-aranha-94",
+    "wp-espetacular"
+   ]
+  },
+  {
+   "id": "robo",
+   "nome": "robô",
+   "descricao": "como Sentinelas e Ultron",
+   "fontes": [
+    "wp-xtas",
+    "wp-emh"
+   ]
+  }
+ ]
+}

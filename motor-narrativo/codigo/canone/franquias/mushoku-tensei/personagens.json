@@ -1,0 +1,1306 @@
+{
+ "personagens": [
+  {
+   "id": "rudeus",
+   "nome": "Rudeus Greyrat",
+   "papel": "protagonista",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "greyrat"
+    },
+    {
+     "org": "dead-end"
+    },
+    {
+     "org": "universidade"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "magia sem encantamento",
+     "sistema": "magia-mt"
+    },
+    {
+     "nome": "magia de água em ranque Imperador",
+     "sistema": "magia-mt"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "pai",
+     "id": "paul"
+    },
+    {
+     "rel": "mãe",
+     "id": "zenith"
+    }
+   ],
+   "fontes": [
+    "wp-mt-personagens",
+    "wp-mt-t1"
+   ],
+   "tracos": [
+    "ex-NEET reencarnado"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "roxy",
+   "nome": "Roxy Migurdia",
+   "papel": "aliada",
+   "especie": "migurd",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "magia de água",
+     "sistema": "magia-mt"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "pai",
+     "id": "rowin"
+    },
+    {
+     "rel": "mãe",
+     "id": "rokari"
+    }
+   ],
+   "fontes": [
+    "wp-mt-personagens"
+   ],
+   "tracos": [
+    "professora de magia de Rudeus"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "sylphie",
+   "nome": "Sylphiette (Fitz)",
+   "papel": "aliada",
+   "especie": "elfo",
+   "afiliacoes": [
+    {
+     "org": "faccao-ariel"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "magia",
+     "sistema": "magia-mt"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-mt-personagens",
+    "wp-mt-t2"
+   ],
+   "tracos": [
+    "amiga de infância de Rudeus"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "eris",
+   "nome": "Eris Boreas Greyrat",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "boreas"
+    },
+    {
+     "org": "dead-end"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "estilo do Deus da Espada",
+     "sistema": "magia-mt"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "pai",
+     "id": "philip"
+    },
+    {
+     "rel": "mãe",
+     "id": "hilda"
+    },
+    {
+     "rel": "avô",
+     "id": "sauros"
+    }
+   ],
+   "fontes": [
+    "wp-mt-personagens"
+   ],
+   "tracos": [
+    "espadachim nobre"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "paul",
+   "nome": "Paul Greyrat",
+   "papel": "família",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "greyrat"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "três estilos de espada",
+     "sistema": "magia-mt"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-mt-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "zenith",
+   "nome": "Zenith Greyrat",
+   "papel": "família",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "greyrat"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "magia de cura",
+     "sistema": "magia-mt"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-mt-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "lilia",
+   "nome": "Lilia Greyrat",
+   "papel": "família",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "greyrat"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-mt-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "norn",
+   "nome": "Norn Greyrat",
+   "papel": "família",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "greyrat"
+    }
+   ],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "pai",
+     "id": "paul"
+    },
+    {
+     "rel": "mãe",
+     "id": "zenith"
+    }
+   ],
+   "fontes": [
+    "wp-mt-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "aisha",
+   "nome": "Aisha Greyrat",
+   "papel": "família",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "greyrat"
+    }
+   ],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "pai",
+     "id": "paul"
+    },
+    {
+     "rel": "mãe",
+     "id": "lilia"
+    }
+   ],
+   "fontes": [
+    "wp-mt-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "lucy",
+   "nome": "Lucy Greyrat",
+   "papel": "família",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "greyrat"
+    }
+   ],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "pai",
+     "id": "rudeus"
+    },
+    {
+     "rel": "mãe",
+     "id": "sylphie"
+    }
+   ],
+   "fontes": [
+    "wp-mt-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "lara",
+   "nome": "Lara Greyrat",
+   "papel": "família",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "greyrat"
+    }
+   ],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "pai",
+     "id": "rudeus"
+    },
+    {
+     "rel": "mãe",
+     "id": "roxy"
+    }
+   ],
+   "fontes": [
+    "wp-mt-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "ars",
+   "nome": "Ars Greyrat",
+   "papel": "família",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "greyrat"
+    }
+   ],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "pai",
+     "id": "rudeus"
+    },
+    {
+     "rel": "mãe",
+     "id": "eris"
+    }
+   ],
+   "fontes": [
+    "wp-mt-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "sieghart",
+   "nome": "Sieghart Saladin Greyrat",
+   "papel": "família",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "greyrat"
+    }
+   ],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "pai",
+     "id": "rudeus"
+    },
+    {
+     "rel": "mãe",
+     "id": "sylphie"
+    }
+   ],
+   "fontes": [
+    "wp-mt-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "lily",
+   "nome": "Lily Greyrat",
+   "papel": "família",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "greyrat"
+    }
+   ],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "pai",
+     "id": "rudeus"
+    },
+    {
+     "rel": "mãe",
+     "id": "roxy"
+    }
+   ],
+   "fontes": [
+    "wp-mt-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "christina",
+   "nome": "Christina Greyrat",
+   "papel": "família",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "greyrat"
+    }
+   ],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "pai",
+     "id": "rudeus"
+    },
+    {
+     "rel": "mãe",
+     "id": "eris"
+    }
+   ],
+   "fontes": [
+    "wp-mt-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "ghislaine",
+   "nome": "Ghislaine Dedoldia",
+   "papel": "aliada",
+   "especie": "fera",
+   "afiliacoes": [
+    {
+     "org": "boreas"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Rei da Espada",
+     "sistema": "magia-mt"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "pai",
+     "id": "gustav"
+    },
+    {
+     "rel": "irmão",
+     "id": "gyes"
+    }
+   ],
+   "fontes": [
+    "wp-mt-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "elinalise",
+   "nome": "Elinalise Dragonroad",
+   "papel": "aliada",
+   "especie": "elfo",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-mt-personagens"
+   ],
+   "tracos": [
+    "avó de Sylphie"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "geese",
+   "nome": "Geese Nukadia",
+   "papel": "aliado",
+   "especie": "demonio",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-mt-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "tallhand",
+   "nome": "Tallhand",
+   "papel": "aliado",
+   "especie": "anao",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "magia de água e vento",
+     "sistema": "magia-mt"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-mt-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "sauros",
+   "nome": "Sauros Boreas Greyrat",
+   "papel": "família",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "boreas"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-mt-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "hilda",
+   "nome": "Hilda Boreas Greyrat",
+   "papel": "família",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "boreas"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-mt-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "philip",
+   "nome": "Philip Boreas Greyrat",
+   "papel": "família",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "boreas"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-mt-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "gustav",
+   "nome": "Gustav Dedoldia",
+   "papel": "neutro",
+   "especie": "fera",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-mt-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "gyes",
+   "nome": "Gyes Dedoldia",
+   "papel": "neutro",
+   "especie": "fera",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-mt-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "minitona",
+   "nome": "Minitona Dedoldia",
+   "papel": "neutra",
+   "especie": "fera",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-mt-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "rowin",
+   "nome": "Rowin Migurdia",
+   "papel": "família",
+   "especie": "migurd",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "telepatia",
+     "sistema": "magia-mt"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-mt-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "rokari",
+   "nome": "Rokari Migurdia",
+   "papel": "família",
+   "especie": "migurd",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "telepatia",
+     "sistema": "magia-mt"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-mt-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "kishirika",
+   "nome": "Kishirika Kishirisu",
+   "papel": "neutra",
+   "especie": "demonio",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "olhos demoníacos",
+     "sistema": "magia-mt"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-mt-personagens",
+    "wp-mt-t1"
+   ],
+   "tracos": [
+    "imperatriz demoníaca"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "badigadi",
+   "nome": "Badigadi",
+   "papel": "neutro",
+   "especie": "demonio",
+   "afiliacoes": [
+    {
+     "org": "universidade"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-mt-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "atoferatofe",
+   "nome": "Atoferatofe Rybak",
+   "papel": "neutra",
+   "especie": "demonio",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-mt-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "moore",
+   "nome": "Moore",
+   "papel": "neutro",
+   "especie": "demonio",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-mt-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "zanoba",
+   "nome": "Zanoba Shirone",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "universidade"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "força e resistência sobre-humanas",
+     "sistema": "magia-mt"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-mt-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "cliff",
+   "nome": "Cliff Grimoire",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "universidade"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-mt-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "linia",
+   "nome": "Linia Dedoldia",
+   "papel": "neutra",
+   "especie": "fera",
+   "afiliacoes": [
+    {
+     "org": "universidade"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-mt-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "pursena",
+   "nome": "Pursena Adoldia",
+   "papel": "neutra",
+   "especie": "fera",
+   "afiliacoes": [
+    {
+     "org": "universidade"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-mt-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "nanahoshi",
+   "nome": "Shizuka Nanahoshi",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "universidade"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "magia de invocação",
+     "sistema": "magia-mt"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-mt-personagens",
+    "wp-mt-t2"
+   ],
+   "tracos": [
+    "invocada do Japão"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "ariel",
+   "nome": "Ariel Anemoi Asura",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "faccao-ariel"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-mt-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "luke",
+   "nome": "Luke Notos Greyrat",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "faccao-ariel"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-mt-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "juliette",
+   "nome": "Juliette",
+   "papel": "aliada",
+   "especie": "anao",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-mt-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "jinas",
+   "nome": "Jinas Halfas",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "universidade"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-mt-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "suzanne",
+   "nome": "Suzanne",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "counter-arrow"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-mt-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "sara",
+   "nome": "Sara",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "counter-arrow"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-mt-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "timothy",
+   "nome": "Timothy",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "counter-arrow"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-mt-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "mimir",
+   "nome": "Mimir",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "counter-arrow"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-mt-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "patris",
+   "nome": "Patris",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "counter-arrow"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-mt-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "gal-farion",
+   "nome": "Gal Farion",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "santuario-org"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Deus da Espada",
+     "sistema": "magia-mt"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "filha",
+     "id": "nina"
+    }
+   ],
+   "fontes": [
+    "wp-mt-personagens",
+    "fd-mt-sete-poderes"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "nina",
+   "nome": "Nina Farion",
+   "papel": "rival",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "santuario-org"
+    }
+   ],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "pai",
+     "id": "gal-farion"
+    }
+   ],
+   "fontes": [
+    "wp-mt-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "gino",
+   "nome": "Gino Britz",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "santuario-org"
+    }
+   ],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "pai",
+     "id": "timothy-britz"
+    }
+   ],
+   "fontes": [
+    "wp-mt-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "timothy-britz",
+   "nome": "Timothy Britz",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "santuario-org"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Imperador da Espada",
+     "sistema": "magia-mt"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-mt-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "perugius",
+   "nome": "Perugius Dola",
+   "papel": "neutro",
+   "especie": "dragao",
+   "afiliacoes": [
+    {
+     "org": "perugius-org"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-mt-personagens"
+   ],
+   "tracos": [
+    "Rei Dragão Blindado que lutou contra Laplace"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "almanfi",
+   "nome": "Almanfi",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "perugius-org"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "teletransporte",
+     "sistema": "magia-mt"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-mt-personagens",
+    "wp-mt-t1"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "sylvaril",
+   "nome": "Sylvaril",
+   "papel": "neutra",
+   "especie": "celeste",
+   "afiliacoes": [
+    {
+     "org": "perugius-org"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "teletransporte",
+     "sistema": "magia-mt"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-mt-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "deus-humano",
+   "nome": "Deus Humano (Hitogami)",
+   "papel": "antagonista",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-mt-personagens",
+    "wp-mt"
+   ],
+   "tracos": [
+    "manipula o mundo e dá conselhos em sonhos"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "laplace",
+   "nome": "Laplace",
+   "papel": "lenda",
+   "especie": "demonio",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-mt-personagens",
+    "fd-mt-sete-poderes"
+   ],
+   "tracos": [
+    "instigador da guerra entre humanos e demônios"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "ruijerd",
+   "nome": "Ruijerd Superdia",
+   "papel": "aliado",
+   "especie": "superd",
+   "afiliacoes": [
+    {
+     "org": "dead-end"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-mt-personagens",
+    "wp-mt-t1"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "orsted",
+   "nome": "Orsted",
+   "papel": "neutro",
+   "especie": "dragao",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "Deus Dragão",
+     "sistema": "magia-mt"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-mt-personagens",
+    "fd-mt-sete-poderes"
+   ],
+   "tracos": [
+    "o centésimo Deus Dragão"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "pax",
+   "nome": "Pax Shirone",
+   "papel": "antagonista",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "irmão",
+     "id": "zanoba"
+    }
+   ],
+   "fontes": [
+    "wp-mt-personagens",
+    "wp-mt-t1"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "soldat",
+   "nome": "Soldat Heckler",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "stepped-leader"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-mt-personagens",
+    "wp-mt-t2"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "auber",
+   "nome": "Auber Corvette",
+   "papel": "antagonista",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "Imperador do Norte",
+     "sistema": "magia-mt"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-mt-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "reida",
+   "nome": "Reida Lia",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "Deusa da Água",
+     "sistema": "magia-mt"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-mt-personagens",
+    "fd-mt-sete-poderes"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "isolte",
+   "nome": "Isolte Cruel",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "Rainha da Água",
+     "sistema": "magia-mt"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-mt-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "gallus",
+   "nome": "Gallus Cleaner",
+   "papel": "antagonista",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-mt-t1"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "randolph",
+   "nome": "Randolph Marianne",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "Deus da Morte",
+     "sistema": "magia-mt"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "fd-mt-sete-poderes"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "aleksander",
+   "nome": "Aleksander Rybak",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "Deus do Norte",
+     "sistema": "magia-mt"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "fd-mt-sete-poderes"
+   ],
+   "genero": "m"
+  }
+ ]
+}

@@ -1,0 +1,89 @@
+{
+ "gatilhos": [
+  {
+   "id": "marvel-animacao:sentinelas",
+   "nivel": 3,
+   "universo": "marvel-animacao",
+   "nome": "os caçadores de mutantes",
+   "def": "humanos com medo constroem máquinas para caçar quem nasceu diferente",
+   "pais": [
+    "injustica-social"
+   ],
+   "exemplos": [
+    "xt-sentinelas",
+    "x97-bastion"
+   ],
+   "fontes": [
+    "wp-xtas"
+   ]
+  },
+  {
+   "id": "marvel-animacao:lider-inimigo",
+   "nivel": 3,
+   "universo": "marvel-animacao",
+   "nome": "o antigo inimigo no comando",
+   "def": "o vilão de antes recebe a liderança dos heróis",
+   "pais": [
+    "aliado-improvavel",
+    "heranca"
+   ],
+   "exemplos": [
+    "x97-magneto"
+   ],
+   "fontes": [
+    "wp-xtas"
+   ]
+  },
+  {
+   "id": "marvel-animacao:chefe-do-crime",
+   "nivel": 3,
+   "universo": "marvel-animacao",
+   "nome": "o chefe do crime",
+   "def": "um chefão manda vilões contra o herói para proteger seu império",
+   "pais": [
+    "vilao-revela-plano"
+   ],
+   "exemplos": [
+    "sp-tombstone",
+    "sp-guerra"
+   ],
+   "fontes": [
+    "wp-xtas"
+   ]
+  },
+  {
+   "id": "marvel-animacao:clone-e-filho",
+   "nivel": 3,
+   "universo": "marvel-animacao",
+   "nome": "o clone e o filho",
+   "def": "uma cópia criada por um vilão tem um filho que é levado para o futuro",
+   "pais": [
+    "segredo-de-familia",
+    "crianca-sob-cuidado"
+   ],
+   "exemplos": [
+    "x97-nathan"
+   ],
+   "fontes": [
+    "wp-xtas"
+   ]
+  },
+  {
+   "id": "marvel-animacao:fuga-em-massa",
+   "nivel": 3,
+   "universo": "marvel-animacao",
+   "nome": "a fuga em massa",
+   "def": "todos os vilões presos escapam de uma vez, e os heróis se juntam",
+   "pais": [
+    "ataque-surpresa",
+    "grupo-formado"
+   ],
+   "exemplos": [
+    "emh-fuga"
+   ],
+   "fontes": [
+    "wp-xtas"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,27 @@
+{
+ "especies": [
+  {
+   "id": "humano",
+   "nome": "humano",
+   "fontes": [
+    "wp-batman-ninja"
+   ]
+  },
+  {
+   "id": "gorila-telepata",
+   "nome": "gorila",
+   "descricao": "como Grodd",
+   "fontes": [
+    "wp-batman-ninja"
+   ]
+  },
+  {
+   "id": "macaco",
+   "nome": "macaco",
+   "descricao": "o exército de Grodd",
+   "fontes": [
+    "wp-batman-ninja"
+   ]
+  }
+ ]
+}

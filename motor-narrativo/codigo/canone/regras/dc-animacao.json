@@ -1,0 +1,110 @@
+{
+ "fontes": [],
+ "regras": [
+  {
+   "id": "sobrenatural",
+   "resposta": "sim: meta-humanos, alienígenas, demônios como Trigon e Etrigan, magia (Zatanna, Constantine) e Novos Deuses",
+   "fontes": [
+    "wp-dcau",
+    "wp-jovens-titas",
+    "wp-dcamu"
+   ],
+   "sistemas": [
+    "poderes-dc-animacao"
+   ]
+  },
+  {
+   "id": "fonte-do-poder",
+   "resposta": "cada série segue a sua: origem alienígena (Superman, Estelar, Miss Marte), herança demoníaca (Ravena), tecnologia (Ciborgue, o traje de Terry) e magia",
+   "fontes": [
+    "wp-dcau",
+    "wp-jovens-titas",
+    "wp-justica-jovem"
+   ],
+   "sistemas": [
+    "poderes-dc-animacao"
+   ]
+  },
+  {
+   "id": "aquisicao",
+   "resposta": "por nascença (alienígenas, a filha de Trigon), por acidente (Static) ou por herança do manto (Terry McGinnis recebe o de Bruce)",
+   "fontes": [
+    "wp-dcau",
+    "wp-jovens-titas"
+   ]
+  },
+  {
+   "id": "custo",
+   "resposta": "Ravena corre o risco de ser usada pelo pai; Miss Marte usa mal os poderes em Invasão; Wally morre salvando o mundo",
+   "fontes": [
+    "wp-jovens-titas",
+    "wp-justica-jovem"
+   ]
+  },
+  {
+   "id": "limites",
+   "resposta": "a fonte não descreve limites gerais; cada herói tem os seus",
+   "fontes": [
+    "wp-dcau",
+    "wp-jovens-titas"
+   ]
+  },
+  {
+   "id": "quem-pode",
+   "resposta": "meta-humanos, alienígenas, magos, ajudantes treinados pelos mentores",
+   "fontes": [
+    "wp-dcau",
+    "wp-justica-jovem"
+   ]
+  },
+  {
+   "id": "heranca",
+   "resposta": "os mantos passam adiante: Terry vira Batman, Dick vira Asa Noturna, Aqualad vira Aquaman; Aqualad é filho do Arraia Negra",
+   "fontes": [
+    "wp-dcau",
+    "wp-justica-jovem"
+   ]
+  },
+  {
+   "id": "tecnologia",
+   "resposta": "o traje do Batman do Futuro, o androide Zeta e o corpo de Ciborgue",
+   "fontes": [
+    "wp-dcau",
+    "wp-jovens-titas"
+   ]
+  },
+  {
+   "id": "morte",
+   "resposta": "definitiva em Justiça Jovem para Wally, que só volta em alucinações",
+   "fontes": [
+    "wp-justica-jovem"
+   ]
+  },
+  {
+   "id": "tempo-e-dimensoes",
+   "resposta": "Batman do Futuro se passa décadas adiante; os filmes animados terminam o primeiro arco com um reinício do universo e o segundo com a Crise nas Infinitas Terras",
+   "fontes": [
+    "wp-dcau",
+    "wp-dcamu"
+   ]
+  },
+  {
+   "id": "divindades",
+   "resposta": "Darkseid e Apokolips; o demônio Trigon",
+   "fontes": [
+    "wp-justica-jovem",
+    "wp-jovens-titas",
+    "wp-dcamu"
+   ]
+  },
+  {
+   "id": "especies",
+   "resposta": "humanos, meta-humanos, kryptonianos, marcianos, thanagarianos, tamaraneanos, atlantes, demônios e Novos Deuses",
+   "fontes": [
+    "wp-dcau",
+    "wp-justica-jovem",
+    "wp-jovens-titas"
+   ]
+  }
+ ]
+}

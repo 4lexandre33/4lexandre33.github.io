@@ -1,0 +1,80 @@
+{
+ "sistemas": [
+  {
+   "id": "joias-do-infinito",
+   "nome": "Joias do Infinito",
+   "recurso": "seis joias (Espaço, Mente, Realidade, Poder, Tempo e Alma)",
+   "regras": [
+    "quem reúne as seis na Manopla pode apagar metade da vida do universo com um estalo",
+    "a Joia da Alma só sai de Vormir pelo sacrifício de quem se ama"
+   ],
+   "limites": [
+    "usar todas juntas pode matar quem usa"
+   ],
+   "niveis": [],
+   "fontes": [
+    "wp-guerra-infinita",
+    "wp-ultimato"
+   ]
+  },
+  {
+   "id": "soro-supersoldado",
+   "nome": "soro do supersoldado",
+   "recurso": "força, resistência e cura",
+   "regras": [
+    "Erskine transforma Steve Rogers; a Hidra cria Soldados Invernais"
+   ],
+   "limites": [
+    "a última dose some com a morte de Erskine"
+   ],
+   "niveis": [],
+   "fontes": [
+    "wp-primeiro-vingador",
+    "wp-guerra-civil"
+   ]
+  },
+  {
+   "id": "tecnologia-stark",
+   "nome": "armaduras Stark",
+   "recurso": "voo, armas e reator arc",
+   "regras": [
+    "Tony constrói a primeira armadura numa caverna"
+   ],
+   "limites": [
+    "dependem do reator no peito de Tony"
+   ],
+   "niveis": [],
+   "fontes": [
+    "wp-homem-de-ferro"
+   ]
+  },
+  {
+   "id": "magia-mcu",
+   "nome": "magia das artes místicas",
+   "recurso": "feitiços, portais e a Dimensão Espelho",
+   "regras": [
+    "Strange lança um feitiço que faz o mundo esquecer quem é o Homem-Aranha"
+   ],
+   "limites": [
+    "um feitiço corrompido puxa gente de outros universos"
+   ],
+   "niveis": [],
+   "fontes": [
+    "wp-sem-volta"
+   ]
+  },
+  {
+   "id": "vibranium",
+   "nome": "vibranium e a erva-coração",
+   "recurso": "o metal de Wakanda e a erva que dá os poderes do Pantera Negra",
+   "regras": [
+    "quem come a erva ganha os poderes"
+   ],
+   "limites": [],
+   "niveis": [],
+   "fontes": [
+    "wp-pantera-negra"
+   ]
+  }
+ ]
+}

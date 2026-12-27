@@ -1,0 +1,99 @@
+{
+ "regras": [
+  {
+   "id": "sobrenatural",
+   "resposta": "pouco: Batman Ninja tem viagem no tempo por máquina e robôs-castelo gigantes; Justice Buster é ficção científica tecnológica",
+   "fontes": [
+    "wp-batman-ninja",
+    "fandompost-justice-buster"
+   ],
+   "sistemas": [
+    "poderes-dc-manga"
+   ]
+  },
+  {
+   "id": "fonte-do-poder",
+   "resposta": "tecnologia (o Motor do Terremoto, os robôs-castelo, o arsenal de Batman) e treino (ninjutsu)",
+   "fontes": [
+    "wp-batman-ninja",
+    "fandompost-justice-buster"
+   ],
+   "sistemas": [
+    "poderes-dc-manga"
+   ]
+  },
+  {
+   "id": "aquisicao",
+   "resposta": "Batman treina a família em ninjutsu; os vilões transformam os castelos em robôs; em Justice Buster, Batman amplia o arsenal",
+   "fontes": [
+    "wp-batman-ninja",
+    "fandompost-justice-buster"
+   ]
+  },
+  {
+   "id": "custo",
+   "resposta": "o Motor do Terremoto precisa de conversores de energia tirados de vários vilões",
+   "fontes": [
+    "wp-batman-ninja"
+   ]
+  },
+  {
+   "id": "limites",
+   "resposta": "Batman não tem superpoderes; depende de treino e equipamento",
+   "fontes": [
+    "wp-batman-ninja",
+    "fandompost-justice-buster"
+   ]
+  },
+  {
+   "id": "quem-pode",
+   "resposta": "quem domina tecnologia ou ninjutsu; Grodd comanda um exército de macacos",
+   "fontes": [
+    "wp-batman-ninja"
+   ]
+  },
+  {
+   "id": "heranca",
+   "resposta": "o Clã do Morcego guarda uma profecia sobre um ninja morcego estrangeiro",
+   "fontes": [
+    "wp-batman-ninja"
+   ]
+  },
+  {
+   "id": "tecnologia",
+   "resposta": "a máquina do tempo de Grodd, castelos que viram robôs e se fundem, e a armadura de alta tecnologia de Batman em Justice Buster",
+   "fontes": [
+    "wp-batman-ninja",
+    "fandompost-justice-buster"
+   ]
+  },
+  {
+   "id": "morte",
+   "resposta": "a fonte não registra mortes; Coringa e Arlequina perdem e recuperam a memória com flores especiais",
+   "fontes": [
+    "wp-batman-ninja"
+   ]
+  },
+  {
+   "id": "tempo-e-dimensoes",
+   "resposta": "o Motor do Terremoto leva Batman ao Japão feudal, aonde os vilões chegaram dois anos antes; todos voltam ao presente no fim",
+   "fontes": [
+    "wp-batman-ninja"
+   ]
+  },
+  {
+   "id": "divindades",
+   "resposta": "a fonte não descreve deuses; o \"Deus Morcego\" é uma fusão de macacos e morcegos",
+   "fontes": [
+    "wp-batman-ninja"
+   ]
+  },
+  {
+   "id": "especies",
+   "resposta": "humanos, o gorila Grodd e macacos",
+   "fontes": [
+    "wp-batman-ninja"
+   ]
+  }
+ ]
+}

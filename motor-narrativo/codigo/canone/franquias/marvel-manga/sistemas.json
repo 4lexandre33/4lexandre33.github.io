@@ -1,0 +1,21 @@
+{
+ "sistemas": [
+  {
+   "id": "poderes-manga",
+   "nome": "poderes",
+   "recurso": "picada de aranha, mutação, armaduras e sangue de vampiro",
+   "regras": [
+    "Yu ganha poderes de aranha com uma picada radioativa",
+    "a Síndrome Damon Hall atrapalha a segunda mutação de mutantes japoneses"
+   ],
+   "limites": [
+    "os poderes mal usados levam Yu a matar alguém"
+   ],
+   "niveis": [],
+   "fontes": [
+    "wp-spider-man-manga",
+    "wp-marvel-anime"
+   ]
+  }
+ ]
+}

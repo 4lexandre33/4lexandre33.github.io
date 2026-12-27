@@ -1,0 +1,103 @@
+{
+ "fontes": [],
+ "regras": [
+  {
+   "id": "sobrenatural",
+   "resposta": "sim: meta-humanos, magia, demônios, Novos Deuses, a Força de Aceleração e o espectro de luz dos Lanternas",
+   "fontes": [
+    "wp-dc-universo",
+    "wp-dc-eventos"
+   ],
+   "sistemas": [
+    "poderes-dc"
+   ]
+  },
+  {
+   "id": "fonte-do-poder",
+   "resposta": "o metagene, a magia, a manipulação genética, mutação, biônica, fisiologia alienígena (os kryptonianos tiram força do sol) e treino com equipamento",
+   "fontes": [
+    "wp-dc-universo"
+   ],
+   "sistemas": [
+    "poderes-dc"
+   ]
+  },
+  {
+   "id": "aquisicao",
+   "resposta": "muitos meta-humanos ativam o metagene; outros recebem poder de fora, como os vilões que vendem a alma a Neron ou quem é tocado pela Resina de Lázaro",
+   "fontes": [
+    "wp-dc-universo",
+    "wp-dc-eventos"
+   ]
+  },
+  {
+   "id": "custo",
+   "resposta": "vender a alma a Neron; a kryptonita enfraquece Superman; a Onda Gênese de Darkseid altera ou anula poderes",
+   "fontes": [
+    "wp-dc-eventos"
+   ]
+  },
+  {
+   "id": "limites",
+   "resposta": "os poderes dependem da fonte: os kryptonianos do sol, os velocistas da Força de Aceleração; Amanda Waller tenta tirar os poderes dos meta-humanos",
+   "fontes": [
+    "wp-dc-universo",
+    "wp-dc-eventos"
+   ]
+  },
+  {
+   "id": "quem-pode",
+   "resposta": "meta-humanos, alienígenas como kryptonianos e marcianos, amazonas, atlantes, magos e quem tem treino e equipamento",
+   "fontes": [
+    "wp-dc-universo"
+   ]
+  },
+  {
+   "id": "heranca",
+   "resposta": "os poderes kryptonianos vêm da espécie; o manto de herói passa adiante, como de Barry Allen para Wally West",
+   "fontes": [
+    "wp-dc-universo",
+    "wp-liga-justica"
+   ]
+  },
+  {
+   "id": "tecnologia",
+   "resposta": "há biônica e tecnologia alienígena, como a de Brainiac; Ciborgue é parte máquina",
+   "fontes": [
+    "wp-dc-universo",
+    "wp-dc-eventos",
+    "wp-liga-justica"
+   ]
+  },
+  {
+   "id": "morte",
+   "resposta": "a morte é frequentemente revertida: Batman parece morrer em 2008 e volta em 2010; Hal Jordan se sacrifica e vira o Espectro; a Força de Aceleração é a vida após a morte dos velocistas",
+   "fontes": [
+    "wp-dc-eventos",
+    "wp-dc-universo"
+   ]
+  },
+  {
+   "id": "tempo-e-dimensoes",
+   "resposta": "há um multiverso de Terras paralelas, fundido em 1985 e confirmado em 2015; Zero Hora e o Ponto de Ignição reescrevem a linha do tempo; existe o Multiverso Sombrio",
+   "fontes": [
+    "wp-dc-universo",
+    "wp-dc-eventos"
+   ]
+  },
+  {
+   "id": "divindades",
+   "resposta": "a Presença criou toda a realidade; os Monitores regiam o multiverso; os Novos Deuses de Nova Gênese e Apokolips são liderados pelo Pai Celestial e por Darkseid",
+   "fontes": [
+    "wp-dc-universo"
+   ]
+  },
+  {
+   "id": "especies",
+   "resposta": "kryptonianos, marcianos e marcianos brancos, amazonas, atlantes, gorilas telepatas, Guardiões do Universo, Khunds, Dominadores e Novos Deuses",
+   "fontes": [
+    "wp-dc-universo"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,119 @@
+{
+ "formato": 1,
+ "fontes": [
+  {
+   "id": "wp-gg",
+   "titulo": "Guilty Gear — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Guilty_Gear"
+  },
+  {
+   "id": "wp-gg1",
+   "titulo": "Guilty Gear (video game) — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Guilty_Gear_(video_game)"
+  },
+  {
+   "id": "wp-ggx",
+   "titulo": "Guilty Gear X — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Guilty_Gear_X"
+  },
+  {
+   "id": "wp-ggxx",
+   "titulo": "Guilty Gear XX — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Guilty_Gear_XX"
+  },
+  {
+   "id": "wp-gg2",
+   "titulo": "Guilty Gear 2: Overture — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Guilty_Gear_2:_Overture"
+  },
+  {
+   "id": "wp-ggxrd",
+   "titulo": "Guilty Gear Xrd — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Guilty_Gear_Xrd"
+  },
+  {
+   "id": "wp-ggst",
+   "titulo": "Guilty Gear Strive — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Guilty_Gear_Strive"
+  },
+  {
+   "id": "sk-ggdr-1",
+   "titulo": "Guilty Gear Strive: Dual Rulers episode 1 — Sportskeeda",
+   "url": "https://www.sportskeeda.com/anime/guilty-gear-strive-dual-rulers-episode-1-unika-crashes-ky-dizzy-s-wedding-sin-s-journey-begins"
+  },
+  {
+   "id": "sk-ggdr-2",
+   "titulo": "Guilty Gear Strive: Dual Rulers episode 2 review — Sportskeeda",
+   "url": "https://sportskeeda.com/anime/guilty-gear-strive-dual-rulers-episode-2-review-a-compelling-story-falls-short-delivery"
+  },
+  {
+   "id": "sk-ggdr-4",
+   "titulo": "Guilty Gear Strive: Dual Rulers episode 4 review — Sportskeeda",
+   "url": "https://www.sportskeeda.com/anime/guilty-gear-strive-dual-rulers-episode-4-review-sanzigen-stepped-bring-true-potential"
+  },
+  {
+   "id": "sk-ggdr-5",
+   "titulo": "Guilty Gear Strive: Dual Rulers episode 5 review — Sportskeeda",
+   "url": "https://www.sportskeeda.com/anime/guilty-gear-strive-dual-rulers-episode-5-review-sanzigen-brings-renewed-momentum-enhanced-quality-storytelling"
+  },
+  {
+   "id": "au-ggdr",
+   "titulo": "Guilty Gear Strive: Dual Rulers anime gets April 2025 release date — Automaton",
+   "url": "https://automaton-media.com/en/?p=43058"
+  }
+ ],
+ "obras": [
+  {
+   "id": "jogos",
+   "titulo": "Guilty Gear (1998), X, XX, 2: Overture, Xrd e Strive",
+   "tipo": "jogo",
+   "anos": "1998–2021",
+   "cont": "jogos"
+  },
+  {
+   "id": "anime",
+   "titulo": "Guilty Gear Strive: Dual Rulers (anime, 8 episódios)",
+   "tipo": "anime",
+   "anos": "2025",
+   "cont": "anime"
+  }
+ ],
+ "continuidades": [
+  {
+   "id": "jogos",
+   "nome": "jogos",
+   "canonicidade": "principal"
+  },
+  {
+   "id": "anime",
+   "nome": "anime Dual Rulers (depois de Strive)",
+   "canonicidade": "secundaria"
+  }
+ ],
+ "generos": [
+  "fantasia",
+  "acao",
+  "pos-apocalipse"
+ ],
+ "tags": [
+  "magia",
+  "tecnologia"
+ ],
+ "id": "guilty-gear",
+ "nome": "Guilty Gear",
+ "criadores": [
+  "Daisuke Ishiwatari",
+  "Arc System Works"
+ ],
+ "referencias": {
+  "arcos": [
+   "Guilty Gear",
+   "X e XX",
+   "Overture",
+   "Xrd e Strive"
+  ],
+  "fonte": "wp-gg",
+  "personagensNomeados": 39,
+  "personagensNomeadosNota": "nomes que aparecem nas páginas da série, dos jogos e nas resenhas do anime"
+ }
+}

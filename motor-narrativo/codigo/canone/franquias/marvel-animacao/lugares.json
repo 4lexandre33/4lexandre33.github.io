@@ -1,0 +1,82 @@
+{
+ "lugares": [
+  {
+   "id": "nova-york",
+   "nome": "Nova York",
+   "fontes": [
+    "wp-aranha-94"
+   ]
+  },
+  {
+   "id": "mansao-x",
+   "nome": "Mansão X",
+   "fontes": [
+    "wp-xtas"
+   ]
+  },
+  {
+   "id": "terra-selvagem",
+   "nome": "Terra Selvagem",
+   "fontes": [
+    "wp-xtas"
+   ]
+  },
+  {
+   "id": "genosha",
+   "nome": "Genosha",
+   "fontes": [
+    "wp-x-men-97"
+   ]
+  },
+  {
+   "id": "imperio-shiar",
+   "nome": "Império Shi'ar",
+   "fontes": [
+    "wp-xtas",
+    "wp-x-men-97"
+   ]
+  },
+  {
+   "id": "midtown",
+   "nome": "Escola Midtown",
+   "fontes": [
+    "wp-espetacular"
+   ]
+  },
+  {
+   "id": "universidade-es",
+   "nome": "Universidade Empire State",
+   "fontes": [
+    "wp-aranha-94"
+   ]
+  },
+  {
+   "id": "clarim",
+   "nome": "Clarim Diário",
+   "fontes": [
+    "wp-aranha-94"
+   ]
+  },
+  {
+   "id": "prisoes",
+   "nome": "as prisões (Cofre, Cubo, Casa Grande e Balsa)",
+   "fontes": [
+    "wp-emh"
+   ]
+  },
+  {
+   "id": "asgard",
+   "nome": "Asgard",
+   "fontes": [
+    "wp-emh"
+   ]
+  },
+  {
+   "id": "muspelheim",
+   "nome": "Muspelheim",
+   "fontes": [
+    "wp-emh"
+   ]
+  }
+ ]
+}

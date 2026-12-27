@@ -1,0 +1,22 @@
+{
+ "sistemas": [
+  {
+   "id": "poderes-dc-filmes",
+   "nome": "poderes",
+   "recurso": "origens variadas",
+   "regras": [
+    "Superman é kryptoniano",
+    "Shazam ganha poderes de um mago",
+    "Jaime Reyes se liga ao Escaravelho"
+   ],
+   "limites": [
+    "a kryptonita fere Superman"
+   ],
+   "niveis": [],
+   "fontes": [
+    "wp-batman-v-superman",
+    "wp-dceu"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,56 @@
+{
+ "especies": [
+  {
+   "id": "humano",
+   "nome": "raça não informada",
+   "descricao": "usado quando a fonte não diz a raça do personagem",
+   "fontes": [
+    "tvt-bns"
+   ]
+  },
+  {
+   "id": "jin",
+   "nome": "Jin",
+   "descricao": "parecidos com humanos; Tartaruga Negra",
+   "fontes": [
+    "wp-bns",
+    "tvt-bns"
+   ]
+  },
+  {
+   "id": "gon",
+   "nome": "Gon",
+   "descricao": "grandes e musculosos; Dragão Azul",
+   "fontes": [
+    "wp-bns",
+    "tvt-bns"
+   ]
+  },
+  {
+   "id": "lyn",
+   "nome": "Lyn",
+   "descricao": "pequenos, com orelhas de animal; Tigre Branco",
+   "fontes": [
+    "wp-bns",
+    "tvt-bns"
+   ]
+  },
+  {
+   "id": "yun",
+   "nome": "Yun",
+   "descricao": "graciosas, só mulheres; Pássaro Vermelhão",
+   "fontes": [
+    "wp-bns",
+    "tvt-bns"
+   ]
+  },
+  {
+   "id": "demonio",
+   "nome": "demônio",
+   "descricao": "vem do Reino Espiritual",
+   "fontes": [
+    "tvt-bns"
+   ]
+  }
+ ]
+}

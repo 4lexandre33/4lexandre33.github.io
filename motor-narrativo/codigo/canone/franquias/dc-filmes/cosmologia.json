@@ -1,0 +1,91 @@
+{
+ "eras": [
+  {
+   "id": "era-mitos",
+   "nome": "Os mitos antigos",
+   "ancora": "antes-da-obra",
+   "ordem": 1,
+   "descricao": "Themyscira e Atlântida existem escondidas antes dos heróis",
+   "fontes": [
+    "wp-dceu"
+   ]
+  },
+  {
+   "id": "primeira-guerra",
+   "nome": "Primeira Guerra Mundial",
+   "ancora": "obra",
+   "ordem": 2,
+   "descricao": "Diana deixa Themyscira",
+   "fontes": [
+    "wp-dceu"
+   ]
+  },
+  {
+   "id": "guerra-fria",
+   "nome": "Anos 1980",
+   "ancora": "obra",
+   "ordem": 3,
+   "descricao": "Diana enfrenta Maxwell Lord e a Mulher-Leopardo",
+   "fontes": [
+    "wp-dceu"
+   ]
+  },
+  {
+   "id": "dceu",
+   "nome": "DCEU (2013–2023)",
+   "ancora": "obra",
+   "ordem": 4,
+   "descricao": "de O Homem de Aço a Aquaman 2",
+   "fontes": [
+    "wp-dceu"
+   ]
+  },
+  {
+   "id": "dcu",
+   "nome": "DCU (desde 2025)",
+   "ancora": "obra",
+   "ordem": 5,
+   "descricao": "Capítulo Um: Deuses e Monstros",
+   "fontes": [
+    "wp-dceu",
+    "wp-superman-2025"
+   ]
+  }
+ ],
+ "planos": [
+  {
+   "id": "terra-dceu",
+   "nome": "Terra do DCEU",
+   "descricao": "o universo de 2013 a 2023",
+   "fontes": [
+    "wp-dceu"
+   ]
+  },
+  {
+   "id": "multiverso-flash",
+   "nome": "multiverso",
+   "descricao": "outras realidades que Barry visita ao voltar no tempo",
+   "fontes": [
+    "wp-dceu"
+   ]
+  },
+  {
+   "id": "universo-de-bolso",
+   "nome": "universo de bolso",
+   "descricao": "prisão de Lex Luthor no Superman de 2025",
+   "fontes": [
+    "wp-superman-2025"
+   ]
+  }
+ ],
+ "leis": [
+  {
+   "id": "reinicio-flash",
+   "nome": "The Flash reinicia a linha do tempo",
+   "descricao": "os produtores dizem que The Flash (2023) reinicia a linha do DCEU",
+   "fontes": [
+    "wp-dceu"
+   ]
+  }
+ ]
+}

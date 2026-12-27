@@ -1,0 +1,297 @@
+{
+ "personagens": [
+  {
+   "id": "batman",
+   "nome": "Batman (Bruce Wayne)",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "familia-batman"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-batman-ninja"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "joker",
+   "nome": "Coringa",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "ashigaru-coringa"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-batman-ninja"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "catwoman",
+   "nome": "Mulher-Gato",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-batman-ninja"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "harley",
+   "nome": "Arlequina",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-batman-ninja"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "alfred",
+   "nome": "Alfred",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "familia-batman"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-batman-ninja"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "grodd",
+   "nome": "Gorila Grodd",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-batman-ninja"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "nightwing",
+   "nome": "Asa Noturna",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "familia-batman"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-batman-ninja"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "robin",
+   "nome": "Robin (Damian Wayne)",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "familia-batman"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-batman-ninja"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "red-hood",
+   "nome": "Capuz Vermelho",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "familia-batman"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-batman-ninja"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "red-robin",
+   "nome": "Robin Vermelho",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "familia-batman"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-batman-ninja"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "deathstroke",
+   "nome": "Exterminador",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-batman-ninja"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "ivy",
+   "nome": "Hera Venenosa",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-batman-ninja"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "two-face",
+   "nome": "Duas-Caras",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-batman-ninja"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "penguin",
+   "nome": "Pinguim",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-batman-ninja"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "bane",
+   "nome": "Bane",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-batman-ninja"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "eian",
+   "nome": "Eian",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "cla-morcego"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-batman-ninja"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "monkichi",
+   "nome": "Monkichi",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-batman-ninja"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "monmi",
+   "nome": "Monmi",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-batman-ninja"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "batman-jb",
+   "nome": "Batman de Justice Buster",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "fandompost-justice-buster",
+    "abebooks-justice-buster"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "superman-jb",
+   "nome": "Superman (Clark Kent) de Justice Buster",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "whakoom-justice-buster"
+   ],
+   "genero": "m"
+  }
+ ]
+}

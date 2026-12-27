@@ -1,0 +1,93 @@
+{
+ "arcos": [
+  {
+   "id": "arco-fase-1",
+   "nome": "Fase Um",
+   "ordem": 1,
+   "obra": "mcu",
+   "eventos": [
+    "ev-tesseract",
+    "ev-supersoldado",
+    "ev-capitao-gelo",
+    "ev-tony-caverna",
+    "ev-stane",
+    "ev-steve-acorda",
+    "ev-loki-tesseract",
+    "ev-coulson-morre",
+    "ev-batalha-ny"
+   ],
+   "fontes": [
+    "wp-homem-de-ferro",
+    "wp-primeiro-vingador",
+    "wp-vingadores-2012"
+   ]
+  },
+  {
+   "id": "arco-fase-2",
+   "nome": "Fase Dois",
+   "ordem": 2,
+   "obra": "mcu",
+   "eventos": [
+    "ev-guardioes",
+    "ev-ultron-nasce",
+    "ev-visao-nasce",
+    "ev-sokovia",
+    "ev-novos-vingadores"
+   ],
+   "fontes": [
+    "wp-era-de-ultron",
+    "wp-guardioes"
+   ]
+  },
+  {
+   "id": "arco-fase-3",
+   "nome": "Fase Três",
+   "ordem": 3,
+   "obra": "mcu",
+   "eventos": [
+    "ev-lagos",
+    "ev-viena",
+    "ev-aeroporto",
+    "ev-siberia",
+    "ev-killmonger",
+    "ev-thanos-asgard",
+    "ev-vormir",
+    "ev-tita",
+    "ev-estalo",
+    "ev-thanos-morto",
+    "ev-assalto-tempo",
+    "ev-ultimato",
+    "ev-escudo"
+   ],
+   "fontes": [
+    "wp-guerra-civil",
+    "wp-pantera-negra",
+    "wp-guerra-infinita",
+    "wp-ultimato"
+   ]
+  },
+  {
+   "id": "arco-multiverso",
+   "nome": "Saga do Multiverso",
+   "ordem": 4,
+   "obra": "mcu",
+   "eventos": [
+    "ev-avt",
+    "ev-multiverso",
+    "ev-loki-sacrificio",
+    "ev-feitico",
+    "ev-may",
+    "ev-tres-peters",
+    "ev-void",
+    "ev-terra-10005-salva",
+    "ev-mutantes-mcu",
+    "ev-destino"
+   ],
+   "fontes": [
+    "wp-sem-volta",
+    "wp-loki-serie",
+    "wp-deadpool-wolverine"
+   ]
+  }
+ ]
+}

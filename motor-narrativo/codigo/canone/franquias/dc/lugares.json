@@ -1,0 +1,97 @@
+{
+ "lugares": [
+  {
+   "id": "metropolis",
+   "nome": "Metrópolis",
+   "fontes": [
+    "wp-dc-universo"
+   ]
+  },
+  {
+   "id": "gotham",
+   "nome": "Gotham",
+   "fontes": [
+    "wp-dc-universo"
+   ]
+  },
+  {
+   "id": "themyscira",
+   "nome": "Themyscira",
+   "fontes": [
+    "wp-dc-universo",
+    "wp-dc-eventos"
+   ]
+  },
+  {
+   "id": "atlantida",
+   "nome": "Atlântida",
+   "fontes": [
+    "wp-dc-universo"
+   ]
+  },
+  {
+   "id": "cidade-gorilas",
+   "nome": "Cidade dos Gorilas",
+   "fontes": [
+    "wp-dc-universo",
+    "wp-dc-eventos"
+   ]
+  },
+  {
+   "id": "apokolips",
+   "nome": "Apokolips",
+   "fontes": [
+    "wp-dc-universo"
+   ]
+  },
+  {
+   "id": "nova-genese",
+   "nome": "Nova Gênese",
+   "fontes": [
+    "wp-dc-universo"
+   ]
+  },
+  {
+   "id": "happy-harbor",
+   "nome": "montanha de Happy Harbor",
+   "fontes": [
+    "wp-liga-justica"
+   ]
+  },
+  {
+   "id": "satelite-jl",
+   "nome": "satélite da Liga",
+   "fontes": [
+    "wp-liga-justica"
+   ]
+  },
+  {
+   "id": "detroit",
+   "nome": "Detroit",
+   "fontes": [
+    "wp-liga-justica"
+   ]
+  },
+  {
+   "id": "torre-vigia",
+   "nome": "Torre de Vigia (Lua)",
+   "fontes": [
+    "wp-liga-justica"
+   ]
+  },
+  {
+   "id": "santuario",
+   "nome": "Santuário",
+   "fontes": [
+    "wp-dc-eventos"
+   ]
+  },
+  {
+   "id": "krypton",
+   "nome": "Krypton",
+   "fontes": [
+    "wp-dc-universo"
+   ]
+  }
+ ]
+}

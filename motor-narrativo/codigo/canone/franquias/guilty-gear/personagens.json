@@ -1,0 +1,686 @@
+{
+ "personagens": [
+  {
+   "id": "sol",
+   "nome": "Sol Badguy (Frederick Bulsara)",
+   "papel": "protagonista",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "Gear",
+     "sistema": "magia-gg"
+    },
+    {
+     "nome": "espada Outrage",
+     "sistema": "magia-gg"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-gg",
+    "wp-gg1"
+   ],
+   "tracos": [
+    "caçador de recompensas que virou Gear"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "ky",
+   "nome": "Ky Kiske",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "ordem-sagrada"
+    }
+   ],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "filho",
+     "id": "sin"
+    }
+   ],
+   "fontes": [
+    "wp-gg",
+    "wp-ggx",
+    "wp-gg2"
+   ],
+   "tracos": [
+    "rival de Sol, rei de Illyria"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "asuka",
+   "nome": "Asuka R. Kreutz (\"o Homem\")",
+   "papel": "antagonista",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "servos-do-homem"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Livro da Origem",
+     "sistema": "magia-gg"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-gg1",
+    "wp-ggst"
+   ],
+   "tracos": [
+    "criador dos Gears"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "aria",
+   "nome": "Aria Hale (Justice)",
+   "papel": "antagonista",
+   "especie": "gear",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "Gear de comando",
+     "sistema": "magia-gg"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-gg",
+    "wp-gg1"
+   ],
+   "tracos": [
+    "noiva perdida de Sol"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "testament",
+   "nome": "Testament",
+   "papel": "antagonista",
+   "especie": "gear",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-gg1"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "zato",
+   "nome": "Zato-1",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "a sombra Eddie",
+     "sistema": "magia-gg"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-gg",
+    "wp-gg1"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "venom",
+   "nome": "Venom",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "bolas de bilhar",
+     "sistema": "magia-gg"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-gg"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "johnny",
+   "nome": "Johnny",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "piratas-agua-viva"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Mist Finer",
+     "sistema": "magia-gg"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-gg",
+    "wp-ggx"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "millia",
+   "nome": "Millia Rage",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-gg1"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "may",
+   "nome": "May",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "piratas-agua-viva"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-gg1",
+    "wp-ggx"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "axl",
+   "nome": "Axl Low",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "namorada",
+     "nome": "Megumi"
+    }
+   ],
+   "fontes": [
+    "wp-gg1",
+    "wp-ggst"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "chipp",
+   "nome": "Chipp Zanuff",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-gg1"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "faust",
+   "nome": "Faust (Dr. Baldhead)",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-gg1",
+    "wp-ggx"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "kliff",
+   "nome": "Kliff Undersn",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-gg1",
+    "wp-ggx"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "potemkin",
+   "nome": "Potemkin",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-gg1"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "baiken",
+   "nome": "Baiken",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-gg1",
+    "sk-ggdr-1"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "dizzy",
+   "nome": "Dizzy",
+   "papel": "aliada",
+   "especie": "gear",
+   "afiliacoes": [
+    {
+     "org": "piratas-agua-viva"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Gear de comando",
+     "sistema": "magia-gg"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "filho",
+     "id": "sin"
+    }
+   ],
+   "fontes": [
+    "wp-ggx",
+    "sk-ggdr-1"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "robo-ky",
+   "nome": "Robo-Ky",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "agencia-pos-guerra"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-ggx",
+    "wp-ggxx"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "jam",
+   "nome": "Jam Kuradoberi",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-ggx"
+   ],
+   "tracos": [
+    "caçadora de recompensas e cozinheira"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "i-no",
+   "nome": "I-No",
+   "papel": "antagonista",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "servos-do-homem"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-ggxx",
+    "wp-ggst"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "zappa",
+   "nome": "Zappa",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-ggxx"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "bridget",
+   "nome": "Bridget",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-ggxx",
+    "sk-ggdr-2"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "sin",
+   "nome": "Sin Kiske",
+   "papel": "protagonista",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "meio humano, meio Gear",
+     "sistema": "magia-gg"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "pai",
+     "id": "ky"
+    },
+    {
+     "rel": "mãe",
+     "id": "dizzy"
+    }
+   ],
+   "fontes": [
+    "wp-gg2",
+    "sk-ggdr-1"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "izuna",
+   "nome": "Izuna",
+   "papel": "aliada",
+   "especie": "espirito",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-gg2"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "raven",
+   "nome": "Raven",
+   "papel": "antagonista",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "servos-do-homem"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-gg2",
+    "wp-ggxrd"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "valentine",
+   "nome": "Valentine",
+   "papel": "antagonista",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-gg2"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "paradigm",
+   "nome": "Dr. Paradigm",
+   "papel": "neutro",
+   "especie": "gear",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-gg2"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "ramlethal",
+   "nome": "Ramlethal Valentine",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-ggxrd"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "elphelt",
+   "nome": "Elphelt Valentine",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-ggxrd"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "bedman",
+   "nome": "Bedman",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-ggxrd"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "jack-o",
+   "nome": "Jack-O' Valentine",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-ggxrd",
+    "wp-ggst"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "leo",
+   "nome": "Leo Whitefang",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-ggxrd",
+    "wp-ggst"
+   ],
+   "tracos": [
+    "segundo rei de Illyria"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "happy-chaos",
+   "nome": "Happy Chaos",
+   "papel": "antagonista",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "a magia original",
+     "sistema": "magia-gg"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-ggst"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "nagoriyuki",
+   "nome": "Nagoriyuki",
+   "papel": "neutro",
+   "especie": "vampiro",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-ggst"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "giovanna",
+   "nome": "Giovanna",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "o espírito-lobo Rei",
+     "sistema": "magia-gg"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-ggst"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "goldlewis",
+   "nome": "Goldlewis Dickinson",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "g4"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "caixão U.M.A.",
+     "sistema": "magia-gg"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-ggst"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "vernon",
+   "nome": "Colin Vernon E. Groubitz",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "g4"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-ggst"
+   ],
+   "tracos": [
+    "presidente dos EUA"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "unika",
+   "nome": "Unika",
+   "papel": "antagonista",
+   "especie": "gear",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "golens",
+     "sistema": "magia-gg"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "sk-ggdr-1",
+    "sk-ggdr-5"
+   ],
+   "tracos": [
+    "quer exterminar os Gears; irmã mais nova de Sin"
+   ],
+   "cont": "anime",
+   "genero": "f"
+  },
+  {
+   "id": "nerville",
+   "nome": "Nerville",
+   "papel": "antagonista",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "sk-ggdr-5"
+   ],
+   "cont": "anime",
+   "genero": "m"
+  }
+ ]
+}

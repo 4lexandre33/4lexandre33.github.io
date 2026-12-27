@@ -1,0 +1,313 @@
+{
+ "termos": [
+  {
+   "id": "trouxa",
+   "termo": "trouxa",
+   "original": "Muggle",
+   "def": "pessoa sem magia",
+   "fontes": [
+    "wp-hp-serie"
+   ]
+  },
+  {
+   "id": "aborto",
+   "termo": "aborto",
+   "original": "Squib",
+   "def": "filho de bruxos sem magia, como Filch",
+   "fontes": [
+    "wp-hp-magia"
+   ]
+  },
+  {
+   "id": "sangue-puro",
+   "termo": "sangue-puro",
+   "original": "pure-blood",
+   "def": "bruxo de família só de bruxos",
+   "fontes": [
+    "wp-hp-serie"
+   ]
+  },
+  {
+   "id": "mestico",
+   "termo": "mestiço",
+   "original": "half-blood",
+   "def": "bruxo de família mista",
+   "fontes": [
+    "wp-hp-serie"
+   ]
+  },
+  {
+   "id": "nascido-trouxa",
+   "termo": "nascido trouxa",
+   "original": "Muggle-born",
+   "def": "bruxo filho de trouxas, como Hermione",
+   "fontes": [
+    "wp-hp-serie"
+   ]
+  },
+  {
+   "id": "varinha",
+   "termo": "varinha",
+   "original": "wand",
+   "def": "o instrumento de quase toda magia intencional",
+   "fontes": [
+    "wp-hp-magia"
+   ]
+  },
+  {
+   "id": "encantamento",
+   "termo": "encantamento",
+   "original": "incantation",
+   "def": "as palavras do feitiço, em latim modificado",
+   "fontes": [
+    "wp-hp-magia"
+   ]
+  },
+  {
+   "id": "avada-kedavra",
+   "termo": "Avada Kedavra",
+   "original": "avada kedavra",
+   "def": "a Maldição da Morte",
+   "fontes": [
+    "wp-hp-magia"
+   ]
+  },
+  {
+   "id": "crucio",
+   "termo": "Crucio",
+   "original": "crucio",
+   "def": "a Maldição Cruciatus, que causa dor intensa",
+   "fontes": [
+    "wp-hp-magia"
+   ]
+  },
+  {
+   "id": "imperio",
+   "termo": "Imperio",
+   "original": "imperio",
+   "def": "a Maldição Imperius, que controla a mente",
+   "fontes": [
+    "wp-hp-magia"
+   ]
+  },
+  {
+   "id": "aparatacao",
+   "termo": "Aparatação",
+   "original": "Apparition",
+   "def": "sumir de um lugar e surgir em outro",
+   "fontes": [
+    "wp-hp-magia"
+   ]
+  },
+  {
+   "id": "estrunchar",
+   "termo": "estrunchar",
+   "original": "splinching",
+   "def": "perder uma parte do corpo ao errar a Aparatação",
+   "fontes": [
+    "wp-hp-magia"
+   ]
+  },
+  {
+   "id": "horcrux",
+   "termo": "Horcrux",
+   "original": "Horcrux",
+   "def": "objeto com um pedaço da alma, que evita a morte",
+   "fontes": [
+    "wp-hp-serie",
+    "wp-hp-magia"
+   ]
+  },
+  {
+   "id": "reliquias-t",
+   "termo": "Relíquias da Morte",
+   "original": "Deathly Hallows",
+   "def": "três objetos que fariam do dono o senhor da morte",
+   "fontes": [
+    "wp-hp-serie",
+    "wp-hp-magia"
+   ]
+  },
+  {
+   "id": "pedra-ressurreicao",
+   "termo": "Pedra da Ressurreição",
+   "original": "Resurrection Stone",
+   "def": "deixa falar com os mortos, mas não os traz de volta",
+   "fontes": [
+    "wp-hp-magia"
+   ]
+  },
+  {
+   "id": "vira-tempo-t",
+   "termo": "Vira-Tempo",
+   "original": "Time-Turner",
+   "def": "o aparelho para voltar no tempo",
+   "fontes": [
+    "wp-hp-serie"
+   ]
+  },
+  {
+   "id": "patrono",
+   "termo": "Patrono",
+   "original": "Patronus",
+   "def": "o feitiço que repele dementadores",
+   "fontes": [
+    "wp-hp-serie",
+    "wp-hp3"
+   ]
+  },
+  {
+   "id": "ofidioglossia",
+   "termo": "Ofidioglossia",
+   "original": "Parseltongue",
+   "def": "a língua das cobras",
+   "fontes": [
+    "wp-hp-serie"
+   ]
+  },
+  {
+   "id": "penseira",
+   "termo": "Penseira",
+   "original": "Pensieve",
+   "def": "o objeto para ver memórias",
+   "fontes": [
+    "wp-hp-serie"
+   ]
+  },
+  {
+   "id": "sigilo-t",
+   "termo": "Estatuto de Sigilo",
+   "original": "Statute of Secrecy",
+   "def": "a lei de 1692 que esconde a magia",
+   "fontes": [
+    "wp-hp-magia"
+   ]
+  },
+  {
+   "id": "azkaban-t",
+   "termo": "Azkaban",
+   "original": "Azkaban",
+   "def": "a prisão dos bruxos",
+   "fontes": [
+    "wp-hp-magia"
+   ]
+  },
+  {
+   "id": "chapeu-seletor",
+   "termo": "Chapéu Seletor",
+   "original": "Sorting Hat",
+   "def": "o chapéu que escolhe a casa de cada aluno",
+   "fontes": [
+    "wp-hp1"
+   ]
+  },
+  {
+   "id": "quadribol",
+   "termo": "Quadribol",
+   "original": "Quidditch",
+   "def": "o esporte bruxo jogado em vassouras",
+   "fontes": [
+    "wp-hp1"
+   ]
+  },
+  {
+   "id": "apanhador",
+   "termo": "apanhador",
+   "original": "Seeker",
+   "def": "a posição de Harry no time",
+   "fontes": [
+    "wp-hp1"
+   ]
+  },
+  {
+   "id": "pedra-filosofal",
+   "termo": "Pedra Filosofal",
+   "original": "Philosopher's Stone",
+   "def": "a pedra que Quirrell quer roubar",
+   "fontes": [
+    "wp-hp1"
+   ]
+  },
+  {
+   "id": "polissuco",
+   "termo": "Poção Polissuco",
+   "original": "Polyjuice Potion",
+   "def": "a poção que Crouch Jr. usa para ser Moody",
+   "fontes": [
+    "wp-hp4"
+   ]
+  },
+  {
+   "id": "voto-perpetuo",
+   "termo": "Voto Perpétuo",
+   "original": "Unbreakable Vow",
+   "def": "a promessa mágica de Snape a Narcisa",
+   "fontes": [
+    "wp-hp6"
+   ]
+  },
+  {
+   "id": "felix-felicis",
+   "termo": "Felix Felicis",
+   "original": "Felix Felicis",
+   "def": "a poção da sorte",
+   "fontes": [
+    "wp-hp6"
+   ]
+  },
+  {
+   "id": "oclumencia",
+   "termo": "Oclumência",
+   "original": "Occlumency",
+   "def": "a defesa da mente que Snape ensina",
+   "fontes": [
+    "wp-hp5"
+   ]
+  },
+  {
+   "id": "sala-precisa",
+   "termo": "Sala Precisa",
+   "original": "Room of Requirement",
+   "def": "onde a Armada de Dumbledore treina",
+   "fontes": [
+    "wp-hp5"
+   ]
+  },
+  {
+   "id": "capa-invisibilidade",
+   "termo": "capa de invisibilidade",
+   "original": "invisibility cloak",
+   "def": "a capa do pai de Harry",
+   "fontes": [
+    "wp-hp1"
+   ]
+  },
+  {
+   "id": "espelho-ojesed",
+   "termo": "Espelho de Ojesed",
+   "original": "Mirror of Erised",
+   "def": "o espelho que mostra o maior desejo",
+   "fontes": [
+    "wp-hp1"
+   ]
+  },
+  {
+   "id": "varinha-varinhas",
+   "termo": "Varinha das Varinhas",
+   "original": "Elder Wand",
+   "def": "a varinha que se recusa a matar Harry",
+   "fontes": [
+    "wp-hp7"
+   ]
+  },
+  {
+   "id": "comensal",
+   "termo": "Comensal da Morte",
+   "original": "Death Eater",
+   "def": "seguidor de Voldemort",
+   "fontes": [
+    "wp-hp-serie"
+   ]
+  }
+ ]
+}

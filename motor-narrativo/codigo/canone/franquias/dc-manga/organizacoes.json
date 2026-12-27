@@ -1,0 +1,34 @@
+{
+ "organizacoes": [
+  {
+   "id": "cla-morcego",
+   "nome": "Clã do Morcego de Hida",
+   "lideres": [
+    "eian"
+   ],
+   "fontes": [
+    "wp-batman-ninja"
+   ]
+  },
+  {
+   "id": "familia-batman",
+   "nome": "família Batman",
+   "lideres": [
+    "batman"
+   ],
+   "fontes": [
+    "wp-batman-ninja"
+   ]
+  },
+  {
+   "id": "ashigaru-coringa",
+   "nome": "soldados ashigaru do Coringa",
+   "lideres": [
+    "joker"
+   ],
+   "fontes": [
+    "wp-batman-ninja"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,133 @@
+{
+ "organizacoes": [
+  {
+   "id": "vingadores",
+   "nome": "Vingadores",
+   "lideres": [
+    "capitao-america"
+   ],
+   "fontes": [
+    "wp-marvel-universo",
+    "wp-vingadores"
+   ]
+  },
+  {
+   "id": "x-men-org",
+   "nome": "X-Men",
+   "lideres": [
+    "xavier"
+   ],
+   "fontes": [
+    "wp-marvel-universo",
+    "wp-x-men"
+   ]
+  },
+  {
+   "id": "quarteto",
+   "nome": "Quarteto Fantástico",
+   "lideres": [
+    "reed"
+   ],
+   "fontes": [
+    "wp-marvel-universo"
+   ]
+  },
+  {
+   "id": "shield",
+   "nome": "S.H.I.E.L.D.",
+   "lideres": [
+    "nick-fury"
+   ],
+   "fontes": [
+    "wp-marvel-universo"
+   ]
+  },
+  {
+   "id": "hydra",
+   "nome": "Hidra",
+   "lideres": [
+    "caveira-vermelha"
+   ],
+   "fontes": [
+    "wp-marvel-universo"
+   ]
+  },
+  {
+   "id": "aim",
+   "nome": "I.M.A.",
+   "fontes": [
+    "wp-marvel-universo"
+   ]
+  },
+  {
+   "id": "defensores",
+   "nome": "Defensores",
+   "fontes": [
+    "wp-marvel-universo"
+   ]
+  },
+  {
+   "id": "guardioes",
+   "nome": "Guardiões da Galáxia",
+   "fontes": [
+    "wp-marvel-universo"
+   ]
+  },
+  {
+   "id": "mestres-do-mal",
+   "nome": "Mestres do Mal",
+   "lideres": [
+    "zemo"
+   ],
+   "fontes": [
+    "wp-marvel-universo",
+    "wp-vingadores"
+   ]
+  },
+  {
+   "id": "irmandade",
+   "nome": "Irmandade de Mutantes",
+   "lideres": [
+    "magneto"
+   ],
+   "fontes": [
+    "wp-marvel-universo",
+    "wp-x-men"
+   ]
+  },
+  {
+   "id": "clube-inferno",
+   "nome": "Clube do Inferno",
+   "lideres": [
+    "sebastian-shaw"
+   ],
+   "fontes": [
+    "wp-x-men"
+   ]
+  },
+  {
+   "id": "ordem-negra",
+   "nome": "Ordem Negra",
+   "fontes": [
+    "wp-marvel-universo"
+   ]
+  },
+  {
+   "id": "orchis",
+   "nome": "Orchis",
+   "fontes": [
+    "wp-x-men"
+   ]
+  },
+  {
+   "id": "hammer",
+   "nome": "M.A.R.T.E.L.O.",
+   "lideres": [
+    "norman-osborn"
+   ],
+   "fontes": [
+    "wp-marvel-eventos"
+   ]
+  }
+ ]
+}

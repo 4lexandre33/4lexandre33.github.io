@@ -1,0 +1,104 @@
+{
+ "formato": 1,
+ "fontes": [
+  {
+   "id": "wp-dceu",
+   "titulo": "DC Extended Universe",
+   "url": "https://en.wikipedia.org/wiki/DC_Extended_Universe"
+  },
+  {
+   "id": "wp-batman-v-superman",
+   "titulo": "Batman v Superman: Dawn of Justice",
+   "url": "https://en.wikipedia.org/wiki/Batman_v_Superman:_Dawn_of_Justice"
+  },
+  {
+   "id": "wp-trilogia-nolan",
+   "titulo": "The Dark Knight Trilogy",
+   "url": "https://en.wikipedia.org/wiki/The_Dark_Knight_Trilogy"
+  },
+  {
+   "id": "wp-superman-2025",
+   "titulo": "Superman (2025 film)",
+   "url": "https://en.wikipedia.org/wiki/Superman_(2025_film)"
+  }
+ ],
+ "obras": [
+  {
+   "id": "dceu",
+   "titulo": "DC Extended Universe",
+   "tipo": "filme",
+   "anos": "2013–2023",
+   "cont": "dceu"
+  },
+  {
+   "id": "dcu",
+   "titulo": "DC Universe",
+   "tipo": "filme",
+   "anos": "2025–",
+   "cont": "dcu"
+  },
+  {
+   "id": "nolan",
+   "titulo": "trilogia Cavaleiro das Trevas",
+   "tipo": "filme",
+   "anos": "2005–2012",
+   "cont": "nolan"
+  },
+  {
+   "id": "snyder",
+   "titulo": "Liga da Justiça de Zack Snyder",
+   "tipo": "filme",
+   "anos": "2021",
+   "cont": "snyder"
+  }
+ ],
+ "continuidades": [
+  {
+   "id": "dceu",
+   "nome": "DCEU",
+   "canonicidade": "principal"
+  },
+  {
+   "id": "dcu",
+   "nome": "DCU",
+   "canonicidade": "secundaria"
+  },
+  {
+   "id": "nolan",
+   "nome": "trilogia de Nolan",
+   "canonicidade": "secundaria"
+  },
+  {
+   "id": "snyder",
+   "nome": "corte de Snyder (universo um pouco diferente)",
+   "canonicidade": "secundaria"
+  }
+ ],
+ "generos": [
+  "super-herois",
+  "acao"
+ ],
+ "tags": [
+  "multiverso"
+ ],
+ "id": "dc-filmes",
+ "nome": "DC nos filmes (DCEU, DCU e outros)",
+ "criadores": [
+  "Warner Bros.",
+  "DC Studios",
+  "Zack Snyder",
+  "Christopher Nolan",
+  "James Gunn"
+ ],
+ "referencias": {
+  "arcos": [
+   "A formação da Liga",
+   "A expansão do DCEU",
+   "O fim do DCEU",
+   "Superman (2025)"
+  ],
+  "fonte": "wp-dceu",
+  "personagensNomeados": 81,
+  "personagensNomeadosNota": "elencos citados nas páginas do DCEU, de Batman vs Superman, da trilogia de Nolan e do Superman de 2025"
+ }
+}

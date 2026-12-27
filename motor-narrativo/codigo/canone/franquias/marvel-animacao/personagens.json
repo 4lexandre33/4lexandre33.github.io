@@ -1,0 +1,1074 @@
+{
+ "personagens": [
+  {
+   "id": "cyclops",
+   "nome": "Ciclope",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "x-men"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-xtas",
+    "wp-x-men-97"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "wolverine",
+   "nome": "Wolverine",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "x-men"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-xtas",
+    "wp-x-men-97"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "rogue",
+   "nome": "Vampira",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "x-men"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-xtas",
+    "wp-x-men-97"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "storm",
+   "nome": "Tempestade",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "x-men"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-xtas",
+    "wp-x-men-97"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "beast",
+   "nome": "Fera",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "x-men"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-xtas",
+    "wp-x-men-97"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "jubilee",
+   "nome": "Jubileu",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "x-men"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-xtas",
+    "wp-x-men-97"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "jean",
+   "nome": "Jean Grey",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "x-men"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-xtas",
+    "wp-x-men-97"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "gambit",
+   "nome": "Gambit",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "x-men"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-xtas",
+    "wp-x-men-97"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "xavier",
+   "nome": "Professor X",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "x-men"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-xtas",
+    "wp-x-men-97"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "morph",
+   "nome": "Morfo",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "x-men"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-xtas",
+    "wp-x-men-97"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "bishop",
+   "nome": "Bishop",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "x-men"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-x-men-97"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "nightcrawler",
+   "nome": "Noturno",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "x-men"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-x-men-97"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "magneto",
+   "nome": "Magneto",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "x-men"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-xtas",
+    "wp-x-men-97"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "apocalipse",
+   "nome": "Apocalipse",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-xtas"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "sinistro",
+   "nome": "Senhor Sinistro",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-xtas",
+    "wp-x-men-97"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "kelly",
+   "nome": "Senador Robert Kelly",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-xtas"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "shadow-king",
+   "nome": "Rei das Sombras",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-xtas"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "lady-deathstrike",
+   "nome": "Lady Letal",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-xtas"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "lilandra",
+   "nome": "Lilandra",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-xtas"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "gladiator",
+   "nome": "Gladiador",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-xtas"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "iceman",
+   "nome": "Homem de Gelo",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-xtas"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "madelyne",
+   "nome": "Madelyne Pryor",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-xtas",
+    "wp-x-men-97"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "nathan",
+   "nome": "Nathan (Cable)",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-x-men-97"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "bastion",
+   "nome": "Bastion",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "tolerancia-zero"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-x-men-97"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "shaw",
+   "nome": "Sebastian Shaw",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "conselho-genosha"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-x-men-97"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "emma",
+   "nome": "Emma Frost",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "conselho-genosha"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-x-men-97"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "peter-94",
+   "nome": "Peter Parker (Homem-Aranha, 1994)",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-aranha-94"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "mj",
+   "nome": "Mary Jane Watson",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-aranha-94"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "felicia",
+   "nome": "Felicia Hardy (Gata Negra)",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-aranha-94"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "harry-94",
+   "nome": "Harry Osborn",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-aranha-94"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "aunt-may",
+   "nome": "tia May",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-aranha-94"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "jameson",
+   "nome": "J. Jonah Jameson",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-aranha-94",
+    "wp-espetacular"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "kingpin",
+   "nome": "Rei do Crime (Wilson Fisk)",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-aranha-94"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "hobgoblin",
+   "nome": "Duende Macabro",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-aranha-94"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "doc-ock-94",
+   "nome": "Doutor Octopus",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-aranha-94"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "venom-94",
+   "nome": "Venom (Eddie Brock)",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-aranha-94"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "carnage",
+   "nome": "Carnificina",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-aranha-94"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "lizard-94",
+   "nome": "Lagarto (Curt Connors)",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-aranha-94"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "morbius",
+   "nome": "Michael Morbius",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-aranha-94"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "smythe",
+   "nome": "Alistair Smythe",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-aranha-94"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "peter-sp",
+   "nome": "Peter Parker (O Espetacular)",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-espetacular"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "gwen",
+   "nome": "Gwen Stacy",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-espetacular"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "harry-sp",
+   "nome": "Harry Osborn (O Espetacular)",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-espetacular"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "liz-sp",
+   "nome": "Liz Allan",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-espetacular"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "eddie-sp",
+   "nome": "Eddie Brock (Venom)",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-espetacular"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "norman-sp",
+   "nome": "Norman Osborn",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-espetacular"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "goblin-sp",
+   "nome": "Duende Verde",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-espetacular"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "tombstone",
+   "nome": "Tombstone",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "crime-tombstone"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-espetacular"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "hammerhead",
+   "nome": "Cabeça de Martelo",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "crime-tombstone"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-espetacular"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "octavius-sp",
+   "nome": "Otto Octavius (Mestre Planejador)",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-espetacular"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "connors-sp",
+   "nome": "Curt Connors",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-espetacular"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "silvermane",
+   "nome": "Silvermane",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-espetacular"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "mysterio",
+   "nome": "Mysterio",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-espetacular"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "kraven",
+   "nome": "Kraven, o Caçador",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-espetacular"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "homem-de-ferro",
+   "nome": "Homem de Ferro",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "vingadores"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-emh"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "hulk",
+   "nome": "Hulk",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "vingadores"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-emh"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "thor",
+   "nome": "Thor",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "vingadores"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-emh"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "homem-formiga",
+   "nome": "Homem-Formiga",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "vingadores"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-emh"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "wasp",
+   "nome": "Vespa",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "vingadores"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-emh"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "capitao",
+   "nome": "Capitão América",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "vingadores"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-emh"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "pantera",
+   "nome": "Pantera Negra",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "vingadores"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-emh"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "gaviao",
+   "nome": "Gavião Arqueiro",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "vingadores"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-emh"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "ms-marvel",
+   "nome": "Miss Marvel",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "vingadores"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-emh"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "visao",
+   "nome": "Visão",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "vingadores"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-emh"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "loki",
+   "nome": "Loki",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-emh"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "enchantress",
+   "nome": "Encantor",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "mestres-do-mal"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-emh"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "zemo",
+   "nome": "Barão Zemo",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "mestres-do-mal"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-emh"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "kang",
+   "nome": "Kang, o Conquistador",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-emh"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "ultron",
+   "nome": "Ultron",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-emh"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "doom",
+   "nome": "Doutor Destino",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-emh"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "galactus",
+   "nome": "Galactus",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-emh"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "surtur",
+   "nome": "Surtur",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-emh"
+   ],
+   "genero": "m"
+  }
+ ]
+}

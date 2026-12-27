@@ -1,0 +1,96 @@
+{
+ "especies": [
+  {
+   "id": "humano",
+   "nome": "humano",
+   "fontes": [
+    "wp-mcu"
+   ]
+  },
+  {
+   "id": "asgardiano",
+   "nome": "asgardiano",
+   "fontes": [
+    "wp-guerra-infinita"
+   ]
+  },
+  {
+   "id": "mutante",
+   "nome": "mutante",
+   "fontes": [
+    "wp-mcu",
+    "wp-x-men-filmes"
+   ]
+  },
+  {
+   "id": "sintezoide",
+   "nome": "sintezoide",
+   "descricao": "como o Visão",
+   "fontes": [
+    "wp-era-de-ultron"
+   ]
+  },
+  {
+   "id": "ia",
+   "nome": "inteligência artificial",
+   "descricao": "como Ultron e J.A.R.V.I.S.",
+   "fontes": [
+    "wp-era-de-ultron"
+   ]
+  },
+  {
+   "id": "titã",
+   "nome": "titã",
+   "descricao": "povo de Thanos",
+   "fontes": [
+    "wp-guerra-infinita"
+   ]
+  },
+  {
+   "id": "kree",
+   "nome": "Kree",
+   "descricao": "povo de Ronan",
+   "fontes": [
+    "wp-guardioes"
+   ]
+  },
+  {
+   "id": "chitauri",
+   "nome": "Chitauri",
+   "fontes": [
+    "wp-vingadores-2012"
+   ]
+  },
+  {
+   "id": "flora-colossus",
+   "nome": "Flora colossus",
+   "descricao": "espécie de Groot",
+   "fontes": [
+    "wp-guardioes"
+   ]
+  },
+  {
+   "id": "guaxinim",
+   "nome": "guaxinim modificado",
+   "descricao": "como Rocket",
+   "fontes": [
+    "wp-guardioes"
+   ]
+  },
+  {
+   "id": "luphomoid",
+   "nome": "luphomoid",
+   "descricao": "espécie de Gamora",
+   "fontes": [
+    "wp-guardioes"
+   ]
+  },
+  {
+   "id": "simbionte",
+   "nome": "simbionte",
+   "fontes": [
+    "wp-sem-volta"
+   ]
+  }
+ ]
+}

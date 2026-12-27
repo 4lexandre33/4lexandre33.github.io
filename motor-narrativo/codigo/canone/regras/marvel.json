@@ -1,0 +1,100 @@
+{
+ "fontes": [],
+ "regras": [
+  {
+   "id": "sobrenatural",
+   "resposta": "sim: mutantes, Inumanos, forças cósmicas (Poder Cósmico, Força Fênix), dimensões extras (Força Sombria, Força da Luz), magia e tecnologia avançada",
+   "fontes": [
+    "wp-marvel-universo"
+   ],
+   "sistemas": [
+    "poderes-marvel"
+   ]
+  },
+  {
+   "id": "fonte-do-poder",
+   "resposta": "várias: o gene X, a Névoa Terrígena, forças cósmicas, outras dimensões, magia e o gênio de inventores como Reed Richards",
+   "fontes": [
+    "wp-marvel-universo"
+   ],
+   "sistemas": [
+    "poderes-marvel"
+   ]
+  },
+  {
+   "id": "aquisicao",
+   "resposta": "mutantes nascem com o gene X e os poderes surgem em geral na puberdade; Inumanos passam pela Névoa Terrígena; outros poderes precisam de gatilhos como radiação",
+   "fontes": [
+    "wp-marvel-universo",
+    "wp-x-men"
+   ]
+  },
+  {
+   "id": "custo",
+   "resposta": "mutantes são temidos e caçados por humanos e por Sentinelas; a Dizimação tirou os poderes de cerca de 98% dos mutantes",
+   "fontes": [
+    "wp-x-men"
+   ]
+  },
+  {
+   "id": "limites",
+   "resposta": "os poderes costumam ser aleatórios, menos os psiônicos; alguns dependem de gatilho externo",
+   "fontes": [
+    "wp-marvel-universo"
+   ]
+  },
+  {
+   "id": "quem-pode",
+   "resposta": "mutantes, Eternos, Deviantes, Inumanos, deuses de panteões como o asgardiano e quem domina magia ou tecnologia",
+   "fontes": [
+    "wp-marvel-universo"
+   ]
+  },
+  {
+   "id": "heranca",
+   "resposta": "o gene X é herdado e os Celestiais criaram Eternos, Deviantes e mutantes ao mexer nos primeiros humanos",
+   "fontes": [
+    "wp-marvel-universo"
+   ]
+  },
+  {
+   "id": "tecnologia",
+   "resposta": "tecnologia muito avançada, de gênios como Reed Richards e de grupos como a I.M.A.; Ultron e o Visão são seres artificiais",
+   "fontes": [
+    "wp-marvel-universo",
+    "wp-vingadores"
+   ]
+  },
+  {
+   "id": "morte",
+   "resposta": "a morte nem sempre é definitiva: heróis parecem morrer em Massacre (Onslaught), e Xavier, morto em 2012, volta na era de Krakoa; o Magnum já foi morto várias vezes",
+   "fontes": [
+    "wp-marvel-eventos",
+    "wp-vingadores"
+   ]
+  },
+  {
+   "id": "tempo-e-dimensoes",
+   "resposta": "há um Multiverso de continuidades paralelas e o Omniverso; Kang viaja no tempo; universos colidem nas Guerras Secretas de 2015",
+   "fontes": [
+    "wp-marvel-universo",
+    "wp-marvel-eventos"
+   ]
+  },
+  {
+   "id": "divindades",
+   "resposta": "o Ser Acima de Todos criou o Multiverso, o Tribunal Vivo o equilibra, e há Celestiais, Galactus, Vigias, panteões asgardiano e olimpiano e a Senhora Morte",
+   "fontes": [
+    "wp-marvel-universo",
+    "wp-marvel-eventos"
+   ]
+  },
+  {
+   "id": "especies",
+   "resposta": "Kree, Skrulls, Shi'ar, Eternos, Deviantes, Inumanos, Homo mermanus, asgardianos, olimpianos e mutantes",
+   "fontes": [
+    "wp-marvel-universo"
+   ]
+  }
+ ]
+}

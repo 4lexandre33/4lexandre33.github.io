@@ -1,0 +1,1189 @@
+{
+ "personagens": [
+  {
+   "id": "superman",
+   "nome": "Superman (Henry Cavill)",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "liga"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-dceu",
+    "wp-batman-v-superman"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "batman",
+   "nome": "Batman (Ben Affleck)",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "liga"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-dceu",
+    "wp-batman-v-superman"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "wonder-woman",
+   "nome": "Mulher-Maravilha (Diana)",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "liga"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-dceu",
+    "wp-batman-v-superman"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "flash",
+   "nome": "Flash (Barry Allen)",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "liga"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-dceu"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "aquaman",
+   "nome": "Aquaman (Arthur Curry)",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "liga"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-dceu"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "cyborg",
+   "nome": "Ciborgue (Victor Stone)",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "liga"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-dceu"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "silas",
+   "nome": "Silas Stone",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-dceu"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "jonathan",
+   "nome": "Jonathan Kent",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-dceu"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "martha",
+   "nome": "Martha Kent",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-dceu",
+    "wp-batman-v-superman"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "lois",
+   "nome": "Lois Lane",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "planeta-diario"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-dceu",
+    "wp-batman-v-superman"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "lex",
+   "nome": "Lex Luthor (Jesse Eisenberg)",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "lexcorp"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-dceu",
+    "wp-batman-v-superman"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "alfred",
+   "nome": "Alfred",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-dceu",
+    "wp-batman-v-superman"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "gordon",
+   "nome": "Comissário Gordon",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-dceu"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "mera",
+   "nome": "Mera",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-dceu"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "henry",
+   "nome": "Henry Allen",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-dceu"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "lobo-estepe",
+   "nome": "Lobo da Estepe",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-dceu"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "perry",
+   "nome": "Perry White",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "planeta-diario"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-batman-v-superman"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "finch",
+   "nome": "Senadora June Finch",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-batman-v-superman"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "mercy",
+   "nome": "Mercy Graves",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "lexcorp"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-batman-v-superman"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "doomsday",
+   "nome": "Apocalypse (Doomsday)",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-batman-v-superman",
+    "wp-dceu"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "zod",
+   "nome": "General Zod",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-batman-v-superman",
+    "wp-dceu"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "waller",
+   "nome": "Amanda Waller",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "esquadrao"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-dceu"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "pistoleiro",
+   "nome": "Pistoleiro",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "esquadrao"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-dceu"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "harley",
+   "nome": "Arlequina",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "esquadrao"
+    },
+    {
+     "org": "aves-rapina"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-dceu"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "joker",
+   "nome": "Coringa (Jared Leto)",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-dceu"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "flag",
+   "nome": "Rick Flag",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "esquadrao"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-dceu"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "bumerangue",
+   "nome": "Capitão Bumerangue",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "esquadrao"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-dceu"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "vulko",
+   "nome": "Vulko",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-dceu"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "orm",
+   "nome": "Orm (Mestre do Oceano)",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-dceu"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "arraia",
+   "nome": "Arraia Negra",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-dceu"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "billy",
+   "nome": "Billy Batson (Shazam)",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-dceu"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "sivana",
+   "nome": "Dr. Sivana",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-dceu"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "canary",
+   "nome": "Canário Negro",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "aves-rapina"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-dceu"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "huntress",
+   "nome": "Caçadora",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "aves-rapina"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-dceu"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "montoya",
+   "nome": "Renee Montoya",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "aves-rapina"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-dceu"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "cassandra",
+   "nome": "Cassandra Cain",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "aves-rapina"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-dceu"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "mascara-negra",
+   "nome": "Máscara Negra",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-dceu"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "maxwell",
+   "nome": "Maxwell Lord",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-dceu"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "cheetah",
+   "nome": "Mulher-Leopardo (Barbara Minerva)",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-dceu"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "darkseid",
+   "nome": "Darkseid",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-dceu"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "desaad",
+   "nome": "DeSaad",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-dceu"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "granny",
+   "nome": "Vovó Bondade",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-dceu"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "cacador-marte",
+   "nome": "Caçador de Marte",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-dceu"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "iris",
+   "nome": "Iris West",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-dceu"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "pacificador",
+   "nome": "Pacificador",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "esquadrao"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-dceu"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "harcourt",
+   "nome": "Emilia Harcourt",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "esquadrao"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-dceu"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "adao-negro",
+   "nome": "Adão Negro",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-dceu"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "gaviao",
+   "nome": "Gavião Negro",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "sociedade-justica"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-dceu"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "esmaga-atomo",
+   "nome": "Esmaga-Átomo",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "sociedade-justica"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-dceu"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "cyclone",
+   "nome": "Ciclone",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "sociedade-justica"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-dceu"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "doutor-destino",
+   "nome": "Senhor Destino",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "sociedade-justica"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-dceu"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "mago-shazam",
+   "nome": "o mago Shazam",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-dceu"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "batman-keaton",
+   "nome": "Batman (Michael Keaton)",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-dceu"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "supergirl-flash",
+   "nome": "Supergirl (Sasha Calle)",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-dceu"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "jaime",
+   "nome": "Jaime Reyes (Besouro Azul)",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-dceu"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "batman-nolan",
+   "nome": "Bruce Wayne (Batman de Nolan)",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-trilogia-nolan"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "alfred-nolan",
+   "nome": "Alfred (Michael Caine)",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-trilogia-nolan"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "gordon-nolan",
+   "nome": "James Gordon (Gary Oldman)",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-trilogia-nolan"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "joker-nolan",
+   "nome": "Coringa (Heath Ledger)",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-trilogia-nolan"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "dent",
+   "nome": "Harvey Dent (Duas-Caras)",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-trilogia-nolan"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "bane-nolan",
+   "nome": "Bane",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-trilogia-nolan"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "catwoman-nolan",
+   "nome": "Mulher-Gato",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-trilogia-nolan"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "espantalho",
+   "nome": "Espantalho",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-trilogia-nolan"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "falcone",
+   "nome": "Carmine Falcone",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-trilogia-nolan"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "robin-nolan",
+   "nome": "Robin (John Blake)",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-trilogia-nolan"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "superman-dcu",
+   "nome": "Superman (David Corenswet)",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-superman-2025"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "lois-dcu",
+   "nome": "Lois Lane (2025)",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "planeta-diario"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-superman-2025"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "lex-dcu",
+   "nome": "Lex Luthor (Nicholas Hoult)",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-superman-2025"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "terrific",
+   "nome": "Senhor Incrível",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "gangue-justica"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-superman-2025"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "metamorpho",
+   "nome": "Metamorfo",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-superman-2025"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "guy",
+   "nome": "Guy Gardner (Lanterna Verde)",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "gangue-justica"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-superman-2025"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "kendra",
+   "nome": "Mulher-Gavião",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "gangue-justica"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-superman-2025"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "jimmy",
+   "nome": "Jimmy Olsen",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "planeta-diario"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-superman-2025"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "eve",
+   "nome": "Eve Teschmacher",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-superman-2025"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "angela",
+   "nome": "Engenheira (Angela Spica)",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-superman-2025"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "ultraman",
+   "nome": "Ultraman",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-superman-2025"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "krypto",
+   "nome": "Krypto",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-superman-2025"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "ghurkos",
+   "nome": "Vasil Ghurkos",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-superman-2025"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "malik",
+   "nome": "Malik Ali",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-superman-2025"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "jor-el",
+   "nome": "Jor-El",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-superman-2025"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "supergirl-dcu",
+   "nome": "Supergirl (Milly Alcock)",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-superman-2025"
+   ],
+   "genero": "f"
+  }
+ ]
+}

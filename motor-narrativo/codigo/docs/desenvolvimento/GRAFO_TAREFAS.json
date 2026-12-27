@@ -1,6 +1,6 @@
 {
  "versao": 1,
- "gerado": "2026-12-27T18:32:07.073Z",
+ "gerado": "2026-12-27T20:22:09.672Z",
  "estados": [
   "pendente",
   "pronta",
@@ -37918,9 +37918,15 @@
    "migracao": null,
    "rollback": "reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela",
    "estimativaComplexidade": 4,
-   "notas": null,
-   "estado": "pendente",
-   "evidencias": [],
+   "notas": "Blade & Soul ingerido: 25 personagens, 22 eventos, regras do mundo R; o anime é continuidade divergente a partir de ev-tomo.",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/cb/franquias-nucleo.test.js › CB-D02 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 20 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo",
+     "data": "2026-12-27"
+    }
+   ],
    "invariantes": [],
    "requisitos": [
     "REQ-CB-D"
@@ -37960,9 +37966,15 @@
    "migracao": null,
    "rollback": "reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela",
    "estimativaComplexidade": 4,
-   "notas": null,
-   "estado": "pendente",
-   "evidencias": [],
+   "notas": "Mushoku Tensei ingerido: 64 personagens, 35 eventos em 5 arcos, regras do mundo R (magia, Deuses, Mana).",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/cb/franquias-nucleo.test.js › CB-D03 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 40 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo",
+     "data": "2026-12-27"
+    }
+   ],
    "invariantes": [],
    "requisitos": [
     "REQ-CB-D"
@@ -38002,9 +38014,15 @@
    "migracao": null,
    "rollback": "reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela",
    "estimativaComplexidade": 4,
-   "notas": null,
-   "estado": "pendente",
-   "evidencias": [],
+   "notas": "Guilty Gear ingerido: 39 personagens, 31 eventos, regras do mundo R (magia como ciência, Gears).",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/cb/franquias-nucleo.test.js › CB-D04 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 30 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo",
+     "data": "2026-12-27"
+    }
+   ],
    "invariantes": [],
    "requisitos": [
     "REQ-CB-D"
@@ -38044,9 +38062,15 @@
    "migracao": null,
    "rollback": "reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela",
    "estimativaComplexidade": 4,
-   "notas": null,
-   "estado": "pendente",
-   "evidencias": [],
+   "notas": "Harry Potter ingerido: 62 personagens, 52 eventos em 7 arcos (um por livro), regras do mundo R.",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/cb/franquias-nucleo.test.js › CB-D05 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 60 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo",
+     "data": "2026-12-27"
+    }
+   ],
    "invariantes": [],
    "requisitos": [
     "REQ-CB-D"
@@ -38135,9 +38159,15 @@
    "migracao": null,
    "rollback": "reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela",
    "estimativaComplexidade": 4,
-   "notas": null,
-   "estado": "pendente",
-   "evidencias": [],
+   "notas": "Marvel (quadrinhos, Terra-616) ingerido: 135 personagens, 45 eventos em 5 arcos por era de eventos editoriais, regras do mundo R; consistência da base sem contradições.",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/cb/franquias-nucleo.test.js › CB-D07 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 80 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo",
+     "data": "2026-12-27"
+    }
+   ],
    "invariantes": [],
    "requisitos": [
     "REQ-CB-D"
@@ -38178,9 +38208,15 @@
    "migracao": null,
    "rollback": "reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela",
    "estimativaComplexidade": 4,
-   "notas": null,
-   "estado": "pendente",
-   "evidencias": [],
+   "notas": "Marvel nos filmes ingerido: MCU pela cronologia interna (Fases Um a Três e Saga do Multiverso), X-Men da Fox, Homem-Aranha de Raimi e de Webb; 118 personagens, 50 eventos, regras do mundo R.",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/cb/franquias-nucleo.test.js › CB-D08 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 60 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo",
+     "data": "2026-12-27"
+    }
+   ],
    "invariantes": [],
    "requisitos": [
     "REQ-CB-D"
@@ -38221,9 +38257,15 @@
    "migracao": null,
    "rollback": "reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela",
    "estimativaComplexidade": 4,
-   "notas": null,
-   "estado": "pendente",
-   "evidencias": [],
+   "notas": "Marvel em animação ingerido: X-Men (1992) e X-Men '97 numa continuidade, Homem-Aranha (1994), O Espetacular e Os Vingadores (EMH) cada um a sua; 72 personagens, 28 eventos, regras R.",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/cb/franquias-nucleo.test.js › CB-D09 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 40 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo",
+     "data": "2026-12-27"
+    }
+   ],
    "invariantes": [],
    "requisitos": [
     "REQ-CB-D"
@@ -38264,9 +38306,15 @@
    "migracao": null,
    "rollback": "reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela",
    "estimativaComplexidade": 4,
-   "notas": null,
-   "estado": "pendente",
-   "evidencias": [],
+   "notas": "Marvel em mangá ingerido: Spider-Man de Ikegami (Terra-70019) como principal, Marvel Anime da Madhouse como secundária e X-Men: The Manga sem divergência registrada; 36 personagens, 12 eventos, regras R.",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/cb/franquias-nucleo.test.js › CB-D10 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 15 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo",
+     "data": "2026-12-27"
+    }
+   ],
    "invariantes": [],
    "requisitos": [
     "REQ-CB-D"
@@ -38307,9 +38355,15 @@
    "migracao": null,
    "rollback": "reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela",
    "estimativaComplexidade": 4,
-   "notas": null,
-   "estado": "pendente",
-   "evidencias": [],
+   "notas": "DC (quadrinhos) ingerido: 98 personagens, 49 eventos em 5 arcos (de 1960 a 2026), regras R; os reboots (Crise, Novos 52, Renascimento, Infinite Frontier) são eras, e Terra-2, Terra-3 e Ponto de Ignição são continuidades.",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/cb/franquias-nucleo.test.js › CB-D11 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 80 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo",
+     "data": "2026-12-27"
+    }
+   ],
    "invariantes": [],
    "requisitos": [
     "REQ-CB-D"
@@ -38350,9 +38404,15 @@
    "migracao": null,
    "rollback": "reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela",
    "estimativaComplexidade": 4,
-   "notas": null,
-   "estado": "pendente",
-   "evidencias": [],
+   "notas": "DC nos filmes ingerido: DCEU pela cronologia interna (Primeira Guerra a 2023) como principal; DCU (Superman 2025), trilogia de Nolan e corte de Snyder à parte; 81 personagens, 28 eventos, regras R.",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/cb/franquias-nucleo.test.js › CB-D12 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 50 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo",
+     "data": "2026-12-27"
+    }
+   ],
    "invariantes": [],
    "requisitos": [
     "REQ-CB-D"
@@ -38393,9 +38453,15 @@
    "migracao": null,
    "rollback": "reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela",
    "estimativaComplexidade": 4,
-   "notas": null,
-   "estado": "pendente",
-   "evidencias": [],
+   "notas": "DC em animação ingerido: DCAU como principal; Justiça Jovem, Jovens Titãs (2003) e DCAMU/Tomorrowverse à parte; 62 personagens, 26 eventos, regras R.",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/cb/franquias-nucleo.test.js › CB-D13 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 40 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo",
+     "data": "2026-12-27"
+    }
+   ],
    "invariantes": [],
    "requisitos": [
     "REQ-CB-D"
@@ -38436,9 +38502,15 @@
    "migracao": null,
    "rollback": "reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela",
    "estimativaComplexidade": 4,
-   "notas": null,
-   "estado": "pendente",
-   "evidencias": [],
+   "notas": "DC em mangá ingerido: Batman Ninja como principal (10 eventos) e Batman: Justice Buster à parte; 20 personagens, regras R. Superman vs. Meshi e o mangá da Liga ficaram sem fonte acessível.",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/cb/franquias-nucleo.test.js › CB-D14 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 15 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo",
+     "data": "2026-12-27"
+    }
+   ],
    "invariantes": [],
    "requisitos": [
     "REQ-CB-D"
@@ -40158,9 +40230,15 @@
    "migracao": null,
    "rollback": "reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela",
    "estimativaComplexidade": 4,
-   "notas": null,
-   "estado": "pendente",
-   "evidencias": [],
+   "notas": "Blade & Soul no nível B: elenco 25/25, arcos com 5+ eventos, glossário 30+.",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/cb/franquias-aprofundamento.test.js › CB-E02 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas",
+     "data": "2026-12-27"
+    }
+   ],
    "invariantes": [],
    "requisitos": [
     "REQ-CB-E"
@@ -40199,9 +40277,15 @@
    "migracao": null,
    "rollback": "reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela",
    "estimativaComplexidade": 4,
-   "notas": null,
-   "estado": "pendente",
-   "evidencias": [],
+   "notas": "Mushoku Tensei no nível B: elenco 64/61, arcos com 5+ eventos, glossário 30+.",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/cb/franquias-aprofundamento.test.js › CB-E03 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas",
+     "data": "2026-12-27"
+    }
+   ],
    "invariantes": [],
    "requisitos": [
     "REQ-CB-E"
@@ -40240,9 +40324,15 @@
    "migracao": null,
    "rollback": "reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela",
    "estimativaComplexidade": 4,
-   "notas": null,
-   "estado": "pendente",
-   "evidencias": [],
+   "notas": "Guilty Gear no nível B: elenco 39/39; arco-gg completado com ev-justice-selada.",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/cb/franquias-aprofundamento.test.js › CB-E04 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas",
+     "data": "2026-12-27"
+    }
+   ],
    "invariantes": [],
    "requisitos": [
     "REQ-CB-E"
@@ -40281,9 +40371,15 @@
    "migracao": null,
    "rollback": "reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela",
    "estimativaComplexidade": 4,
-   "notas": null,
-   "estado": "pendente",
-   "evidencias": [],
+   "notas": "Harry Potter no nível B: elenco 62/62, filmes e Animais Fantásticos registrados como continuidades.",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/cb/franquias-aprofundamento.test.js › CB-E05 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas",
+     "data": "2026-12-27"
+    }
+   ],
    "invariantes": [],
    "requisitos": [
     "REQ-CB-E"
@@ -40369,9 +40465,15 @@
    "migracao": null,
    "rollback": "reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela",
    "estimativaComplexidade": 4,
-   "notas": null,
-   "estado": "pendente",
-   "evidencias": [],
+   "notas": "Marvel no nível B: elenco 135/135 (amostra das páginas de Vingadores, X-Men e eventos), Ultimate, Heroes Reborn e Era do Apocalipse com eventos próprios, glossário 30.",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/cb/franquias-aprofundamento.test.js › CB-E07 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas",
+     "data": "2026-12-27"
+    }
+   ],
    "invariantes": [],
    "requisitos": [
     "REQ-CB-E"
@@ -40410,9 +40512,15 @@
    "migracao": null,
    "rollback": "reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela",
    "estimativaComplexidade": 4,
-   "notas": null,
-   "estado": "pendente",
-   "evidencias": [],
+   "notas": "Marvel nos filmes no nível B: elenco 118/118, quatro arcos com 5+ eventos, as três continuidades secundárias com eventos próprios, glossário 31.",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/cb/franquias-aprofundamento.test.js › CB-E08 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas",
+     "data": "2026-12-27"
+    }
+   ],
    "invariantes": [],
    "requisitos": [
     "REQ-CB-E"
@@ -40451,9 +40559,15 @@
    "migracao": null,
    "rollback": "reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela",
    "estimativaComplexidade": 4,
-   "notas": null,
-   "estado": "pendente",
-   "evidencias": [],
+   "notas": "Marvel em animação no nível B: elenco 72/72, cinco arcos (um por série) com 5+ eventos, glossário 30.",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/cb/franquias-aprofundamento.test.js › CB-E09 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas",
+     "data": "2026-12-27"
+    }
+   ],
    "invariantes": [],
    "requisitos": [
     "REQ-CB-E"
@@ -40492,9 +40606,15 @@
    "migracao": null,
    "rollback": "reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela",
    "estimativaComplexidade": 4,
-   "notas": null,
-   "estado": "pendente",
-   "evidencias": [],
+   "notas": "Marvel em mangá no nível B: elenco 36/36, dois arcos com 6 eventos cada, glossário 30.",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/cb/franquias-aprofundamento.test.js › CB-E10 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas",
+     "data": "2026-12-27"
+    }
+   ],
    "invariantes": [],
    "requisitos": [
     "REQ-CB-E"
@@ -40533,9 +40653,15 @@
    "migracao": null,
    "rollback": "reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela",
    "estimativaComplexidade": 4,
-   "notas": null,
-   "estado": "pendente",
-   "evidencias": [],
+   "notas": "DC no nível B: elenco 98/98, cinco arcos com 5+ eventos, as três Terras com eventos próprios, glossário 31.",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/cb/franquias-aprofundamento.test.js › CB-E11 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas",
+     "data": "2026-12-27"
+    }
+   ],
    "invariantes": [],
    "requisitos": [
     "REQ-CB-E"
@@ -40574,9 +40700,15 @@
    "migracao": null,
    "rollback": "reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela",
    "estimativaComplexidade": 4,
-   "notas": null,
-   "estado": "pendente",
-   "evidencias": [],
+   "notas": "DC nos filmes no nível B: elenco 81/81, quatro arcos com 5+ eventos, glossário 30.",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/cb/franquias-aprofundamento.test.js › CB-E12 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas",
+     "data": "2026-12-27"
+    }
+   ],
    "invariantes": [],
    "requisitos": [
     "REQ-CB-E"
@@ -40615,9 +40747,15 @@
    "migracao": null,
    "rollback": "reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela",
    "estimativaComplexidade": 4,
-   "notas": null,
-   "estado": "pendente",
-   "evidencias": [],
+   "notas": "DC em animação no nível B: elenco 62/62, quatro arcos (um por obra) com 5+ eventos, glossário 30.",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/cb/franquias-aprofundamento.test.js › CB-E13 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas",
+     "data": "2026-12-27"
+    }
+   ],
    "invariantes": [],
    "requisitos": [
     "REQ-CB-E"
@@ -40656,9 +40794,15 @@
    "migracao": null,
    "rollback": "reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela",
    "estimativaComplexidade": 4,
-   "notas": null,
-   "estado": "pendente",
-   "evidencias": [],
+   "notas": "DC em mangá no nível B: elenco 20/20, arco de Batman Ninja com 10 eventos, glossário 30.",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/cb/franquias-aprofundamento.test.js › CB-E14 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas",
+     "data": "2026-12-27"
+    }
+   ],
    "invariantes": [],
    "requisitos": [
     "REQ-CB-E"

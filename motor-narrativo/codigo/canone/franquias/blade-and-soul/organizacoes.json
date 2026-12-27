@@ -1,0 +1,75 @@
+{
+ "organizacoes": [
+  {
+   "id": "hongmoon",
+   "nome": "Escola Hongmoon",
+   "lideres": [
+    "mestre-hong"
+   ],
+   "fontes": [
+    "tvt-bns"
+   ]
+  },
+  {
+   "id": "dominio-talus",
+   "nome": "Domínio Talus",
+   "lideres": [
+    "yunma-khan"
+   ],
+   "fontes": [
+    "tvt-bns"
+   ]
+  },
+  {
+   "id": "resistencia-skyhaven",
+   "nome": "Resistência Skyhaven",
+   "lideres": [
+    "yunma-fei"
+   ],
+   "fontes": [
+    "tvt-bns"
+   ]
+  },
+  {
+   "id": "exercito-stratus",
+   "nome": "Exército Stratus",
+   "lideres": [
+    "yonkai"
+   ],
+   "fontes": [
+    "tvt-bns"
+   ]
+  },
+  {
+   "id": "oito-mestres",
+   "nome": "Oito Mestres",
+   "fontes": [
+    "tvt-bns"
+   ]
+  },
+  {
+   "id": "guardioes",
+   "nome": "Guardiões",
+   "lideres": [
+    "jiwan"
+   ],
+   "fontes": [
+    "tvt-bns"
+   ]
+  },
+  {
+   "id": "imperio-param",
+   "nome": "Império Param",
+   "fontes": [
+    "wp-bns"
+   ]
+  },
+  {
+   "id": "gangue-prazer",
+   "nome": "Gangue do Prazer",
+   "fontes": [
+    "tvdb-bns-3"
+   ]
+  }
+ ]
+}

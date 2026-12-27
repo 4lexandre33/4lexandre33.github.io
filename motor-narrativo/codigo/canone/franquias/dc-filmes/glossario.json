@@ -1,0 +1,276 @@
+{
+ "termos": [
+  {
+   "id": "dceu-t",
+   "termo": "DCEU",
+   "original": "DC Extended Universe",
+   "def": "a franquia de 2013 a 2023",
+   "fontes": [
+    "wp-dceu"
+   ]
+  },
+  {
+   "id": "dcu-t",
+   "termo": "DCU",
+   "original": "DC Universe",
+   "def": "a franquia desde 2025",
+   "fontes": [
+    "wp-dceu",
+    "wp-superman-2025"
+   ]
+  },
+  {
+   "id": "deuses-monstros",
+   "termo": "Capítulo Um: Deuses e Monstros",
+   "original": "Chapter One: Gods and Monsters",
+   "def": "a primeira fase do DCU",
+   "fontes": [
+    "wp-dceu",
+    "wp-superman-2025"
+   ]
+  },
+  {
+   "id": "caixa-materna",
+   "termo": "Caixa Materna",
+   "original": "Mother Box",
+   "def": "o que os heróis caçam na Liga da Justiça",
+   "fontes": [
+    "wp-dceu"
+   ]
+  },
+  {
+   "id": "corte-snyder",
+   "termo": "Liga da Justiça de Zack Snyder",
+   "original": "Zack Snyder's Justice League",
+   "def": "a versão longa de 2021",
+   "fontes": [
+    "wp-dceu"
+   ]
+  },
+  {
+   "id": "kryptonita-t",
+   "termo": "kryptonita",
+   "original": "kryptonite",
+   "def": "fere Superman",
+   "fontes": [
+    "wp-batman-v-superman"
+   ]
+  },
+  {
+   "id": "lanca",
+   "termo": "lança de kryptonita",
+   "original": "kryptonite spear",
+   "def": "arma que mata o monstro",
+   "fontes": [
+    "wp-batman-v-superman"
+   ]
+  },
+  {
+   "id": "salve-martha",
+   "termo": "\"salve Martha\"",
+   "original": "\"save Martha\"",
+   "def": "o pedido que faz Batman parar",
+   "fontes": [
+    "wp-batman-v-superman"
+   ]
+  },
+  {
+   "id": "forca-tarefa-x",
+   "termo": "Força-Tarefa X",
+   "original": "Task Force X",
+   "def": "o Esquadrão Suicida",
+   "fontes": [
+    "wp-dceu"
+   ]
+  },
+  {
+   "id": "escaravelho",
+   "termo": "Escaravelho",
+   "original": "Scarab",
+   "def": "o que se liga a Jaime",
+   "fontes": [
+    "wp-dceu"
+   ]
+  },
+  {
+   "id": "tridente-negro",
+   "termo": "Tridente Negro",
+   "original": "Black Trident",
+   "def": "a arma do Arraia Negra",
+   "fontes": [
+    "wp-dceu"
+   ]
+  },
+  {
+   "id": "filhas-atlas",
+   "termo": "Filhas de Atlas",
+   "original": "Daughters of Atlas",
+   "def": "as vilãs de Shazam 2",
+   "fontes": [
+    "wp-dceu"
+   ]
+  },
+  {
+   "id": "fortaleza-t",
+   "termo": "Fortaleza da Solidão",
+   "original": "Fortress of Solitude",
+   "def": "refúgio de Superman",
+   "fontes": [
+    "wp-superman-2025"
+   ]
+  },
+  {
+   "id": "universo-bolso",
+   "termo": "universo de bolso",
+   "original": "pocket universe",
+   "def": "prisão de Luthor",
+   "fontes": [
+    "wp-superman-2025"
+   ]
+  },
+  {
+   "id": "martelo",
+   "termo": "Martelo da Borávia",
+   "original": "Hammer of Boravia",
+   "def": "o disfarce de Ultraman",
+   "fontes": [
+    "wp-superman-2025"
+   ]
+  },
+  {
+   "id": "gangue-t",
+   "termo": "Gangue da Justiça",
+   "original": "Justice Gang",
+   "def": "Lanterna Verde, Senhor Incrível e Mulher-Gavião",
+   "fontes": [
+    "wp-superman-2025"
+   ]
+  },
+  {
+   "id": "ultraman-t",
+   "termo": "Ultraman",
+   "original": "Ultraman",
+   "def": "clone de Superman feito por Luthor",
+   "fontes": [
+    "wp-superman-2025"
+   ]
+  },
+  {
+   "id": "homem-amanha",
+   "termo": "Man of Tomorrow",
+   "original": "Man of Tomorrow",
+   "def": "a continuação de 2027",
+   "fontes": [
+    "wp-superman-2025"
+   ]
+  },
+  {
+   "id": "trilogia-t",
+   "termo": "trilogia Cavaleiro das Trevas",
+   "original": "The Dark Knight Trilogy",
+   "def": "os três filmes de Nolan",
+   "fontes": [
+    "wp-trilogia-nolan"
+   ]
+  },
+  {
+   "id": "duas-caras",
+   "termo": "Duas-Caras",
+   "original": "Two-Face",
+   "def": "Harvey Dent",
+   "fontes": [
+    "wp-trilogia-nolan"
+   ]
+  },
+  {
+   "id": "metropolis-t",
+   "termo": "Metrópolis",
+   "original": "Metropolis",
+   "def": "a cidade de Superman",
+   "fontes": [
+    "wp-batman-v-superman"
+   ]
+  },
+  {
+   "id": "themyscira-t",
+   "termo": "Themyscira",
+   "original": "Themyscira",
+   "def": "a ilha das amazonas",
+   "fontes": [
+    "wp-dceu"
+   ]
+  },
+  {
+   "id": "atlantida-t",
+   "termo": "Atlântida",
+   "original": "Atlantis",
+   "def": "o reino de Aquaman",
+   "fontes": [
+    "wp-dceu"
+   ]
+  },
+  {
+   "id": "sociedade-t",
+   "termo": "Sociedade da Justiça",
+   "original": "Justice Society",
+   "def": "a equipe de Adão Negro",
+   "fontes": [
+    "wp-dceu"
+   ]
+  },
+  {
+   "id": "borávia-t",
+   "termo": "Borávia",
+   "original": "Boravia",
+   "def": "país que tenta invadir Jarhanpur",
+   "fontes": [
+    "wp-superman-2025"
+   ]
+  },
+  {
+   "id": "krypto-t",
+   "termo": "Krypto",
+   "original": "Krypto",
+   "def": "o cão de Superman",
+   "fontes": [
+    "wp-superman-2025"
+   ]
+  },
+  {
+   "id": "engenheira-t",
+   "termo": "Engenheira",
+   "original": "The Engineer",
+   "def": "Angela Spica",
+   "fontes": [
+    "wp-superman-2025"
+   ]
+  },
+  {
+   "id": "reinicio",
+   "termo": "reinício",
+   "original": "reset",
+   "def": "o que The Flash faz com o DCEU",
+   "fontes": [
+    "wp-dceu"
+   ]
+  },
+  {
+   "id": "dc-studios",
+   "termo": "DC Studios",
+   "original": "DC Studios",
+   "def": "o estúdio de James Gunn e Peter Safran",
+   "fontes": [
+    "wp-superman-2025"
+   ]
+  },
+  {
+   "id": "pos-creditos",
+   "termo": "cena pós-créditos",
+   "original": "post-credits scene",
+   "def": "onde Superman aparece em Adão Negro",
+   "fontes": [
+    "wp-dceu"
+   ]
+  }
+ ]
+}

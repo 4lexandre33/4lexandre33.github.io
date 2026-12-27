@@ -1,0 +1,39 @@
+{
+ "entradas": [
+  {
+   "id": "titas-novato",
+   "nome": "entrar como novato na Torre dos Titãs",
+   "modos": [
+    "insercao"
+   ],
+   "quando": "tt-slade",
+   "fontes": [
+    "wp-dcau"
+   ]
+  },
+  {
+   "id": "equipe-secreta",
+   "nome": "ser recrutado para a equipe secreta da Liga",
+   "modos": [
+    "insercao",
+    "reencarnacao"
+   ],
+   "quando": "yj-equipe",
+   "fontes": [
+    "wp-dcau"
+   ]
+  },
+  {
+   "id": "neo-gotham",
+   "nome": "morar em Neo-Gotham na época de Terry McGinnis",
+   "modos": [
+    "insercao",
+    "reencarnacao"
+   ],
+   "quando": "au-futuro",
+   "fontes": [
+    "wp-dcau"
+   ]
+  }
+ ]
+}

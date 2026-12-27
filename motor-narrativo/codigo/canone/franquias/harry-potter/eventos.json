@@ -1,0 +1,1376 @@
+{
+ "eventos": [
+  {
+   "id": "ev-fb1",
+   "titulo": "em 1926, Newt Scamander chega a Nova York com uma maleta ampliada cheia de criaturas; algumas escapam, e cresce a tensão entre bruxos e não-majs",
+   "ordem": 1,
+   "era": "era-grindelwald",
+   "participantes": [
+    "newt"
+   ],
+   "causas": [],
+   "gatilhos": [
+    "criatura-encontrada",
+    "monstro-solto"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-hp-animais"
+   ],
+   "lugar": "nova-york-1926",
+   "cont": "animais-fantasticos"
+  },
+  {
+   "id": "ev-fb2",
+   "titulo": "Grindelwald foge da prisão e reúne seguidores que querem os bruxos acima dos trouxas; Dumbledore pede a Newt que o detenha",
+   "ordem": 2,
+   "era": "era-grindelwald",
+   "participantes": [
+    "grindelwald",
+    "dumbledore",
+    "newt"
+   ],
+   "causas": [
+    "ev-fb1"
+   ],
+   "gatilhos": [
+    "inimigo-volta",
+    "pedido-de-ajuda"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-hp-animais"
+   ],
+   "cont": "animais-fantasticos"
+  },
+  {
+   "id": "ev-fb3",
+   "titulo": "cinco anos depois, Newt e os companheiros seguem lutando contra Grindelwald, a quem Dumbledore não pode enfrentar, rumo à Segunda Guerra",
+   "ordem": 3,
+   "era": "era-grindelwald",
+   "participantes": [
+    "newt",
+    "dumbledore",
+    "grindelwald"
+   ],
+   "causas": [
+    "ev-fb2"
+   ],
+   "gatilhos": [
+    "grande-guerra-final",
+    "restricao"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-hp-animais"
+   ],
+   "cont": "animais-fantasticos"
+  },
+  {
+   "id": "ev-potters",
+   "titulo": "Voldemort mata Lily e James Potter; o sacrifício de Lily protege o bebê Harry",
+   "ordem": 5,
+   "era": "era-primeira-guerra",
+   "participantes": [
+    "voldemort",
+    "lily",
+    "james",
+    "harry"
+   ],
+   "causas": [],
+   "gatilhos": [
+    "massacre-da-familia",
+    "sacrificio-por-ele"
+   ],
+   "muda": [
+    {
+     "personagem": "lily",
+     "campo": "vivo",
+     "valor": false
+    },
+    {
+     "personagem": "james",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-hp-serie",
+    "wp-hp1"
+   ]
+  },
+  {
+   "id": "ev-hagrid",
+   "titulo": "em 1991, no aniversário de onze anos, Hagrid conta a Harry, que vive com os Dursley, que ele é bruxo e o convida para Hogwarts",
+   "ordem": 10,
+   "era": "era-hogwarts",
+   "participantes": [
+    "harry",
+    "hagrid",
+    "vernon",
+    "petunia",
+    "dudley"
+   ],
+   "causas": [
+    "ev-potters"
+   ],
+   "gatilhos": [
+    "convite-para-escola",
+    "verdadeira-origem"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-hp1"
+   ],
+   "arco": "arco-pedra",
+   "lugar": "little-whinging"
+  },
+  {
+   "id": "ev-beco-diagonal",
+   "titulo": "no Beco Diagonal Harry compra varinha e a coruja Edwiges; no Expresso de Hogwarts fica amigo de Ron, conhece Hermione e briga com Draco",
+   "ordem": 11,
+   "era": "era-hogwarts",
+   "participantes": [
+    "harry",
+    "hagrid",
+    "ron",
+    "hermione",
+    "draco",
+    "hedwig"
+   ],
+   "causas": [
+    "ev-hagrid"
+   ],
+   "gatilhos": [
+    "primeiro-encontro-com-rival",
+    "grupo-formado"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-hp1"
+   ],
+   "arco": "arco-pedra",
+   "lugar": "beco-diagonal"
+  },
+  {
+   "id": "ev-seletor",
+   "titulo": "o Chapéu Seletor põe Harry, Ron e Hermione na Grifinória; Harry vira apanhador e antipatiza com Snape",
+   "ordem": 12,
+   "era": "era-hogwarts",
+   "participantes": [
+    "harry",
+    "ron",
+    "hermione",
+    "snape"
+   ],
+   "causas": [
+    "ev-beco-diagonal"
+   ],
+   "gatilhos": [
+    "iniciacao",
+    "exame-ou-prova"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-hp1"
+   ],
+   "arco": "arco-pedra",
+   "lugar": "hogwarts"
+  },
+  {
+   "id": "ev-troll",
+   "titulo": "Harry e Ron acham um cão de três cabeças guardando um alçapão e salvam Hermione de um trasgo; no Natal, Harry ganha a capa de invisibilidade do pai",
+   "ordem": 13,
+   "era": "era-hogwarts",
+   "participantes": [
+    "harry",
+    "ron",
+    "hermione"
+   ],
+   "causas": [
+    "ev-seletor"
+   ],
+   "gatilhos": [
+    "misterio",
+    "heranca"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-hp1"
+   ],
+   "arco": "arco-pedra",
+   "lugar": "hogwarts"
+  },
+  {
+   "id": "ev-quirrell",
+   "titulo": "Harry desce pelo alçapão e enfrenta Quirrell, possuído por Voldemort; Quirrell queima ao tocar Harry, e a Pedra Filosofal é destruída",
+   "ordem": 14,
+   "era": "era-hogwarts",
+   "participantes": [
+    "harry",
+    "quirrell",
+    "voldemort",
+    "dumbledore"
+   ],
+   "causas": [
+    "ev-troll"
+   ],
+   "gatilhos": [
+    "identidade-do-vilao",
+    "primeira-vitoria"
+   ],
+   "muda": [
+    {
+     "personagem": "quirrell",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-hp1"
+   ],
+   "arco": "arco-pedra",
+   "lugar": "hogwarts"
+  },
+  {
+   "id": "ev-dobby-aviso",
+   "titulo": "no verão de 1992, o elfo Dobby avisa Harry para não voltar a Hogwarts; Ron, Fred e Jorge o resgatam num carro voador",
+   "ordem": 20,
+   "era": "era-hogwarts",
+   "participantes": [
+    "dobby",
+    "harry",
+    "ron",
+    "fred",
+    "george"
+   ],
+   "causas": [
+    "ev-quirrell"
+   ],
+   "gatilhos": [
+    "carta-ou-mensagem",
+    "ameaca"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-hp2"
+   ],
+   "arco": "arco-camara",
+   "lugar": "little-whinging"
+  },
+  {
+   "id": "ev-petrificados",
+   "titulo": "a gata de Filch aparece petrificada junto a um aviso sobre a Câmara Secreta; Harry ouve uma voz nas paredes",
+   "ordem": 21,
+   "era": "era-hogwarts",
+   "participantes": [
+    "filch",
+    "harry"
+   ],
+   "causas": [
+    "ev-dobby-aviso"
+   ],
+   "gatilhos": [
+    "misterio",
+    "ataque-a-escola"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-hp2"
+   ],
+   "arco": "arco-camara",
+   "lugar": "hogwarts"
+  },
+  {
+   "id": "ev-ofidioglossia",
+   "titulo": "num clube de duelos, descobrem que Harry fala com cobras; Murta mostra o diário de Tom Riddle; Hermione é petrificada",
+   "ordem": 22,
+   "era": "era-hogwarts",
+   "participantes": [
+    "harry",
+    "myrtle",
+    "hermione",
+    "ron"
+   ],
+   "causas": [
+    "ev-petrificados"
+   ],
+   "gatilhos": [
+    "revelacao",
+    "diario-ou-registro"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-hp2"
+   ],
+   "arco": "arco-camara",
+   "lugar": "hogwarts"
+  },
+  {
+   "id": "ev-gina-levada",
+   "titulo": "o monstro é um basilisco; Gina é levada para a Câmara; Lockhart confessa ser uma fraude e o feitiço de memória dele se volta contra ele",
+   "ordem": 23,
+   "era": "era-hogwarts",
+   "participantes": [
+    "ginny",
+    "ron",
+    "harry",
+    "lockhart"
+   ],
+   "causas": [
+    "ev-ofidioglossia"
+   ],
+   "gatilhos": [
+    "sequestro",
+    "mascara-caida"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-hp2"
+   ],
+   "arco": "arco-camara",
+   "lugar": "camara-secreta"
+  },
+  {
+   "id": "ev-basilisco",
+   "titulo": "Tom Riddle revela ser Voldemort; Fawkes traz o Chapéu, de onde Harry tira a espada de Gryffindor, mata o basilisco e destrói o diário",
+   "ordem": 24,
+   "era": "era-hogwarts",
+   "participantes": [
+    "harry",
+    "voldemort",
+    "fawkes",
+    "ginny"
+   ],
+   "causas": [
+    "ev-gina-levada"
+   ],
+   "gatilhos": [
+    "duelo-decisivo",
+    "artefato-encontrado"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-hp2"
+   ],
+   "arco": "arco-camara",
+   "lugar": "camara-secreta"
+  },
+  {
+   "id": "ev-dobby-livre",
+   "titulo": "Harry engana Lúcio Malfoy e liberta Dobby",
+   "ordem": 25,
+   "era": "era-hogwarts",
+   "participantes": [
+    "harry",
+    "lucius",
+    "dobby"
+   ],
+   "causas": [
+    "ev-basilisco"
+   ],
+   "gatilhos": [
+    "escravidao",
+    "ganho"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-hp2"
+   ],
+   "arco": "arco-camara",
+   "lugar": "hogwarts"
+  },
+  {
+   "id": "ev-sirius-foge",
+   "titulo": "Harry vê a notícia da fuga de Sirius Black; Fudge manda Harry ficar no Beco Diagonal",
+   "ordem": 30,
+   "era": "era-hogwarts",
+   "participantes": [
+    "harry",
+    "fudge",
+    "sirius"
+   ],
+   "causas": [
+    "ev-dobby-livre"
+   ],
+   "gatilhos": [
+    "ameaca",
+    "rumor"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-hp3"
+   ],
+   "arco": "arco-azkaban",
+   "lugar": "beco-diagonal"
+  },
+  {
+   "id": "ev-patrono",
+   "titulo": "dementadores guardam Hogwarts, e Lupin ensina a Harry o Feitiço do Patrono",
+   "ordem": 31,
+   "era": "era-hogwarts",
+   "participantes": [
+    "lupin",
+    "harry"
+   ],
+   "causas": [
+    "ev-sirius-foge"
+   ],
+   "gatilhos": [
+    "treino-com-mestre"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-hp3"
+   ],
+   "arco": "arco-azkaban",
+   "lugar": "hogwarts"
+  },
+  {
+   "id": "ev-bicuco",
+   "titulo": "Draco é ferido pelo hipogrifo Bicuço, e Lúcio leva Hagrid a julgamento",
+   "ordem": 32,
+   "era": "era-hogwarts",
+   "participantes": [
+    "draco",
+    "hagrid",
+    "lucius",
+    "bicuço"
+   ],
+   "causas": [
+    "ev-patrono"
+   ],
+   "gatilhos": [
+    "falsa-acusacao"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-hp3"
+   ],
+   "arco": "arco-azkaban",
+   "lugar": "hogwarts"
+  },
+  {
+   "id": "ev-padrinho",
+   "titulo": "em Hogsmeade, Harry ouve que Sirius é padrinho dele e teria traído os pais",
+   "ordem": 33,
+   "era": "era-hogwarts",
+   "participantes": [
+    "harry",
+    "sirius"
+   ],
+   "causas": [
+    "ev-bicuco"
+   ],
+   "gatilhos": [
+    "revelacao",
+    "traicao-de-amigo"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-hp3"
+   ],
+   "arco": "arco-azkaban",
+   "lugar": "hogsmeade"
+  },
+  {
+   "id": "ev-casa-gritos",
+   "titulo": "na Casa dos Gritos, Sirius e Lupin revelam que Perebas é Pedro Pettigrew, o verdadeiro traidor, que foge",
+   "ordem": 34,
+   "era": "era-hogwarts",
+   "participantes": [
+    "sirius",
+    "lupin",
+    "pettigrew",
+    "harry",
+    "hermione",
+    "ron"
+   ],
+   "causas": [
+    "ev-padrinho"
+   ],
+   "gatilhos": [
+    "mascara-caida",
+    "identidade-do-vilao"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-hp3"
+   ],
+   "arco": "arco-azkaban",
+   "lugar": "casa-dos-gritos"
+  },
+  {
+   "id": "ev-vira-tempo",
+   "titulo": "Harry e Hermione usam o Vira-Tempo para salvar Sirius e Bicuço; Snape revela que Lupin é lobisomem, e Lupin se demite",
+   "ordem": 35,
+   "era": "era-hogwarts",
+   "participantes": [
+    "harry",
+    "hermione",
+    "sirius",
+    "bicuço",
+    "snape",
+    "lupin"
+   ],
+   "causas": [
+    "ev-casa-gritos"
+   ],
+   "gatilhos": [
+    "regressao-no-tempo",
+    "segredo-guardado"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-hp3"
+   ],
+   "arco": "arco-azkaban",
+   "lugar": "hogwarts"
+  },
+  {
+   "id": "ev-copa-mundial",
+   "titulo": "na Copa Mundial de Quadribol, mascarados parecidos com Comensais da Morte atacam",
+   "ordem": 40,
+   "era": "era-hogwarts",
+   "participantes": [
+    "harry",
+    "ron",
+    "hermione"
+   ],
+   "causas": [
+    "ev-vira-tempo"
+   ],
+   "gatilhos": [
+    "ataque-surpresa"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-hp4"
+   ],
+   "arco": "arco-calice"
+  },
+  {
+   "id": "ev-calice",
+   "titulo": "o Cálice de Fogo escolhe Harry como quarto campeão do Torneio Tribruxo, ao lado de Cedrico, Fleur e Krum",
+   "ordem": 41,
+   "era": "era-hogwarts",
+   "participantes": [
+    "harry",
+    "cedric",
+    "fleur",
+    "krum",
+    "dumbledore"
+   ],
+   "causas": [
+    "ev-copa-mundial"
+   ],
+   "gatilhos": [
+    "torneio",
+    "falsa-acusacao"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-hp4"
+   ],
+   "arco": "arco-calice",
+   "lugar": "hogwarts"
+  },
+  {
+   "id": "ev-dragao",
+   "titulo": "na primeira tarefa, Harry passa por um dragão voando na vassoura",
+   "ordem": 42,
+   "era": "era-hogwarts",
+   "participantes": [
+    "harry"
+   ],
+   "causas": [
+    "ev-calice"
+   ],
+   "gatilhos": [
+    "exame-ou-prova"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-hp4"
+   ],
+   "arco": "arco-calice",
+   "lugar": "hogwarts"
+  },
+  {
+   "id": "ev-lago",
+   "titulo": "com guelricho dado por Dobby, Harry salva Ron e Gabrielle do lago",
+   "ordem": 43,
+   "era": "era-hogwarts",
+   "participantes": [
+    "harry",
+    "dobby",
+    "ron",
+    "gabrielle"
+   ],
+   "causas": [
+    "ev-dragao"
+   ],
+   "gatilhos": [
+    "pedido-de-ajuda"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-hp4"
+   ],
+   "arco": "arco-calice",
+   "lugar": "hogwarts"
+  },
+  {
+   "id": "ev-cemiterio",
+   "titulo": "Harry e Cedrico tocam a Taça e vão parar num cemitério; Pettigrew mata Cedrico, e Voldemort volta ao corpo com o sangue de Harry",
+   "ordem": 44,
+   "era": "era-hogwarts",
+   "participantes": [
+    "harry",
+    "cedric",
+    "pettigrew",
+    "voldemort"
+   ],
+   "causas": [
+    "ev-lago"
+   ],
+   "gatilhos": [
+    "morte-de-amigo",
+    "inimigo-volta"
+   ],
+   "muda": [
+    {
+     "personagem": "cedric",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-hp4"
+   ],
+   "arco": "arco-calice",
+   "lugar": "cemiterio"
+  },
+  {
+   "id": "ev-crouch",
+   "titulo": "descobrem que Moody era Bartô Crouch Jr. disfarçado com Poção Polissuco; os dementadores lhe tiram a alma, e Dumbledore anuncia que Voldemort voltou",
+   "ordem": 45,
+   "era": "era-hogwarts",
+   "participantes": [
+    "crouch-jr",
+    "dumbledore",
+    "mcgonagall",
+    "snape"
+   ],
+   "causas": [
+    "ev-cemiterio"
+   ],
+   "gatilhos": [
+    "mascara-caida",
+    "revelacao"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-hp4"
+   ],
+   "arco": "arco-calice",
+   "lugar": "hogwarts"
+  },
+  {
+   "id": "ev-dementadores-dudley",
+   "titulo": "dementadores atacam Harry e Duda, e Harry os repele com o Patrono; a Ordem leva Harry ao Largo Grimmauld",
+   "ordem": 50,
+   "era": "era-hogwarts",
+   "participantes": [
+    "harry",
+    "dudley",
+    "sirius"
+   ],
+   "causas": [
+    "ev-crouch"
+   ],
+   "gatilhos": [
+    "ataque-surpresa",
+    "refugio-cai"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-hp5"
+   ],
+   "arco": "arco-ordem",
+   "lugar": "grimmauld"
+  },
+  {
+   "id": "ev-difamacao",
+   "titulo": "o Ministério de Fudge desacredita Harry e Dumbledore; Harry é julgado e absolvido",
+   "ordem": 51,
+   "era": "era-hogwarts",
+   "participantes": [
+    "harry",
+    "fudge",
+    "dumbledore"
+   ],
+   "causas": [
+    "ev-dementadores-dudley"
+   ],
+   "gatilhos": [
+    "falsa-acusacao",
+    "humilhacao-publica"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-hp5"
+   ],
+   "arco": "arco-ordem",
+   "lugar": "ministerio"
+  },
+  {
+   "id": "ev-armada",
+   "titulo": "Umbridge proíbe feitiços práticos de defesa, e o trio forma a Armada de Dumbledore na Sala Precisa",
+   "ordem": 52,
+   "era": "era-hogwarts",
+   "participantes": [
+    "umbridge",
+    "harry",
+    "ron",
+    "hermione",
+    "neville"
+   ],
+   "causas": [
+    "ev-difamacao"
+   ],
+   "gatilhos": [
+    "lei-injusta",
+    "grupo-formado"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-hp5"
+   ],
+   "arco": "arco-ordem",
+   "lugar": "hogwarts"
+  },
+  {
+   "id": "ev-umbridge-diretora",
+   "titulo": "Harry sonha com o ataque de Nagini a Arthur; Snape lhe ensina Oclumência; Umbridge acha a Armada, Dumbledore assume a culpa e foge, e Umbridge vira diretora",
+   "ordem": 53,
+   "era": "era-hogwarts",
+   "participantes": [
+    "harry",
+    "arthur",
+    "nagini",
+    "snape",
+    "umbridge",
+    "dumbledore"
+   ],
+   "causas": [
+    "ev-armada"
+   ],
+   "gatilhos": [
+    "golpe-de-estado",
+    "exilio"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-hp5"
+   ],
+   "arco": "arco-ordem",
+   "lugar": "hogwarts"
+  },
+  {
+   "id": "ev-centauros",
+   "titulo": "Hermione leva Umbridge à Floresta Proibida, onde os centauros a capturam",
+   "ordem": 54,
+   "era": "era-hogwarts",
+   "participantes": [
+    "hermione",
+    "umbridge",
+    "harry"
+   ],
+   "causas": [
+    "ev-umbridge-diretora"
+   ],
+   "gatilhos": [
+    "armadilha"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-hp5"
+   ],
+   "arco": "arco-ordem",
+   "lugar": "floresta-proibida"
+  },
+  {
+   "id": "ev-departamento-misterios",
+   "titulo": "no Ministério, Harry pega a profecia e é cercado por Comensais; Neville a quebra; Belatriz ataca Sirius, que cai pelo arco de pedra e morre; Dumbledore detém Voldemort",
+   "ordem": 55,
+   "era": "era-hogwarts",
+   "participantes": [
+    "harry",
+    "neville",
+    "lucius",
+    "bellatrix",
+    "sirius",
+    "voldemort",
+    "dumbledore"
+   ],
+   "causas": [
+    "ev-centauros"
+   ],
+   "gatilhos": [
+    "armadilha",
+    "morte-do-mentor"
+   ],
+   "muda": [
+    {
+     "personagem": "sirius",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-hp5"
+   ],
+   "arco": "arco-ordem",
+   "lugar": "ministerio"
+  },
+  {
+   "id": "ev-profecia",
+   "titulo": "Dumbledore conta que Trelawney fez a profecia sobre a criança que poderia vencer Voldemort",
+   "ordem": 56,
+   "era": "era-hogwarts",
+   "participantes": [
+    "dumbledore",
+    "harry",
+    "trelawney"
+   ],
+   "causas": [
+    "ev-departamento-misterios"
+   ],
+   "gatilhos": [
+    "profecia"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-hp5"
+   ],
+   "arco": "arco-ordem",
+   "lugar": "hogwarts"
+  },
+  {
+   "id": "ev-voto",
+   "titulo": "Narcisa convence Snape a fazer um Voto Perpétuo para proteger Draco, que cumpre uma missão de Voldemort em Hogwarts",
+   "ordem": 60,
+   "era": "era-hogwarts",
+   "participantes": [
+    "narcissa",
+    "snape",
+    "draco"
+   ],
+   "causas": [
+    "ev-profecia"
+   ],
+   "gatilhos": [
+    "juramento",
+    "ordem-imoral"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-hp6"
+   ],
+   "arco": "arco-principe"
+  },
+  {
+   "id": "ev-principe",
+   "titulo": "Harry brilha em Poções com o livro anotado pelo \"Príncipe Mestiço\" e ganha Felix Felicis; Dumbledore mostra memórias da infância de Voldemort e de como se fazem Horcruxes",
+   "ordem": 61,
+   "era": "era-hogwarts",
+   "participantes": [
+    "harry",
+    "slughorn",
+    "dumbledore"
+   ],
+   "causas": [
+    "ev-voto"
+   ],
+   "gatilhos": [
+    "diario-ou-registro",
+    "segredo-guardado"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-hp6"
+   ],
+   "arco": "arco-principe",
+   "lugar": "hogwarts"
+  },
+  {
+   "id": "ev-katie",
+   "titulo": "Katie Bell quase morre, Ron quase morre envenenado, e Harry fere Draco num duelo",
+   "ordem": 62,
+   "era": "era-hogwarts",
+   "participantes": [
+    "katie",
+    "ron",
+    "harry",
+    "draco"
+   ],
+   "causas": [
+    "ev-principe"
+   ],
+   "gatilhos": [
+    "assassino-entre-nos"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-hp6"
+   ],
+   "arco": "arco-principe",
+   "lugar": "hogwarts"
+  },
+  {
+   "id": "ev-snape-profecia",
+   "titulo": "Harry descobre que foi Snape quem contou a profecia a Voldemort; Dumbledore o defende",
+   "ordem": 63,
+   "era": "era-hogwarts",
+   "participantes": [
+    "harry",
+    "snape",
+    "dumbledore"
+   ],
+   "causas": [
+    "ev-katie"
+   ],
+   "gatilhos": [
+    "revelacao",
+    "lealdade-dividida"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-hp6"
+   ],
+   "arco": "arco-principe",
+   "lugar": "hogwarts"
+  },
+  {
+   "id": "ev-dumbledore-morre",
+   "titulo": "Dumbledore e Harry buscam uma Horcrux numa caverna; em Hogwarts, Draco desarma Dumbledore e Snape o mata, revelando-se o Príncipe Mestiço",
+   "ordem": 64,
+   "era": "era-hogwarts",
+   "participantes": [
+    "dumbledore",
+    "harry",
+    "draco",
+    "snape"
+   ],
+   "causas": [
+    "ev-snape-profecia"
+   ],
+   "gatilhos": [
+    "morte-do-mentor",
+    "traicao-do-mestre"
+   ],
+   "muda": [
+    {
+     "personagem": "dumbledore",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-hp6"
+   ],
+   "arco": "arco-principe",
+   "lugar": "hogwarts"
+  },
+  {
+   "id": "ev-funeral",
+   "titulo": "a Horcrux era falsa; no funeral de Dumbledore, Harry decide destruir as Horcruxes com Ron e Hermione",
+   "ordem": 65,
+   "era": "era-hogwarts",
+   "participantes": [
+    "harry",
+    "ron",
+    "hermione",
+    "ginny"
+   ],
+   "causas": [
+    "ev-dumbledore-morre"
+   ],
+   "gatilhos": [
+    "juramento",
+    "missao-recebida"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-hp6"
+   ],
+   "arco": "arco-principe",
+   "lugar": "hogwarts"
+  },
+  {
+   "id": "ev-sete-potters",
+   "titulo": "na fuga para a Toca, Comensais atacam e matam Olho-Tonto e Edwiges",
+   "ordem": 70,
+   "era": "era-hogwarts",
+   "participantes": [
+    "harry",
+    "moody",
+    "hedwig",
+    "george"
+   ],
+   "causas": [
+    "ev-funeral"
+   ],
+   "gatilhos": [
+    "ataque-surpresa",
+    "morte-de-amigo"
+   ],
+   "muda": [
+    {
+     "personagem": "moody",
+     "campo": "vivo",
+     "valor": false
+    },
+    {
+     "personagem": "hedwig",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-hp7"
+   ],
+   "arco": "arco-reliquias",
+   "lugar": "toca"
+  },
+  {
+   "id": "ev-ministerio-cai",
+   "titulo": "Voldemort toma o Ministério; o trio rouba o medalhão de Umbridge; Ron vai embora, volta e o destrói com a espada de Gryffindor",
+   "ordem": 71,
+   "era": "era-hogwarts",
+   "participantes": [
+    "voldemort",
+    "harry",
+    "ron",
+    "hermione",
+    "umbridge"
+   ],
+   "causas": [
+    "ev-sete-potters"
+   ],
+   "gatilhos": [
+    "golpe-de-estado",
+    "reconciliacao"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-hp7"
+   ],
+   "arco": "arco-reliquias",
+   "lugar": "ministerio"
+  },
+  {
+   "id": "ev-reliquias",
+   "titulo": "Xenófilo Lovegood explica as Relíquias da Morte e entrega o trio ao Ministério; eles vão presos para a Mansão Malfoy",
+   "ordem": 72,
+   "era": "era-hogwarts",
+   "participantes": [
+    "xenophilius",
+    "harry",
+    "ron",
+    "hermione"
+   ],
+   "causas": [
+    "ev-ministerio-cai"
+   ],
+   "gatilhos": [
+    "traicao-de-amigo",
+    "membro-capturado"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-hp7"
+   ],
+   "arco": "arco-reliquias",
+   "lugar": "mansao-malfoy"
+  },
+  {
+   "id": "ev-dobby-morre",
+   "titulo": "Belatriz tortura Hermione; Dobby ajuda os presos a fugir e morre",
+   "ordem": 73,
+   "era": "era-hogwarts",
+   "participantes": [
+    "bellatrix",
+    "hermione",
+    "dobby",
+    "harry"
+   ],
+   "causas": [
+    "ev-reliquias"
+   ],
+   "gatilhos": [
+    "sacrificio-por-ele"
+   ],
+   "muda": [
+    {
+     "personagem": "dobby",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-hp7"
+   ],
+   "arco": "arco-reliquias",
+   "lugar": "mansao-malfoy"
+  },
+  {
+   "id": "ev-gringotes",
+   "titulo": "o trio invade Gringotes atrás da taça de Lufa-Lufa; na batalha de Hogwarts, Hermione destrói a taça e Crabbe morre no fogo que destrói o diadema de Ravenclaw",
+   "ordem": 74,
+   "era": "era-hogwarts",
+   "participantes": [
+    "harry",
+    "ron",
+    "hermione",
+    "crabbe"
+   ],
+   "causas": [
+    "ev-dobby-morre"
+   ],
+   "gatilhos": [
+    "roubo",
+    "grande-guerra-final"
+   ],
+   "muda": [
+    {
+     "personagem": "crabbe",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-hp7"
+   ],
+   "arco": "arco-reliquias",
+   "lugar": "gringotes"
+  },
+  {
+   "id": "ev-snape-morre",
+   "titulo": "Voldemort manda Nagini ferir Snape de morte; as memórias de Snape revelam o plano de Dumbledore e que Harry virou uma Horcrux",
+   "ordem": 75,
+   "era": "era-hogwarts",
+   "participantes": [
+    "voldemort",
+    "nagini",
+    "snape",
+    "harry"
+   ],
+   "causas": [
+    "ev-gringotes"
+   ],
+   "gatilhos": [
+    "verdade-do-mundo",
+    "morte-anunciada"
+   ],
+   "muda": [
+    {
+     "personagem": "snape",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-hp7"
+   ],
+   "arco": "arco-reliquias",
+   "lugar": "hogwarts"
+  },
+  {
+   "id": "ev-harry-se-entrega",
+   "titulo": "Harry se entrega e recebe a Maldição da Morte; encontra Dumbledore num lugar de sonho e volta à vida; Neville mata Nagini e Molly mata Belatriz",
+   "ordem": 76,
+   "era": "era-hogwarts",
+   "participantes": [
+    "harry",
+    "voldemort",
+    "dumbledore",
+    "neville",
+    "nagini",
+    "molly",
+    "bellatrix"
+   ],
+   "causas": [
+    "ev-snape-morre"
+   ],
+   "gatilhos": [
+    "sacrificio-por-ele",
+    "morte-e-mundo-espiritual"
+   ],
+   "muda": [
+    {
+     "personagem": "harry",
+     "campo": "vivo",
+     "valor": false
+    },
+    {
+     "personagem": "harry",
+     "campo": "vivo",
+     "valor": true
+    },
+    {
+     "personagem": "nagini",
+     "campo": "vivo",
+     "valor": false
+    },
+    {
+     "personagem": "bellatrix",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-hp7"
+   ],
+   "arco": "arco-reliquias",
+   "lugar": "hogwarts",
+   "comoEspirito": [
+    "dumbledore"
+   ]
+  },
+  {
+   "id": "ev-voldemort-morre",
+   "titulo": "a Varinha das Varinhas se recusa a matar Harry, e a maldição de Voldemort volta contra ele e o mata",
+   "ordem": 77,
+   "era": "era-hogwarts",
+   "participantes": [
+    "harry",
+    "voldemort"
+   ],
+   "causas": [
+    "ev-harry-se-entrega"
+   ],
+   "gatilhos": [
+    "duelo-decisivo"
+   ],
+   "muda": [
+    {
+     "personagem": "voldemort",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-hp7"
+   ],
+   "arco": "arco-reliquias",
+   "lugar": "hogwarts"
+  },
+  {
+   "id": "ev-epilogo",
+   "titulo": "dezenove anos depois, Harry e Gina têm três filhos, Ron e Hermione têm Rosa e Hugo, e as famílias levam as crianças ao trem de Hogwarts",
+   "ordem": 80,
+   "era": "era-dezenove-anos",
+   "participantes": [
+    "harry",
+    "ginny",
+    "ron",
+    "hermione",
+    "rose",
+    "hugo"
+   ],
+   "causas": [
+    "ev-voldemort-morre"
+   ],
+   "gatilhos": [
+    "era-mudou",
+    "festa-ou-celebracao"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-hp7"
+   ]
+  },
+  {
+   "id": "ev-cc-sonserina",
+   "titulo": "Alvo Severo Potter vai para a Sonserina e fica amigo de Escórpio Malfoy; os dois sofrem bullying, e Astória morre de uma maldição de sangue",
+   "ordem": 81,
+   "era": "era-dezenove-anos",
+   "participantes": [
+    "albus-severus",
+    "scorpius",
+    "astoria",
+    "harry"
+   ],
+   "causas": [
+    "ev-epilogo"
+   ],
+   "gatilhos": [
+    "iniciacao",
+    "morte-de-quem-cuidava"
+   ],
+   "muda": [
+    {
+     "personagem": "astoria",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-hp-crianca"
+   ],
+   "lugar": "hogwarts",
+   "cont": "crianca-amaldicoada"
+  },
+  {
+   "id": "ev-cc-vira-tempo",
+   "titulo": "Delphi convence os meninos a usar um Vira-Tempo para salvar Cedrico; numa linha do tempo alterada, Voldemort venceu e Harry morreu, e Escórpio restaura a original",
+   "ordem": 82,
+   "era": "era-dezenove-anos",
+   "participantes": [
+    "delphi",
+    "albus-severus",
+    "scorpius",
+    "amos"
+   ],
+   "causas": [
+    "ev-cc-sonserina"
+   ],
+   "gatilhos": [
+    "regressao-no-tempo",
+    "efeito-borboleta"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-hp-crianca"
+   ],
+   "cont": "crianca-amaldicoada"
+  },
+  {
+   "id": "ev-cc-delphi",
+   "titulo": "Delphi prende os meninos no passado; Harry e os aliados vão atrás com o Vira-Tempo de Draco, detêm Delphi e a mandam para Azkaban; pai e filho se reconciliam no túmulo de Cedrico",
+   "ordem": 83,
+   "era": "era-dezenove-anos",
+   "participantes": [
+    "delphi",
+    "harry",
+    "draco",
+    "albus-severus",
+    "scorpius"
+   ],
+   "causas": [
+    "ev-cc-vira-tempo"
+   ],
+   "gatilhos": [
+    "identidade-do-vilao",
+    "reconciliacao"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-hp-crianca"
+   ],
+   "cont": "crianca-amaldicoada"
+  }
+ ]
+}

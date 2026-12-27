@@ -1,0 +1,40 @@
+{
+ "lugares": [
+  {
+   "id": "toquio",
+   "nome": "Tóquio",
+   "fontes": [
+    "wp-marvel-anime"
+   ]
+  },
+  {
+   "id": "escola-yu",
+   "nome": "escola de Yu",
+   "fontes": [
+    "wp-spider-man-manga"
+   ]
+  },
+  {
+   "id": "jornal",
+   "nome": "jornal onde Yu fotografa",
+   "fontes": [
+    "wp-spider-man-manga"
+   ]
+  },
+  {
+   "id": "usina-arc",
+   "nome": "usina de reator arc no Japão",
+   "fontes": [
+    "wp-marvel-anime"
+   ]
+  },
+  {
+   "id": "japao",
+   "nome": "Japão",
+   "fontes": [
+    "wp-spider-man-manga",
+    "wp-marvel-anime"
+   ]
+  }
+ ]
+}

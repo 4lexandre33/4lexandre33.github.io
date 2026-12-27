@@ -1,0 +1,119 @@
+{
+ "formato": 1,
+ "fontes": [
+  {
+   "id": "wp-mt",
+   "titulo": "Mushoku Tensei — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Mushoku_Tensei"
+  },
+  {
+   "id": "wp-mt-personagens",
+   "titulo": "List of Mushoku Tensei characters — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/List_of_Mushoku_Tensei_characters"
+  },
+  {
+   "id": "wp-mt-t1",
+   "titulo": "Mushoku Tensei (season 1) — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Mushoku_Tensei_(season_1)"
+  },
+  {
+   "id": "wp-mt-t2",
+   "titulo": "Mushoku Tensei (season 2) — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Mushoku_Tensei_(season_2)"
+  },
+  {
+   "id": "fd-mt-sete-poderes",
+   "titulo": "Seven Great Powers — Mushoku Tensei Wiki",
+   "url": "https://mushokutensei.fandom.com/wiki/Seven_Great_Powers"
+  },
+  {
+   "id": "fd-mt-cura",
+   "titulo": "Healing Magic — Mushoku Tensei Wiki",
+   "url": "https://mushokutensei.fandom.com/wiki/Healing_Magic"
+  }
+ ],
+ "obras": [
+  {
+   "id": "novel",
+   "titulo": "Mushoku Tensei (web novel e light novel, 26 volumes)",
+   "tipo": "light-novel",
+   "anos": "2012–2022",
+   "cont": "novel"
+  },
+  {
+   "id": "manga",
+   "titulo": "Mushoku Tensei (mangá de Yuka Fujikawa)",
+   "tipo": "manga",
+   "anos": "2014–",
+   "cont": "manga"
+  },
+  {
+   "id": "anime",
+   "titulo": "Mushoku Tensei (anime, Studio Bind)",
+   "tipo": "anime",
+   "anos": "2021–",
+   "cont": "anime"
+  },
+  {
+   "id": "dasoku",
+   "titulo": "Redundant Reincarnation (histórias paralelas)",
+   "tipo": "webnovel",
+   "anos": "2015–2017",
+   "cont": "novel"
+  }
+ ],
+ "continuidades": [
+  {
+   "id": "novel",
+   "nome": "web novel e light novel",
+   "canonicidade": "principal"
+  },
+  {
+   "id": "manga",
+   "nome": "mangá",
+   "canonicidade": "secundaria",
+   "semDivergenciaRegistrada": {
+    "fonte": "wp-mt",
+    "nota": "a fonte só registra a adaptação"
+   }
+  },
+  {
+   "id": "anime",
+   "nome": "anime",
+   "canonicidade": "secundaria",
+   "semDivergenciaRegistrada": {
+    "fonte": "wp-mt-t2",
+    "nota": "as páginas das temporadas resumem os episódios como adaptação da light novel"
+   }
+  }
+ ],
+ "generos": [
+  "isekai",
+  "fantasia",
+  "reencarnacao"
+ ],
+ "tags": [
+  "magia",
+  "reencarnacao"
+ ],
+ "id": "mushoku-tensei",
+ "nome": "Mushoku Tensei",
+ "nomesAlternativos": [
+  "無職転生",
+  "Mushoku Tensei: Jobless Reincarnation"
+ ],
+ "criadores": [
+  "Rifujin na Magonote"
+ ],
+ "referencias": {
+  "arcos": [
+   "Infância",
+   "Continente Demoníaco",
+   "Millis e a volta",
+   "Universidade",
+   "Labirinto"
+  ],
+  "fonte": "wp-mt-t1",
+  "personagensNomeados": 61
+ }
+}

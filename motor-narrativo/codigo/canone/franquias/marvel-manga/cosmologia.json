@@ -1,0 +1,73 @@
+{
+ "eras": [
+  {
+   "id": "era-quadrinhos",
+   "nome": "Os quadrinhos de origem",
+   "ancora": "antes-da-obra",
+   "ordem": 0,
+   "descricao": "o mangá e o anime adaptam personagens dos quadrinhos Marvel ao Japão",
+   "fontes": [
+    "wp-spider-man-manga",
+    "wp-marvel-anime"
+   ]
+  },
+  {
+   "id": "era-70",
+   "nome": "1970–1971",
+   "ancora": "obra",
+   "ordem": 1,
+   "descricao": "o Homem-Aranha japonês de Ikegami na Monthly Shōnen Magazine",
+   "fontes": [
+    "wp-spider-man-manga"
+   ]
+  },
+  {
+   "id": "era-90",
+   "nome": "1994",
+   "ancora": "obra",
+   "ordem": 2,
+   "descricao": "o mangá da série animada dos X-Men",
+   "fontes": [
+    "wp-x-men-manga"
+   ]
+  },
+  {
+   "id": "era-madhouse",
+   "nome": "2010–2011",
+   "ancora": "obra",
+   "ordem": 3,
+   "descricao": "as quatro séries do Marvel Anime, todas passadas no Japão",
+   "fontes": [
+    "wp-marvel-anime"
+   ]
+  }
+ ],
+ "planos": [
+  {
+   "id": "terra-70019",
+   "nome": "Terra-70019",
+   "descricao": "o Japão do Homem-Aranha de Yu Komori",
+   "fontes": [
+    "wp-spider-man-manga"
+   ]
+  },
+  {
+   "id": "japao-madhouse",
+   "nome": "Japão do Marvel Anime",
+   "descricao": "um universo paralelo onde Homem de Ferro, Wolverine, X-Men e Blade vão ao Japão",
+   "fontes": [
+    "wp-marvel-anime"
+   ]
+  }
+ ],
+ "leis": [
+  {
+   "id": "culpa-do-heroi",
+   "nome": "culpa que move o herói",
+   "descricao": "Yu Komori vira justiceiro por culpa depois de matar alguém sem querer",
+   "fontes": [
+    "wp-spider-man-manga"
+   ]
+  }
+ ]
+}

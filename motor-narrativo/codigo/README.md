@@ -696,6 +696,10 @@ entidade
 - Fantasma, robô e dragão existem nos dados e nos testes, mas não aparecem no piloto, que só tem o universo Jujutsu.
 - Fome e sono das pessoas existem como atributos, mas o enredo ainda não os move.
 
+## v5.91.0 · Programa CB: Marvel, DC, Harry Potter e mais
+
+Agora há 54 franquias na base. Marvel e DC entram separadas em quadrinhos, filmes, animação e mangá, e cada série, filme ou linha paralela é uma continuidade. Blade & Soul, Mushoku Tensei, Guilty Gear e Harry Potter também chegaram ao nível aprofundado.
+
 ## v5.90.0 · Programa CB: regras do mundo, Cowboy Bebop e Matrix
 
 Grafo novo, com 166 tarefas, para as franquias pedidas em 27/12. As regras do mundo de todas as franquias estão em canone/regras/, e Cowboy Bebop e Matrix já estão na base.

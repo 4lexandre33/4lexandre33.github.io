@@ -1,0 +1,101 @@
+{
+ "formato": 1,
+ "fontes": [
+  {
+   "id": "wp-dc-universo",
+   "titulo": "DC Universe — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/DC_Universe"
+  },
+  {
+   "id": "wp-dc-eventos",
+   "titulo": "List of DC Comics crossover events — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/List_of_DC_Comics_crossover_events"
+  },
+  {
+   "id": "wp-liga-justica",
+   "titulo": "Justice League — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Justice_League"
+  }
+ ],
+ "obras": [
+  {
+   "id": "hq-dc",
+   "titulo": "quadrinhos da Terra principal",
+   "tipo": "quadrinho",
+   "anos": "1940–",
+   "cont": "terra-principal"
+  },
+  {
+   "id": "terra-2-hq",
+   "titulo": "histórias da Terra-2",
+   "tipo": "quadrinho",
+   "anos": "1961–",
+   "cont": "terra-2"
+  },
+  {
+   "id": "terra-3-hq",
+   "titulo": "histórias da Terra-3",
+   "tipo": "quadrinho",
+   "anos": "1964–",
+   "cont": "terra-3"
+  },
+  {
+   "id": "flashpoint",
+   "titulo": "Ponto de Ignição",
+   "tipo": "quadrinho",
+   "anos": "2011–",
+   "cont": "ponto-de-ignicao"
+  }
+ ],
+ "continuidades": [
+  {
+   "id": "terra-principal",
+   "nome": "Nova Terra / Terra Principal",
+   "canonicidade": "principal",
+   "nota": "os reboots de 1985, 2011, 2016 e 2021 são eras desta continuidade"
+  },
+  {
+   "id": "terra-2",
+   "nome": "Terra-2",
+   "canonicidade": "secundaria"
+  },
+  {
+   "id": "terra-3",
+   "nome": "Terra-3",
+   "canonicidade": "secundaria"
+  },
+  {
+   "id": "ponto-de-ignicao",
+   "nome": "linha do Ponto de Ignição",
+   "canonicidade": "secundaria"
+  }
+ ],
+ "generos": [
+  "super-herois",
+  "ficcao-cientifica",
+  "fantasia"
+ ],
+ "tags": [
+  "energia",
+  "magia",
+  "tecnologia",
+  "multiverso"
+ ],
+ "id": "dc",
+ "nome": "DC (quadrinhos)",
+ "criadores": [
+  "DC Comics"
+ ],
+ "referencias": {
+  "arcos": [
+   "A Liga e a Crise",
+   "Os anos 1990",
+   "Crises dos anos 2000",
+   "Ponto de Ignição e Novos 52",
+   "Renascimento em diante"
+  ],
+  "fonte": "wp-dc-eventos",
+  "personagensNomeados": 98,
+  "personagensNomeadosNota": "nomes das páginas da Liga da Justiça e dos eventos crossover; amostra de um elenco de milhares"
+ }
+}

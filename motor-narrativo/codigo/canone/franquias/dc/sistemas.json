@@ -1,0 +1,24 @@
+{
+ "sistemas": [
+  {
+   "id": "poderes-dc",
+   "nome": "fontes de poder",
+   "recurso": "várias",
+   "regras": [
+    "o metagene explica muitos poderes",
+    "há magia, manipulação genética, mutação, biônica, fisiologia alienígena e treino com equipamento",
+    "os kryptonianos tiram poder do sol",
+    "a Força de Aceleração alimenta os velocistas"
+   ],
+   "limites": [
+    "a kryptonita enfraquece Superman",
+    "a Onda Gênese de Darkseid altera ou anula poderes"
+   ],
+   "niveis": [],
+   "fontes": [
+    "wp-dc-universo",
+    "wp-dc-eventos"
+   ]
+  }
+ ]
+}

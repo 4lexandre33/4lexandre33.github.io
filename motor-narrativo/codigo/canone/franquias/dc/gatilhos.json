@@ -1,0 +1,112 @@
+{
+ "gatilhos": [
+  {
+   "id": "dc:crise-multiversal",
+   "nivel": 3,
+   "universo": "dc",
+   "nome": "a crise multiversal",
+   "def": "uma ameaça cósmica destrói ou funde universos e reescreve a continuidade",
+   "pais": [
+    "fim-do-mundo-iminente",
+    "mundo-novo"
+   ],
+   "exemplos": [
+    "ev-crise",
+    "ev-zero-hora",
+    "ev-crise-infinita",
+    "ev-dark-crisis"
+   ],
+   "fontes": [
+    "wp-dc-universo"
+   ]
+  },
+  {
+   "id": "dc:heroi-substituto",
+   "nivel": 3,
+   "universo": "dc",
+   "nome": "o substituto do herói",
+   "def": "um herói cai e outro veste o manto dele, às vezes de forma sombria",
+   "pais": [
+    "lider-cai",
+    "heranca"
+   ],
+   "exemplos": [
+    "ev-knightfall",
+    "ev-jla",
+    "ev-superboys"
+   ],
+   "fontes": [
+    "wp-dc-universo"
+   ]
+  },
+  {
+   "id": "dc:liga-dividida",
+   "nivel": 3,
+   "universo": "dc",
+   "nome": "a Liga dividida",
+   "def": "os maiores heróis são jogados uns contra os outros",
+   "pais": [
+    "grupo-dividido",
+    "amigo-feito-inimigo"
+   ],
+   "exemplos": [
+    "ev-guerra-trindade"
+   ],
+   "fontes": [
+    "wp-dc-universo"
+   ]
+  },
+  {
+   "id": "dc:pacto-com-demonio",
+   "nivel": 3,
+   "universo": "dc",
+   "nome": "o pacto com o demônio",
+   "def": "um ser infernal oferece poder em troca da alma",
+   "pais": [
+    "negociacao",
+    "maldicao"
+   ],
+   "exemplos": [
+    "ev-neron"
+   ],
+   "fontes": [
+    "wp-dc-universo"
+   ]
+  },
+  {
+   "id": "dc:governo-contra-herois",
+   "nivel": 3,
+   "universo": "dc",
+   "nome": "o governo contra os heróis",
+   "def": "uma autoridade tenta controlar ou tirar os poderes dos meta-humanos",
+   "pais": [
+    "lei-injusta",
+    "perda-de-poder"
+   ],
+   "exemplos": [
+    "ev-absolute-power"
+   ],
+   "fontes": [
+    "wp-dc-universo"
+   ]
+  },
+  {
+   "id": "dc:coringa-volta",
+   "nivel": 3,
+   "universo": "dc",
+   "nome": "o palhaço que volta",
+   "def": "o maior inimigo do herói volta para atingir quem ele ama",
+   "pais": [
+    "inimigo-volta",
+    "ameaca-a-familia"
+   ],
+   "exemplos": [
+    "ev-morte-familia",
+    "ev-guerra-coringa"
+   ],
+   "fontes": [
+    "wp-dc-universo"
+   ]
+  }
+ ]
+}

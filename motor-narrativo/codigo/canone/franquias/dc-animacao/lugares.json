@@ -1,0 +1,54 @@
+{
+ "lugares": [
+  {
+   "id": "gotham",
+   "nome": "Gotham",
+   "fontes": [
+    "wp-dcau"
+   ]
+  },
+  {
+   "id": "metropolis",
+   "nome": "Metrópolis",
+   "fontes": [
+    "wp-dcau"
+   ]
+  },
+  {
+   "id": "jump-city",
+   "nome": "Jump City",
+   "fontes": [
+    "wp-jovens-titas"
+   ]
+  },
+  {
+   "id": "torre-titas",
+   "nome": "Torre dos Titãs",
+   "fontes": [
+    "wp-jovens-titas"
+   ]
+  },
+  {
+   "id": "toquio",
+   "nome": "Tóquio",
+   "fontes": [
+    "wp-jovens-titas"
+   ]
+  },
+  {
+   "id": "apokolips",
+   "nome": "Apokolips",
+   "fontes": [
+    "wp-justica-jovem",
+    "wp-dcamu"
+   ]
+  },
+  {
+   "id": "gotham-futura",
+   "nome": "Neo-Gotham",
+   "fontes": [
+    "wp-dcau"
+   ]
+  }
+ ]
+}

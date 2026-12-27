@@ -1,0 +1,110 @@
+{
+ "gatilhos": [
+  {
+   "id": "blade-and-soul:escola-destruida",
+   "nivel": 3,
+   "universo": "blade-and-soul",
+   "nome": "a escola destruída",
+   "def": "a escola de artes marciais é atacada e o aluno mais novo é o único que sobra para vingar o mestre",
+   "pais": [
+    "ataque-a-escola",
+    "juramento-de-vinganca"
+   ],
+   "exemplos": [
+    "ev-ataque",
+    "ev-mar"
+   ],
+   "fontes": [
+    "tvt-bns"
+   ]
+  },
+  {
+   "id": "blade-and-soul:chi-negro",
+   "nivel": 3,
+   "universo": "blade-and-soul",
+   "nome": "o chi negro",
+   "def": "um poder corrompido oferece força rápida em troca de virar demônio",
+   "pais": [
+    "tentacao",
+    "oferta-de-poder"
+   ],
+   "exemplos": [
+    "ev-mushin",
+    "ev-oito-mestres"
+   ],
+   "fontes": [
+    "tvt-bns"
+   ]
+  },
+  {
+   "id": "blade-and-soul:vila-sob-ataque",
+   "nivel": 3,
+   "universo": "blade-and-soul",
+   "nome": "a vila sob ataque",
+   "def": "cada vila do caminho é queimada pela mesma vilã, e o herói chega sempre um pouco tarde",
+   "pais": [
+    "vila-atacada-pelo-vilao",
+    "cacada"
+   ],
+   "exemplos": [
+    "ev-bambu",
+    "ev-brightstone"
+   ],
+   "fontes": [
+    "tvt-bns"
+   ]
+  },
+  {
+   "id": "blade-and-soul:inimiga-criada",
+   "nivel": 3,
+   "universo": "blade-and-soul",
+   "nome": "a inimiga criada como aluna",
+   "def": "a assassina do mestre é limpa da corrupção, volta a ser criança e é criada pelo próprio vingador",
+   "pais": [
+    "inimigo-ferido-a-merce",
+    "familia-adotiva"
+   ],
+   "exemplos": [
+    "ev-jinsoyun-vencida"
+   ],
+   "fontes": [
+    "tvt-bns"
+   ]
+  },
+  {
+   "id": "blade-and-soul:fendas-espirituais",
+   "nivel": 3,
+   "universo": "blade-and-soul",
+   "nome": "as fendas espirituais",
+   "def": "demônios atravessam fendas entre os reinos, e alguém precisa entrar do outro lado para fechá-las",
+   "pais": [
+    "portal-para-outro-reino",
+    "invasao"
+   ],
+   "exemplos": [
+    "ev-fendas"
+   ],
+   "fontes": [
+    "tvt-bns"
+   ]
+  },
+  {
+   "id": "blade-and-soul:assassina-procurada",
+   "nivel": 3,
+   "universo": "blade-and-soul",
+   "nome": "a assassina procurada",
+   "def": "uma espadachim com uma marca no corpo é caçada por um império e por caçadores de recompensa",
+   "pais": [
+    "alvo-com-recompensa",
+    "juramento-de-vinganca"
+   ],
+   "exemplos": [
+    "ev-an-1",
+    "ev-an-2"
+   ],
+   "fontes": [
+    "tvt-bns"
+   ]
+  }
+ ]
+}

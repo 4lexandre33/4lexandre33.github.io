@@ -1,0 +1,64 @@
+{
+ "especies": [
+  {
+   "id": "humano",
+   "nome": "humano",
+   "fontes": [
+    "wp-dceu"
+   ]
+  },
+  {
+   "id": "kryptoniano",
+   "nome": "kryptoniano",
+   "fontes": [
+    "wp-batman-v-superman",
+    "wp-superman-2025"
+   ]
+  },
+  {
+   "id": "amazona",
+   "nome": "amazona",
+   "fontes": [
+    "wp-dceu"
+   ]
+  },
+  {
+   "id": "atlante",
+   "nome": "atlante",
+   "fontes": [
+    "wp-dceu"
+   ]
+  },
+  {
+   "id": "metahumano",
+   "nome": "meta-humano",
+   "fontes": [
+    "wp-batman-v-superman",
+    "wp-superman-2025"
+   ]
+  },
+  {
+   "id": "novo-deus",
+   "nome": "Novo Deus",
+   "descricao": "como Darkseid e Lobo da Estepe",
+   "fontes": [
+    "wp-dceu"
+   ]
+  },
+  {
+   "id": "marciano",
+   "nome": "marciano",
+   "descricao": "como o Caçador de Marte",
+   "fontes": [
+    "wp-dceu"
+   ]
+  },
+  {
+   "id": "kaiju",
+   "nome": "kaiju",
+   "fontes": [
+    "wp-superman-2025"
+   ]
+  }
+ ]
+}

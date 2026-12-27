@@ -1,0 +1,723 @@
+{
+ "eventos": [
+  {
+   "id": "ev-magia",
+   "titulo": "por volta de 2000, a tecnologia moderna falha, e os \"apóstolos\" trazem a magia como nova energia",
+   "ordem": 1,
+   "era": "era-revivescencia",
+   "participantes": [],
+   "causas": [],
+   "gatilhos": [
+    "descoberta-cientifica",
+    "era-mudou"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-gg1"
+   ]
+  },
+  {
+   "id": "ev-gears",
+   "titulo": "Asuka R. Kreutz, Frederick Bulsara e Aria Hale combinam magia com humanos e criaturas e criam os Gears",
+   "ordem": 2,
+   "era": "era-revivescencia",
+   "participantes": [
+    "asuka",
+    "sol",
+    "aria"
+   ],
+   "causas": [
+    "ev-magia"
+   ],
+   "gatilhos": [
+    "projeto-secreto",
+    "transformacao"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-gg1"
+   ]
+  },
+  {
+   "id": "ev-cruzadas",
+   "titulo": "os Gears se voltam contra a humanidade e começam as Cruzadas",
+   "ordem": 3,
+   "era": "era-cruzadas",
+   "participantes": [
+    "aria"
+   ],
+   "causas": [
+    "ev-gears"
+   ],
+   "gatilhos": [
+    "grande-guerra-final",
+    "humanos-sao-o-perigo"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-gg1"
+   ]
+  },
+  {
+   "id": "ev-justice-selada",
+   "titulo": "depois de um século, a Sacra Ordem vence Justice e a prende numa prisão dimensional",
+   "ordem": 4,
+   "era": "era-cruzadas",
+   "participantes": [
+    "aria",
+    "ky",
+    "sol"
+   ],
+   "causas": [
+    "ev-cruzadas"
+   ],
+   "gatilhos": [
+    "guerra-acabou",
+    "poder-selado-dentro"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-gg1"
+   ],
+   "arco": "arco-gg"
+  },
+  {
+   "id": "ev-testament",
+   "titulo": "em 2180, Testament começa a reviver Justice, e a União das Nações responde com um torneio",
+   "ordem": 10,
+   "era": "era-torneios",
+   "participantes": [
+    "testament"
+   ],
+   "causas": [
+    "ev-justice-selada"
+   ],
+   "gatilhos": [
+    "vilao-revela-plano",
+    "torneio"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-gg1"
+   ],
+   "arco": "arco-gg"
+  },
+  {
+   "id": "ev-torneio-sagrado",
+   "titulo": "dez lutadores entram no Segundo Torneio da Sacra Ordem e descobrem aos poucos o objetivo real",
+   "ordem": 11,
+   "era": "era-torneios",
+   "participantes": [
+    "sol",
+    "ky",
+    "millia",
+    "may",
+    "axl",
+    "chipp",
+    "faust",
+    "kliff",
+    "potemkin",
+    "zato"
+   ],
+   "causas": [
+    "ev-testament"
+   ],
+   "gatilhos": [
+    "torneio",
+    "misterio"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-gg1"
+   ],
+   "arco": "arco-gg"
+  },
+  {
+   "id": "ev-sol-testament",
+   "titulo": "Sol vence Testament na penúltima fase, mas chega tarde para impedir a volta de Justice",
+   "ordem": 12,
+   "era": "era-torneios",
+   "participantes": [
+    "sol",
+    "testament"
+   ],
+   "causas": [
+    "ev-torneio-sagrado"
+   ],
+   "gatilhos": [
+    "plano-falha"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-gg1"
+   ],
+   "arco": "arco-gg"
+  },
+  {
+   "id": "ev-sol-justice",
+   "titulo": "depois de uma luta difícil, Sol vence Justice e a paz volta por um tempo",
+   "ordem": 13,
+   "era": "era-torneios",
+   "participantes": [
+    "sol",
+    "aria"
+   ],
+   "causas": [
+    "ev-sol-testament"
+   ],
+   "gatilhos": [
+    "duelo-decisivo",
+    "inimigo-volta"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-gg1"
+   ],
+   "arco": "arco-gg"
+  },
+  {
+   "id": "ev-dizzy-recompensa",
+   "titulo": "em 2181, surge a notícia de um novo Gear de comando, e um torneio oferece 500 mil dólares mundiais por Dizzy",
+   "ordem": 20,
+   "era": "era-torneios",
+   "participantes": [
+    "dizzy"
+   ],
+   "causas": [
+    "ev-sol-justice"
+   ],
+   "gatilhos": [
+    "alvo-com-recompensa",
+    "torneio"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-ggx"
+   ],
+   "arco": "arco-x-xx"
+  },
+  {
+   "id": "ev-sol-poupa",
+   "titulo": "Dizzy é vencida, mas Sol a poupa porque ela não é uma ameaça",
+   "ordem": 21,
+   "era": "era-torneios",
+   "participantes": [
+    "sol",
+    "dizzy"
+   ],
+   "causas": [
+    "ev-dizzy-recompensa"
+   ],
+   "gatilhos": [
+    "inimigo-ferido-a-merce",
+    "demonio-que-nao-ataca"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-ggx"
+   ],
+   "arco": "arco-x-xx"
+  },
+  {
+   "id": "ev-dizzy-piratas",
+   "titulo": "Ky encontra Dizzy e a confia a Johnny e May, dos Piratas Aéreos Água-Viva",
+   "ordem": 22,
+   "era": "era-torneios",
+   "participantes": [
+    "ky",
+    "dizzy",
+    "johnny",
+    "may"
+   ],
+   "causas": [
+    "ev-sol-poupa"
+   ],
+   "gatilhos": [
+    "familia-adotiva"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-ggx"
+   ],
+   "arco": "arco-x-xx"
+  },
+  {
+   "id": "ev-jam",
+   "titulo": "Jam Kuradoberi assume o sumiço de Dizzy para receber a recompensa e abrir o restaurante",
+   "ordem": 23,
+   "era": "era-torneios",
+   "participantes": [
+    "jam"
+   ],
+   "causas": [
+    "ev-dizzy-piratas"
+   ],
+   "gatilhos": [
+    "mentira-descoberta",
+    "ganho"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-ggx"
+   ],
+   "arco": "arco-x-xx"
+  },
+  {
+   "id": "ev-robo-ky",
+   "titulo": "duas semanas depois, a Agência de Administração do Pós-Guerra investiga Gears e lutadores e cria cópias mecânicas de Ky",
+   "ordem": 24,
+   "era": "era-torneios",
+   "participantes": [
+    "robo-ky",
+    "ky"
+   ],
+   "causas": [
+    "ev-jam"
+   ],
+   "gatilhos": [
+    "projeto-secreto"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-ggxx"
+   ],
+   "arco": "arco-x-xx"
+  },
+  {
+   "id": "ev-i-no",
+   "titulo": "os lutadores caem numa realidade fora de controle manipulada por I-No, que é serva do Homem, criador dos Gears",
+   "ordem": 25,
+   "era": "era-torneios",
+   "participantes": [
+    "i-no",
+    "asuka",
+    "sol",
+    "bridget",
+    "zappa"
+   ],
+   "causas": [
+    "ev-robo-ky"
+   ],
+   "gatilhos": [
+    "identidade-do-vilao",
+    "preso-num-jogo"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-ggxx"
+   ],
+   "arco": "arco-x-xx"
+  },
+  {
+   "id": "ev-sol-sin",
+   "titulo": "em 2185, Sol viaja com o jovem guerreiro Sin",
+   "ordem": 30,
+   "era": "era-illyria",
+   "participantes": [
+    "sol",
+    "sin"
+   ],
+   "causas": [
+    "ev-i-no"
+   ],
+   "gatilhos": [
+    "encontro-com-mentor",
+    "viagem-obrigatoria"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-gg2"
+   ],
+   "arco": "arco-overture"
+  },
+  {
+   "id": "ev-illyria-atacada",
+   "titulo": "Ky, rei de Illyria, descobre que os Gears selados estão sumindo e põe um cartaz de procurado com o rosto de Sol, que os dois leem como pedido de ajuda",
+   "ordem": 31,
+   "era": "era-illyria",
+   "participantes": [
+    "ky",
+    "sol",
+    "sin"
+   ],
+   "causas": [
+    "ev-sol-sin"
+   ],
+   "gatilhos": [
+    "pedido-de-ajuda",
+    "invasao"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-gg2"
+   ],
+   "arco": "arco-overture",
+   "lugar": "illyria"
+  },
+  {
+   "id": "ev-izuna",
+   "titulo": "em Illyria, Sol e Sin são cercados por bonecas com chaves inglesas gigantes; o espírito-raposa Izuna fala na cabeça deles e passa a viajar junto",
+   "ordem": 32,
+   "era": "era-illyria",
+   "participantes": [
+    "sol",
+    "sin",
+    "izuna"
+   ],
+   "causas": [
+    "ev-illyria-atacada"
+   ],
+   "gatilhos": [
+    "aliado-improvavel"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-gg2"
+   ],
+   "arco": "arco-overture",
+   "lugar": "illyria"
+  },
+  {
+   "id": "ev-cubo",
+   "titulo": "o Homem testa até onde vai Sol como Gear, enquanto Valentine corre para chegar ao Cubo com a Chave",
+   "ordem": 33,
+   "era": "era-illyria",
+   "participantes": [
+    "asuka",
+    "sol",
+    "valentine",
+    "raven"
+   ],
+   "causas": [
+    "ev-izuna"
+   ],
+   "gatilhos": [
+    "tempo-se-esgotando",
+    "artefato-encontrado"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-gg2"
+   ],
+   "arco": "arco-overture",
+   "lugar": "o-cubo"
+  },
+  {
+   "id": "ev-sin-filho",
+   "titulo": "revela-se que Sin é filho de Ky e que o amor de Ky, um Gear, está desaparecendo",
+   "ordem": 34,
+   "era": "era-illyria",
+   "participantes": [
+    "sin",
+    "ky",
+    "dizzy"
+   ],
+   "causas": [
+    "ev-cubo"
+   ],
+   "gatilhos": [
+    "segredo-de-familia",
+    "verdadeira-origem"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-gg2"
+   ],
+   "arco": "arco-overture",
+   "lugar": "illyria"
+  },
+  {
+   "id": "ev-ramlethal",
+   "titulo": "em 2187, Ramlethal Valentine é capturada no Conclave, e começa o arco de Justice",
+   "ordem": 35,
+   "era": "era-illyria",
+   "participantes": [
+    "ramlethal",
+    "aria"
+   ],
+   "causas": [
+    "ev-sin-filho"
+   ],
+   "gatilhos": [
+    "membro-capturado"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-ggxrd"
+   ],
+   "arco": "arco-xrd-strive"
+  },
+  {
+   "id": "ev-elphelt",
+   "titulo": "começa o arco de Elphelt Valentine, que segue com o de Jack-O'",
+   "ordem": 36,
+   "era": "era-illyria",
+   "participantes": [
+    "elphelt",
+    "jack-o"
+   ],
+   "causas": [
+    "ev-ramlethal"
+   ],
+   "gatilhos": [
+    "verdadeira-origem"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-ggxrd"
+   ],
+   "arco": "arco-xrd-strive"
+  },
+  {
+   "id": "ev-chaos-livre",
+   "titulo": "três semanas depois da queda de Ariels, I-No liberta Happy Chaos; Asuka se entrega ao presidente Vernon para ir à cúpula do G4",
+   "ordem": 40,
+   "era": "era-strive",
+   "participantes": [
+    "i-no",
+    "happy-chaos",
+    "asuka",
+    "vernon"
+   ],
+   "causas": [
+    "ev-elphelt"
+   ],
+   "gatilhos": [
+    "inimigo-volta",
+    "proposta-de-alianca"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-ggst"
+   ],
+   "arco": "arco-xrd-strive"
+  },
+  {
+   "id": "ev-cupula",
+   "titulo": "na cúpula, Chaos faz lavagem cerebral nos guardas da Casa Branca e toma os líderes como reféns; Sol e Vernon escapam",
+   "ordem": 41,
+   "era": "era-strive",
+   "participantes": [
+    "happy-chaos",
+    "sol",
+    "vernon",
+    "leo",
+    "millia",
+    "zato",
+    "giovanna"
+   ],
+   "causas": [
+    "ev-chaos-livre"
+   ],
+   "gatilhos": [
+    "sequestro",
+    "invasao"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-ggst"
+   ],
+   "arco": "arco-xrd-strive",
+   "lugar": "casa-branca"
+  },
+  {
+   "id": "ev-casa-branca-voa",
+   "titulo": "Chaos leva a Casa Branca voando para o México; Nagoriyuki se deixa vencer para escapar do controle; Asuka engana Chaos com uma cápsula de fuga",
+   "ordem": 42,
+   "era": "era-strive",
+   "participantes": [
+    "happy-chaos",
+    "nagoriyuki",
+    "asuka"
+   ],
+   "causas": [
+    "ev-cupula"
+   ],
+   "gatilhos": [
+    "armadilha",
+    "plano-falha"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-ggst"
+   ],
+   "arco": "arco-xrd-strive",
+   "lugar": "casa-branca"
+  },
+  {
+   "id": "ev-chaos-deus",
+   "titulo": "Chaos toma o Livro da Origem de Asuka e se funde a I-No, virando deus",
+   "ordem": 43,
+   "era": "era-strive",
+   "participantes": [
+    "happy-chaos",
+    "i-no",
+    "asuka"
+   ],
+   "causas": [
+    "ev-casa-branca-voa"
+   ],
+   "gatilhos": [
+    "ascensao-ao-poder",
+    "reliquia-roubada"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-ggst"
+   ],
+   "arco": "arco-xrd-strive",
+   "lugar": "casa-branca"
+  },
+  {
+   "id": "ev-sol-canhao",
+   "titulo": "Sol transforma a espada Outrage num canhão de laser com baterias do Salão Oval e, com a fraqueza revelada por Nagoriyuki, fere I-No de morte",
+   "ordem": 44,
+   "era": "era-strive",
+   "participantes": [
+    "sol",
+    "nagoriyuki",
+    "i-no"
+   ],
+   "causas": [
+    "ev-chaos-deus"
+   ],
+   "gatilhos": [
+    "duelo-decisivo"
+   ],
+   "muda": [
+    {
+     "personagem": "i-no",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-ggst"
+   ],
+   "arco": "arco-xrd-strive",
+   "lugar": "casa-branca"
+  },
+  {
+   "id": "ev-funeral-frederick",
+   "titulo": "Sol ganha um funeral com o nome original, Frederick; Asuka apresenta um programa de rádio; Axl reencontra Megumi; Chaos aparece sozinho numa praia",
+   "ordem": 45,
+   "era": "era-strive",
+   "participantes": [
+    "sol",
+    "asuka",
+    "axl",
+    "happy-chaos"
+   ],
+   "causas": [
+    "ev-sol-canhao"
+   ],
+   "gatilhos": [
+    "era-mudou",
+    "reencontro"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-ggst"
+   ],
+   "arco": "arco-xrd-strive"
+  },
+  {
+   "id": "ev-dr-casamento",
+   "titulo": "no anime, no casamento de Ky e Dizzy no Castelo de Illyria, Unika ataca dizendo que quer exterminar os Gears; Sin a enfrenta e perde",
+   "ordem": 50,
+   "era": "era-strive",
+   "participantes": [
+    "unika",
+    "ky",
+    "dizzy",
+    "sin",
+    "johnny",
+    "baiken"
+   ],
+   "causas": [
+    "ev-funeral-frederick"
+   ],
+   "gatilhos": [
+    "ataque-surpresa",
+    "juramento-de-vinganca"
+   ],
+   "muda": [],
+   "fontes": [
+    "sk-ggdr-1",
+    "au-ggdr"
+   ],
+   "lugar": "castelo-illyria",
+   "cont": "anime"
+  },
+  {
+   "id": "ev-dr-america",
+   "titulo": "Sin e Sol seguem Unika até a América, onde se espera outro ataque; entram Bridget e Axl",
+   "ordem": 51,
+   "era": "era-strive",
+   "participantes": [
+    "sin",
+    "sol",
+    "unika",
+    "bridget",
+    "axl"
+   ],
+   "causas": [
+    "ev-dr-casamento"
+   ],
+   "gatilhos": [
+    "cacada"
+   ],
+   "muda": [],
+   "fontes": [
+    "sk-ggdr-2"
+   ],
+   "lugar": "america",
+   "cont": "anime"
+  },
+  {
+   "id": "ev-dr-dizzy-selada",
+   "titulo": "com Dizzy selada, Sin é o último Gear de comando, mas recusa o título",
+   "ordem": 52,
+   "era": "era-strive",
+   "participantes": [
+    "sin",
+    "dizzy"
+   ],
+   "causas": [
+    "ev-dr-america"
+   ],
+   "gatilhos": [
+    "papel-herdado",
+    "dever-contra-desejo"
+   ],
+   "muda": [],
+   "fontes": [
+    "sk-ggdr-4"
+   ],
+   "cont": "anime"
+  },
+  {
+   "id": "ev-dr-nerville",
+   "titulo": "descobre-se que Nerville está por trás de Unika, mandada pelo eu futuro dele, e que Unika é um Gear e irmã mais nova de Sin; Sin se ergue como novo Rei dos Gears",
+   "ordem": 53,
+   "era": "era-strive",
+   "participantes": [
+    "nerville",
+    "unika",
+    "sin"
+   ],
+   "causas": [
+    "ev-dr-dizzy-selada"
+   ],
+   "gatilhos": [
+    "identidade-do-vilao",
+    "segredo-de-familia"
+   ],
+   "muda": [],
+   "fontes": [
+    "sk-ggdr-5"
+   ],
+   "cont": "anime"
+  }
+ ]
+}

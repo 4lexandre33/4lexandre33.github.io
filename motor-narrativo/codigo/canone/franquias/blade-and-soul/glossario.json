@@ -1,0 +1,275 @@
+{
+ "termos": [
+  {
+   "id": "chi-t",
+   "termo": "chi",
+   "original": "chi",
+   "def": "a energia vital usada para lutar e curar",
+   "fontes": [
+    "tvt-bns"
+   ]
+  },
+  {
+   "id": "chi-negro-t",
+   "termo": "chi negro",
+   "original": "Dark Chi",
+   "def": "o chi corrompido, que transforma em demônio",
+   "fontes": [
+    "tvt-bns"
+   ]
+  },
+  {
+   "id": "caminho-hongmoon",
+   "termo": "Caminho Hongmoon",
+   "original": "Hongmoon Way",
+   "def": "a disciplina marcial da escola",
+   "fontes": [
+    "tvt-bns"
+   ]
+  },
+  {
+   "id": "suprema",
+   "termo": "habilidade suprema",
+   "original": "Ultimate skill",
+   "def": "técnica carregada pelo foco Hongmoon",
+   "fontes": [
+    "tvt-bns"
+   ]
+  },
+  {
+   "id": "lamina-crepusculo",
+   "termo": "Lâmina do Crepúsculo",
+   "original": "Twilight's Edge",
+   "def": "a arma que Hong entrega a Jinsoyun",
+   "fontes": [
+    "tvt-bns"
+   ]
+  },
+  {
+   "id": "reino-terreno-t",
+   "termo": "Reino Terreno",
+   "original": "Earthen Realm",
+   "def": "o mundo dos humanos",
+   "fontes": [
+    "tvt-bns"
+   ]
+  },
+  {
+   "id": "reino-espiritual-t",
+   "termo": "Reino Espiritual",
+   "original": "Spirit Realm",
+   "def": "de onde vêm os demônios",
+   "fontes": [
+    "tvt-bns"
+   ]
+  },
+  {
+   "id": "quatro-deuses",
+   "termo": "Quatro Deuses",
+   "original": "Four Gods",
+   "def": "a base das quatro raças",
+   "fontes": [
+    "tvt-bns"
+   ]
+  },
+  {
+   "id": "jin-t",
+   "termo": "Jin",
+   "original": "Jin",
+   "def": "raça parecida com humanos",
+   "fontes": [
+    "tvt-bns"
+   ]
+  },
+  {
+   "id": "gon-t",
+   "termo": "Gon",
+   "original": "Gon",
+   "def": "raça grande e musculosa",
+   "fontes": [
+    "tvt-bns"
+   ]
+  },
+  {
+   "id": "lyn-t",
+   "termo": "Lyn",
+   "original": "Lyn",
+   "def": "raça pequena, com orelhas de animal",
+   "fontes": [
+    "tvt-bns"
+   ]
+  },
+  {
+   "id": "yun-t",
+   "termo": "Yun",
+   "original": "Yun",
+   "def": "raça graciosa, só de mulheres",
+   "fontes": [
+    "tvt-bns"
+   ]
+  },
+  {
+   "id": "mestre-lamina",
+   "termo": "Mestre da Lâmina",
+   "original": "Blade Master",
+   "def": "classe de espadachim",
+   "fontes": [
+    "tvt-bns"
+   ]
+  },
+  {
+   "id": "dancarina-lamina",
+   "termo": "Dançarina da Lâmina",
+   "original": "Blade Dancer",
+   "def": "classe",
+   "fontes": [
+    "tvt-bns"
+   ]
+  },
+  {
+   "id": "mestre-forca",
+   "termo": "Mestre da Força",
+   "original": "Force Master",
+   "def": "classe",
+   "fontes": [
+    "tvt-bns"
+   ]
+  },
+  {
+   "id": "mestre-kungfu",
+   "termo": "Mestre do Kung Fu",
+   "original": "Kung-Fu Master",
+   "def": "classe de lutador desarmado",
+   "fontes": [
+    "tvt-bns"
+   ]
+  },
+  {
+   "id": "lutador-alma",
+   "termo": "Lutador da Alma",
+   "original": "Soul Fighter",
+   "def": "classe de lutador desarmado",
+   "fontes": [
+    "tvt-bns"
+   ]
+  },
+  {
+   "id": "bruxo",
+   "termo": "Bruxo",
+   "original": "Warlock",
+   "def": "classe",
+   "fontes": [
+    "tvt-bns"
+   ]
+  },
+  {
+   "id": "invocador",
+   "termo": "Invocador",
+   "original": "Summoner",
+   "def": "classe",
+   "fontes": [
+    "tvt-bns"
+   ]
+  },
+  {
+   "id": "assassino-t",
+   "termo": "Assassino",
+   "original": "Assassin",
+   "def": "classe; a primeira jogável num beta de 2011",
+   "fontes": [
+    "tvt-bns",
+    "wp-bns"
+   ]
+  },
+  {
+   "id": "pistoleiro",
+   "termo": "Pistoleiro",
+   "original": "Gunslinger",
+   "def": "classe",
+   "fontes": [
+    "tvt-bns"
+   ]
+  },
+  {
+   "id": "astromante",
+   "termo": "Astromante",
+   "original": "Astromancer",
+   "def": "classe",
+   "fontes": [
+    "tvt-bns"
+   ]
+  },
+  {
+   "id": "tomo-marcial",
+   "termo": "Tomo Marcial",
+   "original": "Martial Tome",
+   "def": "o livro com as técnicas básicas Hongmoon",
+   "fontes": [
+    "fd-bns-tomo"
+   ]
+  },
+  {
+   "id": "oito-mestres-t",
+   "termo": "Oito Mestres",
+   "original": "Eight Masters",
+   "def": "os mestres que purgam a corrupção de Cricket",
+   "fontes": [
+    "tvt-bns"
+   ]
+  },
+  {
+   "id": "rosa-negra",
+   "termo": "Marca da Rosa Negra",
+   "original": "Mark of the Black Rose",
+   "def": "a marca que mata Hajoon",
+   "fontes": [
+    "tvt-bns"
+   ]
+  },
+  {
+   "id": "passo-vento",
+   "termo": "passo do vento",
+   "original": "Wind-Striding",
+   "def": "deslocamento ensinado numa missão principal",
+   "fontes": [
+    "fd-bns-mecanicas"
+   ]
+  },
+  {
+   "id": "pulso-dragao",
+   "termo": "Pulso do Dragão Vermelho",
+   "original": "Red Dragon Pulse",
+   "def": "passagem que leva longe por um portal",
+   "fontes": [
+    "fd-bns-mecanicas"
+   ]
+  },
+  {
+   "id": "derrubado",
+   "termo": "derrubado",
+   "original": "Downed",
+   "def": "mecânica para se recuperar perto da morte",
+   "fontes": [
+    "wp-bns"
+   ]
+  },
+  {
+   "id": "combo",
+   "termo": "combo",
+   "original": "combo",
+   "def": "ataques em sequência, como num jogo de luta",
+   "fontes": [
+    "wp-bns"
+   ]
+  },
+  {
+   "id": "marca-borboleta",
+   "termo": "marca de borboleta",
+   "original": "butterfly marking",
+   "def": "a marca que identifica Alka no anime",
+   "fontes": [
+    "wp-bns"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,133 @@
+{
+ "lugares": [
+  {
+   "id": "nova-york",
+   "nome": "Nova York",
+   "fontes": [
+    "wp-vingadores-2012"
+   ]
+  },
+  {
+   "id": "wakanda",
+   "nome": "Wakanda",
+   "fontes": [
+    "wp-pantera-negra"
+   ]
+  },
+  {
+   "id": "sokovia",
+   "nome": "Sokovia",
+   "fontes": [
+    "wp-era-de-ultron"
+   ]
+  },
+  {
+   "id": "asgard",
+   "nome": "Asgard",
+   "fontes": [
+    "wp-ultimato"
+   ]
+  },
+  {
+   "id": "xandar",
+   "nome": "Xandar",
+   "fontes": [
+    "wp-guardioes"
+   ]
+  },
+  {
+   "id": "lugar-nenhum",
+   "nome": "Lugar Nenhum (Knowhere)",
+   "fontes": [
+    "wp-guardioes",
+    "wp-guerra-infinita"
+   ]
+  },
+  {
+   "id": "vormir",
+   "nome": "Vormir",
+   "fontes": [
+    "wp-guerra-infinita"
+   ]
+  },
+  {
+   "id": "tita",
+   "nome": "Titã",
+   "fontes": [
+    "wp-guerra-infinita"
+   ]
+  },
+  {
+   "id": "morag",
+   "nome": "Morag",
+   "fontes": [
+    "wp-guardioes",
+    "wp-ultimato"
+   ]
+  },
+  {
+   "id": "complexo-vingadores",
+   "nome": "Complexo dos Vingadores",
+   "fontes": [
+    "wp-guerra-infinita",
+    "wp-ultimato"
+   ]
+  },
+  {
+   "id": "helicarrier",
+   "nome": "Aeroporta-aviões",
+   "fontes": [
+    "wp-vingadores-2012"
+   ]
+  },
+  {
+   "id": "siberia",
+   "nome": "Sibéria",
+   "fontes": [
+    "wp-guerra-civil"
+   ]
+  },
+  {
+   "id": "afeganistao",
+   "nome": "Afeganistão",
+   "fontes": [
+    "wp-homem-de-ferro"
+   ]
+  },
+  {
+   "id": "sanctum",
+   "nome": "Sanctum Sanctorum",
+   "fontes": [
+    "wp-guerra-infinita"
+   ]
+  },
+  {
+   "id": "nova-asgard",
+   "nome": "Nova Asgard",
+   "fontes": [
+    "wp-ultimato"
+   ]
+  },
+  {
+   "id": "avt-sede",
+   "nome": "sede da AVT",
+   "fontes": [
+    "wp-loki-serie"
+   ]
+  },
+  {
+   "id": "balsa",
+   "nome": "a Balsa",
+   "fontes": [
+    "wp-guerra-civil"
+   ]
+  },
+  {
+   "id": "nidavellir",
+   "nome": "Nidavellir",
+   "fontes": [
+    "wp-guerra-infinita"
+   ]
+  }
+ ]
+}

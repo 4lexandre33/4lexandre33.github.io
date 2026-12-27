@@ -1,0 +1,46 @@
+{
+ "lugares": [
+  {
+   "id": "illyria",
+   "nome": "Illyria",
+   "fontes": [
+    "wp-gg2"
+   ]
+  },
+  {
+   "id": "o-cubo",
+   "nome": "o Cubo",
+   "fontes": [
+    "wp-gg2"
+   ]
+  },
+  {
+   "id": "casa-branca",
+   "nome": "Casa Branca",
+   "fontes": [
+    "wp-ggst"
+   ]
+  },
+  {
+   "id": "castelo-illyria",
+   "nome": "Castelo de Illyria",
+   "fontes": [
+    "sk-ggdr-1"
+   ]
+  },
+  {
+   "id": "america",
+   "nome": "América",
+   "fontes": [
+    "sk-ggdr-2"
+   ]
+  },
+  {
+   "id": "backyard",
+   "nome": "o Backyard",
+   "fontes": [
+    "wp-gg2"
+   ]
+  }
+ ]
+}

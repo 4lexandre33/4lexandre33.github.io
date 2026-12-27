@@ -1,0 +1,105 @@
+{
+ "regras": [
+  {
+   "id": "sobrenatural",
+   "resposta": "sim: kryptonianos, amazonas, atlantes, magia (Shazam), Novos Deuses como Darkseid e o multiverso",
+   "fontes": [
+    "wp-dceu",
+    "wp-batman-v-superman"
+   ],
+   "sistemas": [
+    "poderes-dc-filmes"
+   ]
+  },
+  {
+   "id": "fonte-do-poder",
+   "resposta": "origem alienígena (Superman), mito (amazonas e atlantes), magia (Shazam recebe poderes de um mago), artefatos (o Escaravelho de Jaime Reyes) e tecnologia (Ciborgue)",
+   "fontes": [
+    "wp-dceu"
+   ],
+   "sistemas": [
+    "poderes-dc-filmes"
+   ]
+  },
+  {
+   "id": "aquisicao",
+   "resposta": "por nascença (kryptonianos, amazonas, atlantes), por um mago (Billy Batson) ou ao se ligar a um artefato (Jaime Reyes); Luthor cria seres com DNA kryptoniano",
+   "fontes": [
+    "wp-dceu",
+    "wp-batman-v-superman",
+    "wp-superman-2025"
+   ]
+  },
+  {
+   "id": "custo",
+   "resposta": "a kryptonita fere Superman; Superman morre ao matar o monstro de Luthor",
+   "fontes": [
+    "wp-batman-v-superman"
+   ]
+  },
+  {
+   "id": "limites",
+   "resposta": "a kryptonita enfraquece kryptonianos; Batman de Nolan não tem poderes",
+   "fontes": [
+    "wp-batman-v-superman",
+    "wp-trilogia-nolan"
+   ]
+  },
+  {
+   "id": "quem-pode",
+   "resposta": "kryptonianos, amazonas, atlantes, meta-humanos e quem recebe magia ou um artefato",
+   "fontes": [
+    "wp-dceu",
+    "wp-batman-v-superman"
+   ]
+  },
+  {
+   "id": "heranca",
+   "resposta": "Superman herda de Jor-El e Lara a mensagem que o define; Arthur Curry disputa Atlântida com o meio-irmão",
+   "fontes": [
+    "wp-superman-2025",
+    "wp-dceu"
+   ]
+  },
+  {
+   "id": "tecnologia",
+   "resposta": "naves kryptonianas, as Caixas Maternas, a Fortaleza da Solidão com seus robôs e o universo de bolso de Luthor",
+   "fontes": [
+    "wp-batman-v-superman",
+    "wp-dceu",
+    "wp-superman-2025"
+   ]
+  },
+  {
+   "id": "morte",
+   "resposta": "Superman morre em Batman vs Superman e volta a aparecer depois; Zod morre em Metrópolis",
+   "fontes": [
+    "wp-batman-v-superman",
+    "wp-dceu"
+   ]
+  },
+  {
+   "id": "tempo-e-dimensoes",
+   "resposta": "Barry Allen volta no tempo e visita o multiverso, o que reinicia o DCEU; Luthor abre fendas e um universo de bolso",
+   "fontes": [
+    "wp-dceu",
+    "wp-superman-2025"
+   ]
+  },
+  {
+   "id": "divindades",
+   "resposta": "Darkseid e os Novos Deuses; os mitos de Themyscira",
+   "fontes": [
+    "wp-dceu"
+   ]
+  },
+  {
+   "id": "especies",
+   "resposta": "humanos, kryptonianos, amazonas, atlantes, meta-humanos, Novos Deuses, marcianos e kaiju",
+   "fontes": [
+    "wp-dceu",
+    "wp-superman-2025"
+   ]
+  }
+ ]
+}

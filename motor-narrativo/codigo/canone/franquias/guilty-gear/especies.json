@@ -1,0 +1,35 @@
+{
+ "especies": [
+  {
+   "id": "humano",
+   "nome": "humano",
+   "fontes": [
+    "wp-gg"
+   ]
+  },
+  {
+   "id": "gear",
+   "nome": "Gear",
+   "descricao": "arma viva feita da união de magia com humanos e outras criaturas",
+   "fontes": [
+    "wp-gg1"
+   ]
+  },
+  {
+   "id": "vampiro",
+   "nome": "vampiro",
+   "descricao": "como Nagoriyuki, que não precisa de noite",
+   "fontes": [
+    "wp-ggst"
+   ]
+  },
+  {
+   "id": "espirito",
+   "nome": "espírito",
+   "descricao": "como a raposa Izuna",
+   "fontes": [
+    "wp-gg2"
+   ]
+  }
+ ]
+}

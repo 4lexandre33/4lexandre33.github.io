@@ -1,0 +1,72 @@
+{
+ "arcos": [
+  {
+   "id": "arco-gg",
+   "nome": "Guilty Gear",
+   "ordem": 1,
+   "obra": "jogos",
+   "eventos": [
+    "ev-justice-selada",
+    "ev-testament",
+    "ev-torneio-sagrado",
+    "ev-sol-testament",
+    "ev-sol-justice"
+   ],
+   "fontes": [
+    "wp-gg1"
+   ]
+  },
+  {
+   "id": "arco-x-xx",
+   "nome": "X e XX",
+   "ordem": 2,
+   "obra": "jogos",
+   "eventos": [
+    "ev-dizzy-recompensa",
+    "ev-sol-poupa",
+    "ev-dizzy-piratas",
+    "ev-jam",
+    "ev-robo-ky",
+    "ev-i-no"
+   ],
+   "fontes": [
+    "wp-ggx"
+   ]
+  },
+  {
+   "id": "arco-overture",
+   "nome": "Overture",
+   "ordem": 3,
+   "obra": "jogos",
+   "eventos": [
+    "ev-sol-sin",
+    "ev-illyria-atacada",
+    "ev-izuna",
+    "ev-cubo",
+    "ev-sin-filho"
+   ],
+   "fontes": [
+    "wp-gg2"
+   ]
+  },
+  {
+   "id": "arco-xrd-strive",
+   "nome": "Xrd e Strive",
+   "ordem": 4,
+   "obra": "jogos",
+   "eventos": [
+    "ev-ramlethal",
+    "ev-elphelt",
+    "ev-chaos-livre",
+    "ev-cupula",
+    "ev-casa-branca-voa",
+    "ev-chaos-deus",
+    "ev-sol-canhao",
+    "ev-funeral-frederick"
+   ],
+   "fontes": [
+    "wp-ggst"
+   ]
+  }
+ ]
+}

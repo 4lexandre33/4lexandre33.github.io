@@ -1,0 +1,81 @@
+{
+ "lugares": [
+  {
+   "id": "nova-york",
+   "nome": "Nova York",
+   "fontes": [
+    "wp-marvel-universo"
+   ]
+  },
+  {
+   "id": "wakanda",
+   "nome": "Wakanda",
+   "fontes": [
+    "wp-marvel-universo"
+   ]
+  },
+  {
+   "id": "latveria",
+   "nome": "Latvéria",
+   "fontes": [
+    "wp-marvel-universo"
+   ]
+  },
+  {
+   "id": "terra-selvagem",
+   "nome": "Terra Selvagem",
+   "fontes": [
+    "wp-marvel-universo"
+   ]
+  },
+  {
+   "id": "asgard",
+   "nome": "Asgard",
+   "fontes": [
+    "wp-marvel-universo"
+   ]
+  },
+  {
+   "id": "krakoa",
+   "nome": "Krakoa",
+   "fontes": [
+    "wp-x-men"
+   ]
+  },
+  {
+   "id": "escola-xavier",
+   "nome": "Escola Xavier (Westchester)",
+   "fontes": [
+    "wp-x-men"
+   ]
+  },
+  {
+   "id": "genosha",
+   "nome": "Genosha",
+   "fontes": [
+    "wp-x-men"
+   ]
+  },
+  {
+   "id": "mundo-de-batalha",
+   "nome": "Mundo de Batalha",
+   "fontes": [
+    "wp-marvel-eventos"
+   ]
+  },
+  {
+   "id": "limbo",
+   "nome": "Limbo",
+   "fontes": [
+    "wp-marvel-eventos"
+   ]
+  },
+  {
+   "id": "mansao-vingadores",
+   "nome": "Mansão dos Vingadores",
+   "fontes": [
+    "wp-vingadores"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,1434 @@
+{
+ "eventos": [
+  {
+   "id": "ev-wakanda",
+   "titulo": "um guerreiro come a erva-coração, une quatro das cinco tribos e funda Wakanda, que esconde sua riqueza",
+   "ordem": 1,
+   "era": "era-antiga",
+   "participantes": [],
+   "causas": [],
+   "gatilhos": [
+    "verdade-do-mundo",
+    "segredo-guardado"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-pantera-negra"
+   ],
+   "lugar": "wakanda"
+  },
+  {
+   "id": "ev-tesseract",
+   "titulo": "Johann Schmidt, líder da Hidra, toma o Tesseract na Noruega ocupada (1942)",
+   "ordem": 2,
+   "era": "era-guerra",
+   "participantes": [
+    "caveira"
+   ],
+   "causas": [],
+   "gatilhos": [
+    "artefato-encontrado"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-primeiro-vingador"
+   ],
+   "arco": "arco-fase-1"
+  },
+  {
+   "id": "ev-supersoldado",
+   "titulo": "Erskine transforma Steve Rogers no supersoldado; Kruger mata Erskine e morre levando a última dose",
+   "ordem": 3,
+   "era": "era-guerra",
+   "participantes": [
+    "steve",
+    "erskine",
+    "kruger"
+   ],
+   "causas": [
+    "ev-tesseract"
+   ],
+   "gatilhos": [
+    "despertar-de-poder",
+    "morte-do-mentor"
+   ],
+   "muda": [
+    {
+     "personagem": "erskine",
+     "campo": "vivo",
+     "valor": false
+    },
+    {
+     "personagem": "kruger",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-primeiro-vingador"
+   ],
+   "arco": "arco-fase-1",
+   "lugar": "nova-york"
+  },
+  {
+   "id": "ev-capitao-gelo",
+   "titulo": "Steve forma o Comando Selvagem, Bucky cai do trem, Schmidt some pelo portal do Tesseract e Steve derruba o avião no Ártico (1945)",
+   "ordem": 4,
+   "era": "era-guerra",
+   "participantes": [
+    "steve",
+    "bucky",
+    "caveira",
+    "zola",
+    "peggy",
+    "howard"
+   ],
+   "causas": [
+    "ev-supersoldado"
+   ],
+   "gatilhos": [
+    "sacrificio-por-ele",
+    "morte-de-amigo"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-primeiro-vingador"
+   ],
+   "arco": "arco-fase-1"
+  },
+  {
+   "id": "ev-njobu",
+   "titulo": "em 1992, T'Chaka mata o irmão N'Jobu em Oakland e deixa o filho dele, N'Jadaka, nos EUA",
+   "ordem": 5,
+   "era": "era-guerra",
+   "participantes": [
+    "tchaka",
+    "njobu"
+   ],
+   "causas": [
+    "ev-wakanda"
+   ],
+   "gatilhos": [
+    "segredo-de-familia",
+    "rivalidade-de-irmaos"
+   ],
+   "muda": [
+    {
+     "personagem": "njobu",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-pantera-negra"
+   ]
+  },
+  {
+   "id": "ev-tony-caverna",
+   "titulo": "os Dez Anéis capturam Tony no Afeganistão; ele e Yinsen constroem a primeira armadura, e Yinsen morre na fuga",
+   "ordem": 10,
+   "era": "fase-1",
+   "participantes": [
+    "tony",
+    "yinsen",
+    "raza",
+    "rhodey"
+   ],
+   "causas": [
+    "ev-capitao-gelo"
+   ],
+   "gatilhos": [
+    "despertar-de-poder",
+    "morte-do-mentor"
+   ],
+   "muda": [
+    {
+     "personagem": "yinsen",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-homem-de-ferro"
+   ],
+   "arco": "arco-fase-1",
+   "lugar": "afeganistao"
+  },
+  {
+   "id": "ev-stane",
+   "titulo": "Obadiah Stane trai Tony e morre na luta no alto da Stark Industries; Tony anuncia que é o Homem de Ferro",
+   "ordem": 11,
+   "era": "fase-1",
+   "participantes": [
+    "tony",
+    "stane",
+    "pepper",
+    "coulson"
+   ],
+   "causas": [
+    "ev-tony-caverna"
+   ],
+   "gatilhos": [
+    "traicao-da-organizacao",
+    "identidade-dupla"
+   ],
+   "muda": [
+    {
+     "personagem": "stane",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-homem-de-ferro"
+   ],
+   "arco": "arco-fase-1"
+  },
+  {
+   "id": "ev-steve-acorda",
+   "titulo": "Steve acorda depois de quase 70 anos congelado, e Nick Fury o recebe",
+   "ordem": 12,
+   "era": "fase-1",
+   "participantes": [
+    "steve",
+    "fury"
+   ],
+   "causas": [
+    "ev-capitao-gelo"
+   ],
+   "gatilhos": [
+    "volta-para-casa",
+    "era-mudou"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-primeiro-vingador"
+   ],
+   "arco": "arco-fase-1",
+   "lugar": "nova-york"
+  },
+  {
+   "id": "ev-loki-tesseract",
+   "titulo": "Loki pega o Tesseract, controla Selvig e Clint, e Fury reativa a Iniciativa Vingadores",
+   "ordem": 13,
+   "era": "fase-1",
+   "participantes": [
+    "loki",
+    "selvig",
+    "clint",
+    "fury",
+    "o-outro"
+   ],
+   "causas": [
+    "ev-stane",
+    "ev-steve-acorda"
+   ],
+   "gatilhos": [
+    "reliquia-roubada",
+    "grupo-formado"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-vingadores-2012"
+   ],
+   "arco": "arco-fase-1"
+  },
+  {
+   "id": "ev-coulson-morre",
+   "titulo": "Loki ataca o Aeroporta-aviões, Banner vira o Hulk e Loki mata Coulson",
+   "ordem": 14,
+   "era": "fase-1",
+   "participantes": [
+    "loki",
+    "coulson",
+    "banner"
+   ],
+   "causas": [
+    "ev-loki-tesseract"
+   ],
+   "gatilhos": [
+    "morte-de-amigo",
+    "ataque-surpresa"
+   ],
+   "muda": [
+    {
+     "personagem": "coulson",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-vingadores-2012"
+   ],
+   "arco": "arco-fase-1",
+   "lugar": "helicarrier"
+  },
+  {
+   "id": "ev-batalha-ny",
+   "titulo": "os Chitauri invadem Nova York; Tony leva o míssil nuclear pelo portal, e Thor leva Loki a Asgard",
+   "ordem": 15,
+   "era": "fase-1",
+   "participantes": [
+    "tony",
+    "steve",
+    "thor",
+    "banner",
+    "natasha",
+    "clint",
+    "loki"
+   ],
+   "causas": [
+    "ev-coulson-morre"
+   ],
+   "gatilhos": [
+    "invasao",
+    "grupo-formado",
+    "sacrificio-por-ele"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-vingadores-2012"
+   ],
+   "arco": "arco-fase-1",
+   "lugar": "nova-york"
+  },
+  {
+   "id": "ev-guardioes",
+   "titulo": "Quill, Gamora, Drax, Rocket e Groot se unem contra Ronan; Groot se sacrifica e brota de novo como muda, e Ronan é destruído pela Joia do Poder",
+   "ordem": 20,
+   "era": "fase-2",
+   "participantes": [
+    "quill",
+    "gamora",
+    "drax",
+    "groot",
+    "rocket",
+    "ronan",
+    "yondu",
+    "nebula",
+    "korath"
+   ],
+   "causas": [
+    "ev-batalha-ny"
+   ],
+   "gatilhos": [
+    "aliado-improvavel",
+    "sacrificio-por-ele"
+   ],
+   "muda": [
+    {
+     "personagem": "ronan",
+     "campo": "vivo",
+     "valor": false
+    },
+    {
+     "personagem": "korath",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-guardioes"
+   ],
+   "arco": "arco-fase-2",
+   "lugar": "xandar"
+  },
+  {
+   "id": "ev-ultron-nasce",
+   "titulo": "Tony e Banner usam a joia do cetro para criar Ultron, que se volta contra a humanidade",
+   "ordem": 21,
+   "era": "fase-2",
+   "participantes": [
+    "tony",
+    "banner",
+    "ultron",
+    "strucker"
+   ],
+   "causas": [
+    "ev-batalha-ny"
+   ],
+   "gatilhos": [
+    "vilao-revela-plano",
+    "sincronia-com-maquina"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-era-de-ultron"
+   ],
+   "arco": "arco-fase-2",
+   "lugar": "sokovia"
+  },
+  {
+   "id": "ev-visao-nasce",
+   "titulo": "J.A.R.V.I.S. ganha o corpo feito por Ultron e vira o Visão; Wanda muda de lado",
+   "ordem": 22,
+   "era": "fase-2",
+   "participantes": [
+    "jarvis",
+    "visao",
+    "wanda",
+    "thor",
+    "helen-cho"
+   ],
+   "causas": [
+    "ev-ultron-nasce"
+   ],
+   "gatilhos": [
+    "rival-deserta",
+    "despertar-de-poder"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-era-de-ultron"
+   ],
+   "arco": "arco-fase-2"
+  },
+  {
+   "id": "ev-sokovia",
+   "titulo": "Ultron ergue uma cidade de Sokovia; Pietro morre protegendo Clint, e Ultron é destruído",
+   "ordem": 23,
+   "era": "fase-2",
+   "participantes": [
+    "ultron",
+    "pietro",
+    "clint",
+    "wanda",
+    "tony",
+    "thor"
+   ],
+   "causas": [
+    "ev-visao-nasce"
+   ],
+   "gatilhos": [
+    "sacrificio-por-ele",
+    "fim-do-mundo-iminente"
+   ],
+   "muda": [
+    {
+     "personagem": "pietro",
+     "campo": "vivo",
+     "valor": false
+    },
+    {
+     "personagem": "ultron",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-era-de-ultron"
+   ],
+   "arco": "arco-fase-2",
+   "lugar": "sokovia"
+  },
+  {
+   "id": "ev-novos-vingadores",
+   "titulo": "Steve e Natasha treinam novos Vingadores: Rhodes, Visão, Sam e Wanda",
+   "ordem": 24,
+   "era": "fase-2",
+   "participantes": [
+    "steve",
+    "natasha",
+    "rhodey",
+    "visao",
+    "sam",
+    "wanda"
+   ],
+   "causas": [
+    "ev-sokovia"
+   ],
+   "gatilhos": [
+    "grupo-formado",
+    "escola-de-herois"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-era-de-ultron"
+   ],
+   "arco": "arco-fase-2",
+   "lugar": "complexo-vingadores"
+  },
+  {
+   "id": "ev-lagos",
+   "titulo": "em Lagos, um desvio dos poderes de Wanda mata agentes wakandanos, e a ONU prepara os Acordos de Sokovia",
+   "ordem": 30,
+   "era": "fase-3",
+   "participantes": [
+    "wanda",
+    "steve",
+    "rumlow",
+    "thaddeus-ross"
+   ],
+   "causas": [
+    "ev-novos-vingadores"
+   ],
+   "gatilhos": [
+    "lei-injusta",
+    "culpa-por-morte"
+   ],
+   "muda": [
+    {
+     "personagem": "rumlow",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-guerra-civil"
+   ],
+   "arco": "arco-fase-3"
+  },
+  {
+   "id": "ev-viena",
+   "titulo": "uma bomba em Viena mata o rei T'Chaka; Zemo incrimina Bucky, e T'Challa jura vingança",
+   "ordem": 31,
+   "era": "fase-3",
+   "participantes": [
+    "tchaka",
+    "tchalla",
+    "zemo",
+    "bucky"
+   ],
+   "causas": [
+    "ev-lagos"
+   ],
+   "gatilhos": [
+    "juramento-de-vinganca",
+    "identidade-do-vilao"
+   ],
+   "muda": [
+    {
+     "personagem": "tchaka",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-guerra-civil"
+   ],
+   "arco": "arco-fase-3"
+  },
+  {
+   "id": "ev-aeroporto",
+   "titulo": "as equipes de Tony e Steve lutam no aeroporto de Leipzig; Rhodes é derrubado e os aliados de Steve vão para a Balsa",
+   "ordem": 32,
+   "era": "fase-3",
+   "participantes": [
+    "tony",
+    "steve",
+    "natasha",
+    "tchalla",
+    "rhodey",
+    "visao",
+    "peter",
+    "sam",
+    "wanda",
+    "clint",
+    "scott",
+    "bucky"
+   ],
+   "causas": [
+    "ev-viena"
+   ],
+   "gatilhos": [
+    "grupo-dividido",
+    "amigo-feito-inimigo"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-guerra-civil"
+   ],
+   "arco": "arco-fase-3"
+  },
+  {
+   "id": "ev-siberia",
+   "titulo": "na Sibéria, Zemo revela que Bucky matou os pais de Tony; Steve deixa o escudo e parte com Bucky",
+   "ordem": 33,
+   "era": "fase-3",
+   "participantes": [
+    "tony",
+    "steve",
+    "bucky",
+    "zemo",
+    "tchalla"
+   ],
+   "causas": [
+    "ev-aeroporto"
+   ],
+   "gatilhos": [
+    "segredo-de-familia",
+    "amigo-feito-inimigo"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-guerra-civil"
+   ],
+   "arco": "arco-fase-3",
+   "lugar": "siberia"
+  },
+  {
+   "id": "ev-killmonger",
+   "titulo": "Killmonger mata Klaue, vence T'Challa em combate ritual e toma o trono; depois morre e T'Challa abre Wakanda ao mundo",
+   "ordem": 34,
+   "era": "fase-3",
+   "participantes": [
+    "tchalla",
+    "killmonger",
+    "klaue",
+    "zuri",
+    "nakia",
+    "shuri",
+    "okoye",
+    "mbaku",
+    "ramonda",
+    "everett-ross",
+    "wkabi"
+   ],
+   "causas": [
+    "ev-njobu",
+    "ev-viena"
+   ],
+   "gatilhos": [
+    "golpe-de-estado",
+    "rei-ou-reino-em-crise",
+    "principe-exilado"
+   ],
+   "muda": [
+    {
+     "personagem": "klaue",
+     "campo": "vivo",
+     "valor": false
+    },
+    {
+     "personagem": "zuri",
+     "campo": "vivo",
+     "valor": false
+    },
+    {
+     "personagem": "killmonger",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-pantera-negra"
+   ],
+   "arco": "arco-fase-3",
+   "lugar": "wakanda"
+  },
+  {
+   "id": "ev-thanos-asgard",
+   "titulo": "Thanos toma a Joia do Poder em Xandar e a do Espaço na nave asgardiana; mata Loki e Heimdall",
+   "ordem": 40,
+   "era": "fase-3",
+   "participantes": [
+    "thanos",
+    "thor",
+    "loki",
+    "heimdall",
+    "banner",
+    "ebony-maw",
+    "proxima",
+    "corvus",
+    "cull"
+   ],
+   "causas": [
+    "ev-guardioes",
+    "ev-batalha-ny"
+   ],
+   "gatilhos": [
+    "massacre-da-familia",
+    "ataque-surpresa"
+   ],
+   "muda": [
+    {
+     "personagem": "loki",
+     "campo": "vivo",
+     "valor": false
+    },
+    {
+     "personagem": "heimdall",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-guerra-infinita"
+   ],
+   "arco": "arco-fase-3"
+  },
+  {
+   "id": "ev-vormir",
+   "titulo": "Thanos toma a Joia da Realidade em Lugar Nenhum e sacrifica Gamora em Vormir pela Joia da Alma",
+   "ordem": 41,
+   "era": "fase-3",
+   "participantes": [
+    "thanos",
+    "gamora",
+    "nebula",
+    "caveira"
+   ],
+   "causas": [
+    "ev-thanos-asgard"
+   ],
+   "gatilhos": [
+    "marca-de-sacrificio",
+    "morte-do-amor"
+   ],
+   "muda": [
+    {
+     "personagem": "gamora",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-guerra-infinita"
+   ],
+   "arco": "arco-fase-3",
+   "lugar": "vormir"
+  },
+  {
+   "id": "ev-tita",
+   "titulo": "em Titã, Tony, Peter, Strange e os Guardiões enfrentam Thanos; Strange troca a Joia do Tempo pela vida de Tony",
+   "ordem": 42,
+   "era": "fase-3",
+   "participantes": [
+    "tony",
+    "peter",
+    "strange",
+    "quill",
+    "drax",
+    "mantis",
+    "nebula",
+    "thanos"
+   ],
+   "causas": [
+    "ev-vormir"
+   ],
+   "gatilhos": [
+    "negociacao",
+    "profecia"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-guerra-infinita"
+   ],
+   "arco": "arco-fase-3",
+   "lugar": "tita"
+  },
+  {
+   "id": "ev-estalo",
+   "titulo": "Thanos arranca a Joia da Mente do Visão em Wakanda e estala os dedos; metade da vida some",
+   "ordem": 43,
+   "era": "fase-3",
+   "participantes": [
+    "thanos",
+    "visao",
+    "wanda",
+    "thor",
+    "steve",
+    "tchalla",
+    "bucky",
+    "rocket",
+    "groot",
+    "okoye",
+    "shuri"
+   ],
+   "causas": [
+    "ev-tita"
+   ],
+   "gatilhos": [
+    "fim-do-mundo-iminente",
+    "morte-do-amor"
+   ],
+   "muda": [
+    {
+     "personagem": "visao",
+     "campo": "vivo",
+     "valor": false
+    },
+    {
+     "personagem": "proxima",
+     "campo": "vivo",
+     "valor": false
+    },
+    {
+     "personagem": "corvus",
+     "campo": "vivo",
+     "valor": false
+    },
+    {
+     "personagem": "cull",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-guerra-infinita"
+   ],
+   "arco": "arco-fase-3",
+   "lugar": "wakanda"
+  },
+  {
+   "id": "ev-thanos-morto",
+   "titulo": "os Vingadores acham Thanos, que destruiu as Joias, e Thor o decapita",
+   "ordem": 44,
+   "era": "fase-3",
+   "participantes": [
+    "thanos",
+    "thor",
+    "carol",
+    "tony",
+    "nebula",
+    "rocket"
+   ],
+   "causas": [
+    "ev-estalo"
+   ],
+   "gatilhos": [
+    "juramento-de-vinganca"
+   ],
+   "muda": [
+    {
+     "personagem": "thanos",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-ultimato"
+   ],
+   "arco": "arco-fase-3"
+  },
+  {
+   "id": "ev-assalto-tempo",
+   "titulo": "cinco anos depois, Scott sai do Reino Quântico e os Vingadores viajam no tempo atrás das Joias; Natasha se sacrifica em Vormir",
+   "ordem": 45,
+   "era": "fase-3",
+   "participantes": [
+    "scott",
+    "tony",
+    "steve",
+    "banner",
+    "rocket",
+    "thor",
+    "natasha",
+    "clint",
+    "nebula",
+    "rhodey",
+    "anciã",
+    "jane",
+    "frigga",
+    "howard",
+    "peggy",
+    "hank-pym",
+    "loki-variante"
+   ],
+   "causas": [
+    "ev-thanos-morto"
+   ],
+   "gatilhos": [
+    "regressao-no-tempo",
+    "sacrificio-por-ele"
+   ],
+   "muda": [
+    {
+     "personagem": "natasha",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-ultimato"
+   ],
+   "arco": "arco-fase-3",
+   "lugar": "complexo-vingadores"
+  },
+  {
+   "id": "ev-ultimato",
+   "titulo": "Banner desfaz o estalo; o Thanos de 2014 ataca, e Tony usa as Joias para destruí-lo e morre",
+   "ordem": 46,
+   "era": "fase-3",
+   "participantes": [
+    "banner",
+    "thanos-2014",
+    "tony",
+    "steve",
+    "carol",
+    "thor",
+    "pepper",
+    "wanda",
+    "tchalla",
+    "strange",
+    "peter"
+   ],
+   "causas": [
+    "ev-assalto-tempo"
+   ],
+   "gatilhos": [
+    "sacrificio-por-ele",
+    "mestre-se-sacrifica"
+   ],
+   "muda": [
+    {
+     "personagem": "tony",
+     "campo": "vivo",
+     "valor": false
+    },
+    {
+     "personagem": "thanos-2014",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-ultimato"
+   ],
+   "arco": "arco-fase-3",
+   "lugar": "complexo-vingadores"
+  },
+  {
+   "id": "ev-escudo",
+   "titulo": "Thor deixa Valquíria como rainha de Nova Asgard; Steve devolve as Joias, fica no passado com Peggy e passa o escudo a Sam",
+   "ordem": 47,
+   "era": "fase-3",
+   "participantes": [
+    "thor",
+    "valkyrie",
+    "steve",
+    "sam",
+    "peggy"
+   ],
+   "causas": [
+    "ev-ultimato"
+   ],
+   "gatilhos": [
+    "heranca",
+    "reconciliacao"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-ultimato"
+   ],
+   "arco": "arco-fase-3",
+   "lugar": "nova-asgard"
+  },
+  {
+   "id": "ev-avt",
+   "titulo": "a AVT prende o Loki variante que fugiu com o Tesseract em 2012 e o põe para caçar Sylvie",
+   "ordem": 50,
+   "era": "saga-multiverso",
+   "participantes": [
+    "loki-variante",
+    "mobius",
+    "renslayer",
+    "sylvie"
+   ],
+   "causas": [
+    "ev-assalto-tempo"
+   ],
+   "gatilhos": [
+    "viajante-entre-mundos",
+    "aliado-improvavel"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-loki-serie"
+   ],
+   "arco": "arco-multiverso",
+   "lugar": "avt-sede"
+  },
+  {
+   "id": "ev-multiverso",
+   "titulo": "Aquele que Permanece, variante de Kang e criador da AVT, é revelado, e a linha do tempo se parte num multiverso",
+   "ordem": 51,
+   "era": "saga-multiverso",
+   "participantes": [
+    "aquele-que-permanece",
+    "sylvie",
+    "loki-variante"
+   ],
+   "causas": [
+    "ev-avt"
+   ],
+   "gatilhos": [
+    "verdade-do-mundo",
+    "mundo-novo",
+    "identidade-do-vilao"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-loki-serie"
+   ],
+   "arco": "arco-multiverso",
+   "lugar": "avt-sede"
+  },
+  {
+   "id": "ev-loki-sacrificio",
+   "titulo": "Loki, Mobius, B-15 e O.B. lutam pelo futuro da AVT, e a temporada termina com o sacrifício de Loki",
+   "ordem": 52,
+   "era": "saga-multiverso",
+   "participantes": [
+    "loki-variante",
+    "mobius",
+    "b15",
+    "ob",
+    "victor-timely"
+   ],
+   "causas": [
+    "ev-multiverso"
+   ],
+   "gatilhos": [
+    "sacrificio-por-ele",
+    "tempo-se-esgotando"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-loki-serie"
+   ],
+   "arco": "arco-multiverso",
+   "lugar": "avt-sede"
+  },
+  {
+   "id": "ev-feitico",
+   "titulo": "com a identidade revelada, Peter pede a Strange um feitiço de esquecimento que sai errado e puxa vilões de outros universos",
+   "ordem": 53,
+   "era": "saga-multiverso",
+   "participantes": [
+    "peter",
+    "strange",
+    "mj",
+    "ned",
+    "matt",
+    "octavius",
+    "osborn",
+    "electro",
+    "sandman",
+    "lizard"
+   ],
+   "causas": [
+    "ev-ultimato"
+   ],
+   "gatilhos": [
+    "mascara-caida",
+    "portal-para-outro-reino"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-sem-volta"
+   ],
+   "arco": "arco-multiverso",
+   "lugar": "sanctum"
+  },
+  {
+   "id": "ev-may",
+   "titulo": "o Duende Verde retoma Osborn e fere May de morte",
+   "ordem": 54,
+   "era": "saga-multiverso",
+   "participantes": [
+    "osborn",
+    "may",
+    "peter",
+    "happy"
+   ],
+   "causas": [
+    "ev-feitico"
+   ],
+   "gatilhos": [
+    "morte-de-quem-cuidava"
+   ],
+   "muda": [
+    {
+     "personagem": "may",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-sem-volta"
+   ],
+   "arco": "arco-multiverso",
+   "lugar": "nova-york"
+  },
+  {
+   "id": "ev-tres-peters",
+   "titulo": "os três Peters curam os vilões na Estátua da Liberdade, e Peter apaga a si mesmo da memória de todos",
+   "ordem": 55,
+   "era": "saga-multiverso",
+   "participantes": [
+    "peter",
+    "peter-raimi",
+    "peter-amazing",
+    "osborn",
+    "strange",
+    "mj",
+    "ned",
+    "eddie"
+   ],
+   "causas": [
+    "ev-may"
+   ],
+   "gatilhos": [
+    "perda-de-memoria",
+    "sacrificio-por-ele"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-sem-volta"
+   ],
+   "arco": "arco-multiverso",
+   "lugar": "nova-york"
+  },
+  {
+   "id": "ev-void",
+   "titulo": "a AVT de Paradox manda Wade e uma variante de Logan para o Vazio, onde Cassandra Nova mata Johnny Storm",
+   "ordem": 56,
+   "era": "saga-multiverso",
+   "participantes": [
+    "wade",
+    "logan-variante",
+    "paradox",
+    "cassandra-nova",
+    "johnny-storm-variante",
+    "vanessa",
+    "happy"
+   ],
+   "causas": [
+    "ev-multiverso"
+   ],
+   "gatilhos": [
+    "viajante-entre-mundos",
+    "exilio"
+   ],
+   "muda": [
+    {
+     "personagem": "johnny-storm-variante",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-deadpool-wolverine"
+   ],
+   "arco": "arco-multiverso"
+  },
+  {
+   "id": "ev-terra-10005-salva",
+   "titulo": "Wade e Logan param o Destruidor de Tempo juntos, Cassandra e Pyro morrem, e B-15 prende Paradox",
+   "ordem": 57,
+   "era": "saga-multiverso",
+   "participantes": [
+    "wade",
+    "logan-variante",
+    "cassandra-nova",
+    "pyro",
+    "paradox",
+    "b15"
+   ],
+   "causas": [
+    "ev-void"
+   ],
+   "gatilhos": [
+    "sacrificio-por-ele",
+    "aliado-improvavel"
+   ],
+   "muda": [
+    {
+     "personagem": "cassandra-nova",
+     "campo": "vivo",
+     "valor": false
+    },
+    {
+     "personagem": "pyro",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-deadpool-wolverine"
+   ],
+   "arco": "arco-multiverso"
+  },
+  {
+   "id": "ev-mutantes-mcu",
+   "titulo": "Kamala Khan é revelada a primeira mutante do MCU, e Deadpool & Wolverine abre a era mutante",
+   "ordem": 58,
+   "era": "saga-multiverso",
+   "participantes": [],
+   "causas": [
+    "ev-terra-10005-salva"
+   ],
+   "gatilhos": [
+    "era-mudou"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-mcu"
+   ],
+   "arco": "arco-multiverso"
+  },
+  {
+   "id": "ev-destino",
+   "titulo": "Robert Downey Jr. faz o Doutor Destino em Vingadores: Doomsday (2026) e Guerras Secretas (2027)",
+   "ordem": 59,
+   "era": "saga-multiverso",
+   "participantes": [],
+   "causas": [
+    "ev-mutantes-mcu"
+   ],
+   "gatilhos": [
+    "vilao-revela-plano"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-mcu",
+    "wp-mcu-lista"
+   ],
+   "arco": "arco-multiverso"
+  },
+  {
+   "id": "fx-first-class",
+   "titulo": "Charles Xavier e Erik Lehnsherr ficam amigos e depois rompem",
+   "ordem": 100,
+   "era": "fase-1",
+   "participantes": [
+    "xavier-fox",
+    "magneto-fox"
+   ],
+   "causas": [],
+   "gatilhos": [
+    "amigo-feito-inimigo"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-x-men-filmes"
+   ],
+   "cont": "fox-x-men"
+  },
+  {
+   "id": "fx-x-men",
+   "titulo": "Wolverine e Vampira entram no conflito entre Xavier e Magneto (2000)",
+   "ordem": 101,
+   "era": "fase-1",
+   "participantes": [
+    "logan-fox",
+    "rogue-fox",
+    "xavier-fox",
+    "magneto-fox"
+   ],
+   "causas": [
+    "fx-first-class"
+   ],
+   "gatilhos": [
+    "escola-de-herois"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-x-men-filmes"
+   ],
+   "cont": "fox-x-men"
+  },
+  {
+   "id": "fx-dias-futuro",
+   "titulo": "Wolverine volta a 1973 para impedir o assassinato de Bolivar Trask e cria uma nova linha do tempo",
+   "ordem": 102,
+   "era": "fase-2",
+   "participantes": [
+    "logan-fox",
+    "trask"
+   ],
+   "causas": [
+    "fx-x-men"
+   ],
+   "gatilhos": [
+    "regressao-no-tempo",
+    "efeito-borboleta"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-x-men-filmes"
+   ],
+   "cont": "fox-x-men"
+  },
+  {
+   "id": "fx-apocalipse",
+   "titulo": "na nova linha, surgem Jean Grey, Ciclope, Tempestade e Apocalipse (2016)",
+   "ordem": 103,
+   "era": "fase-3",
+   "participantes": [
+    "jean-fox",
+    "apocalipse-fox",
+    "xavier-fox"
+   ],
+   "causas": [
+    "fx-dias-futuro"
+   ],
+   "gatilhos": [
+    "despertar-de-poder"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-x-men-filmes"
+   ],
+   "cont": "fox-x-men"
+  },
+  {
+   "id": "fx-logan",
+   "titulo": "um Wolverine envelhecido protege a filha mutante Laura dos ciborgues de Donald Pierce (2017)",
+   "ordem": 104,
+   "era": "fase-3",
+   "participantes": [
+    "logan-fox",
+    "laura-fox",
+    "pierce"
+   ],
+   "causas": [
+    "fx-apocalipse"
+   ],
+   "gatilhos": [
+    "crianca-sob-cuidado"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-x-men-filmes"
+   ],
+   "cont": "fox-x-men"
+  },
+  {
+   "id": "fx-deadpool-2",
+   "titulo": "Deadpool forma a X-Force para salvar um mutante órfão de Cable (2018)",
+   "ordem": 105,
+   "era": "fase-3",
+   "participantes": [
+    "wade",
+    "cable"
+   ],
+   "causas": [
+    "fx-logan"
+   ],
+   "gatilhos": [
+    "grupo-formado",
+    "crianca-sob-cuidado"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-x-men-filmes"
+   ],
+   "cont": "fox-x-men"
+  },
+  {
+   "id": "sr-1",
+   "titulo": "Peter ganha poderes de uma aranha modificada, perde o tio Ben e enfrenta o Duende Verde (2002)",
+   "ordem": 110,
+   "era": "fase-1",
+   "participantes": [
+    "peter-raimi",
+    "ben",
+    "osborn"
+   ],
+   "causas": [],
+   "gatilhos": [
+    "morte-de-quem-cuidava",
+    "despertar-de-poder"
+   ],
+   "muda": [
+    {
+     "personagem": "ben",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-aranha-filmes"
+   ],
+   "cont": "raimi"
+  },
+  {
+   "id": "sr-2",
+   "titulo": "os poderes de Peter falham, e o mentor Otto Octavius vira o Doutor Octopus (2004)",
+   "ordem": 111,
+   "era": "fase-1",
+   "participantes": [
+    "peter-raimi",
+    "octavius"
+   ],
+   "causas": [
+    "sr-1"
+   ],
+   "gatilhos": [
+    "perda-de-poder",
+    "amigo-feito-inimigo"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-aranha-filmes"
+   ],
+   "cont": "raimi"
+  },
+  {
+   "id": "sr-3",
+   "titulo": "Peter enfrenta o Homem-Areia e Venom (2007)",
+   "ordem": 112,
+   "era": "fase-1",
+   "participantes": [
+    "peter-raimi",
+    "sandman",
+    "eddie"
+   ],
+   "causas": [
+    "sr-2"
+   ],
+   "gatilhos": [
+    "inimigo-volta"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-aranha-filmes"
+   ],
+   "cont": "raimi"
+  },
+  {
+   "id": "as-1",
+   "titulo": "Peter enfrenta o Lagarto, forma monstruosa de Curt Connors (2012)",
+   "ordem": 120,
+   "era": "fase-1",
+   "participantes": [
+    "peter-amazing",
+    "lizard"
+   ],
+   "causas": [],
+   "gatilhos": [
+    "criatura-encontrada"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-aranha-filmes"
+   ],
+   "cont": "amazing"
+  },
+  {
+   "id": "as-2",
+   "titulo": "Peter tenta proteger Gwen Stacy de Electro e Harry Osborn (2014)",
+   "ordem": 121,
+   "era": "fase-2",
+   "participantes": [
+    "peter-amazing",
+    "gwen",
+    "electro",
+    "harry"
+   ],
+   "causas": [
+    "as-1"
+   ],
+   "gatilhos": [
+    "ameaca-a-familia"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-aranha-filmes"
+   ],
+   "cont": "amazing"
+  }
+ ]
+}

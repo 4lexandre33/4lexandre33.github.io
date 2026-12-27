@@ -1,0 +1,2156 @@
+{
+ "personagens": [
+  {
+   "id": "capitao-america",
+   "nome": "Capitão América (Steve Rogers)",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "vingadores"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-vingadores"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "homem-de-ferro",
+   "nome": "Homem de Ferro (Tony Stark)",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "vingadores"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-vingadores"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "thor",
+   "nome": "Thor (Odinson)",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "vingadores"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-vingadores"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "hulk",
+   "nome": "Hulk (Bruce Banner)",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "vingadores"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-vingadores"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "hank-pym",
+   "nome": "Homem-Formiga (Hank Pym)",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "vingadores"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-vingadores"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "wasp",
+   "nome": "Vespa (Janet van Dyne)",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "vingadores"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-vingadores"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "rick-jones",
+   "nome": "Rick Jones",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-vingadores"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "wonder-man",
+   "nome": "Magnum (Simon Williams)",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "vingadores"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-vingadores"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "hawkeye",
+   "nome": "Gavião Arqueiro (Clint Barton)",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "vingadores"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-vingadores"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "scarlet-witch",
+   "nome": "Feiticeira Escarlate (Wanda Maximoff)",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "vingadores"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-vingadores",
+    "wp-marvel-eventos"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "quicksilver",
+   "nome": "Mercúrio (Pietro Maximoff)",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "vingadores"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-vingadores"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "hercules",
+   "nome": "Hércules",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "vingadores"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-vingadores"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "black-knight",
+   "nome": "Cavaleiro Negro",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "vingadores"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-vingadores"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "black-widow",
+   "nome": "Viúva Negra (Natasha Romanoff)",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "vingadores"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-vingadores"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "black-panther",
+   "nome": "Pantera Negra (T'Challa)",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "vingadores"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-vingadores",
+    "wp-x-men"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "visao",
+   "nome": "Visão",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "vingadores"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-vingadores"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "beast",
+   "nome": "Fera",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "vingadores"
+    },
+    {
+     "org": "x-men-org"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-vingadores",
+    "wp-x-men"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "moondragon",
+   "nome": "Dragão da Lua",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "vingadores"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-vingadores"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "carol",
+   "nome": "Capitã Marvel (Carol Danvers)",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "vingadores"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-vingadores"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "monica",
+   "nome": "Monica Rambeau",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "vingadores"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-vingadores"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "she-hulk",
+   "nome": "Mulher-Hulk",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "vingadores"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-vingadores"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "tigra",
+   "nome": "Tigra",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "vingadores"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-vingadores"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "starfox",
+   "nome": "Eros (Starfox)",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "vingadores"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-vingadores"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "mockingbird",
+   "nome": "Harpia (Mockingbird)",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "vingadores"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-vingadores"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "namor",
+   "nome": "Namor",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "vingadores"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-vingadores",
+    "wp-marvel-comics"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "falcao",
+   "nome": "Falcão (Sam Wilson)",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "vingadores"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-vingadores"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "mantis",
+   "nome": "Mantis",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "vingadores"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-vingadores"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "homem-aranha",
+   "nome": "Homem-Aranha (Peter Parker)",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "vingadores"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-vingadores",
+    "wp-marvel-comics"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "jarvis",
+   "nome": "Edwin Jarvis",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "vingadores"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-vingadores"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "gyrich",
+   "nome": "Henry Peter Gyrich",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-vingadores"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "luke-cage",
+   "nome": "Luke Cage",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "vingadores"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-vingadores"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "wolverine",
+   "nome": "Wolverine (Logan)",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "vingadores"
+    },
+    {
+     "org": "x-men-org"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-vingadores",
+    "wp-x-men"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "sentry",
+   "nome": "Sentinela",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "vingadores"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-vingadores"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "jessica-drew",
+   "nome": "Mulher-Aranha (Jessica Drew)",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "vingadores"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-vingadores"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "punho-de-ferro",
+   "nome": "Punho de Ferro",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "vingadores"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-vingadores"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "doutor-estranho",
+   "nome": "Doutor Estranho",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "vingadores"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-vingadores"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "echo",
+   "nome": "Eco",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "vingadores"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-vingadores"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "ares",
+   "nome": "Ares",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "vingadores"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-vingadores"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "maria-hill",
+   "nome": "Maria Hill",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "shield"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-vingadores"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "victoria-hand",
+   "nome": "Victoria Hand",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-vingadores"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "quake",
+   "nome": "Tremor",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "vingadores"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-vingadores"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "captain-britain",
+   "nome": "Capitão Britânia",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "vingadores"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-vingadores",
+    "wp-marvel-comics"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "noh-varr",
+   "nome": "Noh-Varr",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "vingadores"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-vingadores"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "red-hulk",
+   "nome": "Hulk Vermelho",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "vingadores"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-vingadores"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "shang-chi",
+   "nome": "Shang-Chi",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "vingadores"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-vingadores",
+    "wp-marvel-comics"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "nova",
+   "nome": "Nova",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "vingadores"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-vingadores",
+    "wp-marvel-eventos"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "miles",
+   "nome": "Miles Morales",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "vingadores"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-vingadores"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "kamala",
+   "nome": "Ms. Marvel (Kamala Khan)",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "vingadores"
+    },
+    {
+     "org": "x-men-org"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-vingadores",
+    "wp-x-men"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "jane-foster",
+   "nome": "Jane Foster",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "vingadores"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-vingadores"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "nadia",
+   "nome": "Vespa (Nadia Pym)",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "vingadores"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-vingadores"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "scott-lang",
+   "nome": "Homem-Formiga (Scott Lang)",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "vingadores"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-vingadores"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "cassie",
+   "nome": "Estatura (Cassie Lang)",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "vingadores"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-vingadores"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "amadeus",
+   "nome": "Amadeus Cho",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "vingadores"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-vingadores"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "bucky",
+   "nome": "Bucky Barnes",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "vingadores"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-vingadores"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "daredevil",
+   "nome": "Demolidor (Matt Murdock)",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "vingadores"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-vingadores",
+    "wp-marvel-eventos"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "ghost-rider",
+   "nome": "Motoqueiro Fantasma",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "vingadores"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-vingadores"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "blade",
+   "nome": "Blade",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "vingadores"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-vingadores"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "brother-voodoo",
+   "nome": "Irmão Vodu",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-vingadores"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "loki",
+   "nome": "Loki",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-vingadores",
+    "wp-marvel-eventos"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "zemo",
+   "nome": "Barão Zemo",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "mestres-do-mal"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-vingadores"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "kang",
+   "nome": "Kang, o Conquistador",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-vingadores",
+    "wp-marvel-universo"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "ultron",
+   "nome": "Ultron",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-vingadores"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "thanos",
+   "nome": "Thanos",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-vingadores",
+    "wp-marvel-eventos"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "nebula",
+   "nome": "Nebulosa",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-vingadores"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "doutor-destino",
+   "nome": "Doutor Destino",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-vingadores",
+    "wp-marvel-eventos"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "magneto",
+   "nome": "Magneto",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "irmandade"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-vingadores",
+    "wp-x-men"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "caveira-vermelha",
+   "nome": "Caveira Vermelha",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "hydra"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-vingadores",
+    "wp-marvel-eventos"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "arnim-zola",
+   "nome": "Arnim Zola",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "hydra"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-vingadores"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "deadpool",
+   "nome": "Deadpool",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-vingadores"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "enchantress",
+   "nome": "Encantor",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-vingadores"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "mystique",
+   "nome": "Mística",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "irmandade"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-vingadores",
+    "wp-x-men"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "sabretooth",
+   "nome": "Dentes de Sabre",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-vingadores",
+    "wp-x-men"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "chthon",
+   "nome": "Chthon",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-vingadores"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "xavier",
+   "nome": "Professor X (Charles Xavier)",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "x-men-org"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-x-men",
+    "wp-marvel-eventos"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "jean",
+   "nome": "Jean Grey (Fênix)",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "x-men-org"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-x-men"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "cyclops",
+   "nome": "Ciclope (Scott Summers)",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "x-men-org"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-x-men"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "angel",
+   "nome": "Anjo (Warren Worthington III)",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "x-men-org"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-x-men"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "iceman",
+   "nome": "Homem de Gelo",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "x-men-org"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-x-men"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "colossus",
+   "nome": "Colossus",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "x-men-org"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-x-men"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "nightcrawler",
+   "nome": "Noturno",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "x-men-org"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-x-men"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "storm",
+   "nome": "Tempestade",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "x-men-org"
+    },
+    {
+     "org": "vingadores"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-x-men",
+    "wp-vingadores"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "thunderbird",
+   "nome": "Pássaro Trovejante",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "x-men-org"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-x-men"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "sunfire",
+   "nome": "Solaris",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "x-men-org"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-x-men"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "banshee",
+   "nome": "Banshee",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "x-men-org"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-x-men"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "polaris",
+   "nome": "Polaris (Lorna Dane)",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "x-men-org"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-x-men"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "havok",
+   "nome": "Destrutor (Alex Summers)",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "x-men-org"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-x-men"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "rogue",
+   "nome": "Vampira",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "x-men-org"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-x-men"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "gambit",
+   "nome": "Gambit",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "x-men-org"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-x-men"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "kitty",
+   "nome": "Kitty Pryde",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "x-men-org"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-x-men"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "emma",
+   "nome": "Emma Frost",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "x-men-org"
+    },
+    {
+     "org": "clube-inferno"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-x-men"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "jubilee",
+   "nome": "Jubileu",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "x-men-org"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-x-men"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "psylocke",
+   "nome": "Psylocke",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "x-men-org"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-x-men"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "forge",
+   "nome": "Forge",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "x-men-org"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-x-men"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "cable",
+   "nome": "Cable",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "x-men-org"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-x-men"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "bishop",
+   "nome": "Bishop",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "x-men-org"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-x-men"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "dazzler",
+   "nome": "Cristal (Dazzler)",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "x-men-org"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-x-men"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "hope",
+   "nome": "Hope Summers",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "x-men-org"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-x-men",
+    "wp-marvel-eventos"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "x-23",
+   "nome": "X-23 (Laura Kinney)",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "x-men-org"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-x-men"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "apocalipse",
+   "nome": "Apocalipse",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-x-men",
+    "wp-marvel-eventos"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "sinistro",
+   "nome": "Senhor Sinistro",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-x-men"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "juggernaut",
+   "nome": "Fanático (Cain Marko)",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-x-men"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "mastermind",
+   "nome": "Mestre Mental",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "clube-inferno"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-x-men"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "sebastian-shaw",
+   "nome": "Sebastian Shaw",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "clube-inferno"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-x-men"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "stryfe",
+   "nome": "Stryfe",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-x-men"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "cassandra-nova",
+   "nome": "Cassandra Nova",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-x-men"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "moira",
+   "nome": "Moira MacTaggert",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-x-men"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "lilandra",
+   "nome": "Lilandra Neramani",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-x-men"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "madelyne",
+   "nome": "Madelyne Pryor",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-x-men",
+    "wp-marvel-eventos"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "medusa",
+   "nome": "Medusa",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-x-men"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "reed",
+   "nome": "Reed Richards",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "quarteto"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-marvel-universo"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "galactus",
+   "nome": "Galactus",
+   "papel": "entidade",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-marvel-universo"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "uatu",
+   "nome": "Uatu, o Vigia",
+   "papel": "entidade",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-marvel-universo",
+    "wp-marvel-eventos"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "tribunal-vivo",
+   "nome": "Tribunal Vivo",
+   "papel": "entidade",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-marvel-universo"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "ser-acima",
+   "nome": "Ser Acima de Todos",
+   "papel": "entidade",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-marvel-universo"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "beyonder",
+   "nome": "Beyonder",
+   "papel": "entidade",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-marvel-eventos"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "adam-warlock",
+   "nome": "Adam Warlock",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-marvel-eventos"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "magus",
+   "nome": "Magus",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-marvel-eventos"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "goddess",
+   "nome": "Deusa",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-marvel-eventos"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "mistress-death",
+   "nome": "Senhora Morte",
+   "papel": "entidade",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-marvel-eventos"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "legion",
+   "nome": "Legião",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-marvel-eventos"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "onslaught",
+   "nome": "Massacre (Onslaught)",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-marvel-eventos",
+    "wp-vingadores"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "silver-surfer",
+   "nome": "Surfista Prateado",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-marvel-eventos"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "super-skrull",
+   "nome": "Super-Skrull",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-marvel-eventos"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "ronan",
+   "nome": "Ronan",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-marvel-eventos"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "annihilus",
+   "nome": "Annihilus",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-marvel-eventos"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "norman-osborn",
+   "nome": "Norman Osborn",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "hammer"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-marvel-eventos"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "serpente",
+   "nome": "a Serpente",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-marvel-eventos"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "raio-negro",
+   "nome": "Raio Negro",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-marvel-eventos"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "ulysses",
+   "nome": "Ulysses Cain",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-marvel-eventos"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "requiem",
+   "nome": "Requiem",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-marvel-eventos"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "malekith",
+   "nome": "Malekith",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-marvel-eventos"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "knull",
+   "nome": "Knull",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-marvel-eventos"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "hela",
+   "nome": "Hela",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-marvel-eventos"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "nick-fury",
+   "nome": "Nick Fury",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "shield"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-vingadores"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "tocha-humana",
+   "nome": "Tocha Humana (original)",
+   "papel": "herói",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-marvel-comics"
+   ],
+   "genero": "m"
+  }
+ ]
+}

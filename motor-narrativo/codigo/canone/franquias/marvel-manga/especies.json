@@ -1,0 +1,33 @@
+{
+ "especies": [
+  {
+   "id": "humano",
+   "nome": "humano",
+   "fontes": [
+    "wp-spider-man-manga"
+   ]
+  },
+  {
+   "id": "mutante",
+   "nome": "mutante",
+   "fontes": [
+    "wp-marvel-anime"
+   ]
+  },
+  {
+   "id": "vampiro",
+   "nome": "vampiro",
+   "fontes": [
+    "wp-marvel-anime"
+   ]
+  },
+  {
+   "id": "dampiro",
+   "nome": "meio-vampiro",
+   "descricao": "Blade nasceu com sangue humano e vampiro",
+   "fontes": [
+    "wp-marvel-anime"
+   ]
+  }
+ ]
+}

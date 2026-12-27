@@ -1,0 +1,107 @@
+{
+ "fontes": [],
+ "regras": [
+  {
+   "id": "sobrenatural",
+   "resposta": "sim: magia, feita quase sempre com varinha, por movimento e encantamento; há poções, Aparatação, Patrono, Ofidioglossia e objetos mágicos",
+   "fontes": [
+    "wp-hp-magia",
+    "wp-hp-serie"
+   ],
+   "sistemas": [
+    "magia-hp"
+   ]
+  },
+  {
+   "id": "fonte-do-poder",
+   "resposta": "um talento inato dos bruxos, que se aperfeiçoa com estudo e prática",
+   "fontes": [
+    "wp-hp-magia"
+   ],
+   "sistemas": [
+    "magia-hp"
+   ]
+  },
+  {
+   "id": "aquisicao",
+   "resposta": "nasce-se bruxo; crianças soltam magia sem querer em emoções fortes e depois estudam em escolas como Hogwarts",
+   "fontes": [
+    "wp-hp-magia",
+    "wp-hp1"
+   ]
+  },
+  {
+   "id": "custo",
+   "resposta": "as Maldições Imperdoáveis dão prisão perpétua em Azkaban; errar a Aparatação arranca partes do corpo; as Horcruxes exigem partir a alma",
+   "fontes": [
+    "wp-hp-magia"
+   ]
+  },
+  {
+   "id": "limites",
+   "resposta": "comida e dinheiro não se criam do nada; nenhuma magia traz os mortos de volta para sempre; menores não podem usar magia fora da escola",
+   "fontes": [
+    "wp-hp-magia"
+   ]
+  },
+  {
+   "id": "quem-pode",
+   "resposta": "bruxos (sangue-puro, mestiços ou nascidos trouxas); abortos são filhos de bruxos sem magia; trouxas não têm magia",
+   "fontes": [
+    "wp-hp-magia",
+    "wp-hp-serie"
+   ]
+  },
+  {
+   "id": "heranca",
+   "resposta": "a magia costuma vir de família, mas há nascidos trouxas e abortos; a família de Harry é protegida pelo sacrifício de Lily",
+   "fontes": [
+    "wp-hp-serie",
+    "wp-hp-magia",
+    "wp-hp1"
+   ]
+  },
+  {
+   "id": "tecnologia",
+   "resposta": "o mundo trouxa é o dos anos 1990; o mundo bruxo usa objetos mágicos no lugar da tecnologia, e o Estatuto de Sigilo proíbe encantar objetos trouxas",
+   "fontes": [
+    "wp-hp-magia",
+    "wp-hp1"
+   ]
+  },
+  {
+   "id": "morte",
+   "resposta": "a morte é definitiva: a Pedra da Ressurreição só deixa falar com os mortos; as Horcruxes prendem a alma ao mundo; há fantasmas; Harry volta depois da Maldição da Morte",
+   "fontes": [
+    "wp-hp-magia",
+    "wp-hp-serie",
+    "wp-hp7"
+   ]
+  },
+  {
+   "id": "tempo-e-dimensoes",
+   "resposta": "o Vira-Tempo permite voltar no tempo; em A Criança Amaldiçoada, mexer no passado cria linhas do tempo alternativas",
+   "fontes": [
+    "wp-hp-serie",
+    "wp-hp-crianca"
+   ]
+  },
+  {
+   "id": "divindades",
+   "resposta": "a fonte não fala em deuses; as Relíquias da Morte fariam do dono o \"senhor da morte\"",
+   "fontes": [
+    "wp-hp-magia"
+   ]
+  },
+  {
+   "id": "especies",
+   "resposta": "elfos domésticos (escravizados), duendes, gigantes, centauros, dementadores, fênix, basiliscos, hipogrifos, dragões e lobisomens",
+   "fontes": [
+    "wp-hp-serie",
+    "wp-hp5",
+    "wp-hp3",
+    "wp-hp4"
+   ]
+  }
+ ]
+}

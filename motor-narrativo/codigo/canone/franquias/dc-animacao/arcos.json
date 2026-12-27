@@ -1,0 +1,74 @@
+{
+ "arcos": [
+  {
+   "id": "arco-dcau",
+   "nome": "Universo Animado DC",
+   "ordem": 1,
+   "obra": "dcau",
+   "eventos": [
+    "au-btas",
+    "au-stas",
+    "au-melhores",
+    "au-futuro",
+    "au-static",
+    "au-liga",
+    "au-jlu",
+    "au-cinco-fatais",
+    "au-darkseid-some"
+   ],
+   "fontes": [
+    "wp-dcau"
+   ]
+  },
+  {
+   "id": "arco-yj",
+   "nome": "Justiça Jovem",
+   "ordem": 2,
+   "obra": "yj",
+   "eventos": [
+    "yj-equipe",
+    "yj-invasao",
+    "yj-aqualad",
+    "yj-wally",
+    "yj-outsiders",
+    "yj-fantasmas"
+   ],
+   "fontes": [
+    "wp-justica-jovem"
+   ]
+  },
+  {
+   "id": "arco-tt",
+   "nome": "Jovens Titãs",
+   "ordem": 3,
+   "obra": "tt",
+   "eventos": [
+    "tt-slade",
+    "tt-terra",
+    "tt-colmeia",
+    "tt-trigon",
+    "tt-irmandade",
+    "tt-toquio"
+   ],
+   "fontes": [
+    "wp-jovens-titas"
+   ]
+  },
+  {
+   "id": "arco-dcamu",
+   "nome": "Filmes animados",
+   "ordem": 4,
+   "obra": "dcamu",
+   "eventos": [
+    "mu-guerra",
+    "mu-morte-superman",
+    "mu-apokolips",
+    "mu-tomorrowverse",
+    "mu-crise"
+   ],
+   "fontes": [
+    "wp-dcamu"
+   ]
+  }
+ ]
+}

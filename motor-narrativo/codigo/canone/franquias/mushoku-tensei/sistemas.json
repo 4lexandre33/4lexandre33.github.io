@@ -1,0 +1,33 @@
+{
+ "sistemas": [
+  {
+   "id": "magia-mt",
+   "nome": "magia e estilos de espada",
+   "recurso": "mana",
+   "regras": [
+    "a magia se organiza em sistemas com sete ranques, de Iniciante a Divino",
+    "há magia de ataque, cura, invocação e barreira",
+    "Rudeus lança magia sem encantamento",
+    "os estilos de espada do Deus da Espada, do Deus da Água e do Deus do Norte têm títulos como Santo, Rei e Deus"
+   ],
+   "limites": [
+    "a força de cada mago varia por sistema: Rudeus é de ranque Imperador na água"
+   ],
+   "niveis": [
+    "Iniciante",
+    "Intermediário",
+    "Avançado",
+    "Santo",
+    "Rei",
+    "Imperador",
+    "Divino"
+   ],
+   "fontes": [
+    "fd-mt-cura",
+    "wp-mt-t1",
+    "fd-mt-sete-poderes",
+    "wp-mt-personagens"
+   ]
+  }
+ ]
+}

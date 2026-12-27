@@ -1,0 +1,636 @@
+{
+ "eventos": [
+  {
+   "id": "au-btas",
+   "titulo": "Batman: A Série Animada (1992) começa a franquia, com Alfred, Gordon, Robin, Batgirl e vilões como Coringa, Arlequina, Hera Venenosa e Sr. Frio",
+   "ordem": 1,
+   "era": "anos-90",
+   "participantes": [
+    "batman",
+    "alfred",
+    "gordon",
+    "dick",
+    "barbara",
+    "joker",
+    "harley",
+    "ivy",
+    "freeze",
+    "zatanna",
+    "jonah-hex"
+   ],
+   "causas": [],
+   "gatilhos": [
+    "identidade-dupla",
+    "grupo-formado"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-dcau"
+   ],
+   "arco": "arco-dcau",
+   "lugar": "gotham"
+  },
+  {
+   "id": "au-stas",
+   "titulo": "Superman: A Série Animada (1996) traz Lois, Jimmy, Darkseid, Lobo, Wally West, Aço e a Tropa dos Lanternas Verdes",
+   "ordem": 2,
+   "era": "anos-90",
+   "participantes": [
+    "superman",
+    "lois",
+    "jimmy",
+    "darkseid",
+    "lobo",
+    "steel",
+    "wally-dcau"
+   ],
+   "causas": [
+    "au-btas"
+   ],
+   "gatilhos": [
+    "estrangeiro-chega",
+    "identidade-dupla"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-dcau"
+   ],
+   "arco": "arco-dcau",
+   "lugar": "metropolis"
+  },
+  {
+   "id": "au-melhores",
+   "titulo": "Batman e Superman se encontram em \"Os Melhores do Mundo\"; a nova série do Batman traz Etrigan e o Rastejante (1997)",
+   "ordem": 3,
+   "era": "anos-90",
+   "participantes": [
+    "batman",
+    "superman",
+    "etrigan",
+    "creeper"
+   ],
+   "causas": [
+    "au-stas"
+   ],
+   "gatilhos": [
+    "aliado-improvavel"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-dcau"
+   ],
+   "arco": "arco-dcau",
+   "lugar": "gotham"
+  },
+  {
+   "id": "au-futuro",
+   "titulo": "o Bruce idoso passa o manto a Terry McGinnis, o Batman do futuro (1999)",
+   "ordem": 4,
+   "era": "anos-2000",
+   "participantes": [
+    "batman",
+    "terry",
+    "dana"
+   ],
+   "causas": [
+    "au-melhores"
+   ],
+   "gatilhos": [
+    "heranca",
+    "aposentado-volta-a-ativa"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-dcau"
+   ],
+   "arco": "arco-dcau",
+   "lugar": "gotham-futura"
+  },
+  {
+   "id": "au-static",
+   "titulo": "Static Shock acompanha Virgil Hawkins e entra no DCAU na segunda temporada (2000)",
+   "ordem": 5,
+   "era": "anos-2000",
+   "participantes": [
+    "static"
+   ],
+   "causas": [
+    "au-melhores"
+   ],
+   "gatilhos": [
+    "despertar-de-poder"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-dcau"
+   ],
+   "arco": "arco-dcau"
+  },
+  {
+   "id": "au-liga",
+   "titulo": "Batman, Superman, Mulher-Maravilha, Flash, Lanterna Verde, Caçador de Marte e Mulher-Gavião formam a Liga da Justiça (2001)",
+   "ordem": 6,
+   "era": "anos-2000",
+   "participantes": [
+    "batman",
+    "superman",
+    "mulher-maravilha",
+    "wally-dcau",
+    "john-stewart",
+    "cacador",
+    "hawkgirl",
+    "metamorfo"
+   ],
+   "causas": [
+    "au-stas"
+   ],
+   "gatilhos": [
+    "grupo-formado"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-dcau"
+   ],
+   "arco": "arco-dcau"
+  },
+  {
+   "id": "au-jlu",
+   "titulo": "a Liga ganha um elenco ampliado em Liga da Justiça Sem Limites (2004), a última série do DCAU",
+   "ordem": 7,
+   "era": "anos-2000",
+   "participantes": [
+    "batman",
+    "superman"
+   ],
+   "causas": [
+    "au-liga"
+   ],
+   "gatilhos": [
+    "grupo-formado",
+    "era-mudou"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-dcau"
+   ],
+   "arco": "arco-dcau"
+  },
+  {
+   "id": "au-cinco-fatais",
+   "titulo": "Liga da Justiça vs. os Cinco Fatais (2019) continua a Liga da Justiça Sem Limites",
+   "ordem": 8,
+   "era": "anos-2010",
+   "participantes": [
+    "batman",
+    "superman",
+    "mulher-maravilha"
+   ],
+   "causas": [
+    "au-jlu"
+   ],
+   "gatilhos": [
+    "inimigo-volta"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-dcau"
+   ],
+   "arco": "arco-dcau"
+  },
+  {
+   "id": "au-darkseid-some",
+   "titulo": "Justice League Infinity (2021–22) explora as consequências do sumiço de Darkseid",
+   "ordem": 9,
+   "era": "anos-2010",
+   "participantes": [
+    "darkseid"
+   ],
+   "causas": [
+    "au-cinco-fatais"
+   ],
+   "gatilhos": [
+    "misterio"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-dcau"
+   ],
+   "arco": "arco-dcau"
+  },
+  {
+   "id": "yj-equipe",
+   "titulo": "os ajudantes formam uma equipe secreta sob a Liga: Robin, Kid Flash, Aqualad, Superboy, Miss Marte e Artemis",
+   "ordem": 10,
+   "era": "anos-2010",
+   "participantes": [
+    "robin-yj",
+    "wally-yj",
+    "aqualad",
+    "conner",
+    "miss-martian",
+    "artemis"
+   ],
+   "causas": [],
+   "gatilhos": [
+    "grupo-formado",
+    "escola-de-herois"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-justica-jovem"
+   ],
+   "arco": "arco-yj",
+   "cont": "yj"
+  },
+  {
+   "id": "yj-invasao",
+   "titulo": "cinco anos depois, uma invasão alienígena e uma missão a Rann; Dick vira Asa Noturna e devolve a liderança a Aqualad",
+   "ordem": 11,
+   "era": "anos-2010",
+   "participantes": [
+    "robin-yj",
+    "aqualad",
+    "barbara-yj",
+    "garfield",
+    "besouro",
+    "lagoon"
+   ],
+   "causas": [
+    "yj-equipe"
+   ],
+   "gatilhos": [
+    "invasao",
+    "heranca"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-justica-jovem"
+   ],
+   "arco": "arco-yj",
+   "cont": "yj"
+  },
+  {
+   "id": "yj-aqualad",
+   "titulo": "Aqualad descobre que é filho do Arraia Negra e se infiltra na Luz",
+   "ordem": 12,
+   "era": "anos-2010",
+   "participantes": [
+    "aqualad",
+    "arraia-yj"
+   ],
+   "causas": [
+    "yj-invasao"
+   ],
+   "gatilhos": [
+    "segredo-de-familia",
+    "espiao-no-grupo"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-justica-jovem"
+   ],
+   "arco": "arco-yj",
+   "cont": "yj"
+  },
+  {
+   "id": "yj-wally",
+   "titulo": "Wally sai com Artemis, volta para ajudar e morre salvando o mundo de uma bomba alienígena",
+   "ordem": 13,
+   "era": "anos-2010",
+   "participantes": [
+    "wally-yj",
+    "artemis"
+   ],
+   "causas": [
+    "yj-aqualad"
+   ],
+   "gatilhos": [
+    "sacrificio-por-ele",
+    "morte-do-amor"
+   ],
+   "muda": [
+    {
+     "personagem": "wally-yj",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-justica-jovem"
+   ],
+   "arco": "arco-yj",
+   "cont": "yj"
+  },
+  {
+   "id": "yj-outsiders",
+   "titulo": "em Renegados, há tráfico de meta-humanos adolescentes e guerra com Darkseid; Aqualad vira o segundo Aquaman",
+   "ordem": 14,
+   "era": "anos-2010",
+   "participantes": [
+    "aqualad",
+    "conner",
+    "darkseid"
+   ],
+   "causas": [
+    "yj-wally"
+   ],
+   "gatilhos": [
+    "heranca",
+    "guerra-declarada"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-justica-jovem"
+   ],
+   "arco": "arco-yj",
+   "lugar": "apokolips",
+   "cont": "yj"
+  },
+  {
+   "id": "yj-fantasmas",
+   "titulo": "em Fantasmas, os personagens adultos enfrentam traumas, e Conner e M'gann se casam",
+   "ordem": 15,
+   "era": "anos-2010",
+   "participantes": [
+    "conner",
+    "miss-martian"
+   ],
+   "causas": [
+    "yj-outsiders"
+   ],
+   "gatilhos": [
+    "reconciliacao"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-justica-jovem"
+   ],
+   "arco": "arco-yj",
+   "cont": "yj"
+  },
+  {
+   "id": "tt-slade",
+   "titulo": "os Titãs conhecem Slade, que quer Robin como aprendiz",
+   "ordem": 20,
+   "era": "anos-2000",
+   "participantes": [
+    "robin-tt",
+    "starfire",
+    "cyborg-tt",
+    "raven",
+    "beast-boy",
+    "slade"
+   ],
+   "causas": [],
+   "gatilhos": [
+    "rival-mais-forte"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-jovens-titas"
+   ],
+   "arco": "arco-tt",
+   "lugar": "jump-city",
+   "cont": "tt"
+  },
+  {
+   "id": "tt-terra",
+   "titulo": "Terra entra na equipe trabalhando em segredo para Slade",
+   "ordem": 21,
+   "era": "anos-2000",
+   "participantes": [
+    "terra",
+    "slade",
+    "beast-boy"
+   ],
+   "causas": [
+    "tt-slade"
+   ],
+   "gatilhos": [
+    "espiao-no-grupo",
+    "traicao-da-organizacao"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-jovens-titas"
+   ],
+   "arco": "arco-tt",
+   "lugar": "torre-titas",
+   "cont": "tt"
+  },
+  {
+   "id": "tt-colmeia",
+   "titulo": "Ciborgue enfrenta a C.O.L.M.E.I.A. de Irmão Sangue e forma os Titãs Leste",
+   "ordem": 22,
+   "era": "anos-2000",
+   "participantes": [
+    "cyborg-tt",
+    "irmao-sangue",
+    "aqualad-tt",
+    "speedy",
+    "bumblebee"
+   ],
+   "causas": [
+    "tt-terra"
+   ],
+   "gatilhos": [
+    "grupo-formado"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-jovens-titas"
+   ],
+   "arco": "arco-tt",
+   "cont": "tt"
+  },
+  {
+   "id": "tt-trigon",
+   "titulo": "Ravena é arrastada para o plano do pai demônio, Trigon, que quer escravizar a Terra",
+   "ordem": 23,
+   "era": "anos-2000",
+   "participantes": [
+    "raven",
+    "trigon"
+   ],
+   "causas": [
+    "tt-colmeia"
+   ],
+   "gatilhos": [
+    "profecia",
+    "segredo-de-familia"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-jovens-titas"
+   ],
+   "arco": "arco-tt",
+   "cont": "tt"
+  },
+  {
+   "id": "tt-irmandade",
+   "titulo": "os Titãs se unem a outros heróis contra a Irmandade do Mal, inimiga de Mutano",
+   "ordem": 24,
+   "era": "anos-2000",
+   "participantes": [
+    "beast-boy",
+    "robin-tt"
+   ],
+   "causas": [
+    "tt-trigon"
+   ],
+   "gatilhos": [
+    "guerra-declarada",
+    "alianca-instavel"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-jovens-titas"
+   ],
+   "arco": "arco-tt",
+   "cont": "tt"
+  },
+  {
+   "id": "tt-toquio",
+   "titulo": "Saico-Tek ataca Jump City, e os Titãs vão a Tóquio atrás do mestre dele, Brushogun (2006)",
+   "ordem": 25,
+   "era": "anos-2000",
+   "participantes": [
+    "saico-tek",
+    "brushogun",
+    "robin-tt",
+    "starfire"
+   ],
+   "causas": [
+    "tt-irmandade"
+   ],
+   "gatilhos": [
+    "viagem-obrigatoria"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-jovens-titas"
+   ],
+   "arco": "arco-tt",
+   "lugar": "toquio",
+   "cont": "tt"
+  },
+  {
+   "id": "mu-guerra",
+   "titulo": "Justice League: War (2014) começa o arco de cinco filmes baseado na Guerra de Darkseid",
+   "ordem": 30,
+   "era": "anos-2010",
+   "participantes": [
+    "batman-mu",
+    "superman-mu",
+    "wonder-woman-mu",
+    "flash-mu",
+    "cyborg-mu",
+    "darkseid"
+   ],
+   "causas": [],
+   "gatilhos": [
+    "grupo-formado",
+    "invasao"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-dcamu"
+   ],
+   "arco": "arco-dcamu",
+   "cont": "dcamu"
+  },
+  {
+   "id": "mu-morte-superman",
+   "titulo": "A Morte do Superman e O Reinado dos Supermen revisitam a história do arco (2018–19)",
+   "ordem": 31,
+   "era": "anos-2010",
+   "participantes": [
+    "superman-mu",
+    "lex-mu"
+   ],
+   "causas": [
+    "mu-guerra"
+   ],
+   "gatilhos": [
+    "morte-anunciada",
+    "inimigo-volta"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-dcamu"
+   ],
+   "arco": "arco-dcamu",
+   "cont": "dcamu"
+  },
+  {
+   "id": "mu-apokolips",
+   "titulo": "Liga da Justiça Sombria: Guerra de Apokolips fecha o primeiro arco com um reinício do universo (2020)",
+   "ordem": 32,
+   "era": "anos-2010",
+   "participantes": [
+    "constantine",
+    "darkseid",
+    "batman-mu"
+   ],
+   "causas": [
+    "mu-morte-superman"
+   ],
+   "gatilhos": [
+    "fim-do-mundo-iminente",
+    "mundo-novo"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-dcamu"
+   ],
+   "arco": "arco-dcamu",
+   "lugar": "apokolips",
+   "cont": "dcamu"
+  },
+  {
+   "id": "mu-tomorrowverse",
+   "titulo": "o segundo arco, Tomorrowverse, começa com Superman: Man of Tomorrow (2020)",
+   "ordem": 33,
+   "era": "anos-2010",
+   "participantes": [
+    "superman-mu"
+   ],
+   "causas": [
+    "mu-apokolips"
+   ],
+   "gatilhos": [
+    "mundo-novo",
+    "despertar-de-poder"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-dcamu"
+   ],
+   "arco": "arco-dcamu",
+   "cont": "dcamu"
+  },
+  {
+   "id": "mu-crise",
+   "titulo": "Liga da Justiça: Crise nas Infinitas Terras, em três partes, fecha o Tomorrowverse (2024)",
+   "ordem": 34,
+   "era": "anos-2010",
+   "participantes": [
+    "flash-mu",
+    "terry"
+   ],
+   "causas": [
+    "mu-tomorrowverse"
+   ],
+   "gatilhos": [
+    "fim-do-mundo-iminente",
+    "viajante-entre-mundos"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-dcamu"
+   ],
+   "arco": "arco-dcamu",
+   "cont": "dcamu"
+  }
+ ]
+}

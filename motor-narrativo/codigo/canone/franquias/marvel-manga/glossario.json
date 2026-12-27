@@ -1,0 +1,274 @@
+{
+ "termos": [
+  {
+   "id": "terra-70019-t",
+   "termo": "Terra-70019",
+   "original": "Earth-70019",
+   "def": "o universo do mangá de 1970",
+   "fontes": [
+    "wp-spider-man-manga"
+   ]
+  },
+  {
+   "id": "shonen-magazine",
+   "termo": "Monthly Shōnen Magazine",
+   "original": "Monthly Shōnen Magazine",
+   "def": "a revista do mangá",
+   "fontes": [
+    "wp-spider-man-manga"
+   ]
+  },
+  {
+   "id": "dio",
+   "termo": "Homem de Ferro Dio",
+   "original": "Iron Man Dio",
+   "def": "protótipo de armadura para substituir Tony",
+   "fontes": [
+    "wp-marvel-anime"
+   ]
+  },
+  {
+   "id": "ramon-zero",
+   "termo": "Ramon Zero",
+   "original": "Ramon Zero",
+   "def": "a armadura de Sakurai",
+   "fontes": [
+    "wp-marvel-anime"
+   ]
+  },
+  {
+   "id": "zodiaco-t",
+   "termo": "Zodíaco",
+   "original": "Zodiac",
+   "def": "organização rival de Tony",
+   "fontes": [
+    "wp-marvel-anime"
+   ]
+  },
+  {
+   "id": "kuzuryu-t",
+   "termo": "Kuzuryu",
+   "original": "Kuzuryu",
+   "def": "o sindicato de Shingen",
+   "fontes": [
+    "wp-marvel-anime"
+   ]
+  },
+  {
+   "id": "u-men-t",
+   "termo": "U-Men",
+   "original": "U-Men",
+   "def": "grupo que rapta mutantes para tirar seus órgãos",
+   "fontes": [
+    "wp-marvel-anime"
+   ]
+  },
+  {
+   "id": "damon-hall",
+   "termo": "Síndrome Damon Hall",
+   "original": "Damon Hall Syndrome",
+   "def": "problema na segunda mutação",
+   "fontes": [
+    "wp-marvel-anime"
+   ]
+  },
+  {
+   "id": "segunda-mutacao",
+   "termo": "segunda mutação",
+   "original": "second mutation",
+   "def": "nova fase de poder de um mutante",
+   "fontes": [
+    "wp-marvel-anime"
+   ]
+  },
+  {
+   "id": "circulo-t",
+   "termo": "Círculo Interno",
+   "original": "Inner Circle",
+   "def": "os vilões por trás da Fênix Negra",
+   "fontes": [
+    "wp-marvel-anime"
+   ]
+  },
+  {
+   "id": "existence-t",
+   "termo": "Existence",
+   "original": "Existence",
+   "def": "organização vampira",
+   "fontes": [
+    "wp-marvel-anime"
+   ]
+  },
+  {
+   "id": "daywalker",
+   "termo": "andarilho do dia",
+   "original": "daywalker",
+   "def": "vampiro que anda ao sol, como Blade",
+   "fontes": [
+    "wp-marvel-anime"
+   ]
+  },
+  {
+   "id": "fenix-negra",
+   "termo": "Fênix Negra",
+   "original": "Dark Phoenix",
+   "def": "Jean controlada pela Força Fênix",
+   "fontes": [
+    "wp-marvel-anime"
+   ]
+  },
+  {
+   "id": "reator-arc",
+   "termo": "reator arc",
+   "original": "arc reactor",
+   "def": "a energia de Tony",
+   "fontes": [
+    "wp-marvel-anime"
+   ]
+  },
+  {
+   "id": "animax",
+   "termo": "Animax",
+   "original": "Animax",
+   "def": "o canal das séries",
+   "fontes": [
+    "wp-marvel-anime"
+   ]
+  },
+  {
+   "id": "madhouse",
+   "termo": "Madhouse",
+   "original": "Madhouse",
+   "def": "o estúdio das séries",
+   "fontes": [
+    "wp-marvel-anime"
+   ]
+  },
+  {
+   "id": "technovore",
+   "termo": "A Ascensão de Technovore",
+   "original": "Rise of Technovore",
+   "def": "filme de 2013 do Homem de Ferro",
+   "fontes": [
+    "wp-marvel-anime"
+   ]
+  },
+  {
+   "id": "vingadores-confidencial",
+   "termo": "Vingadores Confidencial",
+   "original": "Avengers Confidential",
+   "def": "filme de 2014 com Viúva Negra e Justiceiro",
+   "fontes": [
+    "wp-marvel-anime"
+   ]
+  },
+  {
+   "id": "aranha-verso",
+   "termo": "Aranhaverso",
+   "original": "Spider-Verse",
+   "def": "evento em que Yu aparece entre os Homens-Aranha japoneses",
+   "fontes": [
+    "wp-spider-man-manga"
+   ]
+  },
+  {
+   "id": "takeshobo",
+   "termo": "Takeshobo",
+   "original": "Takeshobo",
+   "def": "editora do mangá dos X-Men",
+   "fontes": [
+    "wp-x-men-manga"
+   ]
+  },
+  {
+   "id": "bamboo",
+   "termo": "Bamboo Comics",
+   "original": "Bamboo Comics",
+   "def": "selo do mangá de 1994",
+   "fontes": [
+    "wp-x-men-manga"
+   ]
+  },
+  {
+   "id": "filhos-do-atomo",
+   "termo": "X-Men: Children of the Atom",
+   "original": "X-Men: Children of the Atom",
+   "def": "jogo que ganhou um mangá de Miyako Cojima",
+   "fontes": [
+    "wp-x-men-manga"
+   ]
+  },
+  {
+   "id": "justiceiro-t",
+   "termo": "justiceiro mascarado",
+   "original": "masked vigilante",
+   "def": "o que Yu vira",
+   "fontes": [
+    "wp-spider-man-manga"
+   ]
+  },
+  {
+   "id": "yakuza",
+   "termo": "yakuza",
+   "original": "yakuza",
+   "def": "o crime organizado de Hideki",
+   "fontes": [
+    "wp-marvel-anime"
+   ]
+  },
+  {
+   "id": "sanada",
+   "termo": "Jun Sanada",
+   "original": "Jun Sanada",
+   "def": "nome japonês do Mestre Mental",
+   "fontes": [
+    "wp-marvel-anime"
+   ]
+  },
+  {
+   "id": "armadura-t",
+   "termo": "Armadura",
+   "original": "Armor",
+   "def": "Hisako Ichiki, a mutante raptada",
+   "fontes": [
+    "wp-marvel-anime"
+   ]
+  },
+  {
+   "id": "fajd-t",
+   "termo": "Forças de Autodefesa",
+   "original": "JSDF",
+   "def": "as forças de Sakurai",
+   "fontes": [
+    "wp-marvel-anime"
+   ]
+  },
+  {
+   "id": "ikegami",
+   "termo": "Ryoichi Ikegami",
+   "original": "Ryoichi Ikegami",
+   "def": "o desenhista do mangá",
+   "fontes": [
+    "wp-spider-man-manga"
+   ]
+  },
+  {
+   "id": "hirai",
+   "termo": "Kazumasa Hirai",
+   "original": "Kazumasa Hirai",
+   "def": "o roteirista a partir da sexta história",
+   "fontes": [
+    "wp-spider-man-manga"
+   ]
+  },
+  {
+   "id": "ono",
+   "termo": "Kōsei Ono",
+   "original": "Kōsei Ono",
+   "def": "roteirista das primeiras histórias",
+   "fontes": [
+    "wp-spider-man-manga"
+   ]
+  }
+ ]
+}

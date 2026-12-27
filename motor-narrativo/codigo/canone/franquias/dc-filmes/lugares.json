@@ -1,0 +1,61 @@
+{
+ "lugares": [
+  {
+   "id": "metropolis",
+   "nome": "Metrópolis",
+   "fontes": [
+    "wp-batman-v-superman",
+    "wp-superman-2025"
+   ]
+  },
+  {
+   "id": "gotham",
+   "nome": "Gotham",
+   "fontes": [
+    "wp-trilogia-nolan"
+   ]
+  },
+  {
+   "id": "themyscira",
+   "nome": "Themyscira",
+   "fontes": [
+    "wp-dceu"
+   ]
+  },
+  {
+   "id": "atlantida",
+   "nome": "Atlântida",
+   "fontes": [
+    "wp-dceu"
+   ]
+  },
+  {
+   "id": "fortaleza",
+   "nome": "Fortaleza da Solidão",
+   "fontes": [
+    "wp-superman-2025"
+   ]
+  },
+  {
+   "id": "boravia",
+   "nome": "Borávia",
+   "fontes": [
+    "wp-superman-2025"
+   ]
+  },
+  {
+   "id": "jarhanpur",
+   "nome": "Jarhanpur",
+   "fontes": [
+    "wp-superman-2025"
+   ]
+  },
+  {
+   "id": "capitolio",
+   "nome": "Capitólio",
+   "fontes": [
+    "wp-batman-v-superman"
+   ]
+  }
+ ]
+}

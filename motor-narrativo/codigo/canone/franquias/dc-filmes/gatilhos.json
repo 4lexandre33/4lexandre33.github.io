@@ -1,0 +1,91 @@
+{
+ "gatilhos": [
+  {
+   "id": "dc-filmes:heroi-morto-une",
+   "nivel": 3,
+   "universo": "dc-filmes",
+   "nome": "o herói morto que une os outros",
+   "def": "a morte do maior herói leva os outros a se juntar",
+   "pais": [
+    "morte-anunciada",
+    "grupo-formado"
+   ],
+   "exemplos": [
+    "ev-morte-superman",
+    "ev-liga"
+   ],
+   "fontes": [
+    "wp-dceu"
+   ]
+  },
+  {
+   "id": "dc-filmes:viloes-recrutados",
+   "nivel": 3,
+   "universo": "dc-filmes",
+   "nome": "os vilões recrutados",
+   "def": "o governo usa criminosos presos em missões perigosas",
+   "pais": [
+    "aliado-improvavel",
+    "jogo-mortal-anunciado"
+   ],
+   "exemplos": [
+    "ev-esquadrao",
+    "ev-esquadrao-2"
+   ],
+   "fontes": [
+    "wp-dceu"
+   ]
+  },
+  {
+   "id": "dc-filmes:mensagem-dos-pais",
+   "nivel": 3,
+   "universo": "dc-filmes",
+   "nome": "a mensagem dos pais",
+   "def": "uma mensagem dos pais mortos muda o que o herói pensa de si e o que o mundo pensa dele",
+   "pais": [
+    "segredo-de-familia"
+   ],
+   "exemplos": [
+    "dcu-mensagem",
+    "dcu-opiniao"
+   ],
+   "fontes": [
+    "wp-dceu"
+   ]
+  },
+  {
+   "id": "dc-filmes:herois-em-choque",
+   "nivel": 3,
+   "universo": "dc-filmes",
+   "nome": "os heróis em choque",
+   "def": "dois heróis manipulados por um vilão lutam até descobrir a verdade",
+   "pais": [
+    "amigo-feito-inimigo"
+   ],
+   "exemplos": [
+    "ev-bvs"
+   ],
+   "fontes": [
+    "wp-dceu"
+   ]
+  },
+  {
+   "id": "dc-filmes:clone-inimigo",
+   "nivel": 3,
+   "universo": "dc-filmes",
+   "nome": "o clone inimigo",
+   "def": "o vilão cria uma cópia do herói para derrotá-lo",
+   "pais": [
+    "identidade-do-vilao",
+    "rival-mais-forte"
+   ],
+   "exemplos": [
+    "dcu-boravia",
+    "dcu-fenda"
+   ],
+   "fontes": [
+    "wp-dceu"
+   ]
+  }
+ ]
+}

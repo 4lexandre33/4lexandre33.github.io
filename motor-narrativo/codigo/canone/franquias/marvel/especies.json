@@ -1,0 +1,107 @@
+{
+ "especies": [
+  {
+   "id": "humano",
+   "nome": "humano",
+   "fontes": [
+    "wp-marvel-universo"
+   ]
+  },
+  {
+   "id": "mutante",
+   "nome": "mutante",
+   "descricao": "humano com o gene X",
+   "fontes": [
+    "wp-marvel-universo",
+    "wp-x-men"
+   ]
+  },
+  {
+   "id": "eterno",
+   "nome": "Eterno",
+   "fontes": [
+    "wp-marvel-universo"
+   ]
+  },
+  {
+   "id": "deviante",
+   "nome": "Deviante",
+   "fontes": [
+    "wp-marvel-universo"
+   ]
+  },
+  {
+   "id": "inumano",
+   "nome": "Inumano",
+   "descricao": "ganhou poderes com a Névoa Terrígena",
+   "fontes": [
+    "wp-marvel-universo"
+   ]
+  },
+  {
+   "id": "kree",
+   "nome": "Kree",
+   "fontes": [
+    "wp-marvel-universo"
+   ]
+  },
+  {
+   "id": "skrull",
+   "nome": "Skrull",
+   "fontes": [
+    "wp-marvel-universo"
+   ]
+  },
+  {
+   "id": "shiar",
+   "nome": "Shi'ar",
+   "fontes": [
+    "wp-marvel-universo"
+   ]
+  },
+  {
+   "id": "asgardiano",
+   "nome": "asgardiano",
+   "fontes": [
+    "wp-marvel-universo"
+   ]
+  },
+  {
+   "id": "olimpiano",
+   "nome": "olimpiano",
+   "fontes": [
+    "wp-marvel-universo"
+   ]
+  },
+  {
+   "id": "celestial",
+   "nome": "Celestial",
+   "fontes": [
+    "wp-marvel-universo"
+   ]
+  },
+  {
+   "id": "homo-mermanus",
+   "nome": "Homo mermanus",
+   "descricao": "povo que respira na água",
+   "fontes": [
+    "wp-marvel-universo"
+   ]
+  },
+  {
+   "id": "sintezoide",
+   "nome": "sintezoide",
+   "descricao": "como o Visão",
+   "fontes": [
+    "wp-vingadores"
+   ]
+  },
+  {
+   "id": "vigia",
+   "nome": "Vigia",
+   "fontes": [
+    "wp-marvel-universo"
+   ]
+  }
+ ]
+}

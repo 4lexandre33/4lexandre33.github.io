@@ -1,0 +1,40 @@
+{
+ "entradas": [
+  {
+   "id": "heroi-novo",
+   "nome": "surgir como herói novo em Nova York na época da fundação dos Vingadores",
+   "modos": [
+    "insercao",
+    "reencarnacao"
+   ],
+   "quando": "ev-quarteto",
+   "fontes": [
+    "wp-marvel-universo"
+   ]
+  },
+  {
+   "id": "aluno-xavier",
+   "nome": "entrar como aluno mutante na Escola Xavier",
+   "modos": [
+    "insercao",
+    "reencarnacao"
+   ],
+   "quando": "ev-x-men",
+   "fontes": [
+    "wp-marvel-universo"
+   ]
+  },
+  {
+   "id": "corpo-de-peter",
+   "nome": "ser Peter Parker antes das Guerras Secretas",
+   "modos": [
+    "transmigracao"
+   ],
+   "quando": "ev-kree-skrull",
+   "corpo": "homem-aranha",
+   "fontes": [
+    "wp-marvel-universo"
+   ]
+  }
+ ]
+}

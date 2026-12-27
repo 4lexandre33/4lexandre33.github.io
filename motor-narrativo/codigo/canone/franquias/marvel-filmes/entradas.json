@@ -1,0 +1,40 @@
+{
+ "entradas": [
+  {
+   "id": "recruta-shield",
+   "nome": "ser recrutado pela S.H.I.E.L.D. antes da Batalha de Nova York",
+   "modos": [
+    "insercao"
+   ],
+   "quando": "ev-steve-acorda",
+   "fontes": [
+    "wp-mcu"
+   ]
+  },
+  {
+   "id": "variante-avt",
+   "nome": "ser uma variante presa pela AVT",
+   "modos": [
+    "insercao",
+    "transmigracao"
+   ],
+   "quando": "ev-avt",
+   "fontes": [
+    "wp-mcu"
+   ]
+  },
+  {
+   "id": "corpo-de-peter-mcu",
+   "nome": "ser Peter Parker antes da Guerra Civil",
+   "modos": [
+    "transmigracao",
+    "reencarnacao"
+   ],
+   "quando": "ev-lagos",
+   "corpo": "peter",
+   "fontes": [
+    "wp-mcu"
+   ]
+  }
+ ]
+}

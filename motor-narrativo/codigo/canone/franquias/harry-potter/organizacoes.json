@@ -1,0 +1,88 @@
+{
+ "organizacoes": [
+  {
+   "id": "grifinoria",
+   "nome": "Grifinória",
+   "lideres": [
+    "mcgonagall"
+   ],
+   "fontes": [
+    "wp-hp-serie"
+   ]
+  },
+  {
+   "id": "sonserina",
+   "nome": "Sonserina",
+   "lideres": [
+    "snape"
+   ],
+   "fontes": [
+    "wp-hp1"
+   ]
+  },
+  {
+   "id": "lufa-lufa",
+   "nome": "Lufa-Lufa",
+   "fontes": [
+    "wp-hp-serie"
+   ]
+  },
+  {
+   "id": "corvinal",
+   "nome": "Corvinal",
+   "fontes": [
+    "wp-hp7"
+   ]
+  },
+  {
+   "id": "ordem-fenix",
+   "nome": "Ordem da Fênix",
+   "lideres": [
+    "dumbledore"
+   ],
+   "fontes": [
+    "wp-hp5"
+   ]
+  },
+  {
+   "id": "comensais",
+   "nome": "Comensais da Morte",
+   "lideres": [
+    "voldemort"
+   ],
+   "fontes": [
+    "wp-hp-serie"
+   ]
+  },
+  {
+   "id": "ministerio-org",
+   "nome": "Ministério da Magia",
+   "lideres": [
+    "fudge"
+   ],
+   "fontes": [
+    "wp-hp-serie"
+   ]
+  },
+  {
+   "id": "armada-dumbledore",
+   "nome": "Armada de Dumbledore",
+   "lideres": [
+    "harry"
+   ],
+   "fontes": [
+    "wp-hp5"
+   ]
+  },
+  {
+   "id": "hogwarts-org",
+   "nome": "Escola de Hogwarts",
+   "lideres": [
+    "dumbledore"
+   ],
+   "fontes": [
+    "wp-hp-serie"
+   ]
+  }
+ ]
+}

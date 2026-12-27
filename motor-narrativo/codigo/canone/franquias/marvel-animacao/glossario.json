@@ -1,0 +1,275 @@
+{
+ "termos": [
+  {
+   "id": "sentinela",
+   "termo": "Sentinela",
+   "original": "Sentinel",
+   "def": "robô caçador de mutantes",
+   "fontes": [
+    "wp-xtas"
+   ]
+  },
+  {
+   "id": "amigos-t",
+   "termo": "Amigos da Humanidade",
+   "original": "Friends of Humanity",
+   "def": "grupo humano contra mutantes",
+   "fontes": [
+    "wp-xtas"
+   ]
+  },
+  {
+   "id": "fenix-negra",
+   "termo": "Fênix Negra",
+   "original": "Dark Phoenix",
+   "def": "Jean tomada pela Força Fênix",
+   "fontes": [
+    "wp-xtas"
+   ]
+  },
+  {
+   "id": "forca-fenix",
+   "termo": "Força Fênix",
+   "original": "Phoenix Force",
+   "def": "a entidade que se funde a Jean",
+   "fontes": [
+    "wp-xtas"
+   ]
+  },
+  {
+   "id": "imperio-shiar-t",
+   "termo": "Império Shi'ar",
+   "original": "Shi'ar Empire",
+   "def": "o império de Lilandra",
+   "fontes": [
+    "wp-xtas"
+   ]
+  },
+  {
+   "id": "morfo-t",
+   "termo": "Morfo",
+   "original": "Morph",
+   "def": "personagem criado para a série, baseado no Changeling",
+   "fontes": [
+    "wp-xtas"
+   ]
+  },
+  {
+   "id": "tolerancia-zero-t",
+   "termo": "Operação: Tolerância Zero",
+   "original": "Operation: Zero Tolerance",
+   "def": "o grupo de Bastion",
+   "fontes": [
+    "wp-x-men-97"
+   ]
+  },
+  {
+   "id": "virus-tecnorganico",
+   "termo": "vírus tecnorgânico",
+   "original": "techno-organic virus",
+   "def": "o que infecta o bebê Nathan",
+   "fontes": [
+    "wp-x-men-97"
+   ]
+  },
+  {
+   "id": "genosha-t",
+   "termo": "Genosha",
+   "original": "Genosha",
+   "def": "nação com conselho mutante",
+   "fontes": [
+    "wp-x-men-97"
+   ]
+  },
+  {
+   "id": "clone-t",
+   "termo": "clone",
+   "original": "clone",
+   "def": "Madelyne é clone de Jean",
+   "fontes": [
+    "wp-x-men-97"
+   ]
+  },
+  {
+   "id": "simbionte-t",
+   "termo": "simbionte",
+   "original": "symbiote",
+   "def": "o traje alienígena",
+   "fontes": [
+    "wp-espetacular"
+   ]
+  },
+  {
+   "id": "mestre-planejador",
+   "termo": "Mestre Planejador",
+   "original": "Master Planner",
+   "def": "nome de Octavius no crime",
+   "fontes": [
+    "wp-espetacular"
+   ]
+  },
+  {
+   "id": "clarim-t",
+   "termo": "Clarim Diário",
+   "original": "Daily Bugle",
+   "def": "o jornal de Jameson",
+   "fontes": [
+    "wp-aranha-94"
+   ]
+  },
+  {
+   "id": "neogenico",
+   "termo": "Pesadelo Neogênico",
+   "original": "Neogenic Nightmare",
+   "def": "a segunda temporada de 1994",
+   "fontes": [
+    "wp-aranha-94"
+   ]
+  },
+  {
+   "id": "pecados-pais",
+   "termo": "Os Pecados dos Pais",
+   "original": "The Sins of the Fathers",
+   "def": "a terceira temporada de 1994",
+   "fontes": [
+    "wp-aranha-94"
+   ]
+  },
+  {
+   "id": "guerras-aranha",
+   "termo": "Guerras Aranha",
+   "original": "Spider Wars",
+   "def": "o fim da série de 1994",
+   "fontes": [
+    "wp-aranha-94"
+   ]
+  },
+  {
+   "id": "cacadores-aranha",
+   "termo": "Caçadores de Aranha",
+   "original": "Spider Slayers",
+   "def": "robôs de Smythe",
+   "fontes": [
+    "wp-aranha-94"
+   ]
+  },
+  {
+   "id": "cofre",
+   "termo": "Cofre",
+   "original": "Vault",
+   "def": "uma das prisões da fuga",
+   "fontes": [
+    "wp-emh"
+   ]
+  },
+  {
+   "id": "cubo",
+   "termo": "Cubo",
+   "original": "Cube",
+   "def": "prisão de super-humanos",
+   "fontes": [
+    "wp-emh"
+   ]
+  },
+  {
+   "id": "balsa-t",
+   "termo": "Balsa",
+   "original": "Raft",
+   "def": "prisão de super-humanos",
+   "fontes": [
+    "wp-emh"
+   ]
+  },
+  {
+   "id": "mestres-t",
+   "termo": "Mestres do Mal",
+   "original": "Masters of Evil",
+   "def": "o grupo de vilões de Zemo",
+   "fontes": [
+    "wp-emh"
+   ]
+  },
+  {
+   "id": "nove-reinos",
+   "termo": "Nove Reinos",
+   "original": "nine realms",
+   "def": "os reinos de Asgard",
+   "fontes": [
+    "wp-emh"
+   ]
+  },
+  {
+   "id": "ragnarok",
+   "termo": "Ragnarok",
+   "original": "Ragnarök",
+   "def": "o fim de Asgard que Surtur prepara",
+   "fontes": [
+    "wp-emh"
+   ]
+  },
+  {
+   "id": "muspelheim-t",
+   "termo": "Muspelheim",
+   "original": "Muspelheim",
+   "def": "o reino de Surtur",
+   "fontes": [
+    "wp-emh"
+   ]
+  },
+  {
+   "id": "midtown-t",
+   "termo": "Escola Midtown",
+   "original": "Midtown Manhattan Magnet High School",
+   "def": "a escola de Peter em O Espetacular",
+   "fontes": [
+    "wp-espetacular"
+   ]
+  },
+  {
+   "id": "fox-kids",
+   "termo": "Fox Kids",
+   "original": "Fox Kids",
+   "def": "o canal das séries de 1992 e 1994",
+   "fontes": [
+    "wp-xtas",
+    "wp-aranha-94"
+   ]
+  },
+  {
+   "id": "mansao-x-t",
+   "termo": "Mansão X",
+   "original": "X-Mansion",
+   "def": "a casa dos X-Men",
+   "fontes": [
+    "wp-xtas"
+   ]
+  },
+  {
+   "id": "terra-selvagem-t",
+   "termo": "Terra Selvagem",
+   "original": "Savage Land",
+   "def": "onde Xavier e Magneto ficam presos",
+   "fontes": [
+    "wp-xtas"
+   ]
+  },
+  {
+   "id": "aranha-94-hq",
+   "termo": "Spider-Man '94",
+   "original": "Spider-Man '94",
+   "def": "o quadrinho de 2025 que continua a série",
+   "fontes": [
+    "wp-aranha-94"
+   ]
+  },
+  {
+   "id": "cable-t",
+   "termo": "Cable",
+   "original": "Cable",
+   "def": "Nathan adulto no futuro",
+   "fontes": [
+    "wp-x-men-97"
+   ]
+  }
+ ]
+}

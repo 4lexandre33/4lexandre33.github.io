@@ -1,0 +1,83 @@
+{
+ "eras": [
+  {
+   "id": "era-grindelwald",
+   "nome": "A era de Grindelwald (1926–1945)",
+   "ancora": "antes-da-obra",
+   "ordem": 1,
+   "descricao": "Newt Scamander e Dumbledore enfrentam Grindelwald, até o envolvimento do mundo mágico na Segunda Guerra",
+   "fontes": [
+    "wp-hp-animais"
+   ]
+  },
+  {
+   "id": "era-primeira-guerra",
+   "nome": "A primeira queda de Voldemort",
+   "ancora": "antes-da-obra",
+   "ordem": 2,
+   "descricao": "Voldemort mata Lily e James Potter; o sacrifício de Lily protege Harry",
+   "fontes": [
+    "wp-hp-serie",
+    "wp-hp1"
+   ]
+  },
+  {
+   "id": "era-hogwarts",
+   "nome": "Os anos de Harry em Hogwarts (1991–1998)",
+   "ancora": "obra",
+   "ordem": 3,
+   "descricao": "de Harry descobrir que é bruxo à morte de Voldemort",
+   "fontes": [
+    "wp-hp-serie",
+    "wp-hp1"
+   ]
+  },
+  {
+   "id": "era-dezenove-anos",
+   "nome": "Dezenove anos depois",
+   "ancora": "depois-da-obra",
+   "ordem": 4,
+   "descricao": "os filhos de Harry, Ron e Hermione vão para Hogwarts; A Criança Amaldiçoada se passa aí",
+   "fontes": [
+    "wp-hp7",
+    "wp-hp-crianca"
+   ]
+  }
+ ],
+ "planos": [
+  {
+   "id": "mundo-trouxa",
+   "nome": "o mundo dos trouxas",
+   "descricao": "pessoas sem magia, como os Dursley",
+   "fontes": [
+    "wp-hp-serie"
+   ]
+  },
+  {
+   "id": "mundo-bruxo",
+   "nome": "o mundo bruxo",
+   "descricao": "escondido dos trouxas pelo Estatuto Internacional de Sigilo",
+   "fontes": [
+    "wp-hp-magia"
+   ]
+  }
+ ],
+ "leis": [
+  {
+   "id": "sigilo",
+   "nome": "Estatuto Internacional de Sigilo",
+   "descricao": "desde 1692, a magia fica escondida dos trouxas; é proibido encantar objetos trouxas e revelar a magia de propósito",
+   "fontes": [
+    "wp-hp-magia"
+   ]
+  },
+  {
+   "id": "limites-magia",
+   "nome": "limites da magia",
+   "descricao": "comida e dinheiro não se criam do nada; nenhuma magia traz os mortos de volta para sempre",
+   "fontes": [
+    "wp-hp-magia"
+   ]
+  }
+ ]
+}

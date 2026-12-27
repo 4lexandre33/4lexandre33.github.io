@@ -1,0 +1,106 @@
+{
+ "fontes": [],
+ "regras": [
+  {
+   "id": "sobrenatural",
+   "resposta": "sim: a magia, que substituiu quase toda a tecnologia moderna, e os Gears, armas vivas feitas com ela",
+   "fontes": [
+    "wp-gg",
+    "wp-gg1"
+   ],
+   "sistemas": [
+    "magia-gg"
+   ]
+  },
+  {
+   "id": "fonte-do-poder",
+   "resposta": "a magia surgiu como nova fonte de energia quando a tecnologia moderna falhou, por volta de 2000; Happy Chaos é o usuário original de magia",
+   "fontes": [
+    "wp-gg1",
+    "wp-ggst"
+   ],
+   "sistemas": [
+    "magia-gg"
+   ]
+  },
+  {
+   "id": "aquisicao",
+   "resposta": "os Gears foram criados combinando magia com humanos e outras criaturas; Sol virou Gear",
+   "fontes": [
+    "wp-gg1"
+   ]
+  },
+  {
+   "id": "custo",
+   "resposta": "os Gears se voltaram contra a humanidade e causaram as Cruzadas, uma guerra de um século",
+   "fontes": [
+    "wp-gg1"
+   ]
+  },
+  {
+   "id": "limites",
+   "resposta": "Justice foi selada numa prisão dimensional; armas feitas da lâmina de Nagoriyuki matam até imortais",
+   "fontes": [
+    "wp-gg1",
+    "wp-ggst"
+   ]
+  },
+  {
+   "id": "quem-pode",
+   "resposta": "usuários de magia e Gears; Gears de comando como Justice, Dizzy e Sin controlam os outros",
+   "fontes": [
+    "wp-gg1",
+    "wp-ggx",
+    "sk-ggdr-4"
+   ]
+  },
+  {
+   "id": "heranca",
+   "resposta": "Sin, filho de Ky e da Gear Dizzy, é meio humano, meio Gear; Unika também é Gear e irmã de Sin",
+   "fontes": [
+    "wp-gg2",
+    "sk-ggdr-5"
+   ]
+  },
+  {
+   "id": "tecnologia",
+   "resposta": "a magia substituiu a tecnologia moderna, num mundo quase pós-apocalíptico; ainda há a Casa Branca e uma cápsula de fuga",
+   "fontes": [
+    "wp-gg",
+    "wp-ggst"
+   ]
+  },
+  {
+   "id": "morte",
+   "resposta": "a morte é definitiva para mortais; Justice é revivida por Testament; Sol ganha um funeral com o nome original, Frederick",
+   "fontes": [
+    "wp-gg1",
+    "wp-ggst"
+   ]
+  },
+  {
+   "id": "tempo-e-dimensoes",
+   "resposta": "existe uma prisão dimensional; no anime, Unika foi mandada pelo eu futuro de Nerville",
+   "fontes": [
+    "wp-gg1",
+    "sk-ggdr-5"
+   ]
+  },
+  {
+   "id": "divindades",
+   "resposta": "Happy Chaos se funde a I-No e vira deus ao tomar o Livro da Origem",
+   "fontes": [
+    "wp-ggst"
+   ]
+  },
+  {
+   "id": "especies",
+   "resposta": "humanos, Gears, vampiros como Nagoriyuki e espíritos como a raposa Izuna",
+   "fontes": [
+    "wp-gg1",
+    "wp-ggst",
+    "wp-gg2"
+   ]
+  }
+ ]
+}

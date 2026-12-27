@@ -1,0 +1,304 @@
+{
+ "eventos": [
+  {
+   "id": "bn-arkham",
+   "titulo": "no Asilo Arkham, Batman é pego pelo Motor do Terremoto de Grodd e cai no Japão feudal",
+   "ordem": 1,
+   "era": "japao-feudal",
+   "participantes": [
+    "batman",
+    "grodd"
+   ],
+   "causas": [],
+   "gatilhos": [
+    "viajante-entre-mundos",
+    "regressao-no-tempo"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-batman-ninja"
+   ],
+   "arco": "arco-ninja",
+   "lugar": "arkham"
+  },
+  {
+   "id": "bn-catwoman",
+   "titulo": "perseguido pelos soldados do Coringa, Batman encontra a Mulher-Gato, que conta que os vilões chegaram dois anos antes e viraram senhores feudais",
+   "ordem": 2,
+   "era": "japao-feudal",
+   "participantes": [
+    "batman",
+    "catwoman",
+    "joker"
+   ],
+   "causas": [
+    "bn-arkham"
+   ],
+   "gatilhos": [
+    "estrangeiro-chega",
+    "era-mudou"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-batman-ninja"
+   ],
+   "arco": "arco-ninja"
+  },
+  {
+   "id": "bn-batcaverna",
+   "titulo": "o Coringa ataca a Batcaverna que Alfred montou perto de Edo, e Batman corre ao Castelo Arkham, agora uma fortaleza robô",
+   "ordem": 3,
+   "era": "japao-feudal",
+   "participantes": [
+    "joker",
+    "alfred",
+    "batman"
+   ],
+   "causas": [
+    "bn-catwoman"
+   ],
+   "gatilhos": [
+    "destruicao-do-lar",
+    "ataque-surpresa"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-batman-ninja"
+   ],
+   "arco": "arco-ninja",
+   "lugar": "edo"
+  },
+  {
+   "id": "bn-cla",
+   "titulo": "Arlequina engana Batman, e o Clã do Morcego de Hida, que segue uma profecia sobre um ninja morcego estrangeiro, o salva; o clã já ajudara Robin, Asa Noturna, Capuz Vermelho e Robin Vermelho",
+   "ordem": 4,
+   "era": "japao-feudal",
+   "participantes": [
+    "harley",
+    "eian",
+    "robin",
+    "nightwing",
+    "red-hood",
+    "red-robin",
+    "batman"
+   ],
+   "causas": [
+    "bn-batcaverna"
+   ],
+   "gatilhos": [
+    "profecia",
+    "guardiao-escolhido"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-batman-ninja"
+   ],
+   "arco": "arco-ninja",
+   "lugar": "hida"
+  },
+  {
+   "id": "bn-traicao",
+   "titulo": "Grodd propõe aliança numa fonte termal, vencem Coringa e Arlequina, mas Grodd trai Batman por um acordo com Duas-Caras",
+   "ordem": 5,
+   "era": "japao-feudal",
+   "participantes": [
+    "grodd",
+    "batman",
+    "two-face",
+    "joker",
+    "harley"
+   ],
+   "causas": [
+    "bn-cla"
+   ],
+   "gatilhos": [
+    "proposta-de-alianca",
+    "traicao-da-organizacao"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-batman-ninja"
+   ],
+   "arco": "arco-ninja",
+   "lugar": "fonte-termal"
+  },
+  {
+   "id": "bn-treino",
+   "titulo": "Batman se recupera e treina a família em ninjutsu enquanto o Motor pede energia de Pinguim, Hera Venenosa e Exterminador",
+   "ordem": 6,
+   "era": "japao-feudal",
+   "participantes": [
+    "batman",
+    "penguin",
+    "ivy",
+    "deathstroke",
+    "catwoman"
+   ],
+   "causas": [
+    "bn-traicao"
+   ],
+   "gatilhos": [
+    "treino-com-mestre"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-batman-ninja"
+   ],
+   "arco": "arco-ninja"
+  },
+  {
+   "id": "bn-lorde-coringa",
+   "titulo": "no Campo do Inferno, Grodd toma os robôs-castelo, mas Coringa e Arlequina retomam o seu, e os castelos se fundem no robô Lorde Coringa",
+   "ordem": 7,
+   "era": "japao-feudal",
+   "participantes": [
+    "grodd",
+    "joker",
+    "harley",
+    "red-hood"
+   ],
+   "causas": [
+    "bn-treino"
+   ],
+   "gatilhos": [
+    "perda-de-memoria",
+    "vilao-revela-plano"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-batman-ninja"
+   ],
+   "arco": "arco-ninja",
+   "lugar": "campo-inferno"
+  },
+  {
+   "id": "bn-deus-morcego",
+   "titulo": "Grodd dá a Batman o exército de macacos; Robin os une num samurai gigante que se funde a morcegos no \"Deus Morcego\"",
+   "ordem": 8,
+   "era": "japao-feudal",
+   "participantes": [
+    "grodd",
+    "robin",
+    "batman",
+    "monkichi",
+    "monmi"
+   ],
+   "causas": [
+    "bn-lorde-coringa"
+   ],
+   "gatilhos": [
+    "aliado-improvavel"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-batman-ninja"
+   ],
+   "arco": "arco-ninja",
+   "lugar": "campo-inferno"
+  },
+  {
+   "id": "bn-volta",
+   "titulo": "Batman vence o Coringa num duelo de espadas, o clã reconstrói o Japão, e os vilões voltam ao presente",
+   "ordem": 9,
+   "era": "japao-feudal",
+   "participantes": [
+    "batman",
+    "joker",
+    "eian",
+    "bane"
+   ],
+   "causas": [
+    "bn-deus-morcego"
+   ],
+   "gatilhos": [
+    "volta-para-casa",
+    "primeira-vitoria"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-batman-ninja"
+   ],
+   "arco": "arco-ninja"
+  },
+  {
+   "id": "bn-yakuza",
+   "titulo": "a sequência, Batman Ninja vs. Liga Yakuza, sai em 2025",
+   "ordem": 10,
+   "era": "japao-feudal",
+   "participantes": [
+    "batman"
+   ],
+   "causas": [
+    "bn-volta"
+   ],
+   "gatilhos": [
+    "inimigo-volta"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-batman-ninja"
+   ],
+   "arco": "arco-ninja"
+  },
+  {
+   "id": "jb-arsenal",
+   "titulo": "o crime de Gotham sai tanto do controle que Batman reforça seu arsenal tecnológico",
+   "ordem": 20,
+   "era": "gotham-futura",
+   "participantes": [
+    "batman-jb"
+   ],
+   "causas": [],
+   "gatilhos": [
+    "injustica-social"
+   ],
+   "muda": [],
+   "fontes": [
+    "fandompost-justice-buster"
+   ],
+   "cont": "justice-buster"
+  },
+  {
+   "id": "jb-superman",
+   "titulo": "a ideia de justiça de Batman se choca com a de Superman",
+   "ordem": 21,
+   "era": "gotham-futura",
+   "participantes": [
+    "batman-jb",
+    "superman-jb"
+   ],
+   "causas": [
+    "jb-arsenal"
+   ],
+   "gatilhos": [
+    "amigo-feito-inimigo"
+   ],
+   "muda": [],
+   "fontes": [
+    "whakoom-justice-buster"
+   ],
+   "cont": "justice-buster"
+  },
+  {
+   "id": "jb-fim",
+   "titulo": "depois das revelações do terceiro volume, Batman fica abalado, e a série termina no quarto (2024)",
+   "ordem": 22,
+   "era": "gotham-futura",
+   "participantes": [
+    "batman-jb"
+   ],
+   "causas": [
+    "jb-superman"
+   ],
+   "gatilhos": [
+    "segredo-guardado"
+   ],
+   "muda": [],
+   "fontes": [
+    "abebooks-justice-buster",
+    "fandompost-justice-buster"
+   ],
+   "cont": "justice-buster"
+  }
+ ]
+}

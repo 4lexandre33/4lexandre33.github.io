@@ -1,0 +1,277 @@
+{
+ "termos": [
+  {
+   "id": "gear-t",
+   "termo": "Gear",
+   "original": "Gear",
+   "def": "arma viva feita de magia e seres vivos",
+   "fontes": [
+    "wp-gg1"
+   ]
+  },
+  {
+   "id": "cruzadas-t",
+   "termo": "Cruzadas",
+   "original": "Crusades",
+   "def": "a guerra de um século entre humanos e Gears",
+   "fontes": [
+    "wp-gg1"
+   ]
+  },
+  {
+   "id": "justice-t",
+   "termo": "Justice",
+   "original": "Justice",
+   "def": "o Gear líder das Cruzadas",
+   "fontes": [
+    "wp-gg1"
+   ]
+  },
+  {
+   "id": "sacra-ordem",
+   "termo": "Sacra Ordem dos Cavaleiros",
+   "original": "Sacred Order of Holy Knights",
+   "def": "a ordem que venceu Justice",
+   "fontes": [
+    "wp-gg1"
+   ]
+  },
+  {
+   "id": "apostolos",
+   "termo": "apóstolos",
+   "original": "apostles",
+   "def": "quem trouxe a magia como energia",
+   "fontes": [
+    "wp-gg1"
+   ]
+  },
+  {
+   "id": "revivescencia",
+   "termo": "Alvorecer da Revivescência",
+   "original": "Dawn of Revival",
+   "def": "quando a tecnologia falhou e a magia surgiu",
+   "fontes": [
+    "wp-gg1"
+   ]
+  },
+  {
+   "id": "prisao-dim",
+   "termo": "prisão dimensional",
+   "original": "dimensional prison",
+   "def": "onde Justice foi presa",
+   "fontes": [
+    "wp-gg1"
+   ]
+  },
+  {
+   "id": "dolar-mundial",
+   "termo": "dólar mundial",
+   "original": "World Dollar",
+   "def": "a moeda da recompensa por Dizzy",
+   "fontes": [
+    "wp-ggx"
+   ]
+  },
+  {
+   "id": "piratas-t",
+   "termo": "Piratas Aéreos Água-Viva",
+   "original": "Jellyfish Air Pirates",
+   "def": "o grupo de Johnny e May",
+   "fontes": [
+    "wp-ggx"
+   ]
+  },
+  {
+   "id": "robo-ky-t",
+   "termo": "Robo-Ky",
+   "original": "Robo-Ky",
+   "def": "cópia mecânica de Ky",
+   "fontes": [
+    "wp-ggx",
+    "wp-ggxx"
+   ]
+  },
+  {
+   "id": "agencia-t",
+   "termo": "Agência do Pós-Guerra",
+   "original": "Post-War Administration Bureau",
+   "def": "o órgão que investiga Gears em segredo",
+   "fontes": [
+    "wp-ggxx"
+   ]
+  },
+  {
+   "id": "o-homem",
+   "termo": "o Homem",
+   "original": "That Man",
+   "def": "Asuka, criador dos Gears",
+   "fontes": [
+    "wp-gg",
+    "wp-ggxx"
+   ]
+  },
+  {
+   "id": "illyria-t",
+   "termo": "Illyria",
+   "original": "Illyria",
+   "def": "o reino de Ky",
+   "fontes": [
+    "wp-gg2"
+   ]
+  },
+  {
+   "id": "o-cubo-t",
+   "termo": "o Cubo",
+   "original": "The Cube",
+   "def": "o lugar que Valentine quer alcançar com a Chave",
+   "fontes": [
+    "wp-gg2"
+   ]
+  },
+  {
+   "id": "a-chave",
+   "termo": "a Chave",
+   "original": "the Key",
+   "def": "o que abre o caminho até o Cubo",
+   "fontes": [
+    "wp-gg2"
+   ]
+  },
+  {
+   "id": "backyard-t",
+   "termo": "Backyard",
+   "original": "The Backyard",
+   "def": "onde Dr. Paradigm e outros Gears conscientes estão selados",
+   "fontes": [
+    "wp-gg2"
+   ]
+  },
+  {
+   "id": "conclave",
+   "termo": "Conclave",
+   "original": "Conclave",
+   "def": "onde Ramlethal é capturada",
+   "fontes": [
+    "wp-ggxrd"
+   ]
+  },
+  {
+   "id": "livro-origem",
+   "termo": "Livro da Origem",
+   "original": "Tome of Origin",
+   "def": "o artefato que Chaos rouba para virar deus",
+   "fontes": [
+    "wp-ggst"
+   ]
+  },
+  {
+   "id": "g4-t",
+   "termo": "cúpula do G4",
+   "original": "G4 summit",
+   "def": "a reunião de líderes que Chaos sequestra",
+   "fontes": [
+    "wp-ggst"
+   ]
+  },
+  {
+   "id": "outrage",
+   "termo": "Outrage",
+   "original": "Outrage",
+   "def": "a espada de Sol, que vira canhão",
+   "fontes": [
+    "wp-ggst"
+   ]
+  },
+  {
+   "id": "uma-t",
+   "termo": "U.M.A.",
+   "original": "U.M.A.",
+   "def": "o caixão que Goldlewis usa como arma",
+   "fontes": [
+    "wp-ggst"
+   ]
+  },
+  {
+   "id": "rei-lobo",
+   "termo": "Rei",
+   "original": "Rei",
+   "def": "o espírito-lobo de Giovanna",
+   "fontes": [
+    "wp-ggst"
+   ]
+  },
+  {
+   "id": "eddie-t",
+   "termo": "Eddie",
+   "original": "Eddie",
+   "def": "a criatura de sombra de Zato-1",
+   "fontes": [
+    "wp-gg"
+   ]
+  },
+  {
+   "id": "mist-finer",
+   "termo": "Mist Finer",
+   "original": "Mist Finer",
+   "def": "a técnica de Johnny",
+   "fontes": [
+    "wp-gg"
+   ]
+  },
+  {
+   "id": "gear-comando",
+   "termo": "Gear de comando",
+   "original": "command Gear",
+   "def": "Gear que comanda os outros, como Justice e Dizzy",
+   "fontes": [
+    "wp-ggx",
+    "sk-ggdr-4"
+   ]
+  },
+  {
+   "id": "ariels",
+   "termo": "Ariels",
+   "original": "Ariels",
+   "def": "cuja queda precede Strive",
+   "fontes": [
+    "wp-ggst"
+   ]
+  },
+  {
+   "id": "nightless",
+   "termo": "vampiro sem noite",
+   "original": "Nightless",
+   "def": "Nagoriyuki, vampiro samurai",
+   "fontes": [
+    "wp-ggst"
+   ]
+  },
+  {
+   "id": "rei-dos-gears",
+   "termo": "Rei dos Gears",
+   "original": "Gear King",
+   "def": "o título que Sin assume no anime",
+   "fontes": [
+    "sk-ggdr-5"
+   ]
+  },
+  {
+   "id": "golem-t",
+   "termo": "golem",
+   "original": "golem",
+   "def": "as criaturas que Unika usa",
+   "fontes": [
+    "sk-ggdr-1"
+   ]
+  },
+  {
+   "id": "tension",
+   "termo": "barra de Tensão",
+   "original": "Tension Gauge",
+   "def": "recurso de jogo dos lutadores",
+   "fontes": [
+    "wp-gg"
+   ]
+  }
+ ]
+}

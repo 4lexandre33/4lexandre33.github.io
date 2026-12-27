@@ -4,6 +4,10 @@
 
 Às vezes o motor escrevia frases certinhas na gramática e estranhas no sentido: alguém "tateando os telhados", alguém que desistia de um gesto porque "os telhados pingaram", alguém que "pisava no tapete sem que ninguém mandasse". Agora essas frases são barradas antes de entrar no livro, e o motor escreve outra no lugar. A avaliação automática não mudou de forma clara, porque ela mede a forma do texto, e o problema aqui era de sentido.
 
+## 2026-12-27 · v5.91.0 · Programa CB: Marvel, DC e mais quatro franquias
+
+Entraram na base, todas no nível aprofundado e com as regras do mundo, Blade & Soul, Mushoku Tensei, Guilty Gear, Harry Potter e as oito franquias de Marvel e DC (quadrinhos, filmes, animação e mangá). O programa CB está em 71 de 166 tarefas. Falta Kamen Rider, que são 38 séries.
+
 ## 2026-12-27 · v5.90.0 · Programa CB: regras do mundo e as primeiras franquias de outras mídias
 
 Começou o programa CB, que estende a base canônica a quadrinhos, livros, filmes, tokusatsu e jogos. Agora toda franquia responde a 12 perguntas sobre as regras do mundo, como os poderes e a magia funcionam e de onde vêm. As 40 franquias do CA já têm essas regras, e Cowboy Bebop e Matrix entraram completas.

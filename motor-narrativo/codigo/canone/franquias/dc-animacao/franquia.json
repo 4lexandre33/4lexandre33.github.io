@@ -1,0 +1,101 @@
+{
+ "formato": 1,
+ "fontes": [
+  {
+   "id": "wp-dcau",
+   "titulo": "DC Animated Universe",
+   "url": "https://en.wikipedia.org/wiki/DC_Animated_Universe"
+  },
+  {
+   "id": "wp-justica-jovem",
+   "titulo": "Young Justice (TV series)",
+   "url": "https://en.wikipedia.org/wiki/Young_Justice_(TV_series)"
+  },
+  {
+   "id": "wp-jovens-titas",
+   "titulo": "Teen Titans (TV series)",
+   "url": "https://en.wikipedia.org/wiki/Teen_Titans_(TV_series)"
+  },
+  {
+   "id": "wp-dcamu",
+   "titulo": "DC Animated Movie Universe",
+   "url": "https://en.wikipedia.org/wiki/DC_Animated_Movie_Universe"
+  }
+ ],
+ "obras": [
+  {
+   "id": "dcau",
+   "titulo": "Universo Animado DC",
+   "tipo": "animacao",
+   "anos": "1992–2006",
+   "cont": "dcau"
+  },
+  {
+   "id": "yj",
+   "titulo": "Justiça Jovem",
+   "tipo": "animacao",
+   "anos": "2010–2022",
+   "cont": "yj"
+  },
+  {
+   "id": "tt",
+   "titulo": "Jovens Titãs",
+   "tipo": "animacao",
+   "anos": "2003–2006",
+   "cont": "tt"
+  },
+  {
+   "id": "dcamu",
+   "titulo": "Filmes animados (DCAMU e Tomorrowverse)",
+   "tipo": "animacao",
+   "anos": "2013–2024",
+   "cont": "dcamu"
+  }
+ ],
+ "continuidades": [
+  {
+   "id": "dcau",
+   "nome": "Universo Animado DC",
+   "canonicidade": "principal"
+  },
+  {
+   "id": "yj",
+   "nome": "Justiça Jovem",
+   "canonicidade": "secundaria"
+  },
+  {
+   "id": "tt",
+   "nome": "Jovens Titãs (2003)",
+   "canonicidade": "secundaria"
+  },
+  {
+   "id": "dcamu",
+   "nome": "DCAMU e Tomorrowverse",
+   "canonicidade": "secundaria"
+  }
+ ],
+ "generos": [
+  "super-herois",
+  "acao"
+ ],
+ "tags": [
+  "animacao"
+ ],
+ "id": "dc-animacao",
+ "nome": "DC em animação",
+ "criadores": [
+  "Bruce Timm",
+  "Warner Bros. Animation"
+ ],
+ "referencias": {
+  "arcos": [
+   "Universo Animado DC",
+   "Justiça Jovem",
+   "Jovens Titãs",
+   "Filmes animados"
+  ],
+  "fonte": "wp-dcau",
+  "personagensNomeados": 62,
+  "personagensNomeadosNota": "elencos citados nas páginas das quatro obras"
+ }
+}

@@ -1,0 +1,40 @@
+{
+ "entradas": [
+  {
+   "id": "aluno-novo",
+   "nome": "entrar como aluno do primeiro ano no mesmo trem de Harry",
+   "modos": [
+    "insercao",
+    "reencarnacao"
+   ],
+   "quando": "ev-hagrid",
+   "fontes": [
+    "wp-hp-serie"
+   ]
+  },
+  {
+   "id": "bruxo-adulto",
+   "nome": "acordar como bruxo adulto na véspera da volta de Voldemort",
+   "modos": [
+    "insercao",
+    "transmigracao"
+   ],
+   "quando": "ev-lago",
+   "fontes": [
+    "wp-hp-serie"
+   ]
+  },
+  {
+   "id": "corpo-de-harry",
+   "nome": "ser Harry na noite do aniversário de onze anos",
+   "modos": [
+    "transmigracao"
+   ],
+   "quando": "ev-potters",
+   "corpo": "harry",
+   "fontes": [
+    "wp-hp-serie"
+   ]
+  }
+ ]
+}

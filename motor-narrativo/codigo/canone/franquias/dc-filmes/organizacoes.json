@@ -1,0 +1,69 @@
+{
+ "organizacoes": [
+  {
+   "id": "liga",
+   "nome": "Liga da Justiça",
+   "lideres": [
+    "batman"
+   ],
+   "fontes": [
+    "wp-dceu"
+   ]
+  },
+  {
+   "id": "esquadrao",
+   "nome": "Esquadrão Suicida (Força-Tarefa X)",
+   "lideres": [
+    "waller"
+   ],
+   "fontes": [
+    "wp-dceu"
+   ]
+  },
+  {
+   "id": "lexcorp",
+   "nome": "LexCorp",
+   "lideres": [
+    "lex"
+   ],
+   "fontes": [
+    "wp-batman-v-superman"
+   ]
+  },
+  {
+   "id": "gangue-justica",
+   "nome": "Gangue da Justiça",
+   "fontes": [
+    "wp-superman-2025"
+   ]
+  },
+  {
+   "id": "aves-rapina",
+   "nome": "Aves de Rapina",
+   "fontes": [
+    "wp-dceu"
+   ]
+  },
+  {
+   "id": "sociedade-justica",
+   "nome": "Sociedade da Justiça",
+   "lideres": [
+    "doutor-destino"
+   ],
+   "fontes": [
+    "wp-dceu"
+   ]
+  },
+  {
+   "id": "planeta-diario",
+   "nome": "Planeta Diário",
+   "lideres": [
+    "perry"
+   ],
+   "fontes": [
+    "wp-batman-v-superman",
+    "wp-superman-2025"
+   ]
+  }
+ ]
+}

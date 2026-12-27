@@ -1,0 +1,80 @@
+{
+ "organizacoes": [
+  {
+   "id": "x-men",
+   "nome": "X-Men",
+   "lideres": [
+    "xavier"
+   ],
+   "fontes": [
+    "wp-xtas",
+    "wp-x-men-97"
+   ]
+  },
+  {
+   "id": "amigos-humanidade",
+   "nome": "Amigos da Humanidade",
+   "fontes": [
+    "wp-xtas"
+   ]
+  },
+  {
+   "id": "vingadores",
+   "nome": "Vingadores",
+   "fontes": [
+    "wp-emh"
+   ]
+  },
+  {
+   "id": "mestres-do-mal",
+   "nome": "Mestres do Mal",
+   "lideres": [
+    "zemo"
+   ],
+   "fontes": [
+    "wp-emh"
+   ]
+  },
+  {
+   "id": "tolerancia-zero",
+   "nome": "Operação: Tolerância Zero",
+   "lideres": [
+    "bastion"
+   ],
+   "fontes": [
+    "wp-x-men-97"
+   ]
+  },
+  {
+   "id": "hidra",
+   "nome": "Hidra",
+   "fontes": [
+    "wp-emh"
+   ]
+  },
+  {
+   "id": "aim",
+   "nome": "I.M.A.",
+   "fontes": [
+    "wp-emh"
+   ]
+  },
+  {
+   "id": "conselho-genosha",
+   "nome": "conselho de Genosha",
+   "fontes": [
+    "wp-x-men-97"
+   ]
+  },
+  {
+   "id": "crime-tombstone",
+   "nome": "organização de Tombstone",
+   "lideres": [
+    "tombstone"
+   ],
+   "fontes": [
+    "wp-espetacular"
+   ]
+  }
+ ]
+}

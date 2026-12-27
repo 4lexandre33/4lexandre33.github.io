@@ -1,0 +1,111 @@
+{
+ "gatilhos": [
+  {
+   "id": "harry-potter:carta-de-hogwarts",
+   "nivel": 3,
+   "universo": "harry-potter",
+   "nome": "a carta de Hogwarts",
+   "def": "uma criança maltratada descobre que é bruxa e que tem um lugar num mundo escondido",
+   "pais": [
+    "convite-para-escola",
+    "verdadeira-origem"
+   ],
+   "exemplos": [
+    "ev-hagrid"
+   ],
+   "fontes": [
+    "wp-hp-serie"
+   ]
+  },
+  {
+   "id": "harry-potter:menino-que-sobreviveu",
+   "nivel": 3,
+   "universo": "harry-potter",
+   "nome": "o menino que sobreviveu",
+   "def": "um bebê sobrevive ao maior bruxo das trevas porque a mãe deu a vida por ele",
+   "pais": [
+    "sacrificio-por-ele",
+    "profecia"
+   ],
+   "exemplos": [
+    "ev-potters",
+    "ev-profecia"
+   ],
+   "fontes": [
+    "wp-hp-serie"
+   ]
+  },
+  {
+   "id": "harry-potter:horcruxes",
+   "nivel": 3,
+   "universo": "harry-potter",
+   "nome": "as Horcruxes",
+   "def": "o vilão escondeu pedaços da alma em objetos, e é preciso achá-los e destruí-los um a um",
+   "pais": [
+    "artefato-encontrado",
+    "missao-recebida"
+   ],
+   "exemplos": [
+    "ev-principe",
+    "ev-funeral",
+    "ev-gringotes"
+   ],
+   "fontes": [
+    "wp-hp-serie"
+   ]
+  },
+  {
+   "id": "harry-potter:torneio-tribruxo",
+   "nivel": 3,
+   "universo": "harry-potter",
+   "nome": "o Torneio Tribruxo",
+   "def": "um torneio entre escolas vira armadilha para levar o herói ao vilão",
+   "pais": [
+    "torneio",
+    "armadilha"
+   ],
+   "exemplos": [
+    "ev-calice",
+    "ev-cemiterio"
+   ],
+   "fontes": [
+    "wp-hp-serie"
+   ]
+  },
+  {
+   "id": "harry-potter:ministerio-nega",
+   "nivel": 3,
+   "universo": "harry-potter",
+   "nome": "o Ministério nega o retorno",
+   "def": "o governo bruxo prefere desacreditar o herói a admitir que o vilão voltou",
+   "pais": [
+    "falsa-acusacao",
+    "governo-mundial-esconde"
+   ],
+   "exemplos": [
+    "ev-difamacao"
+   ],
+   "fontes": [
+    "wp-hp-serie"
+   ]
+  },
+  {
+   "id": "harry-potter:reliquias-da-morte",
+   "nivel": 3,
+   "universo": "harry-potter",
+   "nome": "as Relíquias da Morte",
+   "def": "três objetos lendários prometem o domínio sobre a morte a quem tiver os três",
+   "pais": [
+    "artefato-encontrado",
+    "tentacao"
+   ],
+   "exemplos": [
+    "ev-reliquias",
+    "ev-voldemort-morre"
+   ],
+   "fontes": [
+    "wp-hp-serie"
+   ]
+  }
+ ]
+}

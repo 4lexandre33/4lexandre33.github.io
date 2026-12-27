@@ -1,0 +1,133 @@
+{
+ "organizacoes": [
+  {
+   "id": "vingadores",
+   "nome": "Vingadores",
+   "lideres": [
+    "steve"
+   ],
+   "fontes": [
+    "wp-vingadores-2012"
+   ]
+  },
+  {
+   "id": "shield",
+   "nome": "S.H.I.E.L.D.",
+   "lideres": [
+    "fury"
+   ],
+   "fontes": [
+    "wp-vingadores-2012"
+   ]
+  },
+  {
+   "id": "hidra",
+   "nome": "Hidra",
+   "lideres": [
+    "caveira"
+   ],
+   "fontes": [
+    "wp-primeiro-vingador",
+    "wp-guerra-civil"
+   ]
+  },
+  {
+   "id": "guardioes",
+   "nome": "Guardiões da Galáxia",
+   "lideres": [
+    "quill"
+   ],
+   "fontes": [
+    "wp-guardioes"
+   ]
+  },
+  {
+   "id": "avt",
+   "nome": "Autoridade de Variância Temporal (AVT)",
+   "lideres": [
+    "aquele-que-permanece"
+   ],
+   "fontes": [
+    "wp-loki-serie",
+    "wp-deadpool-wolverine"
+   ]
+  },
+  {
+   "id": "dez-aneis",
+   "nome": "Dez Anéis",
+   "lideres": [
+    "raza"
+   ],
+   "fontes": [
+    "wp-homem-de-ferro"
+   ]
+  },
+  {
+   "id": "stark-industries",
+   "nome": "Stark Industries",
+   "lideres": [
+    "tony"
+   ],
+   "fontes": [
+    "wp-homem-de-ferro"
+   ]
+  },
+  {
+   "id": "saqueadores",
+   "nome": "Saqueadores",
+   "lideres": [
+    "yondu"
+   ],
+   "fontes": [
+    "wp-guardioes"
+   ]
+  },
+  {
+   "id": "tropa-nova",
+   "nome": "Tropa Nova",
+   "fontes": [
+    "wp-guardioes"
+   ]
+  },
+  {
+   "id": "ordem-negra",
+   "nome": "Ordem Negra",
+   "lideres": [
+    "thanos"
+   ],
+   "fontes": [
+    "wp-guerra-infinita"
+   ]
+  },
+  {
+   "id": "dora-milaje",
+   "nome": "Dora Milaje",
+   "lideres": [
+    "okoye"
+   ],
+   "fontes": [
+    "wp-pantera-negra"
+   ]
+  },
+  {
+   "id": "comandos-uivantes",
+   "nome": "Comando Selvagem",
+   "lideres": [
+    "steve"
+   ],
+   "fontes": [
+    "wp-primeiro-vingador"
+   ]
+  },
+  {
+   "id": "x-men-fox",
+   "nome": "X-Men (Fox)",
+   "lideres": [
+    "xavier-fox"
+   ],
+   "fontes": [
+    "wp-x-men-filmes"
+   ]
+  }
+ ]
+}

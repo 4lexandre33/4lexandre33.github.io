@@ -1,0 +1,85 @@
+{
+ "eras": [
+  {
+   "id": "era-revivescencia",
+   "nome": "O Alvorecer da Revivescência",
+   "ancora": "antes-da-obra",
+   "ordem": 1,
+   "descricao": "por volta de 2000, a tecnologia moderna falha, e a magia vira a nova fonte de energia",
+   "fontes": [
+    "wp-gg1"
+   ]
+  },
+  {
+   "id": "era-cruzadas",
+   "nome": "As Cruzadas",
+   "ancora": "antes-da-obra",
+   "ordem": 2,
+   "descricao": "os Gears, armas vivas feitas de magia e seres vivos, se voltam contra a humanidade numa guerra de um século",
+   "fontes": [
+    "wp-gg1"
+   ]
+  },
+  {
+   "id": "era-torneios",
+   "nome": "Os torneios (2180–2181)",
+   "ancora": "obra",
+   "ordem": 3,
+   "descricao": "Testament tenta reviver Justice; depois, a caçada a Dizzy",
+   "fontes": [
+    "wp-gg1",
+    "wp-ggx"
+   ]
+  },
+  {
+   "id": "era-illyria",
+   "nome": "Illyria e o Homem (2185–2187)",
+   "ancora": "obra",
+   "ordem": 4,
+   "descricao": "Ky reina em Illyria; Sol e Sin enfrentam Valentine e as Valentines",
+   "fontes": [
+    "wp-gg2",
+    "wp-ggxrd"
+   ]
+  },
+  {
+   "id": "era-strive",
+   "nome": "Strive e depois",
+   "ancora": "obra",
+   "ordem": 5,
+   "descricao": "Happy Chaos, a cúpula do G4 e o casamento de Ky e Dizzy",
+   "fontes": [
+    "wp-ggst",
+    "au-ggdr"
+   ]
+  }
+ ],
+ "planos": [
+  {
+   "id": "terra",
+   "nome": "a Terra depois das Cruzadas",
+   "descricao": "um mundo quase pós-apocalíptico em que a magia substituiu a tecnologia moderna",
+   "fontes": [
+    "wp-gg"
+   ]
+  },
+  {
+   "id": "prisao-dimensional",
+   "nome": "prisão dimensional",
+   "descricao": "onde Justice ficou selada",
+   "fontes": [
+    "wp-gg1"
+   ]
+  }
+ ],
+ "leis": [
+  {
+   "id": "magia-substitui",
+   "nome": "magia no lugar da tecnologia",
+   "descricao": "a magia substituiu quase toda a tecnologia moderna como fonte de energia",
+   "fontes": [
+    "wp-gg"
+   ]
+  }
+ ]
+}

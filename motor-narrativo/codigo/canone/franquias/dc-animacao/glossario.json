@@ -1,0 +1,274 @@
+{
+ "termos": [
+  {
+   "id": "dcau-t",
+   "termo": "Universo Animado DC",
+   "original": "DC Animated Universe",
+   "def": "as séries de Bruce Timm de 1992 a 2006",
+   "fontes": [
+    "wp-dcau"
+   ]
+  },
+  {
+   "id": "btas",
+   "termo": "Batman: A Série Animada",
+   "original": "Batman: The Animated Series",
+   "def": "início da franquia",
+   "fontes": [
+    "wp-dcau"
+   ]
+  },
+  {
+   "id": "stas",
+   "termo": "Superman: A Série Animada",
+   "original": "Superman: The Animated Series",
+   "def": "a série de 1996",
+   "fontes": [
+    "wp-dcau"
+   ]
+  },
+  {
+   "id": "beyond",
+   "termo": "Batman do Futuro",
+   "original": "Batman Beyond",
+   "def": "Terry McGinnis como Batman",
+   "fontes": [
+    "wp-dcau"
+   ]
+  },
+  {
+   "id": "jlu",
+   "termo": "Liga da Justiça Sem Limites",
+   "original": "Justice League Unlimited",
+   "def": "a última série do DCAU",
+   "fontes": [
+    "wp-dcau"
+   ]
+  },
+  {
+   "id": "melhores-mundo",
+   "termo": "Os Melhores do Mundo",
+   "original": "World's Finest",
+   "def": "o encontro de Batman e Superman",
+   "fontes": [
+    "wp-dcau"
+   ]
+  },
+  {
+   "id": "fantasma",
+   "termo": "A Máscara do Fantasma",
+   "original": "Mask of the Phantasm",
+   "def": "o filme de 1993",
+   "fontes": [
+    "wp-dcau"
+   ]
+  },
+  {
+   "id": "retorno-coringa",
+   "termo": "O Retorno do Coringa",
+   "original": "Return of the Joker",
+   "def": "filme de Batman do Futuro",
+   "fontes": [
+    "wp-dcau"
+   ]
+  },
+  {
+   "id": "cinco-fatais",
+   "termo": "Cinco Fatais",
+   "original": "Fatal Five",
+   "def": "os vilões do filme de 2019",
+   "fontes": [
+    "wp-dcau"
+   ]
+  },
+  {
+   "id": "zeta-t",
+   "termo": "Projeto Zeta",
+   "original": "The Zeta Project",
+   "def": "série de um androide fugitivo",
+   "fontes": [
+    "wp-dcau"
+   ]
+  },
+  {
+   "id": "a-luz",
+   "termo": "a Luz",
+   "original": "the Light",
+   "def": "a organização de vilões de Justiça Jovem",
+   "fontes": [
+    "wp-justica-jovem"
+   ]
+  },
+  {
+   "id": "invasao-t",
+   "termo": "Invasão",
+   "original": "Invasion",
+   "def": "a segunda temporada de Justiça Jovem",
+   "fontes": [
+    "wp-justica-jovem"
+   ]
+  },
+  {
+   "id": "outsiders-t",
+   "termo": "Renegados",
+   "original": "Outsiders",
+   "def": "a terceira temporada",
+   "fontes": [
+    "wp-justica-jovem"
+   ]
+  },
+  {
+   "id": "fantasmas-t",
+   "termo": "Fantasmas",
+   "original": "Phantoms",
+   "def": "a quarta temporada",
+   "fontes": [
+    "wp-justica-jovem"
+   ]
+  },
+  {
+   "id": "rann-t",
+   "termo": "Rann",
+   "original": "Rann",
+   "def": "planeta da missão",
+   "fontes": [
+    "wp-justica-jovem"
+   ]
+  },
+  {
+   "id": "asa-noturna",
+   "termo": "Asa Noturna",
+   "original": "Nightwing",
+   "def": "o novo nome de Dick",
+   "fontes": [
+    "wp-justica-jovem"
+   ]
+  },
+  {
+   "id": "jump-city-t",
+   "termo": "Jump City",
+   "original": "Jump City",
+   "def": "a cidade dos Titãs",
+   "fontes": [
+    "wp-jovens-titas"
+   ]
+  },
+  {
+   "id": "torre-t",
+   "termo": "Torre dos Titãs",
+   "original": "Titans Tower",
+   "def": "a sede numa ilha",
+   "fontes": [
+    "wp-jovens-titas"
+   ]
+  },
+  {
+   "id": "colmeia-t",
+   "termo": "C.O.L.M.E.I.A.",
+   "original": "H.I.V.E.",
+   "def": "a escola de vilões de Irmão Sangue",
+   "fontes": [
+    "wp-jovens-titas"
+   ]
+  },
+  {
+   "id": "titas-leste-t",
+   "termo": "Titãs Leste",
+   "original": "Titans East",
+   "def": "a equipe de Ciborgue",
+   "fontes": [
+    "wp-jovens-titas"
+   ]
+  },
+  {
+   "id": "contrato-judas",
+   "termo": "O Contrato de Judas",
+   "original": "The Judas Contract",
+   "def": "a história adaptada na segunda temporada",
+   "fontes": [
+    "wp-jovens-titas"
+   ]
+  },
+  {
+   "id": "irmandade-t",
+   "termo": "Irmandade do Mal",
+   "original": "Brotherhood of Evil",
+   "def": "inimigos de Mutano",
+   "fontes": [
+    "wp-jovens-titas"
+   ]
+  },
+  {
+   "id": "dcamu-t",
+   "termo": "Universo de Filmes Animados DC",
+   "original": "DC Animated Movie Universe",
+   "def": "os filmes de 2013 a 2020",
+   "fontes": [
+    "wp-dcamu"
+   ]
+  },
+  {
+   "id": "tomorrowverse-t",
+   "termo": "Tomorrowverse",
+   "original": "Tomorrowverse",
+   "def": "o segundo arco de filmes",
+   "fontes": [
+    "wp-dcamu"
+   ]
+  },
+  {
+   "id": "guerra-apokolips",
+   "termo": "Guerra de Apokolips",
+   "original": "Apokolips War",
+   "def": "o fim do primeiro arco",
+   "fontes": [
+    "wp-dcamu"
+   ]
+  },
+  {
+   "id": "flashpoint-paradox",
+   "termo": "O Paradoxo do Ponto de Ignição",
+   "original": "The Flashpoint Paradox",
+   "def": "o prólogo do primeiro arco",
+   "fontes": [
+    "wp-dcamu"
+   ]
+  },
+  {
+   "id": "reinado-supermen",
+   "termo": "O Reinado dos Supermen",
+   "original": "Reign of the Supermen",
+   "def": "continuação de A Morte do Superman",
+   "fontes": [
+    "wp-dcamu"
+   ]
+  },
+  {
+   "id": "static-t",
+   "termo": "Static Shock",
+   "original": "Static Shock",
+   "def": "a série de Virgil Hawkins",
+   "fontes": [
+    "wp-dcau"
+   ]
+  },
+  {
+   "id": "subzero",
+   "termo": "Batman e Sr. Frio: Abaixo de Zero",
+   "original": "Batman & Mr. Freeze: SubZero",
+   "def": "filme de 1998",
+   "fontes": [
+    "wp-dcau"
+   ]
+  },
+  {
+   "id": "liga-sombria",
+   "termo": "Liga da Justiça Sombria",
+   "original": "Justice League Dark",
+   "def": "equipe de Constantine",
+   "fontes": [
+    "wp-dcamu"
+   ]
+  }
+ ]
+}

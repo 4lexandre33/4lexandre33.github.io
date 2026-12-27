@@ -1,0 +1,108 @@
+{
+ "formato": 1,
+ "fontes": [
+  {
+   "id": "wp-xtas",
+   "titulo": "X-Men: The Animated Series",
+   "url": "https://en.wikipedia.org/wiki/X-Men:_The_Animated_Series"
+  },
+  {
+   "id": "wp-x-men-97",
+   "titulo": "X-Men '97",
+   "url": "https://en.wikipedia.org/wiki/X-Men_%2797"
+  },
+  {
+   "id": "wp-aranha-94",
+   "titulo": "Spider-Man: The Animated Series",
+   "url": "https://en.wikipedia.org/wiki/Spider-Man:_The_Animated_Series"
+  },
+  {
+   "id": "wp-espetacular",
+   "titulo": "The Spectacular Spider-Man (TV series)",
+   "url": "https://en.wikipedia.org/wiki/The_Spectacular_Spider-Man_(TV_series)"
+  },
+  {
+   "id": "wp-emh",
+   "titulo": "The Avengers: Earth's Mightiest Heroes",
+   "url": "https://en.wikipedia.org/wiki/The_Avengers:_Earth%27s_Mightiest_Heroes"
+  }
+ ],
+ "obras": [
+  {
+   "id": "xtas",
+   "titulo": "X-Men: A Série Animada e X-Men '97",
+   "tipo": "animacao",
+   "anos": "1992–1997, 2024–",
+   "cont": "xtas"
+  },
+  {
+   "id": "aranha-94",
+   "titulo": "Homem-Aranha: A Série Animada",
+   "tipo": "animacao",
+   "anos": "1994–1998",
+   "cont": "aranha-94"
+  },
+  {
+   "id": "espetacular",
+   "titulo": "O Espetacular Homem-Aranha",
+   "tipo": "animacao",
+   "anos": "2008–2009",
+   "cont": "espetacular"
+  },
+  {
+   "id": "emh",
+   "titulo": "Os Vingadores: Os Super-Heróis mais Poderosos da Terra",
+   "tipo": "animacao",
+   "anos": "2010–2012",
+   "cont": "emh"
+  }
+ ],
+ "continuidades": [
+  {
+   "id": "xtas",
+   "nome": "X-Men (1992) e X-Men '97",
+   "canonicidade": "principal"
+  },
+  {
+   "id": "aranha-94",
+   "nome": "Homem-Aranha (1994)",
+   "canonicidade": "secundaria"
+  },
+  {
+   "id": "espetacular",
+   "nome": "O Espetacular Homem-Aranha",
+   "canonicidade": "secundaria"
+  },
+  {
+   "id": "emh",
+   "nome": "Os Vingadores (EMH)",
+   "canonicidade": "secundaria"
+  }
+ ],
+ "generos": [
+  "super-herois",
+  "acao"
+ ],
+ "tags": [
+  "animacao"
+ ],
+ "id": "marvel-animacao",
+ "nome": "Marvel em animação",
+ "criadores": [
+  "Marvel Animation",
+  "Saban",
+  "Fox Kids"
+ ],
+ "referencias": {
+  "arcos": [
+   "X-Men: A Série Animada",
+   "X-Men '97",
+   "Homem-Aranha: A Série Animada",
+   "O Espetacular Homem-Aranha",
+   "Os Vingadores: Os Super-Heróis mais Poderosos da Terra"
+  ],
+  "fonte": "wp-xtas",
+  "personagensNomeados": 72,
+  "personagensNomeadosNota": "elencos e vilões citados nas páginas das cinco séries"
+ }
+}

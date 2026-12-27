@@ -1,0 +1,90 @@
+{
+ "arcos": [
+  {
+   "id": "arco-infancia",
+   "nome": "Infância",
+   "ordem": 1,
+   "obra": "novel",
+   "eventos": [
+    "ev-renasce",
+    "ev-exame-roxy",
+    "ev-sylphie",
+    "ev-roa",
+    "ev-aulas-eris",
+    "ev-nuvem-mana"
+   ],
+   "fontes": [
+    "wp-mt-t1"
+   ]
+  },
+  {
+   "id": "arco-continente-demoniaco",
+   "nome": "Continente Demoníaco",
+   "ordem": 2,
+   "obra": "novel",
+   "eventos": [
+    "ev-calamidade",
+    "ev-dead-end",
+    "ev-superd",
+    "ev-kishirika",
+    "ev-roxy-procura"
+   ],
+   "fontes": [
+    "wp-mt-t1"
+   ]
+  },
+  {
+   "id": "arco-millis-e-retorno",
+   "nome": "Millis e a volta",
+   "ordem": 3,
+   "obra": "novel",
+   "eventos": [
+    "ev-doldia",
+    "ev-sauros",
+    "ev-paul-briga",
+    "ev-paul-reconcilia",
+    "ev-shirone",
+    "ev-orsted",
+    "ev-volta-fittoa"
+   ],
+   "fontes": [
+    "wp-mt-t1"
+   ]
+  },
+  {
+   "id": "arco-universidade",
+   "nome": "Universidade",
+   "ordem": 4,
+   "obra": "novel",
+   "eventos": [
+    "ev-fitz",
+    "ev-counter-arrow",
+    "ev-ranoa",
+    "ev-badigadi",
+    "ev-sylphie-revela",
+    "ev-casamento",
+    "ev-irmas"
+   ],
+   "fontes": [
+    "wp-mt-t2"
+   ]
+  },
+  {
+   "id": "arco-labirinto",
+   "nome": "Labirinto",
+   "ordem": 5,
+   "obra": "novel",
+   "eventos": [
+    "ev-chamado",
+    "ev-rapan",
+    "ev-roxy-salva",
+    "ev-hidra",
+    "ev-luto",
+    "ev-lucy"
+   ],
+   "fontes": [
+    "wp-mt-t2"
+   ]
+  }
+ ]
+}

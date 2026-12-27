@@ -1,0 +1,109 @@
+{
+ "lugares": [
+  {
+   "id": "little-whinging",
+   "nome": "Little Whinging (Rua dos Alfeneiros)",
+   "fontes": [
+    "wp-hp1"
+   ]
+  },
+  {
+   "id": "hogwarts",
+   "nome": "Hogwarts",
+   "fontes": [
+    "wp-hp-serie"
+   ]
+  },
+  {
+   "id": "beco-diagonal",
+   "nome": "Beco Diagonal",
+   "fontes": [
+    "wp-hp1"
+   ]
+  },
+  {
+   "id": "ministerio",
+   "nome": "Ministério da Magia",
+   "fontes": [
+    "wp-hp-serie"
+   ]
+  },
+  {
+   "id": "azkaban",
+   "nome": "Azkaban",
+   "fontes": [
+    "wp-hp-magia"
+   ]
+  },
+  {
+   "id": "hogsmeade",
+   "nome": "Hogsmeade",
+   "fontes": [
+    "wp-hp3"
+   ]
+  },
+  {
+   "id": "grimmauld",
+   "nome": "Largo Grimmauld, 12",
+   "fontes": [
+    "wp-hp5"
+   ]
+  },
+  {
+   "id": "toca",
+   "nome": "a Toca",
+   "fontes": [
+    "wp-hp7"
+   ]
+  },
+  {
+   "id": "mansao-malfoy",
+   "nome": "Mansão Malfoy",
+   "fontes": [
+    "wp-hp7"
+   ]
+  },
+  {
+   "id": "gringotes",
+   "nome": "Gringotes",
+   "fontes": [
+    "wp-hp7"
+   ]
+  },
+  {
+   "id": "camara-secreta",
+   "nome": "Câmara Secreta",
+   "fontes": [
+    "wp-hp2"
+   ]
+  },
+  {
+   "id": "casa-dos-gritos",
+   "nome": "Casa dos Gritos",
+   "fontes": [
+    "wp-hp3"
+   ]
+  },
+  {
+   "id": "floresta-proibida",
+   "nome": "Floresta Proibida",
+   "fontes": [
+    "wp-hp5"
+   ]
+  },
+  {
+   "id": "cemiterio",
+   "nome": "cemitério de Little Hangleton",
+   "fontes": [
+    "wp-hp4"
+   ]
+  },
+  {
+   "id": "nova-york-1926",
+   "nome": "Nova York, 1926",
+   "fontes": [
+    "wp-hp-animais"
+   ]
+  }
+ ]
+}

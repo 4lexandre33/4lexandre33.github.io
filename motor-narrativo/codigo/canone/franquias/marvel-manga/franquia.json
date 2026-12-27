@@ -1,0 +1,89 @@
+{
+ "formato": 1,
+ "fontes": [
+  {
+   "id": "wp-spider-man-manga",
+   "titulo": "Spider-Man: The Manga",
+   "url": "https://en.wikipedia.org/wiki/Spider-Man:_The_Manga"
+  },
+  {
+   "id": "wp-marvel-anime",
+   "titulo": "Marvel Anime",
+   "url": "https://en.wikipedia.org/wiki/Marvel_Anime"
+  },
+  {
+   "id": "wp-x-men-manga",
+   "titulo": "X-Men: The Manga",
+   "url": "https://en.wikipedia.org/wiki/X-Men:_The_Manga"
+  }
+ ],
+ "obras": [
+  {
+   "id": "spider-man-manga",
+   "titulo": "Spider-Man (mangá)",
+   "tipo": "manga",
+   "anos": "1970–1971",
+   "cont": "spider-man-manga"
+  },
+  {
+   "id": "x-men-manga",
+   "titulo": "X-Men: The Manga",
+   "tipo": "manga",
+   "anos": "1994",
+   "cont": "x-men-manga"
+  },
+  {
+   "id": "marvel-anime",
+   "titulo": "Marvel Anime (Homem de Ferro, Wolverine, X-Men, Blade)",
+   "tipo": "anime",
+   "anos": "2010–2011",
+   "cont": "marvel-anime"
+  }
+ ],
+ "continuidades": [
+  {
+   "id": "spider-man-manga",
+   "nome": "Spider-Man de Ikegami (Terra-70019)",
+   "canonicidade": "principal"
+  },
+  {
+   "id": "marvel-anime",
+   "nome": "Marvel Anime (Madhouse)",
+   "canonicidade": "secundaria"
+  },
+  {
+   "id": "x-men-manga",
+   "nome": "X-Men: The Manga",
+   "canonicidade": "secundaria",
+   "semDivergenciaRegistrada": {
+    "fonte": "wp-x-men-manga",
+    "nota": "adapta a série animada de 1992; a fonte não registra mudanças"
+   }
+  }
+ ],
+ "generos": [
+  "super-herois",
+  "acao"
+ ],
+ "tags": [
+  "manga"
+ ],
+ "id": "marvel-manga",
+ "nome": "Marvel em mangá",
+ "criadores": [
+  "Ryoichi Ikegami",
+  "Kazumasa Hirai",
+  "Kōsei Ono",
+  "Madhouse",
+  "Warren Ellis"
+ ],
+ "referencias": {
+  "arcos": [
+   "O Homem-Aranha de Yu Komori",
+   "Marvel Anime"
+  ],
+  "fonte": "wp-marvel-anime",
+  "personagensNomeados": 36,
+  "personagensNomeadosNota": "personagens citados nas páginas do mangá e do Marvel Anime"
+ }
+}

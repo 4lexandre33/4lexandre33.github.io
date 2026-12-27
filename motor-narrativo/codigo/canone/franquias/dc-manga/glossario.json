@@ -1,0 +1,275 @@
+{
+ "termos": [
+  {
+   "id": "motor-t",
+   "termo": "Motor do Terremoto",
+   "original": "Quake Engine",
+   "def": "a máquina de Grodd",
+   "fontes": [
+    "wp-batman-ninja"
+   ]
+  },
+  {
+   "id": "conversor",
+   "termo": "conversor de energia",
+   "original": "power converter",
+   "def": "o que o Motor precisa",
+   "fontes": [
+    "wp-batman-ninja"
+   ]
+  },
+  {
+   "id": "ashigaru",
+   "termo": "ashigaru",
+   "original": "Ashigaru",
+   "def": "os soldados do Coringa",
+   "fontes": [
+    "wp-batman-ninja"
+   ]
+  },
+  {
+   "id": "robo-castelo",
+   "termo": "robô-castelo",
+   "original": "castle robot",
+   "def": "castelo transformado em robô",
+   "fontes": [
+    "wp-batman-ninja"
+   ]
+  },
+  {
+   "id": "lorde-coringa-t",
+   "termo": "Lorde Coringa",
+   "original": "Lord Joker",
+   "def": "a fusão dos castelos",
+   "fontes": [
+    "wp-batman-ninja"
+   ]
+  },
+  {
+   "id": "deus-morcego-t",
+   "termo": "Deus Morcego",
+   "original": "Batgod",
+   "def": "a fusão de macacos e morcegos",
+   "fontes": [
+    "wp-batman-ninja"
+   ]
+  },
+  {
+   "id": "cla-t",
+   "termo": "Clã do Morcego",
+   "original": "Bat Clan",
+   "def": "o clã de Hida",
+   "fontes": [
+    "wp-batman-ninja"
+   ]
+  },
+  {
+   "id": "ninjutsu",
+   "termo": "ninjutsu",
+   "original": "ninjutsu",
+   "def": "a arte que Batman ensina",
+   "fontes": [
+    "wp-batman-ninja"
+   ]
+  },
+  {
+   "id": "campo-inferno-t",
+   "termo": "Campo do Inferno",
+   "original": "Field of Hell",
+   "def": "o campo da batalha final",
+   "fontes": [
+    "wp-batman-ninja"
+   ]
+  },
+  {
+   "id": "batcaverna",
+   "termo": "Batcaverna",
+   "original": "Batcave",
+   "def": "montada por Alfred perto de Edo",
+   "fontes": [
+    "wp-batman-ninja"
+   ]
+  },
+  {
+   "id": "flores",
+   "termo": "flores especiais",
+   "original": "special flowers",
+   "def": "o que devolve a memória a Coringa e Arlequina",
+   "fontes": [
+    "wp-batman-ninja"
+   ]
+  },
+  {
+   "id": "batmovel-cavalos",
+   "termo": "batmóvel puxado a cavalo",
+   "original": "horse-drawn Batmobile",
+   "def": "a cena do meio dos créditos",
+   "fontes": [
+    "wp-batman-ninja"
+   ]
+  },
+  {
+   "id": "edo-t",
+   "termo": "Edo",
+   "original": "Edo",
+   "def": "a antiga Tóquio",
+   "fontes": [
+    "wp-batman-ninja"
+   ]
+  },
+  {
+   "id": "hida-t",
+   "termo": "Hida",
+   "original": "Hida",
+   "def": "terra do Clã do Morcego",
+   "fontes": [
+    "wp-batman-ninja"
+   ]
+  },
+  {
+   "id": "liga-yakuza",
+   "termo": "Liga Yakuza",
+   "original": "Yakuza League",
+   "def": "a sequência de 2025",
+   "fontes": [
+    "wp-batman-ninja"
+   ]
+  },
+  {
+   "id": "justice-buster-t",
+   "termo": "Justice Buster",
+   "original": "Justice Buster",
+   "def": "o mangá de Shimizu e Shimoguchi",
+   "fontes": [
+    "fandompost-justice-buster",
+    "abebooks-justice-buster"
+   ]
+  },
+  {
+   "id": "morning",
+   "termo": "Morning",
+   "original": "Morning",
+   "def": "revista onde Justice Buster saiu",
+   "fontes": [
+    "fandompost-justice-buster"
+   ]
+  },
+  {
+   "id": "kodansha",
+   "termo": "Kodansha",
+   "original": "Kodansha",
+   "def": "parceira da DC no mangá",
+   "fontes": [
+    "fandompost-justice-buster"
+   ]
+  },
+  {
+   "id": "dc-manga-t",
+   "termo": "DC Manga",
+   "original": "DC Manga",
+   "def": "o selo de mangá da DC",
+   "fontes": [
+    "abebooks-justice-buster"
+   ]
+  },
+  {
+   "id": "arsenal",
+   "termo": "arsenal tecnológico",
+   "original": "arsenal",
+   "def": "os equipamentos de Batman em Justice Buster",
+   "fontes": [
+    "fandompost-justice-buster"
+   ]
+  },
+  {
+   "id": "gotham-futura-t",
+   "termo": "Gotham futurista",
+   "original": "futuristic Gotham",
+   "def": "o cenário de Justice Buster",
+   "fontes": [
+    "abebooks-justice-buster"
+   ]
+  },
+  {
+   "id": "arkham-t",
+   "termo": "Asilo Arkham",
+   "original": "Arkham Asylum",
+   "def": "onde a luta com Grodd começa",
+   "fontes": [
+    "wp-batman-ninja"
+   ]
+  },
+  {
+   "id": "castelo-arkham-t",
+   "termo": "Castelo Arkham",
+   "original": "Arkham Castle",
+   "def": "a fortaleza robô",
+   "fontes": [
+    "wp-batman-ninja"
+   ]
+  },
+  {
+   "id": "profecia-t",
+   "termo": "profecia do ninja morcego",
+   "original": "prophecy",
+   "def": "o que o clã segue",
+   "fontes": [
+    "wp-batman-ninja"
+   ]
+  },
+  {
+   "id": "senhor-feudal",
+   "termo": "senhor feudal",
+   "original": "feudal lord",
+   "def": "o que os vilões viraram",
+   "fontes": [
+    "wp-batman-ninja"
+   ]
+  },
+  {
+   "id": "samurai-macaco",
+   "termo": "samurai macaco gigante",
+   "original": "giant samurai monkey",
+   "def": "a união dos macacos",
+   "fontes": [
+    "wp-batman-ninja"
+   ]
+  },
+  {
+   "id": "fonte-t",
+   "termo": "fonte termal",
+   "original": "hot spring",
+   "def": "onde Grodd propõe a aliança",
+   "fontes": [
+    "wp-batman-ninja"
+   ]
+  },
+  {
+   "id": "duelo",
+   "termo": "duelo de espadas",
+   "original": "sword fight",
+   "def": "como Batman vence o Coringa",
+   "fontes": [
+    "wp-batman-ninja"
+   ]
+  },
+  {
+   "id": "shimizu",
+   "termo": "Eiichi Shimizu",
+   "original": "Eiichi Shimizu",
+   "def": "roteirista de Justice Buster e de Ultraman",
+   "fontes": [
+    "fandompost-justice-buster"
+   ]
+  },
+  {
+   "id": "shimoguchi",
+   "termo": "Tomohiro Shimoguchi",
+   "original": "Tomohiro Shimoguchi",
+   "def": "desenhista de Justice Buster",
+   "fontes": [
+    "fandompost-justice-buster"
+   ]
+  }
+ ]
+}

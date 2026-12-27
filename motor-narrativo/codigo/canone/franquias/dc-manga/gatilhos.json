@@ -1,0 +1,90 @@
+{
+ "gatilhos": [
+  {
+   "id": "dc-manga:heroi-no-passado",
+   "nivel": 3,
+   "universo": "dc-manga",
+   "nome": "o herói no passado",
+   "def": "uma máquina do tempo joga o herói e os vilões numa era antiga",
+   "pais": [
+    "viajante-entre-mundos",
+    "regressao-no-tempo"
+   ],
+   "exemplos": [
+    "bn-arkham",
+    "bn-catwoman"
+   ],
+   "fontes": [
+    "wp-batman-ninja"
+   ]
+  },
+  {
+   "id": "dc-manga:viloes-senhores",
+   "nivel": 3,
+   "universo": "dc-manga",
+   "nome": "os vilões senhores feudais",
+   "def": "os inimigos do herói chegam antes dele e tomam o poder do lugar",
+   "pais": [
+    "ascensao-ao-poder"
+   ],
+   "exemplos": [
+    "bn-catwoman",
+    "bn-lorde-coringa"
+   ],
+   "fontes": [
+    "wp-batman-ninja"
+   ]
+  },
+  {
+   "id": "dc-manga:cla-da-profecia",
+   "nivel": 3,
+   "universo": "dc-manga",
+   "nome": "o clã da profecia",
+   "def": "um clã antigo espera um guerreiro estrangeiro anunciado",
+   "pais": [
+    "profecia",
+    "guardiao-escolhido"
+   ],
+   "exemplos": [
+    "bn-cla"
+   ],
+   "fontes": [
+    "wp-batman-ninja"
+   ]
+  },
+  {
+   "id": "dc-manga:alianca-traida",
+   "nivel": 3,
+   "universo": "dc-manga",
+   "nome": "a aliança traída",
+   "def": "o vilão propõe aliança e trai na primeira chance",
+   "pais": [
+    "proposta-de-alianca",
+    "traicao-da-organizacao"
+   ],
+   "exemplos": [
+    "bn-traicao"
+   ],
+   "fontes": [
+    "wp-batman-ninja"
+   ]
+  },
+  {
+   "id": "dc-manga:robos-gigantes",
+   "nivel": 3,
+   "universo": "dc-manga",
+   "nome": "os robôs gigantes",
+   "def": "fortalezas viram robôs e se fundem num gigante",
+   "pais": [
+    "vilao-revela-plano"
+   ],
+   "exemplos": [
+    "bn-lorde-coringa",
+    "bn-deus-morcego"
+   ],
+   "fontes": [
+    "wp-batman-ninja"
+   ]
+  }
+ ]
+}

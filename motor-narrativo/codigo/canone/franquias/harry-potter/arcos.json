@@ -1,0 +1,125 @@
+{
+ "arcos": [
+  {
+   "id": "arco-pedra",
+   "nome": "A Pedra Filosofal",
+   "ordem": 1,
+   "obra": "livros",
+   "eventos": [
+    "ev-hagrid",
+    "ev-beco-diagonal",
+    "ev-seletor",
+    "ev-troll",
+    "ev-quirrell"
+   ],
+   "fontes": [
+    "wp-hp1"
+   ]
+  },
+  {
+   "id": "arco-camara",
+   "nome": "A Câmara Secreta",
+   "ordem": 2,
+   "obra": "livros",
+   "eventos": [
+    "ev-dobby-aviso",
+    "ev-petrificados",
+    "ev-ofidioglossia",
+    "ev-gina-levada",
+    "ev-basilisco",
+    "ev-dobby-livre"
+   ],
+   "fontes": [
+    "wp-hp2"
+   ]
+  },
+  {
+   "id": "arco-azkaban",
+   "nome": "O Prisioneiro de Azkaban",
+   "ordem": 3,
+   "obra": "livros",
+   "eventos": [
+    "ev-sirius-foge",
+    "ev-patrono",
+    "ev-bicuco",
+    "ev-padrinho",
+    "ev-casa-gritos",
+    "ev-vira-tempo"
+   ],
+   "fontes": [
+    "wp-hp3"
+   ]
+  },
+  {
+   "id": "arco-calice",
+   "nome": "O Cálice de Fogo",
+   "ordem": 4,
+   "obra": "livros",
+   "eventos": [
+    "ev-copa-mundial",
+    "ev-calice",
+    "ev-dragao",
+    "ev-lago",
+    "ev-cemiterio",
+    "ev-crouch"
+   ],
+   "fontes": [
+    "wp-hp4"
+   ]
+  },
+  {
+   "id": "arco-ordem",
+   "nome": "A Ordem da Fênix",
+   "ordem": 5,
+   "obra": "livros",
+   "eventos": [
+    "ev-dementadores-dudley",
+    "ev-difamacao",
+    "ev-armada",
+    "ev-umbridge-diretora",
+    "ev-centauros",
+    "ev-departamento-misterios",
+    "ev-profecia"
+   ],
+   "fontes": [
+    "wp-hp5"
+   ]
+  },
+  {
+   "id": "arco-principe",
+   "nome": "O Enigma do Príncipe",
+   "ordem": 6,
+   "obra": "livros",
+   "eventos": [
+    "ev-voto",
+    "ev-principe",
+    "ev-katie",
+    "ev-snape-profecia",
+    "ev-dumbledore-morre",
+    "ev-funeral"
+   ],
+   "fontes": [
+    "wp-hp6"
+   ]
+  },
+  {
+   "id": "arco-reliquias",
+   "nome": "As Relíquias da Morte",
+   "ordem": 7,
+   "obra": "livros",
+   "eventos": [
+    "ev-sete-potters",
+    "ev-ministerio-cai",
+    "ev-reliquias",
+    "ev-dobby-morre",
+    "ev-gringotes",
+    "ev-snape-morre",
+    "ev-harry-se-entrega",
+    "ev-voldemort-morre"
+   ],
+   "fontes": [
+    "wp-hp7"
+   ]
+  }
+ ]
+}

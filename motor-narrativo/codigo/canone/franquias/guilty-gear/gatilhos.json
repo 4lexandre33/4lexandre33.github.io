@@ -1,0 +1,111 @@
+{
+ "gatilhos": [
+  {
+   "id": "guilty-gear:gear-arrependido",
+   "nivel": 3,
+   "universo": "guilty-gear",
+   "nome": "o criador arrependido",
+   "def": "um dos que criaram as armas vivas vira caçador delas para consertar o que fez",
+   "pais": [
+    "culpa-por-morte",
+    "juramento-de-vinganca"
+   ],
+   "exemplos": [
+    "ev-gears",
+    "ev-sol-justice"
+   ],
+   "fontes": [
+    "wp-gg"
+   ]
+  },
+  {
+   "id": "guilty-gear:gear-que-nao-ataca",
+   "nivel": 3,
+   "universo": "guilty-gear",
+   "nome": "o Gear que não ataca",
+   "def": "uma arma viva caçada pelo mundo prova que não quer machucar ninguém",
+   "pais": [
+    "demonio-que-nao-ataca",
+    "alvo-com-recompensa"
+   ],
+   "exemplos": [
+    "ev-dizzy-recompensa",
+    "ev-sol-poupa"
+   ],
+   "fontes": [
+    "wp-gg"
+   ]
+  },
+  {
+   "id": "guilty-gear:torneio-de-fachada",
+   "nivel": 3,
+   "universo": "guilty-gear",
+   "nome": "o torneio de fachada",
+   "def": "um torneio oficial esconde um plano para trazer de volta o inimigo da guerra",
+   "pais": [
+    "torneio",
+    "vilao-revela-plano"
+   ],
+   "exemplos": [
+    "ev-testament",
+    "ev-torneio-sagrado"
+   ],
+   "fontes": [
+    "wp-gg"
+   ]
+  },
+  {
+   "id": "guilty-gear:filho-de-dois-mundos",
+   "nivel": 3,
+   "universo": "guilty-gear",
+   "nome": "o filho de dois mundos",
+   "def": "o filho de um humano e de uma arma viva precisa escolher a que lado pertence",
+   "pais": [
+    "verdadeira-origem",
+    "papel-herdado"
+   ],
+   "exemplos": [
+    "ev-sin-filho",
+    "ev-dr-dizzy-selada"
+   ],
+   "fontes": [
+    "wp-gg"
+   ]
+  },
+  {
+   "id": "guilty-gear:magia-original",
+   "nivel": 3,
+   "universo": "guilty-gear",
+   "nome": "a magia original",
+   "def": "quem inventou a magia volta para brincar com o mundo que ela criou",
+   "pais": [
+    "inimigo-volta",
+    "deus-ou-ser-superior-intervem"
+   ],
+   "exemplos": [
+    "ev-chaos-livre",
+    "ev-chaos-deus"
+   ],
+   "fontes": [
+    "wp-gg"
+   ]
+  },
+  {
+   "id": "guilty-gear:cupula-sequestrada",
+   "nivel": 3,
+   "universo": "guilty-gear",
+   "nome": "a cúpula sequestrada",
+   "def": "os líderes do mundo viram reféns e um caçador precisa agir dentro do prédio",
+   "pais": [
+    "sequestro",
+    "missao-de-infiltracao"
+   ],
+   "exemplos": [
+    "ev-cupula"
+   ],
+   "fontes": [
+    "wp-gg"
+   ]
+  }
+ ]
+}

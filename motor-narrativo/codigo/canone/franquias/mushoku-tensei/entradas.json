@@ -1,0 +1,39 @@
+{
+ "entradas": [
+  {
+   "id": "outro-reencarnado",
+   "nome": "renascer como outra criança na aldeia de Rudeus",
+   "modos": [
+    "reencarnacao"
+   ],
+   "quando": "ev-renasce",
+   "fontes": [
+    "wp-mt-personagens"
+   ]
+  },
+  {
+   "id": "vitima-da-calamidade",
+   "nome": "acordar teletransportado pela calamidade de mana",
+   "modos": [
+    "insercao",
+    "invocacao"
+   ],
+   "quando": "ev-nuvem-mana",
+   "fontes": [
+    "wp-mt-personagens"
+   ]
+  },
+  {
+   "id": "corpo-de-rudeus",
+   "nome": "ser Rudeus no dia em que Roxy chega",
+   "modos": [
+    "transmigracao"
+   ],
+   "quando": "ev-guerra-laplace",
+   "corpo": "rudeus",
+   "fontes": [
+    "wp-mt-personagens"
+   ]
+  }
+ ]
+}

@@ -2,6 +2,17 @@
 
 O estado autoritativo é `GRAFO_TAREFAS.json` e `REQUISITOS.json`, com dois programas: o legado (especificação mestra v6, 417 tarefas e 206 requisitos, concluído) e o programa MN (motor procedural local, desde 2026-12-24). Os números saem de `tools/desenvolvimento/calcular-progresso.mjs` (campo `porPrograma`); progresso é contado por **requisito satisfeito**, não por tarefa marcada. A reconciliação do legado (o que cada requisito tem de unidade, integração, efeito na geração e pendência) está em `docs/desenvolvimento/mn/RECONCILIACAO_LEGADO.md`.
 
+## Incremento 192 · 2026-12-27 · v5.91.0 · programa CB em 71/166 (Blade & Soul, Mushoku Tensei, Guilty Gear, Harry Potter, Marvel e DC)
+
+- Fases D e E concluídas para 14 franquias: Cowboy Bebop, Blade & Soul, Mushoku Tensei, Guilty Gear, Harry Potter, Matrix, Marvel (quadrinhos, filmes, animação, mangá) e DC (quadrinhos, filmes, animação, mangá).
+- Marvel nos quadrinhos: a linha principal da Terra-616 segue os grandes eventos editoriais, de 1939 a Rainha de Preto (2026). Ultimate, Heroes Reborn e a Era do Apocalipse são continuidades à parte.
+- Nos filmes (MCU e DCEU), os eventos seguem a cronologia da história, e não a ordem de lançamento: o Capitão América de 1942 vem antes do Homem de Ferro de 2008. Os X-Men da Fox, os Homens-Aranha de Raimi e de Webb, o DCU, a trilogia de Nolan e o corte de Snyder são continuidades à parte.
+- Em animação, cada série é uma continuidade. A exceção é X-Men '97, que continua a série de 1992 e fica junto com ela.
+- Na DC, os reboots (Crise de 1985, Novos 52, Renascimento e Infinite Frontier) são eras da continuidade principal. Terra-2, Terra-3 e a linha do Ponto de Ignição são continuidades à parte.
+- Lacunas: Superman vs. Meshi e o mangá da Liga não tinham fonte acessível. Por isso o lote de DC em mangá cobre só Batman Ninja e Justice Buster.
+- Grupos `marvel` e `dc` em canone/grupos/ (sem pontes: a fonte não registra encontros oficiais entre as mídias). Os 38 lotes de Kamen Rider já estão escritos e entram na próxima versão.
+- A consistência entre franquias continua sem contradições (54 franquias). Os hashes de controle do piloto não mudaram.
+
 ## Incremento 191 · 2026-12-27 · v5.90.0 · programa CB aberto: 47/166 (regras do mundo, Cowboy Bebop e Matrix)
 
 - **Novo grafo (programa CB, 166 tarefas)**, aberto pelo pedido de 2026-12-27 14:23 com as respostas de escopo: Guilty Gear; Rosario + Vampire; Marvel e DC (universo principal, filmes, animações e mangás); Kamen Rider com todas as séries.

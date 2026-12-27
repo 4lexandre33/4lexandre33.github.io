@@ -1,0 +1,73 @@
+{
+ "arcos": [
+  {
+   "id": "arco-liga",
+   "nome": "A formação da Liga",
+   "ordem": 1,
+   "obra": "dceu",
+   "eventos": [
+    "ev-ww",
+    "ev-homem-aco",
+    "ev-capitolio",
+    "ev-bvs",
+    "ev-morte-superman",
+    "ev-esquadrao",
+    "ev-liga"
+   ],
+   "fontes": [
+    "wp-dceu",
+    "wp-batman-v-superman"
+   ]
+  },
+  {
+   "id": "arco-expansao",
+   "nome": "A expansão do DCEU",
+   "ordem": 2,
+   "obra": "dceu",
+   "eventos": [
+    "ev-ww84",
+    "ev-aquaman",
+    "ev-shazam",
+    "ev-aves",
+    "ev-esquadrao-2",
+    "ev-adao-negro"
+   ],
+   "fontes": [
+    "wp-dceu"
+   ]
+  },
+  {
+   "id": "arco-fim",
+   "nome": "O fim do DCEU",
+   "ordem": 3,
+   "obra": "dceu",
+   "eventos": [
+    "ev-shazam-2",
+    "ev-flash-volta",
+    "ev-flash-multiverso",
+    "ev-besouro",
+    "ev-reino-perdido"
+   ],
+   "fontes": [
+    "wp-dceu"
+   ]
+  },
+  {
+   "id": "arco-dcu",
+   "nome": "Superman (2025)",
+   "ordem": 4,
+   "obra": "dcu",
+   "eventos": [
+    "dcu-boravia",
+    "dcu-mensagem",
+    "dcu-kaiju",
+    "dcu-opiniao",
+    "dcu-fuga",
+    "dcu-fenda"
+   ],
+   "fontes": [
+    "wp-superman-2025"
+   ]
+  }
+ ]
+}

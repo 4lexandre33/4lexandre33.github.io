@@ -1,0 +1,38 @@
+{
+ "entradas": [
+  {
+   "id": "metahumano-dceu",
+   "nome": "ser um meta-humano que Lex Luthor tem nos arquivos",
+   "modos": [
+    "insercao"
+   ],
+   "quando": "ev-capitolio",
+   "fontes": [
+    "wp-dceu"
+   ]
+  },
+  {
+   "id": "cidadao-metropolis",
+   "nome": "morar em Metrópolis em 2025",
+   "modos": [
+    "insercao",
+    "reencarnacao"
+   ],
+   "quando": "dcu-boravia",
+   "fontes": [
+    "wp-dceu"
+   ]
+  },
+  {
+   "id": "recruta-waller",
+   "nome": "ser preso recrutado por Waller",
+   "modos": [
+    "insercao"
+   ],
+   "quando": "ev-esquadrao",
+   "fontes": [
+    "wp-dceu"
+   ]
+  }
+ ]
+}

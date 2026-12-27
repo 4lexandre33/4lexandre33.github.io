@@ -7609,48 +7609,249 @@
    "CB-R40"
   ],
   "estados": [
-   "pendente",
-   "pendente",
-   "pendente",
-   "pendente",
-   "pendente",
-   "pendente",
-   "pendente",
-   "pendente",
-   "pendente",
-   "pendente",
-   "pendente",
-   "pendente",
-   "pendente",
-   "pendente",
-   "pendente",
-   "pendente",
-   "pendente",
-   "pendente",
-   "pendente",
-   "pendente",
-   "pendente",
-   "pendente",
-   "pendente",
-   "pendente",
-   "pendente",
-   "pendente",
-   "pendente",
-   "pendente",
-   "pendente",
-   "pendente",
-   "pendente",
-   "pendente",
-   "pendente",
-   "pendente",
-   "pendente",
-   "pendente",
-   "pendente",
-   "pendente",
-   "pendente",
-   "pendente"
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida"
   ],
-  "evidencias": []
+  "evidencias": [
+   {
+    "tipo": "teste",
+    "ref": "tests/cb/regras-do-mundo.test.js › CB-R01 questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura",
+    "data": "2026-12-27"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/cb/regras-do-mundo.test.js › CB-R02 questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura",
+    "data": "2026-12-27"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/cb/regras-do-mundo.test.js › CB-R03 questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura",
+    "data": "2026-12-27"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/cb/regras-do-mundo.test.js › CB-R04 questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura",
+    "data": "2026-12-27"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/cb/regras-do-mundo.test.js › CB-R05 questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura",
+    "data": "2026-12-27"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/cb/regras-do-mundo.test.js › CB-R06 questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura",
+    "data": "2026-12-27"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/cb/regras-do-mundo.test.js › CB-R07 questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura",
+    "data": "2026-12-27"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/cb/regras-do-mundo.test.js › CB-R08 questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura",
+    "data": "2026-12-27"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/cb/regras-do-mundo.test.js › CB-R09 questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura",
+    "data": "2026-12-27"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/cb/regras-do-mundo.test.js › CB-R10 questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura",
+    "data": "2026-12-27"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/cb/regras-do-mundo.test.js › CB-R11 questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura",
+    "data": "2026-12-27"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/cb/regras-do-mundo.test.js › CB-R12 questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura",
+    "data": "2026-12-27"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/cb/regras-do-mundo.test.js › CB-R13 questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura",
+    "data": "2026-12-27"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/cb/regras-do-mundo.test.js › CB-R14 questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura",
+    "data": "2026-12-27"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/cb/regras-do-mundo.test.js › CB-R15 questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura",
+    "data": "2026-12-27"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/cb/regras-do-mundo.test.js › CB-R16 questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura",
+    "data": "2026-12-27"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/cb/regras-do-mundo.test.js › CB-R17 questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura",
+    "data": "2026-12-27"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/cb/regras-do-mundo.test.js › CB-R18 questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura",
+    "data": "2026-12-27"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/cb/regras-do-mundo.test.js › CB-R19 questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura",
+    "data": "2026-12-27"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/cb/regras-do-mundo.test.js › CB-R20 questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura",
+    "data": "2026-12-27"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/cb/regras-do-mundo.test.js › CB-R21 questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura",
+    "data": "2026-12-27"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/cb/regras-do-mundo.test.js › CB-R22 questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura",
+    "data": "2026-12-27"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/cb/regras-do-mundo.test.js › CB-R23 questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura",
+    "data": "2026-12-27"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/cb/regras-do-mundo.test.js › CB-R24 questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura",
+    "data": "2026-12-27"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/cb/regras-do-mundo.test.js › CB-R25 questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura",
+    "data": "2026-12-27"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/cb/regras-do-mundo.test.js › CB-R26 questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura",
+    "data": "2026-12-27"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/cb/regras-do-mundo.test.js › CB-R27 questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura",
+    "data": "2026-12-27"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/cb/regras-do-mundo.test.js › CB-R28 questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura",
+    "data": "2026-12-27"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/cb/regras-do-mundo.test.js › CB-R29 questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura",
+    "data": "2026-12-27"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/cb/regras-do-mundo.test.js › CB-R30 questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura",
+    "data": "2026-12-27"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/cb/regras-do-mundo.test.js › CB-R31 questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura",
+    "data": "2026-12-27"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/cb/regras-do-mundo.test.js › CB-R32 questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura",
+    "data": "2026-12-27"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/cb/regras-do-mundo.test.js › CB-R33 questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura",
+    "data": "2026-12-27"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/cb/regras-do-mundo.test.js › CB-R34 questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura",
+    "data": "2026-12-27"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/cb/regras-do-mundo.test.js › CB-R35 questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura",
+    "data": "2026-12-27"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/cb/regras-do-mundo.test.js › CB-R36 questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura",
+    "data": "2026-12-27"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/cb/regras-do-mundo.test.js › CB-R37 questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura",
+    "data": "2026-12-27"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/cb/regras-do-mundo.test.js › CB-R38 questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura",
+    "data": "2026-12-27"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/cb/regras-do-mundo.test.js › CB-R39 questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura",
+    "data": "2026-12-27"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/cb/regras-do-mundo.test.js › CB-R40 questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura",
+    "data": "2026-12-27"
+   }
+  ]
  },
  {
   "requisito": "REQ-CB-D",
@@ -7710,16 +7911,16 @@
    "CB-D52"
   ],
   "estados": [
-   "pendente",
-   "pendente",
-   "pendente",
-   "pendente",
-   "pendente",
-   "pendente",
-   "pendente",
-   "pendente",
-   "pendente",
-   "pendente",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
    "pendente",
    "pendente",
    "pendente",
@@ -7763,7 +7964,58 @@
    "pendente",
    "pendente"
   ],
-  "evidencias": []
+  "evidencias": [
+   {
+    "tipo": "teste",
+    "ref": "tests/cb/franquias-nucleo.test.js › CB-D01 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 20 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo",
+    "data": "2026-12-27"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/cb/franquias-nucleo.test.js › CB-D02 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 20 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo",
+    "data": "2026-12-27"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/cb/franquias-nucleo.test.js › CB-D03 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 40 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo",
+    "data": "2026-12-27"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/cb/franquias-nucleo.test.js › CB-D04 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 30 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo",
+    "data": "2026-12-27"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/cb/franquias-nucleo.test.js › CB-D05 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 60 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo",
+    "data": "2026-12-27"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/cb/franquias-nucleo.test.js › CB-D06 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 25 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo",
+    "data": "2026-12-27"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/cb/franquias-nucleo.test.js › CB-D07 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 80 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo",
+    "data": "2026-12-27"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/cb/franquias-nucleo.test.js › CB-D08 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 60 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo",
+    "data": "2026-12-27"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/cb/franquias-nucleo.test.js › CB-D09 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 40 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo",
+    "data": "2026-12-27"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/cb/franquias-nucleo.test.js › CB-D10 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 15 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo",
+    "data": "2026-12-27"
+   }
+  ]
  },
  {
   "requisito": "REQ-CB-E",
@@ -7823,16 +8075,16 @@
    "CB-E52"
   ],
   "estados": [
-   "pendente",
-   "pendente",
-   "pendente",
-   "pendente",
-   "pendente",
-   "pendente",
-   "pendente",
-   "pendente",
-   "pendente",
-   "pendente",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
    "pendente",
    "pendente",
    "pendente",
@@ -7876,7 +8128,58 @@
    "pendente",
    "pendente"
   ],
-  "evidencias": []
+  "evidencias": [
+   {
+    "tipo": "teste",
+    "ref": "tests/cb/franquias-aprofundamento.test.js › CB-E01 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas",
+    "data": "2026-12-27"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/cb/franquias-aprofundamento.test.js › CB-E02 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas",
+    "data": "2026-12-27"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/cb/franquias-aprofundamento.test.js › CB-E03 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas",
+    "data": "2026-12-27"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/cb/franquias-aprofundamento.test.js › CB-E04 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas",
+    "data": "2026-12-27"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/cb/franquias-aprofundamento.test.js › CB-E05 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas",
+    "data": "2026-12-27"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/cb/franquias-aprofundamento.test.js › CB-E06 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas",
+    "data": "2026-12-27"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/cb/franquias-aprofundamento.test.js › CB-E07 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas",
+    "data": "2026-12-27"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/cb/franquias-aprofundamento.test.js › CB-E08 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas",
+    "data": "2026-12-27"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/cb/franquias-aprofundamento.test.js › CB-E09 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas",
+    "data": "2026-12-27"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/cb/franquias-aprofundamento.test.js › CB-E10 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas",
+    "data": "2026-12-27"
+   }
+  ]
  },
  {
   "requisito": "REQ-CB-F",
@@ -7991,51 +8294,251 @@
   ],
   "estados": [
    "concluida",
-   "pendente",
-   "pendente",
-   "pendente",
-   "pendente",
-   "pendente",
-   "pendente",
-   "pendente",
-   "pendente",
-   "pendente",
-   "pendente",
-   "pendente",
-   "pendente",
-   "pendente",
-   "pendente",
-   "pendente",
-   "pendente",
-   "pendente",
-   "pendente",
-   "pendente",
-   "pendente",
-   "pendente",
-   "pendente",
-   "pendente",
-   "pendente",
-   "pendente",
-   "pendente",
-   "pendente",
-   "pendente",
-   "pendente",
-   "pendente",
-   "pendente",
-   "pendente",
-   "pendente",
-   "pendente",
-   "pendente",
-   "pendente",
-   "pendente",
-   "pendente",
-   "pendente",
-   "pendente"
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida"
   ],
   "evidencias": [
    {
     "tipo": "teste",
     "ref": "tests/cb/fase-a.test.js › CB-A01 questionário fixo no formato, validador recusa regra sem fonte ou pergunta sem resposta, nível R na cobertura",
+    "data": "2026-12-27"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/cb/regras-do-mundo.test.js › CB-R01 questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura",
+    "data": "2026-12-27"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/cb/regras-do-mundo.test.js › CB-R02 questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura",
+    "data": "2026-12-27"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/cb/regras-do-mundo.test.js › CB-R03 questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura",
+    "data": "2026-12-27"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/cb/regras-do-mundo.test.js › CB-R04 questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura",
+    "data": "2026-12-27"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/cb/regras-do-mundo.test.js › CB-R05 questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura",
+    "data": "2026-12-27"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/cb/regras-do-mundo.test.js › CB-R06 questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura",
+    "data": "2026-12-27"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/cb/regras-do-mundo.test.js › CB-R07 questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura",
+    "data": "2026-12-27"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/cb/regras-do-mundo.test.js › CB-R08 questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura",
+    "data": "2026-12-27"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/cb/regras-do-mundo.test.js › CB-R09 questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura",
+    "data": "2026-12-27"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/cb/regras-do-mundo.test.js › CB-R10 questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura",
+    "data": "2026-12-27"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/cb/regras-do-mundo.test.js › CB-R11 questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura",
+    "data": "2026-12-27"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/cb/regras-do-mundo.test.js › CB-R12 questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura",
+    "data": "2026-12-27"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/cb/regras-do-mundo.test.js › CB-R13 questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura",
+    "data": "2026-12-27"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/cb/regras-do-mundo.test.js › CB-R14 questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura",
+    "data": "2026-12-27"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/cb/regras-do-mundo.test.js › CB-R15 questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura",
+    "data": "2026-12-27"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/cb/regras-do-mundo.test.js › CB-R16 questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura",
+    "data": "2026-12-27"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/cb/regras-do-mundo.test.js › CB-R17 questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura",
+    "data": "2026-12-27"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/cb/regras-do-mundo.test.js › CB-R18 questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura",
+    "data": "2026-12-27"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/cb/regras-do-mundo.test.js › CB-R19 questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura",
+    "data": "2026-12-27"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/cb/regras-do-mundo.test.js › CB-R20 questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura",
+    "data": "2026-12-27"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/cb/regras-do-mundo.test.js › CB-R21 questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura",
+    "data": "2026-12-27"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/cb/regras-do-mundo.test.js › CB-R22 questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura",
+    "data": "2026-12-27"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/cb/regras-do-mundo.test.js › CB-R23 questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura",
+    "data": "2026-12-27"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/cb/regras-do-mundo.test.js › CB-R24 questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura",
+    "data": "2026-12-27"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/cb/regras-do-mundo.test.js › CB-R25 questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura",
+    "data": "2026-12-27"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/cb/regras-do-mundo.test.js › CB-R26 questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura",
+    "data": "2026-12-27"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/cb/regras-do-mundo.test.js › CB-R27 questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura",
+    "data": "2026-12-27"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/cb/regras-do-mundo.test.js › CB-R28 questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura",
+    "data": "2026-12-27"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/cb/regras-do-mundo.test.js › CB-R29 questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura",
+    "data": "2026-12-27"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/cb/regras-do-mundo.test.js › CB-R30 questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura",
+    "data": "2026-12-27"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/cb/regras-do-mundo.test.js › CB-R31 questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura",
+    "data": "2026-12-27"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/cb/regras-do-mundo.test.js › CB-R32 questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura",
+    "data": "2026-12-27"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/cb/regras-do-mundo.test.js › CB-R33 questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura",
+    "data": "2026-12-27"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/cb/regras-do-mundo.test.js › CB-R34 questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura",
+    "data": "2026-12-27"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/cb/regras-do-mundo.test.js › CB-R35 questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura",
+    "data": "2026-12-27"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/cb/regras-do-mundo.test.js › CB-R36 questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura",
+    "data": "2026-12-27"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/cb/regras-do-mundo.test.js › CB-R37 questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura",
+    "data": "2026-12-27"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/cb/regras-do-mundo.test.js › CB-R38 questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura",
+    "data": "2026-12-27"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/cb/regras-do-mundo.test.js › CB-R39 questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura",
+    "data": "2026-12-27"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/cb/regras-do-mundo.test.js › CB-R40 questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura",
     "data": "2026-12-27"
    }
   ]

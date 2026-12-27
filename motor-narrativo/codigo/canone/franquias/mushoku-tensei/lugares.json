@@ -1,0 +1,95 @@
+{
+ "lugares": [
+  {
+   "id": "aldeia-natal",
+   "nome": "aldeia natal de Rudeus (Fittoa)",
+   "fontes": [
+    "wp-mt-t1"
+   ]
+  },
+  {
+   "id": "roa",
+   "nome": "Roa",
+   "fontes": [
+    "wp-mt-t1"
+   ]
+  },
+  {
+   "id": "fittoa",
+   "nome": "região de Fittoa",
+   "fontes": [
+    "wp-mt-t1"
+   ]
+  },
+  {
+   "id": "continente-demoniaco",
+   "nome": "Continente Demoníaco",
+   "fontes": [
+    "wp-mt-t1"
+   ]
+  },
+  {
+   "id": "rikarisu",
+   "nome": "Rikarisu",
+   "fontes": [
+    "wp-mt-t1"
+   ]
+  },
+  {
+   "id": "doldia",
+   "nome": "vila Doldia",
+   "fontes": [
+    "wp-mt-t1"
+   ]
+  },
+  {
+   "id": "millis",
+   "nome": "País Sagrado de Millis",
+   "fontes": [
+    "wp-mt-t1"
+   ]
+  },
+  {
+   "id": "shirone",
+   "nome": "Reino de Shirone",
+   "fontes": [
+    "wp-mt-t1"
+   ]
+  },
+  {
+   "id": "ranoa",
+   "nome": "Universidade de Magia de Ranoa",
+   "fontes": [
+    "wp-mt-t2"
+   ]
+  },
+  {
+   "id": "rapan",
+   "nome": "Rapan, em Begaritt",
+   "fontes": [
+    "wp-mt-t2"
+   ]
+  },
+  {
+   "id": "labirinto",
+   "nome": "Labirinto do Teletransporte",
+   "fontes": [
+    "wp-mt-t2"
+   ]
+  },
+  {
+   "id": "palacio-asura",
+   "nome": "palácio de Asura",
+   "fontes": [
+    "wp-mt-t2"
+   ]
+  },
+  {
+   "id": "santuario-espada",
+   "nome": "Santuário da Espada",
+   "fontes": [
+    "wp-mt-personagens"
+   ]
+  }
+ ]
+}

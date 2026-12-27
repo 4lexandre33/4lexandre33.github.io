@@ -1,0 +1,58 @@
+{
+ "organizacoes": [
+  {
+   "id": "ordem-sagrada",
+   "nome": "Sacra Ordem dos Cavaleiros",
+   "lideres": [
+    "ky"
+   ],
+   "fontes": [
+    "wp-gg1"
+   ]
+  },
+  {
+   "id": "uniao-nacoes",
+   "nome": "União das Nações",
+   "fontes": [
+    "wp-gg1"
+   ]
+  },
+  {
+   "id": "piratas-agua-viva",
+   "nome": "Piratas Aéreos Água-Viva",
+   "lideres": [
+    "johnny"
+   ],
+   "fontes": [
+    "wp-ggx"
+   ]
+  },
+  {
+   "id": "agencia-pos-guerra",
+   "nome": "Agência de Administração do Pós-Guerra",
+   "fontes": [
+    "wp-ggxx"
+   ]
+  },
+  {
+   "id": "servos-do-homem",
+   "nome": "servos do Homem",
+   "lideres": [
+    "asuka"
+   ],
+   "fontes": [
+    "wp-gg2"
+   ]
+  },
+  {
+   "id": "g4",
+   "nome": "cúpula do G4",
+   "lideres": [
+    "vernon"
+   ],
+   "fontes": [
+    "wp-ggst"
+   ]
+  }
+ ]
+}

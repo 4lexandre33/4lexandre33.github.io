@@ -2,9 +2,9 @@
 
 Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/desenvolvimento/gerar-grafo-markdown.mjs`. Não edite à mão: mude o grafo com as ferramentas abaixo e gere de novo.
 
-- **Versão do motor:** 5.90.0
+- **Versão do motor:** 5.91.0
 - **Versão do grafo:** 1
-- **Grafo gerado em:** 2026-12-27T18:32:07.073Z
+- **Grafo gerado em:** 2026-12-27T20:22:09.672Z
 - **Tarefas:** 846 (550 macrotarefas, 259 subtarefas, 37 correções de defeito)
 - **Concluídas:** 723 de 846
 - **Requisitos:** 258, satisfeitos 248 (96,1%)
@@ -34,8 +34,8 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 | [x] | [CA-G](#fase-ca-g) | — | 5 | 5 |
 | [x] | [CA-H](#fase-ca-h) | — | 5 | 5 |
 | [x] | [CB-A](#fase-cb-a) | — | 3 | 3 |
-| [ ] | [CB-D](#fase-cb-d) | — | 52 | 2 |
-| [ ] | [CB-E](#fase-cb-e) | — | 52 | 2 |
+| [ ] | [CB-D](#fase-cb-d) | — | 52 | 14 |
+| [ ] | [CB-E](#fase-cb-e) | — | 52 | 14 |
 | [ ] | [CB-F](#fase-cb-f) | — | 11 | 0 |
 | [ ] | [CB-G](#fase-cb-g) | — | 3 | 0 |
 | [ ] | [CB-H](#fase-cb-h) | — | 5 | 0 |
@@ -4345,7 +4345,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 
 ## Fase CB-D
 
-**CB-D** — 2 de 52 tarefas concluídas.
+**CB-D** — 14 de 52 tarefas concluídas.
 
 ### [x] CB-D01 · Núcleo canônico de Cowboy Bebop (anime (principal), filme Knockin' on Heaven's Door, dois mangás, série live-action da Netflix)
 
@@ -4383,9 +4383,9 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **onda:** 3
 - **legado:** []
 
-### [ ] CB-D02 · Núcleo canônico de Blade & Soul (jogo MMORPG (principal), anime de 2014, Blade & Soul Revolution e quadrinhos)
+### [x] CB-D02 · Núcleo canônico de Blade & Soul (jogo MMORPG (principal), anime de 2014, Blade & Soul Revolution e quadrinhos)
 
-- [ ] **Concluída** — estado: `pendente`
+- [x] **Concluída** — estado: `concluida`
 - **ID:** `CB-D02`
 - **Tipo:** macrotarefa
 - **Fase:** CB-D
@@ -4401,25 +4401,27 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Arquivos afetados:** `canone/`
 - **Invariantes:** —
 - **Critérios de aceitação:**
-  - [ ] cosmologia e origem; linha do tempo com todos os arcos; pelo menos 20 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo
-  - [ ] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+  - [x] cosmologia e origem; linha do tempo com todos os arcos; pelo menos 20 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo
+  - [x] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
 - **Testes obrigatórios:**
-  - [ ] `tests/cb/franquias-nucleo.test.js › CB-D02 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 20 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo`
+  - [x] `tests/cb/franquias-nucleo.test.js › CB-D02 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 20 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo`
 - **Riscos:**
   - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
 - **Migração:** —
 - **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
-- **Evidências:** —
-- **Notas (correções, alterações, reaberturas, auditoria):** —
+- **Evidências:**
+  - [x] teste: `tests/cb/franquias-nucleo.test.js › CB-D02 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 20 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo` (2026-12-27)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - Blade & Soul ingerido: 25 personagens, 22 eventos, regras do mundo R; o anime é continuidade divergente a partir de ev-tomo.
 - **programa:** CB
 - **refPrompt:** D02
 - **origem:** pedido
 - **onda:** 3
 - **legado:** []
 
-### [ ] CB-D03 · Núcleo canônico de Mushoku Tensei (web novel e light novel (principal), mangá, anime)
+### [x] CB-D03 · Núcleo canônico de Mushoku Tensei (web novel e light novel (principal), mangá, anime)
 
-- [ ] **Concluída** — estado: `pendente`
+- [x] **Concluída** — estado: `concluida`
 - **ID:** `CB-D03`
 - **Tipo:** macrotarefa
 - **Fase:** CB-D
@@ -4435,25 +4437,27 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Arquivos afetados:** `canone/`
 - **Invariantes:** —
 - **Critérios de aceitação:**
-  - [ ] cosmologia e origem; linha do tempo com todos os arcos; pelo menos 40 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo
-  - [ ] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+  - [x] cosmologia e origem; linha do tempo com todos os arcos; pelo menos 40 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo
+  - [x] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
 - **Testes obrigatórios:**
-  - [ ] `tests/cb/franquias-nucleo.test.js › CB-D03 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 40 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo`
+  - [x] `tests/cb/franquias-nucleo.test.js › CB-D03 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 40 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo`
 - **Riscos:**
   - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
 - **Migração:** —
 - **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
-- **Evidências:** —
-- **Notas (correções, alterações, reaberturas, auditoria):** —
+- **Evidências:**
+  - [x] teste: `tests/cb/franquias-nucleo.test.js › CB-D03 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 40 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo` (2026-12-27)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - Mushoku Tensei ingerido: 64 personagens, 35 eventos em 5 arcos, regras do mundo R (magia, Deuses, Mana).
 - **programa:** CB
 - **refPrompt:** D03
 - **origem:** pedido
 - **onda:** 3
 - **legado:** []
 
-### [ ] CB-D04 · Núcleo canônico de Guilty Gear (jogos de luta (principal, de Guilty Gear a Strive), anime Strive: Dual Rulers, romances e dramas)
+### [x] CB-D04 · Núcleo canônico de Guilty Gear (jogos de luta (principal, de Guilty Gear a Strive), anime Strive: Dual Rulers, romances e dramas)
 
-- [ ] **Concluída** — estado: `pendente`
+- [x] **Concluída** — estado: `concluida`
 - **ID:** `CB-D04`
 - **Tipo:** macrotarefa
 - **Fase:** CB-D
@@ -4469,25 +4473,27 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Arquivos afetados:** `canone/`
 - **Invariantes:** —
 - **Critérios de aceitação:**
-  - [ ] cosmologia e origem; linha do tempo com todos os arcos; pelo menos 30 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo
-  - [ ] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+  - [x] cosmologia e origem; linha do tempo com todos os arcos; pelo menos 30 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo
+  - [x] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
 - **Testes obrigatórios:**
-  - [ ] `tests/cb/franquias-nucleo.test.js › CB-D04 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 30 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo`
+  - [x] `tests/cb/franquias-nucleo.test.js › CB-D04 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 30 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo`
 - **Riscos:**
   - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
 - **Migração:** —
 - **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
-- **Evidências:** —
-- **Notas (correções, alterações, reaberturas, auditoria):** —
+- **Evidências:**
+  - [x] teste: `tests/cb/franquias-nucleo.test.js › CB-D04 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 30 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo` (2026-12-27)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - Guilty Gear ingerido: 39 personagens, 31 eventos, regras do mundo R (magia como ciência, Gears).
 - **programa:** CB
 - **refPrompt:** D04
 - **origem:** pedido
 - **onda:** 3
 - **legado:** []
 
-### [ ] CB-D05 · Núcleo canônico de Harry Potter (os sete livros (principal), os oito filmes, Animais Fantásticos e A Criança Amaldiçoada)
+### [x] CB-D05 · Núcleo canônico de Harry Potter (os sete livros (principal), os oito filmes, Animais Fantásticos e A Criança Amaldiçoada)
 
-- [ ] **Concluída** — estado: `pendente`
+- [x] **Concluída** — estado: `concluida`
 - **ID:** `CB-D05`
 - **Tipo:** macrotarefa
 - **Fase:** CB-D
@@ -4503,16 +4509,18 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Arquivos afetados:** `canone/`
 - **Invariantes:** —
 - **Critérios de aceitação:**
-  - [ ] cosmologia e origem; linha do tempo com todos os arcos; pelo menos 60 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo
-  - [ ] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+  - [x] cosmologia e origem; linha do tempo com todos os arcos; pelo menos 60 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo
+  - [x] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
 - **Testes obrigatórios:**
-  - [ ] `tests/cb/franquias-nucleo.test.js › CB-D05 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 60 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo`
+  - [x] `tests/cb/franquias-nucleo.test.js › CB-D05 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 60 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo`
 - **Riscos:**
   - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
 - **Migração:** —
 - **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
-- **Evidências:** —
-- **Notas (correções, alterações, reaberturas, auditoria):** —
+- **Evidências:**
+  - [x] teste: `tests/cb/franquias-nucleo.test.js › CB-D05 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 60 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo` (2026-12-27)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - Harry Potter ingerido: 62 personagens, 52 eventos em 7 arcos (um por livro), regras do mundo R.
 - **programa:** CB
 - **refPrompt:** D05
 - **origem:** pedido
@@ -4555,9 +4563,9 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **onda:** 3
 - **legado:** []
 
-### [ ] CB-D07 · Núcleo canônico de Marvel (quadrinhos) (Terra-616 (principal), Ultimate (Terra-1610 e Terra-6160) e outras Terras)
+### [x] CB-D07 · Núcleo canônico de Marvel (quadrinhos) (Terra-616 (principal), Ultimate (Terra-1610 e Terra-6160) e outras Terras)
 
-- [ ] **Concluída** — estado: `pendente`
+- [x] **Concluída** — estado: `concluida`
 - **ID:** `CB-D07`
 - **Tipo:** macrotarefa
 - **Fase:** CB-D
@@ -4573,25 +4581,27 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Arquivos afetados:** `canone/`
 - **Invariantes:** —
 - **Critérios de aceitação:**
-  - [ ] cosmologia e origem; linha do tempo com todos os arcos; pelo menos 80 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo
-  - [ ] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+  - [x] cosmologia e origem; linha do tempo com todos os arcos; pelo menos 80 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo
+  - [x] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
 - **Testes obrigatórios:**
-  - [ ] `tests/cb/franquias-nucleo.test.js › CB-D07 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 80 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo`
+  - [x] `tests/cb/franquias-nucleo.test.js › CB-D07 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 80 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo`
 - **Riscos:**
   - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
 - **Migração:** —
 - **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
-- **Evidências:** —
-- **Notas (correções, alterações, reaberturas, auditoria):** —
+- **Evidências:**
+  - [x] teste: `tests/cb/franquias-nucleo.test.js › CB-D07 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 80 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo` (2026-12-27)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - Marvel (quadrinhos, Terra-616) ingerido: 135 personagens, 45 eventos em 5 arcos por era de eventos editoriais, regras do mundo R; consistência da base sem contradições.
 - **programa:** CB
 - **refPrompt:** D07
 - **origem:** pedido
 - **onda:** 4
 - **legado:** []
 
-### [ ] CB-D08 · Núcleo canônico de Marvel nos filmes (MCU e outros) (MCU (Terra-199999, filmes e séries, fases e sagas), X-Men da Fox, Homem-Aranha da Sony)
+### [x] CB-D08 · Núcleo canônico de Marvel nos filmes (MCU e outros) (MCU (Terra-199999, filmes e séries, fases e sagas), X-Men da Fox, Homem-Aranha da Sony)
 
-- [ ] **Concluída** — estado: `pendente`
+- [x] **Concluída** — estado: `concluida`
 - **ID:** `CB-D08`
 - **Tipo:** macrotarefa
 - **Fase:** CB-D
@@ -4607,25 +4617,27 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Arquivos afetados:** `canone/`
 - **Invariantes:** —
 - **Critérios de aceitação:**
-  - [ ] cosmologia e origem; linha do tempo com todos os arcos; pelo menos 60 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo
-  - [ ] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+  - [x] cosmologia e origem; linha do tempo com todos os arcos; pelo menos 60 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo
+  - [x] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
 - **Testes obrigatórios:**
-  - [ ] `tests/cb/franquias-nucleo.test.js › CB-D08 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 60 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo`
+  - [x] `tests/cb/franquias-nucleo.test.js › CB-D08 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 60 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo`
 - **Riscos:**
   - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
 - **Migração:** —
 - **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
-- **Evidências:** —
-- **Notas (correções, alterações, reaberturas, auditoria):** —
+- **Evidências:**
+  - [x] teste: `tests/cb/franquias-nucleo.test.js › CB-D08 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 60 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo` (2026-12-27)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - Marvel nos filmes ingerido: MCU pela cronologia interna (Fases Um a Três e Saga do Multiverso), X-Men da Fox, Homem-Aranha de Raimi e de Webb; 118 personagens, 50 eventos, regras do mundo R.
 - **programa:** CB
 - **refPrompt:** D08
 - **origem:** pedido
 - **onda:** 4
 - **legado:** []
 
-### [ ] CB-D09 · Núcleo canônico de Marvel em animação (X-Men: The Animated Series e X-Men '97, Spider-Man (1994), The Spectacular Spider-Man, Avengers: Earth's Mightiest Heroes, filmes animados)
+### [x] CB-D09 · Núcleo canônico de Marvel em animação (X-Men: The Animated Series e X-Men '97, Spider-Man (1994), The Spectacular Spider-Man, Avengers: Earth's Mightiest Heroes, filmes animados)
 
-- [ ] **Concluída** — estado: `pendente`
+- [x] **Concluída** — estado: `concluida`
 - **ID:** `CB-D09`
 - **Tipo:** macrotarefa
 - **Fase:** CB-D
@@ -4641,25 +4653,27 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Arquivos afetados:** `canone/`
 - **Invariantes:** —
 - **Critérios de aceitação:**
-  - [ ] cosmologia e origem; linha do tempo com todos os arcos; pelo menos 40 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo
-  - [ ] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+  - [x] cosmologia e origem; linha do tempo com todos os arcos; pelo menos 40 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo
+  - [x] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
 - **Testes obrigatórios:**
-  - [ ] `tests/cb/franquias-nucleo.test.js › CB-D09 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 40 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo`
+  - [x] `tests/cb/franquias-nucleo.test.js › CB-D09 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 40 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo`
 - **Riscos:**
   - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
 - **Migração:** —
 - **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
-- **Evidências:** —
-- **Notas (correções, alterações, reaberturas, auditoria):** —
+- **Evidências:**
+  - [x] teste: `tests/cb/franquias-nucleo.test.js › CB-D09 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 40 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo` (2026-12-27)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - Marvel em animação ingerido: X-Men (1992) e X-Men '97 numa continuidade, Homem-Aranha (1994), O Espetacular e Os Vingadores (EMH) cada um a sua; 72 personagens, 28 eventos, regras R.
 - **programa:** CB
 - **refPrompt:** D09
 - **origem:** pedido
 - **onda:** 4
 - **legado:** []
 
-### [ ] CB-D10 · Núcleo canônico de Marvel em mangá (Spider-Man (mangá de Ikegami), X-Men (mangá), Marvel Anime e outras versões em mangá)
+### [x] CB-D10 · Núcleo canônico de Marvel em mangá (Spider-Man (mangá de Ikegami), X-Men (mangá), Marvel Anime e outras versões em mangá)
 
-- [ ] **Concluída** — estado: `pendente`
+- [x] **Concluída** — estado: `concluida`
 - **ID:** `CB-D10`
 - **Tipo:** macrotarefa
 - **Fase:** CB-D
@@ -4675,25 +4689,27 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Arquivos afetados:** `canone/`
 - **Invariantes:** —
 - **Critérios de aceitação:**
-  - [ ] cosmologia e origem; linha do tempo com todos os arcos; pelo menos 15 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo
-  - [ ] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+  - [x] cosmologia e origem; linha do tempo com todos os arcos; pelo menos 15 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo
+  - [x] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
 - **Testes obrigatórios:**
-  - [ ] `tests/cb/franquias-nucleo.test.js › CB-D10 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 15 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo`
+  - [x] `tests/cb/franquias-nucleo.test.js › CB-D10 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 15 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo`
 - **Riscos:**
   - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
 - **Migração:** —
 - **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
-- **Evidências:** —
-- **Notas (correções, alterações, reaberturas, auditoria):** —
+- **Evidências:**
+  - [x] teste: `tests/cb/franquias-nucleo.test.js › CB-D10 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 15 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo` (2026-12-27)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - Marvel em mangá ingerido: Spider-Man de Ikegami (Terra-70019) como principal, Marvel Anime da Madhouse como secundária e X-Men: The Manga sem divergência registrada; 36 personagens, 12 eventos, regras R.
 - **programa:** CB
 - **refPrompt:** D10
 - **origem:** pedido
 - **onda:** 4
 - **legado:** []
 
-### [ ] CB-D11 · Núcleo canônico de DC (quadrinhos) (Terra principal (Nova Terra, Novos 52, Renascimento e Infinite Frontier), Crises e Terras do multiverso)
+### [x] CB-D11 · Núcleo canônico de DC (quadrinhos) (Terra principal (Nova Terra, Novos 52, Renascimento e Infinite Frontier), Crises e Terras do multiverso)
 
-- [ ] **Concluída** — estado: `pendente`
+- [x] **Concluída** — estado: `concluida`
 - **ID:** `CB-D11`
 - **Tipo:** macrotarefa
 - **Fase:** CB-D
@@ -4709,25 +4725,27 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Arquivos afetados:** `canone/`
 - **Invariantes:** —
 - **Critérios de aceitação:**
-  - [ ] cosmologia e origem; linha do tempo com todos os arcos; pelo menos 80 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo
-  - [ ] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+  - [x] cosmologia e origem; linha do tempo com todos os arcos; pelo menos 80 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo
+  - [x] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
 - **Testes obrigatórios:**
-  - [ ] `tests/cb/franquias-nucleo.test.js › CB-D11 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 80 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo`
+  - [x] `tests/cb/franquias-nucleo.test.js › CB-D11 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 80 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo`
 - **Riscos:**
   - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
 - **Migração:** —
 - **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
-- **Evidências:** —
-- **Notas (correções, alterações, reaberturas, auditoria):** —
+- **Evidências:**
+  - [x] teste: `tests/cb/franquias-nucleo.test.js › CB-D11 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 80 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo` (2026-12-27)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - DC (quadrinhos) ingerido: 98 personagens, 49 eventos em 5 arcos (de 1960 a 2026), regras R; os reboots (Crise, Novos 52, Renascimento, Infinite Frontier) são eras, e Terra-2, Terra-3 e Ponto de Ignição são continuidades.
 - **programa:** CB
 - **refPrompt:** D11
 - **origem:** pedido
 - **onda:** 4
 - **legado:** []
 
-### [ ] CB-D12 · Núcleo canônico de DC nos filmes (DCEU, DCU e outros) (DCEU (2013–2023), DCU (desde 2025), trilogia Batman de Nolan e outros filmes)
+### [x] CB-D12 · Núcleo canônico de DC nos filmes (DCEU, DCU e outros) (DCEU (2013–2023), DCU (desde 2025), trilogia Batman de Nolan e outros filmes)
 
-- [ ] **Concluída** — estado: `pendente`
+- [x] **Concluída** — estado: `concluida`
 - **ID:** `CB-D12`
 - **Tipo:** macrotarefa
 - **Fase:** CB-D
@@ -4743,25 +4761,27 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Arquivos afetados:** `canone/`
 - **Invariantes:** —
 - **Critérios de aceitação:**
-  - [ ] cosmologia e origem; linha do tempo com todos os arcos; pelo menos 50 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo
-  - [ ] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+  - [x] cosmologia e origem; linha do tempo com todos os arcos; pelo menos 50 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo
+  - [x] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
 - **Testes obrigatórios:**
-  - [ ] `tests/cb/franquias-nucleo.test.js › CB-D12 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 50 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo`
+  - [x] `tests/cb/franquias-nucleo.test.js › CB-D12 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 50 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo`
 - **Riscos:**
   - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
 - **Migração:** —
 - **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
-- **Evidências:** —
-- **Notas (correções, alterações, reaberturas, auditoria):** —
+- **Evidências:**
+  - [x] teste: `tests/cb/franquias-nucleo.test.js › CB-D12 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 50 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo` (2026-12-27)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - DC nos filmes ingerido: DCEU pela cronologia interna (Primeira Guerra a 2023) como principal; DCU (Superman 2025), trilogia de Nolan e corte de Snyder à parte; 81 personagens, 28 eventos, regras R.
 - **programa:** CB
 - **refPrompt:** D12
 - **origem:** pedido
 - **onda:** 4
 - **legado:** []
 
-### [ ] CB-D13 · Núcleo canônico de DC em animação (DCAU (Batman: TAS, Superman: TAS, Liga da Justiça), Young Justice, Teen Titans, DCAMU e outras)
+### [x] CB-D13 · Núcleo canônico de DC em animação (DCAU (Batman: TAS, Superman: TAS, Liga da Justiça), Young Justice, Teen Titans, DCAMU e outras)
 
-- [ ] **Concluída** — estado: `pendente`
+- [x] **Concluída** — estado: `concluida`
 - **ID:** `CB-D13`
 - **Tipo:** macrotarefa
 - **Fase:** CB-D
@@ -4777,25 +4797,27 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Arquivos afetados:** `canone/`
 - **Invariantes:** —
 - **Critérios de aceitação:**
-  - [ ] cosmologia e origem; linha do tempo com todos os arcos; pelo menos 40 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo
-  - [ ] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+  - [x] cosmologia e origem; linha do tempo com todos os arcos; pelo menos 40 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo
+  - [x] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
 - **Testes obrigatórios:**
-  - [ ] `tests/cb/franquias-nucleo.test.js › CB-D13 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 40 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo`
+  - [x] `tests/cb/franquias-nucleo.test.js › CB-D13 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 40 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo`
 - **Riscos:**
   - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
 - **Migração:** —
 - **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
-- **Evidências:** —
-- **Notas (correções, alterações, reaberturas, auditoria):** —
+- **Evidências:**
+  - [x] teste: `tests/cb/franquias-nucleo.test.js › CB-D13 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 40 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo` (2026-12-27)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - DC em animação ingerido: DCAU como principal; Justiça Jovem, Jovens Titãs (2003) e DCAMU/Tomorrowverse à parte; 62 personagens, 26 eventos, regras R.
 - **programa:** CB
 - **refPrompt:** D13
 - **origem:** pedido
 - **onda:** 4
 - **legado:** []
 
-### [ ] CB-D14 · Núcleo canônico de DC em mangá (Batman: Justice Buster, Batman Ninja, Superman vs. Meshi, Batman e a Liga da Justiça (mangá) e outros)
+### [x] CB-D14 · Núcleo canônico de DC em mangá (Batman: Justice Buster, Batman Ninja, Superman vs. Meshi, Batman e a Liga da Justiça (mangá) e outros)
 
-- [ ] **Concluída** — estado: `pendente`
+- [x] **Concluída** — estado: `concluida`
 - **ID:** `CB-D14`
 - **Tipo:** macrotarefa
 - **Fase:** CB-D
@@ -4811,16 +4833,18 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Arquivos afetados:** `canone/`
 - **Invariantes:** —
 - **Critérios de aceitação:**
-  - [ ] cosmologia e origem; linha do tempo com todos os arcos; pelo menos 15 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo
-  - [ ] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+  - [x] cosmologia e origem; linha do tempo com todos os arcos; pelo menos 15 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo
+  - [x] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
 - **Testes obrigatórios:**
-  - [ ] `tests/cb/franquias-nucleo.test.js › CB-D14 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 15 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo`
+  - [x] `tests/cb/franquias-nucleo.test.js › CB-D14 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 15 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo`
 - **Riscos:**
   - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
 - **Migração:** —
 - **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
-- **Evidências:** —
-- **Notas (correções, alterações, reaberturas, auditoria):** —
+- **Evidências:**
+  - [x] teste: `tests/cb/franquias-nucleo.test.js › CB-D14 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 15 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo` (2026-12-27)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - DC em mangá ingerido: Batman Ninja como principal (10 eventos) e Batman: Justice Buster à parte; 20 personagens, regras R. Superman vs. Meshi e o mangá da Liga ficaram sem fonte acessível.
 - **programa:** CB
 - **refPrompt:** D14
 - **origem:** pedido
@@ -6122,7 +6146,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 
 ## Fase CB-E
 
-**CB-E** — 2 de 52 tarefas concluídas.
+**CB-E** — 14 de 52 tarefas concluídas.
 
 ### [x] CB-E01 · Aprofundar Cowboy Bebop: personagens nomeados, eventos por arco, continuidades secundárias e glossário
 
@@ -6160,9 +6184,9 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **onda:** 4
 - **legado:** []
 
-### [ ] CB-E02 · Aprofundar Blade & Soul: personagens nomeados, eventos por arco, continuidades secundárias e glossário
+### [x] CB-E02 · Aprofundar Blade & Soul: personagens nomeados, eventos por arco, continuidades secundárias e glossário
 
-- [ ] **Concluída** — estado: `pendente`
+- [x] **Concluída** — estado: `concluida`
 - **ID:** `CB-E02`
 - **Tipo:** macrotarefa
 - **Fase:** CB-E
@@ -6172,31 +6196,33 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Classificação na auditoria:** —
 - **Complexidade estimada:** 4
 - **Descrição:** Franquias novas: aprofundamento: Aprofundar Blade & Soul: personagens nomeados, eventos por arco, continuidades secundárias e glossário. Aceite mínimo: cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas.
-- **Dependências:** `CB-D02` (pendente)
+- **Dependências:** `CB-D02` (concluída)
 - **Subtarefas:** —
 - **Requisitos:** `REQ-CB-E`
 - **Arquivos afetados:** `canone/`
 - **Invariantes:** —
 - **Critérios de aceitação:**
-  - [ ] cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas
-  - [ ] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+  - [x] cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas
+  - [x] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
 - **Testes obrigatórios:**
-  - [ ] `tests/cb/franquias-aprofundamento.test.js › CB-E02 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas`
+  - [x] `tests/cb/franquias-aprofundamento.test.js › CB-E02 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas`
 - **Riscos:**
   - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
 - **Migração:** —
 - **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
-- **Evidências:** —
-- **Notas (correções, alterações, reaberturas, auditoria):** —
+- **Evidências:**
+  - [x] teste: `tests/cb/franquias-aprofundamento.test.js › CB-E02 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas` (2026-12-27)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - Blade & Soul no nível B: elenco 25/25, arcos com 5+ eventos, glossário 30+.
 - **programa:** CB
 - **refPrompt:** E02
 - **origem:** pedido
 - **onda:** 4
 - **legado:** []
 
-### [ ] CB-E03 · Aprofundar Mushoku Tensei: personagens nomeados, eventos por arco, continuidades secundárias e glossário
+### [x] CB-E03 · Aprofundar Mushoku Tensei: personagens nomeados, eventos por arco, continuidades secundárias e glossário
 
-- [ ] **Concluída** — estado: `pendente`
+- [x] **Concluída** — estado: `concluida`
 - **ID:** `CB-E03`
 - **Tipo:** macrotarefa
 - **Fase:** CB-E
@@ -6206,31 +6232,33 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Classificação na auditoria:** —
 - **Complexidade estimada:** 4
 - **Descrição:** Franquias novas: aprofundamento: Aprofundar Mushoku Tensei: personagens nomeados, eventos por arco, continuidades secundárias e glossário. Aceite mínimo: cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas.
-- **Dependências:** `CB-D03` (pendente)
+- **Dependências:** `CB-D03` (concluída)
 - **Subtarefas:** —
 - **Requisitos:** `REQ-CB-E`
 - **Arquivos afetados:** `canone/`
 - **Invariantes:** —
 - **Critérios de aceitação:**
-  - [ ] cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas
-  - [ ] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+  - [x] cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas
+  - [x] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
 - **Testes obrigatórios:**
-  - [ ] `tests/cb/franquias-aprofundamento.test.js › CB-E03 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas`
+  - [x] `tests/cb/franquias-aprofundamento.test.js › CB-E03 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas`
 - **Riscos:**
   - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
 - **Migração:** —
 - **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
-- **Evidências:** —
-- **Notas (correções, alterações, reaberturas, auditoria):** —
+- **Evidências:**
+  - [x] teste: `tests/cb/franquias-aprofundamento.test.js › CB-E03 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas` (2026-12-27)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - Mushoku Tensei no nível B: elenco 64/61, arcos com 5+ eventos, glossário 30+.
 - **programa:** CB
 - **refPrompt:** E03
 - **origem:** pedido
 - **onda:** 4
 - **legado:** []
 
-### [ ] CB-E04 · Aprofundar Guilty Gear: personagens nomeados, eventos por arco, continuidades secundárias e glossário
+### [x] CB-E04 · Aprofundar Guilty Gear: personagens nomeados, eventos por arco, continuidades secundárias e glossário
 
-- [ ] **Concluída** — estado: `pendente`
+- [x] **Concluída** — estado: `concluida`
 - **ID:** `CB-E04`
 - **Tipo:** macrotarefa
 - **Fase:** CB-E
@@ -6240,31 +6268,33 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Classificação na auditoria:** —
 - **Complexidade estimada:** 4
 - **Descrição:** Franquias novas: aprofundamento: Aprofundar Guilty Gear: personagens nomeados, eventos por arco, continuidades secundárias e glossário. Aceite mínimo: cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas.
-- **Dependências:** `CB-D04` (pendente)
+- **Dependências:** `CB-D04` (concluída)
 - **Subtarefas:** —
 - **Requisitos:** `REQ-CB-E`
 - **Arquivos afetados:** `canone/`
 - **Invariantes:** —
 - **Critérios de aceitação:**
-  - [ ] cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas
-  - [ ] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+  - [x] cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas
+  - [x] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
 - **Testes obrigatórios:**
-  - [ ] `tests/cb/franquias-aprofundamento.test.js › CB-E04 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas`
+  - [x] `tests/cb/franquias-aprofundamento.test.js › CB-E04 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas`
 - **Riscos:**
   - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
 - **Migração:** —
 - **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
-- **Evidências:** —
-- **Notas (correções, alterações, reaberturas, auditoria):** —
+- **Evidências:**
+  - [x] teste: `tests/cb/franquias-aprofundamento.test.js › CB-E04 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas` (2026-12-27)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - Guilty Gear no nível B: elenco 39/39; arco-gg completado com ev-justice-selada.
 - **programa:** CB
 - **refPrompt:** E04
 - **origem:** pedido
 - **onda:** 4
 - **legado:** []
 
-### [ ] CB-E05 · Aprofundar Harry Potter: personagens nomeados, eventos por arco, continuidades secundárias e glossário
+### [x] CB-E05 · Aprofundar Harry Potter: personagens nomeados, eventos por arco, continuidades secundárias e glossário
 
-- [ ] **Concluída** — estado: `pendente`
+- [x] **Concluída** — estado: `concluida`
 - **ID:** `CB-E05`
 - **Tipo:** macrotarefa
 - **Fase:** CB-E
@@ -6274,22 +6304,24 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Classificação na auditoria:** —
 - **Complexidade estimada:** 4
 - **Descrição:** Franquias novas: aprofundamento: Aprofundar Harry Potter: personagens nomeados, eventos por arco, continuidades secundárias e glossário. Aceite mínimo: cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas.
-- **Dependências:** `CB-D05` (pendente)
+- **Dependências:** `CB-D05` (concluída)
 - **Subtarefas:** —
 - **Requisitos:** `REQ-CB-E`
 - **Arquivos afetados:** `canone/`
 - **Invariantes:** —
 - **Critérios de aceitação:**
-  - [ ] cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas
-  - [ ] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+  - [x] cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas
+  - [x] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
 - **Testes obrigatórios:**
-  - [ ] `tests/cb/franquias-aprofundamento.test.js › CB-E05 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas`
+  - [x] `tests/cb/franquias-aprofundamento.test.js › CB-E05 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas`
 - **Riscos:**
   - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
 - **Migração:** —
 - **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
-- **Evidências:** —
-- **Notas (correções, alterações, reaberturas, auditoria):** —
+- **Evidências:**
+  - [x] teste: `tests/cb/franquias-aprofundamento.test.js › CB-E05 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas` (2026-12-27)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - Harry Potter no nível B: elenco 62/62, filmes e Animais Fantásticos registrados como continuidades.
 - **programa:** CB
 - **refPrompt:** E05
 - **origem:** pedido
@@ -6332,9 +6364,9 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **onda:** 4
 - **legado:** []
 
-### [ ] CB-E07 · Aprofundar Marvel (quadrinhos): personagens nomeados, eventos por arco, continuidades secundárias e glossário
+### [x] CB-E07 · Aprofundar Marvel (quadrinhos): personagens nomeados, eventos por arco, continuidades secundárias e glossário
 
-- [ ] **Concluída** — estado: `pendente`
+- [x] **Concluída** — estado: `concluida`
 - **ID:** `CB-E07`
 - **Tipo:** macrotarefa
 - **Fase:** CB-E
@@ -6344,31 +6376,33 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Classificação na auditoria:** —
 - **Complexidade estimada:** 4
 - **Descrição:** Franquias novas: aprofundamento: Aprofundar Marvel (quadrinhos): personagens nomeados, eventos por arco, continuidades secundárias e glossário. Aceite mínimo: cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas.
-- **Dependências:** `CB-D07` (pendente)
+- **Dependências:** `CB-D07` (concluída)
 - **Subtarefas:** —
 - **Requisitos:** `REQ-CB-E`
 - **Arquivos afetados:** `canone/`
 - **Invariantes:** —
 - **Critérios de aceitação:**
-  - [ ] cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas
-  - [ ] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+  - [x] cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas
+  - [x] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
 - **Testes obrigatórios:**
-  - [ ] `tests/cb/franquias-aprofundamento.test.js › CB-E07 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas`
+  - [x] `tests/cb/franquias-aprofundamento.test.js › CB-E07 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas`
 - **Riscos:**
   - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
 - **Migração:** —
 - **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
-- **Evidências:** —
-- **Notas (correções, alterações, reaberturas, auditoria):** —
+- **Evidências:**
+  - [x] teste: `tests/cb/franquias-aprofundamento.test.js › CB-E07 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas` (2026-12-27)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - Marvel no nível B: elenco 135/135 (amostra das páginas de Vingadores, X-Men e eventos), Ultimate, Heroes Reborn e Era do Apocalipse com eventos próprios, glossário 30.
 - **programa:** CB
 - **refPrompt:** E07
 - **origem:** pedido
 - **onda:** 5
 - **legado:** []
 
-### [ ] CB-E08 · Aprofundar Marvel nos filmes (MCU e outros): personagens nomeados, eventos por arco, continuidades secundárias e glossário
+### [x] CB-E08 · Aprofundar Marvel nos filmes (MCU e outros): personagens nomeados, eventos por arco, continuidades secundárias e glossário
 
-- [ ] **Concluída** — estado: `pendente`
+- [x] **Concluída** — estado: `concluida`
 - **ID:** `CB-E08`
 - **Tipo:** macrotarefa
 - **Fase:** CB-E
@@ -6378,31 +6412,33 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Classificação na auditoria:** —
 - **Complexidade estimada:** 4
 - **Descrição:** Franquias novas: aprofundamento: Aprofundar Marvel nos filmes (MCU e outros): personagens nomeados, eventos por arco, continuidades secundárias e glossário. Aceite mínimo: cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas.
-- **Dependências:** `CB-D08` (pendente)
+- **Dependências:** `CB-D08` (concluída)
 - **Subtarefas:** —
 - **Requisitos:** `REQ-CB-E`
 - **Arquivos afetados:** `canone/`
 - **Invariantes:** —
 - **Critérios de aceitação:**
-  - [ ] cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas
-  - [ ] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+  - [x] cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas
+  - [x] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
 - **Testes obrigatórios:**
-  - [ ] `tests/cb/franquias-aprofundamento.test.js › CB-E08 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas`
+  - [x] `tests/cb/franquias-aprofundamento.test.js › CB-E08 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas`
 - **Riscos:**
   - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
 - **Migração:** —
 - **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
-- **Evidências:** —
-- **Notas (correções, alterações, reaberturas, auditoria):** —
+- **Evidências:**
+  - [x] teste: `tests/cb/franquias-aprofundamento.test.js › CB-E08 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas` (2026-12-27)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - Marvel nos filmes no nível B: elenco 118/118, quatro arcos com 5+ eventos, as três continuidades secundárias com eventos próprios, glossário 31.
 - **programa:** CB
 - **refPrompt:** E08
 - **origem:** pedido
 - **onda:** 5
 - **legado:** []
 
-### [ ] CB-E09 · Aprofundar Marvel em animação: personagens nomeados, eventos por arco, continuidades secundárias e glossário
+### [x] CB-E09 · Aprofundar Marvel em animação: personagens nomeados, eventos por arco, continuidades secundárias e glossário
 
-- [ ] **Concluída** — estado: `pendente`
+- [x] **Concluída** — estado: `concluida`
 - **ID:** `CB-E09`
 - **Tipo:** macrotarefa
 - **Fase:** CB-E
@@ -6412,31 +6448,33 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Classificação na auditoria:** —
 - **Complexidade estimada:** 4
 - **Descrição:** Franquias novas: aprofundamento: Aprofundar Marvel em animação: personagens nomeados, eventos por arco, continuidades secundárias e glossário. Aceite mínimo: cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas.
-- **Dependências:** `CB-D09` (pendente)
+- **Dependências:** `CB-D09` (concluída)
 - **Subtarefas:** —
 - **Requisitos:** `REQ-CB-E`
 - **Arquivos afetados:** `canone/`
 - **Invariantes:** —
 - **Critérios de aceitação:**
-  - [ ] cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas
-  - [ ] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+  - [x] cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas
+  - [x] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
 - **Testes obrigatórios:**
-  - [ ] `tests/cb/franquias-aprofundamento.test.js › CB-E09 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas`
+  - [x] `tests/cb/franquias-aprofundamento.test.js › CB-E09 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas`
 - **Riscos:**
   - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
 - **Migração:** —
 - **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
-- **Evidências:** —
-- **Notas (correções, alterações, reaberturas, auditoria):** —
+- **Evidências:**
+  - [x] teste: `tests/cb/franquias-aprofundamento.test.js › CB-E09 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas` (2026-12-27)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - Marvel em animação no nível B: elenco 72/72, cinco arcos (um por série) com 5+ eventos, glossário 30.
 - **programa:** CB
 - **refPrompt:** E09
 - **origem:** pedido
 - **onda:** 5
 - **legado:** []
 
-### [ ] CB-E10 · Aprofundar Marvel em mangá: personagens nomeados, eventos por arco, continuidades secundárias e glossário
+### [x] CB-E10 · Aprofundar Marvel em mangá: personagens nomeados, eventos por arco, continuidades secundárias e glossário
 
-- [ ] **Concluída** — estado: `pendente`
+- [x] **Concluída** — estado: `concluida`
 - **ID:** `CB-E10`
 - **Tipo:** macrotarefa
 - **Fase:** CB-E
@@ -6446,31 +6484,33 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Classificação na auditoria:** —
 - **Complexidade estimada:** 4
 - **Descrição:** Franquias novas: aprofundamento: Aprofundar Marvel em mangá: personagens nomeados, eventos por arco, continuidades secundárias e glossário. Aceite mínimo: cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas.
-- **Dependências:** `CB-D10` (pendente)
+- **Dependências:** `CB-D10` (concluída)
 - **Subtarefas:** —
 - **Requisitos:** `REQ-CB-E`
 - **Arquivos afetados:** `canone/`
 - **Invariantes:** —
 - **Critérios de aceitação:**
-  - [ ] cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas
-  - [ ] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+  - [x] cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas
+  - [x] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
 - **Testes obrigatórios:**
-  - [ ] `tests/cb/franquias-aprofundamento.test.js › CB-E10 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas`
+  - [x] `tests/cb/franquias-aprofundamento.test.js › CB-E10 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas`
 - **Riscos:**
   - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
 - **Migração:** —
 - **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
-- **Evidências:** —
-- **Notas (correções, alterações, reaberturas, auditoria):** —
+- **Evidências:**
+  - [x] teste: `tests/cb/franquias-aprofundamento.test.js › CB-E10 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas` (2026-12-27)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - Marvel em mangá no nível B: elenco 36/36, dois arcos com 6 eventos cada, glossário 30.
 - **programa:** CB
 - **refPrompt:** E10
 - **origem:** pedido
 - **onda:** 5
 - **legado:** []
 
-### [ ] CB-E11 · Aprofundar DC (quadrinhos): personagens nomeados, eventos por arco, continuidades secundárias e glossário
+### [x] CB-E11 · Aprofundar DC (quadrinhos): personagens nomeados, eventos por arco, continuidades secundárias e glossário
 
-- [ ] **Concluída** — estado: `pendente`
+- [x] **Concluída** — estado: `concluida`
 - **ID:** `CB-E11`
 - **Tipo:** macrotarefa
 - **Fase:** CB-E
@@ -6480,31 +6520,33 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Classificação na auditoria:** —
 - **Complexidade estimada:** 4
 - **Descrição:** Franquias novas: aprofundamento: Aprofundar DC (quadrinhos): personagens nomeados, eventos por arco, continuidades secundárias e glossário. Aceite mínimo: cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas.
-- **Dependências:** `CB-D11` (pendente)
+- **Dependências:** `CB-D11` (concluída)
 - **Subtarefas:** —
 - **Requisitos:** `REQ-CB-E`
 - **Arquivos afetados:** `canone/`
 - **Invariantes:** —
 - **Critérios de aceitação:**
-  - [ ] cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas
-  - [ ] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+  - [x] cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas
+  - [x] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
 - **Testes obrigatórios:**
-  - [ ] `tests/cb/franquias-aprofundamento.test.js › CB-E11 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas`
+  - [x] `tests/cb/franquias-aprofundamento.test.js › CB-E11 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas`
 - **Riscos:**
   - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
 - **Migração:** —
 - **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
-- **Evidências:** —
-- **Notas (correções, alterações, reaberturas, auditoria):** —
+- **Evidências:**
+  - [x] teste: `tests/cb/franquias-aprofundamento.test.js › CB-E11 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas` (2026-12-27)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - DC no nível B: elenco 98/98, cinco arcos com 5+ eventos, as três Terras com eventos próprios, glossário 31.
 - **programa:** CB
 - **refPrompt:** E11
 - **origem:** pedido
 - **onda:** 5
 - **legado:** []
 
-### [ ] CB-E12 · Aprofundar DC nos filmes (DCEU, DCU e outros): personagens nomeados, eventos por arco, continuidades secundárias e glossário
+### [x] CB-E12 · Aprofundar DC nos filmes (DCEU, DCU e outros): personagens nomeados, eventos por arco, continuidades secundárias e glossário
 
-- [ ] **Concluída** — estado: `pendente`
+- [x] **Concluída** — estado: `concluida`
 - **ID:** `CB-E12`
 - **Tipo:** macrotarefa
 - **Fase:** CB-E
@@ -6514,31 +6556,33 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Classificação na auditoria:** —
 - **Complexidade estimada:** 4
 - **Descrição:** Franquias novas: aprofundamento: Aprofundar DC nos filmes (DCEU, DCU e outros): personagens nomeados, eventos por arco, continuidades secundárias e glossário. Aceite mínimo: cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas.
-- **Dependências:** `CB-D12` (pendente)
+- **Dependências:** `CB-D12` (concluída)
 - **Subtarefas:** —
 - **Requisitos:** `REQ-CB-E`
 - **Arquivos afetados:** `canone/`
 - **Invariantes:** —
 - **Critérios de aceitação:**
-  - [ ] cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas
-  - [ ] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+  - [x] cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas
+  - [x] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
 - **Testes obrigatórios:**
-  - [ ] `tests/cb/franquias-aprofundamento.test.js › CB-E12 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas`
+  - [x] `tests/cb/franquias-aprofundamento.test.js › CB-E12 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas`
 - **Riscos:**
   - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
 - **Migração:** —
 - **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
-- **Evidências:** —
-- **Notas (correções, alterações, reaberturas, auditoria):** —
+- **Evidências:**
+  - [x] teste: `tests/cb/franquias-aprofundamento.test.js › CB-E12 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas` (2026-12-27)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - DC nos filmes no nível B: elenco 81/81, quatro arcos com 5+ eventos, glossário 30.
 - **programa:** CB
 - **refPrompt:** E12
 - **origem:** pedido
 - **onda:** 5
 - **legado:** []
 
-### [ ] CB-E13 · Aprofundar DC em animação: personagens nomeados, eventos por arco, continuidades secundárias e glossário
+### [x] CB-E13 · Aprofundar DC em animação: personagens nomeados, eventos por arco, continuidades secundárias e glossário
 
-- [ ] **Concluída** — estado: `pendente`
+- [x] **Concluída** — estado: `concluida`
 - **ID:** `CB-E13`
 - **Tipo:** macrotarefa
 - **Fase:** CB-E
@@ -6548,31 +6592,33 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Classificação na auditoria:** —
 - **Complexidade estimada:** 4
 - **Descrição:** Franquias novas: aprofundamento: Aprofundar DC em animação: personagens nomeados, eventos por arco, continuidades secundárias e glossário. Aceite mínimo: cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas.
-- **Dependências:** `CB-D13` (pendente)
+- **Dependências:** `CB-D13` (concluída)
 - **Subtarefas:** —
 - **Requisitos:** `REQ-CB-E`
 - **Arquivos afetados:** `canone/`
 - **Invariantes:** —
 - **Critérios de aceitação:**
-  - [ ] cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas
-  - [ ] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+  - [x] cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas
+  - [x] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
 - **Testes obrigatórios:**
-  - [ ] `tests/cb/franquias-aprofundamento.test.js › CB-E13 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas`
+  - [x] `tests/cb/franquias-aprofundamento.test.js › CB-E13 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas`
 - **Riscos:**
   - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
 - **Migração:** —
 - **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
-- **Evidências:** —
-- **Notas (correções, alterações, reaberturas, auditoria):** —
+- **Evidências:**
+  - [x] teste: `tests/cb/franquias-aprofundamento.test.js › CB-E13 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas` (2026-12-27)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - DC em animação no nível B: elenco 62/62, quatro arcos (um por obra) com 5+ eventos, glossário 30.
 - **programa:** CB
 - **refPrompt:** E13
 - **origem:** pedido
 - **onda:** 5
 - **legado:** []
 
-### [ ] CB-E14 · Aprofundar DC em mangá: personagens nomeados, eventos por arco, continuidades secundárias e glossário
+### [x] CB-E14 · Aprofundar DC em mangá: personagens nomeados, eventos por arco, continuidades secundárias e glossário
 
-- [ ] **Concluída** — estado: `pendente`
+- [x] **Concluída** — estado: `concluida`
 - **ID:** `CB-E14`
 - **Tipo:** macrotarefa
 - **Fase:** CB-E
@@ -6582,22 +6628,24 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Classificação na auditoria:** —
 - **Complexidade estimada:** 4
 - **Descrição:** Franquias novas: aprofundamento: Aprofundar DC em mangá: personagens nomeados, eventos por arco, continuidades secundárias e glossário. Aceite mínimo: cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas.
-- **Dependências:** `CB-D14` (pendente)
+- **Dependências:** `CB-D14` (concluída)
 - **Subtarefas:** —
 - **Requisitos:** `REQ-CB-E`
 - **Arquivos afetados:** `canone/`
 - **Invariantes:** —
 - **Critérios de aceitação:**
-  - [ ] cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas
-  - [ ] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+  - [x] cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas
+  - [x] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
 - **Testes obrigatórios:**
-  - [ ] `tests/cb/franquias-aprofundamento.test.js › CB-E14 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas`
+  - [x] `tests/cb/franquias-aprofundamento.test.js › CB-E14 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas`
 - **Riscos:**
   - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
 - **Migração:** —
 - **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
-- **Evidências:** —
-- **Notas (correções, alterações, reaberturas, auditoria):** —
+- **Evidências:**
+  - [x] teste: `tests/cb/franquias-aprofundamento.test.js › CB-E14 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas` (2026-12-27)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - DC em mangá no nível B: elenco 20/20, arco de Batman Ninja com 10 eventos, glossário 30.
 - **programa:** CB
 - **refPrompt:** E14
 - **origem:** pedido
@@ -7981,7 +8029,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Classificação na auditoria:** —
 - **Complexidade estimada:** 3
 - **Descrição:** Catálogos e aprofundamentos pedidos: Mangá em toda franquia: toda adaptação ou obra em mangá registrada como continuidade, com eventos próprios ou sem divergência registrada. Aceite mínimo: nenhuma franquia com mangá conhecido sem a continuidade do mangá, com fonte.
-- **Dependências:** `CB-A02` (concluída), `CB-D01` (concluída), `CB-D02` (pendente), `CB-D03` (pendente), `CB-D04` (pendente), `CB-D05` (pendente), `CB-D06` (concluída), `CB-D07` (pendente), `CB-D08` (pendente), `CB-D09` (pendente), `CB-D10` (pendente), `CB-D11` (pendente), `CB-D12` (pendente), `CB-D13` (pendente), `CB-D14` (pendente), `CB-D15` (pendente), `CB-D16` (pendente), `CB-D17` (pendente), `CB-D18` (pendente), `CB-D19` (pendente), `CB-D20` (pendente), `CB-D21` (pendente), `CB-D22` (pendente), `CB-D23` (pendente), `CB-D24` (pendente), `CB-D25` (pendente), `CB-D26` (pendente), `CB-D27` (pendente), `CB-D28` (pendente), `CB-D29` (pendente), `CB-D30` (pendente), `CB-D31` (pendente), `CB-D32` (pendente), `CB-D33` (pendente), `CB-D34` (pendente), `CB-D35` (pendente), `CB-D36` (pendente), `CB-D37` (pendente), `CB-D38` (pendente), `CB-D39` (pendente), `CB-D40` (pendente), `CB-D41` (pendente), `CB-D42` (pendente), `CB-D43` (pendente), `CB-D44` (pendente), `CB-D45` (pendente), `CB-D46` (pendente), `CB-D47` (pendente), `CB-D48` (pendente), `CB-D49` (pendente), `CB-D50` (pendente), `CB-D51` (pendente), `CB-D52` (pendente)
+- **Dependências:** `CB-A02` (concluída), `CB-D01` (concluída), `CB-D02` (concluída), `CB-D03` (concluída), `CB-D04` (concluída), `CB-D05` (concluída), `CB-D06` (concluída), `CB-D07` (concluída), `CB-D08` (concluída), `CB-D09` (concluída), `CB-D10` (concluída), `CB-D11` (concluída), `CB-D12` (concluída), `CB-D13` (concluída), `CB-D14` (concluída), `CB-D15` (pendente), `CB-D16` (pendente), `CB-D17` (pendente), `CB-D18` (pendente), `CB-D19` (pendente), `CB-D20` (pendente), `CB-D21` (pendente), `CB-D22` (pendente), `CB-D23` (pendente), `CB-D24` (pendente), `CB-D25` (pendente), `CB-D26` (pendente), `CB-D27` (pendente), `CB-D28` (pendente), `CB-D29` (pendente), `CB-D30` (pendente), `CB-D31` (pendente), `CB-D32` (pendente), `CB-D33` (pendente), `CB-D34` (pendente), `CB-D35` (pendente), `CB-D36` (pendente), `CB-D37` (pendente), `CB-D38` (pendente), `CB-D39` (pendente), `CB-D40` (pendente), `CB-D41` (pendente), `CB-D42` (pendente), `CB-D43` (pendente), `CB-D44` (pendente), `CB-D45` (pendente), `CB-D46` (pendente), `CB-D47` (pendente), `CB-D48` (pendente), `CB-D49` (pendente), `CB-D50` (pendente), `CB-D51` (pendente), `CB-D52` (pendente)
 - **Subtarefas:** —
 - **Requisitos:** `REQ-CB-F`, `REQ-CB-CR-03`
 - **Arquivos afetados:** `canone/`
@@ -8015,7 +8063,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Classificação na auditoria:** —
 - **Complexidade estimada:** 3
 - **Descrição:** Catálogos e aprofundamentos pedidos: Marvel e DC: eras editoriais, grandes eventos e as Terras do multiverso. Aceite mínimo: cada era e cada grande evento com ano e fonte; Terras com a continuidade de cada uma.
-- **Dependências:** `CB-D07` (pendente), `CB-D11` (pendente)
+- **Dependências:** `CB-D07` (concluída), `CB-D11` (concluída)
 - **Subtarefas:** —
 - **Requisitos:** `REQ-CB-F`, `REQ-CB-CR-02`
 - **Arquivos afetados:** `canone/`
@@ -8049,7 +8097,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Classificação na auditoria:** —
 - **Complexidade estimada:** 3
 - **Descrição:** Catálogos e aprofundamentos pedidos: Filmes de Marvel e DC: cada filme e série com o lugar na linha do tempo (fases, sagas, universos). Aceite mínimo: todos os filmes e séries listados na fonte, com ordem e continuidade.
-- **Dependências:** `CB-D08` (pendente), `CB-D12` (pendente)
+- **Dependências:** `CB-D08` (concluída), `CB-D12` (concluída)
 - **Subtarefas:** —
 - **Requisitos:** `REQ-CB-F`, `REQ-CB-CR-02`
 - **Arquivos afetados:** `canone/`
@@ -8117,7 +8165,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Classificação na auditoria:** —
 - **Complexidade estimada:** 3
 - **Descrição:** Catálogos e aprofundamentos pedidos: Harry Potter: feitiços, criaturas, objetos mágicos, Casas e as regras da magia. Aceite mínimo: catálogos com fonte; regras da magia ligadas às regras do mundo.
-- **Dependências:** `CB-D05` (pendente)
+- **Dependências:** `CB-D05` (concluída)
 - **Subtarefas:** —
 - **Requisitos:** `REQ-CB-F`
 - **Arquivos afetados:** `canone/`
@@ -8151,7 +8199,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Classificação na auditoria:** —
 - **Complexidade estimada:** 3
 - **Descrição:** Catálogos e aprofundamentos pedidos: Mushoku Tensei: sistema de magia (níveis, escolas, encantamentos), estilos de espada e raças. Aceite mínimo: níveis e escolas completos pela fonte.
-- **Dependências:** `CB-D03` (pendente)
+- **Dependências:** `CB-D03` (concluída)
 - **Subtarefas:** —
 - **Requisitos:** `REQ-CB-F`
 - **Arquivos afetados:** `canone/`
@@ -8185,7 +8233,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Classificação na auditoria:** —
 - **Complexidade estimada:** 3
 - **Descrição:** Catálogos e aprofundamentos pedidos: Guilty Gear: linha do tempo dos jogos (Cruzada, Gears, Magia) e o elenco jogável de cada jogo. Aceite mínimo: cada jogo principal com enredo e elenco, com fonte.
-- **Dependências:** `CB-D04` (pendente)
+- **Dependências:** `CB-D04` (concluída)
 - **Subtarefas:** —
 - **Requisitos:** `REQ-CB-F`
 - **Arquivos afetados:** `canone/`
@@ -8253,7 +8301,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Classificação na auditoria:** —
 - **Complexidade estimada:** 3
 - **Descrição:** Catálogos e aprofundamentos pedidos: Blade & Soul (escolas marciais, classes e raças) e Cowboy Bebop (sistema solar colonizado, Gates, sindicatos). Aceite mínimo: catálogos com fonte, ligados às regras do mundo.
-- **Dependências:** `CB-D02` (pendente), `CB-D01` (concluída)
+- **Dependências:** `CB-D02` (concluída), `CB-D01` (concluída)
 - **Subtarefas:** —
 - **Requisitos:** `REQ-CB-F`
 - **Arquivos afetados:** `canone/`
@@ -8292,7 +8340,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Classificação na auditoria:** —
 - **Complexidade estimada:** 3
 - **Descrição:** Crossover e geração com as franquias novas: Matriz de compatibilidade ampliada às franquias novas, a partir das regras do mundo (magia, tecnologia, tokusatsu, quadrinhos). Aceite mínimo: todo par de franquias tem regra (converter, enfraquecer ou proibir) com motivo tirado das regras do mundo.
-- **Dependências:** `CB-D01` (concluída), `CB-D02` (pendente), `CB-D03` (pendente), `CB-D04` (pendente), `CB-D05` (pendente), `CB-D06` (concluída), `CB-D07` (pendente), `CB-D08` (pendente), `CB-D09` (pendente), `CB-D10` (pendente), `CB-D11` (pendente), `CB-D12` (pendente), `CB-D13` (pendente), `CB-D14` (pendente), `CB-D15` (pendente), `CB-D16` (pendente), `CB-D17` (pendente), `CB-D18` (pendente), `CB-D19` (pendente), `CB-D20` (pendente), `CB-D21` (pendente), `CB-D22` (pendente), `CB-D23` (pendente), `CB-D24` (pendente), `CB-D25` (pendente), `CB-D26` (pendente), `CB-D27` (pendente), `CB-D28` (pendente), `CB-D29` (pendente), `CB-D30` (pendente), `CB-D31` (pendente), `CB-D32` (pendente), `CB-D33` (pendente), `CB-D34` (pendente), `CB-D35` (pendente), `CB-D36` (pendente), `CB-D37` (pendente), `CB-D38` (pendente), `CB-D39` (pendente), `CB-D40` (pendente), `CB-D41` (pendente), `CB-D42` (pendente), `CB-D43` (pendente), `CB-D44` (pendente), `CB-D45` (pendente), `CB-D46` (pendente), `CB-D47` (pendente), `CB-D48` (pendente), `CB-D49` (pendente), `CB-D50` (pendente), `CB-D51` (pendente), `CB-D52` (pendente), `CB-R01` (concluída), `CB-R02` (concluída), `CB-R03` (concluída), `CB-R04` (concluída), `CB-R05` (concluída), `CB-R06` (concluída), `CB-R07` (concluída), `CB-R08` (concluída), `CB-R09` (concluída), `CB-R10` (concluída), `CB-R11` (concluída), `CB-R12` (concluída), `CB-R13` (concluída), `CB-R14` (concluída), `CB-R15` (concluída), `CB-R16` (concluída), `CB-R17` (concluída), `CB-R18` (concluída), `CB-R19` (concluída), `CB-R20` (concluída), `CB-R21` (concluída), `CB-R22` (concluída), `CB-R23` (concluída), `CB-R24` (concluída), `CB-R25` (concluída), `CB-R26` (concluída), `CB-R27` (concluída), `CB-R28` (concluída), `CB-R29` (concluída), `CB-R30` (concluída), `CB-R31` (concluída), `CB-R32` (concluída), `CB-R33` (concluída), `CB-R34` (concluída), `CB-R35` (concluída), `CB-R36` (concluída), `CB-R37` (concluída), `CB-R38` (concluída), `CB-R39` (concluída), `CB-R40` (concluída)
+- **Dependências:** `CB-D01` (concluída), `CB-D02` (concluída), `CB-D03` (concluída), `CB-D04` (concluída), `CB-D05` (concluída), `CB-D06` (concluída), `CB-D07` (concluída), `CB-D08` (concluída), `CB-D09` (concluída), `CB-D10` (concluída), `CB-D11` (concluída), `CB-D12` (concluída), `CB-D13` (concluída), `CB-D14` (concluída), `CB-D15` (pendente), `CB-D16` (pendente), `CB-D17` (pendente), `CB-D18` (pendente), `CB-D19` (pendente), `CB-D20` (pendente), `CB-D21` (pendente), `CB-D22` (pendente), `CB-D23` (pendente), `CB-D24` (pendente), `CB-D25` (pendente), `CB-D26` (pendente), `CB-D27` (pendente), `CB-D28` (pendente), `CB-D29` (pendente), `CB-D30` (pendente), `CB-D31` (pendente), `CB-D32` (pendente), `CB-D33` (pendente), `CB-D34` (pendente), `CB-D35` (pendente), `CB-D36` (pendente), `CB-D37` (pendente), `CB-D38` (pendente), `CB-D39` (pendente), `CB-D40` (pendente), `CB-D41` (pendente), `CB-D42` (pendente), `CB-D43` (pendente), `CB-D44` (pendente), `CB-D45` (pendente), `CB-D46` (pendente), `CB-D47` (pendente), `CB-D48` (pendente), `CB-D49` (pendente), `CB-D50` (pendente), `CB-D51` (pendente), `CB-D52` (pendente), `CB-R01` (concluída), `CB-R02` (concluída), `CB-R03` (concluída), `CB-R04` (concluída), `CB-R05` (concluída), `CB-R06` (concluída), `CB-R07` (concluída), `CB-R08` (concluída), `CB-R09` (concluída), `CB-R10` (concluída), `CB-R11` (concluída), `CB-R12` (concluída), `CB-R13` (concluída), `CB-R14` (concluída), `CB-R15` (concluída), `CB-R16` (concluída), `CB-R17` (concluída), `CB-R18` (concluída), `CB-R19` (concluída), `CB-R20` (concluída), `CB-R21` (concluída), `CB-R22` (concluída), `CB-R23` (concluída), `CB-R24` (concluída), `CB-R25` (concluída), `CB-R26` (concluída), `CB-R27` (concluída), `CB-R28` (concluída), `CB-R29` (concluída), `CB-R30` (concluída), `CB-R31` (concluída), `CB-R32` (concluída), `CB-R33` (concluída), `CB-R34` (concluída), `CB-R35` (concluída), `CB-R36` (concluída), `CB-R37` (concluída), `CB-R38` (concluída), `CB-R39` (concluída), `CB-R40` (concluída)
 - **Subtarefas:** —
 - **Requisitos:** `REQ-CB-G`
 - **Arquivos afetados:** `engine/src/canone-compilar.js`, `engine/src/canone-crossover.js`, `canone/crossover`
@@ -8326,7 +8374,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Classificação na auditoria:** —
 - **Complexidade estimada:** 3
 - **Descrição:** Crossover e geração com as franquias novas: Gerar um capítulo de transmigração ou reencarnação em cada franquia nova. Aceite mínimo: todas as franquias novas geram sem erro, respeitando os marcos do ponto de corte.
-- **Dependências:** `CB-D01` (concluída), `CB-D02` (pendente), `CB-D03` (pendente), `CB-D04` (pendente), `CB-D05` (pendente), `CB-D06` (concluída), `CB-D07` (pendente), `CB-D08` (pendente), `CB-D09` (pendente), `CB-D10` (pendente), `CB-D11` (pendente), `CB-D12` (pendente), `CB-D13` (pendente), `CB-D14` (pendente), `CB-D15` (pendente), `CB-D16` (pendente), `CB-D17` (pendente), `CB-D18` (pendente), `CB-D19` (pendente), `CB-D20` (pendente), `CB-D21` (pendente), `CB-D22` (pendente), `CB-D23` (pendente), `CB-D24` (pendente), `CB-D25` (pendente), `CB-D26` (pendente), `CB-D27` (pendente), `CB-D28` (pendente), `CB-D29` (pendente), `CB-D30` (pendente), `CB-D31` (pendente), `CB-D32` (pendente), `CB-D33` (pendente), `CB-D34` (pendente), `CB-D35` (pendente), `CB-D36` (pendente), `CB-D37` (pendente), `CB-D38` (pendente), `CB-D39` (pendente), `CB-D40` (pendente), `CB-D41` (pendente), `CB-D42` (pendente), `CB-D43` (pendente), `CB-D44` (pendente), `CB-D45` (pendente), `CB-D46` (pendente), `CB-D47` (pendente), `CB-D48` (pendente), `CB-D49` (pendente), `CB-D50` (pendente), `CB-D51` (pendente), `CB-D52` (pendente)
+- **Dependências:** `CB-D01` (concluída), `CB-D02` (concluída), `CB-D03` (concluída), `CB-D04` (concluída), `CB-D05` (concluída), `CB-D06` (concluída), `CB-D07` (concluída), `CB-D08` (concluída), `CB-D09` (concluída), `CB-D10` (concluída), `CB-D11` (concluída), `CB-D12` (concluída), `CB-D13` (concluída), `CB-D14` (concluída), `CB-D15` (pendente), `CB-D16` (pendente), `CB-D17` (pendente), `CB-D18` (pendente), `CB-D19` (pendente), `CB-D20` (pendente), `CB-D21` (pendente), `CB-D22` (pendente), `CB-D23` (pendente), `CB-D24` (pendente), `CB-D25` (pendente), `CB-D26` (pendente), `CB-D27` (pendente), `CB-D28` (pendente), `CB-D29` (pendente), `CB-D30` (pendente), `CB-D31` (pendente), `CB-D32` (pendente), `CB-D33` (pendente), `CB-D34` (pendente), `CB-D35` (pendente), `CB-D36` (pendente), `CB-D37` (pendente), `CB-D38` (pendente), `CB-D39` (pendente), `CB-D40` (pendente), `CB-D41` (pendente), `CB-D42` (pendente), `CB-D43` (pendente), `CB-D44` (pendente), `CB-D45` (pendente), `CB-D46` (pendente), `CB-D47` (pendente), `CB-D48` (pendente), `CB-D49` (pendente), `CB-D50` (pendente), `CB-D51` (pendente), `CB-D52` (pendente)
 - **Subtarefas:** —
 - **Requisitos:** `REQ-CB-G`
 - **Arquivos afetados:** `engine/src/canone-compilar.js`, `engine/src/canone-crossover.js`, `canone/crossover`
@@ -8399,7 +8447,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Classificação na auditoria:** —
 - **Complexidade estimada:** 3
 - **Descrição:** Verificação e entrega: Auditoria de amostra (franquias novas e regras do mundo) contra as fontes citadas, por revisores separados. Aceite mínimo: amostra de cada franquia nova e das regras do mundo conferida; erros corrigidos e taxa registrada.
-- **Dependências:** `CB-E01` (concluída), `CB-E02` (pendente), `CB-E03` (pendente), `CB-E04` (pendente), `CB-E05` (pendente), `CB-E06` (concluída), `CB-E07` (pendente), `CB-E08` (pendente), `CB-E09` (pendente), `CB-E10` (pendente), `CB-E11` (pendente), `CB-E12` (pendente), `CB-E13` (pendente), `CB-E14` (pendente), `CB-E15` (pendente), `CB-E16` (pendente), `CB-E17` (pendente), `CB-E18` (pendente), `CB-E19` (pendente), `CB-E20` (pendente), `CB-E21` (pendente), `CB-E22` (pendente), `CB-E23` (pendente), `CB-E24` (pendente), `CB-E25` (pendente), `CB-E26` (pendente), `CB-E27` (pendente), `CB-E28` (pendente), `CB-E29` (pendente), `CB-E30` (pendente), `CB-E31` (pendente), `CB-E32` (pendente), `CB-E33` (pendente), `CB-E34` (pendente), `CB-E35` (pendente), `CB-E36` (pendente), `CB-E37` (pendente), `CB-E38` (pendente), `CB-E39` (pendente), `CB-E40` (pendente), `CB-E41` (pendente), `CB-E42` (pendente), `CB-E43` (pendente), `CB-E44` (pendente), `CB-E45` (pendente), `CB-E46` (pendente), `CB-E47` (pendente), `CB-E48` (pendente), `CB-E49` (pendente), `CB-E50` (pendente), `CB-E51` (pendente), `CB-E52` (pendente), `CB-R01` (concluída), `CB-R02` (concluída), `CB-R03` (concluída), `CB-R04` (concluída), `CB-R05` (concluída), `CB-R06` (concluída), `CB-R07` (concluída), `CB-R08` (concluída), `CB-R09` (concluída), `CB-R10` (concluída), `CB-R11` (concluída), `CB-R12` (concluída), `CB-R13` (concluída), `CB-R14` (concluída), `CB-R15` (concluída), `CB-R16` (concluída), `CB-R17` (concluída), `CB-R18` (concluída), `CB-R19` (concluída), `CB-R20` (concluída), `CB-R21` (concluída), `CB-R22` (concluída), `CB-R23` (concluída), `CB-R24` (concluída), `CB-R25` (concluída), `CB-R26` (concluída), `CB-R27` (concluída), `CB-R28` (concluída), `CB-R29` (concluída), `CB-R30` (concluída), `CB-R31` (concluída), `CB-R32` (concluída), `CB-R33` (concluída), `CB-R34` (concluída), `CB-R35` (concluída), `CB-R36` (concluída), `CB-R37` (concluída), `CB-R38` (concluída), `CB-R39` (concluída), `CB-R40` (concluída), `CB-F01` (pendente), `CB-F02` (pendente), `CB-F03` (pendente)
+- **Dependências:** `CB-E01` (concluída), `CB-E02` (concluída), `CB-E03` (concluída), `CB-E04` (concluída), `CB-E05` (concluída), `CB-E06` (concluída), `CB-E07` (concluída), `CB-E08` (concluída), `CB-E09` (concluída), `CB-E10` (concluída), `CB-E11` (concluída), `CB-E12` (concluída), `CB-E13` (concluída), `CB-E14` (concluída), `CB-E15` (pendente), `CB-E16` (pendente), `CB-E17` (pendente), `CB-E18` (pendente), `CB-E19` (pendente), `CB-E20` (pendente), `CB-E21` (pendente), `CB-E22` (pendente), `CB-E23` (pendente), `CB-E24` (pendente), `CB-E25` (pendente), `CB-E26` (pendente), `CB-E27` (pendente), `CB-E28` (pendente), `CB-E29` (pendente), `CB-E30` (pendente), `CB-E31` (pendente), `CB-E32` (pendente), `CB-E33` (pendente), `CB-E34` (pendente), `CB-E35` (pendente), `CB-E36` (pendente), `CB-E37` (pendente), `CB-E38` (pendente), `CB-E39` (pendente), `CB-E40` (pendente), `CB-E41` (pendente), `CB-E42` (pendente), `CB-E43` (pendente), `CB-E44` (pendente), `CB-E45` (pendente), `CB-E46` (pendente), `CB-E47` (pendente), `CB-E48` (pendente), `CB-E49` (pendente), `CB-E50` (pendente), `CB-E51` (pendente), `CB-E52` (pendente), `CB-R01` (concluída), `CB-R02` (concluída), `CB-R03` (concluída), `CB-R04` (concluída), `CB-R05` (concluída), `CB-R06` (concluída), `CB-R07` (concluída), `CB-R08` (concluída), `CB-R09` (concluída), `CB-R10` (concluída), `CB-R11` (concluída), `CB-R12` (concluída), `CB-R13` (concluída), `CB-R14` (concluída), `CB-R15` (concluída), `CB-R16` (concluída), `CB-R17` (concluída), `CB-R18` (concluída), `CB-R19` (concluída), `CB-R20` (concluída), `CB-R21` (concluída), `CB-R22` (concluída), `CB-R23` (concluída), `CB-R24` (concluída), `CB-R25` (concluída), `CB-R26` (concluída), `CB-R27` (concluída), `CB-R28` (concluída), `CB-R29` (concluída), `CB-R30` (concluída), `CB-R31` (concluída), `CB-R32` (concluída), `CB-R33` (concluída), `CB-R34` (concluída), `CB-R35` (concluída), `CB-R36` (concluída), `CB-R37` (concluída), `CB-R38` (concluída), `CB-R39` (concluída), `CB-R40` (concluída), `CB-F01` (pendente), `CB-F02` (pendente), `CB-F03` (pendente)
 - **Subtarefas:** —
 - **Requisitos:** `REQ-CB-H`, `REQ-CB-CR-04`
 - **Arquivos afetados:** `tools/canone`, `docs`
@@ -8433,7 +8481,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Classificação na auditoria:** —
 - **Complexidade estimada:** 3
 - **Descrição:** Verificação e entrega: Consistência temporal e de estado em todas as franquias (novas e antigas). Aceite mínimo: verificador sem contradição em todas as franquias.
-- **Dependências:** `CB-E01` (concluída), `CB-E02` (pendente), `CB-E03` (pendente), `CB-E04` (pendente), `CB-E05` (pendente), `CB-E06` (concluída), `CB-E07` (pendente), `CB-E08` (pendente), `CB-E09` (pendente), `CB-E10` (pendente), `CB-E11` (pendente), `CB-E12` (pendente), `CB-E13` (pendente), `CB-E14` (pendente), `CB-E15` (pendente), `CB-E16` (pendente), `CB-E17` (pendente), `CB-E18` (pendente), `CB-E19` (pendente), `CB-E20` (pendente), `CB-E21` (pendente), `CB-E22` (pendente), `CB-E23` (pendente), `CB-E24` (pendente), `CB-E25` (pendente), `CB-E26` (pendente), `CB-E27` (pendente), `CB-E28` (pendente), `CB-E29` (pendente), `CB-E30` (pendente), `CB-E31` (pendente), `CB-E32` (pendente), `CB-E33` (pendente), `CB-E34` (pendente), `CB-E35` (pendente), `CB-E36` (pendente), `CB-E37` (pendente), `CB-E38` (pendente), `CB-E39` (pendente), `CB-E40` (pendente), `CB-E41` (pendente), `CB-E42` (pendente), `CB-E43` (pendente), `CB-E44` (pendente), `CB-E45` (pendente), `CB-E46` (pendente), `CB-E47` (pendente), `CB-E48` (pendente), `CB-E49` (pendente), `CB-E50` (pendente), `CB-E51` (pendente), `CB-E52` (pendente)
+- **Dependências:** `CB-E01` (concluída), `CB-E02` (concluída), `CB-E03` (concluída), `CB-E04` (concluída), `CB-E05` (concluída), `CB-E06` (concluída), `CB-E07` (concluída), `CB-E08` (concluída), `CB-E09` (concluída), `CB-E10` (concluída), `CB-E11` (concluída), `CB-E12` (concluída), `CB-E13` (concluída), `CB-E14` (concluída), `CB-E15` (pendente), `CB-E16` (pendente), `CB-E17` (pendente), `CB-E18` (pendente), `CB-E19` (pendente), `CB-E20` (pendente), `CB-E21` (pendente), `CB-E22` (pendente), `CB-E23` (pendente), `CB-E24` (pendente), `CB-E25` (pendente), `CB-E26` (pendente), `CB-E27` (pendente), `CB-E28` (pendente), `CB-E29` (pendente), `CB-E30` (pendente), `CB-E31` (pendente), `CB-E32` (pendente), `CB-E33` (pendente), `CB-E34` (pendente), `CB-E35` (pendente), `CB-E36` (pendente), `CB-E37` (pendente), `CB-E38` (pendente), `CB-E39` (pendente), `CB-E40` (pendente), `CB-E41` (pendente), `CB-E42` (pendente), `CB-E43` (pendente), `CB-E44` (pendente), `CB-E45` (pendente), `CB-E46` (pendente), `CB-E47` (pendente), `CB-E48` (pendente), `CB-E49` (pendente), `CB-E50` (pendente), `CB-E51` (pendente), `CB-E52` (pendente)
 - **Subtarefas:** —
 - **Requisitos:** `REQ-CB-H`
 - **Arquivos afetados:** `tools/canone`, `docs`
@@ -8467,7 +8515,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Classificação na auditoria:** —
 - **Complexidade estimada:** 3
 - **Descrição:** Verificação e entrega: Relatório final de cobertura (níveis A, B, C e R) de todas as franquias, com as lacunas. Aceite mínimo: relatório gerado pelos dados, sem número escrito à mão.
-- **Dependências:** `CB-E01` (concluída), `CB-E02` (pendente), `CB-E03` (pendente), `CB-E04` (pendente), `CB-E05` (pendente), `CB-E06` (concluída), `CB-E07` (pendente), `CB-E08` (pendente), `CB-E09` (pendente), `CB-E10` (pendente), `CB-E11` (pendente), `CB-E12` (pendente), `CB-E13` (pendente), `CB-E14` (pendente), `CB-E15` (pendente), `CB-E16` (pendente), `CB-E17` (pendente), `CB-E18` (pendente), `CB-E19` (pendente), `CB-E20` (pendente), `CB-E21` (pendente), `CB-E22` (pendente), `CB-E23` (pendente), `CB-E24` (pendente), `CB-E25` (pendente), `CB-E26` (pendente), `CB-E27` (pendente), `CB-E28` (pendente), `CB-E29` (pendente), `CB-E30` (pendente), `CB-E31` (pendente), `CB-E32` (pendente), `CB-E33` (pendente), `CB-E34` (pendente), `CB-E35` (pendente), `CB-E36` (pendente), `CB-E37` (pendente), `CB-E38` (pendente), `CB-E39` (pendente), `CB-E40` (pendente), `CB-E41` (pendente), `CB-E42` (pendente), `CB-E43` (pendente), `CB-E44` (pendente), `CB-E45` (pendente), `CB-E46` (pendente), `CB-E47` (pendente), `CB-E48` (pendente), `CB-E49` (pendente), `CB-E50` (pendente), `CB-E51` (pendente), `CB-E52` (pendente), `CB-R01` (concluída), `CB-R02` (concluída), `CB-R03` (concluída), `CB-R04` (concluída), `CB-R05` (concluída), `CB-R06` (concluída), `CB-R07` (concluída), `CB-R08` (concluída), `CB-R09` (concluída), `CB-R10` (concluída), `CB-R11` (concluída), `CB-R12` (concluída), `CB-R13` (concluída), `CB-R14` (concluída), `CB-R15` (concluída), `CB-R16` (concluída), `CB-R17` (concluída), `CB-R18` (concluída), `CB-R19` (concluída), `CB-R20` (concluída), `CB-R21` (concluída), `CB-R22` (concluída), `CB-R23` (concluída), `CB-R24` (concluída), `CB-R25` (concluída), `CB-R26` (concluída), `CB-R27` (concluída), `CB-R28` (concluída), `CB-R29` (concluída), `CB-R30` (concluída), `CB-R31` (concluída), `CB-R32` (concluída), `CB-R33` (concluída), `CB-R34` (concluída), `CB-R35` (concluída), `CB-R36` (concluída), `CB-R37` (concluída), `CB-R38` (concluída), `CB-R39` (concluída), `CB-R40` (concluída), `CB-F01` (pendente), `CB-F02` (pendente), `CB-F03` (pendente), `CB-F04` (pendente), `CB-F05` (pendente), `CB-F06` (pendente), `CB-F07` (pendente), `CB-F08` (pendente), `CB-F09` (pendente), `CB-F10` (pendente), `CB-F11` (pendente)
+- **Dependências:** `CB-E01` (concluída), `CB-E02` (concluída), `CB-E03` (concluída), `CB-E04` (concluída), `CB-E05` (concluída), `CB-E06` (concluída), `CB-E07` (concluída), `CB-E08` (concluída), `CB-E09` (concluída), `CB-E10` (concluída), `CB-E11` (concluída), `CB-E12` (concluída), `CB-E13` (concluída), `CB-E14` (concluída), `CB-E15` (pendente), `CB-E16` (pendente), `CB-E17` (pendente), `CB-E18` (pendente), `CB-E19` (pendente), `CB-E20` (pendente), `CB-E21` (pendente), `CB-E22` (pendente), `CB-E23` (pendente), `CB-E24` (pendente), `CB-E25` (pendente), `CB-E26` (pendente), `CB-E27` (pendente), `CB-E28` (pendente), `CB-E29` (pendente), `CB-E30` (pendente), `CB-E31` (pendente), `CB-E32` (pendente), `CB-E33` (pendente), `CB-E34` (pendente), `CB-E35` (pendente), `CB-E36` (pendente), `CB-E37` (pendente), `CB-E38` (pendente), `CB-E39` (pendente), `CB-E40` (pendente), `CB-E41` (pendente), `CB-E42` (pendente), `CB-E43` (pendente), `CB-E44` (pendente), `CB-E45` (pendente), `CB-E46` (pendente), `CB-E47` (pendente), `CB-E48` (pendente), `CB-E49` (pendente), `CB-E50` (pendente), `CB-E51` (pendente), `CB-E52` (pendente), `CB-R01` (concluída), `CB-R02` (concluída), `CB-R03` (concluída), `CB-R04` (concluída), `CB-R05` (concluída), `CB-R06` (concluída), `CB-R07` (concluída), `CB-R08` (concluída), `CB-R09` (concluída), `CB-R10` (concluída), `CB-R11` (concluída), `CB-R12` (concluída), `CB-R13` (concluída), `CB-R14` (concluída), `CB-R15` (concluída), `CB-R16` (concluída), `CB-R17` (concluída), `CB-R18` (concluída), `CB-R19` (concluída), `CB-R20` (concluída), `CB-R21` (concluída), `CB-R22` (concluída), `CB-R23` (concluída), `CB-R24` (concluída), `CB-R25` (concluída), `CB-R26` (concluída), `CB-R27` (concluída), `CB-R28` (concluída), `CB-R29` (concluída), `CB-R30` (concluída), `CB-R31` (concluída), `CB-R32` (concluída), `CB-R33` (concluída), `CB-R34` (concluída), `CB-R35` (concluída), `CB-R36` (concluída), `CB-R37` (concluída), `CB-R38` (concluída), `CB-R39` (concluída), `CB-R40` (concluída), `CB-F01` (pendente), `CB-F02` (pendente), `CB-F03` (pendente), `CB-F04` (pendente), `CB-F05` (pendente), `CB-F06` (pendente), `CB-F07` (pendente), `CB-F08` (pendente), `CB-F09` (pendente), `CB-F10` (pendente), `CB-F11` (pendente)
 - **Subtarefas:** —
 - **Requisitos:** `REQ-CB-H`
 - **Arquivos afetados:** `tools/canone`, `docs`
@@ -30870,9 +30918,9 @@ Um requisito está satisfeito quando todas as tarefas que o cobrem estão conclu
 - [x] **REQ-CB-R** (pedido do dono 2026-12-27 · R) Regras do mundo nas franquias existentes (P1) — obrigatório
   - tarefas: `CB-R01` ✓, `CB-R02` ✓, `CB-R03` ✓, `CB-R04` ✓, `CB-R05` ✓, `CB-R06` ✓, `CB-R07` ✓, `CB-R08` ✓, `CB-R09` ✓, `CB-R10` ✓, `CB-R11` ✓, `CB-R12` ✓, `CB-R13` ✓, `CB-R14` ✓, `CB-R15` ✓, `CB-R16` ✓, `CB-R17` ✓, `CB-R18` ✓, `CB-R19` ✓, `CB-R20` ✓, `CB-R21` ✓, `CB-R22` ✓, `CB-R23` ✓, `CB-R24` ✓, `CB-R25` ✓, `CB-R26` ✓, `CB-R27` ✓, `CB-R28` ✓, `CB-R29` ✓, `CB-R30` ✓, `CB-R31` ✓, `CB-R32` ✓, `CB-R33` ✓, `CB-R34` ✓, `CB-R35` ✓, `CB-R36` ✓, `CB-R37` ✓, `CB-R38` ✓, `CB-R39` ✓, `CB-R40` ✓
 - [ ] **REQ-CB-D** (pedido do dono 2026-12-27 · D) Franquias novas: núcleo canônico (P1) — obrigatório
-  - tarefas: `CB-D01` ✓, `CB-D02` (pendente), `CB-D03` (pendente), `CB-D04` (pendente), `CB-D05` (pendente), `CB-D06` ✓, `CB-D07` (pendente), `CB-D08` (pendente), `CB-D09` (pendente), `CB-D10` (pendente), `CB-D11` (pendente), `CB-D12` (pendente), `CB-D13` (pendente), `CB-D14` (pendente), `CB-D15` (pendente), `CB-D16` (pendente), `CB-D17` (pendente), `CB-D18` (pendente), `CB-D19` (pendente), `CB-D20` (pendente), `CB-D21` (pendente), `CB-D22` (pendente), `CB-D23` (pendente), `CB-D24` (pendente), `CB-D25` (pendente), `CB-D26` (pendente), `CB-D27` (pendente), `CB-D28` (pendente), `CB-D29` (pendente), `CB-D30` (pendente), `CB-D31` (pendente), `CB-D32` (pendente), `CB-D33` (pendente), `CB-D34` (pendente), `CB-D35` (pendente), `CB-D36` (pendente), `CB-D37` (pendente), `CB-D38` (pendente), `CB-D39` (pendente), `CB-D40` (pendente), `CB-D41` (pendente), `CB-D42` (pendente), `CB-D43` (pendente), `CB-D44` (pendente), `CB-D45` (pendente), `CB-D46` (pendente), `CB-D47` (pendente), `CB-D48` (pendente), `CB-D49` (pendente), `CB-D50` (pendente), `CB-D51` (pendente), `CB-D52` (pendente)
+  - tarefas: `CB-D01` ✓, `CB-D02` ✓, `CB-D03` ✓, `CB-D04` ✓, `CB-D05` ✓, `CB-D06` ✓, `CB-D07` ✓, `CB-D08` ✓, `CB-D09` ✓, `CB-D10` ✓, `CB-D11` ✓, `CB-D12` ✓, `CB-D13` ✓, `CB-D14` ✓, `CB-D15` (pendente), `CB-D16` (pendente), `CB-D17` (pendente), `CB-D18` (pendente), `CB-D19` (pendente), `CB-D20` (pendente), `CB-D21` (pendente), `CB-D22` (pendente), `CB-D23` (pendente), `CB-D24` (pendente), `CB-D25` (pendente), `CB-D26` (pendente), `CB-D27` (pendente), `CB-D28` (pendente), `CB-D29` (pendente), `CB-D30` (pendente), `CB-D31` (pendente), `CB-D32` (pendente), `CB-D33` (pendente), `CB-D34` (pendente), `CB-D35` (pendente), `CB-D36` (pendente), `CB-D37` (pendente), `CB-D38` (pendente), `CB-D39` (pendente), `CB-D40` (pendente), `CB-D41` (pendente), `CB-D42` (pendente), `CB-D43` (pendente), `CB-D44` (pendente), `CB-D45` (pendente), `CB-D46` (pendente), `CB-D47` (pendente), `CB-D48` (pendente), `CB-D49` (pendente), `CB-D50` (pendente), `CB-D51` (pendente), `CB-D52` (pendente)
 - [ ] **REQ-CB-E** (pedido do dono 2026-12-27 · E) Franquias novas: aprofundamento (P2)
-  - tarefas: `CB-E01` ✓, `CB-E02` (pendente), `CB-E03` (pendente), `CB-E04` (pendente), `CB-E05` (pendente), `CB-E06` ✓, `CB-E07` (pendente), `CB-E08` (pendente), `CB-E09` (pendente), `CB-E10` (pendente), `CB-E11` (pendente), `CB-E12` (pendente), `CB-E13` (pendente), `CB-E14` (pendente), `CB-E15` (pendente), `CB-E16` (pendente), `CB-E17` (pendente), `CB-E18` (pendente), `CB-E19` (pendente), `CB-E20` (pendente), `CB-E21` (pendente), `CB-E22` (pendente), `CB-E23` (pendente), `CB-E24` (pendente), `CB-E25` (pendente), `CB-E26` (pendente), `CB-E27` (pendente), `CB-E28` (pendente), `CB-E29` (pendente), `CB-E30` (pendente), `CB-E31` (pendente), `CB-E32` (pendente), `CB-E33` (pendente), `CB-E34` (pendente), `CB-E35` (pendente), `CB-E36` (pendente), `CB-E37` (pendente), `CB-E38` (pendente), `CB-E39` (pendente), `CB-E40` (pendente), `CB-E41` (pendente), `CB-E42` (pendente), `CB-E43` (pendente), `CB-E44` (pendente), `CB-E45` (pendente), `CB-E46` (pendente), `CB-E47` (pendente), `CB-E48` (pendente), `CB-E49` (pendente), `CB-E50` (pendente), `CB-E51` (pendente), `CB-E52` (pendente)
+  - tarefas: `CB-E01` ✓, `CB-E02` ✓, `CB-E03` ✓, `CB-E04` ✓, `CB-E05` ✓, `CB-E06` ✓, `CB-E07` ✓, `CB-E08` ✓, `CB-E09` ✓, `CB-E10` ✓, `CB-E11` ✓, `CB-E12` ✓, `CB-E13` ✓, `CB-E14` ✓, `CB-E15` (pendente), `CB-E16` (pendente), `CB-E17` (pendente), `CB-E18` (pendente), `CB-E19` (pendente), `CB-E20` (pendente), `CB-E21` (pendente), `CB-E22` (pendente), `CB-E23` (pendente), `CB-E24` (pendente), `CB-E25` (pendente), `CB-E26` (pendente), `CB-E27` (pendente), `CB-E28` (pendente), `CB-E29` (pendente), `CB-E30` (pendente), `CB-E31` (pendente), `CB-E32` (pendente), `CB-E33` (pendente), `CB-E34` (pendente), `CB-E35` (pendente), `CB-E36` (pendente), `CB-E37` (pendente), `CB-E38` (pendente), `CB-E39` (pendente), `CB-E40` (pendente), `CB-E41` (pendente), `CB-E42` (pendente), `CB-E43` (pendente), `CB-E44` (pendente), `CB-E45` (pendente), `CB-E46` (pendente), `CB-E47` (pendente), `CB-E48` (pendente), `CB-E49` (pendente), `CB-E50` (pendente), `CB-E51` (pendente), `CB-E52` (pendente)
 - [ ] **REQ-CB-F** (pedido do dono 2026-12-27 · F) Catálogos e aprofundamentos pedidos (P1) — obrigatório
   - tarefas: `CB-F01` (pendente), `CB-F02` (pendente), `CB-F03` (pendente), `CB-F04` (pendente), `CB-F05` (pendente), `CB-F06` (pendente), `CB-F07` (pendente), `CB-F08` (pendente), `CB-F09` (pendente), `CB-F10` (pendente), `CB-F11` (pendente)
 - [ ] **REQ-CB-G** (pedido do dono 2026-12-27 · G) Crossover e geração com as franquias novas (P1) — obrigatório
@@ -33168,12 +33216,60 @@ Um requisito está satisfeito quando todas as tarefas que o cobrem estão conclu
   - Feito na v5.90: as 12 regras do mundo de fullmetal-alchemist em canone/regras/fullmetal-alchemist.json, cada resposta tirada da página citada (em geral o artigo da obra na Wikipedia); onde a página não traz a informação, a resposta diz isso.
 - [x] `CB-D01` Núcleo canônico de Cowboy Bebop (anime (principal), filme Knockin' on Heaven's Door, dois mangás, série live-action da Netflix)
   - Feito na v5.90: núcleo de Cowboy Bebop (52 personagens, 33 eventos, as 26 sessões, o filme entre as sessões 22 e 23 e o mangá de Yutaka Nanten), pela Wikipedia (obra, episódios e personagens), com as regras do mundo.
+- [x] `CB-D02` Núcleo canônico de Blade & Soul (jogo MMORPG (principal), anime de 2014, Blade & Soul Revolution e quadrinhos)
+  - Blade & Soul ingerido: 25 personagens, 22 eventos, regras do mundo R; o anime é continuidade divergente a partir de ev-tomo.
+- [x] `CB-D03` Núcleo canônico de Mushoku Tensei (web novel e light novel (principal), mangá, anime)
+  - Mushoku Tensei ingerido: 64 personagens, 35 eventos em 5 arcos, regras do mundo R (magia, Deuses, Mana).
+- [x] `CB-D04` Núcleo canônico de Guilty Gear (jogos de luta (principal, de Guilty Gear a Strive), anime Strive: Dual Rulers, romances e dramas)
+  - Guilty Gear ingerido: 39 personagens, 31 eventos, regras do mundo R (magia como ciência, Gears).
+- [x] `CB-D05` Núcleo canônico de Harry Potter (os sete livros (principal), os oito filmes, Animais Fantásticos e A Criança Amaldiçoada)
+  - Harry Potter ingerido: 62 personagens, 52 eventos em 7 arcos (um por livro), regras do mundo R.
 - [x] `CB-D06` Núcleo canônico de Matrix (os quatro filmes (principal), Animatrix, jogos (Enter the Matrix, The Matrix Online, Path of Neo) e quadrinhos)
   - Feito na v5.90: núcleo de Matrix (39 personagens, 34 eventos dos quatro filmes, Animatrix com eventos próprios, jogos e quadrinhos), pelas páginas da franquia e de cada filme, com as regras do mundo.
+- [x] `CB-D07` Núcleo canônico de Marvel (quadrinhos) (Terra-616 (principal), Ultimate (Terra-1610 e Terra-6160) e outras Terras)
+  - Marvel (quadrinhos, Terra-616) ingerido: 135 personagens, 45 eventos em 5 arcos por era de eventos editoriais, regras do mundo R; consistência da base sem contradições.
+- [x] `CB-D08` Núcleo canônico de Marvel nos filmes (MCU e outros) (MCU (Terra-199999, filmes e séries, fases e sagas), X-Men da Fox, Homem-Aranha da Sony)
+  - Marvel nos filmes ingerido: MCU pela cronologia interna (Fases Um a Três e Saga do Multiverso), X-Men da Fox, Homem-Aranha de Raimi e de Webb; 118 personagens, 50 eventos, regras do mundo R.
+- [x] `CB-D09` Núcleo canônico de Marvel em animação (X-Men: The Animated Series e X-Men '97, Spider-Man (1994), The Spectacular Spider-Man, Avengers: Earth's Mightiest Heroes, filmes animados)
+  - Marvel em animação ingerido: X-Men (1992) e X-Men '97 numa continuidade, Homem-Aranha (1994), O Espetacular e Os Vingadores (EMH) cada um a sua; 72 personagens, 28 eventos, regras R.
+- [x] `CB-D10` Núcleo canônico de Marvel em mangá (Spider-Man (mangá de Ikegami), X-Men (mangá), Marvel Anime e outras versões em mangá)
+  - Marvel em mangá ingerido: Spider-Man de Ikegami (Terra-70019) como principal, Marvel Anime da Madhouse como secundária e X-Men: The Manga sem divergência registrada; 36 personagens, 12 eventos, regras R.
+- [x] `CB-D11` Núcleo canônico de DC (quadrinhos) (Terra principal (Nova Terra, Novos 52, Renascimento e Infinite Frontier), Crises e Terras do multiverso)
+  - DC (quadrinhos) ingerido: 98 personagens, 49 eventos em 5 arcos (de 1960 a 2026), regras R; os reboots (Crise, Novos 52, Renascimento, Infinite Frontier) são eras, e Terra-2, Terra-3 e Ponto de Ignição são continuidades.
+- [x] `CB-D12` Núcleo canônico de DC nos filmes (DCEU, DCU e outros) (DCEU (2013–2023), DCU (desde 2025), trilogia Batman de Nolan e outros filmes)
+  - DC nos filmes ingerido: DCEU pela cronologia interna (Primeira Guerra a 2023) como principal; DCU (Superman 2025), trilogia de Nolan e corte de Snyder à parte; 81 personagens, 28 eventos, regras R.
+- [x] `CB-D13` Núcleo canônico de DC em animação (DCAU (Batman: TAS, Superman: TAS, Liga da Justiça), Young Justice, Teen Titans, DCAMU e outras)
+  - DC em animação ingerido: DCAU como principal; Justiça Jovem, Jovens Titãs (2003) e DCAMU/Tomorrowverse à parte; 62 personagens, 26 eventos, regras R.
+- [x] `CB-D14` Núcleo canônico de DC em mangá (Batman: Justice Buster, Batman Ninja, Superman vs. Meshi, Batman e a Liga da Justiça (mangá) e outros)
+  - DC em mangá ingerido: Batman Ninja como principal (10 eventos) e Batman: Justice Buster à parte; 20 personagens, regras R. Superman vs. Meshi e o mangá da Liga ficaram sem fonte acessível.
 - [x] `CB-E01` Aprofundar Cowboy Bebop: personagens nomeados, eventos por arco, continuidades secundárias e glossário
   - Feito na v5.90: Cowboy Bebop no nível B (elenco de 52 contra os 39 nomes da lista de personagens, 4 arcos com 5 ou mais eventos, 31 termos); a série da Netflix e Shooting Star ficam sem divergência registrada.
+- [x] `CB-E02` Aprofundar Blade & Soul: personagens nomeados, eventos por arco, continuidades secundárias e glossário
+  - Blade & Soul no nível B: elenco 25/25, arcos com 5+ eventos, glossário 30+.
+- [x] `CB-E03` Aprofundar Mushoku Tensei: personagens nomeados, eventos por arco, continuidades secundárias e glossário
+  - Mushoku Tensei no nível B: elenco 64/61, arcos com 5+ eventos, glossário 30+.
+- [x] `CB-E04` Aprofundar Guilty Gear: personagens nomeados, eventos por arco, continuidades secundárias e glossário
+  - Guilty Gear no nível B: elenco 39/39; arco-gg completado com ev-justice-selada.
+- [x] `CB-E05` Aprofundar Harry Potter: personagens nomeados, eventos por arco, continuidades secundárias e glossário
+  - Harry Potter no nível B: elenco 62/62, filmes e Animais Fantásticos registrados como continuidades.
 - [x] `CB-E06` Aprofundar Matrix: personagens nomeados, eventos por arco, continuidades secundárias e glossário
   - Feito na v5.90: Matrix no nível B (39 personagens nomeados, cada filme com 5 ou mais eventos, 30 termos).
+- [x] `CB-E07` Aprofundar Marvel (quadrinhos): personagens nomeados, eventos por arco, continuidades secundárias e glossário
+  - Marvel no nível B: elenco 135/135 (amostra das páginas de Vingadores, X-Men e eventos), Ultimate, Heroes Reborn e Era do Apocalipse com eventos próprios, glossário 30.
+- [x] `CB-E08` Aprofundar Marvel nos filmes (MCU e outros): personagens nomeados, eventos por arco, continuidades secundárias e glossário
+  - Marvel nos filmes no nível B: elenco 118/118, quatro arcos com 5+ eventos, as três continuidades secundárias com eventos próprios, glossário 31.
+- [x] `CB-E09` Aprofundar Marvel em animação: personagens nomeados, eventos por arco, continuidades secundárias e glossário
+  - Marvel em animação no nível B: elenco 72/72, cinco arcos (um por série) com 5+ eventos, glossário 30.
+- [x] `CB-E10` Aprofundar Marvel em mangá: personagens nomeados, eventos por arco, continuidades secundárias e glossário
+  - Marvel em mangá no nível B: elenco 36/36, dois arcos com 6 eventos cada, glossário 30.
+- [x] `CB-E11` Aprofundar DC (quadrinhos): personagens nomeados, eventos por arco, continuidades secundárias e glossário
+  - DC no nível B: elenco 98/98, cinco arcos com 5+ eventos, as três Terras com eventos próprios, glossário 31.
+- [x] `CB-E12` Aprofundar DC nos filmes (DCEU, DCU e outros): personagens nomeados, eventos por arco, continuidades secundárias e glossário
+  - DC nos filmes no nível B: elenco 81/81, quatro arcos com 5+ eventos, glossário 30.
+- [x] `CB-E13` Aprofundar DC em animação: personagens nomeados, eventos por arco, continuidades secundárias e glossário
+  - DC em animação no nível B: elenco 62/62, quatro arcos (um por obra) com 5+ eventos, glossário 30.
+- [x] `CB-E14` Aprofundar DC em mangá: personagens nomeados, eventos por arco, continuidades secundárias e glossário
+  - DC em mangá no nível B: elenco 20/20, arco de Batman Ninja com 10 eventos, glossário 30.
 
 ## Conclusões com evidência, por data
 
@@ -34106,9 +34202,33 @@ Um requisito está satisfeito quando todas as tarefas que o cobrem estão conclu
 - [x] `CB-A02` — teste: `tests/cb/fase-a.test.js › CB-A02 franquia de quadrinhos com duas Terras e um reboot validada; tipo de obra desconhecido recusado`
 - [x] `CB-A03` — teste: `tests/cb/fase-a.test.js › CB-A03 grupo com pontes válidas; ponte para franquia inexistente recusada; crossover usa a ponte`
 - [x] `CB-D01` — teste: `tests/cb/franquias-nucleo.test.js › CB-D01 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 20 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo`
+- [x] `CB-D02` — teste: `tests/cb/franquias-nucleo.test.js › CB-D02 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 20 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo`
+- [x] `CB-D03` — teste: `tests/cb/franquias-nucleo.test.js › CB-D03 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 40 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo`
+- [x] `CB-D04` — teste: `tests/cb/franquias-nucleo.test.js › CB-D04 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 30 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo`
+- [x] `CB-D05` — teste: `tests/cb/franquias-nucleo.test.js › CB-D05 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 60 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo`
 - [x] `CB-D06` — teste: `tests/cb/franquias-nucleo.test.js › CB-D06 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 25 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo`
+- [x] `CB-D07` — teste: `tests/cb/franquias-nucleo.test.js › CB-D07 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 80 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo`
+- [x] `CB-D08` — teste: `tests/cb/franquias-nucleo.test.js › CB-D08 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 60 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo`
+- [x] `CB-D09` — teste: `tests/cb/franquias-nucleo.test.js › CB-D09 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 40 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo`
+- [x] `CB-D10` — teste: `tests/cb/franquias-nucleo.test.js › CB-D10 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 15 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo`
+- [x] `CB-D11` — teste: `tests/cb/franquias-nucleo.test.js › CB-D11 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 80 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo`
+- [x] `CB-D12` — teste: `tests/cb/franquias-nucleo.test.js › CB-D12 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 50 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo`
+- [x] `CB-D13` — teste: `tests/cb/franquias-nucleo.test.js › CB-D13 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 40 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo`
+- [x] `CB-D14` — teste: `tests/cb/franquias-nucleo.test.js › CB-D14 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 15 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo`
 - [x] `CB-E01` — teste: `tests/cb/franquias-aprofundamento.test.js › CB-E01 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas`
+- [x] `CB-E02` — teste: `tests/cb/franquias-aprofundamento.test.js › CB-E02 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas`
+- [x] `CB-E03` — teste: `tests/cb/franquias-aprofundamento.test.js › CB-E03 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas`
+- [x] `CB-E04` — teste: `tests/cb/franquias-aprofundamento.test.js › CB-E04 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas`
+- [x] `CB-E05` — teste: `tests/cb/franquias-aprofundamento.test.js › CB-E05 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas`
 - [x] `CB-E06` — teste: `tests/cb/franquias-aprofundamento.test.js › CB-E06 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas`
+- [x] `CB-E07` — teste: `tests/cb/franquias-aprofundamento.test.js › CB-E07 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas`
+- [x] `CB-E08` — teste: `tests/cb/franquias-aprofundamento.test.js › CB-E08 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas`
+- [x] `CB-E09` — teste: `tests/cb/franquias-aprofundamento.test.js › CB-E09 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas`
+- [x] `CB-E10` — teste: `tests/cb/franquias-aprofundamento.test.js › CB-E10 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas`
+- [x] `CB-E11` — teste: `tests/cb/franquias-aprofundamento.test.js › CB-E11 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas`
+- [x] `CB-E12` — teste: `tests/cb/franquias-aprofundamento.test.js › CB-E12 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas`
+- [x] `CB-E13` — teste: `tests/cb/franquias-aprofundamento.test.js › CB-E13 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas`
+- [x] `CB-E14` — teste: `tests/cb/franquias-aprofundamento.test.js › CB-E14 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas`
 - [x] `CB-R01` — teste: `tests/cb/regras-do-mundo.test.js › CB-R01 questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura`
 - [x] `CB-R02` — teste: `tests/cb/regras-do-mundo.test.js › CB-R02 questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura`
 - [x] `CB-R03` — teste: `tests/cb/regras-do-mundo.test.js › CB-R03 questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura`

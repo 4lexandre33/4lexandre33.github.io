@@ -1,0 +1,49 @@
+{
+ "entradas": [
+  {
+   "id": "colega-yu",
+   "nome": "ser colega de Yu Komori na escola",
+   "modos": [
+    "insercao"
+   ],
+   "quando": "sm-picada",
+   "fontes": [
+    "wp-spider-man-manga"
+   ]
+  },
+  {
+   "id": "vampiro-toquio",
+   "nome": "ser caçado ou aliado de Blade no Japão",
+   "modos": [
+    "insercao"
+   ],
+   "quando": "ma-blade",
+   "fontes": [
+    "wp-spider-man-manga"
+   ]
+  },
+  {
+   "id": "aliado-tony",
+   "nome": "ser engenheiro da usina de reator arc no Japão",
+   "modos": [
+    "insercao"
+   ],
+   "quando": "ma-dio",
+   "fontes": [
+    "wp-spider-man-manga"
+   ]
+  },
+  {
+   "id": "mutante-japones",
+   "nome": "ser um jovem mutante no Japão de 2011",
+   "modos": [
+    "insercao",
+    "reencarnacao"
+   ],
+   "quando": "ma-u-men",
+   "fontes": [
+    "wp-spider-man-manga"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,445 @@
+{
+ "personagens": [
+  {
+   "id": "cricket",
+   "nome": "Cricket",
+   "papel": "protagonista",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "hongmoon"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "artes Hongmoon",
+     "sistema": "chi"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "tvt-bns",
+    "fd-bns-tomo"
+   ],
+   "tracos": [
+    "aluno da Escola Hongmoon, depois mestre"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "mestre-hong",
+   "nome": "Mestre Hong",
+   "papel": "mentor",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "hongmoon"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "tvt-bns"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "jinsoyun",
+   "nome": "Jinsoyun",
+   "papel": "antagonista",
+   "especie": "yun",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "chi negro",
+     "sistema": "chi"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "tvt-bns"
+   ],
+   "tracos": [
+    "vilã que busca vingança, depois redimida"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "yura",
+   "nome": "Yura",
+   "papel": "antagonista",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "tvt-bns"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "mushin",
+   "nome": "Mushin",
+   "papel": "antagonista",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "guardioes"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "chi negro",
+     "sistema": "chi"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "tvt-bns"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "jiwan",
+   "nome": "Jiwan",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "guardioes"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "tvt-bns"
+   ],
+   "tracos": [
+    "mestra de Jinsoyun"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "yunma-fei",
+   "nome": "Yunma Fei",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "resistencia-skyhaven"
+    },
+    {
+     "org": "dominio-talus"
+    }
+   ],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "pai",
+     "id": "yunma-khan"
+    }
+   ],
+   "fontes": [
+    "tvt-bns",
+    "gp-bns-soul-searching"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "yunma-khan",
+   "nome": "Yunma Khan",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "dominio-talus"
+    }
+   ],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "filha",
+     "id": "yunma-fei"
+    }
+   ],
+   "fontes": [
+    "tvt-bns"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "junghado",
+   "nome": "Junghado",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "dominio-talus"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "tvt-bns",
+    "gp-bns-soul-searching"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "ilsim",
+   "nome": "Ilsim",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "pai",
+     "id": "iksanun"
+    }
+   ],
+   "fontes": [
+    "tvt-bns"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "iksanun",
+   "nome": "Iksanun",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "filho",
+     "id": "ilsim"
+    }
+   ],
+   "fontes": [
+    "tvt-bns"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "hajoon",
+   "nome": "Hajoon",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "hongmoon"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "tvt-bns"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "yonkai",
+   "nome": "Yonkai",
+   "papel": "antagonista",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "exercito-stratus"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "tvt-bns"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "zulia",
+   "nome": "Zulia",
+   "papel": "antagonista",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "tvt-bns"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "ryu",
+   "nome": "Ryu",
+   "papel": "antagonista",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "tvt-bns"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "yungmuk",
+   "nome": "Yungmuk",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "hongmoon"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "fd-bns-tomo"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "lusung",
+   "nome": "Lusung",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "hongmoon"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "fd-bns-tomo"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "bunyang",
+   "nome": "Bunyang",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "gp-bns-soul-searching"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "alka",
+   "nome": "Alka",
+   "papel": "protagonista",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "espada",
+     "sistema": "chi"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-bns",
+    "tvt-bns-anime"
+   ],
+   "tracos": [
+    "assassina que busca vingar o mestre Hon"
+   ],
+   "cont": "anime",
+   "genero": "f"
+  },
+  {
+   "id": "hon",
+   "nome": "Hon Dougen",
+   "papel": "mentor",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "tvmaze-bns"
+   ],
+   "cont": "anime",
+   "genero": "m"
+  },
+  {
+   "id": "hazuki",
+   "nome": "Jin Hazuki",
+   "papel": "rival",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "pv-bns",
+    "tvmaze-bns"
+   ],
+   "tracos": [
+    "caçadora de recompensas"
+   ],
+   "cont": "anime",
+   "genero": "f"
+  },
+  {
+   "id": "karen",
+   "nome": "Karen",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "tvt-bns-anime",
+    "tvdb-bns-9"
+   ],
+   "cont": "anime",
+   "genero": "f"
+  },
+  {
+   "id": "loana",
+   "nome": "Dan Loana",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "pv-bns",
+    "tvmaze-bns"
+   ],
+   "cont": "anime",
+   "genero": "f"
+  },
+  {
+   "id": "jin-varrel",
+   "nome": "Jin Varrel",
+   "papel": "antagonista",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "pv-bns"
+   ],
+   "cont": "anime",
+   "genero": "f"
+  },
+  {
+   "id": "ga-gante",
+   "nome": "Ga Gante",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "tvmaze-bns"
+   ],
+   "cont": "anime",
+   "genero": "m"
+  }
+ ]
+}

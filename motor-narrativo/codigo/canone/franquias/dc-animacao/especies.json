@@ -1,0 +1,83 @@
+{
+ "especies": [
+  {
+   "id": "humano",
+   "nome": "humano",
+   "fontes": [
+    "wp-dcau"
+   ]
+  },
+  {
+   "id": "metahumano",
+   "nome": "meta-humano",
+   "fontes": [
+    "wp-dcau",
+    "wp-justica-jovem"
+   ]
+  },
+  {
+   "id": "kryptoniano",
+   "nome": "kryptoniano",
+   "fontes": [
+    "wp-dcau"
+   ]
+  },
+  {
+   "id": "marciano",
+   "nome": "marciano",
+   "fontes": [
+    "wp-dcau",
+    "wp-justica-jovem"
+   ]
+  },
+  {
+   "id": "thanagariano",
+   "nome": "thanagariano",
+   "descricao": "como a Mulher-Gavião",
+   "fontes": [
+    "wp-dcau"
+   ]
+  },
+  {
+   "id": "tamaraneano",
+   "nome": "tamaraneano",
+   "descricao": "como Estelar",
+   "fontes": [
+    "wp-jovens-titas"
+   ]
+  },
+  {
+   "id": "demonio",
+   "nome": "demônio",
+   "descricao": "como Trigon",
+   "fontes": [
+    "wp-jovens-titas"
+   ]
+  },
+  {
+   "id": "novo-deus",
+   "nome": "Novo Deus",
+   "descricao": "como Darkseid",
+   "fontes": [
+    "wp-dcau",
+    "wp-justica-jovem"
+   ]
+  },
+  {
+   "id": "androide",
+   "nome": "androide",
+   "descricao": "como Zeta",
+   "fontes": [
+    "wp-dcau"
+   ]
+  },
+  {
+   "id": "atlante",
+   "nome": "atlante",
+   "descricao": "como Aqualad",
+   "fontes": [
+    "wp-justica-jovem"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,83 @@
+{
+ "eras": [
+  {
+   "id": "era-guerras",
+   "nome": "As guerras entre humanos e demônios",
+   "ancora": "antes-da-obra",
+   "ordem": 1,
+   "descricao": "depois da Segunda Grande Guerra entre humanos e demônios, o Deus da Técnica nomeia os Sete Grandes Poderes; na Guerra de Laplace, três deles morrem, um some e outro é selado",
+   "fontes": [
+    "fd-mt-sete-poderes"
+   ]
+  },
+  {
+   "id": "era-infancia",
+   "nome": "A infância de Rudeus",
+   "ancora": "obra",
+   "ordem": 2,
+   "descricao": "um homem sem emprego morre atropelado e renasce como Rudeus Greyrat",
+   "fontes": [
+    "wp-mt",
+    "wp-mt-t1"
+   ]
+  },
+  {
+   "id": "era-retorno",
+   "nome": "A volta para casa",
+   "ancora": "obra",
+   "ordem": 3,
+   "descricao": "depois da calamidade de mana, Rudeus e Eris atravessam o Continente Demoníaco com Ruijerd",
+   "fontes": [
+    "wp-mt-t1"
+   ]
+  },
+  {
+   "id": "era-universidade",
+   "nome": "Ranoa e o labirinto",
+   "ancora": "obra",
+   "ordem": 4,
+   "descricao": "a Universidade de Magia de Ranoa, o casamento com Sylphie e o resgate de Zenith em Begaritt",
+   "fontes": [
+    "wp-mt-t2"
+   ]
+  },
+  {
+   "id": "era-orsted",
+   "nome": "A aliança com Orsted",
+   "ancora": "depois-da-obra",
+   "ordem": 5,
+   "descricao": "Rudeus se alia a Orsted contra o Deus Humano e morre aos 74 anos; o Deus Humano passa a mirar os descendentes",
+   "fontes": [
+    "wp-mt"
+   ]
+  }
+ ],
+ "planos": [
+  {
+   "id": "mundo-seis-faces",
+   "nome": "o mundo de Mushoku Tensei",
+   "descricao": "continentes como o Central, o Demoníaco, Millis e Begaritt",
+   "fontes": [
+    "wp-mt-t1"
+   ]
+  }
+ ],
+ "leis": [
+  {
+   "id": "sete-poderes",
+   "nome": "Sete Grandes Poderes",
+   "descricao": "os sete guerreiros mais fortes do mundo; monumentos de pedra mostram os nomes e se atualizam sozinhos",
+   "fontes": [
+    "fd-mt-sete-poderes"
+   ]
+  },
+  {
+   "id": "ranques-magia",
+   "nome": "sete ranques de magia",
+   "descricao": "cada sistema de magia vai de Iniciante, Intermediário e Avançado a Santo, Rei, Imperador e Divino",
+   "fontes": [
+    "fd-mt-cura"
+   ]
+  }
+ ]
+}

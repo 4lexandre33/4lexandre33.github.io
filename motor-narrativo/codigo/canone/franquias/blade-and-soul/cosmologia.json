@@ -1,0 +1,73 @@
+{
+ "eras": [
+  {
+   "id": "era-quatro-deuses",
+   "nome": "Os Quatro Deuses",
+   "ancora": "antes-da-obra",
+   "ordem": 1,
+   "descricao": "as quatro raças jogáveis se baseiam nos Quatro Símbolos do folclore chinês",
+   "fontes": [
+    "wp-bns",
+    "tvt-bns"
+   ]
+  },
+  {
+   "id": "era-hongmoon",
+   "nome": "A Escola Hongmoon",
+   "ancora": "obra",
+   "ordem": 2,
+   "descricao": "o aluno Cricket treina na ilha de Heaven's Reach até o ataque de Jinsoyun",
+   "fontes": [
+    "tvt-bns"
+   ]
+  },
+  {
+   "id": "era-vinganca",
+   "nome": "A vingança",
+   "ancora": "obra",
+   "ordem": 3,
+   "descricao": "as vilas atacadas, o chi negro de Mushin e o sacrifício dos Oito Mestres",
+   "fontes": [
+    "tvt-bns"
+   ]
+  },
+  {
+   "id": "era-mestre",
+   "nome": "O novo mestre Hongmoon",
+   "ancora": "depois-da-obra",
+   "ordem": 4,
+   "descricao": "depois do salto no tempo, Cricket comanda a escola, e Jinsoyun é redimida",
+   "fontes": [
+    "tvt-bns"
+   ]
+  }
+ ],
+ "planos": [
+  {
+   "id": "reino-terreno",
+   "nome": "Reino Terreno",
+   "descricao": "o mundo dos humanos, ameaçado por demônios do Reino Espiritual",
+   "fontes": [
+    "tvt-bns"
+   ]
+  },
+  {
+   "id": "reino-espiritual",
+   "nome": "Reino Espiritual",
+   "descricao": "de onde vêm os demônios; Cricket entra nele para fechar as fendas",
+   "fontes": [
+    "tvt-bns"
+   ]
+  }
+ ],
+ "leis": [
+  {
+   "id": "chi-lei",
+   "nome": "o chi",
+   "descricao": "a energia vital usada para lutar e curar; o chi negro dá poder mas transforma o usuário em demônio",
+   "fontes": [
+    "tvt-bns"
+   ]
+  }
+ ]
+}

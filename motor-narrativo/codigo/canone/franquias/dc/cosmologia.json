@@ -1,0 +1,128 @@
+{
+ "eras": [
+  {
+   "id": "era-presenca",
+   "nome": "A Presença e os Monitores",
+   "ancora": "antes-da-obra",
+   "ordem": 1,
+   "descricao": "a Presença cria toda a realidade; os Monitores governam o multiverso por bilhões de anos",
+   "fontes": [
+    "wp-dc-universo"
+   ]
+  },
+  {
+   "id": "era-ouro",
+   "nome": "Era de Ouro (1940)",
+   "ancora": "antes-da-obra",
+   "ordem": 2,
+   "descricao": "a Sociedade da Justiça estreia em All Star Comics #3",
+   "fontes": [
+    "wp-dc-universo"
+   ]
+  },
+  {
+   "id": "pre-crise",
+   "nome": "Era de Prata e o multiverso (1960–1985)",
+   "ancora": "obra",
+   "ordem": 3,
+   "descricao": "a Liga da Justiça substitui a Sociedade e surgem Terra-1 e Terra-2",
+   "fontes": [
+    "wp-dc-universo",
+    "wp-liga-justica"
+   ]
+  },
+  {
+   "id": "nova-terra",
+   "nome": "Nova Terra (1985–2011)",
+   "ancora": "obra",
+   "ordem": 4,
+   "descricao": "depois da Crise nas Infinitas Terras, um só universo",
+   "fontes": [
+    "wp-dc-universo",
+    "wp-dc-eventos"
+   ]
+  },
+  {
+   "id": "novos-52",
+   "nome": "Novos 52 (2011–2016)",
+   "ancora": "obra",
+   "ordem": 5,
+   "descricao": "o novo status quo depois do Ponto de Ignição",
+   "fontes": [
+    "wp-dc-universo",
+    "wp-dc-eventos"
+   ]
+  },
+  {
+   "id": "renascimento",
+   "nome": "Renascimento em diante (2016–2026)",
+   "ancora": "obra",
+   "ordem": 6,
+   "descricao": "Renascimento, Infinite Frontier, Dawn of DC e o relançamento de 2024",
+   "fontes": [
+    "wp-dc-universo",
+    "wp-dc-eventos"
+   ]
+  }
+ ],
+ "planos": [
+  {
+   "id": "terra-principal",
+   "nome": "Nova Terra / Terra Principal",
+   "descricao": "a continuidade principal da DC",
+   "fontes": [
+    "wp-dc-universo"
+   ]
+  },
+  {
+   "id": "multiverso-dc",
+   "nome": "Multiverso DC",
+   "descricao": "todas as realidades alternativas, como Terra-1, Terra-2 e Terra-3",
+   "fontes": [
+    "wp-dc-universo"
+   ]
+  },
+  {
+   "id": "forca-de-aceleracao",
+   "nome": "Força de Aceleração",
+   "descricao": "energia extradimensional que dá poder aos velocistas e é também a vida após a morte deles",
+   "fontes": [
+    "wp-dc-universo"
+   ]
+  },
+  {
+   "id": "multiverso-sombrio",
+   "nome": "Multiverso Sombrio",
+   "descricao": "a ameaça de Noites de Trevas: Metal",
+   "fontes": [
+    "wp-dc-eventos"
+   ]
+  },
+  {
+   "id": "quarto-mundo",
+   "nome": "Quarto Mundo",
+   "descricao": "Nova Gênese e Apokolips, lar dos Novos Deuses",
+   "fontes": [
+    "wp-dc-universo"
+   ]
+  }
+ ],
+ "leis": [
+  {
+   "id": "metagene",
+   "nome": "metagene",
+   "descricao": "explica muitos poderes sobre-humanos",
+   "fontes": [
+    "wp-dc-universo"
+   ]
+  },
+  {
+   "id": "hipertempo",
+   "nome": "Hipertempo",
+   "descricao": "variante do multiverso trazida por The Kingdom (1999)",
+   "fontes": [
+    "wp-dc-universo"
+   ]
+  }
+ ]
+}

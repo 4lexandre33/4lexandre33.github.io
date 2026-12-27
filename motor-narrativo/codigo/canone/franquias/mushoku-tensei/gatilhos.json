@@ -1,0 +1,110 @@
+{
+ "gatilhos": [
+  {
+   "id": "mushoku-tensei:segunda-chance",
+   "nivel": 3,
+   "universo": "mushoku-tensei",
+   "nome": "a segunda chance",
+   "def": "um homem que desperdiçou a vida renasce com as memórias e decide viver sem arrependimentos",
+   "pais": [
+    "renascer-com-memorias",
+    "amadurecimento"
+   ],
+   "exemplos": [
+    "ev-renasce"
+   ],
+   "fontes": [
+    "wp-mt-personagens"
+   ]
+  },
+  {
+   "id": "mushoku-tensei:calamidade-de-mana",
+   "nivel": 3,
+   "universo": "mushoku-tensei",
+   "nome": "a calamidade de mana",
+   "def": "um desastre mágico espalha uma região inteira pelo mundo, e todos precisam achar o caminho de volta",
+   "pais": [
+    "desastre-natural",
+    "viagem-obrigatoria"
+   ],
+   "exemplos": [
+    "ev-calamidade"
+   ],
+   "fontes": [
+    "wp-mt-personagens"
+   ]
+  },
+  {
+   "id": "mushoku-tensei:deus-dos-sonhos",
+   "nivel": 3,
+   "universo": "mushoku-tensei",
+   "nome": "o deus dos sonhos",
+   "def": "uma entidade aparece em sonhos com conselhos úteis, mas com motivos que ninguém conhece",
+   "pais": [
+    "deus-ou-ser-superior-intervem",
+    "segredo-guardado"
+   ],
+   "exemplos": [
+    "ev-calamidade",
+    "ev-chamado"
+   ],
+   "fontes": [
+    "wp-mt-personagens"
+   ]
+  },
+  {
+   "id": "mushoku-tensei:guerreiro-amaldicoado",
+   "nivel": 3,
+   "universo": "mushoku-tensei",
+   "nome": "o guerreiro amaldiçoado",
+   "def": "um guerreiro de uma raça temida tenta limpar o nome do povo depois de uma maldição antiga",
+   "pais": [
+    "maldicao",
+    "injustica-social"
+   ],
+   "exemplos": [
+    "ev-guerra-laplace",
+    "ev-superd"
+   ],
+   "fontes": [
+    "wp-mt-personagens"
+   ]
+  },
+  {
+   "id": "mushoku-tensei:labirinto-do-resgate",
+   "nivel": 3,
+   "universo": "mushoku-tensei",
+   "nome": "o labirinto do resgate",
+   "def": "a família desce num labirinto para salvar alguém, e nem todos voltam",
+   "pais": [
+    "masmorra-ou-labirinto",
+    "sacrificio-por-ele"
+   ],
+   "exemplos": [
+    "ev-rapan",
+    "ev-hidra"
+   ],
+   "fontes": [
+    "wp-mt-personagens"
+   ]
+  },
+  {
+   "id": "mushoku-tensei:ranques-de-poder",
+   "nivel": 3,
+   "universo": "mushoku-tensei",
+   "nome": "os ranques de poder",
+   "def": "títulos de mago e de espadachim dizem quem pode enfrentar quem",
+   "pais": [
+    "pilares-ou-elite",
+    "desafio-de-rival"
+   ],
+   "exemplos": [
+    "ev-sete-poderes",
+    "ev-badigadi"
+   ],
+   "fontes": [
+    "wp-mt-personagens"
+   ]
+  }
+ ]
+}

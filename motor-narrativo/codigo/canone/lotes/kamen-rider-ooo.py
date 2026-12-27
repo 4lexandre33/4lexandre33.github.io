@@ -1,0 +1,44 @@
+# Lote Kamen Rider OOO (2010–2011) (CB-D35). Fontes: Wikipedia e lista de personagens.
+import sys, os; sys.path.insert(0, os.path.dirname(__file__)); from _kr import KRL, KR, regras, lugares
+S='wp-kr-ooo'; LC='wp-kr-ooo-personagens'
+L=KRL('kamen-rider-ooo','Kamen Rider OOO',S,'https://en.wikipedia.org/wiki/Kamen_Rider_OOO','Kamen Rider OOO — Wikipedia','heisei','2010–2011')
+L.src(LC,'List of Kamen Rider OOO characters — Wikipedia','https://en.wikipedia.org/wiki/List_of_Kamen_Rider_OOO_characters')
+L.era('era-primeiro-ooo','o Primeiro OOO','antes-da-obra',-1,'há 800 anos, um rei de uma civilização europeia perdida cria os Greeed e acaba selado em pedra',LC)
+L.plano('japao-ooo','Japão','onde os Greeed despertam',S)
+L.lei('desejo','o desejo','os Greeed se alimentam dos desejos humanos; Eiji só se cura dos Medals roxos ao lembrar o próprio desejo',[S,LC])
+L.esp('greeed','Greeed','criaturas de metal que se alimentam de desejos',S); L.esp('yummy','Yummy','monstros criados pelos Greeed para caçar Cell Medals',[S,LC])
+L.sis('poderes-kamen-rider-ooo','Core Medals','combos de três Medals',['três Core Medals de espécies animais transformam e dão poderes','a Birth é movida a Cell Medals'],['os Medals roxos corrompem Eiji por ele não ter desejos egoístas'],['Combo'],[S,LC])
+L.lugar('aldeia-africana','aldeia africana',f=LC); L.lugar('cous-coussier','restaurante Cous Coussier',f=LC); L.lugar('museu-kougami','Museu de Arte Kougami',f=LC); L.lugar('lab-kougami','Laboratório Kougami Biotech',f=LC); L.lugar('japao','Japão',f=S)
+for i,n,l in [('kougami','Fundação Kougami',['kosei']),('greeed-org','os Greeed',None)]: L.org(i,n,None,l,[S,LC])
+L.fem=set('hina erika chiyoko mezool hitomi'.split())
+L.elenco([('eiji','Eiji Hino (OOO)','herói',[]),('ankh','Ankh','aliado',['greeed-org'],'greeed'),('hina','Hina Izumi','aliado',[]),('shingo','Shingo Izumi','neutro',[]),('goto','Shintaro Goto (Birth)','herói',['kougami']),('date','Akira Date (Birth)','herói',['kougami']),('erika','Erika Satonaka','aliado',['kougami']),('chiyoko','Chiyoko Shiraishi','aliado',[]),('kosei','Kosei Kougami','neutro',['kougami']),('maki','Kiyoto Maki','vilão',['kougami'],'greeed'),
+ ('kazari','Kazari','vilão',['greeed-org'],'greeed'),('uva','Uva','vilão',['greeed-org'],'greeed'),('gamel','Gamel','vilão',['greeed-org'],'greeed'),('mezool','Mezool','vilão',['greeed-org'],'greeed'),('primeiro-ooo','o Primeiro OOO','vilão',[]),('hitomi','Hitomi Maki','neutro',[]),('monta','Monta Haradoki','neutro',[]),('kengo','Kengo Utahoshi','neutro',[])],[S,LC])
+L.ev('ev-800','há 800 anos, o Primeiro OOO, rei de uma civilização europeia perdida, cria os Greeed e, dominado pelo poder deles, é selado em pedra',1,'era-primeiro-ooo',part=['primeiro-ooo'],gat=['ascensao-ao-poder','maldicao'],f=LC)
+L.linha('Os Medals do desejo',[
+ ('ev-passado','filho de político, Eiji Hino tentou ajudar uma aldeia africana com sua fortuna, mas financiou sem querer uma guerra civil que matou uma menina amiga; ele renuncia à riqueza',['eiji'],['culpa-por-morte','exilio'],'aldeia-africana'),
+ ('ev-greeed','os Greeed acordam depois de 800 anos e atacam humanos para se alimentar de seus desejos; Ankh rouba parte dos Core Medals deles',['ankh','kazari','uva','gamel','mezool'],['inimigo-volta','reliquia-roubada'],'museu-kougami'),
+ ('ev-ooo','Ankh dá a Eiji um cinto e três Medals em troca de lutar pelos Cell Medals; Eiji aceita se puder usar o poder para ajudar os outros',['ankh','eiji'],['negociacao','despertar-de-poder']),
+ ('ev-shingo','Ankh possui Shingo Izumi, detetive ferido de morte, e passa a invejar os humanos; Hina, irmã de Shingo, cuida do corpo dele',['ankh','shingo','hina'],['maldicao','segredo-de-familia'],'cous-coussier'),
+ ('ev-kougami','Eiji se alia à Fundação Kougami de Kosei Kougami, descendente do Primeiro OOO',['eiji','kosei','erika'],['alianca-instavel']),
+ ('ev-birth','Kiyoto Maki cria o traje Birth; Akira Date o usa primeiro, e Shintaro Goto vira aprendiz e depois herdeiro',['maki','date','goto'],['heranca','treino-com-mestre']),
+ ('ev-greeed-caem','Mezool é destruída por Eiji com os Medals roxos; Gamel, em luto, é morto por Goto e Date; Maki rouba os Medals de Kazari e o deixa morrer; Uva vira um recipiente de Medals que Eiji destrói',['mezool','gamel','goto','date','kazari','uva','maki','eiji'],['lider-cai','traicao-da-organizacao'],None,[('mezool','vivo',False),('gamel','vivo',False),('kazari','vivo',False),('uva','vivo',False)]),
+ ('ev-roxos','os Medals roxos de Maki corrompem Eiji, que por não ter desejos egoístas começa a virar Greeed',['eiji','maki'],['maldicao','perda-de-poder']),
+ ('ev-cura','Kougami diz que Eiji precisa de um desejo próprio; ele lembra o desejo de ajudar os outros e expulsa os Medals roxos',['eiji','kosei'],['reconciliacao']),
+ ('ev-ankh','Ankh, incapaz de matar Eiji, trai Maki, dá a Eiji os Medals que tem e morre; Maki, que matara a irmã na infância, cai num buraco negro que absorve os Medals',['ankh','eiji','maki','hina'],['sacrificio-por-ele','morte-de-amigo'],'lab-kougami',[('ankh','vivo',False),('maki','vivo',False)])],[S,LC])
+g=L.gat
+g('heroi-sem-desejo','o herói sem desejo',3,'o herói que não quer nada para si é o mais vulnerável ao poder do desejo',['maldicao','reconciliacao'],['ev-roxos','ev-cura'])
+g('parceiro-monstro','o parceiro monstro',3,'o herói faz um acordo com um dos monstros, que aos poucos vira amigo e morre por ele',['negociacao','sacrificio-por-ele'],['ev-ooo','ev-ankh'])
+g('rei-antigo','o rei antigo',3,'um rei do passado criou os monstros e foi engolido por eles',['ascensao-ao-poder','maldicao'],['ev-800'])
+g('culpa-do-rico','a culpa do rico',3,'o herói tentou ajudar com dinheiro e causou uma tragédia',['culpa-por-morte'],['ev-passado'])
+g('monstro-no-corpo','o monstro no corpo',3,'um monstro ocupa o corpo de um homem à beira da morte, e a irmã dele vigia',['maldicao','segredo-de-familia'],['ev-shingo'])
+L.entrada('cous-coussier-e','trabalhar no restaurante Cous Coussier com Hina',['insercao','reencarnacao'],'ev-shingo')
+L.entrada('funcionario-kougami','ser funcionário da Fundação Kougami',['insercao'],'ev-kougami')
+L.entrada('corpo-de-eiji','ser Eiji Hino ao voltar ao Japão',['transmigracao'],'ev-passado',corpo='eiji')
+L.termos([('greeed-t','Greeed','Greeed','criaturas de metal que comem desejos'),('yummy-t','Yummy','Yummy','monstros que caçam Cell Medals'),('core-medals','Core Medals','Core Medals','medalhas de espécies animais que transformam'),('cell-medals','Cell Medals','Cell Medals','as medalhas que movem a Birth e que os Greeed caçam'),('ankh-t','Ankh','Ankh','um braço de Greeed sem corpo'),('kougami-t','Fundação Kougami','Kougami Foundation','grupo misterioso que ajuda Eiji'),('ooo-t','Kamen Rider OOO','Kamen Rider OOO','a identidade de Eiji'),
+ ('ooo-driver','OOO Driver','OOO Driver','o cinto de Eiji'),('combo','Combo','Combo','forma feita de três Medals'),('ooz','Ooz','Ooz','outra grafia do nome, lida "O\'s"'),('birth-t','Birth','Birth','o traje de Date e Goto'),('ressurreicao','Medal da Ressurreição','Core Medal of Resurrection','título de um V-Cinema'),('greeedificacao','Greeedificação','Greeedification','termo de título de episódio'),('proto-birth','Proto Birth','Proto Birth','termo de título de episódio'),('o-scanner','O-Scanner','O-Scanner','aparelho com voz de Akira Kushida'),
+ ('medagabryu','Medagabryu','Medagabryu','aparelho com voz de Akira Kushida'),('canguru','Medal Canguru','Kangaroo Medal','dá poderes de canguru a braços ou pernas'),('roxos','Medals roxos','Purple Medals','os Medals de Maki que corrompem Eiji'),('kyouryu','Greeed Kyouryu','Kyouryu Greeed','a forma de Greeed de Maki'),('taka','Medal Taka','Taka Medal','o Medal de Ankh que Maki quebra'),('sala-rei','Sala do Rei','King\'s Room','o porão do Museu Kougami com o sarcófago')],[S,LC])
+regras(L,{'sobrenatural':'sim: os Greeed são criaturas de metal que vivem de desejos, criadas há 800 anos','fonte-do-poder':'os Core Medals, combinados de três em três no OOO Driver; a Birth usa Cell Medals',
+ 'aquisicao':'Ankh dá o cinto e os Medals a Eiji em troca de lutar; Maki cria a Birth','custo':'os Medals roxos transformam Eiji em Greeed aos poucos; o Primeiro OOO foi engolido pelo poder dos Greeed','limites':'a fonte não dá outros limites; o poder roxo afeta mais quem não tem desejos egoístas',
+ 'quem-pode':'quem tem o OOO Driver e os Medals; a Birth vai de Date para Goto','heranca':'Kougami descende do Primeiro OOO; o traje Birth passa de Date para Goto','tecnologia':'a Birth, o O-Scanner e o Medagabryu',
+ 'morte':'definitiva para os Greeed, para Maki e para Ankh, cujo espírito se despede','tempo-e-dimensoes':'a fonte não descreve viagem no tempo; Maki cai num buraco negro','divindades':'a fonte não descreve deuses; o Primeiro OOO era um rei antigo','especies':'humanos, Greeed e Yummy'},[S,LC])
+L.nomeados(18); L.fechar()

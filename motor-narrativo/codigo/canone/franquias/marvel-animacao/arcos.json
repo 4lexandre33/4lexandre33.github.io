@@ -1,0 +1,87 @@
+{
+ "arcos": [
+  {
+   "id": "arco-xtas",
+   "nome": "X-Men: A Série Animada",
+   "ordem": 1,
+   "obra": "xtas",
+   "eventos": [
+    "xt-sentinelas",
+    "xt-kelly",
+    "xt-sinistro",
+    "xt-morfo-volta",
+    "xt-terra-selvagem",
+    "xt-fenix"
+   ],
+   "fontes": [
+    "wp-xtas"
+   ]
+  },
+  {
+   "id": "arco-x97",
+   "nome": "X-Men '97",
+   "ordem": 2,
+   "obra": "xtas",
+   "eventos": [
+    "x97-magneto",
+    "x97-nathan",
+    "x97-gambit",
+    "x97-bastion",
+    "x97-xavier"
+   ],
+   "fontes": [
+    "wp-x-men-97"
+   ]
+  },
+  {
+   "id": "arco-aranha-94",
+   "nome": "Homem-Aranha: A Série Animada",
+   "ordem": 3,
+   "obra": "aranha-94",
+   "eventos": [
+    "s94-lagarto",
+    "s94-hobgoblin",
+    "s94-neogenico",
+    "s94-pecados",
+    "s94-guerras",
+    "s94-fim"
+   ],
+   "fontes": [
+    "wp-aranha-94"
+   ]
+  },
+  {
+   "id": "arco-espetacular",
+   "nome": "O Espetacular Homem-Aranha",
+   "ordem": 4,
+   "obra": "espetacular",
+   "eventos": [
+    "sp-tombstone",
+    "sp-duende",
+    "sp-venom",
+    "sp-gwen-liz",
+    "sp-guerra"
+   ],
+   "fontes": [
+    "wp-espetacular"
+   ]
+  },
+  {
+   "id": "arco-emh",
+   "nome": "Os Vingadores: Os Super-Heróis mais Poderosos da Terra",
+   "ordem": 5,
+   "obra": "emh",
+   "eventos": [
+    "emh-fuga",
+    "emh-mestres",
+    "emh-capitao",
+    "emh-loki-asgard",
+    "emh-skrulls",
+    "emh-surtur"
+   ],
+   "fontes": [
+    "wp-emh"
+   ]
+  }
+ ]
+}

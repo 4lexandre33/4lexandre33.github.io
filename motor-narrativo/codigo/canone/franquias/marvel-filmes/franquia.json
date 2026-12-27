@@ -1,0 +1,166 @@
+{
+ "formato": 1,
+ "fontes": [
+  {
+   "id": "wp-mcu-lista",
+   "titulo": "List of Marvel Cinematic Universe films",
+   "url": "https://en.wikipedia.org/wiki/List_of_Marvel_Cinematic_Universe_films"
+  },
+  {
+   "id": "wp-mcu",
+   "titulo": "Marvel Cinematic Universe",
+   "url": "https://en.wikipedia.org/wiki/Marvel_Cinematic_Universe"
+  },
+  {
+   "id": "wp-guerra-infinita",
+   "titulo": "Avengers: Infinity War",
+   "url": "https://en.wikipedia.org/wiki/Avengers:_Infinity_War"
+  },
+  {
+   "id": "wp-ultimato",
+   "titulo": "Avengers: Endgame",
+   "url": "https://en.wikipedia.org/wiki/Avengers:_Endgame"
+  },
+  {
+   "id": "wp-vingadores-2012",
+   "titulo": "The Avengers (2012 film)",
+   "url": "https://en.wikipedia.org/wiki/The_Avengers_(2012_film)"
+  },
+  {
+   "id": "wp-guerra-civil",
+   "titulo": "Captain America: Civil War",
+   "url": "https://en.wikipedia.org/wiki/Captain_America:_Civil_War"
+  },
+  {
+   "id": "wp-sem-volta",
+   "titulo": "Spider-Man: No Way Home",
+   "url": "https://en.wikipedia.org/wiki/Spider-Man:_No_Way_Home"
+  },
+  {
+   "id": "wp-loki-serie",
+   "titulo": "Loki (TV series)",
+   "url": "https://en.wikipedia.org/wiki/Loki_(TV_series)"
+  },
+  {
+   "id": "wp-deadpool-wolverine",
+   "titulo": "Deadpool & Wolverine",
+   "url": "https://en.wikipedia.org/wiki/Deadpool_%26_Wolverine"
+  },
+  {
+   "id": "wp-x-men-filmes",
+   "titulo": "X-Men (film series)",
+   "url": "https://en.wikipedia.org/wiki/X-Men_(film_series)"
+  },
+  {
+   "id": "wp-aranha-filmes",
+   "titulo": "Spider-Man in film",
+   "url": "https://en.wikipedia.org/wiki/Spider-Man_in_film"
+  },
+  {
+   "id": "wp-era-de-ultron",
+   "titulo": "Avengers: Age of Ultron",
+   "url": "https://en.wikipedia.org/wiki/Avengers:_Age_of_Ultron"
+  },
+  {
+   "id": "wp-pantera-negra",
+   "titulo": "Black Panther (film)",
+   "url": "https://en.wikipedia.org/wiki/Black_Panther_(film)"
+  },
+  {
+   "id": "wp-guardioes",
+   "titulo": "Guardians of the Galaxy (film)",
+   "url": "https://en.wikipedia.org/wiki/Guardians_of_the_Galaxy_(film)"
+  },
+  {
+   "id": "wp-primeiro-vingador",
+   "titulo": "Captain America: The First Avenger",
+   "url": "https://en.wikipedia.org/wiki/Captain_America:_The_First_Avenger"
+  },
+  {
+   "id": "wp-homem-de-ferro",
+   "titulo": "Iron Man (2008 film)",
+   "url": "https://en.wikipedia.org/wiki/Iron_Man_(2008_film)"
+  }
+ ],
+ "obras": [
+  {
+   "id": "mcu",
+   "titulo": "Universo Cinematográfico Marvel",
+   "tipo": "filme",
+   "anos": "2008–",
+   "cont": "mcu"
+  },
+  {
+   "id": "fox",
+   "titulo": "X-Men (filmes da Fox)",
+   "tipo": "filme",
+   "anos": "2000–2020",
+   "cont": "fox-x-men"
+  },
+  {
+   "id": "raimi",
+   "titulo": "Homem-Aranha de Sam Raimi",
+   "tipo": "filme",
+   "anos": "2002–2007",
+   "cont": "raimi"
+  },
+  {
+   "id": "amazing",
+   "titulo": "O Espetacular Homem-Aranha",
+   "tipo": "filme",
+   "anos": "2012–2014",
+   "cont": "amazing"
+  }
+ ],
+ "continuidades": [
+  {
+   "id": "mcu",
+   "nome": "MCU (Terra-616 do cinema)",
+   "canonicidade": "principal"
+  },
+  {
+   "id": "fox-x-men",
+   "nome": "X-Men da Fox (Terra-10005)",
+   "canonicidade": "secundaria"
+  },
+  {
+   "id": "raimi",
+   "nome": "Homem-Aranha de Raimi",
+   "canonicidade": "secundaria"
+  },
+  {
+   "id": "amazing",
+   "nome": "O Espetacular Homem-Aranha",
+   "canonicidade": "secundaria"
+  }
+ ],
+ "generos": [
+  "super-herois",
+  "ficcao-cientifica",
+  "acao"
+ ],
+ "tags": [
+  "tecnologia",
+  "magia",
+  "multiverso"
+ ],
+ "id": "marvel-filmes",
+ "nome": "Marvel nos filmes (MCU e outros)",
+ "criadores": [
+  "Marvel Studios",
+  "Kevin Feige",
+  "20th Century Fox",
+  "Sony Pictures"
+ ],
+ "referencias": {
+  "arcos": [
+   "Fase Um",
+   "Fase Dois",
+   "Fase Três",
+   "Saga do Multiverso"
+  ],
+  "fonte": "wp-mcu-lista",
+  "personagensNomeados": 118,
+  "personagensNomeadosNota": "elencos citados nas páginas dos filmes usados; os outros filmes da lista entram na F05"
+ }
+}

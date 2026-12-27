@@ -1,0 +1,24 @@
+{
+ "sistemas": [
+  {
+   "id": "magia-gg",
+   "nome": "magia e Gears",
+   "recurso": "magia",
+   "regras": [
+    "a magia virou a fonte de energia depois que a tecnologia falhou",
+    "os Gears são feitos combinando magia com humanos e outras criaturas",
+    "Gears de comando, como Justice, controlam os outros"
+   ],
+   "limites": [
+    "Justice foi selada numa prisão dimensional",
+    "armas feitas da lâmina de Nagoriyuki matam imortais"
+   ],
+   "niveis": [],
+   "fontes": [
+    "wp-gg1",
+    "wp-ggst",
+    "sk-ggdr-4"
+   ]
+  }
+ ]
+}

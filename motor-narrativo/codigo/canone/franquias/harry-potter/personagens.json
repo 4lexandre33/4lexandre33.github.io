@@ -1,0 +1,1192 @@
+{
+ "personagens": [
+  {
+   "id": "harry",
+   "nome": "Harry Potter",
+   "papel": "protagonista",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "grifinoria"
+    },
+    {
+     "org": "armada-dumbledore"
+    },
+    {
+     "org": "ordem-fenix"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Ofidioglossia",
+     "sistema": "magia-hp"
+    },
+    {
+     "nome": "Patrono",
+     "sistema": "magia-hp"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "pai",
+     "id": "james"
+    },
+    {
+     "rel": "mãe",
+     "id": "lily"
+    },
+    {
+     "rel": "esposa",
+     "id": "ginny"
+    }
+   ],
+   "fontes": [
+    "wp-hp-serie",
+    "wp-hp1"
+   ],
+   "tracos": [
+    "o menino que sobreviveu"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "ron",
+   "nome": "Ron Weasley",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "grifinoria"
+    },
+    {
+     "org": "armada-dumbledore"
+    }
+   ],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "mãe",
+     "id": "molly"
+    },
+    {
+     "rel": "pai",
+     "id": "arthur"
+    },
+    {
+     "rel": "esposa",
+     "id": "hermione"
+    },
+    {
+     "rel": "irmã",
+     "id": "ginny"
+    }
+   ],
+   "fontes": [
+    "wp-hp-serie"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "hermione",
+   "nome": "Hermione Granger",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "grifinoria"
+    },
+    {
+     "org": "armada-dumbledore"
+    }
+   ],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "marido",
+     "id": "ron"
+    }
+   ],
+   "fontes": [
+    "wp-hp-serie"
+   ],
+   "tracos": [
+    "nascida trouxa"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "dumbledore",
+   "nome": "Alvo Dumbledore",
+   "papel": "mentor",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "hogwarts-org"
+    },
+    {
+     "org": "ordem-fenix"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-hp-serie"
+   ],
+   "tracos": [
+    "diretor de Hogwarts"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "snape",
+   "nome": "Severo Snape",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "hogwarts-org"
+    },
+    {
+     "org": "sonserina"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-hp-serie",
+    "wp-hp6"
+   ],
+   "tracos": [
+    "professor de Poções; o Príncipe Mestiço"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "voldemort",
+   "nome": "Lorde Voldemort (Tom Servolo Riddle)",
+   "papel": "antagonista",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "comensais"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Horcruxes",
+     "sistema": "magia-hp"
+    },
+    {
+     "nome": "Ofidioglossia",
+     "sistema": "magia-hp"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-hp-serie"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "quirrell",
+   "nome": "Quirino Quirrell",
+   "papel": "antagonista",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "hogwarts-org"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-hp-serie",
+    "wp-hp1"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "hagrid",
+   "nome": "Rúbeo Hagrid",
+   "papel": "aliado",
+   "especie": "gigante",
+   "afiliacoes": [
+    {
+     "org": "hogwarts-org"
+    },
+    {
+     "org": "ordem-fenix"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-hp-serie",
+    "wp-hp1"
+   ],
+   "tracos": [
+    "meio-gigante, guarda-caça"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "draco",
+   "nome": "Draco Malfoy",
+   "papel": "rival",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "sonserina"
+    },
+    {
+     "org": "comensais"
+    }
+   ],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "pai",
+     "id": "lucius"
+    },
+    {
+     "rel": "mãe",
+     "id": "narcissa"
+    }
+   ],
+   "fontes": [
+    "wp-hp-serie"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "sirius",
+   "nome": "Sirius Black",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "ordem-fenix"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "transforma-se num cão preto",
+     "sistema": "magia-hp"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-hp-serie",
+    "wp-hp3"
+   ],
+   "tracos": [
+    "padrinho de Harry"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "lupin",
+   "nome": "Remo Lupin",
+   "papel": "aliado",
+   "especie": "lobisomem",
+   "afiliacoes": [
+    {
+     "org": "ordem-fenix"
+    },
+    {
+     "org": "hogwarts-org"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-hp-serie",
+    "wp-hp3"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "pettigrew",
+   "nome": "Pedro Pettigrew (Perebas)",
+   "papel": "antagonista",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "comensais"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "transforma-se num rato",
+     "sistema": "magia-hp"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-hp-serie",
+    "wp-hp3"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "cedric",
+   "nome": "Cedrico Diggory",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "lufa-lufa"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-hp-serie",
+    "wp-hp4"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "crouch-jr",
+   "nome": "Bartô Crouch Jr.",
+   "papel": "antagonista",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "comensais"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-hp-serie",
+    "wp-hp4"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "umbridge",
+   "nome": "Dolores Umbridge",
+   "papel": "antagonista",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "ministerio-org"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-hp-serie",
+    "wp-hp5"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "ginny",
+   "nome": "Gina Weasley",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "grifinoria"
+    },
+    {
+     "org": "armada-dumbledore"
+    }
+   ],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "marido",
+     "id": "harry"
+    },
+    {
+     "rel": "irmão",
+     "id": "ron"
+    }
+   ],
+   "fontes": [
+    "wp-hp-serie",
+    "wp-hp2"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "lily",
+   "nome": "Lílian Potter",
+   "papel": "família",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "filho",
+     "id": "harry"
+    }
+   ],
+   "fontes": [
+    "wp-hp-serie"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "james",
+   "nome": "Tiago Potter",
+   "papel": "família",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "filho",
+     "id": "harry"
+    }
+   ],
+   "fontes": [
+    "wp-hp-serie"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "molly",
+   "nome": "Molly Weasley",
+   "papel": "família",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "ordem-fenix"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-hp-serie",
+    "wp-hp7"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "arthur",
+   "nome": "Arthur Weasley",
+   "papel": "família",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "ordem-fenix"
+    },
+    {
+     "org": "ministerio-org"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-hp5"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "mcgonagall",
+   "nome": "Minerva McGonagall",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "hogwarts-org"
+    },
+    {
+     "org": "grifinoria"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-hp-serie",
+    "wp-hp4"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "vernon",
+   "nome": "Válter Dursley",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-hp1"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "petunia",
+   "nome": "Petúnia Dursley",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-hp1"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "dudley",
+   "nome": "Duda Dursley",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-hp1"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "hedwig",
+   "nome": "Edwiges",
+   "papel": "aliada",
+   "especie": "coruja",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-hp1"
+   ],
+   "tracos": [
+    "coruja de Harry"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "dobby",
+   "nome": "Dobby",
+   "papel": "aliado",
+   "especie": "elfo-domestico",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-hp2",
+    "wp-hp7"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "fred",
+   "nome": "Fred Weasley",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "grifinoria"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-hp2"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "george",
+   "nome": "Jorge Weasley",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "grifinoria"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-hp2"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "lockhart",
+   "nome": "Gilderoy Lockhart",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "hogwarts-org"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-hp2"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "filch",
+   "nome": "Argo Filch",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "hogwarts-org"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-hp2",
+    "wp-hp-magia"
+   ],
+   "tracos": [
+    "aborto"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "myrtle",
+   "nome": "Murta Que Geme",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-hp2"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "fawkes",
+   "nome": "Fawkes",
+   "papel": "aliado",
+   "especie": "fenix",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-hp-serie",
+    "wp-hp2"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "lucius",
+   "nome": "Lúcio Malfoy",
+   "papel": "antagonista",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "comensais"
+    }
+   ],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "filho",
+     "id": "draco"
+    }
+   ],
+   "fontes": [
+    "wp-hp2",
+    "wp-hp5"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "fudge",
+   "nome": "Cornélio Fudge",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "ministerio-org"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-hp3",
+    "wp-hp5"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "bicuço",
+   "nome": "Bicuço",
+   "papel": "aliado",
+   "especie": "hipogrifo",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-hp3"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "moody",
+   "nome": "Alastor \"Olho-Tonto\" Moody",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "ordem-fenix"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-hp4",
+    "wp-hp7"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "fleur",
+   "nome": "Fleur Delacour",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-hp4"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "krum",
+   "nome": "Viktor Krum",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-hp4"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "rita",
+   "nome": "Rita Skeeter",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-hp4"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "karkaroff",
+   "nome": "Igor Karkaroff",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-hp4"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "parvati",
+   "nome": "Parvati Patil",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "grifinoria"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-hp4"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "padma",
+   "nome": "Padma Patil",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-hp4"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "gabrielle",
+   "nome": "Gabrielle Delacour",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-hp4"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "nagini",
+   "nome": "Nagini",
+   "papel": "antagonista",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "comensais"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-hp-serie",
+    "wp-hp5",
+    "wp-hp7"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "neville",
+   "nome": "Neville Longbottom",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "grifinoria"
+    },
+    {
+     "org": "armada-dumbledore"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-hp5",
+    "wp-hp7"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "bellatrix",
+   "nome": "Belatriz Lestrange",
+   "papel": "antagonista",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "comensais"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-hp5",
+    "wp-hp7"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "trelawney",
+   "nome": "Sibila Trelawney",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "hogwarts-org"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "profecia",
+     "sistema": "magia-hp"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-hp5"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "narcissa",
+   "nome": "Narcisa Malfoy",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "filho",
+     "id": "draco"
+    }
+   ],
+   "fontes": [
+    "wp-hp6"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "slughorn",
+   "nome": "Horácio Slughorn",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "hogwarts-org"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-hp6"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "katie",
+   "nome": "Katie Bell",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "grifinoria"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-hp6"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "xenophilius",
+   "nome": "Xenófilo Lovegood",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-hp7"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "crabbe",
+   "nome": "Vicente Crabbe",
+   "papel": "antagonista",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "sonserina"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-hp7"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "rose",
+   "nome": "Rosa Weasley",
+   "papel": "família",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "pai",
+     "id": "ron"
+    },
+    {
+     "rel": "mãe",
+     "id": "hermione"
+    }
+   ],
+   "fontes": [
+    "wp-hp7"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "hugo",
+   "nome": "Hugo Weasley",
+   "papel": "família",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "pai",
+     "id": "ron"
+    },
+    {
+     "rel": "mãe",
+     "id": "hermione"
+    }
+   ],
+   "fontes": [
+    "wp-hp7"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "arabella",
+   "nome": "Arabella Figg",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-hp-magia"
+   ],
+   "tracos": [
+    "aborto"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "newt",
+   "nome": "Newt Scamander",
+   "papel": "protagonista",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-hp-animais"
+   ],
+   "cont": "animais-fantasticos",
+   "genero": "m"
+  },
+  {
+   "id": "grindelwald",
+   "nome": "Gerardo Grindelwald",
+   "papel": "antagonista",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-hp-animais"
+   ],
+   "cont": "animais-fantasticos",
+   "genero": "m"
+  },
+  {
+   "id": "albus-severus",
+   "nome": "Alvo Severo Potter",
+   "papel": "protagonista",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "sonserina"
+    }
+   ],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "pai",
+     "id": "harry"
+    }
+   ],
+   "fontes": [
+    "wp-hp-crianca"
+   ],
+   "cont": "crianca-amaldicoada",
+   "genero": "m"
+  },
+  {
+   "id": "scorpius",
+   "nome": "Escórpio Malfoy",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "sonserina"
+    }
+   ],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "pai",
+     "id": "draco"
+    },
+    {
+     "rel": "mãe",
+     "id": "astoria"
+    }
+   ],
+   "fontes": [
+    "wp-hp-crianca"
+   ],
+   "cont": "crianca-amaldicoada",
+   "genero": "m"
+  },
+  {
+   "id": "delphi",
+   "nome": "Delphi",
+   "papel": "antagonista",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-hp-crianca"
+   ],
+   "cont": "crianca-amaldicoada",
+   "genero": "f"
+  },
+  {
+   "id": "astoria",
+   "nome": "Astória Malfoy",
+   "papel": "família",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-hp-crianca"
+   ],
+   "cont": "crianca-amaldicoada",
+   "genero": "f"
+  },
+  {
+   "id": "amos",
+   "nome": "Amos Diggory",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "filho",
+     "id": "cedric"
+    }
+   ],
+   "fontes": [
+    "wp-hp-crianca"
+   ],
+   "genero": "m"
+  }
+ ]
+}

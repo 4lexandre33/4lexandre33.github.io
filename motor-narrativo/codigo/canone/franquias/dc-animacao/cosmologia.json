@@ -1,0 +1,76 @@
+{
+ "eras": [
+  {
+   "id": "era-quadrinhos",
+   "nome": "Os quadrinhos de origem",
+   "ancora": "antes-da-obra",
+   "ordem": 0,
+   "descricao": "as séries adaptam personagens dos quadrinhos DC",
+   "fontes": [
+    "wp-dcau",
+    "wp-jovens-titas"
+   ]
+  },
+  {
+   "id": "anos-90",
+   "nome": "1992–2000",
+   "ancora": "obra",
+   "ordem": 1,
+   "descricao": "Batman e Superman: as séries animadas",
+   "fontes": [
+    "wp-dcau"
+   ]
+  },
+  {
+   "id": "anos-2000",
+   "nome": "2000–2006",
+   "ancora": "obra",
+   "ordem": 2,
+   "descricao": "Batman do Futuro, Liga da Justiça e Jovens Titãs",
+   "fontes": [
+    "wp-dcau",
+    "wp-jovens-titas"
+   ]
+  },
+  {
+   "id": "anos-2010",
+   "nome": "2010–2024",
+   "ancora": "obra",
+   "ordem": 3,
+   "descricao": "Justiça Jovem e os filmes animados",
+   "fontes": [
+    "wp-justica-jovem",
+    "wp-dcamu"
+   ]
+  }
+ ],
+ "planos": [
+  {
+   "id": "terra-animada",
+   "nome": "Terra de cada série",
+   "descricao": "cada série é um universo próprio",
+   "fontes": [
+    "wp-dcau"
+   ]
+  },
+  {
+   "id": "rann",
+   "nome": "Rann",
+   "descricao": "planeta da missão em Invasão",
+   "fontes": [
+    "wp-justica-jovem"
+   ]
+  }
+ ],
+ "leis": [
+  {
+   "id": "herois-legado",
+   "nome": "o manto passa adiante",
+   "descricao": "o Bruce idoso passa o manto a Terry McGinnis; Dick deixa de ser Robin e vira Asa Noturna",
+   "fontes": [
+    "wp-dcau",
+    "wp-justica-jovem"
+   ]
+  }
+ ]
+}

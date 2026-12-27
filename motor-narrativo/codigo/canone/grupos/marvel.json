@@ -1,0 +1,19 @@
+{
+ "id": "marvel",
+ "nome": "Marvel",
+ "membros": [
+  "marvel",
+  "marvel-filmes",
+  "marvel-animacao",
+  "marvel-manga"
+ ],
+ "fontes": [
+  {
+   "id": "wp-marvel-universo",
+   "titulo": "Marvel Universe — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Marvel_Universe"
+  }
+ ],
+ "pontes": [],
+ "nota": "cada mídia é uma franquia, e cada série, filme ou linha paralela é uma continuidade; a fonte não registra encontros oficiais entre essas mídias"
+}

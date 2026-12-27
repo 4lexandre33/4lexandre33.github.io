@@ -1,0 +1,43 @@
+# Lote Kamen Rider Wizard (2012–2013) (CB-D37). Fontes: Wikipedia e lista de personagens.
+import sys, os; sys.path.insert(0, os.path.dirname(__file__)); from _kr import KRL, KR, regras, lugares
+S='wp-kr-wizard'; LC='wp-kr-wizard-personagens'
+L=KRL('kamen-rider-wizard','Kamen Rider Wizard',S,'https://en.wikipedia.org/wiki/Kamen_Rider_Wizard','Kamen Rider Wizard — Wikipedia','heisei','2012–2013')
+L.src(LC,'List of Kamen Rider Wizard characters — Wikipedia','https://en.wikipedia.org/wiki/List_of_Kamen_Rider_Wizard_characters')
+L.plano('submundo','Submundo','a mente de um Portador, onde se luta contra o Fantasma interior',LC)
+L.plano('terra-magica','Terra Mágica e o Mundo dentro da Pedra Mágica','mundos alternativos',LC)
+L.lei('sabbath','Sabbath','ritual que usa Fantasmas e Portadores para reviver os mortos',LC)
+L.esp('fantasma','Fantasma','monstro nascido de um Portador',LC); L.esp('portador','Portador','humano com potencial mágico que pode virar Fantasma',LC)
+L.sis('poderes-kamen-rider-wizard','magia dos anéis','mana',['Haruto usa Wizard Rings, a mana dos Fantasmas e o laço com WizarDragon','o poder de Kosuke vem de Beast Chimera'],['as formas Dragon precisam da cooperação de WizarDragon','Beast Chimera precisa ser alimentada com Fantasmas ou frutas, senão devora Kosuke','a magia pode ser perdida'],['Style','Dragon Style','All Dragon','Hyper'],LC)
+L.lugar('omokagedo','Omokagedo',f=LC); L.lugar('donut-hungry','Donut Shop Hungry',f=LC); L.lugar('toriizaka','Delegacia de Toriizaka',f=LC); L.lugar('kirimine','Universidade Kirimine',f=LC); L.lugar('submundo-l','Submundo',f=LC)
+for i,n,l in [('fantasmas-org','os Fantasmas de Wiseman',['fueki']),('secao-zero','Seção Zero',['kizaki']),('policia','polícia de Toriizaka',['rinko'])]: L.org(i,n,None,l,LC)
+L.fem=set('koyomi rinko mayu medusa'.split())
+L.elenco([('haruto','Haruto Soma (Wizard)','herói',[],'portador'),('koyomi','Koyomi','aliado',[]),('fueki','Sou Fueki (Wiseman, Mago Branco)','vilão',['fantasmas-org']),('wizardragon','WizarDragon','aliado',[],'fantasma'),('kosuke','Kosuke Nito (Beast)','herói',[]),('chimera','Beast Chimera','aliado',[],'fantasma'),('rinko','Rinko Daimon','aliado',['policia']),('shunpei','Shunpei Nara','aliado',[]),('wajima','Shigeru Wajima','aliado',[]),
+ ('yu','Yu Kamimura','aliado',[]),('kizaki','Masanori Kizaki','neutro',['secao-zero']),('mayu','Mayu Inamori','aliado',['policia'],'portador'),('yuzuru','Yuzuru Iijima','neutro',[],'portador'),('yamamoto','Masahiro Yamamoto','neutro',[],'portador'),('takigawa','Sora Takigawa (Gremlin)','vilão',['fantasmas-org'],'fantasma'),('medusa','Medusa','vilão',['fantasmas-org'],'fantasma'),('phoenix','Phoenix','vilão',['fantasmas-org'],'fantasma'),('kazuya','Kazuya Shinozaki','neutro',[]),('amadum','Amadum','vilão',[])],[S,LC])
+L.linha('O mago da esperança',[
+ ('ev-futebol','Haruto Soma larga o futebol profissional depois de machucar o melhor amigo, Kazuya Shinozaki, num teste',['haruto','kazuya'],['culpa-por-morte','queda-em-desgraca']),
+ ('ev-sabbath','Sou Fueki rapta Portadores para reviver a filha morta, Koyomi, no primeiro Sabbath, mas o ritual cria Fantasmas',['fueki','koyomi'],['morte-de-filho','alquimia-proibida']),
+ ('ev-wizard','Haruto resiste ao Fantasma interior, WizarDragon, e vira Kamen Rider; Fueki, como Mago Branco, lhe dá os poderes',['haruto','wizardragon','fueki'],['despertar-de-poder','identidade-do-vilao']),
+ ('ev-beast','Kosuke Nito faz sem saber um pacto com Beast Chimera e vira Kamen Rider Beast',['kosuke','chimera'],['negociacao','maldicao']),
+ ('ev-magos','como Wiseman, Fueki faz lavagem cerebral em Yuzuru Iijima e Masahiro Yamamoto e os torna Magos para um segundo Sabbath',['fueki','yuzuru','yamamoto'],['vilao-revela-plano']),
+ ('ev-medusa','Wiseman mata Medusa, os disfarces de Fueki são expostos, e Kosuke e Chimera frustram o segundo Sabbath',['fueki','medusa','kosuke','chimera'],['traicao-da-organizacao','mascara-caida'],None,[('medusa','vivo',False)]),
+ ('ev-takigawa','Sora Takigawa engana e mata Fueki e tira a Pedra Filosofal de Koyomi, matando-a de novo',['takigawa','fueki','koyomi'],['traicao-da-organizacao','morte-do-amor'],None,[('fueki','vivo',False),('koyomi','vivo',False)]),
+ ('ev-pedra','Haruto vence Takigawa e fica com a Pedra Filosofal, que depois esconde na Koyomi de seu Submundo',['haruto','takigawa'],['primeira-vitoria','segredo-guardado'],None,[('takigawa','vivo',False)]),
+ ('ev-mayu','Mayu Inamori se volta contra Wiseman, fica do lado de Haruto e entra na polícia com Rinko',['mayu','rinko','haruto'],['rival-deserta']),
+ ('ev-final','no final, Shunpei vira aprendiz de Wajima, e Kosuke toma Yuzuru como aprendiz e parte atrás de Chimera',['shunpei','wajima','kosuke','yuzuru'],['treino-com-mestre','viagem-obrigatoria'])],[S,LC])
+g=L.gat
+g('pai-que-revive','o pai que quer reviver a filha',3,'um pai sacrifica outros num ritual para trazer a filha de volta',['morte-de-filho','alquimia-proibida'],['ev-sabbath','ev-takigawa'])
+g('monstro-interior','o monstro interior',3,'o herói domina o monstro dentro de si e usa o poder dele',['maldicao','despertar-de-poder'],['ev-wizard'])
+g('mentor-e-vilao','o mentor que é o vilão',3,'quem deu os poderes ao herói é o chefe dos inimigos',['identidade-do-vilao','mascara-caida'],['ev-wizard','ev-medusa'])
+g('pacto-faminto','o pacto faminto',3,'o poder vem de uma criatura que devora o herói se não for alimentada',['negociacao','maldicao'],['ev-beast'])
+g('traidor-final','o traidor final',3,'um subordinado mata o chefe e toma o prêmio',['traicao-da-organizacao'],['ev-takigawa'])
+L.entrada('portador-salvo','ser um Portador salvo por Haruto',['insercao','reencarnacao'],'ev-wizard')
+L.entrada('freguês-omokagedo','frequentar a loja Omokagedo de Wajima',['insercao'],'ev-wizard')
+L.entrada('corpo-de-haruto','ser Haruto Soma no Sabbath',['transmigracao'],'ev-sabbath',corpo='haruto')
+L.termos([('portador-t','Portador','Gate','humano com potencial mágico'),('fantasma-t','Fantasma','Phantom','monstro nascido de um Portador'),('sabbath-t','Sabbath','Sabbath','ritual para reviver os mortos'),('pedra-filosofal','Pedra Filosofal','Philosopher\'s Stone','fonte de poder que revive ou mata'),('submundo-t','Submundo','Underworld','a mente de um Portador'),('fantasma-interior','Fantasma interior','Inner Phantom','o monstro dentro de um Portador'),('wizard-ring','Wizard Ring','Wizard Ring','anel que dá um poder ou forma'),
+ ('anel-transformacao','Anel de Transformação','Transformation Ring','anel que aciona a transformação'),('wizardriver','WizarDriver','WizarDriver','o cinto de Haruto'),('style','Style','Style','uma forma alternativa'),('dragon-style','Dragon Style','Dragon Style','Style movido por WizarDragon'),('all-dragon','All Dragon','All Dragon','a superforma combinada'),('mage','Mago','Mage','forma de Rider em série dos magos'),('carbuncle','Carbuncle','Carbuncle','Fantasma artificial usado para criar Wiseman'),('dragorise','Dragorise','Dragorise','anel que invoca WizarDragon'),
+ ('chimarise','Chimarise','Chimarise','anel que invoca Beast Chimera'),('beast-driver','Beast Driver','Beast Driver','o cinto de Kosuke'),('manto','Manto','Mantle','capa de animal de Kosuke'),('hyper-t','Hyper Form','Hyper Form','a forma final de Kosuke'),('akumaizer','Akumaizer','Akumaizer','clã demoníaco vencido pelos Riders'),('secao-zero-t','Seção Zero','Section Zero','unidade secreta da polícia'),('strike-wizard','Strike Wizard','Strike Wizard','o chute final de Haruto')],[S,LC])
+regras(L,{'sobrenatural':'sim: magia, Fantasmas nascidos do desespero dos Portadores e rituais como o Sabbath','fonte-do-poder':'a mana, usada pelos Wizard Rings, e os Fantasmas interiores como WizarDragon e Beast Chimera',
+ 'aquisicao':'Haruto domina o Fantasma interior durante o Sabbath; Kosuke faz um pacto com Chimera; os Magos usam formas em série','custo':'Chimera devora Kosuke se não for alimentada; o Sabbath mata Portadores para criar Fantasmas','limites':'as formas Dragon precisam de WizarDragon; a magia pode ser perdida; os Fantasmas só se regeneram com mana suficiente',
+ 'quem-pode':'os Portadores que resistem ao Fantasma interior','heranca':'Kosuke e Wajima tomam aprendizes no final','tecnologia':'anéis mágicos feitos por Wajima e os cintos WizarDriver e Beast Driver',
+ 'morte':'a Pedra Filosofal mantém Koyomi meio viva; tirá-la a mata de novo; Medusa e Fueki morrem','tempo-e-dimensoes':'há o Submundo, a Terra Mágica e o Mundo dentro da Pedra Mágica','divindades':'a fonte não descreve deuses; Amadum governa o mundo da Pedra Mágica','especies':'humanos, Portadores e Fantasmas'},[S,LC])
+L.nomeados(19); L.fechar()

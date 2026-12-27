@@ -174,6 +174,44 @@
   ]
  },
  {
+  "id": "blade-and-soul",
+  "nome": "Blade & Soul",
+  "planos": [
+   "Reino Terreno",
+   "Reino Espiritual"
+  ],
+  "eras": [
+   {
+    "id": "era-quatro-deuses",
+    "nome": "Os Quatro Deuses",
+    "ancora": "antes-da-obra",
+    "primeiro": "as quatro raças, Gon, Jin, Yun e Lyn, nascem dos Quatro Símbolos do folclore chinês",
+    "eventos": 1
+   },
+   {
+    "id": "era-hongmoon",
+    "nome": "A Escola Hongmoon",
+    "ancora": "obra",
+    "primeiro": "Mestre Hong dá o Tomo Marcial a Cricket, que vira aluno formal da Escola Hongmoon depois de só três anos",
+    "eventos": 5
+   },
+   {
+    "id": "era-vinganca",
+    "nome": "A vingança",
+    "ancora": "obra",
+    "primeiro": "a Vila do Bambu é atacada",
+    "eventos": 5
+   },
+   {
+    "id": "era-mestre",
+    "nome": "O novo mestre Hongmoon",
+    "ancora": "depois-da-obra",
+    "primeiro": "Jinsoyun é derrotada no fim do Ato 4; a pedido de Jiwan, ela é limpa do chi negro, volta a ser criança e é criada no Caminho Hongmoon",
+    "eventos": 5
+   }
+  ]
+ },
+ {
   "id": "bleach",
   "nome": "Bleach",
   "planos": [
@@ -367,6 +405,175 @@
     "ancora": "depois-da-obra",
     "primeiro": "Spike, ferido de morte, vê Julia, desce as escadas rumo ao sol nascente e cai; o destino dele nunca foi confirmado",
     "eventos": 1
+   }
+  ]
+ },
+ {
+  "id": "dc",
+  "nome": "DC (quadrinhos)",
+  "planos": [
+   "Nova Terra / Terra Principal",
+   "Multiverso DC",
+   "Força de Aceleração",
+   "Multiverso Sombrio",
+   "Quarto Mundo"
+  ],
+  "eras": [
+   {
+    "id": "era-presenca",
+    "nome": "A Presença e os Monitores",
+    "ancora": "antes-da-obra",
+    "primeiro": "a Presença cria toda a realidade, e os Monitores passam a reger o multiverso",
+    "eventos": 1
+   },
+   {
+    "id": "era-ouro",
+    "nome": "Era de Ouro (1940)",
+    "ancora": "antes-da-obra",
+    "primeiro": "a Sociedade da Justiça estreia (1940)",
+    "eventos": 1
+   },
+   {
+    "id": "pre-crise",
+    "nome": "Era de Prata e o multiverso (1960–1985)",
+    "ancora": "obra",
+    "primeiro": "Superman, Batman, Mulher-Maravilha, Aquaman, Flash, Lanterna Verde e Caçador de Marte fundam a Liga da Justiça na montanha de Happy Harbor (1960)",
+    "eventos": 5
+   },
+   {
+    "id": "nova-terra",
+    "nome": "Nova Terra (1985–2011)",
+    "ancora": "obra",
+    "primeiro": "o Antimonitor funde o multiverso; Supergirl e Barry Allen morrem (1985–86)",
+    "eventos": 20
+   },
+   {
+    "id": "novos-52",
+    "nome": "Novos 52 (2011–2016)",
+    "ancora": "obra",
+    "primeiro": "o Flash altera a história, e o conserto leva aos Novos 52, com Ciborgue entre os fundadores da Liga (2011)",
+    "eventos": 8
+   },
+   {
+    "id": "renascimento",
+    "nome": "Renascimento em diante (2016–2026)",
+    "ancora": "obra",
+    "primeiro": "os títulos voltam ao número 1, e uma parte perdida do Universo DC é revelada (2016)",
+    "eventos": 10
+   }
+  ]
+ },
+ {
+  "id": "dc-animacao",
+  "nome": "DC em animação",
+  "planos": [
+   "Terra de cada série",
+   "Rann"
+  ],
+  "eras": [
+   {
+    "id": "era-quadrinhos",
+    "nome": "Os quadrinhos de origem",
+    "ancora": "antes-da-obra",
+    "primeiro": null,
+    "eventos": 0
+   },
+   {
+    "id": "anos-90",
+    "nome": "1992–2000",
+    "ancora": "obra",
+    "primeiro": "Batman: A Série Animada (1992) começa a franquia, com Alfred, Gordon, Robin, Batgirl e vilões como Coringa, Arlequina, Hera Venenosa e Sr. Frio",
+    "eventos": 3
+   },
+   {
+    "id": "anos-2000",
+    "nome": "2000–2006",
+    "ancora": "obra",
+    "primeiro": "o Bruce idoso passa o manto a Terry McGinnis, o Batman do futuro (1999)",
+    "eventos": 4
+   },
+   {
+    "id": "anos-2010",
+    "nome": "2010–2024",
+    "ancora": "obra",
+    "primeiro": "Liga da Justiça vs. os Cinco Fatais (2019) continua a Liga da Justiça Sem Limites",
+    "eventos": 2
+   }
+  ]
+ },
+ {
+  "id": "dc-filmes",
+  "nome": "DC nos filmes (DCEU, DCU e outros)",
+  "planos": [
+   "Terra do DCEU",
+   "multiverso",
+   "universo de bolso"
+  ],
+  "eras": [
+   {
+    "id": "era-mitos",
+    "nome": "Os mitos antigos",
+    "ancora": "antes-da-obra",
+    "primeiro": null,
+    "eventos": 0
+   },
+   {
+    "id": "primeira-guerra",
+    "nome": "Primeira Guerra Mundial",
+    "ancora": "obra",
+    "primeiro": "na Primeira Guerra Mundial, Diana de Themyscira entra no mundo dos homens",
+    "eventos": 1
+   },
+   {
+    "id": "guerra-fria",
+    "nome": "Anos 1980",
+    "ancora": "obra",
+    "primeiro": "nos anos 1980, Diana enfrenta Maxwell Lord e a Mulher-Leopardo",
+    "eventos": 1
+   },
+   {
+    "id": "dceu",
+    "nome": "DCEU (2013–2023)",
+    "ancora": "obra",
+    "primeiro": "Superman descobre se seus poderes servem para manter a paz ou conquistar e luta contra Zod em Metrópolis (2013)",
+    "eventos": 16
+   },
+   {
+    "id": "dcu",
+    "nome": "DCU (desde 2025)",
+    "ancora": "obra",
+    "primeiro": null,
+    "eventos": 0
+   }
+  ]
+ },
+ {
+  "id": "dc-manga",
+  "nome": "DC em mangá",
+  "planos": [
+   "Japão feudal"
+  ],
+  "eras": [
+   {
+    "id": "era-gotham",
+    "nome": "Gotham do presente",
+    "ancora": "antes-da-obra",
+    "primeiro": null,
+    "eventos": 0
+   },
+   {
+    "id": "japao-feudal",
+    "nome": "Japão feudal",
+    "ancora": "obra",
+    "primeiro": "no Asilo Arkham, Batman é pego pelo Motor do Terremoto de Grodd e cai no Japão feudal",
+    "eventos": 10
+   },
+   {
+    "id": "gotham-futura",
+    "nome": "Gotham futurista",
+    "ancora": "obra",
+    "primeiro": null,
+    "eventos": 0
    }
   ]
  },
@@ -593,6 +800,89 @@
     "nome": "Epílogo",
     "ancora": "depois-da-obra",
     "primeiro": "Hohenheim morre no túmulo de Trisha; Lin vira imperador de Xing; Olivier assume o governo; Ed e Winry se casam",
+    "eventos": 1
+   }
+  ]
+ },
+ {
+  "id": "guilty-gear",
+  "nome": "Guilty Gear",
+  "planos": [
+   "a Terra depois das Cruzadas",
+   "prisão dimensional"
+  ],
+  "eras": [
+   {
+    "id": "era-revivescencia",
+    "nome": "O Alvorecer da Revivescência",
+    "ancora": "antes-da-obra",
+    "primeiro": "por volta de 2000, a tecnologia moderna falha, e os \"apóstolos\" trazem a magia como nova energia",
+    "eventos": 2
+   },
+   {
+    "id": "era-cruzadas",
+    "nome": "As Cruzadas",
+    "ancora": "antes-da-obra",
+    "primeiro": "os Gears se voltam contra a humanidade e começam as Cruzadas",
+    "eventos": 2
+   },
+   {
+    "id": "era-torneios",
+    "nome": "Os torneios (2180–2181)",
+    "ancora": "obra",
+    "primeiro": "em 2180, Testament começa a reviver Justice, e a União das Nações responde com um torneio",
+    "eventos": 10
+   },
+   {
+    "id": "era-illyria",
+    "nome": "Illyria e o Homem (2185–2187)",
+    "ancora": "obra",
+    "primeiro": "em 2185, Sol viaja com o jovem guerreiro Sin",
+    "eventos": 7
+   },
+   {
+    "id": "era-strive",
+    "nome": "Strive e depois",
+    "ancora": "obra",
+    "primeiro": "três semanas depois da queda de Ariels, I-No liberta Happy Chaos; Asuka se entrega ao presidente Vernon para ir à cúpula do G4",
+    "eventos": 6
+   }
+  ]
+ },
+ {
+  "id": "harry-potter",
+  "nome": "Harry Potter",
+  "planos": [
+   "o mundo dos trouxas",
+   "o mundo bruxo"
+  ],
+  "eras": [
+   {
+    "id": "era-grindelwald",
+    "nome": "A era de Grindelwald (1926–1945)",
+    "ancora": "antes-da-obra",
+    "primeiro": null,
+    "eventos": 0
+   },
+   {
+    "id": "era-primeira-guerra",
+    "nome": "A primeira queda de Voldemort",
+    "ancora": "antes-da-obra",
+    "primeiro": "Voldemort mata Lily e James Potter; o sacrifício de Lily protege o bebê Harry",
+    "eventos": 1
+   },
+   {
+    "id": "era-hogwarts",
+    "nome": "Os anos de Harry em Hogwarts (1991–1998)",
+    "ancora": "obra",
+    "primeiro": "em 1991, no aniversário de onze anos, Hagrid conta a Harry, que vive com os Dursley, que ele é bruxo e o convida para Hogwarts",
+    "eventos": 44
+   },
+   {
+    "id": "era-dezenove-anos",
+    "nome": "Dezenove anos depois",
+    "ancora": "depois-da-obra",
+    "primeiro": "dezenove anos depois, Harry e Gina têm três filhos, Ron e Hermione têm Rosa e Hugo, e as famílias levam as crianças ao trem de Hogwarts",
     "eventos": 1
    }
   ]
@@ -955,6 +1245,196 @@
   ]
  },
  {
+  "id": "marvel",
+  "nome": "Marvel (quadrinhos)",
+  "planos": [
+   "Terra-616",
+   "Multiverso"
+  ],
+  "eras": [
+   {
+    "id": "era-cosmica",
+    "nome": "O Omniverso e os Celestiais",
+    "ancora": "antes-da-obra",
+    "primeiro": "os Celestiais fazem experiências com os primeiros humanos e criam Eternos, Deviantes e mutantes",
+    "eventos": 1
+   },
+   {
+    "id": "era-timely",
+    "nome": "Era Timely (1939–1950s)",
+    "ancora": "antes-da-obra",
+    "primeiro": "estreiam o Tocha Humana e Namor (1939) e o Capitão América (1941)",
+    "eventos": 1
+   },
+   {
+    "id": "era-prata",
+    "nome": "Era de Prata (1961–1970)",
+    "ancora": "obra",
+    "primeiro": "o Quarteto Fantástico se forma (1961), o primeiro grupo moderno de super-heróis da Marvel",
+    "eventos": 6
+   },
+   {
+    "id": "era-bronze",
+    "nome": "Bronze e os anos 1980",
+    "ancora": "obra",
+    "primeiro": "a Terra é arrastada para a guerra Kree-Skrull, com Vingadores, Quarteto Fantástico, Capitão Marvel e Inumanos (1971)",
+    "eventos": 7
+   },
+   {
+    "id": "era-90",
+    "nome": "Anos 1990",
+    "ancora": "obra",
+    "primeiro": "Thanos usa as Joias do Infinito para virar o Ser Supremo, buscando a Senhora Morte (1991)",
+    "eventos": 4
+   },
+   {
+    "id": "era-heroica",
+    "nome": "Da Queda dos Vingadores ao Cerco (2004–2012)",
+    "ancora": "obra",
+    "primeiro": "a Feiticeira Escarlate ataca os Vingadores e mata vários membros (2004)",
+    "eventos": 10
+   },
+   {
+    "id": "era-recente",
+    "nome": "De Infinito a Rainha de Preto (2013–2026)",
+    "ancora": "obra",
+    "primeiro": "Thanos ataca a Terra enquanto os Vingadores lutam contra os Construtores (2013)",
+    "eventos": 13
+   }
+  ]
+ },
+ {
+  "id": "marvel-animacao",
+  "nome": "Marvel em animação",
+  "planos": [
+   "Terra de cada série",
+   "os Nove Reinos"
+  ],
+  "eras": [
+   {
+    "id": "era-quadrinhos",
+    "nome": "Os quadrinhos de origem",
+    "ancora": "antes-da-obra",
+    "primeiro": null,
+    "eventos": 0
+   },
+   {
+    "id": "anos-90",
+    "nome": "Anos 1990",
+    "ancora": "obra",
+    "primeiro": "conspiradores humanos constroem Sentinelas para exterminar mutantes; Morfo morre e Fera é preso",
+    "eventos": 6
+   },
+   {
+    "id": "anos-2000",
+    "nome": "Fim dos anos 2000 e 2010",
+    "ancora": "obra",
+    "primeiro": null,
+    "eventos": 0
+   },
+   {
+    "id": "anos-2020",
+    "nome": "Anos 2020",
+    "ancora": "obra",
+    "primeiro": "um ano depois, Xavier quase morto vai ao Império Shi'ar, e pelo testamento dele Magneto passa a liderar os X-Men",
+    "eventos": 5
+   }
+  ]
+ },
+ {
+  "id": "marvel-filmes",
+  "nome": "Marvel nos filmes (MCU e outros)",
+  "planos": [
+   "Terra-616 (MCU)",
+   "Terra-10005",
+   "Reino Quântico",
+   "o Vazio",
+   "Dimensão Espelho"
+  ],
+  "eras": [
+   {
+    "id": "era-antiga",
+    "nome": "Antes dos heróis",
+    "ancora": "antes-da-obra",
+    "primeiro": "um guerreiro come a erva-coração, une quatro das cinco tribos e funda Wakanda, que esconde sua riqueza",
+    "eventos": 1
+   },
+   {
+    "id": "era-guerra",
+    "nome": "Segunda Guerra Mundial",
+    "ancora": "antes-da-obra",
+    "primeiro": "Johann Schmidt, líder da Hidra, toma o Tesseract na Noruega ocupada (1942)",
+    "eventos": 4
+   },
+   {
+    "id": "fase-1",
+    "nome": "Fase Um (2008–2012)",
+    "ancora": "obra",
+    "primeiro": "os Dez Anéis capturam Tony no Afeganistão; ele e Yinsen constroem a primeira armadura, e Yinsen morre na fuga",
+    "eventos": 6
+   },
+   {
+    "id": "fase-2",
+    "nome": "Fase Dois (2013–2015)",
+    "ancora": "obra",
+    "primeiro": "Quill, Gamora, Drax, Rocket e Groot se unem contra Ronan; Groot se sacrifica e brota de novo como muda, e Ronan é destruído pela Joia do Poder",
+    "eventos": 5
+   },
+   {
+    "id": "fase-3",
+    "nome": "Fase Três (2016–2019)",
+    "ancora": "obra",
+    "primeiro": "em Lagos, um desvio dos poderes de Wanda mata agentes wakandanos, e a ONU prepara os Acordos de Sokovia",
+    "eventos": 13
+   },
+   {
+    "id": "saga-multiverso",
+    "nome": "Saga do Multiverso (2021–)",
+    "ancora": "obra",
+    "primeiro": "a AVT prende o Loki variante que fugiu com o Tesseract em 2012 e o põe para caçar Sylvie",
+    "eventos": 10
+   }
+  ]
+ },
+ {
+  "id": "marvel-manga",
+  "nome": "Marvel em mangá",
+  "planos": [
+   "Terra-70019",
+   "Japão do Marvel Anime"
+  ],
+  "eras": [
+   {
+    "id": "era-quadrinhos",
+    "nome": "Os quadrinhos de origem",
+    "ancora": "antes-da-obra",
+    "primeiro": null,
+    "eventos": 0
+   },
+   {
+    "id": "era-70",
+    "nome": "1970–1971",
+    "ancora": "obra",
+    "primeiro": "numa demonstração de ciências, uma aranha radioativa pica o tímido Yu Komori",
+    "eventos": 6
+   },
+   {
+    "id": "era-90",
+    "nome": "1994",
+    "ancora": "obra",
+    "primeiro": null,
+    "eventos": 0
+   },
+   {
+    "id": "era-madhouse",
+    "nome": "2010–2011",
+    "ancora": "obra",
+    "primeiro": null,
+    "eventos": 0
+   }
+  ]
+ },
+ {
   "id": "matrix",
   "nome": "Matrix",
   "planos": [
@@ -1028,6 +1508,50 @@
     "ancora": "depois-da-obra",
     "primeiro": "dez mil anos depois Yukiteru e a Yuno do terceiro mundo se reencontram como deuses",
     "eventos": 1
+   }
+  ]
+ },
+ {
+  "id": "mushoku-tensei",
+  "nome": "Mushoku Tensei",
+  "planos": [
+   "o mundo de Mushoku Tensei"
+  ],
+  "eras": [
+   {
+    "id": "era-guerras",
+    "nome": "As guerras entre humanos e demônios",
+    "ancora": "antes-da-obra",
+    "primeiro": "depois da Segunda Grande Guerra entre humanos e demônios, o Deus da Técnica nomeia os Sete Grandes Poderes",
+    "eventos": 2
+   },
+   {
+    "id": "era-infancia",
+    "nome": "A infância de Rudeus",
+    "ancora": "obra",
+    "primeiro": "um homem sem emprego morre atropelado e renasce como Rudeus Greyrat; Roxy aceita ensiná-lo ao vê-lo lançar magia sem encantamento",
+    "eventos": 6
+   },
+   {
+    "id": "era-retorno",
+    "nome": "A volta para casa",
+    "ancora": "obra",
+    "primeiro": "o Deus Humano aparece num sonho; Rudeus acorda com Eris no Continente Demoníaco, e Ruijerd os salva; a calamidade arrasa a região e espalha centenas de milhares de pessoas",
+    "eventos": 13
+   },
+   {
+    "id": "era-universidade",
+    "nome": "Ranoa e o labirinto",
+    "ancora": "obra",
+    "primeiro": "abalado pela partida de Eris, Rudeus entra no grupo Counter Arrow no norte e, depois da morte de Mimir, segue com o Stepped Leader de Soldat",
+    "eventos": 12
+   },
+   {
+    "id": "era-orsted",
+    "nome": "A aliança com Orsted",
+    "ancora": "depois-da-obra",
+    "primeiro": "Orsted avisa que o Deus Humano causará a morte de quem Rudeus ama; Rudeus jura lealdade a Orsted em troca da segurança da família e se reconcilia com Eris",
+    "eventos": 2
    }
   ]
  },

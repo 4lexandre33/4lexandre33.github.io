@@ -1,0 +1,39 @@
+{
+ "entradas": [
+  {
+   "id": "heroi-novo-dc",
+   "nome": "surgir como herói novo na época da fundação da Liga",
+   "modos": [
+    "insercao",
+    "reencarnacao"
+   ],
+   "quando": "ev-liga",
+   "fontes": [
+    "wp-dc-universo"
+   ]
+  },
+  {
+   "id": "morador-gotham",
+   "nome": "ser morador de Gotham durante a Queda do Morcego",
+   "modos": [
+    "insercao"
+   ],
+   "quando": "ev-knightfall",
+   "fontes": [
+    "wp-dc-universo"
+   ]
+  },
+  {
+   "id": "corpo-de-dick",
+   "nome": "ser Dick Grayson antes do Ponto de Ignição",
+   "modos": [
+    "transmigracao"
+   ],
+   "quando": "ev-lugar-solitario",
+   "corpo": "dick",
+   "fontes": [
+    "wp-dc-universo"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,114 @@
+{
+ "eras": [
+  {
+   "id": "era-cosmica",
+   "nome": "O Omniverso e os Celestiais",
+   "ancora": "antes-da-obra",
+   "ordem": 1,
+   "descricao": "o Ser Acima de Todos teria criado o Multiverso; o Tribunal Vivo mantém o equilíbrio; os Celestiais fazem experiências com os primeiros humanos",
+   "fontes": [
+    "wp-marvel-universo"
+   ]
+  },
+  {
+   "id": "era-timely",
+   "nome": "Era Timely (1939–1950s)",
+   "ancora": "antes-da-obra",
+   "ordem": 2,
+   "descricao": "estreiam o Tocha Humana, Namor e o Capitão América",
+   "fontes": [
+    "wp-marvel-comics"
+   ]
+  },
+  {
+   "id": "era-prata",
+   "nome": "Era de Prata (1961–1970)",
+   "ancora": "obra",
+   "ordem": 3,
+   "descricao": "o Quarteto Fantástico, os Vingadores e os X-Men",
+   "fontes": [
+    "wp-marvel-comics",
+    "wp-vingadores",
+    "wp-x-men"
+   ]
+  },
+  {
+   "id": "era-bronze",
+   "nome": "Bronze e os anos 1980",
+   "ancora": "obra",
+   "ordem": 4,
+   "descricao": "a Guerra Kree-Skrull, as Guerras Secretas e as sagas mutantes",
+   "fontes": [
+    "wp-marvel-eventos",
+    "wp-marvel-comics"
+   ]
+  },
+  {
+   "id": "era-90",
+   "nome": "Anos 1990",
+   "ancora": "obra",
+   "ordem": 5,
+   "descricao": "a Manopla do Infinito, a Era do Apocalipse e Heroes Reborn",
+   "fontes": [
+    "wp-marvel-eventos",
+    "wp-marvel-comics"
+   ]
+  },
+  {
+   "id": "era-heroica",
+   "nome": "Da Queda dos Vingadores ao Cerco (2004–2012)",
+   "ancora": "obra",
+   "ordem": 6,
+   "descricao": "Dinastia M, Guerra Civil, Invasão Secreta",
+   "fontes": [
+    "wp-marvel-eventos"
+   ]
+  },
+  {
+   "id": "era-recente",
+   "nome": "De Infinito a Rainha de Preto (2013–2026)",
+   "ancora": "obra",
+   "ordem": 7,
+   "descricao": "as Guerras Secretas de 2015, Krakoa e os eventos mais recentes",
+   "fontes": [
+    "wp-marvel-eventos"
+   ]
+  }
+ ],
+ "planos": [
+  {
+   "id": "terra-616",
+   "nome": "Terra-616",
+   "descricao": "a continuidade principal, centrada em Nova York",
+   "fontes": [
+    "wp-marvel-universo"
+   ]
+  },
+  {
+   "id": "multiverso",
+   "nome": "Multiverso",
+   "descricao": "incontáveis continuidades paralelas, definidas pelo que as diferencia da Terra-616",
+   "fontes": [
+    "wp-marvel-universo"
+   ]
+  }
+ ],
+ "leis": [
+  {
+   "id": "linha-flutuante",
+   "nome": "linha do tempo flutuante",
+   "descricao": "a Marvel usa uma cronologia flutuante para manter as histórias contemporâneas",
+   "fontes": [
+    "wp-marvel-universo"
+   ]
+  },
+  {
+   "id": "gene-x",
+   "nome": "gene X",
+   "descricao": "os mutantes nascem com o gene X, que dá poderes em geral na puberdade",
+   "fontes": [
+    "wp-x-men"
+   ]
+  }
+ ]
+}

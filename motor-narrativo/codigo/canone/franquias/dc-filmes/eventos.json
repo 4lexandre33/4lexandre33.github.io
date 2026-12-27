@@ -1,0 +1,735 @@
+{
+ "eventos": [
+  {
+   "id": "ev-ww",
+   "titulo": "na Primeira Guerra Mundial, Diana de Themyscira entra no mundo dos homens",
+   "ordem": 1,
+   "era": "primeira-guerra",
+   "participantes": [
+    "wonder-woman"
+   ],
+   "causas": [],
+   "gatilhos": [
+    "estrangeiro-chega",
+    "guerra-declarada"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-dceu"
+   ],
+   "arco": "arco-liga",
+   "lugar": "themyscira"
+  },
+  {
+   "id": "ev-ww84",
+   "titulo": "nos anos 1980, Diana enfrenta Maxwell Lord e a Mulher-Leopardo",
+   "ordem": 2,
+   "era": "guerra-fria",
+   "participantes": [
+    "wonder-woman",
+    "maxwell",
+    "cheetah"
+   ],
+   "causas": [
+    "ev-ww"
+   ],
+   "gatilhos": [
+    "vilao-revela-plano"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-dceu"
+   ],
+   "arco": "arco-expansao"
+  },
+  {
+   "id": "ev-homem-aco",
+   "titulo": "Superman descobre se seus poderes servem para manter a paz ou conquistar e luta contra Zod em Metrópolis (2013)",
+   "ordem": 10,
+   "era": "dceu",
+   "participantes": [
+    "superman",
+    "zod",
+    "jonathan",
+    "martha",
+    "lois"
+   ],
+   "causas": [
+    "ev-ww"
+   ],
+   "gatilhos": [
+    "estrangeiro-chega",
+    "despertar-de-poder"
+   ],
+   "muda": [
+    {
+     "personagem": "zod",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-dceu",
+    "wp-batman-v-superman"
+   ],
+   "arco": "arco-liga",
+   "lugar": "metropolis"
+  },
+  {
+   "id": "ev-capitolio",
+   "titulo": "Lex Luthor obtém o corpo de Zod e uma nave kryptoniana; uma bomba dele mata todos numa audiência no Capitólio",
+   "ordem": 11,
+   "era": "dceu",
+   "participantes": [
+    "lex",
+    "finch",
+    "superman"
+   ],
+   "causas": [
+    "ev-homem-aco"
+   ],
+   "gatilhos": [
+    "vilao-revela-plano",
+    "ataque-surpresa"
+   ],
+   "muda": [
+    {
+     "personagem": "finch",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-batman-v-superman"
+   ],
+   "arco": "arco-liga",
+   "lugar": "capitolio"
+  },
+  {
+   "id": "ev-bvs",
+   "titulo": "Batman rouba kryptonita e luta com Superman; Luthor sequestrou Martha e Lois, e o \"salve Martha\" faz Batman parar",
+   "ordem": 12,
+   "era": "dceu",
+   "participantes": [
+    "batman",
+    "superman",
+    "martha",
+    "lois",
+    "lex",
+    "alfred"
+   ],
+   "causas": [
+    "ev-capitolio"
+   ],
+   "gatilhos": [
+    "amigo-feito-inimigo",
+    "ameaca-a-familia"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-batman-v-superman"
+   ],
+   "arco": "arco-liga",
+   "lugar": "gotham"
+  },
+  {
+   "id": "ev-morte-superman",
+   "titulo": "Luthor solta um monstro feito com o DNA de Zod; Superman o mata com a lança de kryptonita e morre do golpe dele",
+   "ordem": 13,
+   "era": "dceu",
+   "participantes": [
+    "superman",
+    "doomsday",
+    "batman",
+    "wonder-woman",
+    "lex"
+   ],
+   "causas": [
+    "ev-bvs"
+   ],
+   "gatilhos": [
+    "sacrificio-por-ele",
+    "morte-anunciada"
+   ],
+   "muda": [
+    {
+     "personagem": "superman",
+     "campo": "vivo",
+     "valor": false
+    },
+    {
+     "personagem": "doomsday",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-batman-v-superman"
+   ],
+   "arco": "arco-liga",
+   "lugar": "metropolis"
+  },
+  {
+   "id": "ev-esquadrao",
+   "titulo": "depois da morte de Superman, uma agência do governo recruta supervilões presos",
+   "ordem": 14,
+   "era": "dceu",
+   "participantes": [
+    "waller",
+    "pistoleiro",
+    "harley",
+    "joker",
+    "flag",
+    "bumerangue"
+   ],
+   "causas": [
+    "ev-morte-superman"
+   ],
+   "gatilhos": [
+    "aliado-improvavel",
+    "grupo-formado"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-dceu"
+   ],
+   "arco": "arco-liga"
+  },
+  {
+   "id": "ev-liga",
+   "titulo": "movidos pela morte de Superman, Batman, Mulher-Maravilha, Aquaman, Flash e Ciborgue caçam três Caixas Maternas contra o Lobo da Estepe",
+   "ordem": 15,
+   "era": "dceu",
+   "participantes": [
+    "batman",
+    "wonder-woman",
+    "aquaman",
+    "flash",
+    "cyborg",
+    "lobo-estepe",
+    "alfred",
+    "gordon",
+    "mera",
+    "lois"
+   ],
+   "causas": [
+    "ev-esquadrao"
+   ],
+   "gatilhos": [
+    "grupo-formado",
+    "artefato-encontrado"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-dceu"
+   ],
+   "arco": "arco-liga"
+  },
+  {
+   "id": "ev-aquaman",
+   "titulo": "Arthur Curry luta contra o meio-irmão Orm por Atlântida",
+   "ordem": 20,
+   "era": "dceu",
+   "participantes": [
+    "aquaman",
+    "orm",
+    "mera",
+    "vulko"
+   ],
+   "causas": [
+    "ev-liga"
+   ],
+   "gatilhos": [
+    "rivalidade-de-irmaos",
+    "rei-ou-reino-em-crise"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-dceu"
+   ],
+   "arco": "arco-expansao",
+   "lugar": "atlantida"
+  },
+  {
+   "id": "ev-shazam",
+   "titulo": "Billy Batson vira Shazam e enfrenta o Dr. Sivana",
+   "ordem": 21,
+   "era": "dceu",
+   "participantes": [
+    "billy",
+    "sivana",
+    "mago-shazam"
+   ],
+   "causas": [
+    "ev-liga"
+   ],
+   "gatilhos": [
+    "despertar-de-poder",
+    "guardiao-escolhido"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-dceu"
+   ],
+   "arco": "arco-expansao"
+  },
+  {
+   "id": "ev-aves",
+   "titulo": "Arlequina se junta a Canário Negro, Caçadora, Renee Montoya e Cassandra Cain contra o Máscara Negra",
+   "ordem": 22,
+   "era": "dceu",
+   "participantes": [
+    "harley",
+    "canary",
+    "huntress",
+    "montoya",
+    "cassandra",
+    "mascara-negra"
+   ],
+   "causas": [
+    "ev-esquadrao"
+   ],
+   "gatilhos": [
+    "aliado-improvavel",
+    "grupo-formado"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-dceu"
+   ],
+   "arco": "arco-expansao",
+   "lugar": "gotham"
+  },
+  {
+   "id": "ev-esquadrao-2",
+   "titulo": "Waller manda uma nova equipe com Arlequina, Pacificador e Harcourt",
+   "ordem": 23,
+   "era": "dceu",
+   "participantes": [
+    "waller",
+    "harley",
+    "pacificador",
+    "harcourt"
+   ],
+   "causas": [
+    "ev-aves"
+   ],
+   "gatilhos": [
+    "jogo-mortal-anunciado"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-dceu"
+   ],
+   "arco": "arco-expansao"
+  },
+  {
+   "id": "ev-adao-negro",
+   "titulo": "Adão Negro enfrenta a Sociedade da Justiça; Superman aparece na cena pós-créditos",
+   "ordem": 24,
+   "era": "dceu",
+   "participantes": [
+    "adao-negro",
+    "gaviao",
+    "esmaga-atomo",
+    "cyclone",
+    "doutor-destino",
+    "superman"
+   ],
+   "causas": [
+    "ev-esquadrao-2"
+   ],
+   "gatilhos": [
+    "rival-mais-forte",
+    "aliado-improvavel"
+   ],
+   "muda": [
+    {
+     "personagem": "superman",
+     "campo": "vivo",
+     "valor": true
+    }
+   ],
+   "fontes": [
+    "wp-dceu"
+   ],
+   "arco": "arco-expansao"
+  },
+  {
+   "id": "ev-shazam-2",
+   "titulo": "Billy e os irmãos de criação enfrentam as Filhas de Atlas (2023)",
+   "ordem": 30,
+   "era": "dceu",
+   "participantes": [
+    "billy"
+   ],
+   "causas": [
+    "ev-shazam"
+   ],
+   "gatilhos": [
+    "familia-adotiva",
+    "invasao"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-dceu"
+   ],
+   "arco": "arco-fim"
+  },
+  {
+   "id": "ev-flash-volta",
+   "titulo": "Barry Allen volta no tempo, e isso traz consequências (2023)",
+   "ordem": 31,
+   "era": "dceu",
+   "participantes": [
+    "flash",
+    "henry",
+    "batman"
+   ],
+   "causas": [
+    "ev-liga"
+   ],
+   "gatilhos": [
+    "regressao-no-tempo",
+    "efeito-borboleta"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-dceu"
+   ],
+   "arco": "arco-fim"
+  },
+  {
+   "id": "ev-flash-multiverso",
+   "titulo": "no multiverso, Barry encontra o Batman de Michael Keaton e uma Supergirl; o filme reinicia o DCEU",
+   "ordem": 32,
+   "era": "dceu",
+   "participantes": [
+    "flash",
+    "batman-keaton",
+    "supergirl-flash"
+   ],
+   "causas": [
+    "ev-flash-volta"
+   ],
+   "gatilhos": [
+    "viajante-entre-mundos",
+    "mundo-novo"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-dceu"
+   ],
+   "arco": "arco-fim"
+  },
+  {
+   "id": "ev-besouro",
+   "titulo": "Jaime Reyes se liga ao Escaravelho e vira o Besouro Azul (2023)",
+   "ordem": 33,
+   "era": "dceu",
+   "participantes": [
+    "jaime"
+   ],
+   "causas": [
+    "ev-flash-multiverso"
+   ],
+   "gatilhos": [
+    "despertar-de-poder",
+    "artefato-encontrado"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-dceu"
+   ],
+   "arco": "arco-fim"
+  },
+  {
+   "id": "ev-reino-perdido",
+   "titulo": "Arthur Curry e Orm enfrentam o Arraia Negra, que tem o Tridente Negro (2023)",
+   "ordem": 34,
+   "era": "dceu",
+   "participantes": [
+    "aquaman",
+    "orm",
+    "arraia"
+   ],
+   "causas": [
+    "ev-aquaman"
+   ],
+   "gatilhos": [
+    "aliado-improvavel",
+    "inimigo-volta"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-dceu"
+   ],
+   "arco": "arco-fim",
+   "lugar": "atlantida"
+  },
+  {
+   "id": "dcu-boravia",
+   "titulo": "Superman impede a Borávia de invadir Jarhanpur e perde pela primeira vez para o Martelo da Borávia",
+   "ordem": 40,
+   "era": "dcu",
+   "participantes": [
+    "superman-dcu",
+    "ghurkos",
+    "ultraman",
+    "krypto"
+   ],
+   "causas": [],
+   "gatilhos": [
+    "rival-mais-forte",
+    "primeira-vitoria"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-superman-2025"
+   ],
+   "arco": "arco-dcu",
+   "lugar": "metropolis",
+   "cont": "dcu"
+  },
+  {
+   "id": "dcu-mensagem",
+   "titulo": "na Fortaleza, robôs curam Superman e tocam a mensagem estragada de Jor-El e Lara",
+   "ordem": 41,
+   "era": "dcu",
+   "participantes": [
+    "superman-dcu",
+    "angela",
+    "jor-el",
+    "krypto"
+   ],
+   "causas": [
+    "dcu-boravia"
+   ],
+   "gatilhos": [
+    "segredo-de-familia"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-superman-2025"
+   ],
+   "arco": "arco-dcu",
+   "lugar": "fortaleza",
+   "cont": "dcu"
+  },
+  {
+   "id": "dcu-kaiju",
+   "titulo": "Luthor solta um kaiju em Metrópolis e invade a Fortaleza; Superman luta com a Gangue da Justiça, e Senhor Incrível mata o monstro",
+   "ordem": 42,
+   "era": "dcu",
+   "participantes": [
+    "lex-dcu",
+    "superman-dcu",
+    "terrific",
+    "guy",
+    "kendra",
+    "krypto"
+   ],
+   "causas": [
+    "dcu-mensagem"
+   ],
+   "gatilhos": [
+    "ataque-surpresa",
+    "aliado-improvavel"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-superman-2025"
+   ],
+   "arco": "arco-dcu",
+   "lugar": "metropolis",
+   "cont": "dcu"
+  },
+  {
+   "id": "dcu-opiniao",
+   "titulo": "Luthor divulga a parte da mensagem em que os pais pedem que Superman conquiste a Terra; Superman se entrega e vai para o universo de bolso",
+   "ordem": 43,
+   "era": "dcu",
+   "participantes": [
+    "lex-dcu",
+    "superman-dcu",
+    "metamorpho",
+    "malik"
+   ],
+   "causas": [
+    "dcu-kaiju"
+   ],
+   "gatilhos": [
+    "segredo-de-familia",
+    "queda-em-desgraca"
+   ],
+   "muda": [
+    {
+     "personagem": "malik",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-superman-2025"
+   ],
+   "arco": "arco-dcu",
+   "cont": "dcu"
+  },
+  {
+   "id": "dcu-fuga",
+   "titulo": "Metamorfo ajuda Superman a fugir; Lois e Senhor Incrível o levam a Jonathan e Martha Kent",
+   "ordem": 44,
+   "era": "dcu",
+   "participantes": [
+    "metamorpho",
+    "superman-dcu",
+    "lois-dcu",
+    "terrific"
+   ],
+   "causas": [
+    "dcu-opiniao"
+   ],
+   "gatilhos": [
+    "volta-para-casa",
+    "aliado-improvavel"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-superman-2025"
+   ],
+   "arco": "arco-dcu",
+   "cont": "dcu"
+  },
+  {
+   "id": "dcu-fenda",
+   "titulo": "Eve expõe o acordo de Luthor com a Borávia; Mulher-Gavião mata Ghurkos, Superman vence Ultraman e Luthor é preso",
+   "ordem": 45,
+   "era": "dcu",
+   "participantes": [
+    "eve",
+    "lex-dcu",
+    "kendra",
+    "ghurkos",
+    "superman-dcu",
+    "ultraman",
+    "angela",
+    "krypto",
+    "jimmy",
+    "lois-dcu"
+   ],
+   "causas": [
+    "dcu-fuga"
+   ],
+   "gatilhos": [
+    "mascara-caida",
+    "primeira-vitoria"
+   ],
+   "muda": [
+    {
+     "personagem": "ghurkos",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-superman-2025"
+   ],
+   "arco": "arco-dcu",
+   "lugar": "jarhanpur",
+   "cont": "dcu"
+  },
+  {
+   "id": "no-begins",
+   "titulo": "Batman Begins (2005) conta a origem de Batman em tom mais sombrio",
+   "ordem": 50,
+   "era": "dceu",
+   "participantes": [
+    "batman-nolan",
+    "alfred-nolan",
+    "gordon-nolan",
+    "espantalho",
+    "falcone"
+   ],
+   "causas": [],
+   "gatilhos": [
+    "despertar-de-poder"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-trilogia-nolan"
+   ],
+   "cont": "nolan"
+  },
+  {
+   "id": "no-cavaleiro",
+   "titulo": "o Coringa atrapalha a aliança de Batman com Harvey Dent e James Gordon contra o crime organizado (2008)",
+   "ordem": 51,
+   "era": "dceu",
+   "participantes": [
+    "joker-nolan",
+    "batman-nolan",
+    "dent",
+    "gordon-nolan"
+   ],
+   "causas": [
+    "no-begins"
+   ],
+   "gatilhos": [
+    "amigo-feito-inimigo",
+    "vilao-revela-plano"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-trilogia-nolan"
+   ],
+   "cont": "nolan"
+  },
+  {
+   "id": "no-ressurge",
+   "titulo": "Bane é o vilão de O Cavaleiro das Trevas Ressurge (2012)",
+   "ordem": 52,
+   "era": "dceu",
+   "participantes": [
+    "bane-nolan",
+    "batman-nolan",
+    "catwoman-nolan",
+    "robin-nolan"
+   ],
+   "causas": [
+    "no-cavaleiro"
+   ],
+   "gatilhos": [
+    "rival-mais-forte",
+    "aposentado-volta-a-ativa"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-trilogia-nolan"
+   ],
+   "cont": "nolan"
+  },
+  {
+   "id": "sn-darkseid",
+   "titulo": "no corte de Snyder, num universo um pouco diferente, entram Darkseid, DeSaad, Vovó Bondade, o Caçador de Marte e Iris West",
+   "ordem": 60,
+   "era": "dceu",
+   "participantes": [
+    "darkseid",
+    "desaad",
+    "granny",
+    "cacador-marte",
+    "iris"
+   ],
+   "causas": [],
+   "gatilhos": [
+    "o-enredo-diverge",
+    "invasao"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-dceu"
+   ],
+   "cont": "snyder"
+  }
+ ]
+}

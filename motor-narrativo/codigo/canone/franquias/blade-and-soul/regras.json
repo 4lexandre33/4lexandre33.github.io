@@ -1,0 +1,98 @@
+{
+ "regras": [
+  {
+   "id": "sobrenatural",
+   "resposta": "sim: o chi, energia vital usada para lutar e curar, e as artes marciais de estilo wuxia; há demônios e um Reino Espiritual",
+   "fontes": [
+    "tvt-bns",
+    "wp-bns"
+   ],
+   "sistemas": [
+    "chi"
+   ]
+  },
+  {
+   "id": "fonte-do-poder",
+   "resposta": "o chi, a energia vital de cada um",
+   "fontes": [
+    "tvt-bns"
+   ],
+   "sistemas": [
+    "chi"
+   ]
+  },
+  {
+   "id": "aquisicao",
+   "resposta": "treino numa escola marcial: o Mestre Hong entrega a Cricket o Tomo Marcial com as técnicas básicas Hongmoon",
+   "fontes": [
+    "fd-bns-tomo",
+    "tvt-bns"
+   ]
+  },
+  {
+   "id": "custo",
+   "resposta": "o chi negro dá poder mas transforma o usuário em demônio",
+   "fontes": [
+    "tvt-bns"
+   ]
+  },
+  {
+   "id": "limites",
+   "resposta": "a raça limita as classes que o personagem pode escolher",
+   "fontes": [
+    "tvt-bns"
+   ]
+  },
+  {
+   "id": "quem-pode",
+   "resposta": "artistas marciais das quatro raças, em classes como Mestre da Lâmina, Mestre da Força, Mestre do Kung Fu, Bruxo e Invocador",
+   "fontes": [
+    "tvt-bns"
+   ]
+  },
+  {
+   "id": "heranca",
+   "resposta": "a fonte não descreve herança do chi; as raças vêm dos Quatro Deuses",
+   "fontes": [
+    "tvt-bns"
+   ]
+  },
+  {
+   "id": "tecnologia",
+   "resposta": "mundo de fantasia wuxia; existe a classe Pistoleiro, com armas de fogo",
+   "fontes": [
+    "tvt-bns"
+   ]
+  },
+  {
+   "id": "morte",
+   "resposta": "a morte é definitiva (Mestre Hong, os Oito Mestres); Jinsoyun é limpa do chi negro e volta a ser criança",
+   "fontes": [
+    "tvt-bns"
+   ]
+  },
+  {
+   "id": "tempo-e-dimensoes",
+   "resposta": "o Reino Terreno, dos humanos, e o Reino Espiritual, de onde vêm demônios por fendas; há passagens como o Pulso do Dragão Vermelho",
+   "fontes": [
+    "tvt-bns",
+    "fd-bns-mecanicas"
+   ]
+  },
+  {
+   "id": "divindades",
+   "resposta": "os Quatro Deuses dão origem às raças",
+   "fontes": [
+    "tvt-bns"
+   ]
+  },
+  {
+   "id": "especies",
+   "resposta": "Jin, Gon, Lyn e Yun, além de demônios",
+   "fontes": [
+    "wp-bns",
+    "tvt-bns"
+   ]
+  }
+ ]
+}

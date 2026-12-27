@@ -1,0 +1,43 @@
+# Lote Kamen Rider Kuuga (2000–2001) (CB-D24). Fonte: Wikipedia.
+import sys, os; sys.path.insert(0, os.path.dirname(__file__)); from _kr import KRL, KR, regras, lugares
+S='wp-kr-kuuga'
+L=KRL('kamen-rider-kuuga','Kamen Rider Kuuga',S,'https://en.wikipedia.org/wiki/Kamen_Rider_Kuuga','Kamen Rider Kuuga — Wikipedia','heisei','2000–2001')
+L.era('era-linto','Era dos Linto','antes-da-obra',-1,'os Gurongi aterrorizam os Linto até o guerreiro Riku selar Daguva',S)
+L.plano('japao-kuuga','Japão de 2000','o Japão onde a força-tarefa da polícia caça os Gurongi',S)
+L.lei('escuridao-suprema','Escuridão Suprema','o objetivo dos Gurongi de tornar a humanidade tão violenta quanto eles',S)
+L.esp('gurongi','Gurongi','a antiga tribo de monstros',S); L.esp('linto','Linto','os ancestrais da humanidade',S)
+L.sis('poderes-kamen-rider-kuuga','Arcle e a pedra Amadam','formas de Kuuga',['Yusuke se funde ao cinto Arcle','choques elétricos dão as formas Rising, temporárias'],['ferido, ele cai na Growing Form e não se transforma por duas horas','a Pegasus Form dura 50 segundos antes da sobrecarga dos sentidos','a Ultimate Form arrisca a perda de controle, e os olhos ficam pretos'],['Growing','Mighty','Dragon','Pegasus','Titan','Amazing Mighty','Ultimate'],S)
+lugares(L,['Hokkaido','Nagano','Departamento de Polícia Metropolitana de Tóquio','Universidade Johnan','café Pole Pole','Creche Wakaba','Hospital Universitário Kanto','Estação Ochanomizu'],S)
+for i,n,l in [('forca-tarefa','força-tarefa da polícia',['matsukura']),('gurongi-org','tribo Gurongi',['daguva'])]: L.org(i,n,None,l,S)
+L.fem=set('sakurako minori hikari nana nozomi mika garima'.split())
+L.elenco([('yusuke','Yusuke Godai (Kuuga)','herói',[]),('ichijo','Kaoru Ichijo','aliado',['forca-tarefa']),('sakurako','Sakurako Sawatari','aliado',[]),('minori','Minori Godai','aliado',[]),('tsubaki','Shuichi Tsubaki','aliado',[]),('hikari','Hikari Enokida','aliado',['forca-tarefa']),('tamasaburo','Tamasaburo Kazari','aliado',[]),('nana','Nana Asahina','aliado',[]),('jean','Jean Michel Sorrel','aliado',[]),('matsukura','Sadao Matsukura','aliado',['forca-tarefa']),
+ ('sugita','Morimichi Sugita','aliado',['forca-tarefa']),('sakurai','Tsuyoshi Sakurai','aliado',['forca-tarefa']),('nozomi','Nozomi Sasayama','aliado',['forca-tarefa']),('mika','Mika Natsume','aliado',[]),('kanzaki','Akiji Kanzaki','aliado',[]),('chono','Junichi Chono','neutro',[]),('riku','Riku','herói',[],'linto'),('jose','Padre José','aliado',[]),
+ ('daguva','N·Daguva·Zeba','vilão',['gurongi-org'],'gurongi'),('balva','La·Balva·De','vilão',['gurongi-org'],'gurongi'),('goma','Xu·Goma·Gu','vilão',['gurongi-org'],'gurongi'),('zain','Xu·Zain·Da','vilão',['gurongi-org'],'gurongi'),('galme','Me·Galme·Re','vilão',['gurongi-org'],'gurongi'),('garima','Me·Garima·Ba','vilão',['gurongi-org'],'gurongi'),('badaa','Go·Badaa·Ba','vilão',['gurongi-org'],'gurongi'),('gadol','Go·Gadol·Ba','vilão',['gurongi-org'],'gurongi')],S)
+L.linha('Kuuga contra os Gurongi',[
+ ('ev-libertado','no presente, Daguva é libertado quando o cinto é escavado; mata o corpo adormecido de Riku e os arqueólogos',['daguva','riku'],['inimigo-volta','massacre-da-familia'],None,[('riku','vivo',False)]),
+ ('ev-arcle','Yusuke Godai é atraído pelo cinto Arcle e se torna o novo Kuuga',['yusuke'],['despertar-de-poder','heranca']),
+ ('ev-forca-tarefa','Yusuke se junta a Kaoru Ichijo e à força-tarefa; Goma mata o padre José e se esconde na igreja',['yusuke','ichijo','goma','jose'],['aliado-improvavel','assassinato-testemunhado'],'departamento-de-policia-metropolitana-de-toquio',[('jose','vivo',False)]),
+ ('ev-gegeru','os Gurongi fazem o jogo Gegeru; Galme mata o professor de teatro de Nana e depois é destruído pela Blast Pegasus',['galme','nana','yusuke'],['jogo-mortal-anunciado'],None,[('galme','vivo',False)]),
+ ('ev-garima','Garima mata 288 passageiros de trem; as balas de Ichijo e os golpes de Kuuga afastam vários Gurongi',['garima','ichijo','yusuke'],['massacre-da-familia'],'estacao-ochanomizu'),
+ ('ev-tres','Yusuke mata Zain com o Mighty Kick, Badaa na Beat Chaser e Gadol na forma Amazing Mighty',['yusuke','zain','badaa','gadol'],['primeira-vitoria','despertar-de-poder'],None,[('zain','vivo',False),('badaa','vivo',False),('gadol','vivo',False)]),
+ ('ev-genocidio','sem Gadol, Daguva assume a forma perfeita e começa um genocídio pelo país sob chuva sem fim',['daguva'],['fim-do-mundo-iminente','ascensao-ao-poder']),
+ ('ev-goma','Daguva mata Goma e usa o corpo para fazer balas; Ichijo atira em Balva, cujo corpo se perde no mar',['daguva','goma','ichijo','balva'],['traicao-da-organizacao'],None,[('goma','vivo',False)]),
+ ('ev-daguva','Yusuke vence Daguva numa luta brutal; Daguva morre zombando, dizendo que Yusuke ficará tão violento quanto ele',['yusuke','daguva'],['primeira-vitoria','maldicao'],None,[('daguva','vivo',False)])],S)
+L.ev('ev-riku','há muito tempo, o guerreiro Riku, com o poder de Kuuga, sela o líder Gurongi Daguva numa caverna',1,'era-linto',part=['riku','daguva'],gat=['guardiao-escolhido','segredo-guardado'],f=S)
+g=L.gat
+g('jogo-de-matar','o jogo de matar',3,'os monstros tratam os assassinatos como um jogo com regras e placar',['jogo-mortal-anunciado','massacre-da-familia'],['ev-gegeru','ev-garima'])
+g('selo-quebrado','o selo quebrado',3,'uma escavação liberta o mal selado há milênios',['inimigo-volta'],['ev-libertado'])
+g('heroi-e-policia','o herói e a polícia',3,'o herói trabalha junto da polícia em vez de sozinho',['aliado-improvavel'],['ev-forca-tarefa','ev-goma'])
+g('heroi-pode-virar-monstro','o herói que pode virar monstro',3,'o vilão diz que o herói vai ficar tão violento quanto ele',['maldicao'],['ev-daguva'])
+g('cinto-antigo','o cinto antigo',3,'o herói herda o cinto do guerreiro que selou o mal',['heranca','guardiao-escolhido'],['ev-riku','ev-arcle'])
+L.entrada('policial-forca','ser policial da força-tarefa',['insercao','reencarnacao'],'ev-forca-tarefa')
+L.entrada('freguês-pole-pole','frequentar o café Pole Pole',['insercao'],'ev-arcle')
+L.entrada('corpo-de-yusuke','ser Yusuke Godai antes do Arcle',['transmigracao'],'ev-libertado',corpo='yusuke')
+L.termos([('kuuga-t','Kuuga','Kuuga','o poder do guerreiro e a forma de Yusuke'),('gurongi-t','Gurongi','Gurongi','a tribo de monstros'),('linto-t','Linto','Linto','os ancestrais da humanidade'),('gegeru','Gegeru','Gegeru','o jogo de matar dos Gurongi'),('gerizagibas','Gerizagibas Gegeru','Gerizagibas Gegeru','a semifinal do jogo'),('zagibas','Zagibas Gegeru','Zagibas Gegeru','o duelo final pela liderança'),('escuridao-t','Escuridão Suprema','Ultimate Darkness','o objetivo dos Gurongi'),('arcle','Arcle','Arcle','o cinto que se funde a Yusuke'),('amadam','Amadam','Amadam','a pedra espiritual do Arcle'),
+ ('gouram','Gouram','Gouram','máquina-armadura de besouro que se liga às motos'),('try-chaser','Try Chaser 2000','Try Chaser 2000','moto da polícia'),('beat-chaser','Beat Chaser 2000','Beat Chaser 2000','moto da polícia'),('golden-power','Poder Dourado','Golden Power','o reforço temporário dos choques'),('geburon','Geburon','Geburon','a pedra mágica no cinto de cada Gurongi'),('gedorudo','Gedorudo','Gedorudo','o cinto dos Gurongi'),('ulf','ULF','ULF','Formas de Vida Não Identificadas, como a polícia chama os Gurongi'),('dodozo','Dodozo','Dodozo','o quadro onde os Gurongi escrevem nomes'),
+ ('bagundada','Bagundada','Bagundada','o ábaco que conta as mortes'),('guzepa','Guzepa','Guzepa','o bracelete que marca as mortes'),('patentes','Go, Me, Xu, La, Be','Go, Me, Xu, La, Be','os grupos de patente dos Gurongi'),('bagibuson','Bagibuson','Bagibuson','a moto de Badaa')],S)
+regras(L,{'sobrenatural':'sim: o Arcle e a pedra Amadam são artefatos antigos, e os Gurongi têm uma pedra mágica no cinto','fonte-do-poder':'o cinto Arcle com a pedra Amadam, que se funde a Yusuke',
+ 'aquisicao':'o Arcle atrai Yusuke e se funde a ele; antes, o poder foi de Riku','custo':'a Ultimate Form arrisca a perda de controle; o vilão diz que Yusuke vai ficar violento como ele','limites':'Growing Form quando ferido (duas horas sem se transformar); Pegasus dura 50 segundos (mais 30 na Rising); as formas Rising são temporárias',
+ 'quem-pode':'quem o Arcle aceita; os Gurongi têm o Geburon','heranca':'o poder de Kuuga passa de Riku para Yusuke','tecnologia':'as motos da polícia, a máquina Gouram e as balas que quebram nervos feitas de um Gurongi',
+ 'morte':'definitiva: Riku, o padre José, vários Gurongi e Daguva morrem; o corpo de Balva se perde no mar','tempo-e-dimensoes':'a fonte não descreve viagem no tempo; Daguva estava selado desde a era dos Linto','divindades':'a fonte não descreve deuses','especies':'humanos, Linto (os ancestrais) e Gurongi'},S)
+L.nomeados(26); L.fechar()

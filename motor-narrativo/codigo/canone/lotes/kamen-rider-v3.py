@@ -1,0 +1,41 @@
+# Lote Kamen Rider V3 (1973–1974) (CB-D16). Fonte: Wikipedia.
+import sys, os; sys.path.insert(0, os.path.dirname(__file__)); from _kr import KRL, KR, regras, lugares
+S='wp-kr-v3'
+L=KRL('kamen-rider-v3','Kamen Rider V3',S,'https://en.wikipedia.org/wiki/Kamen_Rider_V3','Kamen Rider V3 — Wikipedia','showa','1973–1974')
+L.plano('mundo-destron','Japão e as divisões da Destron','a Destron tem generais vindos da Alemanha, da África, do Tibete e da Mongólia',S)
+L.lei('26-poderes','os 26 poderes de V3','V3 tem 26 poderes especiais, a maioria revelada ao longo da série',S)
+L.esp('ciborgue','ciborgue',None,S)
+L.sis('poderes-kamen-rider-v3','corpo de ciborgue','26 poderes especiais',['Shiro foi reconstruído como ciborgue pelos Riders 1 e 2','Joji ganha poderes de um braço mecânico que substitui o braço queimado'],['a fonte não descreve limites específicos'],[],S)
+lugares(L,['Tóquio','Shikoku','Alemanha','África','Tibete','Mongólia'],S)
+for i,n,l in [('destron','Destron',['lider-destron']),('cla-kiba','Clã Kiba',['kiba']),('unidade-asa','Unidade Asa',['tsubasa']),('divisao-blindada','Divisão Blindada',['yoroi']),('corpo-infantil','Corpo Infantil Rider',None),('interpol','Interpol',None)]: L.org(i,n,None,l,S)
+L.fem=set(['junko'])
+L.elenco([('shiro','Shiro Kazami (Kamen Rider V3)','herói',[],'ciborgue'),('joji','Joji Yuki (Riderman)','herói',[],'ciborgue'),('takeshi','Takeshi Hongo (Kamen Rider 1)','herói',[],'ciborgue'),('hayato','Hayato Ichimonji (Kamen Rider 2)','herói',[],'ciborgue'),('tobei','Tobei Tachibana','aliado',[]),('junko','Junko Tama','aliado',[]),('shigeru-tama','Shigeru Tama','aliado',['corpo-infantil']),('sakuma','Ken Sakuma','aliado',['interpol']),
+ ('tadokoro','Tadokoro','neutro',['destron']),('lider-destron','Líder da Destron','vilão',['destron']),('doutor-g','Doutor G','vilão',['destron'],'ciborgue'),('kiba','Barão Kiba','vilão',['destron','cla-kiba'],'ciborgue'),('tsubasa','Arcebispo Tsubasa','vilão',['destron','unidade-asa'],'ciborgue'),('yoroi','General Yoroi','vilão',['destron','divisao-blindada'],'ciborgue'),
+ ('zol','Coronel Zol','vilão',['destron'],'ciborgue'),('doutor-morte','Doutor Morte','vilão',['destron'],'ciborgue'),('embaixador','Embaixador do Inferno','vilão',['destron'],'ciborgue'),('general-black','General Black','vilão',['destron'],'ciborgue'),('okita','Tetsuo Okita','neutro',[]),('louva-bumerangue','Louva-a-Deus Bumerangue','vilão',['destron'],'ciborgue')],S)
+L.linha('Shiro contra a Destron',[
+ ('ev-familia','Shiro Kazami vê a Destron cometer um assassinato, e a Destron mata a família dele',['shiro','lider-destron'],['massacre-da-familia','assassinato-testemunhado']),
+ ('ev-v3','Shiro pede a Takeshi e Hayato que o tornem Rider; depois de se sacrificar para salvá-los, eles o reconstroem como V3',['shiro','takeshi','hayato'],['sacrificio-por-ele','despertar-de-poder']),
+ ('ev-double-riders','os Double Riders parecem morrer salvando Tóquio, e V3 continua a luta com Tobei Tachibana e o Corpo Infantil',['takeshi','hayato','shiro','tobei','shigeru-tama'],['morte-anunciada','heranca'],'toquio'),
+ ('ev-joji','Joji Yuki, ex-cientista da Destron, é incriminado pelo General Yoroi, perde o braço direito e depois se alia a V3',['joji','yoroi','tadokoro'],['traicao-da-organizacao','rival-deserta']),
+ ('ev-generais','V3 vence um a um os generais Doutor G, Barão Kiba, Arcebispo Tsubasa e General Yoroi',['shiro','doutor-g','kiba','tsubasa','yoroi'],['lider-cai','primeira-vitoria'],None,[('doutor-g','vivo',False),('kiba','vivo',False),('tsubasa','vivo',False),('yoroi','vivo',False)]),
+ ('ev-voltam','revela-se que os Double Riders sobreviveram e lutavam contra a Destron no exterior',['takeshi','hayato'],['inimigo-volta','volta-para-casa']),
+ ('ev-numero-quatro','Joji morre salvando o Japão, e V3 o chama de Kamen Rider Número Quatro',['joji','shiro'],['sacrificio-por-ele','heranca'],None,[('joji','vivo',False)]),
+ ('ev-batalha-final','na batalha final, V3 acaba com a Destron como organização',['shiro','lider-destron'],['primeira-vitoria']),
+ ('ev-deus-morte','o Líder da Destron sobrevive como um "Deus da Morte" esquelético, e a sede se autodestrói; V3 escapa',['lider-destron','shiro'],['inimigo-volta','destruicao-do-lar'])],S)
+g=L.gat
+g('vinganca-da-familia','a vingança pela família',3,'a organização mata a família do herói, que pede para virar Rider',['massacre-da-familia','juramento-de-vinganca'],['ev-familia','ev-v3'])
+g('herdeiro-dos-riders','o herdeiro dos Riders',3,'os Riders anteriores criam o novo herói e somem, deixando a luta com ele',['heranca','morte-anunciada'],['ev-v3','ev-double-riders'])
+g('cientista-desertor','o cientista desertor',3,'um cientista do inimigo, traído pelos chefes, passa para o lado do herói',['traicao-da-organizacao','rival-deserta'],['ev-joji'])
+g('generais-estrangeiros','os generais estrangeiros',3,'a organização traz um general de cada país, e o herói vence um a um',['lider-cai'],['ev-generais'])
+g('lider-imortal','o líder que não morre',3,'mesmo derrotada a organização, o chefe oculto sobrevive',['inimigo-volta'],['ev-deus-morte'])
+L.entrada('corpo-infantil-e','ser escoteiro do Corpo Infantil Rider',['insercao','reencarnacao'],'ev-double-riders')
+L.entrada('cientista-destron','ser cientista da Destron ao lado de Joji',['insercao'],'ev-joji')
+L.entrada('corpo-de-shiro','ser Shiro Kazami antes de virar V3',['transmigracao'],'ev-familia',corpo='shiro')
+L.termos([('destron-t','Destron','Destron','grupo terrorista formado pelos sobreviventes da Gel-Shocker'),('gel-shocker-t','Gel-Shocker','Gel-Shocker','a organização anterior'),('grande-lider','Grande Líder','Great Leader','o chefe secreto da Destron'),('combatmen','Combatmen','Combatmen','soldados mascarados da Destron'),('combatwomen','Combatwomen','Combatwomen','soldadas da Destron'),('corpo-cientistas','Corpo de Cientistas','Scientist Corps','pesquisadores de uniforme branco'),('guarda-costas','Guarda-costas','Bodyguards','tropa de elite do líder'),
+ ('corpo-racer','Corpo Racer Hell','Racer Hell Corps','motociclistas transformados em servos'),('corpo-ranger','Corpo Ranger','Ranger Corps','legionários treinados pelo Louva-a-Deus Bumerangue'),('exercito-mecanico','Exército Mecânico','Mechanical Army','monstros ciborgues do líder'),('tribo-presa','Tribo da Presa','Fang Tribe','o culto de Kiba, que usa magia Doovoo'),('unidade-asa-t','Unidade Asa','Wing Unit','os monstros alados de Tsubasa'),('divisao-t','Divisão Blindada','Armored Division','os monstros mais fortes de Yoroi'),
+ ('hurricane','Hurricane','Hurricane','a moto nuclear de Shiro'),('v3-hopper','V3 Hopper','V3 Hopper','aparelho para rastrear inimigos'),('v3-reverse','V3 Reverse Kick','V3 Reverse Kick','um dos golpes de V3'),('v3-thunder','V3 Thunder','V3 Thunder','um dos golpes mais fortes de V3'),('musculos','Músculos à Prova de Bala','Bulletproof Muscles','um dos 26 poderes de V3'),('satanum','satanum','satanum','mineral mais forte que o urânio e nocivo'),('riderman-t','Riderman','Riderman','a identidade de Joji com o braço mecânico'),('numero-quatro','Kamen Rider Número Quatro','Kamen Rider Number Four','o título que V3 dá a Joji'),('corpo-infantil-t','Corpo Infantil Rider','Rider Kid Corps','escoteiros que avisam de atividades suspeitas')],S)
+regras(L,{'sobrenatural':'quase tudo é tecnologia de ciborgues; a Tribo da Presa de Kiba usa magia Doovoo','fonte-do-poder':'a cirurgia de ciborgue: os Riders 1 e 2 reconstroem Shiro; Joji usa um braço mecânico',
+ 'aquisicao':'Shiro é reconstruído depois de se sacrificar; Joji ganha o braço mecânico depois de perder o seu','custo':'Shiro perde a família antes de virar Rider; Joji perde o braço e depois a vida','limites':'a fonte não descreve limites específicos dos 26 poderes',
+ 'quem-pode':'ciborgues criados por Riders ou pela Destron','heranca':'os Double Riders passam a luta a V3, e V3 passa o título de Rider a Joji','tecnologia':'ciborgues, a moto nuclear Hurricane e o V3 Hopper',
+ 'morte':'Joji morre salvando o Japão; os Double Riders parecem morrer e voltam vivos','tempo-e-dimensoes':'a fonte não descreve viagem no tempo nem outras dimensões','divindades':'não há deuses; o líder sobrevive como um "Deus da Morte" esquelético','especies':'humanos e ciborgues'},S)
+L.nomeados(20); L.fechar()

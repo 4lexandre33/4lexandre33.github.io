@@ -1,0 +1,46 @@
+{
+ "lugares": [
+  {
+   "id": "arkham",
+   "nome": "Asilo Arkham",
+   "fontes": [
+    "wp-batman-ninja"
+   ]
+  },
+  {
+   "id": "edo",
+   "nome": "Edo",
+   "fontes": [
+    "wp-batman-ninja"
+   ]
+  },
+  {
+   "id": "castelo-arkham",
+   "nome": "Castelo Arkham",
+   "fontes": [
+    "wp-batman-ninja"
+   ]
+  },
+  {
+   "id": "hida",
+   "nome": "Hida",
+   "fontes": [
+    "wp-batman-ninja"
+   ]
+  },
+  {
+   "id": "campo-inferno",
+   "nome": "Campo do Inferno",
+   "fontes": [
+    "wp-batman-ninja"
+   ]
+  },
+  {
+   "id": "fonte-termal",
+   "nome": "fonte termal",
+   "fontes": [
+    "wp-batman-ninja"
+   ]
+  }
+ ]
+}

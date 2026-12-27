@@ -1,0 +1,1017 @@
+{
+ "eventos": [
+  {
+   "id": "ev-celestiais",
+   "titulo": "os Celestiais fazem experiências com os primeiros humanos e criam Eternos, Deviantes e mutantes",
+   "ordem": 1,
+   "era": "era-cosmica",
+   "participantes": [
+    "tribunal-vivo"
+   ],
+   "causas": [],
+   "gatilhos": [
+    "verdade-do-mundo",
+    "deus-ou-ser-superior-intervem"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-marvel-universo"
+   ]
+  },
+  {
+   "id": "ev-timely",
+   "titulo": "estreiam o Tocha Humana e Namor (1939) e o Capitão América (1941)",
+   "ordem": 2,
+   "era": "era-timely",
+   "participantes": [
+    "tocha-humana",
+    "namor",
+    "capitao-america"
+   ],
+   "causas": [
+    "ev-celestiais"
+   ],
+   "gatilhos": [
+    "era-mudou"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-marvel-comics"
+   ]
+  },
+  {
+   "id": "ev-quarteto",
+   "titulo": "o Quarteto Fantástico se forma (1961), o primeiro grupo moderno de super-heróis da Marvel",
+   "ordem": 10,
+   "era": "era-prata",
+   "participantes": [
+    "reed"
+   ],
+   "causas": [
+    "ev-timely"
+   ],
+   "gatilhos": [
+    "grupo-formado"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-marvel-comics"
+   ],
+   "arco": "arco-fundacao",
+   "lugar": "nova-york"
+  },
+  {
+   "id": "ev-vingadores",
+   "titulo": "Rick Jones reúne Homem de Ferro, Thor, Hulk, Homem-Formiga e Vespa, que fundam os Vingadores; a Vespa dá o nome ao grupo",
+   "ordem": 11,
+   "era": "era-prata",
+   "participantes": [
+    "rick-jones",
+    "homem-de-ferro",
+    "thor",
+    "hulk",
+    "hank-pym",
+    "wasp"
+   ],
+   "causas": [
+    "ev-quarteto"
+   ],
+   "gatilhos": [
+    "grupo-formado"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-vingadores"
+   ],
+   "arco": "arco-fundacao",
+   "lugar": "nova-york"
+  },
+  {
+   "id": "ev-hulk-sai",
+   "titulo": "Hulk deixa os Vingadores na segunda edição",
+   "ordem": 12,
+   "era": "era-prata",
+   "participantes": [
+    "hulk"
+   ],
+   "causas": [
+    "ev-vingadores"
+   ],
+   "gatilhos": [
+    "partida-de-alguem"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-vingadores"
+   ],
+   "arco": "arco-fundacao",
+   "lugar": "nova-york"
+  },
+  {
+   "id": "ev-capitao-volta",
+   "titulo": "o Capitão América entra no grupo na quarta edição e depois o lidera",
+   "ordem": 13,
+   "era": "era-prata",
+   "participantes": [
+    "capitao-america"
+   ],
+   "causas": [
+    "ev-hulk-sai"
+   ],
+   "gatilhos": [
+    "aposentado-volta-a-ativa",
+    "lider-cai"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-vingadores"
+   ],
+   "arco": "arco-fundacao",
+   "lugar": "nova-york"
+  },
+  {
+   "id": "ev-x-men",
+   "titulo": "Charles Xavier funda os X-Men na escola de Westchester com Jean Grey, Ciclope, Fera, Anjo e Homem de Gelo",
+   "ordem": 14,
+   "era": "era-prata",
+   "participantes": [
+    "xavier",
+    "jean",
+    "cyclops",
+    "beast",
+    "angel",
+    "iceman"
+   ],
+   "causas": [
+    "ev-quarteto"
+   ],
+   "gatilhos": [
+    "escola-de-herois",
+    "grupo-formado"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-x-men"
+   ],
+   "arco": "arco-fundacao",
+   "lugar": "escola-xavier"
+  },
+  {
+   "id": "ev-quarteto-kooky",
+   "titulo": "os ex-vilões Gavião Arqueiro, Feiticeira Escarlate e Mercúrio entram nos Vingadores com o Capitão",
+   "ordem": 15,
+   "era": "era-prata",
+   "participantes": [
+    "hawkeye",
+    "scarlet-witch",
+    "quicksilver",
+    "capitao-america"
+   ],
+   "causas": [
+    "ev-capitao-volta"
+   ],
+   "gatilhos": [
+    "aliado-improvavel"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-vingadores"
+   ],
+   "arco": "arco-fundacao",
+   "lugar": "mansao-vingadores"
+  },
+  {
+   "id": "ev-kree-skrull",
+   "titulo": "a Terra é arrastada para a guerra Kree-Skrull, com Vingadores, Quarteto Fantástico, Capitão Marvel e Inumanos (1971)",
+   "ordem": 20,
+   "era": "era-bronze",
+   "participantes": [
+    "capitao-america",
+    "reed"
+   ],
+   "causas": [
+    "ev-quarteto-kooky"
+   ],
+   "gatilhos": [
+    "guerra-declarada",
+    "invasao"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-marvel-eventos"
+   ],
+   "arco": "arco-anos-80"
+  },
+  {
+   "id": "ev-thunderbird",
+   "titulo": "o mutante Pássaro Trovejante morre pouco depois de entrar nos X-Men",
+   "ordem": 21,
+   "era": "era-bronze",
+   "participantes": [
+    "thunderbird"
+   ],
+   "causas": [
+    "ev-x-men"
+   ],
+   "gatilhos": [
+    "morte-de-amigo"
+   ],
+   "muda": [
+    {
+     "personagem": "thunderbird",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-x-men"
+   ],
+   "arco": "arco-anos-80"
+  },
+  {
+   "id": "ev-guerras-secretas",
+   "titulo": "o Beyonder rapta heróis e vilões e os faz lutar num planeta criado por ele (1984)",
+   "ordem": 22,
+   "era": "era-bronze",
+   "participantes": [
+    "beyonder",
+    "capitao-america",
+    "doutor-destino",
+    "homem-aranha"
+   ],
+   "causas": [
+    "ev-kree-skrull"
+   ],
+   "gatilhos": [
+    "jogo-mortal-anunciado",
+    "deus-ou-ser-superior-intervem"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-marvel-eventos"
+   ],
+   "arco": "arco-anos-80"
+  },
+  {
+   "id": "ev-guerras-secretas-2",
+   "titulo": "o Beyonder vem à Terra estudar a humanidade em forma humana (1985)",
+   "ordem": 23,
+   "era": "era-bronze",
+   "participantes": [
+    "beyonder"
+   ],
+   "causas": [
+    "ev-guerras-secretas"
+   ],
+   "gatilhos": [
+    "estrangeiro-chega"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-marvel-eventos"
+   ],
+   "arco": "arco-anos-80",
+   "lugar": "nova-york"
+  },
+  {
+   "id": "ev-massacre-mutante",
+   "titulo": "os Carrascos atacam os Morlocks, e os X-Men entram na luta (1986)",
+   "ordem": 24,
+   "era": "era-bronze",
+   "participantes": [
+    "storm"
+   ],
+   "causas": [
+    "ev-guerras-secretas-2"
+   ],
+   "gatilhos": [
+    "massacre-da-familia"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-marvel-eventos"
+   ],
+   "arco": "arco-anos-80"
+  },
+  {
+   "id": "ev-inferno",
+   "titulo": "Madelyne Pryor convoca demônios do Limbo para invadir a Terra (1988)",
+   "ordem": 25,
+   "era": "era-bronze",
+   "participantes": [
+    "madelyne"
+   ],
+   "causas": [
+    "ev-massacre-mutante"
+   ],
+   "gatilhos": [
+    "invasao",
+    "portal-para-outro-reino"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-marvel-eventos"
+   ],
+   "arco": "arco-anos-80",
+   "lugar": "limbo"
+  },
+  {
+   "id": "ev-atos-vinganca",
+   "titulo": "Loki junta vilões contra heróis que não são seus inimigos de sempre (1989)",
+   "ordem": 26,
+   "era": "era-bronze",
+   "participantes": [
+    "loki"
+   ],
+   "causas": [
+    "ev-inferno"
+   ],
+   "gatilhos": [
+    "vilao-revela-plano"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-marvel-eventos"
+   ],
+   "arco": "arco-anos-80"
+  },
+  {
+   "id": "ev-manopla",
+   "titulo": "Thanos usa as Joias do Infinito para virar o Ser Supremo, buscando a Senhora Morte (1991)",
+   "ordem": 30,
+   "era": "era-90",
+   "participantes": [
+    "thanos",
+    "mistress-death",
+    "adam-warlock"
+   ],
+   "causas": [
+    "ev-atos-vinganca"
+   ],
+   "gatilhos": [
+    "ascensao-ao-poder",
+    "artefato-encontrado"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-marvel-eventos"
+   ],
+   "arco": "arco-infinito"
+  },
+  {
+   "id": "ev-guerra-infinita",
+   "titulo": "Magus cria duplicatas malignas dos heróis da Terra para ganhar poder supremo (1992)",
+   "ordem": 31,
+   "era": "era-90",
+   "participantes": [
+    "magus",
+    "adam-warlock"
+   ],
+   "causas": [
+    "ev-manopla"
+   ],
+   "gatilhos": [
+    "vilao-revela-plano"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-marvel-eventos"
+   ],
+   "arco": "arco-infinito"
+  },
+  {
+   "id": "ev-cruzada-infinita",
+   "titulo": "a Deusa recruta um exército de heróis para a guerra santa dela (1993)",
+   "ordem": 32,
+   "era": "era-90",
+   "participantes": [
+    "goddess",
+    "adam-warlock"
+   ],
+   "causas": [
+    "ev-guerra-infinita"
+   ],
+   "gatilhos": [
+    "guerra-declarada"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-marvel-eventos"
+   ],
+   "arco": "arco-infinito"
+  },
+  {
+   "id": "ev-era-apocalipse",
+   "titulo": "numa linha do tempo alternativa, criada depois que Legião mata Charles Xavier, Apocalipse governa (1995)",
+   "ordem": 33,
+   "era": "era-90",
+   "participantes": [
+    "apocalipse",
+    "legion",
+    "xavier"
+   ],
+   "causas": [
+    "ev-cruzada-infinita"
+   ],
+   "gatilhos": [
+    "efeito-borboleta",
+    "o-enredo-diverge"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-marvel-eventos"
+   ],
+   "arco": "arco-infinito",
+   "cont": "era-do-apocalipse"
+  },
+  {
+   "id": "ev-massacre",
+   "titulo": "Massacre (Onslaught) surge, e muitos heróis parecem morrer ao derrotá-lo (1996)",
+   "ordem": 34,
+   "era": "era-90",
+   "participantes": [
+    "onslaught"
+   ],
+   "causas": [
+    "ev-cruzada-infinita"
+   ],
+   "gatilhos": [
+    "sacrificio-por-ele",
+    "morte-anunciada"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-marvel-eventos"
+   ],
+   "arco": "arco-infinito"
+  },
+  {
+   "id": "ev-heroes-reborn",
+   "titulo": "Heroes Reborn relança vários heróis num universo paralelo (1996)",
+   "ordem": 35,
+   "era": "era-90",
+   "participantes": [
+    "capitao-america",
+    "homem-de-ferro",
+    "reed"
+   ],
+   "causas": [
+    "ev-massacre"
+   ],
+   "gatilhos": [
+    "mundo-novo"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-marvel-comics",
+    "wp-vingadores"
+   ],
+   "arco": "arco-infinito",
+   "cont": "heroes-reborn"
+  },
+  {
+   "id": "ev-queda-vingadores",
+   "titulo": "a Feiticeira Escarlate ataca os Vingadores e mata vários membros (2004)",
+   "ordem": 40,
+   "era": "era-heroica",
+   "participantes": [
+    "scarlet-witch"
+   ],
+   "causas": [
+    "ev-massacre"
+   ],
+   "gatilhos": [
+    "amigo-feito-inimigo",
+    "destruicao-do-lar"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-marvel-eventos"
+   ],
+   "arco": "arco-registro",
+   "lugar": "mansao-vingadores"
+  },
+  {
+   "id": "ev-dinastia-m",
+   "titulo": "a Feiticeira Escarlate cria uma realidade em que mutantes governam (2005); depois, a Dizimação tira os poderes de cerca de 98% dos mutantes",
+   "ordem": 41,
+   "era": "era-heroica",
+   "participantes": [
+    "scarlet-witch",
+    "magneto"
+   ],
+   "causas": [
+    "ev-queda-vingadores"
+   ],
+   "gatilhos": [
+    "mundo-novo",
+    "perda-de-poder"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-marvel-eventos",
+    "wp-x-men"
+   ],
+   "arco": "arco-registro"
+  },
+  {
+   "id": "ev-guerra-civil",
+   "titulo": "os heróis se dividem por causa da Lei de Registro de Super-Humanos (2006)",
+   "ordem": 42,
+   "era": "era-heroica",
+   "participantes": [
+    "capitao-america",
+    "homem-de-ferro"
+   ],
+   "causas": [
+    "ev-dinastia-m"
+   ],
+   "gatilhos": [
+    "lei-injusta",
+    "grupo-dividido"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-marvel-eventos"
+   ],
+   "arco": "arco-registro"
+  },
+  {
+   "id": "ev-aniquilacao",
+   "titulo": "Surfista Prateado, Super-Skrull, Nova e Ronan enfrentam a Onda Aniquiladora de Annihilus (2006)",
+   "ordem": 43,
+   "era": "era-heroica",
+   "participantes": [
+    "silver-surfer",
+    "super-skrull",
+    "nova",
+    "ronan",
+    "annihilus"
+   ],
+   "causas": [
+    "ev-guerra-civil"
+   ],
+   "gatilhos": [
+    "invasao",
+    "alianca-instavel"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-marvel-eventos"
+   ],
+   "arco": "arco-registro"
+  },
+  {
+   "id": "ev-guerra-mundial-hulk",
+   "titulo": "Hulk volta do exílio à Terra para se vingar de quem o traiu (2007)",
+   "ordem": 44,
+   "era": "era-heroica",
+   "participantes": [
+    "hulk"
+   ],
+   "causas": [
+    "ev-guerra-civil"
+   ],
+   "gatilhos": [
+    "juramento-de-vinganca",
+    "exilio"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-marvel-eventos"
+   ],
+   "arco": "arco-registro",
+   "lugar": "nova-york"
+  },
+  {
+   "id": "ev-invasao-secreta",
+   "titulo": "infiltrados Skrulls são revelados, e Novos Vingadores, Poderosos Vingadores e Thunderbolts se unem contra eles (2008)",
+   "ordem": 45,
+   "era": "era-heroica",
+   "participantes": [
+    "luke-cage"
+   ],
+   "causas": [
+    "ev-guerra-mundial-hulk"
+   ],
+   "gatilhos": [
+    "espiao-no-grupo",
+    "mascara-caida"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-marvel-eventos"
+   ],
+   "arco": "arco-registro"
+  },
+  {
+   "id": "ev-cerco",
+   "titulo": "Norman Osborn ataca Asgard, um dos últimos lugares fora do controle do M.A.R.T.E.L.O. (2010)",
+   "ordem": 46,
+   "era": "era-heroica",
+   "participantes": [
+    "norman-osborn",
+    "thor"
+   ],
+   "causas": [
+    "ev-invasao-secreta"
+   ],
+   "gatilhos": [
+    "invasao",
+    "golpe-de-estado"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-marvel-eventos"
+   ],
+   "arco": "arco-registro",
+   "lugar": "asgard"
+  },
+  {
+   "id": "ev-terra-das-sombras",
+   "titulo": "Matt Murdock volta a Hell's Kitchen e usa o Tentáculo como força de justiça, mas mudou (2010)",
+   "ordem": 47,
+   "era": "era-heroica",
+   "participantes": [
+    "daredevil"
+   ],
+   "causas": [
+    "ev-cerco"
+   ],
+   "gatilhos": [
+    "queda-em-desgraca"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-marvel-eventos"
+   ],
+   "arco": "arco-registro",
+   "lugar": "nova-york"
+  },
+  {
+   "id": "ev-medo",
+   "titulo": "a Serpente espalha medo e dúvida entre os heróis (2011)",
+   "ordem": 48,
+   "era": "era-heroica",
+   "participantes": [
+    "serpente"
+   ],
+   "causas": [
+    "ev-terra-das-sombras"
+   ],
+   "gatilhos": [
+    "maldicao"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-marvel-eventos"
+   ],
+   "arco": "arco-registro"
+  },
+  {
+   "id": "ev-avx",
+   "titulo": "Vingadores e X-Men se enfrentam pela Força Fênix e por Hope Summers, e o Professor X é morto (2012)",
+   "ordem": 49,
+   "era": "era-heroica",
+   "participantes": [
+    "hope",
+    "xavier",
+    "cyclops",
+    "capitao-america"
+   ],
+   "causas": [
+    "ev-medo"
+   ],
+   "gatilhos": [
+    "grupo-dividido",
+    "morte-do-mentor"
+   ],
+   "muda": [
+    {
+     "personagem": "xavier",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-marvel-eventos"
+   ],
+   "arco": "arco-registro"
+  },
+  {
+   "id": "ev-infinito",
+   "titulo": "Thanos ataca a Terra enquanto os Vingadores lutam contra os Construtores (2013)",
+   "ordem": 50,
+   "era": "era-recente",
+   "participantes": [
+    "thanos"
+   ],
+   "causas": [
+    "ev-avx"
+   ],
+   "gatilhos": [
+    "invasao",
+    "ataque-surpresa"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-marvel-eventos"
+   ],
+   "arco": "arco-recente"
+  },
+  {
+   "id": "ev-inumanidade",
+   "titulo": "Raio Negro solta a Névoa Terrígena pelo mundo e cria novos Inumanos (2013)",
+   "ordem": 51,
+   "era": "era-recente",
+   "participantes": [
+    "raio-negro"
+   ],
+   "causas": [
+    "ev-infinito"
+   ],
+   "gatilhos": [
+    "despertar-de-poder"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-marvel-eventos"
+   ],
+   "arco": "arco-recente"
+  },
+  {
+   "id": "ev-pecado-original",
+   "titulo": "o Vigia é assassinado, e os heróis precisam achar o culpado (2014)",
+   "ordem": 52,
+   "era": "era-recente",
+   "participantes": [
+    "uatu"
+   ],
+   "causas": [
+    "ev-inumanidade"
+   ],
+   "gatilhos": [
+    "assassinato-testemunhado",
+    "misterio"
+   ],
+   "muda": [
+    {
+     "personagem": "uatu",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-marvel-eventos"
+   ],
+   "arco": "arco-recente"
+  },
+  {
+   "id": "ev-axis",
+   "titulo": "o Caveira Vermelha usa o maior telepata do mundo para espalhar ódio (2014)",
+   "ordem": 53,
+   "era": "era-recente",
+   "participantes": [
+    "caveira-vermelha"
+   ],
+   "causas": [
+    "ev-pecado-original"
+   ],
+   "gatilhos": [
+    "vilao-revela-plano"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-marvel-eventos"
+   ],
+   "arco": "arco-recente"
+  },
+  {
+   "id": "ev-guerras-secretas-2015",
+   "titulo": "colisões entre universos destroem o universo principal e o Ultimate, e os sobreviventes formam o Mundo de Batalha (2015)",
+   "ordem": 54,
+   "era": "era-recente",
+   "participantes": [
+    "doutor-destino",
+    "reed",
+    "miles"
+   ],
+   "causas": [
+    "ev-axis"
+   ],
+   "gatilhos": [
+    "fim-do-mundo-iminente",
+    "mundo-novo"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-marvel-eventos"
+   ],
+   "arco": "arco-recente",
+   "lugar": "mundo-de-batalha"
+  },
+  {
+   "id": "ev-ultimate-fim",
+   "titulo": "o universo Ultimate é destruído na colisão das Guerras Secretas de 2015",
+   "ordem": 54.1,
+   "era": "era-recente",
+   "participantes": [
+    "miles"
+   ],
+   "causas": [
+    "ev-axis"
+   ],
+   "gatilhos": [
+    "fim-do-mundo-iminente"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-marvel-eventos"
+   ],
+   "cont": "ultimate"
+  },
+  {
+   "id": "ev-guerra-civil-2",
+   "titulo": "os heróis se dividem sobre usar a precognição de Ulysses Cain para impedir crimes (2016)",
+   "ordem": 55,
+   "era": "era-recente",
+   "participantes": [
+    "ulysses",
+    "carol",
+    "homem-de-ferro"
+   ],
+   "causas": [
+    "ev-guerras-secretas-2015"
+   ],
+   "gatilhos": [
+    "grupo-dividido",
+    "profecia"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-marvel-eventos"
+   ],
+   "arco": "arco-recente"
+  },
+  {
+   "id": "ev-imperio-secreto",
+   "titulo": "o Capitão América é revelado como crente secreto da Hidra e se volta contra os heróis (2017)",
+   "ordem": 56,
+   "era": "era-recente",
+   "participantes": [
+    "capitao-america"
+   ],
+   "causas": [
+    "ev-guerra-civil-2"
+   ],
+   "gatilhos": [
+    "traicao-da-organizacao",
+    "mascara-caida"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-marvel-eventos"
+   ],
+   "arco": "arco-recente"
+  },
+  {
+   "id": "ev-guerra-reinos",
+   "titulo": "Thor e os heróis enfrentam Malekith e os exércitos dos Dez Reinos (2019)",
+   "ordem": 57,
+   "era": "era-recente",
+   "participantes": [
+    "thor",
+    "malekith"
+   ],
+   "causas": [
+    "ev-imperio-secreto"
+   ],
+   "gatilhos": [
+    "invasao",
+    "guerra-declarada"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-marvel-eventos"
+   ],
+   "arco": "arco-recente"
+  },
+  {
+   "id": "ev-krakoa",
+   "titulo": "Charles Xavier, de volta, revela um plano para mudar a vida dos mutantes, e a história secreta deles vem à tona; os mutantes ganham a nação de Krakoa (2019)",
+   "ordem": 58,
+   "era": "era-recente",
+   "participantes": [
+    "xavier",
+    "magneto",
+    "moira"
+   ],
+   "causas": [
+    "ev-guerra-reinos"
+   ],
+   "gatilhos": [
+    "segredo-guardado",
+    "mundo-novo"
+   ],
+   "muda": [
+    {
+     "personagem": "xavier",
+     "campo": "vivo",
+     "valor": true
+    }
+   ],
+   "fontes": [
+    "wp-marvel-eventos",
+    "wp-x-men"
+   ],
+   "arco": "arco-recente",
+   "lugar": "krakoa"
+  },
+  {
+   "id": "ev-rei-de-preto",
+   "titulo": "Knull lidera uma horda de simbiontes contra a Terra (2020)",
+   "ordem": 59,
+   "era": "era-recente",
+   "participantes": [
+    "knull"
+   ],
+   "causas": [
+    "ev-krakoa"
+   ],
+   "gatilhos": [
+    "invasao"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-marvel-eventos"
+   ],
+   "arco": "arco-recente"
+  },
+  {
+   "id": "ev-juizo-final",
+   "titulo": "os Vingadores ficam entre X-Men e Eternos enquanto o Progenitor julga a humanidade (2022)",
+   "ordem": 60,
+   "era": "era-recente",
+   "participantes": [
+    "capitao-america",
+    "xavier"
+   ],
+   "causas": [
+    "ev-rei-de-preto"
+   ],
+   "gatilhos": [
+    "exame-ou-prova",
+    "deus-ou-ser-superior-intervem"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-marvel-eventos"
+   ],
+   "arco": "arco-recente"
+  },
+  {
+   "id": "ev-destino-imperador",
+   "titulo": "o Doutor Destino vira Mago Supremo e governa uma nova realidade como Imperador do Mundo (2025)",
+   "ordem": 61,
+   "era": "era-recente",
+   "participantes": [
+    "doutor-destino",
+    "doutor-estranho"
+   ],
+   "causas": [
+    "ev-juizo-final"
+   ],
+   "gatilhos": [
+    "ascensao-ao-poder",
+    "golpe-de-estado"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-marvel-eventos"
+   ],
+   "arco": "arco-recente",
+   "lugar": "latveria"
+  },
+  {
+   "id": "ev-rainha-de-preto",
+   "titulo": "Hela toma o poder de Knull e vira a Rainha de Preto (2026)",
+   "ordem": 62,
+   "era": "era-recente",
+   "participantes": [
+    "hela",
+    "knull"
+   ],
+   "causas": [
+    "ev-destino-imperador"
+   ],
+   "gatilhos": [
+    "ascensao-ao-poder"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-marvel-eventos"
+   ],
+   "arco": "arco-recente"
+  }
+ ]
+}

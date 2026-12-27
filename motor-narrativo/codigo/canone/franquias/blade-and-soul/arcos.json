@@ -1,0 +1,52 @@
+{
+ "arcos": [
+  {
+   "id": "arco-heavens-reach",
+   "nome": "Heaven's Reach",
+   "ordem": 1,
+   "obra": "jogo",
+   "eventos": [
+    "ev-tomo",
+    "ev-ataque",
+    "ev-traicao",
+    "ev-hong-morre",
+    "ev-mar"
+   ],
+   "fontes": [
+    "tvt-bns"
+   ]
+  },
+  {
+   "id": "arco-vilas",
+   "nome": "As vilas e o chi negro",
+   "ordem": 2,
+   "obra": "jogo",
+   "eventos": [
+    "ev-bambu",
+    "ev-brightstone",
+    "ev-hajoon",
+    "ev-mushin",
+    "ev-oito-mestres"
+   ],
+   "fontes": [
+    "tvt-bns"
+   ]
+  },
+  {
+   "id": "arco-mestre",
+   "nome": "O mestre Hongmoon",
+   "ordem": 3,
+   "obra": "jogo",
+   "eventos": [
+    "ev-jinsoyun-vencida",
+    "ev-novo-mestre",
+    "ev-yonkai",
+    "ev-yunma-khan",
+    "ev-fendas"
+   ],
+   "fontes": [
+    "tvt-bns"
+   ]
+  }
+ ]
+}

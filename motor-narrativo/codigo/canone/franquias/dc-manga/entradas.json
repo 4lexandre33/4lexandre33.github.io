@@ -1,0 +1,39 @@
+{
+ "entradas": [
+  {
+   "id": "ninja-hida",
+   "nome": "ser um ninja do Clã do Morcego de Hida",
+   "modos": [
+    "insercao",
+    "reencarnacao"
+   ],
+   "quando": "bn-cla",
+   "fontes": [
+    "wp-batman-ninja"
+   ]
+  },
+  {
+   "id": "morador-edo",
+   "nome": "morar perto de Edo quando os vilões chegam",
+   "modos": [
+    "insercao",
+    "reencarnacao"
+   ],
+   "quando": "bn-catwoman",
+   "fontes": [
+    "wp-batman-ninja"
+   ]
+  },
+  {
+   "id": "cidadao-gotham-futura",
+   "nome": "viver na Gotham futurista",
+   "modos": [
+    "insercao"
+   ],
+   "quando": "jb-arsenal",
+   "fontes": [
+    "wp-batman-ninja"
+   ]
+  }
+ ]
+}

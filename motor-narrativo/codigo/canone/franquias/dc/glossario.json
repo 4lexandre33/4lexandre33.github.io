@@ -1,0 +1,284 @@
+{
+ "termos": [
+  {
+   "id": "nova-terra-t",
+   "termo": "Nova Terra",
+   "original": "New Earth",
+   "def": "a continuidade principal entre 1985 e 2011",
+   "fontes": [
+    "wp-dc-universo"
+   ]
+  },
+  {
+   "id": "terra-principal-t",
+   "termo": "Terra Principal",
+   "original": "Prime Earth",
+   "def": "a continuidade principal desde 2011",
+   "fontes": [
+    "wp-dc-universo"
+   ]
+  },
+  {
+   "id": "multiverso-t",
+   "termo": "Multiverso DC",
+   "original": "DC Multiverse",
+   "def": "todas as realidades alternativas",
+   "fontes": [
+    "wp-dc-universo"
+   ]
+  },
+  {
+   "id": "hipertempo-t",
+   "termo": "Hipertempo",
+   "original": "Hypertime",
+   "def": "variante do multiverso de 1999",
+   "fontes": [
+    "wp-dc-universo"
+   ]
+  },
+  {
+   "id": "presenca-t",
+   "termo": "a Presença",
+   "original": "the Presence",
+   "def": "o deus do Universo DC",
+   "fontes": [
+    "wp-dc-universo"
+   ]
+  },
+  {
+   "id": "monitores",
+   "termo": "Monitores",
+   "original": "Monitors",
+   "def": "seres cósmicos que regiam o multiverso",
+   "fontes": [
+    "wp-dc-universo"
+   ]
+  },
+  {
+   "id": "forca-acel",
+   "termo": "Força de Aceleração",
+   "original": "Speed Force",
+   "def": "a energia dos velocistas",
+   "fontes": [
+    "wp-dc-universo"
+   ]
+  },
+  {
+   "id": "metagene-t",
+   "termo": "metagene",
+   "original": "metagene",
+   "def": "origem de muitos poderes",
+   "fontes": [
+    "wp-dc-universo"
+   ]
+  },
+  {
+   "id": "quarto-mundo-t",
+   "termo": "Quarto Mundo",
+   "original": "Fourth World",
+   "def": "Nova Gênese e Apokolips",
+   "fontes": [
+    "wp-dc-universo"
+   ]
+  },
+  {
+   "id": "equacao-antivida",
+   "termo": "Equação Antivida",
+   "original": "Anti-Life Equation",
+   "def": "o que Darkseid persegue",
+   "fontes": [
+    "wp-dc-eventos"
+   ]
+  },
+  {
+   "id": "onda-genese",
+   "termo": "Onda Gênese",
+   "original": "Genesis Wave",
+   "def": "altera os poderes",
+   "fontes": [
+    "wp-dc-eventos"
+   ]
+  },
+  {
+   "id": "kryptonita",
+   "termo": "kryptonita",
+   "original": "kryptonite",
+   "def": "enfraquece Superman",
+   "fontes": [
+    "wp-dc-eventos"
+   ]
+  },
+  {
+   "id": "metal-nth",
+   "termo": "metal Nth",
+   "original": "Nth metal",
+   "def": "o metal de Noites de Trevas",
+   "fontes": [
+    "wp-dc-eventos"
+   ]
+  },
+  {
+   "id": "multiverso-sombrio-t",
+   "termo": "Multiverso Sombrio",
+   "original": "Dark Multiverse",
+   "def": "o avesso do multiverso",
+   "fontes": [
+    "wp-dc-eventos"
+   ]
+  },
+  {
+   "id": "lanternas-negros",
+   "termo": "Lanternas Negros",
+   "original": "Black Lanterns",
+   "def": "a tropa dos mortos",
+   "fontes": [
+    "wp-dc-eventos"
+   ]
+  },
+  {
+   "id": "espectro",
+   "termo": "Espectro",
+   "original": "Spectre",
+   "def": "o espírito da vingança que Hal se torna",
+   "fontes": [
+    "wp-dc-eventos"
+   ]
+  },
+  {
+   "id": "parallax-t",
+   "termo": "Parallax",
+   "original": "Parallax",
+   "def": "figura de Zero Hora",
+   "fontes": [
+    "wp-dc-eventos"
+   ]
+  },
+  {
+   "id": "devorador-sois",
+   "termo": "Devorador de Sóis",
+   "original": "Sun-Eater",
+   "def": "a ameaça de A Noite Final",
+   "fontes": [
+    "wp-dc-eventos"
+   ]
+  },
+  {
+   "id": "santuario-t",
+   "termo": "Santuário",
+   "original": "Sanctuary",
+   "def": "onde ocorrem os assassinatos de 2018",
+   "fontes": [
+    "wp-dc-eventos"
+   ]
+  },
+  {
+   "id": "resina-lazaro",
+   "termo": "Resina de Lázaro",
+   "original": "Lazarus Resin",
+   "def": "dá ou altera poderes",
+   "fontes": [
+    "wp-dc-eventos"
+   ]
+  },
+  {
+   "id": "grande-escuridao",
+   "termo": "Grande Escuridão",
+   "original": "Great Darkness",
+   "def": "a ameaça de Dark Crisis",
+   "fontes": [
+    "wp-dc-eventos"
+   ]
+  },
+  {
+   "id": "torre-vigia-t",
+   "termo": "Torre de Vigia",
+   "original": "Watchtower",
+   "def": "a base da JLA na Lua",
+   "fontes": [
+    "wp-liga-justica"
+   ]
+  },
+  {
+   "id": "jli",
+   "termo": "Liga da Justiça Internacional",
+   "original": "Justice League International",
+   "def": "a Liga depois de Lendas",
+   "fontes": [
+    "wp-liga-justica"
+   ]
+  },
+  {
+   "id": "liga-detroit",
+   "termo": "Liga da Justiça Detroit",
+   "original": "Justice League Detroit",
+   "def": "a fase de 1984–86",
+   "fontes": [
+    "wp-liga-justica"
+   ]
+  },
+  {
+   "id": "terra-3-t",
+   "termo": "Terra-3",
+   "original": "Earth-3",
+   "def": "lar do Sindicato do Crime",
+   "fontes": [
+    "wp-liga-justica",
+    "wp-dc-eventos"
+   ]
+  },
+  {
+   "id": "terra-2-t",
+   "termo": "Terra-2",
+   "original": "Earth-2",
+   "def": "lar da Sociedade da Justiça e da Caçadora",
+   "fontes": [
+    "wp-dc-eventos"
+   ]
+  },
+  {
+   "id": "ponto-ignicao-t",
+   "termo": "Ponto de Ignição",
+   "original": "Flashpoint",
+   "def": "a linha do tempo alterada pelo Flash",
+   "fontes": [
+    "wp-dc-eventos"
+   ]
+  },
+  {
+   "id": "novos-52-t",
+   "termo": "Novos 52",
+   "original": "The New 52",
+   "def": "o relançamento de 2011",
+   "fontes": [
+    "wp-dc-eventos"
+   ]
+  },
+  {
+   "id": "renascimento-t",
+   "termo": "Renascimento",
+   "original": "Rebirth",
+   "def": "o relançamento de 2016",
+   "fontes": [
+    "wp-dc-eventos"
+   ]
+  },
+  {
+   "id": "infinite-frontier-t",
+   "termo": "Infinite Frontier",
+   "original": "Infinite Frontier",
+   "def": "o relançamento de 2021",
+   "fontes": [
+    "wp-dc-eventos"
+   ]
+  },
+  {
+   "id": "dawn-of-dc",
+   "termo": "Dawn of DC",
+   "original": "Dawn of DC",
+   "def": "a fase de 2022",
+   "fontes": [
+    "wp-dc-universo"
+   ]
+  }
+ ]
+}

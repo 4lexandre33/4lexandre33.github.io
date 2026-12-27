@@ -1,0 +1,89 @@
+{
+ "gatilhos": [
+  {
+   "id": "dc-animacao:ajudantes-crescem",
+   "nivel": 3,
+   "universo": "dc-animacao",
+   "nome": "os ajudantes crescem",
+   "def": "os parceiros mirins formam a própria equipe e herdam os mantos dos mentores",
+   "pais": [
+    "escola-de-herois",
+    "heranca"
+   ],
+   "exemplos": [
+    "yj-equipe",
+    "yj-invasao",
+    "yj-outsiders"
+   ],
+   "fontes": [
+    "wp-dcau"
+   ]
+  },
+  {
+   "id": "dc-animacao:traidora-na-equipe",
+   "nivel": 3,
+   "universo": "dc-animacao",
+   "nome": "a traidora na equipe",
+   "def": "uma nova amiga trabalha em segredo para o vilão",
+   "pais": [
+    "espiao-no-grupo"
+   ],
+   "exemplos": [
+    "tt-terra"
+   ],
+   "fontes": [
+    "wp-dcau"
+   ]
+  },
+  {
+   "id": "dc-animacao:filha-do-demonio",
+   "nivel": 3,
+   "universo": "dc-animacao",
+   "nome": "a filha do demônio",
+   "def": "a heroína é a chave do plano do pai demoníaco",
+   "pais": [
+    "profecia",
+    "segredo-de-familia"
+   ],
+   "exemplos": [
+    "tt-trigon"
+   ],
+   "fontes": [
+    "wp-dcau"
+   ]
+  },
+  {
+   "id": "dc-animacao:herdeiro-do-morcego",
+   "nivel": 3,
+   "universo": "dc-animacao",
+   "nome": "o herdeiro do morcego",
+   "def": "o herói envelhecido escolhe um jovem para continuar a missão",
+   "pais": [
+    "heranca"
+   ],
+   "exemplos": [
+    "au-futuro"
+   ],
+   "fontes": [
+    "wp-dcau"
+   ]
+  },
+  {
+   "id": "dc-animacao:reinicio-do-universo",
+   "nivel": 3,
+   "universo": "dc-animacao",
+   "nome": "o reinício do universo",
+   "def": "a derrota final apaga o mundo e começa uma nova continuidade",
+   "pais": [
+    "mundo-novo",
+    "fim-do-mundo-iminente"
+   ],
+   "exemplos": [
+    "mu-apokolips"
+   ],
+   "fontes": [
+    "wp-dcau"
+   ]
+  }
+ ]
+}

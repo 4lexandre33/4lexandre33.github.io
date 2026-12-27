@@ -1,0 +1,112 @@
+{
+ "formato": 1,
+ "fontes": [
+  {
+   "id": "wp-marvel-universo",
+   "titulo": "Marvel Universe — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Marvel_Universe"
+  },
+  {
+   "id": "wp-marvel-comics",
+   "titulo": "Marvel Comics — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Marvel_Comics"
+  },
+  {
+   "id": "wp-marvel-eventos",
+   "titulo": "Publication history of Marvel Comics crossover events — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Publication_history_of_Marvel_Comics_crossover_events"
+  },
+  {
+   "id": "wp-vingadores",
+   "titulo": "Avengers (comics) — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Avengers_(comics)"
+  },
+  {
+   "id": "wp-x-men",
+   "titulo": "X-Men — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/X-Men"
+  }
+ ],
+ "obras": [
+  {
+   "id": "hq-616",
+   "titulo": "quadrinhos da Terra-616",
+   "tipo": "quadrinho",
+   "anos": "1939–",
+   "cont": "terra-616"
+  },
+  {
+   "id": "ultimate",
+   "titulo": "linha Ultimate (Terra-1610)",
+   "tipo": "quadrinho",
+   "anos": "2000–2015",
+   "cont": "ultimate"
+  },
+  {
+   "id": "heroes-reborn",
+   "titulo": "Heroes Reborn",
+   "tipo": "quadrinho",
+   "anos": "1996",
+   "cont": "heroes-reborn"
+  },
+  {
+   "id": "era-apocalipse",
+   "titulo": "Era do Apocalipse",
+   "tipo": "quadrinho",
+   "anos": "1995–1996",
+   "cont": "era-do-apocalipse"
+  }
+ ],
+ "continuidades": [
+  {
+   "id": "terra-616",
+   "nome": "Terra-616",
+   "canonicidade": "principal"
+  },
+  {
+   "id": "ultimate",
+   "nome": "Ultimate (Terra-1610)",
+   "canonicidade": "secundaria"
+  },
+  {
+   "id": "heroes-reborn",
+   "nome": "Heroes Reborn (universo paralelo)",
+   "canonicidade": "secundaria"
+  },
+  {
+   "id": "era-do-apocalipse",
+   "nome": "Era do Apocalipse (linha alternativa)",
+   "canonicidade": "secundaria"
+  }
+ ],
+ "generos": [
+  "super-herois",
+  "ficcao-cientifica",
+  "fantasia"
+ ],
+ "tags": [
+  "energia",
+  "magia",
+  "tecnologia"
+ ],
+ "id": "marvel",
+ "nome": "Marvel (quadrinhos)",
+ "criadores": [
+  "Stan Lee",
+  "Jack Kirby",
+  "Steve Ditko",
+  "Marvel Comics"
+ ],
+ "referencias": {
+  "arcos": [
+   "A fundação dos grupos",
+   "Kree-Skrull e Guerras Secretas",
+   "O Infinito e o Apocalipse",
+   "Dinastia M, Guerra Civil e Invasão",
+   "Guerras Secretas de 2015 em diante"
+  ],
+  "fonte": "wp-marvel-eventos",
+  "personagensNomeados": 135,
+  "personagensNomeadosNota": "nomes das páginas do Universo Marvel, Vingadores, X-Men e dos eventos citados; é uma amostra do elenco, que tem milhares de personagens"
+ }
+}

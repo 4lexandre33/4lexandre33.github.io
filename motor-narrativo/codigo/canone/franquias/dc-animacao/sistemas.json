@@ -1,0 +1,22 @@
+{
+ "sistemas": [
+  {
+   "id": "poderes-dc-animacao",
+   "nome": "poderes",
+   "recurso": "origens variadas",
+   "regras": [
+    "Static ganha poderes elétricos",
+    "Ravena é filha do demônio Trigon",
+    "Mutano vira animais"
+   ],
+   "limites": [
+    "Ravena precisa conter o lado demoníaco"
+   ],
+   "niveis": [],
+   "fontes": [
+    "wp-dcau",
+    "wp-jovens-titas"
+   ]
+  }
+ ]
+}

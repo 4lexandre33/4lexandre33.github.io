@@ -1,0 +1,40 @@
+{
+ "entradas": [
+  {
+   "id": "novo-aluno",
+   "nome": "entrar como aluno novo da Escola Hongmoon pouco antes do ataque",
+   "modos": [
+    "insercao",
+    "reencarnacao"
+   ],
+   "quando": "ev-tomo",
+   "fontes": [
+    "tvt-bns"
+   ]
+  },
+  {
+   "id": "sobrevivente-do-mar",
+   "nome": "acordar resgatado do mar ao lado de Cricket",
+   "modos": [
+    "insercao",
+    "transmigracao"
+   ],
+   "quando": "ev-hong-morre",
+   "fontes": [
+    "tvt-bns"
+   ]
+  },
+  {
+   "id": "corpo-de-cricket",
+   "nome": "ser Cricket no dia em que recebe o Tomo Marcial",
+   "modos": [
+    "transmigracao"
+   ],
+   "quando": "ev-quatro-deuses",
+   "corpo": "cricket",
+   "fontes": [
+    "tvt-bns"
+   ]
+  }
+ ]
+}

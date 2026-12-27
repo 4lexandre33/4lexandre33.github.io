@@ -1,0 +1,114 @@
+{
+ "gatilhos": [
+  {
+   "id": "marvel:grupo-de-herois",
+   "nivel": 3,
+   "universo": "marvel",
+   "nome": "o grupo de heróis",
+   "def": "heróis com poderes diferentes se juntam contra uma ameaça que nenhum vence sozinho",
+   "pais": [
+    "grupo-formado",
+    "alianca-instavel"
+   ],
+   "exemplos": [
+    "ev-vingadores",
+    "ev-x-men"
+   ],
+   "fontes": [
+    "wp-marvel-universo"
+   ]
+  },
+  {
+   "id": "marvel:evento-crossover",
+   "nivel": 3,
+   "universo": "marvel",
+   "nome": "o grande evento",
+   "def": "uma ameaça cósmica reúne todos os heróis e muda o universo dali em diante",
+   "pais": [
+    "fim-do-mundo-iminente",
+    "era-mudou"
+   ],
+   "exemplos": [
+    "ev-guerras-secretas",
+    "ev-manopla",
+    "ev-guerras-secretas-2015"
+   ],
+   "fontes": [
+    "wp-marvel-universo"
+   ]
+  },
+  {
+   "id": "marvel:herois-divididos",
+   "nivel": 3,
+   "universo": "marvel",
+   "nome": "os heróis divididos",
+   "def": "uma lei ou um dilema parte os heróis em dois lados que lutam entre si",
+   "pais": [
+    "grupo-dividido",
+    "lei-injusta"
+   ],
+   "exemplos": [
+    "ev-guerra-civil",
+    "ev-guerra-civil-2",
+    "ev-avx"
+   ],
+   "fontes": [
+    "wp-marvel-universo"
+   ]
+  },
+  {
+   "id": "marvel:mutantes-odiados",
+   "nivel": 3,
+   "universo": "marvel",
+   "nome": "os mutantes odiados",
+   "def": "quem nasce diferente é temido e caçado pelos humanos comuns",
+   "pais": [
+    "injustica-social",
+    "humanos-sao-o-perigo"
+   ],
+   "exemplos": [
+    "ev-massacre-mutante",
+    "ev-dinastia-m"
+   ],
+   "fontes": [
+    "wp-marvel-universo"
+   ]
+  },
+  {
+   "id": "marvel:realidade-reescrita",
+   "nivel": 3,
+   "universo": "marvel",
+   "nome": "a realidade reescrita",
+   "def": "alguém com poder demais refaz o mundo à própria vontade",
+   "pais": [
+    "mundo-novo",
+    "efeito-borboleta"
+   ],
+   "exemplos": [
+    "ev-dinastia-m",
+    "ev-era-apocalipse",
+    "ev-destino-imperador"
+   ],
+   "fontes": [
+    "wp-marvel-universo"
+   ]
+  },
+  {
+   "id": "marvel:infiltrados",
+   "nivel": 3,
+   "universo": "marvel",
+   "nome": "os infiltrados",
+   "def": "aliados de confiança eram impostores alienígenas o tempo todo",
+   "pais": [
+    "espiao-no-grupo",
+    "mascara-caida"
+   ],
+   "exemplos": [
+    "ev-invasao-secreta"
+   ],
+   "fontes": [
+    "wp-marvel-universo"
+   ]
+  }
+ ]
+}

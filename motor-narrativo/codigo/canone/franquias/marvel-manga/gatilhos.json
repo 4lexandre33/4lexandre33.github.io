@@ -1,0 +1,88 @@
+{
+ "gatilhos": [
+  {
+   "id": "marvel-manga:heroi-culpado",
+   "nivel": 3,
+   "universo": "marvel-manga",
+   "nome": "o herói movido pela culpa",
+   "def": "um poder mal usado custa uma vida, e o herói passa a lutar para se redimir",
+   "pais": [
+    "culpa-por-morte"
+   ],
+   "exemplos": [
+    "sm-culpa"
+   ],
+   "fontes": [
+    "wp-spider-man-manga"
+   ]
+  },
+  {
+   "id": "marvel-manga:herois-no-japao",
+   "nivel": 3,
+   "universo": "marvel-manga",
+   "nome": "o herói estrangeiro no Japão",
+   "def": "um herói vai ao Japão por um motivo pessoal e enfrenta o crime local",
+   "pais": [
+    "estrangeiro-chega",
+    "viagem-obrigatoria"
+   ],
+   "exemplos": [
+    "ma-dio",
+    "ma-mariko",
+    "ma-blade"
+   ],
+   "fontes": [
+    "wp-spider-man-manga"
+   ]
+  },
+  {
+   "id": "marvel-manga:vilao-adaptado",
+   "nivel": 3,
+   "universo": "marvel-manga",
+   "nome": "o vilão adaptado",
+   "def": "um vilão conhecido ganha uma versão local",
+   "pais": [
+    "inimigo-volta"
+   ],
+   "exemplos": [
+    "sm-vilões"
+   ],
+   "fontes": [
+    "wp-spider-man-manga"
+   ]
+  },
+  {
+   "id": "marvel-manga:amigo-que-voltou",
+   "nivel": 3,
+   "universo": "marvel-manga",
+   "nome": "o amigo dado como morto",
+   "def": "alguém que o herói julgava morto volta do lado inimigo",
+   "pais": [
+    "inimigo-volta",
+    "amigo-feito-inimigo"
+   ],
+   "exemplos": [
+    "ma-yinsen"
+   ],
+   "fontes": [
+    "wp-spider-man-manga"
+   ]
+  },
+  {
+   "id": "marvel-manga:casamento-forcado",
+   "nivel": 3,
+   "universo": "marvel-manga",
+   "nome": "o casamento forçado",
+   "def": "um pai poderoso quer casar a filha com um criminoso, e o herói vai resgatá-la",
+   "pais": [
+    "ameaca-a-familia"
+   ],
+   "exemplos": [
+    "ma-mariko"
+   ],
+   "fontes": [
+    "wp-spider-man-manga"
+   ]
+  }
+ ]
+}

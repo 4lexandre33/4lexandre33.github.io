@@ -1,0 +1,21 @@
+{
+ "sistemas": [
+  {
+   "id": "poderes-animacao",
+   "nome": "poderes",
+   "recurso": "mutações, experimentos, tecnologia e magia",
+   "regras": [
+    "os mutantes nascem com poderes",
+    "Peter ganha os poderes de uma aranha"
+   ],
+   "limites": [
+    "o simbionte toma o corpo de quem o veste"
+   ],
+   "niveis": [],
+   "fontes": [
+    "wp-xtas",
+    "wp-espetacular"
+   ]
+  }
+ ]
+}

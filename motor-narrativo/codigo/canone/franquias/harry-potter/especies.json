@@ -1,0 +1,90 @@
+{
+ "especies": [
+  {
+   "id": "humano",
+   "nome": "humano (bruxo ou trouxa)",
+   "fontes": [
+    "wp-hp-serie"
+   ]
+  },
+  {
+   "id": "elfo-domestico",
+   "nome": "elfo doméstico",
+   "descricao": "escravizado por famílias bruxas",
+   "fontes": [
+    "wp-hp-serie"
+   ]
+  },
+  {
+   "id": "duende",
+   "nome": "duende",
+   "fontes": [
+    "wp-hp-serie"
+   ]
+  },
+  {
+   "id": "gigante",
+   "nome": "gigante",
+   "fontes": [
+    "wp-hp-serie"
+   ]
+  },
+  {
+   "id": "dementador",
+   "nome": "dementador",
+   "descricao": "criatura que se alimenta da felicidade",
+   "fontes": [
+    "wp-hp-serie"
+   ]
+  },
+  {
+   "id": "fenix",
+   "nome": "fênix",
+   "fontes": [
+    "wp-hp-serie"
+   ]
+  },
+  {
+   "id": "basilisco",
+   "nome": "basilisco",
+   "fontes": [
+    "wp-hp-serie"
+   ]
+  },
+  {
+   "id": "centauro",
+   "nome": "centauro",
+   "fontes": [
+    "wp-hp5"
+   ]
+  },
+  {
+   "id": "hipogrifo",
+   "nome": "hipogrifo",
+   "fontes": [
+    "wp-hp3"
+   ]
+  },
+  {
+   "id": "lobisomem",
+   "nome": "lobisomem",
+   "fontes": [
+    "wp-hp-serie"
+   ]
+  },
+  {
+   "id": "dragao",
+   "nome": "dragão",
+   "fontes": [
+    "wp-hp4"
+   ]
+  },
+  {
+   "id": "coruja",
+   "nome": "coruja",
+   "fontes": [
+    "wp-hp1"
+   ]
+  }
+ ]
+}

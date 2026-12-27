@@ -1,0 +1,101 @@
+{
+ "regras": [
+  {
+   "id": "sobrenatural",
+   "resposta": "sim: poderes de aranha, mutantes, a Fênix Negra e vampiros",
+   "fontes": [
+    "wp-spider-man-manga",
+    "wp-marvel-anime"
+   ],
+   "sistemas": [
+    "poderes-manga"
+   ]
+  },
+  {
+   "id": "fonte-do-poder",
+   "resposta": "a picada de uma aranha radioativa (Yu), a mutação (X-Men), armaduras com reator arc (Tony) e o sangue de vampiro (Blade)",
+   "fontes": [
+    "wp-spider-man-manga",
+    "wp-marvel-anime"
+   ],
+   "sistemas": [
+    "poderes-manga"
+   ]
+  },
+  {
+   "id": "aquisicao",
+   "resposta": "Yu é picado numa demonstração de ciências; os mutantes nascem assim e alguns passam por uma segunda mutação; Blade nasce meio-vampiro porque um vampiro atacou sua mãe",
+   "fontes": [
+    "wp-spider-man-manga",
+    "wp-marvel-anime"
+   ]
+  },
+  {
+   "id": "custo",
+   "resposta": "Yu mata alguém sem querer e vive com culpa; o segredo pesa nas relações dele",
+   "fontes": [
+    "wp-spider-man-manga"
+   ]
+  },
+  {
+   "id": "limites",
+   "resposta": "a Síndrome Damon Hall causa problemas na segunda mutação de alguns mutantes japoneses",
+   "fontes": [
+    "wp-marvel-anime"
+   ]
+  },
+  {
+   "id": "quem-pode",
+   "resposta": "quem foi picado, mutantes, quem veste armaduras e meio-vampiros como Blade",
+   "fontes": [
+    "wp-spider-man-manga",
+    "wp-marvel-anime"
+   ]
+  },
+  {
+   "id": "heranca",
+   "resposta": "Blade herda o sangue de vampiro da mãe atacada; os mutantes nascem com os poderes",
+   "fontes": [
+    "wp-marvel-anime"
+   ]
+  },
+  {
+   "id": "tecnologia",
+   "resposta": "o reator arc, as armaduras Homem de Ferro Dio e Ramon Zero",
+   "fontes": [
+    "wp-marvel-anime"
+   ]
+  },
+  {
+   "id": "morte",
+   "resposta": "Jean morre controlada pela Fênix Negra; Yinsen, que Tony julgava morto, está vivo",
+   "fontes": [
+    "wp-marvel-anime"
+   ]
+  },
+  {
+   "id": "tempo-e-dimensoes",
+   "resposta": "o mangá se passa na Terra-70019; o Marvel Anime é um universo paralelo; a fonte não descreve viagem no tempo",
+   "fontes": [
+    "wp-spider-man-manga",
+    "wp-marvel-anime"
+   ]
+  },
+  {
+   "id": "divindades",
+   "resposta": "a fonte não descreve deuses nessas obras",
+   "fontes": [
+    "wp-spider-man-manga",
+    "wp-marvel-anime"
+   ]
+  },
+  {
+   "id": "especies",
+   "resposta": "humanos, mutantes, vampiros e meio-vampiros",
+   "fontes": [
+    "wp-spider-man-manga",
+    "wp-marvel-anime"
+   ]
+  }
+ ]
+}

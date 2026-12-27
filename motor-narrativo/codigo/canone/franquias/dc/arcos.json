@@ -1,0 +1,103 @@
+{
+ "arcos": [
+  {
+   "id": "arco-liga",
+   "nome": "A Liga e a Crise",
+   "ordem": 1,
+   "obra": "hq-dc",
+   "eventos": [
+    "ev-liga",
+    "ev-multiverso",
+    "ev-novos-membros",
+    "ev-satelite",
+    "ev-detroit",
+    "ev-crise",
+    "ev-lendas",
+    "ev-invasao",
+    "ev-lugar-solitario",
+    "ev-guerra-deuses"
+   ],
+   "fontes": [
+    "wp-liga-justica",
+    "wp-dc-eventos"
+   ]
+  },
+  {
+   "id": "arco-anos-90",
+   "nome": "Os anos 1990",
+   "ordem": 2,
+   "obra": "hq-dc",
+   "eventos": [
+    "ev-knightfall",
+    "ev-zero-hora",
+    "ev-neron",
+    "ev-noite-final",
+    "ev-genese",
+    "ev-jla",
+    "ev-dia-juizo"
+   ],
+   "fontes": [
+    "wp-dc-eventos"
+   ]
+  },
+  {
+   "id": "arco-anos-2000",
+   "nome": "Crises dos anos 2000",
+   "ordem": 3,
+   "obra": "hq-dc",
+   "eventos": [
+    "ev-imperiex",
+    "ev-lex-presidente",
+    "ev-crise-identidade",
+    "ev-crise-infinita",
+    "ev-sinestro",
+    "ev-crise-final",
+    "ev-noite-mais-densa",
+    "ev-volta-bruce"
+   ],
+   "fontes": [
+    "wp-dc-eventos"
+   ]
+  },
+  {
+   "id": "arco-novos-52",
+   "nome": "Ponto de Ignição e Novos 52",
+   "ordem": 4,
+   "obra": "hq-dc",
+   "eventos": [
+    "ev-ponto-ignicao",
+    "ev-corujas",
+    "ev-morte-familia",
+    "ev-trono-atlantida",
+    "ev-damian",
+    "ev-guerra-trindade",
+    "ev-convergencia",
+    "ev-guerra-darkseid"
+   ],
+   "fontes": [
+    "wp-dc-eventos"
+   ]
+  },
+  {
+   "id": "arco-renascimento",
+   "nome": "Renascimento em diante",
+   "ordem": 5,
+   "obra": "hq-dc",
+   "eventos": [
+    "ev-renascimento",
+    "ev-relogio",
+    "ev-metal",
+    "ev-heroes-crise",
+    "ev-death-metal",
+    "ev-guerra-coringa",
+    "ev-dark-crisis",
+    "ev-absolute-power",
+    "ev-dc-ko",
+    "ev-superboys"
+   ],
+   "fontes": [
+    "wp-dc-eventos"
+   ]
+  }
+ ]
+}

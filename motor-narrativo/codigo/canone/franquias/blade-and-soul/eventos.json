@@ -1,0 +1,508 @@
+{
+ "eventos": [
+  {
+   "id": "ev-quatro-deuses",
+   "titulo": "as quatro raças, Gon, Jin, Yun e Lyn, nascem dos Quatro Símbolos do folclore chinês",
+   "ordem": 1,
+   "era": "era-quatro-deuses",
+   "participantes": [],
+   "causas": [],
+   "gatilhos": [
+    "verdadeira-origem"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-bns",
+    "tvt-bns"
+   ]
+  },
+  {
+   "id": "ev-tomo",
+   "titulo": "Mestre Hong dá o Tomo Marcial a Cricket, que vira aluno formal da Escola Hongmoon depois de só três anos",
+   "ordem": 10,
+   "era": "era-hongmoon",
+   "participantes": [
+    "cricket",
+    "mestre-hong",
+    "yungmuk",
+    "lusung"
+   ],
+   "causas": [
+    "ev-quatro-deuses"
+   ],
+   "gatilhos": [
+    "iniciacao",
+    "encontro-com-mentor"
+   ],
+   "muda": [],
+   "fontes": [
+    "fd-bns-tomo"
+   ],
+   "arco": "arco-heavens-reach",
+   "lugar": "escola-hongmoon"
+  },
+  {
+   "id": "ev-ataque",
+   "titulo": "Jinsoyun ataca a Escola Hongmoon atrás da Lâmina do Crepúsculo e mata os alunos",
+   "ordem": 11,
+   "era": "era-hongmoon",
+   "participantes": [
+    "jinsoyun",
+    "cricket"
+   ],
+   "causas": [
+    "ev-tomo"
+   ],
+   "gatilhos": [
+    "ataque-a-escola",
+    "destruicao-do-lar"
+   ],
+   "muda": [],
+   "fontes": [
+    "tvt-bns",
+    "techspot-bns"
+   ],
+   "arco": "arco-heavens-reach",
+   "lugar": "escola-hongmoon"
+  },
+  {
+   "id": "ev-traicao",
+   "titulo": "um colega trai Cricket",
+   "ordem": 12,
+   "era": "era-hongmoon",
+   "participantes": [
+    "cricket"
+   ],
+   "causas": [
+    "ev-ataque"
+   ],
+   "gatilhos": [
+    "traicao-de-amigo"
+   ],
+   "muda": [],
+   "fontes": [
+    "tvt-bns"
+   ],
+   "arco": "arco-heavens-reach",
+   "lugar": "escola-hongmoon"
+  },
+  {
+   "id": "ev-hong-morre",
+   "titulo": "Mestre Hong entrega a Lâmina do Crepúsculo a Jinsoyun para poupar Cricket e morre diante dele",
+   "ordem": 13,
+   "era": "era-hongmoon",
+   "participantes": [
+    "mestre-hong",
+    "jinsoyun",
+    "cricket"
+   ],
+   "causas": [
+    "ev-traicao"
+   ],
+   "gatilhos": [
+    "morte-do-mentor",
+    "sacrificio-por-ele"
+   ],
+   "muda": [
+    {
+     "personagem": "mestre-hong",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "tvt-bns"
+   ],
+   "arco": "arco-heavens-reach",
+   "lugar": "escola-hongmoon"
+  },
+  {
+   "id": "ev-mar",
+   "titulo": "Cricket é deixado para morrer no mar e é resgatado",
+   "ordem": 14,
+   "era": "era-hongmoon",
+   "participantes": [
+    "cricket"
+   ],
+   "causas": [
+    "ev-hong-morre"
+   ],
+   "gatilhos": [
+    "sobrevivente-unico",
+    "juramento-de-vinganca"
+   ],
+   "muda": [],
+   "fontes": [
+    "tvt-bns"
+   ],
+   "arco": "arco-heavens-reach"
+  },
+  {
+   "id": "ev-bambu",
+   "titulo": "a Vila do Bambu é atacada",
+   "ordem": 20,
+   "era": "era-vinganca",
+   "participantes": [
+    "cricket"
+   ],
+   "causas": [
+    "ev-mar"
+   ],
+   "gatilhos": [
+    "vila-atacada-pelo-vilao"
+   ],
+   "muda": [],
+   "fontes": [
+    "tvt-bns"
+   ],
+   "arco": "arco-vilas",
+   "lugar": "vila-bambu"
+  },
+  {
+   "id": "ev-brightstone",
+   "titulo": "a Vila Brightstone é atacada; no Ato 3, Ilsim descobre que Iksanun é o pai dele, e a história termina em tragédia",
+   "ordem": 21,
+   "era": "era-vinganca",
+   "participantes": [
+    "ilsim",
+    "iksanun",
+    "cricket"
+   ],
+   "causas": [
+    "ev-bambu"
+   ],
+   "gatilhos": [
+    "segredo-de-familia",
+    "vila-atacada-pelo-vilao"
+   ],
+   "muda": [],
+   "fontes": [
+    "tvt-bns"
+   ],
+   "arco": "arco-vilas",
+   "lugar": "brightstone"
+  },
+  {
+   "id": "ev-hajoon",
+   "titulo": "Hajoon, aluno Hongmoon, morre pela Marca da Rosa Negra",
+   "ordem": 22,
+   "era": "era-vinganca",
+   "participantes": [
+    "hajoon"
+   ],
+   "causas": [
+    "ev-brightstone"
+   ],
+   "gatilhos": [
+    "maldicao",
+    "morte-de-amigo"
+   ],
+   "muda": [
+    {
+     "personagem": "hajoon",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "tvt-bns"
+   ],
+   "arco": "arco-vilas"
+  },
+  {
+   "id": "ev-mushin",
+   "titulo": "Mushin tenta Cricket com o chi negro, e Cricket vira aprendiz dele",
+   "ordem": 23,
+   "era": "era-vinganca",
+   "participantes": [
+    "mushin",
+    "cricket"
+   ],
+   "causas": [
+    "ev-hajoon"
+   ],
+   "gatilhos": [
+    "tentacao",
+    "oferta-de-poder"
+   ],
+   "muda": [],
+   "fontes": [
+    "tvt-bns"
+   ],
+   "arco": "arco-vilas"
+  },
+  {
+   "id": "ev-oito-mestres",
+   "titulo": "os Oito Mestres purgam a corrupção de Cricket e se sacrificam no Ato 4",
+   "ordem": 24,
+   "era": "era-vinganca",
+   "participantes": [
+    "cricket"
+   ],
+   "causas": [
+    "ev-mushin"
+   ],
+   "gatilhos": [
+    "mestre-se-sacrifica",
+    "sacrificio-por-ele"
+   ],
+   "muda": [],
+   "fontes": [
+    "tvt-bns"
+   ],
+   "arco": "arco-vilas"
+  },
+  {
+   "id": "ev-jinsoyun-vencida",
+   "titulo": "Jinsoyun é derrotada no fim do Ato 4; a pedido de Jiwan, ela é limpa do chi negro, volta a ser criança e é criada no Caminho Hongmoon",
+   "ordem": 30,
+   "era": "era-mestre",
+   "participantes": [
+    "jinsoyun",
+    "jiwan",
+    "cricket"
+   ],
+   "causas": [
+    "ev-oito-mestres"
+   ],
+   "gatilhos": [
+    "inimigo-ferido-a-merce",
+    "envelhecimento-ou-rejuvenescimento"
+   ],
+   "muda": [],
+   "fontes": [
+    "tvt-bns"
+   ],
+   "arco": "arco-mestre"
+  },
+  {
+   "id": "ev-novo-mestre",
+   "titulo": "depois do salto no tempo, Cricket vira mestre Hongmoon; Mushin e Ryu matam os novos alunos",
+   "ordem": 31,
+   "era": "era-mestre",
+   "participantes": [
+    "cricket",
+    "mushin",
+    "ryu"
+   ],
+   "causas": [
+    "ev-jinsoyun-vencida"
+   ],
+   "gatilhos": [
+    "papel-herdado",
+    "ataque-a-escola"
+   ],
+   "muda": [],
+   "fontes": [
+    "tvt-bns"
+   ],
+   "arco": "arco-mestre",
+   "lugar": "escola-hongmoon"
+  },
+  {
+   "id": "ev-yonkai",
+   "titulo": "Jinsoyun mata Yonkai, coronel tirano do Exército Stratus",
+   "ordem": 32,
+   "era": "era-mestre",
+   "participantes": [
+    "jinsoyun",
+    "yonkai"
+   ],
+   "causas": [
+    "ev-novo-mestre"
+   ],
+   "gatilhos": [
+    "lider-cai"
+   ],
+   "muda": [
+    {
+     "personagem": "yonkai",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "tvt-bns"
+   ],
+   "arco": "arco-mestre"
+  },
+  {
+   "id": "ev-yunma-khan",
+   "titulo": "Cricket liberta o imperador Yunma Khan; a filha, Yunma Fei, lidera a Resistência Skyhaven",
+   "ordem": 33,
+   "era": "era-mestre",
+   "participantes": [
+    "cricket",
+    "yunma-khan",
+    "yunma-fei",
+    "junghado"
+   ],
+   "causas": [
+    "ev-yonkai"
+   ],
+   "gatilhos": [
+    "prisao",
+    "rei-ou-reino-em-crise"
+   ],
+   "muda": [],
+   "fontes": [
+    "tvt-bns"
+   ],
+   "arco": "arco-mestre",
+   "lugar": "skyhaven"
+  },
+  {
+   "id": "ev-fendas",
+   "titulo": "Cricket entra no Reino Espiritual para fechar as fendas que se abrem para o Reino Terreno",
+   "ordem": 34,
+   "era": "era-mestre",
+   "participantes": [
+    "cricket"
+   ],
+   "causas": [
+    "ev-yunma-khan"
+   ],
+   "gatilhos": [
+    "portal-para-outro-reino",
+    "invasao"
+   ],
+   "muda": [],
+   "fontes": [
+    "tvt-bns"
+   ],
+   "arco": "arco-mestre"
+  },
+  {
+   "id": "ev-an-1",
+   "titulo": "no anime, Alka, que busca vingar o mestre Hon, é contratada como mercenária por aldeões; o Império Param massacra a aldeia ao reconhecê-la pela marca de borboleta",
+   "ordem": 40,
+   "era": "era-vinganca",
+   "participantes": [
+    "alka"
+   ],
+   "causas": [
+    "ev-quatro-deuses"
+   ],
+   "gatilhos": [
+    "juramento-de-vinganca",
+    "massacre-da-familia"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-bns"
+   ],
+   "cont": "anime"
+  },
+  {
+   "id": "ev-an-2",
+   "titulo": "cartazes de procurada aparecem; a caçadora Jin Hazuki leva Alka à Pousada Tomon",
+   "ordem": 41,
+   "era": "era-vinganca",
+   "participantes": [
+    "alka",
+    "hazuki"
+   ],
+   "causas": [
+    "ev-an-1"
+   ],
+   "gatilhos": [
+    "alvo-com-recompensa"
+   ],
+   "muda": [],
+   "fontes": [
+    "pv-bns"
+   ],
+   "lugar": "pousada-tomon",
+   "cont": "anime"
+  },
+  {
+   "id": "ev-an-3",
+   "titulo": "Alka e Hazuki continuam lutando e encontram a Gangue do Prazer",
+   "ordem": 42,
+   "era": "era-vinganca",
+   "participantes": [
+    "alka",
+    "hazuki"
+   ],
+   "causas": [
+    "ev-an-2"
+   ],
+   "gatilhos": [
+    "desafio-de-rival"
+   ],
+   "muda": [],
+   "fontes": [
+    "tvdb-bns-3"
+   ],
+   "cont": "anime"
+  },
+  {
+   "id": "ev-an-9",
+   "titulo": "sem saber o que fazer, Alka aceita o convite de Karen para trabalhar na loja dela",
+   "ordem": 43,
+   "era": "era-vinganca",
+   "participantes": [
+    "alka",
+    "karen"
+   ],
+   "causas": [
+    "ev-an-3"
+   ],
+   "gatilhos": [
+    "encontro"
+   ],
+   "muda": [],
+   "fontes": [
+    "tvdb-bns-9"
+   ],
+   "cont": "anime"
+  },
+  {
+   "id": "ev-an-12",
+   "titulo": "Jin Varrel enfrenta Alka de novo; Karen, Hazuki e Loana lutam contra ela no lugar de Alka, sem chance",
+   "ordem": 44,
+   "era": "era-vinganca",
+   "participantes": [
+    "jin-varrel",
+    "alka",
+    "karen",
+    "hazuki",
+    "loana"
+   ],
+   "causas": [
+    "ev-an-9"
+   ],
+   "gatilhos": [
+    "rival-mais-forte"
+   ],
+   "muda": [],
+   "fontes": [
+    "pv-bns"
+   ],
+   "cont": "anime"
+  },
+  {
+   "id": "ev-an-13",
+   "titulo": "Karen, Dan e Hazuki procuram uma fonte da juventude numa ilha isolada; Alka só aparece no fim",
+   "ordem": 45,
+   "era": "era-vinganca",
+   "participantes": [
+    "karen",
+    "loana",
+    "hazuki",
+    "alka"
+   ],
+   "causas": [
+    "ev-an-12"
+   ],
+   "gatilhos": [
+    "tesouro"
+   ],
+   "muda": [],
+   "fontes": [
+    "tvt-bns-anime"
+   ],
+   "cont": "anime"
+  }
+ ]
+}

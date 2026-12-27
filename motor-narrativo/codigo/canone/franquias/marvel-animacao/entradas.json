@@ -1,0 +1,38 @@
+{
+ "entradas": [
+  {
+   "id": "aluno-mansao",
+   "nome": "chegar à Mansão X como mutante novo",
+   "modos": [
+    "insercao",
+    "reencarnacao"
+   ],
+   "quando": "xt-sentinelas",
+   "fontes": [
+    "wp-xtas"
+   ]
+  },
+  {
+   "id": "recruta-vingadores",
+   "nome": "ser um herói novo na época da fuga das prisões",
+   "modos": [
+    "insercao"
+   ],
+   "quando": "emh-fuga",
+   "fontes": [
+    "wp-xtas"
+   ]
+  },
+  {
+   "id": "colega-midtown",
+   "nome": "ser colega de Peter na Escola Midtown",
+   "modos": [
+    "insercao"
+   ],
+   "quando": "sp-tombstone",
+   "fontes": [
+    "wp-xtas"
+   ]
+  }
+ ]
+}

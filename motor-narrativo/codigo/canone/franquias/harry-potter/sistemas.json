@@ -1,0 +1,23 @@
+{
+ "sistemas": [
+  {
+   "id": "magia-hp",
+   "nome": "magia",
+   "recurso": "talento inato",
+   "regras": [
+    "bruxos nascem com a capacidade, que se treina; crianças soltam magia sem querer em emoções fortes",
+    "quase toda magia intencional usa varinha, com movimento e encantamento",
+    "a Aparatação leva de um lugar a outro quase na hora"
+   ],
+   "limites": [
+    "as Maldições Imperdoáveis (Avada Kedavra, Crucio, Imperio) dão prisão perpétua em Azkaban",
+    "menores não podem usar magia fora da escola",
+    "errar a Aparatação pode arrancar uma parte do corpo"
+   ],
+   "niveis": [],
+   "fontes": [
+    "wp-hp-magia"
+   ]
+  }
+ ]
+}

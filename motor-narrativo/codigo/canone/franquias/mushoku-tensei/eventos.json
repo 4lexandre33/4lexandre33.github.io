@@ -1,0 +1,877 @@
+{
+ "eventos": [
+  {
+   "id": "ev-sete-poderes",
+   "titulo": "depois da Segunda Grande Guerra entre humanos e demônios, o Deus da Técnica nomeia os Sete Grandes Poderes",
+   "ordem": 1,
+   "era": "era-guerras",
+   "participantes": [
+    "laplace"
+   ],
+   "causas": [],
+   "gatilhos": [
+    "pilares-ou-elite"
+   ],
+   "muda": [],
+   "fontes": [
+    "fd-mt-sete-poderes"
+   ]
+  },
+  {
+   "id": "ev-guerra-laplace",
+   "titulo": "na Guerra de Laplace, três dos Sete Grandes Poderes morrem, um some e outro é selado; Ruijerd é amaldiçoado por Laplace e mata o filho sob controle",
+   "ordem": 2,
+   "era": "era-guerras",
+   "participantes": [
+    "laplace",
+    "ruijerd"
+   ],
+   "causas": [
+    "ev-sete-poderes"
+   ],
+   "gatilhos": [
+    "grande-guerra-final",
+    "maldicao"
+   ],
+   "muda": [],
+   "fontes": [
+    "fd-mt-sete-poderes",
+    "wp-mt-personagens"
+   ]
+  },
+  {
+   "id": "ev-renasce",
+   "titulo": "um homem sem emprego morre atropelado e renasce como Rudeus Greyrat; Roxy aceita ensiná-lo ao vê-lo lançar magia sem encantamento",
+   "ordem": 10,
+   "era": "era-infancia",
+   "participantes": [
+    "rudeus",
+    "roxy",
+    "paul",
+    "zenith"
+   ],
+   "causas": [
+    "ev-guerra-laplace"
+   ],
+   "gatilhos": [
+    "morte-e-isekai",
+    "renascer-com-memorias"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-mt-t1"
+   ],
+   "arco": "arco-infancia",
+   "lugar": "aldeia-natal"
+  },
+  {
+   "id": "ev-exame-roxy",
+   "titulo": "Rudeus passa no exame final de Roxy com uma tempestade de raios, e ela segue viagem",
+   "ordem": 11,
+   "era": "era-infancia",
+   "participantes": [
+    "rudeus",
+    "roxy"
+   ],
+   "causas": [
+    "ev-renasce"
+   ],
+   "gatilhos": [
+    "exame-ou-prova",
+    "partida-de-alguem"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-mt-t1"
+   ],
+   "arco": "arco-infancia",
+   "lugar": "aldeia-natal"
+  },
+  {
+   "id": "ev-sylphie",
+   "titulo": "Rudeus salva uma meia-elfa, descobre que é a menina Sylphiette, e os dois viram amigos",
+   "ordem": 12,
+   "era": "era-infancia",
+   "participantes": [
+    "rudeus",
+    "sylphie"
+   ],
+   "causas": [
+    "ev-exame-roxy"
+   ],
+   "gatilhos": [
+    "encontro"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-mt-t1"
+   ],
+   "arco": "arco-infancia",
+   "lugar": "aldeia-natal"
+  },
+  {
+   "id": "ev-roa",
+   "titulo": "Rudeus defende a criada Lilia da raiva de Zenith e parte com Ghislaine para dar aulas a Eris em Roa",
+   "ordem": 13,
+   "era": "era-infancia",
+   "participantes": [
+    "rudeus",
+    "lilia",
+    "zenith",
+    "ghislaine",
+    "eris",
+    "philip"
+   ],
+   "causas": [
+    "ev-sylphie"
+   ],
+   "gatilhos": [
+    "separacao",
+    "missao-recebida"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-mt-t1"
+   ],
+   "arco": "arco-infancia",
+   "lugar": "roa"
+  },
+  {
+   "id": "ev-aulas-eris",
+   "titulo": "Rudeus ensina magia e leitura a Eris e Ghislaine; na festa de dez anos de Eris, Sauros vê uma luz estranha no céu",
+   "ordem": 14,
+   "era": "era-infancia",
+   "participantes": [
+    "rudeus",
+    "eris",
+    "ghislaine",
+    "sauros"
+   ],
+   "causas": [
+    "ev-roa"
+   ],
+   "gatilhos": [
+    "treino-com-mestre",
+    "festa-ou-celebracao"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-mt-t1"
+   ],
+   "arco": "arco-infancia",
+   "lugar": "roa"
+  },
+  {
+   "id": "ev-nuvem-mana",
+   "titulo": "no aniversário de Rudeus, surge uma nuvem de mana, e Almanfi, auxiliar de Perugius, o ataca até Ghislaine defendê-lo",
+   "ordem": 15,
+   "era": "era-infancia",
+   "participantes": [
+    "rudeus",
+    "almanfi",
+    "ghislaine",
+    "philip"
+   ],
+   "causas": [
+    "ev-aulas-eris"
+   ],
+   "gatilhos": [
+    "ataque-surpresa",
+    "fim-do-mundo-iminente"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-mt-t1"
+   ],
+   "arco": "arco-infancia",
+   "lugar": "roa"
+  },
+  {
+   "id": "ev-calamidade",
+   "titulo": "o Deus Humano aparece num sonho; Rudeus acorda com Eris no Continente Demoníaco, e Ruijerd os salva; a calamidade arrasa a região e espalha centenas de milhares de pessoas",
+   "ordem": 20,
+   "era": "era-retorno",
+   "participantes": [
+    "rudeus",
+    "eris",
+    "ruijerd",
+    "deus-humano"
+   ],
+   "causas": [
+    "ev-nuvem-mana"
+   ],
+   "gatilhos": [
+    "desastre-natural",
+    "invocado-para-outro-mundo"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-mt-t1",
+    "wp-mt"
+   ],
+   "arco": "arco-continente-demoniaco",
+   "lugar": "continente-demoniaco"
+  },
+  {
+   "id": "ev-dead-end",
+   "titulo": "em Rikarisu, os três formam o grupo Dead End; Rudeus briga com Ruijerd depois que ele mata um sequestrador",
+   "ordem": 21,
+   "era": "era-retorno",
+   "participantes": [
+    "rudeus",
+    "eris",
+    "ruijerd"
+   ],
+   "causas": [
+    "ev-calamidade"
+   ],
+   "gatilhos": [
+    "grupo-formado",
+    "dilema"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-mt-t1"
+   ],
+   "arco": "arco-continente-demoniaco",
+   "lugar": "rikarisu"
+  },
+  {
+   "id": "ev-superd",
+   "titulo": "Ruijerd revela que é um Superd quando chantageiam Rudeus",
+   "ordem": 22,
+   "era": "era-retorno",
+   "participantes": [
+    "ruijerd",
+    "rudeus"
+   ],
+   "causas": [
+    "ev-dead-end"
+   ],
+   "gatilhos": [
+    "mascara-caida",
+    "chantagem"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-mt-t1"
+   ],
+   "arco": "arco-continente-demoniaco",
+   "lugar": "continente-demoniaco"
+  },
+  {
+   "id": "ev-kishirika",
+   "titulo": "numa cidade costeira, Rudeus alimenta uma andarilha que é a Imperatriz Demoníaca Kishirika reencarnada, e conhece Gallus Cleaner",
+   "ordem": 23,
+   "era": "era-retorno",
+   "participantes": [
+    "rudeus",
+    "kishirika",
+    "gallus"
+   ],
+   "causas": [
+    "ev-superd"
+   ],
+   "gatilhos": [
+    "deus-oferece-poder",
+    "encontro"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-mt-t1"
+   ],
+   "arco": "arco-continente-demoniaco",
+   "lugar": "continente-demoniaco"
+  },
+  {
+   "id": "ev-roxy-procura",
+   "titulo": "Roxy procura Rudeus na mesma cidade sem saber que ele está lá; Rudeus parte por mar e chega ao porto de Zant",
+   "ordem": 24,
+   "era": "era-retorno",
+   "participantes": [
+    "roxy",
+    "rudeus",
+    "gallus"
+   ],
+   "causas": [
+    "ev-kishirika"
+   ],
+   "gatilhos": [
+    "separacao"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-mt-t1"
+   ],
+   "arco": "arco-continente-demoniaco",
+   "lugar": "continente-demoniaco"
+  },
+  {
+   "id": "ev-doldia",
+   "titulo": "presos pelos homens-fera em Doldia, Rudeus e Ruijerd desmascaram Gallus, líder dos contrabandistas; Gyes revela que Ghislaine é irmã dele",
+   "ordem": 25,
+   "era": "era-retorno",
+   "participantes": [
+    "rudeus",
+    "ruijerd",
+    "eris",
+    "gallus",
+    "gyes",
+    "minitona"
+   ],
+   "causas": [
+    "ev-roxy-procura"
+   ],
+   "gatilhos": [
+    "falsa-acusacao",
+    "segredo-de-familia"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-mt-t1"
+   ],
+   "arco": "arco-millis-e-retorno",
+   "lugar": "doldia"
+  },
+  {
+   "id": "ev-sauros",
+   "titulo": "em Fittoa, o avô de Eris, Sauros, é executado",
+   "ordem": 26,
+   "era": "era-retorno",
+   "participantes": [
+    "sauros"
+   ],
+   "causas": [
+    "ev-calamidade"
+   ],
+   "gatilhos": [
+    "morte-de-quem-cuidava"
+   ],
+   "muda": [
+    {
+     "personagem": "sauros",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-mt-t1"
+   ],
+   "arco": "arco-millis-e-retorno",
+   "lugar": "fittoa"
+  },
+  {
+   "id": "ev-paul-briga",
+   "titulo": "em Millis, Rudeus segue um sequestro e acha Paul no comando; a briga dos dois termina com Norn no meio",
+   "ordem": 27,
+   "era": "era-retorno",
+   "participantes": [
+    "rudeus",
+    "paul",
+    "norn"
+   ],
+   "causas": [
+    "ev-doldia"
+   ],
+   "gatilhos": [
+    "reencontro",
+    "ofensa"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-mt-t1"
+   ],
+   "arco": "arco-millis-e-retorno",
+   "lugar": "millis"
+  },
+  {
+   "id": "ev-paul-reconcilia",
+   "titulo": "Geese convence Paul a se acertar, e pai e filho se reconciliam",
+   "ordem": 28,
+   "era": "era-retorno",
+   "participantes": [
+    "paul",
+    "rudeus",
+    "geese"
+   ],
+   "causas": [
+    "ev-paul-briga"
+   ],
+   "gatilhos": [
+    "reconciliacao"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-mt-t1"
+   ],
+   "arco": "arco-millis-e-retorno",
+   "lugar": "millis"
+  },
+  {
+   "id": "ev-shirone",
+   "titulo": "em Shirone, o príncipe Pax faz Lilia de refém para usar Rudeus contra Roxy; Zanoba liberta Rudeus, Lilia e Aisha voltam para casa, e Pax e Zanoba são exilados",
+   "ordem": 29,
+   "era": "era-retorno",
+   "participantes": [
+    "pax",
+    "zanoba",
+    "rudeus",
+    "lilia",
+    "aisha"
+   ],
+   "causas": [
+    "ev-paul-reconcilia"
+   ],
+   "gatilhos": [
+    "sequestro",
+    "exilio"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-mt-t1"
+   ],
+   "arco": "arco-millis-e-retorno",
+   "lugar": "shirone"
+  },
+  {
+   "id": "ev-orsted",
+   "titulo": "Orsted, o Deus Dragão, acha que Rudeus é apóstolo do Deus Humano e o fere de morte; Rudeus sobrevive porque Nanahoshi intervém",
+   "ordem": 30,
+   "era": "era-retorno",
+   "participantes": [
+    "orsted",
+    "rudeus",
+    "nanahoshi",
+    "eris",
+    "ruijerd"
+   ],
+   "causas": [
+    "ev-shirone"
+   ],
+   "gatilhos": [
+    "rival-mais-forte",
+    "derrota-esmagadora"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-mt-t1",
+    "wp-mt"
+   ],
+   "arco": "arco-millis-e-retorno"
+  },
+  {
+   "id": "ev-volta-fittoa",
+   "titulo": "nas ruínas da terra natal e de Roa, Ruijerd parte, e Eris vai embora com Ghislaine para ficar forte o bastante contra Orsted",
+   "ordem": 31,
+   "era": "era-retorno",
+   "participantes": [
+    "ruijerd",
+    "eris",
+    "ghislaine",
+    "rudeus"
+   ],
+   "causas": [
+    "ev-orsted"
+   ],
+   "gatilhos": [
+    "partida-de-alguem",
+    "volta-para-casa"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-mt-t1"
+   ],
+   "arco": "arco-millis-e-retorno",
+   "lugar": "fittoa"
+  },
+  {
+   "id": "ev-fitz",
+   "titulo": "Sylphie cai no palácio de Asura, mata um monstro que ameaçava a princesa Ariel e vira guarda-costas dela com o nome de Fitz",
+   "ordem": 32,
+   "era": "era-retorno",
+   "participantes": [
+    "sylphie",
+    "ariel"
+   ],
+   "causas": [
+    "ev-calamidade"
+   ],
+   "gatilhos": [
+    "identidade-dupla",
+    "recrutar-companheiro"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-mt-t2"
+   ],
+   "arco": "arco-universidade",
+   "lugar": "palacio-asura"
+  },
+  {
+   "id": "ev-counter-arrow",
+   "titulo": "abalado pela partida de Eris, Rudeus entra no grupo Counter Arrow no norte e, depois da morte de Mimir, segue com o Stepped Leader de Soldat",
+   "ordem": 33,
+   "era": "era-universidade",
+   "participantes": [
+    "rudeus",
+    "sara",
+    "suzanne",
+    "mimir",
+    "soldat"
+   ],
+   "causas": [
+    "ev-volta-fittoa"
+   ],
+   "gatilhos": [
+    "recrutar-companheiro",
+    "morte-de-amigo"
+   ],
+   "muda": [
+    {
+     "personagem": "mimir",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-mt-t2"
+   ],
+   "arco": "arco-universidade"
+  },
+  {
+   "id": "ev-ranoa",
+   "titulo": "Elinalise conta que Paul e Roxy foram a Rapan; Rudeus entra na Universidade de Magia de Ranoa e enfrenta Fitz num duelo",
+   "ordem": 34,
+   "era": "era-universidade",
+   "participantes": [
+    "rudeus",
+    "elinalise",
+    "sylphie",
+    "luke",
+    "ariel"
+   ],
+   "causas": [
+    "ev-counter-arrow"
+   ],
+   "gatilhos": [
+    "convite-para-escola",
+    "desafio-de-rival"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-mt-t2"
+   ],
+   "arco": "arco-universidade",
+   "lugar": "ranoa"
+  },
+  {
+   "id": "ev-badigadi",
+   "titulo": "Rudeus vence o Rei Demônio Badigadi num duelo, e Badigadi entra na turma; Nanahoshi revela que foi invocada do Japão",
+   "ordem": 35,
+   "era": "era-universidade",
+   "participantes": [
+    "rudeus",
+    "badigadi",
+    "nanahoshi",
+    "cliff",
+    "zanoba"
+   ],
+   "causas": [
+    "ev-ranoa"
+   ],
+   "gatilhos": [
+    "desafio-de-rival",
+    "participante-revela-se"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-mt-t2"
+   ],
+   "arco": "arco-universidade",
+   "lugar": "ranoa"
+  },
+  {
+   "id": "ev-sylphie-revela",
+   "titulo": "presos numa caverna durante uma tempestade, Rudeus reconhece Fitz como Sylphie",
+   "ordem": 36,
+   "era": "era-universidade",
+   "participantes": [
+    "rudeus",
+    "sylphie"
+   ],
+   "causas": [
+    "ev-badigadi"
+   ],
+   "gatilhos": [
+    "mascara-caida",
+    "reencontro"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-mt-t2"
+   ],
+   "arco": "arco-universidade",
+   "lugar": "ranoa"
+  },
+  {
+   "id": "ev-casamento",
+   "titulo": "Rudeus jura lealdade a Ariel, compra uma mansão e se casa com Sylphie; na festa, vence Luke num duelo",
+   "ordem": 37,
+   "era": "era-universidade",
+   "participantes": [
+    "rudeus",
+    "sylphie",
+    "ariel",
+    "luke",
+    "elinalise"
+   ],
+   "causas": [
+    "ev-sylphie-revela"
+   ],
+   "gatilhos": [
+    "festa-ou-celebracao",
+    "juramento"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-mt-t2"
+   ],
+   "arco": "arco-universidade",
+   "lugar": "ranoa"
+  },
+  {
+   "id": "ev-irmas",
+   "titulo": "Paul manda Aisha e Norn morarem com Rudeus; Norn se isola por medo de ser comparada ao irmão e depois volta a se abrir com ele",
+   "ordem": 38,
+   "era": "era-universidade",
+   "participantes": [
+    "norn",
+    "aisha",
+    "rudeus",
+    "paul"
+   ],
+   "causas": [
+    "ev-casamento"
+   ],
+   "gatilhos": [
+    "rivalidade-de-irmaos",
+    "reconciliacao"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-mt-t2"
+   ],
+   "arco": "arco-universidade",
+   "lugar": "ranoa"
+  },
+  {
+   "id": "ev-chamado",
+   "titulo": "Sylphie fica grávida, e chega o pedido de Paul para resgatar Zenith em Begaritt; o Deus Humano avisa Rudeus para não ir",
+   "ordem": 39,
+   "era": "era-universidade",
+   "participantes": [
+    "rudeus",
+    "sylphie",
+    "paul",
+    "deus-humano",
+    "norn"
+   ],
+   "causas": [
+    "ev-irmas"
+   ],
+   "gatilhos": [
+    "pedido-de-ajuda",
+    "dilema"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-mt-t2"
+   ],
+   "arco": "arco-labirinto",
+   "lugar": "ranoa"
+  },
+  {
+   "id": "ev-rapan",
+   "titulo": "Rudeus vai com Elinalise pelo círculo de teletransporte de Nanahoshi, reencontra Paul e Geese em Rapan e entra no Labirinto do Teletransporte",
+   "ordem": 40,
+   "era": "era-universidade",
+   "participantes": [
+    "rudeus",
+    "elinalise",
+    "paul",
+    "geese",
+    "nanahoshi"
+   ],
+   "causas": [
+    "ev-chamado"
+   ],
+   "gatilhos": [
+    "masmorra-ou-labirinto",
+    "reencontro"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-mt-t2"
+   ],
+   "arco": "arco-labirinto",
+   "lugar": "rapan"
+  },
+  {
+   "id": "ev-roxy-salva",
+   "titulo": "no terceiro nível, Rudeus salva Roxy dos monstros, e o grupo desce até o quinto",
+   "ordem": 41,
+   "era": "era-universidade",
+   "participantes": [
+    "rudeus",
+    "roxy",
+    "paul",
+    "tallhand"
+   ],
+   "causas": [
+    "ev-rapan"
+   ],
+   "gatilhos": [
+    "pedido-de-ajuda",
+    "reencontro"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-mt-t2"
+   ],
+   "arco": "arco-labirinto",
+   "lugar": "labirinto"
+  },
+  {
+   "id": "ev-hidra",
+   "titulo": "no sexto nível, o grupo mata a hidra de manatita que guardava Zenith; Rudeus perde a mão esquerda, Paul morre protegendo o filho, e Zenith acorda com o cérebro afetado",
+   "ordem": 42,
+   "era": "era-universidade",
+   "participantes": [
+    "rudeus",
+    "paul",
+    "zenith",
+    "roxy",
+    "geese",
+    "elinalise"
+   ],
+   "causas": [
+    "ev-roxy-salva"
+   ],
+   "gatilhos": [
+    "sacrificio-por-ele",
+    "perda-de-membro"
+   ],
+   "muda": [
+    {
+     "personagem": "paul",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-mt-t2"
+   ],
+   "arco": "arco-labirinto",
+   "lugar": "labirinto"
+  },
+  {
+   "id": "ev-luto",
+   "titulo": "de luto por Paul, Rudeus descobre que Zenith perdeu a memória e que Roxy o ama; o grupo volta para casa com Lilia e Zenith",
+   "ordem": 43,
+   "era": "era-universidade",
+   "participantes": [
+    "rudeus",
+    "zenith",
+    "roxy",
+    "lilia"
+   ],
+   "causas": [
+    "ev-hidra"
+   ],
+   "gatilhos": [
+    "perda-de-memoria",
+    "volta-para-casa"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-mt-t2"
+   ],
+   "arco": "arco-labirinto",
+   "lugar": "rapan"
+  },
+  {
+   "id": "ev-lucy",
+   "titulo": "Sylphie aceita que Rudeus se case com Roxy, Lucy nasce, e Rudeus jura no túmulo de Paul proteger a família Greyrat",
+   "ordem": 44,
+   "era": "era-universidade",
+   "participantes": [
+    "rudeus",
+    "sylphie",
+    "roxy",
+    "lucy"
+   ],
+   "causas": [
+    "ev-luto"
+   ],
+   "gatilhos": [
+    "nascimento",
+    "juramento"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-mt-t2"
+   ],
+   "arco": "arco-labirinto",
+   "lugar": "ranoa"
+  },
+  {
+   "id": "ev-alianca-orsted",
+   "titulo": "Orsted avisa que o Deus Humano causará a morte de quem Rudeus ama; Rudeus jura lealdade a Orsted em troca da segurança da família e se reconcilia com Eris",
+   "ordem": 50,
+   "era": "era-orsted",
+   "participantes": [
+    "orsted",
+    "rudeus",
+    "eris",
+    "deus-humano"
+   ],
+   "causas": [
+    "ev-lucy"
+   ],
+   "gatilhos": [
+    "proposta-de-alianca",
+    "reconciliacao"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-mt"
+   ]
+  },
+  {
+   "id": "ev-rudeus-morre",
+   "titulo": "depois de um atentado que falha, o Deus Humano passa a mirar os descendentes de Rudeus, que morre aos 74 anos",
+   "ordem": 51,
+   "era": "era-orsted",
+   "participantes": [
+    "rudeus",
+    "deus-humano"
+   ],
+   "causas": [
+    "ev-alianca-orsted"
+   ],
+   "gatilhos": [
+    "era-mudou"
+   ],
+   "muda": [
+    {
+     "personagem": "rudeus",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-mt"
+   ]
+  }
+ ]
+}

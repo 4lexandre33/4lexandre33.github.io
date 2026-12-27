@@ -1,0 +1,55 @@
+{
+ "eras": [
+  {
+   "id": "era-gotham",
+   "nome": "Gotham do presente",
+   "ancora": "antes-da-obra",
+   "ordem": 1,
+   "descricao": "Batman luta contra Grodd no Asilo Arkham antes de ser lançado no tempo",
+   "fontes": [
+    "wp-batman-ninja"
+   ]
+  },
+  {
+   "id": "japao-feudal",
+   "nome": "Japão feudal",
+   "ancora": "obra",
+   "ordem": 2,
+   "descricao": "os vilões viraram senhores feudais dois anos antes da chegada de Batman",
+   "fontes": [
+    "wp-batman-ninja"
+   ]
+  },
+  {
+   "id": "gotham-futura",
+   "nome": "Gotham futurista",
+   "ancora": "obra",
+   "ordem": 3,
+   "descricao": "o cenário de Justice Buster",
+   "fontes": [
+    "abebooks-justice-buster",
+    "fandompost-justice-buster"
+   ]
+  }
+ ],
+ "planos": [
+  {
+   "id": "japao-feudal-p",
+   "nome": "Japão feudal",
+   "descricao": "para onde o Motor do Terremoto leva Batman e os vilões",
+   "fontes": [
+    "wp-batman-ninja"
+   ]
+  }
+ ],
+ "leis": [
+  {
+   "id": "motor-terremoto",
+   "nome": "Motor do Terremoto",
+   "descricao": "a máquina de Grodd que desloca no tempo e precisa de conversores de energia",
+   "fontes": [
+    "wp-batman-ninja"
+   ]
+  }
+ ]
+}
