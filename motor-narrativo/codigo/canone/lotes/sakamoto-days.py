@@ -20,7 +20,7 @@ p('lu','Lu Xiaotang','aliada',['loja'],['tai chi','punho bêbado'],[('guarda-cos
 p('aoi','Aoi Sakamoto','família',['loja'],[],[('marido','sakamoto'),('filha','hana')]); p('hana','Hana Sakamoto','família',['loja'],[],[('pai','sakamoto'),('mãe','aoi')])
 p('heisuke','Heisuke Mashimo','aliado',['loja'],['atirador de elite'])
 p('nagumo','Yoichi Nagumo','aliado',['ordem'],['lâminas multiuso','disfarce'])
-p('shishiba','Shishiba','neutro',['ordem'],['martelo']); p('osaragi','Osaragi','neutra',['ordem'],['serra circular']); p('hyo','Hyo','neutro',['ordem'],['soco-inglês'])
+p('shishiba','Shishiba','neutro',['ordem'],['martelo'],tracos=['membro da Ordem']); p('osaragi','Osaragi','neutra',['ordem'],['serra circular']); p('hyo','Hyo','neutro',['ordem'],['soco-inglês'])
 p('takamura','Takamura','neutro',['jaa'],['katana','velocidade sobre-humana']); p('kanaguri','Kanaguri','traidor',['ordem','grupo-slur'],['claquete com lâmina'])
 p('kindaka','Kindaka','mentor',['ordem'],['sapatos Onsoku'],tracos=['cofundador da Ordem'])
 p('kamihate','Kamihate','neutro',['ordem'],['atirador']); p('oki','Oki','chefe',['ordem'],['naginata']); p('torres','Torres','neutro',['ordem'],[]); p('tanabata','Tanabata','neutro',['ordem'],['guitarra-fuzil'])

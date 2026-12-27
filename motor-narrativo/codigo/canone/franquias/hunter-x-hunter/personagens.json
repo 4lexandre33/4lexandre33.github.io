@@ -987,19 +987,14 @@
   {
    "id": "silva",
    "nome": "Silva Zoldyck",
-   "papel": "chefe",
+   "papel": "família",
    "especie": "humano",
    "afiliacoes": [
     {
      "org": "familia-zoldyck"
     }
    ],
-   "poderes": [
-    {
-     "nome": "assassino",
-     "sistema": "nen"
-    }
-   ],
+   "poderes": [],
    "familia": [
     {
      "rel": "filho",
@@ -1011,7 +1006,7 @@
     }
    ],
    "fontes": [
-    "wp-hxh"
+    "wp-hxh-2011-episodios"
    ],
    "genero": "m"
   },

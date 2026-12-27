@@ -2067,13 +2067,16 @@
   {
    "id": "josefumi",
    "nome": "Josefumi Kujo",
-   "papel": "família",
+   "papel": "aliado",
    "especie": "humano",
    "afiliacoes": [],
    "poderes": [],
    "familia": [],
    "fontes": [
     "wp-jojolion"
+   ],
+   "tracos": [
+    "amigo da família Kira"
    ],
    "cont": "universo-2",
    "genero": "m"

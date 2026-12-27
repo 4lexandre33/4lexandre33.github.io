@@ -344,6 +344,124 @@
    ],
    "arco": "arco-fim",
    "lugar": "ilhas-rosd"
+  },
+  {
+   "id": "ev-klein-volta",
+   "titulo": "depois do sacrifício contra Ince Zangwill e a cria do Verdadeiro Criador, Klein volta à vida pela Névoa Cinza e se muda para Backlund",
+   "ordem": 15,
+   "era": "era-quinta",
+   "participantes": [
+    "klein",
+    "ince",
+    "benson",
+    "melissa"
+   ],
+   "causas": [
+    "ev-dunn"
+   ],
+   "gatilhos": [
+    "reencontro",
+    "exilio"
+   ],
+   "muda": [],
+   "fontes": [
+    "sh-lotm-klein"
+   ],
+   "arco": "arco-backlund",
+   "lugar": "backlund"
+  },
+  {
+   "id": "ev-donghua-sequestro",
+   "titulo": "no donghua, os sequestradores do caso de Tingen se fundem num monstro e Klein atira nele; no romance, Leonard os faz dormir com a Poesia da Meia-Noite",
+   "ordem": 12.5,
+   "era": "era-quinta",
+   "participantes": [
+    "klein",
+    "leonard"
+   ],
+   "causas": [
+    "ev-nighthawks"
+   ],
+   "gatilhos": [
+    "sequestro",
+    "virar-monstro"
+   ],
+   "muda": [],
+   "fontes": [
+    "fw-lotm-donghua"
+   ],
+   "arco": "arco-tingen",
+   "lugar": "tingen",
+   "cont": "donghua"
+  },
+  {
+   "id": "ev-louco",
+   "titulo": "Klein chega à Sequência 0 como \"O Louco\" e é o terceiro a despertar no Castelo de Sefirah, do qual vira dono",
+   "ordem": 29,
+   "era": "era-quinta",
+   "participantes": [
+    "klein"
+   ],
+   "causas": [
+    "ev-hugh-george"
+   ],
+   "gatilhos": [
+    "ascensao-ao-poder",
+    "despertar-de-poder"
+   ],
+   "muda": [],
+   "fontes": [
+    "mg-lotm-zhou"
+   ],
+   "arco": "arco-fim",
+   "lugar": "castelo-sefirah"
+  },
+  {
+   "id": "ev-legado",
+   "titulo": "antes de dormir, Klein confia uma cigarreira de ferro e cinco moedas de ouro a quem confia e deixa tarefas para o Clube do Tarô",
+   "ordem": 32,
+   "era": "era-quinta",
+   "participantes": [
+    "klein",
+    "audrey",
+    "leonard"
+   ],
+   "causas": [
+    "ev-amon"
+   ],
+   "gatilhos": [
+    "heranca",
+    "missao-recebida"
+   ],
+   "muda": [],
+   "fontes": [
+    "mg-lotm-zhou"
+   ],
+   "arco": "arco-fim",
+   "lugar": "castelo-sefirah"
+  },
+  {
+   "id": "ev-casulos",
+   "titulo": "Klein liberta os transmigrados presos em casulos e adormece com o espelho Arrodes, lutando em sonho contra a vontade do Celestial Worthy; ao fim já começa a acordar",
+   "ordem": 33,
+   "era": "era-quinta",
+   "participantes": [
+    "klein",
+    "arrodes"
+   ],
+   "causas": [
+    "ev-legado"
+   ],
+   "gatilhos": [
+    "lord-of-mysteries:transmigrado-anterior",
+    "sacrificio-por-ele"
+   ],
+   "muda": [],
+   "fontes": [
+    "mg-lotm-zhou"
+   ],
+   "arco": "arco-fim",
+   "lugar": "castelo-sefirah"
   }
  ]
 }

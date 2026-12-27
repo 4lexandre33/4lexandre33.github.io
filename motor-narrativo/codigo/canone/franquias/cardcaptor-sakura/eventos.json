@@ -486,6 +486,7 @@
     "wp-ccs-episodios"
    ],
    "arco": "arco-eriol",
+   "noPassado": true,
    "cont": "anime"
   },
   {

@@ -408,7 +408,7 @@
   {
    "id": "ruby",
    "nome": "Ruby Moon / Nakuru Akizuki",
-   "papel": "antagonista",
+   "papel": "neutra",
    "especie": "guardiao",
    "afiliacoes": [
     {
@@ -424,6 +424,9 @@
    "familia": [],
    "fontes": [
     "wp-ccs-personagens"
+   ],
+   "tracos": [
+    "guardiã de Eriol"
    ],
    "genero": "f"
   },

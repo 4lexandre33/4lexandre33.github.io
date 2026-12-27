@@ -44,6 +44,240 @@
    "fontes": [
     "tvt-lotm"
    ]
+  },
+  {
+   "id": "sequencia-baixa",
+   "termo": "Sequência baixa",
+   "original": "Low-Sequence",
+   "def": "as Sequências 9 e 8 na época atual",
+   "fontes": [
+    "fd-lotm-sequencia"
+   ]
+  },
+  {
+   "id": "sequencia-media",
+   "termo": "Sequência média",
+   "original": "Mid-Sequence",
+   "def": "as Sequências 7 a 5, já mais fortes que armas de fogo",
+   "fontes": [
+    "fd-lotm-sequencia"
+   ]
+  },
+  {
+   "id": "semideus-termo",
+   "termo": "semideus",
+   "original": "High-Sequence (Demigod)",
+   "def": "as Sequências 4 a 1, que ganham algo de divindade",
+   "fontes": [
+    "fd-lotm-sequencia"
+   ]
+  },
+  {
+   "id": "santo-termo",
+   "termo": "santo",
+   "original": "Saint",
+   "def": "Sequências 4 e 3: vida longa e forma mítica ainda incompleta",
+   "fontes": [
+    "fd-lotm-sequencia"
+   ]
+  },
+  {
+   "id": "anjo-termo",
+   "termo": "anjo",
+   "original": "Angel",
+   "def": "Sequências 2 e 1: sem precisar comer, forma mítica completa e dependente de âncoras",
+   "fontes": [
+    "fd-lotm-sequencia"
+   ]
+  },
+  {
+   "id": "rei-dos-anjos",
+   "termo": "Rei dos Anjos",
+   "original": "King of Angels",
+   "def": "um anjo de Sequência 1 com mais de uma característica de Sequência 1 ou com a Unicidade",
+   "fontes": [
+    "fd-lotm-sequencia"
+   ]
+  },
+  {
+   "id": "deus-verdadeiro-termo",
+   "termo": "deus verdadeiro",
+   "original": "True God",
+   "def": "a Sequência 0; só um por caminho, e pode mudar os poderes do caminho",
+   "fontes": [
+    "fd-lotm-sequencia"
+   ]
+  },
+  {
+   "id": "acima-da-sequencia",
+   "termo": "Acima da Sequência",
+   "original": "Above the Sequence",
+   "def": "qualquer nível além da Sequência 0, ligado às Sefirot",
+   "fontes": [
+    "fd-lotm-sequencia"
+   ]
+  },
+  {
+   "id": "grande-antigo",
+   "termo": "Grande Antigo",
+   "original": "Great Old One",
+   "def": "o nível completo acima da Sequência, fundido a uma Sefirah",
+   "fontes": [
+    "fd-lotm-sequencia"
+   ]
+  },
+  {
+   "id": "unicidade",
+   "termo": "Unicidade",
+   "original": "Uniqueness",
+   "def": "o traço próprio de um caminho, exigido para a Sequência 0",
+   "fontes": [
+    "fd-lotm-sequencia"
+   ]
+  },
+  {
+   "id": "forma-mitica",
+   "termo": "forma de criatura mítica",
+   "original": "Mythical Creature Form",
+   "def": "a forma divina do caminho, completa a partir da Sequência 2",
+   "fontes": [
+    "fd-lotm-sequencia"
+   ]
+  },
+  {
+   "id": "ancora",
+   "termo": "âncora",
+   "original": "Anchor",
+   "def": "o que estabiliza a mente de um anjo e evita a loucura: fiéis, rituais, nomes",
+   "fontes": [
+    "fd-lotm-sequencia"
+   ]
+  },
+  {
+   "id": "nome-honorifico",
+   "termo": "nome honorífico",
+   "original": "Honorific Name",
+   "def": "nome criado da Sequência 3 em diante que permite atender preces numa área",
+   "fontes": [
+    "fd-lotm-sequencia"
+   ]
+  },
+  {
+   "id": "caminhos-padrao",
+   "termo": "caminhos padrão",
+   "original": "Standard Pathways",
+   "def": "os 22 caminhos da Terra, ligados à Placa da Blasfêmia",
+   "fontes": [
+    "fd-lotm-sequencia"
+   ]
+  },
+  {
+   "id": "caminhos-nao-padrao",
+   "termo": "caminhos não padrão",
+   "original": "Non-Standard Pathways",
+   "def": "caminhos fora dos 22, ligados aos Deuses Exteriores",
+   "fontes": [
+    "fd-lotm-sequencia"
+   ]
+  },
+  {
+   "id": "deuses-exteriores",
+   "termo": "Deuses Exteriores",
+   "original": "Outer Deities",
+   "def": "Grandes Antigos acima dos caminhos não padrão",
+   "fontes": [
+    "fd-lotm-sequencia"
+   ]
+  },
+  {
+   "id": "sefirot",
+   "termo": "Sefirot",
+   "original": "Sefirot",
+   "def": "os dez nós da Árvore da Vida; uma Sefirah é uma base de autoridades acima de qualquer característica",
+   "fontes": [
+    "fd-lotm-sequencia"
+   ]
+  },
+  {
+   "id": "placa-blasfemia",
+   "termo": "Placa da Blasfêmia",
+   "original": "Blasphemy Slate",
+   "def": "a placa cuja aparição fixou o conceito de Sequência e os 22 caminhos",
+   "fontes": [
+    "fd-lotm-sequencia"
+   ]
+  },
+  {
+   "id": "metodo-atuacao",
+   "termo": "método de atuação",
+   "original": "Acting method",
+   "def": "agir conforme o nome e a natureza da Sequência para digerir a poção e não perder o controle",
+   "fontes": [
+    "gc-lotm-caminhos"
+   ]
+  },
+  {
+   "id": "pocao-termo",
+   "termo": "poção",
+   "original": "Potion",
+   "def": "o que inicia e faz subir no caminho, levando os traços espirituais dele",
+   "fontes": [
+    "gc-lotm-caminhos"
+   ]
+  },
+  {
+   "id": "perda-controle",
+   "termo": "perda de controle",
+   "original": "Loss of control",
+   "def": "falhar em estabilizar o poder do caminho; o risco cresce com a Sequência",
+   "fontes": [
+    "gc-lotm-caminhos"
+   ]
+  },
+  {
+   "id": "loucura-termo",
+   "termo": "loucura",
+   "original": "Madness",
+   "def": "a corrupção mental que vem com mais poder e com a proximidade do símbolo do caminho",
+   "fontes": [
+    "gc-lotm-caminhos"
+   ]
+  },
+  {
+   "id": "caminhos-vizinhos",
+   "termo": "caminhos vizinhos",
+   "original": "Neighboring Pathways",
+   "def": "caminhos compatíveis, agrupados por autoridades, entre os quais dá para trocar em Sequências altas, com risco",
+   "fontes": [
+    "gc-lotm-caminhos"
+   ]
+  },
+  {
+   "id": "caracteristica-beyonder",
+   "termo": "característica Beyonder",
+   "original": "Beyonder characteristics",
+   "def": "o traço de poder que fica depois da morte e é disputado para subir",
+   "fontes": [
+    "gc-lotm-caminhos"
+   ]
+  },
+  {
+   "id": "ritual-apoteose",
+   "termo": "ritual de apoteose",
+   "original": "Apotheosis ritual",
+   "def": "o ritual necessário para o passo até a divindade",
+   "fontes": [
+    "gc-lotm-caminhos"
+   ]
+  },
+  {
+   "id": "objeto-selado",
+   "termo": "objeto selado",
+   "original": "封印物",
+   "def": "objeto mágico perigoso que as igrejas recolhem e selam, graduado pelo perigo",
+   "fontes": [
+    "qd-lotm-poder"
+   ]
   }
  ]
 }

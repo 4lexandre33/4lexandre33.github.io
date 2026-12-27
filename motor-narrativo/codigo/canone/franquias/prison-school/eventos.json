@@ -21,6 +21,452 @@
    "lugar": "hachimitsu"
   },
   {
+   "id": "ev-pena-mes",
+   "titulo": "os cinco meninos são presos no bloco de castigo e condenados a um mês",
+   "ordem": 11.2,
+   "era": "era-meninos",
+   "participantes": [
+    "kiyoshi",
+    "gakuto",
+    "shingo",
+    "joe",
+    "andre"
+   ],
+   "causas": [
+    "ev-presos"
+   ],
+   "gatilhos": [
+    "prisao"
+   ],
+   "muda": [],
+   "fontes": [
+    "jawp-ps"
+   ],
+   "arco": "arco-prisao",
+   "lugar": "bloco-prisional"
+  },
+  {
+   "id": "ev-trabalho",
+   "titulo": "fora das aulas, os presos fazem trabalho braçal",
+   "ordem": 11.4,
+   "era": "era-meninos",
+   "participantes": [
+    "kiyoshi",
+    "gakuto",
+    "shingo",
+    "joe",
+    "andre",
+    "meiko"
+   ],
+   "causas": [
+    "ev-pena-mes"
+   ],
+   "gatilhos": [
+    "prisao"
+   ],
+   "muda": [],
+   "fontes": [
+    "jawp-ps"
+   ],
+   "arco": "arco-prisao",
+   "lugar": "bloco-prisional"
+  },
+  {
+   "id": "ev-meiko-carcereira",
+   "titulo": "a vice-presidente Meiko também faz o papel de carcereira",
+   "ordem": 11.6,
+   "era": "era-meninos",
+   "participantes": [
+    "meiko",
+    "kiyoshi"
+   ],
+   "causas": [
+    "ev-trabalho"
+   ],
+   "gatilhos": [
+    "lei-injusta"
+   ],
+   "muda": [],
+   "fontes": [
+    "jawp-ps"
+   ],
+   "arco": "arco-prisao",
+   "lugar": "bloco-prisional"
+  },
+  {
+   "id": "ev-uniforme",
+   "titulo": "a fuga de Kiyoshi falha por causa do uniforme e Mari descobre",
+   "ordem": 20.3,
+   "era": "era-meninos",
+   "participantes": [
+    "kiyoshi",
+    "mari"
+   ],
+   "causas": [
+    "ev-encontro-chiyo"
+   ],
+   "gatilhos": [
+    "segredo-guardado"
+   ],
+   "muda": [],
+   "fontes": [
+    "jawp-ps"
+   ],
+   "arco": "arco-fugas",
+   "lugar": "bloco-prisional"
+  },
+  {
+   "id": "ev-pena-coletiva",
+   "titulo": "pela responsabilidade coletiva, a pena dos outros quatro é aumentada",
+   "ordem": 21.5,
+   "era": "era-meninos",
+   "participantes": [
+    "gakuto",
+    "shingo",
+    "joe",
+    "andre"
+   ],
+   "causas": [
+    "ev-buraco"
+   ],
+   "gatilhos": [
+    "lei-injusta"
+   ],
+   "muda": [],
+   "fontes": [
+    "jawp-ps"
+   ],
+   "arco": "arco-fugas",
+   "lugar": "bloco-prisional"
+  },
+  {
+   "id": "ev-chiyo-defende",
+   "titulo": "Mari propõe a expulsão, mas a defesa de Chiyo a evita",
+   "ordem": 21.7,
+   "era": "era-meninos",
+   "participantes": [
+    "mari",
+    "chiyo",
+    "kiyoshi"
+   ],
+   "causas": [
+    "ev-pena-coletiva"
+   ],
+   "gatilhos": [
+    "aliado-improvavel"
+   ],
+   "muda": [],
+   "fontes": [
+    "jawp-ps"
+   ],
+   "arco": "arco-fugas",
+   "lugar": "bloco-prisional"
+  },
+  {
+   "id": "ev-shingo-espiao",
+   "titulo": "Mari põe o DTO em marcha e faz de Shingo um espião",
+   "ordem": 30.3,
+   "era": "era-meninos",
+   "participantes": [
+    "mari",
+    "meiko",
+    "hana",
+    "shingo"
+   ],
+   "causas": [
+    "ev-dto"
+   ],
+   "gatilhos": [
+    "traicao-de-amigo"
+   ],
+   "muda": [],
+   "fontes": [
+    "jawp-ps"
+   ],
+   "arco": "arco-expulsao",
+   "lugar": "bloco-prisional"
+  },
+  {
+   "id": "ev-presidente-envolvido",
+   "titulo": "para provar o DTO, Kiyoshi e os outros envolvem o presidente da academia",
+   "ordem": 31.5,
+   "era": "era-meninos",
+   "participantes": [
+    "kiyoshi",
+    "chiyo",
+    "presidente-kurihara"
+   ],
+   "causas": [
+    "ev-encontro-desfeito"
+   ],
+   "gatilhos": [
+    "aliado-improvavel"
+   ],
+   "muda": [],
+   "fontes": [
+    "jawp-ps"
+   ],
+   "arco": "arco-expulsao",
+   "lugar": "hachimitsu"
+  },
+  {
+   "id": "ev-dto-exposto",
+   "titulo": "com a ajuda de Chiyo, os meninos denunciam o DTO e vencem",
+   "ordem": 32.5,
+   "era": "era-meninos",
+   "participantes": [
+    "kiyoshi",
+    "chiyo",
+    "mari"
+   ],
+   "causas": [
+    "ev-reprieve"
+   ],
+   "gatilhos": [
+    "vilao-revela-plano"
+   ],
+   "muda": [],
+   "fontes": [
+    "jawp-ps"
+   ],
+   "arco": "arco-expulsao",
+   "lugar": "hachimitsu"
+  },
+  {
+   "id": "ev-pbr-cavaleiro",
+   "titulo": "na seleção de cavaleiros, o foguete de garrafa PBR é escolhido",
+   "ordem": 39.5,
+   "era": "era-conselhos",
+   "participantes": [
+    "gakuto",
+    "joe",
+    "shingo"
+   ],
+   "causas": [
+    "ev-dto-exposto"
+   ],
+   "gatilhos": [
+    "torneio"
+   ],
+   "muda": [],
+   "fontes": [
+    "jawp-ps"
+   ],
+   "arco": "arco-esportes",
+   "lugar": "patio"
+  },
+  {
+   "id": "ev-hana-risa",
+   "titulo": "na corrida de obstáculos das meninas, Hana e Risa empatam em primeiro",
+   "ordem": 39.7,
+   "era": "era-conselhos",
+   "participantes": [
+    "hana",
+    "risa",
+    "kiyoshi"
+   ],
+   "causas": [
+    "ev-pbr-cavaleiro"
+   ],
+   "gatilhos": [
+    "desafio-de-rival"
+   ],
+   "muda": [],
+   "fontes": [
+    "jawp-ps"
+   ],
+   "arco": "arco-esportes",
+   "lugar": "patio"
+  },
+  {
+   "id": "ev-batalha-cavalaria",
+   "titulo": "começa a batalha de cavalaria e o Conselho Subterrâneo enfrenta o Oficial com pouca gente",
+   "ordem": 40.3,
+   "era": "era-conselhos",
+   "participantes": [
+    "mari",
+    "kiyoshi",
+    "kate"
+   ],
+   "causas": [
+    "ev-festival"
+   ],
+   "gatilhos": [
+    "torneio",
+    "guerra-declarada"
+   ],
+   "muda": [],
+   "fontes": [
+    "jawp-ps"
+   ],
+   "arco": "arco-esportes",
+   "lugar": "patio"
+  },
+  {
+   "id": "ev-bloco-destruido",
+   "titulo": "Meiko volta, Andre perde a vontade de lutar e a chegada do presidente destrói o bloco de castigo",
+   "ordem": 40.6,
+   "era": "era-conselhos",
+   "participantes": [
+    "meiko",
+    "andre",
+    "presidente-kurihara"
+   ],
+   "causas": [
+    "ev-batalha-cavalaria"
+   ],
+   "gatilhos": [
+    "destruicao-do-lar"
+   ],
+   "muda": [],
+   "fontes": [
+    "jawp-ps"
+   ],
+   "arco": "arco-esportes",
+   "lugar": "bloco-prisional"
+  },
+  {
+   "id": "ev-plano-fuga-mari",
+   "titulo": "presa, Mari planeja com Kiyoshi uma fuga usando o PBR",
+   "ordem": 50.3,
+   "era": "era-conselhos",
+   "participantes": [
+    "mari",
+    "kiyoshi",
+    "gakuto"
+   ],
+   "causas": [
+    "ev-csub-presas"
+   ],
+   "gatilhos": [
+    "aliado-improvavel",
+    "prisao"
+   ],
+   "muda": [],
+   "fontes": [
+    "jawp-ps"
+   ],
+   "arco": "arco-final",
+   "lugar": "bloco-prisional"
+  },
+  {
+   "id": "ev-meninos-ajudam",
+   "titulo": "o Conselho Oficial atrapalha, mas os meninos se unem para levar o plano adiante",
+   "ordem": 50.5,
+   "era": "era-conselhos",
+   "participantes": [
+    "gakuto",
+    "joe",
+    "shingo"
+   ],
+   "causas": [
+    "ev-plano-fuga-mari"
+   ],
+   "gatilhos": [
+    "grupo-formado"
+   ],
+   "muda": [],
+   "fontes": [
+    "jawp-ps"
+   ],
+   "arco": "arco-final",
+   "lugar": "bloco-prisional"
+  },
+  {
+   "id": "ev-kate-descobre",
+   "titulo": "Kate descobre o plano e Mari declara a fuga",
+   "ordem": 50.7,
+   "era": "era-conselhos",
+   "participantes": [
+    "kate",
+    "mari",
+    "andre"
+   ],
+   "causas": [
+    "ev-meninos-ajudam"
+   ],
+   "gatilhos": [
+    "segredo-guardado",
+    "desafio-de-rival"
+   ],
+   "muda": [],
+   "fontes": [
+    "jawp-ps"
+   ],
+   "arco": "arco-final",
+   "lugar": "bloco-prisional"
+  },
+  {
+   "id": "ev-fuga-reconhecida",
+   "titulo": "o Conselho Oficial admite que a fuga deu certo",
+   "ordem": 50.9,
+   "era": "era-conselhos",
+   "participantes": [
+    "kate",
+    "mari"
+   ],
+   "causas": [
+    "ev-kate-descobre"
+   ],
+   "gatilhos": [
+    "derrota-esmagadora"
+   ],
+   "muda": [],
+   "fontes": [
+    "jawp-ps"
+   ],
+   "arco": "arco-final",
+   "lugar": "bloco-prisional"
+  },
+  {
+   "id": "ev-presos-de-novo",
+   "titulo": "a história termina com os meninos presos de novo",
+   "ordem": 52.5,
+   "era": "era-conselhos",
+   "participantes": [
+    "kiyoshi",
+    "gakuto",
+    "shingo",
+    "joe",
+    "andre",
+    "chiyo"
+   ],
+   "causas": [
+    "ev-chiyo-preside"
+   ],
+   "gatilhos": [
+    "prisao"
+   ],
+   "muda": [],
+   "fontes": [
+    "jawp-ps"
+   ],
+   "arco": "arco-final",
+   "lugar": "bloco-prisional"
+  },
+  {
+   "id": "ev-anime-ps",
+   "titulo": "o anime adapta o arco dos meninos presos e termina quando o Conselho Subterrâneo é preso",
+   "ordem": 50.1,
+   "era": "era-conselhos",
+   "participantes": [
+    "kiyoshi",
+    "mari"
+   ],
+   "causas": [
+    "ev-csub-presas"
+   ],
+   "gatilhos": [
+    "prisao"
+   ],
+   "muda": [],
+   "fontes": [
+    "jawp-ps"
+   ],
+   "lugar": "bloco-prisional",
+   "cont": "anime"
+  },
+  {
    "id": "ev-meninos-entram",
    "titulo": "a academia feminina passa a aceitar cinco meninos",
    "ordem": 10,

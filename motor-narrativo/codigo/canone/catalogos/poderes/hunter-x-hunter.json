@@ -11,7 +11,7 @@
   "um voto ou limite aceito torna a habilidade mais forte, e quebrá-lo cobra um preço",
   "o Nen pode ser selado por outra habilidade"
  ],
- "total": 48,
+ "total": 47,
  "poderes": [
   {
    "nome": "sentidos sobre-humanos",
@@ -291,14 +291,6 @@
    "donoNome": "Alluka Zoldyck",
    "fontes": [
     "wp-hxh-personagens"
-   ]
-  },
-  {
-   "nome": "assassino",
-   "dono": "silva",
-   "donoNome": "Silva Zoldyck",
-   "fontes": [
-    "wp-hxh"
    ]
   },
   {

@@ -26,6 +26,249 @@
    "fontes": [
     "wp-ps"
    ]
+  },
+  {
+   "id": "hachimitsu-t",
+   "termo": "Academia Hachimitsu",
+   "original": "私立八光学園",
+   "def": "o colégio interno, feminino até o ano anterior",
+   "fontes": [
+    "jawp-ps"
+   ]
+  },
+  {
+   "id": "conselho-oficial",
+   "termo": "Conselho Estudantil Oficial",
+   "original": "表生徒会",
+   "def": "o conselho formal, guarda da prisão no fim",
+   "fontes": [
+    "jawp-ps"
+   ]
+  },
+  {
+   "id": "guarda-csub",
+   "termo": "Guarda do Conselho Subterrâneo",
+   "original": "裏生徒会親衛隊",
+   "def": "o grupo abaixo do Conselho Subterrâneo",
+   "fontes": [
+    "jawp-ps"
+   ]
+  },
+  {
+   "id": "presidente-t",
+   "termo": "presidente da academia",
+   "original": "理事長",
+   "def": "o chefe da escola, pai de Mari e Chiyo",
+   "fontes": [
+    "jawp-ps"
+   ]
+  },
+  {
+   "id": "regras-csub",
+   "termo": "regras do Conselho Subterrâneo",
+   "original": "裏生徒会規約",
+   "def": "as regras que aumentam a pena ou expulsam conforme as fugas",
+   "fontes": [
+    "jawp-ps"
+   ]
+  },
+  {
+   "id": "responsabilidade-coletiva",
+   "termo": "responsabilidade coletiva",
+   "original": "連帯責任による刑期延長",
+   "def": "a fuga aumenta a pena de todos; na terceira, expulsão",
+   "fontes": [
+    "jawp-ps"
+   ]
+  },
+  {
+   "id": "trabalho-bracal",
+   "termo": "trabalho braçal",
+   "original": "肉体労働の刑務",
+   "def": "o trabalho dos presos fora das aulas",
+   "fontes": [
+    "jawp-ps"
+   ]
+  },
+  {
+   "id": "operacao-b",
+   "termo": "Operação B",
+   "original": "オペレーションB",
+   "def": "o salto surpresa planejado pelo presidente",
+   "fontes": [
+    "jawp-ps"
+   ]
+  },
+  {
+   "id": "projeto-babel",
+   "termo": "Projeto Babel",
+   "original": "プロジェクト・バベル",
+   "def": "montar os cavalos em dois andares na batalha de cavalaria",
+   "fontes": [
+    "jawp-ps"
+   ]
+  },
+  {
+   "id": "plano-fuga",
+   "termo": "plano de fuga",
+   "original": "脱獄計画",
+   "def": "o plano de Mari e Kiyoshi",
+   "fontes": [
+    "jawp-ps"
+   ]
+  },
+  {
+   "id": "pbr",
+   "termo": "PBR",
+   "original": "PBR様",
+   "def": "o foguete de garrafa que os meninos veneram",
+   "fontes": [
+    "jawp-ps"
+   ]
+  },
+  {
+   "id": "refrigerante-infinito",
+   "termo": "sistema de refrigerante infinito",
+   "original": "無限炭酸飲料補給システム",
+   "def": "aparelho da batalha de cavalaria, descartado por defeito",
+   "fontes": [
+    "jawp-ps"
+   ]
+  },
+  {
+   "id": "festival-esportivo",
+   "termo": "Festival Esportivo",
+   "original": "八光学園体育祭",
+   "def": "o evento da academia, o 48º",
+   "fontes": [
+    "jawp-ps"
+   ]
+  },
+  {
+   "id": "batalha-cavalaria",
+   "termo": "batalha de cavalaria",
+   "original": "騎馬戦",
+   "def": "a prova principal do festival",
+   "fontes": [
+    "jawp-ps"
+   ]
+  },
+  {
+   "id": "corrida-obstaculos",
+   "termo": "corrida de obstáculos",
+   "original": "女子障害物競走",
+   "def": "a prova de Hana e Risa",
+   "fontes": [
+    "jawp-ps"
+   ]
+  },
+  {
+   "id": "selecao-cavaleiro",
+   "termo": "seleção de cavaleiro",
+   "original": "騎手オーディション",
+   "def": "a escolha de quem monta na batalha",
+   "fontes": [
+    "jawp-ps"
+   ]
+  },
+  {
+   "id": "escola-praia",
+   "termo": "acampamento de praia",
+   "original": "臨海学校",
+   "def": "o evento de verão, um dos motivos de fuga",
+   "fontes": [
+    "jawp-ps"
+   ]
+  },
+  {
+   "id": "lavanderia-shirokuma",
+   "termo": "lavanderia Shirokuma",
+   "original": "しるくまクリーニング",
+   "def": "a lavanderia que entra na academia",
+   "fontes": [
+    "jawp-ps"
+   ]
+  },
+  {
+   "id": "vice-ganbaru",
+   "termo": "Fukukaichō Ganbaru.",
+   "original": "副会長ガンバル。",
+   "def": "mangá sem falas com Meiko",
+   "fontes": [
+    "jawp-ps"
+   ]
+  },
+  {
+   "id": "radio-prisao",
+   "termo": "Kangoku Radio Gakuen",
+   "original": "監獄ラジオ学園",
+   "def": "a rádio na web de 2015",
+   "fontes": [
+    "jawp-ps"
+   ]
+  },
+  {
+   "id": "musical-ps",
+   "termo": "musical Prison School",
+   "original": "ミュージカル「監獄学園」",
+   "def": "o musical de 2018",
+   "fontes": [
+    "jawp-ps"
+   ]
+  },
+  {
+   "id": "vice-presidente",
+   "termo": "vice-presidente",
+   "original": "副会長",
+   "def": "o cargo de Meiko",
+   "fontes": [
+    "jawp-ps"
+   ]
+  },
+  {
+   "id": "secretaria",
+   "termo": "secretária",
+   "original": "書記",
+   "def": "o cargo de Hana",
+   "fontes": [
+    "jawp-ps"
+   ]
+  },
+  {
+   "id": "solitaria",
+   "termo": "solitária",
+   "original": "独房",
+   "def": "uma das salas do bloco de castigo",
+   "fontes": [
+    "jawp-ps"
+   ]
+  },
+  {
+   "id": "sala-interrogatorio",
+   "termo": "sala de interrogatório",
+   "original": "尋問室",
+   "def": "sala do bloco de castigo",
+   "fontes": [
+    "jawp-ps"
+   ]
+  },
+  {
+   "id": "sala-reeducacao",
+   "termo": "sala de reeducação",
+   "original": "更生ルーム",
+   "def": "sala do bloco de castigo",
+   "fontes": [
+    "jawp-ps"
+   ]
+  },
+  {
+   "id": "prisao-alias",
+   "termo": "Prisão",
+   "original": "プリズン",
+   "def": "o nome do bloco de castigo",
+   "fontes": [
+    "jawp-ps"
+   ]
   }
  ]
 }

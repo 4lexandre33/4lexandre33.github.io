@@ -35,6 +35,51 @@
    "id": "jd-lotm-v1",
    "titulo": "诡秘之主·小丑 (sumário) — JD",
    "url": "https://item.jd.com/product/3KB35fopdOqW249vEd_9HA.html"
+  },
+  {
+   "id": "fd-lotm-escuridao",
+   "titulo": "Darkness Pathway/List of Beyonders — Lord of the Mysteries Wiki",
+   "url": "https://lordofthemysteries.fandom.com/wiki/Darkness_Pathway/List_of_Beyonders"
+  },
+  {
+   "id": "fd-lotm-imperador",
+   "titulo": "Black Emperor Pathway/List of Beyonders — Lord of the Mysteries Wiki",
+   "url": "https://lordofthemysteries.fandom.com/wiki/Black_Emperor_Pathway/List_of_Beyonders"
+  },
+  {
+   "id": "fd-lotm-abismo",
+   "titulo": "Abyss Pathway/List of Beyonders — Lord of the Mysteries Wiki",
+   "url": "https://lordofthemysteries.fandom.com/wiki/Abyss_Pathway/List_of_Beyonders"
+  },
+  {
+   "id": "carrd-lotm",
+   "titulo": "Lord of the Mysteries — guia (lotm.carrd.co)",
+   "url": "https://lotm.carrd.co/"
+  },
+  {
+   "id": "fd-lotm-sequencia",
+   "titulo": "Sequence — Lord of the Mysteries Wiki",
+   "url": "https://lordofthemysteries.fandom.com/wiki/Sequence"
+  },
+  {
+   "id": "gc-lotm-caminhos",
+   "titulo": "Lord of the Mysteries: All 22 Pathways and Their 10 Sequences Explained — GeekChamp",
+   "url": "https://geekchamp.com/lord-of-the-mysteries-all-22-pathways-and-their-10-sequences-explained/"
+  },
+  {
+   "id": "mg-lotm-zhou",
+   "titulo": "周明瑞 — 萌娘百科",
+   "url": "https://zh.moegirl.org.cn/%E5%91%A8%E6%98%8E%E7%91%9E"
+  },
+  {
+   "id": "sh-lotm-klein",
+   "titulo": "Klein — Shapes (FAQ do personagem)",
+   "url": "https://cf-inc.shapes.inc/klein-uqox"
+  },
+  {
+   "id": "fw-lotm-donghua",
+   "titulo": "Lord of Mysteries Episode 1 & 2: 17 Major Changes Between the Anime and the Novel — FandomWire",
+   "url": "https://fandomwire.com/lord-of-mysteries-episode-1-2-17-major-changes-between-the-anime-and-the-novel/"
   }
  ],
  "obras": [
@@ -85,6 +130,7 @@
    "A guerra dos deuses e o sono do Louco"
   ],
   "fonte": "bili-lotm-tarot",
-  "personagensNomeados": 100
+  "personagensNomeados": 88,
+  "personagensNomeadosNota": "união das listas com fonte do volume 1 da obra (Wiki de Beyonders por caminho, carrd, Qidian, Bilibili, TV Tropes)"
  }
 }

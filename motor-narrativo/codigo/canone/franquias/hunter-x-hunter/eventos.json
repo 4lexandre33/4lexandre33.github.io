@@ -445,7 +445,7 @@
   },
   {
    "id": "ev-invasao-palacio",
-   "titulo": "a equipe de Netero invade o palácio",
+   "titulo": "a equipe de extermínio liderada por Netero se infiltra no palácio de Gorteau Leste para matar Meruem",
    "ordem": 64,
    "era": "era-gon",
    "participantes": [
@@ -465,7 +465,7 @@
    ],
    "muda": [],
    "fontes": [
-    "wp-hxh"
+    "wp-hxh-personagens"
    ],
    "arco": "arco-formigas",
    "lugar": "palacio-gorteau"

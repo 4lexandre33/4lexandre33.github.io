@@ -15,10 +15,6 @@
    ],
    "poderes": [
     {
-     "nome": "corpo sobre-humano",
-     "sistema": "tao"
-    },
-    {
      "nome": "técnicas ninja",
      "sistema": "tao"
     }
@@ -34,7 +30,7 @@
    ],
    "origem": "iwagakure",
    "tracos": [
-    "frio por fora",
+    "ninja de Iwagakure",
     "ama a esposa"
    ],
    "genero": "m"

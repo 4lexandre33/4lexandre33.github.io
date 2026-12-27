@@ -648,10 +648,10 @@ Módulos fora do caminho da geração (usados pela análise de texto do site, pe
 | CA-E18 | Aprofundar Hell's Paradise (Jigokuraku): personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | concluida |
 | CA-E19 | Aprofundar Hunter x Hunter: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | concluida |
 | CA-E20 | Aprofundar Toriko: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | concluida |
-| CA-E21 | Aprofundar Prison School: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | pendente |
+| CA-E21 | Aprofundar Prison School: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | concluida |
 | CA-E22 | Aprofundar Rosario + Vampire: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | concluida |
 | CA-E23 | Aprofundar Mahou Sensei Negima! e UQ Holder!: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | concluida |
-| CA-E24 | Aprofundar Lord of Mysteries: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | pendente |
+| CA-E24 | Aprofundar Lord of Mysteries: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | concluida |
 | CA-E25 | Aprofundar Sakamoto Days: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | concluida |
 | CA-E26 | Aprofundar Mirai Nikki (Future Diary): personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | concluida |
 | CA-E27 | Aprofundar Spy x Family: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | concluida |
@@ -681,8 +681,8 @@ Módulos fora do caminho da geração (usados pela análise de texto do site, pe
 | CA-G03 | Gerar um capítulo de transmigração ou reencarnação em cada franquia | undefined | concluida |
 | CA-G04 | Demonstração: um viajante atravessa três franquias com continuidade | undefined | concluida |
 | CA-G05 | Gatilhos de nível G3/G4 das franquias movendo os personagens no gerador | undefined | concluida |
-| CA-H01 | Auditoria de amostra das afirmações contra as fontes citadas, feita por um revisor separado | undefined | pendente |
-| CA-H02 | Consistência temporal e de estado (ninguém age depois de morto, idades possíveis, afiliações sem sobreposição) | undefined | pendente |
-| CA-H03 | Relatório final de cobertura por franquia e nível, com as lacunas | undefined | pendente |
-| CA-H04 | Manual do autor para a base canônica (franquia, continuidade, ponto de corte, modo de entrada, crossover) | undefined | pendente |
-| CA-H05 | Encerrar o programa CA: IDs, dependências e evidências reconciliados, nenhuma afirmação sem fonte | undefined | pendente |
+| CA-H01 | Auditoria de amostra das afirmações contra as fontes citadas, feita por um revisor separado | undefined | concluida |
+| CA-H02 | Consistência temporal e de estado (ninguém age depois de morto, idades possíveis, afiliações sem sobreposição) | undefined | concluida |
+| CA-H03 | Relatório final de cobertura por franquia e nível, com as lacunas | undefined | concluida |
+| CA-H04 | Manual do autor para a base canônica (franquia, continuidade, ponto de corte, modo de entrada, crossover) | undefined | concluida |
+| CA-H05 | Encerrar o programa CA: IDs, dependências e evidências reconciliados, nenhuma afirmação sem fonte | undefined | concluida |

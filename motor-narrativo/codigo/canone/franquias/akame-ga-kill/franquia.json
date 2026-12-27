@@ -32,7 +32,9 @@
   {
    "id": "anime",
    "nome": "anime",
-   "canonicidade": "secundaria"
+   "canonicidade": "divergente",
+   "divergeDe": "manga",
+   "divergeEm": "ev-esdeath-cai"
   }
  ],
  "generos": [

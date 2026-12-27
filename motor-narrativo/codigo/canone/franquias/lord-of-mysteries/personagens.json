@@ -861,6 +861,803 @@
     "jd-lotm-v1"
    ],
    "genero": "m"
+  },
+  {
+   "id": "anderson",
+   "nome": "Anderson Hood",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "carrd-lotm"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "ian-wright",
+   "nome": "Ian Wright",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "carrd-lotm"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "trissy",
+   "nome": "Trissy",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "carrd-lotm"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "amanises",
+   "nome": "Amanises",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "carrd-lotm"
+   ],
+   "tracos": [
+    "não humana"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "medici",
+   "nome": "Medici",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "carrd-lotm"
+   ],
+   "tracos": [
+    "não humano"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "mr-door",
+   "nome": "Sr. Porta",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "carrd-lotm"
+   ],
+   "tracos": [
+    "não humano"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "reinette",
+   "nome": "Reinette Tinekerr",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "carrd-lotm"
+   ],
+   "tracos": [
+    "não humana"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "zaratul",
+   "nome": "Zaratul",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "carrd-lotm"
+   ],
+   "tracos": [
+    "não humano"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "flegrea",
+   "nome": "Flegrea",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "caminho da Escuridão, Sequência 0",
+     "sistema": "caminhos-beyonder"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "fd-lotm-escuridao"
+   ],
+   "tracos": [
+    "morto ao fim da obra"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "arianna",
+   "nome": "Arianna",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "caminho da Escuridão, Sequência 2",
+     "sistema": "caminhos-beyonder"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "fd-lotm-escuridao"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "mae-do-ceu",
+   "nome": "Mãe do Céu",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "caminho da Escuridão, Sequência 2 (selada)",
+     "sistema": "caminhos-beyonder"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "fd-lotm-escuridao"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "ilya",
+   "nome": "Ilya",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "caminho da Escuridão, Sequência 3",
+     "sistema": "caminhos-beyonder"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "fd-lotm-escuridao"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "anthony-stevenson",
+   "nome": "Anthony Stevenson",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "caminho da Escuridão, Sequência 3",
+     "sistema": "caminhos-beyonder"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "fd-lotm-escuridao"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "crestet",
+   "nome": "Crestet Cesimir",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "caminho da Escuridão, Sequência 4",
+     "sistema": "caminhos-beyonder"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "fd-lotm-escuridao"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "nim",
+   "nome": "Nim",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "caminho da Escuridão, Sequência 4",
+     "sistema": "caminhos-beyonder"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "fd-lotm-escuridao"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "selena",
+   "nome": "Selena",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "caminho da Escuridão, Sequência 4",
+     "sistema": "caminhos-beyonder"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "fd-lotm-escuridao"
+   ],
+   "tracos": [
+    "morto ao fim da obra"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "eric",
+   "nome": "Eric",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "caminho da Escuridão, Sequência 5",
+     "sistema": "caminhos-beyonder"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "fd-lotm-escuridao"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "davy-raymond",
+   "nome": "Davy Raymond",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "caminho da Escuridão, Sequência 7",
+     "sistema": "caminhos-beyonder"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "fd-lotm-escuridao"
+   ],
+   "tracos": [
+    "morto ao fim da obra"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "aiur-harson",
+   "nome": "Aiur Harson",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "caminho da Escuridão, Sequência 7",
+     "sistema": "caminhos-beyonder"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "fd-lotm-escuridao"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "seeka-tron",
+   "nome": "Seeka Tron",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "caminho da Escuridão, Sequência 8",
+     "sistema": "caminhos-beyonder"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "fd-lotm-escuridao"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "borgia",
+   "nome": "Borgia",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "caminho da Escuridão, Sequência 8",
+     "sistema": "caminhos-beyonder"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "fd-lotm-escuridao"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "royale-reideen",
+   "nome": "Royale Reideen",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "caminho da Escuridão, Sequência 9",
+     "sistema": "caminhos-beyonder"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "fd-lotm-escuridao"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "kenley-white",
+   "nome": "Kenley White",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "caminho da Escuridão, Sequência 9",
+     "sistema": "caminhos-beyonder"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "fd-lotm-escuridao"
+   ],
+   "tracos": [
+    "morto ao fim da obra"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "solomon",
+   "nome": "Solomon",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "caminho do Imperador Negro, Sequência 0",
+     "sistema": "caminhos-beyonder"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "fd-lotm-imperador"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "trunsoest",
+   "nome": "Trunsoest",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "caminho do Imperador Negro, Sequência 1",
+     "sistema": "caminhos-beyonder"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "fd-lotm-imperador"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "nast-solomon",
+   "nome": "Nast Solomon",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "caminho do Imperador Negro, Sequência 3",
+     "sistema": "caminhos-beyonder"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "fd-lotm-imperador"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "qonas-kilgor",
+   "nome": "Qonas Kilgor",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "caminho do Imperador Negro, Sequência 4",
+     "sistema": "caminhos-beyonder"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "fd-lotm-imperador"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "savigny-solomon",
+   "nome": "Savigny Solomon",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "caminho do Imperador Negro, Sequência 4",
+     "sistema": "caminhos-beyonder"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "fd-lotm-imperador"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "pacheco-dwayne",
+   "nome": "Pacheco Dwayne",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "caminho do Imperador Negro",
+     "sistema": "caminhos-beyonder"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "fd-lotm-imperador"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "bird-mustang",
+   "nome": "Bird Mustang",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "caminho do Imperador Negro",
+     "sistema": "caminhos-beyonder"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "fd-lotm-imperador"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "lockhart-siakam",
+   "nome": "Lockhart Siakam",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "caminho do Imperador Negro, Sequência 5",
+     "sistema": "caminhos-beyonder"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "fd-lotm-imperador"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "alicia-tamara",
+   "nome": "Alicia Tamara",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "caminho do Imperador Negro, Sequência 5",
+     "sistema": "caminhos-beyonder"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "fd-lotm-imperador"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "luan",
+   "nome": "Luan",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "caminho do Imperador Negro, Sequência 6",
+     "sistema": "caminhos-beyonder"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "fd-lotm-imperador"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "mithor-king",
+   "nome": "Mithor King",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "caminho do Imperador Negro, Sequência 6",
+     "sistema": "caminhos-beyonder"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "fd-lotm-imperador"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "rafter-pound",
+   "nome": "Rafter Pound",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "caminho do Imperador Negro, Sequência 9",
+     "sistema": "caminhos-beyonder"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "fd-lotm-imperador"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "farbauti",
+   "nome": "Farbauti",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "caminho do Abismo, deus antigo",
+     "sistema": "caminhos-beyonder"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "fd-lotm-abismo"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "agalito",
+   "nome": "Agalito",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "caminho do Abismo",
+     "sistema": "caminhos-beyonder"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "fd-lotm-abismo"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "squall",
+   "nome": "Squall",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "caminho do Abismo",
+     "sistema": "caminhos-beyonder"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "fd-lotm-abismo"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "kircheis",
+   "nome": "Kircheis",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "caminho do Abismo, Sequência 5",
+     "sistema": "caminhos-beyonder"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "fd-lotm-abismo"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "jason-beria",
+   "nome": "Jason Beria",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "caminho do Abismo, Sequência 5",
+     "sistema": "caminhos-beyonder"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "fd-lotm-abismo"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "devil-dog",
+   "nome": "Cão Demônio",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "caminho do Abismo, Sequência 6",
+     "sistema": "caminhos-beyonder"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "fd-lotm-abismo"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "benson",
+   "nome": "Benson Moretti",
+   "papel": "família",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "irmão",
+     "id": "klein"
+    },
+    {
+     "rel": "irmã",
+     "id": "melissa"
+    }
+   ],
+   "fontes": [
+    "sh-lotm-klein"
+   ],
+   "tracos": [
+    "irmão mais velho de Klein"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "melissa",
+   "nome": "Melissa Moretti",
+   "papel": "família",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "irmão",
+     "id": "klein"
+    },
+    {
+     "rel": "irmão",
+     "id": "benson"
+    }
+   ],
+   "fontes": [
+    "sh-lotm-klein"
+   ],
+   "tracos": [
+    "irmã mais nova de Klein"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "rozanne",
+   "nome": "Rozanne",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "nighthawks"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "caminho da Escuridão (Insone)",
+     "sistema": "caminhos-beyonder"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "fw-lotm-donghua"
+   ],
+   "genero": "f"
   }
  ]
 }

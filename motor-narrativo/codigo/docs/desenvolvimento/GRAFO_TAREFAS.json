@@ -33725,8 +33725,14 @@
    "rollback": "reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela",
    "estimativaComplexidade": 4,
    "notas": null,
-   "estado": "pendente",
-   "evidencias": [],
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/ca/franquias-aprofundamento.test.js › CA-E21 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas",
+     "data": "2026-12-27"
+    }
+   ],
    "invariantes": [],
    "requisitos": [
     "REQ-CA-E"
@@ -33860,8 +33866,14 @@
    "rollback": "reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela",
    "estimativaComplexidade": 4,
    "notas": null,
-   "estado": "pendente",
-   "evidencias": [],
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/ca/franquias-aprofundamento.test.js › CA-E24 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas",
+     "data": "2026-12-27"
+    }
+   ],
    "invariantes": [],
    "requisitos": [
     "REQ-CA-E"
@@ -35462,8 +35474,14 @@
    "rollback": "reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela",
    "estimativaComplexidade": 3,
    "notas": null,
-   "estado": "pendente",
-   "evidencias": [],
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/ca/encerramento.test.js › CA-H01 amostra de cada franquia conferida; erros corrigidos e taxa registrada",
+     "data": "2026-12-27"
+    }
+   ],
    "invariantes": [],
    "requisitos": [
     "REQ-CA-H",
@@ -35544,8 +35562,14 @@
    "rollback": "reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela",
    "estimativaComplexidade": 3,
    "notas": null,
-   "estado": "pendente",
-   "evidencias": [],
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/ca/encerramento.test.js › CA-H02 verificador sem contradição em todas as franquias",
+     "data": "2026-12-27"
+    }
+   ],
    "invariantes": [],
    "requisitos": [
     "REQ-CA-H",
@@ -35629,8 +35653,14 @@
    "rollback": "reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela",
    "estimativaComplexidade": 3,
    "notas": null,
-   "estado": "pendente",
-   "evidencias": [],
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/ca/encerramento.test.js › CA-H03 relatório gerado pelos dados, sem número escrito à mão",
+     "data": "2026-12-27"
+    }
+   ],
    "invariantes": [],
    "requisitos": [
     "REQ-CA-H"
@@ -35672,8 +35702,14 @@
    "rollback": "reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela",
    "estimativaComplexidade": 3,
    "notas": null,
-   "estado": "pendente",
-   "evidencias": [],
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/ca/encerramento.test.js › CA-H04 manual com exemplo que roda",
+     "data": "2026-12-27"
+    }
+   ],
    "invariantes": [],
    "requisitos": [
     "REQ-CA-H"
@@ -35718,8 +35754,14 @@
    "rollback": "reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela",
    "estimativaComplexidade": 3,
    "notas": null,
-   "estado": "pendente",
-   "evidencias": [],
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/ca/encerramento.test.js › CA-H05 teste de encerramento passa",
+     "data": "2026-12-27"
+    }
+   ],
    "invariantes": [],
    "requisitos": [
     "REQ-CA-H",

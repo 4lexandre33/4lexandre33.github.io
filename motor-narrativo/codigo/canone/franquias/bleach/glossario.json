@@ -136,15 +136,6 @@
    ]
   },
   {
-   "id": "central-46",
-   "termo": "Central 46",
-   "original": "Central 46",
-   "def": "o conselho que julga a Soul Society",
-   "fontes": [
-    "wp-bleach"
-   ]
-  },
-  {
    "id": "alma-modificada",
    "termo": "alma modificada",
    "original": "mod soul",
@@ -268,6 +259,15 @@
    "def": "o treino que Uryū tira para vencer Mayuri",
    "fontes": [
     "wp-bleach"
+   ]
+  },
+  {
+   "id": "central-46",
+   "termo": "Central 46",
+   "original": "Central 46",
+   "def": "a autoridade da Soul Society que condenou Tessai à prisão e impediu Yamamoto de investigar os Kasumiōji",
+   "fontes": [
+    "wp-bleach-personagens"
    ]
   }
  ]

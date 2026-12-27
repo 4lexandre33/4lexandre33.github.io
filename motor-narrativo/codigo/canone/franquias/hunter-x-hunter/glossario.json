@@ -10,15 +10,6 @@
    ]
   },
   {
-   "id": "hatsu",
-   "termo": "Hatsu",
-   "original": "hatsu",
-   "def": "a habilidade pessoal de Nen",
-   "fontes": [
-    "wp-hxh-personagens"
-   ]
-  },
-  {
    "id": "hunter-termo",
    "termo": "Hunter",
    "original": "hunter",
@@ -266,6 +257,15 @@
    "termo": "Piões Dançantes",
    "original": "Dancing Tops",
    "def": "a técnica de Gido",
+   "fontes": [
+    "wp-hxh-personagens"
+   ]
+  },
+  {
+   "id": "hatsu",
+   "termo": "Hatsu",
+   "original": "hatsu",
+   "def": "a habilidade de Nen própria de cada um, como o uso da eletricidade por Killua",
    "fontes": [
     "wp-hxh-personagens"
    ]

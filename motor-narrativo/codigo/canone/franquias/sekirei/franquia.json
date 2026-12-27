@@ -42,7 +42,9 @@
   {
    "id": "anime",
    "nome": "anime (cobre parte do mangá)",
-   "canonicidade": "secundaria"
+   "canonicidade": "divergente",
+   "divergeDe": "manga",
+   "divergeEm": "ev-fase-2"
   }
  ],
  "generos": [

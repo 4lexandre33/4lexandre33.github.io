@@ -449,7 +449,7 @@
   {
    "id": "ev-filme-conrad",
    "titulo": "no filme, Conrad Leto, antecessor de Julius selado por ele, volta com a Espada Imperial e revive três antigos Reis Magos para destruir o Reino Trevo",
-   "ordem": 44,
+   "ordem": 39.9,
    "era": "era-espadas",
    "participantes": [
     "conrad",
@@ -458,9 +458,7 @@
     "edward",
     "julius"
    ],
-   "causas": [
-    "ev-lucius-cai"
-   ],
+   "causas": [],
    "gatilhos": [
     "inimigo-volta"
    ],

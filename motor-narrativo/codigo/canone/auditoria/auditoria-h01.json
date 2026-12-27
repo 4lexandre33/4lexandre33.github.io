@@ -1,0 +1,1953 @@
+{
+ "revisor": "quatro agentes revisores separados, que não escreveram os dados; cada um conferiu 10 franquias abrindo a fonte citada",
+ "data": "2026-12-27",
+ "semente": "ca-h01",
+ "taxa": {
+  "itens": 120,
+  "confirmadas": 85,
+  "taxaConfirmacao": 70.8,
+  "corrigidas": 35
+ },
+ "itens": [
+  {
+   "franquia": "akame-ga-kill",
+   "modulo": "eventos",
+   "id": "ev-kurome",
+   "afirmacao": "Akame mata Kurome",
+   "fontes": [
+    {
+     "id": "wp-agk-personagens",
+     "titulo": "List of Akame ga Kill! characters — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_Akame_ga_Kill!_characters"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "A fonte diz que Kurome é morta pela irmã Akame num duelo final."
+  },
+  {
+   "franquia": "akame-ga-kill",
+   "modulo": "personagens",
+   "id": "tatsumi",
+   "afirmacao": "Tatsumi · protagonista · Incursio · saiu da vila para ajudá-la",
+   "fontes": [
+    {
+     "id": "wp-agk-personagens",
+     "titulo": "List of Akame ga Kill! characters — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_Akame_ga_Kill!_characters"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "Protagonista masculino, vai à capital juntar dinheiro para a vila pobre e herda Incursio de Bulat."
+  },
+  {
+   "franquia": "akame-ga-kill",
+   "modulo": "glossario",
+   "id": "susanoo-t",
+   "afirmacao": "Susanoo (Susanoo): a Teigu viva que passa a servir Najenda",
+   "fontes": [
+    {
+     "id": "wp-agk-personagens",
+     "titulo": "List of Akame ga Kill! characters — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_Akame_ga_Kill!_characters"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "Teigu biológico de Najenda, adormecido até conhecê-la, depois entra na Night Raid."
+  },
+  {
+   "franquia": "astra-lost-in-space",
+   "modulo": "eventos",
+   "id": "ev-divergencia",
+   "afirmacao": "a história de Astra se separa da Terra depois da Crise dos Mísseis; as Arcas partem para achar mundos habitáveis",
+   "fontes": [
+    {
+     "id": "wp-astra",
+     "titulo": "Astra Lost in Space — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Astra_Lost_in_Space"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "A página diz que a história de Astra e a da Terra divergem após a Crise dos Mísseis e que as Arcas foram enviadas para achar mundos habitáveis."
+  },
+  {
+   "franquia": "astra-lost-in-space",
+   "modulo": "personagens",
+   "id": "yunhua",
+   "afirmacao": "Yun-Hua Lu · aliada · canto",
+   "fontes": [
+    {
+     "id": "wp-astra",
+     "titulo": "Astra Lost in Space — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Astra_Lost_in_Space"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "Membro da tripulação do Astra; a página destaca a ótima voz para canto dela, que ajuda a sustentar o grupo."
+  },
+  {
+   "franquia": "astra-lost-in-space",
+   "modulo": "glossario",
+   "id": "acampamento",
+   "afirmacao": "acampamento planetário (planetary camp): a viagem escolar a McPa",
+   "fontes": [
+    {
+     "id": "wp-astra",
+     "titulo": "Astra Lost in Space — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Astra_Lost_in_Space"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "Planetary Camp: alunos da Caird High School partem para o planeta McPa na viagem escolar."
+  },
+  {
+   "franquia": "basilisk",
+   "modulo": "eventos",
+   "id": "ev-gyoubu",
+   "afirmacao": "Tenzen ataca Oboro, Gyoubu o estrangula e Jingorou morre jogado ao mar; depois Tenzen mata Gyoubu, e restam quatro de cada lado",
+   "fontes": [
+    {
+     "id": "wp-basilisk-episodios",
+     "titulo": "List of Basilisk episodes — Wikipedia",
+     "url": "https://en.wikipedia.com/wiki/List_of_Basilisk_episodes"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "URL .com redireciona para a .org. Eps. 14-15: Tenzen ataca Oboro, Gyoubu o estrangula, Jingorou é jogado ao mar, Tenzen mata Gyoubu; restam quatro de cada lado."
+  },
+  {
+   "franquia": "basilisk",
+   "modulo": "personagens",
+   "id": "kasumi-gyoubu",
+   "afirmacao": "Kasumi Gyoubu · ninja Kouga · corpo que se funde às paredes",
+   "fontes": [
+    {
+     "id": "wp-kouga-ninja-scrolls",
+     "titulo": "The Kouga Ninja Scrolls — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/The_Kouga_Ninja_Scrolls"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "Listado sob Kouga; corpo gelatinoso que se funde a qualquer superfície sólida."
+  },
+  {
+   "franquia": "basilisk",
+   "modulo": "glossario",
+   "id": "disfarce",
+   "afirmacao": "disfarce de rosto (disguise): a técnica de Saemon de se passar por outro",
+   "fontes": [
+    {
+     "id": "wp-kouga-ninja-scrolls",
+     "titulo": "The Kouga Ninja Scrolls — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/The_Kouga_Ninja_Scrolls"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "Saemon assume a aparência de outra pessoa com máscaras mortuárias de barro e imita a voz."
+  },
+  {
+   "franquia": "berserk",
+   "modulo": "eventos",
+   "id": "ev-rakshas-trolls",
+   "afirmacao": "Rakshas solta trolls numa reunião real; Silat organiza a defesa e a magia de Farnese repele o Apóstolo",
+   "fontes": [
+    {
+     "id": "wp-berserk",
+     "titulo": "Berserk (manga) — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Berserk_(manga)"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "A fonte diz que, numa reunião real, Rakshas solta trolls na cidade, Silat comanda a defesa e a magia de Farnese o faz recuar."
+  },
+  {
+   "franquia": "berserk",
+   "modulo": "personagens",
+   "id": "adon",
+   "afirmacao": "Adon · vilão",
+   "fontes": [
+    {
+     "id": "wp-berserk-personagens",
+     "titulo": "List of Berserk characters — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_Berserk_characters"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "A palavra 'vilão' não aparece, mas ele assedia Casca, persegue o Bando do Falcão com cem soldados e é inimigo dos protagonistas."
+  },
+  {
+   "franquia": "berserk",
+   "modulo": "glossario",
+   "id": "ovo-mundo-perfeito",
+   "afirmacao": "Ovo do Mundo Perfeito (Kanzen Sekai no Tamago): o Apóstolo que se sacrifica pela volta de Griffith",
+   "fontes": [
+    {
+     "id": "wp-berserk",
+     "titulo": "Berserk (manga) — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Berserk_(manga)"
+    }
+   ],
+   "veredito": "parcial",
+   "nota": "O termo 'Ovo do Mundo Perfeito' não aparece. A fonte só diz que um Apóstolo sob a cidade consome a Criança Demônio para restaurar Griffith; não fala em sacrifício.",
+   "correcao": {
+    "acao": "removida",
+    "descricao": "a fonte não traz o termo; removido do glossário"
+   }
+  },
+  {
+   "franquia": "black-clover",
+   "modulo": "eventos",
+   "id": "ev-patry",
+   "afirmacao": "Patry, elfo reencarnado em William, lidera o Olho do Sol da Meia-Noite",
+   "fontes": [
+    {
+     "id": "wp-bc-personagens",
+     "titulo": "List of Black Clover characters — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_Black_Clover_characters"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "Reencarnado no corpo de William Vangeance; o Olho do Sol da Meia-Noite é liderado secretamente por Patry."
+  },
+  {
+   "franquia": "black-clover",
+   "modulo": "personagens",
+   "id": "rill",
+   "afirmacao": "Rill Boismortier · neutro",
+   "fontes": [
+    {
+     "id": "wp-bc-personagens",
+     "titulo": "List of Black Clover characters — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_Black_Clover_characters"
+    }
+   ],
+   "veredito": "nao-confirmada",
+   "nota": "A fonte o apresenta como capitão do Aqua Deer, amigo de Asta, que luta contra Vanica e Lucifero: aliado, não neutro.",
+   "correcao": {
+    "acao": "corrigida",
+    "descricao": "papel trocado de neutro para aliado, como a fonte o mostra"
+   }
+  },
+  {
+   "franquia": "black-clover",
+   "modulo": "glossario",
+   "id": "zetten",
+   "afirmacao": "Zetten (Zetten): o estilo de luta da Terra do Sol",
+   "fontes": [
+    {
+     "id": "wp-bc-personagens",
+     "titulo": "List of Black Clover characters — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_Black_Clover_characters"
+    }
+   ],
+   "veredito": "parcial",
+   "nota": "A fonte chama Zetten de técnica que Asta aprende com os Ryuzen Seven; não a define como estilo de luta da Terra do Sol.",
+   "correcao": {
+    "acao": "corrigida",
+    "descricao": "definição reescrita: técnica que Asta aprende com os Ryuzen Seven"
+   }
+  },
+  {
+   "franquia": "bleach",
+   "modulo": "eventos",
+   "id": "ev-central46",
+   "afirmacao": "Hitsugaya e Matsumoto acham os membros da Central 46 mortos, e Aizen trespassa Hinamori e vence Hitsugaya",
+   "fontes": [
+    {
+     "id": "wp-bleach-t3",
+     "titulo": "Bleach season 3 — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Bleach_season_3"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "Ep. 60: os dois acham todos os ocupantes da Câmara da Central 46 mortos; Aizen trespassa Hinamori e derrota Hitsugaya com facilidade."
+  },
+  {
+   "franquia": "bleach",
+   "modulo": "personagens",
+   "id": "guenael-lee",
+   "afirmacao": "Guenael Lee · vilão",
+   "fontes": [
+    {
+     "id": "wp-bleach-personagens",
+     "titulo": "List of Bleach characters — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_Bleach_characters"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "Dublê criado pelo Sternritter Gremmy na segunda invasão do Wandenreich, ou seja, do lado dos antagonistas; a página não o chama de 'vilão' com essa palavra."
+  },
+  {
+   "franquia": "bleach",
+   "modulo": "glossario",
+   "id": "central-46",
+   "afirmacao": "Central 46 (Central 46): o conselho que julga a Soul Society",
+   "fontes": [
+    {
+     "id": "wp-bleach",
+     "titulo": "Bleach (manga) — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Bleach_(manga)"
+    }
+   ],
+   "veredito": "nao-confirmada",
+   "nota": "O artigo do mangá não menciona a Central 46 nem conselho nenhum; só fala dos Treze Esquadrões e do Comandante-Geral Yamamoto.",
+   "correcao": {
+    "acao": "fonte-trocada",
+    "descricao": "fonte trocada para a lista de personagens, que cita a Central 46 como autoridade da Soul Society; definição reescrita"
+   }
+  },
+  {
+   "franquia": "cardcaptor-sakura",
+   "modulo": "eventos",
+   "id": "ev-relogio",
+   "afirmacao": "Kaito roubou da sociedade de magos que o expulsou um relógio de bolso que controla o tempo, ligado à relíquia \"Alice no País dos Relógios\"; Momo, guardiã da relíquia, só fala com ele",
+   "fontes": [
+    {
+     "id": "wp-ccs-personagens",
+     "titulo": "List of Cardcaptor Sakura characters — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_Cardcaptor_Sakura_characters"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "Relógio de bolso que controla o tempo, roubado da sociedade/associação que o excomungou; relíquia Alice in Clockland; Momo é a guardiã e só fala com Kaito."
+  },
+  {
+   "franquia": "cardcaptor-sakura",
+   "modulo": "personagens",
+   "id": "ruby",
+   "afirmacao": "Ruby Moon / Nakuru Akizuki · antagonista · ataques de rubi",
+   "fontes": [
+    {
+     "id": "wp-ccs-personagens",
+     "titulo": "List of Cardcaptor Sakura characters — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_Cardcaptor_Sakura_characters"
+    }
+   ],
+   "veredito": "parcial",
+   "nota": "Ataques de rubi confirmados. A fonte não a chama de antagonista: é guardiã de Eriol (o antagonista) e luta com Yue, mas não se opõe a Sakura.",
+   "correcao": {
+    "acao": "corrigida",
+    "descricao": "papel trocado para neutra, com o traço guardiã de Eriol"
+   }
+  },
+  {
+   "franquia": "cardcaptor-sakura",
+   "modulo": "glossario",
+   "id": "spinel-t",
+   "afirmacao": "Spinel Sun (Spinel Sun): guardião criado por Eriol",
+   "fontes": [
+    {
+     "id": "wp-ccs-personagens",
+     "titulo": "List of Cardcaptor Sakura characters — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_Cardcaptor_Sakura_characters"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "Guardião mágico felino criado por Eriol Hiiragizawa."
+  },
+  {
+   "franquia": "chobits",
+   "modulo": "eventos",
+   "id": "ev-zima-segura",
+   "afirmacao": "quando Dita chega para atacar Chi, Zima a segura",
+   "fontes": [
+    {
+     "id": "wp-chobits-personagens",
+     "titulo": "List of Chobits characters — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_Chobits_characters"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "A fonte diz que, ao chegar, Zima segura fisicamente Dita para impedi-la de atacar Chi."
+  },
+  {
+   "franquia": "chobits",
+   "modulo": "personagens",
+   "id": "kotoko",
+   "afirmacao": "Kotoko · aliada · pesquisa",
+   "fontes": [
+    {
+     "id": "wp-chobits-personagens",
+     "titulo": "List of Chobits characters — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_Chobits_characters"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "A especialidade de Kotoko é pesquisa, e isso faz a trama avançar duas vezes. Ela passa a ser de Hideki; o papel de aliada é implícito, não dito."
+  },
+  {
+   "franquia": "chobits",
+   "modulo": "glossario",
+   "id": "persocom-termo",
+   "afirmacao": "persocom (pasokon): computador com forma humana",
+   "fontes": [
+    {
+     "id": "wp-chobits-personagens",
+     "titulo": "List of Chobits characters — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_Chobits_characters"
+    }
+   ],
+   "veredito": "parcial",
+   "nota": "Persocom aparece várias vezes, mas a página nunca o define. A forma humana fica só implícita (Chi); Sumomo é descrita como equivalente a um laptop.",
+   "correcao": {
+    "acao": "corrigida",
+    "descricao": "definição reescrita sem a forma humana, que a fonte não afirma"
+   }
+  },
+  {
+   "franquia": "code-geass",
+   "modulo": "eventos",
+   "id": "ev-re-nunnally",
+   "afirmacao": "um ano depois do Réquiem, Nunnally e Suzaku, como Zero, são emboscados num país do deserto e levados",
+   "fontes": [
+    {
+     "id": "wp-cg-resurrection",
+     "titulo": "Code Geass Lelouch of the Re;surrection — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Code_Geass_Lelouch_of_the_Re;surrection"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "Um ano após o Zero Requiem, numa visita a uma nação do deserto, são emboscados, Suzaku é derrotado e os dois são raptados."
+  },
+  {
+   "franquia": "code-geass",
+   "modulo": "personagens",
+   "id": "ryo-sayama",
+   "afirmacao": "Ryo Sayama · aliado",
+   "fontes": [
+    {
+     "id": "wp-cg-akito",
+     "titulo": "Code Geass: Akito the Exiled — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Code_Geass:_Akito_the_Exiled"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "Líder de um grupo de jovens Elevens que acaba alistado na wZERO, a unidade de Akito: aliado."
+  },
+  {
+   "franquia": "code-geass",
+   "modulo": "glossario",
+   "id": "lancelot",
+   "afirmacao": "Lancelot (Lancelot): o Knightmare de Suzaku",
+   "fontes": [
+    {
+     "id": "wp-cg-personagens",
+     "titulo": "List of Code Geass characters — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_Code_Geass_characters"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "Suzaku vira piloto do Knightmare Frame experimental Lancelot."
+  },
+  {
+   "franquia": "demon-slayer",
+   "modulo": "eventos",
+   "id": "ev-giyu-poupa",
+   "afirmacao": "Giyu poupa Nezuko e manda Tanjiro procurar Urokodaki",
+   "fontes": [
+    {
+     "id": "wp-ds-t1",
+     "titulo": "Demon Slayer: Kimetsu no Yaiba season 1 — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Demon_Slayer:_Kimetsu_no_Yaiba_season_1"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "Ep. 1: Giyu poupa Nezuko e manda Tanjiro procurar Sakonji Urokodaki no Monte Sagiri."
+  },
+  {
+   "franquia": "demon-slayer",
+   "modulo": "personagens",
+   "id": "kotetsu",
+   "afirmacao": "Kotetsu · ferreiro",
+   "fontes": [
+    {
+     "id": "wp-ds-personagens",
+     "titulo": "List of Demon Slayer: Kimetsu no Yaiba characters — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_Demon_Slayer:_Kimetsu_no_Yaiba_characters"
+    }
+   ],
+   "veredito": "parcial",
+   "nota": "Aparece como garoto de 10 anos morador da Vila dos Ferreiros e herdeiro do boneco mecânico; a página não o chama de ferreiro.",
+   "correcao": {
+    "acao": "corrigida",
+    "descricao": "\"ferreiro\" trocado por morador da Vila dos Ferreiros"
+   }
+  },
+  {
+   "franquia": "demon-slayer",
+   "modulo": "glossario",
+   "id": "oiran",
+   "afirmacao": "oiran (oiran): a cortesã que Daki finge ser, Warabihime",
+   "fontes": [
+    {
+     "id": "wp-ds-personagens",
+     "titulo": "List of Demon Slayer: Kimetsu no Yaiba characters — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_Demon_Slayer:_Kimetsu_no_Yaiba_characters"
+    }
+   ],
+   "veredito": "parcial",
+   "nota": "A página diz que Daki trabalha como oiran no bairro do prazer; o nome Warabihime não aparece.",
+   "correcao": {
+    "acao": "corrigida",
+    "descricao": "tirado o nome Warabihime, que a fonte não traz"
+   }
+  },
+  {
+   "franquia": "digimon",
+   "modulo": "eventos",
+   "id": "ev-devas",
+   "afirmacao": "os Devas, mandados por Zhuqiaomon, caçam Calumon e expõem os Digimon ao público",
+   "fontes": [
+    {
+     "id": "wp-digimon-tamers",
+     "titulo": "Digimon Tamers — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Digimon_Tamers"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "Zhuqiaomon mandou os Devas buscar Calumon; a bio-emergência de Vikaralamon revela os Digimon ao público."
+  },
+  {
+   "franquia": "digimon",
+   "modulo": "personagens",
+   "id": "tentomon",
+   "afirmacao": "Tentomon · parceiro · Kabuterimon, MegaKabuterimon, HerculesKabuterimon",
+   "fontes": [
+    {
+     "id": "wp-digimon-adventure-personagens",
+     "titulo": "List of Digimon Adventure characters — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_Digimon_Adventure_characters"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "Parceiro de Izzy; Kabuterimon (Champion), MegaKabuterimon (Ultimate), HerculesKabuterimon (Mega)."
+  },
+  {
+   "franquia": "digimon",
+   "modulo": "glossario",
+   "id": "doodlebug",
+   "afirmacao": "Operação Doodlebug (Operation Doodlebug): o plano que vence o D-Reaper",
+   "fontes": [
+    {
+     "id": "wp-dg-tamers-ep",
+     "titulo": "List of Digimon Tamers episodes — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_Digimon_Tamers_episodes"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "O programa Juggernaut, ativado em MegaGargomon, faz o D-Reaper regredir e ser destruído."
+  },
+  {
+   "franquia": "dragon-ball",
+   "modulo": "eventos",
+   "id": "ev-goku-morre-contra-raditz",
+   "afirmacao": "Goku e Piccolo matam Raditz; Goku morre junto",
+   "fontes": [
+    {
+     "id": "wp-db",
+     "titulo": "Dragon Ball (manga) — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Dragon_Ball_(manga)"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "A fonte diz que Goku se alia a Piccolo para matar Raditz ao custo da própria vida."
+  },
+  {
+   "franquia": "dragon-ball",
+   "modulo": "personagens",
+   "id": "lunch",
+   "afirmacao": "Lunch · aliada",
+   "fontes": [
+    {
+     "id": "wp-db-personagens",
+     "titulo": "List of Dragon Ball characters — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_Dragon_Ball_characters"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "Goku e Kuririn a resgatam, ela vira empregada de Roshi e no fim doa energia para a Genki-Dama. O termo 'aliada' não aparece, mas o sentido bate."
+  },
+  {
+   "franquia": "dragon-ball",
+   "modulo": "glossario",
+   "id": "torre-karin-t",
+   "afirmacao": "Torre de Karin (Korin Tower): a torre que Goku escala",
+   "fontes": [
+    {
+     "id": "wp-db",
+     "titulo": "Dragon Ball (manga) — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Dragon_Ball_(manga)"
+    }
+   ],
+   "veredito": "nao-confirmada",
+   "nota": "A página não menciona torre nenhuma. Diz só que Yajirobe leva Goku ao eremita Karin, que o cura e o fortalece.",
+   "correcao": {
+    "acao": "removida",
+    "descricao": "a fonte não menciona a torre; removido do glossário"
+   }
+  },
+  {
+   "franquia": "evangelion",
+   "modulo": "eventos",
+   "id": "ev-toji-perde-a-perna",
+   "afirmacao": "Toji pilota a Unidade 03, que é vencida; ele perde a perna esquerda",
+   "fontes": [
+    {
+     "id": "wp-nge-personagens",
+     "titulo": "List of Neon Genesis Evangelion characters — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_Neon_Genesis_Evangelion_characters"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "Toji pilota a Eva-03, que é destruída na luta com a 01; ele sobrevive mas perde a perna esquerda."
+  },
+  {
+   "franquia": "evangelion",
+   "modulo": "personagens",
+   "id": "makoto-hyuga",
+   "afirmacao": "Makoto Hyuga · operador",
+   "fontes": [
+    {
+     "id": "wp-nge-personagens",
+     "titulo": "List of Neon Genesis Evangelion characters — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_Neon_Genesis_Evangelion_characters"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "Um dos principais operadores da Nerv, na ponte de comando."
+  },
+  {
+   "franquia": "evangelion",
+   "modulo": "glossario",
+   "id": "unidade-02",
+   "afirmacao": "Unidade 02 (nigoki): a Eva de Asuka",
+   "fontes": [
+    {
+     "id": "wp-nge-personagens",
+     "titulo": "List of Neon Genesis Evangelion characters — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_Neon_Genesis_Evangelion_characters"
+    }
+   ],
+   "veredito": "parcial",
+   "nota": "Asuka comanda a Eva-02 (a fonte diz Eva-02 de Asuka); o termo \"nigoki\" não aparece no trecho lido.",
+   "correcao": {
+    "acao": "corrigida",
+    "descricao": "forma original trocada para Eva-02, a que a fonte usa"
+   }
+  },
+  {
+   "franquia": "fullmetal-alchemist",
+   "modulo": "eventos",
+   "id": "ev-bh-isaac",
+   "afirmacao": "em Brotherhood, Bradley e Mustang mandam os irmãos atrás do alquimista Isaac McDougal, que tenta enterrar Central no gelo e é morto pelo Führer",
+   "fontes": [
+    {
+     "id": "wp-fmab-episodios",
+     "titulo": "List of Fullmetal Alchemist: Brotherhood episodes — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_Fullmetal_Alchemist:_Brotherhood_episodes"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "Bradley e Mustang mandam os irmãos caçar McDougal, que tenta enterrar Central no gelo e é morto pelo Führer."
+  },
+  {
+   "franquia": "fullmetal-alchemist",
+   "modulo": "personagens",
+   "id": "pinako",
+   "afirmacao": "Pinako Rockbell · família",
+   "fontes": [
+    {
+     "id": "wp-fma-personagens",
+     "titulo": "List of Fullmetal Alchemist characters — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_Fullmetal_Alchemist_characters"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "Avó de Winry, que a criou; também cuidou dos irmãos Elric depois que a mãe deles morreu."
+  },
+  {
+   "franquia": "fullmetal-alchemist",
+   "modulo": "glossario",
+   "id": "amestris",
+   "afirmacao": "Amestris (Amestris): o país dos Elric",
+   "fontes": [
+    {
+     "id": "wp-fma-personagens",
+     "titulo": "List of Fullmetal Alchemist characters — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_Fullmetal_Alchemist_characters"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "A página diz que Edward viaja com Alphonse pelo país de Amestris."
+  },
+  {
+   "franquia": "hells-paradise",
+   "modulo": "eventos",
+   "id": "ev-tensen",
+   "afirmacao": "os sobreviventes enfrentam os Tensen liderados por Rien",
+   "fontes": [
+    {
+     "id": "wp-hp-personagens",
+     "titulo": "List of Hell's Paradise: Jigokuraku characters — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_Hell%27s_Paradise:_Jigokuraku_characters"
+    }
+   ],
+   "veredito": "nao-confirmada",
+   "nota": "A fonte descreve os Tensen e diz que Rien é a líder, mas não fala de nenhum confronto com os sobreviventes.",
+   "correcao": {
+    "acao": "fonte-trocada",
+    "descricao": "fonte trocada para a Wikipedia em japonês, que descreve as lutas dos condenados e dos Asaemon com os Tensen"
+   }
+  },
+  {
+   "franquia": "hells-paradise",
+   "modulo": "personagens",
+   "id": "gabimaru",
+   "afirmacao": "Gabimaru, o Vazio · protagonista · corpo sobre-humano · técnicas ninja · frio por fora · ama a esposa",
+   "fontes": [
+    {
+     "id": "wp-hp-personagens",
+     "titulo": "List of Hell's Paradise: Jigokuraku characters — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_Hell%27s_Paradise:_Jigokuraku_characters"
+    }
+   ],
+   "veredito": "parcial",
+   "nota": "Ninja de Iwagakure, apelido 'o Vazio', ama a esposa. A fonte não fala de corpo sobre-humano nem do jeito frio.",
+   "correcao": {
+    "acao": "corrigida",
+    "descricao": "tirados \"corpo sobre-humano\" e \"frio por fora\"; acrescentado ninja de Iwagakure"
+   }
+  },
+  {
+   "franquia": "hells-paradise",
+   "modulo": "glossario",
+   "id": "tan",
+   "afirmacao": "tan (丹): o elixir tirado do tao de quem é parasitado por flores",
+   "fontes": [
+    {
+     "id": "jawp-jigokuraku",
+     "titulo": "地獄楽 — Wikipedia (ja)",
+     "url": "https://ja.wikipedia.org/wiki/%E5%9C%B0%E7%8D%84%E6%A5%BD"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "Elixir feito ao parasitar homens-árvore ou humanos com a flor 外丹花 e extrair a tao deles."
+  },
+  {
+   "franquia": "highschool-of-the-dead",
+   "modulo": "eventos",
+   "id": "ev-rika-volta",
+   "afirmacao": "o parceiro de Rika morre no aeroporto; ela volta à cidade atrás de Shizuka",
+   "fontes": [
+    {
+     "id": "wp-hotd-personagens",
+     "titulo": "List of Highschool of the Dead characters — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_Highschool_of_the_Dead_characters"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "No aeroporto, o parceiro dela se sacrifica com combustível de jato. Rika volta à cidade para encontrar Marikawa (Shizuka)."
+  },
+  {
+   "franquia": "highschool-of-the-dead",
+   "modulo": "personagens",
+   "id": "tadashi",
+   "afirmacao": "Tadashi Miyamoto · aliado",
+   "fontes": [
+    {
+     "id": "wp-hotd-personagens",
+     "titulo": "List of Highschool of the Dead characters — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_Highschool_of_the_Dead_characters"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "Ele é policial e pai de Rei, e deixa uma mensagem orientando os policiais sobreviventes a ir para a evacuação."
+  },
+  {
+   "franquia": "highschool-of-the-dead",
+   "modulo": "glossario",
+   "id": "mordida-t",
+   "afirmacao": "mordida (bite): o que transforma alguém num deles",
+   "fontes": [
+    {
+     "id": "wp-hotd-personagens",
+     "titulo": "List of Highschool of the Dead characters — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_Highschool_of_the_Dead_characters"
+    }
+   ],
+   "veredito": "parcial",
+   "nota": "A página não explica o mecanismo da mordida. Só traz exemplos: um personagem mordido por um professor infectado e outro que precisa ser sacrificado após ser mordido.",
+   "correcao": {
+    "acao": "corrigida",
+    "descricao": "definição reescrita pelo que a fonte mostra"
+   }
+  },
+  {
+   "franquia": "hunter-x-hunter",
+   "modulo": "eventos",
+   "id": "ev-invasao-palacio",
+   "afirmacao": "a equipe de Netero invade o palácio",
+   "fontes": [
+    {
+     "id": "wp-hxh",
+     "titulo": "Hunter × Hunter — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Hunter_%C3%97_Hunter"
+    }
+   ],
+   "veredito": "nao-confirmada",
+   "nota": "A fonte só cita os esforços da Associação e de Netero contra Meruem e a bomba suicida; não descreve invasão do palácio.",
+   "correcao": {
+    "acao": "fonte-trocada",
+    "descricao": "fonte trocada para a lista de personagens, que descreve a equipe de extermínio de Netero se infiltrando no palácio; título reescrito"
+   }
+  },
+  {
+   "franquia": "hunter-x-hunter",
+   "modulo": "personagens",
+   "id": "silva",
+   "afirmacao": "Silva Zoldyck · chefe · assassino",
+   "fontes": [
+    {
+     "id": "wp-hxh",
+     "titulo": "Hunter × Hunter — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Hunter_%C3%97_Hunter"
+    }
+   ],
+   "veredito": "nao-confirmada",
+   "nota": "Silva não é mencionado no artigo; só fala da família Zoldyck de assassinos e de Illumi.",
+   "correcao": {
+    "acao": "corrigida",
+    "descricao": "sem papel de chefe nem poder de assassino; fonte trocada para a lista de episódios de 2011, que traz Silva libertando Killua"
+   }
+  },
+  {
+   "franquia": "hunter-x-hunter",
+   "modulo": "glossario",
+   "id": "hatsu",
+   "afirmacao": "Hatsu (hatsu): a habilidade pessoal de Nen",
+   "fontes": [
+    {
+     "id": "wp-hxh-personagens",
+     "titulo": "List of Hunter × Hunter characters — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_Hunter_%C3%97_Hunter_characters"
+    }
+   ],
+   "veredito": "parcial",
+   "nota": "O termo aparece como a habilidade de Killua (eletricidade) e de Welfin, mas a página nunca define Hatsu.",
+   "correcao": {
+    "acao": "fonte-trocada",
+    "descricao": "fonte trocada para a lista de personagens; definição pelo exemplo que ela dá (a eletricidade de Killua)"
+   }
+  },
+  {
+   "franquia": "inuyasha",
+   "modulo": "eventos",
+   "id": "ev-mukotsu",
+   "afirmacao": "Mukotsu envenena Kagome, Miroku e Sango, e Sesshomaru o mata tirando o fragmento dele",
+   "fontes": [
+    {
+     "id": "wp-iy-t3",
+     "titulo": "Inuyasha season 3 — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Inuyasha_season_3"
+    }
+   ],
+   "veredito": "parcial",
+   "nota": "Só diz que Kagome foi paralisada por veneno; de Miroku e Sango, só que desmaiam, sem dizer a causa. Sesshomaru tira o fragmento e o mata.",
+   "correcao": {
+    "acao": "corrigida",
+    "descricao": "título reescrito: Kagome é envenenada, Miroku e Sango desmaiam"
+   }
+  },
+  {
+   "franquia": "inuyasha",
+   "modulo": "personagens",
+   "id": "kanna",
+   "afirmacao": "Kanna · vilã · espelho",
+   "fontes": [
+    {
+     "id": "wp-iy-personagens",
+     "titulo": "List of Inuyasha characters — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_Inuyasha_characters"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "Primeira cria separada de Naraku, uma menina de branco com um espelho."
+  },
+  {
+   "franquia": "inuyasha",
+   "modulo": "glossario",
+   "id": "tenseiga-t",
+   "afirmacao": "Tenseiga (Tenseiga): a espada de Sesshomaru que revive os mortos",
+   "fontes": [
+    {
+     "id": "wp-iy-personagens",
+     "titulo": "List of Inuyasha characters — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_Inuyasha_characters"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "A página diz que Sesshomaru ressuscita Rin com a Tenseiga (grafada às vezes 'Tensaiga')."
+  },
+  {
+   "franquia": "jojo",
+   "modulo": "eventos",
+   "id": "ev-sandman",
+   "afirmacao": "Gyro mata Sandman",
+   "fontes": [
+    {
+     "id": "wp-jojo-personagens",
+     "titulo": "List of JoJo's Bizarre Adventure characters — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_JoJo%27s_Bizarre_Adventure_characters"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "Gyro usa a técnica do Retângulo Dourado e fere Sandman, o que causa sua morte."
+  },
+  {
+   "franquia": "jojo",
+   "modulo": "personagens",
+   "id": "josefumi",
+   "afirmacao": "Josefumi Kujo · família",
+   "fontes": [
+    {
+     "id": "wp-jojolion",
+     "titulo": "JoJolion — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/JoJolion"
+    }
+   ],
+   "veredito": "parcial",
+   "nota": "O nome aparece, mas como amigo da família Kira cujo corpo se fundiu ao de Yoshikage. A fonte não o põe como membro da família.",
+   "correcao": {
+    "acao": "corrigida",
+    "descricao": "papel trocado de família para aliado, com o traço amigo da família Kira"
+   }
+  },
+  {
+   "franquia": "jojo",
+   "modulo": "glossario",
+   "id": "requiem",
+   "afirmacao": "Réquiem (rekuiemu): evolução de um Stand pela Flecha",
+   "fontes": [
+    {
+     "id": "wp-jojo-personagens",
+     "titulo": "List of JoJo's Bizarre Adventure characters — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_JoJo%27s_Bizarre_Adventure_characters"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "Gold Experience Requiem e Chariot Requiem nascem quando a Flecha é usada no Stand."
+  },
+  {
+   "franquia": "jujutsu-kaisen",
+   "modulo": "eventos",
+   "id": "ev-choso-poupa-yuji",
+   "afirmacao": "Choso vence Yuji, mas o poupa ao perceber que são irmãos",
+   "fontes": [
+    {
+     "id": "wp-jjk",
+     "titulo": "Jujutsu Kaisen — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Jujutsu_Kaisen"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "A fonte diz que Choso derrota Yuji, mas o poupa depois de uma visão que revela que são irmãos."
+  },
+  {
+   "franquia": "jujutsu-kaisen",
+   "modulo": "personagens",
+   "id": "naobito-zenin",
+   "afirmacao": "Naobito Zen'in · chefe de clã · Feitiçaria de Projeção",
+   "fontes": [
+    {
+     "id": "wp-jjk-personagens",
+     "titulo": "List of Jujutsu Kaisen characters — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_Jujutsu_Kaisen_characters"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "A fonte diz que ele é chefe do clã Zen'in e que sua técnica amaldiçoada é a Projection Sorcery (Tōsha Juhō)."
+  },
+  {
+   "franquia": "jujutsu-kaisen",
+   "modulo": "glossario",
+   "id": "simurianos",
+   "afirmacao": "simurianos (Simurians): o povo de fora da Terra em Modulo",
+   "fontes": [
+    {
+     "id": "wp-jjk-personagens",
+     "titulo": "List of Jujutsu Kaisen characters — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_Jujutsu_Kaisen_characters"
+    }
+   ],
+   "veredito": "parcial",
+   "nota": "A fonte confirma que os simurianos são uma raça alienígena que chegou à Terra em 2086, mas não cita Modulo.",
+   "correcao": {
+    "acao": "corrigida",
+    "descricao": "tirado \"em Modulo\"; definição como na fonte (raça alienígena que chega à Terra em 2086)"
+   }
+  },
+  {
+   "franquia": "lord-of-mysteries",
+   "modulo": "eventos",
+   "id": "ev-legado",
+   "afirmacao": "antes de dormir, Klein confia uma cigarreira de ferro e cinco moedas de ouro a quem confia e deixa tarefas para o Clube do Tarô",
+   "fontes": [
+    {
+     "id": "mg-lotm-zhou",
+     "titulo": "周明瑞 — 萌娘百科",
+     "url": "https://zh.moegirl.org.cn/%E5%91%A8%E6%98%8E%E7%91%9E"
+    }
+   ],
+   "veredito": "fonte-inacessivel",
+   "nota": "A página do Moegirl (e a versão mobile achada pela busca) só devolve metadados e aviso de JavaScript; o conteúdo não carregou.",
+   "correcao": {
+    "acao": "reconferida",
+    "descricao": "o texto veio do trecho da mesma página do Moegirl devolvido pela busca na web; a página não carrega sem JavaScript no WebFetch"
+   }
+  },
+  {
+   "franquia": "lord-of-mysteries",
+   "modulo": "personagens",
+   "id": "ilya",
+   "afirmacao": "Ilya · neutro · caminho da Escuridão, Sequência 3",
+   "fontes": [
+    {
+     "id": "fd-lotm-escuridao",
+     "titulo": "Darkness Pathway/List of Beyonders — Lord of the Mysteries Wiki",
+     "url": "https://lordofthemysteries.fandom.com/wiki/Darkness_Pathway/List_of_Beyonders"
+    }
+   ],
+   "veredito": "parcial",
+   "nota": "Ilya aparece como Sequência 3 na lista do caminho da Escuridão, mas a fonte não dá alinhamento (neutro).",
+   "correcao": {
+    "acao": "reconferida",
+    "descricao": "\"neutro\" é o papel padrão da base quando a fonte não diz de que lado o personagem está; a Sequência confere"
+   }
+  },
+  {
+   "franquia": "lord-of-mysteries",
+   "modulo": "glossario",
+   "id": "rei-dos-anjos",
+   "afirmacao": "Rei dos Anjos (King of Angels): um anjo de Sequência 1 com mais de uma característica de Sequência 1 ou com a Unicidade",
+   "fontes": [
+    {
+     "id": "fd-lotm-sequencia",
+     "titulo": "Sequence — Lord of the Mysteries Wiki",
+     "url": "https://lordofthemysteries.fandom.com/wiki/Sequence"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "Anjo de Sequência 1 que acomodou mais de uma característica de Sequência 1 e/ou a Unicidade."
+  },
+  {
+   "franquia": "magi",
+   "modulo": "eventos",
+   "id": "ev-hakuryuu-amigo",
+   "afirmacao": "em Sindria, Hakuryuu fica amigo do grupo",
+   "fontes": [
+    {
+     "id": "wp-magi-personagens",
+     "titulo": "List of Magi: The Labyrinth of Magic characters — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_Magi:_The_Labyrinth_of_Magic_characters"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "Durante o tempo em Sindria, Hakuryuu fica amigo do grupo de Aladdin."
+  },
+  {
+   "franquia": "magi",
+   "modulo": "personagens",
+   "id": "pipirika",
+   "afirmacao": "Pipirika · aliada",
+   "fontes": [
+    {
+     "id": "wp-magi-personagens",
+     "titulo": "List of Magi: The Labyrinth of Magic characters — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_Magi:_The_Labyrinth_of_Magic_characters"
+    }
+   ],
+   "veredito": "parcial",
+   "nota": "Irmã mais nova de Hinahoho e depois secretária de Ja'far; o papel de aliada só se deduz disso, a página não o afirma.",
+   "correcao": {
+    "acao": "reconferida",
+    "descricao": "\"aliada\" confere com o lado em que ela aparece; acrescentados os traços que a fonte dá (irmã de Hinahoho, secretária de Ja'far)"
+   }
+  },
+  {
+   "franquia": "magi",
+   "modulo": "glossario",
+   "id": "recipiente-casa",
+   "afirmacao": "recipiente da casa (Household Vessel): recipiente de um membro da casa do rei",
+   "fontes": [
+    {
+     "id": "wp-magi-personagens",
+     "titulo": "List of Magi: The Labyrinth of Magic characters — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_Magi:_The_Labyrinth_of_Magic_characters"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "Não há definição formal, mas o uso bate: o recipiente de Ja'far o faz o primeiro membro da casa (Household) da corte de Sinbad."
+  },
+  {
+   "franquia": "mirai-nikki",
+   "modulo": "eventos",
+   "id": "ev-sonho",
+   "afirmacao": "Yuno prende Yukiteru num mundo de sonho, e ele foge com a Murumuru do segundo mundo",
+   "fontes": [
+    {
+     "id": "wp-mn",
+     "titulo": "Future Diary — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Future_Diary"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "Yuno o prende num mundo de sonho; ele foge com ajuda da Muru Muru do segundo mundo."
+  },
+  {
+   "franquia": "mirai-nikki",
+   "modulo": "personagens",
+   "id": "minene",
+   "afirmacao": "Minene Uryū · aliada · Diário de Fuga (9º) · terrorista contra religiões",
+   "fontes": [
+    {
+     "id": "wp-mn-personagens",
+     "titulo": "List of Future Diary characters — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_Future_Diary_characters"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "Nona dona de diário, Diário de Fuga, terrorista ateia que odeia religiões; começa antagonista e depois vira aliada."
+  },
+  {
+   "franquia": "mirai-nikki",
+   "modulo": "glossario",
+   "id": "aprendiz",
+   "afirmacao": "diário aprendiz (Apprentice Diary): diário secundário dado por um dono a outra pessoa",
+   "fontes": [
+    {
+     "id": "wp-mn-personagens",
+     "titulo": "List of Future Diary characters — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_Future_Diary_characters"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "O diário-servidor de Kamado dá às pessoas que ela autoriza um 'Apprentice Diary' próprio."
+  },
+  {
+   "franquia": "my-hero-academia",
+   "modulo": "eventos",
+   "id": "ev-guerra-paranormal",
+   "afirmacao": "a Guerra de Libertação Paranormal: Hawks mata Twice, Midnight morre, Aizawa perde a perna, os presos de Tartarus fogem com All For One",
+   "fontes": [
+    {
+     "id": "wp-mha",
+     "titulo": "My Hero Academia — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/My_Hero_Academia"
+    }
+   ],
+   "veredito": "parcial",
+   "nota": "A fonte confirma que Hawks mata Twice e que milhares de vilões fogem da prisão com All For One. Não menciona a morte de Midnight, a perna de Aizawa nem o nome Tartarus.",
+   "correcao": {
+    "acao": "fonte-trocada",
+    "descricao": "acrescentada a página da 6ª temporada, que traz a morte de Midnight, a perna de Aizawa e a fuga de Tartarus"
+   }
+  },
+  {
+   "franquia": "my-hero-academia",
+   "modulo": "personagens",
+   "id": "fat-gum",
+   "afirmacao": "Fat Gum · herói · Absorção de Gordura",
+   "fontes": [
+    {
+     "id": "wp-mha-personagens",
+     "titulo": "List of My Hero Academia characters — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_My_Hero_Academia_characters"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "A fonte diz que ele é Pro Hero e que sua individualidade é Fat Absorption, que absorve impactos com a gordura."
+  },
+  {
+   "franquia": "my-hero-academia",
+   "modulo": "glossario",
+   "id": "treino-conjunto",
+   "afirmacao": "treino conjunto (Joint Training): as lutas entre as turmas 1-A e 1-B",
+   "fontes": [
+    {
+     "id": "wp-mha-personagens",
+     "titulo": "List of My Hero Academia characters — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_My_Hero_Academia_characters"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "A fonte cita o Joint Training Arc, com alunos da 1-B querendo enfrentar a 1-A. Não há descrição detalhada do treino."
+  },
+  {
+   "franquia": "nanatsu-no-taizai",
+   "modulo": "eventos",
+   "id": "ev-escanor-revivido",
+   "afirmacao": "Escanor volta à vida num corpo artificial",
+   "fontes": [
+    {
+     "id": "wp-sds-personagens",
+     "titulo": "List of The Seven Deadly Sins characters — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_The_Seven_Deadly_Sins_characters"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "Merlin reviveu Escanor num corpo artificial (Four Knights of the Apocalypse)."
+  },
+  {
+   "franquia": "nanatsu-no-taizai",
+   "modulo": "personagens",
+   "id": "anghalhad",
+   "afirmacao": "Anghalhad · aliada",
+   "fontes": [
+    {
+     "id": "wp-sds-personagens",
+     "titulo": "List of The Seven Deadly Sins characters — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_The_Seven_Deadly_Sins_characters"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "Filha do governador de Sistana, listada no grupo de Percival e supera o ceticismo ao conhecê-lo: aliada."
+  },
+  {
+   "franquia": "nanatsu-no-taizai",
+   "modulo": "glossario",
+   "id": "mandamento",
+   "afirmacao": "Mandamento (kaimon): regra imposta pelo Rei Demônio",
+   "fontes": [
+    {
+     "id": "wp-sds-personagens",
+     "titulo": "List of The Seven Deadly Sins characters — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_The_Seven_Deadly_Sins_characters"
+    }
+   ],
+   "veredito": "parcial",
+   "nota": "A fonte fala de Dez Mandamentos (Jikkai) como demônios de elite com maldições, fragmentos da alma do Rei Demônio; não fala em regra imposta nem em \"kaimon\".",
+   "correcao": {
+    "acao": "corrigida",
+    "descricao": "termo e definição reescritos como na fonte: Dez Mandamentos (Jikkai), demônios de elite com fragmentos da alma do Rei Demônio"
+   }
+  },
+  {
+   "franquia": "naruto",
+   "modulo": "eventos",
+   "id": "ev-rinnegan",
+   "afirmacao": "Momoshiki, no controle de Boruto, destrói o Rinnegan de Sasuke, e Boruto retoma o controle",
+   "fontes": [
+    {
+     "id": "wp-boruto-capitulos",
+     "titulo": "List of Boruto: Naruto Next Generations chapters — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_Boruto:_Naruto_Next_Generations_chapters"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "Cap. 14: Momoshiki toma o corpo de Boruto e destrói o Rinnegan de Sasuke; Boruto retoma o controle quando Kawaki age."
+  },
+  {
+   "franquia": "naruto",
+   "modulo": "personagens",
+   "id": "hashirama-senju",
+   "afirmacao": "Hashirama Senju · Hokage · estilo madeira",
+   "fontes": [
+    {
+     "id": "wp-naruto-personagens",
+     "titulo": "List of Naruto characters — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_Naruto_characters"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "Primeiro Hokage e único usuário nato do estilo madeira (Wood Style)."
+  },
+  {
+   "franquia": "naruto",
+   "modulo": "glossario",
+   "id": "ohirume",
+   "afirmacao": "Ōhirume (Ōhirume): a técnica do Mangekyō de Sarada",
+   "fontes": [
+    {
+     "id": "wp-naruto-personagens",
+     "titulo": "List of Naruto characters — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_Naruto_characters"
+    }
+   ],
+   "veredito": "nao-confirmada",
+   "nota": "Nem Ōhirume nem o Mangekyō de Sarada aparecem na página; só diz que ela despertou o Sharingan.",
+   "correcao": {
+    "acao": "removida",
+    "descricao": "a fonte não traz o termo; removido do glossário"
+   }
+  },
+  {
+   "franquia": "negima",
+   "modulo": "eventos",
+   "id": "ev-quioto",
+   "afirmacao": "em Quioto Negi luta contra magos do Leste que querem sequestrar Konoka; várias alunas viram parceiras",
+   "fontes": [
+    {
+     "id": "wp-negima",
+     "titulo": "Negima! Magister Negi Magi — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Negima!_Magister_Negi_Magi"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "Em Quioto Negi luta contra magos do Leste que querem sequestrar Konoka; Nodoka, Setsuna e Konoka viram parceiras."
+  },
+  {
+   "franquia": "negima",
+   "modulo": "personagens",
+   "id": "tota",
+   "afirmacao": "Tōta Konoe · protagonista",
+   "fontes": [
+    {
+     "id": "wp-negima",
+     "titulo": "Negima! Magister Negi Magi — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Negima!_Magister_Negi_Magi"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "Só uma menção: UQ Holder! gira em torno de Tōta Konoe, neto de Negi, ou seja, o protagonista da sequência."
+  },
+  {
+   "franquia": "negima",
+   "modulo": "glossario",
+   "id": "arvore-mundo",
+   "afirmacao": "Árvore do Mundo (世界樹): a árvore de Mahora ligada ao Mundo Mágico",
+   "fontes": [
+    {
+     "id": "jawp-negima",
+     "titulo": "魔法先生ネギま! — Wikipedia (ja)",
+     "url": "https://ja.wikipedia.org/wiki/%E9%AD%94%E6%B3%95%E5%85%88%E7%94%9F%E3%83%8D%E3%82%AE%E3%81%BE!"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "A Árvore do Mundo de Mahora brilha, e Mahora se liga ao Mundo Mágico através dela."
+  },
+  {
+   "franquia": "one-piece",
+   "modulo": "eventos",
+   "id": "ev-hiyori",
+   "afirmacao": "Komurasaki se revela Hiyori, irmã de Momonosuke; Yasuie é executado",
+   "fontes": [
+    {
+     "id": "wp-op-t20",
+     "titulo": "One Piece season 20 — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/One_Piece_season_20"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "No ep. 935, Komurasaki se revela Hiyori, irmã mais velha de Momonosuke. Nos eps. 939-940, Yasuie é amarrado a um poste e morto a tiros."
+  },
+  {
+   "franquia": "one-piece",
+   "modulo": "personagens",
+   "id": "vivi",
+   "afirmacao": "Nefertari Vivi · aliada",
+   "fontes": [
+    {
+     "id": "wp-op-personagens",
+     "titulo": "List of One Piece characters — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_One_Piece_characters"
+    }
+   ],
+   "veredito": "parcial",
+   "nota": "Vivi aparece como princesa de Alabasta infiltrada na Baroque Works. A página não a descreve como aliada dos Chapéus de Palha; diz só que eles ajudaram a salvar o reino.",
+   "correcao": {
+    "acao": "reconferida",
+    "descricao": "\"aliada\" confere: os Chapéus de Palha ajudam a salvar o reino dela"
+   }
+  },
+  {
+   "franquia": "one-piece",
+   "modulo": "glossario",
+   "id": "going-merry",
+   "afirmacao": "Going Merry (Gōingu Merī): o primeiro navio do bando",
+   "fontes": [
+    {
+     "id": "wp-op",
+     "titulo": "One Piece — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/One_Piece"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "O bando consegue o Going Merry, que depois é substituído pelo Thousand Sunny, chamado de 'segundo navio'."
+  },
+  {
+   "franquia": "overlord",
+   "modulo": "eventos",
+   "id": "ev-reino-feiticeiro",
+   "afirmacao": "Nazarick vira um país, o Reino Feiticeiro; o Império Baharuth se submete",
+   "fontes": [
+    {
+     "id": "wp-ol-personagens",
+     "titulo": "List of Overlord characters — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_Overlord_characters"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "Nazarick vira a nação Reino Feiticeiro; o Império se submete e vira estado vassalo."
+  },
+  {
+   "franquia": "overlord",
+   "modulo": "personagens",
+   "id": "gargantua",
+   "afirmacao": "Gargantua · aliado",
+   "fontes": [
+    {
+     "id": "wp-ol-personagens",
+     "titulo": "List of Overlord characters — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_Overlord_characters"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "Guardião do Quarto Andar de Nazarick, o mais forte dos Guardiões: do lado de Nazarick."
+  },
+  {
+   "franquia": "overlord",
+   "modulo": "glossario",
+   "id": "escritura-negra",
+   "afirmacao": "Escritura Negra (Black Scripture): a tropa de elite da Teocracia Slane",
+   "fontes": [
+    {
+     "id": "wp-ol-personagens",
+     "titulo": "List of Overlord characters — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_Overlord_characters"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "A fonte a descreve como a unidade militar mais forte da Teocracia."
+  },
+  {
+   "franquia": "pokemon",
+   "modulo": "eventos",
+   "id": "ev-lumiose",
+   "afirmacao": "em Lumiose, cinco anos depois de X e Y, volta a Mega Evolução com o Z-A Royale",
+   "fontes": [
+    {
+     "id": "wp-serie-jogos",
+     "titulo": "Pokémon (video game series) — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Pok%C3%A9mon_(video_game_series)"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "Legends: Z-A se passa em Lumiose cerca de cinco anos após X e Y, traz de volta a Mega Evolução e apresenta o Z-A Royale."
+  },
+  {
+   "franquia": "pokemon",
+   "modulo": "personagens",
+   "id": "max",
+   "afirmacao": "Max · aliado",
+   "fontes": [
+    {
+     "id": "wp-anime",
+     "titulo": "Pokémon (TV series) — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Pok%C3%A9mon_(TV_series)"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "Irmão mais novo de May e um dos companheiros de viagem do grupo na fase de Hoenn."
+  },
+  {
+   "franquia": "pokemon",
+   "modulo": "glossario",
+   "id": "lendario",
+   "afirmacao": "Pokémon lendário (densetsu no pokemon): espécie rara ligada às lendas",
+   "fontes": [
+    {
+     "id": "wp-serie-jogos",
+     "titulo": "Pokémon (video game series) — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Pok%C3%A9mon_(video_game_series)"
+    }
+   ],
+   "veredito": "nao-confirmada",
+   "nota": "A página não define Pokémon lendário como espécie rara ligada a lendas; só os cita como Pokémon poderosos que vilões tentam usar.",
+   "correcao": {
+    "acao": "corrigida",
+    "descricao": "definição reescrita como na fonte: Pokémon muito poderosos que os vilões tentam usar"
+   }
+  },
+  {
+   "franquia": "prison-school",
+   "modulo": "eventos",
+   "id": "ev-dto",
+   "afirmacao": "Mari lança o plano DTO para expulsar os meninos com três fugas; Shingo vira informante e Chiyo descobre o plano",
+   "fontes": [
+    {
+     "id": "wp-ps",
+     "titulo": "Prison School — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Prison_School"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "Mari planeja o DTO, já que três fugas levam à expulsão; Shingo vira informante; Chiyo descobre o plano."
+  },
+  {
+   "franquia": "prison-school",
+   "modulo": "personagens",
+   "id": "shingo",
+   "afirmacao": "Shingo Wakamoto · aliado · pessimista · vira informante do Conselho",
+   "fontes": [
+    {
+     "id": "wp-ps",
+     "titulo": "Prison School — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Prison_School"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "Aluno pessimista; Meiko o convence a virar informante do Conselho Subterrâneo em troca de comida melhor."
+  },
+  {
+   "franquia": "prison-school",
+   "modulo": "glossario",
+   "id": "guarda-csub",
+   "afirmacao": "Guarda do Conselho Subterrâneo (裏生徒会親衛隊): o grupo abaixo do Conselho Subterrâneo",
+   "fontes": [
+    {
+     "id": "jawp-ps",
+     "titulo": "監獄学園 — Wikipedia (ja)",
+     "url": "https://ja.wikipedia.org/wiki/%E7%9B%A3%E7%8D%84%E5%AD%A6%E5%9C%92"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "O 親衛隊 é etapa dentro da organização, antes de virar membro do Conselho Subterrâneo, e tem um chefe próprio. É coerente com 'grupo abaixo'."
+  },
+  {
+   "franquia": "rosario-vampire",
+   "modulo": "eventos",
+   "id": "ev-verdade-akasha",
+   "afirmacao": "em Hong Kong o grupo descobre que Akasha deu a Moka sangue de Primeiro Ancestral e se sacrificou contra Alucard",
+   "fontes": [
+    {
+     "id": "wp-rv",
+     "titulo": "Rosario + Vampire — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Rosario_%2B_Vampire"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "Em Hong Kong o grupo descobre que Akasha infundiu em Moka sangue de Primeiro Ancestral e se sacrificou para protegê-los de Alucard."
+  },
+  {
+   "franquia": "rosario-vampire",
+   "modulo": "personagens",
+   "id": "tamao",
+   "afirmacao": "Tamao Ichinose · rival",
+   "fontes": [
+    {
+     "id": "wp-rv-personagens",
+     "titulo": "List of Rosario + Vampire characters — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_Rosario_%2B_Vampire_characters"
+    }
+   ],
+   "veredito": "parcial",
+   "nota": "Tamao aparece como antagonista estudantil: tenta levar Tsukune ao clube de natação e explora a fraqueza de Moka à água. A palavra 'rival' não aparece.",
+   "correcao": {
+    "acao": "corrigida",
+    "descricao": "papel trocado de rival para antagonista, como a fonte a mostra"
+   }
+  },
+  {
+   "franquia": "rosario-vampire",
+   "modulo": "glossario",
+   "id": "setimo-ramo-t",
+   "afirmacao": "7º Ramo (Seventh Branch): a filial do Fairy Tale que enfrenta o clube",
+   "fontes": [
+    {
+     "id": "wp-rv-personagens",
+     "titulo": "List of Rosario + Vampire characters — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_Rosario_%2B_Vampire_characters"
+    }
+   ],
+   "veredito": "parcial",
+   "nota": "O 7º Ramo do Fairy Tale existe na fonte, liderado por Kanade Kamiya. Mas quem o ataca são Gin e Haiji, não o clube inteiro.",
+   "correcao": {
+    "acao": "corrigida",
+    "descricao": "definição reescrita: liderado por Kanade Kamiya e enfrentado por Gin e Haiji"
+   }
+  },
+  {
+   "franquia": "rurouni-kenshin",
+   "modulo": "eventos",
+   "id": "ev-shishio-morre",
+   "afirmacao": "Shishio morre; Yumi morre pelas mãos dele; Hōji se mata na cela",
+   "fontes": [
+    {
+     "id": "wp-rk-personagens",
+     "titulo": "List of Rurouni Kenshin characters — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_Rurouni_Kenshin_characters"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "Shishio perde e entra em chamas; ele trespassa Yumi com a espada; Hōji se suicida na cela."
+  },
+  {
+   "franquia": "rurouni-kenshin",
+   "modulo": "personagens",
+   "id": "shura",
+   "afirmacao": "Shura · neutra",
+   "fontes": [
+    {
+     "id": "wp-rk-personagens",
+     "titulo": "List of Rurouni Kenshin characters — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_Rurouni_Kenshin_characters"
+    }
+   ],
+   "veredito": "parcial",
+   "nota": "Líder dos piratas Kairyu que roubam só corruptos e que se alia a Kenshin contra o motim; a fonte não a classifica como neutra.",
+   "correcao": {
+    "acao": "corrigida",
+    "descricao": "papel trocado para aliada: a fonte diz que ela se alia a Kenshin"
+   }
+  },
+  {
+   "franquia": "rurouni-kenshin",
+   "modulo": "glossario",
+   "id": "meiji",
+   "afirmacao": "era Meiji (Meiji): o tempo da história",
+   "fontes": [
+    {
+     "id": "wp-rk-personagens",
+     "titulo": "List of Rurouni Kenshin characters — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_Rurouni_Kenshin_characters"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "A introdução diz que a história se passa no Japão durante o período Meiji."
+  },
+  {
+   "franquia": "sakamoto-days",
+   "modulo": "eventos",
+   "id": "ev-nagumo-incriminado",
+   "afirmacao": "Oki incrimina Nagumo, que passa para o lado de Sakamoto",
+   "fontes": [
+    {
+     "id": "wp-sd-personagens",
+     "titulo": "List of Sakamoto Days characters — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_Sakamoto_Days_characters"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "Diz que, depois de ser incriminado por Oki, Nagumo passa de vez para o lado de Sakamoto."
+  },
+  {
+   "franquia": "sakamoto-days",
+   "modulo": "personagens",
+   "id": "shishiba",
+   "afirmacao": "Shishiba · neutro · martelo",
+   "fontes": [
+    {
+     "id": "wp-sd-personagens",
+     "titulo": "List of Sakamoto Days characters — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_Sakamoto_Days_characters"
+    }
+   ],
+   "veredito": "parcial",
+   "nota": "O martelo confirma; mas a página o apresenta como membro da Ordem, sem dizer que é neutro.",
+   "correcao": {
+    "acao": "reconferida",
+    "descricao": "\"neutro\" é o papel padrão; acrescentado o traço membro da Ordem"
+   }
+  },
+  {
+   "franquia": "sakamoto-days",
+   "modulo": "glossario",
+   "id": "japan-assassin-association",
+   "afirmacao": "Japan Assassin Association (Japan Assassin Association): o nome completo da JAA",
+   "fontes": [
+    {
+     "id": "wp-sd-personagens",
+     "titulo": "List of Sakamoto Days characters — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_Sakamoto_Days_characters"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "O verbete de Takamura escreve 'Japan Assassin Association (JAA)'."
+  },
+  {
+   "franquia": "sekirei",
+   "modulo": "eventos",
+   "id": "ev-grupo-minato",
+   "afirmacao": "Kusano, Matsu, Tsukiumi, Kazehana e Homura se juntam a Minato",
+   "fontes": [
+    {
+     "id": "jawp-sekirei",
+     "titulo": "セキレイ (漫画) — Wikipedia (ja)",
+     "url": "https://ja.wikipedia.org/wiki/%E3%82%BB%E3%82%AD%E3%83%AC%E3%82%A4_(%E6%BC%AB%E7%94%BB)"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "Minato cria laços com Kusano, Matsu, Tsukiumi, Kazehana e Homura e os faz despertar; viram companheiros, quase uma família."
+  },
+  {
+   "franquia": "sekirei",
+   "modulo": "personagens",
+   "id": "seo-kaoru",
+   "afirmacao": "Seo Kaoru · aliado · anular poderes",
+   "fontes": [
+    {
+     "id": "wp-sekirei-personagens",
+     "titulo": "List of Sekirei characters — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_Sekirei_characters"
+    }
+   ],
+   "veredito": "parcial",
+   "nota": "Anula os poderes das Sekirei: confirmado. A fonte não o chama de aliado, só diz que não ataca Minato e que os dois se dão bem.",
+   "correcao": {
+    "acao": "reconferida",
+    "descricao": "\"aliado\" confere: a fonte diz que ele não ataca Minato e que os dois se dão bem"
+   }
+  },
+  {
+   "franquia": "sekirei",
+   "modulo": "glossario",
+   "id": "izumo-t",
+   "afirmacao": "pensão Izumo (出雲荘): a pensão de Miya onde Minato mora",
+   "fontes": [
+    {
+     "id": "jawp-sekirei",
+     "titulo": "セキレイ (漫画) — Wikipedia (ja)",
+     "url": "https://ja.wikipedia.org/wiki/%E3%82%BB%E3%82%AD%E3%83%AC%E3%82%A4_(%E6%BC%AB%E7%94%BB)"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "Prédio de madeira que tem Miya como dona; Minato mora no quarto 202."
+  },
+  {
+   "franquia": "spy-x-family",
+   "modulo": "eventos",
+   "id": "ev-convés",
+   "afirmacao": "Yor e Matthew lutam contra assassinos no convés até um espadachim derrubar Matthew; as lembranças da família dão força a Yor",
+   "fontes": [
+    {
+     "id": "wp-sxf-t2",
+     "titulo": "Spy × Family season 2 — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Spy_%C3%97_Family_season_2"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "Com Matthew, Yor mata os assassinos até um assassino com shirasaya nocautear Matthew. Ela se lembra de Yuri, dos Forger e dos Gretcher e encontra motivo para lutar."
+  },
+  {
+   "franquia": "spy-x-family",
+   "modulo": "personagens",
+   "id": "daybreak",
+   "afirmacao": "Daybreak · neutro · espião amador",
+   "fontes": [
+    {
+     "id": "wp-sxf-t1",
+     "titulo": "Spy × Family season 1 — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Spy_%C3%97_Family_season_1"
+    }
+   ],
+   "veredito": "parcial",
+   "nota": "A fonte confirma que Daybreak é um espião amador. Mas ele sabota as respostas dos irmãos Desmond, e a página não o classifica como neutro.",
+   "correcao": {
+    "acao": "reconferida",
+    "descricao": "\"neutro\" é o papel padrão quando a fonte não diz de que lado o personagem está"
+   }
+  },
+  {
+   "franquia": "spy-x-family",
+   "modulo": "glossario",
+   "id": "nightfall-t",
+   "afirmacao": "Nightfall (Nightfall): o codinome de Fiona",
+   "fontes": [
+    {
+     "id": "wp-sxf-personagens",
+     "titulo": "List of Spy × Family characters — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_Spy_%C3%97_Family_characters"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "A fonte diz que Fiona Frost é uma agente de codinome Nightfall (Tobari)."
+  },
+  {
+   "franquia": "toriko",
+   "modulo": "eventos",
+   "id": "ev-zebra-mata",
+   "afirmacao": "Zebra mata Zaragira e Gur, cada um com um único golpe",
+   "fontes": [
+    {
+     "id": "wp-toriko-personagens",
+     "titulo": "List of Toriko characters — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_Toriko_characters"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "Zaragira e Gur foram mortos cada um com um único ataque de Zebra."
+  },
+  {
+   "franquia": "toriko",
+   "modulo": "personagens",
+   "id": "ryuu",
+   "afirmacao": "Ryuu · neutro",
+   "fontes": [
+    {
+     "id": "wp-toriko-personagens",
+     "titulo": "List of Toriko characters — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_Toriko_characters"
+    }
+   ],
+   "veredito": "parcial",
+   "nota": "Ryuu entra no 0º Biótopo do IGO e deixa Match como chefe; a fonte não o classifica como neutro.",
+   "correcao": {
+    "acao": "reconferida",
+    "descricao": "\"neutro\" é o papel padrão quando a fonte não diz de que lado o personagem está"
+   }
+  },
+  {
+   "franquia": "toriko",
+   "modulo": "glossario",
+   "id": "bishokukai-t",
+   "afirmacao": "Bishoku-kai (Gourmet Corps): o grupo que quer controlar a comida do mundo",
+   "fontes": [
+    {
+     "id": "wp-toriko-personagens",
+     "titulo": "List of Toriko characters — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_Toriko_characters"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "Organização rival do IGO; a meta principal, ligada a Midora, é obter GOD e controlar todos os ingredientes do mundo."
+  },
+  {
+   "franquia": "yu-gi-oh",
+   "modulo": "eventos",
+   "id": "ev-rishid",
+   "afirmacao": "Jonouchi duela com Rishid, que desmaia",
+   "fontes": [
+    {
+     "id": "wp-ygo-personagens",
+     "titulo": "List of Yu-Gi-Oh! characters — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_Yu-Gi-Oh!_characters"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "O verbete de Marik das Trevas diz que Rishid desmaia no duelo com Jonouchi por não ser digno de controlar Rá."
+  },
+  {
+   "franquia": "yu-gi-oh",
+   "modulo": "personagens",
+   "id": "panik",
+   "afirmacao": "PaniK · vilão",
+   "fontes": [
+    {
+     "id": "wp-ygo-personagens",
+     "titulo": "List of Yu-Gi-Oh! characters — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_Yu-Gi-Oh!_characters"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "Segundo Player Killer, contratado por Pegasus, que rouba as estrelas de Mai: um antagonista."
+  },
+  {
+   "franquia": "yu-gi-oh",
+   "modulo": "glossario",
+   "id": "quebra-cabeca",
+   "afirmacao": "Quebra-Cabeça do Milênio (sennen pazuru): o item de Yugi",
+   "fontes": [
+    {
+     "id": "wp-ygo-personagens",
+     "titulo": "List of Yu-Gi-Oh! characters — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_Yu-Gi-Oh!_characters"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "Yugi usa o Quebra-Cabeça do Milênio (千年パズル, Sennen Pazuru)."
+  },
+  {
+   "franquia": "yu-yu-hakusho",
+   "modulo": "eventos",
+   "id": "ev-nf-fim",
+   "afirmacao": "na Netflix, Yusuke vence o Toguro mais novo com o Reigun; Sakyo fecha a fenda para o Makai e se mata",
+   "fontes": [
+    {
+     "id": "wp-yyh-netflix",
+     "titulo": "YuYu Hakusho (2023 TV series) — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/YuYu_Hakusho_(2023_TV_series)"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "O Toguro mais novo cai com o Spirit Gun (Reigun); Sakyo perde a aposta, fecha a fenda e se suicida."
+  },
+  {
+   "franquia": "yu-yu-hakusho",
+   "modulo": "personagens",
+   "id": "shizuru",
+   "afirmacao": "Shizuru Kuwabara · família · sexto sentido",
+   "fontes": [
+    {
+     "id": "wp-yyh-personagens",
+     "titulo": "List of YuYu Hakusho characters — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_YuYu_Hakusho_characters"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "Irmã de Kazuma, com um sexto sentido ainda mais forte que o do irmão."
+  },
+  {
+   "franquia": "yu-yu-hakusho",
+   "modulo": "glossario",
+   "id": "trio-oculto",
+   "afirmacao": "Trio Oculto (Occult Threesome): o nome de ídolos de Luka, Hiei e o Lutador Mascarado",
+   "fontes": [
+    {
+     "id": "wp-yyh-personagens",
+     "titulo": "List of YuYu Hakusho characters — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_YuYu_Hakusho_characters"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "No fim, Luka, Hiei e o Lutador Mascarado viram ídolos famosos na TV com o nome 'Occult Threesome'."
+  },
+  {
+   "franquia": "zatch-bell",
+   "modulo": "eventos",
+   "id": "ev-kikuropu",
+   "afirmacao": "Zatch usa a Bao Zakeruga e Yopopo dá o golpe final em Kikuropu",
+   "fontes": [
+    {
+     "id": "wp-zatch-personagens",
+     "titulo": "List of Zatch Bell! characters — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_Zatch_Bell!_characters"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "Zatch usa a Bao Zakeruga pela primeira vez em Kikuropu, cuja pele se solta, e assim Yopopo o elimina."
+  },
+  {
+   "franquia": "zatch-bell",
+   "modulo": "personagens",
+   "id": "eshros",
+   "afirmacao": "Eshros · vilão",
+   "fontes": [
+    {
+     "id": "wp-zatch-personagens",
+     "titulo": "List of Zatch Bell! characters — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_Zatch_Bell!_characters"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "A palavra 'vilão' não aparece, mas ele manipula Shin para destruir a escola e Zatch o detém. É claramente antagonista."
+  },
+  {
+   "franquia": "zatch-bell",
+   "modulo": "glossario",
+   "id": "livro-de-feiticos",
+   "afirmacao": "livro de feitiços (jumon no hon): o livro de cada mamodo",
+   "fontes": [
+    {
+     "id": "wp-zatch",
+     "titulo": "Zatch Bell! — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Zatch_Bell!"
+    }
+   ],
+   "veredito": "parcial",
+   "nota": "A fonte confirma que cada mamodo recebe um livro de feitiços. Mas chama o livro de 'Mahon'; 'Jumon' é o nome do feitiço, não do livro.",
+   "correcao": {
+    "acao": "corrigida",
+    "descricao": "forma original trocada para mahon, o nome que a fonte dá ao livro"
+   }
+  }
+ ]
+}

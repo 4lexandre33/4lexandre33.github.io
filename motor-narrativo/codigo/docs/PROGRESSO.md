@@ -4,6 +4,10 @@
 
 Às vezes o motor escrevia frases certinhas na gramática e estranhas no sentido: alguém "tateando os telhados", alguém que desistia de um gesto porque "os telhados pingaram", alguém que "pisava no tapete sem que ninguém mandasse". Agora essas frases são barradas antes de entrar no livro, e o motor escreve outra no lugar. A avaliação automática não mudou de forma clara, porque ela mede a forma do texto, e o problema aqui era de sentido.
 
+## 2026-12-27 · v5.89.0 · Programa CA concluído
+
+A base canônica fechou com as 40 franquias nos níveis A e B, nenhuma contradição temporal ou de estado e uma auditoria por revisores separados (70,8% de confirmação de primeira; o resto foi corrigido ou removido). Entraram também o relatório final gerado dos dados e o manual do autor, com um exemplo que roda.
+
 ## 2026-12-27 · v5.88.0 · Programa CA: 38 franquias aprofundadas e catálogos de Digimon e Yu-Gi-Oh!
 
 Pokémon, Digimon, Yu-Gi-Oh!, Negima, Hell's Paradise e Sekirei chegaram ao nível aprofundado, e os catálogos de Digimon (nível e atributo) e Yu-Gi-Oh! (baralhos e regras) ficaram completos. O programa está em 107 de 114 tarefas.

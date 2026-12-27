@@ -875,7 +875,7 @@
     "nome": "Quinta Época",
     "ancora": "obra",
     "primeiro": "Zhou Mingrui acorda no corpo de Klein Moretti em Tingen depois de um ritual de sorte",
-    "eventos": 11
+    "eventos": 15
    }
   ]
  },
@@ -1292,14 +1292,14 @@
     "nome": "O primeiro ano com meninos",
     "ancora": "obra",
     "primeiro": "a academia feminina passa a aceitar cinco meninos",
-    "eventos": 7
+    "eventos": 16
    },
    {
     "id": "era-conselhos",
     "nome": "A guerra dos conselhos",
     "ancora": "obra",
-    "primeiro": "o Conselho Oficial vence o Festival Esportivo com o controle de Risa sobre Andre",
-    "eventos": 4
+    "primeiro": "na seleção de cavaleiros, o foguete de garrafa PBR é escolhido",
+    "eventos": 13
    }
   ]
  },

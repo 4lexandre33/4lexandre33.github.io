@@ -15,6 +15,11 @@
    "id": "tvt-ps",
    "titulo": "Characters / Prison School — TV Tropes",
    "url": "https://tvtropes.org/pmwiki/pmwiki.php/Characters/PrisonSchool"
+  },
+  {
+   "id": "jawp-ps",
+   "titulo": "監獄学園 — Wikipedia (ja)",
+   "url": "https://ja.wikipedia.org/wiki/%E7%9B%A3%E7%8D%84%E5%AD%A6%E5%9C%92"
   }
  ],
  "obras": [
@@ -54,7 +59,10 @@
   {
    "id": "drama",
    "nome": "drama live-action",
-   "canonicidade": "secundaria"
+   "canonicidade": "secundaria",
+   "semDivergenciaRegistrada": {
+    "fonte": "jawp-ps"
+   }
   }
  ],
  "generos": [

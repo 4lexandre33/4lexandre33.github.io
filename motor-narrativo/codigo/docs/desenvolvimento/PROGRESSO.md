@@ -2,6 +2,14 @@
 
 O estado autoritativo é `GRAFO_TAREFAS.json` e `REQUISITOS.json`, com dois programas: o legado (especificação mestra v6, 417 tarefas e 206 requisitos, concluído) e o programa MN (motor procedural local, desde 2026-12-24). Os números saem de `tools/desenvolvimento/calcular-progresso.mjs` (campo `porPrograma`); progresso é contado por **requisito satisfeito**, não por tarefa marcada. A reconciliação do legado (o que cada requisito tem de unidade, integração, efeito na geração e pendência) está em `docs/desenvolvimento/mn/RECONCILIACAO_LEGADO.md`.
 
+## Incremento 190 · 2026-12-27 · v5.89.0 · programa CA concluído: 114/114
+
+- **E21 Prison School** e **E24 Lord of the Mysteries** chegaram ao nível B. As 40 franquias estão agora nos níveis A e B. Em Lord of the Mysteries, o elenco junta as listas com fonte do volume 1 (88 nomes) e o donghua tem evento próprio.
+- **H02 consistência**: `tools/canone/consistencia.mjs` confere cada continuidade já com os eventos herdados. Achou 12 contradições entre continuidades, e todas foram corrigidas: três adaptações passaram a divergentes, duas ordens foram ajustadas, entrou o evento do anime em que Pegasus sobrevive e a viagem ao passado de Cardcaptor Sakura ficou marcada. Agora são 0.
+- **H01 auditoria**: quatro agentes revisores separados conferiram 120 afirmações sorteadas (três por franquia) contra a fonte citada. De primeira, 70,8% foram confirmadas (85); houve 26 parciais, 8 não confirmadas e 1 fonte inacessível. As 35 foram tratadas: 19 corrigidas, 5 com fonte trocada, 3 removidas e 8 reconferidas.
+- **H03** relatório final gerado dos dados (`docs/desenvolvimento/RELATORIO_FINAL_CA.md`). **H04** manual do autor com exemplo que roda (`docs/desenvolvimento/MANUAL_AUTOR_CANONE.md`, `exemplos/canone/manual-autor.mjs`). **H05** teste de encerramento.
+- Controles do piloto inalterados (o motor não mudou).
+
 ## Incremento 189 · 2026-12-27 · v5.88.0 · programa CA: 107/114 (Pokémon, Digimon, Yu-Gi-Oh!, Negima, Hell's Paradise, Sekirei; catálogos F03 e F05)
 
 - **E11 Pokémon**: eventos de cada jogo principal e dos dois Legends, das temporadas do anime e de Pokémon Adventures.

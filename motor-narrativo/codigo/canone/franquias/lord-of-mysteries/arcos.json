@@ -10,7 +10,8 @@
     "ev-tarot",
     "ev-nighthawks",
     "ev-old-neil",
-    "ev-dunn"
+    "ev-dunn",
+    "ev-donghua-sequestro"
    ],
    "fontes": [
     "jd-lotm-v1"
@@ -25,7 +26,8 @@
     "ev-mr-a",
     "ev-sharron-ruinas",
     "ev-hugh-george",
-    "ev-leonard-volta"
+    "ev-leonard-volta",
+    "ev-klein-volta"
    ],
    "fontes": [
     "tvt-lotm"
@@ -38,7 +40,10 @@
    "obra": "webnovel",
    "eventos": [
     "ev-amon",
-    "ev-depois"
+    "ev-depois",
+    "ev-louco",
+    "ev-legado",
+    "ev-casulos"
    ],
    "fontes": [
     "bili-lotm-tarot"

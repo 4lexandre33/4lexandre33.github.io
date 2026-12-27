@@ -26,7 +26,7 @@ Níveis: **A** núcleo (o mínimo para a franquia ser usável), **B** aprofundad
 | InuYasha | completo | completo | — | 90 | 34 | 5 |
 | JoJo's Bizarre Adventure | completo | completo | — | 127 | 66 | 9 |
 | Jujutsu Kaisen | completo | completo | — | 118 | 81 | 12 |
-| Lord of the Mysteries | completo | 0/4 | — | 44 | 14 | 3 |
+| Lord of the Mysteries | completo | completo | — | 88 | 19 | 3 |
 | Magi: The Labyrinth of Magic e Adventure of Sinbad | completo | completo | — | 93 | 48 | 7 |
 | Mirai Nikki (Future Diary) | completo | completo | — | 28 | 24 | 4 |
 | My Hero Academia (Boku no Hero Academia) | completo | completo | — | 112 | 59 | 9 |
@@ -36,21 +36,19 @@ Níveis: **A** núcleo (o mínimo para a franquia ser usável), **B** aprofundad
 | One Piece | completo | completo | — | 200 | 76 | 11 |
 | Overlord | completo | completo | — | 110 | 37 | 6 |
 | Pokémon | completo | completo | completo | 117 | 105 | 19 |
-| Prison School | completo | 1/4 | — | 16 | 12 | 5 |
+| Prison School | completo | completo | — | 16 | 31 | 5 |
 | Rosario + Vampire | completo | completo | — | 56 | 25 | 4 |
 | Rurouni Kenshin (Samurai X) | completo | completo | — | 77 | 35 | 4 |
 | Sakamoto Days | completo | completo | — | 64 | 25 | 4 |
 | Sekirei | completo | completo | — | 65 | 31 | 5 |
 | Spy x Family | completo | completo | — | 51 | 36 | 6 |
 | Toriko | completo | completo | — | 57 | 20 | 3 |
-| Yu-Gi-Oh! | completo | completo | — | 152 | 63 | 8 |
+| Yu-Gi-Oh! | completo | completo | — | 152 | 64 | 8 |
 | Yu Yu Hakusho | completo | completo | — | 77 | 52 | 7 |
 | Zatch Bell! (Konjiki no Gash!!) | completo | completo | — | 107 | 35 | 5 |
 
 ## Lacunas
 
-- **Lord of the Mysteries**: B: elenco nomeado da fonte (44 de 100); B: arcos com pelo menos 5 eventos (1 de 3); B: continuidades secundárias com eventos marcados ou sem divergência registrada na fonte (0 de 1); B: glossário (5 de 30)
-- **Prison School**: B: arcos com pelo menos 5 eventos (0 de 5); B: continuidades secundárias com eventos marcados ou sem divergência registrada na fonte (0 de 2); B: glossário (3 de 30)
 
 ## Ainda sem dados
 

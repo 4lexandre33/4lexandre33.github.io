@@ -17,7 +17,7 @@ L.lugar('casa-de-gabimaru','casa de Gabimaru e Yui','iwagakure',f=P)
 for i,n,l in [('condenados','condenados à morte',None),('yamada-asaemon','família Yamada Asaemon',['eizen']),('tensen-org','os Tensen',['rien']),('iwagakure-org','ninjas de Iwagakure',['chefe-de-iwagakure']),('xogunato','xogunato',None)]: L.org(i,n,None,l,P)
 L.fem=set('sagiri yuzuriha nurugai isuzu mei yui'.split())
 p=L.p
-p('gabimaru','Gabimaru, o Vazio','protagonista',['condenados','iwagakure-org'],['corpo sobre-humano','técnicas ninja'],[('esposa','yui')],org='iwagakure',tracos=['frio por fora','ama a esposa'])
+p('gabimaru','Gabimaru, o Vazio','protagonista',['condenados','iwagakure-org'],['técnicas ninja'],[('esposa','yui')],org='iwagakure',tracos=['ninja de Iwagakure','ama a esposa'])
 p('sagiri','Yamada Asaemon Sagiri','aliada',['yamada-asaemon'],['espada'],tracos=['dividida','corajosa'])
 p('yuzuriha','Yuzuriha','aliada',['condenados'],['técnicas ninja'],[('asaemon','senta')])
 p('chobei','Aza Chōbei','antagonista',['condenados'],[],[('irmão','toma')])
@@ -59,7 +59,7 @@ ev('ev-execucao-falha','a execução de Gabimaru falha porque nada consegue mat�
 ev('ev-condenados-partem','dez condenados partem para a ilha, cada um vigiado por um Asaemon',11,'era-ilha','arco-chegada',['gabimaru','sagiri','yuzuriha','chobei','gantetsusai','nurugai','rokurota','toma','fuchi','shion','senta','tenza','eizen'],'shinsenkyo-lugar',causas=['ev-execucao-falha'],gat=['ilha-de-imortalidade','alianca-instavel'],f=M)
 ev('ev-rokurota-decapitado','Sagiri decapita Rokurōta',12,'era-ilha','arco-chegada',['sagiri','rokurota'],'shinsenkyo-lugar',causas=['ev-condenados-partem'],muda=[('rokurota','vivo',False)])
 ev('ev-segunda-equipe','uma segunda equipe chega, liderada por Shugen, com Jikka, Isuzu e Kiyomaru',20,'era-ilha','arco-lorde-tensen',['shugen','jikka','isuzu','kiyomaru'],'shinsenkyo-lugar',causas=['ev-rokurota-decapitado'],gat=['reencontro'])
-ev('ev-tensen','os sobreviventes enfrentam os Tensen liderados por Rien',21,'era-ilha','arco-lorde-tensen',['gabimaru','sagiri','yuzuriha','rien','zhu-jin','mu-dan','shugen'],'shinsenkyo-lugar',causas=['ev-segunda-equipe'],gat=['@tensen-atacam','monstro-com-forma-humana'])
+ev('ev-tensen','os sobreviventes enfrentam os Tensen liderados por Rien',21,'era-ilha','arco-lorde-tensen',['gabimaru','sagiri','yuzuriha','rien','zhu-jin','mu-dan','shugen'],'shinsenkyo-lugar',causas=['ev-segunda-equipe'],gat=['@tensen-atacam','monstro-com-forma-humana'],f=JA)
 ev('ev-horai','o confronto em Hōrai, a sede dos Tensen',30,'era-ilha','arco-horai',['gabimaru','sagiri','rien','mei'],'horai',causas=['ev-tensen'],gat=['grande-guerra-final'],f=M)
 ev('ev-gantetsusai-perdoado','depois da expedição, Gantetsusai recebe o perdão e abre um dojo',40,'era-depois',part=['gantetsusai','fuchi'],causas=['ev-horai'],gat=['condenado-ganha-perdao'])
 g=L.gat

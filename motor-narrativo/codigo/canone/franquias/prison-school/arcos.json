@@ -6,6 +6,9 @@
    "ordem": 1,
    "obra": "manga",
    "eventos": [
+    "ev-pena-mes",
+    "ev-trabalho",
+    "ev-meiko-carcereira",
     "ev-meninos-entram",
     "ev-presos"
    ],
@@ -19,6 +22,9 @@
    "ordem": 2,
    "obra": "manga",
    "eventos": [
+    "ev-uniforme",
+    "ev-pena-coletiva",
+    "ev-chiyo-defende",
     "ev-encontro-chiyo",
     "ev-buraco"
    ],
@@ -32,6 +38,9 @@
    "ordem": 3,
    "obra": "manga",
    "eventos": [
+    "ev-shingo-espiao",
+    "ev-presidente-envolvido",
+    "ev-dto-exposto",
     "ev-dto",
     "ev-encontro-desfeito",
     "ev-reprieve"
@@ -46,6 +55,10 @@
    "ordem": 4,
    "obra": "manga",
    "eventos": [
+    "ev-pbr-cavaleiro",
+    "ev-hana-risa",
+    "ev-batalha-cavalaria",
+    "ev-bloco-destruido",
     "ev-festival"
    ],
    "fontes": [
@@ -58,6 +71,11 @@
    "ordem": 5,
    "obra": "manga",
    "eventos": [
+    "ev-plano-fuga-mari",
+    "ev-meninos-ajudam",
+    "ev-kate-descobre",
+    "ev-fuga-reconhecida",
+    "ev-presos-de-novo",
     "ev-csub-presas",
     "ev-mari-sai",
     "ev-chiyo-preside"

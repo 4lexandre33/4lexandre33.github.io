@@ -1305,6 +1305,35 @@
    "lugar": "ilha-de-pegasus"
   },
   {
+   "id": "ev-anime-pegasus-vive",
+   "titulo": "no anime, Bakura Sombrio vence Pegasus, já exausto, num Jogo das Sombras e tira o Olho do Milênio, mas Pegasus não morre",
+   "ordem": 31.01,
+   "era": "era-yugi",
+   "participantes": [
+    "bakura-sombrio",
+    "pegasus"
+   ],
+   "causas": [
+    "ev-torneio-de-pegasus"
+   ],
+   "gatilhos": [
+    "perda"
+   ],
+   "muda": [
+    {
+     "personagem": "pegasus",
+     "campo": "vivo",
+     "valor": true
+    }
+   ],
+   "fontes": [
+    "ygp-pegasus-atentados"
+   ],
+   "arco": "arco-torneio-de-pegasus",
+   "lugar": "ilha-de-pegasus",
+   "cont": "anime"
+  },
+  {
    "id": "ev-battle-city",
    "titulo": "no torneio Battle City, os Ghouls de Marik caçam as cartas dos deuses egípcios",
    "ordem": 40,

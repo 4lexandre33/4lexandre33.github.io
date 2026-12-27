@@ -71,7 +71,9 @@
   {
    "id": "netflix",
    "nome": "série live-action",
-   "canonicidade": "secundaria"
+   "canonicidade": "divergente",
+   "divergeDe": "manga",
+   "divergeEm": "ev-hiei-keiko"
   }
  ],
  "generos": [
