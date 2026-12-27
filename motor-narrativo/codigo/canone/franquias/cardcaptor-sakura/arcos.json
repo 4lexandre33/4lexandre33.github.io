@@ -8,7 +8,10 @@
    "eventos": [
     "ev-cartas-soltas",
     "ev-tomoyo-ajuda",
-    "ev-syaoran"
+    "ev-syaoran",
+    "ev-anime-masaki",
+    "ev-anime-meiling",
+    "ev-anime-mizuki"
    ],
    "fontes": [
     "wp-ccs"
@@ -21,7 +24,11 @@
    "obra": "manga",
    "eventos": [
     "ev-julgamento",
-    "ev-touya-magia"
+    "ev-touya-magia",
+    "ev-anime-sonho",
+    "ev-anime-trevas-luz",
+    "ev-anime-meiling-parte",
+    "ev-anime-yue"
    ],
    "fontes": [
     "wp-ccs"
@@ -35,19 +42,10 @@
    "eventos": [
     "ev-eriol",
     "ev-eriol-revela",
-    "ev-eriol-parte"
-   ],
-   "fontes": [
-    "wp-ccs"
-   ]
-  },
-  {
-   "id": "arco-resolucao",
-   "nome": "Resolução",
-   "ordem": 4,
-   "obra": "manga",
-   "eventos": [
-    "ev-syaoran-parte"
+    "ev-eriol-parte",
+    "ev-syaoran-parte",
+    "ev-anime-chuva",
+    "ev-anime-passado"
    ],
    "fontes": [
     "wp-ccs"
@@ -56,9 +54,13 @@
   {
    "id": "arco-clear",
    "nome": "Clear Card",
-   "ordem": 5,
+   "ordem": 4,
    "obra": "manga",
    "eventos": [
+    "ev-cartas-branco",
+    "ev-syaoran-explica",
+    "ev-ruby-spinel",
+    "ev-relogio",
     "ev-clear",
     "ev-akiho-livre"
    ],

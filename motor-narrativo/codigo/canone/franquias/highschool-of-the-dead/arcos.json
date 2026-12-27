@@ -7,7 +7,10 @@
    "obra": "manga",
    "eventos": [
     "ev-surto",
-    "ev-fuga-onibus"
+    "ev-grupo",
+    "ev-fuga-onibus",
+    "ev-rei-desafia",
+    "ev-moto"
    ],
    "fontes": [
     "wp-hotd-personagens"
@@ -19,8 +22,12 @@
    "ordem": 2,
    "obra": "manga",
    "eventos": [
+    "ev-posto",
+    "ev-ponte",
     "ev-apartamento",
-    "ev-arisu"
+    "ev-arisu",
+    "ev-travessia",
+    "ev-santuario"
    ],
    "fontes": [
     "wp-hotd-personagens"
@@ -33,32 +40,24 @@
    "obra": "manga",
    "eventos": [
     "ev-takagi",
-    "ev-pulso"
+    "ev-soichiro",
+    "ev-lider",
+    "ev-pulso",
+    "ev-mansao-cai"
    ],
    "fontes": [
     "wp-hotd-personagens"
    ]
   },
   {
-   "id": "arco-shopping",
-   "nome": "Shopping e delegacia",
+   "id": "arco-pos-pulso",
+   "nome": "Depois do pulso: shopping, delegacia e Shintoko",
    "ordem": 4,
    "obra": "manga",
    "eventos": [
     "ev-shopping",
     "ev-delegacia",
-    "ev-rika-volta"
-   ],
-   "fontes": [
-    "wp-hotd-personagens"
-   ]
-  },
-  {
-   "id": "arco-shintoko",
-   "nome": "Shintoko",
-   "ordem": 5,
-   "obra": "manga",
-   "eventos": [
+    "ev-rika-volta",
     "ev-shintoko",
     "ev-interrompida"
    ],

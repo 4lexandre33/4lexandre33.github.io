@@ -26,6 +26,249 @@
    "fontes": [
     "wp-kouga-ninja-scrolls"
    ]
+  },
+  {
+   "id": "dojutsu",
+   "termo": "dōjutsu",
+   "original": "dōjutsu",
+   "def": "técnica dos olhos, como as de Gennosuke, Oboro e Hyouma",
+   "fontes": [
+    "wp-kouga-ninja-scrolls"
+   ]
+  },
+  {
+   "id": "pergaminho-t",
+   "termo": "pergaminho dos dez",
+   "original": "scroll",
+   "def": "onde os nomes dos mortos são riscados com sangue",
+   "fontes": [
+    "wp-kouga-ninja-scrolls"
+   ]
+  },
+  {
+   "id": "sunpu-t",
+   "termo": "Sunpu",
+   "original": "Sunpu",
+   "def": "o castelo de Ieyasu",
+   "fontes": [
+    "wp-kouga-ninja-scrolls"
+   ]
+  },
+  {
+   "id": "xogunato-t",
+   "termo": "xogunato Tokugawa",
+   "original": "shogunate",
+   "def": "o governo que manda os clãs lutar",
+   "fontes": [
+    "wp-kouga-ninja-scrolls"
+   ]
+  },
+  {
+   "id": "tregua-t",
+   "termo": "trégua de Hanzō",
+   "original": "truce",
+   "def": "o pacto de séculos desfeito por Ieyasu",
+   "fontes": [
+    "wp-kouga-ninja-scrolls"
+   ]
+  },
+  {
+   "id": "sucessao",
+   "termo": "sucessão",
+   "original": "succession",
+   "def": "a disputa entre Takechiyo e Kunichiyo",
+   "fontes": [
+    "wp-kouga-ninja-scrolls"
+   ]
+  },
+  {
+   "id": "palanquim",
+   "termo": "palanquim",
+   "original": "palanquin",
+   "def": "a liteira Kouga emboscada por Tenzen",
+   "fontes": [
+    "wp-kouga-ninja-scrolls"
+   ]
+  },
+  {
+   "id": "kouga-t",
+   "termo": "Kouga",
+   "original": "Kouga",
+   "def": "clã de ninjas de Manjidani",
+   "fontes": [
+    "wp-kouga-ninja-scrolls"
+   ]
+  },
+  {
+   "id": "iga-t",
+   "termo": "Iga",
+   "original": "Iga",
+   "def": "clã de ninjas de Tsubagakure",
+   "fontes": [
+    "wp-kouga-ninja-scrolls"
+   ]
+  },
+  {
+   "id": "ouka-t",
+   "termo": "Ōka Ninpō Chō",
+   "original": "Ōka Ninpō Chō",
+   "def": "a continuação, dez anos depois",
+   "fontes": [
+    "wp-kouga-ninja-scrolls"
+   ]
+  },
+  {
+   "id": "joujinshuu",
+   "termo": "Joujinshuu",
+   "original": "Joujinshuu",
+   "def": "o grupo de Joujin na continuação",
+   "fontes": [
+    "wp-kouga-ninja-scrolls"
+   ]
+  },
+  {
+   "id": "murakumo",
+   "termo": "Murakumo",
+   "original": "Murakumo",
+   "def": "a fortaleza móvel de Joujin",
+   "fontes": [
+    "wp-kouga-ninja-scrolls"
+   ]
+  },
+  {
+   "id": "lira-celeste",
+   "termo": "Lira Celeste",
+   "original": "Heaven’s Lyre",
+   "def": "a arma que mata o próprio dono, Kazuma",
+   "fontes": [
+    "wp-kouga-ninja-scrolls"
+   ]
+  },
+  {
+   "id": "regeneracao",
+   "termo": "regeneração de Tenzen",
+   "original": "resurrection",
+   "def": "o poder de Tenzen de voltar da morte",
+   "fontes": [
+    "wp-kouga-ninja-scrolls"
+   ]
+  },
+  {
+   "id": "sugar-sangue",
+   "termo": "sugar o sangue",
+   "original": "blood draining",
+   "def": "a técnica de Okoi",
+   "fontes": [
+    "wp-kouga-ninja-scrolls"
+   ]
+  },
+  {
+   "id": "suicidio-forcado",
+   "termo": "olhar que obriga a matar-se",
+   "original": "dōjutsu",
+   "def": "o efeito dos olhos de Hyouma e Gennosuke",
+   "fontes": [
+    "wp-kouga-ninja-scrolls"
+   ]
+  },
+  {
+   "id": "imune",
+   "termo": "imunidade aos olhos",
+   "original": "immunity",
+   "def": "Koshirou, cego, não é afetado",
+   "fontes": [
+    "wp-kouga-ninja-scrolls"
+   ]
+  },
+  {
+   "id": "disfarce",
+   "termo": "disfarce de rosto",
+   "original": "disguise",
+   "def": "a técnica de Saemon de se passar por outro",
+   "fontes": [
+    "wp-kouga-ninja-scrolls"
+   ]
+  },
+  {
+   "id": "exercito-kishuu",
+   "termo": "exército de Kishuu",
+   "original": "Kishuu army",
+   "def": "o exército destruído pelos canhões do Murakumo",
+   "fontes": [
+    "wp-kouga-ninja-scrolls"
+   ]
+  },
+  {
+   "id": "nobunaga",
+   "termo": "Nobunaga ressuscitado",
+   "original": "Nobunaga",
+   "def": "o senhor da guerra trazido de volta na continuação",
+   "fontes": [
+    "wp-kouga-ninja-scrolls"
+   ]
+  },
+  {
+   "id": "cinco-tesouros",
+   "termo": "Cinco Tesouros",
+   "original": "Five Treasures",
+   "def": "os cinco ninjas Kouga da continuação",
+   "fontes": [
+    "wp-kouga-ninja-scrolls"
+   ]
+  },
+  {
+   "id": "servos-ofuku",
+   "termo": "servos de Ofuku",
+   "original": "retainers",
+   "def": "os que matam Saemon e Kagerou",
+   "fontes": [
+    "wp-kouga-ninja-scrolls"
+   ]
+  },
+  {
+   "id": "duelo-final",
+   "termo": "duelo final",
+   "original": "final duel",
+   "def": "o confronto ordenado por Ofuku",
+   "fontes": [
+    "wp-kouga-ninja-scrolls"
+   ]
+  },
+  {
+   "id": "baixas",
+   "termo": "baixas",
+   "original": "eliminations",
+   "def": "os nomes riscados do pergaminho",
+   "fontes": [
+    "wp-kouga-ninja-scrolls"
+   ]
+  },
+  {
+   "id": "rio",
+   "termo": "o rio",
+   "original": "river",
+   "def": "onde Gennosuke termina a vida",
+   "fontes": [
+    "wp-kouga-ninja-scrolls"
+   ]
+  },
+  {
+   "id": "ninja-t",
+   "termo": "ninja",
+   "original": "shinobi",
+   "def": "guerreiro treinado nas técnicas secretas",
+   "fontes": [
+    "wp-kouga-ninja-scrolls"
+   ]
+  },
+  {
+   "id": "quatro-cada-lado",
+   "termo": "quatro de cada lado",
+   "original": "four on each side",
+   "def": "o placar depois da morte de Gyoubu",
+   "fontes": [
+    "wp-kouga-ninja-scrolls"
+   ]
   }
  ]
 }

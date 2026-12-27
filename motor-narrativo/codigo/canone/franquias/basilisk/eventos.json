@@ -174,48 +174,541 @@
    "arco": "arco-guerra"
   },
   {
-   "id": "ev-perdas-pesadas",
-   "titulo": "os dois clãs sofrem perdas pesadas",
-   "ordem": 30,
+   "id": "ev-ogen-danjou",
+   "titulo": "Ogen e Danjou se matam um ao outro, as primeiras baixas",
+   "ordem": 13,
+   "era": "era-1614",
+   "participantes": [
+    "ogen",
+    "kouga-danjou"
+   ],
+   "causas": [
+    "ev-pergaminhos-lancados"
+   ],
+   "gatilhos": [
+    "duelo-decisivo"
+   ],
+   "muda": [
+    {
+     "personagem": "ogen",
+     "campo": "vivo",
+     "valor": false
+    },
+    {
+     "personagem": "kouga-danjou",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-basilisk-episodios"
+   ],
+   "arco": "arco-tregua",
+   "lugar": "sunpu"
+  },
+  {
+   "id": "ev-jogo-pergaminho",
+   "titulo": "Gennosuke e Oboro ainda esperam a paz, mas Jousuke e Rousai armam a disputa pelo pergaminho, e os Iga o recebem",
+   "ordem": 14,
    "era": "era-1614",
    "participantes": [
     "kouga-gennosuke",
     "oboro",
-    "yakushiji-tenzen"
+    "udono-jousuke",
+    "azuki-rousai"
+   ],
+   "causas": [
+    "ev-ogen-danjou"
+   ],
+   "gatilhos": [
+    "basilisk:pergaminho-dos-dez"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-basilisk-episodios"
+   ],
+   "arco": "arco-tregua"
+  },
+  {
+   "id": "ev-juubei",
+   "titulo": "Tenzen embosca um palanquim Kouga e quase morre nas mãos de Juubei, mas o mata; o ataque de Hotarubi mata Shougen",
+   "ordem": 24,
+   "era": "era-1614",
+   "participantes": [
+    "yakushiji-tenzen",
+    "jimushi-juubei",
+    "hotarubi",
+    "kazamachi-shougen"
    ],
    "causas": [
     "ev-saemon-disfarcado"
    ],
    "gatilhos": [
-    "guerra-declarada"
+    "ataque-surpresa"
+   ],
+   "muda": [
+    {
+     "personagem": "jimushi-juubei",
+     "campo": "vivo",
+     "valor": false
+    },
+    {
+     "personagem": "kazamachi-shougen",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-basilisk-episodios"
+   ],
+   "arco": "arco-guerra"
+  },
+  {
+   "id": "ev-jousuke",
+   "titulo": "Akeginu falha em matar Jousuke, e Jingorou o mata",
+   "ordem": 25,
+   "era": "era-1614",
+   "participantes": [
+    "akeginu",
+    "udono-jousuke",
+    "amayo-jingorou"
+   ],
+   "causas": [
+    "ev-juubei"
+   ],
+   "gatilhos": [
+    "ataque-surpresa"
+   ],
+   "muda": [
+    {
+     "personagem": "udono-jousuke",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-basilisk-episodios"
+   ],
+   "arco": "arco-guerra"
+  },
+  {
+   "id": "ev-manjidani",
+   "titulo": "os Iga atacam Manjidani e matam vários Kouga até Hyouma parar a luta",
+   "ordem": 26,
+   "era": "era-1614",
+   "participantes": [
+    "muroga-hyouma"
+   ],
+   "causas": [
+    "ev-jousuke"
+   ],
+   "gatilhos": [
+    "vila-atacada-pelo-vilao"
    ],
    "muda": [],
    "fontes": [
-    "wp-kouga-ninja-scrolls"
+    "wp-basilisk-episodios"
+   ],
+   "arco": "arco-guerra",
+   "lugar": "manjidani"
+  },
+  {
+   "id": "ev-yashamaru",
+   "titulo": "Okoi é capturada, e Gyoubu mata Yashamaru depois que o disfarce de Saemon é descoberto",
+   "ordem": 27,
+   "era": "era-1614",
+   "participantes": [
+    "okoi",
+    "kasumi-gyoubu",
+    "yashamaru",
+    "kisaragi-saemon"
+   ],
+   "causas": [
+    "ev-manjidani"
+   ],
+   "gatilhos": [
+    "membro-capturado"
+   ],
+   "muda": [
+    {
+     "personagem": "yashamaru",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-basilisk-episodios"
+   ],
+   "arco": "arco-guerra"
+  },
+  {
+   "id": "ev-rousai",
+   "titulo": "Okoi suga o sangue de Rousai",
+   "ordem": 28,
+   "era": "era-1614",
+   "participantes": [
+    "okoi",
+    "azuki-rousai"
+   ],
+   "causas": [
+    "ev-yashamaru"
+   ],
+   "gatilhos": [
+    "derrota-esmagadora"
+   ],
+   "muda": [
+    {
+     "personagem": "azuki-rousai",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-basilisk-episodios"
+   ],
+   "arco": "arco-guerra"
+  },
+  {
+   "id": "ev-okoi",
+   "titulo": "Jingorou escapa, Nenki mata Okoi e Saemon pega o pergaminho",
+   "ordem": 29,
+   "era": "era-1614",
+   "participantes": [
+    "amayo-jingorou",
+    "mino-nenki",
+    "okoi",
+    "kisaragi-saemon"
+   ],
+   "causas": [
+    "ev-rousai"
+   ],
+   "gatilhos": [
+    "basilisk:pergaminho-dos-dez"
+   ],
+   "muda": [
+    {
+     "personagem": "okoi",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-basilisk-episodios"
+   ],
+   "arco": "arco-guerra"
+  },
+  {
+   "id": "ev-koshirou-cego",
+   "titulo": "os olhos de Gennosuke matam os atacantes e cegam Koshirou; Oboro se recusa a matar Gennosuke",
+   "ordem": 30,
+   "era": "era-1614",
+   "participantes": [
+    "kouga-gennosuke",
+    "chikuma-koshirou",
+    "oboro"
+   ],
+   "causas": [
+    "ev-okoi"
+   ],
+   "gatilhos": [
+    "escolha-entre-dois-amados"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-basilisk-episodios"
+   ],
+   "arco": "arco-guerra"
+  },
+  {
+   "id": "ev-kyouhachirou",
+   "titulo": "Ieyasu e os nobres avaliam a carnificina, e Hattori Kyouhachirou parte para vigiar a guerra",
+   "ordem": 31,
+   "era": "era-1614",
+   "participantes": [
+    "tokugawa-ieyasu",
+    "hattori-kyouhachirou"
+   ],
+   "causas": [
+    "ev-koshirou-cego"
+   ],
+   "gatilhos": [
+    "ultimato"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-basilisk-episodios"
+   ],
+   "lugar": "sunpu"
+  },
+  {
+   "id": "ev-nenki",
+   "titulo": "Hyouma obriga Nenki a se matar, e Saemon fere Hotarubi",
+   "ordem": 32,
+   "era": "era-1614",
+   "participantes": [
+    "muroga-hyouma",
+    "mino-nenki",
+    "kisaragi-saemon",
+    "hotarubi"
+   ],
+   "causas": [
+    "ev-koshirou-cego"
+   ],
+   "gatilhos": [
+    "derrota-esmagadora"
+   ],
+   "muda": [
+    {
+     "personagem": "mino-nenki",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-basilisk-episodios"
+   ],
+   "arco": "arco-herdeiros"
+  },
+  {
+   "id": "ev-hotarubi",
+   "titulo": "Hotarubi percebe que o \"Nenki\" é Saemon disfarçado, e ele a mata",
+   "ordem": 33,
+   "era": "era-1614",
+   "participantes": [
+    "hotarubi",
+    "kisaragi-saemon"
+   ],
+   "causas": [
+    "ev-nenki"
+   ],
+   "gatilhos": [
+    "identidade-dupla"
+   ],
+   "muda": [
+    {
+     "personagem": "hotarubi",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-basilisk-episodios"
+   ],
+   "arco": "arco-herdeiros"
+  },
+  {
+   "id": "ev-gyoubu",
+   "titulo": "Tenzen ataca Oboro, Gyoubu o estrangula e Jingorou morre jogado ao mar; depois Tenzen mata Gyoubu, e restam quatro de cada lado",
+   "ordem": 34,
+   "era": "era-1614",
+   "participantes": [
+    "yakushiji-tenzen",
+    "oboro",
+    "kasumi-gyoubu",
+    "amayo-jingorou"
+   ],
+   "causas": [
+    "ev-hotarubi"
+   ],
+   "gatilhos": [
+    "derrota-esmagadora"
+   ],
+   "muda": [
+    {
+     "personagem": "amayo-jingorou",
+     "campo": "vivo",
+     "valor": false
+    },
+    {
+     "personagem": "kasumi-gyoubu",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-basilisk-episodios"
+   ],
+   "arco": "arco-herdeiros"
+  },
+  {
+   "id": "ev-hyouma",
+   "titulo": "os olhos de Hyouma obrigam Tenzen a se matar, mas Koshirou, imune à técnica, fere Hyouma de morte; Kagerou mata Koshirou e Tenzen ressuscita",
+   "ordem": 35,
+   "era": "era-1614",
+   "participantes": [
+    "muroga-hyouma",
+    "yakushiji-tenzen",
+    "chikuma-koshirou",
+    "kagerou",
+    "akeginu"
+   ],
+   "causas": [
+    "ev-gyoubu"
+   ],
+   "gatilhos": [
+    "inimigo-volta"
+   ],
+   "muda": [
+    {
+     "personagem": "muroga-hyouma",
+     "campo": "vivo",
+     "valor": false
+    },
+    {
+     "personagem": "chikuma-koshirou",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-basilisk-episodios"
+   ],
+   "arco": "arco-herdeiros"
+  },
+  {
+   "id": "ev-akeginu",
+   "titulo": "atraída por Saemon disfarçado de Tenzen, Akeginu é morta por Kagerou",
+   "ordem": 36,
+   "era": "era-1614",
+   "participantes": [
+    "akeginu",
+    "kagerou",
+    "kisaragi-saemon"
+   ],
+   "causas": [
+    "ev-hyouma"
+   ],
+   "gatilhos": [
+    "armadilha"
+   ],
+   "muda": [
+    {
+     "personagem": "akeginu",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-basilisk-episodios"
+   ],
+   "arco": "arco-herdeiros"
+  },
+  {
+   "id": "ev-ofuku",
+   "titulo": "os servos de Ofuku matam Saemon; Kagerou mata Tenzen, e os servos a matam",
+   "ordem": 37,
+   "era": "era-1614",
+   "participantes": [
+    "ofuku",
+    "kisaragi-saemon",
+    "kagerou",
+    "yakushiji-tenzen"
+   ],
+   "causas": [
+    "ev-akeginu"
+   ],
+   "gatilhos": [
+    "traicao-da-organizacao"
+   ],
+   "muda": [
+    {
+     "personagem": "kisaragi-saemon",
+     "campo": "vivo",
+     "valor": false
+    },
+    {
+     "personagem": "kagerou",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-basilisk-episodios"
+   ],
+   "arco": "arco-herdeiros"
+  },
+  {
+   "id": "ev-tenzen-confessa",
+   "titulo": "Tenzen volta, fere Gennosuke e admite que começou a guerra; Gennosuke o decapita e Oboro impede que ele se regenere",
+   "ordem": 38,
+   "era": "era-1614",
+   "participantes": [
+    "yakushiji-tenzen",
+    "kouga-gennosuke",
+    "oboro"
+   ],
+   "causas": [
+    "ev-ofuku"
+   ],
+   "gatilhos": [
+    "identidade-do-vilao",
+    "vilao-revela-plano"
+   ],
+   "muda": [
+    {
+     "personagem": "yakushiji-tenzen",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-basilisk-episodios"
    ],
    "arco": "arco-herdeiros"
   },
   {
    "id": "ev-herdeiros-frente-a-frente",
-   "titulo": "os herdeiros se encontram no campo de batalha, um diante do outro",
-   "ordem": 31,
+   "titulo": "Ofuku ordena o duelo final, e os herdeiros ficam frente a frente; Oboro se mata e Gennosuke tira a própria vida no rio",
+   "ordem": 39,
    "era": "era-1614",
    "participantes": [
     "kouga-gennosuke",
     "oboro"
    ],
    "causas": [
-    "ev-perdas-pesadas"
+    "ev-tenzen-confessa"
    ],
    "gatilhos": [
     "escolha-entre-dois-amados",
     "duelo-decisivo"
    ],
-   "muda": [],
+   "muda": [
+    {
+     "personagem": "oboro",
+     "campo": "vivo",
+     "valor": false
+    },
+    {
+     "personagem": "kouga-gennosuke",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
    "fontes": [
-    "wp-kouga-ninja-scrolls"
+    "wp-basilisk-episodios"
    ],
    "arco": "arco-herdeiros"
+  },
+  {
+   "id": "ev-ouka-fim",
+   "titulo": "na continuação, Hachiro morre e Hibiki mata Joujin e Tenzen",
+   "ordem": 41,
+   "era": "era-ouka",
+   "participantes": [
+    "hachiro",
+    "hibiki",
+    "joujin"
+   ],
+   "causas": [
+    "ev-ouka"
+   ],
+   "gatilhos": [
+    "grande-guerra-final"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-basilisk-episodios"
+   ]
   },
   {
    "id": "ev-ouka",

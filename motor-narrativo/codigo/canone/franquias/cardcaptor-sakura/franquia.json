@@ -2,6 +2,11 @@
  "formato": 1,
  "fontes": [
   {
+   "id": "wp-ccs-episodios",
+   "titulo": "List of Cardcaptor Sakura episodes — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/List_of_Cardcaptor_Sakura_episodes"
+  },
+  {
    "id": "wp-ccs",
    "titulo": "Cardcaptor Sakura — Wikipedia",
    "url": "https://en.wikipedia.org/wiki/Cardcaptor_Sakura"
@@ -73,10 +78,10 @@
    "Captura das Cartas Clow",
    "Julgamento Final",
    "Eriol e as Cartas Sakura",
-   "Resolução",
    "Clear Card"
   ],
   "fonte": "wp-ccs",
-  "personagensNomeados": 40
+  "personagensNomeados": 30,
+  "notaPersonagens": "a lista de personagens da fonte nomeia 30 personagens da obra"
  }
 }

@@ -696,6 +696,10 @@ entidade
 - Fantasma, robô e dragão existem nos dados e nos testes, mas não aparecem no piloto, que só tem o universo Jujutsu.
 - Fome e sono das pessoas existem como atributos, mas o enredo ainda não os move.
 
+## v5.82.0 · Programa CA: 12 franquias no nível aprofundado
+
+- Basilisk, Highschool of the Dead e Cardcaptor Sakura juntam-se às nove da v5.81.
+
 ## v5.81.0 · Programa CA: nove franquias no nível aprofundado
 
 - Astra Lost in Space, Chobits, Evangelion, Mirai Nikki, Spy x Family, Sakamoto Days, Rosario + Vampire, Toriko e Akame ga Kill! no nível B da cobertura (`docs/desenvolvimento/COBERTURA_CANONE.md`).

@@ -281,12 +281,329 @@
    "fontes": [
     "wp-ccs"
    ],
-   "arco": "arco-resolucao",
+   "arco": "arco-eriol",
    "lugar": "hong-kong"
   },
   {
+   "id": "ev-anime-masaki",
+   "titulo": "no anime, numa viagem ao campo, Masaki Amamiya se revela bisavô de Sakura",
+   "ordem": 13,
+   "era": "era-captura",
+   "participantes": [
+    "sakura",
+    "masaki"
+   ],
+   "causas": [
+    "ev-tomoyo-ajuda"
+   ],
+   "gatilhos": [
+    "segredo-de-familia"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-ccs-episodios"
+   ],
+   "arco": "arco-captura",
+   "cont": "anime"
+  },
+  {
+   "id": "ev-anime-meiling",
+   "titulo": "no anime, Meiling chega de Hong Kong, e a carta Luta ataca Sakura e Syaoran",
+   "ordem": 14,
+   "era": "era-captura",
+   "participantes": [
+    "meiling",
+    "sakura",
+    "syaoran"
+   ],
+   "causas": [
+    "ev-syaoran"
+   ],
+   "gatilhos": [
+    "estrangeiro-chega",
+    "desafio-de-rival"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-ccs-episodios"
+   ],
+   "arco": "arco-captura",
+   "cont": "anime"
+  },
+  {
+   "id": "ev-anime-mizuki",
+   "titulo": "no anime, Kaho Mizuki vira professora substituta, e Sakura captura a carta Labirinto",
+   "ordem": 15,
+   "era": "era-captura",
+   "participantes": [
+    "kaho",
+    "sakura"
+   ],
+   "causas": [
+    "ev-syaoran"
+   ],
+   "gatilhos": [
+    "estrangeiro-chega"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-ccs-episodios"
+   ],
+   "arco": "arco-captura",
+   "cont": "anime"
+  },
+  {
+   "id": "ev-anime-sonho",
+   "titulo": "no anime, a carta Sonho traz a Sakura visões do Julgamento Final",
+   "ordem": 16,
+   "era": "era-captura",
+   "participantes": [
+    "sakura",
+    "syaoran"
+   ],
+   "causas": [
+    "ev-anime-mizuki"
+   ],
+   "gatilhos": [
+    "profecia"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-ccs-episodios"
+   ],
+   "arco": "arco-julgamento",
+   "cont": "anime"
+  },
+  {
+   "id": "ev-anime-trevas-luz",
+   "titulo": "no anime, as cartas Trevas e Luz são seladas, e Sakura fica sabendo que Yue vai decidir seu destino",
+   "ordem": 17,
+   "era": "era-captura",
+   "participantes": [
+    "sakura",
+    "kero"
+   ],
+   "causas": [
+    "ev-anime-sonho"
+   ],
+   "gatilhos": [
+    "exame-ou-prova"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-ccs-episodios"
+   ],
+   "arco": "arco-julgamento",
+   "cont": "anime"
+  },
+  {
+   "id": "ev-anime-meiling-parte",
+   "titulo": "no anime, Meiling volta para Hong Kong",
+   "ordem": 18,
+   "era": "era-captura",
+   "participantes": [
+    "meiling"
+   ],
+   "causas": [
+    "ev-anime-trevas-luz"
+   ],
+   "gatilhos": [
+    "partida-de-alguem"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-ccs-episodios"
+   ],
+   "arco": "arco-julgamento",
+   "cont": "anime"
+  },
+  {
+   "id": "ev-anime-yue",
+   "titulo": "no anime, com a última carta capturada, Kero assume a forma verdadeira e Yukito vira Yue, que toma as cartas de Syaoran",
+   "ordem": 19,
+   "era": "era-captura",
+   "participantes": [
+    "kero",
+    "yukito",
+    "yue",
+    "syaoran",
+    "sakura"
+   ],
+   "causas": [
+    "ev-anime-meiling-parte"
+   ],
+   "gatilhos": [
+    "identidade-dupla",
+    "exame-ou-prova"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-ccs-episodios"
+   ],
+   "arco": "arco-julgamento",
+   "cont": "anime"
+  },
+  {
+   "id": "ev-anime-chuva",
+   "titulo": "no anime, Eriol chega como aluno transferido e começa uma chuva estranha",
+   "ordem": 29,
+   "era": "era-sakura-cards",
+   "participantes": [
+    "eriol",
+    "sakura"
+   ],
+   "causas": [
+    "ev-julgamento"
+   ],
+   "gatilhos": [
+    "estrangeiro-chega",
+    "misterio"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-ccs-episodios"
+   ],
+   "arco": "arco-eriol",
+   "cont": "anime"
+  },
+  {
+   "id": "ev-anime-passado",
+   "titulo": "no anime, Sakura usa a carta Retorno para ir ao passado e encontra Clow Reed",
+   "ordem": 33,
+   "era": "era-sakura-cards",
+   "participantes": [
+    "sakura",
+    "clow"
+   ],
+   "causas": [
+    "ev-eriol-revela"
+   ],
+   "gatilhos": [
+    "regressao-no-tempo"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-ccs-episodios"
+   ],
+   "arco": "arco-eriol",
+   "cont": "anime"
+  },
+  {
+   "id": "ev-anime-esperanca",
+   "titulo": "no segundo filme do anime, a carta Nada vira a carta Esperança depois de vencida",
+   "ordem": 41,
+   "era": "era-sakura-cards",
+   "participantes": [
+    "sakura",
+    "meiling"
+   ],
+   "causas": [
+    "ev-syaoran-parte"
+   ],
+   "gatilhos": [
+    "ameaca"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-ccs-personagens"
+   ],
+   "cont": "anime"
+  },
+  {
+   "id": "ev-cartas-branco",
+   "titulo": "as Cartas Sakura ficam em branco, e cartas desconhecidas começam a aparecer pela cidade",
+   "ordem": 48,
+   "era": "era-clear",
+   "participantes": [
+    "sakura",
+    "kero"
+   ],
+   "causas": [
+    "ev-syaoran-parte"
+   ],
+   "gatilhos": [
+    "cardcaptor-sakura:cartas-transparentes",
+    "perda-de-poder"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-ccs-personagens"
+   ],
+   "arco": "arco-clear",
+   "lugar": "tomoeda"
+  },
+  {
+   "id": "ev-syaoran-explica",
+   "titulo": "Syaoran conta que tirou os espíritos das Cartas Sakura para proteger Sakura do poder crescente dela, o que gerou as Clear Cards",
+   "ordem": 49,
+   "era": "era-clear",
+   "participantes": [
+    "syaoran",
+    "sakura"
+   ],
+   "causas": [
+    "ev-cartas-branco"
+   ],
+   "gatilhos": [
+    "segredo-guardado"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-ccs-personagens"
+   ],
+   "arco": "arco-clear",
+   "lugar": "tomoeda"
+  },
+  {
+   "id": "ev-ruby-spinel",
+   "titulo": "por ordem de Eriol, Ruby Moon e Spinel Sun voltam ao Japão para dividir sua magia com Yue e Yukito",
+   "ordem": 53,
+   "era": "era-clear",
+   "participantes": [
+    "ruby",
+    "spinel",
+    "yue",
+    "yukito",
+    "eriol"
+   ],
+   "causas": [
+    "ev-clear"
+   ],
+   "gatilhos": [
+    "pedido-de-ajuda"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-ccs-personagens"
+   ],
+   "arco": "arco-clear",
+   "lugar": "tomoeda"
+  },
+  {
+   "id": "ev-relogio",
+   "titulo": "Kaito roubou da sociedade de magos que o expulsou um relógio de bolso que controla o tempo, ligado à relíquia \"Alice no País dos Relógios\"; Momo, guardiã da relíquia, só fala com ele",
+   "ordem": 54,
+   "era": "era-clear",
+   "participantes": [
+    "kaito",
+    "momo"
+   ],
+   "causas": [
+    "ev-clear"
+   ],
+   "gatilhos": [
+    "segredo-guardado",
+    "reliquia-roubada"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-ccs-personagens"
+   ],
+   "arco": "arco-clear"
+  },
+  {
    "id": "ev-clear",
-   "titulo": "no ginásio, Sakura enfrenta as Clear Cards; Akiho chega e Kaito busca as cartas",
+   "titulo": "no ginásio, Sakura enfrenta as Clear Cards; Akiho, aluna transferida que morou em vários países, entra na turma e no coral e mora com Kaito na antiga casa de Eriol",
    "ordem": 50,
    "era": "era-clear",
    "participantes": [
@@ -298,7 +615,7 @@
     "tomoyo"
    ],
    "causas": [
-    "ev-syaoran-parte"
+    "ev-syaoran-explica"
    ],
    "gatilhos": [
     "cardcaptor-sakura:cartas-transparentes",

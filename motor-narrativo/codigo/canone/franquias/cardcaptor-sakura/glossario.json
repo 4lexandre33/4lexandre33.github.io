@@ -35,6 +35,240 @@
    "fontes": [
     "wp-ccs-personagens"
    ]
+  },
+  {
+   "id": "cardcaptor",
+   "termo": "Cardcaptor",
+   "original": "Cardcaptor",
+   "def": "quem captura as Cartas Clow",
+   "fontes": [
+    "wp-ccs-personagens"
+   ]
+  },
+  {
+   "id": "chave-clow",
+   "termo": "Chave de Clow",
+   "original": "Clow Key",
+   "def": "o báculo selado que Sakura usa",
+   "fontes": [
+    "wp-ccs-personagens"
+   ]
+  },
+  {
+   "id": "cerberus-t",
+   "termo": "Cerberus",
+   "original": "Cerberus",
+   "def": "a forma verdadeira de Kero",
+   "fontes": [
+    "wp-ccs-personagens"
+   ]
+  },
+  {
+   "id": "yue-t",
+   "termo": "Yue",
+   "original": "Yue",
+   "def": "o guardião juiz das cartas",
+   "fontes": [
+    "wp-ccs-personagens"
+   ]
+  },
+  {
+   "id": "spinel-t",
+   "termo": "Spinel Sun",
+   "original": "Spinel Sun",
+   "def": "guardião criado por Eriol",
+   "fontes": [
+    "wp-ccs-personagens"
+   ]
+  },
+  {
+   "id": "ruby-t",
+   "termo": "Ruby Moon",
+   "original": "Ruby Moon",
+   "def": "guardiã criada por Eriol, também chamada Nakuru",
+   "fontes": [
+    "wp-ccs-personagens"
+   ]
+  },
+  {
+   "id": "magia-lua",
+   "termo": "magia da lua",
+   "original": "moon magic",
+   "def": "o poder que Syaoran sente em Kaito",
+   "fontes": [
+    "wp-ccs-personagens"
+   ]
+  },
+  {
+   "id": "cla-d",
+   "termo": "clã D",
+   "original": "D clan",
+   "def": "o clã de magos que usava Akiho",
+   "fontes": [
+    "wp-ccs-personagens"
+   ]
+  },
+  {
+   "id": "sociedade-magos",
+   "termo": "sociedade inglesa de magos",
+   "original": "wizarding society",
+   "def": "a sociedade que deu o título D. e expulsou Kaito",
+   "fontes": [
+    "wp-ccs-personagens"
+   ]
+  },
+  {
+   "id": "relogio-bolso",
+   "termo": "relógio de bolso",
+   "original": "pocket watch",
+   "def": "o objeto que controla o tempo",
+   "fontes": [
+    "wp-ccs-personagens"
+   ]
+  },
+  {
+   "id": "alice-relogios",
+   "termo": "Alice no País dos Relógios",
+   "original": "Alice in Clockland",
+   "def": "a relíquia guardada por Momo",
+   "fontes": [
+    "wp-ccs-personagens"
+   ]
+  },
+  {
+   "id": "tomoeda-t",
+   "termo": "Tomoeda",
+   "original": "Tomoeda",
+   "def": "a cidade de Sakura",
+   "fontes": [
+    "wp-ccs-personagens"
+   ]
+  },
+  {
+   "id": "voo",
+   "termo": "Voo",
+   "original": "Fly",
+   "def": "a primeira carta capturada",
+   "fontes": [
+    "wp-ccs-personagens"
+   ]
+  },
+  {
+   "id": "sombra",
+   "termo": "Sombra",
+   "original": "Shadow",
+   "def": "carta capturada com a ajuda de Tomoyo",
+   "fontes": [
+    "wp-ccs-personagens"
+   ]
+  },
+  {
+   "id": "aguas",
+   "termo": "Águas",
+   "original": "Watery",
+   "def": "carta capturada no aquário",
+   "fontes": [
+    "wp-ccs-personagens"
+   ]
+  },
+  {
+   "id": "terra",
+   "termo": "Terra",
+   "original": "Earthy",
+   "def": "a última Carta Clow",
+   "fontes": [
+    "wp-ccs-personagens"
+   ]
+  },
+  {
+   "id": "fogo",
+   "termo": "Fogo",
+   "original": "Firey",
+   "def": "carta capturada no parque de diversões",
+   "fontes": [
+    "wp-ccs-personagens"
+   ]
+  },
+  {
+   "id": "luz-trevas",
+   "termo": "Luz e Trevas",
+   "original": "Light and Dark",
+   "def": "as cartas seladas na peça da escola",
+   "fontes": [
+    "wp-ccs-personagens"
+   ]
+  },
+  {
+   "id": "nada",
+   "termo": "Nada",
+   "original": "Nothing",
+   "def": "a carta do segundo filme",
+   "fontes": [
+    "wp-ccs-personagens"
+   ]
+  },
+  {
+   "id": "esperanca",
+   "termo": "Esperança",
+   "original": "Hope",
+   "def": "o que a carta Nada vira",
+   "fontes": [
+    "wp-ccs-personagens"
+   ]
+  },
+  {
+   "id": "retorno",
+   "termo": "Retorno",
+   "original": "Return",
+   "def": "a carta que leva ao passado",
+   "fontes": [
+    "wp-ccs-personagens"
+   ]
+  },
+  {
+   "id": "tempo-carta",
+   "termo": "Tempo",
+   "original": "Time",
+   "def": "a carta do dia que se repete",
+   "fontes": [
+    "wp-ccs-personagens"
+   ]
+  },
+  {
+   "id": "espelho",
+   "termo": "Espelho",
+   "original": "Mirror",
+   "def": "a carta que imita Sakura",
+   "fontes": [
+    "wp-ccs-personagens"
+   ]
+  },
+  {
+   "id": "espada",
+   "termo": "Espada",
+   "original": "Sword",
+   "def": "a carta que corta laços e fios invisíveis",
+   "fontes": [
+    "wp-ccs-personagens"
+   ]
+  },
+  {
+   "id": "assinar",
+   "termo": "assinar a carta",
+   "original": "sign",
+   "def": "o que torna a carta capturada de Sakura",
+   "fontes": [
+    "wp-ccs-personagens"
+   ]
+  },
+  {
+   "id": "guardiao",
+   "termo": "guardião",
+   "original": "guardian",
+   "def": "os seres criados para proteger as cartas",
+   "fontes": [
+    "wp-ccs-personagens"
+   ]
   }
  ]
 }

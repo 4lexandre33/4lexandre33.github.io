@@ -618,6 +618,104 @@
    "genero": "m"
   },
   {
+   "id": "hattori-kyouhachirou",
+   "nome": "Hattori Kyouhachirou",
+   "papel": "observador",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "xogunato"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-basilisk-episodios"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "ofuku",
+   "nome": "Ofuku",
+   "papel": "ama do herdeiro",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "xogunato"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-basilisk-episodios"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "hachiro",
+   "nome": "Kouga Hachiro",
+   "papel": "protagonista da continuação",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "kouga"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-basilisk-episodios"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "hibiki",
+   "nome": "Iga Hibiki",
+   "papel": "protagonista da continuação",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "iga"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-basilisk-episodios"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "joujin",
+   "nome": "Joujin",
+   "papel": "vilão da continuação",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-basilisk-episodios"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "tadanaga",
+   "nome": "Tokugawa Tadanaga",
+   "papel": "senhor da continuação",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "xogunato"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-basilisk-episodios"
+   ],
+   "genero": "m"
+  },
+  {
    "id": "hattori-hanzo",
    "nome": "Hattori Hanzō (o primeiro)",
    "papel": "mediador",

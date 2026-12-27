@@ -677,6 +677,24 @@
     "wp-ccs-personagens"
    ],
    "genero": "f"
+  },
+  {
+   "id": "yue",
+   "nome": "Yue",
+   "papel": "guardião",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "magia da lua",
+     "sistema": "cartas-clow"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-ccs-personagens"
+   ],
+   "genero": "m"
   }
  ]
 }

@@ -15,7 +15,7 @@ export const FUNCOES = Object.freeze([
   'avaliar',
 ]);
 
-export const VERSAO = '5.81.0';
+export const VERSAO = '5.82.0';
 
 export const LIMIAR_PADRAO = 0.35;
 

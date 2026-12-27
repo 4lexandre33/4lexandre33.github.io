@@ -17,6 +17,258 @@
    "fontes": [
     "wp-hotd-personagens"
    ]
+  },
+  {
+   "id": "fujimi",
+   "termo": "Escola Fujimi",
+   "original": "Fujimi High",
+   "def": "a escola onde o Surto começa",
+   "fontes": [
+    "wp-hotd-personagens"
+   ]
+  },
+  {
+   "id": "ponte-onbetsu",
+   "termo": "Ponte Onbetsu",
+   "original": "Onbetsu Bridge",
+   "def": "onde Takashi e Rei reencontram os outros",
+   "fontes": [
+    "wp-hotd-personagens"
+   ]
+  },
+  {
+   "id": "sat-t",
+   "termo": "SAT",
+   "original": "Special Assault Team",
+   "def": "a tropa de elite de Rika",
+   "fontes": [
+    "wp-hotd-personagens"
+   ]
+  },
+  {
+   "id": "humvee",
+   "termo": "Humvee",
+   "original": "Humvee",
+   "def": "o veículo militar do grupo",
+   "fontes": [
+    "wp-hotd-personagens"
+   ]
+  },
+  {
+   "id": "pulso-t",
+   "termo": "pulso eletromagnético",
+   "original": "EMP",
+   "def": "o efeito da explosão que desliga a eletrônica",
+   "fontes": [
+    "wp-hotd-personagens"
+   ]
+  },
+  {
+   "id": "misseis",
+   "termo": "ataques de mísseis",
+   "original": "missile strikes",
+   "def": "o que antecede o pulso",
+   "fontes": [
+    "wp-hotd-personagens"
+   ]
+  },
+  {
+   "id": "yuukoku-t",
+   "termo": "Yuukoku Isshin-kai",
+   "original": "Yuukoku Isshin-kai",
+   "def": "o grupo de Soichiro Takagi",
+   "fontes": [
+    "wp-hotd-personagens"
+   ]
+  },
+  {
+   "id": "mansao-t",
+   "termo": "mansão Takagi",
+   "original": "Takagi mansion",
+   "def": "a casa fortificada dos pais de Saya",
+   "fontes": [
+    "wp-hotd-personagens"
+   ]
+  },
+  {
+   "id": "bloqueio",
+   "termo": "bloqueio policial",
+   "original": "police blockade",
+   "def": "a barreira que a horda derruba",
+   "fontes": [
+    "wp-hotd-personagens"
+   ]
+  },
+  {
+   "id": "anfibio",
+   "termo": "veículo anfíbio",
+   "original": "amphibious vehicle",
+   "def": "o carro com que Takashi e Saeko fogem",
+   "fontes": [
+    "wp-hotd-personagens"
+   ]
+  },
+  {
+   "id": "santuario",
+   "termo": "santuário",
+   "original": "shrine",
+   "def": "onde Takashi encoraja Saeko",
+   "fontes": [
+    "wp-hotd-personagens"
+   ]
+  },
+  {
+   "id": "katana-t",
+   "termo": "katana",
+   "original": "katana",
+   "def": "a espada que Soichiro dá a Saeko",
+   "fontes": [
+    "wp-hotd-personagens"
+   ]
+  },
+  {
+   "id": "sojutsu",
+   "termo": "sōjutsu",
+   "original": "sōjutsu",
+   "def": "a arte da lança de Rei",
+   "fontes": [
+    "wp-hotd-personagens"
+   ]
+  },
+  {
+   "id": "kendo-t",
+   "termo": "kendo",
+   "original": "kendo",
+   "def": "a esgrima de Saeko",
+   "fontes": [
+    "wp-hotd-personagens"
+   ]
+  },
+  {
+   "id": "atiradora",
+   "termo": "atiradora de elite",
+   "original": "sniper",
+   "def": "a função de Rika",
+   "fontes": [
+    "wp-hotd-personagens"
+   ]
+  },
+  {
+   "id": "ponto-reuniao",
+   "termo": "ponto de reunião",
+   "original": "evacuation point",
+   "def": "a escola de Shintoko",
+   "fontes": [
+    "wp-hotd-personagens"
+   ]
+  },
+  {
+   "id": "shintoko-t",
+   "termo": "Shintoko",
+   "original": "Shintoko",
+   "def": "o bairro do ponto de reunião",
+   "fontes": [
+    "wp-hotd-personagens"
+   ]
+  },
+  {
+   "id": "mordida-t",
+   "termo": "mordida",
+   "original": "bite",
+   "def": "o que transforma alguém num deles",
+   "fontes": [
+    "wp-hotd-personagens"
+   ]
+  },
+  {
+   "id": "morto-vivo-t",
+   "termo": "morto-vivo",
+   "original": "zombie",
+   "def": "os mortos que se levantam",
+   "fontes": [
+    "wp-hotd-personagens"
+   ]
+  },
+  {
+   "id": "drifters",
+   "termo": "Drifters of the Dead",
+   "original": "Drifters of the Dead",
+   "def": "o OVA da ilha",
+   "fontes": [
+    "wp-hotd-personagens"
+   ]
+  },
+  {
+   "id": "hortensia",
+   "termo": "folhas de hortênsia",
+   "original": "hydrangea leaves",
+   "def": "a fumaça que causa as alucinações do OVA",
+   "fontes": [
+    "wp-hotd-personagens"
+   ]
+  },
+  {
+   "id": "bombeiros",
+   "termo": "bombeiros",
+   "original": "firefighters",
+   "def": "os que ajudam na travessia até a casa de Saya",
+   "fontes": [
+    "wp-hotd-personagens"
+   ]
+  },
+  {
+   "id": "posto",
+   "termo": "posto de gasolina",
+   "original": "gas station",
+   "def": "onde um sobrevivente armado faz Rei de refém",
+   "fontes": [
+    "wp-hotd-personagens"
+   ]
+  },
+  {
+   "id": "lider",
+   "termo": "líder do grupo",
+   "original": "leader",
+   "def": "o papel dado a Takashi na mansão",
+   "fontes": [
+    "wp-hotd-personagens"
+   ]
+  },
+  {
+   "id": "som",
+   "termo": "o som",
+   "original": "noise",
+   "def": "o que atrai os mortos",
+   "fontes": [
+    "wp-hotd-personagens"
+   ]
+  },
+  {
+   "id": "faccao",
+   "termo": "facção de Shido",
+   "original": "Shido’s followers",
+   "def": "os alunos que seguem o professor",
+   "fontes": [
+    "wp-hotd-personagens"
+   ]
+  },
+  {
+   "id": "aeroporto-t",
+   "termo": "evacuação do aeroporto",
+   "original": "airport evacuation",
+   "def": "a missão da SAT de Rika",
+   "fontes": [
+    "wp-hotd-personagens"
+   ]
+  },
+  {
+   "id": "inacabada",
+   "termo": "obra inacabada",
+   "original": "unfinished",
+   "def": "o mangá parou com a morte do roteirista",
+   "fontes": [
+    "wp-hotd-personagens"
+   ]
   }
  ]
 }

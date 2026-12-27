@@ -56,7 +56,11 @@
   {
    "id": "anime",
    "nome": "anime",
-   "canonicidade": "secundaria"
+   "canonicidade": "secundaria",
+   "semDivergenciaRegistrada": {
+    "fonte": "wp-basilisk-episodios",
+    "nota": "os 24 episódios seguem a guerra dos dez até o fim; a lista não registra mudanças"
+   }
   }
  ],
  "generos": [

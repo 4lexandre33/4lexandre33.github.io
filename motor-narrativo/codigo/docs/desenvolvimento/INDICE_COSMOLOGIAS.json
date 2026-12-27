@@ -86,14 +86,14 @@
     "nome": "A guerra de 1614",
     "ancora": "obra",
     "primeiro": "Gennosuke e Oboro, herdeiros, se apaixonam e ficam noivos para unir os clãs",
-    "eventos": 9
+    "eventos": 25
    },
    {
     "id": "era-ouka",
     "nome": "Dez anos depois (Ōka Ninpō Chō)",
     "ancora": "depois-da-obra",
     "primeiro": "dez anos depois, jovens ninjas tentam manter vivas as técnicas",
-    "eventos": 1
+    "eventos": 2
    }
   ]
  },
@@ -267,8 +267,8 @@
     "id": "era-clear",
     "nome": "Clear Card",
     "ancora": "obra",
-    "primeiro": "no ginásio, Sakura enfrenta as Clear Cards; Akiho chega e Kaito busca as cartas",
-    "eventos": 2
+    "primeiro": "as Cartas Sakura ficam em branco, e cartas desconhecidas começam a aparecer pela cidade",
+    "eventos": 6
    }
   ]
  },
@@ -617,14 +617,14 @@
     "nome": "O Surto",
     "ancora": "obra",
     "primeiro": "o Surto começa na Escola Fujimi; Hisashi é mordido e Takashi o mata",
-    "eventos": 5
+    "eventos": 14
    },
    {
     "id": "era-pos-pulso",
     "nome": "Depois do pulso",
     "ancora": "obra",
     "primeiro": "uma explosão nuclear em grande altitude para o ônibus, corta o contato de Rika com Shizuka e separa Shido",
-    "eventos": 6
+    "eventos": 7
    }
   ]
  },

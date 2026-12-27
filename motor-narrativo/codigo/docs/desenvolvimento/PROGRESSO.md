@@ -2,6 +2,14 @@
 
 O estado autoritativo é `GRAFO_TAREFAS.json` e `REQUISITOS.json`, com dois programas: o legado (especificação mestra v6, 417 tarefas e 206 requisitos, concluído) e o programa MN (motor procedural local, desde 2026-12-24). Os números saem de `tools/desenvolvimento/calcular-progresso.mjs` (campo `porPrograma`); progresso é contado por **requisito satisfeito**, não por tarefa marcada. A reconciliação do legado (o que cada requisito tem de unidade, integração, efeito na geração e pendência) está em `docs/desenvolvimento/mn/RECONCILIACAO_LEGADO.md`.
 
+## Incremento 183 · 2026-12-27 · v5.82.0 · programa CA: 78/114 (Basilisk, Highschool of the Dead e Cardcaptor Sakura no nível aprofundado)
+
+- **E17 Basilisk**: as baixas da guerra dos dez, uma a uma, pela lista de episódios (28 eventos); anime sem divergência registrada.
+- **E31 Highschool of the Dead**: 22 eventos dos episódios e da lista de personagens; shopping e Shintoko viram um arco só, porque a fonte não os separa; o OVA da ilha é evento do anime.
+- **E32 Cardcaptor Sakura**: eventos das capturas, do Julgamento Final, de Eriol e de Clear Card; o anime (divergente) com Meiling, Masaki e a carta Esperança; nenhum conteúdo romântico. Referência de elenco: 30, o total da fonte (decisão 317).
+- Code Geass, Sekirei e Hell's Paradise seguem sem fonte de enredo por episódio ou capítulo na Wikipedia.
+- Suíte completa: 891 ok, 1 falha esperada. Controles do piloto inalterados.
+
 ## Incremento 182 · 2026-12-27 · v5.81.0 · programa CA: 75/114 (nove franquias no nível aprofundado)
 
 - **Nível B** (elenco nomeado da fonte, todo arco com 5 ou mais eventos, continuidades secundárias, 30 termos) em Astra Lost in Space, Chobits, Evangelion, Mirai Nikki, Spy x Family, Sakamoto Days, Rosario + Vampire, Toriko e Akame ga Kill! (E38, E39, E10, E26, E27, E25, E22, E20, E35).

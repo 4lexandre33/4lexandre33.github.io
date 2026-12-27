@@ -644,7 +644,7 @@ Módulos fora do caminho da geração (usados pela análise de texto do site, pe
 | CA-E14 | Aprofundar Zatch Bell! (Konjiki no Gash!!): personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | pendente |
 | CA-E15 | Aprofundar Code Geass: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | pendente |
 | CA-E16 | Aprofundar Berserk: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | pendente |
-| CA-E17 | Aprofundar Basilisk: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | pendente |
+| CA-E17 | Aprofundar Basilisk: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | concluida |
 | CA-E18 | Aprofundar Hell's Paradise (Jigokuraku): personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | pendente |
 | CA-E19 | Aprofundar Hunter x Hunter: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | pendente |
 | CA-E20 | Aprofundar Toriko: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | concluida |
@@ -658,8 +658,8 @@ Módulos fora do caminho da geração (usados pela análise de texto do site, pe
 | CA-E28 | Aprofundar Black Clover: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | pendente |
 | CA-E29 | Aprofundar Yu Yu Hakusho: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | pendente |
 | CA-E30 | Aprofundar JoJo's Bizarre Adventure: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | pendente |
-| CA-E31 | Aprofundar Highschool of the Dead: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | pendente |
-| CA-E32 | Aprofundar Cardcaptor Sakura: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | pendente |
+| CA-E31 | Aprofundar Highschool of the Dead: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | concluida |
+| CA-E32 | Aprofundar Cardcaptor Sakura: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | concluida |
 | CA-E33 | Aprofundar InuYasha: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | pendente |
 | CA-E34 | Aprofundar Rurouni Kenshin (Samurai X): personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | pendente |
 | CA-E35 | Aprofundar Akame ga Kill!: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | concluida |

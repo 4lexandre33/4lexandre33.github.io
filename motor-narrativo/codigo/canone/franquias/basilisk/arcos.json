@@ -8,7 +8,9 @@
    "eventos": [
     "ev-herdeiros-noivos",
     "ev-tregua-desfeita",
-    "ev-pergaminhos-lancados"
+    "ev-pergaminhos-lancados",
+    "ev-ogen-danjou",
+    "ev-jogo-pergaminho"
    ],
    "fontes": [
     "wp-kouga-ninja-scrolls"
@@ -23,7 +25,14 @@
     "ev-shougen-leva-o-pergaminho",
     "ev-tenzen-queima",
     "ev-gennosuke-em-iga",
-    "ev-saemon-disfarcado"
+    "ev-saemon-disfarcado",
+    "ev-juubei",
+    "ev-jousuke",
+    "ev-manjidani",
+    "ev-yashamaru",
+    "ev-rousai",
+    "ev-okoi",
+    "ev-koshirou-cego"
    ],
    "fontes": [
     "wp-kouga-ninja-scrolls"
@@ -35,7 +44,13 @@
    "ordem": 3,
    "obra": "manga",
    "eventos": [
-    "ev-perdas-pesadas",
+    "ev-nenki",
+    "ev-hotarubi",
+    "ev-gyoubu",
+    "ev-hyouma",
+    "ev-akeginu",
+    "ev-ofuku",
+    "ev-tenzen-confessa",
     "ev-herdeiros-frente-a-frente"
    ],
    "fontes": [

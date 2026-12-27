@@ -29,9 +29,36 @@
    "lugar": "escola-fujimi"
   },
   {
+   "id": "ev-grupo",
+   "titulo": "Saya, Kohta, Saeko e Shizuka se juntam a Takashi e Rei, e o grupo descobre que o surto é pior do que pensavam",
+   "ordem": 11,
+   "era": "era-surto",
+   "participantes": [
+    "saya",
+    "kohta",
+    "saeko",
+    "shizuka",
+    "takashi",
+    "rei"
+   ],
+   "causas": [
+    "ev-surto"
+   ],
+   "gatilhos": [
+    "highschool-of-the-dead:o-surto",
+    "proposta-de-alianca"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-hotd-episodios"
+   ],
+   "arco": "arco-escola",
+   "lugar": "escola-fujimi"
+  },
+  {
    "id": "ev-fuga-onibus",
    "titulo": "o grupo foge da escola de ônibus e a pé; Shido forma sua facção e expulsa Yamada do ônibus",
-   "ordem": 11,
+   "ordem": 12,
    "era": "era-surto",
    "participantes": [
     "takashi",
@@ -45,7 +72,7 @@
     "yamada"
    ],
    "causas": [
-    "ev-surto"
+    "ev-grupo"
    ],
    "gatilhos": [
     "refugio-cai",
@@ -65,9 +92,99 @@
    "lugar": "escola-fujimi"
   },
   {
-   "id": "ev-apartamento",
-   "titulo": "o grupo descansa no apartamento de Rika",
+   "id": "ev-posto",
+   "titulo": "Takashi e Rei pegam as armas de um carro de polícia, e num posto Takashi atira num sobrevivente armado que fez Rei de refém",
    "ordem": 20,
+   "era": "era-surto",
+   "participantes": [
+    "takashi",
+    "rei"
+   ],
+   "causas": [
+    "ev-moto"
+   ],
+   "gatilhos": [
+    "humanos-sao-o-perigo",
+    "membro-capturado"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-hotd-episodios"
+   ],
+   "arco": "arco-cidade"
+  },
+  {
+   "id": "ev-ponte",
+   "titulo": "a SAT de Rika ajuda a evacuar o aeroporto; Takashi e Rei reencontram os outros na Ponte Onbetsu e seguem para o apartamento de Rika",
+   "ordem": 21,
+   "era": "era-surto",
+   "participantes": [
+    "takashi",
+    "rei",
+    "saya",
+    "kohta",
+    "saeko",
+    "shizuka",
+    "rika"
+   ],
+   "causas": [
+    "ev-posto"
+   ],
+   "gatilhos": [
+    "reencontro"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-hotd-episodios"
+   ],
+   "arco": "arco-cidade"
+  },
+  {
+   "id": "ev-rei-desafia",
+   "titulo": "no ônibus, Rei enfrenta Shido",
+   "ordem": 13,
+   "era": "era-surto",
+   "participantes": [
+    "rei",
+    "shido"
+   ],
+   "causas": [
+    "ev-fuga-onibus"
+   ],
+   "gatilhos": [
+    "highschool-of-the-dead:professor-tirano"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-hotd-episodios"
+   ],
+   "arco": "arco-escola"
+  },
+  {
+   "id": "ev-moto",
+   "titulo": "presos por um acidente, Takashi e Rei pegam uma moto rumo à cidade",
+   "ordem": 14,
+   "era": "era-surto",
+   "participantes": [
+    "takashi",
+    "rei"
+   ],
+   "causas": [
+    "ev-rei-desafia"
+   ],
+   "gatilhos": [
+    "refugio-cai"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-hotd-episodios"
+   ],
+   "arco": "arco-escola"
+  },
+  {
+   "id": "ev-apartamento",
+   "titulo": "o grupo se prepara para a noite no apartamento de Rika enquanto a polícia do bloqueio é vencida, e os latidos do cão atraem os mortos",
+   "ordem": 22,
    "era": "era-surto",
    "participantes": [
     "takashi",
@@ -75,25 +192,26 @@
     "saeko",
     "kohta",
     "saya",
-    "rei"
+    "rei",
+    "zeke"
    ],
    "causas": [
-    "ev-fuga-onibus"
+    "ev-ponte"
    ],
    "gatilhos": [
     "highschool-of-the-dead:o-surto"
    ],
    "muda": [],
    "fontes": [
-    "wp-hotd-personagens"
+    "wp-hotd-episodios"
    ],
    "arco": "arco-cidade",
    "lugar": "apartamento-rika"
   },
   {
    "id": "ev-arisu",
-   "titulo": "o grupo resgata Arisu depois que o pai dela é morto",
-   "ordem": 21,
+   "titulo": "o grupo resgata Arisu depois que o pai dela é morto, e todos deixam o apartamento para cruzar o rio",
+   "ordem": 23,
    "era": "era-surto",
    "participantes": [
     "takashi",
@@ -110,7 +228,51 @@
    ],
    "muda": [],
    "fontes": [
-    "wp-hotd-personagens"
+    "wp-hotd-episodios"
+   ],
+   "arco": "arco-cidade"
+  },
+  {
+   "id": "ev-travessia",
+   "titulo": "com a ajuda de Yuriko Takagi e de bombeiros o grupo chega à casa de Saya; Rei cai do Humvee no caminho",
+   "ordem": 24,
+   "era": "era-surto",
+   "participantes": [
+    "takashi",
+    "yuriko",
+    "rei",
+    "saya"
+   ],
+   "causas": [
+    "ev-arisu"
+   ],
+   "gatilhos": [
+    "refugio-cai"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-hotd-episodios"
+   ],
+   "arco": "arco-cidade"
+  },
+  {
+   "id": "ev-santuario",
+   "titulo": "Takashi e Saeko fogem num veículo anfíbio; num santuário Takashi encoraja Saeko, que volta a lutar",
+   "ordem": 25,
+   "era": "era-surto",
+   "participantes": [
+    "takashi",
+    "saeko"
+   ],
+   "causas": [
+    "ev-arisu"
+   ],
+   "gatilhos": [
+    "amadurecimento"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-hotd-episodios"
    ],
    "arco": "arco-cidade"
   },
@@ -128,12 +290,12 @@
     "yoshioka"
    ],
    "causas": [
-    "ev-arisu"
+    "ev-travessia",
+    "ev-santuario"
    ],
    "gatilhos": [
     "reencontro",
-    "reconciliacao",
-    "refugio-cai"
+    "reconciliacao"
    ],
    "muda": [],
    "fontes": [
@@ -143,9 +305,57 @@
    "lugar": "mansao-takagi"
   },
   {
+   "id": "ev-soichiro",
+   "titulo": "Soichiro executa um morto diante dos sobreviventes, e Kohta se recusa a entregar as armas",
+   "ordem": 31,
+   "era": "era-surto",
+   "participantes": [
+    "soichiro",
+    "kohta"
+   ],
+   "causas": [
+    "ev-takagi"
+   ],
+   "gatilhos": [
+    "humanos-sao-o-perigo"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-hotd-episodios"
+   ],
+   "arco": "arco-takagi",
+   "lugar": "mansao-takagi"
+  },
+  {
+   "id": "ev-lider",
+   "titulo": "Takashi é escolhido líder, Soichiro dá uma katana a Saeko, e Rei decide não matar Shido, que vai embora com os seguidores",
+   "ordem": 32,
+   "era": "era-surto",
+   "participantes": [
+    "takashi",
+    "soichiro",
+    "saeko",
+    "rei",
+    "shido"
+   ],
+   "causas": [
+    "ev-soichiro"
+   ],
+   "gatilhos": [
+    "juramento-de-vinganca",
+    "highschool-of-the-dead:professor-tirano"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-hotd-episodios"
+   ],
+   "arco": "arco-takagi",
+   "lugar": "mansao-takagi"
+  },
+  {
    "id": "ev-pulso",
    "titulo": "uma explosão nuclear em grande altitude para o ônibus, corta o contato de Rika com Shizuka e separa Shido",
-   "ordem": 31,
+   "ordem": 33,
    "era": "era-pos-pulso",
    "participantes": [
     "rika",
@@ -153,7 +363,7 @@
     "shido"
    ],
    "causas": [
-    "ev-takagi"
+    "ev-lider"
    ],
    "gatilhos": [
     "highschool-of-the-dead:pulso",
@@ -167,6 +377,56 @@
    "lugar": "mansao-takagi"
   },
   {
+   "id": "ev-mansao-cai",
+   "titulo": "a mansão é invadida; os Takagi mandam os sobreviventes lutar e o grupo de Takashi foge de Humvee para um shopping",
+   "ordem": 34,
+   "era": "era-pos-pulso",
+   "participantes": [
+    "soichiro",
+    "yuriko",
+    "takashi",
+    "saya"
+   ],
+   "causas": [
+    "ev-pulso"
+   ],
+   "gatilhos": [
+    "refugio-cai",
+    "highschool-of-the-dead:mansao-takagi-cai"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-hotd-episodios"
+   ],
+   "arco": "arco-takagi",
+   "lugar": "mansao-takagi"
+  },
+  {
+   "id": "ev-anime-ilha",
+   "titulo": "no OVA do anime, o grupo fica preso numa ilha tropical onde a fumaça de folhas de hortênsia causa alucinações, e depois todos concordam que foi ilusão",
+   "ordem": 35,
+   "era": "era-pos-pulso",
+   "participantes": [
+    "takashi",
+    "saya",
+    "rei",
+    "saeko",
+    "kohta",
+    "shizuka"
+   ],
+   "causas": [
+    "ev-mansao-cai"
+   ],
+   "gatilhos": [
+    "acaso"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-hotd-episodios"
+   ],
+   "cont": "anime"
+  },
+  {
    "id": "ev-shopping",
    "titulo": "no shopping Asami fica presa e pede a Kohta que a mate antes de virar",
    "ordem": 40,
@@ -177,7 +437,7 @@
     "takashi"
    ],
    "causas": [
-    "ev-pulso"
+    "ev-mansao-cai"
    ],
    "gatilhos": [
     "mordido",
@@ -193,7 +453,7 @@
    "fontes": [
     "wp-hotd-personagens"
    ],
-   "arco": "arco-shopping",
+   "arco": "arco-pos-pulso",
    "lugar": "shopping"
   },
   {
@@ -217,7 +477,7 @@
    "fontes": [
     "wp-hotd-personagens"
    ],
-   "arco": "arco-shopping",
+   "arco": "arco-pos-pulso",
    "lugar": "delegacia"
   },
   {
@@ -239,7 +499,7 @@
    "fontes": [
     "wp-hotd-personagens"
    ],
-   "arco": "arco-shopping",
+   "arco": "arco-pos-pulso",
    "lugar": "aeroporto"
   },
   {
@@ -266,7 +526,7 @@
    "fontes": [
     "wp-hotd-personagens"
    ],
-   "arco": "arco-shintoko",
+   "arco": "arco-pos-pulso",
    "lugar": "escola-shintoko"
   },
   {
@@ -287,7 +547,7 @@
    "fontes": [
     "wp-hotd"
    ],
-   "arco": "arco-shintoko"
+   "arco": "arco-pos-pulso"
   }
  ]
 }
