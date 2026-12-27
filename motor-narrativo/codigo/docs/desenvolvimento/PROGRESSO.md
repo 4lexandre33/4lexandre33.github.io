@@ -2,6 +2,16 @@
 
 O estado autoritativo é `GRAFO_TAREFAS.json` e `REQUISITOS.json`, com dois programas: o legado (especificação mestra v6, 417 tarefas e 206 requisitos, concluído) e o programa MN (motor procedural local, desde 2026-12-24). Os números saem de `tools/desenvolvimento/calcular-progresso.mjs` (campo `porPrograma`); progresso é contado por **requisito satisfeito**, não por tarefa marcada. A reconciliação do legado (o que cada requisito tem de unidade, integração, efeito na geração e pendência) está em `docs/desenvolvimento/mn/RECONCILIACAO_LEGADO.md`.
 
+## Incremento 181 · 2026-12-27 · v5.80.0 · programa CA: 66/114 (gatilhos no diário, marcos canônicos no gerador, viagem por três mundos, catálogos)
+
+- **B06**: `escreverObra({ gatilhosCatalogo })` devolve um diário de gatilhos à parte (os eventos do núcleo são congelados): cada evento motivado com gatilho e nível. Sem marco canônico fica o primitivo G0; não se adivinha gatilho de franquia. Texto idêntico com e sem a opção.
+- **G05**: com `marcosCanonicos`, o enredo genérico transforma cada marco do ponto de corte numa cena de resolução; o diário liga o evento ao gatilho do cânone e a cadeia causal sai completa.
+- **G04**: `planejarViagem` e `tools/canone/demo-viajante.mjs`: Ren atravessa Naruto, Demon Slayer e Mirai Nikki com memória, inventário e o Rasengan convertido (`docs/desenvolvimento/execucoes/ca-g04/VIAGEM.md`).
+- **Catálogos**: Pokémon (1.579 formas, 22 jogos principais com região, vilões e enredo, 920 golpes, 315 habilidades, tabela de tipos, 391 itens-chave), poderes de 8 obras de batalha, os 22 caminhos de Lord of the Mysteries. Digimon e Yu-Gi-Oh! ficaram parciais e abertos (as fontes alcançáveis não cobrem atributos de todas as espécies nem os baralhos das séries novas).
+- A compatibilidade de gatilhos com um universo passou a aceitar o id da franquia (antes só o objeto), o que corrigiu as pontes do crossover.
+- Astra Lost in Space aprofundada: 32 eventos em 5 arcos e glossário com 30 termos (falta a continuidade do anime para o nível B).
+- Suíte completa: 876 ok, 1 falha esperada; 2 falhas de arquivos gerados que ficaram velhos com a edição de dados durante a execução (índice das cosmologias e relatório final), regenerados e conferidos. Controles do piloto inalterados.
+
 ## Incremento 180 · 2026-12-27 · v5.79.0 · programa CA: 59/114 (as 40 franquias no núcleo, matriz de compatibilidade, crossover)
 
 - **Fase D**: mais 20 núcleos no nível A — Hunter x Hunter, Toriko, Rosario + Vampire, Negima (com UQ Holder), Sakamoto Days, Mirai Nikki, Spy x Family, Black Clover, Yu Yu Hakusho, JoJo (dois universos), Highschool of the Dead, Cardcaptor Sakura (com Clear Card), InuYasha (com Yashahime), Rurouni Kenshin, Akame ga Kill!, Overlord, Magi (com Adventure of Sinbad), Astra Lost in Space, Chobits e Fullmetal Alchemist.

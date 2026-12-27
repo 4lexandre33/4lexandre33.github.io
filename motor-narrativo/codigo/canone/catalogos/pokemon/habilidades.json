@@ -1,0 +1,1586 @@
+{
+ "formato": 1,
+ "fonte": {
+  "id": "pokeapi",
+  "titulo": "PokeAPI — banco aberto de dados dos jogos (CSV)",
+  "url": "https://github.com/PokeAPI/pokeapi/tree/master/data/v2/csv"
+ },
+ "total": 315,
+ "itens": [
+  {
+   "id": "stench",
+   "nome": "Stench",
+   "geracao": 3
+  },
+  {
+   "id": "drizzle",
+   "nome": "Drizzle",
+   "geracao": 3
+  },
+  {
+   "id": "speed-boost",
+   "nome": "Speed Boost",
+   "geracao": 3
+  },
+  {
+   "id": "battle-armor",
+   "nome": "Battle Armor",
+   "geracao": 3
+  },
+  {
+   "id": "sturdy",
+   "nome": "Sturdy",
+   "geracao": 3
+  },
+  {
+   "id": "damp",
+   "nome": "Damp",
+   "geracao": 3
+  },
+  {
+   "id": "limber",
+   "nome": "Limber",
+   "geracao": 3
+  },
+  {
+   "id": "sand-veil",
+   "nome": "Sand Veil",
+   "geracao": 3
+  },
+  {
+   "id": "static",
+   "nome": "Static",
+   "geracao": 3
+  },
+  {
+   "id": "volt-absorb",
+   "nome": "Volt Absorb",
+   "geracao": 3
+  },
+  {
+   "id": "water-absorb",
+   "nome": "Water Absorb",
+   "geracao": 3
+  },
+  {
+   "id": "oblivious",
+   "nome": "Oblivious",
+   "geracao": 3
+  },
+  {
+   "id": "cloud-nine",
+   "nome": "Cloud Nine",
+   "geracao": 3
+  },
+  {
+   "id": "compound-eyes",
+   "nome": "Compound Eyes",
+   "geracao": 3
+  },
+  {
+   "id": "insomnia",
+   "nome": "Insomnia",
+   "geracao": 3
+  },
+  {
+   "id": "color-change",
+   "nome": "Color Change",
+   "geracao": 3
+  },
+  {
+   "id": "immunity",
+   "nome": "Immunity",
+   "geracao": 3
+  },
+  {
+   "id": "flash-fire",
+   "nome": "Flash Fire",
+   "geracao": 3
+  },
+  {
+   "id": "shield-dust",
+   "nome": "Shield Dust",
+   "geracao": 3
+  },
+  {
+   "id": "own-tempo",
+   "nome": "Own Tempo",
+   "geracao": 3
+  },
+  {
+   "id": "suction-cups",
+   "nome": "Suction Cups",
+   "geracao": 3
+  },
+  {
+   "id": "intimidate",
+   "nome": "Intimidate",
+   "geracao": 3
+  },
+  {
+   "id": "shadow-tag",
+   "nome": "Shadow Tag",
+   "geracao": 3
+  },
+  {
+   "id": "rough-skin",
+   "nome": "Rough Skin",
+   "geracao": 3
+  },
+  {
+   "id": "wonder-guard",
+   "nome": "Wonder Guard",
+   "geracao": 3
+  },
+  {
+   "id": "levitate",
+   "nome": "Levitate",
+   "geracao": 3
+  },
+  {
+   "id": "effect-spore",
+   "nome": "Effect Spore",
+   "geracao": 3
+  },
+  {
+   "id": "synchronize",
+   "nome": "Synchronize",
+   "geracao": 3
+  },
+  {
+   "id": "clear-body",
+   "nome": "Clear Body",
+   "geracao": 3
+  },
+  {
+   "id": "natural-cure",
+   "nome": "Natural Cure",
+   "geracao": 3
+  },
+  {
+   "id": "lightning-rod",
+   "nome": "Lightning Rod",
+   "geracao": 3
+  },
+  {
+   "id": "serene-grace",
+   "nome": "Serene Grace",
+   "geracao": 3
+  },
+  {
+   "id": "swift-swim",
+   "nome": "Swift Swim",
+   "geracao": 3
+  },
+  {
+   "id": "chlorophyll",
+   "nome": "Chlorophyll",
+   "geracao": 3
+  },
+  {
+   "id": "illuminate",
+   "nome": "Illuminate",
+   "geracao": 3
+  },
+  {
+   "id": "trace",
+   "nome": "Trace",
+   "geracao": 3
+  },
+  {
+   "id": "huge-power",
+   "nome": "Huge Power",
+   "geracao": 3
+  },
+  {
+   "id": "poison-point",
+   "nome": "Poison Point",
+   "geracao": 3
+  },
+  {
+   "id": "inner-focus",
+   "nome": "Inner Focus",
+   "geracao": 3
+  },
+  {
+   "id": "magma-armor",
+   "nome": "Magma Armor",
+   "geracao": 3
+  },
+  {
+   "id": "water-veil",
+   "nome": "Water Veil",
+   "geracao": 3
+  },
+  {
+   "id": "magnet-pull",
+   "nome": "Magnet Pull",
+   "geracao": 3
+  },
+  {
+   "id": "soundproof",
+   "nome": "Soundproof",
+   "geracao": 3
+  },
+  {
+   "id": "rain-dish",
+   "nome": "Rain Dish",
+   "geracao": 3
+  },
+  {
+   "id": "sand-stream",
+   "nome": "Sand Stream",
+   "geracao": 3
+  },
+  {
+   "id": "pressure",
+   "nome": "Pressure",
+   "geracao": 3
+  },
+  {
+   "id": "thick-fat",
+   "nome": "Thick Fat",
+   "geracao": 3
+  },
+  {
+   "id": "early-bird",
+   "nome": "Early Bird",
+   "geracao": 3
+  },
+  {
+   "id": "flame-body",
+   "nome": "Flame Body",
+   "geracao": 3
+  },
+  {
+   "id": "run-away",
+   "nome": "Run Away",
+   "geracao": 3
+  },
+  {
+   "id": "keen-eye",
+   "nome": "Keen Eye",
+   "geracao": 3
+  },
+  {
+   "id": "hyper-cutter",
+   "nome": "Hyper Cutter",
+   "geracao": 3
+  },
+  {
+   "id": "pickup",
+   "nome": "Pickup",
+   "geracao": 3
+  },
+  {
+   "id": "truant",
+   "nome": "Truant",
+   "geracao": 3
+  },
+  {
+   "id": "hustle",
+   "nome": "Hustle",
+   "geracao": 3
+  },
+  {
+   "id": "cute-charm",
+   "nome": "Cute Charm",
+   "geracao": 3
+  },
+  {
+   "id": "plus",
+   "nome": "Plus",
+   "geracao": 3
+  },
+  {
+   "id": "minus",
+   "nome": "Minus",
+   "geracao": 3
+  },
+  {
+   "id": "forecast",
+   "nome": "Forecast",
+   "geracao": 3
+  },
+  {
+   "id": "sticky-hold",
+   "nome": "Sticky Hold",
+   "geracao": 3
+  },
+  {
+   "id": "shed-skin",
+   "nome": "Shed Skin",
+   "geracao": 3
+  },
+  {
+   "id": "guts",
+   "nome": "Guts",
+   "geracao": 3
+  },
+  {
+   "id": "marvel-scale",
+   "nome": "Marvel Scale",
+   "geracao": 3
+  },
+  {
+   "id": "liquid-ooze",
+   "nome": "Liquid Ooze",
+   "geracao": 3
+  },
+  {
+   "id": "overgrow",
+   "nome": "Overgrow",
+   "geracao": 3
+  },
+  {
+   "id": "blaze",
+   "nome": "Blaze",
+   "geracao": 3
+  },
+  {
+   "id": "torrent",
+   "nome": "Torrent",
+   "geracao": 3
+  },
+  {
+   "id": "swarm",
+   "nome": "Swarm",
+   "geracao": 3
+  },
+  {
+   "id": "rock-head",
+   "nome": "Rock Head",
+   "geracao": 3
+  },
+  {
+   "id": "drought",
+   "nome": "Drought",
+   "geracao": 3
+  },
+  {
+   "id": "arena-trap",
+   "nome": "Arena Trap",
+   "geracao": 3
+  },
+  {
+   "id": "vital-spirit",
+   "nome": "Vital Spirit",
+   "geracao": 3
+  },
+  {
+   "id": "white-smoke",
+   "nome": "White Smoke",
+   "geracao": 3
+  },
+  {
+   "id": "pure-power",
+   "nome": "Pure Power",
+   "geracao": 3
+  },
+  {
+   "id": "shell-armor",
+   "nome": "Shell Armor",
+   "geracao": 3
+  },
+  {
+   "id": "air-lock",
+   "nome": "Air Lock",
+   "geracao": 3
+  },
+  {
+   "id": "tangled-feet",
+   "nome": "Tangled Feet",
+   "geracao": 4
+  },
+  {
+   "id": "motor-drive",
+   "nome": "Motor Drive",
+   "geracao": 4
+  },
+  {
+   "id": "rivalry",
+   "nome": "Rivalry",
+   "geracao": 4
+  },
+  {
+   "id": "steadfast",
+   "nome": "Steadfast",
+   "geracao": 4
+  },
+  {
+   "id": "snow-cloak",
+   "nome": "Snow Cloak",
+   "geracao": 4
+  },
+  {
+   "id": "gluttony",
+   "nome": "Gluttony",
+   "geracao": 4
+  },
+  {
+   "id": "anger-point",
+   "nome": "Anger Point",
+   "geracao": 4
+  },
+  {
+   "id": "unburden",
+   "nome": "Unburden",
+   "geracao": 4
+  },
+  {
+   "id": "heatproof",
+   "nome": "Heatproof",
+   "geracao": 4
+  },
+  {
+   "id": "simple",
+   "nome": "Simple",
+   "geracao": 4
+  },
+  {
+   "id": "dry-skin",
+   "nome": "Dry Skin",
+   "geracao": 4
+  },
+  {
+   "id": "download",
+   "nome": "Download",
+   "geracao": 4
+  },
+  {
+   "id": "iron-fist",
+   "nome": "Iron Fist",
+   "geracao": 4
+  },
+  {
+   "id": "poison-heal",
+   "nome": "Poison Heal",
+   "geracao": 4
+  },
+  {
+   "id": "adaptability",
+   "nome": "Adaptability",
+   "geracao": 4
+  },
+  {
+   "id": "skill-link",
+   "nome": "Skill Link",
+   "geracao": 4
+  },
+  {
+   "id": "hydration",
+   "nome": "Hydration",
+   "geracao": 4
+  },
+  {
+   "id": "solar-power",
+   "nome": "Solar Power",
+   "geracao": 4
+  },
+  {
+   "id": "quick-feet",
+   "nome": "Quick Feet",
+   "geracao": 4
+  },
+  {
+   "id": "normalize",
+   "nome": "Normalize",
+   "geracao": 4
+  },
+  {
+   "id": "sniper",
+   "nome": "Sniper",
+   "geracao": 4
+  },
+  {
+   "id": "magic-guard",
+   "nome": "Magic Guard",
+   "geracao": 4
+  },
+  {
+   "id": "no-guard",
+   "nome": "No Guard",
+   "geracao": 4
+  },
+  {
+   "id": "stall",
+   "nome": "Stall",
+   "geracao": 4
+  },
+  {
+   "id": "technician",
+   "nome": "Technician",
+   "geracao": 4
+  },
+  {
+   "id": "leaf-guard",
+   "nome": "Leaf Guard",
+   "geracao": 4
+  },
+  {
+   "id": "klutz",
+   "nome": "Klutz",
+   "geracao": 4
+  },
+  {
+   "id": "mold-breaker",
+   "nome": "Mold Breaker",
+   "geracao": 4
+  },
+  {
+   "id": "super-luck",
+   "nome": "Super Luck",
+   "geracao": 4
+  },
+  {
+   "id": "aftermath",
+   "nome": "Aftermath",
+   "geracao": 4
+  },
+  {
+   "id": "anticipation",
+   "nome": "Anticipation",
+   "geracao": 4
+  },
+  {
+   "id": "forewarn",
+   "nome": "Forewarn",
+   "geracao": 4
+  },
+  {
+   "id": "unaware",
+   "nome": "Unaware",
+   "geracao": 4
+  },
+  {
+   "id": "tinted-lens",
+   "nome": "Tinted Lens",
+   "geracao": 4
+  },
+  {
+   "id": "filter",
+   "nome": "Filter",
+   "geracao": 4
+  },
+  {
+   "id": "slow-start",
+   "nome": "Slow Start",
+   "geracao": 4
+  },
+  {
+   "id": "scrappy",
+   "nome": "Scrappy",
+   "geracao": 4
+  },
+  {
+   "id": "storm-drain",
+   "nome": "Storm Drain",
+   "geracao": 4
+  },
+  {
+   "id": "ice-body",
+   "nome": "Ice Body",
+   "geracao": 4
+  },
+  {
+   "id": "solid-rock",
+   "nome": "Solid Rock",
+   "geracao": 4
+  },
+  {
+   "id": "snow-warning",
+   "nome": "Snow Warning",
+   "geracao": 4
+  },
+  {
+   "id": "honey-gather",
+   "nome": "Honey Gather",
+   "geracao": 4
+  },
+  {
+   "id": "frisk",
+   "nome": "Frisk",
+   "geracao": 4
+  },
+  {
+   "id": "reckless",
+   "nome": "Reckless",
+   "geracao": 4
+  },
+  {
+   "id": "multitype",
+   "nome": "Multitype",
+   "geracao": 4
+  },
+  {
+   "id": "flower-gift",
+   "nome": "Flower Gift",
+   "geracao": 4
+  },
+  {
+   "id": "bad-dreams",
+   "nome": "Bad Dreams",
+   "geracao": 4
+  },
+  {
+   "id": "pickpocket",
+   "nome": "Pickpocket",
+   "geracao": 5
+  },
+  {
+   "id": "sheer-force",
+   "nome": "Sheer Force",
+   "geracao": 5
+  },
+  {
+   "id": "contrary",
+   "nome": "Contrary",
+   "geracao": 5
+  },
+  {
+   "id": "unnerve",
+   "nome": "Unnerve",
+   "geracao": 5
+  },
+  {
+   "id": "defiant",
+   "nome": "Defiant",
+   "geracao": 5
+  },
+  {
+   "id": "defeatist",
+   "nome": "Defeatist",
+   "geracao": 5
+  },
+  {
+   "id": "cursed-body",
+   "nome": "Cursed Body",
+   "geracao": 5
+  },
+  {
+   "id": "healer",
+   "nome": "Healer",
+   "geracao": 5
+  },
+  {
+   "id": "friend-guard",
+   "nome": "Friend Guard",
+   "geracao": 5
+  },
+  {
+   "id": "weak-armor",
+   "nome": "Weak Armor",
+   "geracao": 5
+  },
+  {
+   "id": "heavy-metal",
+   "nome": "Heavy Metal",
+   "geracao": 5
+  },
+  {
+   "id": "light-metal",
+   "nome": "Light Metal",
+   "geracao": 5
+  },
+  {
+   "id": "multiscale",
+   "nome": "Multiscale",
+   "geracao": 5
+  },
+  {
+   "id": "toxic-boost",
+   "nome": "Toxic Boost",
+   "geracao": 5
+  },
+  {
+   "id": "flare-boost",
+   "nome": "Flare Boost",
+   "geracao": 5
+  },
+  {
+   "id": "harvest",
+   "nome": "Harvest",
+   "geracao": 5
+  },
+  {
+   "id": "telepathy",
+   "nome": "Telepathy",
+   "geracao": 5
+  },
+  {
+   "id": "moody",
+   "nome": "Moody",
+   "geracao": 5
+  },
+  {
+   "id": "overcoat",
+   "nome": "Overcoat",
+   "geracao": 5
+  },
+  {
+   "id": "poison-touch",
+   "nome": "Poison Touch",
+   "geracao": 5
+  },
+  {
+   "id": "regenerator",
+   "nome": "Regenerator",
+   "geracao": 5
+  },
+  {
+   "id": "big-pecks",
+   "nome": "Big Pecks",
+   "geracao": 5
+  },
+  {
+   "id": "sand-rush",
+   "nome": "Sand Rush",
+   "geracao": 5
+  },
+  {
+   "id": "wonder-skin",
+   "nome": "Wonder Skin",
+   "geracao": 5
+  },
+  {
+   "id": "analytic",
+   "nome": "Analytic",
+   "geracao": 5
+  },
+  {
+   "id": "illusion",
+   "nome": "Illusion",
+   "geracao": 5
+  },
+  {
+   "id": "imposter",
+   "nome": "Imposter",
+   "geracao": 5
+  },
+  {
+   "id": "infiltrator",
+   "nome": "Infiltrator",
+   "geracao": 5
+  },
+  {
+   "id": "mummy",
+   "nome": "Mummy",
+   "geracao": 5
+  },
+  {
+   "id": "moxie",
+   "nome": "Moxie",
+   "geracao": 5
+  },
+  {
+   "id": "justified",
+   "nome": "Justified",
+   "geracao": 5
+  },
+  {
+   "id": "rattled",
+   "nome": "Rattled",
+   "geracao": 5
+  },
+  {
+   "id": "magic-bounce",
+   "nome": "Magic Bounce",
+   "geracao": 5
+  },
+  {
+   "id": "sap-sipper",
+   "nome": "Sap Sipper",
+   "geracao": 5
+  },
+  {
+   "id": "prankster",
+   "nome": "Prankster",
+   "geracao": 5
+  },
+  {
+   "id": "sand-force",
+   "nome": "Sand Force",
+   "geracao": 5
+  },
+  {
+   "id": "iron-barbs",
+   "nome": "Iron Barbs",
+   "geracao": 5
+  },
+  {
+   "id": "zen-mode",
+   "nome": "Zen Mode",
+   "geracao": 5
+  },
+  {
+   "id": "victory-star",
+   "nome": "Victory Star",
+   "geracao": 5
+  },
+  {
+   "id": "turboblaze",
+   "nome": "Turboblaze",
+   "geracao": 5
+  },
+  {
+   "id": "teravolt",
+   "nome": "Teravolt",
+   "geracao": 5
+  },
+  {
+   "id": "aroma-veil",
+   "nome": "Aroma Veil",
+   "geracao": 6
+  },
+  {
+   "id": "flower-veil",
+   "nome": "Flower Veil",
+   "geracao": 6
+  },
+  {
+   "id": "cheek-pouch",
+   "nome": "Cheek Pouch",
+   "geracao": 6
+  },
+  {
+   "id": "protean",
+   "nome": "Protean",
+   "geracao": 6
+  },
+  {
+   "id": "fur-coat",
+   "nome": "Fur Coat",
+   "geracao": 6
+  },
+  {
+   "id": "magician",
+   "nome": "Magician",
+   "geracao": 6
+  },
+  {
+   "id": "bulletproof",
+   "nome": "Bulletproof",
+   "geracao": 6
+  },
+  {
+   "id": "competitive",
+   "nome": "Competitive",
+   "geracao": 6
+  },
+  {
+   "id": "strong-jaw",
+   "nome": "Strong Jaw",
+   "geracao": 6
+  },
+  {
+   "id": "refrigerate",
+   "nome": "Refrigerate",
+   "geracao": 6
+  },
+  {
+   "id": "sweet-veil",
+   "nome": "Sweet Veil",
+   "geracao": 6
+  },
+  {
+   "id": "stance-change",
+   "nome": "Stance Change",
+   "geracao": 6
+  },
+  {
+   "id": "gale-wings",
+   "nome": "Gale Wings",
+   "geracao": 6
+  },
+  {
+   "id": "mega-launcher",
+   "nome": "Mega Launcher",
+   "geracao": 6
+  },
+  {
+   "id": "grass-pelt",
+   "nome": "Grass Pelt",
+   "geracao": 6
+  },
+  {
+   "id": "symbiosis",
+   "nome": "Symbiosis",
+   "geracao": 6
+  },
+  {
+   "id": "tough-claws",
+   "nome": "Tough Claws",
+   "geracao": 6
+  },
+  {
+   "id": "pixilate",
+   "nome": "Pixilate",
+   "geracao": 6
+  },
+  {
+   "id": "gooey",
+   "nome": "Gooey",
+   "geracao": 6
+  },
+  {
+   "id": "aerilate",
+   "nome": "Aerilate",
+   "geracao": 6
+  },
+  {
+   "id": "parental-bond",
+   "nome": "Parental Bond",
+   "geracao": 6
+  },
+  {
+   "id": "dark-aura",
+   "nome": "Dark Aura",
+   "geracao": 6
+  },
+  {
+   "id": "fairy-aura",
+   "nome": "Fairy Aura",
+   "geracao": 6
+  },
+  {
+   "id": "aura-break",
+   "nome": "Aura Break",
+   "geracao": 6
+  },
+  {
+   "id": "primordial-sea",
+   "nome": "Primordial Sea",
+   "geracao": 6
+  },
+  {
+   "id": "desolate-land",
+   "nome": "Desolate Land",
+   "geracao": 6
+  },
+  {
+   "id": "delta-stream",
+   "nome": "Delta Stream",
+   "geracao": 6
+  },
+  {
+   "id": "stamina",
+   "nome": "Stamina",
+   "geracao": 7
+  },
+  {
+   "id": "wimp-out",
+   "nome": "Wimp Out",
+   "geracao": 7
+  },
+  {
+   "id": "emergency-exit",
+   "nome": "Emergency Exit",
+   "geracao": 7
+  },
+  {
+   "id": "water-compaction",
+   "nome": "Water Compaction",
+   "geracao": 7
+  },
+  {
+   "id": "merciless",
+   "nome": "Merciless",
+   "geracao": 7
+  },
+  {
+   "id": "shields-down",
+   "nome": "Shields Down",
+   "geracao": 7
+  },
+  {
+   "id": "stakeout",
+   "nome": "Stakeout",
+   "geracao": 7
+  },
+  {
+   "id": "water-bubble",
+   "nome": "Water Bubble",
+   "geracao": 7
+  },
+  {
+   "id": "steelworker",
+   "nome": "Steelworker",
+   "geracao": 7
+  },
+  {
+   "id": "berserk",
+   "nome": "Berserk",
+   "geracao": 7
+  },
+  {
+   "id": "slush-rush",
+   "nome": "Slush Rush",
+   "geracao": 7
+  },
+  {
+   "id": "long-reach",
+   "nome": "Long Reach",
+   "geracao": 7
+  },
+  {
+   "id": "liquid-voice",
+   "nome": "Liquid Voice",
+   "geracao": 7
+  },
+  {
+   "id": "triage",
+   "nome": "Triage",
+   "geracao": 7
+  },
+  {
+   "id": "galvanize",
+   "nome": "Galvanize",
+   "geracao": 7
+  },
+  {
+   "id": "surge-surfer",
+   "nome": "Surge Surfer",
+   "geracao": 7
+  },
+  {
+   "id": "schooling",
+   "nome": "Schooling",
+   "geracao": 7
+  },
+  {
+   "id": "disguise",
+   "nome": "Disguise",
+   "geracao": 7
+  },
+  {
+   "id": "battle-bond",
+   "nome": "Battle Bond",
+   "geracao": 7
+  },
+  {
+   "id": "power-construct",
+   "nome": "Power Construct",
+   "geracao": 7
+  },
+  {
+   "id": "corrosion",
+   "nome": "Corrosion",
+   "geracao": 7
+  },
+  {
+   "id": "comatose",
+   "nome": "Comatose",
+   "geracao": 7
+  },
+  {
+   "id": "queenly-majesty",
+   "nome": "Queenly Majesty",
+   "geracao": 7
+  },
+  {
+   "id": "innards-out",
+   "nome": "Innards Out",
+   "geracao": 7
+  },
+  {
+   "id": "dancer",
+   "nome": "Dancer",
+   "geracao": 7
+  },
+  {
+   "id": "battery",
+   "nome": "Battery",
+   "geracao": 7
+  },
+  {
+   "id": "fluffy",
+   "nome": "Fluffy",
+   "geracao": 7
+  },
+  {
+   "id": "dazzling",
+   "nome": "Dazzling",
+   "geracao": 7
+  },
+  {
+   "id": "soul-heart",
+   "nome": "Soul-Heart",
+   "geracao": 7
+  },
+  {
+   "id": "tangling-hair",
+   "nome": "Tangling Hair",
+   "geracao": 7
+  },
+  {
+   "id": "receiver",
+   "nome": "Receiver",
+   "geracao": 7
+  },
+  {
+   "id": "power-of-alchemy",
+   "nome": "Power of Alchemy",
+   "geracao": 7
+  },
+  {
+   "id": "beast-boost",
+   "nome": "Beast Boost",
+   "geracao": 7
+  },
+  {
+   "id": "rks-system",
+   "nome": "RKS System",
+   "geracao": 7
+  },
+  {
+   "id": "electric-surge",
+   "nome": "Electric Surge",
+   "geracao": 7
+  },
+  {
+   "id": "psychic-surge",
+   "nome": "Psychic Surge",
+   "geracao": 7
+  },
+  {
+   "id": "misty-surge",
+   "nome": "Misty Surge",
+   "geracao": 7
+  },
+  {
+   "id": "grassy-surge",
+   "nome": "Grassy Surge",
+   "geracao": 7
+  },
+  {
+   "id": "full-metal-body",
+   "nome": "Full Metal Body",
+   "geracao": 7
+  },
+  {
+   "id": "shadow-shield",
+   "nome": "Shadow Shield",
+   "geracao": 7
+  },
+  {
+   "id": "prism-armor",
+   "nome": "Prism Armor",
+   "geracao": 7
+  },
+  {
+   "id": "neuroforce",
+   "nome": "Neuroforce",
+   "geracao": 7
+  },
+  {
+   "id": "intrepid-sword",
+   "nome": "Intrepid Sword",
+   "geracao": 8
+  },
+  {
+   "id": "dauntless-shield",
+   "nome": "Dauntless Shield",
+   "geracao": 8
+  },
+  {
+   "id": "libero",
+   "nome": "Libero",
+   "geracao": 8
+  },
+  {
+   "id": "ball-fetch",
+   "nome": "Ball Fetch",
+   "geracao": 8
+  },
+  {
+   "id": "cotton-down",
+   "nome": "Cotton Down",
+   "geracao": 8
+  },
+  {
+   "id": "propeller-tail",
+   "nome": "Propeller Tail",
+   "geracao": 8
+  },
+  {
+   "id": "mirror-armor",
+   "nome": "Mirror Armor",
+   "geracao": 8
+  },
+  {
+   "id": "gulp-missile",
+   "nome": "Gulp Missile",
+   "geracao": 8
+  },
+  {
+   "id": "stalwart",
+   "nome": "Stalwart",
+   "geracao": 8
+  },
+  {
+   "id": "steam-engine",
+   "nome": "Steam Engine",
+   "geracao": 8
+  },
+  {
+   "id": "punk-rock",
+   "nome": "Punk Rock",
+   "geracao": 8
+  },
+  {
+   "id": "sand-spit",
+   "nome": "Sand Spit",
+   "geracao": 8
+  },
+  {
+   "id": "ice-scales",
+   "nome": "Ice Scales",
+   "geracao": 8
+  },
+  {
+   "id": "ripen",
+   "nome": "Ripen",
+   "geracao": 8
+  },
+  {
+   "id": "ice-face",
+   "nome": "Ice Face",
+   "geracao": 8
+  },
+  {
+   "id": "power-spot",
+   "nome": "Power Spot",
+   "geracao": 8
+  },
+  {
+   "id": "mimicry",
+   "nome": "Mimicry",
+   "geracao": 8
+  },
+  {
+   "id": "screen-cleaner",
+   "nome": "Screen Cleaner",
+   "geracao": 8
+  },
+  {
+   "id": "steely-spirit",
+   "nome": "Steely Spirit",
+   "geracao": 8
+  },
+  {
+   "id": "perish-body",
+   "nome": "Perish Body",
+   "geracao": 8
+  },
+  {
+   "id": "wandering-spirit",
+   "nome": "Wandering Spirit",
+   "geracao": 8
+  },
+  {
+   "id": "gorilla-tactics",
+   "nome": "Gorilla Tactics",
+   "geracao": 8
+  },
+  {
+   "id": "neutralizing-gas",
+   "nome": "Neutralizing Gas",
+   "geracao": 8
+  },
+  {
+   "id": "pastel-veil",
+   "nome": "Pastel Veil",
+   "geracao": 8
+  },
+  {
+   "id": "hunger-switch",
+   "nome": "Hunger Switch",
+   "geracao": 8
+  },
+  {
+   "id": "quick-draw",
+   "nome": "Quick Draw",
+   "geracao": 8
+  },
+  {
+   "id": "unseen-fist",
+   "nome": "Unseen Fist",
+   "geracao": 8
+  },
+  {
+   "id": "curious-medicine",
+   "nome": "Curious Medicine",
+   "geracao": 8
+  },
+  {
+   "id": "transistor",
+   "nome": "Transistor",
+   "geracao": 8
+  },
+  {
+   "id": "dragons-maw",
+   "nome": "Dragon’s Maw",
+   "geracao": 8
+  },
+  {
+   "id": "chilling-neigh",
+   "nome": "Chilling Neigh",
+   "geracao": 8
+  },
+  {
+   "id": "grim-neigh",
+   "nome": "Grim Neigh",
+   "geracao": 8
+  },
+  {
+   "id": "as-one-glastrier",
+   "nome": "As One",
+   "geracao": 8
+  },
+  {
+   "id": "as-one-spectrier",
+   "nome": "As One",
+   "geracao": 8
+  },
+  {
+   "id": "lingering-aroma",
+   "nome": "Lingering Aroma",
+   "geracao": 9
+  },
+  {
+   "id": "seed-sower",
+   "nome": "Seed Sower",
+   "geracao": 9
+  },
+  {
+   "id": "thermal-exchange",
+   "nome": "Thermal Exchange",
+   "geracao": 9
+  },
+  {
+   "id": "anger-shell",
+   "nome": "Anger Shell",
+   "geracao": 9
+  },
+  {
+   "id": "purifying-salt",
+   "nome": "Purifying Salt",
+   "geracao": 9
+  },
+  {
+   "id": "well-baked-body",
+   "nome": "Well-Baked Body",
+   "geracao": 9
+  },
+  {
+   "id": "wind-rider",
+   "nome": "Wind Rider",
+   "geracao": 9
+  },
+  {
+   "id": "guard-dog",
+   "nome": "Guard Dog",
+   "geracao": 9
+  },
+  {
+   "id": "rocky-payload",
+   "nome": "Rocky Payload",
+   "geracao": 9
+  },
+  {
+   "id": "wind-power",
+   "nome": "Wind Power",
+   "geracao": 9
+  },
+  {
+   "id": "zero-to-hero",
+   "nome": "Zero to Hero",
+   "geracao": 9
+  },
+  {
+   "id": "commander",
+   "nome": "Commander",
+   "geracao": 9
+  },
+  {
+   "id": "electromorphosis",
+   "nome": "Electromorphosis",
+   "geracao": 9
+  },
+  {
+   "id": "protosynthesis",
+   "nome": "Protosynthesis",
+   "geracao": 9
+  },
+  {
+   "id": "quark-drive",
+   "nome": "Quark Drive",
+   "geracao": 9
+  },
+  {
+   "id": "good-as-gold",
+   "nome": "Good as Gold",
+   "geracao": 9
+  },
+  {
+   "id": "vessel-of-ruin",
+   "nome": "Vessel of Ruin",
+   "geracao": 9
+  },
+  {
+   "id": "sword-of-ruin",
+   "nome": "Sword of Ruin",
+   "geracao": 9
+  },
+  {
+   "id": "tablets-of-ruin",
+   "nome": "Tablets of Ruin",
+   "geracao": 9
+  },
+  {
+   "id": "beads-of-ruin",
+   "nome": "Beads of Ruin",
+   "geracao": 9
+  },
+  {
+   "id": "orichalcum-pulse",
+   "nome": "Orichalcum Pulse",
+   "geracao": 9
+  },
+  {
+   "id": "hadron-engine",
+   "nome": "Hadron Engine",
+   "geracao": 9
+  },
+  {
+   "id": "opportunist",
+   "nome": "Opportunist",
+   "geracao": 9
+  },
+  {
+   "id": "cud-chew",
+   "nome": "Cud Chew",
+   "geracao": 9
+  },
+  {
+   "id": "sharpness",
+   "nome": "Sharpness",
+   "geracao": 9
+  },
+  {
+   "id": "supreme-overlord",
+   "nome": "Supreme Overlord",
+   "geracao": 9
+  },
+  {
+   "id": "costar",
+   "nome": "Costar",
+   "geracao": 9
+  },
+  {
+   "id": "toxic-debris",
+   "nome": "Toxic Debris",
+   "geracao": 9
+  },
+  {
+   "id": "armor-tail",
+   "nome": "Armor Tail",
+   "geracao": 9
+  },
+  {
+   "id": "earth-eater",
+   "nome": "Earth Eater",
+   "geracao": 9
+  },
+  {
+   "id": "mycelium-might",
+   "nome": "Mycelium Might",
+   "geracao": 9
+  },
+  {
+   "id": "minds-eye",
+   "nome": "Mind’s Eye",
+   "geracao": 9
+  },
+  {
+   "id": "supersweet-syrup",
+   "nome": "Supersweet Syrup",
+   "geracao": 9
+  },
+  {
+   "id": "hospitality",
+   "nome": "Hospitality",
+   "geracao": 9
+  },
+  {
+   "id": "toxic-chain",
+   "nome": "Toxic Chain",
+   "geracao": 9
+  },
+  {
+   "id": "embody-aspect",
+   "nome": "Embody Aspect",
+   "geracao": 9
+  },
+  {
+   "id": "tera-shift",
+   "nome": "Tera Shift",
+   "geracao": 9
+  },
+  {
+   "id": "tera-shell",
+   "nome": "Tera Shell",
+   "geracao": 9
+  },
+  {
+   "id": "teraform-zero",
+   "nome": "Teraform Zero",
+   "geracao": 9
+  },
+  {
+   "id": "poison-puppeteer",
+   "nome": "Poison Puppeteer",
+   "geracao": 9
+  },
+  {
+   "id": "piercing-drill",
+   "nome": "Piercing Drill",
+   "geracao": 9
+  },
+  {
+   "id": "dragonize",
+   "nome": "Dragonize",
+   "geracao": 9
+  },
+  {
+   "id": "mega-sol",
+   "nome": "Mega Sol",
+   "geracao": 9
+  },
+  {
+   "id": "spicy-spray",
+   "nome": "Spicy Spray",
+   "geracao": 9
+  },
+  {
+   "id": "eelevate",
+   "nome": "Eelevate",
+   "geracao": 9
+  },
+  {
+   "id": "fire-mane",
+   "nome": "Fire Mane",
+   "geracao": 9
+  },
+  {
+   "id": "aura-guard",
+   "nome": "Aura Guard",
+   "geracao": 9
+  },
+  {
+   "id": "special-order",
+   "nome": "Special Order",
+   "geracao": 9
+  }
+ ]
+}

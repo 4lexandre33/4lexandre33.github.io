@@ -6,12 +6,12 @@ Gerada por `tools/desenvolvimento/inventario.mjs` e `gerar-relatorios.mjs`.
 
 | Indicador | Auditoria anterior | Agora |
 |---|---:|---:|
-| Módulos JavaScript | — | 278 |
-| Linhas dos módulos | 16.650 | 33.730 |
-| Tamanho de obra.js | 175 KB | 10 KB |
-| Módulos no caminho da geração (alcançáveis de obra.js) | — | 106 |
+| Módulos JavaScript | — | 280 |
+| Linhas dos módulos | 16.650 | 33.885 |
+| Tamanho de obra.js | 175 KB | 10.3 KB |
+| Módulos no caminho da geração (alcançáveis de obra.js) | — | 111 |
 
-Módulos fora do caminho da geração (usados pela análise de texto do site, pela API ou sem uso): ablacao.js, alinhamento-semantico.js, alma-corpo.js, analiseobra.js, armazenamento.js, arvore.js, assistente-importacao.js, atos-de-fala.js, autoridade.js, avaliacao-humana.js, backup-obra.js, benchmark-agencia.js, benchmark-literario.js, biblioteca.js, busca-hibrida.js, cadeia-causal.js, cadeia-narrativa.js, calibracao-humana.js, camadas-canone.js, camadas-tabelas-lexico.js, camadas-tabelas.js, camadas.js, canone-base.js, canone-compilar.js, canone.js, casar.js, catalogo.js, catalogos/bibliotecas.js, centering.js, classes.js, comandos-revisao.js, combinacoes.js, comparar-fatos-texto.js, composicao-dados.js, composicao.js, conceitos-novos.js, confianca-gradual.js, confirmacao.js, confronto-texto.js, conjugar.js, contagem.js, continuidade.js, contratos-canonicos.js, contratos-mn.js, contratos.js, conversao-universos.js, correferencia.js, curvas-genero.js, dados/calibracao-humana.js, dados/camadas-composicao.js, dados/gatilhos-g0g1.js, dados/gatilhos-g2.js, dados/valencias-2.js, dados/valencias.js, decisao-acessivel.js, deliberacao-bdi.js, detectores/index.js, diagnostico-obra.js, diferidos.js, direcao-retroalimentada.js, diversidade-niveis.js, dramaturgia.js, edicao-ramo.js, emergencia.js, emocao-avaliada.js, emocoes-multitemporais.js, emocoes.js, entidades.js, epistemico.js, equivalencia-texto.js, escala-semantica.js, estrutura.js, eventos.js, expressao-referencial.js, fabula-discurso.js, faccoes.js, ficha-personagem.js, ficha.js, fidelidade.js, fila-fora-de-cena.js, final-autoral.js, fora-de-cena.js, frames.js, funcao-cena.js, futuros-alternativos.js, gatilhos.js, gramatica.js, guarda-canonica.js, historia-fato.js, htn-niveis.js, htn-operadores.js, index-mn.js, index.js, indice-frio.js, inferencia.js, informacao-leitor.js, inspetor-obra.js, intencoes.js, intercambio-obra.js, interesse-janelas.js, ipocl.js, kb-conceitos.js, leitorseres.js, lexico-grande.js, lexico.js, lote-duravel.js, lote-editorial.js, lote-worker-alvo.js, lote-worker.js, lotes.js, memoria-contratos.js, memoria-leitor.js, memoria-niveis.js, mente-motivacional.js, modelos-json.js, ngramas-kn.js, niveis-detalhe.js, obrigacoes-futuras.js, observabilidade.js, opcoes-ambiente.js, operadores-criativos.js, oracao.js, orcamento-memoria.js, ordem-relato.js, pacote-editorial.js, pcfg.js, perfil-editorial.js, perfil-linguistico.js, perfis-estilo.js, perfis-extensos.js, perfis-piloto.js, pergunta-resposta.js, personagens.js, perspectivas.js, planejador.js, plano-hierarquico.js, planos-concorrentes.js, preparacao-pagamento.js, preprocessar.js, previa-impacto.js, previsao-transmigrado.js, progressao-poder.js, projecao-custo.js, projecoes-incrementais.js, proposicoes.js, re.js, recuperacao-cena.js, recuperacao-hibrida.js, registro.js, reparo.js, repeticao-situacao.js, replanejamento.js, resumos-reversiveis.js, retcon.js, revisao-discursiva.js, segmentar.js, sentido.js, sentidos.js, subtexto.js, subtramas.js, sugestoes.js, taxonomia3.js, temporal.js, tipos.js, transferencia.js, valencia.js, verificadores.js, viagem-mundos.js, vida-emocional.js, vinculo-frases.js, viradas-obra.js, voz-interlocutor.js.
+Módulos fora do caminho da geração (usados pela análise de texto do site, pela API ou sem uso): ablacao.js, alinhamento-semantico.js, alma-corpo.js, analiseobra.js, armazenamento.js, arvore.js, assistente-importacao.js, atos-de-fala.js, autoridade.js, avaliacao-humana.js, backup-obra.js, benchmark-agencia.js, benchmark-literario.js, biblioteca.js, busca-hibrida.js, cadeia-causal.js, calibracao-humana.js, camadas-canone.js, camadas-tabelas-lexico.js, camadas-tabelas.js, camadas.js, canone-base.js, canone-compilar.js, canone-crossover.js, canone.js, casar.js, catalogo.js, catalogos/bibliotecas.js, centering.js, classes.js, comandos-revisao.js, combinacoes.js, comparar-fatos-texto.js, composicao-dados.js, composicao.js, conceitos-novos.js, confianca-gradual.js, confirmacao.js, confronto-texto.js, conjugar.js, contagem.js, continuidade.js, contratos-canonicos.js, contratos-mn.js, contratos.js, conversao-universos.js, correferencia.js, curvas-genero.js, dados/calibracao-humana.js, dados/camadas-composicao.js, dados/valencias-2.js, dados/valencias.js, decisao-acessivel.js, deliberacao-bdi.js, detectores/index.js, diagnostico-obra.js, diferidos.js, direcao-retroalimentada.js, diversidade-niveis.js, dramaturgia.js, edicao-ramo.js, emergencia.js, emocao-avaliada.js, emocoes-multitemporais.js, emocoes.js, entidades.js, epistemico.js, equivalencia-texto.js, escala-semantica.js, estrutura.js, eventos.js, expressao-referencial.js, fabula-discurso.js, faccoes.js, ficha-personagem.js, ficha.js, fidelidade.js, fila-fora-de-cena.js, final-autoral.js, fora-de-cena.js, frames.js, funcao-cena.js, futuros-alternativos.js, gramatica.js, guarda-canonica.js, historia-fato.js, htn-niveis.js, htn-operadores.js, index-mn.js, index.js, indice-frio.js, inferencia.js, informacao-leitor.js, inspetor-obra.js, intencoes.js, intercambio-obra.js, interesse-janelas.js, ipocl.js, kb-conceitos.js, leitorseres.js, lexico-grande.js, lexico.js, lote-duravel.js, lote-editorial.js, lote-worker-alvo.js, lote-worker.js, lotes.js, memoria-contratos.js, memoria-leitor.js, memoria-niveis.js, mente-motivacional.js, modelos-json.js, ngramas-kn.js, niveis-detalhe.js, obrigacoes-futuras.js, observabilidade.js, opcoes-ambiente.js, operadores-criativos.js, oracao.js, orcamento-memoria.js, ordem-relato.js, pacote-editorial.js, pcfg.js, perfil-editorial.js, perfil-linguistico.js, perfis-estilo.js, perfis-extensos.js, perfis-piloto.js, pergunta-resposta.js, personagens.js, perspectivas.js, planejador.js, plano-hierarquico.js, planos-concorrentes.js, preparacao-pagamento.js, preprocessar.js, previa-impacto.js, previsao-transmigrado.js, progressao-poder.js, projecao-custo.js, projecoes-incrementais.js, proposicoes.js, re.js, recuperacao-cena.js, recuperacao-hibrida.js, registro.js, reparo.js, repeticao-situacao.js, replanejamento.js, resumos-reversiveis.js, retcon.js, revisao-discursiva.js, segmentar.js, sentido.js, sentidos.js, subtexto.js, subtramas.js, sugestoes.js, taxonomia3.js, temporal.js, tipos.js, transferencia.js, valencia.js, verificadores.js, viagem-mundos.js, vida-emocional.js, vinculo-frases.js, viradas-obra.js, voz-interlocutor.js.
 
 ## Módulos
 
@@ -81,18 +81,18 @@ Módulos fora do caminho da geração (usados pela análise de texto do site, pe
 | temas.js | 177 | 12.2 | 4 | 4 | sim | Temas e motivos (seção 71 · P07-G-01). |
 | fora-de-cena.js | 173 | 13.7 | 1 | 1 | não | Motor narrativo — v4.42 · P05-H: simulação fora de cena com agendamento (seção 53). |
 | criterios.js | 170 | 14.1 | 7 | 9 | sim | Critérios de avaliação (seção 144, P18-A-02) — separados das fontes motivacionais. |
+| enredo-generico.js | 170 | 22.1 | 2 | 2 | sim | Motor narrativo — v4.45 · BUG-024: enredo genérico, sem o esqueleto do piloto. |
 | psicologia.js | 170 | 13.9 | 10 | 4 | sim | Motor narrativo — v4.37 · P05-C: psicologia computacional multicamadas (seções 47 e 48). |
 | emocoes.js | 167 | 13.5 | 2 | 2 | não | Leitor de emoções, motivos, gatilhos, oposição, obstáculos e necessidade em QUALQUER texto (Parte 23, faixa 161). |
 | catalogo.js | 166 | 15.5 | 4 | 4 | não | Catálogo do mundo narrativo: o que existe na história, por categoria e subtipo. |
 | pontuacao.js | 165 | 17.8 | 10 | 6 | sim | Fase 7 · pontuação multidimensional (seção 50), restrições obrigatórias (49) e calibração das métricas. |
-| canone-base.js | 162 | 16.5 | 14 | 3 | não | Motor narrativo — CA-C01, CA-C05, CA-C07: base canônica por franquia (formato 1). |
+| canone-base.js | 162 | 16.5 | 14 | 4 | não | Motor narrativo — CA-C01, CA-C05, CA-C07: base canônica por franquia (formato 1). |
 | agentes-base.js | 161 | 14 | 7 | 5 | sim | Motor narrativo — v5.47 · P15-A-01: a base de agentes.js (tabelas e auxiliares do nível do módulo), separada |
 | analiseobra.js | 161 | 10.1 | 4 | 2 | não | Motor narrativo — v1.7 · Análise da obra (forma + narratologia). |
 | fabula-discurso.js | 159 | 14.1 | 6 | 1 | não | Motor narrativo — v4.49 · P08-A: separação entre fábula e discurso (seção 73). |
 | lexico.js | 159 | 9.6 | 24 | 6 | não | Listas de palavras usadas pelas heurísticas (português do Brasil). |
 | casar.js | 158 | 6.2 | 4 | 1 | não | Casa uma frase com a biblioteca: palavras, formas verbais e locuções de várias palavras. |
-| enredo-generico.js | 157 | 19.8 | 2 | 2 | sim | Motor narrativo — v4.45 · BUG-024: enredo genérico, sem o esqueleto do piloto. |
-| obra.js | 147 | 10 | 5 | 6 | sim | MN-H09: palavras do corpo do capítulo (sem a linha do título), contadas no texto final, depois da revisão. |
+| obra.js | 150 | 10.3 | 5 | 6 | sim | MN-H09: palavras do corpo do capítulo (sem a linha do título), contadas no texto final, depois da revisão. |
 | deliberador.js | 146 | 12.4 | 11 | 4 | sim | Deliberador único (seção 147, P18-D-01): o mesmo caminho de decisão para personagem, criatura, agente coletivo e narrador. |
 | htn-niveis.js | 146 | 13.7 | 5 | 1 | não | Motor narrativo — v4.39 · P06-A: planejamento hierárquico em níveis, com horizonte móvel (seção 55). |
 | fontes.js | 143 | 17.7 | 6 | 10 | sim | Fontes motivacionais (seção 144, P18-A-01) — O QUE move o agente; o COMO ele julga fica em criterios.js. |
@@ -100,8 +100,8 @@ Módulos fora do caminho da geração (usados pela análise de texto do site, pe
 | recuperacao-hibrida.js | 141 | 10.1 | 5 | 1 | não | Motor narrativo — v4.31 · P04-B: recuperação associativa híbrida (léxica, semântica, estrutural e causal). |
 | leitor-informacional.js | 139 | 12.4 | 9 | 3 | sim | O que o leitor espera de uma tentativa em cada fase do arco (antes de ver o que acontece nele). |
 | obra-capitulo-04.js | 138 | 27.6 | 3 | 1 | sim | Motor narrativo — v5.47 · P15-A-01: obra-capitulo-04 — parte de gerarObra (obra.js), movida para um módulo próprio. |
-| cadeia-narrativa.js | 136 | 14.2 | 13 | 2 | não | Motor narrativo — CA-A02 e CA-A03: a cadeia causal narrativa (análise em docs/desenvolvimento/ANALISE_CADEIA_CAUSAL.md). |
-| gatilhos.js | 136 | 10.7 | 4 | 3 | não | Motor narrativo — CA-B01 e CA-B05: gatilhos em níveis, do abstrato ao concreto. |
+| cadeia-narrativa.js | 136 | 14.2 | 13 | 3 | sim | Motor narrativo — CA-A02 e CA-A03: a cadeia causal narrativa (análise em docs/desenvolvimento/ANALISE_CADEIA_CAUSAL.md). |
+| gatilhos.js | 136 | 10.8 | 4 | 5 | sim | Motor narrativo — CA-B01 e CA-B05: gatilhos em níveis, do abstrato ao concreto. |
 | diretor.js | 134 | 11.1 | 10 | 4 | sim | O narrador como diretor dramático (seção 150, P18-G-01). |
 | obstaculos.js | 128 | 13.4 | 5 | 4 | sim | Obstáculos passivos, oposição ativa e gatilhos (Parte 23, faixas 156–158). |
 | porques.js | 128 | 8.8 | 9 | 6 | sim | Cadeias de porquês (seção 145, P18-B-01): toda intenção voluntária tem um motivo, e todo motivo tem motivo, até uma raiz. |
@@ -119,6 +119,7 @@ Módulos fora do caminho da geração (usados pela análise de texto do site, pe
 | preprocessar.js | 112 | 4.3 | 6 | 8 | não | T6 · Pré-processamento: palavras, tempos verbais e personagens. |
 | perguntas-narrativas.js | 110 | 12.3 | 3 | 3 | sim | Atualiza o registro depois do capítulo `cap`. `arcos`: os do registro de arcos (exportados, com perguntas); `objetivo(id)`: |
 | planejador.js | 109 | 8.4 | 5 | 1 | não | Motor narrativo — v4.23 · P05-B · planejador A* sobre os operadores declarativos da linguagem de ações. |
+| canone-crossover.js | 108 | 11.2 | 3 | 1 | não | Motor narrativo — CA-G01 e CA-G02: compatibilidade entre sistemas de poder e compilação de crossover. |
 | pacote-v2.js | 107 | 12 | 5 | 3 | sim | Motor narrativo — MN-C01: formato 2 do pacote de universo (entrada externa versionada) e conversor do formato 1. |
 | lote-duravel.js | 104 | 13.4 | 2 | 2 | não | Motor narrativo — MN-M03: lote durável. Arquivos externos são gravados com nome versionado (nunca por cima da versão |
 | metas.js | 103 | 9.5 | 6 | 4 | sim | Parte 29 · objetivos com peso, aposta e urgência; oposição com papéis e objetivos próprios; ponto de vista. |
@@ -130,16 +131,16 @@ Módulos fora do caminho da geração (usados pela análise de texto do site, pe
 | inferencia.js | 99 | 7.7 | 3 | 1 | não | Motor narrativo — v4.13 · Motor de inferência com justificativa (P03-F, seção 36 da especificação mestra). |
 | atributos.js | 98 | 8.7 | 7 | 4 | sim | Registro de atributos em famílias, declarado em dados (seção 152, P18-I-01). |
 | catalogos/vocab.js | 97 | 11.7 | 4 | 2 | sim | Vocabulário curado dos catálogos (Parte 24, C4–C7). Escrito para o motor: palavras comuns, com gênero e número, |
-| canone-compilar.js | 95 | 12.7 | 1 | 1 | não | Motor narrativo — CA-C04 e CA-C06: compilar a base canônica de uma franquia num pacote jogável. |
+| canone-compilar.js | 95 | 12.7 | 1 | 2 | não | Motor narrativo — CA-C04 e CA-C06: compilar a base canônica de uma franquia num pacote jogável. |
 | teoria-mente.js | 95 | 7.3 | 2 | 3 | sim | Motor narrativo — v4.41 · P05-E: teoria da mente configurável (crenças sobre crenças, seção 50). |
 | conjugar.js | 94 | 6.5 | 3 | 7 | não | L3 · Conjugador simples do português (o suficiente para reconhecer verbos na narração). |
 | memoria-leitor.js | 94 | 7.6 | 3 | 1 | não | Motor narrativo — v4.33 · P04-E: memória do leitor. |
 | perfil-linguistico.js | 94 | 8.1 | 6 | 1 | não | Motor narrativo — v5.43 · P10-D-01: perfil linguístico por personagem. |
 | catalogos/bibliotecas.js | 92 | 9 | 8 | 1 | não | Motor narrativo — v5.32 · KB-D-01: bibliotecas de situações, conflitos e dilemas com pré-condições. |
 | obra-capitulo-06.js | 91 | 16 | 4 | 1 | sim | Motor narrativo — v5.47 · P15-A-01: obra-capitulo-06 — parte de gerarObra (obra.js), movida para um módulo próprio. |
+| index-mn.js | 90 | 8.4 | 0 | 1 | não | Motor narrativo — exportações do programa MN (separadas do index.js para manter cada arquivo abaixo de 60 KB). |
 | taxonomia3.js | 90 | 5.7 | 5 | 2 | não | Terceiro nível da taxonomia: subtipos dos subtipos. |
 | consolidacao.js | 89 | 8.5 | 4 | 3 | sim | Motor narrativo — v4.30 · P04-C: consolidação em níveis (cena → capítulo → arco → saga → obra). |
-| index-mn.js | 88 | 8.2 | 0 | 1 | não | Motor narrativo — exportações do programa MN (separadas do index.js para manter cada arquivo abaixo de 60 KB). |
 | contratos-mn.js | 87 | 8.6 | 7 | 2 | não | Motor narrativo — MN-A05: contratos de domínio (Evento, Estado, Cena, Plano, Fato, Capítulo, Salvo) com validação de |
 | catalogos/esquema.js | 83 | 5 | 2 | 1 | sim | Motor de catálogos por esquema (Parte 24, faixa 167). |
 | revisao-discursiva.js | 83 | 6.9 | 5 | 1 | não | Motor narrativo — v5.46 · P11-D-01: revisão discursiva (ordem, foco, transições). |
@@ -237,6 +238,7 @@ Módulos fora do caminho da geração (usados pela análise de texto do site, pe
 | resumos-reversiveis.js | 30 | 2.5 | 2 | 1 | não | Motor narrativo — MN-E05: resumo reversível e esquecimento sem perda. |
 | vinculo-frases.js | 30 | 3.6 | 1 | 1 | não | Motor narrativo — MN-H02: cada frase vinculada ao que a autoriza. Tipos: 'fato' (aponta eventos confirmados), |
 | confronto-texto.js | 29 | 3.6 | 1 | 1 | não | Motor narrativo — MN-J02: confronta o texto de cada capítulo com a projeção do registro confirmado (núcleo). |
+| gatilhos-diario.js | 29 | 2 | 1 | 2 | sim | Motor narrativo — CA-B06: o diário da obra registra, para cada evento motivado, o gatilho do catálogo e o nível dele. |
 | retcon.js | 29 | 2.7 | 0 | 2 | não | Motor narrativo — MN-D09: cânone validado no registro confirmado (o diário durável, não o estado em memória) e |
 | universos.js | 29 | 1.8 | 2 | 3 | sim | Motor narrativo — v1.6 · Bancos por universo (dados). |
 | orcamento-memoria.js | 28 | 2.2 | 1 | 1 | não | Motor narrativo — MN-L04: orçamento de memória sobre caches, filas, busca e simulação. |
@@ -287,10 +289,10 @@ Módulos fora do caminho da geração (usados pela análise de texto do site, pe
 | dados/colocacoes.js | 6 | 32.2 | 3 | 2 | sim |  |
 | perfis-piloto.js | 5 | 0.2 | 1 | 1 | não | Compatibilidade: os perfis do elenco do piloto, lidos dos dados do universo (universos/jujutsu/perfis.json). |
 | dados/calibracao-humana.js | 4 | 1.2 | 1 | 0 | não |  |
-| dados/gatilhos-g0g1.js | 4 | 41.3 | 2 | 1 | não |  |
+| dados/gatilhos-g0g1.js | 4 | 41.3 | 2 | 1 | sim |  |
 | dados/valencias.js | 4 | 39.8 | 1 | 1 | não |  |
 | dados/camadas-composicao.js | 3 | 1.9 | 1 | 1 | não |  |
-| dados/gatilhos-g2.js | 3 | 32.9 | 1 | 1 | não |  |
+| dados/gatilhos-g2.js | 3 | 32.9 | 1 | 1 | sim |  |
 | dados/pacotes.js | 3 | 30.2 | 1 | 4 | sim |  |
 | dados/preferencias-calibradas.js | 3 | 0.2 | 1 | 1 | sim |  |
 | dados/valencias-2.js | 3 | 39.7 | 1 | 1 | não |  |
@@ -578,7 +580,7 @@ Módulos fora do caminho da geração (usados pela análise de texto do site, pe
 | CA-B03 | Catálogo G1: situações arquetípicas que valem em qualquer história | undefined | concluida |
 | CA-B04 | Catálogo G2: gêneros e tropos (transmigração, reencarnação, isekai, inserção, batalha, torneio, mecha, horror de sobrevivência, jogo mortal, monstros parceiros, duelo de cartas, espionagem, romance) | undefined | concluida |
 | CA-B05 | Operações: generalizar, concretizar pelo universo, transpor para outro universo (crossover) e sugerir pelo estado | undefined | concluida |
-| CA-B06 | Gerador aceita gatilho do catálogo e o diário registra o nível | undefined | pendente |
+| CA-B06 | Gerador aceita gatilho do catálogo e o diário registra o nível | undefined | concluida |
 | CA-C01 | Formato da base canônica por franquia (manifesto, continuidades, canonicidade, módulos) com validador, integridade referencial e fonte por afirmação | undefined | concluida |
 | CA-C02 | Ferramentas de ingestão com registro de fonte e normalização de nomes (pt-BR e original) | undefined | concluida |
 | CA-C03 | Cobertura medida por franquia nos níveis A (núcleo), B (aprofundado) e C (exaustivo) | undefined | concluida |
@@ -666,19 +668,19 @@ Módulos fora do caminho da geração (usados pela análise de texto do site, pe
 | CA-E38 | Aprofundar Astra Lost in Space: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | pendente |
 | CA-E39 | Aprofundar Chobits: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | pendente |
 | CA-E40 | Aprofundar Fullmetal Alchemist: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | pendente |
-| CA-F01 | Pokémon: todas as espécies e formas (tipos, geração, evoluções, região) e o enredo de cada jogo principal | undefined | pendente |
-| CA-F02 | Pokémon: golpes, habilidades, tabela de tipos e itens-chave | undefined | pendente |
+| CA-F01 | Pokémon: todas as espécies e formas (tipos, geração, evoluções, região) e o enredo de cada jogo principal | undefined | concluida |
+| CA-F02 | Pokémon: golpes, habilidades, tabela de tipos e itens-chave | undefined | concluida |
 | CA-F03 | Digimon: espécies, níveis de evolução e atributos do elenco das séries | undefined | pendente |
-| CA-F04 | Catálogos de poderes: frutas do diabo, Stands, zanpakutō, individualidades, técnicas e kekkei genkai, Nen, grimórios, respirações | undefined | pendente |
+| CA-F04 | Catálogos de poderes: frutas do diabo, Stands, zanpakutō, individualidades, técnicas e kekkei genkai, Nen, grimórios, respirações | undefined | concluida |
 | CA-F05 | Yu-Gi-Oh!: cartas e arquétipos usados pelos personagens e as regras de duelo de cada era | undefined | pendente |
-| CA-F06 | Lord of Mysteries: os 22 caminhos e suas sequências, artefatos selados e divindades | undefined | pendente |
+| CA-F06 | Lord of Mysteries: os 22 caminhos e suas sequências, artefatos selados e divindades | undefined | concluida |
 | CA-F07 | Glossário pt-BR e original de todas as franquias (nomes oficiais no Brasil quando existirem) | undefined | pendente |
 | CA-F08 | Índice das cosmologias: do início dos tempos de cada franquia lado a lado | undefined | concluida |
 | CA-G01 | Matriz de compatibilidade dos sistemas de poder entre as franquias e regras de conversão padrão | undefined | concluida |
 | CA-G02 | Compilar crossover de duas ou mais franquias (ponto de corte em cada, relógios, conversões e pontes canônicas) | undefined | concluida |
 | CA-G03 | Gerar um capítulo de transmigração ou reencarnação em cada franquia | undefined | concluida |
-| CA-G04 | Demonstração: um viajante atravessa três franquias com continuidade | undefined | pendente |
-| CA-G05 | Gatilhos de nível G3/G4 das franquias movendo os personagens no gerador | undefined | pendente |
+| CA-G04 | Demonstração: um viajante atravessa três franquias com continuidade | undefined | concluida |
+| CA-G05 | Gatilhos de nível G3/G4 das franquias movendo os personagens no gerador | undefined | concluida |
 | CA-H01 | Auditoria de amostra das afirmações contra as fontes citadas, feita por um revisor separado | undefined | pendente |
 | CA-H02 | Consistência temporal e de estado (ninguém age depois de morto, idades possíveis, afiliações sem sobreposição) | undefined | pendente |
 | CA-H03 | Relatório final de cobertura por franquia e nível, com as lacunas | undefined | pendente |

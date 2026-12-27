@@ -2,7 +2,7 @@
  "eventos": [
   {
    "id": "ev-divergencia",
-   "titulo": "a história de Astra se separa da Terra; as Arcas partem para achar mundos habitáveis",
+   "titulo": "a história de Astra se separa da Terra depois da Crise dos Mísseis; as Arcas partem para achar mundos habitáveis",
    "ordem": 1,
    "era": "era-divergencia",
    "participantes": [],
@@ -18,12 +18,12 @@
   },
   {
    "id": "ev-seira",
-   "titulo": "Mark Vix assassina a princesa Seira",
+   "titulo": "a princesa Seira cai em coma depois de ser empurrada por um guarda",
    "ordem": 2,
    "era": "era-clones",
    "participantes": [
-    "mark-vix",
-    "seira"
+    "seira",
+    "charce"
    ],
    "causas": [
     "ev-divergencia"
@@ -31,13 +31,7 @@
    "gatilhos": [
     "assassinato-testemunhado"
    ],
-   "muda": [
-    {
-     "personagem": "seira",
-     "campo": "vivo",
-     "valor": false
-    }
-   ],
+   "muda": [],
    "fontes": [
     "wp-astra"
    ]
@@ -69,9 +63,32 @@
    ]
   },
   {
-   "id": "ev-esfera",
-   "titulo": "no acampamento planetário em McPa, uma esfera de luz manda nove alunos a 5.012 anos-luz; eles acham uma nave abandonada e a chamam de Astra",
+   "id": "ev-espacoporto",
+   "titulo": "no espaçoporto, Kanata recupera a bolsa roubada de Aries",
    "ordem": 10,
+   "era": "era-viagem",
+   "participantes": [
+    "kanata",
+    "aries"
+   ],
+   "causas": [
+    "ev-seira",
+    "ev-finn"
+   ],
+   "gatilhos": [
+    "encontro"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-astra"
+   ],
+   "arco": "arco-mcpa-vilavurs",
+   "lugar": "mcpa"
+  },
+  {
+   "id": "ev-esfera",
+   "titulo": "em McPa, uma esfera de luz leva os nove alunos ao espaço profundo, onde acham uma nave abandonada",
+   "ordem": 11,
    "era": "era-viagem",
    "participantes": [
     "kanata",
@@ -85,8 +102,7 @@
     "yunhua"
    ],
    "causas": [
-    "ev-seira",
-    "ev-finn"
+    "ev-espacoporto"
    ],
    "gatilhos": [
     "astra-lost-in-space:nave-perdida",
@@ -96,20 +112,44 @@
    "fontes": [
     "wp-astra"
    ],
-   "arco": "arco-perdidos",
+   "arco": "arco-mcpa-vilavurs",
    "lugar": "mcpa"
   },
   {
-   "id": "ev-capitao",
-   "titulo": "Aries quase se perde no espaço e Kanata é eleito capitão",
-   "ordem": 11,
+   "id": "ev-corrente",
+   "titulo": "sem combustível, Kanata salva Aries e os outros formam uma corrente humana para puxá-los a bordo",
+   "ordem": 12,
    "era": "era-viagem",
    "participantes": [
     "kanata",
-    "aries"
+    "aries",
+    "zack",
+    "charce"
    ],
    "causas": [
     "ev-esfera"
+   ],
+   "gatilhos": [
+    "sacrificio-por-ele"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-astra"
+   ],
+   "arco": "arco-mcpa-vilavurs",
+   "lugar": "nave-astra"
+  },
+  {
+   "id": "ev-capitao",
+   "titulo": "Zack descobre que estão a 5.012 anos-luz; elegem Kanata capitão e chamam a nave de Astra",
+   "ordem": 13,
+   "era": "era-viagem",
+   "participantes": [
+    "kanata",
+    "zack"
+   ],
+   "causas": [
+    "ev-corrente"
    ],
    "gatilhos": [
     "ascensao-ao-poder",
@@ -119,21 +159,45 @@
    "fontes": [
     "wp-astra"
    ],
-   "arco": "arco-perdidos",
+   "arco": "arco-mcpa-vilavurs",
    "lugar": "nave-astra"
   },
   {
-   "id": "ev-sabotagem",
-   "titulo": "reabastecendo em Vilavurs, Shummoor e Arispade, eles descobrem que alguém sabotou a comunicação",
-   "ordem": 12,
+   "id": "ev-funicia-resgate",
+   "titulo": "em Vilavurs, uma fera alada leva Funicia e Kanata a resgata; Quitterie e Funicia fazem as pazes",
+   "ordem": 14,
    "era": "era-viagem",
    "participantes": [
     "kanata",
-    "zack",
+    "funicia",
+    "quitterie",
     "luca"
    ],
    "causas": [
     "ev-capitao"
+   ],
+   "gatilhos": [
+    "sequestro",
+    "reconciliacao"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-astra"
+   ],
+   "arco": "arco-mcpa-vilavurs",
+   "lugar": "vilavurs"
+  },
+  {
+   "id": "ev-sabotagem",
+   "titulo": "Zack conta a Kanata que a comunicação da Astra foi sabotada por alguém a bordo",
+   "ordem": 15,
+   "era": "era-viagem",
+   "participantes": [
+    "zack",
+    "kanata"
+   ],
+   "causas": [
+    "ev-funicia-resgate"
    ],
    "gatilhos": [
     "astra-lost-in-space:assassino-entre-nos",
@@ -143,20 +207,180 @@
    "fontes": [
     "wp-astra"
    ],
-   "arco": "arco-perdidos",
+   "arco": "arco-mcpa-vilavurs",
+   "lugar": "vilavurs"
+  },
+  {
+   "id": "ev-homem-oculos",
+   "titulo": "em Shummoor, Funicia conta que um homem de óculos escuros arranjou a adoção dela; Kanata suspeita de um plano para matar todos",
+   "ordem": 20,
+   "era": "era-viagem",
+   "participantes": [
+    "funicia",
+    "kanata"
+   ],
+   "causas": [
+    "ev-sabotagem"
+   ],
+   "gatilhos": [
+    "astra-lost-in-space:historia-oculta",
+    "misterio"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-astra"
+   ],
+   "arco": "arco-shummoor",
+   "lugar": "shummoor"
+  },
+  {
+   "id": "ev-ulgar-suspeito",
+   "titulo": "Ulgar se revela filho do vice-diretor e os outros desconfiam dele",
+   "ordem": 21,
+   "era": "era-viagem",
+   "participantes": [
+    "ulgar",
+    "kanata"
+   ],
+   "causas": [
+    "ev-homem-oculos"
+   ],
+   "gatilhos": [
+    "rumor"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-astra"
+   ],
+   "arco": "arco-shummoor",
+   "lugar": "shummoor"
+  },
+  {
+   "id": "ev-micrometeoros",
+   "titulo": "micrometeoros furam o casco e a Astra cai rumo a Shummoor, mas a tripulação religa a energia e Zack pousa",
+   "ordem": 22,
+   "era": "era-viagem",
+   "participantes": [
+    "zack",
+    "luca",
+    "kanata"
+   ],
+   "causas": [
+    "ev-ulgar-suspeito"
+   ],
+   "gatilhos": [
+    "acidente",
+    "tempo-se-esgotando"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-astra"
+   ],
+   "arco": "arco-shummoor",
+   "lugar": "shummoor"
+  },
+  {
+   "id": "ev-esporos",
+   "titulo": "cogumelos gigantes envenenam todos, menos Kanata e Yun-Hua; Kanata busca o antídoto enquanto Yun-Hua canta",
+   "ordem": 23,
+   "era": "era-viagem",
+   "participantes": [
+    "kanata",
+    "yunhua"
+   ],
+   "causas": [
+    "ev-micrometeoros"
+   ],
+   "gatilhos": [
+    "epidemia",
+    "pedido-de-ajuda"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-astra"
+   ],
+   "arco": "arco-shummoor",
+   "lugar": "shummoor"
+  },
+  {
+   "id": "ev-yunhua",
+   "titulo": "descobrem que Yun-Hua é filha da cantora Lucy Lum, e ela corta o cabelo curto",
+   "ordem": 24,
+   "era": "era-viagem",
+   "participantes": [
+    "yunhua",
+    "lucy-lum"
+   ],
+   "causas": [
+    "ev-esporos"
+   ],
+   "gatilhos": [
+    "amadurecimento",
+    "verdadeira-origem"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-astra"
+   ],
+   "arco": "arco-shummoor",
+   "lugar": "shummoor"
+  },
+  {
+   "id": "ev-mortos-legais",
+   "titulo": "na Terra a busca quase acaba e a maioria dos pais declara os filhos legalmente mortos",
+   "ordem": 30,
+   "era": "era-viagem",
+   "participantes": [
+    "marco"
+   ],
+   "causas": [
+    "ev-yunhua"
+   ],
+   "gatilhos": [
+    "astra-lost-in-space:filhos-clones",
+    "traicao-da-organizacao"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-astra"
+   ],
+   "arco": "arco-arispade"
+  },
+  {
+   "id": "ev-arispade",
+   "titulo": "no planeta oceânico Arispade, Charce descobre que a vida ali se reproduz por partenogênese",
+   "ordem": 31,
+   "era": "era-viagem",
+   "participantes": [
+    "charce",
+    "kanata"
+   ],
+   "causas": [
+    "ev-mortos-legais"
+   ],
+   "gatilhos": [
+    "descoberta-cientifica",
+    "mundo-novo"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-astra"
+   ],
+   "arco": "arco-arispade",
    "lugar": "arispade"
   },
   {
    "id": "ev-ulgar",
-   "titulo": "Ulgar tenta matar Luca, herdeiro de Marco, mas desiste",
-   "ordem": 20,
+   "titulo": "num piquenique de despedida, Ulgar aponta a arma para Luca, herdeiro de Marco, mas desiste quando Luca conta que foi deserdado",
+   "ordem": 32,
    "era": "era-viagem",
    "participantes": [
     "ulgar",
     "luca"
    ],
    "causas": [
-    "ev-sabotagem"
+    "ev-arispade",
+    "ev-finn"
    ],
    "gatilhos": [
     "juramento-de-vinganca",
@@ -166,21 +390,90 @@
    "fontes": [
     "wp-astra"
    ],
-   "arco": "arco-assassino",
-   "lugar": "nave-astra"
+   "arco": "arco-arispade",
+   "lugar": "arispade"
   },
   {
-   "id": "ev-polina",
-   "titulo": "em Icriss a nave se danifica; eles acham Polina, sobrevivente da Arca VI depois de 12 anos em criossono",
-   "ordem": 21,
+   "id": "ev-tsunami",
+   "titulo": "um terremoto e um tsunami atingem Arispade e Kanata salva Ulgar e Luca",
+   "ordem": 33,
    "era": "era-viagem",
    "participantes": [
-    "polina",
     "kanata",
-    "aries"
+    "ulgar",
+    "luca"
    ],
    "causas": [
     "ev-ulgar"
+   ],
+   "gatilhos": [
+    "desastre-natural"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-astra"
+   ],
+   "arco": "arco-arispade",
+   "lugar": "arispade"
+  },
+  {
+   "id": "ev-jornalista",
+   "titulo": "Ulgar decide ser jornalista como Finn; Aries confronta Charce sobre uma incoerência na história dele",
+   "ordem": 34,
+   "era": "era-viagem",
+   "participantes": [
+    "ulgar",
+    "aries",
+    "charce"
+   ],
+   "causas": [
+    "ev-tsunami"
+   ],
+   "gatilhos": [
+    "mentira-descoberta"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-astra"
+   ],
+   "arco": "arco-arispade",
+   "lugar": "arispade"
+  },
+  {
+   "id": "ev-icriss",
+   "titulo": "em Icriss, planeta de rotação travada, uma planta carnívora danifica a Astra e deixa todos presos",
+   "ordem": 40,
+   "era": "era-viagem",
+   "participantes": [
+    "kanata",
+    "zack"
+   ],
+   "causas": [
+    "ev-jornalista"
+   ],
+   "gatilhos": [
+    "armadilha",
+    "criatura-encontrada"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-astra"
+   ],
+   "arco": "arco-icriss",
+   "lugar": "icriss"
+  },
+  {
+   "id": "ev-polina",
+   "titulo": "Charce acha uma segunda nave e a cápsula de hibernação revela Polina, da Arca VI",
+   "ordem": 41,
+   "era": "era-viagem",
+   "participantes": [
+    "charce",
+    "polina",
+    "aries"
+   ],
+   "causas": [
+    "ev-icriss"
    ],
    "gatilhos": [
     "sobrevivente-unico",
@@ -190,13 +483,36 @@
    "fontes": [
     "wp-astra"
    ],
-   "arco": "arco-assassino",
+   "arco": "arco-icriss",
+   "lugar": "icriss"
+  },
+  {
+   "id": "ev-reator",
+   "titulo": "Aries sugere usar o reator da nave de Polina e o conserto funciona",
+   "ordem": 42,
+   "era": "era-viagem",
+   "participantes": [
+    "aries",
+    "luca",
+    "polina"
+   ],
+   "causas": [
+    "ev-polina"
+   ],
+   "gatilhos": [
+    "primeira-vitoria"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-astra"
+   ],
+   "arco": "arco-icriss",
    "lugar": "icriss"
   },
   {
    "id": "ev-clones",
-   "titulo": "Zack e Kanata revelam que a maioria da tripulação é clone dos pais",
-   "ordem": 30,
+   "titulo": "Zack revela a Kanata que Quitterie e Funicia são geneticamente idênticas; os dois contam à tripulação que quase todos são clones dos pais",
+   "ordem": 43,
    "era": "era-viagem",
    "participantes": [
     "zack",
@@ -207,31 +523,78 @@
     "luca"
    ],
    "causas": [
-    "ev-polina"
+    "ev-reator"
    ],
    "gatilhos": [
-    "astra-lost-in-space:historia-oculta",
+    "astra-lost-in-space:filhos-clones",
     "verdadeira-origem"
    ],
    "muda": [],
    "fontes": [
     "wp-astra"
    ],
-   "arco": "arco-verdade",
+   "arco": "arco-icriss",
+   "lugar": "nave-astra"
+  },
+  {
+   "id": "ev-familia",
+   "titulo": "Kanata diz que a jornada fez deles uma família; Zack e Quitterie ficam noivos",
+   "ordem": 44,
+   "era": "era-viagem",
+   "participantes": [
+    "kanata",
+    "zack",
+    "quitterie"
+   ],
+   "causas": [
+    "ev-clones"
+   ],
+   "gatilhos": [
+    "reconciliacao",
+    "declaracao"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-astra"
+   ],
+   "arco": "arco-icriss",
+   "lugar": "nave-astra"
+  },
+  {
+   "id": "ev-terra-astra",
+   "titulo": "Polina entra em pânico ao ver que o planeta na tela é Astra, e não a Terra, e conta da divergência depois da Crise dos Mísseis",
+   "ordem": 45,
+   "era": "era-viagem",
+   "participantes": [
+    "polina",
+    "kanata"
+   ],
+   "causas": [
+    "ev-familia",
+    "ev-divergencia"
+   ],
+   "gatilhos": [
+    "astra-lost-in-space:historia-oculta",
+    "verdade-do-mundo"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-astra"
+   ],
+   "arco": "arco-icriss",
    "lugar": "nave-astra"
   },
   {
    "id": "ev-charce",
-   "titulo": "em Galem Charce confessa ser o traidor; ele é clone de Noah Vix",
-   "ordem": 31,
+   "titulo": "em Galem, Kanata escapa de um buraco de minhoca, deduz o traidor e arma uma emboscada falsa; Charce confessa",
+   "ordem": 50,
    "era": "era-viagem",
    "participantes": [
     "charce",
-    "kanata",
-    "noah"
+    "kanata"
    ],
    "causas": [
-    "ev-clones"
+    "ev-terra-astra"
    ],
    "gatilhos": [
     "mascara-caida",
@@ -241,20 +604,43 @@
    "fontes": [
     "wp-astra"
    ],
-   "arco": "arco-verdade",
+   "arco": "arco-galem",
+   "lugar": "galem"
+  },
+  {
+   "id": "ev-noah",
+   "titulo": "Charce revela ser clone de Noah Vix, feito para ser corpo reserva",
+   "ordem": 51,
+   "era": "era-viagem",
+   "participantes": [
+    "charce",
+    "noah"
+   ],
+   "causas": [
+    "ev-charce"
+   ],
+   "gatilhos": [
+    "astra-lost-in-space:filhos-clones",
+    "verdadeira-origem"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-astra"
+   ],
+   "arco": "arco-galem",
    "lugar": "galem"
   },
   {
    "id": "ev-braco",
-   "titulo": "Kanata perde o braço direito impedindo o suicídio de Charce",
-   "ordem": 32,
+   "titulo": "Charce aciona um controlador de buraco de minhoca para se matar; Kanata o derruba e perde o braço direito",
+   "ordem": 52,
    "era": "era-viagem",
    "participantes": [
     "kanata",
     "charce"
    ],
    "causas": [
-    "ev-charce"
+    "ev-noah"
    ],
    "gatilhos": [
     "sacrificio-por-ele",
@@ -264,22 +650,44 @@
    "fontes": [
     "wp-astra"
    ],
-   "arco": "arco-verdade",
+   "arco": "arco-galem",
    "lugar": "galem"
   },
   {
-   "id": "ev-exposta",
-   "titulo": "a tripulação volta e expõe a conspiração dos clones; Charce vira rei de Vixia e abole a monarquia",
-   "ordem": 33,
+   "id": "ev-ano-verdadeiro",
+   "titulo": "a tripulação descobre que Astra foi colonizada por refugiados da Terra e que o ano real é 2163",
+   "ordem": 53,
    "era": "era-viagem",
    "participantes": [
     "kanata",
-    "charce",
-    "ulgar",
-    "marco"
+    "polina",
+    "zack"
    ],
    "causas": [
     "ev-braco"
+   ],
+   "gatilhos": [
+    "verdade-do-mundo"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-astra"
+   ],
+   "arco": "arco-galem",
+   "lugar": "nave-astra"
+  },
+  {
+   "id": "ev-exposta",
+   "titulo": "eles transmitem as provas a uma frota, os pais são presos e o livro de Kanata ajuda a expor a verdade",
+   "ordem": 54,
+   "era": "era-viagem",
+   "participantes": [
+    "kanata",
+    "marco",
+    "ulgar"
+   ],
+   "causas": [
+    "ev-ano-verdadeiro"
    ],
    "gatilhos": [
     "volta-para-casa",
@@ -289,21 +697,42 @@
    "fontes": [
     "wp-astra"
    ],
-   "arco": "arco-verdade",
+   "arco": "arco-galem"
+  },
+  {
+   "id": "ev-vixia",
+   "titulo": "Charce é rei de Vixia por pouco tempo, abole a monarquia e libera a tecnologia de buracos de minhoca",
+   "ordem": 55,
+   "era": "era-viagem",
+   "participantes": [
+    "charce"
+   ],
+   "causas": [
+    "ev-exposta"
+   ],
+   "gatilhos": [
+    "ascensao-ao-poder",
+    "era-mudou"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-astra"
+   ],
+   "arco": "arco-galem",
    "lugar": "vixia"
   },
   {
    "id": "ev-compra",
-   "titulo": "sete anos depois Kanata compra a Astra",
-   "ordem": 40,
+   "titulo": "sete anos depois, com um braço protético feito por Zack, Kanata compra a Astra e parte com Zack e Charce",
+   "ordem": 60,
    "era": "era-sete-anos",
    "participantes": [
     "kanata",
     "zack",
-    "quitterie"
+    "charce"
    ],
    "causas": [
-    "ev-exposta"
+    "ev-vixia"
    ],
    "gatilhos": [
     "sonho-de-ser-o-maior"

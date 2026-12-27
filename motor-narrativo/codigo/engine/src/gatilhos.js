@@ -99,8 +99,8 @@ export function criarCatalogoGatilhos({ base = catalogoPadrao(), extras = [] } =
   /** Sobe até o nível pedido. Devolve os ancestrais nesse nível. */
   const generalizar = (id, nivel = null) => { const an = ancestrais(id); const alvo = nivel ?? Math.max(...an.map((a) => por.get(a).nivel), 0); return an.filter((a) => por.get(a).nivel === alvo); }; /* padrão: o nível imediatamente mais abstrato que existe acima dele */
   /** Compatível com o universo: G3/G4 só do próprio universo; G2 se algum gênero bate; requer ⊆ tags do universo. */
-  const compativel = (g, u) => {
-    if (!u) return true;
+  const compativel = (g, u0) => {
+    if (!u0) return true; const u = typeof u0 === 'string' ? { id: u0 } : u0; /* aceita o id da franquia ou o objeto { id, generos, tags } */
     if (g.nivel >= 3) return g.universo === u.id;
     if (g.nivel === 2 && u.generos?.length && !g.generos.some((x) => u.generos.includes(x))) return false;
     return (g.requer || []).every((t) => (u.tags || []).includes(t));

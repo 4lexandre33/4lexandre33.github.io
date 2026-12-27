@@ -75,3 +75,33 @@ export function compilarCrossover(mundos, { familias, viajante = {}, maxElenco =
     crossover: { mundos: ids, origem, relogios, conversoes, pontes } };
   return { manifesto, personagens, lugares: lugares.slice(0, 10), regras, entidades, ...(Object.keys(tecnicas).length ? { poderes: { tecnicas } } : {}) };
 }
+
+/**
+ * CA-G04: planeja a viagem de um viajante por vários mundos, um depois do outro. Para cada mundo devolve o pacote (o viajante
+ * entra invocado e é o protagonista) com o que ele carrega: memória (o que viveu nos mundos anteriores), inventário (o que
+ * trouxe e o que achou) e poderes convertidos da origem para aquele mundo pela regra de compatibilidade (o proibido fica
+ * selado e é dito). `aoTerminarMundo(i)` devolve o que entrou na memória e no inventário depois de gerar o mundo i.
+ */
+export function planejarViagem(mundos, { familias, viajante = {}, maxElenco = 4 } = {}) {
+  if (!Array.isArray(mundos) || mundos.length < 2) throw new Error('planejarViagem: são precisos pelo menos dois mundos');
+  if (!familias) throw new Error('planejarViagem: falta a tabela de famílias');
+  const origem = viajante.origem || mundos[0].F.franquia.id; const poderes = viajante.poderes || [];
+  const memoria = [...(viajante.memoria || [])]; const inventario = [...(viajante.inventario || [])];
+  const pacoteDo = (i) => {
+    const m = mundos[i]; const fid = m.F.franquia.id; const regra = fid === origem ? { regra: 'converter', fator: 1, motivo: 'mundo de origem' } : regraDeConversao(familias, origem, fid);
+    const p = compilarPacote(m.F, { apos: m.apos, cont: m.cont || null, maxElenco, modo: 'invocacao', viajante: { nome: viajante.nome || 'o viajante', genero: viajante.genero || 'm', tracos: viajante.tracos || ['deslocado', 'teimoso'],
+      metas: [memoria.length ? `não esquecer ${memoria.at(-1).oque}` : 'entender onde está', inventario.length ? `proteger ${inventario.at(-1).nome}` : 'achar o caminho de volta'], invocadoPor: m.invocadoPor } });
+    const v = p.personagens.find((x) => x.id === 'viajante'); const nomeV = v.nome; const sistema = familias.franquias[fid]?.[0] || 'poder';
+    const ativos = regra.regra === 'proibir' ? [] : poderes; const selados = regra.regra === 'proibir' ? poderes : [];
+    if (ativos.length) { p.poderes = p.poderes || { tecnicas: {} }; p.poderes.tecnicas = p.poderes.tecnicas || {}; p.poderes.tecnicas.viajante = ativos.slice(0, 4).map((n) => ({ nome: n, tipo: 'ataque', custo: Math.round(8 / Math.max(regra.fator, 0.25)), efeito: `${nomeV} usava ${n}${regra.regra === 'enfraquecer' ? ', mais fraco que em casa' : ''}`, sistema })); }
+    p.entidades = [...(p.entidades || []), ...inventario.map((it, k) => ({ id: `inventario-${k}`, nome: it.nome, tipo: 'objeto', origem: mundos.find((x) => x.F.franquia.id === it.origem)?.F.franquia.nome || it.origem, funcao: 'pista' }))];
+    p.manifesto.canone.viagem = { indice: i, mundos: mundos.map((x) => x.F.franquia.id), memoria: memoria.slice(), inventario: inventario.slice(), poderes: { origem, regra: regra.regra, fator: regra.fator, motivo: regra.motivo, ativos, selados } };
+    return p;
+  };
+  const aoTerminarMundo = (i, { marcosVistos = [] } = {}) => {
+    const m = mundos[i]; const fid = m.F.franquia.id; const novos = marcosVistos.map((oque) => ({ mundo: fid, oque })); memoria.push(...(novos.length ? novos : [{ mundo: fid, oque: `o que viu em ${m.F.franquia.nome}` }]));
+    const achado = listaDe(m.F, 'itens')[0] || listaDe(m.F, 'lugares')[0]; if (achado) inventario.push({ nome: achado.nome.startsWith('lembrança') ? achado.nome : (listaDe(m.F, 'itens')[0] ? achado.nome : `uma lembrança de ${achado.nome}`), origem: fid });
+    return { memoria: memoria.slice(), inventario: inventario.slice() };
+  };
+  return { pacoteDo, aoTerminarMundo, mundos: mundos.map((m) => m.F.franquia.id) };
+}

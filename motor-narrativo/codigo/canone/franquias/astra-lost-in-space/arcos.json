@@ -1,13 +1,16 @@
 {
  "arcos": [
   {
-   "id": "arco-perdidos",
-   "nome": "Perdidos no espaço",
+   "id": "arco-mcpa-vilavurs",
+   "nome": "McPa e Vilavurs",
    "ordem": 1,
    "obra": "manga",
    "eventos": [
+    "ev-espacoporto",
     "ev-esfera",
+    "ev-corrente",
     "ev-capitao",
+    "ev-funicia-resgate",
     "ev-sabotagem"
    ],
    "fontes": [
@@ -15,28 +18,66 @@
    ]
   },
   {
-   "id": "arco-assassino",
-   "nome": "O assassino a bordo",
+   "id": "arco-shummoor",
+   "nome": "Shummoor",
    "ordem": 2,
    "obra": "manga",
    "eventos": [
-    "ev-ulgar",
-    "ev-polina"
+    "ev-homem-oculos",
+    "ev-ulgar-suspeito",
+    "ev-micrometeoros",
+    "ev-esporos",
+    "ev-yunhua"
    ],
    "fontes": [
     "wp-astra"
    ]
   },
   {
-   "id": "arco-verdade",
-   "nome": "A verdade sobre os clones",
+   "id": "arco-arispade",
+   "nome": "Arispade",
    "ordem": 3,
    "obra": "manga",
    "eventos": [
+    "ev-mortos-legais",
+    "ev-arispade",
+    "ev-ulgar",
+    "ev-tsunami",
+    "ev-jornalista"
+   ],
+   "fontes": [
+    "wp-astra"
+   ]
+  },
+  {
+   "id": "arco-icriss",
+   "nome": "Icriss",
+   "ordem": 4,
+   "obra": "manga",
+   "eventos": [
+    "ev-icriss",
+    "ev-polina",
+    "ev-reator",
     "ev-clones",
+    "ev-familia",
+    "ev-terra-astra"
+   ],
+   "fontes": [
+    "wp-astra"
+   ]
+  },
+  {
+   "id": "arco-galem",
+   "nome": "Galem e a volta",
+   "ordem": 5,
+   "obra": "manga",
+   "eventos": [
     "ev-charce",
+    "ev-noah",
     "ev-braco",
-    "ev-exposta"
+    "ev-ano-verdadeiro",
+    "ev-exposta",
+    "ev-vixia"
    ],
    "fontes": [
     "wp-astra"

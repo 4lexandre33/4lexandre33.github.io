@@ -3,8 +3,8 @@
   {
    "id": "astra-termo",
    "termo": "Astra",
-   "original": "asutora",
-   "def": "o nome da nave e do planeta natal",
+   "original": "Astra",
+   "def": "o nome dado à nave abandonada e também o planeta natal",
    "fontes": [
     "wp-astra"
    ]
@@ -12,17 +12,260 @@
   {
    "id": "arca",
    "termo": "Arca",
-   "original": "ākusu",
-   "def": "as naves enviadas da Terra",
+   "original": "Ark",
+   "def": "as naves enviadas da Terra para achar mundos habitáveis",
    "fontes": [
     "wp-astra"
    ]
   },
   {
    "id": "esfera-termo",
-   "termo": "esfera",
-   "original": "sufia",
-   "def": "a luz que teleporta",
+   "termo": "esfera de luz",
+   "original": "sphere",
+   "def": "a luz que transporta quem toca a 5.012 anos-luz",
+   "fontes": [
+    "wp-astra"
+   ]
+  },
+  {
+   "id": "mcpa-t",
+   "termo": "McPa",
+   "original": "McPa",
+   "def": "planeta do acampamento",
+   "fontes": [
+    "wp-astra"
+   ]
+  },
+  {
+   "id": "vilavurs-t",
+   "termo": "Vilavurs",
+   "original": "Vilavurs",
+   "def": "planeta selvagem de bichos e plantas estranhas",
+   "fontes": [
+    "wp-astra"
+   ]
+  },
+  {
+   "id": "shummoor-t",
+   "termo": "Shummoor",
+   "original": "Shummoor",
+   "def": "planeta dos Gruppies e dos cogumelos venenosos",
+   "fontes": [
+    "wp-astra"
+   ]
+  },
+  {
+   "id": "arispade-t",
+   "termo": "Arispade",
+   "original": "Arispade",
+   "def": "planeta oceânico tido como paraíso",
+   "fontes": [
+    "wp-astra"
+   ]
+  },
+  {
+   "id": "icriss-t",
+   "termo": "Icriss",
+   "original": "Icriss",
+   "def": "planeta de rotação travada",
+   "fontes": [
+    "wp-astra"
+   ]
+  },
+  {
+   "id": "galem-t",
+   "termo": "Galem",
+   "original": "Galem",
+   "def": "o último planeta antes da volta",
+   "fontes": [
+    "wp-astra"
+   ]
+  },
+  {
+   "id": "vixia-t",
+   "termo": "Vixia",
+   "original": "Vixia",
+   "def": "reino de Noah Vix",
+   "fontes": [
+    "wp-astra"
+   ]
+  },
+  {
+   "id": "caird",
+   "termo": "Escola Caird",
+   "original": "Caird High School",
+   "def": "a escola dos nove alunos",
+   "fontes": [
+    "wp-astra"
+   ]
+  },
+  {
+   "id": "per-aspera",
+   "termo": "Per Aspera ad Astra",
+   "original": "Per Aspera ad Astra",
+   "def": "a frase da placa que dá nome à nave",
+   "fontes": [
+    "wp-astra"
+   ]
+  },
+  {
+   "id": "gruppies",
+   "termo": "Gruppies",
+   "original": "Gruppies",
+   "def": "aves alienígenas amistosas de Shummoor",
+   "fontes": [
+    "wp-astra"
+   ]
+  },
+  {
+   "id": "arvore-trampolim",
+   "termo": "árvore-trampolim",
+   "original": "trampoline tree",
+   "def": "árvore de Vilavurs que lança quem pula",
+   "fontes": [
+    "wp-astra"
+   ]
+  },
+  {
+   "id": "planta-paraquedas",
+   "termo": "planta-paraquedas",
+   "original": "parachute plant",
+   "def": "planta de Vilavurs que plana",
+   "fontes": [
+    "wp-astra"
+   ]
+  },
+  {
+   "id": "partenogenese",
+   "termo": "partenogênese",
+   "original": "parthenogenesis",
+   "def": "reprodução sem parceiro, como a vida em Arispade",
+   "fontes": [
+    "wp-astra"
+   ]
+  },
+  {
+   "id": "rotacao-travada",
+   "termo": "rotação travada",
+   "original": "tidally locked",
+   "def": "planeta com uma face sempre para a estrela, como Icriss",
+   "fontes": [
+    "wp-astra"
+   ]
+  },
+  {
+   "id": "hibernacao",
+   "termo": "cápsula de hibernação",
+   "original": "hibernation pod",
+   "def": "onde Polina dormiu doze anos",
+   "fontes": [
+    "wp-astra"
+   ]
+  },
+  {
+   "id": "buraco-minhoca",
+   "termo": "buraco de minhoca",
+   "original": "wormhole",
+   "def": "passagem que liga pontos distantes do espaço",
+   "fontes": [
+    "wp-astra"
+   ]
+  },
+  {
+   "id": "controlador",
+   "termo": "controlador de buraco de minhoca",
+   "original": "wormhole controller",
+   "def": "aparelho que abre buracos de minhoca",
+   "fontes": [
+    "wp-astra"
+   ]
+  },
+  {
+   "id": "crise-misseis",
+   "termo": "Crise dos Mísseis de Cuba",
+   "original": "Cuban Missile Crisis",
+   "def": "o ponto em que a história de Astra se separou da Terra",
+   "fontes": [
+    "wp-astra"
+   ]
+  },
+  {
+   "id": "guerra-3",
+   "termo": "Terceira Guerra Mundial",
+   "original": "World War III",
+   "def": "a guerra que veio depois da separação",
+   "fontes": [
+    "wp-astra"
+   ]
+  },
+  {
+   "id": "governo-unificado",
+   "termo": "governo unificado",
+   "original": "unified government",
+   "def": "o governo único de Astra",
+   "fontes": [
+    "wp-astra"
+   ]
+  },
+  {
+   "id": "clonagem",
+   "termo": "projeto de clonagem",
+   "original": "cloning project",
+   "def": "o plano secreto dos pais",
+   "fontes": [
+    "wp-astra"
+   ]
+  },
+  {
+   "id": "clone-t",
+   "termo": "clone",
+   "original": "clone",
+   "def": "cópia genética feita para receber as memórias de um pai",
+   "fontes": [
+    "wp-astra"
+   ]
+  },
+  {
+   "id": "corpo-reserva",
+   "termo": "corpo reserva",
+   "original": "spare body",
+   "def": "o destino pensado para Charce",
+   "fontes": [
+    "wp-astra"
+   ]
+  },
+  {
+   "id": "acampamento",
+   "termo": "acampamento planetário",
+   "original": "planetary camp",
+   "def": "a viagem escolar a McPa",
+   "fontes": [
+    "wp-astra"
+   ]
+  },
+  {
+   "id": "anos-luz",
+   "termo": "5.012 anos-luz",
+   "original": "5,012 light-years",
+   "def": "a distância a que a esfera os mandou",
+   "fontes": [
+    "wp-astra"
+   ]
+  },
+  {
+   "id": "ano-real",
+   "termo": "ano real 2163",
+   "original": "2163",
+   "def": "o ano verdadeiro, escondido pela história oficial",
+   "fontes": [
+    "wp-astra"
+   ]
+  },
+  {
+   "id": "frota",
+   "termo": "frota",
+   "original": "fleet",
+   "def": "quem recebe as provas no fim",
    "fontes": [
     "wp-astra"
    ]

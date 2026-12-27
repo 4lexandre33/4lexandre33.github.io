@@ -1,0 +1,204 @@
+{
+ "formato": 1,
+ "series": [
+  {
+   "id": "manga",
+   "nome": "Yu-Gi-Oh! (mangá)",
+   "protagonista": "Yugi Mutou / Atem",
+   "rival": null,
+   "regras": [
+    "Jogos das Sombras: o espírito do Enigma do Milênio desafia pessoas e revela quem são; quem perde sofre um Jogo de Punição"
+   ],
+   "fontes": [
+    "https://en.wikipedia.org/wiki/Yu-Gi-Oh!"
+   ]
+  },
+  {
+   "id": "duel-monsters",
+   "nome": "Duel Monsters",
+   "protagonista": "Yugi Mutou",
+   "rival": "Seto Kaiba",
+   "regras": [
+    "Battle City exige reunir as três cartas dos Deuses Egípcios"
+   ],
+   "fontes": [
+    "https://en.wikipedia.org/wiki/Yu-Gi-Oh!_Duel_Monsters"
+   ]
+  },
+  {
+   "id": "gx",
+   "nome": "GX",
+   "protagonista": "Jaden Yuki",
+   "rival": "Zane Truesdale e Chazz Princeton",
+   "regras": [
+    "foco na Invocação por Fusão",
+    "Super Polimerização funde Jaden a Yubel"
+   ],
+   "fontes": [
+    "https://en.wikipedia.org/wiki/Yu-Gi-Oh!_GX"
+   ]
+  },
+  {
+   "id": "5ds",
+   "nome": "5D’s",
+   "protagonista": "Yusei Fudo",
+   "rival": "Jack Atlas",
+   "regras": [
+    "Invocação Sincro: Tuner + não-Tuner somando o nível",
+    "Duelos sobre D-Wheels (Turbo Duel)",
+    "Sincro Sombria (só no anime)"
+   ],
+   "fontes": [
+    "https://en.wikipedia.org/wiki/Yu-Gi-Oh!_5D%27s"
+   ]
+  },
+  {
+   "id": "zexal",
+   "nome": "Zexal",
+   "protagonista": "Yuma Tsukumo",
+   "rival": "Shark",
+   "regras": [
+    "Monstros Xyz (Regra Mestra 2): Ranks, dois monstros de mesmo nível viram unidades de sobreposição",
+    "100 cartas Numbers com as memórias de Astral",
+    "Duelos em realidade aumentada (Duel Gazer)"
+   ],
+   "fontes": [
+    "https://en.wikipedia.org/wiki/Yu-Gi-Oh!_Zexal"
+   ]
+  },
+  {
+   "id": "arc-v",
+   "nome": "Arc-V",
+   "protagonista": "Yuya Sakaki",
+   "rival": "Silvio Sawatari",
+   "regras": [
+    "Invocação Pêndulo: escalas nas Zonas de Pêndulo",
+    "Duelos de Ação com hologramas sólidos"
+   ],
+   "fontes": [
+    "https://en.wikipedia.org/wiki/Yu-Gi-Oh!_Arc-V"
+   ]
+  },
+  {
+   "id": "vrains",
+   "nome": "VRAINS",
+   "protagonista": "Yusaku Fujiki (Playmaker)",
+   "rival": null,
+   "regras": [
+    "Invocação Link: setas de Link e a Zona de Monstro Extra",
+    "Speed Duels (formato de 2019: 20 a 30 cartas, três zonas, uma Skill)"
+   ],
+   "fontes": [
+    "https://en.wikipedia.org/wiki/Yu-Gi-Oh!_VRAINS"
+   ]
+  },
+  {
+   "id": "sevens",
+   "nome": "Sevens",
+   "protagonista": "Yuga Ohdo",
+   "rival": null,
+   "regras": [
+    "Rush Duel: invocações normais ilimitadas, efeitos uma vez por turno por cópia, Cartas Lenda"
+   ],
+   "fontes": [
+    "https://en.wikipedia.org/wiki/Yu-Gi-Oh!_Sevens"
+   ]
+  },
+  {
+   "id": "go-rush",
+   "nome": "Go Rush!!",
+   "protagonista": "Yudias Velgear, Yuhi e Yuamu",
+   "rival": null,
+   "regras": [
+    "tipo de monstro Galáxia",
+    "Regra Mestra Rush 2 (uma Carta Lenda por tipo)"
+   ],
+   "fontes": [
+    "https://en.wikipedia.org/wiki/Yu-Gi-Oh!_Go_Rush!!"
+   ]
+  }
+ ],
+ "baralhos": [
+  {
+   "duelista": "Yugi Mutou",
+   "serie": "duel-monsters",
+   "baralho": "Mago Negro (ás)",
+   "fontes": [
+    "https://en.wikipedia.org/wiki/List_of_Yu-Gi-Oh!_characters"
+   ]
+  },
+  {
+   "duelista": "Atem",
+   "serie": "duel-monsters",
+   "baralho": "Mago Negro (ás); usa também Dragão Supremo de Olhos Azuis",
+   "fontes": [
+    "https://en.wikipedia.org/wiki/List_of_Yu-Gi-Oh!_characters"
+   ]
+  },
+  {
+   "duelista": "Seto Kaiba",
+   "serie": "duel-monsters",
+   "baralho": "Olhos Azuis; ás: Dragão Branco de Olhos Azuis",
+   "fontes": [
+    "https://en.wikipedia.org/wiki/List_of_Yu-Gi-Oh!_characters"
+   ]
+  },
+  {
+   "duelista": "Joey Wheeler",
+   "serie": "duel-monsters",
+   "baralho": "ás: Dragão Negro de Olhos Vermelhos",
+   "fontes": [
+    "https://en.wikipedia.org/wiki/List_of_Yu-Gi-Oh!_characters"
+   ]
+  },
+  {
+   "duelista": "Maximillion Pegasus",
+   "serie": "duel-monsters",
+   "baralho": "Toon (Mundo Toon); ás: Relinquished",
+   "fontes": [
+    "https://en.wikipedia.org/wiki/List_of_Yu-Gi-Oh!_characters"
+   ]
+  },
+  {
+   "duelista": "Mai Valentine",
+   "serie": "duel-monsters",
+   "baralho": "Harpias e Amazonas",
+   "fontes": [
+    "https://en.wikipedia.org/wiki/List_of_Yu-Gi-Oh!_characters"
+   ]
+  },
+  {
+   "duelista": "Paradox",
+   "serie": "duel-monsters",
+   "baralho": "Malefic",
+   "fontes": [
+    "https://en.wikipedia.org/wiki/List_of_Yu-Gi-Oh!_characters"
+   ]
+  },
+  {
+   "duelista": "Yusei Fudo",
+   "serie": "5ds",
+   "baralho": "ás: Dragão da Poeira Estelar; depois Dragão Quasar Cadente e Dragão Estrela Majestoso",
+   "fontes": [
+    "https://en.wikipedia.org/wiki/Yu-Gi-Oh!_5D%27s"
+   ]
+  },
+  {
+   "duelista": "Jack Atlas",
+   "serie": "5ds",
+   "baralho": "ás: Arquidemônio Dragão Vermelho",
+   "fontes": [
+    "https://en.wikipedia.org/wiki/Yu-Gi-Oh!_5D%27s"
+   ]
+  },
+  {
+   "duelista": "Yuya Sakaki",
+   "serie": "arc-v",
+   "baralho": "aparece com Dragão Fantasma de Olhos Ímpares (a página não diz que é o ás)",
+   "fontes": [
+    "https://en.wikipedia.org/wiki/Yu-Gi-Oh!_Arc-V"
+   ]
+  }
+ ],
+ "lacunas": "As páginas lidas não dizem o baralho de Jaden, Zane, Chazz, Yuma, Shark, Silvio, Yusaku, Yuga e Yudias, nem o de Bakura e Marik."
+}

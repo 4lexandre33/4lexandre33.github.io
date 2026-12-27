@@ -4,6 +4,14 @@
 
 Às vezes o motor escrevia frases certinhas na gramática e estranhas no sentido: alguém "tateando os telhados", alguém que desistia de um gesto porque "os telhados pingaram", alguém que "pisava no tapete sem que ninguém mandasse". Agora essas frases são barradas antes de entrar no livro, e o motor escreve outra no lugar. A avaliação automática não mudou de forma clara, porque ela mede a forma do texto, e o problema aqui era de sentido.
 
+## 2026-12-27 · v5.80.0 · Programa CA: os marcos da história acontecem na obra
+
+Quando o motor escreve a partir de um ponto da história de uma franquia, os próximos acontecimentos canônicos agora viram cenas, e cada um fica registrado com o gatilho do cânone e a cadeia completa, do gatilho às consequências. O motor também registra, para cada ação com objetivo, o gatilho e o nível dele, sem mudar uma palavra do texto.
+
+Há uma demonstração de viagem: Ren sai do mundo de Naruto, passa por Demon Slayer e chega a Mirai Nikki, levando o que viu e o que juntou. O Rasengan funciona igual em Demon Slayer e mais fraco em Mirai Nikki, onde não há energia parecida.
+
+Entraram também os catálogos de Pokémon (formas, golpes, habilidades, tabela de tipos e o enredo dos 22 jogos principais), os poderes de oito obras de batalha e os 22 caminhos de Lord of the Mysteries. Digimon e Yu-Gi-Oh! ficaram pela metade: as fontes que consigo ler não trazem tudo.
+
 ## 2026-12-27 · v5.79.0 · Programa CA: as 40 franquias com o núcleo pronto
 
 Mais 22 universos entraram: Hunter x Hunter, Toriko, Rosario + Vampire, Negima com UQ Holder, Sakamoto Days, Mirai Nikki, Spy x Family, Black Clover, Yu Yu Hakusho, JoJo, Highschool of the Dead, Cardcaptor Sakura com Clear Card, InuYasha com Yashahime, Rurouni Kenshin, Akame ga Kill!, Overlord, Magi com Adventure of Sinbad, Astra Lost in Space, Chobits e Fullmetal Alchemist. JoJo tem os dois universos separados (Partes 1 a 6 e 7 a 9).

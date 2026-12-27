@@ -1,0 +1,1180 @@
+{
+ "formato": 1,
+ "total": 22,
+ "caminhos": [
+  {
+   "numero": 1,
+   "nome": "占卜家途径",
+   "taro": "愚者",
+   "sequencias": [
+    {
+     "sequencia": 9,
+     "nome": "占卜家"
+    },
+    {
+     "sequencia": 8,
+     "nome": "小丑"
+    },
+    {
+     "sequencia": 7,
+     "nome": "魔术师"
+    },
+    {
+     "sequencia": 6,
+     "nome": "无面人"
+    },
+    {
+     "sequencia": 5,
+     "nome": "秘偶大师"
+    },
+    {
+     "sequencia": 4,
+     "nome": "诡法师"
+    },
+    {
+     "sequencia": 3,
+     "nome": "古代学者"
+    },
+    {
+     "sequencia": 2,
+     "nome": "奇迹师"
+    },
+    {
+     "sequencia": 1,
+     "nome": "诡秘侍者"
+    },
+    {
+     "sequencia": 0,
+     "nome": "愚者"
+    }
+   ],
+   "fontes": [
+    "https://www.bilibili.com/opus/1053532194743517202"
+   ]
+  },
+  {
+   "numero": 2,
+   "nome": "学徒途径",
+   "taro": "魔术师",
+   "sequencias": [
+    {
+     "sequencia": 9,
+     "nome": "学徒"
+    },
+    {
+     "sequencia": 8,
+     "nome": "戏法大师"
+    },
+    {
+     "sequencia": 7,
+     "nome": "占星人"
+    },
+    {
+     "sequencia": 6,
+     "nome": "记录官"
+    },
+    {
+     "sequencia": 5,
+     "nome": "旅行家"
+    },
+    {
+     "sequencia": 4,
+     "nome": "秘法师"
+    },
+    {
+     "sequencia": 3,
+     "nome": "漫游者"
+    },
+    {
+     "sequencia": 2,
+     "nome": "旅法师"
+    },
+    {
+     "sequencia": 1,
+     "nome": "星之匙"
+    },
+    {
+     "sequencia": 0,
+     "nome": "门"
+    }
+   ],
+   "fontes": [
+    "https://www.bilibili.com/opus/1053532194743517202"
+   ]
+  },
+  {
+   "numero": 3,
+   "nome": "偷盗者途径",
+   "taro": "恋人",
+   "sequencias": [
+    {
+     "sequencia": 9,
+     "nome": "偷盗者"
+    },
+    {
+     "sequencia": 8,
+     "nome": "诈骗师"
+    },
+    {
+     "sequencia": 7,
+     "nome": "解密学者"
+    },
+    {
+     "sequencia": 6,
+     "nome": "盗火人"
+    },
+    {
+     "sequencia": 5,
+     "nome": "窃梦家"
+    },
+    {
+     "sequencia": 4,
+     "nome": "寄生者"
+    },
+    {
+     "sequencia": 3,
+     "nome": "欺瞒导师"
+    },
+    {
+     "sequencia": 2,
+     "nome": "命运木马（命运小偷）"
+    },
+    {
+     "sequencia": 1,
+     "nome": "时之虫"
+    },
+    {
+     "sequencia": 0,
+     "nome": "错误"
+    }
+   ],
+   "fontes": [
+    "https://www.bilibili.com/opus/1053532194743517202"
+   ]
+  },
+  {
+   "numero": 4,
+   "nome": "观众途径",
+   "taro": "正义",
+   "sequencias": [
+    {
+     "sequencia": 9,
+     "nome": "观众"
+    },
+    {
+     "sequencia": 8,
+     "nome": "读心者"
+    },
+    {
+     "sequencia": 7,
+     "nome": "心理医生（精神分析师）"
+    },
+    {
+     "sequencia": 6,
+     "nome": "催眠师"
+    },
+    {
+     "sequencia": 5,
+     "nome": "梦境行者"
+    },
+    {
+     "sequencia": 4,
+     "nome": "操纵师"
+    },
+    {
+     "sequencia": 3,
+     "nome": "织梦人"
+    },
+    {
+     "sequencia": 2,
+     "nome": "洞察者"
+    },
+    {
+     "sequencia": 1,
+     "nome": "作家（童话）"
+    },
+    {
+     "sequencia": 0,
+     "nome": "空想家"
+    }
+   ],
+   "fontes": [
+    "https://www.bilibili.com/opus/1053532194743517202"
+   ]
+  },
+  {
+   "numero": 5,
+   "nome": "歌颂者途径",
+   "taro": "太阳",
+   "sequencias": [
+    {
+     "sequencia": 9,
+     "nome": "歌颂者"
+    },
+    {
+     "sequencia": 8,
+     "nome": "祈光人"
+    },
+    {
+     "sequencia": 7,
+     "nome": "太阳神官"
+    },
+    {
+     "sequencia": 6,
+     "nome": "公证人"
+    },
+    {
+     "sequencia": 5,
+     "nome": "光之祭司"
+    },
+    {
+     "sequencia": 4,
+     "nome": "无暗者"
+    },
+    {
+     "sequencia": 3,
+     "nome": "正义导师"
+    },
+    {
+     "sequencia": 2,
+     "nome": "逐光者（逐日者）"
+    },
+    {
+     "sequencia": 1,
+     "nome": "纯白天使"
+    },
+    {
+     "sequencia": 0,
+     "nome": "太阳"
+    }
+   ],
+   "fontes": [
+    "https://www.bilibili.com/opus/1053532194743517202"
+   ]
+  },
+  {
+   "numero": 6,
+   "nome": "阅读者途径",
+   "taro": "高塔",
+   "sequencias": [
+    {
+     "sequencia": 9,
+     "nome": "阅读者"
+    },
+    {
+     "sequencia": 8,
+     "nome": "推理学员"
+    },
+    {
+     "sequencia": 7,
+     "nome": "侦探（守知者）"
+    },
+    {
+     "sequencia": 6,
+     "nome": "博学者"
+    },
+    {
+     "sequencia": 5,
+     "nome": "秘术导师"
+    },
+    {
+     "sequencia": 4,
+     "nome": "预言家"
+    },
+    {
+     "sequencia": 3,
+     "nome": "洞悉者"
+    },
+    {
+     "sequencia": 2,
+     "nome": "智天使"
+    },
+    {
+     "sequencia": 1,
+     "nome": "全知之眼"
+    },
+    {
+     "sequencia": 0,
+     "nome": "白塔"
+    }
+   ],
+   "fontes": [
+    "https://www.bilibili.com/opus/1053532194743517202"
+   ]
+  },
+  {
+   "numero": 7,
+   "nome": "水手途径",
+   "taro": "教皇",
+   "sequencias": [
+    {
+     "sequencia": 9,
+     "nome": "水手（海眷者）"
+    },
+    {
+     "sequencia": 8,
+     "nome": "暴怒之民（风暴守卫）"
+    },
+    {
+     "sequencia": 7,
+     "nome": "航海家（风暴牧师）"
+    },
+    {
+     "sequencia": 6,
+     "nome": "风眷者"
+    },
+    {
+     "sequencia": 5,
+     "nome": "海洋歌者"
+    },
+    {
+     "sequencia": 4,
+     "nome": "灾难主祭"
+    },
+    {
+     "sequencia": 3,
+     "nome": "海王"
+    },
+    {
+     "sequencia": 2,
+     "nome": "天灾"
+    },
+    {
+     "sequencia": 1,
+     "nome": "雷神"
+    },
+    {
+     "sequencia": 0,
+     "nome": "暴君"
+    }
+   ],
+   "fontes": [
+    "https://www.bilibili.com/opus/1053532194743517202"
+   ]
+  },
+  {
+   "numero": 8,
+   "nome": "秘祈人途径",
+   "taro": "倒吊人",
+   "sequencias": [
+    {
+     "sequencia": 9,
+     "nome": "秘祈人"
+    },
+    {
+     "sequencia": 8,
+     "nome": "倾听者（耳语者）"
+    },
+    {
+     "sequencia": 7,
+     "nome": "隐修士"
+    },
+    {
+     "sequencia": 6,
+     "nome": "蔷薇主教"
+    },
+    {
+     "sequencia": 5,
+     "nome": "牧羊人"
+    },
+    {
+     "sequencia": 4,
+     "nome": "黑骑士"
+    },
+    {
+     "sequencia": 3,
+     "nome": "三首圣堂"
+    },
+    {
+     "sequencia": 2,
+     "nome": "秽语长老"
+    },
+    {
+     "sequencia": 1,
+     "nome": "暗天使"
+    },
+    {
+     "sequencia": 0,
+     "nome": "倒吊人"
+    }
+   ],
+   "fontes": [
+    "https://www.bilibili.com/opus/1053532194743517202"
+   ]
+  },
+  {
+   "numero": 9,
+   "nome": "战士途径",
+   "taro": "力量",
+   "sequencias": [
+    {
+     "sequencia": 9,
+     "nome": "战士（超凡战士）"
+    },
+    {
+     "sequencia": 8,
+     "nome": "格斗家（角斗士）"
+    },
+    {
+     "sequencia": 7,
+     "nome": "武器大师"
+    },
+    {
+     "sequencia": 6,
+     "nome": "黎明骑士"
+    },
+    {
+     "sequencia": 5,
+     "nome": "守护者"
+    },
+    {
+     "sequencia": 4,
+     "nome": "猎魔人"
+    },
+    {
+     "sequencia": 3,
+     "nome": "银骑士"
+    },
+    {
+     "sequencia": 2,
+     "nome": "荣耀者"
+    },
+    {
+     "sequencia": 1,
+     "nome": "神明之手"
+    },
+    {
+     "sequencia": 0,
+     "nome": "黄昏巨人（巨人，黄昏）"
+    }
+   ],
+   "fontes": [
+    "https://www.bilibili.com/opus/1053532194743517202"
+   ]
+  },
+  {
+   "numero": 10,
+   "nome": "收尸人途径",
+   "taro": "死神",
+   "sequencias": [
+    {
+     "sequencia": 9,
+     "nome": "收尸人"
+    },
+    {
+     "sequencia": 8,
+     "nome": "掘墓人"
+    },
+    {
+     "sequencia": 7,
+     "nome": "通灵者"
+    },
+    {
+     "sequencia": 6,
+     "nome": "死灵导师"
+    },
+    {
+     "sequencia": 5,
+     "nome": "看门人"
+    },
+    {
+     "sequencia": 4,
+     "nome": "不死者"
+    },
+    {
+     "sequencia": 3,
+     "nome": "摆渡人"
+    },
+    {
+     "sequencia": 2,
+     "nome": "死亡执政官"
+    },
+    {
+     "sequencia": 1,
+     "nome": "苍白皇帝"
+    },
+    {
+     "sequencia": 0,
+     "nome": "死神（永眠者）"
+    }
+   ],
+   "fontes": [
+    "https://www.bilibili.com/opus/1053532194743517202"
+   ]
+  },
+  {
+   "numero": 11,
+   "nome": "不眠者途径",
+   "taro": "星星",
+   "sequencias": [
+    {
+     "sequencia": 9,
+     "nome": "不眠者"
+    },
+    {
+     "sequencia": 8,
+     "nome": "午夜诗人"
+    },
+    {
+     "sequencia": 7,
+     "nome": "梦魇"
+    },
+    {
+     "sequencia": 6,
+     "nome": "安魂师"
+    },
+    {
+     "sequencia": 5,
+     "nome": "灵巫"
+    },
+    {
+     "sequencia": 4,
+     "nome": "守夜人"
+    },
+    {
+     "sequencia": 3,
+     "nome": "恐惧主教"
+    },
+    {
+     "sequencia": 2,
+     "nome": "隐秘之仆"
+    },
+    {
+     "sequencia": 1,
+     "nome": "厄难骑士"
+    },
+    {
+     "sequencia": 0,
+     "nome": "黑暗"
+    }
+   ],
+   "fontes": [
+    "https://www.bilibili.com/opus/1053532194743517202"
+   ]
+  },
+  {
+   "numero": 12,
+   "nome": "耕种者途径",
+   "taro": "世界",
+   "sequencias": [
+    {
+     "sequencia": 9,
+     "nome": "耕种者"
+    },
+    {
+     "sequencia": 8,
+     "nome": "医师"
+    },
+    {
+     "sequencia": 7,
+     "nome": "丰收祭司"
+    },
+    {
+     "sequencia": 6,
+     "nome": "生物学家"
+    },
+    {
+     "sequencia": 5,
+     "nome": "德鲁伊"
+    },
+    {
+     "sequencia": 4,
+     "nome": "古代炼金师（古典炼金师）"
+    },
+    {
+     "sequencia": 3,
+     "nome": "抬棺人"
+    },
+    {
+     "sequencia": 2,
+     "nome": "荒芜主母"
+    },
+    {
+     "sequencia": 1,
+     "nome": "自然行者"
+    },
+    {
+     "sequencia": 0,
+     "nome": "母亲"
+    }
+   ],
+   "fontes": [
+    "https://www.bilibili.com/opus/1053532194743517202"
+   ]
+  },
+  {
+   "numero": 13,
+   "nome": "药师途径",
+   "taro": "月亮",
+   "sequencias": [
+    {
+     "sequencia": 9,
+     "nome": "药师"
+    },
+    {
+     "sequencia": 8,
+     "nome": "驯兽师"
+    },
+    {
+     "sequencia": 7,
+     "nome": "吸血鬼（成年血族）"
+    },
+    {
+     "sequencia": 6,
+     "nome": "魔药教授（血族男爵）"
+    },
+    {
+     "sequencia": 5,
+     "nome": "深红学者（血族子爵）"
+    },
+    {
+     "sequencia": 4,
+     "nome": "巫王（血族伯爵）"
+    },
+    {
+     "sequencia": 3,
+     "nome": "召唤大师（血族侯爵）"
+    },
+    {
+     "sequencia": 2,
+     "nome": "创生者（血族公爵）"
+    },
+    {
+     "sequencia": 1,
+     "nome": "美神（血族女王）"
+    },
+    {
+     "sequencia": 0,
+     "nome": "月亮"
+    }
+   ],
+   "fontes": [
+    "https://www.bilibili.com/opus/1053532194743517202"
+   ]
+  },
+  {
+   "numero": 14,
+   "nome": "仲裁人途径",
+   "taro": "审判",
+   "sequencias": [
+    {
+     "sequencia": 9,
+     "nome": "仲裁人"
+    },
+    {
+     "sequencia": 8,
+     "nome": "治安官"
+    },
+    {
+     "sequencia": 7,
+     "nome": "审讯者"
+    },
+    {
+     "sequencia": 6,
+     "nome": "法官"
+    },
+    {
+     "sequencia": 5,
+     "nome": "惩戒骑士"
+    },
+    {
+     "sequencia": 4,
+     "nome": "律令法师"
+    },
+    {
+     "sequencia": 3,
+     "nome": "混乱猎手"
+    },
+    {
+     "sequencia": 2,
+     "nome": "平衡者"
+    },
+    {
+     "sequencia": 1,
+     "nome": "秩序之手"
+    },
+    {
+     "sequencia": 0,
+     "nome": "审判者"
+    }
+   ],
+   "fontes": [
+    "https://www.bilibili.com/opus/1053532194743517202"
+   ]
+  },
+  {
+   "numero": 15,
+   "nome": "律师途径",
+   "taro": "皇帝",
+   "sequencias": [
+    {
+     "sequencia": 9,
+     "nome": "律师"
+    },
+    {
+     "sequencia": 8,
+     "nome": "野蛮人"
+    },
+    {
+     "sequencia": 7,
+     "nome": "贿赂者"
+    },
+    {
+     "sequencia": 6,
+     "nome": "腐化男爵"
+    },
+    {
+     "sequencia": 5,
+     "nome": "混乱导师"
+    },
+    {
+     "sequencia": 4,
+     "nome": "堕落伯爵"
+    },
+    {
+     "sequencia": 3,
+     "nome": "狂乱法师"
+    },
+    {
+     "sequencia": 2,
+     "nome": "熵之公爵"
+    },
+    {
+     "sequencia": 1,
+     "nome": "弑序亲王"
+    },
+    {
+     "sequencia": 0,
+     "nome": "黑皇帝"
+    }
+   ],
+   "fontes": [
+    "https://www.bilibili.com/opus/1053532194743517202"
+   ]
+  },
+  {
+   "numero": 16,
+   "nome": "刺客途径",
+   "taro": "女皇",
+   "sequencias": [
+    {
+     "sequencia": 9,
+     "nome": "刺客"
+    },
+    {
+     "sequencia": 8,
+     "nome": "教唆者"
+    },
+    {
+     "sequencia": 7,
+     "nome": "女巫"
+    },
+    {
+     "sequencia": 6,
+     "nome": "欢愉（欢愉魔女）"
+    },
+    {
+     "sequencia": 5,
+     "nome": "痛苦（痛苦魔女）"
+    },
+    {
+     "sequencia": 4,
+     "nome": "绝望（绝望魔女）"
+    },
+    {
+     "sequencia": 3,
+     "nome": "不老（不老魔女）"
+    },
+    {
+     "sequencia": 2,
+     "nome": "灾难（灾难魔女）"
+    },
+    {
+     "sequencia": 1,
+     "nome": "末日（末日魔女）"
+    },
+    {
+     "sequencia": 0,
+     "nome": "魔女（混沌魔女、原初魔女）"
+    }
+   ],
+   "fontes": [
+    "https://www.bilibili.com/opus/1053532194743517202"
+   ]
+  },
+  {
+   "numero": 17,
+   "nome": "猎人途径",
+   "taro": "战车",
+   "sequencias": [
+    {
+     "sequencia": 9,
+     "nome": "猎人"
+    },
+    {
+     "sequencia": 8,
+     "nome": "挑衅者"
+    },
+    {
+     "sequencia": 7,
+     "nome": "纵火家"
+    },
+    {
+     "sequencia": 6,
+     "nome": "阴谋家"
+    },
+    {
+     "sequencia": 5,
+     "nome": "收割者"
+    },
+    {
+     "sequencia": 4,
+     "nome": "铁血骑士"
+    },
+    {
+     "sequencia": 3,
+     "nome": "战争主教"
+    },
+    {
+     "sequencia": 2,
+     "nome": "天气术士"
+    },
+    {
+     "sequencia": 1,
+     "nome": "征服者"
+    },
+    {
+     "sequencia": 0,
+     "nome": "红祭司"
+    }
+   ],
+   "fontes": [
+    "https://www.bilibili.com/opus/1053532194743517202"
+   ]
+  },
+  {
+   "numero": 18,
+   "nome": "罪犯途径",
+   "taro": "恶魔",
+   "sequencias": [
+    {
+     "sequencia": 9,
+     "nome": "罪犯"
+    },
+    {
+     "sequencia": 8,
+     "nome": "折翼天使（冷血者）"
+    },
+    {
+     "sequencia": 7,
+     "nome": "连环杀手"
+    },
+    {
+     "sequencia": 6,
+     "nome": "恶魔"
+    },
+    {
+     "sequencia": 5,
+     "nome": "欲望使徒"
+    },
+    {
+     "sequencia": 4,
+     "nome": "魔鬼"
+    },
+    {
+     "sequencia": 3,
+     "nome": "呓语者"
+    },
+    {
+     "sequencia": 2,
+     "nome": "鲜血大公"
+    },
+    {
+     "sequencia": 1,
+     "nome": "污秽君王"
+    },
+    {
+     "sequencia": 0,
+     "nome": "深渊"
+    }
+   ],
+   "fontes": [
+    "https://www.bilibili.com/opus/1053532194743517202"
+   ]
+  },
+  {
+   "numero": 19,
+   "nome": "囚犯途径",
+   "taro": "节制",
+   "sequencias": [
+    {
+     "sequencia": 9,
+     "nome": "囚犯"
+    },
+    {
+     "sequencia": 8,
+     "nome": "疯子"
+    },
+    {
+     "sequencia": 7,
+     "nome": "狼人"
+    },
+    {
+     "sequencia": 6,
+     "nome": "活尸"
+    },
+    {
+     "sequencia": 5,
+     "nome": "怨魂"
+    },
+    {
+     "sequencia": 4,
+     "nome": "木偶"
+    },
+    {
+     "sequencia": 3,
+     "nome": "沉默门徒（诅咒之物）"
+    },
+    {
+     "sequencia": 2,
+     "nome": "古代邪物"
+    },
+    {
+     "sequencia": 1,
+     "nome": "神孽"
+    },
+    {
+     "sequencia": 0,
+     "nome": "被缚者"
+    }
+   ],
+   "fontes": [
+    "https://www.bilibili.com/opus/1053532194743517202"
+   ]
+  },
+  {
+   "numero": 20,
+   "nome": "窥秘人途径",
+   "taro": "隐者",
+   "sequencias": [
+    {
+     "sequencia": 9,
+     "nome": "窥秘人"
+    },
+    {
+     "sequencia": 8,
+     "nome": "格斗学者"
+    },
+    {
+     "sequencia": 7,
+     "nome": "巫师"
+    },
+    {
+     "sequencia": 6,
+     "nome": "卷轴教授"
+    },
+    {
+     "sequencia": 5,
+     "nome": "星象师"
+    },
+    {
+     "sequencia": 4,
+     "nome": "神秘学家"
+    },
+    {
+     "sequencia": 3,
+     "nome": "预言大师"
+    },
+    {
+     "sequencia": 2,
+     "nome": "贤者"
+    },
+    {
+     "sequencia": 1,
+     "nome": "知识皇帝"
+    },
+    {
+     "sequencia": 0,
+     "nome": "隐者"
+    }
+   ],
+   "fontes": [
+    "https://www.bilibili.com/opus/1053532194743517202"
+   ]
+  },
+  {
+   "numero": 21,
+   "nome": "通识者途径",
+   "taro": "女祭司",
+   "sequencias": [
+    {
+     "sequencia": 9,
+     "nome": "通识者"
+    },
+    {
+     "sequencia": 8,
+     "nome": "考古学家"
+    },
+    {
+     "sequencia": 7,
+     "nome": "鉴定师"
+    },
+    {
+     "sequencia": 6,
+     "nome": "工匠机（机械专家）"
+    },
+    {
+     "sequencia": 5,
+     "nome": "天文学家（星术士）"
+    },
+    {
+     "sequencia": 4,
+     "nome": "炼金术士"
+    },
+    {
+     "sequencia": 3,
+     "nome": "奥秘学者（奥秘之妖）"
+    },
+    {
+     "sequencia": 2,
+     "nome": "知识导师（大师）"
+    },
+    {
+     "sequencia": 1,
+     "nome": "启蒙者（文明启蒙者，黑暗之光）"
+    },
+    {
+     "sequencia": 0,
+     "nome": "完美者"
+    }
+   ],
+   "fontes": [
+    "https://www.bilibili.com/opus/1053532194743517202"
+   ]
+  },
+  {
+   "numero": 22,
+   "nome": "怪物途径",
+   "taro": "命运之轮",
+   "sequencias": [
+    {
+     "sequencia": 9,
+     "nome": "怪物"
+    },
+    {
+     "sequencia": 8,
+     "nome": "机器"
+    },
+    {
+     "sequencia": 7,
+     "nome": "幸运儿（幸运者）"
+    },
+    {
+     "sequencia": 6,
+     "nome": "灾祸教士"
+    },
+    {
+     "sequencia": 5,
+     "nome": "赢家"
+    },
+    {
+     "sequencia": 4,
+     "nome": "厄运法师"
+    },
+    {
+     "sequencia": 3,
+     "nome": "混乱行者"
+    },
+    {
+     "sequencia": 2,
+     "nome": "先知"
+    },
+    {
+     "sequencia": 1,
+     "nome": "巨蛇（水银之蛇）"
+    },
+    {
+     "sequencia": 0,
+     "nome": "命运之轮"
+    }
+   ],
+   "fontes": [
+    "https://www.bilibili.com/opus/1053532194743517202"
+   ]
+  }
+ ],
+ "divindades": [
+  {
+   "nome": "上帝",
+   "tipo": "pilar (fonte: Mar do Caos)",
+   "fontes": [
+    "https://m.qidian.com/dictionary/shenhuashengwu/"
+   ]
+  },
+  {
+   "nome": "天尊 / 诡秘之主",
+   "tipo": "pilar (fonte: Castelo de Sefirah)",
+   "fontes": [
+    "https://m.qidian.com/dictionary/shenhuashengwu/"
+   ]
+  },
+  {
+   "nome": "堕落母神",
+   "tipo": "pilar (fonte: o Ninho)",
+   "fontes": [
+    "https://m.qidian.com/dictionary/shenhuashengwu/"
+   ]
+  },
+  {
+   "nome": "不定之雾",
+   "tipo": "deus exterior",
+   "fontes": [
+    "https://m.qidian.com/dictionary/shenhuashengwu/"
+   ]
+  },
+  {
+   "nome": "原初饥饿",
+   "tipo": "deus exterior",
+   "fontes": [
+    "https://m.qidian.com/dictionary/shenhuashengwu/"
+   ]
+  },
+  {
+   "nome": "超星主宰",
+   "tipo": "deus exterior",
+   "fontes": [
+    "https://m.qidian.com/dictionary/shenhuashengwu/"
+   ]
+  },
+  {
+   "nome": "不熄的呓语",
+   "tipo": "deus exterior",
+   "fontes": [
+    "https://m.qidian.com/dictionary/shenhuashengwu/"
+   ]
+  },
+  {
+   "nome": "衰败君王",
+   "tipo": "deus exterior",
+   "fontes": [
+    "https://m.qidian.com/dictionary/shenhuashengwu/"
+   ]
+  },
+  {
+   "nome": "高维俯视者",
+   "tipo": "deus exterior",
+   "fontes": [
+    "https://m.qidian.com/dictionary/shenhuashengwu/"
+   ]
+  }
+ ],
+ "artefatosSelados": [
+  {
+   "nome": "许愿神灯 (artefato selado 0-05)",
+   "nota": "o Gênio da Lâmpada foi selado nele pelo Senhor Celestial; tem contrato com Klein",
+   "fontes": [
+    "https://m.qidian.com/dictionary/shenhuashengwu/"
+   ]
+  }
+ ]
+}

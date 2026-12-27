@@ -696,6 +696,12 @@ entidade
 - Fantasma, robô e dragão existem nos dados e nos testes, mas não aparecem no piloto, que só tem o universo Jujutsu.
 - Fome e sono das pessoas existem como atributos, mas o enredo ainda não os move.
 
+## v5.80.0 · Programa CA: marcos canônicos, viagem e catálogos
+
+- `escreverObra({ gatilhosCatalogo, marcosCanonicos })`: diário de gatilhos com nível e marcos do cânone virando cenas.
+- `planejarViagem`: viajante por vários mundos com memória, inventário e poderes convertidos (`tools/canone/demo-viajante.mjs`).
+- Catálogos em `canone/catalogos/` (Pokémon, poderes, Lord of the Mysteries; Digimon e Yu-Gi-Oh! parciais).
+
 ## v5.79.0 · Programa CA: as 40 franquias no núcleo
 
 - Mais 22 franquias no nível A da cobertura (`docs/desenvolvimento/COBERTURA_CANONE.md`), de Hunter x Hunter a Fullmetal Alchemist, com Prison School e Lord of the Mysteries.

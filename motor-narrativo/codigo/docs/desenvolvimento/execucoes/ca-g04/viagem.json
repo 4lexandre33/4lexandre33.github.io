@@ -1,0 +1,188 @@
+[
+ {
+  "mundo": "naruto",
+  "nome": "Naruto e Boruto",
+  "viagem": {
+   "indice": 0,
+   "mundos": [
+    "naruto",
+    "demon-slayer",
+    "mirai-nikki"
+   ],
+   "memoria": [],
+   "inventario": [
+    {
+     "nome": "uma bandana de Konoha",
+     "origem": "naruto"
+    }
+   ],
+   "poderes": {
+    "origem": "naruto",
+    "regra": "converter",
+    "fator": 1,
+    "motivo": "mundo de origem",
+    "ativos": [
+     "Rasengan"
+    ],
+    "selados": []
+   }
+  },
+  "marcos": [
+   {
+    "marco": "ev-zabuza-e-haku",
+    "capitulo": 2,
+    "evento": "ev_000048",
+    "gatilhos": [],
+    "participantes": [
+     "naruto-uzumaki",
+     "sasuke-uchiha",
+     "kakashi-hatake"
+    ]
+   }
+  ],
+  "capitulos": [
+   {
+    "titulo": "Capítulo 1 — O começo",
+    "palavras": 818
+   },
+   {
+    "titulo": "Capítulo 2 — O desfecho",
+    "palavras": 816
+   }
+  ]
+ },
+ {
+  "mundo": "demon-slayer",
+  "nome": "Demon Slayer (Kimetsu no Yaiba)",
+  "viagem": {
+   "indice": 1,
+   "mundos": [
+    "naruto",
+    "demon-slayer",
+    "mirai-nikki"
+   ],
+   "memoria": [
+    {
+     "mundo": "naruto",
+     "oque": "no País das Ondas, o Time 7 enfrenta Zabuza e Haku, que morrem"
+    }
+   ],
+   "inventario": [
+    {
+     "nome": "uma bandana de Konoha",
+     "origem": "naruto"
+    },
+    {
+     "nome": "uma lembrança de País do Fogo",
+     "origem": "naruto"
+    }
+   ],
+   "poderes": {
+    "origem": "naruto",
+    "regra": "converter",
+    "fator": 1,
+    "motivo": "mesma família (energia-interna): o poder ganha a forma equivalente do destino",
+    "ativos": [
+     "Rasengan"
+    ],
+    "selados": []
+   }
+  },
+  "marcos": [
+   {
+    "marco": "ev-encontro-com-muzan",
+    "capitulo": 2,
+    "evento": "ev_000043",
+    "gatilhos": [
+     "demon-slayer:cura-para-o-demonio",
+     "aliado-improvavel"
+    ],
+    "participantes": [
+     "tanjiro-kamado",
+     "muzan-kibutsuji",
+     "nezuko-kamado"
+    ]
+   }
+  ],
+  "capitulos": [
+   {
+    "titulo": "Capítulo 1 — O começo",
+    "palavras": 920
+   },
+   {
+    "titulo": "Capítulo 2 — O desfecho",
+    "palavras": 793
+   }
+  ]
+ },
+ {
+  "mundo": "mirai-nikki",
+  "nome": "Mirai Nikki (Future Diary)",
+  "viagem": {
+   "indice": 2,
+   "mundos": [
+    "naruto",
+    "demon-slayer",
+    "mirai-nikki"
+   ],
+   "memoria": [
+    {
+     "mundo": "naruto",
+     "oque": "no País das Ondas, o Time 7 enfrenta Zabuza e Haku, que morrem"
+    },
+    {
+     "mundo": "demon-slayer",
+     "oque": "em Asakusa, Tanjiro encontra Muzan, Tamayo e Yushiro; Tamayo aceita buscar a cura de Nezuko"
+    }
+   ],
+   "inventario": [
+    {
+     "nome": "uma bandana de Konoha",
+     "origem": "naruto"
+    },
+    {
+     "nome": "uma lembrança de País do Fogo",
+     "origem": "naruto"
+    },
+    {
+     "nome": "uma lembrança de casa da família Kamado",
+     "origem": "demon-slayer"
+    }
+   ],
+   "poderes": {
+    "origem": "naruto",
+    "regra": "enfraquecer",
+    "fator": 0.5,
+    "motivo": "energia-interna não tem equivalente em artefato: o poder funciona pela metade",
+    "ativos": [
+     "Rasengan"
+    ],
+    "selados": []
+   }
+  },
+  "marcos": [
+   {
+    "marco": "ev-takao",
+    "capitulo": 2,
+    "evento": "ev_000040",
+    "gatilhos": [
+     "mirai-nikki:dead-end"
+    ],
+    "participantes": [
+     "yukiteru",
+     "yuno"
+    ]
+   }
+  ],
+  "capitulos": [
+   {
+    "titulo": "Capítulo 1 — O começo",
+    "palavras": 918
+   },
+   {
+    "titulo": "Capítulo 2 — O desfecho",
+    "palavras": 978
+   }
+  ]
+ }
+]

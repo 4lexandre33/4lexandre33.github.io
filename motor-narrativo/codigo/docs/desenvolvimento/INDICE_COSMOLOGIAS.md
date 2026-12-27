@@ -48,7 +48,7 @@ Gerado por `tools/canone/indice-cosmologias.mjs` a partir de `canone/franquias/`
 ## Início dos tempos de cada franquia
 
 - **Akame ga Kill!**: O Império corrompido — Akame deserta dos Sete de Elite para a Night Raid
-- **Astra Lost in Space**: A história que se separou — a história de Astra se separa da Terra; as Arcas partem para achar mundos habitáveis
+- **Astra Lost in Space**: A história que se separou — a história de Astra se separa da Terra depois da Crise dos Mísseis; as Arcas partem para achar mundos habitáveis
 - **Basilisk (Kōga Ninpō Chō)**: Quatrocentos anos de rivalidade — Hattori Hanzō negocia a trégua entre Kouga e Iga
 - **Berserk**: Infância de Guts entre mercenários — Guts mata Gambino depois de um ataque do bêbado e foge
 - **Black Clover**: Lumiere e o massacre dos elfos — o demônio Zagred provoca o massacre dos elfos

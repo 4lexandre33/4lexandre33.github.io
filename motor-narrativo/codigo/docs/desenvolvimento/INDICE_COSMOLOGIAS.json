@@ -41,28 +41,28 @@
     "id": "era-divergencia",
     "nome": "A história que se separou",
     "ancora": "antes-da-obra",
-    "primeiro": "a história de Astra se separa da Terra; as Arcas partem para achar mundos habitáveis",
+    "primeiro": "a história de Astra se separa da Terra depois da Crise dos Mísseis; as Arcas partem para achar mundos habitáveis",
     "eventos": 1
    },
    {
     "id": "era-clones",
     "nome": "A conspiração dos clones",
     "ancora": "antes-da-obra",
-    "primeiro": "Mark Vix assassina a princesa Seira",
+    "primeiro": "a princesa Seira cai em coma depois de ser empurrada por um guarda",
     "eventos": 2
    },
    {
     "id": "era-viagem",
     "nome": "A viagem da Astra",
     "ancora": "obra",
-    "primeiro": "no acampamento planetário em McPa, uma esfera de luz manda nove alunos a 5.012 anos-luz; eles acham uma nave abandonada e a chamam de Astra",
-    "eventos": 9
+    "primeiro": "no espaçoporto, Kanata recupera a bolsa roubada de Aries",
+    "eventos": 28
    },
    {
     "id": "era-sete-anos",
     "nome": "Sete anos depois",
     "ancora": "depois-da-obra",
-    "primeiro": "sete anos depois Kanata compra a Astra",
+    "primeiro": "sete anos depois, com um braço protético feito por Zack, Kanata compra a Astra e parte com Zack e Charce",
     "eventos": 1
    }
   ]

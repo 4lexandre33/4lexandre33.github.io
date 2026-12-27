@@ -1,0 +1,2056 @@
+{
+ "formato": 1,
+ "nota": "Nível e atributo vêm dos dados oficiais do jogo de cartas (coleções BT1–BT8, EX1–EX2, ST1–ST10, raspados do site oficial). Espécies sem carta nesse recorte ficam sem nível e atributo até haver fonte.",
+ "series": [
+  {
+   "id": "adventure",
+   "parceiros": [
+    {
+     "humano": "Tai Kamiya",
+     "parceiro": "Agumon",
+     "formas": [
+      "Botamon",
+      "Koromon",
+      "Agumon",
+      "Greymon",
+      "MetalGreymon",
+      "WarGreymon"
+     ],
+     "fontes": [
+      "https://en.wikipedia.org/wiki/List_of_Digimon_Adventure_characters"
+     ]
+    },
+    {
+     "humano": "Matt Ishida",
+     "parceiro": "Gabumon",
+     "formas": [
+      "Punimon",
+      "Tsunomon",
+      "Gabumon",
+      "Garurumon",
+      "WereGarurumon",
+      "MetalGarurumon"
+     ],
+     "fontes": [
+      "https://en.wikipedia.org/wiki/List_of_Digimon_Adventure_characters"
+     ]
+    },
+    {
+     "humano": "Sora Takenouchi",
+     "parceiro": "Biyomon",
+     "formas": [
+      "Nyokimon",
+      "Yokomon",
+      "Biyomon",
+      "Birdramon",
+      "Garudamon",
+      "Phoenixmon"
+     ],
+     "fontes": [
+      "https://en.wikipedia.org/wiki/List_of_Digimon_Adventure_characters"
+     ]
+    },
+    {
+     "humano": "Izzy Izumi",
+     "parceiro": "Tentomon",
+     "formas": [
+      "Pabumon",
+      "Motimon",
+      "Tentomon",
+      "Kabuterimon",
+      "MegaKabuterimon",
+      "HerculesKabuterimon"
+     ],
+     "fontes": [
+      "https://en.wikipedia.org/wiki/List_of_Digimon_Adventure_characters"
+     ]
+    },
+    {
+     "humano": "Mimi Tachikawa",
+     "parceiro": "Palmon",
+     "formas": [
+      "Yuramon",
+      "Tanemon",
+      "Palmon",
+      "Togemon",
+      "Lillymon",
+      "Rosemon"
+     ],
+     "fontes": [
+      "https://en.wikipedia.org/wiki/List_of_Digimon_Adventure_characters"
+     ]
+    },
+    {
+     "humano": "Joe Kido",
+     "parceiro": "Gomamon",
+     "formas": [
+      "Pichimon",
+      "Bukamon",
+      "Gomamon",
+      "Ikkakumon",
+      "Zudomon",
+      "Vikemon"
+     ],
+     "fontes": [
+      "https://en.wikipedia.org/wiki/List_of_Digimon_Adventure_characters"
+     ]
+    },
+    {
+     "humano": "T.K. Takaishi",
+     "parceiro": "Patamon",
+     "formas": [
+      "Poyomon",
+      "Tokomon",
+      "Patamon",
+      "Angemon",
+      "MagnaAngemon",
+      "Seraphimon"
+     ],
+     "fontes": [
+      "https://en.wikipedia.org/wiki/List_of_Digimon_Adventure_characters"
+     ]
+    },
+    {
+     "humano": "Kari Kamiya",
+     "parceiro": "Gatomon",
+     "formas": [
+      "Nyaromon",
+      "Salamon",
+      "Gatomon",
+      "Angewomon",
+      "Magnadramon"
+     ],
+     "fontes": [
+      "https://en.wikipedia.org/wiki/List_of_Digimon_Adventure_characters"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "adventure-02",
+   "parceiros": [
+    {
+     "humano": "Davis Motomiya",
+     "parceiro": "Veemon",
+     "formas": [
+      "Chibomon",
+      "DemiVeemon",
+      "Veemon",
+      "ExVeemon",
+      "Paildramon",
+      "Imperialdramon"
+     ],
+     "fontes": [
+      "https://en.wikipedia.org/wiki/List_of_Digimon_Adventure_characters"
+     ]
+    },
+    {
+     "humano": "Yolei Inoue",
+     "parceiro": "Hawkmon",
+     "formas": [
+      "Pururumon",
+      "Poromon",
+      "Hawkmon",
+      "Aquilamon",
+      "Silphymon"
+     ],
+     "fontes": [
+      "https://en.wikipedia.org/wiki/List_of_Digimon_Adventure_characters"
+     ]
+    },
+    {
+     "humano": "Cody Hida",
+     "parceiro": "Armadillomon",
+     "formas": [
+      "Tsubumon",
+      "Upamon",
+      "Armadillomon",
+      "Ankylomon",
+      "Shakkoumon"
+     ],
+     "fontes": [
+      "https://en.wikipedia.org/wiki/List_of_Digimon_Adventure_characters"
+     ]
+    },
+    {
+     "humano": "Ken Ichijoji",
+     "parceiro": "Wormmon",
+     "formas": [
+      "Leafmon",
+      "Minomon",
+      "Wormmon",
+      "Stingmon",
+      "Paildramon",
+      "Imperialdramon"
+     ],
+     "fontes": [
+      "https://en.wikipedia.org/wiki/List_of_Digimon_Adventure_characters"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tamers",
+   "parceiros": [
+    {
+     "humano": "Takato Matsuki",
+     "parceiro": "Guilmon",
+     "formas": [
+      "Guilmon",
+      "Growlmon",
+      "WarGrowlmon",
+      "Megidramon",
+      "Gallantmon"
+     ],
+     "fontes": [
+      "https://en.wikipedia.org/wiki/Digimon_Tamers"
+     ]
+    },
+    {
+     "humano": "Henry Wong",
+     "parceiro": "Terriermon",
+     "formas": [
+      "Terriermon",
+      "Gargomon",
+      "Rapidmon",
+      "MegaGargomon"
+     ],
+     "fontes": [
+      "https://en.wikipedia.org/wiki/Digimon_Tamers"
+     ]
+    },
+    {
+     "humano": "Rika Nonaka",
+     "parceiro": "Renamon",
+     "formas": [
+      "Renamon",
+      "Kyubimon",
+      "Taomon",
+      "Sakuyamon"
+     ],
+     "fontes": [
+      "https://en.wikipedia.org/wiki/Digimon_Tamers"
+     ]
+    },
+    {
+     "humano": "Jeri Kato",
+     "parceiro": "Leomon",
+     "formas": [
+      "Leomon"
+     ],
+     "fontes": [
+      "https://en.wikipedia.org/wiki/Digimon_Tamers"
+     ]
+    },
+    {
+     "humano": "Ryo Akiyama",
+     "parceiro": "Cyberdramon",
+     "formas": [
+      "Monodramon",
+      "Cyberdramon",
+      "Justimon"
+     ],
+     "fontes": [
+      "https://en.wikipedia.org/wiki/Digimon_Tamers"
+     ]
+    },
+    {
+     "humano": "Kazu Shiota",
+     "parceiro": "Guardromon",
+     "formas": [
+      "Guardromon"
+     ],
+     "fontes": [
+      "https://en.wikipedia.org/wiki/Digimon_Tamers"
+     ]
+    },
+    {
+     "humano": "Kenta Kitagawa",
+     "parceiro": "MarineAngemon",
+     "formas": [
+      "MarineAngemon"
+     ],
+     "fontes": [
+      "https://en.wikipedia.org/wiki/Digimon_Tamers"
+     ]
+    },
+    {
+     "humano": "Suzie Wong",
+     "parceiro": "Lopmon",
+     "formas": [
+      "Lopmon",
+      "Antylamon"
+     ],
+     "fontes": [
+      "https://en.wikipedia.org/wiki/Digimon_Tamers"
+     ]
+    },
+    {
+     "humano": "Ai e Mako",
+     "parceiro": "Impmon",
+     "formas": [
+      "Impmon",
+      "Beelzemon"
+     ],
+     "fontes": [
+      "https://en.wikipedia.org/wiki/Digimon_Tamers"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "frontier",
+   "parceiros": [
+    {
+     "humano": "Takuya Kanbara",
+     "parceiro": "espírito do Fogo",
+     "formas": [
+      "Agunimon",
+      "BurningGreymon",
+      "Aldamon",
+      "EmperorGreymon"
+     ],
+     "fontes": [
+      "https://en.wikipedia.org/wiki/Digimon_Frontier"
+     ]
+    },
+    {
+     "humano": "Koji Minamoto",
+     "parceiro": "espírito da Luz",
+     "formas": [
+      "Lobomon",
+      "KendoGarurumon",
+      "BeoWolfmon",
+      "MagnaGarurumon"
+     ],
+     "fontes": [
+      "https://en.wikipedia.org/wiki/Digimon_Frontier"
+     ]
+    },
+    {
+     "humano": "Zoe Orimoto",
+     "parceiro": "espírito do Vento",
+     "formas": [
+      "Kazemon",
+      "Zephyrmon"
+     ],
+     "fontes": [
+      "https://en.wikipedia.org/wiki/Digimon_Frontier"
+     ]
+    },
+    {
+     "humano": "J.P. Shibayama",
+     "parceiro": "espírito do Trovão",
+     "formas": [
+      "Beetlemon",
+      "MetalKabuterimon"
+     ],
+     "fontes": [
+      "https://en.wikipedia.org/wiki/Digimon_Frontier"
+     ]
+    },
+    {
+     "humano": "Tommy Himi",
+     "parceiro": "espírito do Gelo",
+     "formas": [
+      "Kumamon",
+      "Korikakumon"
+     ],
+     "fontes": [
+      "https://en.wikipedia.org/wiki/Digimon_Frontier"
+     ]
+    },
+    {
+     "humano": "Koichi Kimura",
+     "parceiro": "espírito da Escuridão",
+     "formas": [
+      "Duskmon",
+      "Velgemon",
+      "Löwemon",
+      "JägerLöwemon"
+     ],
+     "fontes": [
+      "https://en.wikipedia.org/wiki/Digimon_Frontier"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "data-squad",
+   "parceiros": [
+    {
+     "humano": "Marcus Damon",
+     "parceiro": "Agumon",
+     "formas": [
+      "Agumon",
+      "GeoGreymon",
+      "RizeGreymon",
+      "ShineGreymon"
+     ],
+     "fontes": [
+      "https://en.wikipedia.org/wiki/Digimon_Data_Squad"
+     ]
+    },
+    {
+     "humano": "Thomas H. Norstein",
+     "parceiro": "Gaomon",
+     "formas": [
+      "Gaomon",
+      "Gaogamon",
+      "MachGaogamon",
+      "MirageGaogamon"
+     ],
+     "fontes": [
+      "https://en.wikipedia.org/wiki/Digimon_Data_Squad"
+     ]
+    },
+    {
+     "humano": "Yoshino Fujieda",
+     "parceiro": "Lalamon",
+     "formas": [
+      "Lalamon",
+      "Sunflowmon",
+      "Lilamon",
+      "Rosemon"
+     ],
+     "fontes": [
+      "https://en.wikipedia.org/wiki/Digimon_Data_Squad"
+     ]
+    },
+    {
+     "humano": "Richard Sampson",
+     "parceiro": "Kudamon",
+     "formas": [
+      "Kudamon",
+      "Reppamon",
+      "Chirinmon",
+      "Kentaurosmon"
+     ],
+     "fontes": [
+      "https://en.wikipedia.org/wiki/Digimon_Data_Squad"
+     ]
+    },
+    {
+     "humano": "Miki Kurosaki",
+     "parceiro": "PawnChessmon (preto)",
+     "formas": [
+      "PawnChessmon",
+      "KnightChessmon",
+      "RookChessmon"
+     ],
+     "fontes": [
+      "https://en.wikipedia.org/wiki/Digimon_Data_Squad"
+     ]
+    },
+    {
+     "humano": "Megumi Shirakawa",
+     "parceiro": "PawnChessmon (branco)",
+     "formas": [
+      "PawnChessmon",
+      "KnightChessmon",
+      "BishopChessmon"
+     ],
+     "fontes": [
+      "https://en.wikipedia.org/wiki/Digimon_Data_Squad"
+     ]
+    },
+    {
+     "humano": "Homer Yushima",
+     "parceiro": "Kamemon",
+     "formas": [
+      "Kamemon",
+      "Gwappamon",
+      "Shawjamon"
+     ],
+     "fontes": [
+      "https://en.wikipedia.org/wiki/Digimon_Data_Squad"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "fusion",
+   "parceiros": [
+    {
+     "humano": "Mikey Kudo",
+     "parceiro": "Shoutmon",
+     "formas": [
+      "Shoutmon",
+      "OmniShoutmon"
+     ],
+     "fontes": [
+      "https://en.wikipedia.org/wiki/Digimon_Fusion"
+     ]
+    },
+    {
+     "humano": "Christopher Aonuma",
+     "parceiro": "Greymon",
+     "formas": [
+      "Greymon",
+      "MetalGreymon",
+      "ZekeGreymon",
+      "DeckerGreymon"
+     ],
+     "fontes": [
+      "https://en.wikipedia.org/wiki/Digimon_Fusion"
+     ]
+    },
+    {
+     "humano": "Nene Amano",
+     "parceiro": "Sparrowmon",
+     "formas": [
+      "Sparrowmon"
+     ],
+     "fontes": [
+      "https://en.wikipedia.org/wiki/Digimon_Fusion"
+     ]
+    },
+    {
+     "humano": "Tagiru Akashi",
+     "parceiro": "Gumdramon",
+     "formas": [
+      "Gumdramon",
+      "Arresterdramon"
+     ],
+     "fontes": [
+      "https://en.wikipedia.org/wiki/Digimon_Fusion"
+     ]
+    },
+    {
+     "humano": "Angie Hinamoto",
+     "parceiro": "Cutemon",
+     "formas": [
+      "Cutemon",
+      "Dorulumon"
+     ],
+     "fontes": [
+      "https://en.wikipedia.org/wiki/Digimon_Fusion"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "app-monsters",
+   "parceiros": [
+    {
+     "humano": "Haru Shinkai",
+     "parceiro": "Gatchmon",
+     "formas": [
+      "Gatchmon"
+     ],
+     "fontes": [
+      "https://en.wikipedia.org/wiki/Digimon_Universe:_App_Monsters"
+     ]
+    },
+    {
+     "humano": "Eri Karan",
+     "parceiro": "Dokamon",
+     "formas": [
+      "Dokamon"
+     ],
+     "fontes": [
+      "https://en.wikipedia.org/wiki/Digimon_Universe:_App_Monsters"
+     ]
+    },
+    {
+     "humano": "Torajirou Asuka",
+     "parceiro": "Musimon",
+     "formas": [
+      "Musimon"
+     ],
+     "fontes": [
+      "https://en.wikipedia.org/wiki/Digimon_Universe:_App_Monsters"
+     ]
+    },
+    {
+     "humano": "Rei Katsura",
+     "parceiro": "Hackmon",
+     "formas": [
+      "Hackmon"
+     ],
+     "fontes": [
+      "https://en.wikipedia.org/wiki/Digimon_Universe:_App_Monsters"
+     ]
+    },
+    {
+     "humano": "Yujin Ozora",
+     "parceiro": "Offmon",
+     "formas": [
+      "Offmon"
+     ],
+     "fontes": [
+      "https://en.wikipedia.org/wiki/Digimon_Universe:_App_Monsters"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "adventure-2020",
+   "parceiros": [
+    {
+     "humano": "Tai Kamiya",
+     "parceiro": "Agumon",
+     "formas": [
+      "Agumon",
+      "Greymon",
+      "WarGreymon",
+      "Omnimon"
+     ],
+     "fontes": [
+      "https://en.wikipedia.org/wiki/Digimon_Adventure_(2020_TV_series)"
+     ]
+    },
+    {
+     "humano": "Matt Ishida",
+     "parceiro": "Gabumon",
+     "formas": [
+      "Gabumon",
+      "Omnimon"
+     ],
+     "fontes": [
+      "https://en.wikipedia.org/wiki/Digimon_Adventure_(2020_TV_series)"
+     ]
+    },
+    {
+     "humano": "T.K. Takaishi",
+     "parceiro": "Patamon",
+     "formas": [
+      "Patamon",
+      "Angemon"
+     ],
+     "fontes": [
+      "https://en.wikipedia.org/wiki/Digimon_Adventure_(2020_TV_series)"
+     ]
+    },
+    {
+     "humano": "Kari Kamiya",
+     "parceiro": "Gatomon",
+     "formas": [
+      "Gatomon"
+     ],
+     "fontes": [
+      "https://en.wikipedia.org/wiki/Digimon_Adventure_(2020_TV_series)"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ghost-game",
+   "parceiros": [
+    {
+     "humano": "Hiro Amanokawa",
+     "parceiro": "Gammamon",
+     "formas": [
+      "Gammamon",
+      "BetelGammamon",
+      "KausGammamon",
+      "WezenGammamon",
+      "GulusGammamon",
+      "Canoweissmon",
+      "Siriusmon",
+      "Regulusmon"
+     ],
+     "fontes": [
+      "https://en.wikipedia.org/wiki/Digimon_Ghost_Game"
+     ]
+    },
+    {
+     "humano": "Ruli Tsukiyono",
+     "parceiro": "Angoramon",
+     "formas": [
+      "Angoramon",
+      "SymbareAngoramon",
+      "Lamortmon",
+      "Darabbitmon"
+     ],
+     "fontes": [
+      "https://en.wikipedia.org/wiki/Digimon_Ghost_Game"
+     ]
+    },
+    {
+     "humano": "Kiyoshiro Higashimitarai",
+     "parceiro": "Jellymon",
+     "formas": [
+      "Jellymon",
+      "TeslaJellymon",
+      "Thetismon",
+      "Amphimon"
+     ],
+     "fontes": [
+      "https://en.wikipedia.org/wiki/Digimon_Ghost_Game"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "beatbreak",
+   "parceiros": [
+    {
+     "humano": "Tomoro Tenma",
+     "parceiro": "Gekkomon",
+     "formas": [
+      "Gekkomon"
+     ],
+     "fontes": [
+      "https://en.wikipedia.org/wiki/Digimon_Beatbreak"
+     ]
+    }
+   ]
+  }
+ ],
+ "especies": [
+  {
+   "nome": "Agumon",
+   "nivel": "Rookie",
+   "atributo": "Vaccine",
+   "cartaDeReferencia": "BT1-010",
+   "fontes": [
+    "https://github.com/shawak/digidata"
+   ]
+  },
+  {
+   "nome": "Agunimon",
+   "nivel": "Hybrid",
+   "atributo": "Variable",
+   "cartaDeReferencia": "BT4-011",
+   "fontes": [
+    "https://github.com/shawak/digidata"
+   ]
+  },
+  {
+   "nome": "Aldamon",
+   "nivel": "Hybrid",
+   "atributo": "Variable",
+   "cartaDeReferencia": "BT4-016",
+   "fontes": [
+    "https://github.com/shawak/digidata"
+   ]
+  },
+  {
+   "nome": "Amphimon",
+   "nivel": null,
+   "atributo": null,
+   "cartaDeReferencia": null,
+   "fontes": []
+  },
+  {
+   "nome": "Angemon",
+   "nivel": "Champion",
+   "atributo": "Vaccine",
+   "cartaDeReferencia": "BT1-055",
+   "fontes": [
+    "https://github.com/shawak/digidata"
+   ]
+  },
+  {
+   "nome": "Angewomon",
+   "nivel": "Ultimate",
+   "atributo": "Vaccine",
+   "cartaDeReferencia": "BT2-037",
+   "fontes": [
+    "https://github.com/shawak/digidata"
+   ]
+  },
+  {
+   "nome": "Angoramon",
+   "nivel": null,
+   "atributo": null,
+   "cartaDeReferencia": null,
+   "fontes": []
+  },
+  {
+   "nome": "Ankylomon",
+   "nivel": "Champion",
+   "atributo": "Free",
+   "cartaDeReferencia": "BT3-036",
+   "fontes": [
+    "https://github.com/shawak/digidata"
+   ]
+  },
+  {
+   "nome": "Antylamon",
+   "nivel": "Ultimate",
+   "atributo": "Data",
+   "cartaDeReferencia": "EX2-022",
+   "fontes": [
+    "https://github.com/shawak/digidata"
+   ]
+  },
+  {
+   "nome": "Aquilamon",
+   "nivel": "Champion",
+   "atributo": "Free",
+   "cartaDeReferencia": "BT3-012",
+   "fontes": [
+    "https://github.com/shawak/digidata"
+   ]
+  },
+  {
+   "nome": "Armadillomon",
+   "nivel": "Rookie",
+   "atributo": "Free",
+   "cartaDeReferencia": "BT1-027",
+   "fontes": [
+    "https://github.com/shawak/digidata"
+   ]
+  },
+  {
+   "nome": "Arresterdramon",
+   "nivel": null,
+   "atributo": null,
+   "cartaDeReferencia": null,
+   "fontes": []
+  },
+  {
+   "nome": "Beelzemon",
+   "nivel": "Mega",
+   "atributo": "Virus",
+   "cartaDeReferencia": "BT2-111",
+   "fontes": [
+    "https://github.com/shawak/digidata"
+   ]
+  },
+  {
+   "nome": "Beetlemon",
+   "nivel": "Hybrid",
+   "atributo": "Variable",
+   "cartaDeReferencia": "BT7-046",
+   "fontes": [
+    "https://github.com/shawak/digidata"
+   ]
+  },
+  {
+   "nome": "BeoWolfmon",
+   "nivel": "Hybrid",
+   "atributo": "Variable",
+   "cartaDeReferencia": "BT4-030",
+   "fontes": [
+    "https://github.com/shawak/digidata"
+   ]
+  },
+  {
+   "nome": "BetelGammamon",
+   "nivel": "Champion",
+   "atributo": "Vaccine",
+   "cartaDeReferencia": "BT8-013",
+   "fontes": [
+    "https://github.com/shawak/digidata"
+   ]
+  },
+  {
+   "nome": "Birdramon",
+   "nivel": "Champion",
+   "atributo": "Vaccine",
+   "cartaDeReferencia": "BT1-017",
+   "fontes": [
+    "https://github.com/shawak/digidata"
+   ]
+  },
+  {
+   "nome": "BishopChessmon",
+   "nivel": null,
+   "atributo": null,
+   "cartaDeReferencia": null,
+   "fontes": []
+  },
+  {
+   "nome": "Biyomon",
+   "nivel": "Rookie",
+   "atributo": "Vaccine",
+   "cartaDeReferencia": "BT1-012",
+   "fontes": [
+    "https://github.com/shawak/digidata"
+   ]
+  },
+  {
+   "nome": "Botamon",
+   "nivel": null,
+   "atributo": null,
+   "cartaDeReferencia": null,
+   "fontes": []
+  },
+  {
+   "nome": "Bukamon",
+   "nivel": "In-Training",
+   "atributo": null,
+   "cartaDeReferencia": "BT4-002",
+   "fontes": [
+    "https://github.com/shawak/digidata"
+   ]
+  },
+  {
+   "nome": "BurningGreymon",
+   "nivel": "Hybrid",
+   "atributo": "Variable",
+   "cartaDeReferencia": "BT4-013",
+   "fontes": [
+    "https://github.com/shawak/digidata"
+   ]
+  },
+  {
+   "nome": "Canoweissmon",
+   "nivel": null,
+   "atributo": null,
+   "cartaDeReferencia": null,
+   "fontes": []
+  },
+  {
+   "nome": "Chibomon",
+   "nivel": null,
+   "atributo": null,
+   "cartaDeReferencia": null,
+   "fontes": []
+  },
+  {
+   "nome": "Chirinmon",
+   "nivel": "Ultimate",
+   "atributo": "Vaccine",
+   "cartaDeReferencia": "BT1-058",
+   "fontes": [
+    "https://github.com/shawak/digidata"
+   ]
+  },
+  {
+   "nome": "Cutemon",
+   "nivel": "Rookie",
+   "atributo": "Vaccine",
+   "cartaDeReferencia": "BT5-033",
+   "fontes": [
+    "https://github.com/shawak/digidata"
+   ]
+  },
+  {
+   "nome": "Cyberdramon",
+   "nivel": "Ultimate",
+   "atributo": "Vaccine",
+   "cartaDeReferencia": "EX2-035",
+   "fontes": [
+    "https://github.com/shawak/digidata"
+   ]
+  },
+  {
+   "nome": "Darabbitmon",
+   "nivel": null,
+   "atributo": null,
+   "cartaDeReferencia": null,
+   "fontes": []
+  },
+  {
+   "nome": "DeckerGreymon",
+   "nivel": null,
+   "atributo": null,
+   "cartaDeReferencia": null,
+   "fontes": []
+  },
+  {
+   "nome": "DemiVeemon",
+   "nivel": "In-Training",
+   "atributo": null,
+   "cartaDeReferencia": "BT2-002",
+   "fontes": [
+    "https://github.com/shawak/digidata"
+   ]
+  },
+  {
+   "nome": "Dokamon",
+   "nivel": null,
+   "atributo": null,
+   "cartaDeReferencia": null,
+   "fontes": []
+  },
+  {
+   "nome": "Dorulumon",
+   "nivel": null,
+   "atributo": null,
+   "cartaDeReferencia": null,
+   "fontes": []
+  },
+  {
+   "nome": "Duskmon",
+   "nivel": null,
+   "atributo": null,
+   "cartaDeReferencia": null,
+   "fontes": []
+  },
+  {
+   "nome": "EmperorGreymon",
+   "nivel": "Hybrid",
+   "atributo": "Variable",
+   "cartaDeReferencia": "BT7-016",
+   "fontes": [
+    "https://github.com/shawak/digidata"
+   ]
+  },
+  {
+   "nome": "ExVeemon",
+   "nivel": "Champion",
+   "atributo": "Free",
+   "cartaDeReferencia": "BT3-025",
+   "fontes": [
+    "https://github.com/shawak/digidata"
+   ]
+  },
+  {
+   "nome": "Gabumon",
+   "nivel": "Rookie",
+   "atributo": "Data",
+   "cartaDeReferencia": "BT1-029",
+   "fontes": [
+    "https://github.com/shawak/digidata"
+   ]
+  },
+  {
+   "nome": "Gallantmon",
+   "nivel": "Mega",
+   "atributo": "Virus",
+   "cartaDeReferencia": "BT2-020",
+   "fontes": [
+    "https://github.com/shawak/digidata"
+   ]
+  },
+  {
+   "nome": "Gammamon",
+   "nivel": "Rookie",
+   "atributo": "Virus",
+   "cartaDeReferencia": "BT8-008",
+   "fontes": [
+    "https://github.com/shawak/digidata"
+   ]
+  },
+  {
+   "nome": "Gaogamon",
+   "nivel": "Champion",
+   "atributo": "Data",
+   "cartaDeReferencia": "BT4-026",
+   "fontes": [
+    "https://github.com/shawak/digidata"
+   ]
+  },
+  {
+   "nome": "Gaomon",
+   "nivel": "Rookie",
+   "atributo": "Data",
+   "cartaDeReferencia": "BT4-021",
+   "fontes": [
+    "https://github.com/shawak/digidata"
+   ]
+  },
+  {
+   "nome": "Gargomon",
+   "nivel": "Champion",
+   "atributo": "Vaccine",
+   "cartaDeReferencia": "BT3-048",
+   "fontes": [
+    "https://github.com/shawak/digidata"
+   ]
+  },
+  {
+   "nome": "Garudamon",
+   "nivel": "Ultimate",
+   "atributo": "Vaccine",
+   "cartaDeReferencia": "BT1-022",
+   "fontes": [
+    "https://github.com/shawak/digidata"
+   ]
+  },
+  {
+   "nome": "Garurumon",
+   "nivel": "Champion",
+   "atributo": "Vaccine",
+   "cartaDeReferencia": "BT1-036",
+   "fontes": [
+    "https://github.com/shawak/digidata"
+   ]
+  },
+  {
+   "nome": "Gatchmon",
+   "nivel": null,
+   "atributo": null,
+   "cartaDeReferencia": null,
+   "fontes": []
+  },
+  {
+   "nome": "Gatomon",
+   "nivel": "Champion",
+   "atributo": "Vaccine",
+   "cartaDeReferencia": "BT2-036",
+   "fontes": [
+    "https://github.com/shawak/digidata"
+   ]
+  },
+  {
+   "nome": "Gekkomon",
+   "nivel": null,
+   "atributo": null,
+   "cartaDeReferencia": null,
+   "fontes": []
+  },
+  {
+   "nome": "GeoGreymon",
+   "nivel": "Champion",
+   "atributo": "Vaccine",
+   "cartaDeReferencia": "BT2-035",
+   "fontes": [
+    "https://github.com/shawak/digidata"
+   ]
+  },
+  {
+   "nome": "Gomamon",
+   "nivel": "Rookie",
+   "atributo": "Vaccine",
+   "cartaDeReferencia": "BT1-030",
+   "fontes": [
+    "https://github.com/shawak/digidata"
+   ]
+  },
+  {
+   "nome": "Greymon",
+   "nivel": "Champion",
+   "atributo": "Vaccine",
+   "cartaDeReferencia": "BT1-015",
+   "fontes": [
+    "https://github.com/shawak/digidata"
+   ]
+  },
+  {
+   "nome": "Growlmon",
+   "nivel": "Champion",
+   "atributo": "Data",
+   "cartaDeReferencia": "BT4-039",
+   "fontes": [
+    "https://github.com/shawak/digidata"
+   ]
+  },
+  {
+   "nome": "Guardromon",
+   "nivel": "Champion",
+   "atributo": "Virus",
+   "cartaDeReferencia": "BT2-058",
+   "fontes": [
+    "https://github.com/shawak/digidata"
+   ]
+  },
+  {
+   "nome": "Guilmon",
+   "nivel": "Rookie",
+   "atributo": "Virus",
+   "cartaDeReferencia": "BT2-009",
+   "fontes": [
+    "https://github.com/shawak/digidata"
+   ]
+  },
+  {
+   "nome": "GulusGammamon",
+   "nivel": null,
+   "atributo": null,
+   "cartaDeReferencia": null,
+   "fontes": []
+  },
+  {
+   "nome": "Gumdramon",
+   "nivel": null,
+   "atributo": null,
+   "cartaDeReferencia": null,
+   "fontes": []
+  },
+  {
+   "nome": "Gwappamon",
+   "nivel": null,
+   "atributo": null,
+   "cartaDeReferencia": null,
+   "fontes": []
+  },
+  {
+   "nome": "Hackmon",
+   "nivel": null,
+   "atributo": null,
+   "cartaDeReferencia": null,
+   "fontes": []
+  },
+  {
+   "nome": "Hawkmon",
+   "nivel": "Rookie",
+   "atributo": "Free",
+   "cartaDeReferencia": "BT3-009",
+   "fontes": [
+    "https://github.com/shawak/digidata"
+   ]
+  },
+  {
+   "nome": "HerculesKabuterimon",
+   "nivel": "Mega",
+   "atributo": "Vaccine",
+   "cartaDeReferencia": "BT1-081",
+   "fontes": [
+    "https://github.com/shawak/digidata"
+   ]
+  },
+  {
+   "nome": "Ikkakumon",
+   "nivel": "Champion",
+   "atributo": "Vaccine",
+   "cartaDeReferencia": "BT1-034",
+   "fontes": [
+    "https://github.com/shawak/digidata"
+   ]
+  },
+  {
+   "nome": "Imperialdramon",
+   "nivel": "Mega",
+   "atributo": "Free",
+   "cartaDeReferencia": "BT3-031",
+   "fontes": [
+    "https://github.com/shawak/digidata"
+   ]
+  },
+  {
+   "nome": "Impmon",
+   "nivel": "Rookie",
+   "atributo": "Virus",
+   "cartaDeReferencia": "BT2-068",
+   "fontes": [
+    "https://github.com/shawak/digidata"
+   ]
+  },
+  {
+   "nome": "Jellymon",
+   "nivel": null,
+   "atributo": null,
+   "cartaDeReferencia": null,
+   "fontes": []
+  },
+  {
+   "nome": "Justimon",
+   "nivel": null,
+   "atributo": null,
+   "cartaDeReferencia": null,
+   "fontes": []
+  },
+  {
+   "nome": "JägerLöwemon",
+   "nivel": null,
+   "atributo": null,
+   "cartaDeReferencia": null,
+   "fontes": []
+  },
+  {
+   "nome": "Kabuterimon",
+   "nivel": "Champion",
+   "atributo": "Vaccine",
+   "cartaDeReferencia": "BT1-073",
+   "fontes": [
+    "https://github.com/shawak/digidata"
+   ]
+  },
+  {
+   "nome": "Kamemon",
+   "nivel": null,
+   "atributo": null,
+   "cartaDeReferencia": null,
+   "fontes": []
+  },
+  {
+   "nome": "KausGammamon",
+   "nivel": null,
+   "atributo": null,
+   "cartaDeReferencia": null,
+   "fontes": []
+  },
+  {
+   "nome": "Kazemon",
+   "nivel": "Hybrid",
+   "atributo": "Variable",
+   "cartaDeReferencia": "BT7-035",
+   "fontes": [
+    "https://github.com/shawak/digidata"
+   ]
+  },
+  {
+   "nome": "KendoGarurumon",
+   "nivel": "Hybrid",
+   "atributo": "Variable",
+   "cartaDeReferencia": "BT4-027",
+   "fontes": [
+    "https://github.com/shawak/digidata"
+   ]
+  },
+  {
+   "nome": "Kentaurosmon",
+   "nivel": "Mega",
+   "atributo": "Vaccine",
+   "cartaDeReferencia": "BT3-043",
+   "fontes": [
+    "https://github.com/shawak/digidata"
+   ]
+  },
+  {
+   "nome": "KnightChessmon",
+   "nivel": null,
+   "atributo": null,
+   "cartaDeReferencia": null,
+   "fontes": []
+  },
+  {
+   "nome": "Korikakumon",
+   "nivel": "Hybrid",
+   "atributo": "Variable",
+   "cartaDeReferencia": "BT7-023",
+   "fontes": [
+    "https://github.com/shawak/digidata"
+   ]
+  },
+  {
+   "nome": "Koromon",
+   "nivel": "In-Training",
+   "atributo": null,
+   "cartaDeReferencia": "BT4-003",
+   "fontes": [
+    "https://github.com/shawak/digidata"
+   ]
+  },
+  {
+   "nome": "Kudamon",
+   "nivel": "Rookie",
+   "atributo": "Vaccine",
+   "cartaDeReferencia": "BT1-046",
+   "fontes": [
+    "https://github.com/shawak/digidata"
+   ]
+  },
+  {
+   "nome": "Kumamon",
+   "nivel": "Hybrid",
+   "atributo": "Variable",
+   "cartaDeReferencia": "BT7-021",
+   "fontes": [
+    "https://github.com/shawak/digidata"
+   ]
+  },
+  {
+   "nome": "Kyubimon",
+   "nivel": "Champion",
+   "atributo": "Data",
+   "cartaDeReferencia": "BT5-038",
+   "fontes": [
+    "https://github.com/shawak/digidata"
+   ]
+  },
+  {
+   "nome": "Lalamon",
+   "nivel": "Rookie",
+   "atributo": "Data",
+   "cartaDeReferencia": "BT4-052",
+   "fontes": [
+    "https://github.com/shawak/digidata"
+   ]
+  },
+  {
+   "nome": "Lamortmon",
+   "nivel": null,
+   "atributo": null,
+   "cartaDeReferencia": null,
+   "fontes": []
+  },
+  {
+   "nome": "Leafmon",
+   "nivel": null,
+   "atributo": null,
+   "cartaDeReferencia": null,
+   "fontes": []
+  },
+  {
+   "nome": "Leomon",
+   "nivel": "Champion",
+   "atributo": "Vaccine",
+   "cartaDeReferencia": "BT1-035",
+   "fontes": [
+    "https://github.com/shawak/digidata"
+   ]
+  },
+  {
+   "nome": "Lilamon",
+   "nivel": "Ultimate",
+   "atributo": "Data",
+   "cartaDeReferencia": "BT4-059",
+   "fontes": [
+    "https://github.com/shawak/digidata"
+   ]
+  },
+  {
+   "nome": "Lillymon",
+   "nivel": "Ultimate",
+   "atributo": "Data",
+   "cartaDeReferencia": "BT1-079",
+   "fontes": [
+    "https://github.com/shawak/digidata"
+   ]
+  },
+  {
+   "nome": "Lobomon",
+   "nivel": "Hybrid",
+   "atributo": "Variable",
+   "cartaDeReferencia": "BT4-025",
+   "fontes": [
+    "https://github.com/shawak/digidata"
+   ]
+  },
+  {
+   "nome": "Lopmon",
+   "nivel": "Rookie",
+   "atributo": "Data",
+   "cartaDeReferencia": "BT3-034",
+   "fontes": [
+    "https://github.com/shawak/digidata"
+   ]
+  },
+  {
+   "nome": "Löwemon",
+   "nivel": null,
+   "atributo": null,
+   "cartaDeReferencia": null,
+   "fontes": []
+  },
+  {
+   "nome": "MachGaogamon",
+   "nivel": "Ultimate",
+   "atributo": "Data",
+   "cartaDeReferencia": "BT4-032",
+   "fontes": [
+    "https://github.com/shawak/digidata"
+   ]
+  },
+  {
+   "nome": "MagnaAngemon",
+   "nivel": "Ultimate",
+   "atributo": "Vaccine",
+   "cartaDeReferencia": "BT1-060",
+   "fontes": [
+    "https://github.com/shawak/digidata"
+   ]
+  },
+  {
+   "nome": "MagnaGarurumon",
+   "nivel": "Hybrid",
+   "atributo": "Variable",
+   "cartaDeReferencia": "BT7-029",
+   "fontes": [
+    "https://github.com/shawak/digidata"
+   ]
+  },
+  {
+   "nome": "Magnadramon",
+   "nivel": "Mega",
+   "atributo": "Vaccine",
+   "cartaDeReferencia": "BT2-039",
+   "fontes": [
+    "https://github.com/shawak/digidata"
+   ]
+  },
+  {
+   "nome": "MarineAngemon",
+   "nivel": "Mega",
+   "atributo": "Vaccine",
+   "cartaDeReferencia": "EX2-018",
+   "fontes": [
+    "https://github.com/shawak/digidata"
+   ]
+  },
+  {
+   "nome": "MegaGargomon",
+   "nivel": "Mega",
+   "atributo": "Vaccine",
+   "cartaDeReferencia": "BT3-057",
+   "fontes": [
+    "https://github.com/shawak/digidata"
+   ]
+  },
+  {
+   "nome": "MegaKabuterimon",
+   "nivel": "Ultimate",
+   "atributo": "Vaccine",
+   "cartaDeReferencia": "BT1-076",
+   "fontes": [
+    "https://github.com/shawak/digidata"
+   ]
+  },
+  {
+   "nome": "Megidramon",
+   "nivel": "Mega",
+   "atributo": "Virus",
+   "cartaDeReferencia": "BT5-083",
+   "fontes": [
+    "https://github.com/shawak/digidata"
+   ]
+  },
+  {
+   "nome": "MetalGarurumon",
+   "nivel": "Mega",
+   "atributo": "Data",
+   "cartaDeReferencia": "BT1-044",
+   "fontes": [
+    "https://github.com/shawak/digidata"
+   ]
+  },
+  {
+   "nome": "MetalGreymon",
+   "nivel": "Ultimate",
+   "atributo": "Vaccine",
+   "cartaDeReferencia": "BT1-021",
+   "fontes": [
+    "https://github.com/shawak/digidata"
+   ]
+  },
+  {
+   "nome": "MetalKabuterimon",
+   "nivel": "Hybrid",
+   "atributo": "Variable",
+   "cartaDeReferencia": "BT7-047",
+   "fontes": [
+    "https://github.com/shawak/digidata"
+   ]
+  },
+  {
+   "nome": "Minomon",
+   "nivel": "In-Training",
+   "atributo": null,
+   "cartaDeReferencia": "BT3-004",
+   "fontes": [
+    "https://github.com/shawak/digidata"
+   ]
+  },
+  {
+   "nome": "MirageGaogamon",
+   "nivel": "Mega",
+   "atributo": "Data",
+   "cartaDeReferencia": "BT4-035",
+   "fontes": [
+    "https://github.com/shawak/digidata"
+   ]
+  },
+  {
+   "nome": "Monodramon",
+   "nivel": "Rookie",
+   "atributo": "Vaccine",
+   "cartaDeReferencia": "BT1-009",
+   "fontes": [
+    "https://github.com/shawak/digidata"
+   ]
+  },
+  {
+   "nome": "Motimon",
+   "nivel": "In-Training",
+   "atributo": null,
+   "cartaDeReferencia": "ST4-01",
+   "fontes": [
+    "https://github.com/shawak/digidata"
+   ]
+  },
+  {
+   "nome": "Musimon",
+   "nivel": null,
+   "atributo": null,
+   "cartaDeReferencia": null,
+   "fontes": []
+  },
+  {
+   "nome": "Nyaromon",
+   "nivel": "In-Training",
+   "atributo": null,
+   "cartaDeReferencia": "BT2-003",
+   "fontes": [
+    "https://github.com/shawak/digidata"
+   ]
+  },
+  {
+   "nome": "Nyokimon",
+   "nivel": null,
+   "atributo": null,
+   "cartaDeReferencia": null,
+   "fontes": []
+  },
+  {
+   "nome": "Offmon",
+   "nivel": null,
+   "atributo": null,
+   "cartaDeReferencia": null,
+   "fontes": []
+  },
+  {
+   "nome": "OmniShoutmon",
+   "nivel": "Ultimate",
+   "atributo": "Data",
+   "cartaDeReferencia": "BT5-014",
+   "fontes": [
+    "https://github.com/shawak/digidata"
+   ]
+  },
+  {
+   "nome": "Omnimon",
+   "nivel": "Mega",
+   "atributo": "Vaccine",
+   "cartaDeReferencia": "BT1-084",
+   "fontes": [
+    "https://github.com/shawak/digidata"
+   ]
+  },
+  {
+   "nome": "Pabumon",
+   "nivel": null,
+   "atributo": null,
+   "cartaDeReferencia": null,
+   "fontes": []
+  },
+  {
+   "nome": "Paildramon",
+   "nivel": "Ultimate",
+   "atributo": "Free",
+   "cartaDeReferencia": "BT3-027",
+   "fontes": [
+    "https://github.com/shawak/digidata"
+   ]
+  },
+  {
+   "nome": "Palmon",
+   "nivel": "Rookie",
+   "atributo": "Data",
+   "cartaDeReferencia": "BT1-067",
+   "fontes": [
+    "https://github.com/shawak/digidata"
+   ]
+  },
+  {
+   "nome": "Patamon",
+   "nivel": "Rookie",
+   "atributo": "Data",
+   "cartaDeReferencia": "BT1-048",
+   "fontes": [
+    "https://github.com/shawak/digidata"
+   ]
+  },
+  {
+   "nome": "PawnChessmon",
+   "nivel": null,
+   "atributo": null,
+   "cartaDeReferencia": null,
+   "fontes": []
+  },
+  {
+   "nome": "Phoenixmon",
+   "nivel": "Mega",
+   "atributo": "Vaccine",
+   "cartaDeReferencia": "BT2-019",
+   "fontes": [
+    "https://github.com/shawak/digidata"
+   ]
+  },
+  {
+   "nome": "Pichimon",
+   "nivel": null,
+   "atributo": null,
+   "cartaDeReferencia": null,
+   "fontes": []
+  },
+  {
+   "nome": "Poromon",
+   "nivel": "In-Training",
+   "atributo": null,
+   "cartaDeReferencia": "BT3-001",
+   "fontes": [
+    "https://github.com/shawak/digidata"
+   ]
+  },
+  {
+   "nome": "Poyomon",
+   "nivel": null,
+   "atributo": null,
+   "cartaDeReferencia": null,
+   "fontes": []
+  },
+  {
+   "nome": "Punimon",
+   "nivel": null,
+   "atributo": null,
+   "cartaDeReferencia": null,
+   "fontes": []
+  },
+  {
+   "nome": "Pururumon",
+   "nivel": null,
+   "atributo": null,
+   "cartaDeReferencia": null,
+   "fontes": []
+  },
+  {
+   "nome": "Rapidmon",
+   "nivel": "Armor Form",
+   "atributo": "Vaccine",
+   "cartaDeReferencia": "BT8-039",
+   "fontes": [
+    "https://github.com/shawak/digidata"
+   ]
+  },
+  {
+   "nome": "Regulusmon",
+   "nivel": null,
+   "atributo": null,
+   "cartaDeReferencia": null,
+   "fontes": []
+  },
+  {
+   "nome": "Renamon",
+   "nivel": "Rookie",
+   "atributo": "Data",
+   "cartaDeReferencia": "BT5-036",
+   "fontes": [
+    "https://github.com/shawak/digidata"
+   ]
+  },
+  {
+   "nome": "Reppamon",
+   "nivel": "Champion",
+   "atributo": "Vaccine",
+   "cartaDeReferencia": "BT1-051",
+   "fontes": [
+    "https://github.com/shawak/digidata"
+   ]
+  },
+  {
+   "nome": "RizeGreymon",
+   "nivel": "Ultimate",
+   "atributo": "Vaccine",
+   "cartaDeReferencia": "BT2-038",
+   "fontes": [
+    "https://github.com/shawak/digidata"
+   ]
+  },
+  {
+   "nome": "RookChessmon",
+   "nivel": null,
+   "atributo": null,
+   "cartaDeReferencia": null,
+   "fontes": []
+  },
+  {
+   "nome": "Rosemon",
+   "nivel": "Mega",
+   "atributo": "Data",
+   "cartaDeReferencia": "BT1-082",
+   "fontes": [
+    "https://github.com/shawak/digidata"
+   ]
+  },
+  {
+   "nome": "Sakuyamon",
+   "nivel": "Mega",
+   "atributo": "Data",
+   "cartaDeReferencia": "BT5-044",
+   "fontes": [
+    "https://github.com/shawak/digidata"
+   ]
+  },
+  {
+   "nome": "Salamon",
+   "nivel": "Rookie",
+   "atributo": "Vaccine",
+   "cartaDeReferencia": "BT2-034",
+   "fontes": [
+    "https://github.com/shawak/digidata"
+   ]
+  },
+  {
+   "nome": "Seraphimon",
+   "nivel": "Mega",
+   "atributo": "Vaccine",
+   "cartaDeReferencia": "BT1-063",
+   "fontes": [
+    "https://github.com/shawak/digidata"
+   ]
+  },
+  {
+   "nome": "Shakkoumon",
+   "nivel": "Ultimate",
+   "atributo": "Free",
+   "cartaDeReferencia": "BT3-040",
+   "fontes": [
+    "https://github.com/shawak/digidata"
+   ]
+  },
+  {
+   "nome": "Shawjamon",
+   "nivel": null,
+   "atributo": null,
+   "cartaDeReferencia": null,
+   "fontes": []
+  },
+  {
+   "nome": "ShineGreymon",
+   "nivel": "Mega",
+   "atributo": "Vaccine",
+   "cartaDeReferencia": "BT2-041",
+   "fontes": [
+    "https://github.com/shawak/digidata"
+   ]
+  },
+  {
+   "nome": "Shoutmon",
+   "nivel": "Rookie",
+   "atributo": "Data",
+   "cartaDeReferencia": "BT5-009",
+   "fontes": [
+    "https://github.com/shawak/digidata"
+   ]
+  },
+  {
+   "nome": "Silphymon",
+   "nivel": "Ultimate",
+   "atributo": "Free",
+   "cartaDeReferencia": "BT3-014",
+   "fontes": [
+    "https://github.com/shawak/digidata"
+   ]
+  },
+  {
+   "nome": "Siriusmon",
+   "nivel": null,
+   "atributo": null,
+   "cartaDeReferencia": null,
+   "fontes": []
+  },
+  {
+   "nome": "Sparrowmon",
+   "nivel": null,
+   "atributo": null,
+   "cartaDeReferencia": null,
+   "fontes": []
+  },
+  {
+   "nome": "Stingmon",
+   "nivel": "Champion",
+   "atributo": "Free",
+   "cartaDeReferencia": "BT3-050",
+   "fontes": [
+    "https://github.com/shawak/digidata"
+   ]
+  },
+  {
+   "nome": "Sunflowmon",
+   "nivel": "Champion",
+   "atributo": "Data",
+   "cartaDeReferencia": "BT4-054",
+   "fontes": [
+    "https://github.com/shawak/digidata"
+   ]
+  },
+  {
+   "nome": "SymbareAngoramon",
+   "nivel": null,
+   "atributo": null,
+   "cartaDeReferencia": null,
+   "fontes": []
+  },
+  {
+   "nome": "Tanemon",
+   "nivel": "In-Training",
+   "atributo": null,
+   "cartaDeReferencia": "BT1-007",
+   "fontes": [
+    "https://github.com/shawak/digidata"
+   ]
+  },
+  {
+   "nome": "Taomon",
+   "nivel": "Ultimate",
+   "atributo": "Data",
+   "cartaDeReferencia": "BT5-041",
+   "fontes": [
+    "https://github.com/shawak/digidata"
+   ]
+  },
+  {
+   "nome": "Tentomon",
+   "nivel": "Rookie",
+   "atributo": "Vaccine",
+   "cartaDeReferencia": "BT1-066",
+   "fontes": [
+    "https://github.com/shawak/digidata"
+   ]
+  },
+  {
+   "nome": "Terriermon",
+   "nivel": "Rookie",
+   "atributo": "Vaccine",
+   "cartaDeReferencia": "BT3-046",
+   "fontes": [
+    "https://github.com/shawak/digidata"
+   ]
+  },
+  {
+   "nome": "TeslaJellymon",
+   "nivel": null,
+   "atributo": null,
+   "cartaDeReferencia": null,
+   "fontes": []
+  },
+  {
+   "nome": "Thetismon",
+   "nivel": null,
+   "atributo": null,
+   "cartaDeReferencia": null,
+   "fontes": []
+  },
+  {
+   "nome": "Togemon",
+   "nivel": "Champion",
+   "atributo": "Data",
+   "cartaDeReferencia": "BT1-074",
+   "fontes": [
+    "https://github.com/shawak/digidata"
+   ]
+  },
+  {
+   "nome": "Tokomon",
+   "nivel": "In-Training",
+   "atributo": null,
+   "cartaDeReferencia": "ST3-01",
+   "fontes": [
+    "https://github.com/shawak/digidata"
+   ]
+  },
+  {
+   "nome": "Tsubumon",
+   "nivel": null,
+   "atributo": null,
+   "cartaDeReferencia": null,
+   "fontes": []
+  },
+  {
+   "nome": "Tsunomon",
+   "nivel": "In-Training",
+   "atributo": null,
+   "cartaDeReferencia": "BT5-002",
+   "fontes": [
+    "https://github.com/shawak/digidata"
+   ]
+  },
+  {
+   "nome": "Upamon",
+   "nivel": "In-Training",
+   "atributo": null,
+   "cartaDeReferencia": "BT1-003",
+   "fontes": [
+    "https://github.com/shawak/digidata"
+   ]
+  },
+  {
+   "nome": "Veemon",
+   "nivel": "Rookie",
+   "atributo": "Free",
+   "cartaDeReferencia": "BT2-021",
+   "fontes": [
+    "https://github.com/shawak/digidata"
+   ]
+  },
+  {
+   "nome": "Velgemon",
+   "nivel": null,
+   "atributo": null,
+   "cartaDeReferencia": null,
+   "fontes": []
+  },
+  {
+   "nome": "Vikemon",
+   "nivel": "Mega",
+   "atributo": "Free",
+   "cartaDeReferencia": "BT2-031",
+   "fontes": [
+    "https://github.com/shawak/digidata"
+   ]
+  },
+  {
+   "nome": "WarGreymon",
+   "nivel": "Mega",
+   "atributo": "Vaccine",
+   "cartaDeReferencia": "BT1-025",
+   "fontes": [
+    "https://github.com/shawak/digidata"
+   ]
+  },
+  {
+   "nome": "WarGrowlmon",
+   "nivel": "Ultimate",
+   "atributo": "Data",
+   "cartaDeReferencia": "BT4-046",
+   "fontes": [
+    "https://github.com/shawak/digidata"
+   ]
+  },
+  {
+   "nome": "WereGarurumon",
+   "nivel": "Ultimate",
+   "atributo": "Vaccine",
+   "cartaDeReferencia": "BT1-040",
+   "fontes": [
+    "https://github.com/shawak/digidata"
+   ]
+  },
+  {
+   "nome": "WezenGammamon",
+   "nivel": null,
+   "atributo": null,
+   "cartaDeReferencia": null,
+   "fontes": []
+  },
+  {
+   "nome": "Wormmon",
+   "nivel": "Rookie",
+   "atributo": "Free",
+   "cartaDeReferencia": "BT3-047",
+   "fontes": [
+    "https://github.com/shawak/digidata"
+   ]
+  },
+  {
+   "nome": "Yokomon",
+   "nivel": "In-Training",
+   "atributo": null,
+   "cartaDeReferencia": "BT1-001",
+   "fontes": [
+    "https://github.com/shawak/digidata"
+   ]
+  },
+  {
+   "nome": "Yuramon",
+   "nivel": null,
+   "atributo": null,
+   "cartaDeReferencia": null,
+   "fontes": []
+  },
+  {
+   "nome": "ZekeGreymon",
+   "nivel": null,
+   "atributo": null,
+   "cartaDeReferencia": null,
+   "fontes": []
+  },
+  {
+   "nome": "Zephyrmon",
+   "nivel": "Hybrid",
+   "atributo": "Variable",
+   "cartaDeReferencia": "BT7-036",
+   "fontes": [
+    "https://github.com/shawak/digidata"
+   ]
+  },
+  {
+   "nome": "Zudomon",
+   "nivel": "Ultimate",
+   "atributo": "Vaccine",
+   "cartaDeReferencia": "BT1-041",
+   "fontes": [
+    "https://github.com/shawak/digidata"
+   ]
+  }
+ ],
+ "comNivelEAtributo": 100,
+ "total": 161
+}

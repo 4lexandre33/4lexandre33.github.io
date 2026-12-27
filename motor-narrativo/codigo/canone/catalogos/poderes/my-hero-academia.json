@@ -1,0 +1,483 @@
+{
+ "franquia": "my-hero-academia",
+ "catalogo": "individualidades",
+ "sistema": [
+  "individualidades"
+ ],
+ "regras": [
+  "cerca de 80% das pessoas nascem com uma individualidade",
+  "muitas têm desvantagens",
+  "All For One rouba e dá individualidades",
+  "o One For All acumula força de portador em portador",
+  "uma bala especial pode destruir individualidades",
+  "o corpo precisa aguentar o poder",
+  "individualidades podem ser apagadas ou roubadas"
+ ],
+ "total": 58,
+ "poderes": [
+  {
+   "nome": "One For All",
+   "dono": "izuku-midoriya",
+   "donoNome": "Izuku Midoriya (Deku)",
+   "fontes": [
+    "wp-mha-personagens"
+   ]
+  },
+  {
+   "nome": "Explosão",
+   "dono": "katsuki-bakugo",
+   "donoNome": "Katsuki Bakugo (Dynamight)",
+   "fontes": [
+    "wp-mha-personagens"
+   ]
+  },
+  {
+   "nome": "Gravidade Zero",
+   "dono": "ochaco-uraraka",
+   "donoNome": "Ochaco Uraraka (Uravity)",
+   "fontes": [
+    "wp-mha-personagens"
+   ]
+  },
+  {
+   "nome": "Metade Frio, Metade Quente",
+   "dono": "shoto-todoroki",
+   "donoNome": "Shoto Todoroki",
+   "fontes": [
+    "wp-mha-personagens"
+   ]
+  },
+  {
+   "nome": "Motor",
+   "dono": "tenya-ida",
+   "donoNome": "Tenya Ida (Ingenium)",
+   "fontes": [
+    "wp-mha-personagens"
+   ]
+  },
+  {
+   "nome": "Endurecimento",
+   "dono": "eijiro-kirishima",
+   "donoNome": "Eijiro Kirishima (Red Riot)",
+   "fontes": [
+    "wp-mha-personagens"
+   ]
+  },
+  {
+   "nome": "Sapo",
+   "dono": "tsuyu-asui",
+   "donoNome": "Tsuyu Asui (Froppy)",
+   "fontes": [
+    "wp-mha-personagens"
+   ]
+  },
+  {
+   "nome": "Criação",
+   "dono": "momo-yaoyorozu",
+   "donoNome": "Momo Yaoyorozu (Creati)",
+   "fontes": [
+    "wp-mha-personagens"
+   ]
+  },
+  {
+   "nome": "Bolinhas Grudentas",
+   "dono": "minoru-mineta",
+   "donoNome": "Minoru Mineta",
+   "fontes": [
+    "wp-mha-personagens"
+   ]
+  },
+  {
+   "nome": "Eletrificação",
+   "dono": "denki-kaminari",
+   "donoNome": "Denki Kaminari (Chargebolt)",
+   "fontes": [
+    "wp-mha-personagens"
+   ]
+  },
+  {
+   "nome": "Fone de Ouvido",
+   "dono": "kyoka-jiro",
+   "donoNome": "Kyoka Jiro (Earphone Jack)",
+   "fontes": [
+    "wp-mha-personagens"
+   ]
+  },
+  {
+   "nome": "Sombra Negra",
+   "dono": "fumikage-tokoyami",
+   "donoNome": "Fumikage Tokoyami (Tsukuyomi)",
+   "fontes": [
+    "wp-mha-personagens"
+   ]
+  },
+  {
+   "nome": "Ácido",
+   "dono": "mina-ashido",
+   "donoNome": "Mina Ashido (Pinky)",
+   "fontes": [
+    "wp-mha-personagens"
+   ]
+  },
+  {
+   "nome": "Laser do Umbigo",
+   "dono": "yuga-aoyama",
+   "donoNome": "Yuga Aoyama",
+   "fontes": [
+    "wp-mha-personagens"
+   ]
+  },
+  {
+   "nome": "Braços Duplicados",
+   "dono": "mezo-shoji",
+   "donoNome": "Mezo Shoji (Tentacole)",
+   "fontes": [
+    "wp-mha-personagens"
+   ]
+  },
+  {
+   "nome": "Fita",
+   "dono": "hanta-sero",
+   "donoNome": "Hanta Sero (Cellophane)",
+   "fontes": [
+    "wp-mha-personagens"
+   ]
+  },
+  {
+   "nome": "Cauda",
+   "dono": "mashirao-ojiro",
+   "donoNome": "Mashirao Ojiro",
+   "fontes": [
+    "wp-mha-personagens"
+   ]
+  },
+  {
+   "nome": "Voz Animal",
+   "dono": "koji-koda",
+   "donoNome": "Koji Koda (Anima)",
+   "fontes": [
+    "wp-mha-personagens"
+   ]
+  },
+  {
+   "nome": "Pico de Açúcar",
+   "dono": "rikido-sato",
+   "donoNome": "Rikido Sato (Sugarman)",
+   "fontes": [
+    "wp-mha-personagens"
+   ]
+  },
+  {
+   "nome": "Invisibilidade",
+   "dono": "toru-hagakure",
+   "donoNome": "Toru Hagakure",
+   "fontes": [
+    "wp-mha-personagens"
+   ]
+  },
+  {
+   "nome": "Cópia",
+   "dono": "neito-monoma",
+   "donoNome": "Neito Monoma",
+   "fontes": [
+    "wp-mha-personagens"
+   ]
+  },
+  {
+   "nome": "Punho Grande",
+   "dono": "itsuka-kendo",
+   "donoNome": "Itsuka Kendo",
+   "fontes": [
+    "wp-mha-personagens"
+   ]
+  },
+  {
+   "nome": "Vinhas",
+   "dono": "ibara-shiozaki",
+   "donoNome": "Ibara Shiozaki",
+   "fontes": [
+    "wp-mha-personagens"
+   ]
+  },
+  {
+   "nome": "Aço",
+   "dono": "tetsutetsu",
+   "donoNome": "Tetsutetsu Tetsutetsu",
+   "fontes": [
+    "wp-mha-personagens"
+   ]
+  },
+  {
+   "nome": "Permeação",
+   "dono": "mirio-togata",
+   "donoNome": "Mirio Togata (Lemillion)",
+   "fontes": [
+    "wp-mha-personagens"
+   ]
+  },
+  {
+   "nome": "Manifestação",
+   "dono": "tamaki-amajiki",
+   "donoNome": "Tamaki Amajiki (Suneater)",
+   "fontes": [
+    "wp-mha-personagens"
+   ]
+  },
+  {
+   "nome": "Movimento de Onda",
+   "dono": "nejire-hado",
+   "donoNome": "Nejire Hado",
+   "fontes": [
+    "wp-mha-personagens"
+   ]
+  },
+  {
+   "nome": "Zoom",
+   "dono": "mei-hatsume",
+   "donoNome": "Mei Hatsume",
+   "fontes": [
+    "wp-mha-personagens"
+   ]
+  },
+  {
+   "nome": "Lavagem Cerebral",
+   "dono": "hitoshi-shinso",
+   "donoNome": "Hitoshi Shinso",
+   "fontes": [
+    "wp-mha-personagens"
+   ]
+  },
+  {
+   "nome": "Chama do Inferno",
+   "dono": "enji-todoroki",
+   "donoNome": "Enji Todoroki (Endeavor)",
+   "fontes": [
+    "wp-mha-personagens"
+   ]
+  },
+  {
+   "nome": "Asas Ferozes",
+   "dono": "hawks",
+   "donoNome": "Keigo Takami (Hawks)",
+   "fontes": [
+    "wp-mha-personagens"
+   ]
+  },
+  {
+   "nome": "Mestre das Fibras",
+   "dono": "best-jeanist",
+   "donoNome": "Tsunagu Hakamada (Best Jeanist)",
+   "fontes": [
+    "wp-mha-personagens"
+   ]
+  },
+  {
+   "nome": "Coelho",
+   "dono": "rumi-usagiyama",
+   "donoNome": "Rumi Usagiyama (Mirko)",
+   "fontes": [
+    "wp-mha-personagens"
+   ]
+  },
+  {
+   "nome": "Escudo",
+   "dono": "crust",
+   "donoNome": "Crust",
+   "fontes": [
+    "wp-mha-personagens"
+   ]
+  },
+  {
+   "nome": "Dragão",
+   "dono": "ryuko-tatsuma",
+   "donoNome": "Ryuko Tatsuma (Ryukyu)",
+   "fontes": [
+    "wp-mha-personagens"
+   ]
+  },
+  {
+   "nome": "One For All",
+   "dono": "all-might",
+   "donoNome": "All Might (Toshinori Yagi)",
+   "fontes": [
+    "wp-mha-personagens"
+   ]
+  },
+  {
+   "nome": "Apagamento",
+   "dono": "shota-aizawa",
+   "donoNome": "Shota Aizawa (Eraser Head)",
+   "fontes": [
+    "wp-mha-personagens"
+   ]
+  },
+  {
+   "nome": "Voz",
+   "dono": "present-mic",
+   "donoNome": "Present Mic",
+   "fontes": [
+    "wp-mha-personagens"
+   ]
+  },
+  {
+   "nome": "Sonambulista",
+   "dono": "nemuri-kayama",
+   "donoNome": "Nemuri Kayama (Midnight)",
+   "fontes": [
+    "wp-mha-personagens"
+   ]
+  },
+  {
+   "nome": "Alta Especificação",
+   "dono": "nezu",
+   "donoNome": "Nezu",
+   "fontes": [
+    "wp-mha-personagens"
+   ]
+  },
+  {
+   "nome": "Jato",
+   "dono": "gran-torino",
+   "donoNome": "Gran Torino",
+   "fontes": [
+    "wp-mha-personagens"
+   ]
+  },
+  {
+   "nome": "Presciência",
+   "dono": "sir-nighteye",
+   "donoNome": "Sir Nighteye (Mirai Sasaki)",
+   "fontes": [
+    "wp-mha-personagens"
+   ]
+  },
+  {
+   "nome": "One For All",
+   "dono": "nana-shimura",
+   "donoNome": "Nana Shimura",
+   "fontes": [
+    "wp-mha-personagens"
+   ]
+  },
+  {
+   "nome": "Flutuar",
+   "dono": "nana-shimura",
+   "donoNome": "Nana Shimura",
+   "fontes": [
+    "wp-mha-personagens"
+   ]
+  },
+  {
+   "nome": "Absorção de Gordura",
+   "dono": "fat-gum",
+   "donoNome": "Fat Gum",
+   "fontes": [
+    "wp-mha-personagens"
+   ]
+  },
+  {
+   "nome": "Rebobinar",
+   "dono": "eri",
+   "donoNome": "Eri",
+   "fontes": [
+    "wp-mha-personagens"
+   ]
+  },
+  {
+   "nome": "Decadência",
+   "dono": "tomura-shigaraki",
+   "donoNome": "Tomura Shigaraki (Tenko Shimura)",
+   "fontes": [
+    "wp-mha-personagens"
+   ]
+  },
+  {
+   "nome": "All For One",
+   "dono": "tomura-shigaraki",
+   "donoNome": "Tomura Shigaraki (Tenko Shimura)",
+   "fontes": [
+    "wp-mha-personagens"
+   ]
+  },
+  {
+   "nome": "All For One",
+   "dono": "all-for-one",
+   "donoNome": "All For One (Zen Shigaraki)",
+   "fontes": [
+    "wp-mha-personagens"
+   ]
+  },
+  {
+   "nome": "Chama Azul",
+   "dono": "dabi",
+   "donoNome": "Dabi (Toya Todoroki)",
+   "fontes": [
+    "wp-mha-personagens"
+   ]
+  },
+  {
+   "nome": "Transformação",
+   "dono": "himiko-toga",
+   "donoNome": "Himiko Toga",
+   "fontes": [
+    "wp-mha-personagens"
+   ]
+  },
+  {
+   "nome": "Dobro",
+   "dono": "twice",
+   "donoNome": "Twice (Jin Bubaigawara)",
+   "fontes": [
+    "wp-mha-personagens"
+   ]
+  },
+  {
+   "nome": "Portal de Névoa",
+   "dono": "kurogiri",
+   "donoNome": "Kurogiri (Oboro Shirakumo)",
+   "fontes": [
+    "wp-mha-personagens"
+   ]
+  },
+  {
+   "nome": "Compressão",
+   "dono": "mr-compress",
+   "donoNome": "Mr. Compress",
+   "fontes": [
+    "wp-mha-personagens"
+   ]
+  },
+  {
+   "nome": "Lagartixa",
+   "dono": "spinner",
+   "donoNome": "Spinner",
+   "fontes": [
+    "wp-mha-personagens"
+   ]
+  },
+  {
+   "nome": "Magnetismo",
+   "dono": "magne",
+   "donoNome": "Magne",
+   "fontes": [
+    "wp-mha-personagens"
+   ]
+  },
+  {
+   "nome": "Nova Ordem",
+   "dono": "star-and-stripe",
+   "donoNome": "Star and Stripe (Cathleen Bate)",
+   "fontes": [
+    "wp-mha-personagens"
+   ]
+  },
+  {
+   "nome": "Reconstrução",
+   "dono": "overhaul",
+   "donoNome": "Overhaul (Kai Chisaki)",
+   "fontes": [
+    "wp-mha"
+   ]
+  }
+ ]
+}

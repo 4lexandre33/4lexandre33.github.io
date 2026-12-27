@@ -1,0 +1,401 @@
+{
+ "franquia": "hunter-x-hunter",
+ "catalogo": "Nen e habilidades Hatsu",
+ "sistema": [
+  "Nen"
+ ],
+ "regras": [
+  "quatro técnicas básicas de controle da aura",
+  "seis tipos de Hatsu: Reforço, Emissão, Manipulação, Transmutação, Conjuração e Especialização",
+  "cada pessoa tem afinidade com um tipo",
+  "um voto ou limite aceito torna a habilidade mais forte, e quebrá-lo cobra um preço",
+  "o Nen pode ser selado por outra habilidade"
+ ],
+ "total": 48,
+ "poderes": [
+  {
+   "nome": "sentidos sobre-humanos",
+   "dono": "gon",
+   "donoNome": "Gon Freecss",
+   "fontes": [
+    "wp-hxh-personagens"
+   ]
+  },
+  {
+   "nome": "Reforço",
+   "dono": "gon",
+   "donoNome": "Gon Freecss",
+   "fontes": [
+    "wp-hxh-personagens"
+   ]
+  },
+  {
+   "nome": "Jajanken",
+   "dono": "gon",
+   "donoNome": "Gon Freecss",
+   "fontes": [
+    "wp-hxh-personagens"
+   ]
+  },
+  {
+   "nome": "Transmutação (eletricidade)",
+   "dono": "killua",
+   "donoNome": "Killua Zoldyck",
+   "fontes": [
+    "wp-hxh-personagens"
+   ]
+  },
+  {
+   "nome": "Godspeed",
+   "dono": "killua",
+   "donoNome": "Killua Zoldyck",
+   "fontes": [
+    "wp-hxh-personagens"
+   ]
+  },
+  {
+   "nome": "técnicas de assassino",
+   "dono": "killua",
+   "donoNome": "Killua Zoldyck",
+   "fontes": [
+    "wp-hxh-personagens"
+   ]
+  },
+  {
+   "nome": "Conjuração",
+   "dono": "kurapika",
+   "donoNome": "Kurapika",
+   "fontes": [
+    "wp-hxh-personagens"
+   ]
+  },
+  {
+   "nome": "Especialização (Tempo do Imperador)",
+   "dono": "kurapika",
+   "donoNome": "Kurapika",
+   "fontes": [
+    "wp-hxh-personagens"
+   ]
+  },
+  {
+   "nome": "cinco correntes",
+   "dono": "kurapika",
+   "donoNome": "Kurapika",
+   "fontes": [
+    "wp-hxh-personagens"
+   ]
+  },
+  {
+   "nome": "Emissão (suspeita)",
+   "dono": "leorio",
+   "donoNome": "Leorio Paradinight",
+   "fontes": [
+    "wp-hxh-personagens"
+   ]
+  },
+  {
+   "nome": "Transmutação",
+   "dono": "hisoka",
+   "donoNome": "Hisoka Morow",
+   "fontes": [
+    "wp-hxh-personagens"
+   ]
+  },
+  {
+   "nome": "Bungee Gum",
+   "dono": "hisoka",
+   "donoNome": "Hisoka Morow",
+   "fontes": [
+    "wp-hxh-personagens"
+   ]
+  },
+  {
+   "nome": "Texture Surprise",
+   "dono": "hisoka",
+   "donoNome": "Hisoka Morow",
+   "fontes": [
+    "wp-hxh-personagens"
+   ]
+  },
+  {
+   "nome": "Nen",
+   "dono": "ging",
+   "donoNome": "Ging Freecss",
+   "fontes": [
+    "wp-hxh-personagens"
+   ]
+  },
+  {
+   "nome": "Bodhisattva de Cem Tipos",
+   "dono": "netero",
+   "donoNome": "Isaac Netero",
+   "fontes": [
+    "wp-hxh-personagens"
+   ]
+  },
+  {
+   "nome": "Rosa dos Pobres",
+   "dono": "netero",
+   "donoNome": "Isaac Netero",
+   "fontes": [
+    "wp-hxh-personagens"
+   ]
+  },
+  {
+   "nome": "Nen",
+   "dono": "wing",
+   "donoNome": "Wing",
+   "fontes": [
+    "wp-hxh"
+   ]
+  },
+  {
+   "nome": "Transmutação",
+   "dono": "biscuit",
+   "donoNome": "Biscuit Krueger",
+   "fontes": [
+    "wp-hxh"
+   ]
+  },
+  {
+   "nome": "Conjuração (Crazy Slots)",
+   "dono": "kite",
+   "donoNome": "Kite",
+   "fontes": [
+    "wp-hxh"
+   ]
+  },
+  {
+   "nome": "técnicas ninja",
+   "dono": "hanzo",
+   "donoNome": "Hanzo",
+   "fontes": [
+    "wp-hxh-personagens"
+   ]
+  },
+  {
+   "nome": "Especialização (Skill Hunter)",
+   "dono": "chrollo",
+   "donoNome": "Chrollo Lucilfer",
+   "fontes": [
+    "wp-hxh-personagens"
+   ]
+  },
+  {
+   "nome": "Reforço",
+   "dono": "nobunaga",
+   "donoNome": "Nobunaga Hazama",
+   "fontes": [
+    "wp-hxh-personagens"
+   ]
+  },
+  {
+   "nome": "Transmutação",
+   "dono": "feitan",
+   "donoNome": "Feitan Portor",
+   "fontes": [
+    "wp-hxh-personagens"
+   ]
+  },
+  {
+   "nome": "Reforço",
+   "dono": "phinks",
+   "donoNome": "Phinks Magcub",
+   "fontes": [
+    "wp-hxh-personagens"
+   ]
+  },
+  {
+   "nome": "Manipulação",
+   "dono": "shalnark",
+   "donoNome": "Shalnark",
+   "fontes": [
+    "wp-hxh-personagens"
+   ]
+  },
+  {
+   "nome": "Emissão",
+   "dono": "franklin",
+   "donoNome": "Franklin Bordeau",
+   "fontes": [
+    "wp-hxh-personagens"
+   ]
+  },
+  {
+   "nome": "Conjuração",
+   "dono": "bonolenov",
+   "donoNome": "Bonolenov Ndongo",
+   "fontes": [
+    "wp-hxh-personagens"
+   ]
+  },
+  {
+   "nome": "Reforço (Big Bang Impact)",
+   "dono": "uvogin",
+   "donoNome": "Uvogin",
+   "fontes": [
+    "wp-hxh-personagens"
+   ]
+  },
+  {
+   "nome": "Conjuração",
+   "dono": "kortopi",
+   "donoNome": "Kortopi",
+   "fontes": [
+    "wp-hxh-personagens"
+   ]
+  },
+  {
+   "nome": "Transmutação (fios de Nen)",
+   "dono": "machi",
+   "donoNome": "Machi Komacine",
+   "fontes": [
+    "wp-hxh-personagens"
+   ]
+  },
+  {
+   "nome": "Conjuração (Blinky)",
+   "dono": "shizuku",
+   "donoNome": "Shizuku Murasaki",
+   "fontes": [
+    "wp-hxh-personagens"
+   ]
+  },
+  {
+   "nome": "Especialização (bala de memória)",
+   "dono": "pakunoda",
+   "donoNome": "Pakunoda",
+   "fontes": [
+    "wp-hxh-personagens"
+   ]
+  },
+  {
+   "nome": "Manipulação (agulhas)",
+   "dono": "illumi",
+   "donoNome": "Illumi Zoldyck",
+   "fontes": [
+    "wp-hxh-personagens"
+   ]
+  },
+  {
+   "nome": "Dança da Serpente",
+   "dono": "kalluto",
+   "donoNome": "Kalluto Zoldyck",
+   "fontes": [
+    "wp-hxh-personagens"
+   ]
+  },
+  {
+   "nome": "poder de Nanika",
+   "dono": "alluka",
+   "donoNome": "Alluka Zoldyck",
+   "fontes": [
+    "wp-hxh-personagens"
+   ]
+  },
+  {
+   "nome": "assassino",
+   "dono": "silva",
+   "donoNome": "Silva Zoldyck",
+   "fontes": [
+    "wp-hxh"
+   ]
+  },
+  {
+   "nome": "Emissão (dragão)",
+   "dono": "zeno",
+   "donoNome": "Zeno Zoldyck",
+   "fontes": [
+    "wp-hxh"
+   ]
+  },
+  {
+   "nome": "Little Flower",
+   "dono": "genthru",
+   "donoNome": "Genthru",
+   "fontes": [
+    "wp-hxh-personagens"
+   ]
+  },
+  {
+   "nome": "Contagem Regressiva",
+   "dono": "genthru",
+   "donoNome": "Genthru",
+   "fontes": [
+    "wp-hxh-personagens"
+   ]
+  },
+  {
+   "nome": "fagogênese",
+   "dono": "rainha-formiga",
+   "donoNome": "Rainha das Formigas Quimera",
+   "fontes": [
+    "wp-hxh-personagens"
+   ]
+  },
+  {
+   "nome": "síntese de aura",
+   "dono": "meruem",
+   "donoNome": "Meruem",
+   "fontes": [
+    "wp-hxh-personagens"
+   ]
+  },
+  {
+   "nome": "Especialização (Doctor Blythe, Terpsichora)",
+   "dono": "neferpitou",
+   "donoNome": "Neferpitou",
+   "fontes": [
+    "wp-hxh-personagens"
+   ]
+  },
+  {
+   "nome": "escamas de borboleta",
+   "dono": "shaiapouf",
+   "donoNome": "Shaiapouf",
+   "fontes": [
+    "wp-hxh-personagens"
+   ]
+  },
+  {
+   "nome": "Beelzebub",
+   "dono": "shaiapouf",
+   "donoNome": "Shaiapouf",
+   "fontes": [
+    "wp-hxh-personagens"
+   ]
+  },
+  {
+   "nome": "metamorfose",
+   "dono": "youpi",
+   "donoNome": "Menthuthuyoupi",
+   "fontes": [
+    "wp-hxh-personagens"
+   ]
+  },
+  {
+   "nome": "aura explosiva",
+   "dono": "youpi",
+   "donoNome": "Menthuthuyoupi",
+   "fontes": [
+    "wp-hxh-personagens"
+   ]
+  },
+  {
+   "nome": "gênio do gungi",
+   "dono": "komugi",
+   "donoNome": "Komugi",
+   "fontes": [
+    "wp-hxh"
+   ]
+  },
+  {
+   "nome": "previsões em poemas",
+   "dono": "neon",
+   "donoNome": "Neon Nostrade",
+   "fontes": [
+    "wp-hxh"
+   ]
+  }
+ ]
+}

@@ -61,4 +61,36 @@ describe('programa CA · fase G', () => {
     }
     expect(falhas).toEqual([]);
   }, 600000);
+
+  it('CA-G05 nas obras geradas, eventos canônicos aparecem com o gatilho e a cadeia completa', () => {
+    for (const [fid, apos] of [['naruto', 'ev-time-7-formado'], ['demon-slayer', 'ev-selecao-final'], ['hunter-x-hunter', 'ev-gon-parte']]) {
+      const F = carregarFranquia(fid); const extras = M.listaDoCanone(F, 'gatilhos'); const p = M.compilarPacote(F, { apos, marcos: 4 });
+      const sem = M.escreverObra({ pacote: p, semente: `ca-g05-${fid}`, capitulos: 5, palavras: 900 }); expect(sem.marcosRealizados).toBeUndefined();
+      const o = M.escreverObra({ pacote: p, semente: `ca-g05-${fid}`, capitulos: 5, palavras: 900, marcosCanonicos: true, gatilhosCatalogo: { extras } });
+      const marcos = p.manifesto.canone.marcos.filter((m) => m.capituloSugerido <= 5); expect(o.marcosRealizados.map((m) => m.marco)).toEqual(marcos.map((m) => m.id));
+      const porEv = new Map(o.gatilhos.map((g) => [g.evento, g])); const C = M.criarCatalogoGatilhos({ extras });
+      for (const mr of o.marcosRealizados) {
+        expect(mr.evento, `${fid} ${mr.marco}`).toBeTruthy(); const g = porEv.get(mr.evento); expect(g?.marco).toBe(mr.marco);
+        const doCanone = mr.gatilhos.map((x) => x.replace(/^@/, '')).filter((x) => { try { C.obter(x); return true; } catch { return false; } });
+        if (doCanone.length) { expect(doCanone).toContain(g.gatilho); expect(g.nivel).toBeGreaterThanOrEqual(1); expect(g.origem).toBe('marco canônico'); }
+        const r = M.explicarEvento(o.nucleoAPI, mr.evento, { objetivos: o.objetivos?.lista || [] }); expect(r.validacao.erros).toEqual([]);
+        const etapas = r.cadeia.nos; for (const e of ['gatilho', 'objetivo', 'acao', 'resultado', 'consequencias']) expect(etapas.find((n) => n.etapa === e)?.origem, `${fid} ${e}`).not.toBe('ausente');
+        expect(o.capitulos[mr.capitulo - 1].texto.length).toBeGreaterThan(200);
+      }
+      expect(o.gatilhos.some((g) => g.origem === 'marco canônico')).toBe(true);
+    }
+  }, 600000);
+
+  it('CA-G04 obra de demonstração com memória, inventário e poderes convertidos entre os três mundos', async () => {
+    const { demoViajante } = await import('../../tools/canone/demo-viajante.mjs'); const E = demoViajante({ capitulos: 2 });
+    expect(E.map((e) => e.mundo)).toEqual(['naruto', 'demon-slayer', 'mirai-nikki']);
+    /* memória e inventário crescem de um mundo para o outro e aparecem no texto */
+    expect(E.map((e) => e.viagem.memoria.length)).toEqual([0, 1, 2]); expect(E[2].viagem.memoria.map((m) => m.mundo)).toEqual(['naruto', 'demon-slayer']);
+    expect(E.map((e) => e.viagem.inventario.length)).toEqual([1, 2, 3]); for (const e of E) expect(e.capitulos.map((c) => c.texto).join(' ')).toMatch(/bandana de Konoha/);
+    expect(E[1].capitulos.map((c) => c.texto).join(' ')).toMatch(new RegExp(E[1].viagem.memoria[0].oque.split(' ').slice(0, 3).join(' ').replace(/[.*+?^${}()|[\]\\]/g, '\\$&')));
+    /* poderes: convertido onde a família é a mesma, enfraquecido onde não há equivalente */
+    expect(E.map((e) => e.viagem.poderes.regra)).toEqual(['converter', 'converter', 'enfraquecer']); for (const e of E) expect(e.viagem.poderes.ativos).toEqual(['Rasengan']);
+    for (const e of E) expect(e.capitulos).toHaveLength(2);
+  }, 600000);
 });
+

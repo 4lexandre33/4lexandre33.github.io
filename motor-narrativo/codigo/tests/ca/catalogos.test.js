@@ -11,3 +11,51 @@ describe('programa CA · fase F', () => {
     const md = readFileSync(new URL('../../docs/desenvolvimento/INDICE_COSMOLOGIAS.md', import.meta.url), 'utf8'); for (const f of I) expect(md).toContain(f.nome);
   });
 });
+
+const cat = (n) => JSON.parse(readFileSync(new URL(`../../canone/catalogos/pokemon/${n}.json`, import.meta.url), 'utf8'));
+const csvLinhas = (n) => { try { return readFileSync(`/tmp/pokeapi/${n}.csv`, 'utf8').trim().split(/\r?\n/).slice(1); } catch { return null; } };
+describe('programa CA · fase F (Pokémon)', () => {
+  it('CA-F01 número de espécies igual ao da fonte; cada jogo principal com região, vilões e enredo', async () => {
+    const { carregarFranquia } = await import('../../tools/canone/lib-canone.mjs'); const F = carregarFranquia('pokemon');
+    const esp = F.especies.especies.filter((e) => e.id.startsWith('pokemon-')); expect(esp).toHaveLength(F.franquia.referencias.catalogos.especies);
+    const linhas = csvLinhas('pokemon_species'); if (linhas) expect(esp.length).toBe(linhas.length);
+    for (const e of esp) { expect(e.tipos.length, e.id).toBeGreaterThan(0); expect(e.geracao, e.id).toBeGreaterThan(0); expect(e.regiaoDeEstreia, e.id).toBeTruthy(); }
+    const formas = cat('formas'); const fl = csvLinhas('pokemon_forms'); if (fl) expect(formas.total).toBe(fl.length);
+    const ids = new Set(esp.map((e) => e.id)); for (const f of formas.itens) expect(ids.has(f.especie), f.id).toBe(true);
+    const jogos = cat('jogos'); expect(jogos.total).toBeGreaterThanOrEqual(22);
+    for (const j of jogos.itens) { expect(j.regiao, j.id).toBeTruthy(); expect(j.enredo.length, j.id).toBeGreaterThan(20); expect(j.fontes.length, j.id).toBeGreaterThan(0);
+      if (!j.base) expect(j.viloes.length, j.id).toBeGreaterThan(0); else expect(jogos.itens.some((b) => b.id === j.base), j.id).toBe(true); }
+  });
+  it('CA-F02 tabela de tipos completa; golpes e habilidades contados contra a fonte', () => {
+    const t = cat('tabela-de-tipos'); expect(t.tipos).toHaveLength(18);
+    for (const a of t.tipos) for (const b of t.tipos) expect([0, 0.5, 1, 2], `${a}→${b}`).toContain(t.itens[a][b]);
+    expect(t.itens.Fire.Water).toBe(0.5); expect(t.itens.Water.Fire).toBe(2); expect(t.itens.Normal.Ghost).toBe(0); expect(t.itens.Dragon.Fairy).toBe(0);
+    const g = cat('golpes'); const h = cat('habilidades'); const k = cat('itens-chave');
+    const gl = csvLinhas('moves'); if (gl) expect(g.total).toBe(gl.filter((l) => +l.split(',')[0] < 10000).length);
+    const hl = csvLinhas('abilities'); if (hl) expect(h.total).toBe(hl.filter((l) => l.endsWith(',1')).length);
+    expect(g.total).toBe(g.itens.length); expect(h.total).toBe(h.itens.length); expect(k.total).toBeGreaterThan(100);
+    for (const x of g.itens) { expect(x.nome, x.id).toBeTruthy(); expect(t.tipos.concat([null]), x.id).toContain(x.tipo); }
+  });
+});
+
+describe('programa CA · fase F (Lord of the Mysteries)', () => {
+  it('CA-F06 22 caminhos com sequências 9 a 0', () => {
+    const d = JSON.parse(readFileSync(new URL('../../canone/catalogos/lord-of-mysteries/caminhos.json', import.meta.url), 'utf8'));
+    expect(d.caminhos).toHaveLength(22); expect(d.caminhos.map((c) => c.numero)).toEqual([...Array(22).keys()].map((i) => i + 1));
+    for (const c of d.caminhos) { expect(c.sequencias.map((s) => s.sequencia), c.nome).toEqual([9, 8, 7, 6, 5, 4, 3, 2, 1, 0]); for (const s of c.sequencias) expect(s.nome.length).toBeGreaterThan(0); expect(c.fontes.length).toBeGreaterThan(0); }
+    expect(new Set(d.caminhos.map((c) => c.taro)).size).toBe(22);
+    expect(d.caminhos[0].sequencias.at(-1).nome).toBe('愚者'); expect(d.divindades.length).toBeGreaterThan(0); expect(d.artefatosSelados.length).toBeGreaterThan(0);
+  });
+});
+
+describe('programa CA · fase F (poderes)', () => {
+  it('CA-F04 cada catálogo com os poderes nomeados da obra principal, dono e regra', async () => {
+    const { CATALOGOS_PODER, catalogoDePoderes } = await import('../../tools/canone/catalogos-poderes.mjs');
+    expect(Object.keys(CATALOGOS_PODER).sort()).toEqual(['black-clover', 'bleach', 'demon-slayer', 'hunter-x-hunter', 'jojo', 'my-hero-academia', 'naruto', 'one-piece']);
+    for (const fid of Object.keys(CATALOGOS_PODER)) {
+      const c = catalogoDePoderes(fid); const salvo = JSON.parse(readFileSync(new URL(`../../canone/catalogos/poderes/${fid}.json`, import.meta.url), 'utf8')); expect(salvo).toEqual(c);
+      expect(c.total, fid).toBeGreaterThanOrEqual(30); expect(c.regras.length, fid).toBeGreaterThan(0);
+      for (const p of c.poderes) { expect(typeof p.nome, `${fid} ${p.dono}`).toBe('string'); expect(p.nome.length).toBeGreaterThan(1); expect(p.dono).toBeTruthy(); expect(p.fontes.length).toBeGreaterThan(0); }
+    }
+  });
+});

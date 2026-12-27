@@ -1,0 +1,298 @@
+{
+ "franquia": "demon-slayer",
+ "catalogo": "respirações e artes de sangue",
+ "sistema": [
+  "respirações e Artes Demoníacas de Sangue"
+ ],
+ "regras": [
+  "caçadores usam estilos de respiração: água, fogo, trovão, vento, pedra, besta, flor, inseto, amor, serpente, névoa, som, sol",
+  "todos os estilos vêm da Respiração do Sol de Yoriichi",
+  "os Hashira são os caçadores mais fortes",
+  "demônios têm Artes Demoníacas de Sangue próprias; os Doze Kizuki são os mais fortes",
+  "o corpo humano se desgasta",
+  "demônios dependem do sangue de Muzan"
+ ],
+ "total": 35,
+ "poderes": [
+  {
+   "nome": "Respiração da Água",
+   "dono": "tanjiro-kamado",
+   "donoNome": "Tanjiro Kamado",
+   "fontes": [
+    "wp-ds-personagens"
+   ]
+  },
+  {
+   "nome": "Hinokami Kagura",
+   "dono": "tanjiro-kamado",
+   "donoNome": "Tanjiro Kamado",
+   "fontes": [
+    "wp-ds-personagens"
+   ]
+  },
+  {
+   "nome": "Sangue Explosivo",
+   "dono": "nezuko-kamado",
+   "donoNome": "Nezuko Kamado",
+   "fontes": [
+    "wp-ds-personagens"
+   ]
+  },
+  {
+   "nome": "Respiração do Trovão",
+   "dono": "zenitsu-agatsuma",
+   "donoNome": "Zenitsu Agatsuma",
+   "fontes": [
+    "wp-ds-personagens"
+   ]
+  },
+  {
+   "nome": "Respiração da Besta",
+   "dono": "inosuke-hashibira",
+   "donoNome": "Inosuke Hashibira",
+   "fontes": [
+    "wp-ds-personagens"
+   ]
+  },
+  {
+   "nome": "kusarigama",
+   "dono": "gyomei-himejima",
+   "donoNome": "Gyomei Himejima",
+   "fontes": [
+    "wp-ds-personagens"
+   ]
+  },
+  {
+   "nome": "Respiração da Névoa",
+   "dono": "muichiro-tokito",
+   "donoNome": "Muichiro Tokito",
+   "fontes": [
+    "wp-ds-personagens"
+   ]
+  },
+  {
+   "nome": "Respiração do Amor",
+   "dono": "mitsuri-kanroji",
+   "donoNome": "Mitsuri Kanroji",
+   "fontes": [
+    "wp-ds-personagens"
+   ]
+  },
+  {
+   "nome": "Respiração das Chamas",
+   "dono": "kyojuro-rengoku",
+   "donoNome": "Kyojuro Rengoku",
+   "fontes": [
+    "wp-ds-personagens"
+   ]
+  },
+  {
+   "nome": "Respiração da Água",
+   "dono": "giyu-tomioka",
+   "donoNome": "Giyu Tomioka",
+   "fontes": [
+    "wp-ds-personagens"
+   ]
+  },
+  {
+   "nome": "espada de veneno",
+   "dono": "shinobu-kocho",
+   "donoNome": "Shinobu Kocho",
+   "fontes": [
+    "wp-ds-personagens"
+   ]
+  },
+  {
+   "nome": "Respiração do Som",
+   "dono": "tengen-uzui",
+   "donoNome": "Tengen Uzui",
+   "fontes": [
+    "wp-ds-personagens"
+   ]
+  },
+  {
+   "nome": "Respiração do Vento",
+   "dono": "sanemi-shinazugawa",
+   "donoNome": "Sanemi Shinazugawa",
+   "fontes": [
+    "wp-ds-personagens"
+   ]
+  },
+  {
+   "nome": "Respiração da Serpente",
+   "dono": "obanai-iguro",
+   "donoNome": "Obanai Iguro",
+   "fontes": [
+    "wp-ds-personagens"
+   ]
+  },
+  {
+   "nome": "Respiração da Flor",
+   "dono": "kanao-tsuyuri",
+   "donoNome": "Kanao Tsuyuri",
+   "fontes": [
+    "wp-ds-personagens"
+   ]
+  },
+  {
+   "nome": "comer carne de demônio",
+   "dono": "genya-shinazugawa",
+   "donoNome": "Genya Shinazugawa",
+   "fontes": [
+    "wp-ds-personagens"
+   ]
+  },
+  {
+   "nome": "espingarda Nichirin",
+   "dono": "genya-shinazugawa",
+   "donoNome": "Genya Shinazugawa",
+   "fontes": [
+    "wp-ds-personagens"
+   ]
+  },
+  {
+   "nome": "criar demônios com o próprio sangue",
+   "dono": "muzan-kibutsuji",
+   "donoNome": "Muzan Kibutsuji",
+   "fontes": [
+    "wp-ds-personagens"
+   ]
+  },
+  {
+   "nome": "Artes Demoníacas de Sangue",
+   "dono": "muzan-kibutsuji",
+   "donoNome": "Muzan Kibutsuji",
+   "fontes": [
+    "wp-ds-personagens"
+   ]
+  },
+  {
+   "nome": "fios",
+   "dono": "rui",
+   "donoNome": "Rui",
+   "fontes": [
+    "wp-ds-personagens"
+   ]
+  },
+  {
+   "nome": "Respiração da Lua",
+   "dono": "kokushibo",
+   "donoNome": "Kokushibo",
+   "fontes": [
+    "wp-ds-personagens"
+   ]
+  },
+  {
+   "nome": "clones",
+   "dono": "hantengu",
+   "donoNome": "Hantengu",
+   "fontes": [
+    "wp-ds-personagens"
+   ]
+  },
+  {
+   "nome": "biwa",
+   "dono": "nakime",
+   "donoNome": "Nakime",
+   "fontes": [
+    "wp-ds-personagens"
+   ]
+  },
+  {
+   "nome": "Castelo Infinito",
+   "dono": "nakime",
+   "donoNome": "Nakime",
+   "fontes": [
+    "wp-ds-personagens"
+   ]
+  },
+  {
+   "nome": "faixas de carne",
+   "dono": "daki",
+   "donoNome": "Daki",
+   "fontes": [
+    "wp-ds-personagens"
+   ]
+  },
+  {
+   "nome": "sangue venenoso",
+   "dono": "gyutaro",
+   "donoNome": "Gyutaro",
+   "fontes": [
+    "wp-ds-personagens"
+   ]
+  },
+  {
+   "nome": "foices",
+   "dono": "gyutaro",
+   "donoNome": "Gyutaro",
+   "fontes": [
+    "wp-ds-personagens"
+   ]
+  },
+  {
+   "nome": "manipulação dos sonhos",
+   "dono": "enmu",
+   "donoNome": "Enmu",
+   "fontes": [
+    "wp-ds-personagens"
+   ]
+  },
+  {
+   "nome": "tambores tsuzumi",
+   "dono": "kyogai",
+   "donoNome": "Kyogai",
+   "fontes": [
+    "wp-ds-personagens"
+   ]
+  },
+  {
+   "nome": "Hinokami Kagura",
+   "dono": "tanjuro-kamado",
+   "donoNome": "Tanjuro Kamado",
+   "fontes": [
+    "wp-ds-personagens"
+   ]
+  },
+  {
+   "nome": "Respiração da Água",
+   "dono": "sakonji-urokodaki",
+   "donoNome": "Sakonji Urokodaki",
+   "fontes": [
+    "wp-ds-personagens"
+   ]
+  },
+  {
+   "nome": "medicina",
+   "dono": "tamayo",
+   "donoNome": "Tamayo",
+   "fontes": [
+    "wp-ds-personagens"
+   ]
+  },
+  {
+   "nome": "talismãs",
+   "dono": "yushiro",
+   "donoNome": "Yushiro",
+   "fontes": [
+    "wp-ds-personagens"
+   ]
+  },
+  {
+   "nome": "Respiração do Trovão",
+   "dono": "jigoro-kuwajima",
+   "donoNome": "Jigoro Kuwajima",
+   "fontes": [
+    "wp-ds-personagens"
+   ]
+  },
+  {
+   "nome": "Respiração do Sol",
+   "dono": "yoriichi-tsugikuni",
+   "donoNome": "Yoriichi Tsugikuni",
+   "fontes": [
+    "wp-ds-personagens"
+   ]
+  }
+ ]
+}

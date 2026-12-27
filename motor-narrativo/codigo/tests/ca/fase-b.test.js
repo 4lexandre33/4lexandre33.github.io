@@ -54,4 +54,19 @@ describe('CA-B', () => {
     expect(C.concretizar('perda', U.op)).not.toContain('naruto:massacre-uchiha');
     const i = C.instanciar('naruto:morte-de-jiraiya', { quem: ['Jiraiya', 'Naruto'], onde: 'Amegakure', quando: { cap: 37 } }); expect(i).toMatchObject({ nivel: 5, de: 'naruto:morte-de-jiraiya', onde: 'Amegakure' });
   });
+  it('CA-B06 opção desligada: textos de controle idênticos; ligada: todo evento motivado tem gatilho com nível', async () => {
+    const base = { universo: 'jujutsu', semente: 'ca-b06', capitulos: 2, palavras: 1200 };
+    const a = M.escreverObra(base); const b = M.escreverObra({ ...base, gatilhosCatalogo: true });
+    expect(b.capitulos.map((c) => c.texto)).toEqual(a.capitulos.map((c) => c.texto)); expect(a.gatilhos).toBeUndefined();
+    const motivados = b.nucleoAPI.eventos.filter((e) => e.papeis?.objetivo); expect(motivados.length).toBeGreaterThan(0);
+    expect(b.gatilhos).toHaveLength(motivados.length);
+    const porEv = new Map(b.gatilhos.map((g) => [g.evento, g])); const C = M.criarCatalogoGatilhos();
+    for (const e of motivados) { const g = porEv.get(e.id); expect(g, e.id).toBeTruthy(); expect(C.obter(g.gatilho).nivel).toBe(g.nivel); expect(g.nivel).toBeGreaterThanOrEqual(0); expect(g.nivel).toBeLessThanOrEqual(5); }
+    /* com os gatilhos da franquia o texto também não muda; sem marco canônico, o registro fica no primitivo (não adivinha) */
+    const { carregarFranquia } = await import('../../tools/canone/lib-canone.mjs'); const F = carregarFranquia('jujutsu-kaisen');
+    const c = M.escreverObra({ ...base, gatilhosCatalogo: { extras: M.listaDoCanone(F, 'gatilhos') } });
+    expect(c.capitulos.map((x) => x.texto)).toEqual(a.capitulos.map((x) => x.texto));
+    for (const g of c.gatilhos) expect(g.nivel).toBe(0);
+  }, 300000);
 });
+

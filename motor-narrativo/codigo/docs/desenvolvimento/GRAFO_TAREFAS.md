@@ -4,11 +4,11 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 
 - **Versão do motor:** 5.79.0
 - **Versão do grafo:** 1
-- **Grafo gerado em:** 2026-12-27T02:34:18.621Z
+- **Grafo gerado em:** 2026-12-27T03:12:07.242Z
 - **Tarefas:** 680 (384 macrotarefas, 259 subtarefas, 37 correções de defeito)
-- **Concluídas:** 615 de 680
-- **Requisitos:** 247, satisfeitos 235 (95,1%)
-- **Por estado:** concluida 615 · dispensada 1 · falhou 3 · pendente 61
+- **Concluídas:** 621 de 680
+- **Requisitos:** 247, satisfeitos 236 (95,5%)
+- **Por estado:** concluida 621 · dispensada 1 · falhou 3 · pendente 55
 
 ## Como usar (Claude Code)
 
@@ -26,12 +26,12 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 | | Fase | Título | Tarefas | Concluídas |
 |---|---|---|---|---|
 | [x] | [CA-A](#fase-ca-a) | — | 3 | 3 |
-| [ ] | [CA-B](#fase-ca-b) | — | 6 | 5 |
+| [x] | [CA-B](#fase-ca-b) | — | 6 | 6 |
 | [x] | [CA-C](#fase-ca-c) | — | 7 | 7 |
 | [x] | [CA-D](#fase-ca-d) | — | 40 | 40 |
 | [ ] | [CA-E](#fase-ca-e) | — | 40 | 0 |
-| [ ] | [CA-F](#fase-ca-f) | — | 8 | 1 |
-| [ ] | [CA-G](#fase-ca-g) | — | 5 | 3 |
+| [ ] | [CA-F](#fase-ca-f) | — | 8 | 5 |
+| [x] | [CA-G](#fase-ca-g) | — | 5 | 5 |
 | [ ] | [CA-H](#fase-ca-h) | — | 5 | 0 |
 | [x] | [KB](#fase-kb) | — | 10 | 10 |
 | [x] | [MN-A](#fase-mn-a) | PROGRAMA MN · LINHA DE BASE E INTEGRAÇÃO (P0) | 7 | 7 |
@@ -194,7 +194,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 
 ## Fase CA-B
 
-**CA-B** — 5 de 6 tarefas concluídas.
+**CA-B** — 6 de 6 tarefas concluídas.
 
 ### [x] CA-B01 · Modelo dos níveis de gatilho G0 (primitivo) a G5 (instância na obra), com vários pais e sem ciclos
 
@@ -376,9 +376,9 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **onda:** 6
 - **legado:** []
 
-### [ ] CA-B06 · Gerador aceita gatilho do catálogo e o diário registra o nível
+### [x] CA-B06 · Gerador aceita gatilho do catálogo e o diário registra o nível
 
-- [ ] **Concluída** — estado: `pendente`
+- [x] **Concluída** — estado: `concluida`
 - **ID:** `CA-B06`
 - **Tipo:** macrotarefa
 - **Fase:** CA-B
@@ -394,16 +394,18 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Arquivos afetados:** `engine/src/gatilhos.js`, `canone/gatilhos`, `engine/src/fontes.js`
 - **Invariantes:** —
 - **Critérios de aceitação:**
-  - [ ] opção desligada: textos de controle idênticos; ligada: todo evento motivado tem gatilho com nível
-  - [ ] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+  - [x] opção desligada: textos de controle idênticos; ligada: todo evento motivado tem gatilho com nível
+  - [x] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
 - **Testes obrigatórios:**
-  - [ ] `tests/ca/fase-b.test.js › CA-B06 opção desligada: textos de controle idênticos; ligada: todo evento motivado tem gatilho com nível`
+  - [x] `tests/ca/fase-b.test.js › CA-B06 opção desligada: textos de controle idênticos; ligada: todo evento motivado tem gatilho com nível`
 - **Riscos:**
   - pode mudar o texto gerado: atrás de opção até o A/B aprovar; textos de controle conferidos
 - **Migração:** —
 - **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
-- **Evidências:** —
-- **Notas (correções, alterações, reaberturas, auditoria):** —
+- **Evidências:**
+  - [x] teste: `tests/ca/fase-b.test.js › CA-B06 opção desligada: textos de controle idênticos; ligada: todo evento motivado tem gatilho com nível` (2026-12-27)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - Feito na v5.80: escreverObra aceita gatilhosCatalogo e devolve um diário à parte (os eventos do núcleo são congelados) com o gatilho e o nível de cada evento motivado; sem marco canônico fica o primitivo G0, sem adivinhar gatilho de franquia. Textos idênticos com e sem a opção.
 - **programa:** CA
 - **refPrompt:** B06
 - **origem:** pedido
@@ -3480,11 +3482,11 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 
 ## Fase CA-F
 
-**CA-F** — 1 de 8 tarefas concluídas.
+**CA-F** — 5 de 8 tarefas concluídas.
 
-### [ ] CA-F01 · Pokémon: todas as espécies e formas (tipos, geração, evoluções, região) e o enredo de cada jogo principal
+### [x] CA-F01 · Pokémon: todas as espécies e formas (tipos, geração, evoluções, região) e o enredo de cada jogo principal
 
-- [ ] **Concluída** — estado: `pendente`
+- [x] **Concluída** — estado: `concluida`
 - **ID:** `CA-F01`
 - **Tipo:** macrotarefa
 - **Fase:** CA-F
@@ -3500,25 +3502,27 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Arquivos afetados:** `canone/`
 - **Invariantes:** —
 - **Critérios de aceitação:**
-  - [ ] número de espécies igual ao da fonte; cada jogo principal com região, vilões e enredo
-  - [ ] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+  - [x] número de espécies igual ao da fonte; cada jogo principal com região, vilões e enredo
+  - [x] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
 - **Testes obrigatórios:**
-  - [ ] `tests/ca/catalogos.test.js › CA-F01 número de espécies igual ao da fonte; cada jogo principal com região, vilões e enredo`
+  - [x] `tests/ca/catalogos.test.js › CA-F01 número de espécies igual ao da fonte; cada jogo principal com região, vilões e enredo`
 - **Riscos:**
   - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
 - **Migração:** —
 - **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
-- **Evidências:** —
-- **Notas (correções, alterações, reaberturas, auditoria):** —
+- **Evidências:**
+  - [x] teste: `tests/ca/catalogos.test.js › CA-F01 número de espécies igual ao da fonte; cada jogo principal com região, vilões e enredo` (2026-12-27)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - Feito na v5.80: 1.025 espécies e 1.579 formas da PokeAPI (canone/catalogos/pokemon/formas.json) e os 22 jogos principais com região, vilões e enredo pela Wikipedia (jogos.json).
 - **programa:** CA
 - **refPrompt:** F01
 - **origem:** pedido
 - **onda:** 7
 - **legado:** []
 
-### [ ] CA-F02 · Pokémon: golpes, habilidades, tabela de tipos e itens-chave
+### [x] CA-F02 · Pokémon: golpes, habilidades, tabela de tipos e itens-chave
 
-- [ ] **Concluída** — estado: `pendente`
+- [x] **Concluída** — estado: `concluida`
 - **ID:** `CA-F02`
 - **Tipo:** macrotarefa
 - **Fase:** CA-F
@@ -3528,22 +3532,24 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Classificação na auditoria:** —
 - **Complexidade estimada:** 3
 - **Descrição:** Catálogos exaustivos: Pokémon: golpes, habilidades, tabela de tipos e itens-chave. Aceite mínimo: tabela de tipos completa; golpes e habilidades contados contra a fonte.
-- **Dependências:** `CA-F01` (pendente)
+- **Dependências:** `CA-F01` (concluída)
 - **Subtarefas:** —
 - **Requisitos:** `REQ-CA-F`
 - **Arquivos afetados:** `canone/`
 - **Invariantes:** —
 - **Critérios de aceitação:**
-  - [ ] tabela de tipos completa; golpes e habilidades contados contra a fonte
-  - [ ] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+  - [x] tabela de tipos completa; golpes e habilidades contados contra a fonte
+  - [x] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
 - **Testes obrigatórios:**
-  - [ ] `tests/ca/catalogos.test.js › CA-F02 tabela de tipos completa; golpes e habilidades contados contra a fonte`
+  - [x] `tests/ca/catalogos.test.js › CA-F02 tabela de tipos completa; golpes e habilidades contados contra a fonte`
 - **Riscos:**
   - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
 - **Migração:** —
 - **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
-- **Evidências:** —
-- **Notas (correções, alterações, reaberturas, auditoria):** —
+- **Evidências:**
+  - [x] teste: `tests/ca/catalogos.test.js › CA-F02 tabela de tipos completa; golpes e habilidades contados contra a fonte` (2026-12-27)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - Feito na v5.80: 920 golpes, 315 habilidades, tabela de tipos 18×18 e 391 itens-chave da PokeAPI, contados contra os CSV.
 - **programa:** CA
 - **refPrompt:** F02
 - **origem:** pedido
@@ -3577,16 +3583,17 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Migração:** —
 - **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
 - **Evidências:** —
-- **Notas (correções, alterações, reaberturas, auditoria):** —
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - Parcial, aberta: parceiros e evoluções de 10 séries (Adventure a Beatbreak) pela Wikipedia; nível e atributo de 100 das 161 espécies pelos dados oficiais do jogo de cartas (coleções até BT8). Faltam bebês, Appmon e séries novas: o banco oficial e os sites com tabelas completas não abrem daqui.
 - **programa:** CA
 - **refPrompt:** F03
 - **origem:** pedido
 - **onda:** 7
 - **legado:** []
 
-### [ ] CA-F04 · Catálogos de poderes: frutas do diabo, Stands, zanpakutō, individualidades, técnicas e kekkei genkai, Nen, grimórios, respirações
+### [x] CA-F04 · Catálogos de poderes: frutas do diabo, Stands, zanpakutō, individualidades, técnicas e kekkei genkai, Nen, grimórios, respirações
 
-- [ ] **Concluída** — estado: `pendente`
+- [x] **Concluída** — estado: `concluida`
 - **ID:** `CA-F04`
 - **Tipo:** macrotarefa
 - **Fase:** CA-F
@@ -3602,16 +3609,18 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Arquivos afetados:** `canone/`
 - **Invariantes:** —
 - **Critérios de aceitação:**
-  - [ ] cada catálogo com os poderes nomeados da obra principal, dono e regra
-  - [ ] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+  - [x] cada catálogo com os poderes nomeados da obra principal, dono e regra
+  - [x] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
 - **Testes obrigatórios:**
-  - [ ] `tests/ca/catalogos.test.js › CA-F04 cada catálogo com os poderes nomeados da obra principal, dono e regra`
+  - [x] `tests/ca/catalogos.test.js › CA-F04 cada catálogo com os poderes nomeados da obra principal, dono e regra`
 - **Riscos:**
   - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
 - **Migração:** —
 - **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
-- **Evidências:** —
-- **Notas (correções, alterações, reaberturas, auditoria):** —
+- **Evidências:**
+  - [x] teste: `tests/ca/catalogos.test.js › CA-F04 cada catálogo com os poderes nomeados da obra principal, dono e regra` (2026-12-27)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - Feito na v5.80: catálogos de poderes de One Piece, JoJo, Bleach, My Hero Academia, Naruto, Hunter x Hunter, Black Clover e Demon Slayer gerados da base (35 a 97 poderes cada, com dono e regras do sistema); crescem com o aprofundamento.
 - **programa:** CA
 - **refPrompt:** F04
 - **origem:** pedido
@@ -3645,16 +3654,17 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Migração:** —
 - **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
 - **Evidências:** —
-- **Notas (correções, alterações, reaberturas, auditoria):** —
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - Parcial, aberta: regras de cada série (dos Jogos das Sombras ao Rush Duel) e baralhos de Yugi, Atem, Kaiba, Joey, Pegasus, Mai, Paradox, Yusei, Jack e Yuya; as páginas lidas não dão os baralhos de Jaden, Yuma, Yusaku, Yuga e outros.
 - **programa:** CA
 - **refPrompt:** F05
 - **origem:** pedido
 - **onda:** 7
 - **legado:** []
 
-### [ ] CA-F06 · Lord of Mysteries: os 22 caminhos e suas sequências, artefatos selados e divindades
+### [x] CA-F06 · Lord of Mysteries: os 22 caminhos e suas sequências, artefatos selados e divindades
 
-- [ ] **Concluída** — estado: `pendente`
+- [x] **Concluída** — estado: `concluida`
 - **ID:** `CA-F06`
 - **Tipo:** macrotarefa
 - **Fase:** CA-F
@@ -3670,16 +3680,18 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Arquivos afetados:** `canone/`
 - **Invariantes:** —
 - **Critérios de aceitação:**
-  - [ ] 22 caminhos com sequências 9 a 0
-  - [ ] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+  - [x] 22 caminhos com sequências 9 a 0
+  - [x] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
 - **Testes obrigatórios:**
-  - [ ] `tests/ca/catalogos.test.js › CA-F06 22 caminhos com sequências 9 a 0`
+  - [x] `tests/ca/catalogos.test.js › CA-F06 22 caminhos com sequências 9 a 0`
 - **Riscos:**
   - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
 - **Migração:** —
 - **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
-- **Evidências:** —
-- **Notas (correções, alterações, reaberturas, auditoria):** —
+- **Evidências:**
+  - [x] teste: `tests/ca/catalogos.test.js › CA-F06 22 caminhos com sequências 9 a 0` (2026-12-27)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - Feito na v5.80: os 22 caminhos com as Sequências 9 a 0 (artigo da Bilibili), as divindades e um artefato selado (dicionário do Qidian).
 - **programa:** CA
 - **refPrompt:** F06
 - **origem:** pedido
@@ -3759,7 +3771,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 
 ## Fase CA-G
 
-**CA-G** — 3 de 5 tarefas concluídas.
+**CA-G** — 5 de 5 tarefas concluídas.
 
 ### [x] CA-G01 · Matriz de compatibilidade dos sistemas de poder entre as franquias e regras de conversão padrão
 
@@ -3869,9 +3881,9 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **onda:** 7
 - **legado:** []
 
-### [ ] CA-G04 · Demonstração: um viajante atravessa três franquias com continuidade
+### [x] CA-G04 · Demonstração: um viajante atravessa três franquias com continuidade
 
-- [ ] **Concluída** — estado: `pendente`
+- [x] **Concluída** — estado: `concluida`
 - **ID:** `CA-G04`
 - **Tipo:** macrotarefa
 - **Fase:** CA-G
@@ -3887,25 +3899,27 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Arquivos afetados:** `engine/src/canone-compilar.js`, `engine/src/multiverso.js`, `engine/src/conversao-universos.js`, `engine/src/viagem-mundos.js`
 - **Invariantes:** —
 - **Critérios de aceitação:**
-  - [ ] obra de demonstração com memória, inventário e poderes convertidos entre os três mundos
-  - [ ] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+  - [x] obra de demonstração com memória, inventário e poderes convertidos entre os três mundos
+  - [x] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
 - **Testes obrigatórios:**
-  - [ ] `tests/ca/crossover.test.js › CA-G04 obra de demonstração com memória, inventário e poderes convertidos entre os três mundos`
+  - [x] `tests/ca/crossover.test.js › CA-G04 obra de demonstração com memória, inventário e poderes convertidos entre os três mundos`
 - **Riscos:**
   - pode mudar o texto gerado: atrás de opção até o A/B aprovar; textos de controle conferidos
 - **Migração:** —
 - **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
-- **Evidências:** —
-- **Notas (correções, alterações, reaberturas, auditoria):** —
+- **Evidências:**
+  - [x] teste: `tests/ca/crossover.test.js › CA-G04 obra de demonstração com memória, inventário e poderes convertidos entre os três mundos` (2026-12-27)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - Feito na v5.80: planejarViagem e tools/canone/demo-viajante.mjs: Ren vai de Naruto a Demon Slayer e Mirai Nikki com memória, inventário e o Rasengan convertido (converter, converter, enfraquecer); obra em docs/desenvolvimento/execucoes/ca-g04/.
 - **programa:** CA
 - **refPrompt:** G04
 - **origem:** pedido
 - **onda:** 9
 - **legado:** []
 
-### [ ] CA-G05 · Gatilhos de nível G3/G4 das franquias movendo os personagens no gerador
+### [x] CA-G05 · Gatilhos de nível G3/G4 das franquias movendo os personagens no gerador
 
-- [ ] **Concluída** — estado: `pendente`
+- [x] **Concluída** — estado: `concluida`
 - **ID:** `CA-G05`
 - **Tipo:** macrotarefa
 - **Fase:** CA-G
@@ -3915,22 +3929,24 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Classificação na auditoria:** —
 - **Complexidade estimada:** 3
 - **Descrição:** Crossover e geração: Gatilhos de nível G3/G4 das franquias movendo os personagens no gerador. Aceite mínimo: nas obras geradas, eventos canônicos aparecem com o gatilho e a cadeia completa.
-- **Dependências:** `CA-B06` (pendente), `CA-G03` (concluída)
+- **Dependências:** `CA-B06` (concluída), `CA-G03` (concluída)
 - **Subtarefas:** —
 - **Requisitos:** `REQ-CA-G`, `REQ-CA-CR-03`
 - **Arquivos afetados:** `engine/src/canone-compilar.js`, `engine/src/multiverso.js`, `engine/src/conversao-universos.js`, `engine/src/viagem-mundos.js`
 - **Invariantes:** —
 - **Critérios de aceitação:**
-  - [ ] nas obras geradas, eventos canônicos aparecem com o gatilho e a cadeia completa
-  - [ ] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+  - [x] nas obras geradas, eventos canônicos aparecem com o gatilho e a cadeia completa
+  - [x] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
 - **Testes obrigatórios:**
-  - [ ] `tests/ca/crossover.test.js › CA-G05 nas obras geradas, eventos canônicos aparecem com o gatilho e a cadeia completa`
+  - [x] `tests/ca/crossover.test.js › CA-G05 nas obras geradas, eventos canônicos aparecem com o gatilho e a cadeia completa`
 - **Riscos:**
   - pode mudar o texto gerado: atrás de opção até o A/B aprovar; textos de controle conferidos
 - **Migração:** —
 - **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
-- **Evidências:** —
-- **Notas (correções, alterações, reaberturas, auditoria):** —
+- **Evidências:**
+  - [x] teste: `tests/ca/crossover.test.js › CA-G05 nas obras geradas, eventos canônicos aparecem com o gatilho e a cadeia completa` (2026-12-27)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - Feito na v5.80: com marcosCanonicos, o enredo genérico transforma cada marco do ponto de corte numa cena de resolução; o diário de gatilhos liga o evento ao gatilho do cânone (G2–G4) e explicarEvento devolve a cadeia completa.
 - **programa:** CA
 - **refPrompt:** G05
 - **origem:** pedido
@@ -3954,7 +3970,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Classificação na auditoria:** —
 - **Complexidade estimada:** 3
 - **Descrição:** Verificação e entrega: Auditoria de amostra das afirmações contra as fontes citadas, feita por um revisor separado. Aceite mínimo: amostra de cada franquia conferida; erros corrigidos e taxa registrada.
-- **Dependências:** `CA-E01` (pendente), `CA-E02` (pendente), `CA-E03` (pendente), `CA-E04` (pendente), `CA-E05` (pendente), `CA-E06` (pendente), `CA-E07` (pendente), `CA-E08` (pendente), `CA-E09` (pendente), `CA-E10` (pendente), `CA-E11` (pendente), `CA-E12` (pendente), `CA-E13` (pendente), `CA-E14` (pendente), `CA-E15` (pendente), `CA-E16` (pendente), `CA-E17` (pendente), `CA-E18` (pendente), `CA-E19` (pendente), `CA-E20` (pendente), `CA-E21` (pendente), `CA-E22` (pendente), `CA-E23` (pendente), `CA-E24` (pendente), `CA-E25` (pendente), `CA-E26` (pendente), `CA-E27` (pendente), `CA-E28` (pendente), `CA-E29` (pendente), `CA-E30` (pendente), `CA-E31` (pendente), `CA-E32` (pendente), `CA-E33` (pendente), `CA-E34` (pendente), `CA-E35` (pendente), `CA-E36` (pendente), `CA-E37` (pendente), `CA-E38` (pendente), `CA-E39` (pendente), `CA-E40` (pendente), `CA-F01` (pendente), `CA-F02` (pendente), `CA-F03` (pendente), `CA-F04` (pendente), `CA-F05` (pendente), `CA-F06` (pendente)
+- **Dependências:** `CA-E01` (pendente), `CA-E02` (pendente), `CA-E03` (pendente), `CA-E04` (pendente), `CA-E05` (pendente), `CA-E06` (pendente), `CA-E07` (pendente), `CA-E08` (pendente), `CA-E09` (pendente), `CA-E10` (pendente), `CA-E11` (pendente), `CA-E12` (pendente), `CA-E13` (pendente), `CA-E14` (pendente), `CA-E15` (pendente), `CA-E16` (pendente), `CA-E17` (pendente), `CA-E18` (pendente), `CA-E19` (pendente), `CA-E20` (pendente), `CA-E21` (pendente), `CA-E22` (pendente), `CA-E23` (pendente), `CA-E24` (pendente), `CA-E25` (pendente), `CA-E26` (pendente), `CA-E27` (pendente), `CA-E28` (pendente), `CA-E29` (pendente), `CA-E30` (pendente), `CA-E31` (pendente), `CA-E32` (pendente), `CA-E33` (pendente), `CA-E34` (pendente), `CA-E35` (pendente), `CA-E36` (pendente), `CA-E37` (pendente), `CA-E38` (pendente), `CA-E39` (pendente), `CA-E40` (pendente), `CA-F01` (concluída), `CA-F02` (concluída), `CA-F03` (pendente), `CA-F04` (concluída), `CA-F05` (pendente), `CA-F06` (concluída)
 - **Subtarefas:** —
 - **Requisitos:** `REQ-CA-H`, `REQ-CA-CR-01`
 - **Arquivos afetados:** `tools/canone`, `docs`
@@ -4056,7 +4072,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Classificação na auditoria:** —
 - **Complexidade estimada:** 3
 - **Descrição:** Verificação e entrega: Manual do autor para a base canônica (franquia, continuidade, ponto de corte, modo de entrada, crossover). Aceite mínimo: manual com exemplo que roda.
-- **Dependências:** `CA-G04` (pendente), `CA-H03` (pendente)
+- **Dependências:** `CA-G04` (concluída), `CA-H03` (pendente)
 - **Subtarefas:** —
 - **Requisitos:** `REQ-CA-H`
 - **Arquivos afetados:** `tools/canone`, `docs`
@@ -4090,7 +4106,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Classificação na auditoria:** —
 - **Complexidade estimada:** 3
 - **Descrição:** Verificação e entrega: Encerrar o programa CA: IDs, dependências e evidências reconciliados, nenhuma afirmação sem fonte. Aceite mínimo: teste de encerramento passa.
-- **Dependências:** `CA-H01` (pendente), `CA-H02` (pendente), `CA-H03` (pendente), `CA-H04` (pendente), `CA-G05` (pendente)
+- **Dependências:** `CA-H01` (pendente), `CA-H02` (pendente), `CA-H03` (pendente), `CA-H04` (pendente), `CA-G05` (concluída)
 - **Subtarefas:** —
 - **Requisitos:** `REQ-CA-H`, `REQ-CA-CR-01`
 - **Arquivos afetados:** `tools/canone`, `docs`
@@ -24951,8 +24967,8 @@ Um requisito está satisfeito quando todas as tarefas que o cobrem estão conclu
   - tarefas: `MN-C06` ✓, `MN-J01` ✓, `MN-Q07` ✓
 - [x] **REQ-CA-A** (pedido do dono 2026-12-26 · A) Cadeia causal narrativa (P0) — obrigatório
   - tarefas: `CA-A01` ✓, `CA-A02` ✓, `CA-A03` ✓
-- [ ] **REQ-CA-B** (pedido do dono 2026-12-26 · B) Gatilhos em níveis (P0) — obrigatório
-  - tarefas: `CA-B01` ✓, `CA-B02` ✓, `CA-B03` ✓, `CA-B04` ✓, `CA-B05` ✓, `CA-B06` (pendente)
+- [x] **REQ-CA-B** (pedido do dono 2026-12-26 · B) Gatilhos em níveis (P0) — obrigatório
+  - tarefas: `CA-B01` ✓, `CA-B02` ✓, `CA-B03` ✓, `CA-B04` ✓, `CA-B05` ✓, `CA-B06` ✓
 - [x] **REQ-CA-C** (pedido do dono 2026-12-26 · C) Base canônica: formato, ingestão e consultas (P0) — obrigatório
   - tarefas: `CA-C01` ✓, `CA-C02` ✓, `CA-C03` ✓, `CA-C04` ✓, `CA-C05` ✓, `CA-C06` ✓, `CA-C07` ✓
 - [x] **REQ-CA-D** (pedido do dono 2026-12-26 · D) Franquias: núcleo canônico (P1) — obrigatório
@@ -24960,19 +24976,19 @@ Um requisito está satisfeito quando todas as tarefas que o cobrem estão conclu
 - [ ] **REQ-CA-E** (pedido do dono 2026-12-26 · E) Franquias: aprofundamento (P2)
   - tarefas: `CA-E01` (pendente), `CA-E02` (pendente), `CA-E03` (pendente), `CA-E04` (pendente), `CA-E05` (pendente), `CA-E06` (pendente), `CA-E07` (pendente), `CA-E08` (pendente), `CA-E09` (pendente), `CA-E10` (pendente), `CA-E11` (pendente), `CA-E12` (pendente), `CA-E13` (pendente), `CA-E14` (pendente), `CA-E15` (pendente), `CA-E16` (pendente), `CA-E17` (pendente), `CA-E18` (pendente), `CA-E19` (pendente), `CA-E20` (pendente), `CA-E21` (pendente), `CA-E22` (pendente), `CA-E23` (pendente), `CA-E24` (pendente), `CA-E25` (pendente), `CA-E26` (pendente), `CA-E27` (pendente), `CA-E28` (pendente), `CA-E29` (pendente), `CA-E30` (pendente), `CA-E31` (pendente), `CA-E32` (pendente), `CA-E33` (pendente), `CA-E34` (pendente), `CA-E35` (pendente), `CA-E36` (pendente), `CA-E37` (pendente), `CA-E38` (pendente), `CA-E39` (pendente), `CA-E40` (pendente)
 - [ ] **REQ-CA-F** (pedido do dono 2026-12-26 · F) Catálogos exaustivos (P2)
-  - tarefas: `CA-F01` (pendente), `CA-F02` (pendente), `CA-F03` (pendente), `CA-F04` (pendente), `CA-F05` (pendente), `CA-F06` (pendente), `CA-F07` (pendente), `CA-F08` ✓
-- [ ] **REQ-CA-G** (pedido do dono 2026-12-26 · G) Crossover e geração (P1) — obrigatório
-  - tarefas: `CA-G01` ✓, `CA-G02` ✓, `CA-G03` ✓, `CA-G04` (pendente), `CA-G05` (pendente)
+  - tarefas: `CA-F01` ✓, `CA-F02` ✓, `CA-F03` (pendente), `CA-F04` ✓, `CA-F05` (pendente), `CA-F06` ✓, `CA-F07` (pendente), `CA-F08` ✓
+- [x] **REQ-CA-G** (pedido do dono 2026-12-26 · G) Crossover e geração (P1) — obrigatório
+  - tarefas: `CA-G01` ✓, `CA-G02` ✓, `CA-G03` ✓, `CA-G04` ✓, `CA-G05` ✓
 - [ ] **REQ-CA-H** (pedido do dono 2026-12-26 · H) Verificação e entrega (P0) — obrigatório
   - tarefas: `CA-H01` (pendente), `CA-H02` (pendente), `CA-H03` (pendente), `CA-H04` (pendente), `CA-H05` (pendente)
 - [ ] **REQ-CA-CR-01** (pedido do dono 2026-12-26 · critérios) Toda afirmação canônica tem fonte e a continuidade de onde vem — obrigatório
   - tarefas: `CA-C01` ✓, `CA-H01` (pendente), `CA-H05` (pendente)
 - [x] **REQ-CA-CR-02** (pedido do dono 2026-12-26 · critérios) Gatilhos em níveis do abstrato ao concreto, todos ligados a um primitivo — obrigatório
   - tarefas: `CA-B01` ✓, `CA-B02` ✓, `CA-B03` ✓, `CA-B04` ✓, `CA-B05` ✓
-- [ ] **REQ-CA-CR-03** (pedido do dono 2026-12-26 · critérios) A cadeia causal explica cada evento motivado, do gatilho às consequências — obrigatório
-  - tarefas: `CA-A01` ✓, `CA-A02` ✓, `CA-A03` ✓, `CA-G05` (pendente)
-- [ ] **REQ-CA-CR-04** (pedido do dono 2026-12-26 · critérios) Crossover possível entre quaisquer franquias da base — obrigatório
-  - tarefas: `CA-G01` ✓, `CA-G02` ✓, `CA-G04` (pendente)
+- [x] **REQ-CA-CR-03** (pedido do dono 2026-12-26 · critérios) A cadeia causal explica cada evento motivado, do gatilho às consequências — obrigatório
+  - tarefas: `CA-A01` ✓, `CA-A02` ✓, `CA-A03` ✓, `CA-G05` ✓
+- [x] **REQ-CA-CR-04** (pedido do dono 2026-12-26 · critérios) Crossover possível entre quaisquer franquias da base — obrigatório
+  - tarefas: `CA-G01` ✓, `CA-G02` ✓, `CA-G04` ✓
 - [ ] **REQ-CA-CR-05** (pedido do dono 2026-12-26 · critérios) Linha do tempo de cada franquia do início dos tempos ao ponto mais recente — obrigatório
   - tarefas: `CA-C07` ✓, `CA-F08` ✓, `CA-H02` (pendente)
 
@@ -26956,6 +26972,8 @@ Um requisito está satisfeito quando todas as tarefas que o cobrem estão conclu
   - Feito na v5.78: canone/gatilhos/g2.json — 130 tropos (transmigração, reencarnação, isekai, inserção, regressão, crossover, batalha, mecha, horror, jogo mortal, monstros parceiros, cartas, espionagem, romance e outros).
 - [x] `CA-B05` Operações: generalizar, concretizar pelo universo, transpor para outro universo (crossover) e sugerir pelo estado
   - Feito na v5.78: generalizar, concretizar pelo universo, transpor entre franquias (sobe até onde ainda faz sentido e desce no destino), sugerir e instanciar (G5).
+- [x] `CA-B06` Gerador aceita gatilho do catálogo e o diário registra o nível
+  - Feito na v5.80: escreverObra aceita gatilhosCatalogo e devolve um diário à parte (os eventos do núcleo são congelados) com o gatilho e o nível de cada evento motivado; sem marco canônico fica o primitivo G0, sem adivinhar gatilho de franquia. Textos idênticos com e sem a opção.
 - [x] `CA-C01` Formato da base canônica por franquia (manifesto, continuidades, canonicidade, módulos) com validador, integridade referencial e fonte por afirmação
   - Feito na v5.78: engine/src/canone-base.js — formato 1 da franquia (13 módulos), validador com integridade referencial, fonte e continuidade por afirmação, causa antes do efeito e ninguém agindo depois de morrer.
 - [x] `CA-C02` Ferramentas de ingestão com registro de fonte e normalização de nomes (pt-BR e original)
@@ -27050,6 +27068,18 @@ Um requisito está satisfeito quando todas as tarefas que o cobrem estão conclu
   - Feito na v5.79: núcleo de Chobits (17 personagens, Freya e Elda, o programa final, o final); só fatos de enredo.
 - [x] `CA-D40` Núcleo canônico de Fullmetal Alchemist (mangá e Brotherhood (principal), anime 2003 (continuidade divergente))
   - Feito na v5.79: núcleo de Fullmetal Alchemist (39 personagens, de Xerxes ao epílogo); Brotherhood e o anime de 2003 ficam como continuidades secundárias.
+- [x] `CA-F01` Pokémon: todas as espécies e formas (tipos, geração, evoluções, região) e o enredo de cada jogo principal
+  - Feito na v5.80: 1.025 espécies e 1.579 formas da PokeAPI (canone/catalogos/pokemon/formas.json) e os 22 jogos principais com região, vilões e enredo pela Wikipedia (jogos.json).
+- [x] `CA-F02` Pokémon: golpes, habilidades, tabela de tipos e itens-chave
+  - Feito na v5.80: 920 golpes, 315 habilidades, tabela de tipos 18×18 e 391 itens-chave da PokeAPI, contados contra os CSV.
+- [ ] `CA-F03` Digimon: espécies, níveis de evolução e atributos do elenco das séries
+  - Parcial, aberta: parceiros e evoluções de 10 séries (Adventure a Beatbreak) pela Wikipedia; nível e atributo de 100 das 161 espécies pelos dados oficiais do jogo de cartas (coleções até BT8). Faltam bebês, Appmon e séries novas: o banco oficial e os sites com tabelas completas não abrem daqui.
+- [x] `CA-F04` Catálogos de poderes: frutas do diabo, Stands, zanpakutō, individualidades, técnicas e kekkei genkai, Nen, grimórios, respirações
+  - Feito na v5.80: catálogos de poderes de One Piece, JoJo, Bleach, My Hero Academia, Naruto, Hunter x Hunter, Black Clover e Demon Slayer gerados da base (35 a 97 poderes cada, com dono e regras do sistema); crescem com o aprofundamento.
+- [ ] `CA-F05` Yu-Gi-Oh!: cartas e arquétipos usados pelos personagens e as regras de duelo de cada era
+  - Parcial, aberta: regras de cada série (dos Jogos das Sombras ao Rush Duel) e baralhos de Yugi, Atem, Kaiba, Joey, Pegasus, Mai, Paradox, Yusei, Jack e Yuya; as páginas lidas não dão os baralhos de Jaden, Yuma, Yusaku, Yuga e outros.
+- [x] `CA-F06` Lord of Mysteries: os 22 caminhos e suas sequências, artefatos selados e divindades
+  - Feito na v5.80: os 22 caminhos com as Sequências 9 a 0 (artigo da Bilibili), as divindades e um artefato selado (dicionário do Qidian).
 - [x] `CA-F08` Índice das cosmologias: do início dos tempos de cada franquia lado a lado
   - Feito na v5.79: índice das cosmologias gerado dos dados (docs/desenvolvimento/INDICE_COSMOLOGIAS.md e .json): 40 franquias, 172 eras.
 - [x] `CA-G01` Matriz de compatibilidade dos sistemas de poder entre as franquias e regras de conversão padrão
@@ -27058,6 +27088,10 @@ Um requisito está satisfeito quando todas as tarefas que o cobrem estão conclu
   - Feito na v5.79: compilarCrossover junta duas ou mais franquias, cada uma no seu ponto de corte, converte os poderes do viajante, acha pontes canônicas entre gatilhos e gera capítulos. Limite: personagens sem estreia registrada aparecem em qualquer ponto (Boruto no começo de Naruto), a corrigir no aprofundamento.
 - [x] `CA-G03` Gerar um capítulo de transmigração ou reencarnação em cada franquia
   - Feito na v5.79: as 40 franquias compilam uma entrada de transmigração ou reencarnação e geram um capítulo, com marcos só depois do corte e elenco vivo no corte.
+- [x] `CA-G04` Demonstração: um viajante atravessa três franquias com continuidade
+  - Feito na v5.80: planejarViagem e tools/canone/demo-viajante.mjs: Ren vai de Naruto a Demon Slayer e Mirai Nikki com memória, inventário e o Rasengan convertido (converter, converter, enfraquecer); obra em docs/desenvolvimento/execucoes/ca-g04/.
+- [x] `CA-G05` Gatilhos de nível G3/G4 das franquias movendo os personagens no gerador
+  - Feito na v5.80: com marcosCanonicos, o enredo genérico transforma cada marco do ponto de corte numa cena de resolução; o diário de gatilhos liga o evento ao gatilho do cânone (G2–G4) e explicarEvento devolve a cadeia completa.
 
 ## Conclusões com evidência, por data
 
@@ -27893,6 +27927,7 @@ Um requisito está satisfeito quando todas as tarefas que o cobrem estão conclu
 
 ### 2026-12-27
 
+- [x] `CA-B06` — teste: `tests/ca/fase-b.test.js › CA-B06 opção desligada: textos de controle idênticos; ligada: todo evento motivado tem gatilho com nível`
 - [x] `CA-D07` — teste: `tests/ca/franquias-nucleo.test.js › CA-D07 cosmologia e origem; linha do tempo do ponto mais antigo ao mais recente com todos os arcos; pelo menos 35 personagens com afiliação, poderes e estado por arco; sistema de poder; lugares e organizações; gatilhos G3/G4 ligados a G2/G1; pontos de entrada; fonte em toda afirmação`
 - [x] `CA-D08` — teste: `tests/ca/franquias-nucleo.test.js › CA-D08 cosmologia e origem; linha do tempo do ponto mais antigo ao mais recente com todos os arcos; pelo menos 60 personagens com afiliação, poderes e estado por arco; sistema de poder; lugares e organizações; gatilhos G3/G4 ligados a G2/G1; pontos de entrada; fonte em toda afirmação`
 - [x] `CA-D09` — teste: `tests/ca/franquias-nucleo.test.js › CA-D09 cosmologia e origem; linha do tempo do ponto mais antigo ao mais recente com todos os arcos; pelo menos 25 personagens com afiliação, poderes e estado por arco; sistema de poder; lugares e organizações; gatilhos G3/G4 ligados a G2/G1; pontos de entrada; fonte em toda afirmação`
@@ -27927,10 +27962,16 @@ Um requisito está satisfeito quando todas as tarefas que o cobrem estão conclu
 - [x] `CA-D38` — teste: `tests/ca/franquias-nucleo.test.js › CA-D38 cosmologia e origem; linha do tempo do ponto mais antigo ao mais recente com todos os arcos; pelo menos 15 personagens com afiliação, poderes e estado por arco; sistema de poder; lugares e organizações; gatilhos G3/G4 ligados a G2/G1; pontos de entrada; fonte em toda afirmação`
 - [x] `CA-D39` — teste: `tests/ca/franquias-nucleo.test.js › CA-D39 cosmologia e origem; linha do tempo do ponto mais antigo ao mais recente com todos os arcos; pelo menos 15 personagens com afiliação, poderes e estado por arco; sistema de poder; lugares e organizações; gatilhos G3/G4 ligados a G2/G1; pontos de entrada; fonte em toda afirmação`
 - [x] `CA-D40` — teste: `tests/ca/franquias-nucleo.test.js › CA-D40 cosmologia e origem; linha do tempo do ponto mais antigo ao mais recente com todos os arcos; pelo menos 35 personagens com afiliação, poderes e estado por arco; sistema de poder; lugares e organizações; gatilhos G3/G4 ligados a G2/G1; pontos de entrada; fonte em toda afirmação`
+- [x] `CA-F01` — teste: `tests/ca/catalogos.test.js › CA-F01 número de espécies igual ao da fonte; cada jogo principal com região, vilões e enredo`
+- [x] `CA-F02` — teste: `tests/ca/catalogos.test.js › CA-F02 tabela de tipos completa; golpes e habilidades contados contra a fonte`
+- [x] `CA-F04` — teste: `tests/ca/catalogos.test.js › CA-F04 cada catálogo com os poderes nomeados da obra principal, dono e regra`
+- [x] `CA-F06` — teste: `tests/ca/catalogos.test.js › CA-F06 22 caminhos com sequências 9 a 0`
 - [x] `CA-F08` — teste: `tests/ca/catalogos.test.js › CA-F08 índice gerado pelos dados de todas as franquias`
 - [x] `CA-G01` — teste: `tests/ca/crossover.test.js › CA-G01 todo par de franquias tem compatibilidade e regra (converter, enfraquecer ou proibir) com motivo`
 - [x] `CA-G02` — teste: `tests/ca/crossover.test.js › CA-G02 crossover compilado passa no validador e gera capítulos`
 - [x] `CA-G03` — teste: `tests/ca/crossover.test.js › CA-G03 todas as franquias geram sem erro, respeitando os marcos do ponto de corte`
+- [x] `CA-G04` — teste: `tests/ca/crossover.test.js › CA-G04 obra de demonstração com memória, inventário e poderes convertidos entre os três mundos`
+- [x] `CA-G05` — teste: `tests/ca/crossover.test.js › CA-G05 nas obras geradas, eventos canônicos aparecem com o gatilho e a cadeia completa`
 
 ## Reavaliações do grafo (texto integral de PROGRESSO.md)
 

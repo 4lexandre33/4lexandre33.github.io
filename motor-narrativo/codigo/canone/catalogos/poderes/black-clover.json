@@ -1,0 +1,489 @@
+{
+ "franquia": "black-clover",
+ "catalogo": "magias de grimório",
+ "sistema": [
+  "magia e grimórios"
+ ],
+ "regras": [
+  "aos 15 anos cada um recebe um grimório que dá sua magia",
+  "grimórios de quatro folhas são raros; o de cinco folhas guarda um demônio",
+  "a antimagia anula magia",
+  "quem não tem mana não usa magia comum",
+  "um demônio cobra contrato"
+ ],
+ "total": 59,
+ "poderes": [
+  {
+   "nome": "antimagia",
+   "dono": "asta",
+   "donoNome": "Asta",
+   "fontes": [
+    "wp-bc-personagens"
+   ]
+  },
+  {
+   "nome": "espadas de grimório",
+   "dono": "asta",
+   "donoNome": "Asta",
+   "fontes": [
+    "wp-bc-personagens"
+   ]
+  },
+  {
+   "nome": "magia de vento",
+   "dono": "yuno",
+   "donoNome": "Yuno Grinberryall",
+   "fontes": [
+    "wp-bc-personagens"
+   ]
+  },
+  {
+   "nome": "magia estelar",
+   "dono": "yuno",
+   "donoNome": "Yuno Grinberryall",
+   "fontes": [
+    "wp-bc-personagens"
+   ]
+  },
+  {
+   "nome": "magia de água",
+   "dono": "noelle",
+   "donoNome": "Noelle Silva",
+   "fontes": [
+    "wp-bc-personagens"
+   ]
+  },
+  {
+   "nome": "antimagia",
+   "dono": "liebe",
+   "donoNome": "Liebe",
+   "fontes": [
+    "wp-bc-personagens"
+   ]
+  },
+  {
+   "nome": "ferramentas mágicas",
+   "dono": "lumiere",
+   "donoNome": "Lumiere Silvamillion Clover",
+   "fontes": [
+    "wp-bc-personagens"
+   ]
+  },
+  {
+   "nome": "magia do tempo",
+   "dono": "julius",
+   "donoNome": "Julius Novachrono",
+   "fontes": [
+    "wp-bc-personagens"
+   ]
+  },
+  {
+   "nome": "magia da chave",
+   "dono": "conrad",
+   "donoNome": "Conrad Leto",
+   "fontes": [
+    "wp-bc-personagens"
+   ]
+  },
+  {
+   "nome": "magia da memória",
+   "dono": "marx",
+   "donoNome": "Marx Francois",
+   "fontes": [
+    "wp-bc-personagens"
+   ]
+  },
+  {
+   "nome": "magia de luz",
+   "dono": "augustus",
+   "donoNome": "Augustus Kira Clover XIII",
+   "fontes": [
+    "wp-bc-personagens"
+   ]
+  },
+  {
+   "nome": "magia da balança",
+   "dono": "damnatio",
+   "donoNome": "Damnatio Kira",
+   "fontes": [
+    "wp-bc-personagens"
+   ]
+  },
+  {
+   "nome": "magia das trevas",
+   "dono": "yami",
+   "donoNome": "Yami Sukehiro",
+   "fontes": [
+    "wp-bc-personagens"
+   ]
+  },
+  {
+   "nome": "magia espacial",
+   "dono": "finral",
+   "donoNome": "Finral Roulacase",
+   "fontes": [
+    "wp-bc-personagens"
+   ]
+  },
+  {
+   "nome": "magia de fogo",
+   "dono": "magna",
+   "donoNome": "Magna Swing",
+   "fontes": [
+    "wp-bc-personagens"
+   ]
+  },
+  {
+   "nome": "magia do raio",
+   "dono": "luck",
+   "donoNome": "Luck Voltia",
+   "fontes": [
+    "wp-bc-personagens"
+   ]
+  },
+  {
+   "nome": "magia do espelho",
+   "dono": "gauche",
+   "donoNome": "Gauche Adlai",
+   "fontes": [
+    "wp-bc-personagens"
+   ]
+  },
+  {
+   "nome": "magia de transmutação",
+   "dono": "grey",
+   "donoNome": "Grey",
+   "fontes": [
+    "wp-bc-personagens"
+   ]
+  },
+  {
+   "nome": "magia de veneno",
+   "dono": "gordon",
+   "donoNome": "Gordon Agrippa",
+   "fontes": [
+    "wp-bc-personagens"
+   ]
+  },
+  {
+   "nome": "magia de cinzas",
+   "dono": "zora",
+   "donoNome": "Zora Ideale",
+   "fontes": [
+    "wp-bc-personagens"
+   ]
+  },
+  {
+   "nome": "magia de recombinação",
+   "dono": "henry",
+   "donoNome": "Henry Legolant",
+   "fontes": [
+    "wp-bc-personagens"
+   ]
+  },
+  {
+   "nome": "magia das sombras",
+   "dono": "nacht",
+   "donoNome": "Nacht Faust",
+   "fontes": [
+    "wp-bc-personagens"
+   ]
+  },
+  {
+   "nome": "magia de algodão",
+   "dono": "charmy",
+   "donoNome": "Charmy Pappitson",
+   "fontes": [
+    "wp-bc-personagens"
+   ]
+  },
+  {
+   "nome": "magia do fio",
+   "dono": "vanessa",
+   "donoNome": "Vanessa Enoteca",
+   "fontes": [
+    "wp-bc-personagens"
+   ]
+  },
+  {
+   "nome": "magia de selamento",
+   "dono": "secre",
+   "donoNome": "Secre Swallowtail (Nero)",
+   "fontes": [
+    "wp-bc-personagens"
+   ]
+  },
+  {
+   "nome": "magia da Árvore do Mundo",
+   "dono": "william",
+   "donoNome": "William Vangeance",
+   "fontes": [
+    "wp-bc-personagens"
+   ]
+  },
+  {
+   "nome": "magia espacial",
+   "dono": "langris",
+   "donoNome": "Langris Vaude",
+   "fontes": [
+    "wp-bc-personagens"
+   ]
+  },
+  {
+   "nome": "magia do aço",
+   "dono": "klaus",
+   "donoNome": "Klaus Lunettes",
+   "fontes": [
+    "wp-bc-personagens"
+   ]
+  },
+  {
+   "nome": "magia de plantas",
+   "dono": "mimosa",
+   "donoNome": "Mimosa Vermillion",
+   "fontes": [
+    "wp-bc-personagens"
+   ]
+  },
+  {
+   "nome": "magia de fogo",
+   "dono": "fuegoleon",
+   "donoNome": "Fuegoleon Vermillion",
+   "fontes": [
+    "wp-bc-personagens"
+   ]
+  },
+  {
+   "nome": "magia de fogo",
+   "dono": "leopold",
+   "donoNome": "Leopold Vermillion",
+   "fontes": [
+    "wp-bc-personagens"
+   ]
+  },
+  {
+   "nome": "magia de fogo",
+   "dono": "mereoleona",
+   "donoNome": "Mereoleona Vermillion",
+   "fontes": [
+    "wp-bc-personagens"
+   ]
+  },
+  {
+   "nome": "magia de mercúrio",
+   "dono": "nozel",
+   "donoNome": "Nozel Silva",
+   "fontes": [
+    "wp-bc-personagens"
+   ]
+  },
+  {
+   "nome": "magia da névoa",
+   "dono": "nebra",
+   "donoNome": "Nebra Silva",
+   "fontes": [
+    "wp-bc-personagens"
+   ]
+  },
+  {
+   "nome": "magia de água",
+   "dono": "solid",
+   "donoNome": "Solid Silva",
+   "fontes": [
+    "wp-bc-personagens"
+   ]
+  },
+  {
+   "nome": "magia de corte",
+   "dono": "jack",
+   "donoNome": "Jack, o Estripador",
+   "fontes": [
+    "wp-bc-personagens"
+   ]
+  },
+  {
+   "nome": "magia de espinhos",
+   "dono": "charlotte",
+   "donoNome": "Charlotte Roselei",
+   "fontes": [
+    "wp-bc-personagens"
+   ]
+  },
+  {
+   "nome": "magia dos sonhos",
+   "dono": "dorothy",
+   "donoNome": "Dorothy Unsworth",
+   "fontes": [
+    "wp-bc-personagens"
+   ]
+  },
+  {
+   "nome": "magia de sangue",
+   "dono": "witch-queen",
+   "donoNome": "Rainha das Bruxas",
+   "fontes": [
+    "wp-bc-personagens"
+   ]
+  },
+  {
+   "nome": "contrato com Undine",
+   "dono": "lolopechka",
+   "donoNome": "Lolopechka",
+   "fontes": [
+    "wp-bc-personagens"
+   ]
+  },
+  {
+   "nome": "magia do sol",
+   "dono": "loyce",
+   "donoNome": "Loyce Grinberryall",
+   "fontes": [
+    "wp-bc-personagens"
+   ]
+  },
+  {
+   "nome": "magia da lua",
+   "dono": "ciel",
+   "donoNome": "Ciel Grinberryall",
+   "fontes": [
+    "wp-bc-personagens"
+   ]
+  },
+  {
+   "nome": "magia das trevas",
+   "dono": "ichika",
+   "donoNome": "Yami Ichika",
+   "fontes": [
+    "wp-bc-personagens"
+   ]
+  },
+  {
+   "nome": "olho Tengentsu",
+   "dono": "ryuya",
+   "donoNome": "Ryūdō Ryūya",
+   "fontes": [
+    "wp-bc-personagens"
+   ]
+  },
+  {
+   "nome": "magia de luz",
+   "dono": "patry",
+   "donoNome": "Patry",
+   "fontes": [
+    "wp-bc-personagens"
+   ]
+  },
+  {
+   "nome": "magia de cópia",
+   "dono": "fana",
+   "donoNome": "Fana",
+   "fontes": [
+    "wp-bc-personagens"
+   ]
+  },
+  {
+   "nome": "magia de besta",
+   "dono": "vetto",
+   "donoNome": "Vetto",
+   "fontes": [
+    "wp-bc-personagens"
+   ]
+  },
+  {
+   "nome": "magia de gelo",
+   "dono": "heath",
+   "donoNome": "Heath Grice",
+   "fontes": [
+    "wp-bc-personagens"
+   ]
+  },
+  {
+   "nome": "magia de modificação",
+   "dono": "morris",
+   "donoNome": "Morris Libardirt",
+   "fontes": [
+    "wp-bc-personagens"
+   ]
+  },
+  {
+   "nome": "magia de cristal",
+   "dono": "mars",
+   "donoNome": "Mars",
+   "fontes": [
+    "wp-bc-personagens"
+   ]
+  },
+  {
+   "nome": "magia de gravidade e corpo",
+   "dono": "dante",
+   "donoNome": "Dante Zogratis",
+   "fontes": [
+    "wp-bc-personagens"
+   ]
+  },
+  {
+   "nome": "magia espacial e de ossos",
+   "dono": "zenon",
+   "donoNome": "Zenon Zogratis",
+   "fontes": [
+    "wp-bc-personagens"
+   ]
+  },
+  {
+   "nome": "magia de sangue",
+   "dono": "vanica",
+   "donoNome": "Vanica Zogratis",
+   "fontes": [
+    "wp-bc-personagens"
+   ]
+  },
+  {
+   "nome": "magia da alma",
+   "dono": "lucius",
+   "donoNome": "Lucius Zogratis",
+   "fontes": [
+    "wp-bc-personagens"
+   ]
+  },
+  {
+   "nome": "magia da palavra",
+   "dono": "zagred",
+   "donoNome": "Zagred",
+   "fontes": [
+    "wp-bc-personagens"
+   ]
+  },
+  {
+   "nome": "gravidade",
+   "dono": "lucifero",
+   "donoNome": "Lucifero",
+   "fontes": [
+    "wp-bc-personagens"
+   ]
+  },
+  {
+   "nome": "maldição",
+   "dono": "megicula",
+   "donoNome": "Megicula",
+   "fontes": [
+    "wp-bc-personagens"
+   ]
+  },
+  {
+   "nome": "tempo",
+   "dono": "astaroth",
+   "donoNome": "Astaroth",
+   "fontes": [
+    "wp-bc-personagens"
+   ]
+  },
+  {
+   "nome": "espaço",
+   "dono": "beelzebub",
+   "donoNome": "Beelzebub",
+   "fontes": [
+    "wp-bc-personagens"
+   ]
+  }
+ ]
+}

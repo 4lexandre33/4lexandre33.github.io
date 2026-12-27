@@ -1,11 +1,11 @@
 {
- "gerado": "2026-12-27T02:35:42.737Z",
+ "gerado": "2026-12-27T03:57:46.229Z",
  "totais": {
-  "modulos": 279,
-  "linhas": 33809,
-  "kb": 3279,
-  "obraKB": 10,
-  "naGeracao": 106,
+  "modulos": 280,
+  "linhas": 33885,
+  "kb": 3287,
+  "obraKB": 10.3,
+  "naGeracao": 111,
   "foraDaGeracao": [
    "ablacao.js",
    "alinhamento-semantico.js",
@@ -23,7 +23,6 @@
    "biblioteca.js",
    "busca-hibrida.js",
    "cadeia-causal.js",
-   "cadeia-narrativa.js",
    "calibracao-humana.js",
    "camadas-canone.js",
    "camadas-tabelas-lexico.js",
@@ -58,8 +57,6 @@
    "curvas-genero.js",
    "dados/calibracao-humana.js",
    "dados/camadas-composicao.js",
-   "dados/gatilhos-g0g1.js",
-   "dados/gatilhos-g2.js",
    "dados/valencias-2.js",
    "dados/valencias.js",
    "decisao-acessivel.js",
@@ -93,7 +90,6 @@
    "frames.js",
    "funcao-cena.js",
    "futuros-alternativos.js",
-   "gatilhos.js",
    "gramatica.js",
    "guarda-canonica.js",
    "historia-fato.js",
@@ -687,12 +683,13 @@
     "causal.js"
    ],
    "importadoPor": [
+    "gatilhos-diario.js",
     "gatilhos.js",
     "index-mn.js"
    ],
    "responsabilidade": "Motor narrativo — CA-A02 e CA-A03: a cadeia causal narrativa (análise em docs/desenvolvimento/ANALISE_CADEIA_CAUSAL.md).",
    "mencoesTeste": 0,
-   "naGeracao": false,
+   "naGeracao": true,
    "exposto": true
   },
   "calibracao-humana.js": {
@@ -848,9 +845,9 @@
    "exposto": true
   },
   "canone-crossover.js": {
-   "linhas": 78,
-   "kb": 7.7,
-   "exportacoes": 2,
+   "linhas": 108,
+   "kb": 11.2,
+   "exportacoes": 3,
    "imports": [
     "canone-compilar.js",
     "canone-base.js",
@@ -1523,7 +1520,7 @@
    ],
    "responsabilidade": "",
    "mencoesTeste": 0,
-   "naGeracao": false,
+   "naGeracao": true,
    "exposto": true
   },
   "dados/gatilhos-g2.js": {
@@ -1536,7 +1533,7 @@
    ],
    "responsabilidade": "",
    "mencoesTeste": 0,
-   "naGeracao": false,
+   "naGeracao": true,
    "exposto": true
   },
   "dados/pacotes.js": {
@@ -1912,8 +1909,8 @@
    "exposto": true
   },
   "enredo-generico.js": {
-   "linhas": 157,
-   "kb": 19.8,
+   "linhas": 170,
+   "kb": 22.1,
    "exportacoes": 2,
    "imports": [
     "nucleo.js",
@@ -2364,9 +2361,26 @@
    "naGeracao": false,
    "exposto": true
   },
+  "gatilhos-diario.js": {
+   "linhas": 29,
+   "kb": 2,
+   "exportacoes": 1,
+   "imports": [
+    "cadeia-narrativa.js",
+    "gatilhos.js"
+   ],
+   "importadoPor": [
+    "index-mn.js",
+    "obra.js"
+   ],
+   "responsabilidade": "Motor narrativo — CA-B06: o diário da obra registra, para cada evento motivado, o gatilho do catálogo e o nível dele.",
+   "mencoesTeste": 0,
+   "naGeracao": true,
+   "exposto": true
+  },
   "gatilhos.js": {
    "linhas": 136,
-   "kb": 10.7,
+   "kb": 10.8,
    "exportacoes": 4,
    "imports": [
     "dados/gatilhos-g0g1.js",
@@ -2380,11 +2394,12 @@
     "canone-base.js",
     "canone-compilar.js",
     "canone-crossover.js",
+    "gatilhos-diario.js",
     "index-mn.js"
    ],
    "responsabilidade": "Motor narrativo — CA-B01 e CA-B05: gatilhos em níveis, do abstrato ao concreto.",
    "mencoesTeste": 0,
-   "naGeracao": false,
+   "naGeracao": true,
    "exposto": true
   },
   "gramatica.js": {
@@ -2458,8 +2473,8 @@
    "exposto": true
   },
   "index-mn.js": {
-   "linhas": 89,
-   "kb": 8.3,
+   "linhas": 90,
+   "kb": 8.4,
    "exportacoes": 0,
    "imports": [
     "contratos-mn.js",
@@ -2548,7 +2563,8 @@
     "gatilhos.js",
     "canone-base.js",
     "canone-compilar.js",
-    "canone-crossover.js"
+    "canone-crossover.js",
+    "gatilhos-diario.js"
    ],
    "importadoPor": [
     "index.js"
@@ -3690,8 +3706,8 @@
    "exposto": true
   },
   "obra.js": {
-   "linhas": 147,
-   "kb": 10,
+   "linhas": 150,
+   "kb": 10.3,
    "exportacoes": 5,
    "imports": [
     "obra-configuracao.js",
@@ -3765,6 +3781,7 @@
     "pragmatica.js",
     "preparacoes-memoria.js",
     "catalogos/index.js",
+    "gatilhos-diario.js",
     "obra-preparo-01.js",
     "obra-preparo-02.js",
     "obra-fecho-01.js",

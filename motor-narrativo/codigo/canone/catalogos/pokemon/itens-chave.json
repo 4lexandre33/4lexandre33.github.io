@@ -1,0 +1,1575 @@
+{
+ "formato": 1,
+ "fonte": {
+  "id": "pokeapi",
+  "titulo": "PokeAPI — banco aberto de dados dos jogos (CSV)",
+  "url": "https://github.com/PokeAPI/pokeapi/tree/master/data/v2/csv"
+ },
+ "total": 391,
+ "itens": [
+  {
+   "id": "explorer-kit",
+   "nome": "Explorer Kit"
+  },
+  {
+   "id": "loot-sack",
+   "nome": "Loot Sack"
+  },
+  {
+   "id": "rule-book",
+   "nome": "Rule Book"
+  },
+  {
+   "id": "poke-radar",
+   "nome": "Poké Radar"
+  },
+  {
+   "id": "point-card",
+   "nome": "Point Card"
+  },
+  {
+   "id": "journal",
+   "nome": "Journal"
+  },
+  {
+   "id": "seal-case",
+   "nome": "Seal Case"
+  },
+  {
+   "id": "fashion-case",
+   "nome": "Fashion Case"
+  },
+  {
+   "id": "seal-bag",
+   "nome": "Seal Bag"
+  },
+  {
+   "id": "pal-pad",
+   "nome": "Pal Pad"
+  },
+  {
+   "id": "works-key",
+   "nome": "Works Key"
+  },
+  {
+   "id": "old-charm",
+   "nome": "Old Charm"
+  },
+  {
+   "id": "galactic-key",
+   "nome": "Galactic Key"
+  },
+  {
+   "id": "red-chain",
+   "nome": "Red Chain"
+  },
+  {
+   "id": "town-map",
+   "nome": "Town Map"
+  },
+  {
+   "id": "vs-seeker",
+   "nome": "Vs. Seeker"
+  },
+  {
+   "id": "coin-case",
+   "nome": "Coin Case"
+  },
+  {
+   "id": "old-rod",
+   "nome": "Old Rod"
+  },
+  {
+   "id": "good-rod",
+   "nome": "Good Rod"
+  },
+  {
+   "id": "super-rod",
+   "nome": "Super Rod"
+  },
+  {
+   "id": "sprayduck",
+   "nome": "Sprayduck"
+  },
+  {
+   "id": "poffin-case",
+   "nome": "Poffin Case"
+  },
+  {
+   "id": "bicycle",
+   "nome": "Bicycle"
+  },
+  {
+   "id": "suite-key",
+   "nome": "Suite Key"
+  },
+  {
+   "id": "oaks-letter",
+   "nome": "Oak’s Letter"
+  },
+  {
+   "id": "lunar-wing",
+   "nome": "Lunar Wing"
+  },
+  {
+   "id": "member-card",
+   "nome": "Member Card"
+  },
+  {
+   "id": "azure-flute",
+   "nome": "Azure Flute"
+  },
+  {
+   "id": "ss-ticket",
+   "nome": "S.S. Ticket"
+  },
+  {
+   "id": "contest-pass",
+   "nome": "Contest Pass"
+  },
+  {
+   "id": "magma-stone",
+   "nome": "Magma Stone"
+  },
+  {
+   "id": "parcel",
+   "nome": "Parcel"
+  },
+  {
+   "id": "coupon-1",
+   "nome": "Coupon 1"
+  },
+  {
+   "id": "coupon-2",
+   "nome": "Coupon 2"
+  },
+  {
+   "id": "coupon-3",
+   "nome": "Coupon 3"
+  },
+  {
+   "id": "storage-key",
+   "nome": "Storage Key"
+  },
+  {
+   "id": "secret-potion",
+   "nome": "Secret Potion"
+  },
+  {
+   "id": "vs-recorder",
+   "nome": "Vs. Recorder"
+  },
+  {
+   "id": "gracidea",
+   "nome": "Gracidea"
+  },
+  {
+   "id": "secret-key",
+   "nome": "Secret Key"
+  },
+  {
+   "id": "apricorn-box",
+   "nome": "Apricorn Box"
+  },
+  {
+   "id": "berry-pots",
+   "nome": "Berry Pots"
+  },
+  {
+   "id": "squirt-bottle",
+   "nome": "Squirt Bottle"
+  },
+  {
+   "id": "red-apricorn",
+   "nome": "Red Apricorn"
+  },
+  {
+   "id": "blue-apricorn",
+   "nome": "Blue Apricorn"
+  },
+  {
+   "id": "yellow-apricorn",
+   "nome": "Yellow Apricorn"
+  },
+  {
+   "id": "green-apricorn",
+   "nome": "Green Apricorn"
+  },
+  {
+   "id": "pink-apricorn",
+   "nome": "Pink Apricorn"
+  },
+  {
+   "id": "white-apricorn",
+   "nome": "White Apricorn"
+  },
+  {
+   "id": "black-apricorn",
+   "nome": "Black Apricorn"
+  },
+  {
+   "id": "dowsing-machine",
+   "nome": "Dowsing Machine"
+  },
+  {
+   "id": "rage-candy-bar",
+   "nome": "Rage Candy Bar"
+  },
+  {
+   "id": "red-orb",
+   "nome": "Red Orb"
+  },
+  {
+   "id": "blue-orb",
+   "nome": "Blue Orb"
+  },
+  {
+   "id": "jade-orb",
+   "nome": "Jade Orb"
+  },
+  {
+   "id": "enigma-stone",
+   "nome": "Enigma Stone"
+  },
+  {
+   "id": "unown-report",
+   "nome": "Unown Report"
+  },
+  {
+   "id": "blue-card",
+   "nome": "Blue Card"
+  },
+  {
+   "id": "slowpoke-tail",
+   "nome": "Slowpoke Tail"
+  },
+  {
+   "id": "clear-bell",
+   "nome": "Clear Bell"
+  },
+  {
+   "id": "card-key",
+   "nome": "Card Key"
+  },
+  {
+   "id": "basement-key",
+   "nome": "Basement Key"
+  },
+  {
+   "id": "red-scale",
+   "nome": "Red Scale"
+  },
+  {
+   "id": "lost-item",
+   "nome": "Lost Item"
+  },
+  {
+   "id": "pass",
+   "nome": "Pass"
+  },
+  {
+   "id": "machine-part",
+   "nome": "Machine Part"
+  },
+  {
+   "id": "silver-wing",
+   "nome": "Silver Wing"
+  },
+  {
+   "id": "rainbow-wing",
+   "nome": "Rainbow Wing"
+  },
+  {
+   "id": "mystery-egg",
+   "nome": "Mystery Egg"
+  },
+  {
+   "id": "gb-sounds",
+   "nome": "GB Sounds"
+  },
+  {
+   "id": "tidal-bell",
+   "nome": "Tidal Bell"
+  },
+  {
+   "id": "data-card-01",
+   "nome": "Data Card 01"
+  },
+  {
+   "id": "data-card-02",
+   "nome": "Data Card 02"
+  },
+  {
+   "id": "data-card-03",
+   "nome": "Data Card 03"
+  },
+  {
+   "id": "data-card-04",
+   "nome": "Data Card 04"
+  },
+  {
+   "id": "data-card-05",
+   "nome": "Data Card 05"
+  },
+  {
+   "id": "data-card-06",
+   "nome": "Data Card 06"
+  },
+  {
+   "id": "data-card-07",
+   "nome": "Data Card 07"
+  },
+  {
+   "id": "data-card-08",
+   "nome": "Data Card 08"
+  },
+  {
+   "id": "data-card-09",
+   "nome": "Data Card 09"
+  },
+  {
+   "id": "data-card-10",
+   "nome": "Data Card 10"
+  },
+  {
+   "id": "data-card-11",
+   "nome": "Data Card 11"
+  },
+  {
+   "id": "data-card-12",
+   "nome": "Data Card 12"
+  },
+  {
+   "id": "data-card-13",
+   "nome": "Data Card 13"
+  },
+  {
+   "id": "data-card-14",
+   "nome": "Data Card 14"
+  },
+  {
+   "id": "data-card-15",
+   "nome": "Data Card 15"
+  },
+  {
+   "id": "data-card-16",
+   "nome": "Data Card 16"
+  },
+  {
+   "id": "data-card-17",
+   "nome": "Data Card 17"
+  },
+  {
+   "id": "data-card-18",
+   "nome": "Data Card 18"
+  },
+  {
+   "id": "data-card-19",
+   "nome": "Data Card 19"
+  },
+  {
+   "id": "data-card-20",
+   "nome": "Data Card 20"
+  },
+  {
+   "id": "data-card-21",
+   "nome": "Data Card 21"
+  },
+  {
+   "id": "data-card-22",
+   "nome": "Data Card 22"
+  },
+  {
+   "id": "data-card-23",
+   "nome": "Data Card 23"
+  },
+  {
+   "id": "data-card-24",
+   "nome": "Data Card 24"
+  },
+  {
+   "id": "data-card-25",
+   "nome": "Data Card 25"
+  },
+  {
+   "id": "data-card-26",
+   "nome": "Data Card 26"
+  },
+  {
+   "id": "data-card-27",
+   "nome": "Data Card 27"
+  },
+  {
+   "id": "lock-capsule",
+   "nome": "Lock Capsule"
+  },
+  {
+   "id": "photo-album",
+   "nome": "Photo Album"
+  },
+  {
+   "id": "mach-bike",
+   "nome": "Mach Bike"
+  },
+  {
+   "id": "acro-bike",
+   "nome": "Acro Bike"
+  },
+  {
+   "id": "wailmer-pail",
+   "nome": "Wailmer Pail"
+  },
+  {
+   "id": "devon-goods",
+   "nome": "Devon Goods"
+  },
+  {
+   "id": "soot-sack",
+   "nome": "Soot Sack"
+  },
+  {
+   "id": "pokeblock-case",
+   "nome": "Pokéblock Case"
+  },
+  {
+   "id": "letter",
+   "nome": "Letter"
+  },
+  {
+   "id": "eon-ticket",
+   "nome": "Eon Ticket"
+  },
+  {
+   "id": "scanner",
+   "nome": "Scanner"
+  },
+  {
+   "id": "go-goggles",
+   "nome": "Go-Goggles"
+  },
+  {
+   "id": "meteorite",
+   "nome": "Meteorite"
+  },
+  {
+   "id": "rm-1-key",
+   "nome": "Rm. 1 Key"
+  },
+  {
+   "id": "rm-2-key",
+   "nome": "Rm. 2 Key"
+  },
+  {
+   "id": "rm-4-key",
+   "nome": "Rm. 4 Key"
+  },
+  {
+   "id": "rm-6-key",
+   "nome": "Rm. 6 Key"
+  },
+  {
+   "id": "devon-scope",
+   "nome": "Devon Scope"
+  },
+  {
+   "id": "oaks-parcel",
+   "nome": "Oak’s Parcel"
+  },
+  {
+   "id": "poke-flute",
+   "nome": "Poké Flute"
+  },
+  {
+   "id": "bike-voucher",
+   "nome": "Bike Voucher"
+  },
+  {
+   "id": "gold-teeth",
+   "nome": "Gold Teeth"
+  },
+  {
+   "id": "lift-key",
+   "nome": "Lift Key"
+  },
+  {
+   "id": "silph-scope",
+   "nome": "Silph Scope"
+  },
+  {
+   "id": "fame-checker",
+   "nome": "Fame Checker"
+  },
+  {
+   "id": "tm-case",
+   "nome": "TM Case"
+  },
+  {
+   "id": "berry-pouch",
+   "nome": "Berry Pouch"
+  },
+  {
+   "id": "teachy-tv",
+   "nome": "Teachy TV"
+  },
+  {
+   "id": "tri-pass",
+   "nome": "Tri-Pass"
+  },
+  {
+   "id": "rainbow-pass",
+   "nome": "Rainbow Pass"
+  },
+  {
+   "id": "tea",
+   "nome": "Tea"
+  },
+  {
+   "id": "mysticticket",
+   "nome": "MysticTicket"
+  },
+  {
+   "id": "auroraticket",
+   "nome": "AuroraTicket"
+  },
+  {
+   "id": "powder-jar",
+   "nome": "Powder Jar"
+  },
+  {
+   "id": "ruby",
+   "nome": "Ruby"
+  },
+  {
+   "id": "sapphire",
+   "nome": "Sapphire"
+  },
+  {
+   "id": "magma-emblem",
+   "nome": "Magma Emblem"
+  },
+  {
+   "id": "old-sea-map",
+   "nome": "Old Sea Map"
+  },
+  {
+   "id": "liberty-pass",
+   "nome": "Liberty Pass"
+  },
+  {
+   "id": "prop-case",
+   "nome": "Prop Case"
+  },
+  {
+   "id": "dragon-skull",
+   "nome": "Dragon Skull"
+  },
+  {
+   "id": "light-stone",
+   "nome": "Light Stone"
+  },
+  {
+   "id": "dark-stone",
+   "nome": "Dark Stone"
+  },
+  {
+   "id": "xtransceiver",
+   "nome": "Xtransceiver"
+  },
+  {
+   "id": "god-stone",
+   "nome": "god stone"
+  },
+  {
+   "id": "gram-1",
+   "nome": "Gram 1"
+  },
+  {
+   "id": "gram-2",
+   "nome": "Gram 2"
+  },
+  {
+   "id": "gram-3",
+   "nome": "Gram 3"
+  },
+  {
+   "id": "medal-box",
+   "nome": "Medal Box"
+  },
+  {
+   "id": "dna-splicers",
+   "nome": "DNA Splicers"
+  },
+  {
+   "id": "permit",
+   "nome": "Permit"
+  },
+  {
+   "id": "oval-charm",
+   "nome": "Oval Charm"
+  },
+  {
+   "id": "shiny-charm",
+   "nome": "Shiny Charm"
+  },
+  {
+   "id": "plasma-card",
+   "nome": "Plasma Card"
+  },
+  {
+   "id": "grubby-hanky",
+   "nome": "Grubby Hanky"
+  },
+  {
+   "id": "colress-machine",
+   "nome": "Colress Machine"
+  },
+  {
+   "id": "dropped-item",
+   "nome": "Dropped Item"
+  },
+  {
+   "id": "reveal-glass",
+   "nome": "Reveal Glass"
+  },
+  {
+   "id": "adventure-rules",
+   "nome": "Adventure Guide"
+  },
+  {
+   "id": "elevator-key",
+   "nome": "Elevator Key"
+  },
+  {
+   "id": "holo-caster",
+   "nome": "Holo Caster"
+  },
+  {
+   "id": "honor-of-kalos",
+   "nome": "Honor of Kalos"
+  },
+  {
+   "id": "intriguing-stone",
+   "nome": "Intriguing Stone"
+  },
+  {
+   "id": "lens-case",
+   "nome": "Lens Case"
+  },
+  {
+   "id": "looker-ticket",
+   "nome": "Looker Ticket"
+  },
+  {
+   "id": "mega-ring",
+   "nome": "Mega Ring"
+  },
+  {
+   "id": "power-plant-pass",
+   "nome": "Power Plant Pass"
+  },
+  {
+   "id": "profs-letter",
+   "nome": "Prof’s Letter"
+  },
+  {
+   "id": "roller-skates",
+   "nome": "Roller Skates"
+  },
+  {
+   "id": "sprinklotad",
+   "nome": "Sprinklotad"
+  },
+  {
+   "id": "tmv-pass",
+   "nome": "TMV Pass"
+  },
+  {
+   "id": "common-stone",
+   "nome": "Common Stone"
+  },
+  {
+   "id": "makeup-bag",
+   "nome": "Makeup Bag"
+  },
+  {
+   "id": "travel-trunk",
+   "nome": "Travel Trunk"
+  },
+  {
+   "id": "mega-charm",
+   "nome": "Mega Charm"
+  },
+  {
+   "id": "mega-glove",
+   "nome": "Mega Glove"
+  },
+  {
+   "id": "devon-parts",
+   "nome": "Devon Parts"
+  },
+  {
+   "id": "pokeblock-kit",
+   "nome": "Pokéblock Kit"
+  },
+  {
+   "id": "key-to-room-1",
+   "nome": "Key to Room 1"
+  },
+  {
+   "id": "key-to-room-2",
+   "nome": "Key to Room 2"
+  },
+  {
+   "id": "key-to-room-4",
+   "nome": "Key to Room 4"
+  },
+  {
+   "id": "key-to-room-6",
+   "nome": "Key to Room 6"
+  },
+  {
+   "id": "devon-scuba-gear",
+   "nome": "Devon Scuba Gear"
+  },
+  {
+   "id": "contest-costume--jacket",
+   "nome": "Contest Costume"
+  },
+  {
+   "id": "magma-suit",
+   "nome": "Magma Suit"
+  },
+  {
+   "id": "aqua-suit",
+   "nome": "Aqua Suit"
+  },
+  {
+   "id": "pair-of-tickets",
+   "nome": "Pair of Tickets"
+  },
+  {
+   "id": "mega-bracelet",
+   "nome": "Mega Bracelet"
+  },
+  {
+   "id": "mega-pendant",
+   "nome": "Mega Pendant"
+  },
+  {
+   "id": "mega-glasses",
+   "nome": "Mega Glasses"
+  },
+  {
+   "id": "mega-anchor",
+   "nome": "Mega Anchor"
+  },
+  {
+   "id": "mega-stickpin",
+   "nome": "Mega Stickpin"
+  },
+  {
+   "id": "mega-tiara",
+   "nome": "Mega Tiara"
+  },
+  {
+   "id": "mega-anklet",
+   "nome": "Mega Anklet"
+  },
+  {
+   "id": "prison-bottle",
+   "nome": "Prison Bottle"
+  },
+  {
+   "id": "mega-cuff",
+   "nome": "Mega Cuff"
+  },
+  {
+   "id": "key-stone",
+   "nome": "Key Stone"
+  },
+  {
+   "id": "meteorite-shard",
+   "nome": "Meteorite Shard"
+  },
+  {
+   "id": "eon-flute",
+   "nome": "Eon Flute"
+  },
+  {
+   "id": "normalium-z--held",
+   "nome": "Normalium Z"
+  },
+  {
+   "id": "firium-z--held",
+   "nome": "Firium Z"
+  },
+  {
+   "id": "waterium-z--held",
+   "nome": "Waterium Z"
+  },
+  {
+   "id": "electrium-z--held",
+   "nome": "Electrium Z"
+  },
+  {
+   "id": "grassium-z--held",
+   "nome": "Grassium Z"
+  },
+  {
+   "id": "icium-z--held",
+   "nome": "Icium Z"
+  },
+  {
+   "id": "fightinium-z--held",
+   "nome": "Fightinium Z"
+  },
+  {
+   "id": "poisonium-z--held",
+   "nome": "Poisonium Z"
+  },
+  {
+   "id": "groundium-z--held",
+   "nome": "Groundium Z"
+  },
+  {
+   "id": "flyinium-z--held",
+   "nome": "Flyinium Z"
+  },
+  {
+   "id": "psychium-z--held",
+   "nome": "Psychium Z"
+  },
+  {
+   "id": "buginium-z--held",
+   "nome": "Buginium Z"
+  },
+  {
+   "id": "rockium-z--held",
+   "nome": "Rockium Z"
+  },
+  {
+   "id": "ghostium-z--held",
+   "nome": "Ghostium Z"
+  },
+  {
+   "id": "dragonium-z--held",
+   "nome": "Dragonium Z"
+  },
+  {
+   "id": "darkinium-z--held",
+   "nome": "Darkinium Z"
+  },
+  {
+   "id": "steelium-z--held",
+   "nome": "Steelium Z"
+  },
+  {
+   "id": "fairium-z--held",
+   "nome": "Fairium Z"
+  },
+  {
+   "id": "pikanium-z--held",
+   "nome": "Pikanium Z"
+  },
+  {
+   "id": "z-ring",
+   "nome": "Z-Ring"
+  },
+  {
+   "id": "decidium-z--held",
+   "nome": "Decidium Z"
+  },
+  {
+   "id": "incinium-z--held",
+   "nome": "Incinium Z"
+  },
+  {
+   "id": "primarium-z--held",
+   "nome": "Primarium Z"
+  },
+  {
+   "id": "tapunium-z--held",
+   "nome": "Tapunium Z"
+  },
+  {
+   "id": "marshadium-z--held",
+   "nome": "Marshadium Z"
+  },
+  {
+   "id": "aloraichium-z--held",
+   "nome": "Aloraichium Z"
+  },
+  {
+   "id": "snorlium-z--held",
+   "nome": "Snorlium Z"
+  },
+  {
+   "id": "eevium-z--held",
+   "nome": "Eevium Z"
+  },
+  {
+   "id": "mewnium-z--held",
+   "nome": "Mewnium Z"
+  },
+  {
+   "id": "pikashunium-z--held",
+   "nome": "Pikashunium Z"
+  },
+  {
+   "id": "forage-bag",
+   "nome": "Forage Bag"
+  },
+  {
+   "id": "fishing-rod",
+   "nome": "Fishing Rod"
+  },
+  {
+   "id": "professors-mask",
+   "nome": "Professor’s Mask"
+  },
+  {
+   "id": "festival-ticket",
+   "nome": "Festival Ticket"
+  },
+  {
+   "id": "sparkling-stone",
+   "nome": "Sparkling Stone"
+  },
+  {
+   "id": "zygarde-cube",
+   "nome": "Zygarde Cube"
+  },
+  {
+   "id": "ride-pager",
+   "nome": "Ride Pager"
+  },
+  {
+   "id": "sun-flute",
+   "nome": "Sun Flute"
+  },
+  {
+   "id": "moon-flute",
+   "nome": "Moon Flute"
+  },
+  {
+   "id": "enigmatic-card",
+   "nome": "Enigmatic Card"
+  },
+  {
+   "id": "bike--green",
+   "nome": "Bike"
+  },
+  {
+   "id": "storage-key--galactic-warehouse",
+   "nome": "Storage Key"
+  },
+  {
+   "id": "basement-key--goldenrod",
+   "nome": "Basement Key"
+  },
+  {
+   "id": "xtransceiver--red",
+   "nome": "Xtransceiver"
+  },
+  {
+   "id": "xtransceiver--yellow",
+   "nome": "Xtransceiver"
+  },
+  {
+   "id": "dna-splicers--merge",
+   "nome": "DNA Splicers"
+  },
+  {
+   "id": "dna-splicers--split",
+   "nome": "DNA Splicers"
+  },
+  {
+   "id": "dropped-item--red",
+   "nome": "Dropped Item"
+  },
+  {
+   "id": "dropped-item--yellow",
+   "nome": "Dropped Item"
+  },
+  {
+   "id": "holo-caster--green",
+   "nome": "Holo Caster"
+  },
+  {
+   "id": "bike--yellow",
+   "nome": "Bike"
+  },
+  {
+   "id": "holo-caster--red",
+   "nome": "Holo Caster"
+  },
+  {
+   "id": "basement-key--new-mauville",
+   "nome": "Basement Key"
+  },
+  {
+   "id": "storage-key--sea-mauville",
+   "nome": "Storage Key"
+  },
+  {
+   "id": "ss-ticket--hoenn",
+   "nome": "S.S. Ticket"
+  },
+  {
+   "id": "contest-costume--dress",
+   "nome": "Contest Costume"
+  },
+  {
+   "id": "meteorite--2",
+   "nome": "Meteorite"
+  },
+  {
+   "id": "meteorite--3",
+   "nome": "Meteorite"
+  },
+  {
+   "id": "meteorite--4",
+   "nome": "Meteorite"
+  },
+  {
+   "id": "normalium-z--bag",
+   "nome": "Normalium Z"
+  },
+  {
+   "id": "firium-z--bag",
+   "nome": "Firium Z"
+  },
+  {
+   "id": "waterium-z--bag",
+   "nome": "Waterium Z"
+  },
+  {
+   "id": "electrium-z--bag",
+   "nome": "Electrium Z"
+  },
+  {
+   "id": "grassium-z--bag",
+   "nome": "Grassium Z"
+  },
+  {
+   "id": "icium-z--bag",
+   "nome": "Icium Z"
+  },
+  {
+   "id": "fightinium-z--bag",
+   "nome": "Fightinium Z"
+  },
+  {
+   "id": "poisonium-z--bag",
+   "nome": "Poisonium Z"
+  },
+  {
+   "id": "groundium-z--bag",
+   "nome": "Groundium Z"
+  },
+  {
+   "id": "flyinium-z--bag",
+   "nome": "Flyinium Z"
+  },
+  {
+   "id": "psychium-z--bag",
+   "nome": "Psychium Z"
+  },
+  {
+   "id": "buginium-z--bag",
+   "nome": "Buginium Z"
+  },
+  {
+   "id": "rockium-z--bag",
+   "nome": "Rockium Z"
+  },
+  {
+   "id": "ghostium-z--bag",
+   "nome": "Ghostium Z"
+  },
+  {
+   "id": "dragonium-z--bag",
+   "nome": "Dragonium Z"
+  },
+  {
+   "id": "darkinium-z--bag",
+   "nome": "Darkinium Z"
+  },
+  {
+   "id": "steelium-z--bag",
+   "nome": "Steelium Z"
+  },
+  {
+   "id": "fairium-z--bag",
+   "nome": "Fairium Z"
+  },
+  {
+   "id": "pikanium-z--bag",
+   "nome": "Pikanium Z"
+  },
+  {
+   "id": "decidium-z--bag",
+   "nome": "Decidium Z"
+  },
+  {
+   "id": "incinium-z--bag",
+   "nome": "Incinium Z"
+  },
+  {
+   "id": "primarium-z--bag",
+   "nome": "Primarium Z"
+  },
+  {
+   "id": "tapunium-z--bag",
+   "nome": "Tapunium Z"
+  },
+  {
+   "id": "marshadium-z--bag",
+   "nome": "Marshadium Z"
+  },
+  {
+   "id": "aloraichium-z--bag",
+   "nome": "Aloraichium Z"
+  },
+  {
+   "id": "snorlium-z--bag",
+   "nome": "Snorlium Z"
+  },
+  {
+   "id": "eevium-z--bag",
+   "nome": "Eevium Z"
+  },
+  {
+   "id": "mewnium-z--bag",
+   "nome": "Mewnium Z"
+  },
+  {
+   "id": "pikashunium-z--bag",
+   "nome": "Pikashunium Z"
+  },
+  {
+   "id": "solganium-z--held",
+   "nome": "Solganium Z"
+  },
+  {
+   "id": "lunalium-z--held",
+   "nome": "Lunalium Z"
+  },
+  {
+   "id": "ultranecrozium-z--held",
+   "nome": "Ultranecrozium Z"
+  },
+  {
+   "id": "mimikium-z--held",
+   "nome": "Mimikium Z"
+  },
+  {
+   "id": "lycanium-z--held",
+   "nome": "Lycanium Z"
+  },
+  {
+   "id": "kommonium-z--held",
+   "nome": "Kommonium Z"
+  },
+  {
+   "id": "solganium-z--bag",
+   "nome": "Solganium Z"
+  },
+  {
+   "id": "lunalium-z--bag",
+   "nome": "Lunalium Z"
+  },
+  {
+   "id": "ultranecrozium-z--bag",
+   "nome": "Ultranecrozium Z"
+  },
+  {
+   "id": "mimikium-z--bag",
+   "nome": "Mimikium Z"
+  },
+  {
+   "id": "lycanium-z--bag",
+   "nome": "Lycanium Z"
+  },
+  {
+   "id": "kommonium-z--bag",
+   "nome": "Kommonium Z"
+  },
+  {
+   "id": "z-power-ring",
+   "nome": "Z-Power Ring"
+  },
+  {
+   "id": "pink-petal",
+   "nome": "Pink Petal"
+  },
+  {
+   "id": "orange-petal",
+   "nome": "Orange Petal"
+  },
+  {
+   "id": "blue-petal",
+   "nome": "Blue Petal"
+  },
+  {
+   "id": "red-petal",
+   "nome": "Red Petal"
+  },
+  {
+   "id": "green-petal",
+   "nome": "Green Petal"
+  },
+  {
+   "id": "yellow-petal",
+   "nome": "Yellow Petal"
+  },
+  {
+   "id": "purple-petal",
+   "nome": "Purple Petal"
+  },
+  {
+   "id": "rainbow-flower",
+   "nome": "Rainbow Flower"
+  },
+  {
+   "id": "surge-badge",
+   "nome": "Surge Badge"
+  },
+  {
+   "id": "n-solarizer--merge",
+   "nome": "N-Solarizer"
+  },
+  {
+   "id": "n-lunarizer--merge",
+   "nome": "N-Lunarizer"
+  },
+  {
+   "id": "n-solarizer--split",
+   "nome": "N-Solarizer"
+  },
+  {
+   "id": "n-lunarizer--split",
+   "nome": "N-Lunarizer"
+  },
+  {
+   "id": "ilimas-normalium-z",
+   "nome": "Ilima Normalium Z"
+  },
+  {
+   "id": "left-poke-ball",
+   "nome": "Left Poké Ball"
+  },
+  {
+   "id": "roto-hatch",
+   "nome": "Roto Hatch"
+  },
+  {
+   "id": "roto-bargain",
+   "nome": "Roto Bargain"
+  },
+  {
+   "id": "roto-prize-money",
+   "nome": "Roto Prize Money"
+  },
+  {
+   "id": "roto-exp-points",
+   "nome": "Roto Exp. Points"
+  },
+  {
+   "id": "roto-friendship",
+   "nome": "Roto Friendship"
+  },
+  {
+   "id": "roto-encounter",
+   "nome": "Roto Encounter"
+  },
+  {
+   "id": "roto-stealth",
+   "nome": "Roto Stealth"
+  },
+  {
+   "id": "roto-hp-restore",
+   "nome": "Roto HP Restore"
+  },
+  {
+   "id": "roto-pp-restore",
+   "nome": "Roto PP Restore"
+  },
+  {
+   "id": "roto-boost",
+   "nome": "Roto Boost"
+  },
+  {
+   "id": "roto-catch",
+   "nome": "Roto Catch"
+  },
+  {
+   "id": "autograph",
+   "nome": "Autograph"
+  },
+  {
+   "id": "pokemon-box",
+   "nome": "Pokémon Box Link"
+  },
+  {
+   "id": "medicine-pocket",
+   "nome": "Medicine Pocket"
+  },
+  {
+   "id": "candy-jar",
+   "nome": "Candy Jar"
+  },
+  {
+   "id": "power-up-pocket",
+   "nome": "Power-Up Pocket"
+  },
+  {
+   "id": "clothing-trunk",
+   "nome": "Clothing Trunk"
+  },
+  {
+   "id": "catching-pocket",
+   "nome": "Catching Pocket"
+  },
+  {
+   "id": "battle-pocket",
+   "nome": "Battle Pocket"
+  },
+  {
+   "id": "secret-key--letsgo",
+   "nome": "Secret Key"
+  },
+  {
+   "id": "ss-ticket--letsgo",
+   "nome": "S.S. Ticket"
+  },
+  {
+   "id": "parcel--letsgo",
+   "nome": "Parcel"
+  },
+  {
+   "id": "card-key--letsgo",
+   "nome": "Card Key"
+  },
+  {
+   "id": "endorsement",
+   "nome": "Endorsement"
+  },
+  {
+   "id": "pokemon-box-link",
+   "nome": "Pokémon Box Link"
+  },
+  {
+   "id": "wishing-star",
+   "nome": "Wishing Star"
+  },
+  {
+   "id": "dynamax-band",
+   "nome": "Dynamax Band"
+  },
+  {
+   "id": "fishing-rod--galar",
+   "nome": "Fishing Rod"
+  },
+  {
+   "id": "rotom-bike",
+   "nome": "Rotom Bike"
+  },
+  {
+   "id": "camping-gear",
+   "nome": "Camping Gear"
+  },
+  {
+   "id": "hi-tech-earbuds",
+   "nome": "Hi-tech Earbuds"
+  },
+  {
+   "id": "wishing-chip",
+   "nome": "Wishing Chip"
+  },
+  {
+   "id": "rotom-bike--water-mode",
+   "nome": "Rotom Bike"
+  },
+  {
+   "id": "catching-charm",
+   "nome": "Catching Charm"
+  },
+  {
+   "id": "old-letter",
+   "nome": "Old Letter"
+  },
+  {
+   "id": "band-autograph",
+   "nome": "Band Autograph"
+  },
+  {
+   "id": "sonias-book",
+   "nome": "Sonia’s Book"
+  },
+  {
+   "id": "rotom-catalog",
+   "nome": "Rotom Catalog"
+  },
+  {
+   "id": "style-card",
+   "nome": "Style Card"
+  },
+  {
+   "id": "armor-pass",
+   "nome": "Armor Pass"
+  },
+  {
+   "id": "rotom-bike--sparkling-white",
+   "nome": "Rotom Bike"
+  },
+  {
+   "id": "rotom-bike--glistening-black",
+   "nome": "Rotom Bike"
+  },
+  {
+   "id": "exp-charm",
+   "nome": "Exp. Charm"
+  },
+  {
+   "id": "mark-charm",
+   "nome": "Mark Charm"
+  },
+  {
+   "id": "reins-of-unity--merge",
+   "nome": "Reins of Unity"
+  },
+  {
+   "id": "reins-of-unity--split",
+   "nome": "Reins of Unity"
+  },
+  {
+   "id": "legendary-clue-1",
+   "nome": "Legendary Clue 1"
+  },
+  {
+   "id": "legendary-clue-2",
+   "nome": "Legendary Clue 2"
+  },
+  {
+   "id": "legendary-clue-3",
+   "nome": "Legendary Clue 3"
+  },
+  {
+   "id": "legendary-clue-question",
+   "nome": "Legendary Clue?"
+  },
+  {
+   "id": "crown-pass",
+   "nome": "Crown Pass"
+  },
+  {
+   "id": "wooden-crown",
+   "nome": "Wooden Crown"
+  },
+  {
+   "id": "radiant-petal",
+   "nome": "Radiant Petal"
+  },
+  {
+   "id": "white-mane-hair",
+   "nome": "White Mane Hair"
+  },
+  {
+   "id": "black-mane-hair",
+   "nome": "Black Mane Hair"
+  },
+  {
+   "id": "iceroot-carrot",
+   "nome": "Iceroot Carrot"
+  },
+  {
+   "id": "shaderoot-carrot",
+   "nome": "Shaderoot Carrot"
+  },
+  {
+   "id": "carrot-seeds",
+   "nome": "Carrot Seeds"
+  },
+  {
+   "id": "reins-of-unity",
+   "nome": "Reins of Unity"
+  },
+  {
+   "id": "adamant-crystal",
+   "nome": "Adamant Crystal"
+  },
+  {
+   "id": "lustrous-globe",
+   "nome": "Lustrous Globe"
+  },
+  {
+   "id": "griseous-core",
+   "nome": "Griseous Core"
+  },
+  {
+   "id": "strange-ball",
+   "nome": "Strange Ball"
+  },
+  {
+   "id": "rotom-phone",
+   "nome": "Rotom Phone"
+  },
+  {
+   "id": "sandwich",
+   "nome": "Sandwich"
+  },
+  {
+   "id": "koraidons-poke-ball",
+   "nome": "Koraidon’s Poké Ball"
+  },
+  {
+   "id": "miraidons-poke-ball",
+   "nome": "Miraidon’s Poké Ball"
+  },
+  {
+   "id": "tera-orb",
+   "nome": "Tera Orb"
+  },
+  {
+   "id": "scarlet-book",
+   "nome": "Scarlet Book"
+  },
+  {
+   "id": "violet-book",
+   "nome": "Violet Book"
+  },
+  {
+   "id": "kofus-wallet",
+   "nome": "Kofu’s Wallet"
+  },
+  {
+   "id": "scroll-of-darkness",
+   "nome": "Scroll of Darkness"
+  },
+  {
+   "id": "scroll-of-waters",
+   "nome": "Scroll of Waters"
+  },
+  {
+   "id": "roto-stick",
+   "nome": "Roto-Stick"
+  },
+  {
+   "id": "teal-style-card",
+   "nome": "Teal Style Card"
+  },
+  {
+   "id": "teal-mask",
+   "nome": "Teal Mask"
+  },
+  {
+   "id": "glimmering-charm",
+   "nome": "Glimmering Charm"
+  },
+  {
+   "id": "crystal-cluster",
+   "nome": "Crystal Cluster"
+  }
+ ]
+}

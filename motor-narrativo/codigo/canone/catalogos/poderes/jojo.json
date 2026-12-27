@@ -1,0 +1,512 @@
+{
+ "franquia": "jojo",
+ "catalogo": "Stands e Hamon",
+ "sistema": [
+  "Hamon e Stands"
+ ],
+ "regras": [
+  "o Hamon concentra a energia do sol pela respiração",
+  "o Stand é a manifestação do espírito de luta, cada um com um poder único",
+  "o Hamon destrói vampiros",
+  "o dano ao Stand fere o dono"
+ ],
+ "total": 62,
+ "poderes": [
+  {
+   "nome": "Hamon",
+   "dono": "jonathan",
+   "donoNome": "Jonathan Joestar",
+   "fontes": [
+    "wp-jojo-personagens"
+   ]
+  },
+  {
+   "nome": "vampiro",
+   "dono": "dio",
+   "donoNome": "Dio Brando",
+   "fontes": [
+    "wp-jojo-personagens"
+   ]
+  },
+  {
+   "nome": "The World (parar o tempo)",
+   "dono": "dio",
+   "donoNome": "Dio Brando",
+   "fontes": [
+    "wp-jojo-personagens"
+   ]
+  },
+  {
+   "nome": "Hamon",
+   "dono": "zeppeli",
+   "donoNome": "Will A. Zeppeli",
+   "fontes": [
+    "wp-jojo-personagens"
+   ]
+  },
+  {
+   "nome": "Hamon",
+   "dono": "straizo",
+   "donoNome": "Straizo",
+   "fontes": [
+    "wp-jojo-personagens"
+   ]
+  },
+  {
+   "nome": "Hamon",
+   "dono": "dire",
+   "donoNome": "Dire",
+   "fontes": [
+    "wp-jojo-personagens"
+   ]
+  },
+  {
+   "nome": "Hamon",
+   "dono": "tonpetty",
+   "donoNome": "Tonpetty",
+   "fontes": [
+    "wp-jojo-personagens"
+   ]
+  },
+  {
+   "nome": "Hamon",
+   "dono": "joseph",
+   "donoNome": "Joseph Joestar",
+   "fontes": [
+    "wp-jojo-personagens"
+   ]
+  },
+  {
+   "nome": "Hermit Purple",
+   "dono": "joseph",
+   "donoNome": "Joseph Joestar",
+   "fontes": [
+    "wp-jojo-personagens"
+   ]
+  },
+  {
+   "nome": "bolhas de Hamon",
+   "dono": "caesar",
+   "donoNome": "Caesar Zeppeli",
+   "fontes": [
+    "wp-jojo-personagens"
+   ]
+  },
+  {
+   "nome": "Modo Luz",
+   "dono": "kars",
+   "donoNome": "Kars",
+   "fontes": [
+    "wp-jojo-personagens"
+   ]
+  },
+  {
+   "nome": "Modo Calor",
+   "dono": "esidisi",
+   "donoNome": "Esidisi",
+   "fontes": [
+    "wp-jojo-personagens"
+   ]
+  },
+  {
+   "nome": "Modo Vento",
+   "dono": "wamuu",
+   "donoNome": "Wamuu",
+   "fontes": [
+    "wp-jojo-personagens"
+   ]
+  },
+  {
+   "nome": "Hamon",
+   "dono": "lisa-lisa",
+   "donoNome": "Lisa Lisa",
+   "fontes": [
+    "wp-jojo-personagens"
+   ]
+  },
+  {
+   "nome": "Star Platinum",
+   "dono": "jotaro",
+   "donoNome": "Jotaro Kujo",
+   "fontes": [
+    "wp-jojo-personagens"
+   ]
+  },
+  {
+   "nome": "Magician's Red",
+   "dono": "avdol",
+   "donoNome": "Mohammed Avdol",
+   "fontes": [
+    "wp-jojo-personagens"
+   ]
+  },
+  {
+   "nome": "Hierophant Green",
+   "dono": "kakyoin",
+   "donoNome": "Noriaki Kakyoin",
+   "fontes": [
+    "wp-jojo-personagens"
+   ]
+  },
+  {
+   "nome": "Silver Chariot",
+   "dono": "polnareff",
+   "donoNome": "Jean Pierre Polnareff",
+   "fontes": [
+    "wp-jojo-personagens"
+   ]
+  },
+  {
+   "nome": "The Fool",
+   "dono": "iggy",
+   "donoNome": "Iggy",
+   "fontes": [
+    "wp-jojo-personagens"
+   ]
+  },
+  {
+   "nome": "Emperor",
+   "dono": "hol-horse",
+   "donoNome": "Hol Horse",
+   "fontes": [
+    "wp-jojo-personagens"
+   ]
+  },
+  {
+   "nome": "Justice",
+   "dono": "enya",
+   "donoNome": "Enya",
+   "fontes": [
+    "wp-jojo-personagens"
+   ]
+  },
+  {
+   "nome": "Cream",
+   "dono": "vanilla-ice",
+   "donoNome": "Vanilla Ice",
+   "fontes": [
+    "wp-jojo-personagens"
+   ]
+  },
+  {
+   "nome": "Osiris",
+   "dono": "darby",
+   "donoNome": "Daniel J. D’Arby",
+   "fontes": [
+    "wp-jojo-personagens"
+   ]
+  },
+  {
+   "nome": "Crazy Diamond",
+   "dono": "josuke",
+   "donoNome": "Josuke Higashikata",
+   "fontes": [
+    "wp-jojo-personagens"
+   ]
+  },
+  {
+   "nome": "Killer Queen",
+   "dono": "kira",
+   "donoNome": "Yoshikage Kira",
+   "fontes": [
+    "wp-jojo-personagens"
+   ]
+  },
+  {
+   "nome": "Echoes",
+   "dono": "koichi",
+   "donoNome": "Koichi Hirose",
+   "fontes": [
+    "wp-jojo-personagens"
+   ]
+  },
+  {
+   "nome": "The Hand",
+   "dono": "okuyasu",
+   "donoNome": "Okuyasu Nijimura",
+   "fontes": [
+    "wp-jojo-personagens"
+   ]
+  },
+  {
+   "nome": "Bad Company",
+   "dono": "keicho",
+   "donoNome": "Keicho Nijimura",
+   "fontes": [
+    "wp-jojo-personagens"
+   ]
+  },
+  {
+   "nome": "Heaven's Door",
+   "dono": "rohan",
+   "donoNome": "Rohan Kishibe",
+   "fontes": [
+    "wp-jojo-personagens"
+   ]
+  },
+  {
+   "nome": "Red Hot Chili Pepper",
+   "dono": "otoishi",
+   "donoNome": "Akira Otoishi",
+   "fontes": [
+    "wp-jojo-personagens"
+   ]
+  },
+  {
+   "nome": "Gold Experience Requiem",
+   "dono": "giorno",
+   "donoNome": "Giorno Giovanna",
+   "fontes": [
+    "wp-jojo-personagens"
+   ]
+  },
+  {
+   "nome": "Sticky Fingers",
+   "dono": "bucciarati",
+   "donoNome": "Bruno Bucciarati",
+   "fontes": [
+    "wp-jojo-personagens"
+   ]
+  },
+  {
+   "nome": "Moody Blues",
+   "dono": "abbacchio",
+   "donoNome": "Leone Abbacchio",
+   "fontes": [
+    "wp-jojo-personagens"
+   ]
+  },
+  {
+   "nome": "Sex Pistols",
+   "dono": "mista",
+   "donoNome": "Guido Mista",
+   "fontes": [
+    "wp-jojo-personagens"
+   ]
+  },
+  {
+   "nome": "Aerosmith",
+   "dono": "narancia",
+   "donoNome": "Narancia Ghirga",
+   "fontes": [
+    "wp-jojo-personagens"
+   ]
+  },
+  {
+   "nome": "Purple Haze",
+   "dono": "fugo",
+   "donoNome": "Pannacotta Fugo",
+   "fontes": [
+    "wp-jojo-personagens"
+   ]
+  },
+  {
+   "nome": "Spice Girl",
+   "dono": "trish",
+   "donoNome": "Trish Una",
+   "fontes": [
+    "wp-jojo-personagens"
+   ]
+  },
+  {
+   "nome": "King Crimson",
+   "dono": "diavolo",
+   "donoNome": "Diavolo",
+   "fontes": [
+    "wp-jojo-personagens"
+   ]
+  },
+  {
+   "nome": "Stone Free",
+   "dono": "jolyne",
+   "donoNome": "Jolyne Cujoh",
+   "fontes": [
+    "wp-jojo-personagens"
+   ]
+  },
+  {
+   "nome": "Whitesnake",
+   "dono": "pucci",
+   "donoNome": "Enrico Pucci",
+   "fontes": [
+    "wp-jojo-personagens"
+   ]
+  },
+  {
+   "nome": "C-Moon",
+   "dono": "pucci",
+   "donoNome": "Enrico Pucci",
+   "fontes": [
+    "wp-jojo-personagens"
+   ]
+  },
+  {
+   "nome": "Made in Heaven",
+   "dono": "pucci",
+   "donoNome": "Enrico Pucci",
+   "fontes": [
+    "wp-jojo-personagens"
+   ]
+  },
+  {
+   "nome": "Burning Down the House",
+   "dono": "emporio",
+   "donoNome": "Emporio Alniño",
+   "fontes": [
+    "wp-jojo-personagens"
+   ]
+  },
+  {
+   "nome": "Kiss",
+   "dono": "ermes",
+   "donoNome": "Ermes Costello",
+   "fontes": [
+    "wp-jojo-personagens"
+   ]
+  },
+  {
+   "nome": "Weather Report",
+   "dono": "weather",
+   "donoNome": "Weather Report",
+   "fontes": [
+    "wp-jojo-personagens"
+   ]
+  },
+  {
+   "nome": "Diver Down",
+   "dono": "anasui",
+   "donoNome": "Narciso Anasui",
+   "fontes": [
+    "wp-jojo-personagens"
+   ]
+  },
+  {
+   "nome": "plâncton",
+   "dono": "foo-fighters",
+   "donoNome": "Foo Fighters",
+   "fontes": [
+    "wp-jojo-personagens"
+   ]
+  },
+  {
+   "nome": "Under World",
+   "dono": "donatello",
+   "donoNome": "Donatello Versus",
+   "fontes": [
+    "wp-jojo-personagens"
+   ]
+  },
+  {
+   "nome": "Tusk",
+   "dono": "johnny",
+   "donoNome": "Johnny Joestar",
+   "fontes": [
+    "wp-jojo-personagens"
+   ]
+  },
+  {
+   "nome": "Ball Breaker",
+   "dono": "gyro",
+   "donoNome": "Gyro Zeppeli",
+   "fontes": [
+    "wp-jojo-personagens"
+   ]
+  },
+  {
+   "nome": "Ticket to Ride",
+   "dono": "lucy",
+   "donoNome": "Lucy Steel",
+   "fontes": [
+    "wp-jojo-personagens"
+   ]
+  },
+  {
+   "nome": "D4C",
+   "dono": "valentine",
+   "donoNome": "Funny Valentine",
+   "fontes": [
+    "wp-jojo-personagens"
+   ]
+  },
+  {
+   "nome": "Scary Monsters",
+   "dono": "diego",
+   "donoNome": "Diego Brando",
+   "fontes": [
+    "wp-jojo-personagens"
+   ]
+  },
+  {
+   "nome": "In a Silent Way",
+   "dono": "sandman",
+   "donoNome": "Sandman",
+   "fontes": [
+    "wp-jojo-personagens"
+   ]
+  },
+  {
+   "nome": "Soft & Wet",
+   "dono": "josuke-8",
+   "donoNome": "Josuke (JoJolion)",
+   "fontes": [
+    "wp-jojo-personagens"
+   ]
+  },
+  {
+   "nome": "Paisley Park",
+   "dono": "yasuho",
+   "donoNome": "Yasuho Hirose",
+   "fontes": [
+    "wp-jojo-personagens"
+   ]
+  },
+  {
+   "nome": "King Nothing",
+   "dono": "norisuke",
+   "donoNome": "Norisuke Higashikata IV",
+   "fontes": [
+    "wp-jojo-personagens"
+   ]
+  },
+  {
+   "nome": "Speed King",
+   "dono": "jobin",
+   "donoNome": "Jobin Higashikata",
+   "fontes": [
+    "wp-jojo-personagens"
+   ]
+  },
+  {
+   "nome": "Wonder of U",
+   "dono": "toru",
+   "donoNome": "Toru",
+   "fontes": [
+    "wp-jojo-personagens"
+   ]
+  },
+  {
+   "nome": "November Rain",
+   "dono": "jodio",
+   "donoNome": "Jodio Joestar",
+   "fontes": [
+    "wp-jojo-personagens"
+   ]
+  },
+  {
+   "nome": "Smooth Operators",
+   "dono": "dragona",
+   "donoNome": "Dragona Joestar",
+   "fontes": [
+    "wp-jojo-personagens"
+   ]
+  },
+  {
+   "nome": "Eclipse Eight",
+   "dono": "hacca",
+   "donoNome": "Hacca Howler",
+   "fontes": [
+    "wp-jojo-personagens"
+   ]
+  }
+ ]
+}

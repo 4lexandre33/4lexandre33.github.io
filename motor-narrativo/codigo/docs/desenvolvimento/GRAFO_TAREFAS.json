@@ -1,6 +1,6 @@
 {
  "versao": 1,
- "gerado": "2026-12-27T02:34:18.621Z",
+ "gerado": "2026-12-27T03:12:07.242Z",
  "estados": [
   "pendente",
   "pronta",
@@ -30351,9 +30351,15 @@
    "migracao": null,
    "rollback": "reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela",
    "estimativaComplexidade": 3,
-   "notas": null,
-   "estado": "pendente",
-   "evidencias": [],
+   "notas": "Feito na v5.80: escreverObra aceita gatilhosCatalogo e devolve um diário à parte (os eventos do núcleo são congelados) com o gatilho e o nível de cada evento motivado; sem marco canônico fica o primitivo G0, sem adivinhar gatilho de franquia. Textos idênticos com e sem a opção.",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/ca/fase-b.test.js › CA-B06 opção desligada: textos de controle idênticos; ligada: todo evento motivado tem gatilho com nível",
+     "data": "2026-12-27"
+    }
+   ],
    "invariantes": [],
    "requisitos": [
     "REQ-CA-B"
@@ -34418,9 +34424,15 @@
    "migracao": null,
    "rollback": "reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela",
    "estimativaComplexidade": 3,
-   "notas": null,
-   "estado": "pendente",
-   "evidencias": [],
+   "notas": "Feito na v5.80: 1.025 espécies e 1.579 formas da PokeAPI (canone/catalogos/pokemon/formas.json) e os 22 jogos principais com região, vilões e enredo pela Wikipedia (jogos.json).",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/ca/catalogos.test.js › CA-F01 número de espécies igual ao da fonte; cada jogo principal com região, vilões e enredo",
+     "data": "2026-12-27"
+    }
+   ],
    "invariantes": [],
    "requisitos": [
     "REQ-CA-F"
@@ -34459,9 +34471,15 @@
    "migracao": null,
    "rollback": "reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela",
    "estimativaComplexidade": 3,
-   "notas": null,
-   "estado": "pendente",
-   "evidencias": [],
+   "notas": "Feito na v5.80: 920 golpes, 315 habilidades, tabela de tipos 18×18 e 391 itens-chave da PokeAPI, contados contra os CSV.",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/ca/catalogos.test.js › CA-F02 tabela de tipos completa; golpes e habilidades contados contra a fonte",
+     "data": "2026-12-27"
+    }
+   ],
    "invariantes": [],
    "requisitos": [
     "REQ-CA-F"
@@ -34500,7 +34518,7 @@
    "migracao": null,
    "rollback": "reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela",
    "estimativaComplexidade": 3,
-   "notas": null,
+   "notas": "Parcial, aberta: parceiros e evoluções de 10 séries (Adventure a Beatbreak) pela Wikipedia; nível e atributo de 100 das 161 espécies pelos dados oficiais do jogo de cartas (coleções até BT8). Faltam bebês, Appmon e séries novas: o banco oficial e os sites com tabelas completas não abrem daqui.",
    "estado": "pendente",
    "evidencias": [],
    "invariantes": [],
@@ -34548,9 +34566,15 @@
    "migracao": null,
    "rollback": "reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela",
    "estimativaComplexidade": 3,
-   "notas": null,
-   "estado": "pendente",
-   "evidencias": [],
+   "notas": "Feito na v5.80: catálogos de poderes de One Piece, JoJo, Bleach, My Hero Academia, Naruto, Hunter x Hunter, Black Clover e Demon Slayer gerados da base (35 a 97 poderes cada, com dono e regras do sistema); crescem com o aprofundamento.",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/ca/catalogos.test.js › CA-F04 cada catálogo com os poderes nomeados da obra principal, dono e regra",
+     "data": "2026-12-27"
+    }
+   ],
    "invariantes": [],
    "requisitos": [
     "REQ-CA-F"
@@ -34589,7 +34613,7 @@
    "migracao": null,
    "rollback": "reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela",
    "estimativaComplexidade": 3,
-   "notas": null,
+   "notas": "Parcial, aberta: regras de cada série (dos Jogos das Sombras ao Rush Duel) e baralhos de Yugi, Atem, Kaiba, Joey, Pegasus, Mai, Paradox, Yusei, Jack e Yuya; as páginas lidas não dão os baralhos de Jaden, Yuma, Yusaku, Yuga e outros.",
    "estado": "pendente",
    "evidencias": [],
    "invariantes": [],
@@ -34630,9 +34654,15 @@
    "migracao": null,
    "rollback": "reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela",
    "estimativaComplexidade": 3,
-   "notas": null,
-   "estado": "pendente",
-   "evidencias": [],
+   "notas": "Feito na v5.80: os 22 caminhos com as Sequências 9 a 0 (artigo da Bilibili), as divindades e um artefato selado (dicionário do Qidian).",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/ca/catalogos.test.js › CA-F06 22 caminhos com sequências 9 a 0",
+     "data": "2026-12-27"
+    }
+   ],
    "invariantes": [],
    "requisitos": [
     "REQ-CA-F"
@@ -35039,9 +35069,15 @@
    "migracao": null,
    "rollback": "reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela",
    "estimativaComplexidade": 3,
-   "notas": null,
-   "estado": "pendente",
-   "evidencias": [],
+   "notas": "Feito na v5.80: planejarViagem e tools/canone/demo-viajante.mjs: Ren vai de Naruto a Demon Slayer e Mirai Nikki com memória, inventário e o Rasengan convertido (converter, converter, enfraquecer); obra em docs/desenvolvimento/execucoes/ca-g04/.",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/ca/crossover.test.js › CA-G04 obra de demonstração com memória, inventário e poderes convertidos entre os três mundos",
+     "data": "2026-12-27"
+    }
+   ],
    "invariantes": [],
    "requisitos": [
     "REQ-CA-G",
@@ -35085,9 +35121,15 @@
    "migracao": null,
    "rollback": "reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela",
    "estimativaComplexidade": 3,
-   "notas": null,
-   "estado": "pendente",
-   "evidencias": [],
+   "notas": "Feito na v5.80: com marcosCanonicos, o enredo genérico transforma cada marco do ponto de corte numa cena de resolução; o diário de gatilhos liga o evento ao gatilho do cânone (G2–G4) e explicarEvento devolve a cadeia completa.",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/ca/crossover.test.js › CA-G05 nas obras geradas, eventos canônicos aparecem com o gatilho e a cadeia completa",
+     "data": "2026-12-27"
+    }
+   ],
    "invariantes": [],
    "requisitos": [
     "REQ-CA-G",

@@ -1,0 +1,353 @@
+{
+ "franquia": "one-piece",
+ "catalogo": "frutas do diabo e haki",
+ "sistema": [
+  "frutas do diabo e haki"
+ ],
+ "regras": [
+  "frutas do diabo dão poderes únicos; usuários não nadam",
+  "haki é a vontade usada como arma e percepção",
+  "algumas frutas são artificiais, criadas por Vegapunk",
+  "água do mar e kairouseki enfraquecem usuários",
+  "uma fruta por pessoa"
+ ],
+ "total": 42,
+ "poderes": [
+  {
+   "nome": "Gomu Gomu (Hito Hito, modelo Nika)",
+   "dono": "luffy",
+   "donoNome": "Monkey D. Luffy",
+   "fontes": [
+    "wp-luffy"
+   ]
+  },
+  {
+   "nome": "Gear 5",
+   "dono": "luffy",
+   "donoNome": "Monkey D. Luffy",
+   "fontes": [
+    "wp-luffy"
+   ]
+  },
+  {
+   "nome": "haki",
+   "dono": "luffy",
+   "donoNome": "Monkey D. Luffy",
+   "fontes": [
+    "wp-luffy"
+   ]
+  },
+  {
+   "nome": "estilo de três espadas",
+   "dono": "zoro",
+   "donoNome": "Roronoa Zoro",
+   "fontes": [
+    "wp-op-personagens"
+   ]
+  },
+  {
+   "nome": "navegação",
+   "dono": "nami",
+   "donoNome": "Nami",
+   "fontes": [
+    "wp-op-personagens"
+   ]
+  },
+  {
+   "nome": "Clima-Tact",
+   "dono": "nami",
+   "donoNome": "Nami",
+   "fontes": [
+    "wp-op-personagens"
+   ]
+  },
+  {
+   "nome": "estilingue",
+   "dono": "usopp",
+   "donoNome": "Usopp",
+   "fontes": [
+    "wp-op-personagens"
+   ]
+  },
+  {
+   "nome": "invenções",
+   "dono": "usopp",
+   "donoNome": "Usopp",
+   "fontes": [
+    "wp-op-personagens"
+   ]
+  },
+  {
+   "nome": "chutes",
+   "dono": "sanji",
+   "donoNome": "Sanji",
+   "fontes": [
+    "wp-op-personagens"
+   ]
+  },
+  {
+   "nome": "melhorias Vinsmoke",
+   "dono": "sanji",
+   "donoNome": "Sanji",
+   "fontes": [
+    "wp-op-personagens"
+   ]
+  },
+  {
+   "nome": "Hito Hito (fruta humana)",
+   "dono": "chopper",
+   "donoNome": "Tony Tony Chopper",
+   "fontes": [
+    "wp-op-personagens"
+   ]
+  },
+  {
+   "nome": "medicina",
+   "dono": "chopper",
+   "donoNome": "Tony Tony Chopper",
+   "fontes": [
+    "wp-op-personagens"
+   ]
+  },
+  {
+   "nome": "Hana Hana",
+   "dono": "nico-robin",
+   "donoNome": "Nico Robin",
+   "fontes": [
+    "wp-op-personagens"
+   ]
+  },
+  {
+   "nome": "ler Poneglyphs",
+   "dono": "nico-robin",
+   "donoNome": "Nico Robin",
+   "fontes": [
+    "wp-op-personagens"
+   ]
+  },
+  {
+   "nome": "corpo ciborgue",
+   "dono": "franky",
+   "donoNome": "Franky",
+   "fontes": [
+    "wp-op-personagens"
+   ]
+  },
+  {
+   "nome": "Yomi Yomi (voltar da morte)",
+   "dono": "brook",
+   "donoNome": "Brook",
+   "fontes": [
+    "wp-op-personagens"
+   ]
+  },
+  {
+   "nome": "música",
+   "dono": "brook",
+   "donoNome": "Brook",
+   "fontes": [
+    "wp-op-personagens"
+   ]
+  },
+  {
+   "nome": "caratê dos tritões",
+   "dono": "jimbei",
+   "donoNome": "Jimbei",
+   "fontes": [
+    "wp-op-personagens"
+   ]
+  },
+  {
+   "nome": "Mera Mera",
+   "dono": "ace",
+   "donoNome": "Portgas D. Ace",
+   "fontes": [
+    "wp-op-personagens"
+   ]
+  },
+  {
+   "nome": "Mera Mera (desde Dressrosa)",
+   "dono": "sabo",
+   "donoNome": "Sabo",
+   "fontes": [
+    "wp-op-personagens"
+   ]
+  },
+  {
+   "nome": "haki",
+   "dono": "shanks",
+   "donoNome": "Shanks",
+   "fontes": [
+    "wp-op-personagens"
+   ]
+  },
+  {
+   "nome": "Gura Gura",
+   "dono": "barba-branca",
+   "donoNome": "Edward Newgate (Barba Branca)",
+   "fontes": [
+    "wp-op-personagens"
+   ]
+  },
+  {
+   "nome": "Yami Yami",
+   "dono": "barba-negra",
+   "donoNome": "Marshall D. Teach (Barba Negra)",
+   "fontes": [
+    "wp-luffy"
+   ]
+  },
+  {
+   "nome": "Gura Gura",
+   "dono": "barba-negra",
+   "donoNome": "Marshall D. Teach (Barba Negra)",
+   "fontes": [
+    "wp-luffy"
+   ]
+  },
+  {
+   "nome": "espada",
+   "dono": "mihawk",
+   "donoNome": "Dracule Mihawk",
+   "fontes": [
+    "wp-op-personagens"
+   ]
+  },
+  {
+   "nome": "Hie Hie",
+   "dono": "aokiji",
+   "donoNome": "Kuzan (Aokiji)",
+   "fontes": [
+    "wp-op-personagens"
+   ]
+  },
+  {
+   "nome": "Pika Pika",
+   "dono": "kizaru",
+   "donoNome": "Borsalino (Kizaru)",
+   "fontes": [
+    "wp-luffy"
+   ]
+  },
+  {
+   "nome": "Magu Magu",
+   "dono": "akainu",
+   "donoNome": "Sakazuki (Akainu)",
+   "fontes": [
+    "wp-luffy"
+   ]
+  },
+  {
+   "nome": "Nikyu Nikyu",
+   "dono": "kuma",
+   "donoNome": "Bartholomew Kuma",
+   "fontes": [
+    "wp-luffy"
+   ]
+  },
+  {
+   "nome": "Ito Ito",
+   "dono": "doflamingo",
+   "donoNome": "Donquixote Doflamingo",
+   "fontes": [
+    "wp-op-personagens"
+   ]
+  },
+  {
+   "nome": "Bara Bara",
+   "dono": "buggy",
+   "donoNome": "Buggy",
+   "fontes": [
+    "wp-op-personagens"
+   ]
+  },
+  {
+   "nome": "Moku Moku",
+   "dono": "smoker",
+   "donoNome": "Smoker",
+   "fontes": [
+    "wp-op-personagens"
+   ]
+  },
+  {
+   "nome": "Goro Goro",
+   "dono": "eneru",
+   "donoNome": "Eneru",
+   "fontes": [
+    "wp-op-personagens"
+   ]
+  },
+  {
+   "nome": "Baku Baku",
+   "dono": "wapol",
+   "donoNome": "Wapol",
+   "fontes": [
+    "wp-op-personagens"
+   ]
+  },
+  {
+   "nome": "frutas artificiais",
+   "dono": "vegapunk",
+   "donoNome": "Vegapunk",
+   "fontes": [
+    "wp-op-personagens"
+   ]
+  },
+  {
+   "nome": "Gasu Gasu",
+   "dono": "caesar-clown",
+   "donoNome": "Caesar Clown",
+   "fontes": [
+    "wp-op-personagens"
+   ]
+  },
+  {
+   "nome": "Hebi Hebi, modelo Yamata no Orochi",
+   "dono": "kurozumi-orochi",
+   "donoNome": "Kurozumi Orochi",
+   "fontes": [
+    "wp-op-personagens"
+   ]
+  },
+  {
+   "nome": "espada",
+   "dono": "kozuki-oden",
+   "donoNome": "Kozuki Oden",
+   "fontes": [
+    "wp-op-personagens"
+   ]
+  },
+  {
+   "nome": "haki",
+   "dono": "kozuki-oden",
+   "donoNome": "Kozuki Oden",
+   "fontes": [
+    "wp-op-personagens"
+   ]
+  },
+  {
+   "nome": "fruta artificial: Dragão Azul",
+   "dono": "momonosuke",
+   "donoNome": "Kozuki Momonosuke",
+   "fontes": [
+    "wp-op-personagens"
+   ]
+  },
+  {
+   "nome": "Inu Inu, modelo Okuchi no Makami",
+   "dono": "yamato",
+   "donoNome": "Yamato",
+   "fontes": [
+    "wp-op-personagens"
+   ]
+  },
+  {
+   "nome": "haki",
+   "dono": "rayleigh",
+   "donoNome": "Silvers Rayleigh",
+   "fontes": [
+    "wp-luffy"
+   ]
+  }
+ ]
+}

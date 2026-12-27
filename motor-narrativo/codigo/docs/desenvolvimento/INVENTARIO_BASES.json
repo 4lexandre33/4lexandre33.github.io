@@ -287,6 +287,7 @@
    "funcao": "universos (elenco, lugares, poderes, regras, ações)",
    "cobertura": {},
    "usadaPor": [
+    "engine/src/canone-crossover.js",
     "engine/src/composicao-dados.js",
     "engine/src/composicao.js",
     "engine/src/conceitos-novos.js",

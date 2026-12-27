@@ -6526,7 +6526,7 @@
    "concluida",
    "concluida",
    "concluida",
-   "pendente"
+   "concluida"
   ],
   "evidencias": [
    {
@@ -6553,6 +6553,11 @@
     "tipo": "teste",
     "ref": "tests/ca/fase-b.test.js › CA-B05 um gatilho G4 de uma franquia vira um G3 ou G4 compatível de outra; nada incompatível é sugerido",
     "data": "2026-12-26"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/ca/fase-b.test.js › CA-B06 opção desligada: textos de controle idênticos; ligada: todo evento motivado tem gatilho com nível",
+    "data": "2026-12-27"
    }
   ]
  },
@@ -7008,16 +7013,36 @@
    "CA-F08"
   ],
   "estados": [
+   "concluida",
+   "concluida",
    "pendente",
+   "concluida",
    "pendente",
-   "pendente",
-   "pendente",
-   "pendente",
-   "pendente",
+   "concluida",
    "pendente",
    "concluida"
   ],
   "evidencias": [
+   {
+    "tipo": "teste",
+    "ref": "tests/ca/catalogos.test.js › CA-F01 número de espécies igual ao da fonte; cada jogo principal com região, vilões e enredo",
+    "data": "2026-12-27"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/ca/catalogos.test.js › CA-F02 tabela de tipos completa; golpes e habilidades contados contra a fonte",
+    "data": "2026-12-27"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/ca/catalogos.test.js › CA-F04 cada catálogo com os poderes nomeados da obra principal, dono e regra",
+    "data": "2026-12-27"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/ca/catalogos.test.js › CA-F06 22 caminhos com sequências 9 a 0",
+    "data": "2026-12-27"
+   },
    {
     "tipo": "teste",
     "ref": "tests/ca/catalogos.test.js › CA-F08 índice gerado pelos dados de todas as franquias",
@@ -7039,8 +7064,8 @@
    "concluida",
    "concluida",
    "concluida",
-   "pendente",
-   "pendente"
+   "concluida",
+   "concluida"
   ],
   "evidencias": [
    {
@@ -7056,6 +7081,16 @@
    {
     "tipo": "teste",
     "ref": "tests/ca/crossover.test.js › CA-G03 todas as franquias geram sem erro, respeitando os marcos do ponto de corte",
+    "data": "2026-12-27"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/ca/crossover.test.js › CA-G04 obra de demonstração com memória, inventário e poderes convertidos entre os três mundos",
+    "data": "2026-12-27"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/ca/crossover.test.js › CA-G05 nas obras geradas, eventos canônicos aparecem com o gatilho e a cadeia completa",
     "data": "2026-12-27"
    }
   ]
@@ -7158,7 +7193,7 @@
    "concluida",
    "concluida",
    "concluida",
-   "pendente"
+   "concluida"
   ],
   "evidencias": [
    {
@@ -7175,6 +7210,11 @@
     "tipo": "teste",
     "ref": "tests/ca/fase-a.test.js › CA-A03 um evento real do piloto devolve a cadeia do gatilho às consequências; os textos de controle não mudam",
     "data": "2026-12-26"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/ca/crossover.test.js › CA-G05 nas obras geradas, eventos canônicos aparecem com o gatilho e a cadeia completa",
+    "data": "2026-12-27"
    }
   ]
  },
@@ -7189,7 +7229,7 @@
   "estados": [
    "concluida",
    "concluida",
-   "pendente"
+   "concluida"
   ],
   "evidencias": [
    {
@@ -7200,6 +7240,11 @@
    {
     "tipo": "teste",
     "ref": "tests/ca/crossover.test.js › CA-G02 crossover compilado passa no validador e gera capítulos",
+    "data": "2026-12-27"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/ca/crossover.test.js › CA-G04 obra de demonstração com memória, inventário e poderes convertidos entre os três mundos",
     "data": "2026-12-27"
    }
   ]

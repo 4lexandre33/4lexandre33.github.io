@@ -1,0 +1,467 @@
+{
+ "franquia": "bleach",
+ "catalogo": "zanpakutō e poderes espirituais",
+ "sistema": [
+  "reiatsu e zanpakutō"
+ ],
+ "regras": [
+  "cada zanpakutō tem um espírito e um nome",
+  "shikai é a primeira liberação; bankai, a segunda",
+  "arrancars liberam a ressurreição",
+  "quincys absorvem energia do ambiente",
+  "kidō são feitiços numerados",
+  "o bankai leva anos para dominar",
+  "um bankai roubado não volta sem que o dono o retome"
+ ],
+ "total": 56,
+ "poderes": [
+  {
+   "nome": "Zangetsu",
+   "dono": "ichigo-kurosaki",
+   "donoNome": "Ichigo Kurosaki",
+   "fontes": [
+    "wp-bleach-personagens"
+   ]
+  },
+  {
+   "nome": "bankai Tensa Zangetsu",
+   "dono": "ichigo-kurosaki",
+   "donoNome": "Ichigo Kurosaki",
+   "fontes": [
+    "wp-bleach-personagens"
+   ]
+  },
+  {
+   "nome": "máscara de hollow",
+   "dono": "ichigo-kurosaki",
+   "donoNome": "Ichigo Kurosaki",
+   "fontes": [
+    "wp-bleach-personagens"
+   ]
+  },
+  {
+   "nome": "Sode no Shirayuki",
+   "dono": "rukia-kuchiki",
+   "donoNome": "Rukia Kuchiki",
+   "fontes": [
+    "wp-bleach-personagens"
+   ]
+  },
+  {
+   "nome": "poder de rejeitar a realidade",
+   "dono": "orihime-inoue",
+   "donoNome": "Orihime Inoue",
+   "fontes": [
+    "wp-bleach-personagens"
+   ]
+  },
+  {
+   "nome": "Zabimaru",
+   "dono": "renji-abarai",
+   "donoNome": "Renji Abarai",
+   "fontes": [
+    "wp-bleach-personagens"
+   ]
+  },
+  {
+   "nome": "arco espiritual",
+   "dono": "uryu-ishida",
+   "donoNome": "Uryū Ishida",
+   "fontes": [
+    "wp-bleach-personagens"
+   ]
+  },
+  {
+   "nome": "armadura do braço",
+   "dono": "chad",
+   "donoNome": "Yasutora Sado (Chad)",
+   "fontes": [
+    "wp-bleach-personagens"
+   ]
+  },
+  {
+   "nome": "Benihime",
+   "dono": "kisuke-urahara",
+   "donoNome": "Kisuke Urahara",
+   "fontes": [
+    "wp-bleach-personagens"
+   ]
+  },
+  {
+   "nome": "shunpo",
+   "dono": "yoruichi-shihoin",
+   "donoNome": "Yoruichi Shihōin",
+   "fontes": [
+    "wp-bleach-personagens"
+   ]
+  },
+  {
+   "nome": "shunkō",
+   "dono": "yoruichi-shihoin",
+   "donoNome": "Yoruichi Shihōin",
+   "fontes": [
+    "wp-bleach-personagens"
+   ]
+  },
+  {
+   "nome": "Kyōka Suigetsu",
+   "dono": "sosuke-aizen",
+   "donoNome": "Sōsuke Aizen",
+   "fontes": [
+    "wp-bleach-personagens"
+   ]
+  },
+  {
+   "nome": "Hōgyoku",
+   "dono": "sosuke-aizen",
+   "donoNome": "Sōsuke Aizen",
+   "fontes": [
+    "wp-bleach-personagens"
+   ]
+  },
+  {
+   "nome": "Shinsō",
+   "dono": "gin-ichimaru",
+   "donoNome": "Gin Ichimaru",
+   "fontes": [
+    "wp-bleach-shinigamis"
+   ]
+  },
+  {
+   "nome": "Suzumushi",
+   "dono": "kaname-tosen",
+   "donoNome": "Kaname Tōsen",
+   "fontes": [
+    "wp-bleach-shinigamis"
+   ]
+  },
+  {
+   "nome": "Ryūjin Jakka",
+   "dono": "genryusai-yamamoto",
+   "donoNome": "Genryūsai Yamamoto",
+   "fontes": [
+    "wp-bleach-shinigamis"
+   ]
+  },
+  {
+   "nome": "bankai Zanka no Tachi",
+   "dono": "genryusai-yamamoto",
+   "donoNome": "Genryūsai Yamamoto",
+   "fontes": [
+    "wp-bleach-shinigamis"
+   ]
+  },
+  {
+   "nome": "Katen Kyōkotsu",
+   "dono": "shunsui-kyoraku",
+   "donoNome": "Shunsui Kyōraku",
+   "fontes": [
+    "wp-bleach-shinigamis"
+   ]
+  },
+  {
+   "nome": "Shinken Hakkyōken",
+   "dono": "nanao-ise",
+   "donoNome": "Nanao Ise",
+   "fontes": [
+    "wp-bleach-shinigamis"
+   ]
+  },
+  {
+   "nome": "Gonryōmaru",
+   "dono": "chojiro-sasakibe",
+   "donoNome": "Chōjirō Sasakibe",
+   "fontes": [
+    "wp-bleach-shinigamis"
+   ]
+  },
+  {
+   "nome": "Suzumebachi",
+   "dono": "sui-feng",
+   "donoNome": "Suì-Fēng",
+   "fontes": [
+    "wp-bleach-shinigamis"
+   ]
+  },
+  {
+   "nome": "Wabisuke",
+   "dono": "izuru-kira",
+   "donoNome": "Izuru Kira",
+   "fontes": [
+    "wp-bleach-shinigamis"
+   ]
+  },
+  {
+   "nome": "Minazuki",
+   "dono": "retsu-unohana",
+   "donoNome": "Retsu Unohana",
+   "fontes": [
+    "wp-bleach-shinigamis"
+   ]
+  },
+  {
+   "nome": "Itegumo",
+   "dono": "isane-kotetsu",
+   "donoNome": "Isane Kotetsu",
+   "fontes": [
+    "wp-bleach-shinigamis"
+   ]
+  },
+  {
+   "nome": "Hisagomaru",
+   "dono": "hanataro-yamada",
+   "donoNome": "Hanatarō Yamada",
+   "fontes": [
+    "wp-bleach-shinigamis"
+   ]
+  },
+  {
+   "nome": "Sakanade",
+   "dono": "shinji-hirako",
+   "donoNome": "Shinji Hirako",
+   "fontes": [
+    "wp-bleach-personagens"
+   ]
+  },
+  {
+   "nome": "Tobiume",
+   "dono": "momo-hinamori",
+   "donoNome": "Momo Hinamori",
+   "fontes": [
+    "wp-bleach-shinigamis"
+   ]
+  },
+  {
+   "nome": "Senbonzakura",
+   "dono": "byakuya-kuchiki",
+   "donoNome": "Byakuya Kuchiki",
+   "fontes": [
+    "wp-bleach-shinigamis"
+   ]
+  },
+  {
+   "nome": "Tenken",
+   "dono": "sajin-komamura",
+   "donoNome": "Sajin Komamura",
+   "fontes": [
+    "wp-bleach-shinigamis"
+   ]
+  },
+  {
+   "nome": "Kazeshini",
+   "dono": "shuhei-hisagi",
+   "donoNome": "Shūhei Hisagi",
+   "fontes": [
+    "wp-bleach-shinigamis"
+   ]
+  },
+  {
+   "nome": "Engetsu",
+   "dono": "isshin-kurosaki",
+   "donoNome": "Isshin Kurosaki",
+   "fontes": [
+    "wp-bleach-personagens"
+   ]
+  },
+  {
+   "nome": "Hyōrinmaru",
+   "dono": "toshiro-hitsugaya",
+   "donoNome": "Tōshirō Hitsugaya",
+   "fontes": [
+    "wp-bleach-shinigamis"
+   ]
+  },
+  {
+   "nome": "Haineko",
+   "dono": "rangiku-matsumoto",
+   "donoNome": "Rangiku Matsumoto",
+   "fontes": [
+    "wp-bleach-shinigamis"
+   ]
+  },
+  {
+   "nome": "Kubikiri Orochi",
+   "dono": "hiyori-sarugaki",
+   "donoNome": "Hiyori Sarugaki",
+   "fontes": [
+    "wp-bleach-personagens"
+   ]
+  },
+  {
+   "nome": "Haguro Tonbo",
+   "dono": "lisa-yadomaru",
+   "donoNome": "Lisa Yadōmaru",
+   "fontes": [
+    "wp-bleach-personagens"
+   ]
+  },
+  {
+   "nome": "Tachikaze",
+   "dono": "kensei-muguruma",
+   "donoNome": "Kensei Muguruma",
+   "fontes": [
+    "wp-bleach-personagens"
+   ]
+  },
+  {
+   "nome": "kidō",
+   "dono": "hachigen-ushoda",
+   "donoNome": "Hachigen Ushōda",
+   "fontes": [
+    "wp-bleach-personagens"
+   ]
+  },
+  {
+   "nome": "pernas fortes",
+   "dono": "kon",
+   "donoNome": "Kon",
+   "fontes": [
+    "wp-bleach-personagens"
+   ]
+  },
+  {
+   "nome": "vê espíritos",
+   "dono": "karin-kurosaki",
+   "donoNome": "Karin Kurosaki",
+   "fontes": [
+    "wp-bleach-personagens"
+   ]
+  },
+  {
+   "nome": "caratê",
+   "dono": "tatsuki-arisawa",
+   "donoNome": "Tatsuki Arisawa",
+   "fontes": [
+    "wp-bleach-personagens"
+   ]
+  },
+  {
+   "nome": "kidō",
+   "dono": "kukaku-shiba",
+   "donoNome": "Kūkaku Shiba",
+   "fontes": [
+    "wp-bleach-personagens"
+   ]
+  },
+  {
+   "nome": "Cruz do Patíbulo",
+   "dono": "kugo-ginjo",
+   "donoNome": "Kūgo Ginjō",
+   "fontes": [
+    "wp-bleach-personagens"
+   ]
+  },
+  {
+   "nome": "Livro do Fim",
+   "dono": "shukuro-tsukishima",
+   "donoNome": "Shūkurō Tsukishima",
+   "fontes": [
+    "wp-bleach-personagens"
+   ]
+  },
+  {
+   "nome": "Casa de Bonecas",
+   "dono": "riruka-dokugamine",
+   "donoNome": "Riruka Dokugamine",
+   "fontes": [
+    "wp-bleach-personagens"
+   ]
+  },
+  {
+   "nome": "Todo-Poderoso",
+   "dono": "yhwach",
+   "donoNome": "Yhwach",
+   "fontes": [
+    "wp-bleach-personagens"
+   ]
+  },
+  {
+   "nome": "Auswählen",
+   "dono": "yhwach",
+   "donoNome": "Yhwach",
+   "fontes": [
+    "wp-bleach-personagens"
+   ]
+  },
+  {
+   "nome": "O Equilíbrio",
+   "dono": "jugram-haschwalth",
+   "donoNome": "Jugram Haschwalth",
+   "fontes": [
+    "wp-bleach-personagens"
+   ]
+  },
+  {
+   "nome": "A Explosão",
+   "dono": "bambietta-basterbine",
+   "donoNome": "Bambietta Basterbine",
+   "fontes": [
+    "wp-bleach-personagens"
+   ]
+  },
+  {
+   "nome": "O Medo",
+   "dono": "as-nodt",
+   "donoNome": "Äs Nödt",
+   "fontes": [
+    "wp-bleach-personagens"
+   ]
+  },
+  {
+   "nome": "O Calor",
+   "dono": "bazz-b",
+   "donoNome": "Bazz-B",
+   "fontes": [
+    "wp-bleach-personagens"
+   ]
+  },
+  {
+   "nome": "O Massacre",
+   "dono": "driscoll-berci",
+   "donoNome": "Driscoll Berci",
+   "fontes": [
+    "wp-bleach-personagens"
+   ]
+  },
+  {
+   "nome": "A Dose Letal",
+   "dono": "askin-nakk-le-vaar",
+   "donoNome": "Askin Nakk Le Vaar",
+   "fontes": [
+    "wp-bleach-personagens"
+   ]
+  },
+  {
+   "nome": "O Visionário",
+   "dono": "gremmy-thoumeaux",
+   "donoNome": "Gremmy Thoumeaux",
+   "fontes": [
+    "wp-bleach-personagens"
+   ]
+  },
+  {
+   "nome": "O Glutão",
+   "dono": "liltotto-lamperd",
+   "donoNome": "Liltotto Lamperd",
+   "fontes": [
+    "wp-bleach-personagens"
+   ]
+  },
+  {
+   "nome": "O Trovão",
+   "dono": "candice-catnipp",
+   "donoNome": "Candice Catnipp",
+   "fontes": [
+    "wp-bleach-personagens"
+   ]
+  },
+  {
+   "nome": "O Zumbi",
+   "dono": "giselle-gewelle",
+   "donoNome": "Giselle Gewelle",
+   "fontes": [
+    "wp-bleach-personagens"
+   ]
+  }
+ ]
+}

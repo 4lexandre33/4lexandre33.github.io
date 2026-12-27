@@ -65,6 +65,7 @@ export function* gerarObraGenerica(opcoes, U) {
   const elenco = U.elenco; const pers = Object.fromEntries(elenco.map((p) => [p.id, { nome: p.nome, genero: p.genero }]));
   const N = criarNucleo({ universo: U.nome, personagens: pers, epistemicaEstrita: !!opcoes.epistemicaEstrita }); /* MN-E01 */
   N.definirInstante({ cap: 0, cena: 0 }); for (const l of U.lugares) N.emitir('definir_lugar', { lugar: l.nome });
+  const MARCOS = opcoes.pacote?.manifesto?.canone?.marcos || []; const MARCOS_FEITOS = []; /* CA-G05 */
   const prot = elenco.filter((p) => p.papel === 'protagonista'); const adv = elenco.filter((p) => p.papel === 'antagonista');
   const outros = (id) => elenco.filter((p) => p.id !== id);
   // informações do mundo que podem ser reveladas (das entidades do pacote) e questões que elas respondem
@@ -95,6 +96,18 @@ export function* gerarObraGenerica(opcoes, U) {
     /* MN-H09: com piso, o número de cenas sai do rendimento medido das cenas anteriores (palavras por cena), até 160 */
     const LIM_CENAS = opcoes.piso ? 160 : 40; const porCena = rendimento.cenas ? rendimento.palavras / rendimento.cenas : 40;
     let semMaterial = false; let nCenas = opcoes.piso ? Math.max(3, Math.min(LIM_CENAS, Math.ceil((Math.max(opcoes.piso, alvo) * 1.12) / porCena))) : Math.max(3, Math.min(40, Math.round(alvo / 45))); const cenas = []; const frases = []; const plano = []; const nCenasBase = Math.max(3, Math.min(40, Math.round(alvo / 45))); /* o que o capítulo teria sem piso: além disso, cada cena precisa trazer material novo */
+    /* CA-G05: com opcoes.marcosCanonicos, o marco canônico sugerido para este capítulo vira uma cena de resolução com o objetivo do
+       marco e os participantes que estão no elenco; o evento fica ligado ao marco (gatilhos do cânone) em marcosRealizados */
+    if (opcoes.marcosCanonicos) for (const m of MARCOS.filter((x) => x.capituloSugerido === c)) {
+      const part = (m.participantes || []).map((id) => elenco.find((p) => p.id === id)).filter(Boolean); const foco = part[0] || prot[0] || elenco[0]; const outro = part.find((p) => p.id !== foco.id) || null;
+      const contrato = criarContrato({ funcao: 'resolver', id: `cap${c}-marco-${m.id}`, arco: U.nome, subarco: `capítulo ${c}`, objetivoNarrativo: `marco canônico: ${m.descricao}`, participantes: outro ? [foco.id, outro.id] : [foco.id], focalizador: foco.id,
+        estadoInicial: { lugar: U.lugares[0].nome, descricao: descrever(U.lugares[0]), percepcao: perceber(U.lugares[0], foco.nome), objetivo: m.descricao, lembranca: null },
+        conflitos: [], questoesAtivas: [m.descricao], informacoesPermitidas: [], transformacoesPretendidas: [...FUNCOES_CENA.resolver.transforma], consequenciasPossiveis: [], condicoesEncerramento: ['beats realizados'] });
+      N.definirInstante({ cap: c, cena: 0 }); const r = realizarCena(contrato, N, { escolher }); if (!r.ok) continue;
+      const evObj = (x) => (typeof x === 'string' ? N.eventos.find((e) => e.id === x) : x); const evRes = r.eventos.map(evObj).find((e) => e?.tipo === 'resolver_cena') || evObj(r.eventos.at(-1)); MARCOS_FEITOS.push({ marco: m.id, capitulo: c, evento: evRes?.id ?? null, gatilhos: m.gatilhos || [], participantes: part.map((p) => p.id) });
+      for (const b of r.beats) frases.push({ texto: b.texto, tipo: b.modo === 'evento' ? 'acao' : b.movimento, quem: foco.id, idxCena: -1, ev: b.evento ? [b.evento] : null, evOrigem: b.evento ? 'marco' : null, movimento: b.movimento ?? null, funcao: 'resolver' });
+      cenas.push({ funcao: 'resolver', lugar: U.lugares[0].nome, foco: foco.nome, beats: r.beats.length, encerrada: r.encerrada, marco: m.id }); plano.push('resolver');
+    }
     for (let k = 0; k < nCenas; k++) {
       /* MN-H09: com piso, se o rendimento das cenas já feitas não chega ao piso, o capítulo ganha cenas antes do fecho */
       /* só estende enquanto as cenas trazem material novo: se as duas últimas cenas repetiram mais de 60% das frases, o mundo
@@ -152,5 +165,5 @@ export function* gerarObraGenerica(opcoes, U) {
     if (CTRL?.checkpoint) { CTRL.checkpoint = false; opcoes.aoCheckpoint?.(checkpoint(c)); }
     if (CTRL?.parar) { CTRL.persistido = Promise.resolve(); return; }
   }
-  return { universo: { id: U.id, nome: U.nome, enredo: 'generico' }, generico: true, capitulos, palavras: total, nucleoAPI: N, observabilidade: { hashes: HASHES, ...(C0 ? { retomadaEm: C0 } : {}), ...(ramificadoDe ? { ramificadoDe } : {}) }, persistir: async () => {}, elenco: elenco.map((p) => ({ id: p.id, nome: p.nome, papel: p.papel })) };
+  return { universo: { id: U.id, nome: U.nome, enredo: 'generico' }, generico: true, ...(opcoes.marcosCanonicos ? { marcosRealizados: MARCOS_FEITOS } : {}), capitulos, palavras: total, nucleoAPI: N, observabilidade: { hashes: HASHES, ...(C0 ? { retomadaEm: C0 } : {}), ...(ramificadoDe ? { ramificadoDe } : {}) }, persistir: async () => {}, elenco: elenco.map((p) => ({ id: p.id, nome: p.nome, papel: p.papel })) };
 }

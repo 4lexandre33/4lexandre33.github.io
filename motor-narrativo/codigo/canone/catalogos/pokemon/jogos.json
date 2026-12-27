@@ -1,0 +1,396 @@
+{
+ "formato": 1,
+ "fontes": [
+  {
+   "id": "https://en.wikipedia.org/wiki/Pok%C3%A9mon_Red,_Blue,_and_Yellow",
+   "url": "https://en.wikipedia.org/wiki/Pok%C3%A9mon_Red,_Blue,_and_Yellow"
+  },
+  {
+   "id": "https://en.wikipedia.org/wiki/Pok%C3%A9mon_(video_game_series)",
+   "url": "https://en.wikipedia.org/wiki/Pok%C3%A9mon_(video_game_series)"
+  },
+  {
+   "id": "https://en.wikipedia.org/wiki/Pok%C3%A9mon_Gold_and_Silver",
+   "url": "https://en.wikipedia.org/wiki/Pok%C3%A9mon_Gold_and_Silver"
+  },
+  {
+   "id": "https://en.wikipedia.org/wiki/Pok%C3%A9mon_Ruby_and_Sapphire",
+   "url": "https://en.wikipedia.org/wiki/Pok%C3%A9mon_Ruby_and_Sapphire"
+  },
+  {
+   "id": "https://en.wikipedia.org/wiki/Pok%C3%A9mon_Diamond_and_Pearl",
+   "url": "https://en.wikipedia.org/wiki/Pok%C3%A9mon_Diamond_and_Pearl"
+  },
+  {
+   "id": "https://en.wikipedia.org/wiki/Pok%C3%A9mon_Black_and_White",
+   "url": "https://en.wikipedia.org/wiki/Pok%C3%A9mon_Black_and_White"
+  },
+  {
+   "id": "https://en.wikipedia.org/wiki/Pok%C3%A9mon_X_and_Y",
+   "url": "https://en.wikipedia.org/wiki/Pok%C3%A9mon_X_and_Y"
+  },
+  {
+   "id": "https://en.wikipedia.org/wiki/Pok%C3%A9mon_Sun_and_Moon",
+   "url": "https://en.wikipedia.org/wiki/Pok%C3%A9mon_Sun_and_Moon"
+  },
+  {
+   "id": "https://en.wikipedia.org/wiki/Pok%C3%A9mon_Sword_and_Shield",
+   "url": "https://en.wikipedia.org/wiki/Pok%C3%A9mon_Sword_and_Shield"
+  },
+  {
+   "id": "https://en.wikipedia.org/wiki/Pok%C3%A9mon_Legends:_Arceus",
+   "url": "https://en.wikipedia.org/wiki/Pok%C3%A9mon_Legends:_Arceus"
+  },
+  {
+   "id": "https://en.wikipedia.org/wiki/Pok%C3%A9mon_Scarlet_and_Violet",
+   "url": "https://en.wikipedia.org/wiki/Pok%C3%A9mon_Scarlet_and_Violet"
+  },
+  {
+   "id": "https://en.wikipedia.org/wiki/Pok%C3%A9mon_Black_2_and_White_2",
+   "url": "https://en.wikipedia.org/wiki/Pok%C3%A9mon_Black_2_and_White_2"
+  },
+  {
+   "id": "https://en.wikipedia.org/wiki/Pok%C3%A9mon_Legends:_Z-A",
+   "url": "https://en.wikipedia.org/wiki/Pok%C3%A9mon_Legends:_Z-A"
+  }
+ ],
+ "total": 22,
+ "itens": [
+  {
+   "id": "red-green-blue",
+   "titulo": "Red/Green (Red/Blue)",
+   "anoNoJapao": 1996,
+   "geracao": 1,
+   "regiao": "Kanto",
+   "viloes": [
+    "Equipe Rocket (Giovanni)"
+   ],
+   "enredo": "o jogador sai de Pallet Town com um inicial, vence os oito líderes de ginásio, passa pela Elite Quatro e enfrenta o rival, que é o campeão; a meta é ser campeão e completar a Pokédex",
+   "base": null,
+   "fontes": [
+    "https://en.wikipedia.org/wiki/Pok%C3%A9mon_Red,_Blue,_and_Yellow",
+    "https://en.wikipedia.org/wiki/Pok%C3%A9mon_(video_game_series)"
+   ]
+  },
+  {
+   "id": "yellow",
+   "titulo": "Yellow",
+   "anoNoJapao": 1998,
+   "geracao": 1,
+   "regiao": "Kanto",
+   "viloes": [
+    "Equipe Rocket"
+   ],
+   "enredo": "edição especial centrada no Pikachu, com a mesma jornada de Red e Blue",
+   "base": "red-green-blue",
+   "fontes": [
+    "https://en.wikipedia.org/wiki/Pok%C3%A9mon_(video_game_series)"
+   ]
+  },
+  {
+   "id": "gold-silver",
+   "titulo": "Gold e Silver",
+   "anoNoJapao": 1999,
+   "geracao": 2,
+   "regiao": "Johto (depois Kanto)",
+   "viloes": [
+    "Equipe Rocket reunida atrás de Giovanni"
+   ],
+   "enredo": "o jogador recebe um inicial do Professor Elm, junta oito insígnias, detém a Equipe Rocket, vence a Liga de Johto, enfrenta os líderes de Kanto e luta com Red no Monte Prateado",
+   "base": null,
+   "fontes": [
+    "https://en.wikipedia.org/wiki/Pok%C3%A9mon_Gold_and_Silver"
+   ]
+  },
+  {
+   "id": "crystal",
+   "titulo": "Crystal",
+   "anoNoJapao": 2000,
+   "geracao": 2,
+   "regiao": "Johto",
+   "viloes": [
+    "Equipe Rocket"
+   ],
+   "enredo": "versão ampliada de Gold e Silver",
+   "base": "gold-silver",
+   "fontes": [
+    "https://en.wikipedia.org/wiki/Pok%C3%A9mon_(video_game_series)"
+   ]
+  },
+  {
+   "id": "ruby-sapphire",
+   "titulo": "Ruby e Sapphire",
+   "anoNoJapao": 2002,
+   "geracao": 3,
+   "regiao": "Hoenn",
+   "viloes": [
+    "Equipe Magma (Ruby, quer secar os mares com Groudon)",
+    "Equipe Aqua (Sapphire, quer inundar a terra com Kyogre)"
+   ],
+   "enredo": "o jogador chega a Littleroot, ajuda o Professor Birch e busca as oito insígnias; antes do oitavo ginásio, o líder da equipe vilã desperta o lendário, que muda o clima da região até ser vencido ou capturado; depois a Elite Quatro e o título",
+   "base": null,
+   "fontes": [
+    "https://en.wikipedia.org/wiki/Pok%C3%A9mon_Ruby_and_Sapphire"
+   ]
+  },
+  {
+   "id": "firered-leafgreen",
+   "titulo": "FireRed e LeafGreen",
+   "anoNoJapao": 2004,
+   "geracao": 3,
+   "regiao": "Kanto",
+   "viloes": [
+    "Equipe Rocket"
+   ],
+   "enredo": "refeitos de Red e Green",
+   "base": "red-green-blue",
+   "fontes": [
+    "https://en.wikipedia.org/wiki/Pok%C3%A9mon_(video_game_series)"
+   ]
+  },
+  {
+   "id": "emerald",
+   "titulo": "Emerald",
+   "anoNoJapao": 2004,
+   "geracao": 3,
+   "regiao": "Hoenn",
+   "viloes": [
+    "Equipe Magma",
+    "Equipe Aqua"
+   ],
+   "enredo": "versão ampliada de Ruby e Sapphire",
+   "base": "ruby-sapphire",
+   "fontes": [
+    "https://en.wikipedia.org/wiki/Pok%C3%A9mon_(video_game_series)"
+   ]
+  },
+  {
+   "id": "diamond-pearl",
+   "titulo": "Diamond e Pearl",
+   "anoNoJapao": 2006,
+   "geracao": 4,
+   "regiao": "Sinnoh",
+   "viloes": [
+    "Equipe Galáctica"
+   ],
+   "enredo": "o jogador recebe um inicial do Professor Rowan; a Equipe Galáctica captura Uxie, Azelf e Mesprit para fazer a Corrente Vermelha e controlar Dialga ou Palkia; o jogador liberta o trio, vence o lendário e termina derrotando Cynthia para ser campeão",
+   "base": null,
+   "fontes": [
+    "https://en.wikipedia.org/wiki/Pok%C3%A9mon_Diamond_and_Pearl"
+   ]
+  },
+  {
+   "id": "platinum",
+   "titulo": "Platinum",
+   "anoNoJapao": 2008,
+   "geracao": 4,
+   "regiao": "Sinnoh",
+   "viloes": [
+    "Equipe Galáctica"
+   ],
+   "enredo": "versão estendida de Diamond e Pearl",
+   "base": "diamond-pearl",
+   "fontes": [
+    "https://en.wikipedia.org/wiki/Pok%C3%A9mon_(video_game_series)"
+   ]
+  },
+  {
+   "id": "heartgold-soulsilver",
+   "titulo": "HeartGold e SoulSilver",
+   "anoNoJapao": 2009,
+   "geracao": 4,
+   "regiao": "Johto",
+   "viloes": [
+    "Equipe Rocket"
+   ],
+   "enredo": "refeitos de Gold e Silver",
+   "base": "gold-silver",
+   "fontes": [
+    "https://en.wikipedia.org/wiki/Pok%C3%A9mon_(video_game_series)"
+   ]
+  },
+  {
+   "id": "black-white",
+   "titulo": "Black e White",
+   "anoNoJapao": 2010,
+   "geracao": 5,
+   "regiao": "Unova",
+   "viloes": [
+    "Equipe Plasma (N, manipulado por Ghetsis)"
+   ],
+   "enredo": "o jogador junta oito insígnias enquanto N, que diz querer libertar os Pokémon dos treinadores, captura Reshiram ou Zekrom; o jogador captura o outro lendário para vencê-lo, e Ghetsis é derrotado e preso",
+   "base": null,
+   "fontes": [
+    "https://en.wikipedia.org/wiki/Pok%C3%A9mon_Black_and_White"
+   ]
+  },
+  {
+   "id": "black2-white2",
+   "titulo": "Black 2 e White 2",
+   "anoNoJapao": 2012,
+   "geracao": 5,
+   "regiao": "Unova",
+   "viloes": [
+    "Nova Equipe Plasma (Ghetsis)"
+   ],
+   "enredo": "dois anos depois de Black e White, a Nova Equipe Plasma quer usar Kyurem para congelar grande parte de Unova; o jogador a segue até Humilau e ao Grande Abismo e vence a equipe e Kyurem; Ghetsis foge",
+   "base": "black-white",
+   "fontes": [
+    "https://en.wikipedia.org/wiki/Pok%C3%A9mon_Black_2_and_White_2"
+   ]
+  },
+  {
+   "id": "x-y",
+   "titulo": "X e Y",
+   "anoNoJapao": 2013,
+   "geracao": 6,
+   "regiao": "Kalos",
+   "viloes": [
+    "Equipe Flare (Lysandre)"
+   ],
+   "enredo": "o jogador sai de Vaniville, busca as insígnias e enfrenta a Equipe Flare, que quer destruir a humanidade; na base em Geosenge captura Xerneas ou Yveltal, derrota Lysandre e depois vence a Liga de Kalos",
+   "base": null,
+   "fontes": [
+    "https://en.wikipedia.org/wiki/Pok%C3%A9mon_X_and_Y"
+   ]
+  },
+  {
+   "id": "omega-ruby-alpha-sapphire",
+   "titulo": "Omega Ruby e Alpha Sapphire",
+   "anoNoJapao": 2014,
+   "geracao": 6,
+   "regiao": "Hoenn",
+   "viloes": [
+    "Equipe Magma",
+    "Equipe Aqua"
+   ],
+   "enredo": "refeitos de Ruby e Sapphire",
+   "base": "ruby-sapphire",
+   "fontes": [
+    "https://en.wikipedia.org/wiki/Pok%C3%A9mon_(video_game_series)"
+   ]
+  },
+  {
+   "id": "sun-moon",
+   "titulo": "Sun e Moon",
+   "anoNoJapao": 2016,
+   "geracao": 7,
+   "regiao": "Alola",
+   "viloes": [
+    "Equipe Skull (Guzma)",
+    "Fundação Aether (Lusamine)"
+   ],
+   "enredo": "o jogador faz amizade com Lillie e cumpre o Desafio das Ilhas; a Fundação Aether sequestra Nebby para chamar as Ultra Feras e Lusamine abre um Ultra Buraco; Nebby evolui em Solgaleo ou Lunala, o jogador derrota Lusamine no Ultra Espaço e vira campeão de Alola",
+   "base": null,
+   "fontes": [
+    "https://en.wikipedia.org/wiki/Pok%C3%A9mon_Sun_and_Moon"
+   ]
+  },
+  {
+   "id": "ultra-sun-ultra-moon",
+   "titulo": "Ultra Sun e Ultra Moon",
+   "anoNoJapao": 2017,
+   "geracao": 7,
+   "regiao": "Alola",
+   "viloes": [
+    "Equipe Rainbow Rocket (Giovanni)"
+   ],
+   "enredo": "versão revista de Sun e Moon, com uma história pós-jogo com Giovanni",
+   "base": "sun-moon",
+   "fontes": [
+    "https://en.wikipedia.org/wiki/Pok%C3%A9mon_(video_game_series)"
+   ]
+  },
+  {
+   "id": "lets-go",
+   "titulo": "Let’s Go, Pikachu! e Let’s Go, Eevee!",
+   "anoNoJapao": 2018,
+   "geracao": 7,
+   "regiao": "Kanto",
+   "viloes": [
+    "Equipe Rocket"
+   ],
+   "enredo": "refeitos de Yellow com mecânicas inspiradas em Pokémon GO",
+   "base": "yellow",
+   "fontes": [
+    "https://en.wikipedia.org/wiki/Pok%C3%A9mon_(video_game_series)"
+   ]
+  },
+  {
+   "id": "sword-shield",
+   "titulo": "Sword e Shield",
+   "anoNoJapao": 2019,
+   "geracao": 8,
+   "regiao": "Galar",
+   "viloes": [
+    "Rose (presidente da Liga e da Macro Cosmos)"
+   ],
+   "enredo": "o jogador e o rival Hop entram no Desafio de Ginásios; ajudam Sonia a pesquisar Zacian e Zamazenta, vencem Rose e Eternatus com a ajuda deles e por fim derrotam o campeão invicto Leon",
+   "base": null,
+   "fontes": [
+    "https://en.wikipedia.org/wiki/Pok%C3%A9mon_Sword_and_Shield"
+   ]
+  },
+  {
+   "id": "brilliant-diamond-shining-pearl",
+   "titulo": "Brilliant Diamond e Shining Pearl",
+   "anoNoJapao": 2021,
+   "geracao": 4,
+   "regiao": "Sinnoh",
+   "viloes": [
+    "Equipe Galáctica"
+   ],
+   "enredo": "refeitos de Diamond e Pearl",
+   "base": "diamond-pearl",
+   "fontes": [
+    "https://en.wikipedia.org/wiki/Pok%C3%A9mon_(video_game_series)"
+   ]
+  },
+  {
+   "id": "legends-arceus",
+   "titulo": "Legends: Arceus",
+   "anoNoJapao": 2022,
+   "geracao": 8,
+   "regiao": "Hisui (a Sinnoh de séculos antes)",
+   "viloes": [
+    "Volo"
+   ],
+   "enredo": "Arceus manda o jogador ao passado, em Hisui, onde ele entra no Corpo de Pesquisa da Expedição Galáxia para completar a Pokédex e fechar a fenda no espaço-tempo; no Templo de Sinnoh vence o comandante Kamado e sela a fenda; no pós-jogo Volo trai o jogador",
+   "base": null,
+   "fontes": [
+    "https://en.wikipedia.org/wiki/Pok%C3%A9mon_Legends:_Arceus"
+   ]
+  },
+  {
+   "id": "scarlet-violet",
+   "titulo": "Scarlet e Violet",
+   "anoNoJapao": 2022,
+   "geracao": 9,
+   "regiao": "Paldea",
+   "viloes": [
+    "Equipe Star (Cassiopeia, identidade secreta de Penny)"
+   ],
+   "enredo": "o jogador conhece Koraidon ou Miraidon na academia e cumpre três rotas: ginásios, Pokémon Titãs e Equipe Star; a rota final desce à Área Zero, onde enfrenta o professor substituto, uma IA, e desliga a máquina do tempo",
+   "base": null,
+   "fontes": [
+    "https://en.wikipedia.org/wiki/Pok%C3%A9mon_Scarlet_and_Violet"
+   ]
+  },
+  {
+   "id": "legends-za",
+   "titulo": "Legends: Z-A",
+   "anoNoJapao": 2025,
+   "geracao": 9,
+   "regiao": "Kalos (Lumiose City)",
+   "viloes": [
+    "Lysandre (amaldiçoado com a imortalidade)",
+    "o dispositivo Ange na Torre Prisma"
+   ],
+   "enredo": "cinco anos depois de X e Y, em Lumiose, o jogador entra no Z-A Royale e enfrenta Megaevoluções descontroladas causadas pelo dispositivo Ange, que destrói com a ajuda de Zygarde; depois estabiliza a Lumiose do Hiperespaço e captura Darkrai e Rayquaza",
+   "base": null,
+   "fontes": [
+    "https://en.wikipedia.org/wiki/Pok%C3%A9mon_Legends:_Z-A"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,796 @@
+{
+ "franquia": "naruto",
+ "catalogo": "técnicas e kekkei genkai",
+ "sistema": [
+  "chakra"
+ ],
+ "regras": [
+  "ninjutsu, genjutsu e taijutsu",
+  "naturezas: fogo, vento, relâmpago, terra e água; combinações como madeira e lava",
+  "kekkei genkai passam pelo sangue (Sharingan, Byakugan, Rinnegan)",
+  "modo sábio usa a energia da natureza",
+  "as Oito Portas soltam a força do corpo a um custo enorme",
+  "o Selo de Reanimação traz mortos de volta como servos",
+  "chakra se esgota",
+  "técnicas proibidas cobram vida"
+ ],
+ "total": 97,
+ "poderes": [
+  {
+   "nome": "Rasengan",
+   "dono": "naruto-uzumaki",
+   "donoNome": "Naruto Uzumaki",
+   "fontes": [
+    "wp-naruto-personagens"
+   ]
+  },
+  {
+   "nome": "Clones das Sombras",
+   "dono": "naruto-uzumaki",
+   "donoNome": "Naruto Uzumaki",
+   "fontes": [
+    "wp-naruto-personagens"
+   ]
+  },
+  {
+   "nome": "modo sábio",
+   "dono": "naruto-uzumaki",
+   "donoNome": "Naruto Uzumaki",
+   "fontes": [
+    "wp-naruto-personagens"
+   ]
+  },
+  {
+   "nome": "chakra da Kurama",
+   "dono": "naruto-uzumaki",
+   "donoNome": "Naruto Uzumaki",
+   "fontes": [
+    "wp-naruto-personagens"
+   ]
+  },
+  {
+   "nome": "Sharingan",
+   "dono": "sasuke-uchiha",
+   "donoNome": "Sasuke Uchiha",
+   "fontes": [
+    "wp-naruto-personagens"
+   ]
+  },
+  {
+   "nome": "Chidori",
+   "dono": "sasuke-uchiha",
+   "donoNome": "Sasuke Uchiha",
+   "fontes": [
+    "wp-naruto-personagens"
+   ]
+  },
+  {
+   "nome": "Rinnegan",
+   "dono": "sasuke-uchiha",
+   "donoNome": "Sasuke Uchiha",
+   "fontes": [
+    "wp-naruto-personagens"
+   ]
+  },
+  {
+   "nome": "ninjutsu médico",
+   "dono": "sakura-haruno",
+   "donoNome": "Sakura Haruno",
+   "fontes": [
+    "wp-naruto-personagens"
+   ]
+  },
+  {
+   "nome": "força sobre-humana",
+   "dono": "sakura-haruno",
+   "donoNome": "Sakura Haruno",
+   "fontes": [
+    "wp-naruto-personagens"
+   ]
+  },
+  {
+   "nome": "Raikiri (Lâmina Relâmpago)",
+   "dono": "kakashi-hatake",
+   "donoNome": "Kakashi Hatake",
+   "fontes": [
+    "wp-naruto-personagens"
+   ]
+  },
+  {
+   "nome": "Sharingan",
+   "dono": "kakashi-hatake",
+   "donoNome": "Kakashi Hatake",
+   "fontes": [
+    "wp-naruto-personagens"
+   ]
+  },
+  {
+   "nome": "criaturas de tinta",
+   "dono": "sai",
+   "donoNome": "Sai",
+   "fontes": [
+    "wp-naruto-personagens"
+   ]
+  },
+  {
+   "nome": "estilo madeira",
+   "dono": "yamato",
+   "donoNome": "Yamato",
+   "fontes": [
+    "wp-naruto-personagens"
+   ]
+  },
+  {
+   "nome": "genjutsu",
+   "dono": "kurenai-yuhi",
+   "donoNome": "Kurenai Yūhi",
+   "fontes": [
+    "wp-naruto-personagens"
+   ]
+  },
+  {
+   "nome": "Punho Suave",
+   "dono": "hinata-hyuga",
+   "donoNome": "Hinata Hyūga",
+   "fontes": [
+    "wp-naruto-personagens"
+   ]
+  },
+  {
+   "nome": "Byakugan",
+   "dono": "hinata-hyuga",
+   "donoNome": "Hinata Hyūga",
+   "fontes": [
+    "wp-naruto-personagens"
+   ]
+  },
+  {
+   "nome": "garras",
+   "dono": "kiba-inuzuka",
+   "donoNome": "Kiba Inuzuka",
+   "fontes": [
+    "wp-naruto-personagens"
+   ]
+  },
+  {
+   "nome": "faro",
+   "dono": "kiba-inuzuka",
+   "donoNome": "Kiba Inuzuka",
+   "fontes": [
+    "wp-naruto-personagens"
+   ]
+  },
+  {
+   "nome": "insetos kikaichū",
+   "dono": "shino-aburame",
+   "donoNome": "Shino Aburame",
+   "fontes": [
+    "wp-naruto-personagens"
+   ]
+  },
+  {
+   "nome": "lâminas de vento",
+   "dono": "asuma-sarutobi",
+   "donoNome": "Asuma Sarutobi",
+   "fontes": [
+    "wp-naruto-personagens"
+   ]
+  },
+  {
+   "nome": "possessão da sombra",
+   "dono": "shikamaru-nara",
+   "donoNome": "Shikamaru Nara",
+   "fontes": [
+    "wp-naruto-personagens"
+   ]
+  },
+  {
+   "nome": "expansão",
+   "dono": "choji-akimichi",
+   "donoNome": "Chōji Akimichi",
+   "fontes": [
+    "wp-naruto-personagens"
+   ]
+  },
+  {
+   "nome": "transferência de mente",
+   "dono": "ino-yamanaka",
+   "donoNome": "Ino Yamanaka",
+   "fontes": [
+    "wp-naruto-personagens"
+   ]
+  },
+  {
+   "nome": "taijutsu",
+   "dono": "might-guy",
+   "donoNome": "Might Guy",
+   "fontes": [
+    "wp-naruto-personagens"
+   ]
+  },
+  {
+   "nome": "Oito Portas",
+   "dono": "might-guy",
+   "donoNome": "Might Guy",
+   "fontes": [
+    "wp-naruto-personagens"
+   ]
+  },
+  {
+   "nome": "taijutsu",
+   "dono": "rock-lee",
+   "donoNome": "Rock Lee",
+   "fontes": [
+    "wp-naruto-personagens"
+   ]
+  },
+  {
+   "nome": "Oito Portas",
+   "dono": "rock-lee",
+   "donoNome": "Rock Lee",
+   "fontes": [
+    "wp-naruto-personagens"
+   ]
+  },
+  {
+   "nome": "Punho Suave",
+   "dono": "neji-hyuga",
+   "donoNome": "Neji Hyūga",
+   "fontes": [
+    "wp-naruto-personagens"
+   ]
+  },
+  {
+   "nome": "Byakugan",
+   "dono": "neji-hyuga",
+   "donoNome": "Neji Hyūga",
+   "fontes": [
+    "wp-naruto-personagens"
+   ]
+  },
+  {
+   "nome": "armas",
+   "dono": "tenten",
+   "donoNome": "Tenten",
+   "fontes": [
+    "wp-naruto-personagens"
+   ]
+  },
+  {
+   "nome": "areia",
+   "dono": "gaara",
+   "donoNome": "Gaara",
+   "fontes": [
+    "wp-naruto-personagens"
+   ]
+  },
+  {
+   "nome": "Shukaku",
+   "dono": "gaara",
+   "donoNome": "Gaara",
+   "fontes": [
+    "wp-naruto-personagens"
+   ]
+  },
+  {
+   "nome": "marionetes",
+   "dono": "kankuro",
+   "donoNome": "Kankurō",
+   "fontes": [
+    "wp-naruto-personagens"
+   ]
+  },
+  {
+   "nome": "leque de vento",
+   "dono": "temari",
+   "donoNome": "Temari",
+   "fontes": [
+    "wp-naruto-personagens"
+   ]
+  },
+  {
+   "nome": "Karma",
+   "dono": "boruto-uzumaki",
+   "donoNome": "Boruto Uzumaki",
+   "fontes": [
+    "wp-boruto"
+   ]
+  },
+  {
+   "nome": "Rasengan",
+   "dono": "boruto-uzumaki",
+   "donoNome": "Boruto Uzumaki",
+   "fontes": [
+    "wp-boruto"
+   ]
+  },
+  {
+   "nome": "Sharingan",
+   "dono": "sarada-uchiha",
+   "donoNome": "Sarada Uchiha",
+   "fontes": [
+    "wp-naruto-personagens"
+   ]
+  },
+  {
+   "nome": "membros elásticos",
+   "dono": "mitsuki",
+   "donoNome": "Mitsuki",
+   "fontes": [
+    "wp-naruto-personagens"
+   ]
+  },
+  {
+   "nome": "modo sábio",
+   "dono": "mitsuki",
+   "donoNome": "Mitsuki",
+   "fontes": [
+    "wp-naruto-personagens"
+   ]
+  },
+  {
+   "nome": "Rasengan",
+   "dono": "konohamaru-sarutobi",
+   "donoNome": "Konohamaru Sarutobi",
+   "fontes": [
+    "wp-naruto-personagens"
+   ]
+  },
+  {
+   "nome": "imitação da sombra",
+   "dono": "shikadai-nara",
+   "donoNome": "Shikadai Nara",
+   "fontes": [
+    "wp-naruto-personagens"
+   ]
+  },
+  {
+   "nome": "Karma",
+   "dono": "kawaki",
+   "donoNome": "Kawaki",
+   "fontes": [
+    "wp-naruto-personagens"
+   ]
+  },
+  {
+   "nome": "Kubikiribōchō",
+   "dono": "zabuza-momochi",
+   "donoNome": "Zabuza Momochi",
+   "fontes": [
+    "wp-naruto-personagens"
+   ]
+  },
+  {
+   "nome": "técnicas de água",
+   "dono": "zabuza-momochi",
+   "donoNome": "Zabuza Momochi",
+   "fontes": [
+    "wp-naruto-personagens"
+   ]
+  },
+  {
+   "nome": "estilo gelo",
+   "dono": "haku",
+   "donoNome": "Haku",
+   "fontes": [
+    "wp-naruto-personagens"
+   ]
+  },
+  {
+   "nome": "Selo Amaldiçoado",
+   "dono": "orochimaru",
+   "donoNome": "Orochimaru",
+   "fontes": [
+    "wp-naruto-personagens"
+   ]
+  },
+  {
+   "nome": "troca de corpo",
+   "dono": "orochimaru",
+   "donoNome": "Orochimaru",
+   "fontes": [
+    "wp-naruto-personagens"
+   ]
+  },
+  {
+   "nome": "ninjutsu médico",
+   "dono": "kabuto-yakushi",
+   "donoNome": "Kabuto Yakushi",
+   "fontes": [
+    "wp-naruto-personagens"
+   ]
+  },
+  {
+   "nome": "Reanimação",
+   "dono": "kabuto-yakushi",
+   "donoNome": "Kabuto Yakushi",
+   "fontes": [
+    "wp-naruto-personagens"
+   ]
+  },
+  {
+   "nome": "Kamui",
+   "dono": "obito-uchiha",
+   "donoNome": "Obito Uchiha (Tobi)",
+   "fontes": [
+    "wp-naruto-personagens"
+   ]
+  },
+  {
+   "nome": "estilo madeira",
+   "dono": "obito-uchiha",
+   "donoNome": "Obito Uchiha (Tobi)",
+   "fontes": [
+    "wp-naruto-personagens"
+   ]
+  },
+  {
+   "nome": "fundir-se ao chão",
+   "dono": "zetsu-negro",
+   "donoNome": "Zetsu Negro",
+   "fontes": [
+    "wp-naruto-personagens"
+   ]
+  },
+  {
+   "nome": "Samehada",
+   "dono": "kisame-hoshigaki",
+   "donoNome": "Kisame Hoshigaki",
+   "fontes": [
+    "wp-naruto-personagens"
+   ]
+  },
+  {
+   "nome": "técnicas de papel",
+   "dono": "konan",
+   "donoNome": "Konan",
+   "fontes": [
+    "wp-naruto-personagens"
+   ]
+  },
+  {
+   "nome": "Seis Caminhos de Pain",
+   "dono": "nagato",
+   "donoNome": "Nagato (Pain)",
+   "fontes": [
+    "wp-naruto-personagens"
+   ]
+  },
+  {
+   "nome": "Rinnegan",
+   "dono": "nagato",
+   "donoNome": "Nagato (Pain)",
+   "fontes": [
+    "wp-naruto-personagens"
+   ]
+  },
+  {
+   "nome": "Renascimento Rinne",
+   "dono": "nagato",
+   "donoNome": "Nagato (Pain)",
+   "fontes": [
+    "wp-naruto-personagens"
+   ]
+  },
+  {
+   "nome": "Sharingan",
+   "dono": "itachi-uchiha",
+   "donoNome": "Itachi Uchiha",
+   "fontes": [
+    "wp-naruto-personagens"
+   ]
+  },
+  {
+   "nome": "Kotoamatsukami",
+   "dono": "itachi-uchiha",
+   "donoNome": "Itachi Uchiha",
+   "fontes": [
+    "wp-naruto-personagens"
+   ]
+  },
+  {
+   "nome": "Espada de Totsuka",
+   "dono": "itachi-uchiha",
+   "donoNome": "Itachi Uchiha",
+   "fontes": [
+    "wp-naruto-personagens"
+   ]
+  },
+  {
+   "nome": "argila explosiva",
+   "dono": "deidara",
+   "donoNome": "Deidara",
+   "fontes": [
+    "wp-naruto-personagens"
+   ]
+  },
+  {
+   "nome": "marionetes humanas",
+   "dono": "sasori",
+   "donoNome": "Sasori",
+   "fontes": [
+    "wp-naruto-personagens"
+   ]
+  },
+  {
+   "nome": "imortalidade",
+   "dono": "hidan",
+   "donoNome": "Hidan",
+   "fontes": [
+    "wp-naruto-personagens"
+   ]
+  },
+  {
+   "nome": "ritual de Jashin",
+   "dono": "hidan",
+   "donoNome": "Hidan",
+   "fontes": [
+    "wp-naruto-personagens"
+   ]
+  },
+  {
+   "nome": "corpo de linhas",
+   "dono": "kakuzu",
+   "donoNome": "Kakuzu",
+   "fontes": [
+    "wp-naruto-personagens"
+   ]
+  },
+  {
+   "nome": "corações roubados",
+   "dono": "kakuzu",
+   "donoNome": "Kakuzu",
+   "fontes": [
+    "wp-naruto-personagens"
+   ]
+  },
+  {
+   "nome": "invocação de Enma",
+   "dono": "hiruzen-sarutobi",
+   "donoNome": "Hiruzen Sarutobi",
+   "fontes": [
+    "wp-naruto-personagens"
+   ]
+  },
+  {
+   "nome": "Deus Trovão Voador",
+   "dono": "minato-namikaze",
+   "donoNome": "Minato Namikaze",
+   "fontes": [
+    "wp-naruto-personagens"
+   ]
+  },
+  {
+   "nome": "ninjutsu médico",
+   "dono": "tsunade-senju",
+   "donoNome": "Tsunade Senju",
+   "fontes": [
+    "wp-naruto-personagens"
+   ]
+  },
+  {
+   "nome": "força sobre-humana",
+   "dono": "tsunade-senju",
+   "donoNome": "Tsunade Senju",
+   "fontes": [
+    "wp-naruto-personagens"
+   ]
+  },
+  {
+   "nome": "estilo madeira",
+   "dono": "hashirama-senju",
+   "donoNome": "Hashirama Senju",
+   "fontes": [
+    "wp-naruto-personagens"
+   ]
+  },
+  {
+   "nome": "Deus Trovão Voador",
+   "dono": "tobirama-senju",
+   "donoNome": "Tobirama Senju",
+   "fontes": [
+    "wp-naruto-personagens"
+   ]
+  },
+  {
+   "nome": "Reanimação",
+   "dono": "tobirama-senju",
+   "donoNome": "Tobirama Senju",
+   "fontes": [
+    "wp-naruto-personagens"
+   ]
+  },
+  {
+   "nome": "Sharingan de Shisui",
+   "dono": "danzo-shimura",
+   "donoNome": "Danzō Shimura",
+   "fontes": [
+    "wp-naruto-personagens"
+   ]
+  },
+  {
+   "nome": "estilo partícula",
+   "dono": "onoki",
+   "donoNome": "Ōnoki",
+   "fontes": [
+    "wp-naruto-personagens"
+   ]
+  },
+  {
+   "nome": "estilo lava",
+   "dono": "mei-terumi",
+   "donoNome": "Mei Terumī",
+   "fontes": [
+    "wp-naruto-personagens"
+   ]
+  },
+  {
+   "nome": "estilo vapor",
+   "dono": "mei-terumi",
+   "donoNome": "Mei Terumī",
+   "fontes": [
+    "wp-naruto-personagens"
+   ]
+  },
+  {
+   "nome": "invocação de sapos",
+   "dono": "jiraiya",
+   "donoNome": "Jiraiya",
+   "fontes": [
+    "wp-naruto-personagens"
+   ]
+  },
+  {
+   "nome": "modo sábio",
+   "dono": "jiraiya",
+   "donoNome": "Jiraiya",
+   "fontes": [
+    "wp-naruto-personagens"
+   ]
+  },
+  {
+   "nome": "Mangekyō Sharingan Eterno",
+   "dono": "madara-uchiha",
+   "donoNome": "Madara Uchiha",
+   "fontes": [
+    "wp-naruto-personagens"
+   ]
+  },
+  {
+   "nome": "Rinnegan",
+   "dono": "madara-uchiha",
+   "donoNome": "Madara Uchiha",
+   "fontes": [
+    "wp-naruto-personagens"
+   ]
+  },
+  {
+   "nome": "Sharingan do Renascimento",
+   "dono": "kaguya-otsutsuki",
+   "donoNome": "Kaguya Ōtsutsuki",
+   "fontes": [
+    "wp-naruto-personagens"
+   ]
+  },
+  {
+   "nome": "Tsukuyomi Infinito",
+   "dono": "kaguya-otsutsuki",
+   "donoNome": "Kaguya Ōtsutsuki",
+   "fontes": [
+    "wp-naruto-personagens"
+   ]
+  },
+  {
+   "nome": "ninshu",
+   "dono": "hagoromo-otsutsuki",
+   "donoNome": "Hagoromo Ōtsutsuki (Sábio dos Seis Caminhos)",
+   "fontes": [
+    "wp-naruto-personagens"
+   ]
+  },
+  {
+   "nome": "selou o Dez Caudas",
+   "dono": "hagoromo-otsutsuki",
+   "donoNome": "Hagoromo Ōtsutsuki (Sábio dos Seis Caminhos)",
+   "fontes": [
+    "wp-naruto-personagens"
+   ]
+  },
+  {
+   "nome": "absorver ninjutsu",
+   "dono": "momoshiki-otsutsuki",
+   "donoNome": "Momoshiki Ōtsutsuki",
+   "fontes": [
+    "wp-naruto-personagens"
+   ]
+  },
+  {
+   "nome": "Karma",
+   "dono": "momoshiki-otsutsuki",
+   "donoNome": "Momoshiki Ōtsutsuki",
+   "fontes": [
+    "wp-naruto-personagens"
+   ]
+  },
+  {
+   "nome": "Sukunahikona",
+   "dono": "isshiki-otsutsuki",
+   "donoNome": "Isshiki Ōtsutsuki",
+   "fontes": [
+    "wp-naruto-personagens"
+   ]
+  },
+  {
+   "nome": "Karma",
+   "dono": "isshiki-otsutsuki",
+   "donoNome": "Isshiki Ōtsutsuki",
+   "fontes": [
+    "wp-naruto-personagens"
+   ]
+  },
+  {
+   "nome": "Karma",
+   "dono": "jigen",
+   "donoNome": "Jigen",
+   "fontes": [
+    "wp-naruto-personagens"
+   ]
+  },
+  {
+   "nome": "Karma Branco",
+   "dono": "code",
+   "donoNome": "Code",
+   "fontes": [
+    "wp-naruto-personagens"
+   ]
+  },
+  {
+   "nome": "ciborgues",
+   "dono": "amado",
+   "donoNome": "Amado",
+   "fontes": [
+    "wp-naruto-personagens"
+   ]
+  },
+  {
+   "nome": "Onipotência",
+   "dono": "eida",
+   "donoNome": "Eida",
+   "fontes": [
+    "wp-naruto-personagens"
+   ]
+  },
+  {
+   "nome": "Senrigan",
+   "dono": "eida",
+   "donoNome": "Eida",
+   "fontes": [
+    "wp-naruto-personagens"
+   ]
+  },
+  {
+   "nome": "chakra das nove caudas",
+   "dono": "kurama",
+   "donoNome": "Kurama (Nove Caudas)",
+   "fontes": [
+    "wp-naruto-personagens"
+   ]
+  },
+  {
+   "nome": "Oito Caudas (Gyūki)",
+   "dono": "killer-bee",
+   "donoNome": "Killer Bee",
+   "fontes": [
+    "wp-naruto-personagens"
+   ]
+  },
+  {
+   "nome": "Byakugan",
+   "dono": "himawari-uzumaki",
+   "donoNome": "Himawari Uzumaki",
+   "fontes": [
+    "wp-naruto-personagens"
+   ]
+  }
+ ]
+}

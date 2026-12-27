@@ -85,4 +85,5 @@ export { ETAPAS as ETAPAS_CADEIA, ETAPAS_OBRIGATORIAS, NOME_ETAPA, DESFECHOS, NI
 export { NIVEIS_GATILHO, catalogoPadrao as catalogoDeGatilhos, validarCatalogoGatilhos, criarCatalogoGatilhos } from './gatilhos.js'; // CA-B01, CA-B05
 export { FORMATO_CANONE, MODULOS_CANONE, CANONICIDADES, MODOS_ENTRADA, validarFranquia, continuidadeDe, eventosDaContinuidade, estadoNoPonto, linhaDasEras, coberturaFranquia, listaDe as listaDoCanone } from './canone-base.js'; // CA-C01, CA-C03, CA-C05, CA-C07
 export { compilarPacote } from './canone-compilar.js'; // CA-C04, CA-C06
-export { regraDeConversao, compilarCrossover } from './canone-crossover.js'; // CA-G01, CA-G02
+export { regraDeConversao, compilarCrossover, planejarViagem } from './canone-crossover.js'; // CA-G01, CA-G02, CA-G04
+export { registrarGatilhosNoDiario } from './gatilhos-diario.js'; // CA-B06

@@ -5,7 +5,7 @@ import { verboDoMundo, executar as executarAcao, instalarAcoes, reentrarEmCena }
 import { Objetivos } from './objetivos.js';
 import { dadosDoMotor } from './estaticos.js';
 import { criarFrio } from './frio.js';
-export const VERSAO_CHECKPOINT = '5.79.0';
+export const VERSAO_CHECKPOINT = '5.80.0';
 import { UNIVERSOS } from './universos.js';
 import { carregarPacote, criarVocabulario, adaptarDados } from './pacotes.js';
 import { gerarObraGenerica } from './enredo-generico.js';
@@ -70,7 +70,10 @@ import { criarParalelos } from './paralelos.js';
 import { verificarPragmatica } from './pragmatica.js';
 import { criarMemoriaDePreparacoes, quandoFoi } from './preparacoes-memoria.js';
 import { CATALOGOS } from './catalogos/index.js';
-export function escreverObra(opcoes = {}) { const it = gerarObra(opcoes); let r; while (!(r = it.next()).done); return r.value; }
+import { registrarGatilhosNoDiario } from './gatilhos-diario.js';
+export function escreverObra(opcoes = {}) { const { gatilhosCatalogo, ...resto } = opcoes; const it = gerarObra(gatilhosCatalogo ? resto : opcoes); let r; while (!(r = it.next()).done);
+  if (gatilhosCatalogo) Object.defineProperty(r.value, 'gatilhos', { value: registrarGatilhosNoDiario(r.value, gatilhosCatalogo === true ? {} : gatilhosCatalogo), enumerable: false }); /* CA-B06 */
+  return r.value; }
 export const SUBSISTEMAS_DECISAO = Object.freeze(['enredo', 'afeto', 'saga', 'rede', 'metas', 'planoCena', 'relogio']);
 import { preparar1, preparar2 } from './obra-preparo-01.js';
 import { preparar3, preparar4, preparar5 } from './obra-preparo-02.js';
