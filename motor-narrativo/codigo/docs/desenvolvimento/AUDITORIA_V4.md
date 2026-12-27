@@ -646,7 +646,7 @@ Módulos fora do caminho da geração (usados pela análise de texto do site, pe
 | CA-E16 | Aprofundar Berserk: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | pendente |
 | CA-E17 | Aprofundar Basilisk: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | concluida |
 | CA-E18 | Aprofundar Hell's Paradise (Jigokuraku): personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | pendente |
-| CA-E19 | Aprofundar Hunter x Hunter: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | pendente |
+| CA-E19 | Aprofundar Hunter x Hunter: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | concluida |
 | CA-E20 | Aprofundar Toriko: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | concluida |
 | CA-E21 | Aprofundar Prison School: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | pendente |
 | CA-E22 | Aprofundar Rosario + Vampire: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | concluida |
@@ -661,7 +661,7 @@ Módulos fora do caminho da geração (usados pela análise de texto do site, pe
 | CA-E31 | Aprofundar Highschool of the Dead: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | concluida |
 | CA-E32 | Aprofundar Cardcaptor Sakura: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | concluida |
 | CA-E33 | Aprofundar InuYasha: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | pendente |
-| CA-E34 | Aprofundar Rurouni Kenshin (Samurai X): personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | pendente |
+| CA-E34 | Aprofundar Rurouni Kenshin (Samurai X): personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | concluida |
 | CA-E35 | Aprofundar Akame ga Kill!: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | concluida |
 | CA-E36 | Aprofundar Overlord: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | pendente |
 | CA-E37 | Aprofundar Magi (The Labyrinth of Magic e Adventure of Sinbad): personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | pendente |

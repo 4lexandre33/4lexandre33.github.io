@@ -571,6 +571,439 @@
    "lugar": "palacio-gorteau"
   },
   {
+   "id": "ev-torre-truques",
+   "titulo": "na Torre dos Truques, Kurapika vence Majitani com raiva ao ver uma tatuagem de aranha da Trupe, e Hisoka é o primeiro a passar",
+   "ordem": 12.2,
+   "era": "era-gon",
+   "participantes": [
+    "kurapika",
+    "majitani",
+    "hisoka",
+    "gon",
+    "killua",
+    "leorio",
+    "tonpa"
+   ],
+   "causas": [
+    "ev-exame"
+   ],
+   "gatilhos": [
+    "hunter-x-hunter:correntes-de-vinganca",
+    "juramento-de-vinganca"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-hxh-2011-episodios"
+   ],
+   "arco": "arco-exame"
+  },
+  {
+   "id": "ev-placa-hisoka",
+   "titulo": "na Ilha Zevil, Gon descobre que seu alvo é Hisoka e toma a placa dele, mas é paralisado e depois recebe a própria placa de volta",
+   "ordem": 12.4,
+   "era": "era-gon",
+   "participantes": [
+    "gon",
+    "hisoka"
+   ],
+   "causas": [
+    "ev-torre-truques"
+   ],
+   "gatilhos": [
+    "desafio-de-rival"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-hxh-2011-episodios"
+   ],
+   "arco": "arco-exame"
+  },
+  {
+   "id": "ev-hanzo",
+   "titulo": "na fase final, Gon enfrenta Hanzo, que ameaça quebrar o braço dele, e Gon passa",
+   "ordem": 12.6,
+   "era": "era-gon",
+   "participantes": [
+    "gon",
+    "hanzo"
+   ],
+   "causas": [
+    "ev-placa-hisoka"
+   ],
+   "gatilhos": [
+    "exame-ou-prova"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-hxh-2011-episodios"
+   ],
+   "arco": "arco-exame"
+  },
+  {
+   "id": "ev-portao-teste",
+   "titulo": "os três treinam até abrir o Portão do Teste; Canary se comove com a firmeza de Gon, e Kikyo ataca",
+   "ordem": 20.5,
+   "era": "era-gon",
+   "participantes": [
+    "gon",
+    "kurapika",
+    "leorio",
+    "canary",
+    "kikyo"
+   ],
+   "causas": [
+    "ev-mansao-zoldyck"
+   ],
+   "gatilhos": [
+    "exame-ou-prova"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-hxh-2011-episodios"
+   ],
+   "arco": "arco-zoldyck",
+   "lugar": "montanha-kukuroo"
+  },
+  {
+   "id": "ev-silva-promessa",
+   "titulo": "Silva liberta Killua com a promessa de nunca trair os amigos",
+   "ordem": 20.8,
+   "era": "era-gon",
+   "participantes": [
+    "silva",
+    "killua"
+   ],
+   "causas": [
+    "ev-portao-teste"
+   ],
+   "gatilhos": [
+    "juramento"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-hxh-2011-episodios"
+   ],
+   "arco": "arco-zoldyck",
+   "lugar": "montanha-kukuroo"
+  },
+  {
+   "id": "ev-gotoh",
+   "titulo": "Gon vence o jogo da moeda de Gotoh e reencontra Killua; Leorio e Kurapika partem atrás dos próprios objetivos",
+   "ordem": 21.5,
+   "era": "era-gon",
+   "participantes": [
+    "gon",
+    "gotoh",
+    "killua",
+    "leorio",
+    "kurapika"
+   ],
+   "causas": [
+    "ev-killua-sai"
+   ],
+   "gatilhos": [
+    "grupo-dividido"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-hxh-2011-episodios"
+   ],
+   "arco": "arco-zoldyck",
+   "lugar": "montanha-kukuroo"
+  },
+  {
+   "id": "ev-gido",
+   "titulo": "Gon aprende os Piões Dançantes de Gido mas perde, e Wing proíbe que ele estude Nen por um tempo",
+   "ordem": 30.5,
+   "era": "era-gon",
+   "participantes": [
+    "gon",
+    "gido",
+    "wing"
+   ],
+   "causas": [
+    "ev-wing-nen"
+   ],
+   "gatilhos": [
+    "derrota-esmagadora"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-hxh-2011-episodios"
+   ],
+   "arco": "arco-arena",
+   "lugar": "arena-celestial"
+  },
+  {
+   "id": "ev-kastro",
+   "titulo": "Hisoka vence Kastro com o Bungee Gum; Machi recoloca os braços dele, e a tatuagem de aranha de Hisoka se mostra falsa",
+   "ordem": 30.7,
+   "era": "era-gon",
+   "participantes": [
+    "hisoka",
+    "kastro",
+    "machi"
+   ],
+   "causas": [
+    "ev-wing-nen"
+   ],
+   "gatilhos": [
+    "identidade-dupla"
+   ],
+   "muda": [
+    {
+     "personagem": "kastro",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-hxh-2011-episodios"
+   ],
+   "arco": "arco-arena",
+   "lugar": "arena-celestial"
+  },
+  {
+   "id": "ev-fita-ging",
+   "titulo": "na Ilha Baleia, Gon abre a caixa de Ging e ouve a mensagem gravada; Killua descobre o leilão de Yorknew",
+   "ordem": 31.5,
+   "era": "era-gon",
+   "participantes": [
+    "gon",
+    "mito",
+    "killua"
+   ],
+   "causas": [
+    "ev-gon-hisoka-arena"
+   ],
+   "gatilhos": [
+    "pai-ausente"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-hxh-2011-episodios"
+   ],
+   "arco": "arco-arena",
+   "lugar": "ilha-baleia"
+  },
+  {
+   "id": "ev-leilao",
+   "titulo": "a Trupe invade o leilão e mata todos, mas a mercadoria já tinha sido levada pelos Bestas das Sombras",
+   "ordem": 39.5,
+   "era": "era-gon",
+   "participantes": [
+    "chrollo",
+    "uvogin",
+    "nobunaga",
+    "feitan"
+   ],
+   "causas": [
+    "ev-fita-ging"
+   ],
+   "gatilhos": [
+    "ataque-surpresa"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-hxh-2011-episodios"
+   ],
+   "arco": "arco-yorknew",
+   "lugar": "yorknew"
+  },
+  {
+   "id": "ev-gon-killua-presos",
+   "titulo": "Gon e Killua seguem dois membros da Trupe, são capturados, interrogados sobre o usuário das correntes e fogem",
+   "ordem": 40.5,
+   "era": "era-gon",
+   "participantes": [
+    "gon",
+    "killua",
+    "nobunaga",
+    "machi"
+   ],
+   "causas": [
+    "ev-uvogin"
+   ],
+   "gatilhos": [
+    "membro-capturado"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-hxh-2011-episodios"
+   ],
+   "arco": "arco-yorknew",
+   "lugar": "yorknew"
+  },
+  {
+   "id": "ev-zeno-silva",
+   "titulo": "na nova invasão do leilão, só Zeno e Silva fazem frente aos assassinos contratados; Kurapika fica chocado com a falsa morte do chefe da Trupe",
+   "ordem": 40.7,
+   "era": "era-gon",
+   "participantes": [
+    "zeno",
+    "silva",
+    "chrollo",
+    "kurapika"
+   ],
+   "causas": [
+    "ev-gon-killua-presos"
+   ],
+   "gatilhos": [
+    "falsa-acusacao"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-hxh-2011-episodios"
+   ],
+   "arco": "arco-yorknew",
+   "lugar": "yorknew"
+  },
+  {
+   "id": "ev-profecia-hisoka",
+   "titulo": "a habilidade de adivinhação que Chrollo roubou prevê que Hisoka é um traidor, mas Hisoka o engana para ficar",
+   "ordem": 40.9,
+   "era": "era-gon",
+   "participantes": [
+    "chrollo",
+    "hisoka",
+    "neon"
+   ],
+   "causas": [
+    "ev-zeno-silva"
+   ],
+   "gatilhos": [
+    "profecia",
+    "espiao-no-grupo"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-hxh-2011-episodios"
+   ],
+   "arco": "arco-yorknew",
+   "lugar": "yorknew"
+  },
+  {
+   "id": "ev-biscuit",
+   "titulo": "Biscuit vence Binolt, e Gon e Killua pedem que ela seja a mestra deles",
+   "ordem": 50.3,
+   "era": "era-gon",
+   "participantes": [
+    "biscuit",
+    "binolt",
+    "gon",
+    "killua"
+   ],
+   "causas": [
+    "ev-greed-island"
+   ],
+   "gatilhos": [
+    "encontro-com-mentor"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-hxh-2011-episodios"
+   ],
+   "arco": "arco-greed-island",
+   "lugar": "greed-island"
+  },
+  {
+   "id": "ev-razor",
+   "titulo": "Gon, Killua e Hisoka vencem Razor na queimada, e Gon descobre mais sobre o pai",
+   "ordem": 50.6,
+   "era": "era-gon",
+   "participantes": [
+    "gon",
+    "killua",
+    "hisoka",
+    "razor",
+    "goreinu"
+   ],
+   "causas": [
+    "ev-biscuit"
+   ],
+   "gatilhos": [
+    "desafio-de-rival"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-hxh-2011-episodios"
+   ],
+   "arco": "arco-greed-island",
+   "lugar": "greed-island"
+  },
+  {
+   "id": "ev-battera",
+   "titulo": "o verdadeiro motivo de Battera para comprar tantas cópias do jogo é revelado",
+   "ordem": 50.8,
+   "era": "era-gon",
+   "participantes": [
+    "battera"
+   ],
+   "causas": [
+    "ev-razor"
+   ],
+   "gatilhos": [
+    "segredo-guardado"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-hxh-2011-episodios"
+   ],
+   "arco": "arco-greed-island",
+   "lugar": "greed-island"
+  },
+  {
+   "id": "ev-leorio-segundo",
+   "titulo": "para barrar Pariston, Cheadle pede que seus eleitores votem em Leorio, que fica em segundo",
+   "ordem": 70.5,
+   "era": "era-gon",
+   "participantes": [
+    "cheadle",
+    "leorio",
+    "pariston",
+    "mizaistom"
+   ],
+   "causas": [
+    "ev-eleicao"
+   ],
+   "gatilhos": [
+    "eleicao-ou-sucessao"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-hxh-personagens"
+   ],
+   "arco": "arco-eleicao",
+   "lugar": "sede-associacao"
+  },
+  {
+   "id": "ev-zodiacos",
+   "titulo": "os Zodíacos embarcam como acompanhantes contratados pelo V5; Cheadle dirige a enfermaria do terceiro convés, onde Leorio trabalha",
+   "ordem": 80.5,
+   "era": "era-continente",
+   "participantes": [
+    "cheadle",
+    "leorio",
+    "mizaistom",
+    "botobai",
+    "kanzai",
+    "saccho",
+    "saiyu"
+   ],
+   "causas": [
+    "ev-expedicao"
+   ],
+   "gatilhos": [
+    "viagem-obrigatoria"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-hxh-personagens"
+   ],
+   "arco": "arco-continente",
+   "lugar": "navio-baleia-negra"
+  },
+  {
    "id": "ev-eleicao",
    "titulo": "os Zodíacos fazem a eleição do novo presidente; Pariston manipula o processo",
    "ordem": 70,

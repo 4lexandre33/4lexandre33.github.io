@@ -10,6 +10,16 @@
    "id": "wp-hxh-personagens",
    "titulo": "List of Hunter × Hunter characters — Wikipedia",
    "url": "https://en.wikipedia.org/wiki/List_of_Hunter_%C3%97_Hunter_characters"
+  },
+  {
+   "id": "wp-hxh-2011-episodios",
+   "titulo": "List of Hunter × Hunter (2011 TV series) episodes — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/List_of_Hunter_%C3%97_Hunter_(2011_TV_series)_episodes"
+  },
+  {
+   "id": "wp-hxh-1999",
+   "titulo": "Hunter × Hunter (1999 TV series) — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Hunter_%C3%97_Hunter_(1999_TV_series)"
   }
  ],
  "obras": [
@@ -44,12 +54,20 @@
   {
    "id": "anime-2011",
    "nome": "anime de 2011",
-   "canonicidade": "secundaria"
+   "canonicidade": "secundaria",
+   "semDivergenciaRegistrada": {
+    "fonte": "wp-hxh-2011-episodios",
+    "nota": "recomeço completo a partir do início do mangá; a lista de episódios não registra mudanças"
+   }
   },
   {
    "id": "anime-1999",
    "nome": "anime de 1999 e OVAs",
-   "canonicidade": "secundaria"
+   "canonicidade": "secundaria",
+   "semDivergenciaRegistrada": {
+    "fonte": "wp-hxh-1999",
+    "nota": "para em Yorknew em vez de inventar episódios, e as OVAs adaptam Greed Island; a fonte não registra mudanças de enredo"
+   }
   }
  ],
  "generos": [

@@ -9,7 +9,8 @@
     "ev-encontro-kaoru",
     "ev-hiruma",
     "ev-kanryu",
-    "ev-jine"
+    "ev-jine",
+    "ev-aoshi-derrotado"
    ],
    "fontes": [
     "wp-rk-personagens"
@@ -23,7 +24,13 @@
    "eventos": [
     "ev-shishio",
     "ev-aoiya",
-    "ev-shishio-morre"
+    "ev-shishio-morre",
+    "ev-senkaku",
+    "ev-rengoku",
+    "ev-anji",
+    "ev-usui",
+    "ev-henya",
+    "ev-kamatari"
    ],
    "fontes": [
     "wp-rk-personagens"
@@ -37,7 +44,14 @@
    "eventos": [
     "ev-jinchu",
     "ev-gein",
-    "ev-megumi-aizu"
+    "ev-megumi-aizu",
+    "ev-iwanbo",
+    "ev-inui",
+    "ev-otowa",
+    "ev-boneca",
+    "ev-vila-caida",
+    "ev-kujiranami",
+    "ev-heishin"
    ],
    "fontes": [
     "wp-rk-personagens"
@@ -49,6 +63,9 @@
    "ordem": 4,
    "obra": "manga",
    "eventos": [
+    "ev-kubota",
+    "ev-fuji-hokkaido",
+    "ev-anji-hakodate",
     "ev-ashitaro",
     "ev-hokkaido"
    ],

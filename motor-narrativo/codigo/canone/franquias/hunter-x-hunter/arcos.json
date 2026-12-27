@@ -8,7 +8,10 @@
    "eventos": [
     "ev-gon-parte",
     "ev-exame",
-    "ev-killua-reprova"
+    "ev-killua-reprova",
+    "ev-torre-truques",
+    "ev-placa-hisoka",
+    "ev-hanzo"
    ],
    "fontes": [
     "wp-hxh"
@@ -21,7 +24,10 @@
    "obra": "manga",
    "eventos": [
     "ev-mansao-zoldyck",
-    "ev-killua-sai"
+    "ev-killua-sai",
+    "ev-portao-teste",
+    "ev-silva-promessa",
+    "ev-gotoh"
    ],
    "fontes": [
     "wp-hxh"
@@ -34,7 +40,10 @@
    "obra": "manga",
    "eventos": [
     "ev-wing-nen",
-    "ev-gon-hisoka-arena"
+    "ev-gon-hisoka-arena",
+    "ev-gido",
+    "ev-kastro",
+    "ev-fita-ging"
    ],
    "fontes": [
     "wp-hxh"
@@ -47,7 +56,11 @@
    "obra": "manga",
    "eventos": [
     "ev-uvogin",
-    "ev-chrollo-selado"
+    "ev-chrollo-selado",
+    "ev-leilao",
+    "ev-gon-killua-presos",
+    "ev-zeno-silva",
+    "ev-profecia-hisoka"
    ],
    "fontes": [
     "wp-hxh"
@@ -60,7 +73,10 @@
    "obra": "manga",
    "eventos": [
     "ev-greed-island",
-    "ev-genthru"
+    "ev-genthru",
+    "ev-biscuit",
+    "ev-razor",
+    "ev-battera"
    ],
    "fontes": [
     "wp-hxh"
@@ -91,6 +107,7 @@
    "ordem": 7,
    "obra": "manga",
    "eventos": [
+    "ev-leorio-segundo",
     "ev-eleicao",
     "ev-alluka-cura",
     "ev-gon-ging",
@@ -106,6 +123,7 @@
    "ordem": 8,
    "obra": "manga",
    "eventos": [
+    "ev-zodiacos",
     "ev-expedicao",
     "ev-guerra-sucessao",
     "ev-chrollo-hisoka",

@@ -655,14 +655,14 @@
     "nome": "A jornada de Gon",
     "ancora": "obra",
     "primeiro": "Gon deixa a Ilha Baleia para fazer o Exame Hunter e encontrar o pai",
-    "eventos": 23
+    "eventos": 40
    },
    {
     "id": "era-continente",
     "nome": "A expedição ao Continente Negro",
     "ancora": "obra",
     "primeiro": "Beyond lidera a expedição de Kakin ao Continente Negro, com a Associação a bordo",
-    "eventos": 4
+    "eventos": 5
    }
   ]
  },
@@ -1360,14 +1360,14 @@
     "nome": "Era Meiji (1878)",
     "ancora": "obra",
     "primeiro": "em 1878 Kenshin vira andarilho e conhece Kaoru em Tóquio",
-    "eventos": 10
+    "eventos": 24
    },
    {
     "id": "era-hokkaido",
     "nome": "Arco de Hokkaido",
     "ancora": "obra",
     "primeiro": "Ashitarō sai da prisão com a espada Mugenjin",
-    "eventos": 2
+    "eventos": 5
    }
   ]
  },

@@ -751,6 +751,526 @@
     "wp-rk-personagens"
    ],
    "genero": "m"
+  },
+  {
+   "id": "geezer",
+   "nome": "o Velho (pai de Tomoe e Enishi)",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-rk-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "heishin",
+   "nome": "Woo Heishin",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-rk-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "amakusa",
+   "nome": "Amakusa Shōgo",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-rk-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "yatsume",
+   "nome": "Yatsume Mumyōi",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-rk-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "katsura",
+   "nome": "Katsura Kogorō",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-rk-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "tae",
+   "nome": "Sekihara Tae",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-rk-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "sae",
+   "nome": "Sekihara Sae",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-rk-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "tsubame",
+   "nome": "Sanjō Tsubame",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-rk-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "hannya",
+   "nome": "Han'nya",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-rk-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "shikijo",
+   "nome": "Shikijō",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-rk-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "hyottoko",
+   "nome": "Hyottoko",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-rk-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "beshimi",
+   "nome": "Beshimi",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-rk-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "okina",
+   "nome": "Okina",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-rk-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "kurojo",
+   "nome": "Kurojō",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-rk-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "shirojo",
+   "nome": "Shirojō",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-rk-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "masukami",
+   "nome": "Masukami",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-rk-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "omime",
+   "nome": "Ōmime",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-rk-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "yutaro",
+   "nome": "Tsukayama Yutarō",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-rk-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "yuzaemon",
+   "nome": "Tsukayama Yuzaemon",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-rk-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "okubo",
+   "nome": "Ōkubo Toshimichi",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-rk-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "kawaji",
+   "nome": "Kawaji Toshiyoshi",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-rk-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "tsunan",
+   "nome": "Tsukioka Tsunan",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-rk-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "tokio",
+   "nome": "Tokio",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-rk-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "sozo",
+   "nome": "Sagara Sōzō",
+   "papel": "lenda",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-rk-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "seiku",
+   "nome": "Arai Seikū",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-rk-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "shakku",
+   "nome": "Arai Shakkū",
+   "papel": "lenda",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-rk-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "iori",
+   "nome": "Arai Iori",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-rk-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "azusa",
+   "nome": "Azusa",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-rk-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "oguni",
+   "nome": "Oguni Gensai",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-rk-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "tani",
+   "nome": "Tani Jūsanrō",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-rk-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "yamagata",
+   "nome": "Yamagata Aritomo",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-rk-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "shura",
+   "nome": "Shura",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-rk-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "sayo",
+   "nome": "Lady Magdalia (Mutō Sayo)",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-rk-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "mishima",
+   "nome": "Mishima Eiji",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-rk-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "kiyosato",
+   "nome": "Kiyosato Akira",
+   "papel": "lenda",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-rk-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "takasugi",
+   "nome": "Takasugi Shinsaku",
+   "papel": "lenda",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-rk-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "kawakami",
+   "nome": "Kawakami Gensai",
+   "papel": "lenda",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-rk-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "yamazaki",
+   "nome": "Yamazaki Susumu",
+   "papel": "lenda",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-rk-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "shinya",
+   "nome": "Myōjin Shinya",
+   "papel": "lenda",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-rk-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "uramura",
+   "nome": "chefe Uramura",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-rk-personagens"
+   ],
+   "genero": "m"
   }
  ]
 }

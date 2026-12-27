@@ -2,6 +2,13 @@
 
 O estado autoritativo é `GRAFO_TAREFAS.json` e `REQUISITOS.json`, com dois programas: o legado (especificação mestra v6, 417 tarefas e 206 requisitos, concluído) e o programa MN (motor procedural local, desde 2026-12-24). Os números saem de `tools/desenvolvimento/calcular-progresso.mjs` (campo `porPrograma`); progresso é contado por **requisito satisfeito**, não por tarefa marcada. A reconciliação do legado (o que cada requisito tem de unidade, integração, efeito na geração e pendência) está em `docs/desenvolvimento/mn/RECONCILIACAO_LEGADO.md`.
 
+## Incremento 186 · 2026-12-27 · v5.85.0 · programa CA: 84/114 (Hunter x Hunter e Samurai X no nível aprofundado)
+
+- **E19 Hunter x Hunter**: 85 personagens e 48 eventos nos 8 arcos, pela lista de episódios de 2011 e pela lista de personagens; os animes de 1999 e de 2011 contam como continuidades sem divergência registrada.
+- **E34 Samurai X**: 77 personagens e 35 eventos nos 4 arcos; o anime tem eventos próprios. Usui morre pelo golpe de Saitō, não no ataque à Aoiya.
+- Ficaram sem fonte confiável por episódio: Yu Yu Hakusho e Overlord (as listas não têm resumos) e The Seven Deadly Sins (os resumos lidos traziam fatos que não batem com a obra; preferi não usar).
+- Suíte completa: 897 ok, 1 falha esperada. Controles do piloto inalterados.
+
 ## Incremento 185 · 2026-12-27 · v5.84.0 · programa CA: 82/114 (Jujutsu Kaisen aprofundado; glossário em português e original)
 
 - **E01 Jujutsu Kaisen**: 118 personagens e 81 eventos nos 12 arcos (temporadas 1 e 3, filme Jujutsu Kaisen 0, lista de personagens). A morte de Uraume saiu do evento da queda de Sukuna e virou evento próprio. Os romances ganharam dois contos, com as sinopses da editora como fonte.

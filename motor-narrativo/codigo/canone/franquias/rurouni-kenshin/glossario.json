@@ -35,6 +35,240 @@
    "fontes": [
     "wp-rk-personagens"
    ]
+  },
+  {
+   "id": "ishin-shishi",
+   "termo": "Ishin Shishi",
+   "original": "Ishin Shishi",
+   "def": "os patriotas a quem Kenshin servia como assassino",
+   "fontes": [
+    "wp-rk-personagens"
+   ]
+  },
+  {
+   "id": "juppongatana",
+   "termo": "Juppongatana",
+   "original": "Juppongatana",
+   "def": "os dez espadas de Shishio",
+   "fontes": [
+    "wp-rk-personagens"
+   ]
+  },
+  {
+   "id": "seis-camaradas",
+   "termo": "Seis Camaradas",
+   "original": "Six Comrades",
+   "def": "os aliados de Enishi no Jinchū",
+   "fontes": [
+    "wp-rk-personagens"
+   ]
+  },
+  {
+   "id": "jinchu-t",
+   "termo": "Jinchū",
+   "original": "Jinchū",
+   "def": "a vingança de Enishi",
+   "fontes": [
+    "wp-rk-personagens"
+   ]
+  },
+  {
+   "id": "oniwabanshu",
+   "termo": "Oniwabanshū",
+   "original": "Oniwabanshū",
+   "def": "o grupo de espiões de Aoshi e Misao",
+   "fontes": [
+    "wp-rk-personagens"
+   ]
+  },
+  {
+   "id": "aoiya",
+   "termo": "Aoiya",
+   "original": "Aoiya",
+   "def": "a hospedaria dos Oniwabanshū em Quioto",
+   "fontes": [
+    "wp-rk-personagens"
+   ]
+  },
+  {
+   "id": "rengoku-t",
+   "termo": "Rengoku",
+   "original": "Rengoku",
+   "def": "o navio de guerra de Shishio",
+   "fontes": [
+    "wp-rk-personagens"
+   ]
+  },
+  {
+   "id": "tres-camadas",
+   "termo": "Maestria das Três Camadas",
+   "original": "Mastery of Three Layers",
+   "def": "o golpe que Sanosuke cria contra Anji",
+   "fontes": [
+    "wp-rk-personagens"
+   ]
+  },
+  {
+   "id": "duas-camadas",
+   "termo": "Maestria das Duas Camadas",
+   "original": "Mastery of Two Layers",
+   "def": "a técnica base de Sanosuke",
+   "fontes": [
+    "wp-rk-personagens"
+   ]
+  },
+  {
+   "id": "vila-caida-t",
+   "termo": "Vila Caída",
+   "original": "Fallen Village",
+   "def": "onde Kenshin se esconde depois da falsa morte de Kaoru",
+   "fontes": [
+    "wp-rk-personagens"
+   ]
+  },
+  {
+   "id": "boneca-cadaver",
+   "termo": "boneca de cadáver",
+   "original": "corpse doll",
+   "def": "a falsa Kaoru feita por Gein",
+   "fontes": [
+    "wp-rk-personagens"
+   ]
+  },
+  {
+   "id": "kamiya-kasshin",
+   "termo": "Kamiya Kasshin-ryū",
+   "original": "Kamiya Kasshin-ryū",
+   "def": "o estilo de espada que não mata, do dojo de Kaoru",
+   "fontes": [
+    "wp-rk-personagens"
+   ]
+  },
+  {
+   "id": "hiten",
+   "termo": "Hiten Mitsurugi-ryū",
+   "original": "Hiten Mitsurugi-ryū",
+   "def": "o estilo de Kenshin e Hiko",
+   "fontes": [
+    "wp-rk-personagens"
+   ]
+  },
+  {
+   "id": "shinko-ryu",
+   "termo": "Shinko-ryū",
+   "original": "Shinko-ryū",
+   "def": "a facção de Raijūta no anime",
+   "fontes": [
+    "wp-rk-personagens"
+   ]
+  },
+  {
+   "id": "mugenjin",
+   "termo": "Mugenjin",
+   "original": "Mugenjin",
+   "def": "a espada de Ashitarō",
+   "fontes": [
+    "wp-rk-personagens"
+   ]
+  },
+  {
+   "id": "bakumatsu",
+   "termo": "Bakumatsu",
+   "original": "Bakumatsu",
+   "def": "o fim do xogunato",
+   "fontes": [
+    "wp-rk-personagens"
+   ]
+  },
+  {
+   "id": "meiji",
+   "termo": "era Meiji",
+   "original": "Meiji",
+   "def": "o tempo da história",
+   "fontes": [
+    "wp-rk-personagens"
+   ]
+  },
+  {
+   "id": "hokkaido-t",
+   "termo": "Hokkaidō",
+   "original": "Hokkaidō",
+   "def": "o norte para onde vai a última jornada",
+   "fontes": [
+    "wp-rk-personagens"
+   ]
+  },
+  {
+   "id": "hakodate",
+   "termo": "Hakodate",
+   "original": "Hakodate",
+   "def": "a cidade para onde Anji é levado",
+   "fontes": [
+    "wp-rk-personagens"
+   ]
+  },
+  {
+   "id": "aizu",
+   "termo": "Aizu",
+   "original": "Aizu",
+   "def": "para onde Megumi volta",
+   "fontes": [
+    "wp-rk-personagens"
+   ]
+  },
+  {
+   "id": "toba-fushimi",
+   "termo": "Toba–Fushimi",
+   "original": "Toba–Fushimi",
+   "def": "a batalha da guerra Boshin",
+   "fontes": [
+    "wp-rk-personagens"
+   ]
+  },
+  {
+   "id": "kanryu-opio",
+   "termo": "ópio de Kanryū",
+   "original": "opium",
+   "def": "o negócio de que Megumi foge",
+   "fontes": [
+    "wp-rk-personagens"
+   ]
+  },
+  {
+   "id": "manopla",
+   "termo": "manopla",
+   "original": "gauntlet",
+   "def": "a arma de Inui Banjin",
+   "fontes": [
+    "wp-rk-personagens"
+   ]
+  },
+  {
+   "id": "lanca-granadas",
+   "termo": "lança-granadas",
+   "original": "grenade launcher",
+   "def": "o braço de Kujiranami",
+   "fontes": [
+    "wp-rk-personagens"
+   ]
+  },
+  {
+   "id": "dinamite",
+   "termo": "dinamite",
+   "original": "dynamite",
+   "def": "a arma de Henya",
+   "fontes": [
+    "wp-rk-personagens"
+   ]
+  },
+  {
+   "id": "cruz-cicatriz",
+   "termo": "cicatriz em cruz",
+   "original": "cross-shaped scar",
+   "def": "a marca no rosto de Kenshin",
+   "fontes": [
+    "wp-rk-personagens"
+   ]
   }
  ]
 }

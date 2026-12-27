@@ -55,6 +55,13 @@
    "fontes": [
     "wp-rk-personagens"
    ]
+  },
+  {
+   "id": "vila-caida",
+   "nome": "Vila Caída",
+   "fontes": [
+    "wp-rk-personagens"
+   ]
   }
  ]
 }

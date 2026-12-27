@@ -22,7 +22,7 @@ Níveis: **A** núcleo (o mínimo para a franquia ser usável), **B** aprofundad
 | Fullmetal Alchemist | completo | completo | — | 74 | 46 | 7 |
 | Hell's Paradise (Jigokuraku) | completo | 1/4 | — | 38 | 9 | 3 |
 | Highschool of the Dead | completo | completo | — | 23 | 22 | 4 |
-| Hunter x Hunter | completo | 0/4 | — | 56 | 30 | 8 |
+| Hunter x Hunter | completo | completo | — | 85 | 48 | 8 |
 | InuYasha | completo | 0/4 | — | 51 | 18 | 5 |
 | JoJo's Bizarre Adventure | completo | 0/4 | — | 74 | 30 | 9 |
 | Jujutsu Kaisen | completo | completo | — | 118 | 81 | 12 |
@@ -38,7 +38,7 @@ Níveis: **A** núcleo (o mínimo para a franquia ser usável), **B** aprofundad
 | Pokémon | completo | 0/4 | completo | 62 | 32 | 19 |
 | Prison School | completo | 1/4 | — | 16 | 12 | 5 |
 | Rosario + Vampire | completo | completo | — | 56 | 25 | 4 |
-| Rurouni Kenshin (Samurai X) | completo | 0/4 | — | 37 | 15 | 4 |
+| Rurouni Kenshin (Samurai X) | completo | completo | — | 77 | 35 | 4 |
 | Sakamoto Days | completo | completo | — | 64 | 25 | 4 |
 | Sekirei | completo | 0/4 | — | 41 | 11 | 5 |
 | Spy x Family | completo | completo | — | 51 | 36 | 6 |
@@ -56,7 +56,6 @@ Níveis: **A** núcleo (o mínimo para a franquia ser usável), **B** aprofundad
 - **Digimon**: B: elenco nomeado da fonte (50 de 120); B: arcos com pelo menos 5 eventos (0 de 8); B: continuidades secundárias com eventos marcados ou sem divergência registrada na fonte (1 de 8); B: glossário (5 de 30)
 - **Dragon Ball**: B: elenco nomeado da fonte (68 de 80); B: arcos com pelo menos 5 eventos (2 de 15); B: continuidades secundárias com eventos marcados ou sem divergência registrada na fonte (0 de 1); B: glossário (8 de 30)
 - **Hell's Paradise (Jigokuraku)**: B: arcos com pelo menos 5 eventos (0 de 3); B: continuidades secundárias com eventos marcados ou sem divergência registrada na fonte (0 de 1); B: glossário (4 de 30)
-- **Hunter x Hunter**: B: elenco nomeado da fonte (56 de 80); B: arcos com pelo menos 5 eventos (1 de 8); B: continuidades secundárias com eventos marcados ou sem divergência registrada na fonte (0 de 2); B: glossário (6 de 30)
 - **InuYasha**: B: elenco nomeado da fonte (51 de 90); B: arcos com pelo menos 5 eventos (1 de 5); B: continuidades secundárias com eventos marcados ou sem divergência registrada na fonte (1 de 2); B: glossário (4 de 30)
 - **JoJo's Bizarre Adventure**: B: elenco nomeado da fonte (74 de 120); B: arcos com pelo menos 5 eventos (0 de 9); B: continuidades secundárias com eventos marcados ou sem divergência registrada na fonte (1 de 2); B: glossário (4 de 30)
 - **Lord of the Mysteries**: B: elenco nomeado da fonte (44 de 100); B: arcos com pelo menos 5 eventos (1 de 3); B: continuidades secundárias com eventos marcados ou sem divergência registrada na fonte (0 de 1); B: glossário (5 de 30)
@@ -69,7 +68,6 @@ Níveis: **A** núcleo (o mínimo para a franquia ser usável), **B** aprofundad
 - **Overlord**: B: elenco nomeado da fonte (65 de 120); B: arcos com pelo menos 5 eventos (0 de 6); B: continuidades secundárias com eventos marcados ou sem divergência registrada na fonte (0 de 1); B: glossário (4 de 30)
 - **Pokémon**: B: elenco nomeado da fonte (62 de 120); B: arcos com pelo menos 5 eventos (0 de 19); B: continuidades secundárias com eventos marcados ou sem divergência registrada na fonte (1 de 2); B: glossário (8 de 30)
 - **Prison School**: B: arcos com pelo menos 5 eventos (0 de 5); B: continuidades secundárias com eventos marcados ou sem divergência registrada na fonte (0 de 2); B: glossário (3 de 30)
-- **Rurouni Kenshin (Samurai X)**: B: elenco nomeado da fonte (37 de 80); B: arcos com pelo menos 5 eventos (0 de 4); B: continuidades secundárias com eventos marcados ou sem divergência registrada na fonte (0 de 1); B: glossário (4 de 30)
 - **Sekirei**: B: elenco nomeado da fonte (41 de 60); B: arcos com pelo menos 5 eventos (0 de 5); B: continuidades secundárias com eventos marcados ou sem divergência registrada na fonte (0 de 1); B: glossário (4 de 30)
 - **Yu-Gi-Oh!**: B: elenco nomeado da fonte (41 de 150); B: arcos com pelo menos 5 eventos (0 de 8); B: continuidades secundárias com eventos marcados ou sem divergência registrada na fonte (1 de 8); B: glossário (5 de 30)
 - **Yu Yu Hakusho**: B: elenco nomeado da fonte (43 de 80); B: arcos com pelo menos 5 eventos (0 de 7); B: continuidades secundárias com eventos marcados ou sem divergência registrada na fonte (0 de 3); B: glossário (4 de 30)

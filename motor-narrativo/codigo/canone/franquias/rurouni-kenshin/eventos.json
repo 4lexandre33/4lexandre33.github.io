@@ -218,13 +218,7 @@
     "invasao",
     "treino-de-montanha"
    ],
-   "muda": [
-    {
-     "personagem": "usui",
-     "campo": "vivo",
-     "valor": false
-    }
-   ],
+   "muda": [],
    "fontes": [
     "wp-rk-personagens"
    ],
@@ -301,17 +295,15 @@
   },
   {
    "id": "ev-gein",
-   "titulo": "Aoshi mata Gein; Kujiranami e Otowa são derrotados e presos",
+   "titulo": "Aoshi mata Gein depois que ele revela onde está a Kaoru de verdade",
    "ordem": 31,
    "era": "era-meiji",
    "participantes": [
     "aoshi",
-    "gein",
-    "kujiranami",
-    "otowa"
+    "gein"
    ],
    "causas": [
-    "ev-jinchu"
+    "ev-boneca"
    ],
    "gatilhos": [
     "grupo-dividido"
@@ -349,6 +341,451 @@
    ],
    "arco": "arco-jinchu",
    "lugar": "aizu"
+  },
+  {
+   "id": "ev-aoshi-derrotado",
+   "titulo": "na mansão de Kanryū, Kenshin vence Aoshi",
+   "ordem": 12.5,
+   "era": "era-meiji",
+   "participantes": [
+    "kenshin",
+    "aoshi"
+   ],
+   "causas": [
+    "ev-kanryu"
+   ],
+   "gatilhos": [
+    "desafio-de-rival"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-rk-personagens"
+   ],
+   "arco": "arco-toquio",
+   "lugar": "mansao-kanryu"
+  },
+  {
+   "id": "ev-senkaku",
+   "titulo": "Kenshin vence Senkaku forçando-o além dos limites até a perna dele quebrar",
+   "ordem": 19.5,
+   "era": "era-meiji",
+   "participantes": [
+    "kenshin",
+    "senkaku"
+   ],
+   "causas": [
+    "ev-jine"
+   ],
+   "gatilhos": [
+    "derrota-esmagadora"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-rk-personagens"
+   ],
+   "arco": "arco-quioto"
+  },
+  {
+   "id": "ev-rengoku",
+   "titulo": "Sanosuke destrói com bombas o Rengoku, o navio de Hōji",
+   "ordem": 20.5,
+   "era": "era-meiji",
+   "participantes": [
+    "sanosuke",
+    "hoji"
+   ],
+   "causas": [
+    "ev-shishio"
+   ],
+   "gatilhos": [
+    "ataque-surpresa"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-rk-personagens"
+   ],
+   "arco": "arco-quioto"
+  },
+  {
+   "id": "ev-anji",
+   "titulo": "Sanosuke cria a Maestria das Três Camadas, e Anji cai de joelhos",
+   "ordem": 21.2,
+   "era": "era-meiji",
+   "participantes": [
+    "sanosuke",
+    "anji"
+   ],
+   "causas": [
+    "ev-aoiya"
+   ],
+   "gatilhos": [
+    "encontro-com-mentor",
+    "desafio-de-rival"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-rk-personagens"
+   ],
+   "arco": "arco-quioto"
+  },
+  {
+   "id": "ev-usui",
+   "titulo": "o golpe de Saitō mata Usui",
+   "ordem": 21.4,
+   "era": "era-meiji",
+   "participantes": [
+    "saito",
+    "usui"
+   ],
+   "causas": [
+    "ev-aoiya"
+   ],
+   "gatilhos": [
+    "derrota-esmagadora"
+   ],
+   "muda": [
+    {
+     "personagem": "usui",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-rk-personagens"
+   ],
+   "arco": "arco-quioto"
+  },
+  {
+   "id": "ev-henya",
+   "titulo": "Yahiko vence Henya planando numa porta de papel lançada pela dinamite dele",
+   "ordem": 21.6,
+   "era": "era-meiji",
+   "participantes": [
+    "yahiko",
+    "henya"
+   ],
+   "causas": [
+    "ev-aoiya"
+   ],
+   "gatilhos": [
+    "amadurecimento"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-rk-personagens"
+   ],
+   "arco": "arco-quioto"
+  },
+  {
+   "id": "ev-kamatari",
+   "titulo": "Kaoru e Misao vencem Kamatari juntas",
+   "ordem": 21.8,
+   "era": "era-meiji",
+   "participantes": [
+    "kaoru",
+    "misao",
+    "kamatari"
+   ],
+   "causas": [
+    "ev-aoiya"
+   ],
+   "gatilhos": [
+    "proposta-de-alianca"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-rk-personagens"
+   ],
+   "arco": "arco-quioto"
+  },
+  {
+   "id": "ev-iwanbo",
+   "titulo": "Kenshin vence Iwanbō enfiando destroços nas engrenagens dele",
+   "ordem": 30.2,
+   "era": "era-meiji",
+   "participantes": [
+    "kenshin",
+    "iwanbo"
+   ],
+   "causas": [
+    "ev-jinchu"
+   ],
+   "gatilhos": [
+    "derrota-esmagadora"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-rk-personagens"
+   ],
+   "arco": "arco-jinchu",
+   "lugar": "dojo-kamiya"
+  },
+  {
+   "id": "ev-inui",
+   "titulo": "Sanosuke vence Inui Banjin com a Maestria das Duas Camadas, e as duas manoplas se quebram",
+   "ordem": 30.4,
+   "era": "era-meiji",
+   "participantes": [
+    "sanosuke",
+    "banjin"
+   ],
+   "causas": [
+    "ev-jinchu"
+   ],
+   "gatilhos": [
+    "desafio-de-rival"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-rk-personagens"
+   ],
+   "arco": "arco-jinchu"
+  },
+  {
+   "id": "ev-otowa",
+   "titulo": "Yahiko vence Otowa",
+   "ordem": 30.5,
+   "era": "era-meiji",
+   "participantes": [
+    "yahiko",
+    "otowa"
+   ],
+   "causas": [
+    "ev-jinchu"
+   ],
+   "gatilhos": [
+    "amadurecimento"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-rk-personagens"
+   ],
+   "arco": "arco-jinchu"
+  },
+  {
+   "id": "ev-boneca",
+   "titulo": "Gein faz uma boneca do cadáver de Kaoru para Kenshin acreditar que Enishi a matou",
+   "ordem": 30.6,
+   "era": "era-meiji",
+   "participantes": [
+    "gein",
+    "kenshin",
+    "enishi"
+   ],
+   "causas": [
+    "ev-jinchu"
+   ],
+   "gatilhos": [
+    "morte-do-amor",
+    "rurouni-kenshin:vinganca-de-enishi"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-rk-personagens"
+   ],
+   "arco": "arco-jinchu",
+   "lugar": "dojo-kamiya"
+  },
+  {
+   "id": "ev-vila-caida",
+   "titulo": "na Vila Caída, o Velho tira Kenshin da depressão; depois se revela pai de Tomoe e Enishi",
+   "ordem": 30.8,
+   "era": "era-meiji",
+   "participantes": [
+    "geezer",
+    "kenshin"
+   ],
+   "causas": [
+    "ev-boneca"
+   ],
+   "gatilhos": [
+    "encontro-com-mentor",
+    "segredo-de-familia"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-rk-personagens"
+   ],
+   "arco": "arco-jinchu",
+   "lugar": "vila-caida"
+  },
+  {
+   "id": "ev-kujiranami",
+   "titulo": "Kenshin corta o lança-granadas de Kujiranami, e Yahiko o convence a se render",
+   "ordem": 31.5,
+   "era": "era-meiji",
+   "participantes": [
+    "kenshin",
+    "kujiranami",
+    "yahiko"
+   ],
+   "causas": [
+    "ev-gein"
+   ],
+   "gatilhos": [
+    "negociacao"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-rk-personagens"
+   ],
+   "arco": "arco-jinchu"
+  },
+  {
+   "id": "ev-heishin",
+   "titulo": "Kenshin impede Enishi de matar Heishin; Enishi, quebrado, termina na Vila Caída ao lado do Velho",
+   "ordem": 31.8,
+   "era": "era-meiji",
+   "participantes": [
+    "kenshin",
+    "enishi",
+    "heishin",
+    "geezer"
+   ],
+   "causas": [
+    "ev-gein"
+   ],
+   "gatilhos": [
+    "inimigo-ferido-a-merce"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-rk-personagens"
+   ],
+   "arco": "arco-jinchu",
+   "lugar": "vila-caida"
+  },
+  {
+   "id": "ev-kubota",
+   "titulo": "Kubota segue a pista de Ashitarō",
+   "ordem": 40.5,
+   "era": "era-hokkaido",
+   "participantes": [
+    "asahi",
+    "ashitaro"
+   ],
+   "causas": [
+    "ev-ashitaro"
+   ],
+   "gatilhos": [
+    "cacada"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-rk-personagens"
+   ],
+   "arco": "arco-hokkaido",
+   "lugar": "hokkaido"
+  },
+  {
+   "id": "ev-fuji-hokkaido",
+   "titulo": "Fuji é mandado para Hokkaidō",
+   "ordem": 40.6,
+   "era": "era-hokkaido",
+   "participantes": [
+    "fuji"
+   ],
+   "causas": [
+    "ev-ashitaro"
+   ],
+   "gatilhos": [
+    "volta-para-casa"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-rk-personagens"
+   ],
+   "arco": "arco-hokkaido",
+   "lugar": "hokkaido"
+  },
+  {
+   "id": "ev-anji-hakodate",
+   "titulo": "Anji é transferido para Hakodate",
+   "ordem": 40.7,
+   "era": "era-hokkaido",
+   "participantes": [
+    "anji"
+   ],
+   "causas": [
+    "ev-ashitaro"
+   ],
+   "gatilhos": [
+    "volta-para-casa"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-rk-personagens"
+   ],
+   "arco": "arco-hokkaido",
+   "lugar": "hokkaido"
+  },
+  {
+   "id": "ev-anime-raijuta",
+   "titulo": "no primeiro anime, Raijūta é um assassino de verdade e sua facção planeja um golpe contra o governo Meiji",
+   "ordem": 13.5,
+   "era": "era-meiji",
+   "participantes": [
+    "raijuta"
+   ],
+   "causas": [
+    "ev-jine"
+   ],
+   "gatilhos": [
+    "traicao-da-organizacao"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-rk-personagens"
+   ],
+   "cont": "anime"
+  },
+  {
+   "id": "ev-anime-senkaku",
+   "titulo": "no anime, Senkaku foge e é morto por Seta Sōjirō",
+   "ordem": 19.7,
+   "era": "era-meiji",
+   "participantes": [
+    "senkaku",
+    "sojiro"
+   ],
+   "causas": [
+    "ev-senkaku"
+   ],
+   "gatilhos": [
+    "derrota-esmagadora"
+   ],
+   "muda": [
+    {
+     "personagem": "senkaku",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-rk-personagens"
+   ],
+   "cont": "anime"
+  },
+  {
+   "id": "ev-anime-cho",
+   "titulo": "no anime, Chō ataca Amakusa e é derrotado",
+   "ordem": 23.5,
+   "era": "era-meiji",
+   "participantes": [
+    "cho",
+    "amakusa"
+   ],
+   "causas": [
+    "ev-shishio-morre"
+   ],
+   "gatilhos": [
+    "derrota-esmagadora"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-rk-personagens"
+   ],
+   "cont": "anime"
   },
   {
    "id": "ev-ashitaro",

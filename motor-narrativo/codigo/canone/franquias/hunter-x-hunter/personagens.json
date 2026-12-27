@@ -1367,6 +1367,383 @@
     "wp-hxh"
    ],
    "genero": "f"
+  },
+  {
+   "id": "pike",
+   "nome": "Pike",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-hxh-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "boki",
+   "nome": "Boki",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-hxh-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "ortho",
+   "nome": "irmãos Ortho",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-hxh-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "satotz",
+   "nome": "Satotz",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-hxh-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "buhara",
+   "nome": "Buhara",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-hxh-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "menchi",
+   "nome": "Menchi",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-hxh-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "lippo",
+   "nome": "Lippo",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-hxh-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "beans",
+   "nome": "Beans",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-hxh-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "pokkle",
+   "nome": "Pokkle",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-hxh-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "tserriednich",
+   "nome": "Tserriednich Hui Guo Rou",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-hxh-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "tonpa",
+   "nome": "Tonpa",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-hxh-2011-episodios"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "majitani",
+   "nome": "Majitani",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-hxh-2011-episodios"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "bodoro",
+   "nome": "Bodoro",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-hxh-2011-episodios"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "gido",
+   "nome": "Gido",
+   "papel": "rival",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-hxh-2011-episodios"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "kastro",
+   "nome": "Kastro",
+   "papel": "rival",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-hxh-2011-episodios"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "zushi",
+   "nome": "Zushi",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-hxh-2011-episodios"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "canary",
+   "nome": "Canary",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-hxh-2011-episodios"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "gotoh",
+   "nome": "Gotoh",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-hxh-2011-episodios"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "zebro",
+   "nome": "Zebro",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-hxh-2011-episodios"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "melody",
+   "nome": "Melody",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-hxh-2011-episodios"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "razor",
+   "nome": "Razor",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-hxh-2011-episodios"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "tsezguerra",
+   "nome": "Tsezguerra",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-hxh-2011-episodios"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "battera",
+   "nome": "Battera",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-hxh-2011-episodios"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "binolt",
+   "nome": "Binolt",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-hxh-2011-episodios"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "goreinu",
+   "nome": "Goreinu",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-hxh-2011-episodios"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "sadaso",
+   "nome": "Sadaso",
+   "papel": "rival",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-hxh-2011-episodios"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "riehlvelt",
+   "nome": "Riehlvelt",
+   "papel": "rival",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-hxh-2011-episodios"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "leroute",
+   "nome": "Leroute",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-hxh-2011-episodios"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "ponzu",
+   "nome": "Ponzu",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-hxh-2011-episodios"
+   ],
+   "genero": "f"
   }
  ]
 }

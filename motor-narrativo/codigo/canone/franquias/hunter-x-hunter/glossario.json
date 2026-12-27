@@ -53,6 +53,222 @@
    "fontes": [
     "wp-hxh-personagens"
    ]
+  },
+  {
+   "id": "nen-quatro",
+   "termo": "quatro princípios",
+   "original": "four principles",
+   "def": "a base do Nen: Ten, Zetsu, Ren e Hatsu",
+   "fontes": [
+    "wp-hxh-personagens"
+   ]
+  },
+  {
+   "id": "ren",
+   "termo": "Ren",
+   "original": "Ren",
+   "def": "a técnica de intensificar a aura",
+   "fontes": [
+    "wp-hxh-personagens"
+   ]
+  },
+  {
+   "id": "ko",
+   "termo": "Ko",
+   "original": "Ko",
+   "def": "concentrar toda a aura num ponto",
+   "fontes": [
+    "wp-hxh-personagens"
+   ]
+  },
+  {
+   "id": "ken",
+   "termo": "Ken",
+   "original": "Ken",
+   "def": "a defesa de aura no corpo inteiro",
+   "fontes": [
+    "wp-hxh-personagens"
+   ]
+  },
+  {
+   "id": "ryu",
+   "termo": "Ryu",
+   "original": "Ryu",
+   "def": "mover a aura entre ataque e defesa",
+   "fontes": [
+    "wp-hxh-personagens"
+   ]
+  },
+  {
+   "id": "shu",
+   "termo": "Shu",
+   "original": "Shu",
+   "def": "estender a aura a um objeto",
+   "fontes": [
+    "wp-hxh-personagens"
+   ]
+  },
+  {
+   "id": "jajanken",
+   "termo": "Jajanken",
+   "original": "Jajanken",
+   "def": "a técnica de pedra, papel e tesoura de Gon",
+   "fontes": [
+    "wp-hxh-personagens"
+   ]
+  },
+  {
+   "id": "bungee",
+   "termo": "Bungee Gum",
+   "original": "Bungee Gum",
+   "def": "a aura de Hisoka, elástica e grudenta",
+   "fontes": [
+    "wp-hxh-personagens"
+   ]
+  },
+  {
+   "id": "trupe-fantasma-t",
+   "termo": "Trupe Fantasma",
+   "original": "Phantom Troupe",
+   "def": "o bando de ladrões de Chrollo",
+   "fontes": [
+    "wp-hxh-personagens"
+   ]
+  },
+  {
+   "id": "bestas-sombras",
+   "termo": "Bestas das Sombras",
+   "original": "Shadow Beasts",
+   "def": "os guardas da máfia em Yorknew",
+   "fontes": [
+    "wp-hxh-personagens"
+   ]
+  },
+  {
+   "id": "torre-truques",
+   "termo": "Torre dos Truques",
+   "original": "Trick Tower",
+   "def": "a terceira fase do Exame",
+   "fontes": [
+    "wp-hxh-personagens"
+   ]
+  },
+  {
+   "id": "ilha-zevil",
+   "termo": "Ilha Zevil",
+   "original": "Zevil Island",
+   "def": "a fase das placas",
+   "fontes": [
+    "wp-hxh-personagens"
+   ]
+  },
+  {
+   "id": "portao-teste",
+   "termo": "Portão do Teste",
+   "original": "Testing Gate",
+   "def": "a entrada da casa Zoldyck",
+   "fontes": [
+    "wp-hxh-personagens"
+   ]
+  },
+  {
+   "id": "arena-t",
+   "termo": "Arena Celestial",
+   "original": "Heavens Arena",
+   "def": "a torre de lutas",
+   "fontes": [
+    "wp-hxh-personagens"
+   ]
+  },
+  {
+   "id": "andar-200",
+   "termo": "200º andar",
+   "original": "200th floor",
+   "def": "onde começam as lutas de Nen",
+   "fontes": [
+    "wp-hxh-personagens"
+   ]
+  },
+  {
+   "id": "greed-island-t",
+   "termo": "Greed Island",
+   "original": "Greed Island",
+   "def": "o jogo de Nen criado por Ging",
+   "fontes": [
+    "wp-hxh-personagens"
+   ]
+  },
+  {
+   "id": "cartas-restritas",
+   "termo": "cartas de espaço restrito",
+   "original": "restricted slot cards",
+   "def": "as 99 cartas que vencem o jogo",
+   "fontes": [
+    "wp-hxh-personagens"
+   ]
+  },
+  {
+   "id": "zodiacos-t",
+   "termo": "Zodíacos",
+   "original": "Zodiacs",
+   "def": "os doze conselheiros da Associação",
+   "fontes": [
+    "wp-hxh-personagens"
+   ]
+  },
+  {
+   "id": "baleia-negra",
+   "termo": "Baleia Negra",
+   "original": "Black Whale",
+   "def": "o navio da expedição de Kakin",
+   "fontes": [
+    "wp-hxh-personagens"
+   ]
+  },
+  {
+   "id": "kakin",
+   "termo": "Kakin",
+   "original": "Kakin",
+   "def": "o reino que patrocina a expedição",
+   "fontes": [
+    "wp-hxh-personagens"
+   ]
+  },
+  {
+   "id": "v5",
+   "termo": "V5",
+   "original": "V5",
+   "def": "as cinco grandes nações que contratam os Zodíacos",
+   "fontes": [
+    "wp-hxh-personagens"
+   ]
+  },
+  {
+   "id": "licenca",
+   "termo": "licença Hunter",
+   "original": "Hunter License",
+   "def": "o cartão que Gon penhora em Yorknew",
+   "fontes": [
+    "wp-hxh-personagens"
+   ]
+  },
+  {
+   "id": "navegadores",
+   "termo": "Navegadores",
+   "original": "Navigators",
+   "def": "os guias que levam os candidatos ao local do Exame",
+   "fontes": [
+    "wp-hxh-personagens"
+   ]
+  },
+  {
+   "id": "pioes",
+   "termo": "Piões Dançantes",
+   "original": "Dancing Tops",
+   "def": "a técnica de Gido",
+   "fontes": [
+    "wp-hxh-personagens"
+   ]
   }
  ]
 }
