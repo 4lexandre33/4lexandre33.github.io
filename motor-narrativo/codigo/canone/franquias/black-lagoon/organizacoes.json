@@ -1,0 +1,81 @@
+{
+ "organizacoes": [
+  {
+   "id": "lagoon",
+   "nome": "Lagoon Company",
+   "lideres": [
+    "dutch"
+   ],
+   "fontes": [
+    "wp-black-lagoon-personagens"
+   ]
+  },
+  {
+   "id": "hotel-moscow",
+   "nome": "Hotel Moscow",
+   "lideres": [
+    "balalaika"
+   ],
+   "fontes": [
+    "wp-black-lagoon-personagens"
+   ]
+  },
+  {
+   "id": "triade",
+   "nome": "Tríade (San Ho Yan)",
+   "lideres": [
+    "chang"
+   ],
+   "fontes": [
+    "wp-black-lagoon-personagens"
+   ]
+  },
+  {
+   "id": "rip-off",
+   "nome": "Igreja da Violência",
+   "lideres": [
+    "yolanda"
+   ],
+   "fontes": [
+    "wp-black-lagoon-personagens"
+   ]
+  },
+  {
+   "id": "lovelace",
+   "nome": "família Lovelace",
+   "lideres": [
+    "garcia"
+   ],
+   "fontes": [
+    "wp-black-lagoon-personagens"
+   ]
+  },
+  {
+   "id": "washimine",
+   "nome": "clã Washimine",
+   "lideres": [
+    "yukio"
+   ],
+   "fontes": [
+    "wp-black-lagoon-personagens"
+   ]
+  },
+  {
+   "id": "asahi",
+   "nome": "Asahi Industries",
+   "fontes": [
+    "wp-black-lagoon-personagens"
+   ]
+  },
+  {
+   "id": "cia",
+   "nome": "CIA",
+   "lideres": [
+    "eda"
+   ],
+   "fontes": [
+    "wp-black-lagoon-personagens"
+   ]
+  }
+ ]
+}

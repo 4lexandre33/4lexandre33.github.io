@@ -1,0 +1,314 @@
+{
+ "personagens": [
+  {
+   "id": "kazuya",
+   "nome": "Kazuya Aoi",
+   "papel": "protagonista",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "genetics"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "freezing",
+     "sistema": "estigmas"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "parceira",
+     "id": "satellizer"
+    },
+    {
+     "rel": "avô",
+     "id": "gengo"
+    }
+   ],
+   "fontes": [
+    "wp-freezing"
+   ],
+   "tracos": [
+    "Limiter da West Genetics, cuja irmã falecida era Pandora"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "satellizer",
+   "nome": "Satellizer el Bridget",
+   "papel": "protagonista",
+   "especie": "pandora",
+   "afiliacoes": [
+    {
+     "org": "genetics"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Estigmas",
+     "sistema": "estigmas"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "parceiro",
+     "id": "kazuya"
+    },
+    {
+     "rel": "irmão",
+     "id": "louis"
+    }
+   ],
+   "fontes": [
+    "wp-freezing"
+   ],
+   "tracos": [
+    "Pandora conhecida como \"Rainha Intocável\""
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "rana",
+   "nome": "Rana Linchen",
+   "papel": "rival",
+   "especie": "pandora",
+   "afiliacoes": [
+    {
+     "org": "genetics"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-freezing"
+   ],
+   "tracos": [
+    "rival de Satellizer, acha que Kazuya é sua alma gêmea"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "amelia",
+   "nome": "Amelia Evans",
+   "papel": "vilã",
+   "especie": "pandora",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "Estigmas",
+     "sistema": "estigmas"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-freezing"
+   ],
+   "tracos": [
+    "E-Pandora que lidera a rebelião no Alasca"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "gengo",
+   "nome": "Gengo Aoi",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "projeto-gengo"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "ciência",
+     "sistema": "estigmas"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-freezing"
+   ],
+   "tracos": [
+    "avô de Kazuya, dono de um projeto de Pandoras"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "kazuha",
+   "nome": "Kazuha Aoi",
+   "papel": "neutra",
+   "especie": "pandora",
+   "afiliacoes": [
+    {
+     "org": "genetics"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Estigmas",
+     "sistema": "estigmas"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-freezing"
+   ],
+   "tracos": [
+    "protagonista de Zero, no segundo ano da West Genetics"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "chiffon",
+   "nome": "Chiffon Fairchild",
+   "papel": "neutra",
+   "especie": "pandora",
+   "afiliacoes": [
+    {
+     "org": "genetics"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-freezing"
+   ],
+   "tracos": [
+    "de First Chronicle, depois presidente do conselho estudantil"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "ticy",
+   "nome": "Ticy Phenyl",
+   "papel": "neutra",
+   "especie": "pandora",
+   "afiliacoes": [
+    {
+     "org": "genetics"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Estigmas",
+     "sistema": "estigmas"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-freezing"
+   ],
+   "tracos": [
+    "depois vice-presidente do conselho"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "yumi",
+   "nome": "Yumi Kim",
+   "papel": "neutra",
+   "especie": "pandora",
+   "afiliacoes": [
+    {
+     "org": "genetics"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-freezing"
+   ],
+   "tracos": [
+    "de Zero"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "elize",
+   "nome": "Elize Schmitz",
+   "papel": "neutra",
+   "especie": "pandora",
+   "afiliacoes": [
+    {
+     "org": "genetics"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-freezing"
+   ],
+   "tracos": [
+    "companheira de Kazuha Aoi em Zero"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "louis",
+   "nome": "Louis",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-freezing"
+   ],
+   "tracos": [
+    "irmão de Satellizer"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "arcadia",
+   "nome": "Arcadia 01 (Filha de Cassandra)",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-freezing"
+   ],
+   "tracos": [
+    "desperta da estase em resposta ao poder do irmão"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "elizabeth",
+   "nome": "Elizabeth",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "genetics"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-freezing"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "cleo",
+   "nome": "Cleo Brand",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "genetics"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-freezing"
+   ],
+   "genero": "f"
+  }
+ ]
+}

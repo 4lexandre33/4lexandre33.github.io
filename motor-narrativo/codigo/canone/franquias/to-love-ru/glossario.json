@@ -1,0 +1,274 @@
+{
+ "termos": [
+  {
+   "id": "deviluke-t",
+   "termo": "Deviluke",
+   "original": "Deviluke",
+   "def": "o planeta de Lala",
+   "fontes": [
+    "wp-to-love-ru-personagens"
+   ]
+  },
+  {
+   "id": "d-dial",
+   "termo": "D-Dial",
+   "original": "D-Dial",
+   "def": "aparelho de onde Lala tira as invenções",
+   "fontes": [
+    "wp-to-love-ru-personagens"
+   ]
+  },
+  {
+   "id": "golden-darkness-t",
+   "termo": "Golden Darkness",
+   "original": "Golden Darkness",
+   "def": "o codinome de Yami",
+   "fontes": [
+    "wp-to-love-ru-personagens"
+   ]
+  },
+  {
+   "id": "darkness-t",
+   "termo": "Darkness",
+   "original": "Darkness",
+   "def": "a transformação ligada a Yami",
+   "fontes": [
+    "wp-to-love-ru"
+   ]
+  },
+  {
+   "id": "psycho-dive",
+   "termo": "Psycho Dive",
+   "original": "Psycho Dive",
+   "def": "o controle mental de Mea",
+   "fontes": [
+    "wp-to-love-ru-personagens"
+   ]
+  },
+  {
+   "id": "materia-escura",
+   "termo": "matéria escura",
+   "original": "dark matter",
+   "def": "a natureza de Nemesis",
+   "fontes": [
+    "wp-to-love-ru-personagens"
+   ]
+  },
+  {
+   "id": "charmiano-t",
+   "termo": "charmiano",
+   "original": "Charmian",
+   "def": "a raça de Sephie",
+   "fontes": [
+    "wp-to-love-ru-personagens"
+   ]
+  },
+  {
+   "id": "memorze-t",
+   "termo": "Memorze",
+   "original": "Memorze",
+   "def": "o planeta de Run e Ren",
+   "fontes": [
+    "wp-to-love-ru-personagens"
+   ]
+  },
+  {
+   "id": "plantas-t",
+   "termo": "Plantas",
+   "original": "Plantas",
+   "def": "o planeta de Celine",
+   "fontes": [
+    "wp-to-love-ru-personagens"
+   ]
+  },
+  {
+   "id": "gaama-t",
+   "termo": "Gaama",
+   "original": "Gaama",
+   "def": "o planeta de Lacospo",
+   "fontes": [
+    "wp-to-love-ru-personagens"
+   ]
+  },
+  {
+   "id": "flayme-t",
+   "termo": "flayme",
+   "original": "Flayme",
+   "def": "a raça meio de Kyouko",
+   "fontes": [
+    "wp-to-love-ru-personagens"
+   ]
+  },
+  {
+   "id": "guarda-t",
+   "termo": "Guarda Real",
+   "original": "Royal Guard",
+   "def": "os soldados de Zastin",
+   "fontes": [
+    "wp-to-love-ru-personagens"
+   ]
+  },
+  {
+   "id": "sainan-t",
+   "termo": "Sainan",
+   "original": "Sainan High",
+   "def": "o colégio",
+   "fontes": [
+    "wp-to-love-ru-personagens"
+   ]
+  },
+  {
+   "id": "magical-kyouko",
+   "termo": "Magical Kyouko",
+   "original": "Magical Kyouko",
+   "def": "o programa de Kyouko",
+   "fontes": [
+    "wp-to-love-ru-personagens"
+   ]
+  },
+  {
+   "id": "hades-t",
+   "termo": "Hades",
+   "original": "Hades",
+   "def": "a arma de orichalcum de Kuro",
+   "fontes": [
+    "wp-to-love-ru-personagens"
+   ]
+  },
+  {
+   "id": "orichalcum",
+   "termo": "orichalcum",
+   "original": "orichalcum",
+   "def": "o metal da arma de Kuro",
+   "fontes": [
+    "wp-to-love-ru-personagens"
+   ]
+  },
+  {
+   "id": "peke-t",
+   "termo": "Peke",
+   "original": "Peke",
+   "def": "o robô que forma roupas de Lala",
+   "fontes": [
+    "wp-to-love-ru-personagens"
+   ]
+  },
+  {
+   "id": "clube-momo-t",
+   "termo": "Clube Vênus Momo",
+   "original": "Venus Momo Club",
+   "def": "fã-clube de Momo",
+   "fontes": [
+    "wp-to-love-ru-personagens"
+   ]
+  },
+  {
+   "id": "pretendente",
+   "termo": "pretendente",
+   "original": "suitor",
+   "def": "candidato a marido de Lala",
+   "fontes": [
+    "wp-to-love-ru-personagens"
+   ]
+  },
+  {
+   "id": "noivado",
+   "termo": "noivado",
+   "original": "engagement",
+   "def": "o compromisso acidental de Rito e Lala",
+   "fontes": [
+    "wp-to-love-ru-personagens"
+   ]
+  },
+  {
+   "id": "trono-t",
+   "termo": "trono de Deviluke",
+   "original": "throne",
+   "def": "o que o marido de Lala herdaria",
+   "fontes": [
+    "wp-to-love-ru-personagens"
+   ]
+  },
+  {
+   "id": "guerras-t",
+   "termo": "guerras galácticas",
+   "original": "galactic wars",
+   "def": "as guerras que Gid venceu",
+   "fontes": [
+    "wp-to-love-ru-personagens"
+   ]
+  },
+  {
+   "id": "bioarma-t",
+   "termo": "arma viva",
+   "original": "living weapon",
+   "def": "Yami e Mea",
+   "fontes": [
+    "wp-to-love-ru-personagens"
+   ]
+  },
+  {
+   "id": "fantasma-t",
+   "termo": "fantasma",
+   "original": "ghost",
+   "def": "Oshizu",
+   "fontes": [
+    "wp-to-love-ru-personagens"
+   ]
+  },
+  {
+   "id": "mangaka",
+   "termo": "mangaká",
+   "original": "manga artist",
+   "def": "a profissão do pai de Rito",
+   "fontes": [
+    "wp-to-love-ru-personagens"
+   ]
+  },
+  {
+   "id": "kendo",
+   "termo": "kendô",
+   "original": "kendo",
+   "def": "a arte de Rin",
+   "fontes": [
+    "wp-to-love-ru-personagens"
+   ]
+  },
+  {
+   "id": "telecinese",
+   "termo": "telecinese",
+   "original": "telekinesis",
+   "def": "o poder de Oshizu",
+   "fontes": [
+    "wp-to-love-ru-personagens"
+   ]
+  },
+  {
+   "id": "harem",
+   "termo": "plano do harém",
+   "original": "harem plan",
+   "def": "o plano de Momo em Darkness",
+   "fontes": [
+    "wp-to-love-ru"
+   ]
+  },
+  {
+   "id": "jump-square",
+   "termo": "Jump Square",
+   "original": "Jump Square",
+   "def": "a revista de Darkness",
+   "fontes": [
+    "wp-to-love-ru"
+   ]
+  },
+  {
+   "id": "jump",
+   "termo": "Weekly Shōnen Jump",
+   "original": "Weekly Shōnen Jump",
+   "def": "a revista do primeiro mangá",
+   "fontes": [
+    "wp-to-love-ru"
+   ]
+  }
+ ]
+}

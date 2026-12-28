@@ -1,0 +1,53 @@
+{
+ "arcos": [
+  {
+   "id": "arco-varredores",
+   "nome": "Os varredores",
+   "ordem": 1,
+   "obra": "manga",
+   "eventos": [
+    "ev-sven",
+    "ev-eve",
+    "ev-rinslet",
+    "ev-creed-volta",
+    "ev-recusa"
+   ],
+   "fontes": [
+    "wp-black-cat"
+   ]
+  },
+  {
+   "id": "arco-apostolos",
+   "nome": "Os Apóstolos das Estrelas",
+   "ordem": 2,
+   "obra": "manga",
+   "eventos": [
+    "ev-cupula",
+    "ev-bala",
+    "ev-railgun",
+    "ev-alianca",
+    "ev-kyoko"
+   ],
+   "fontes": [
+    "wp-black-cat"
+   ]
+  },
+  {
+   "id": "arco-ilha",
+   "nome": "A ilha de Creed",
+   "ordem": 3,
+   "obra": "manga",
+   "eventos": [
+    "ev-invasao",
+    "ev-apostolos-caem",
+    "ev-imagine-blade",
+    "ev-eve-creed",
+    "ev-poupa",
+    "ev-livre"
+   ],
+   "fontes": [
+    "wp-black-cat"
+   ]
+  }
+ ]
+}

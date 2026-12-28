@@ -9352,7 +9352,7 @@
    "concluida",
    "concluida",
    "concluida",
-   "pendente"
+   "concluida"
   ],
   "evidencias": [
    {
@@ -9373,6 +9373,11 @@
    {
     "tipo": "teste",
     "ref": "tests/cc/encerramento.test.js › CC-H04 manual com exemplo que roda em uma franquia nova",
+    "data": "2026-12-28"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/cc/encerramento.test.js › CC-H05 teste de encerramento passa",
     "data": "2026-12-28"
    }
   ]
@@ -9521,12 +9526,852 @@
   ],
   "estados": [
    "concluida",
-   "pendente"
+   "concluida"
   ],
   "evidencias": [
    {
     "tipo": "teste",
     "ref": "tests/cc/encerramento.test.js › CC-H01 amostra de cada franquia conferida; erros corrigidos e taxa registrada",
+    "data": "2026-12-28"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/cc/encerramento.test.js › CC-H05 teste de encerramento passa",
+    "data": "2026-12-28"
+   }
+  ]
+ },
+ {
+  "requisito": "REQ-CD-A",
+  "titulo": "Triagem da lista (P0)",
+  "tarefas": [
+   "CD-A01"
+  ],
+  "estados": [
+   "concluida"
+  ],
+  "evidencias": [
+   {
+    "tipo": "teste",
+    "ref": "tests/cd/fase-a.test.js › CD-A01 relatório de triagem gerado pelos dados, cobrindo os 38 títulos sem faltar nenhum",
+    "data": "2026-12-28"
+   }
+  ]
+ },
+ {
+  "requisito": "REQ-CD-M",
+  "titulo": "Revisão das franquias existentes (P2)",
+  "tarefas": [
+   "CD-M01",
+   "CD-M02",
+   "CD-M03",
+   "CD-M04",
+   "CD-M05",
+   "CD-M06",
+   "CD-M07",
+   "CD-M08",
+   "CD-M09",
+   "CD-M10",
+   "CD-M11",
+   "CD-M12",
+   "CD-M13",
+   "CD-M14",
+   "CD-M15",
+   "CD-M16",
+   "CD-M17",
+   "CD-M18",
+   "CD-M19",
+   "CD-M20",
+   "CD-M21",
+   "CD-M22",
+   "CD-M23",
+   "CD-M24"
+  ],
+  "estados": [
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida"
+  ],
+  "evidencias": [
+   {
+    "tipo": "teste",
+    "ref": "tests/cd/revisao.test.js › CD-M01 toda obra conhecida registrada como continuidade com eventos ou sem divergência registrada; três ou mais fontes; nível R",
+    "data": "2026-12-28"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/cd/revisao.test.js › CD-M02 toda obra conhecida registrada como continuidade com eventos ou sem divergência registrada; três ou mais fontes; nível R",
+    "data": "2026-12-28"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/cd/revisao.test.js › CD-M03 toda obra conhecida registrada como continuidade com eventos ou sem divergência registrada; três ou mais fontes; nível R",
+    "data": "2026-12-28"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/cd/revisao.test.js › CD-M04 toda obra conhecida registrada como continuidade com eventos ou sem divergência registrada; três ou mais fontes; nível R",
+    "data": "2026-12-28"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/cd/revisao.test.js › CD-M05 toda obra conhecida registrada como continuidade com eventos ou sem divergência registrada; três ou mais fontes; nível R",
+    "data": "2026-12-28"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/cd/revisao.test.js › CD-M06 toda obra conhecida registrada como continuidade com eventos ou sem divergência registrada; três ou mais fontes; nível R",
+    "data": "2026-12-28"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/cd/revisao.test.js › CD-M07 toda obra conhecida registrada como continuidade com eventos ou sem divergência registrada; três ou mais fontes; nível R",
+    "data": "2026-12-28"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/cd/revisao.test.js › CD-M08 toda obra conhecida registrada como continuidade com eventos ou sem divergência registrada; três ou mais fontes; nível R",
+    "data": "2026-12-28"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/cd/revisao.test.js › CD-M09 toda obra conhecida registrada como continuidade com eventos ou sem divergência registrada; três ou mais fontes; nível R",
+    "data": "2026-12-28"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/cd/revisao.test.js › CD-M10 toda obra conhecida registrada como continuidade com eventos ou sem divergência registrada; três ou mais fontes; nível R",
+    "data": "2026-12-28"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/cd/revisao.test.js › CD-M11 toda obra conhecida registrada como continuidade com eventos ou sem divergência registrada; três ou mais fontes; nível R",
+    "data": "2026-12-28"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/cd/revisao.test.js › CD-M12 toda obra conhecida registrada como continuidade com eventos ou sem divergência registrada; três ou mais fontes; nível R",
+    "data": "2026-12-28"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/cd/revisao.test.js › CD-M13 toda obra conhecida registrada como continuidade com eventos ou sem divergência registrada; três ou mais fontes; nível R",
+    "data": "2026-12-28"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/cd/revisao.test.js › CD-M14 toda obra conhecida registrada como continuidade com eventos ou sem divergência registrada; três ou mais fontes; nível R",
+    "data": "2026-12-28"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/cd/revisao.test.js › CD-M15 toda obra conhecida registrada como continuidade com eventos ou sem divergência registrada; três ou mais fontes; nível R",
+    "data": "2026-12-28"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/cd/revisao.test.js › CD-M16 toda obra conhecida registrada como continuidade com eventos ou sem divergência registrada; três ou mais fontes; nível R",
+    "data": "2026-12-28"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/cd/revisao.test.js › CD-M17 toda obra conhecida registrada como continuidade com eventos ou sem divergência registrada; três ou mais fontes; nível R",
+    "data": "2026-12-28"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/cd/revisao.test.js › CD-M18 toda obra conhecida registrada como continuidade com eventos ou sem divergência registrada; três ou mais fontes; nível R",
+    "data": "2026-12-28"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/cd/revisao.test.js › CD-M19 toda obra conhecida registrada como continuidade com eventos ou sem divergência registrada; três ou mais fontes; nível R",
+    "data": "2026-12-28"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/cd/revisao.test.js › CD-M20 toda obra conhecida registrada como continuidade com eventos ou sem divergência registrada; três ou mais fontes; nível R",
+    "data": "2026-12-28"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/cd/revisao.test.js › CD-M21 toda obra conhecida registrada como continuidade com eventos ou sem divergência registrada; três ou mais fontes; nível R",
+    "data": "2026-12-28"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/cd/revisao.test.js › CD-M22 toda obra conhecida registrada como continuidade com eventos ou sem divergência registrada; três ou mais fontes; nível R",
+    "data": "2026-12-28"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/cd/revisao.test.js › CD-M23 toda obra conhecida registrada como continuidade com eventos ou sem divergência registrada; três ou mais fontes; nível R",
+    "data": "2026-12-28"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/cd/revisao.test.js › CD-M24 toda obra conhecida registrada como continuidade com eventos ou sem divergência registrada; três ou mais fontes; nível R",
+    "data": "2026-12-28"
+   }
+  ]
+ },
+ {
+  "requisito": "REQ-CD-D",
+  "titulo": "Franquias novas: núcleo canônico (P1)",
+  "tarefas": [
+   "CD-D01",
+   "CD-D02",
+   "CD-D03",
+   "CD-D04",
+   "CD-D05",
+   "CD-D06",
+   "CD-D07",
+   "CD-D08",
+   "CD-D09",
+   "CD-D10",
+   "CD-D11",
+   "CD-D12",
+   "CD-D13",
+   "CD-D14"
+  ],
+  "estados": [
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida"
+  ],
+  "evidencias": [
+   {
+    "tipo": "teste",
+    "ref": "tests/cd/franquias-nucleo.test.js › CD-D01 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 30 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo",
+    "data": "2026-12-28"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/cd/franquias-nucleo.test.js › CD-D02 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 30 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo",
+    "data": "2026-12-28"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/cd/franquias-nucleo.test.js › CD-D03 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 30 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo",
+    "data": "2026-12-28"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/cd/franquias-nucleo.test.js › CD-D04 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 25 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo",
+    "data": "2026-12-28"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/cd/franquias-nucleo.test.js › CD-D05 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 30 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo",
+    "data": "2026-12-28"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/cd/franquias-nucleo.test.js › CD-D06 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 30 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo",
+    "data": "2026-12-28"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/cd/franquias-nucleo.test.js › CD-D07 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 25 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo",
+    "data": "2026-12-28"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/cd/franquias-nucleo.test.js › CD-D08 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 40 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo",
+    "data": "2026-12-28"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/cd/franquias-nucleo.test.js › CD-D09 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 40 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo",
+    "data": "2026-12-28"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/cd/franquias-nucleo.test.js › CD-D10 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 30 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo",
+    "data": "2026-12-28"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/cd/franquias-nucleo.test.js › CD-D11 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 50 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo",
+    "data": "2026-12-28"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/cd/franquias-nucleo.test.js › CD-D12 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 10 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo",
+    "data": "2026-12-28"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/cd/franquias-nucleo.test.js › CD-D13 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 30 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo",
+    "data": "2026-12-28"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/cd/franquias-nucleo.test.js › CD-D14 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 50 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo",
+    "data": "2026-12-28"
+   }
+  ]
+ },
+ {
+  "requisito": "REQ-CD-E",
+  "titulo": "Franquias novas: aprofundamento (P2)",
+  "tarefas": [
+   "CD-E01",
+   "CD-E02",
+   "CD-E03",
+   "CD-E04",
+   "CD-E05",
+   "CD-E06",
+   "CD-E07",
+   "CD-E08",
+   "CD-E09",
+   "CD-E10",
+   "CD-E11",
+   "CD-E12",
+   "CD-E13",
+   "CD-E14"
+  ],
+  "estados": [
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida"
+  ],
+  "evidencias": [
+   {
+    "tipo": "teste",
+    "ref": "tests/cd/franquias-aprofundamento.test.js › CD-E01 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas",
+    "data": "2026-12-28"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/cd/franquias-aprofundamento.test.js › CD-E02 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas",
+    "data": "2026-12-28"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/cd/franquias-aprofundamento.test.js › CD-E03 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas",
+    "data": "2026-12-28"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/cd/franquias-aprofundamento.test.js › CD-E04 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas",
+    "data": "2026-12-28"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/cd/franquias-aprofundamento.test.js › CD-E05 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas",
+    "data": "2026-12-28"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/cd/franquias-aprofundamento.test.js › CD-E06 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas",
+    "data": "2026-12-28"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/cd/franquias-aprofundamento.test.js › CD-E07 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas",
+    "data": "2026-12-28"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/cd/franquias-aprofundamento.test.js › CD-E08 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas",
+    "data": "2026-12-28"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/cd/franquias-aprofundamento.test.js › CD-E09 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas",
+    "data": "2026-12-28"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/cd/franquias-aprofundamento.test.js › CD-E10 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas",
+    "data": "2026-12-28"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/cd/franquias-aprofundamento.test.js › CD-E11 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas",
+    "data": "2026-12-28"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/cd/franquias-aprofundamento.test.js › CD-E12 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas",
+    "data": "2026-12-28"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/cd/franquias-aprofundamento.test.js › CD-E13 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas",
+    "data": "2026-12-28"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/cd/franquias-aprofundamento.test.js › CD-E14 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas",
+    "data": "2026-12-28"
+   }
+  ]
+ },
+ {
+  "requisito": "REQ-CD-F",
+  "titulo": "Catálogos pedidos (P1)",
+  "tarefas": [
+   "CD-F01",
+   "CD-F02"
+  ],
+  "estados": [
+   "concluida",
+   "concluida"
+  ],
+  "evidencias": [
+   {
+    "tipo": "teste",
+    "ref": "tests/cd/catalogos.test.js › CD-F01 catálogo cobre os 38 títulos; nenhuma obra sem continuidade",
+    "data": "2026-12-28"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/cd/catalogos.test.js › CD-F02 cada sistema com níveis ou tipos e fonte, ligado à regra fonte-do-poder",
+    "data": "2026-12-28"
+   }
+  ]
+ },
+ {
+  "requisito": "REQ-CD-G",
+  "titulo": "Crossover e geração com as franquias novas (P1)",
+  "tarefas": [
+   "CD-G01",
+   "CD-G02",
+   "CD-G03"
+  ],
+  "estados": [
+   "concluida",
+   "concluida",
+   "concluida"
+  ],
+  "evidencias": [
+   {
+    "tipo": "teste",
+    "ref": "tests/cd/crossover.test.js › CD-G01 todo par de franquias tem regra (converter, enfraquecer ou proibir) com motivo tirado das regras do mundo",
+    "data": "2026-12-28"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/cd/crossover.test.js › CD-G02 todas as franquias novas geram sem erro, respeitando os marcos do ponto de corte",
+    "data": "2026-12-28"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/cd/crossover.test.js › CD-G03 obra de demonstração gerada com as conversões explicadas",
+    "data": "2026-12-28"
+   }
+  ]
+ },
+ {
+  "requisito": "REQ-CD-H",
+  "titulo": "Verificação e entrega (P0)",
+  "tarefas": [
+   "CD-H01",
+   "CD-H02",
+   "CD-H03",
+   "CD-H04",
+   "CD-H05"
+  ],
+  "estados": [
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "pendente"
+  ],
+  "evidencias": [
+   {
+    "tipo": "teste",
+    "ref": "tests/cd/encerramento.test.js › CD-H01 amostra de cada franquia conferida; erros corrigidos e taxa registrada",
+    "data": "2026-12-28"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/cd/encerramento.test.js › CD-H02 verificador sem contradição em todas as franquias",
+    "data": "2026-12-28"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/cd/encerramento.test.js › CD-H03 relatório gerado pelos dados, sem número escrito à mão",
+    "data": "2026-12-28"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/cd/encerramento.test.js › CD-H04 manual com exemplo que roda em uma franquia nova",
+    "data": "2026-12-28"
+   }
+  ]
+ },
+ {
+  "requisito": "REQ-CD-CR-01",
+  "titulo": "As 14 franquias da lista que faltavam, com todas as mídias e as regras do mundo",
+  "tarefas": [
+   "CD-D01",
+   "CD-D02",
+   "CD-D03",
+   "CD-D04",
+   "CD-D05",
+   "CD-D06",
+   "CD-D07",
+   "CD-D08",
+   "CD-D09",
+   "CD-D10",
+   "CD-D11",
+   "CD-D12",
+   "CD-D13",
+   "CD-D14"
+  ],
+  "estados": [
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida"
+  ],
+  "evidencias": [
+   {
+    "tipo": "teste",
+    "ref": "tests/cd/franquias-nucleo.test.js › CD-D01 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 30 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo",
+    "data": "2026-12-28"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/cd/franquias-nucleo.test.js › CD-D02 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 30 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo",
+    "data": "2026-12-28"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/cd/franquias-nucleo.test.js › CD-D03 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 30 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo",
+    "data": "2026-12-28"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/cd/franquias-nucleo.test.js › CD-D04 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 25 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo",
+    "data": "2026-12-28"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/cd/franquias-nucleo.test.js › CD-D05 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 30 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo",
+    "data": "2026-12-28"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/cd/franquias-nucleo.test.js › CD-D06 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 30 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo",
+    "data": "2026-12-28"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/cd/franquias-nucleo.test.js › CD-D07 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 25 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo",
+    "data": "2026-12-28"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/cd/franquias-nucleo.test.js › CD-D08 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 40 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo",
+    "data": "2026-12-28"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/cd/franquias-nucleo.test.js › CD-D09 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 40 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo",
+    "data": "2026-12-28"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/cd/franquias-nucleo.test.js › CD-D10 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 30 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo",
+    "data": "2026-12-28"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/cd/franquias-nucleo.test.js › CD-D11 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 50 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo",
+    "data": "2026-12-28"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/cd/franquias-nucleo.test.js › CD-D12 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 10 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo",
+    "data": "2026-12-28"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/cd/franquias-nucleo.test.js › CD-D13 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 30 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo",
+    "data": "2026-12-28"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/cd/franquias-nucleo.test.js › CD-D14 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 50 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo",
+    "data": "2026-12-28"
+   }
+  ]
+ },
+ {
+  "requisito": "REQ-CD-CR-02",
+  "titulo": "Triagem dos 38 títulos: o que já estava na base e o que faltava",
+  "tarefas": [
+   "CD-A01"
+  ],
+  "estados": [
+   "concluida"
+  ],
+  "evidencias": [
+   {
+    "tipo": "teste",
+    "ref": "tests/cd/fase-a.test.js › CD-A01 relatório de triagem gerado pelos dados, cobrindo os 38 títulos sem faltar nenhum",
+    "data": "2026-12-28"
+   }
+  ]
+ },
+ {
+  "requisito": "REQ-CD-CR-03",
+  "titulo": "As 24 franquias que já estavam na base revisadas: mídias, fontes e regras do mundo",
+  "tarefas": [
+   "CD-M01",
+   "CD-M02",
+   "CD-M03",
+   "CD-M04",
+   "CD-M05",
+   "CD-M06",
+   "CD-M07",
+   "CD-M08",
+   "CD-M09",
+   "CD-M10",
+   "CD-M11",
+   "CD-M12",
+   "CD-M13",
+   "CD-M14",
+   "CD-M15",
+   "CD-M16",
+   "CD-M17",
+   "CD-M18",
+   "CD-M19",
+   "CD-M20",
+   "CD-M21",
+   "CD-M22",
+   "CD-M23",
+   "CD-M24",
+   "CD-F01"
+  ],
+  "estados": [
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida"
+  ],
+  "evidencias": [
+   {
+    "tipo": "teste",
+    "ref": "tests/cd/revisao.test.js › CD-M01 toda obra conhecida registrada como continuidade com eventos ou sem divergência registrada; três ou mais fontes; nível R",
+    "data": "2026-12-28"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/cd/revisao.test.js › CD-M02 toda obra conhecida registrada como continuidade com eventos ou sem divergência registrada; três ou mais fontes; nível R",
+    "data": "2026-12-28"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/cd/revisao.test.js › CD-M03 toda obra conhecida registrada como continuidade com eventos ou sem divergência registrada; três ou mais fontes; nível R",
+    "data": "2026-12-28"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/cd/revisao.test.js › CD-M04 toda obra conhecida registrada como continuidade com eventos ou sem divergência registrada; três ou mais fontes; nível R",
+    "data": "2026-12-28"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/cd/revisao.test.js › CD-M05 toda obra conhecida registrada como continuidade com eventos ou sem divergência registrada; três ou mais fontes; nível R",
+    "data": "2026-12-28"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/cd/revisao.test.js › CD-M06 toda obra conhecida registrada como continuidade com eventos ou sem divergência registrada; três ou mais fontes; nível R",
+    "data": "2026-12-28"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/cd/revisao.test.js › CD-M07 toda obra conhecida registrada como continuidade com eventos ou sem divergência registrada; três ou mais fontes; nível R",
+    "data": "2026-12-28"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/cd/revisao.test.js › CD-M08 toda obra conhecida registrada como continuidade com eventos ou sem divergência registrada; três ou mais fontes; nível R",
+    "data": "2026-12-28"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/cd/revisao.test.js › CD-M09 toda obra conhecida registrada como continuidade com eventos ou sem divergência registrada; três ou mais fontes; nível R",
+    "data": "2026-12-28"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/cd/revisao.test.js › CD-M10 toda obra conhecida registrada como continuidade com eventos ou sem divergência registrada; três ou mais fontes; nível R",
+    "data": "2026-12-28"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/cd/revisao.test.js › CD-M11 toda obra conhecida registrada como continuidade com eventos ou sem divergência registrada; três ou mais fontes; nível R",
+    "data": "2026-12-28"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/cd/revisao.test.js › CD-M12 toda obra conhecida registrada como continuidade com eventos ou sem divergência registrada; três ou mais fontes; nível R",
+    "data": "2026-12-28"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/cd/revisao.test.js › CD-M13 toda obra conhecida registrada como continuidade com eventos ou sem divergência registrada; três ou mais fontes; nível R",
+    "data": "2026-12-28"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/cd/revisao.test.js › CD-M14 toda obra conhecida registrada como continuidade com eventos ou sem divergência registrada; três ou mais fontes; nível R",
+    "data": "2026-12-28"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/cd/revisao.test.js › CD-M15 toda obra conhecida registrada como continuidade com eventos ou sem divergência registrada; três ou mais fontes; nível R",
+    "data": "2026-12-28"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/cd/revisao.test.js › CD-M16 toda obra conhecida registrada como continuidade com eventos ou sem divergência registrada; três ou mais fontes; nível R",
+    "data": "2026-12-28"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/cd/revisao.test.js › CD-M17 toda obra conhecida registrada como continuidade com eventos ou sem divergência registrada; três ou mais fontes; nível R",
+    "data": "2026-12-28"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/cd/revisao.test.js › CD-M18 toda obra conhecida registrada como continuidade com eventos ou sem divergência registrada; três ou mais fontes; nível R",
+    "data": "2026-12-28"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/cd/revisao.test.js › CD-M19 toda obra conhecida registrada como continuidade com eventos ou sem divergência registrada; três ou mais fontes; nível R",
+    "data": "2026-12-28"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/cd/revisao.test.js › CD-M20 toda obra conhecida registrada como continuidade com eventos ou sem divergência registrada; três ou mais fontes; nível R",
+    "data": "2026-12-28"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/cd/revisao.test.js › CD-M21 toda obra conhecida registrada como continuidade com eventos ou sem divergência registrada; três ou mais fontes; nível R",
+    "data": "2026-12-28"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/cd/revisao.test.js › CD-M22 toda obra conhecida registrada como continuidade com eventos ou sem divergência registrada; três ou mais fontes; nível R",
+    "data": "2026-12-28"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/cd/revisao.test.js › CD-M23 toda obra conhecida registrada como continuidade com eventos ou sem divergência registrada; três ou mais fontes; nível R",
+    "data": "2026-12-28"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/cd/revisao.test.js › CD-M24 toda obra conhecida registrada como continuidade com eventos ou sem divergência registrada; três ou mais fontes; nível R",
+    "data": "2026-12-28"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/cd/catalogos.test.js › CD-F01 catálogo cobre os 38 títulos; nenhuma obra sem continuidade",
+    "data": "2026-12-28"
+   }
+  ]
+ },
+ {
+  "requisito": "REQ-CD-CR-04",
+  "titulo": "Toda afirmação com fonte, auditada por revisores separados",
+  "tarefas": [
+   "CD-H01",
+   "CD-H05"
+  ],
+  "estados": [
+   "concluida",
+   "pendente"
+  ],
+  "evidencias": [
+   {
+    "tipo": "teste",
+    "ref": "tests/cd/encerramento.test.js › CD-H01 amostra de cada franquia conferida; erros corrigidos e taxa registrada",
     "data": "2026-12-28"
    }
   ]

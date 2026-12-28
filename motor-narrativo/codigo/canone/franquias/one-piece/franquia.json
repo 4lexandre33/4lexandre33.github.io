@@ -91,6 +91,34 @@
    "tipo": "anime",
    "anos": "1999–",
    "cont": "anime"
+  },
+  {
+   "id": "netflix",
+   "titulo": "One Piece (série com atores da Netflix)",
+   "tipo": "live-action",
+   "anos": "2023–",
+   "cont": "netflix"
+  },
+  {
+   "id": "jogos",
+   "titulo": "mais de quarenta jogos",
+   "tipo": "jogo",
+   "anos": "2000–",
+   "cont": "outros"
+  },
+  {
+   "id": "novels",
+   "titulo": "light novels",
+   "tipo": "light-novel",
+   "anos": "1999–2008",
+   "cont": "outros"
+  },
+  {
+   "id": "the-one-piece",
+   "titulo": "The One Piece (refilmagem da Wit Studio)",
+   "tipo": "anime",
+   "anos": "2027",
+   "cont": "anime"
   }
  ],
  "continuidades": [
@@ -103,6 +131,24 @@
    "id": "anime",
    "nome": "anime, com arcos e filmes próprios",
    "canonicidade": "secundaria"
+  },
+  {
+   "id": "netflix",
+   "nome": "série da Netflix",
+   "canonicidade": "secundaria",
+   "semDivergenciaRegistrada": {
+    "fonte": "wp-op",
+    "nota": "a fonte só registra as temporadas"
+   }
+  },
+  {
+   "id": "outros",
+   "nome": "jogos e livros",
+   "canonicidade": "secundaria",
+   "semDivergenciaRegistrada": {
+    "fonte": "wp-op",
+    "nota": "a fonte só os lista"
+   }
   }
  ],
  "generos": [

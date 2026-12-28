@@ -1,0 +1,274 @@
+{
+ "termos": [
+  {
+   "id": "guilda-t",
+   "termo": "guilda",
+   "original": "guild",
+   "def": "grupo de magos",
+   "fontes": [
+    "wp-fairy-tail"
+   ]
+  },
+  {
+   "id": "mago-t",
+   "termo": "mago",
+   "original": "wizard",
+   "def": "quem usa magia",
+   "fontes": [
+    "wp-fairy-tail-personagens"
+   ]
+  },
+  {
+   "id": "dragon-slayer",
+   "termo": "Caçador de Dragão",
+   "original": "Dragon Slayer",
+   "def": "magia de dragão",
+   "fontes": [
+    "wp-fairy-tail-personagens"
+   ]
+  },
+  {
+   "id": "demon-slayer",
+   "termo": "Caçador de Demônio",
+   "original": "Demon Slayer",
+   "def": "magia contra demônios",
+   "fontes": [
+    "wp-fairy-tail-personagens"
+   ]
+  },
+  {
+   "id": "celestial",
+   "termo": "magia celestial",
+   "original": "Celestial Spirit Magic",
+   "def": "a de Lucy",
+   "fontes": [
+    "wp-fairy-tail-personagens"
+   ]
+  },
+  {
+   "id": "requip",
+   "termo": "Requip",
+   "original": "Requip",
+   "def": "troca de armaduras",
+   "fontes": [
+    "wp-fairy-tail-personagens"
+   ]
+  },
+  {
+   "id": "takeover",
+   "termo": "Takeover",
+   "original": "Take Over",
+   "def": "tomar a forma de seres",
+   "fontes": [
+    "wp-fairy-tail-personagens"
+   ]
+  },
+  {
+   "id": "ice-make",
+   "termo": "Ice Make",
+   "original": "Ice Make",
+   "def": "esculpir gelo",
+   "fontes": [
+    "wp-fairy-tail-personagens"
+   ]
+  },
+  {
+   "id": "fairy-law",
+   "termo": "Fairy Law",
+   "original": "Fairy Law",
+   "def": "magia de Makarov e Mavis",
+   "fontes": [
+    "wp-fairy-tail-personagens"
+   ]
+  },
+  {
+   "id": "fairy-sphere",
+   "termo": "Fairy Sphere",
+   "original": "Fairy Sphere",
+   "def": "a proteção de Mavis",
+   "fontes": [
+    "wp-fairy-tail"
+   ]
+  },
+  {
+   "id": "fairy-heart",
+   "termo": "Fairy Heart",
+   "original": "Fairy Heart",
+   "def": "a fonte de magia de Mavis",
+   "fontes": [
+    "wp-fairy-tail-personagens"
+   ]
+  },
+  {
+   "id": "etherious",
+   "termo": "Etherious",
+   "original": "Etherious",
+   "def": "demônios de Zeref",
+   "fontes": [
+    "wp-fairy-tail-personagens"
+   ]
+  },
+  {
+   "id": "end-t",
+   "termo": "END",
+   "original": "E.N.D.",
+   "def": "o demônio que é Natsu",
+   "fontes": [
+    "wp-fairy-tail-personagens"
+   ]
+  },
+  {
+   "id": "ankhseram",
+   "termo": "Ankhseram",
+   "original": "Ankhseram",
+   "def": "a maldição de Zeref",
+   "fontes": [
+    "wp-fairy-tail-personagens"
+   ]
+  },
+  {
+   "id": "exceed-t",
+   "termo": "Exceed",
+   "original": "Exceed",
+   "def": "os gatos de Edolas",
+   "fontes": [
+    "wp-fairy-tail-personagens"
+   ]
+  },
+  {
+   "id": "aera",
+   "termo": "Aera",
+   "original": "Aera",
+   "def": "o voo dos Exceed",
+   "fontes": [
+    "wp-fairy-tail-personagens"
+   ]
+  },
+  {
+   "id": "anima",
+   "termo": "Anima",
+   "original": "Anima",
+   "def": "o portal de Edolas",
+   "fontes": [
+    "wp-fairy-tail-personagens"
+   ]
+  },
+  {
+   "id": "lacrima",
+   "termo": "lacrima",
+   "original": "lacrima",
+   "def": "cristal de magia",
+   "fontes": [
+    "wp-fairy-tail-personagens"
+   ]
+  },
+  {
+   "id": "conselho-t",
+   "termo": "Conselho de Magia",
+   "original": "Magic Council",
+   "def": "governa os magos",
+   "fontes": [
+    "wp-fairy-tail-personagens"
+   ]
+  },
+  {
+   "id": "mago-santo",
+   "termo": "mago santo",
+   "original": "Wizard Saint",
+   "def": "título dos mais fortes",
+   "fontes": [
+    "wp-fairy-tail-personagens"
+   ]
+  },
+  {
+   "id": "magnolia-t",
+   "termo": "Magnolia",
+   "original": "Magnolia",
+   "def": "a cidade da guilda",
+   "fontes": [
+    "wp-fairy-tail-personagens"
+   ]
+  },
+  {
+   "id": "fiore-t",
+   "termo": "Fiore",
+   "original": "Fiore",
+   "def": "o reino",
+   "fontes": [
+    "wp-fairy-tail-personagens"
+   ]
+  },
+  {
+   "id": "tenrou-t",
+   "termo": "Tenrou",
+   "original": "Tenrou Island",
+   "def": "a ilha sagrada",
+   "fontes": [
+    "wp-fairy-tail-personagens"
+   ]
+  },
+  {
+   "id": "alvarez-t",
+   "termo": "Alvarez",
+   "original": "Alvarez Empire",
+   "def": "o império de Zeref",
+   "fontes": [
+    "wp-fairy-tail-personagens"
+   ]
+  },
+  {
+   "id": "spriggan",
+   "termo": "Spriggan 12",
+   "original": "Spriggan 12",
+   "def": "a guarda de Zeref",
+   "fontes": [
+    "wp-fairy-tail-personagens"
+   ]
+  },
+  {
+   "id": "100-anos",
+   "termo": "100 Years Quest",
+   "original": "Fairy Tail: 100 Years Quest",
+   "def": "a continuação",
+   "fontes": [
+    "wp-fairy-tail"
+   ]
+  },
+  {
+   "id": "magazine",
+   "termo": "Weekly Shōnen Magazine",
+   "original": "Weekly Shōnen Magazine",
+   "def": "a revista",
+   "fontes": [
+    "wp-fairy-tail"
+   ]
+  },
+  {
+   "id": "a1",
+   "termo": "A-1 Pictures",
+   "original": "A-1 Pictures",
+   "def": "estúdio do anime",
+   "fontes": [
+    "wp-fairy-tail"
+   ]
+  },
+  {
+   "id": "raijin-t",
+   "termo": "Tribo Raijin",
+   "original": "Thunder God Tribe",
+   "def": "o grupo de Laxus",
+   "fontes": [
+    "wp-fairy-tail-personagens"
+   ]
+  },
+  {
+   "id": "shadow-gear-t",
+   "termo": "Shadow Gear",
+   "original": "Shadow Gear",
+   "def": "o time de Levy",
+   "fontes": [
+    "wp-fairy-tail-personagens"
+   ]
+  }
+ ]
+}

@@ -17,6 +17,11 @@
    "url": "https://en.wikipedia.org/wiki/Dragon_Ball_Super"
   },
   {
+   "id": "wp-db-franquia",
+   "titulo": "Dragon Ball — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Dragon_Ball"
+  },
+  {
    "id": "wp-db-episodios",
    "titulo": "List of Dragon Ball episodes — Wikipedia",
    "url": "https://en.wikipedia.org/wiki/List_of_Dragon_Ball_episodes"
@@ -58,6 +63,34 @@
    "tipo": "anime",
    "anos": "1986–2018",
    "cont": "anime"
+  },
+  {
+   "id": "gt",
+   "titulo": "Dragon Ball GT (anime original da Toei)",
+   "tipo": "anime",
+   "anos": "1996–1997",
+   "cont": "gt"
+  },
+  {
+   "id": "daima",
+   "titulo": "Dragon Ball Daima",
+   "tipo": "anime",
+   "anos": "2024–2025",
+   "cont": "anime"
+  },
+  {
+   "id": "filmes-super",
+   "titulo": "Battle of Gods, Resurrection F, Super: Broly e Super: Super Hero",
+   "tipo": "filme",
+   "anos": "2013–2022",
+   "cont": "anime"
+  },
+  {
+   "id": "evolution",
+   "titulo": "Dragonball Evolution (filme com atores)",
+   "tipo": "filme",
+   "anos": "2009",
+   "cont": "evolution"
   }
  ],
  "continuidades": [
@@ -70,6 +103,24 @@
    "id": "anime",
    "nome": "anime (adaptação, com episódios próprios)",
    "canonicidade": "secundaria"
+  },
+  {
+   "id": "gt",
+   "nome": "Dragon Ball GT",
+   "canonicidade": "secundaria",
+   "semDivergenciaRegistrada": {
+    "fonte": "wp-db-franquia",
+    "nota": "continuação criada pela Toei, fora do mangá de Toriyama"
+   }
+  },
+  {
+   "id": "evolution",
+   "nome": "Dragonball Evolution",
+   "canonicidade": "secundaria",
+   "semDivergenciaRegistrada": {
+    "fonte": "wp-db-franquia",
+    "nota": "a fonte só registra o lançamento"
+   }
   }
  ],
  "generos": [

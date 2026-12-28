@@ -1,0 +1,97 @@
+{
+ "regras": [
+  {
+   "id": "sobrenatural",
+   "resposta": "em parte: o Tao é uma força espiritual, e a ciência das nanomáquinas faz o resto",
+   "fontes": [
+    "wp-black-cat",
+    "wp-black-cat-personagens"
+   ]
+  },
+  {
+   "id": "fonte-do-poder",
+   "resposta": "o Tao, que transforma energia vital em poderes, as nanomáquinas e o treino dos atiradores",
+   "fontes": [
+    "wp-black-cat",
+    "wp-black-cat-personagens"
+   ],
+   "sistemas": [
+    "tao"
+   ]
+  },
+  {
+   "id": "aquisicao",
+   "resposta": "o Tao é despertado com o elixir Shinkitou; Eve tem nanomáquinas no corpo e Train é infectado por elas; a mira vem de treino",
+   "fontes": [
+    "wp-black-cat-personagens"
+   ],
+   "sistemas": [
+    "tao"
+   ]
+  },
+  {
+   "id": "custo",
+   "resposta": "quem não domina o Tao pode morrer ao despertá-lo; o railgun exige energia de Train",
+   "fontes": [
+    "wp-black-cat-personagens"
+   ]
+  },
+  {
+   "id": "limites",
+   "resposta": "sem as nanomáquinas, Creed perde o poder; uma bala de nanomáquinas transformou Train em criança",
+   "fontes": [
+    "wp-black-cat"
+   ]
+  },
+  {
+   "id": "quem-pode",
+   "resposta": "os Apóstolos com Tao, Eve com nanomáquinas e atiradores treinados",
+   "fontes": [
+    "wp-black-cat-personagens"
+   ]
+  },
+  {
+   "id": "heranca",
+   "resposta": "não há poder herdado na fonte",
+   "fontes": [
+    "wp-black-cat-personagens"
+   ]
+  },
+  {
+   "id": "tecnologia",
+   "resposta": "moderna com nanomáquinas, armas de orichalcum e biotecnologia que cria pessoas",
+   "fontes": [
+    "wp-black-cat",
+    "wp-black-cat-personagens"
+   ]
+  },
+  {
+   "id": "morte",
+   "resposta": "Saya morre e não volta à vida, embora reapareça como lembrança; a fonte não dá regras gerais da morte",
+   "fontes": [
+    "wp-black-cat"
+   ]
+  },
+  {
+   "id": "tempo-e-dimensoes",
+   "resposta": "não há viagem no tempo; Echidna abre portais entre pontos próximos",
+   "fontes": [
+    "wp-black-cat-personagens"
+   ]
+  },
+  {
+   "id": "divindades",
+   "resposta": "não há deuses na fonte",
+   "fontes": [
+    "wp-black-cat"
+   ]
+  },
+  {
+   "id": "especies",
+   "resposta": "humanos, alguns modificados por nanomáquinas; o Número X é um cão",
+   "fontes": [
+    "wp-black-cat-personagens"
+   ]
+  }
+ ]
+}

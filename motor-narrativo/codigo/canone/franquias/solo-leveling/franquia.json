@@ -1,0 +1,112 @@
+{
+ "formato": 1,
+ "fontes": [
+  {
+   "id": "wp-solo-leveling",
+   "titulo": "Solo Leveling — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Solo_Leveling"
+  },
+  {
+   "id": "fandom-solo-leveling-monarcas",
+   "titulo": "Monarchs — Solo Leveling Wiki",
+   "url": "https://solo-leveling.fandom.com/wiki/Monarchs"
+  },
+  {
+   "id": "sportskeeda-solo-leveling-jeju",
+   "titulo": "What is Jeju Island arc? — Sportskeeda",
+   "url": "https://sportskeeda.com/anime/what-jeju-island-arc-everything-know-sung-jinwoo-s-next-ordeal-solo-leveling"
+  },
+  {
+   "id": "sportskeeda-solo-leveling-177",
+   "titulo": "Solo Leveling 177 — Sportskeeda",
+   "url": "https://sportskeeda.com/anime/solo-leveling-177-a-thrilling-conclusion-jinwoo-vs-antares-read"
+  }
+ ],
+ "obras": [
+  {
+   "id": "romance",
+   "titulo": "Solo Leveling (romance web)",
+   "tipo": "livro",
+   "anos": "2016–",
+   "cont": "webtoon"
+  },
+  {
+   "id": "webtoon",
+   "titulo": "Solo Leveling (webtoon)",
+   "tipo": "manga",
+   "anos": "2018–2021",
+   "cont": "webtoon"
+  },
+  {
+   "id": "anime",
+   "titulo": "Solo Leveling e Arise from the Shadow (anime)",
+   "tipo": "anime",
+   "anos": "2024–2025",
+   "cont": "anime"
+  },
+  {
+   "id": "ragnarok",
+   "titulo": "Solo Leveling: Ragnarok",
+   "tipo": "livro",
+   "anos": "2023–",
+   "cont": "ragnarok"
+  },
+  {
+   "id": "arise",
+   "titulo": "Solo Leveling: Arise (jogo)",
+   "tipo": "jogo",
+   "anos": "2024",
+   "cont": "anime"
+  }
+ ],
+ "continuidades": [
+  {
+   "id": "webtoon",
+   "nome": "romance e webtoon",
+   "canonicidade": "principal"
+  },
+  {
+   "id": "anime",
+   "nome": "anime e jogo",
+   "canonicidade": "secundaria",
+   "semDivergenciaRegistrada": {
+    "fonte": "wp-solo-leveling",
+    "nota": "o anime adapta o webtoon"
+   }
+  },
+  {
+   "id": "ragnarok",
+   "nome": "Ragnarok",
+   "canonicidade": "secundaria",
+   "semDivergenciaRegistrada": {
+    "fonte": "wp-solo-leveling",
+    "nota": "continuação com Suho"
+   }
+  }
+ ],
+ "generos": [
+  "acao",
+  "fantasia"
+ ],
+ "tags": [
+  "portais",
+  "sistema-de-jogo",
+  "cacadores"
+ ],
+ "id": "solo-leveling",
+ "nome": "Solo Leveling",
+ "criadores": [
+  "Chugong",
+  "DUBU"
+ ],
+ "referencias": {
+  "arcos": [
+   "O jogador único",
+   "A Ilha de Jeju",
+   "A guerra dos Monarcas"
+  ],
+  "fonte": "wp-solo-leveling",
+  "personagensNomeados": 38,
+  "personagensNomeadosNota": "Wikipedia, Fandom e Sportskeeda"
+ }
+}

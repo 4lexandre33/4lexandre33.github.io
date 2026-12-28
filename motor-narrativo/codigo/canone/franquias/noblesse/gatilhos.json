@@ -1,0 +1,89 @@
+{
+ "gatilhos": [
+  {
+   "id": "noblesse:nobre-que-acorda",
+   "nivel": 3,
+   "universo": "noblesse",
+   "nome": "o nobre que acorda",
+   "def": "um ser poderosíssimo desperta depois de séculos e precisa aprender a viver no mundo moderno",
+   "pais": [
+    "era-mudou",
+    "mundo-novo"
+   ],
+   "exemplos": [
+    "ev-acorda"
+   ],
+   "fontes": [
+    "wp-noblesse"
+   ]
+  },
+  {
+   "id": "noblesse:servo-diretor",
+   "nivel": 3,
+   "universo": "noblesse",
+   "nome": "o servo diretor",
+   "def": "o servo leal preparou uma escola inteira à espera do retorno do senhor",
+   "pais": [
+    "reencontro"
+   ],
+   "exemplos": [
+    "ev-reencontro"
+   ],
+   "fontes": [
+    "wp-noblesse"
+   ]
+  },
+  {
+   "id": "noblesse:experimento-fugido",
+   "nivel": 3,
+   "universo": "noblesse",
+   "nome": "o experimento fugido",
+   "def": "cobaias de uma organização secreta se voltam contra ela e protegem os heróis",
+   "pais": [
+    "aliado-improvavel",
+    "rival-deserta"
+   ],
+   "exemplos": [
+    "ev-m21",
+    "ev-tao-takeo"
+   ],
+   "fontes": [
+    "wp-noblesse"
+   ]
+  },
+  {
+   "id": "noblesse:juiz-dos-nobres",
+   "nivel": 3,
+   "universo": "noblesse",
+   "nome": "o juiz dos nobres",
+   "def": "quem guarda a raça executa os traidores dela",
+   "pais": [
+    "duelo-decisivo",
+    "traicao-da-organizacao"
+   ],
+   "exemplos": [
+    "ev-execucao"
+   ],
+   "fontes": [
+    "wp-noblesse"
+   ]
+  },
+  {
+   "id": "noblesse:identidade-escondida",
+   "nivel": 3,
+   "universo": "noblesse",
+   "nome": "a identidade escondida",
+   "def": "um líder de clã esconde da própria soberana quem é o protetor da raça",
+   "pais": [
+    "segredo-guardado",
+    "verdade-do-mundo"
+   ],
+   "exemplos": [
+    "ev-lukedonia"
+   ],
+   "fontes": [
+    "wp-noblesse"
+   ]
+  }
+ ]
+}

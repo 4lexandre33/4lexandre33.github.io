@@ -1,0 +1,61 @@
+{
+ "organizacoes": [
+  {
+   "id": "grupo",
+   "nome": "o grupo de Kazuma",
+   "lideres": [
+    "kazuma"
+   ],
+   "fontes": [
+    "wp-konosuba-personagens"
+   ]
+  },
+  {
+   "id": "axis",
+   "nome": "Igreja de Axis",
+   "lideres": [
+    "zesta"
+   ],
+   "fontes": [
+    "wp-konosuba-personagens"
+   ]
+  },
+  {
+   "id": "exercito",
+   "nome": "exército do Rei Demônio",
+   "lideres": [
+    "rei-demonio"
+   ],
+   "fontes": [
+    "wp-konosuba-personagens"
+   ]
+  },
+  {
+   "id": "carmesim",
+   "nome": "Demônios Carmesim",
+   "fontes": [
+    "wp-konosuba-personagens"
+   ]
+  },
+  {
+   "id": "belzerg",
+   "nome": "reino de Belzerg",
+   "lideres": [
+    "iris"
+   ],
+   "fontes": [
+    "wp-konosuba-personagens"
+   ]
+  },
+  {
+   "id": "grupo-dust",
+   "nome": "o grupo de Dust",
+   "lideres": [
+    "dust"
+   ],
+   "fontes": [
+    "wp-konosuba-personagens"
+   ]
+  }
+ ]
+}

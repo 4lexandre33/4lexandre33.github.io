@@ -1,0 +1,94 @@
+{
+ "formato": 1,
+ "fontes": [
+  {
+   "id": "wp-frieren",
+   "titulo": "Frieren — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Frieren"
+  },
+  {
+   "id": "wp-frieren-personagens",
+   "titulo": "List of Frieren characters — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/List_of_Frieren_characters"
+  }
+ ],
+ "obras": [
+  {
+   "id": "manga",
+   "titulo": "Frieren: Beyond Journey's End (mangá, 15 volumes)",
+   "tipo": "manga",
+   "anos": "2020–",
+   "cont": "manga"
+  },
+  {
+   "id": "anime-1",
+   "titulo": "Frieren (anime, temporada 1)",
+   "tipo": "anime",
+   "anos": "2023–2024",
+   "cont": "anime"
+  },
+  {
+   "id": "anime-2",
+   "titulo": "Frieren (anime, temporada 2)",
+   "tipo": "anime",
+   "anos": "2026",
+   "cont": "anime"
+  },
+  {
+   "id": "prelude",
+   "titulo": "Frieren -Prelude- (romance prequela)",
+   "tipo": "livro",
+   "anos": "2024",
+   "cont": "anime"
+  },
+  {
+   "id": "betsutan",
+   "titulo": "Betsutan (spin-off)",
+   "tipo": "manga",
+   "anos": "2026–",
+   "cont": "anime"
+  }
+ ],
+ "continuidades": [
+  {
+   "id": "manga",
+   "nome": "mangá",
+   "canonicidade": "principal"
+  },
+  {
+   "id": "anime",
+   "nome": "anime, romance e spin-off",
+   "canonicidade": "secundaria",
+   "semDivergenciaRegistrada": {
+    "fonte": "wp-frieren",
+    "nota": "a fonte só os lista"
+   }
+  }
+ ],
+ "generos": [
+  "fantasia",
+  "drama"
+ ],
+ "tags": [
+  "depois-da-aventura",
+  "elfos",
+  "magia"
+ ],
+ "id": "frieren",
+ "nome": "Frieren",
+ "criadores": [
+  "Kanehito Yamada",
+  "Tsukasa Abe"
+ ],
+ "referencias": {
+  "arcos": [
+   "A partida",
+   "Aura, a Guilhotina",
+   "O exame de mago de primeira classe",
+   "A Terra do Ouro"
+  ],
+  "fonte": "wp-frieren-personagens",
+  "personagensNomeados": 46,
+  "personagensNomeadosNota": "o elenco principal da lista de personagens da Wikipedia"
+ }
+}

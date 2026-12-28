@@ -1,0 +1,60 @@
+{
+ "lugares": [
+  {
+   "id": "magnolia",
+   "nome": "Magnolia",
+   "fontes": [
+    "wp-fairy-tail",
+    "wp-fairy-tail-personagens"
+   ]
+  },
+  {
+   "id": "sede-guilda",
+   "nome": "a sede da Fairy Tail",
+   "fontes": [
+    "wp-fairy-tail",
+    "wp-fairy-tail-personagens"
+   ]
+  },
+  {
+   "id": "tenrou",
+   "nome": "a Ilha Tenrou",
+   "fontes": [
+    "wp-fairy-tail",
+    "wp-fairy-tail-personagens"
+   ]
+  },
+  {
+   "id": "edolas-l",
+   "nome": "Edolas",
+   "fontes": [
+    "wp-fairy-tail",
+    "wp-fairy-tail-personagens"
+   ]
+  },
+  {
+   "id": "alvarez-l",
+   "nome": "o Império Alvarez",
+   "fontes": [
+    "wp-fairy-tail",
+    "wp-fairy-tail-personagens"
+   ]
+  },
+  {
+   "id": "cait-shelter",
+   "nome": "Cait Shelter",
+   "fontes": [
+    "wp-fairy-tail",
+    "wp-fairy-tail-personagens"
+   ]
+  },
+  {
+   "id": "fiore",
+   "nome": "o reino de Fiore",
+   "fontes": [
+    "wp-fairy-tail",
+    "wp-fairy-tail-personagens"
+   ]
+  }
+ ]
+}

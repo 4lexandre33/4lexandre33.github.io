@@ -1,0 +1,76 @@
+{
+ "arcos": [
+  {
+   "id": "arco-inicio",
+   "nome": "O herói de um soco",
+   "ordem": 1,
+   "obra": "remake",
+   "eventos": [
+    "ev-saitama",
+    "ev-crablante",
+    "ev-vaccine",
+    "ev-genos",
+    "ev-evolucao",
+    "ev-associacao",
+    "ev-sonic"
+   ],
+   "fontes": [
+    "wp-one-punch-man"
+   ]
+  },
+  {
+   "id": "arco-boros",
+   "nome": "O Rei do Mar e Boros",
+   "ordem": 2,
+   "obra": "remake",
+   "eventos": [
+    "ev-mar",
+    "ev-meteoro",
+    "ev-boros",
+    "ev-melzargard",
+    "ev-boros-morre"
+   ],
+   "fontes": [
+    "wp-one-punch-man"
+   ]
+  },
+  {
+   "id": "arco-garou",
+   "nome": "Garou e a Associação de Monstros",
+   "ordem": 3,
+   "obra": "remake",
+   "eventos": [
+    "ev-garou",
+    "ev-assoc-monstros",
+    "ev-ninho",
+    "ev-gouketsu",
+    "ev-homeless",
+    "ev-blast",
+    "ev-garou-genos",
+    "ev-viagem",
+    "ev-garou-bang",
+    "ev-psykos"
+   ],
+   "fontes": [
+    "wp-one-punch-man"
+   ]
+  },
+  {
+   "id": "arco-neo",
+   "nome": "Os Neo Heróis",
+   "ordem": 4,
+   "obra": "remake",
+   "eventos": [
+    "ev-neo",
+    "ev-blue",
+    "ev-sonic-flash",
+    "ev-void-soco",
+    "ev-kuseno",
+    "ev-amai"
+   ],
+   "fontes": [
+    "wp-one-punch-man"
+   ]
+  }
+ ]
+}

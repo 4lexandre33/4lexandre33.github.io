@@ -1,0 +1,44 @@
+{
+ "lugares": [
+  {
+   "id": "yeran",
+   "nome": "colégio Ye Ran",
+   "fontes": [
+    "wp-noblesse",
+    "fandom-noblesse-temporadas"
+   ]
+  },
+  {
+   "id": "casa-frank",
+   "nome": "a casa de Frankenstein",
+   "fontes": [
+    "wp-noblesse",
+    "fandom-noblesse-temporadas"
+   ]
+  },
+  {
+   "id": "lukedonia-l",
+   "nome": "Lukedonia",
+   "fontes": [
+    "wp-noblesse",
+    "fandom-noblesse-temporadas"
+   ]
+  },
+  {
+   "id": "lab-union",
+   "nome": "os laboratórios da Union",
+   "fontes": [
+    "wp-noblesse",
+    "fandom-noblesse-temporadas"
+   ]
+  },
+  {
+   "id": "cidade",
+   "nome": "a cidade de Ye Ran",
+   "fontes": [
+    "wp-noblesse",
+    "fandom-noblesse-temporadas"
+   ]
+  }
+ ]
+}

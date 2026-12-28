@@ -1,0 +1,27 @@
+{
+ "sistemas": [
+  {
+   "id": "estigmas",
+   "nome": "Estigmas e freezing",
+   "recurso": "implante",
+   "regras": [
+    "as Pandoras recebem Estigmas e lutam com armas de energia",
+    "os Limiters usam o freezing para imobilizar",
+    "o projeto E-Pandora dá Estigmas a meninas comuns"
+   ],
+   "limites": [
+    "uma E-Pandora pode perder o controle, conforme a obra"
+   ],
+   "niveis": [
+    "Pandora",
+    "Limiter",
+    "E-Pandora",
+    "Buster",
+    "Valquíria"
+   ],
+   "fontes": [
+    "wp-freezing"
+   ]
+  }
+ ]
+}

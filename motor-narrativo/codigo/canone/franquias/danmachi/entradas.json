@@ -1,0 +1,41 @@
+{
+ "entradas": [
+  {
+   "id": "aventureiro-novato",
+   "nome": "chegar a Orario como aventureiro novato ao mesmo tempo que Bell",
+   "modos": [
+    "insercao",
+    "reencarnacao"
+   ],
+   "quando": "ev-minotauro",
+   "fontes": [
+    "wp-danmachi-personagens"
+   ]
+  },
+  {
+   "id": "corpo-de-bell",
+   "nome": "ser Bell no dia do Minotauro",
+   "modos": [
+    "transmigracao"
+   ],
+   "quando": "ev-minotauro",
+   "corpo": "bell",
+   "fontes": [
+    "wp-danmachi-personagens"
+   ]
+  },
+  {
+   "id": "membro-de-loki",
+   "nome": "ser membro da Familia de Loki antes do Jogo de Guerra",
+   "modos": [
+    "insercao",
+    "transmigracao"
+   ],
+   "quando": "ev-apollon",
+   "corpo": "bete",
+   "fontes": [
+    "wp-danmachi-personagens"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,39 @@
+{
+ "arcos": [
+  {
+   "id": "arco-genetics",
+   "nome": "West Genetics e o Alasca",
+   "ordem": 1,
+   "obra": "manga",
+   "eventos": [
+    "ev-parceria",
+    "ev-rana",
+    "ev-nova-lab",
+    "ev-e-pandora",
+    "ev-berserk",
+    "ev-rebeliao"
+   ],
+   "fontes": [
+    "wp-freezing"
+   ]
+  },
+  {
+   "id": "arco-gengo",
+   "nome": "Gengo, os Busters e Elca",
+   "ordem": 2,
+   "obra": "manga",
+   "eventos": [
+    "ev-valquirias",
+    "ev-demonstracao",
+    "ev-lendarias",
+    "ev-busters",
+    "ev-freezing",
+    "ev-arcadia",
+    "ev-elca"
+   ],
+   "fontes": [
+    "wp-freezing"
+   ]
+  }
+ ]
+}

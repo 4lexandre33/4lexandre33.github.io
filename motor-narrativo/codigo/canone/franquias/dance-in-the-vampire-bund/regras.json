@@ -1,0 +1,95 @@
+{
+ "regras": [
+  {
+   "id": "sobrenatural",
+   "resposta": "sim: vampiros e lobisomens existem e se revelam ao mundo",
+   "fontes": [
+    "wp-vampire-bund"
+   ]
+  },
+  {
+   "id": "fonte-do-poder",
+   "resposta": "o sangue vampírico e a linhagem; os lobisomens servem a família real",
+   "fontes": [
+    "wp-vampire-bund",
+    "wp-vampire-bund-personagens"
+   ],
+   "sistemas": [
+    "vampirismo"
+   ]
+  },
+  {
+   "id": "aquisicao",
+   "resposta": "pelo nascimento numa raça; a fonte não detalha a conversão",
+   "fontes": [
+    "wp-vampire-bund-personagens"
+   ],
+   "sistemas": [
+    "vampirismo"
+   ]
+  },
+  {
+   "id": "custo",
+   "resposta": "os vampiros dependem de sangue",
+   "fontes": [
+    "wp-vampire-bund"
+   ]
+  },
+  {
+   "id": "limites",
+   "resposta": "a fonte descreve que só Mina pode gerar herdeiros reais",
+   "fontes": [
+    "wp-vampire-bund-personagens"
+   ]
+  },
+  {
+   "id": "quem-pode",
+   "resposta": "vampiros, lobisomens e outros seres que se transformam, como os homens-gato",
+   "fontes": [
+    "wp-vampire-bund-personagens"
+   ]
+  },
+  {
+   "id": "heranca",
+   "resposta": "a coroa passa pela linhagem de Mina; os Três Clãs disputam essa sucessão",
+   "fontes": [
+    "wp-vampire-bund-personagens"
+   ]
+  },
+  {
+   "id": "tecnologia",
+   "resposta": "a de hoje, sem tecnologia especial descrita na fonte",
+   "fontes": [
+    "wp-vampire-bund"
+   ]
+  },
+  {
+   "id": "morte",
+   "resposta": "vampiros podem ser mortos; Lucretia e Hysterica morrem",
+   "fontes": [
+    "wp-vampire-bund-personagens"
+   ]
+  },
+  {
+   "id": "tempo-e-dimensoes",
+   "resposta": "não há viagem no tempo nem outras dimensões na fonte",
+   "fontes": [
+    "wp-vampire-bund"
+   ]
+  },
+  {
+   "id": "divindades",
+   "resposta": "a fonte não descreve deuses",
+   "fontes": [
+    "wp-vampire-bund"
+   ]
+  },
+  {
+   "id": "especies",
+   "resposta": "humanos, vampiros, dampiros e lobisomens",
+   "fontes": [
+    "wp-vampire-bund-personagens"
+   ]
+  }
+ ]
+}

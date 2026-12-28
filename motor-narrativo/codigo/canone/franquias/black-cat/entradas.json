@@ -1,0 +1,41 @@
+{
+ "entradas": [
+  {
+   "id": "varredor-novo",
+   "nome": "chegar como varredor novato na cidade de Train e Sven",
+   "modos": [
+    "insercao",
+    "reencarnacao"
+   ],
+   "quando": "ev-sven",
+   "fontes": [
+    "wp-black-cat-personagens"
+   ]
+  },
+  {
+   "id": "corpo-de-train",
+   "nome": "ser Train no dia em que deixa Chronos",
+   "modos": [
+    "transmigracao"
+   ],
+   "quando": "ev-deixa-chronos",
+   "corpo": "train",
+   "fontes": [
+    "wp-black-cat-personagens"
+   ]
+  },
+  {
+   "id": "numero-de-chronos",
+   "nome": "ser um dos Números antes da Cúpula",
+   "modos": [
+    "insercao",
+    "transmigracao"
+   ],
+   "quando": "ev-cupula",
+   "corpo": "jenos",
+   "fontes": [
+    "wp-black-cat-personagens"
+   ]
+  }
+ ]
+}

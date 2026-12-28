@@ -1,0 +1,107 @@
+{
+ "gatilhos": [
+  {
+   "id": "solo-leveling:jogador-unico",
+   "nivel": 3,
+   "universo": "solo-leveling",
+   "nome": "o jogador único",
+   "def": "num mundo onde ninguém sobe de nível, só o herói ganha um Sistema que o deixa crescer",
+   "pais": [
+    "sistema-de-jogo",
+    "jogador-sem-poder-num-mundo-de-poderes"
+   ],
+   "exemplos": [
+    "ev-sistema"
+   ],
+   "fontes": [
+    "wp-solo-leveling"
+   ]
+  },
+  {
+   "id": "solo-leveling:masmorra-dupla",
+   "nivel": 3,
+   "universo": "solo-leveling",
+   "nome": "a masmorra dupla",
+   "def": "uma masmorra fácil esconde outra mortal, e o mais fraco do grupo é escolhido",
+   "pais": [
+    "armadilha",
+    "despertar-na-crise"
+   ],
+   "exemplos": [
+    "ev-dupla"
+   ],
+   "fontes": [
+    "wp-solo-leveling"
+   ]
+  },
+  {
+   "id": "solo-leveling:rei-formiga",
+   "nivel": 3,
+   "universo": "solo-leveling",
+   "nome": "o rei formiga",
+   "def": "uma colônia de monstros predadores mata a elite humana até o herói vencer o rei e torná-lo servo",
+   "pais": [
+    "formigas-ou-raca-predadora",
+    "criatura-evolui"
+   ],
+   "exemplos": [
+    "ev-goto",
+    "ev-beru"
+   ],
+   "fontes": [
+    "wp-solo-leveling"
+   ]
+  },
+  {
+   "id": "solo-leveling:sucessor-do-monarca",
+   "nivel": 3,
+   "universo": "solo-leveling",
+   "nome": "o sucessor do monarca",
+   "def": "o herói descobre que foi escolhido por um ser antigo para herdar seu poder e sua guerra",
+   "pais": [
+    "papel-herdado",
+    "verdadeira-origem"
+   ],
+   "exemplos": [
+    "ev-sucessor"
+   ],
+   "fontes": [
+    "wp-solo-leveling"
+   ]
+  },
+  {
+   "id": "solo-leveling:ultima-reinicializacao",
+   "nivel": 3,
+   "universo": "solo-leveling",
+   "nome": "a última reinicialização",
+   "def": "o herói usa o último giro de um artefato que volta o tempo para salvar quem perdeu",
+   "pais": [
+    "regressao-no-tempo",
+    "salvar-um-ou-muitos"
+   ],
+   "exemplos": [
+    "ev-ultima-taca"
+   ],
+   "fontes": [
+    "wp-solo-leveling"
+   ]
+  },
+  {
+   "id": "solo-leveling:receptaculos",
+   "nivel": 3,
+   "universo": "solo-leveling",
+   "nome": "os receptáculos",
+   "def": "os caçadores mais fortes do mundo são na verdade receptáculos de seres antigos",
+   "pais": [
+    "espirito-antigo-no-artefato",
+    "verdade-do-mundo"
+   ],
+   "exemplos": [
+    "ev-antares"
+   ],
+   "fontes": [
+    "wp-solo-leveling"
+   ]
+  }
+ ]
+}

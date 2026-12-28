@@ -1,0 +1,622 @@
+{
+ "eventos": [
+  {
+   "id": "ev-guerra",
+   "titulo": "Governantes e Monarcas, criados por um Ser Absoluto, travam uma guerra sem fim",
+   "ordem": 1,
+   "era": "era-guerra-antiga",
+   "participantes": [
+    "antares",
+    "fragmento"
+   ],
+   "causas": [],
+   "gatilhos": [
+    "guerra-declarada",
+    "deus-ou-ser-superior-intervem"
+   ],
+   "muda": [],
+   "fontes": [
+    "fandom-solo-leveling-monarcas",
+    "sportskeeda-solo-leveling-177"
+   ],
+   "lugar": "fendas"
+  },
+  {
+   "id": "ev-ashborn",
+   "titulo": "Ashborn é traído pelos Monarcas, mata Baran em retaliação e perde quase todo o exército",
+   "ordem": 2,
+   "era": "era-guerra-antiga",
+   "participantes": [
+    "ashborn",
+    "baran",
+    "rakan"
+   ],
+   "causas": [
+    "ev-guerra"
+   ],
+   "gatilhos": [
+    "traicao-de-amigo",
+    "juramento-de-vinganca"
+   ],
+   "muda": [],
+   "fontes": [
+    "fandom-solo-leveling-monarcas"
+   ],
+   "lugar": "fendas"
+  },
+  {
+   "id": "ev-legia",
+   "titulo": "os Governantes capturam vivo o Monarca Legia e vencem a guerra; os Monarcas fogem para as fendas",
+   "ordem": 3,
+   "era": "era-guerra-antiga",
+   "participantes": [
+    "legia",
+    "fragmento"
+   ],
+   "causas": [
+    "ev-ashborn"
+   ],
+   "gatilhos": [
+    "membro-capturado",
+    "guerra-acabou"
+   ],
+   "muda": [],
+   "fontes": [
+    "fandom-solo-leveling-monarcas"
+   ],
+   "lugar": "fendas"
+  },
+  {
+   "id": "ev-taca",
+   "titulo": "a Taça da Reencarnação volta o tempo dez anos a cada uso, e os Governantes a usam até o esgotamento",
+   "ordem": 4,
+   "era": "era-guerra-antiga",
+   "participantes": [
+    "fragmento"
+   ],
+   "causas": [
+    "ev-guerra"
+   ],
+   "gatilhos": [
+    "regressao-no-tempo",
+    "artefato-encontrado"
+   ],
+   "muda": [],
+   "fontes": [
+    "sportskeeda-solo-leveling-177"
+   ],
+   "lugar": "fendas"
+  },
+  {
+   "id": "ev-dupla",
+   "titulo": "Jin-woo, caçador fraco de rank E, sobrevive a uma masmorra dupla que quase mata o grupo; seis sobrevivem",
+   "ordem": 10,
+   "era": "era-portais",
+   "participantes": [
+    "jinwoo",
+    "joohee",
+    "chiyul"
+   ],
+   "causas": [
+    "ev-guerra"
+   ],
+   "gatilhos": [
+    "sobrevivente-unico",
+    "despertar-na-crise"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-solo-leveling"
+   ],
+   "arco": "arco-despertar",
+   "lugar": "masmorra-dupla"
+  },
+  {
+   "id": "ev-sistema",
+   "titulo": "o Sistema escolhe Jin-woo como único jogador e o deixa subir de nível",
+   "ordem": 11,
+   "era": "era-portais",
+   "participantes": [
+    "jinwoo"
+   ],
+   "causas": [
+    "ev-dupla"
+   ],
+   "gatilhos": [
+    "sistema-de-jogo",
+    "jogador-sem-poder-num-mundo-de-poderes"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-solo-leveling"
+   ],
+   "arco": "arco-despertar",
+   "lugar": "seul"
+  },
+  {
+   "id": "ev-mae",
+   "titulo": "Jin-woo faz uma poção e cura a mãe",
+   "ordem": 12,
+   "era": "era-portais",
+   "participantes": [
+    "jinwoo",
+    "kyunghye"
+   ],
+   "causas": [
+    "ev-sistema"
+   ],
+   "gatilhos": [
+    "cura-encontrada"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-solo-leveling"
+   ],
+   "arco": "arco-despertar",
+   "lugar": "seul"
+  },
+  {
+   "id": "ev-portao-vermelho",
+   "titulo": "no Portão Vermelho, Jin-woo luta ao lado de Park Heejin e Tank",
+   "ordem": 13,
+   "era": "era-portais",
+   "participantes": [
+    "jinwoo",
+    "heejin",
+    "tank"
+   ],
+   "causas": [
+    "ev-sistema"
+   ],
+   "gatilhos": [
+    "armadilha",
+    "masmorra-ou-labirinto"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-solo-leveling"
+   ],
+   "arco": "arco-despertar",
+   "lugar": "seul"
+  },
+  {
+   "id": "ev-baran",
+   "titulo": "no Castelo dos Demônios, Jin-woo derrota Baran e faz de Esil Radiru, do 80º andar, uma aliada",
+   "ordem": 14,
+   "era": "era-portais",
+   "participantes": [
+    "jinwoo",
+    "baran",
+    "esil"
+   ],
+   "causas": [
+    "ev-sistema"
+   ],
+   "gatilhos": [
+    "masmorra-ou-labirinto",
+    "aliado-improvavel"
+   ],
+   "muda": [
+    {
+     "personagem": "baran",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-solo-leveling"
+   ],
+   "arco": "arco-despertar",
+   "lugar": "castelo"
+  },
+  {
+   "id": "ev-guilda",
+   "titulo": "Jin-woo funda sua guilda com Yoo Jin-ho como vice-presidente",
+   "ordem": 15,
+   "era": "era-portais",
+   "participantes": [
+    "jinwoo",
+    "jinho"
+   ],
+   "causas": [
+    "ev-baran"
+   ],
+   "gatilhos": [
+    "grupo-formado",
+    "promocao"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-solo-leveling"
+   ],
+   "arco": "arco-despertar",
+   "lugar": "seul"
+  },
+  {
+   "id": "ev-jeju-plano",
+   "titulo": "Goto Ryuji apresenta à Associação o plano do ataque a Jeju",
+   "ordem": 20,
+   "era": "era-portais",
+   "participantes": [
+    "goto",
+    "go-gun-hee"
+   ],
+   "causas": [
+    "ev-guilda"
+   ],
+   "gatilhos": [
+    "proposta-de-alianca",
+    "missao-recebida"
+   ],
+   "muda": [],
+   "fontes": [
+    "sportskeeda-solo-leveling-jeju"
+   ],
+   "arco": "arco-jeju",
+   "lugar": "associacao"
+  },
+  {
+   "id": "ev-thomas",
+   "titulo": "Thomas Andre estreia e se encontra com Go Gun-hee",
+   "ordem": 21,
+   "era": "era-portais",
+   "participantes": [
+    "thomas",
+    "go-gun-hee"
+   ],
+   "causas": [
+    "ev-jeju-plano"
+   ],
+   "gatilhos": [
+    "estrangeiro-chega"
+   ],
+   "muda": [],
+   "fontes": [
+    "sportskeeda-solo-leveling-jeju"
+   ],
+   "arco": "arco-jeju",
+   "lugar": "associacao"
+  },
+  {
+   "id": "ev-rainha",
+   "titulo": "os caçadores coreanos matam a Rainha Formiga, e o Rei Formiga entra em cena",
+   "ordem": 22,
+   "era": "era-portais",
+   "participantes": [
+    "haein",
+    "choi"
+   ],
+   "causas": [
+    "ev-jeju-plano"
+   ],
+   "gatilhos": [
+    "formigas-ou-raca-predadora",
+    "monstro-solto"
+   ],
+   "muda": [],
+   "fontes": [
+    "sportskeeda-solo-leveling-jeju"
+   ],
+   "arco": "arco-jeju",
+   "lugar": "jeju"
+  },
+  {
+   "id": "ev-goto",
+   "titulo": "o Rei Formiga mata Goto Ryuji, Min Byung-gyu e Lee Eunseok",
+   "ordem": 23,
+   "era": "era-portais",
+   "participantes": [
+    "goto",
+    "minbyunggyu",
+    "eunseok"
+   ],
+   "causas": [
+    "ev-rainha"
+   ],
+   "gatilhos": [
+    "massacre-da-familia",
+    "derrota-esmagadora"
+   ],
+   "muda": [
+    {
+     "personagem": "goto",
+     "campo": "vivo",
+     "valor": false
+    },
+    {
+     "personagem": "minbyunggyu",
+     "campo": "vivo",
+     "valor": false
+    },
+    {
+     "personagem": "eunseok",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-solo-leveling",
+    "sportskeeda-solo-leveling-jeju"
+   ],
+   "arco": "arco-jeju",
+   "lugar": "jeju"
+  },
+  {
+   "id": "ev-rei-formiga",
+   "titulo": "Jin-woo domina o Rei Formiga e suas sombras limpam a ilha",
+   "ordem": 24,
+   "era": "era-portais",
+   "participantes": [
+    "jinwoo"
+   ],
+   "causas": [
+    "ev-goto"
+   ],
+   "gatilhos": [
+    "duelo-decisivo",
+    "power-up-pela-raiva"
+   ],
+   "muda": [],
+   "fontes": [
+    "sportskeeda-solo-leveling-jeju"
+   ],
+   "arco": "arco-jeju",
+   "lugar": "jeju"
+  },
+  {
+   "id": "ev-beru",
+   "titulo": "Jin-woo levanta o Rei Formiga como a sombra Beru",
+   "ordem": 25,
+   "era": "era-portais",
+   "participantes": [
+    "jinwoo",
+    "beru"
+   ],
+   "causas": [
+    "ev-rei-formiga"
+   ],
+   "gatilhos": [
+    "criatura-evolui",
+    "subordinados-veneram"
+   ],
+   "muda": [],
+   "fontes": [
+    "sportskeeda-solo-leveling-jeju"
+   ],
+   "arco": "arco-jeju",
+   "lugar": "jeju"
+  },
+  {
+   "id": "ev-monarcas",
+   "titulo": "os Monarcas, liderados por Antares, tentam matar Jin-woo e varrer a humanidade",
+   "ordem": 30,
+   "era": "era-portais",
+   "participantes": [
+    "antares",
+    "querehsha",
+    "jinwoo"
+   ],
+   "causas": [
+    "ev-beru"
+   ],
+   "gatilhos": [
+    "guerra-declarada",
+    "fim-do-mundo-iminente"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-solo-leveling"
+   ],
+   "arco": "arco-monarcas",
+   "lugar": "seul"
+  },
+  {
+   "id": "ev-go-morre",
+   "titulo": "os Monarcas matam Go Gun-hee",
+   "ordem": 31,
+   "era": "era-portais",
+   "participantes": [
+    "go-gun-hee"
+   ],
+   "causas": [
+    "ev-monarcas"
+   ],
+   "gatilhos": [
+    "morte-do-mentor"
+   ],
+   "muda": [
+    {
+     "personagem": "go-gun-hee",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-solo-leveling"
+   ],
+   "arco": "arco-monarcas",
+   "lugar": "associacao"
+  },
+  {
+   "id": "ev-sucessor",
+   "titulo": "Ashborn revela que escolheu Jin-woo como sucessor",
+   "ordem": 32,
+   "era": "era-portais",
+   "participantes": [
+    "ashborn",
+    "jinwoo"
+   ],
+   "causas": [
+    "ev-monarcas"
+   ],
+   "gatilhos": [
+    "verdadeira-origem",
+    "papel-herdado"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-solo-leveling"
+   ],
+   "arco": "arco-monarcas",
+   "lugar": "seul"
+  },
+  {
+   "id": "ev-tres",
+   "titulo": "Jin-woo mata três Monarcas mandados contra ele",
+   "ordem": 33,
+   "era": "era-portais",
+   "participantes": [
+    "jinwoo",
+    "querehsha"
+   ],
+   "causas": [
+    "ev-sucessor"
+   ],
+   "gatilhos": [
+    "duelo-decisivo",
+    "primeira-vitoria"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-solo-leveling"
+   ],
+   "arco": "arco-monarcas",
+   "lugar": "seul"
+  },
+  {
+   "id": "ev-ilhwan",
+   "titulo": "Sung Il-hwan, pai de Jin-woo, morre",
+   "ordem": 34,
+   "era": "era-portais",
+   "participantes": [
+    "ilhwan"
+   ],
+   "causas": [
+    "ev-monarcas"
+   ],
+   "gatilhos": [
+    "morte-de-quem-cuidava"
+   ],
+   "muda": [
+    {
+     "personagem": "ilhwan",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-solo-leveling"
+   ],
+   "arco": "arco-monarcas",
+   "lugar": "seul"
+  },
+  {
+   "id": "ev-antares",
+   "titulo": "Jin-woo enfrenta Antares; pelos receptáculos Thomas Andre e Liu Zhigang, abre um portal e os exércitos dos Governantes chegam",
+   "ordem": 35,
+   "era": "era-portais",
+   "participantes": [
+    "jinwoo",
+    "antares",
+    "thomas",
+    "liu"
+   ],
+   "causas": [
+    "ev-tres"
+   ],
+   "gatilhos": [
+    "grande-guerra-final",
+    "proposta-de-alianca"
+   ],
+   "muda": [],
+   "fontes": [
+    "sportskeeda-solo-leveling-177"
+   ],
+   "arco": "arco-monarcas",
+   "lugar": "ilha-antares"
+  },
+  {
+   "id": "ev-ultima-taca",
+   "titulo": "Jin-woo pede para usar a Taça da Reencarnação uma última vez e cria uma nova linha do tempo",
+   "ordem": 36,
+   "era": "era-portais",
+   "participantes": [
+    "jinwoo",
+    "fragmento"
+   ],
+   "causas": [
+    "ev-antares",
+    "ev-taca"
+   ],
+   "gatilhos": [
+    "regressao-no-tempo",
+    "salvar-um-ou-muitos"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-solo-leveling",
+    "sportskeeda-solo-leveling-177"
+   ],
+   "arco": "arco-monarcas",
+   "lugar": "ilha-antares"
+  },
+  {
+   "id": "ev-nova-linha",
+   "titulo": "na nova linha do tempo, Il-hwan revive com as memórias, e Jin-woo derrota Antares de novo",
+   "ordem": 40,
+   "era": "era-nova-linha",
+   "participantes": [
+    "jinwoo",
+    "ilhwan",
+    "antares"
+   ],
+   "causas": [
+    "ev-ultima-taca"
+   ],
+   "gatilhos": [
+    "o-enredo-diverge",
+    "duelo-decisivo"
+   ],
+   "muda": [
+    {
+     "personagem": "ilhwan",
+     "campo": "vivo",
+     "valor": true
+    },
+    {
+     "personagem": "antares",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-solo-leveling"
+   ],
+   "lugar": "seul"
+  },
+  {
+   "id": "ev-casamento",
+   "titulo": "Jin-woo se casa com Cha Hae-in e tem o filho Suho; Ashborn se aposenta",
+   "ordem": 41,
+   "era": "era-nova-linha",
+   "participantes": [
+    "jinwoo",
+    "haein",
+    "suho",
+    "ashborn"
+   ],
+   "causas": [
+    "ev-nova-linha"
+   ],
+   "gatilhos": [
+    "declaracao",
+    "nascimento"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-solo-leveling"
+   ],
+   "lugar": "seul"
+  }
+ ]
+}

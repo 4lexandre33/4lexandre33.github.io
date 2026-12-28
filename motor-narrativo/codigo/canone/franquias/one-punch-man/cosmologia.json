@@ -1,0 +1,63 @@
+{
+ "eras": [
+  {
+   "id": "era-antes",
+   "nome": "Antes da Associação",
+   "ancora": "antes-da-obra",
+   "ordem": 1,
+   "descricao": "Empty Void, manipulado por Deus, funda a aldeia ninja; Blast perde o parceiro e a esposa Maya",
+   "fontes": [
+    "wp-one-punch-man-personagens"
+   ]
+  },
+  {
+   "id": "era-herois",
+   "nome": "A Associação de Heróis",
+   "ancora": "obra",
+   "ordem": 2,
+   "descricao": "Saitama, herói que vence tudo com um soco, entra na Associação de Heróis",
+   "fontes": [
+    "wp-one-punch-man"
+   ]
+  },
+  {
+   "id": "era-neo",
+   "nome": "Os Neo Heróis",
+   "ancora": "obra",
+   "ordem": 3,
+   "descricao": "depois da batalha contra a Associação de Monstros, surgem os Neo Heróis",
+   "fontes": [
+    "wp-one-punch-man"
+   ]
+  }
+ ],
+ "planos": [
+  {
+   "id": "terra",
+   "nome": "Terra",
+   "descricao": "cidades com letras (Cidade Z, Cidade A...) sob ataques de monstros",
+   "fontes": [
+    "wp-one-punch-man"
+   ]
+  },
+  {
+   "id": "espaco",
+   "nome": "o espaço",
+   "descricao": "de onde vêm Boros e seus ladrões",
+   "fontes": [
+    "wp-one-punch-man-personagens"
+   ]
+  }
+ ],
+ "leis": [
+  {
+   "id": "lei-classes",
+   "nome": "as classes de herói",
+   "descricao": "a Associação ranqueia heróis nas classes S, A, B e C; monstros têm níveis de desastre",
+   "fontes": [
+    "wp-one-punch-man",
+    "wp-one-punch-man-personagens"
+   ]
+  }
+ ]
+}

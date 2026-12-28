@@ -1,0 +1,91 @@
+{
+ "gatilhos": [
+  {
+   "id": "dance-in-the-vampire-bund:rainha-revelada",
+   "nivel": 3,
+   "universo": "dance-in-the-vampire-bund",
+   "nome": "a rainha revelada",
+   "def": "a soberana oculta de uma raça escondida aparece em público e anuncia ao mundo que ela existe",
+   "pais": [
+    "revelacao",
+    "verdade-do-mundo"
+   ],
+   "exemplos": [
+    "ev-revelacao"
+   ],
+   "fontes": [
+    "wp-vampire-bund-personagens"
+   ]
+  },
+  {
+   "id": "dance-in-the-vampire-bund:territorio-comprado",
+   "nivel": 3,
+   "universo": "dance-in-the-vampire-bund",
+   "nome": "o território comprado",
+   "def": "uma raça compra um pedaço de um país pagando sua dívida e funda nele um enclave autônomo",
+   "pais": [
+    "negociacao",
+    "ascensao-ao-poder"
+   ],
+   "exemplos": [
+    "ev-divida"
+   ],
+   "fontes": [
+    "wp-vampire-bund-personagens"
+   ]
+  },
+  {
+   "id": "dance-in-the-vampire-bund:guardiao-esquecido",
+   "nivel": 3,
+   "universo": "dance-in-the-vampire-bund",
+   "nome": "o guardião esquecido",
+   "def": "o protetor jurado de alguém esqueceu quem é e vive como estudante comum",
+   "pais": [
+    "perda-de-memoria",
+    "verdadeira-origem"
+   ],
+   "exemplos": [
+    "ev-akira",
+    "ev-memoria"
+   ],
+   "fontes": [
+    "wp-vampire-bund-personagens"
+   ]
+  },
+  {
+   "id": "dance-in-the-vampire-bund:clas-rivais",
+   "nivel": 3,
+   "universo": "dance-in-the-vampire-bund",
+   "nome": "os clãs rivais",
+   "def": "casas antigas de uma mesma raça disputam o trono da rainha que mataram a mãe",
+   "pais": [
+    "clas-inimigos",
+    "eleicao-ou-sucessao"
+   ],
+   "exemplos": [
+    "ev-lucretia",
+    "ev-clas"
+   ],
+   "fontes": [
+    "wp-vampire-bund-personagens"
+   ]
+  },
+  {
+   "id": "dance-in-the-vampire-bund:enclave-atacado",
+   "nivel": 3,
+   "universo": "dance-in-the-vampire-bund",
+   "nome": "o enclave atacado",
+   "def": "humanos hostis atacam o território onde a outra raça vive às claras",
+   "pais": [
+    "ataque-surpresa",
+    "injustica-social"
+   ],
+   "exemplos": [
+    "ev-antivampiros"
+   ],
+   "fontes": [
+    "wp-vampire-bund-personagens"
+   ]
+  }
+ ]
+}

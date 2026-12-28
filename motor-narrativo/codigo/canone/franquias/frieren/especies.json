@@ -1,0 +1,37 @@
+{
+ "especies": [
+  {
+   "id": "humano",
+   "nome": "humano",
+   "fontes": [
+    "wp-frieren",
+    "wp-frieren-personagens"
+   ]
+  },
+  {
+   "id": "elfo",
+   "nome": "elfo",
+   "fontes": [
+    "wp-frieren",
+    "wp-frieren-personagens"
+   ]
+  },
+  {
+   "id": "anao",
+   "nome": "anão",
+   "fontes": [
+    "wp-frieren",
+    "wp-frieren-personagens"
+   ]
+  },
+  {
+   "id": "demonio",
+   "nome": "demônio",
+   "descricao": "monstros que imitam a fala humana",
+   "fontes": [
+    "wp-frieren",
+    "wp-frieren-personagens"
+   ]
+  }
+ ]
+}

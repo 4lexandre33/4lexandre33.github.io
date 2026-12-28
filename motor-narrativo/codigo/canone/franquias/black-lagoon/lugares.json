@@ -1,0 +1,60 @@
+{
+ "lugares": [
+  {
+   "id": "roanapur",
+   "nome": "Roanapur",
+   "fontes": [
+    "wp-black-lagoon",
+    "wp-black-lagoon-personagens"
+   ]
+  },
+  {
+   "id": "yellow-flag",
+   "nome": "bar Yellow Flag",
+   "fontes": [
+    "wp-black-lagoon",
+    "wp-black-lagoon-personagens"
+   ]
+  },
+  {
+   "id": "igreja",
+   "nome": "Igreja da Violência",
+   "fontes": [
+    "wp-black-lagoon",
+    "wp-black-lagoon-personagens"
+   ]
+  },
+  {
+   "id": "black-lagoon-b",
+   "nome": "o barco Black Lagoon",
+   "fontes": [
+    "wp-black-lagoon",
+    "wp-black-lagoon-personagens"
+   ]
+  },
+  {
+   "id": "toquio",
+   "nome": "Tóquio",
+   "fontes": [
+    "wp-black-lagoon",
+    "wp-black-lagoon-personagens"
+   ]
+  },
+  {
+   "id": "venezuela",
+   "nome": "Venezuela",
+   "fontes": [
+    "wp-black-lagoon",
+    "wp-black-lagoon-personagens"
+   ]
+  },
+  {
+   "id": "mar-sul",
+   "nome": "Mar da China Meridional",
+   "fontes": [
+    "wp-black-lagoon",
+    "wp-black-lagoon-personagens"
+   ]
+  }
+ ]
+}

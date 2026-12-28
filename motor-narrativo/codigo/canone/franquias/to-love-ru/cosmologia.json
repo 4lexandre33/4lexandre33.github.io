@@ -1,0 +1,62 @@
+{
+ "eras": [
+  {
+   "id": "era-guerras",
+   "nome": "As guerras galácticas",
+   "ancora": "antes-da-obra",
+   "ordem": 1,
+   "descricao": "Gid Lucion Deviluke vence as guerras galácticas e encolhe ao tamanho de um bebê depois delas",
+   "fontes": [
+    "wp-to-love-ru-personagens"
+   ]
+  },
+  {
+   "id": "era-to-love-ru",
+   "nome": "To Love-Ru",
+   "ancora": "obra",
+   "ordem": 2,
+   "descricao": "o mangá de 2006 a 2009: Lala chega à Terra e fica noiva de Rito por acidente",
+   "fontes": [
+    "wp-to-love-ru"
+   ]
+  },
+  {
+   "id": "era-darkness",
+   "nome": "To Love-Ru Darkness",
+   "ancora": "obra",
+   "ordem": 3,
+   "descricao": "o mangá de 2010 a 2017: o arco da Darkness, de Momo e Yami",
+   "fontes": [
+    "wp-to-love-ru"
+   ]
+  }
+ ],
+ "planos": [
+  {
+   "id": "terra",
+   "nome": "Terra",
+   "descricao": "Sainan e a cidade de Rito",
+   "fontes": [
+    "wp-to-love-ru"
+   ]
+  },
+  {
+   "id": "galaxia",
+   "nome": "a galáxia",
+   "descricao": "os planetas de Deviluke, Memorze, Plantas e outros",
+   "fontes": [
+    "wp-to-love-ru-personagens"
+   ]
+  }
+ ],
+ "leis": [
+  {
+   "id": "lei-trono",
+   "nome": "a sucessão de Deviluke",
+   "descricao": "o rei quer que Lala volte para casar com um pretendente e assumir o trono",
+   "fontes": [
+    "wp-to-love-ru"
+   ]
+  }
+ ]
+}

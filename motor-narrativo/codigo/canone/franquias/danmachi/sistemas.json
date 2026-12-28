@@ -1,0 +1,27 @@
+{
+ "sistemas": [
+  {
+   "id": "familia",
+   "nome": "níveis, habilidades e bênçãos",
+   "recurso": "bênção divina",
+   "regras": [
+    "os aventureiros têm nível e atributos que sobem ao vencer monstros fortes",
+    "vencer monstros pode liberar habilidades",
+    "Bell tem a habilidade de crescimento Liaris Freese, nascida do que sente por Ais"
+   ],
+   "limites": [
+    "o nível só sobe com feitos, conforme a obra"
+   ],
+   "niveis": [
+    "aventureiro",
+    "ferreiro",
+    "carregador",
+    "curandeiro"
+   ],
+   "fontes": [
+    "wp-danmachi",
+    "wp-danmachi-personagens"
+   ]
+  }
+ ]
+}

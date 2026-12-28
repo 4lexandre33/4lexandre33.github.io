@@ -1,0 +1,41 @@
+{
+ "entradas": [
+  {
+   "id": "cacador-de-rank-e",
+   "nome": "despertar como caçador de rank E na mesma época de Jin-woo",
+   "modos": [
+    "insercao",
+    "reencarnacao"
+   ],
+   "quando": "ev-dupla",
+   "fontes": [
+    "wp-solo-leveling"
+   ]
+  },
+  {
+   "id": "corpo-de-jinwoo",
+   "nome": "ser Jin-woo na masmorra dupla",
+   "modos": [
+    "transmigracao"
+   ],
+   "quando": "ev-dupla",
+   "corpo": "jinwoo",
+   "fontes": [
+    "wp-solo-leveling"
+   ]
+  },
+  {
+   "id": "cacador-de-jeju",
+   "nome": "ser um caçador de rank S no ataque a Jeju",
+   "modos": [
+    "insercao",
+    "transmigracao"
+   ],
+   "quando": "ev-jeju-plano",
+   "corpo": "choi",
+   "fontes": [
+    "wp-solo-leveling"
+   ]
+  }
+ ]
+}

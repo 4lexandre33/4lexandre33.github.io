@@ -1,0 +1,41 @@
+{
+ "entradas": [
+  {
+   "id": "aluno-da-genetics",
+   "nome": "entrar na West Genetics junto com Kazuya",
+   "modos": [
+    "insercao",
+    "reencarnacao"
+   ],
+   "quando": "ev-parceria",
+   "fontes": [
+    "wp-freezing"
+   ]
+  },
+  {
+   "id": "corpo-de-kazuya",
+   "nome": "ser Kazuya no dia em que conhece Satellizer",
+   "modos": [
+    "transmigracao"
+   ],
+   "quando": "ev-parceria",
+   "corpo": "kazuya",
+   "fontes": [
+    "wp-freezing"
+   ]
+  },
+  {
+   "id": "pandora-do-alasca",
+   "nome": "ser uma Pandora na base do Alasca",
+   "modos": [
+    "insercao",
+    "transmigracao"
+   ],
+   "quando": "ev-e-pandora",
+   "corpo": "chiffon",
+   "fontes": [
+    "wp-freezing"
+   ]
+  }
+ ]
+}

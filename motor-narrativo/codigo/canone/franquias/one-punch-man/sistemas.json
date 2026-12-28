@@ -1,0 +1,29 @@
+{
+ "sistemas": [
+  {
+   "id": "treino",
+   "nome": "treino, poderes e máquinas",
+   "recurso": "vários",
+   "regras": [
+    "Saitama ficou forte com um treino simples e vence com um soco",
+    "espers como Tatsumaki usam telecinese",
+    "ciborgues como Genos usam peças de Kuseno",
+    "monstros nascem de humanos e de experimentos"
+   ],
+   "limites": [
+    "Saitama não acha adversário à altura"
+   ],
+   "niveis": [
+    "herói",
+    "esper",
+    "ciborgue",
+    "artista marcial",
+    "monstro"
+   ],
+   "fontes": [
+    "wp-one-punch-man",
+    "wp-one-punch-man-personagens"
+   ]
+  }
+ ]
+}

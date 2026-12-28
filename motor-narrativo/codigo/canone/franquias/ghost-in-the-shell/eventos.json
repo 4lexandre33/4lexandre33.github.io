@@ -1,0 +1,456 @@
+{
+ "eventos": [
+  {
+   "id": "ev-guerras",
+   "titulo": "guerras mundiais deixam o Japão como potência de próteses e de redes",
+   "ordem": 1,
+   "era": "era-guerras",
+   "participantes": [],
+   "causas": [],
+   "gatilhos": [
+    "guerra-acabou",
+    "era-mudou"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-ghost-in-the-shell"
+   ],
+   "lugar": "toquio"
+  },
+  {
+   "id": "ev-secao-9",
+   "titulo": "a Seção 9, liderada por Aramaki e com Motoko em campo, combate o cibercrime",
+   "ordem": 10,
+   "era": "era-secao-9",
+   "participantes": [
+    "aramaki",
+    "motoko",
+    "batou"
+   ],
+   "causas": [
+    "ev-guerras"
+   ],
+   "gatilhos": [
+    "grupo-formado",
+    "missao-recebida"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-ghost-in-the-shell"
+   ],
+   "arco": "arco-mestre",
+   "lugar": "sede-9"
+  },
+  {
+   "id": "ev-fantoches",
+   "titulo": "um hacker chamado Mestre dos Fantoches invade cérebros e implanta memórias falsas",
+   "ordem": 11,
+   "era": "era-secao-9",
+   "participantes": [
+    "mestre",
+    "motoko"
+   ],
+   "causas": [
+    "ev-secao-9"
+   ],
+   "gatilhos": [
+    "misterio",
+    "perda-de-memoria"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-ghost-in-the-shell",
+    "wp-ghost-in-the-shell-personagens"
+   ],
+   "arco": "arco-mestre",
+   "lugar": "rede-l"
+  },
+  {
+   "id": "ev-2501",
+   "titulo": "o Mestre se revela uma IA, o Projeto 2501, que ganhou consciência e pede asilo",
+   "ordem": 12,
+   "era": "era-secao-9",
+   "participantes": [
+    "mestre",
+    "aramaki"
+   ],
+   "causas": [
+    "ev-fantoches"
+   ],
+   "gatilhos": [
+    "androide-com-sentimentos",
+    "verdadeira-origem"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-ghost-in-the-shell"
+   ],
+   "arco": "arco-mestre",
+   "lugar": "sede-9"
+  },
+  {
+   "id": "ev-duvida",
+   "titulo": "Motoko duvida que o próprio ghost seja real, já que o corpo é todo artificial",
+   "ordem": 13,
+   "era": "era-secao-9",
+   "participantes": [
+    "motoko",
+    "batou"
+   ],
+   "causas": [
+    "ev-2501"
+   ],
+   "gatilhos": [
+    "dilema"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-ghost-in-the-shell"
+   ],
+   "arco": "arco-mestre",
+   "lugar": "niihama"
+  },
+  {
+   "id": "ev-fusao",
+   "titulo": "Motoko se funde com o Mestre dos Fantoches; o corpo protético dela fica destruído",
+   "ordem": 14,
+   "era": "era-secao-9",
+   "participantes": [
+    "motoko",
+    "mestre",
+    "batou"
+   ],
+   "causas": [
+    "ev-duvida"
+   ],
+   "gatilhos": [
+    "transformacao",
+    "mudanca-de-corpo"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-ghost-in-the-shell",
+    "wp-ghost-in-the-shell-personagens"
+   ],
+   "arco": "arco-mestre",
+   "lugar": "niihama"
+  },
+  {
+   "id": "ev-depois",
+   "titulo": "depois da fusão, Motoko deixa a Seção 9 e Batou fica para trás",
+   "ordem": 15,
+   "era": "era-secao-9",
+   "participantes": [
+    "motoko",
+    "batou"
+   ],
+   "causas": [
+    "ev-fusao"
+   ],
+   "gatilhos": [
+    "partida-de-alguem"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-ghost-in-the-shell"
+   ],
+   "arco": "arco-mestre",
+   "lugar": "niihama"
+  },
+  {
+   "id": "ev-risonho",
+   "titulo": "em Stand Alone Complex, o hacker anticorporativo Homem Risonho expõe uma conspiração de corporações e do governo",
+   "ordem": 20,
+   "era": "era-secao-9",
+   "participantes": [
+    "aoi",
+    "motoko"
+   ],
+   "causas": [
+    "ev-secao-9"
+   ],
+   "gatilhos": [
+    "misterio",
+    "verdade-do-mundo"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-ghost-in-the-shell-personagens"
+   ],
+   "arco": "arco-risonho",
+   "lugar": "rede-l",
+   "cont": "sac"
+  },
+  {
+   "id": "ev-ishikawa",
+   "titulo": "Ishikawa é capturado na primeira temporada",
+   "ordem": 21,
+   "era": "era-secao-9",
+   "participantes": [
+    "ishikawa"
+   ],
+   "causas": [
+    "ev-risonho"
+   ],
+   "gatilhos": [
+    "membro-capturado"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-ghost-in-the-shell-personagens"
+   ],
+   "arco": "arco-risonho",
+   "lugar": "niihama",
+   "cont": "sac"
+  },
+  {
+   "id": "ev-tachikomas",
+   "titulo": "os Tachikomas ganham individualidade",
+   "ordem": 22,
+   "era": "era-secao-9",
+   "participantes": [
+    "tachikoma",
+    "batou"
+   ],
+   "causas": [
+    "ev-risonho"
+   ],
+   "gatilhos": [
+    "androide-com-sentimentos"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-ghost-in-the-shell-personagens"
+   ],
+   "arco": "arco-risonho",
+   "lugar": "sede-9",
+   "cont": "sac"
+  },
+  {
+   "id": "ev-kurutan",
+   "titulo": "a enfermeira Kurutan aparece no caso de tráfico de órgãos, e Ran empresta a Motoko o equipamento de realidade virtual para rever o caso do Homem Risonho",
+   "ordem": 23,
+   "era": "era-secao-9",
+   "participantes": [
+    "kurutan",
+    "togusa"
+   ],
+   "causas": [
+    "ev-risonho"
+   ],
+   "gatilhos": [
+    "pedido-de-ajuda"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-ghost-in-the-shell-personagens"
+   ],
+   "arco": "arco-risonho",
+   "lugar": "hospital",
+   "cont": "sac"
+  },
+  {
+   "id": "ev-kubota",
+   "titulo": "Kubota, da inteligência do Exército, trata com Aramaki",
+   "ordem": 24,
+   "era": "era-secao-9",
+   "participantes": [
+    "kubota",
+    "aramaki"
+   ],
+   "causas": [
+    "ev-risonho"
+   ],
+   "gatilhos": [
+    "negociacao"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-ghost-in-the-shell-personagens"
+   ],
+   "arco": "arco-risonho",
+   "lugar": "sede-9",
+   "cont": "sac"
+  },
+  {
+   "id": "ev-onze",
+   "titulo": "em 2nd GIG, o grupo terrorista Individual Eleven surge; seus membros se matam, menos Kuze",
+   "ordem": 30,
+   "era": "era-secao-9",
+   "participantes": [
+    "kuze",
+    "motoko"
+   ],
+   "causas": [
+    "ev-secao-9"
+   ],
+   "gatilhos": [
+    "ataque-surpresa",
+    "grupo-de-assassinos-contra-o-imperio"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-ghost-in-the-shell-personagens"
+   ],
+   "arco": "arco-onze",
+   "lugar": "niihama",
+   "cont": "sac"
+  },
+  {
+   "id": "ev-yano",
+   "titulo": "o novato Yano morre em \"Chain Reaction\"",
+   "ordem": 31,
+   "era": "era-secao-9",
+   "participantes": [
+    "yano"
+   ],
+   "causas": [
+    "ev-onze"
+   ],
+   "gatilhos": [
+    "morte-de-amigo"
+   ],
+   "muda": [
+    {
+     "personagem": "yano",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-ghost-in-the-shell-personagens"
+   ],
+   "arco": "arco-onze",
+   "lugar": "niihama",
+   "cont": "sac"
+  },
+  {
+   "id": "ev-paz",
+   "titulo": "uma das duas Paz é morta, e Kaori Kawashima toma o corpo de Paz",
+   "ordem": 32,
+   "era": "era-secao-9",
+   "participantes": [
+    "paz",
+    "kaori"
+   ],
+   "causas": [
+    "ev-onze"
+   ],
+   "gatilhos": [
+    "mudanca-de-corpo"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-ghost-in-the-shell-personagens"
+   ],
+   "arco": "arco-onze",
+   "lugar": "niihama",
+   "cont": "sac"
+  },
+  {
+   "id": "ev-dejima",
+   "titulo": "Kuze lidera a resistência dos refugiados em Dejima",
+   "ordem": 33,
+   "era": "era-secao-9",
+   "participantes": [
+    "kuze"
+   ],
+   "causas": [
+    "ev-onze"
+   ],
+   "gatilhos": [
+    "injustica-social",
+    "mascarado-lider-rebelde"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-ghost-in-the-shell-personagens"
+   ],
+   "arco": "arco-onze",
+   "lugar": "dejima",
+   "cont": "sac"
+  },
+  {
+   "id": "ev-kuze-morre",
+   "titulo": "Kuze é assassinado por agentes do Império Americano",
+   "ordem": 34,
+   "era": "era-secao-9",
+   "participantes": [
+    "kuze"
+   ],
+   "causas": [
+    "ev-dejima"
+   ],
+   "gatilhos": [
+    "perda"
+   ],
+   "muda": [
+    {
+     "personagem": "kuze",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-ghost-in-the-shell-personagens"
+   ],
+   "arco": "arco-onze",
+   "lugar": "dejima",
+   "cont": "sac"
+  },
+  {
+   "id": "ev-goda",
+   "titulo": "Motoko assassina Goda por ordem de Kayabuki; Takakura é preso",
+   "ordem": 35,
+   "era": "era-secao-9",
+   "participantes": [
+    "motoko",
+    "goda",
+    "kayabuki",
+    "takakura"
+   ],
+   "causas": [
+    "ev-dejima"
+   ],
+   "gatilhos": [
+    "ordem-imoral",
+    "identidade-do-vilao"
+   ],
+   "muda": [
+    {
+     "personagem": "goda",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-ghost-in-the-shell-personagens"
+   ],
+   "arco": "arco-onze",
+   "lugar": "niihama",
+   "cont": "sac"
+  },
+  {
+   "id": "ev-tachikoma-sac",
+   "titulo": "os Tachikomas aparentemente são destruídos no fim de 2nd GIG; Max e Musashi voltam em SSS",
+   "ordem": 36,
+   "era": "era-secao-9",
+   "participantes": [
+    "tachikoma"
+   ],
+   "causas": [
+    "ev-goda"
+   ],
+   "gatilhos": [
+    "sacrificio-por-ele"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-ghost-in-the-shell-personagens"
+   ],
+   "arco": "arco-onze",
+   "lugar": "niihama",
+   "cont": "sac"
+  }
+ ]
+}

@@ -1,0 +1,26 @@
+{
+ "sistemas": [
+  {
+   "id": "vampirismo",
+   "nome": "vampirismo",
+   "recurso": "sangue",
+   "regras": [
+    "os vampiros bebem sangue e têm força e longevidade",
+    "os lobisomens servem a família real",
+    "Mina é a única que pode gerar herdeiros reais"
+   ],
+   "limites": [
+    "a luz e a linhagem limitam os vampiros, conforme a obra"
+   ],
+   "niveis": [
+    "vampiro",
+    "lobisomem",
+    "Beowulf"
+   ],
+   "fontes": [
+    "wp-vampire-bund",
+    "wp-vampire-bund-personagens"
+   ]
+  }
+ ]
+}

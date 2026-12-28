@@ -696,6 +696,10 @@ entidade
 - Fantasma, robô e dragão existem nos dados e nos testes, mas não aparecem no piloto, que só tem o universo Jujutsu.
 - Fome e sono das pessoas existem como atributos, mas o enredo ainda não os move.
 
+## v5.95.0 · Programa CD: a lista de 38 animes
+
+To Love-Ru, Black Lagoon, Black Cat, Dance in the Vampire Bund, Ghost in the Shell, KonoSuba, Noblesse, DanMachi, Tokyo Ghoul, Frieren, Fairy Tail, Freezing, Solo Leveling e One-Punch Man entraram na base, que chega a 111 franquias. As 24 outras da lista foram revisadas. A triagem está em docs/desenvolvimento/TRIAGEM_CD.md, os catálogos em canone/catalogos-cd/ e o relatório em docs/desenvolvimento/RELATORIO_FINAL_CD.md.
+
 ## v5.94.0 · Programa CC: jogos de luta e artes marciais
 
 Street Fighter, The King of Fighters, Darkstalkers, Kenichi e Baki entraram na base, que chega a 97 franquias. Os catálogos novos estão em canone/catalogos-cc/, e o relatório em docs/desenvolvimento/RELATORIO_FINAL_CC.md.

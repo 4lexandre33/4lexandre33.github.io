@@ -1,0 +1,93 @@
+{
+ "formato": 1,
+ "fontes": [
+  {
+   "id": "wp-konosuba",
+   "titulo": "KonoSuba — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/KonoSuba"
+  },
+  {
+   "id": "wp-konosuba-personagens",
+   "titulo": "List of KonoSuba characters — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/List_of_KonoSuba_characters"
+  }
+ ],
+ "obras": [
+  {
+   "id": "ln",
+   "titulo": "KonoSuba (light novels, 17 volumes)",
+   "tipo": "livro",
+   "anos": "2013–2020",
+   "cont": "ln"
+  },
+  {
+   "id": "anime-1",
+   "titulo": "KonoSuba (anime, temporadas 1 e 2)",
+   "tipo": "anime",
+   "anos": "2016–2017",
+   "cont": "anime"
+  },
+  {
+   "id": "filme",
+   "titulo": "KonoSuba: Legend of Crimson (filme)",
+   "tipo": "filme",
+   "anos": "2019",
+   "cont": "anime"
+  },
+  {
+   "id": "explosion",
+   "titulo": "An Explosion on This Wonderful World! (anime)",
+   "tipo": "anime",
+   "anos": "2023",
+   "cont": "anime"
+  },
+  {
+   "id": "anime-3",
+   "titulo": "KonoSuba (anime, temporada 3)",
+   "tipo": "anime",
+   "anos": "2024",
+   "cont": "anime"
+  }
+ ],
+ "continuidades": [
+  {
+   "id": "ln",
+   "nome": "light novels",
+   "canonicidade": "principal"
+  },
+  {
+   "id": "anime",
+   "nome": "anime e filme",
+   "canonicidade": "secundaria",
+   "semDivergenciaRegistrada": {
+    "fonte": "wp-konosuba",
+    "nota": "o anime adapta as light novels"
+   }
+  }
+ ],
+ "generos": [
+  "comedia",
+  "fantasia"
+ ],
+ "tags": [
+  "isekai",
+  "parodia",
+  "aventureiros"
+ ],
+ "id": "konosuba",
+ "nome": "KonoSuba",
+ "criadores": [
+  "Natsume Akatsuki",
+  "Kurone Mishima"
+ ],
+ "referencias": {
+  "arcos": [
+   "Os generais em Axel",
+   "As viagens",
+   "O Rei Demônio"
+  ],
+  "fonte": "wp-konosuba",
+  "personagensNomeados": 35,
+  "personagensNomeadosNota": "o elenco da lista de personagens da Wikipedia"
+ }
+}

@@ -1,0 +1,61 @@
+{
+ "especies": [
+  {
+   "id": "humano",
+   "nome": "humano",
+   "fontes": [
+    "wp-konosuba-personagens"
+   ]
+  },
+  {
+   "id": "deusa",
+   "nome": "deusa",
+   "fontes": [
+    "wp-konosuba-personagens"
+   ]
+  },
+  {
+   "id": "demonio-carmesim",
+   "nome": "Demônio Carmesim",
+   "descricao": "povo de magos de olhos vermelhos",
+   "fontes": [
+    "wp-konosuba-personagens"
+   ]
+  },
+  {
+   "id": "lich",
+   "nome": "lich",
+   "fontes": [
+    "wp-konosuba-personagens"
+   ]
+  },
+  {
+   "id": "demonio",
+   "nome": "demônio",
+   "fontes": [
+    "wp-konosuba-personagens"
+   ]
+  },
+  {
+   "id": "dullahan",
+   "nome": "dullahan",
+   "fontes": [
+    "wp-konosuba-personagens"
+   ]
+  },
+  {
+   "id": "slime",
+   "nome": "slime",
+   "fontes": [
+    "wp-konosuba-personagens"
+   ]
+  },
+  {
+   "id": "quimera",
+   "nome": "quimera",
+   "fontes": [
+    "wp-konosuba-personagens"
+   ]
+  }
+ ]
+}

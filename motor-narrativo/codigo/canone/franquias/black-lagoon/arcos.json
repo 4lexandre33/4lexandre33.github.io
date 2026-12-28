@@ -1,0 +1,102 @@
+{
+ "arcos": [
+  {
+   "id": "arco-sequestro",
+   "nome": "O sequestro de Rock",
+   "ordem": 1,
+   "obra": "manga",
+   "eventos": [
+    "ev-sequestro",
+    "ev-asahi-abandona",
+    "ev-rock-fica",
+    "ev-revy-rock",
+    "ev-yellow-flag"
+   ],
+   "fontes": [
+    "wp-black-lagoon-episodios"
+   ]
+  },
+  {
+   "id": "arco-uboat",
+   "nome": "Trabalhos em Roanapur",
+   "ordem": 2,
+   "obra": "manga",
+   "eventos": [
+    "ev-uboat",
+    "ev-chang-maleta",
+    "ev-takenaka",
+    "ev-eda-revy",
+    "ev-garcia",
+    "ev-roberta-revy",
+    "ev-garcia-volta"
+   ],
+   "fontes": [
+    "wp-black-lagoon-episodios"
+   ]
+  },
+  {
+   "id": "arco-gemeos",
+   "nome": "Os gêmeos",
+   "ordem": 3,
+   "obra": "manga",
+   "eventos": [
+    "ev-gemeos",
+    "ev-hansel-morre",
+    "ev-gretel-foge",
+    "ev-gretel-morre",
+    "ev-rock-pesa"
+   ],
+   "fontes": [
+    "wp-black-lagoon-episodios"
+   ]
+  },
+  {
+   "id": "arco-japao",
+   "nome": "O Japão",
+   "ordem": 4,
+   "obra": "manga",
+   "eventos": [
+    "ev-japao",
+    "ev-bando",
+    "ev-chaka",
+    "ev-ginji",
+    "ev-yukio"
+   ],
+   "fontes": [
+    "wp-black-lagoon-episodios"
+   ]
+  },
+  {
+   "id": "arco-jane",
+   "nome": "Greenback Jane",
+   "ordem": 5,
+   "obra": "manga",
+   "eventos": [
+    "ev-jane",
+    "ev-perseguicao",
+    "ev-russel",
+    "ev-eda-cia",
+    "ev-jane-sai"
+   ],
+   "fontes": [
+    "wp-black-lagoon-episodios"
+   ]
+  },
+  {
+   "id": "arco-roberta",
+   "nome": "O Rastro de Sangue de Roberta",
+   "ordem": 6,
+   "obra": "manga",
+   "eventos": [
+    "ev-rastro",
+    "ev-garcia-volta2",
+    "ev-rock-plano",
+    "ev-roberta-ferida",
+    "ev-roberta-casa"
+   ],
+   "fontes": [
+    "wp-black-lagoon-episodios"
+   ]
+  }
+ ]
+}

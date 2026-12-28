@@ -1,0 +1,60 @@
+{
+ "lugares": [
+  {
+   "id": "axel",
+   "nome": "Axel, a cidade dos iniciantes",
+   "fontes": [
+    "wp-konosuba",
+    "wp-konosuba-personagens"
+   ]
+  },
+  {
+   "id": "guilda",
+   "nome": "a guilda de aventureiros de Axel",
+   "fontes": [
+    "wp-konosuba",
+    "wp-konosuba-personagens"
+   ]
+  },
+  {
+   "id": "loja-wiz",
+   "nome": "a loja de Wiz",
+   "fontes": [
+    "wp-konosuba",
+    "wp-konosuba-personagens"
+   ]
+  },
+  {
+   "id": "alcanretia",
+   "nome": "Alcanretia, a cidade das termas",
+   "fontes": [
+    "wp-konosuba",
+    "wp-konosuba-personagens"
+   ]
+  },
+  {
+   "id": "vila-carmesim",
+   "nome": "a vila dos Demônios Carmesim",
+   "fontes": [
+    "wp-konosuba",
+    "wp-konosuba-personagens"
+   ]
+  },
+  {
+   "id": "capital",
+   "nome": "a capital de Belzerg",
+   "fontes": [
+    "wp-konosuba",
+    "wp-konosuba-personagens"
+   ]
+  },
+  {
+   "id": "castelo",
+   "nome": "o castelo do Rei Demônio",
+   "fontes": [
+    "wp-konosuba",
+    "wp-konosuba-personagens"
+   ]
+  }
+ ]
+}

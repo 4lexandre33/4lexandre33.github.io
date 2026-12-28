@@ -1,0 +1,52 @@
+{
+ "eras": [
+  {
+   "id": "era-guerras",
+   "nome": "As guerras mundiais",
+   "ancora": "antes-da-obra",
+   "ordem": 1,
+   "descricao": "depois de guerras mundiais, o Japão do século 21 é uma potência de próteses e redes",
+   "fontes": [
+    "wp-ghost-in-the-shell"
+   ]
+  },
+  {
+   "id": "era-secao-9",
+   "nome": "A Seção 9",
+   "ancora": "obra",
+   "ordem": 2,
+   "descricao": "a Seção 9 de Segurança Pública combate o cibercrime e o terrorismo",
+   "fontes": [
+    "wp-ghost-in-the-shell"
+   ]
+  }
+ ],
+ "planos": [
+  {
+   "id": "mundo",
+   "nome": "o Japão do século 21",
+   "descricao": "Niihama (New Port City) e outras cidades, cheias de ciborgues e redes",
+   "fontes": [
+    "wp-ghost-in-the-shell"
+   ]
+  },
+  {
+   "id": "rede",
+   "nome": "a rede",
+   "descricao": "o espaço de dados onde os cérebros cibernéticos se ligam e podem ser invadidos",
+   "fontes": [
+    "wp-ghost-in-the-shell"
+   ]
+  }
+ ],
+ "leis": [
+  {
+   "id": "lei-ghost",
+   "nome": "o ghost",
+   "descricao": "o que distingue uma pessoa de uma máquina é o ghost, a consciência que mora no corpo protético (shell)",
+   "fontes": [
+    "wp-ghost-in-the-shell"
+   ]
+  }
+ ]
+}

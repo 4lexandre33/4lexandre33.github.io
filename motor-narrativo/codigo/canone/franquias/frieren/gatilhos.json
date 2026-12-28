@@ -1,0 +1,109 @@
+{
+ "gatilhos": [
+  {
+   "id": "frieren:tempo-perdido",
+   "nivel": 3,
+   "universo": "frieren",
+   "nome": "o tempo perdido",
+   "def": "uma imortal só percebe o valor do companheiro depois que ele morre de velhice",
+   "pais": [
+    "morte-de-amigo",
+    "culpa-por-morte"
+   ],
+   "exemplos": [
+    "ev-meteoros"
+   ],
+   "fontes": [
+    "wp-frieren-personagens"
+   ]
+  },
+  {
+   "id": "frieren:aprendiz-herdada",
+   "nivel": 3,
+   "universo": "frieren",
+   "nome": "a aprendiz herdada",
+   "def": "um velho amigo deixa uma órfã aos cuidados da imortal",
+   "pais": [
+    "crianca-sob-cuidado",
+    "pedido-de-ajuda"
+   ],
+   "exemplos": [
+    "ev-heiter"
+   ],
+   "fontes": [
+    "wp-frieren-personagens"
+   ]
+  },
+  {
+   "id": "frieren:demonio-que-fala",
+   "nivel": 3,
+   "universo": "frieren",
+   "nome": "o demônio que fala",
+   "def": "monstros usam a fala humana para enganar, e o herói aprende a não acreditar neles",
+   "pais": [
+    "monstro-com-forma-humana",
+    "mentira-descoberta"
+   ],
+   "exemplos": [
+    "ev-aura",
+    "ev-aura-morre"
+   ],
+   "fontes": [
+    "wp-frieren-personagens"
+   ]
+  },
+  {
+   "id": "frieren:exame-de-magos",
+   "nivel": 3,
+   "universo": "frieren",
+   "nome": "o exame de magos",
+   "def": "magos rivais disputam um grau superior em provas que exigem alianças frágeis",
+   "pais": [
+    "exame-ou-prova",
+    "alianca-instavel"
+   ],
+   "exemplos": [
+    "ev-exame",
+    "ev-candidatos"
+   ],
+   "fontes": [
+    "wp-frieren-personagens"
+   ]
+  },
+  {
+   "id": "frieren:cidade-de-ouro",
+   "nivel": 3,
+   "universo": "frieren",
+   "nome": "a cidade de ouro",
+   "def": "um demônio transforma uma cidade inteira em ouro, e só um velho aprendiz dele pode vencê-lo",
+   "pais": [
+    "maldicao",
+    "volta-para-casa"
+   ],
+   "exemplos": [
+    "ev-macht",
+    "ev-denken"
+   ],
+   "fontes": [
+    "wp-frieren-personagens"
+   ]
+  },
+  {
+   "id": "frieren:viagem-ao-alem",
+   "nivel": 3,
+   "universo": "frieren",
+   "nome": "a viagem ao além",
+   "def": "a heroína atravessa o continente para rever, no lugar das almas, quem ela perdeu",
+   "pais": [
+    "viagem-obrigatoria",
+    "chamado"
+   ],
+   "exemplos": [
+    "ev-norte"
+   ],
+   "fontes": [
+    "wp-frieren-personagens"
+   ]
+  }
+ ]
+}

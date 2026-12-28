@@ -1,0 +1,61 @@
+{
+ "eras": [
+  {
+   "id": "era-rei-demonio",
+   "nome": "A guerra do Rei Demônio",
+   "ancora": "antes-da-obra",
+   "ordem": 1,
+   "descricao": "o Rei Demônio e seus oito generais ameaçam o mundo de fantasia, e deuses mandam pessoas mortas da Terra para lutar",
+   "fontes": [
+    "wp-konosuba",
+    "wp-konosuba-personagens"
+   ]
+  },
+  {
+   "id": "era-axel",
+   "nome": "As aventuras em Axel",
+   "ancora": "obra",
+   "ordem": 2,
+   "descricao": "Kazuma e Aqua vivem em Axel, cidade de aventureiros iniciantes",
+   "fontes": [
+    "wp-konosuba"
+   ]
+  }
+ ],
+ "planos": [
+  {
+   "id": "terra",
+   "nome": "Terra",
+   "descricao": "o Japão de onde Kazuma veio",
+   "fontes": [
+    "wp-konosuba-personagens"
+   ]
+  },
+  {
+   "id": "mundo",
+   "nome": "o mundo de fantasia",
+   "descricao": "um mundo de RPG com classes, guildas e monstros",
+   "fontes": [
+    "wp-konosuba"
+   ]
+  },
+  {
+   "id": "ceu",
+   "nome": "o reino dos deuses",
+   "descricao": "onde Aqua e Eris recebem os mortos",
+   "fontes": [
+    "wp-konosuba-personagens"
+   ]
+  }
+ ],
+ "leis": [
+  {
+   "id": "lei-transferencia",
+   "nome": "a transferência",
+   "descricao": "quem morre jovem na Terra pode renascer no mundo de fantasia com um item ou poder especial",
+   "fontes": [
+    "wp-konosuba"
+   ]
+  }
+ ]
+}

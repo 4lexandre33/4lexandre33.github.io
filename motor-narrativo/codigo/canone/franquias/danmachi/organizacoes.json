@@ -1,0 +1,116 @@
+{
+ "organizacoes": [
+  {
+   "id": "hestia-f",
+   "nome": "Familia de Hestia",
+   "lideres": [
+    "hestia"
+   ],
+   "fontes": [
+    "wp-danmachi-personagens"
+   ]
+  },
+  {
+   "id": "loki-f",
+   "nome": "Familia de Loki",
+   "lideres": [
+    "loki",
+    "finn"
+   ],
+   "fontes": [
+    "wp-danmachi-personagens"
+   ]
+  },
+  {
+   "id": "freya-f",
+   "nome": "Familia de Freya",
+   "lideres": [
+    "freya",
+    "ottar"
+   ],
+   "fontes": [
+    "wp-danmachi-personagens"
+   ]
+  },
+  {
+   "id": "hephaistos-f",
+   "nome": "Familia de Hephaistos",
+   "lideres": [
+    "hephaistos"
+   ],
+   "fontes": [
+    "wp-danmachi-personagens"
+   ]
+  },
+  {
+   "id": "apollon-f",
+   "nome": "Familia de Apollon",
+   "lideres": [
+    "apollon"
+   ],
+   "fontes": [
+    "wp-danmachi-personagens"
+   ]
+  },
+  {
+   "id": "ishtar-f",
+   "nome": "Familia de Ishtar",
+   "lideres": [
+    "ishtar"
+   ],
+   "fontes": [
+    "wp-danmachi-personagens"
+   ]
+  },
+  {
+   "id": "astraea-f",
+   "nome": "Familia de Astraea",
+   "lideres": [
+    "astraea"
+   ],
+   "fontes": [
+    "wp-danmachi-personagens"
+   ]
+  },
+  {
+   "id": "ganesha-f",
+   "nome": "Familia de Ganesha",
+   "lideres": [
+    "ganesha"
+   ],
+   "fontes": [
+    "wp-danmachi-personagens"
+   ]
+  },
+  {
+   "id": "hermes-f",
+   "nome": "Familia de Hermes",
+   "lideres": [
+    "hermes"
+   ],
+   "fontes": [
+    "wp-danmachi-personagens"
+   ]
+  },
+  {
+   "id": "guilda-o",
+   "nome": "a Guilda",
+   "lideres": [
+    "uranus"
+   ],
+   "fontes": [
+    "wp-danmachi-personagens"
+   ]
+  },
+  {
+   "id": "xenos-o",
+   "nome": "os Xenos",
+   "lideres": [
+    "lido"
+   ],
+   "fontes": [
+    "wp-danmachi-personagens"
+   ]
+  }
+ ]
+}

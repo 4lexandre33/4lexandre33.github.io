@@ -1,0 +1,753 @@
+{
+ "personagens": [
+  {
+   "id": "mina",
+   "nome": "Mina Tepes",
+   "papel": "protagonista",
+   "especie": "vampiro",
+   "afiliacoes": [
+    {
+     "org": "realeza"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "vampirismo real",
+     "sistema": "vampirismo"
+    },
+    {
+     "nome": "comando",
+     "sistema": "vampirismo"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "servo",
+     "id": "akira"
+    }
+   ],
+   "fontes": [
+    "wp-vampire-bund",
+    "wp-vampire-bund-personagens"
+   ],
+   "tracos": [
+    "rainha dos vampiros, de aparência infantil",
+    "cria o Bund"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "akira",
+   "nome": "Akira Kaburagi Regendorf",
+   "papel": "protagonista",
+   "especie": "lobisomem",
+   "afiliacoes": [
+    {
+     "org": "beowulf"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "transformação em lobo",
+     "sistema": "vampirismo"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "senhora",
+     "id": "mina"
+    }
+   ],
+   "fontes": [
+    "wp-vampire-bund",
+    "wp-vampire-bund-personagens"
+   ],
+   "tracos": [
+    "lobisomem e guardião de Mina, que esqueceu o passado"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "yuki",
+   "nome": "Yuki Saegusa",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-vampire-bund-personagens"
+   ],
+   "tracos": [
+    "estudante e romancista, colega de Akira"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "vera",
+   "nome": "Veratos (Vera)",
+   "papel": "aliada",
+   "especie": "vampiro",
+   "afiliacoes": [
+    {
+     "org": "realeza"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "combate",
+     "sistema": "vampirismo"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-vampire-bund-personagens"
+   ],
+   "tracos": [
+    "conselheira de Mina"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "rozenmann",
+   "nome": "Rozenmann",
+   "papel": "antagonista",
+   "especie": "vampiro",
+   "afiliacoes": [
+    {
+     "org": "tres-clas"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-vampire-bund-personagens"
+   ],
+   "tracos": [
+    "um dos Três Senhores, sequestrou Mina"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "ivanovic",
+   "nome": "Ivanovic",
+   "papel": "antagonista",
+   "especie": "vampiro",
+   "afiliacoes": [
+    {
+     "org": "tres-clas"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-vampire-bund-personagens"
+   ],
+   "tracos": [
+    "um dos Três Senhores, antes chamado Rasputin"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "li",
+   "nome": "Li",
+   "papel": "antagonista",
+   "especie": "vampiro",
+   "afiliacoes": [
+    {
+     "org": "tres-clas"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-vampire-bund-personagens"
+   ],
+   "tracos": [
+    "um dos Três Senhores"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "lucretia",
+   "nome": "Lucretia",
+   "papel": "neutra",
+   "especie": "vampiro",
+   "afiliacoes": [
+    {
+     "org": "realeza"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-vampire-bund-personagens"
+   ],
+   "tracos": [
+    "antiga rainha e mãe de Mina, morta pelos Três Clãs"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "alphonse",
+   "nome": "Alphonse Medici Borgiani",
+   "papel": "aliado",
+   "especie": "vampiro",
+   "afiliacoes": [
+    {
+     "org": "realeza"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-vampire-bund-personagens"
+   ],
+   "tracos": [
+    "senhor vampiro leal que cuida dos negócios secretos de Mina"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "nanami",
+   "nome": "Nanami Shinonome",
+   "papel": "neutra",
+   "especie": "vampiro",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-vampire-bund-personagens"
+   ],
+   "tracos": [
+    "presidente do conselho estudantil que vira vampira"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "yuzuru",
+   "nome": "Yuzuru",
+   "papel": "neutro",
+   "especie": "vampiro",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-vampire-bund-personagens"
+   ],
+   "tracos": [
+    "vizinho de Nanami, depois vampiro"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "hikosaka",
+   "nome": "Hikosaka",
+   "papel": "neutro",
+   "especie": "vampiro",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-vampire-bund-personagens"
+   ],
+   "tracos": [
+    "estudante que sofria bullying e vira vampiro"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "hysterica",
+   "nome": "Hysterica (Francesca)",
+   "papel": "vilã",
+   "especie": "vampiro",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-vampire-bund-personagens"
+   ],
+   "tracos": [
+    "vampira a serviço do \"Terceiro Tipo\", morta por Vera"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "katie",
+   "nome": "Katie Maurice",
+   "papel": "vilã",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-vampire-bund-personagens"
+   ],
+   "tracos": [
+    "impostora que se faz passar por Mina"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "wolfgang",
+   "nome": "Wolfgang Regendorf",
+   "papel": "neutro",
+   "especie": "lobisomem",
+   "afiliacoes": [
+    {
+     "org": "beowulf"
+    }
+   ],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "filho",
+     "id": "akira"
+    }
+   ],
+   "fontes": [
+    "wp-vampire-bund-personagens"
+   ],
+   "tracos": [
+    "chefe dos Beowulf e pai de Akira"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "seiji",
+   "nome": "Seiji Hama",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "forma de gato",
+     "sistema": "vampirismo"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-vampire-bund-personagens"
+   ],
+   "tracos": [
+    "inspetor de polícia e assassino homem-gato de Rozenmann, depois ajuda Akira"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "angie",
+   "nome": "Angel \"Angie\" Arvenanto",
+   "papel": "vilã",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-vampire-bund-personagens"
+   ],
+   "tracos": [
+    "guarda-costas, revelada espiã da Telomere"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "remus",
+   "nome": "Remus",
+   "papel": "neutro",
+   "especie": "lobisomem",
+   "afiliacoes": [
+    {
+     "org": "beowulf"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-vampire-bund-personagens"
+   ],
+   "tracos": [
+    "líder dos Oito de Elite"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "romulus",
+   "nome": "Romulus",
+   "papel": "neutro",
+   "especie": "lobisomem",
+   "afiliacoes": [
+    {
+     "org": "beowulf"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-vampire-bund-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "heinrich",
+   "nome": "Heinrich",
+   "papel": "neutro",
+   "especie": "lobisomem",
+   "afiliacoes": [
+    {
+     "org": "beowulf"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-vampire-bund-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "leeroy",
+   "nome": "Leeroy",
+   "papel": "neutro",
+   "especie": "lobisomem",
+   "afiliacoes": [
+    {
+     "org": "beowulf"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-vampire-bund-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "camille",
+   "nome": "Camille",
+   "papel": "neutro",
+   "especie": "lobisomem",
+   "afiliacoes": [
+    {
+     "org": "beowulf"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-vampire-bund-personagens"
+   ],
+   "tracos": [
+    "membro cego dos Oito de Elite"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "hyunte",
+   "nome": "Hyunte",
+   "papel": "neutro",
+   "especie": "lobisomem",
+   "afiliacoes": [
+    {
+     "org": "beowulf"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-vampire-bund-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "goto",
+   "nome": "Goto",
+   "papel": "neutro",
+   "especie": "lobisomem",
+   "afiliacoes": [
+    {
+     "org": "beowulf"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-vampire-bund-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "shinva",
+   "nome": "Shinva",
+   "papel": "neutro",
+   "especie": "lobisomem",
+   "afiliacoes": [
+    {
+     "org": "beowulf"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-vampire-bund-personagens"
+   ],
+   "tracos": [
+    "faz dupla com Akira depois do salto no tempo"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "kuze",
+   "nome": "Ryohei Kuze",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-vampire-bund-personagens"
+   ],
+   "tracos": [
+    "colega que trata Akira como inimigo e depois se desculpa"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "mizoguchi",
+   "nome": "Katsuichi Mizoguchi",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "governo"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-vampire-bund-personagens"
+   ],
+   "tracos": [
+    "político que acaba aceitando vampiros na escola"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "josee",
+   "nome": "Josée Reiko Gotoh",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-vampire-bund-personagens"
+   ],
+   "tracos": [
+    "conselheira, parceira de Seiji"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "nicole",
+   "nome": "Nicole Edelman",
+   "papel": "vilã",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-vampire-bund-personagens"
+   ],
+   "tracos": [
+    "repórter que vira terrorista suicida"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "juneau",
+   "nome": "Juneau Dermailles",
+   "papel": "antagonista",
+   "especie": "vampiro",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "herdeiro",
+     "id": "jean"
+    }
+   ],
+   "fontes": [
+    "wp-vampire-bund-personagens"
+   ],
+   "tracos": [
+    "nobre hostil aos lobisomens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "jean",
+   "nome": "Jean Marais Dermailles",
+   "papel": "vilão",
+   "especie": "vampiro",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-vampire-bund-personagens"
+   ],
+   "tracos": [
+    "herdeiro de Juneau, por trás dos ataques à escola"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "tatiana",
+   "nome": "Tatiana",
+   "papel": "neutra",
+   "especie": "lobisomem",
+   "afiliacoes": [
+    {
+     "org": "beowulf"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-vampire-bund-personagens"
+   ],
+   "tracos": [
+    "a única lobisomem mulher conhecida"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "nelly",
+   "nome": "Nelly",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "realeza"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-vampire-bund-personagens"
+   ],
+   "tracos": [
+    "criada"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "nella",
+   "nome": "Nella",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "realeza"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-vampire-bund-personagens"
+   ],
+   "tracos": [
+    "criada"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "nero",
+   "nome": "Nero",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "realeza"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-vampire-bund-personagens"
+   ],
+   "tracos": [
+    "criada"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "hirai",
+   "nome": "Seiichi Hirai",
+   "papel": "neutro",
+   "especie": "vampiro",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-vampire-bund-personagens"
+   ],
+   "tracos": [
+    "ator vampiro, só do anime"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "tsuchigumo",
+   "nome": "Tsuchigumo",
+   "papel": "vilão",
+   "especie": "vampiro",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-vampire-bund-personagens"
+   ],
+   "tracos": [
+    "vampiro que ataca Mina, só do anime"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "saijo",
+   "nome": "Takashi Saijō",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-vampire-bund-personagens"
+   ],
+   "tracos": [
+    "aliado de Jean, só do anime"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "mei-ren",
+   "nome": "Mei Ren",
+   "papel": "vilã",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "forma de gato",
+     "sistema": "vampirismo"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-vampire-bund-personagens"
+   ],
+   "tracos": [
+    "só do anime"
+   ],
+   "genero": "f"
+  }
+ ]
+}

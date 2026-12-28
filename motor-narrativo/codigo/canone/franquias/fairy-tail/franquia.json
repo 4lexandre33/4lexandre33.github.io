@@ -1,0 +1,97 @@
+{
+ "formato": 1,
+ "fontes": [
+  {
+   "id": "wp-fairy-tail",
+   "titulo": "Fairy Tail — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Fairy_Tail"
+  },
+  {
+   "id": "wp-fairy-tail-personagens",
+   "titulo": "List of Fairy Tail characters — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/List_of_Fairy_Tail_characters"
+  }
+ ],
+ "obras": [
+  {
+   "id": "manga",
+   "titulo": "Fairy Tail (mangá, 63 volumes)",
+   "tipo": "manga",
+   "anos": "2006–2017",
+   "cont": "manga"
+  },
+  {
+   "id": "anime",
+   "titulo": "Fairy Tail (anime, três séries)",
+   "tipo": "anime",
+   "anos": "2009–2019",
+   "cont": "anime"
+  },
+  {
+   "id": "filmes",
+   "titulo": "Phoenix Priestess e Dragon Cry (filmes)",
+   "tipo": "filme",
+   "anos": "2012–2017",
+   "cont": "anime"
+  },
+  {
+   "id": "100-anos",
+   "titulo": "Fairy Tail: 100 Years Quest",
+   "tipo": "manga",
+   "anos": "2018–",
+   "cont": "cem-anos"
+  }
+ ],
+ "continuidades": [
+  {
+   "id": "manga",
+   "nome": "mangá",
+   "canonicidade": "principal"
+  },
+  {
+   "id": "anime",
+   "nome": "anime e filmes",
+   "canonicidade": "secundaria",
+   "semDivergenciaRegistrada": {
+    "fonte": "wp-fairy-tail",
+    "nota": "o anime adapta o mangá"
+   }
+  },
+  {
+   "id": "cem-anos",
+   "nome": "100 Years Quest",
+   "canonicidade": "secundaria",
+   "semDivergenciaRegistrada": {
+    "fonte": "wp-fairy-tail",
+    "nota": "continuação depois do fim do mangá"
+   }
+  }
+ ],
+ "generos": [
+  "fantasia",
+  "acao",
+  "aventura"
+ ],
+ "tags": [
+  "guildas",
+  "magia",
+  "dragoes"
+ ],
+ "id": "fairy-tail",
+ "nome": "Fairy Tail",
+ "criadores": [
+  "Hiro Mashima"
+ ],
+ "referencias": {
+  "arcos": [
+   "A Phantom Lord e os primeiros trabalhos",
+   "Edolas",
+   "A Ilha Tenrou",
+   "Tartaros",
+   "O Império Alvarez"
+  ],
+  "fonte": "wp-fairy-tail",
+  "personagensNomeados": 67,
+  "personagensNomeadosNota": "o elenco principal da parte acessível da lista da Wikipedia"
+ }
+}

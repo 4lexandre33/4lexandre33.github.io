@@ -1,0 +1,41 @@
+{
+ "entradas": [
+  {
+   "id": "agente-da-secao-9",
+   "nome": "entrar na Seção 9 como novo agente",
+   "modos": [
+    "insercao",
+    "reencarnacao"
+   ],
+   "quando": "ev-secao-9",
+   "fontes": [
+    "wp-ghost-in-the-shell-personagens"
+   ]
+  },
+  {
+   "id": "corpo-de-togusa",
+   "nome": "ser Togusa no caso do Mestre dos Fantoches",
+   "modos": [
+    "transmigracao"
+   ],
+   "quando": "ev-fantoches",
+   "corpo": "togusa",
+   "fontes": [
+    "wp-ghost-in-the-shell-personagens"
+   ]
+  },
+  {
+   "id": "recruta-de-2nd-gig",
+   "nome": "ser recruta da Seção 9 antes do Individual Eleven",
+   "modos": [
+    "insercao",
+    "transmigracao"
+   ],
+   "quando": "ev-onze",
+   "corpo": "azuma",
+   "fontes": [
+    "wp-ghost-in-the-shell-personagens"
+   ]
+  }
+ ]
+}

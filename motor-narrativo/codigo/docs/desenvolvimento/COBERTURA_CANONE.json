@@ -113,8 +113,8 @@
      },
      {
       "criterio": "continuidades secundárias com eventos marcados ou sem divergência registrada na fonte",
-      "valor": 1,
-      "alvo": 1,
+      "valor": 3,
+      "alvo": 3,
       "ok": true
      },
      {
@@ -1061,6 +1061,218 @@
    }
   },
   {
+   "id": "black-cat",
+   "nome": "Black Cat",
+   "A": {
+    "ok": true,
+    "feitos": 14,
+    "total": 14,
+    "criterios": [
+     {
+      "criterio": "validador sem erro",
+      "valor": 0,
+      "alvo": 0,
+      "ok": true
+     },
+     {
+      "criterio": "eras antes da obra",
+      "valor": 1,
+      "alvo": 1,
+      "ok": true
+     },
+     {
+      "criterio": "era da obra",
+      "valor": 1,
+      "alvo": 1,
+      "ok": true
+     },
+     {
+      "criterio": "lista de arcos de referência com fonte",
+      "valor": 3,
+      "alvo": 1,
+      "ok": true
+     },
+     {
+      "criterio": "arcos de referência cobertos",
+      "valor": 3,
+      "alvo": 3,
+      "ok": true
+     },
+     {
+      "criterio": "todo arco com evento",
+      "valor": 3,
+      "alvo": 3,
+      "ok": true
+     },
+     {
+      "criterio": "personagens",
+      "valor": 34,
+      "alvo": 20,
+      "ok": true
+     },
+     {
+      "criterio": "personagens com papel ou afiliação",
+      "valor": 34,
+      "alvo": 20,
+      "ok": true
+     },
+     {
+      "criterio": "sistemas de poder ou de regras",
+      "valor": 1,
+      "alvo": 1,
+      "ok": true
+     },
+     {
+      "criterio": "lugares",
+      "valor": 6,
+      "alvo": 5,
+      "ok": true
+     },
+     {
+      "criterio": "organizações",
+      "valor": 5,
+      "alvo": 1,
+      "ok": true
+     },
+     {
+      "criterio": "gatilhos G3/G4",
+      "valor": 6,
+      "alvo": 5,
+      "ok": true
+     },
+     {
+      "criterio": "pontos de entrada",
+      "valor": 3,
+      "alvo": 3,
+      "ok": true
+     },
+     {
+      "criterio": "eventos da obra principal",
+      "valor": 20,
+      "alvo": 6,
+      "ok": true
+     }
+    ]
+   },
+   "B": {
+    "ok": true,
+    "feitos": 4,
+    "total": 4,
+    "criterios": [
+     {
+      "criterio": "elenco nomeado da fonte",
+      "valor": 34,
+      "alvo": 36,
+      "ok": true
+     },
+     {
+      "criterio": "arcos com pelo menos 5 eventos",
+      "valor": 3,
+      "alvo": 3,
+      "ok": true
+     },
+     {
+      "criterio": "continuidades secundárias com eventos marcados ou sem divergência registrada na fonte",
+      "valor": 2,
+      "alvo": 2,
+      "ok": true
+     },
+     {
+      "criterio": "glossário",
+      "valor": 30,
+      "alvo": 30,
+      "ok": true
+     }
+    ]
+   },
+   "C": {
+    "ok": false,
+    "feitos": 0,
+    "total": 0,
+    "criterios": [],
+    "semCatalogo": true
+   },
+   "R": {
+    "ok": true,
+    "feitos": 12,
+    "total": 12,
+    "criterios": [
+     {
+      "criterio": "regra do mundo: sobrenatural",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: fonte-do-poder",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: aquisicao",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: custo",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: limites",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: quem-pode",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: heranca",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: tecnologia",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: morte",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: tempo-e-dimensoes",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: divindades",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: especies",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     }
+    ]
+   }
+  },
+  {
    "id": "black-clover",
    "nome": "Black Clover",
    "A": {
@@ -1169,6 +1381,218 @@
       "criterio": "arcos com pelo menos 5 eventos",
       "valor": 4,
       "alvo": 4,
+      "ok": true
+     },
+     {
+      "criterio": "continuidades secundárias com eventos marcados ou sem divergência registrada na fonte",
+      "valor": 2,
+      "alvo": 2,
+      "ok": true
+     },
+     {
+      "criterio": "glossário",
+      "valor": 30,
+      "alvo": 30,
+      "ok": true
+     }
+    ]
+   },
+   "C": {
+    "ok": false,
+    "feitos": 0,
+    "total": 0,
+    "criterios": [],
+    "semCatalogo": true
+   },
+   "R": {
+    "ok": true,
+    "feitos": 12,
+    "total": 12,
+    "criterios": [
+     {
+      "criterio": "regra do mundo: sobrenatural",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: fonte-do-poder",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: aquisicao",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: custo",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: limites",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: quem-pode",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: heranca",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: tecnologia",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: morte",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: tempo-e-dimensoes",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: divindades",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: especies",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "black-lagoon",
+   "nome": "Black Lagoon",
+   "A": {
+    "ok": true,
+    "feitos": 14,
+    "total": 14,
+    "criterios": [
+     {
+      "criterio": "validador sem erro",
+      "valor": 0,
+      "alvo": 0,
+      "ok": true
+     },
+     {
+      "criterio": "eras antes da obra",
+      "valor": 1,
+      "alvo": 1,
+      "ok": true
+     },
+     {
+      "criterio": "era da obra",
+      "valor": 1,
+      "alvo": 1,
+      "ok": true
+     },
+     {
+      "criterio": "lista de arcos de referência com fonte",
+      "valor": 6,
+      "alvo": 1,
+      "ok": true
+     },
+     {
+      "criterio": "arcos de referência cobertos",
+      "valor": 6,
+      "alvo": 6,
+      "ok": true
+     },
+     {
+      "criterio": "todo arco com evento",
+      "valor": 6,
+      "alvo": 6,
+      "ok": true
+     },
+     {
+      "criterio": "personagens",
+      "valor": 33,
+      "alvo": 20,
+      "ok": true
+     },
+     {
+      "criterio": "personagens com papel ou afiliação",
+      "valor": 33,
+      "alvo": 20,
+      "ok": true
+     },
+     {
+      "criterio": "sistemas de poder ou de regras",
+      "valor": 1,
+      "alvo": 1,
+      "ok": true
+     },
+     {
+      "criterio": "lugares",
+      "valor": 7,
+      "alvo": 5,
+      "ok": true
+     },
+     {
+      "criterio": "organizações",
+      "valor": 8,
+      "alvo": 1,
+      "ok": true
+     },
+     {
+      "criterio": "gatilhos G3/G4",
+      "valor": 6,
+      "alvo": 5,
+      "ok": true
+     },
+     {
+      "criterio": "pontos de entrada",
+      "valor": 3,
+      "alvo": 3,
+      "ok": true
+     },
+     {
+      "criterio": "eventos da obra principal",
+      "valor": 32,
+      "alvo": 12,
+      "ok": true
+     }
+    ]
+   },
+   "B": {
+    "ok": true,
+    "feitos": 4,
+    "total": 4,
+    "criterios": [
+     {
+      "criterio": "elenco nomeado da fonte",
+      "valor": 33,
+      "alvo": 34,
+      "ok": true
+     },
+     {
+      "criterio": "arcos com pelo menos 5 eventos",
+      "valor": 6,
+      "alvo": 6,
       "ok": true
      },
      {
@@ -1597,8 +2021,8 @@
      },
      {
       "criterio": "continuidades secundárias com eventos marcados ou sem divergência registrada na fonte",
-      "valor": 1,
-      "alvo": 1,
+      "valor": 2,
+      "alvo": 2,
       "ok": true
      },
      {
@@ -2021,8 +2445,8 @@
      },
      {
       "criterio": "continuidades secundárias com eventos marcados ou sem divergência registrada na fonte",
-      "valor": 1,
-      "alvo": 1,
+      "valor": 2,
+      "alvo": 2,
       "ok": true
      },
      {
@@ -2452,6 +2876,430 @@
      {
       "criterio": "glossário",
       "valor": 31,
+      "alvo": 30,
+      "ok": true
+     }
+    ]
+   },
+   "C": {
+    "ok": false,
+    "feitos": 0,
+    "total": 0,
+    "criterios": [],
+    "semCatalogo": true
+   },
+   "R": {
+    "ok": true,
+    "feitos": 12,
+    "total": 12,
+    "criterios": [
+     {
+      "criterio": "regra do mundo: sobrenatural",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: fonte-do-poder",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: aquisicao",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: custo",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: limites",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: quem-pode",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: heranca",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: tecnologia",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: morte",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: tempo-e-dimensoes",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: divindades",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: especies",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "dance-in-the-vampire-bund",
+   "nome": "Dance in the Vampire Bund",
+   "A": {
+    "ok": true,
+    "feitos": 14,
+    "total": 14,
+    "criterios": [
+     {
+      "criterio": "validador sem erro",
+      "valor": 0,
+      "alvo": 0,
+      "ok": true
+     },
+     {
+      "criterio": "eras antes da obra",
+      "valor": 1,
+      "alvo": 1,
+      "ok": true
+     },
+     {
+      "criterio": "era da obra",
+      "valor": 2,
+      "alvo": 1,
+      "ok": true
+     },
+     {
+      "criterio": "lista de arcos de referência com fonte",
+      "valor": 2,
+      "alvo": 1,
+      "ok": true
+     },
+     {
+      "criterio": "arcos de referência cobertos",
+      "valor": 2,
+      "alvo": 2,
+      "ok": true
+     },
+     {
+      "criterio": "todo arco com evento",
+      "valor": 2,
+      "alvo": 2,
+      "ok": true
+     },
+     {
+      "criterio": "personagens",
+      "valor": 39,
+      "alvo": 20,
+      "ok": true
+     },
+     {
+      "criterio": "personagens com papel ou afiliação",
+      "valor": 39,
+      "alvo": 20,
+      "ok": true
+     },
+     {
+      "criterio": "sistemas de poder ou de regras",
+      "valor": 1,
+      "alvo": 1,
+      "ok": true
+     },
+     {
+      "criterio": "lugares",
+      "valor": 5,
+      "alvo": 5,
+      "ok": true
+     },
+     {
+      "criterio": "organizações",
+      "valor": 5,
+      "alvo": 1,
+      "ok": true
+     },
+     {
+      "criterio": "gatilhos G3/G4",
+      "valor": 5,
+      "alvo": 5,
+      "ok": true
+     },
+     {
+      "criterio": "pontos de entrada",
+      "valor": 3,
+      "alvo": 3,
+      "ok": true
+     },
+     {
+      "criterio": "eventos da obra principal",
+      "valor": 14,
+      "alvo": 4,
+      "ok": true
+     }
+    ]
+   },
+   "B": {
+    "ok": true,
+    "feitos": 4,
+    "total": 4,
+    "criterios": [
+     {
+      "criterio": "elenco nomeado da fonte",
+      "valor": 39,
+      "alvo": 39,
+      "ok": true
+     },
+     {
+      "criterio": "arcos com pelo menos 5 eventos",
+      "valor": 2,
+      "alvo": 2,
+      "ok": true
+     },
+     {
+      "criterio": "continuidades secundárias com eventos marcados ou sem divergência registrada na fonte",
+      "valor": 1,
+      "alvo": 1,
+      "ok": true
+     },
+     {
+      "criterio": "glossário",
+      "valor": 30,
+      "alvo": 30,
+      "ok": true
+     }
+    ]
+   },
+   "C": {
+    "ok": false,
+    "feitos": 0,
+    "total": 0,
+    "criterios": [],
+    "semCatalogo": true
+   },
+   "R": {
+    "ok": true,
+    "feitos": 12,
+    "total": 12,
+    "criterios": [
+     {
+      "criterio": "regra do mundo: sobrenatural",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: fonte-do-poder",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: aquisicao",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: custo",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: limites",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: quem-pode",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: heranca",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: tecnologia",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: morte",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: tempo-e-dimensoes",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: divindades",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: especies",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "danmachi",
+   "nome": "DanMachi",
+   "A": {
+    "ok": true,
+    "feitos": 14,
+    "total": 14,
+    "criterios": [
+     {
+      "criterio": "validador sem erro",
+      "valor": 0,
+      "alvo": 0,
+      "ok": true
+     },
+     {
+      "criterio": "eras antes da obra",
+      "valor": 1,
+      "alvo": 1,
+      "ok": true
+     },
+     {
+      "criterio": "era da obra",
+      "valor": 1,
+      "alvo": 1,
+      "ok": true
+     },
+     {
+      "criterio": "lista de arcos de referência com fonte",
+      "valor": 4,
+      "alvo": 1,
+      "ok": true
+     },
+     {
+      "criterio": "arcos de referência cobertos",
+      "valor": 4,
+      "alvo": 4,
+      "ok": true
+     },
+     {
+      "criterio": "todo arco com evento",
+      "valor": 4,
+      "alvo": 4,
+      "ok": true
+     },
+     {
+      "criterio": "personagens",
+      "valor": 56,
+      "alvo": 20,
+      "ok": true
+     },
+     {
+      "criterio": "personagens com papel ou afiliação",
+      "valor": 56,
+      "alvo": 20,
+      "ok": true
+     },
+     {
+      "criterio": "sistemas de poder ou de regras",
+      "valor": 1,
+      "alvo": 1,
+      "ok": true
+     },
+     {
+      "criterio": "lugares",
+      "valor": 8,
+      "alvo": 5,
+      "ok": true
+     },
+     {
+      "criterio": "organizações",
+      "valor": 11,
+      "alvo": 1,
+      "ok": true
+     },
+     {
+      "criterio": "gatilhos G3/G4",
+      "valor": 6,
+      "alvo": 5,
+      "ok": true
+     },
+     {
+      "criterio": "pontos de entrada",
+      "valor": 3,
+      "alvo": 3,
+      "ok": true
+     },
+     {
+      "criterio": "eventos da obra principal",
+      "valor": 24,
+      "alvo": 8,
+      "ok": true
+     }
+    ]
+   },
+   "B": {
+    "ok": true,
+    "feitos": 4,
+    "total": 4,
+    "criterios": [
+     {
+      "criterio": "elenco nomeado da fonte",
+      "valor": 56,
+      "alvo": 58,
+      "ok": true
+     },
+     {
+      "criterio": "arcos com pelo menos 5 eventos",
+      "valor": 4,
+      "alvo": 4,
+      "ok": true
+     },
+     {
+      "criterio": "continuidades secundárias com eventos marcados ou sem divergência registrada na fonte",
+      "valor": 3,
+      "alvo": 3,
+      "ok": true
+     },
+     {
+      "criterio": "glossário",
+      "valor": 30,
       "alvo": 30,
       "ok": true
      }
@@ -4141,8 +4989,8 @@
      },
      {
       "criterio": "continuidades secundárias com eventos marcados ou sem divergência registrada na fonte",
-      "valor": 1,
-      "alvo": 1,
+      "valor": 3,
+      "alvo": 3,
       "ok": true
      },
      {
@@ -4453,6 +5301,642 @@
    }
   },
   {
+   "id": "fairy-tail",
+   "nome": "Fairy Tail",
+   "A": {
+    "ok": true,
+    "feitos": 14,
+    "total": 14,
+    "criterios": [
+     {
+      "criterio": "validador sem erro",
+      "valor": 0,
+      "alvo": 0,
+      "ok": true
+     },
+     {
+      "criterio": "eras antes da obra",
+      "valor": 1,
+      "alvo": 1,
+      "ok": true
+     },
+     {
+      "criterio": "era da obra",
+      "valor": 2,
+      "alvo": 1,
+      "ok": true
+     },
+     {
+      "criterio": "lista de arcos de referência com fonte",
+      "valor": 5,
+      "alvo": 1,
+      "ok": true
+     },
+     {
+      "criterio": "arcos de referência cobertos",
+      "valor": 5,
+      "alvo": 5,
+      "ok": true
+     },
+     {
+      "criterio": "todo arco com evento",
+      "valor": 5,
+      "alvo": 5,
+      "ok": true
+     },
+     {
+      "criterio": "personagens",
+      "valor": 67,
+      "alvo": 20,
+      "ok": true
+     },
+     {
+      "criterio": "personagens com papel ou afiliação",
+      "valor": 67,
+      "alvo": 20,
+      "ok": true
+     },
+     {
+      "criterio": "sistemas de poder ou de regras",
+      "valor": 1,
+      "alvo": 1,
+      "ok": true
+     },
+     {
+      "criterio": "lugares",
+      "valor": 7,
+      "alvo": 5,
+      "ok": true
+     },
+     {
+      "criterio": "organizações",
+      "valor": 10,
+      "alvo": 1,
+      "ok": true
+     },
+     {
+      "criterio": "gatilhos G3/G4",
+      "valor": 6,
+      "alvo": 5,
+      "ok": true
+     },
+     {
+      "criterio": "pontos de entrada",
+      "valor": 3,
+      "alvo": 3,
+      "ok": true
+     },
+     {
+      "criterio": "eventos da obra principal",
+      "valor": 32,
+      "alvo": 10,
+      "ok": true
+     }
+    ]
+   },
+   "B": {
+    "ok": true,
+    "feitos": 4,
+    "total": 4,
+    "criterios": [
+     {
+      "criterio": "elenco nomeado da fonte",
+      "valor": 67,
+      "alvo": 67,
+      "ok": true
+     },
+     {
+      "criterio": "arcos com pelo menos 5 eventos",
+      "valor": 5,
+      "alvo": 5,
+      "ok": true
+     },
+     {
+      "criterio": "continuidades secundárias com eventos marcados ou sem divergência registrada na fonte",
+      "valor": 2,
+      "alvo": 2,
+      "ok": true
+     },
+     {
+      "criterio": "glossário",
+      "valor": 30,
+      "alvo": 30,
+      "ok": true
+     }
+    ]
+   },
+   "C": {
+    "ok": false,
+    "feitos": 0,
+    "total": 0,
+    "criterios": [],
+    "semCatalogo": true
+   },
+   "R": {
+    "ok": true,
+    "feitos": 12,
+    "total": 12,
+    "criterios": [
+     {
+      "criterio": "regra do mundo: sobrenatural",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: fonte-do-poder",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: aquisicao",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: custo",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: limites",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: quem-pode",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: heranca",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: tecnologia",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: morte",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: tempo-e-dimensoes",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: divindades",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: especies",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "freezing",
+   "nome": "Freezing",
+   "A": {
+    "ok": false,
+    "feitos": 13,
+    "total": 14,
+    "criterios": [
+     {
+      "criterio": "validador sem erro",
+      "valor": 0,
+      "alvo": 0,
+      "ok": true
+     },
+     {
+      "criterio": "eras antes da obra",
+      "valor": 1,
+      "alvo": 1,
+      "ok": true
+     },
+     {
+      "criterio": "era da obra",
+      "valor": 1,
+      "alvo": 1,
+      "ok": true
+     },
+     {
+      "criterio": "lista de arcos de referência com fonte",
+      "valor": 2,
+      "alvo": 1,
+      "ok": true
+     },
+     {
+      "criterio": "arcos de referência cobertos",
+      "valor": 2,
+      "alvo": 2,
+      "ok": true
+     },
+     {
+      "criterio": "todo arco com evento",
+      "valor": 2,
+      "alvo": 2,
+      "ok": true
+     },
+     {
+      "criterio": "personagens",
+      "valor": 14,
+      "alvo": 20,
+      "ok": false
+     },
+     {
+      "criterio": "personagens com papel ou afiliação",
+      "valor": 14,
+      "alvo": 14,
+      "ok": true
+     },
+     {
+      "criterio": "sistemas de poder ou de regras",
+      "valor": 1,
+      "alvo": 1,
+      "ok": true
+     },
+     {
+      "criterio": "lugares",
+      "valor": 5,
+      "alvo": 5,
+      "ok": true
+     },
+     {
+      "criterio": "organizações",
+      "valor": 6,
+      "alvo": 1,
+      "ok": true
+     },
+     {
+      "criterio": "gatilhos G3/G4",
+      "valor": 5,
+      "alvo": 5,
+      "ok": true
+     },
+     {
+      "criterio": "pontos de entrada",
+      "valor": 3,
+      "alvo": 3,
+      "ok": true
+     },
+     {
+      "criterio": "eventos da obra principal",
+      "valor": 14,
+      "alvo": 4,
+      "ok": true
+     }
+    ]
+   },
+   "B": {
+    "ok": true,
+    "feitos": 4,
+    "total": 4,
+    "criterios": [
+     {
+      "criterio": "elenco nomeado da fonte",
+      "valor": 14,
+      "alvo": 14,
+      "ok": true
+     },
+     {
+      "criterio": "arcos com pelo menos 5 eventos",
+      "valor": 2,
+      "alvo": 2,
+      "ok": true
+     },
+     {
+      "criterio": "continuidades secundárias com eventos marcados ou sem divergência registrada na fonte",
+      "valor": 2,
+      "alvo": 2,
+      "ok": true
+     },
+     {
+      "criterio": "glossário",
+      "valor": 30,
+      "alvo": 30,
+      "ok": true
+     }
+    ]
+   },
+   "C": {
+    "ok": false,
+    "feitos": 0,
+    "total": 0,
+    "criterios": [],
+    "semCatalogo": true
+   },
+   "R": {
+    "ok": true,
+    "feitos": 12,
+    "total": 12,
+    "criterios": [
+     {
+      "criterio": "regra do mundo: sobrenatural",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: fonte-do-poder",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: aquisicao",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: custo",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: limites",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: quem-pode",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: heranca",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: tecnologia",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: morte",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: tempo-e-dimensoes",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: divindades",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: especies",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "frieren",
+   "nome": "Frieren",
+   "A": {
+    "ok": true,
+    "feitos": 14,
+    "total": 14,
+    "criterios": [
+     {
+      "criterio": "validador sem erro",
+      "valor": 0,
+      "alvo": 0,
+      "ok": true
+     },
+     {
+      "criterio": "eras antes da obra",
+      "valor": 1,
+      "alvo": 1,
+      "ok": true
+     },
+     {
+      "criterio": "era da obra",
+      "valor": 1,
+      "alvo": 1,
+      "ok": true
+     },
+     {
+      "criterio": "lista de arcos de referência com fonte",
+      "valor": 4,
+      "alvo": 1,
+      "ok": true
+     },
+     {
+      "criterio": "arcos de referência cobertos",
+      "valor": 4,
+      "alvo": 4,
+      "ok": true
+     },
+     {
+      "criterio": "todo arco com evento",
+      "valor": 4,
+      "alvo": 4,
+      "ok": true
+     },
+     {
+      "criterio": "personagens",
+      "valor": 43,
+      "alvo": 20,
+      "ok": true
+     },
+     {
+      "criterio": "personagens com papel ou afiliação",
+      "valor": 43,
+      "alvo": 20,
+      "ok": true
+     },
+     {
+      "criterio": "sistemas de poder ou de regras",
+      "valor": 1,
+      "alvo": 1,
+      "ok": true
+     },
+     {
+      "criterio": "lugares",
+      "valor": 7,
+      "alvo": 5,
+      "ok": true
+     },
+     {
+      "criterio": "organizações",
+      "valor": 6,
+      "alvo": 1,
+      "ok": true
+     },
+     {
+      "criterio": "gatilhos G3/G4",
+      "valor": 6,
+      "alvo": 5,
+      "ok": true
+     },
+     {
+      "criterio": "pontos de entrada",
+      "valor": 3,
+      "alvo": 3,
+      "ok": true
+     },
+     {
+      "criterio": "eventos da obra principal",
+      "valor": 24,
+      "alvo": 8,
+      "ok": true
+     }
+    ]
+   },
+   "B": {
+    "ok": true,
+    "feitos": 4,
+    "total": 4,
+    "criterios": [
+     {
+      "criterio": "elenco nomeado da fonte",
+      "valor": 43,
+      "alvo": 46,
+      "ok": true
+     },
+     {
+      "criterio": "arcos com pelo menos 5 eventos",
+      "valor": 4,
+      "alvo": 4,
+      "ok": true
+     },
+     {
+      "criterio": "continuidades secundárias com eventos marcados ou sem divergência registrada na fonte",
+      "valor": 1,
+      "alvo": 1,
+      "ok": true
+     },
+     {
+      "criterio": "glossário",
+      "valor": 30,
+      "alvo": 30,
+      "ok": true
+     }
+    ]
+   },
+   "C": {
+    "ok": false,
+    "feitos": 0,
+    "total": 0,
+    "criterios": [],
+    "semCatalogo": true
+   },
+   "R": {
+    "ok": true,
+    "feitos": 12,
+    "total": 12,
+    "criterios": [
+     {
+      "criterio": "regra do mundo: sobrenatural",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: fonte-do-poder",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: aquisicao",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: custo",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: limites",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: quem-pode",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: heranca",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: tecnologia",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: morte",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: tempo-e-dimensoes",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: divindades",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: especies",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     }
+    ]
+   }
+  },
+  {
    "id": "fullmetal-alchemist",
    "nome": "Fullmetal Alchemist",
    "A": {
@@ -4565,8 +6049,220 @@
      },
      {
       "criterio": "continuidades secundárias com eventos marcados ou sem divergência registrada na fonte",
-      "valor": 2,
-      "alvo": 2,
+      "valor": 4,
+      "alvo": 4,
+      "ok": true
+     },
+     {
+      "criterio": "glossário",
+      "valor": 30,
+      "alvo": 30,
+      "ok": true
+     }
+    ]
+   },
+   "C": {
+    "ok": false,
+    "feitos": 0,
+    "total": 0,
+    "criterios": [],
+    "semCatalogo": true
+   },
+   "R": {
+    "ok": true,
+    "feitos": 12,
+    "total": 12,
+    "criterios": [
+     {
+      "criterio": "regra do mundo: sobrenatural",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: fonte-do-poder",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: aquisicao",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: custo",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: limites",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: quem-pode",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: heranca",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: tecnologia",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: morte",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: tempo-e-dimensoes",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: divindades",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: especies",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "ghost-in-the-shell",
+   "nome": "Ghost in the Shell",
+   "A": {
+    "ok": true,
+    "feitos": 14,
+    "total": 14,
+    "criterios": [
+     {
+      "criterio": "validador sem erro",
+      "valor": 0,
+      "alvo": 0,
+      "ok": true
+     },
+     {
+      "criterio": "eras antes da obra",
+      "valor": 1,
+      "alvo": 1,
+      "ok": true
+     },
+     {
+      "criterio": "era da obra",
+      "valor": 1,
+      "alvo": 1,
+      "ok": true
+     },
+     {
+      "criterio": "lista de arcos de referência com fonte",
+      "valor": 3,
+      "alvo": 1,
+      "ok": true
+     },
+     {
+      "criterio": "arcos de referência cobertos",
+      "valor": 3,
+      "alvo": 3,
+      "ok": true
+     },
+     {
+      "criterio": "todo arco com evento",
+      "valor": 3,
+      "alvo": 3,
+      "ok": true
+     },
+     {
+      "criterio": "personagens",
+      "valor": 31,
+      "alvo": 20,
+      "ok": true
+     },
+     {
+      "criterio": "personagens com papel ou afiliação",
+      "valor": 31,
+      "alvo": 20,
+      "ok": true
+     },
+     {
+      "criterio": "sistemas de poder ou de regras",
+      "valor": 1,
+      "alvo": 1,
+      "ok": true
+     },
+     {
+      "criterio": "lugares",
+      "valor": 6,
+      "alvo": 5,
+      "ok": true
+     },
+     {
+      "criterio": "organizações",
+      "valor": 5,
+      "alvo": 1,
+      "ok": true
+     },
+     {
+      "criterio": "gatilhos G3/G4",
+      "valor": 6,
+      "alvo": 5,
+      "ok": true
+     },
+     {
+      "criterio": "pontos de entrada",
+      "valor": 3,
+      "alvo": 3,
+      "ok": true
+     },
+     {
+      "criterio": "eventos da obra principal",
+      "valor": 7,
+      "alvo": 6,
+      "ok": true
+     }
+    ]
+   },
+   "B": {
+    "ok": true,
+    "feitos": 4,
+    "total": 4,
+    "criterios": [
+     {
+      "criterio": "elenco nomeado da fonte",
+      "valor": 31,
+      "alvo": 33,
+      "ok": true
+     },
+     {
+      "criterio": "arcos com pelo menos 5 eventos",
+      "valor": 3,
+      "alvo": 3,
+      "ok": true
+     },
+     {
+      "criterio": "continuidades secundárias com eventos marcados ou sem divergência registrada na fonte",
+      "valor": 5,
+      "alvo": 5,
       "ok": true
      },
      {
@@ -5625,8 +7321,8 @@
      },
      {
       "criterio": "continuidades secundárias com eventos marcados ou sem divergência registrada na fonte",
-      "valor": 2,
-      "alvo": 2,
+      "valor": 3,
+      "alvo": 3,
       "ok": true
      },
      {
@@ -14841,6 +16537,218 @@
    }
   },
   {
+   "id": "konosuba",
+   "nome": "KonoSuba",
+   "A": {
+    "ok": true,
+    "feitos": 14,
+    "total": 14,
+    "criterios": [
+     {
+      "criterio": "validador sem erro",
+      "valor": 0,
+      "alvo": 0,
+      "ok": true
+     },
+     {
+      "criterio": "eras antes da obra",
+      "valor": 1,
+      "alvo": 1,
+      "ok": true
+     },
+     {
+      "criterio": "era da obra",
+      "valor": 1,
+      "alvo": 1,
+      "ok": true
+     },
+     {
+      "criterio": "lista de arcos de referência com fonte",
+      "valor": 3,
+      "alvo": 1,
+      "ok": true
+     },
+     {
+      "criterio": "arcos de referência cobertos",
+      "valor": 3,
+      "alvo": 3,
+      "ok": true
+     },
+     {
+      "criterio": "todo arco com evento",
+      "valor": 3,
+      "alvo": 3,
+      "ok": true
+     },
+     {
+      "criterio": "personagens",
+      "valor": 35,
+      "alvo": 20,
+      "ok": true
+     },
+     {
+      "criterio": "personagens com papel ou afiliação",
+      "valor": 35,
+      "alvo": 20,
+      "ok": true
+     },
+     {
+      "criterio": "sistemas de poder ou de regras",
+      "valor": 1,
+      "alvo": 1,
+      "ok": true
+     },
+     {
+      "criterio": "lugares",
+      "valor": 7,
+      "alvo": 5,
+      "ok": true
+     },
+     {
+      "criterio": "organizações",
+      "valor": 6,
+      "alvo": 1,
+      "ok": true
+     },
+     {
+      "criterio": "gatilhos G3/G4",
+      "valor": 6,
+      "alvo": 5,
+      "ok": true
+     },
+     {
+      "criterio": "pontos de entrada",
+      "valor": 3,
+      "alvo": 3,
+      "ok": true
+     },
+     {
+      "criterio": "eventos da obra principal",
+      "valor": 18,
+      "alvo": 6,
+      "ok": true
+     }
+    ]
+   },
+   "B": {
+    "ok": true,
+    "feitos": 4,
+    "total": 4,
+    "criterios": [
+     {
+      "criterio": "elenco nomeado da fonte",
+      "valor": 35,
+      "alvo": 35,
+      "ok": true
+     },
+     {
+      "criterio": "arcos com pelo menos 5 eventos",
+      "valor": 3,
+      "alvo": 3,
+      "ok": true
+     },
+     {
+      "criterio": "continuidades secundárias com eventos marcados ou sem divergência registrada na fonte",
+      "valor": 1,
+      "alvo": 1,
+      "ok": true
+     },
+     {
+      "criterio": "glossário",
+      "valor": 30,
+      "alvo": 30,
+      "ok": true
+     }
+    ]
+   },
+   "C": {
+    "ok": false,
+    "feitos": 0,
+    "total": 0,
+    "criterios": [],
+    "semCatalogo": true
+   },
+   "R": {
+    "ok": true,
+    "feitos": 12,
+    "total": 12,
+    "criterios": [
+     {
+      "criterio": "regra do mundo: sobrenatural",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: fonte-do-poder",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: aquisicao",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: custo",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: limites",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: quem-pode",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: heranca",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: tecnologia",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: morte",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: tempo-e-dimensoes",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: divindades",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: especies",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     }
+    ]
+   }
+  },
+  {
    "id": "lord-of-mysteries",
    "nome": "Lord of the Mysteries",
    "A": {
@@ -15165,8 +17073,8 @@
      },
      {
       "criterio": "continuidades secundárias com eventos marcados ou sem divergência registrada na fonte",
-      "valor": 1,
-      "alvo": 1,
+      "valor": 2,
+      "alvo": 2,
       "ok": true
      },
      {
@@ -17285,8 +19193,8 @@
      },
      {
       "criterio": "continuidades secundárias com eventos marcados ou sem divergência registrada na fonte",
-      "valor": 1,
-      "alvo": 1,
+      "valor": 2,
+      "alvo": 2,
       "ok": true
      },
      {
@@ -17597,6 +19505,218 @@
    }
   },
   {
+   "id": "noblesse",
+   "nome": "Noblesse",
+   "A": {
+    "ok": true,
+    "feitos": 14,
+    "total": 14,
+    "criterios": [
+     {
+      "criterio": "validador sem erro",
+      "valor": 0,
+      "alvo": 0,
+      "ok": true
+     },
+     {
+      "criterio": "eras antes da obra",
+      "valor": 1,
+      "alvo": 1,
+      "ok": true
+     },
+     {
+      "criterio": "era da obra",
+      "valor": 1,
+      "alvo": 1,
+      "ok": true
+     },
+     {
+      "criterio": "lista de arcos de referência com fonte",
+      "valor": 3,
+      "alvo": 1,
+      "ok": true
+     },
+     {
+      "criterio": "arcos de referência cobertos",
+      "valor": 3,
+      "alvo": 3,
+      "ok": true
+     },
+     {
+      "criterio": "todo arco com evento",
+      "valor": 3,
+      "alvo": 3,
+      "ok": true
+     },
+     {
+      "criterio": "personagens",
+      "valor": 37,
+      "alvo": 20,
+      "ok": true
+     },
+     {
+      "criterio": "personagens com papel ou afiliação",
+      "valor": 37,
+      "alvo": 20,
+      "ok": true
+     },
+     {
+      "criterio": "sistemas de poder ou de regras",
+      "valor": 1,
+      "alvo": 1,
+      "ok": true
+     },
+     {
+      "criterio": "lugares",
+      "valor": 5,
+      "alvo": 5,
+      "ok": true
+     },
+     {
+      "criterio": "organizações",
+      "valor": 8,
+      "alvo": 1,
+      "ok": true
+     },
+     {
+      "criterio": "gatilhos G3/G4",
+      "valor": 5,
+      "alvo": 5,
+      "ok": true
+     },
+     {
+      "criterio": "pontos de entrada",
+      "valor": 3,
+      "alvo": 3,
+      "ok": true
+     },
+     {
+      "criterio": "eventos da obra principal",
+      "valor": 21,
+      "alvo": 6,
+      "ok": true
+     }
+    ]
+   },
+   "B": {
+    "ok": true,
+    "feitos": 4,
+    "total": 4,
+    "criterios": [
+     {
+      "criterio": "elenco nomeado da fonte",
+      "valor": 37,
+      "alvo": 39,
+      "ok": true
+     },
+     {
+      "criterio": "arcos com pelo menos 5 eventos",
+      "valor": 3,
+      "alvo": 3,
+      "ok": true
+     },
+     {
+      "criterio": "continuidades secundárias com eventos marcados ou sem divergência registrada na fonte",
+      "valor": 1,
+      "alvo": 1,
+      "ok": true
+     },
+     {
+      "criterio": "glossário",
+      "valor": 30,
+      "alvo": 30,
+      "ok": true
+     }
+    ]
+   },
+   "C": {
+    "ok": false,
+    "feitos": 0,
+    "total": 0,
+    "criterios": [],
+    "semCatalogo": true
+   },
+   "R": {
+    "ok": true,
+    "feitos": 12,
+    "total": 12,
+    "criterios": [
+     {
+      "criterio": "regra do mundo: sobrenatural",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: fonte-do-poder",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: aquisicao",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: custo",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: limites",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: quem-pode",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: heranca",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: tecnologia",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: morte",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: tempo-e-dimensoes",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: divindades",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: especies",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     }
+    ]
+   }
+  },
+  {
    "id": "one-piece",
    "nome": "One Piece",
    "A": {
@@ -17709,8 +19829,220 @@
      },
      {
       "criterio": "continuidades secundárias com eventos marcados ou sem divergência registrada na fonte",
+      "valor": 3,
+      "alvo": 3,
+      "ok": true
+     },
+     {
+      "criterio": "glossário",
+      "valor": 30,
+      "alvo": 30,
+      "ok": true
+     }
+    ]
+   },
+   "C": {
+    "ok": false,
+    "feitos": 0,
+    "total": 0,
+    "criterios": [],
+    "semCatalogo": true
+   },
+   "R": {
+    "ok": true,
+    "feitos": 12,
+    "total": 12,
+    "criterios": [
+     {
+      "criterio": "regra do mundo: sobrenatural",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: fonte-do-poder",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: aquisicao",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: custo",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: limites",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: quem-pode",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: heranca",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: tecnologia",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: morte",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: tempo-e-dimensoes",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: divindades",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: especies",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "one-punch-man",
+   "nome": "One-Punch Man",
+   "A": {
+    "ok": true,
+    "feitos": 14,
+    "total": 14,
+    "criterios": [
+     {
+      "criterio": "validador sem erro",
+      "valor": 0,
+      "alvo": 0,
+      "ok": true
+     },
+     {
+      "criterio": "eras antes da obra",
       "valor": 1,
       "alvo": 1,
+      "ok": true
+     },
+     {
+      "criterio": "era da obra",
+      "valor": 2,
+      "alvo": 1,
+      "ok": true
+     },
+     {
+      "criterio": "lista de arcos de referência com fonte",
+      "valor": 4,
+      "alvo": 1,
+      "ok": true
+     },
+     {
+      "criterio": "arcos de referência cobertos",
+      "valor": 4,
+      "alvo": 4,
+      "ok": true
+     },
+     {
+      "criterio": "todo arco com evento",
+      "valor": 4,
+      "alvo": 4,
+      "ok": true
+     },
+     {
+      "criterio": "personagens",
+      "valor": 67,
+      "alvo": 20,
+      "ok": true
+     },
+     {
+      "criterio": "personagens com papel ou afiliação",
+      "valor": 67,
+      "alvo": 20,
+      "ok": true
+     },
+     {
+      "criterio": "sistemas de poder ou de regras",
+      "valor": 1,
+      "alvo": 1,
+      "ok": true
+     },
+     {
+      "criterio": "lugares",
+      "valor": 7,
+      "alvo": 5,
+      "ok": true
+     },
+     {
+      "criterio": "organizações",
+      "valor": 8,
+      "alvo": 1,
+      "ok": true
+     },
+     {
+      "criterio": "gatilhos G3/G4",
+      "valor": 6,
+      "alvo": 5,
+      "ok": true
+     },
+     {
+      "criterio": "pontos de entrada",
+      "valor": 3,
+      "alvo": 3,
+      "ok": true
+     },
+     {
+      "criterio": "eventos da obra principal",
+      "valor": 30,
+      "alvo": 8,
+      "ok": true
+     }
+    ]
+   },
+   "B": {
+    "ok": true,
+    "feitos": 4,
+    "total": 4,
+    "criterios": [
+     {
+      "criterio": "elenco nomeado da fonte",
+      "valor": 67,
+      "alvo": 66,
+      "ok": true
+     },
+     {
+      "criterio": "arcos com pelo menos 5 eventos",
+      "valor": 4,
+      "alvo": 4,
+      "ok": true
+     },
+     {
+      "criterio": "continuidades secundárias com eventos marcados ou sem divergência registrada na fonte",
+      "valor": 2,
+      "alvo": 2,
       "ok": true
      },
      {
@@ -18563,8 +20895,8 @@
      },
      {
       "criterio": "continuidades secundárias com eventos marcados ou sem divergência registrada na fonte",
-      "valor": 1,
-      "alvo": 1,
+      "valor": 2,
+      "alvo": 2,
       "ok": true
      },
      {
@@ -19299,6 +21631,218 @@
    }
   },
   {
+   "id": "solo-leveling",
+   "nome": "Solo Leveling",
+   "A": {
+    "ok": true,
+    "feitos": 14,
+    "total": 14,
+    "criterios": [
+     {
+      "criterio": "validador sem erro",
+      "valor": 0,
+      "alvo": 0,
+      "ok": true
+     },
+     {
+      "criterio": "eras antes da obra",
+      "valor": 1,
+      "alvo": 1,
+      "ok": true
+     },
+     {
+      "criterio": "era da obra",
+      "valor": 2,
+      "alvo": 1,
+      "ok": true
+     },
+     {
+      "criterio": "lista de arcos de referência com fonte",
+      "valor": 3,
+      "alvo": 1,
+      "ok": true
+     },
+     {
+      "criterio": "arcos de referência cobertos",
+      "valor": 3,
+      "alvo": 3,
+      "ok": true
+     },
+     {
+      "criterio": "todo arco com evento",
+      "valor": 3,
+      "alvo": 3,
+      "ok": true
+     },
+     {
+      "criterio": "personagens",
+      "valor": 37,
+      "alvo": 20,
+      "ok": true
+     },
+     {
+      "criterio": "personagens com papel ou afiliação",
+      "valor": 37,
+      "alvo": 20,
+      "ok": true
+     },
+     {
+      "criterio": "sistemas de poder ou de regras",
+      "valor": 1,
+      "alvo": 1,
+      "ok": true
+     },
+     {
+      "criterio": "lugares",
+      "valor": 7,
+      "alvo": 5,
+      "ok": true
+     },
+     {
+      "criterio": "organizações",
+      "valor": 6,
+      "alvo": 1,
+      "ok": true
+     },
+     {
+      "criterio": "gatilhos G3/G4",
+      "valor": 6,
+      "alvo": 5,
+      "ok": true
+     },
+     {
+      "criterio": "pontos de entrada",
+      "valor": 3,
+      "alvo": 3,
+      "ok": true
+     },
+     {
+      "criterio": "eventos da obra principal",
+      "valor": 25,
+      "alvo": 6,
+      "ok": true
+     }
+    ]
+   },
+   "B": {
+    "ok": true,
+    "feitos": 4,
+    "total": 4,
+    "criterios": [
+     {
+      "criterio": "elenco nomeado da fonte",
+      "valor": 37,
+      "alvo": 38,
+      "ok": true
+     },
+     {
+      "criterio": "arcos com pelo menos 5 eventos",
+      "valor": 3,
+      "alvo": 3,
+      "ok": true
+     },
+     {
+      "criterio": "continuidades secundárias com eventos marcados ou sem divergência registrada na fonte",
+      "valor": 2,
+      "alvo": 2,
+      "ok": true
+     },
+     {
+      "criterio": "glossário",
+      "valor": 30,
+      "alvo": 30,
+      "ok": true
+     }
+    ]
+   },
+   "C": {
+    "ok": false,
+    "feitos": 0,
+    "total": 0,
+    "criterios": [],
+    "semCatalogo": true
+   },
+   "R": {
+    "ok": true,
+    "feitos": 12,
+    "total": 12,
+    "criterios": [
+     {
+      "criterio": "regra do mundo: sobrenatural",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: fonte-do-poder",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: aquisicao",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: custo",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: limites",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: quem-pode",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: heranca",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: tecnologia",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: morte",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: tempo-e-dimensoes",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: divindades",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: especies",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     }
+    ]
+   }
+  },
+  {
    "id": "spy-x-family",
    "nome": "Spy x Family",
    "A": {
@@ -19630,6 +22174,430 @@
      {
       "criterio": "glossário",
       "valor": 31,
+      "alvo": 30,
+      "ok": true
+     }
+    ]
+   },
+   "C": {
+    "ok": false,
+    "feitos": 0,
+    "total": 0,
+    "criterios": [],
+    "semCatalogo": true
+   },
+   "R": {
+    "ok": true,
+    "feitos": 12,
+    "total": 12,
+    "criterios": [
+     {
+      "criterio": "regra do mundo: sobrenatural",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: fonte-do-poder",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: aquisicao",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: custo",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: limites",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: quem-pode",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: heranca",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: tecnologia",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: morte",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: tempo-e-dimensoes",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: divindades",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: especies",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "to-love-ru",
+   "nome": "To Love-Ru",
+   "A": {
+    "ok": true,
+    "feitos": 14,
+    "total": 14,
+    "criterios": [
+     {
+      "criterio": "validador sem erro",
+      "valor": 0,
+      "alvo": 0,
+      "ok": true
+     },
+     {
+      "criterio": "eras antes da obra",
+      "valor": 1,
+      "alvo": 1,
+      "ok": true
+     },
+     {
+      "criterio": "era da obra",
+      "valor": 2,
+      "alvo": 1,
+      "ok": true
+     },
+     {
+      "criterio": "lista de arcos de referência com fonte",
+      "valor": 2,
+      "alvo": 1,
+      "ok": true
+     },
+     {
+      "criterio": "arcos de referência cobertos",
+      "valor": 2,
+      "alvo": 2,
+      "ok": true
+     },
+     {
+      "criterio": "todo arco com evento",
+      "valor": 2,
+      "alvo": 2,
+      "ok": true
+     },
+     {
+      "criterio": "personagens",
+      "valor": 35,
+      "alvo": 20,
+      "ok": true
+     },
+     {
+      "criterio": "personagens com papel ou afiliação",
+      "valor": 35,
+      "alvo": 20,
+      "ok": true
+     },
+     {
+      "criterio": "sistemas de poder ou de regras",
+      "valor": 1,
+      "alvo": 1,
+      "ok": true
+     },
+     {
+      "criterio": "lugares",
+      "valor": 7,
+      "alvo": 5,
+      "ok": true
+     },
+     {
+      "criterio": "organizações",
+      "valor": 5,
+      "alvo": 1,
+      "ok": true
+     },
+     {
+      "criterio": "gatilhos G3/G4",
+      "valor": 6,
+      "alvo": 5,
+      "ok": true
+     },
+     {
+      "criterio": "pontos de entrada",
+      "valor": 3,
+      "alvo": 3,
+      "ok": true
+     },
+     {
+      "criterio": "eventos da obra principal",
+      "valor": 13,
+      "alvo": 4,
+      "ok": true
+     }
+    ]
+   },
+   "B": {
+    "ok": true,
+    "feitos": 4,
+    "total": 4,
+    "criterios": [
+     {
+      "criterio": "elenco nomeado da fonte",
+      "valor": 35,
+      "alvo": 35,
+      "ok": true
+     },
+     {
+      "criterio": "arcos com pelo menos 5 eventos",
+      "valor": 2,
+      "alvo": 2,
+      "ok": true
+     },
+     {
+      "criterio": "continuidades secundárias com eventos marcados ou sem divergência registrada na fonte",
+      "valor": 4,
+      "alvo": 4,
+      "ok": true
+     },
+     {
+      "criterio": "glossário",
+      "valor": 30,
+      "alvo": 30,
+      "ok": true
+     }
+    ]
+   },
+   "C": {
+    "ok": false,
+    "feitos": 0,
+    "total": 0,
+    "criterios": [],
+    "semCatalogo": true
+   },
+   "R": {
+    "ok": true,
+    "feitos": 12,
+    "total": 12,
+    "criterios": [
+     {
+      "criterio": "regra do mundo: sobrenatural",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: fonte-do-poder",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: aquisicao",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: custo",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: limites",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: quem-pode",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: heranca",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: tecnologia",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: morte",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: tempo-e-dimensoes",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: divindades",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     },
+     {
+      "criterio": "regra do mundo: especies",
+      "valor": true,
+      "alvo": true,
+      "ok": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "tokyo-ghoul",
+   "nome": "Tokyo Ghoul",
+   "A": {
+    "ok": true,
+    "feitos": 14,
+    "total": 14,
+    "criterios": [
+     {
+      "criterio": "validador sem erro",
+      "valor": 0,
+      "alvo": 0,
+      "ok": true
+     },
+     {
+      "criterio": "eras antes da obra",
+      "valor": 1,
+      "alvo": 1,
+      "ok": true
+     },
+     {
+      "criterio": "era da obra",
+      "valor": 2,
+      "alvo": 1,
+      "ok": true
+     },
+     {
+      "criterio": "lista de arcos de referência com fonte",
+      "valor": 3,
+      "alvo": 1,
+      "ok": true
+     },
+     {
+      "criterio": "arcos de referência cobertos",
+      "valor": 3,
+      "alvo": 3,
+      "ok": true
+     },
+     {
+      "criterio": "todo arco com evento",
+      "valor": 3,
+      "alvo": 3,
+      "ok": true
+     },
+     {
+      "criterio": "personagens",
+      "valor": 57,
+      "alvo": 20,
+      "ok": true
+     },
+     {
+      "criterio": "personagens com papel ou afiliação",
+      "valor": 57,
+      "alvo": 20,
+      "ok": true
+     },
+     {
+      "criterio": "sistemas de poder ou de regras",
+      "valor": 1,
+      "alvo": 1,
+      "ok": true
+     },
+     {
+      "criterio": "lugares",
+      "valor": 8,
+      "alvo": 5,
+      "ok": true
+     },
+     {
+      "criterio": "organizações",
+      "valor": 8,
+      "alvo": 1,
+      "ok": true
+     },
+     {
+      "criterio": "gatilhos G3/G4",
+      "valor": 6,
+      "alvo": 5,
+      "ok": true
+     },
+     {
+      "criterio": "pontos de entrada",
+      "valor": 3,
+      "alvo": 3,
+      "ok": true
+     },
+     {
+      "criterio": "eventos da obra principal",
+      "valor": 24,
+      "alvo": 6,
+      "ok": true
+     }
+    ]
+   },
+   "B": {
+    "ok": true,
+    "feitos": 4,
+    "total": 4,
+    "criterios": [
+     {
+      "criterio": "elenco nomeado da fonte",
+      "valor": 57,
+      "alvo": 60,
+      "ok": true
+     },
+     {
+      "criterio": "arcos com pelo menos 5 eventos",
+      "valor": 3,
+      "alvo": 3,
+      "ok": true
+     },
+     {
+      "criterio": "continuidades secundárias com eventos marcados ou sem divergência registrada na fonte",
+      "valor": 3,
+      "alvo": 3,
+      "ok": true
+     },
+     {
+      "criterio": "glossário",
+      "valor": 30,
       "alvo": 30,
       "ok": true
      }

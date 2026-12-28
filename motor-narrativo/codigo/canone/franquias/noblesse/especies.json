@@ -1,0 +1,38 @@
+{
+ "especies": [
+  {
+   "id": "humano",
+   "nome": "humano",
+   "fontes": [
+    "wp-noblesse",
+    "tvtropes-noblesse"
+   ]
+  },
+  {
+   "id": "nobre",
+   "nome": "nobre",
+   "descricao": "raça de vida longa e grande poder",
+   "fontes": [
+    "wp-noblesse",
+    "tvtropes-noblesse"
+   ]
+  },
+  {
+   "id": "lobisomem",
+   "nome": "lobisomem",
+   "fontes": [
+    "wp-noblesse",
+    "tvtropes-noblesse"
+   ]
+  },
+  {
+   "id": "modificado",
+   "nome": "humano modificado",
+   "descricao": "experimento da Union",
+   "fontes": [
+    "wp-noblesse",
+    "tvtropes-noblesse"
+   ]
+  }
+ ]
+}

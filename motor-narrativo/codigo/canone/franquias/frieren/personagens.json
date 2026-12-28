@@ -1,0 +1,883 @@
+{
+ "personagens": [
+  {
+   "id": "frieren",
+   "nome": "Frieren",
+   "papel": "protagonista",
+   "especie": "elfo",
+   "afiliacoes": [
+    {
+     "org": "grupo-frieren"
+    },
+    {
+     "org": "grupo-heroi"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "magia",
+     "sistema": "magia"
+    },
+    {
+     "nome": "Zoltraak",
+     "sistema": "magia"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "aprendiz",
+     "id": "fern"
+    },
+    {
+     "rel": "antigo companheiro",
+     "id": "himmel"
+    },
+    {
+     "rel": "mestra",
+     "id": "flamme"
+    }
+   ],
+   "fontes": [
+    "wp-frieren",
+    "wp-frieren-personagens"
+   ],
+   "tracos": [
+    "maga elfa que fez parte do grupo do Herói"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "fern",
+   "nome": "Fern",
+   "papel": "protagonista",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "grupo-frieren"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "magia",
+     "sistema": "magia"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "mestra",
+     "id": "frieren"
+    },
+    {
+     "rel": "tutor",
+     "id": "heiter"
+    }
+   ],
+   "fontes": [
+    "wp-frieren",
+    "wp-frieren-personagens"
+   ],
+   "tracos": [
+    "órfã criada por Heiter, aprendiz de Frieren"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "stark",
+   "nome": "Stark",
+   "papel": "protagonista",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "grupo-frieren"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "machado",
+     "sistema": "magia"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "mestre",
+     "id": "eisen"
+    },
+    {
+     "rel": "irmão",
+     "id": "stoltz"
+    }
+   ],
+   "fontes": [
+    "wp-frieren",
+    "wp-frieren-personagens"
+   ],
+   "tracos": [
+    "guerreiro treinado por Eisen"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "sein",
+   "nome": "Sein",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "grupo-frieren"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "magia sacerdotal",
+     "sistema": "magia"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-frieren-personagens"
+   ],
+   "tracos": [
+    "sacerdote de aldeia"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "himmel",
+   "nome": "Himmel",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "grupo-heroi"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "espada",
+     "sistema": "magia"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-frieren",
+    "wp-frieren-personagens"
+   ],
+   "tracos": [
+    "o Herói, líder do grupo"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "heiter",
+   "nome": "Heiter",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "grupo-heroi"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "magia sacerdotal",
+     "sistema": "magia"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-frieren",
+    "wp-frieren-personagens"
+   ],
+   "tracos": [
+    "sacerdote que gosta de beber e criou Fern"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "eisen",
+   "nome": "Eisen",
+   "papel": "aliado",
+   "especie": "anao",
+   "afiliacoes": [
+    {
+     "org": "grupo-heroi"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-frieren",
+    "wp-frieren-personagens"
+   ],
+   "tracos": [
+    "guerreiro anão"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "rei-demonio",
+   "nome": "o Rei Demônio",
+   "papel": "antagonista",
+   "especie": "demonio",
+   "afiliacoes": [
+    {
+     "org": "sabios"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-frieren-personagens"
+   ],
+   "tracos": [
+    "derrotado pelo grupo de Himmel"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "schlacht",
+   "nome": "Schlacht",
+   "papel": "vilão",
+   "especie": "demonio",
+   "afiliacoes": [
+    {
+     "org": "sabios"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-frieren-personagens"
+   ],
+   "tracos": [
+    "estrategista onisciente"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "aura",
+   "nome": "Aura",
+   "papel": "vilã",
+   "especie": "demonio",
+   "afiliacoes": [
+    {
+     "org": "sabios"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-frieren-personagens"
+   ],
+   "tracos": [
+    "Sábia da Destruição, \"a Guilhotina\"",
+    "se decapita sob a ordem de Frieren"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "macht",
+   "nome": "Macht",
+   "papel": "vilão",
+   "especie": "demonio",
+   "afiliacoes": [
+    {
+     "org": "sabios"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "magia do ouro",
+     "sistema": "magia"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-frieren-personagens"
+   ],
+   "tracos": [
+    "o último Sábio vivo"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "grausam",
+   "nome": "Grausam",
+   "papel": "vilão",
+   "especie": "demonio",
+   "afiliacoes": [
+    {
+     "org": "sabios"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "ilusões",
+     "sistema": "magia"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-frieren-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "bose",
+   "nome": "Böse",
+   "papel": "vilão",
+   "especie": "demonio",
+   "afiliacoes": [
+    {
+     "org": "sabios"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-frieren-personagens"
+   ],
+   "tracos": [
+    "o Sábio Imortal"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "solitar",
+   "nome": "Solitär",
+   "papel": "vilã",
+   "especie": "demonio",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-frieren-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "qual",
+   "nome": "Qual",
+   "papel": "vilão",
+   "especie": "demonio",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "Zoltraak",
+     "sistema": "magia"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-frieren-personagens"
+   ],
+   "tracos": [
+    "o \"Velho Sábio da Corrupção\", criador do Zoltraak"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "lugner",
+   "nome": "Lügner",
+   "papel": "vilão",
+   "especie": "demonio",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "magia de sangue",
+     "sistema": "magia"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-frieren-personagens"
+   ],
+   "tracos": [
+    "subordinado de Aura"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "linie",
+   "nome": "Linie",
+   "papel": "vilão",
+   "especie": "demonio",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-frieren-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "draht",
+   "nome": "Draht",
+   "papel": "vilão",
+   "especie": "demonio",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-frieren-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "revolte",
+   "nome": "Revolte",
+   "papel": "vilão",
+   "especie": "demonio",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-frieren-personagens"
+   ],
+   "tracos": [
+    "general de quatro braços"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "heroi-sul",
+   "nome": "o Herói do Sul",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-frieren-personagens"
+   ],
+   "tracos": [
+    "o guerreiro mais forte da humanidade, caído no Planalto do Norte"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "serie",
+   "nome": "Serie",
+   "papel": "neutra",
+   "especie": "elfo",
+   "afiliacoes": [
+    {
+     "org": "associacao"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "magia",
+     "sistema": "magia"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-frieren-personagens"
+   ],
+   "tracos": [
+    "fundadora da Associação Mágica Continental"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "sense",
+   "nome": "Sense",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "associacao"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-frieren-personagens"
+   ],
+   "tracos": [
+    "supervisora do segundo exame"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "genau",
+   "nome": "Genau",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "associacao"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-frieren-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "lernen",
+   "nome": "Lernen",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "associacao"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-frieren-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "lineal",
+   "nome": "Lineal",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "associacao"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-frieren-personagens"
+   ],
+   "tracos": [
+    "espiã no Império do Norte"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "denken",
+   "nome": "Denken",
+   "papel": "rival",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "magia",
+     "sistema": "magia"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "esposa",
+     "id": "lekture"
+    }
+   ],
+   "fontes": [
+    "wp-frieren-personagens"
+   ],
+   "tracos": [
+    "mago de segunda classe que derrota Macht"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "ubel",
+   "nome": "Übel",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "magia de corte",
+     "sistema": "magia"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-frieren-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "land",
+   "nome": "Land",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "clones",
+     "sistema": "magia"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-frieren-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "wirbel",
+   "nome": "Wirbel",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-frieren-personagens"
+   ],
+   "tracos": [
+    "capitão da Tropa Mágica do Norte"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "kanne",
+   "nome": "Kanne",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "magia de água",
+     "sistema": "magia"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-frieren-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "lawine",
+   "nome": "Lawine",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "magia de gelo",
+     "sistema": "magia"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-frieren-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "edel",
+   "nome": "Edel",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "hipnose",
+     "sistema": "magia"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-frieren-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "richter",
+   "nome": "Richter",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-frieren-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "laufen",
+   "nome": "Laufen",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "velocidade",
+     "sistema": "magia"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-frieren-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "imperador",
+   "nome": "o Imperador",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "imperio-o"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-frieren-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "lowe",
+   "nome": "Löwe",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "imperio-o"
+    },
+    {
+     "org": "sombras"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-frieren-personagens"
+   ],
+   "tracos": [
+    "governador-geral, na verdade Held"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "radar",
+   "nome": "Radar",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "sombras"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-frieren-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "kreis",
+   "nome": "Kreis",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "sombras"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-frieren-personagens"
+   ],
+   "tracos": [
+    "amigo de infância de Sein, desaparecido"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "flamme",
+   "nome": "Flamme",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "magia",
+     "sistema": "magia"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-frieren-personagens"
+   ],
+   "tracos": [
+    "maga lendária, mestra de Frieren, morta de causas naturais"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "stoltz",
+   "nome": "Stoltz",
+   "papel": "família",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-frieren-personagens"
+   ],
+   "tracos": [
+    "irmão de Stark"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "gluck",
+   "nome": "Glück",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-frieren-personagens"
+   ],
+   "tracos": [
+    "senhor de Weise"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "lekture",
+   "nome": "Lektüre",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-frieren-personagens"
+   ],
+   "tracos": [
+    "falecida esposa de Denken"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "kraft",
+   "nome": "Kraft",
+   "papel": "neutro",
+   "especie": "elfo",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-frieren-personagens"
+   ],
+   "tracos": [
+    "monge elfo"
+   ],
+   "genero": "m"
+  }
+ ]
+}

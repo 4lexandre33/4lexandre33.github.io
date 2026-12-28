@@ -1,0 +1,84 @@
+{
+ "organizacoes": [
+  {
+   "id": "associacao",
+   "nome": "Associação de Heróis",
+   "lideres": [
+    "agoni"
+   ],
+   "fontes": [
+    "wp-one-punch-man-personagens"
+   ]
+  },
+  {
+   "id": "associacao-m",
+   "nome": "Associação de Monstros",
+   "lideres": [
+    "psykos"
+   ],
+   "fontes": [
+    "wp-one-punch-man-personagens"
+   ]
+  },
+  {
+   "id": "evolucao",
+   "nome": "Casa da Evolução",
+   "lideres": [
+    "genus"
+   ],
+   "fontes": [
+    "wp-one-punch-man-personagens"
+   ]
+  },
+  {
+   "id": "ladroes",
+   "nome": "Ladrões da Matéria Escura",
+   "lideres": [
+    "boros"
+   ],
+   "fontes": [
+    "wp-one-punch-man-personagens"
+   ]
+  },
+  {
+   "id": "neo",
+   "nome": "Neo Heróis",
+   "lideres": [
+    "kuseno"
+   ],
+   "fontes": [
+    "wp-one-punch-man-personagens"
+   ]
+  },
+  {
+   "id": "blizzard",
+   "nome": "Grupo Blizzard",
+   "lideres": [
+    "fubuki"
+   ],
+   "fontes": [
+    "wp-one-punch-man-personagens"
+   ]
+  },
+  {
+   "id": "espada",
+   "nome": "Ordem Sagrada da Espada",
+   "lideres": [
+    "atomic"
+   ],
+   "fontes": [
+    "wp-one-punch-man-personagens"
+   ]
+  },
+  {
+   "id": "paradisers",
+   "nome": "Paradisers",
+   "lideres": [
+    "hammerhead"
+   ],
+   "fontes": [
+    "wp-one-punch-man-personagens"
+   ]
+  }
+ ]
+}

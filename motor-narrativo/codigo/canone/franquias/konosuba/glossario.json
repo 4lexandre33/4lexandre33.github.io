@@ -1,0 +1,274 @@
+{
+ "termos": [
+  {
+   "id": "axel-t",
+   "termo": "Axel",
+   "original": "Axel",
+   "def": "a cidade dos iniciantes",
+   "fontes": [
+    "wp-konosuba-personagens"
+   ]
+  },
+  {
+   "id": "belzerg-t",
+   "termo": "Belzerg",
+   "original": "Belzerg",
+   "def": "o reino",
+   "fontes": [
+    "wp-konosuba-personagens"
+   ]
+  },
+  {
+   "id": "axis-t",
+   "termo": "Igreja de Axis",
+   "original": "Axis Church",
+   "def": "a igreja de Aqua",
+   "fontes": [
+    "wp-konosuba-personagens"
+   ]
+  },
+  {
+   "id": "eris-t",
+   "termo": "Igreja de Eris",
+   "original": "Eris Church",
+   "def": "a igreja de Eris",
+   "fontes": [
+    "wp-konosuba-personagens"
+   ]
+  },
+  {
+   "id": "carmesim-t",
+   "termo": "Demônio Carmesim",
+   "original": "Crimson Demon",
+   "def": "povo de magos",
+   "fontes": [
+    "wp-konosuba-personagens"
+   ]
+  },
+  {
+   "id": "explosao",
+   "termo": "Explosão",
+   "original": "Explosion",
+   "def": "o feitiço de Megumin",
+   "fontes": [
+    "wp-konosuba-personagens"
+   ]
+  },
+  {
+   "id": "arquimago",
+   "termo": "arquimago",
+   "original": "Archwizard",
+   "def": "classe de Megumin",
+   "fontes": [
+    "wp-konosuba-personagens"
+   ]
+  },
+  {
+   "id": "cruzado",
+   "termo": "cruzado",
+   "original": "Crusader",
+   "def": "classe de Darkness",
+   "fontes": [
+    "wp-konosuba-personagens"
+   ]
+  },
+  {
+   "id": "aventureiro-t",
+   "termo": "aventureiro",
+   "original": "Adventurer",
+   "def": "classe de Kazuma",
+   "fontes": [
+    "wp-konosuba-personagens"
+   ]
+  },
+  {
+   "id": "ladrao",
+   "termo": "ladrão",
+   "original": "Thief",
+   "def": "classe de Chris",
+   "fontes": [
+    "wp-konosuba-personagens"
+   ]
+  },
+  {
+   "id": "chomusuke-t",
+   "termo": "Chomusuke",
+   "original": "Chomusuke",
+   "def": "o gato alado de Megumin",
+   "fontes": [
+    "wp-konosuba-personagens"
+   ]
+  },
+  {
+   "id": "purificacao",
+   "termo": "purificação",
+   "original": "purification",
+   "def": "magia de Aqua",
+   "fontes": [
+    "wp-konosuba-personagens"
+   ]
+  },
+  {
+   "id": "ressurreicao",
+   "termo": "ressurreição",
+   "original": "resurrection",
+   "def": "magia de Aqua",
+   "fontes": [
+    "wp-konosuba-personagens"
+   ]
+  },
+  {
+   "id": "lich-t",
+   "termo": "lich",
+   "original": "lich",
+   "def": "a raça de Wiz",
+   "fontes": [
+    "wp-konosuba-personagens"
+   ]
+  },
+  {
+   "id": "dullahan-t",
+   "termo": "dullahan",
+   "original": "dullahan",
+   "def": "a raça de Verdia",
+   "fontes": [
+    "wp-konosuba-personagens"
+   ]
+  },
+  {
+   "id": "general",
+   "termo": "general do Rei Demônio",
+   "original": "Demon King general",
+   "def": "os oito generais",
+   "fontes": [
+    "wp-konosuba-personagens"
+   ]
+  },
+  {
+   "id": "guilda-t",
+   "termo": "guilda",
+   "original": "guild",
+   "def": "onde se pegam missões",
+   "fontes": [
+    "wp-konosuba-personagens"
+   ]
+  },
+  {
+   "id": "alcanretia-t",
+   "termo": "Alcanretia",
+   "original": "Alcanretia",
+   "def": "a cidade das termas",
+   "fontes": [
+    "wp-konosuba-personagens"
+   ]
+  },
+  {
+   "id": "ladra-cav",
+   "termo": "Ladra Cavalheiresca",
+   "original": "Chivalrous Thief",
+   "def": "o apelido de Chris",
+   "fontes": [
+    "wp-konosuba-personagens"
+   ]
+  },
+  {
+   "id": "cartao",
+   "termo": "cartão de aventureiro",
+   "original": "adventurer card",
+   "def": "mostra atributos",
+   "fontes": [
+    "wp-konosuba-personagens"
+   ]
+  },
+  {
+   "id": "pontos",
+   "termo": "pontos de habilidade",
+   "original": "skill points",
+   "def": "usados para aprender habilidades",
+   "fontes": [
+    "wp-konosuba-personagens"
+   ]
+  },
+  {
+   "id": "sorte",
+   "termo": "sorte",
+   "original": "luck",
+   "def": "o atributo alto de Kazuma",
+   "fontes": [
+    "wp-konosuba-personagens"
+   ]
+  },
+  {
+   "id": "mana",
+   "termo": "mana",
+   "original": "mana",
+   "def": "a energia da magia",
+   "fontes": [
+    "wp-konosuba-personagens"
+   ]
+  },
+  {
+   "id": "slime-t",
+   "termo": "slime",
+   "original": "slime",
+   "def": "a raça de Hans",
+   "fontes": [
+    "wp-konosuba-personagens"
+   ]
+  },
+  {
+   "id": "chimera",
+   "termo": "quimera",
+   "original": "chimera",
+   "def": "a raça de Sylvia",
+   "fontes": [
+    "wp-konosuba-personagens"
+   ]
+  },
+  {
+   "id": "sneaker",
+   "termo": "Kadokawa Sneaker Bunko",
+   "original": "Kadokawa Sneaker Bunko",
+   "def": "a coleção das light novels",
+   "fontes": [
+    "wp-konosuba"
+   ]
+  },
+  {
+   "id": "studio-deen",
+   "termo": "Studio Deen",
+   "original": "Studio Deen",
+   "def": "o estúdio das duas primeiras temporadas",
+   "fontes": [
+    "wp-konosuba"
+   ]
+  },
+  {
+   "id": "drive-t",
+   "termo": "Drive",
+   "original": "Drive",
+   "def": "o estúdio de Explosion e da terceira temporada",
+   "fontes": [
+    "wp-konosuba"
+   ]
+  },
+  {
+   "id": "legend-crimson",
+   "termo": "Legend of Crimson",
+   "original": "Legend of Crimson",
+   "def": "o filme de 2019",
+   "fontes": [
+    "wp-konosuba"
+   ]
+  },
+  {
+   "id": "explosion-t",
+   "termo": "Explosion!",
+   "original": "KonoSuba: An Explosion on This Wonderful World!",
+   "def": "o spin-off de Megumin",
+   "fontes": [
+    "wp-konosuba"
+   ]
+  }
+ ]
+}

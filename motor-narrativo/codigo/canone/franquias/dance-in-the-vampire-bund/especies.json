@@ -1,0 +1,33 @@
+{
+ "especies": [
+  {
+   "id": "humano",
+   "nome": "humano",
+   "fontes": [
+    "wp-vampire-bund-personagens"
+   ]
+  },
+  {
+   "id": "vampiro",
+   "nome": "vampiro",
+   "fontes": [
+    "wp-vampire-bund-personagens"
+   ]
+  },
+  {
+   "id": "lobisomem",
+   "nome": "lobisomem",
+   "descricao": "servos da família real",
+   "fontes": [
+    "wp-vampire-bund-personagens"
+   ]
+  },
+  {
+   "id": "dampiro",
+   "nome": "dampiro",
+   "fontes": [
+    "wp-vampire-bund-personagens"
+   ]
+  }
+ ]
+}

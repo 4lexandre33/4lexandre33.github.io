@@ -1,0 +1,108 @@
+# Lote DanMachi (CD-D08). Light novels de Fujino Ōmori como continuidade principal; anime, filme e spin-offs como secundárias.
+# Fontes: Wikipedia (obra e lista de personagens).
+import sys, os; sys.path.insert(0, os.path.dirname(__file__)); from _base import Lote
+W='wp-danmachi'; PL='wp-danmachi-personagens'
+L=Lote('danmachi','familia',PL)
+L.src(W,'Is It Wrong to Try to Pick Up Girls in a Dungeon? — Wikipedia','https://en.wikipedia.org/wiki/Is_It_Wrong_to_Try_to_Pick_Up_Girls_in_a_Dungeon%3F')
+L.src(PL,'List of Is It Wrong to Try to Pick Up Girls in a Dungeon? characters — Wikipedia','https://en.wikipedia.org/wiki/List_of_Is_It_Wrong_to_Try_to_Pick_Up_Girls_in_a_Dungeon%3F_characters')
+L.era('era-zeus-hera','A era de Zeus','antes-da-obra',1,'antes da história, o Juggernaut destrói a Familia de Astraea, e Zeus, avô adotivo de Bell, finge a própria morte',PL)
+L.era('era-orario','Orario','obra',2,'Bell Cranel entra na Familia de Hestia e começa a explorar a Masmorra',W)
+L.plano('orario-p','Orario','a cidade onde deuses vivem entre mortais com os poderes limitados',W); L.plano('masmorra-p','a Masmorra','o labirinto sob a cidade, cheio de monstros',W); L.plano('ceu','o céu dos deuses','de onde os deuses desceram',W)
+L.lei('lei-familia','as Familias','cada deus lidera uma Familia de aventureiros; os aventureiros sobem de nível derrotando monstros mais fortes',W)
+for i,n,d in [('humano','humano',None),('deus','deus','deuses que limitaram seus poderes'),('elfo','elfo',None),('anao','anão',None),('pallum','pallum',None),('amazona','amazona',None),('homem-fera','homem-fera',None),('monstro','monstro',None),('xenos','Xenos','monstros com inteligência')]: L.esp(i,n,d,[W,PL])
+L.sis('familia','níveis, habilidades e bênçãos','bênção divina',['os aventureiros têm nível e atributos que sobem ao vencer monstros fortes','vencer monstros pode liberar habilidades','Bell tem a habilidade de crescimento Liaris Freese, nascida do que sente por Ais'],['o nível só sobe com feitos, conforme a obra'],['aventureiro','ferreiro','carregador','curandeiro'],[W,PL])
+for i,n in [('orario-l','Orario'),('masmorra','a Masmorra'),('rivira','Rivira, no 18º andar'),('guilda','a Guilda'),('hostess','a taverna Hostess of Fertility'),('igreja-hestia','a igreja da Familia de Hestia'),('elsos','as Ruínas de Elsos'),('rakia-l','Rakia')]: L.lugar(i,n,None,f=[W,PL])
+for i,n,lid in [('hestia-f','Familia de Hestia',['hestia']),('loki-f','Familia de Loki',['loki','finn']),('freya-f','Familia de Freya',['freya','ottar']),('hephaistos-f','Familia de Hephaistos',['hephaistos']),('apollon-f','Familia de Apollon',['apollon']),('ishtar-f','Familia de Ishtar',['ishtar']),('astraea-f','Familia de Astraea',['astraea']),('ganesha-f','Familia de Ganesha',['ganesha']),('hermes-f','Familia de Hermes',['hermes']),('guilda-o','a Guilda',['uranus']),('xenos-o','os Xenos',['lido'])]: L.org(i,n,None,lid,PL)
+L.fem=set('hestia ais ryu lefiya lilly mikoto haruhime loki riveria tione tiona freya syr heith hephaistos tsubaki naaza asfi shakti cassandra daphne ishtar phryne astraea alise eina misha mia anya chloe wiene artemis'.split())
+p=L.p
+p('bell','Bell Cranel','protagonista',['hestia-f'],['Liaris Freese','Firebolt','Faca de Hestia'],[('deusa','hestia'),('admiração','ais')],tracos=['aventureiro novato de 14 anos, único membro da Familia de Hestia'],f=[W,PL])
+p('hestia','Hestia','protagonista',['hestia-f'],[],[('filho','bell')],tracos=['deusa da Familia de Bell'],esp='deus',f=[W,PL])
+p('ais','Ais Wallenstein','aliada',['loki-f'],['espada'],tracos=['espadachim que salvou Bell de um Minotauro'],f=[W,PL])
+p('ryu','Ryū Lion','aliada',['hestia-f','astraea-f'],['magia','espada'],tracos=['sobrevivente da Familia de Astraea'],esp='elfo',f=PL); p('lefiya','Lefiya Viridis','aliada',['loki-f'],['magia'],tracos=['amiga de Ais'],esp='elfo',f=PL)
+p('lilly','Lilly (Lililuka Arde)','aliada',['hestia-f'],['carregadora'],tracos=['ex-Familia de Soma, salva por Bell'],esp='pallum',f=PL); p('welf','Welf Crozzo','aliado',['hestia-f'],['forja'],[('avô','garon'),('pai','vil')],tracos=['ferreiro, ex-Familia de Hephaistos'],f=PL)
+p('mikoto','Mikoto Yamato','aliada',['hestia-f'],[],tracos=['ex-Familia de Takemikazuchi'],f=PL); p('haruhime','Haruhime Sanjōno','aliada',['hestia-f'],[],tracos=['ex-Familia de Ishtar, salva por Bell e Mikoto'],esp='homem-fera',f=PL)
+p('loki','Loki','neutra',['loki-f'],[],esp='deus',f=PL); p('finn','Finn Deimne','neutro',['loki-f'],[],tracos=['líder nível 6'],esp='pallum',f=PL); p('riveria','Riveria Ljos Alf','neutra',['loki-f'],['magia'],tracos=['feiticeira alta elfa'],esp='elfo',f=PL)
+p('gareth','Gareth Landrock','neutro',['loki-f'],[],esp='anao',f=PL); p('tione','Tione Hiryute','neutra',['loki-f'],[],esp='amazona',f=PL); p('tiona','Tiona Hiryute','neutra',['loki-f'],[],esp='amazona',f=PL)
+p('bete','Bete Loga','neutro',['loki-f'],[],tracos=['despreza os fracos, depois respeita Bell'],esp='homem-fera',f=PL)
+p('freya','Freya','antagonista',['freya-f'],[],tracos=['deusa antagonista da primeira metade'],esp='deus',f=PL); p('syr','Syr Flova','neutra',['freya-f'],[],tracos=['o disfarce de Freya na taverna'],f=PL)
+p('ottar','Ottar','vilão',['freya-f'],[],tracos=['capitão nível 7, treinou o Minotauro que virou Asterius'],esp='homem-fera',f=PL); p('allen','Allen Fromel','vilão',['freya-f'],[],[('irmã','anya')],esp='homem-fera',f=PL)
+p('hogni','Hogni Ragnar','vilão',['freya-f'],[],esp='elfo',f=PL); p('hedin','Hedin Selland','vilão',['freya-f'],[],esp='elfo',f=PL); p('heith','Heith Velvet','neutra',['freya-f'],['cura'],f=PL)
+p('hephaistos','Hephaistos','neutra',['hephaistos-f'],['forja'],tracos=['fez a Faca de Hestia'],esp='deus',f=PL); p('tsubaki','Tsubaki Collbrande','neutra',['hephaistos-f'],[],f=PL)
+p('miach','Miach','neutro',[],[],esp='deus',f=PL); p('naaza','Naaza Erisuis','neutra',[],[],f=PL); p('takemikazuchi','Takemikazuchi','neutro',[],[],esp='deus',f=PL)
+p('hermes','Hermes','neutro',['hermes-f'],[],tracos=['acompanha o crescimento de Bell'],esp='deus',f=PL); p('asfi','Asfi Al Andromeda','neutra',['hermes-f'],[],f=PL)
+p('ganesha','Ganesha','neutro',['ganesha-f'],[],esp='deus',f=PL); p('shakti','Shakti Varma','neutra',['ganesha-f'],[],f=PL)
+p('apollon','Apollon','vilão',['apollon-f'],[],tracos=['sua Familia é desfeita no Jogo de Guerra'],esp='deus',f=PL); p('hyakinthos','Hyakinthos Clio','vilão',['apollon-f'],[],f=PL)
+p('cassandra','Cassandra Illion','neutra',['apollon-f'],['visões'],f=PL); p('daphne','Daphne Lauros','neutra',['apollon-f'],[],f=PL)
+p('ishtar','Ishtar','vilã',['ishtar-f'],[],tracos=['manda sequestrar Bell; Freya destrói sua Familia'],esp='deus',f=PL); p('phryne','Phryne Jameel','vilã',['ishtar-f'],[],esp='amazona',f=PL)
+p('astraea','Astraea','neutra',['astraea-f'],[],esp='deus',f=PL); p('alise','Alise Lovell','neutra',['astraea-f'],[],tracos=['morta no ataque do Juggernaut'],f=PL)
+p('dix','Dix Perdix','vilão',[],[],tracos=['capitão da Familia de Ikelos, morto por Asterius'],f=PL); p('uranus','Uranus','neutro',['guilda-o'],[],tracos=['deus que chefia a Guilda'],esp='deus',f=PL)
+p('eina','Eina Tulle','aliada',['guilda-o'],[],tracos=['recepcionista da Guilda que cuida de Bell'],f=PL); p('misha','Misha Flott','neutra',['guilda-o'],[],f=PL); p('fels','Fels','neutro',['guilda-o'],[],tracos=['o Sábio, elo entre Uranus e os Xenos'],f=PL)
+p('mia','Mia Grand','neutra',[],[],tracos=['dona da taverna, ex-capitã de Freya'],esp='anao',f=PL); p('anya','Anya Fromel','neutra',[],[],esp='homem-fera',f=PL); p('chloe','Chloe Rollo','neutra',[],[],f=PL)
+p('wiene','Wiene','aliada',['xenos-o'],[],tracos=['Xenos vouivre protegida por Bell'],esp='xenos',f=PL); p('lido','Lido','neutro',['xenos-o'],[],tracos=['Xenos homem-lagarto'],esp='xenos',f=PL)
+p('asterius','Asterius','rival',['xenos-o'],['força'],tracos=['o Xenos mais forte, um Minotauro treinado por Ottar'],esp='xenos',f=PL)
+p('zeus','Zeus','família',[],[],tracos=['avô adotivo de Bell, que fingiu a morte'],esp='deus',f=PL); p('artemis','Artemis','neutra',[],[],tracos=['capturada por Antares'],esp='deus',f=PL)
+p('mord','Mord Latro','neutro',[],[],f=PL); p('garon','Garon Crozzo','família',[],[],f=PL); p('vil','Vil Crozzo','família',[],[],f=PL)
+for a,(i,n) in enumerate([('arco-inicio','Os primeiros andares'),('arco-guerra-apollon','O Jogo de Guerra contra Apollon'),('arco-xenos','Ishtar e os Xenos'),('arco-freya','A guerra contra Freya')]): L.arco(i,n,a+1,'ln',[],f=PL)
+ev=L.ev
+ev('ev-juggernaut','o Juggernaut destrói a Familia de Astraea; só Ryū sobrevive',1,'era-zeus-hera',None,['ryu','alise','astraea'],'masmorra',muda=[('alise','vivo',False)],gat=['massacre-da-familia','sobrevivente-unico'],f=PL)
+ev('ev-zeus','Zeus, avô adotivo de Bell, finge a própria morte para inspirá-lo',2,'era-zeus-hera',None,['zeus','bell'],'orario-l',gat=['pai-ausente','morte-de-quem-cuidava'],f=PL)
+ev('ev-minotauro','na Masmorra, Ais salva Bell de um Minotauro fugido, e ele passa a admirá-la',10,'era-orario','arco-inicio',['bell','ais'],'masmorra',causas=['ev-zeus'],gat=['encontro-com-mentor','primeiro-encontro-com-amor'],f=[W,PL])
+ev('ev-liaris','Bell desenvolve a habilidade Liaris Freese a partir do que sente por Ais',11,'era-orario','arco-inicio',['bell'],'igreja-hestia',causas=['ev-minotauro'],gat=['despertar-de-poder'],f=W)
+ev('ev-faca','Hephaistos forja a Faca de Hestia como favor à deusa',12,'era-orario','arco-inicio',['hephaistos','hestia','bell'],'orario-l',causas=['ev-liaris'],gat=['artefato-encontrado'],f=PL)
+ev('ev-lilly','Bell salva Lilly de formigas assassinas e ela vira sua parceira',13,'era-orario','arco-inicio',['bell','lilly'],'masmorra',causas=['ev-faca'],gat=['recrutar-companheiro'],f=PL)
+ev('ev-firebolt','Syr deixa para Bell um grimório que lhe dá o feitiço Firebolt',14,'era-orario','arco-inicio',['syr','bell'],'hostess',causas=['ev-liaris'],gat=['grimorio-recebido'],f=PL)
+ev('ev-golias','Hestia vai ao 18º andar e faz surgir um Golias Negro, vencido pelos aventureiros com a espada de Welf',15,'era-orario','arco-inicio',['hestia','welf','bell','mord'],'rivira',causas=['ev-lilly'],gat=['monstro-solto','primeira-vitoria'],f=PL)
+ev('ev-apollon','Apollon se une a Soma contra Bell e Hestia',20,'era-orario','arco-guerra-apollon',['apollon','hyakinthos','bell'],'orario-l',causas=['ev-golias'],gat=['ameaca','desafio-de-rival'],f=PL)
+ev('ev-jogo','no Jogo de Guerra, a Familia de Hestia derrota a de Apollon, que é desfeita, e Hestia fica com seus bens',21,'era-orario','arco-guerra-apollon',['bell','hestia','apollon','mikoto'],'orario-l',causas=['ev-apollon'],gat=['torneio','primeira-vitoria'],f=PL)
+ev('ev-cassandra','Cassandra, ex-membro de Apollon com visões, passa a confiar em Bell',22,'era-orario','arco-guerra-apollon',['cassandra','daphne','bell'],'orario-l',causas=['ev-jogo'],gat=['aliado-improvavel','profecia'],f=PL)
+ev('ev-welf','Welf entra na Familia de Hestia',23,'era-orario','arco-guerra-apollon',['welf','hestia'],'igreja-hestia',causas=['ev-jogo'],gat=['grupo-formado'],f=PL)
+ev('ev-nivel','Bell sobe do nível 1 ao 4 em poucos meses',24,'era-orario','arco-guerra-apollon',['bell'],'masmorra',causas=['ev-jogo'],gat=['promocao','limite-atingido'],f=PL)
+ev('ev-ishtar','Ishtar manda sequestrar Bell; Freya, em resposta, destrói a Familia de Ishtar',30,'era-orario','arco-xenos',['ishtar','freya','bell'],'orario-l',causas=['ev-nivel'],gat=['sequestro','destruicao-do-lar'],f=PL)
+ev('ev-haruhime','Bell e Mikoto resgatam Haruhime do complexo de Ishtar, e ela entra na Familia de Hestia',31,'era-orario','arco-xenos',['bell','mikoto','haruhime'],'orario-l',causas=['ev-ishtar'],gat=['missao-recebida','crianca-sob-cuidado'],f=PL)
+ev('ev-wiene','Bell protege Wiene, uma Xenos vouivre',32,'era-orario','arco-xenos',['bell','wiene'],'masmorra',causas=['ev-nivel'],gat=['criatura-encontrada','monstro-com-forma-humana'],f=PL)
+ev('ev-xenos','Bell trabalha para ajudar os Xenos e chega a lutar com Ais',33,'era-orario','arco-xenos',['bell','ais','lido','fels'],'masmorra',causas=['ev-wiene'],gat=['lealdade-dividida','dever-contra-desejo'],f=PL)
+ev('ev-asterius','Asterius mata Dix Perdix; Bell mata Asterius, que renasce com as memórias',34,'era-orario','arco-xenos',['asterius','dix','bell'],'masmorra',causas=['ev-xenos'],muda=[('dix','vivo',False)],gat=['duelo-decisivo','rival-mais-forte'],f=PL)
+ev('ev-udaeus','Ais derrota sozinha o chefe Udaeus do 37º andar e chega ao nível 6',35,'era-orario','arco-xenos',['ais'],'masmorra',causas=['ev-minotauro'],gat=['limite-atingido'],f=PL)
+ev('ev-freya-sequestra','Freya sequestra Bell',40,'era-orario','arco-freya',['freya','bell'],'orario-l',causas=['ev-ishtar'],gat=['sequestro'],f=PL)
+ev('ev-ryu','Ryū sobe dois níveis, ao 6, antes do Jogo de Guerra contra Freya',41,'era-orario','arco-freya',['ryu'],'orario-l',causas=['ev-freya-sequestra'],gat=['limite-atingido'],f=PL)
+ev('ev-grande-guerra','na Grande Guerra de Facções, Bell chega ao nível 5',42,'era-orario','arco-freya',['bell','hestia','ottar'],'orario-l',causas=['ev-ryu'],gat=['grande-guerra-final','power-up-pela-raiva'],f=PL)
+ev('ev-freya-perde','Freya perde a guerra para Hestia e é banida',43,'era-orario','arco-freya',['freya','hestia'],'orario-l',causas=['ev-grande-guerra'],gat=['exilio','queda-em-desgraca'],f=PL)
+ev('ev-syr','Syr Flova se revela o disfarce de Freya; a Syr original é Hörn',44,'era-orario','arco-freya',['syr','freya'],'hostess',causas=['ev-freya-sequestra'],gat=['mascara-caida','identidade-dupla'],f=PL)
+ev('ev-artemis','no filme, Antares usa Artemis como receptáculo, e Bell dá o golpe final',50,'era-orario',None,['bell','artemis'],'elsos',cont='filme',gat=['deus-ou-ser-superior-intervem','duelo-decisivo'],f=PL)
+g=L.gat
+g('familia-de-um','a Familia de um só',3,'o herói é o único membro de uma Familia pobre de uma deusa pouco conhecida',['grupo-formado','pobreza'],['ev-minotauro'])
+g('crescimento-pelo-sentimento','o crescimento pelo sentimento',3,'a admiração por alguém vira uma habilidade de crescimento acelerado',['despertar-de-poder','primeiro-encontro-com-amor'],['ev-liaris'])
+g('jogo-de-guerra','o jogo de guerra',3,'deuses rivais decidem uma disputa colocando as Familias para lutar sob regras públicas',['torneio','desafio-de-rival'],['ev-jogo','ev-grande-guerra'])
+g('monstro-que-fala','o monstro que fala',3,'um monstro com inteligência pede ajuda, e protegê-lo vira traição aos olhos da cidade',['monstro-com-forma-humana','lealdade-dividida'],['ev-wiene','ev-xenos'])
+g('deusa-obcecada','a deusa obcecada',3,'uma deusa poderosa quer o herói para si e derruba rivais para tê-lo',['sequestro','ciume'],['ev-ishtar','ev-freya-sequestra'])
+g('rival-renascido','o rival renascido',3,'o monstro que o herói venceu renasce lembrando dele e quer a revanche',['rival-mais-forte','inimigo-volta'],['ev-asterius'])
+L.entrada('aventureiro-novato','chegar a Orario como aventureiro novato ao mesmo tempo que Bell',['insercao','reencarnacao'],'ev-minotauro')
+L.entrada('corpo-de-bell','ser Bell no dia do Minotauro',['transmigracao'],'ev-minotauro',corpo='bell')
+L.entrada('membro-de-loki','ser membro da Familia de Loki antes do Jogo de Guerra',['insercao','transmigracao'],'ev-apollon',corpo='bete')
+for i,t,o,d in [('orario-t','Orario','Orario','a cidade'),('masmorra-t','Masmorra','Dungeon','o labirinto'),('familia-t','Familia','Familia','o grupo de um deus'),('nivel','nível','level','o grau do aventureiro'),('atributo','atributos','status','força, resistência, destreza, agilidade e magia'),
+ ('liaris','Liaris Freese','Liaris Freese','a habilidade de Bell'),('firebolt-t','Firebolt','Firebolt','o feitiço de Bell'),('faca-hestia','Faca de Hestia','Hestia Knife','a arma de Bell'),('jogo-guerra','Jogo de Guerra','War Game','duelo entre Familias'),('xenos-t','Xenos','Xenos','monstros inteligentes'),
+ ('juggernaut-t','Juggernaut','Juggernaut','monstro da Masmorra ferida'),('golias','Golias Negro','Black Goliath','variante rara'),('guilda-t','Guilda','Guild','administra a Masmorra'),('rivira-t','Rivira','Rivira','a vila do 18º andar'),('pallum-t','pallum','pallum','raça pequena'),
+ ('amazona-t','amazona','Amazon','raça guerreira'),('homem-fera-t','homem-fera','beastman','raça animal'),('grimorio','grimório','grimoire','livro que ensina magia'),('carregador','carregador','supporter','quem leva o saque'),('pedra','cristal mágico','magic stone','o que os monstros deixam'),
+ ('vouivre','vouivre','vouivre','a raça de Wiene'),('minotauro-t','Minotauro','Minotaur','monstro do 15º andar'),('udaeus-t','Udaeus','Udaeus','chefe do 37º andar'),('hostess-t','Hostess of Fertility','Hostess of Fertility','a taverna'),('grande-guerra','Grande Guerra de Facções','Great Faction War','a guerra contra Freya'),
+ ('sword-oratoria','Sword Oratoria','Sword Oratoria','o spin-off de Ais'),('familia-chronicle','Familia Chronicle','Familia Chronicle','spin-off'),('orion','Arrow of the Orion','Arrow of the Orion','o filme'),('ga-bunko','GA Bunko','GA Bunko','a coleção das light novels'),('jc-staff','J.C.Staff','J.C.Staff','o estúdio do anime')]: L.termo(i,t,o,d,[W] if i in ('orario-t','masmorra-t','familia-t','nivel','liaris','sword-oratoria','familia-chronicle','orion','ga-bunko','jc-staff') else [PL])
+R=L.regra
+R('sobrenatural','sim: deuses vivem na cidade, há magia e uma Masmorra cheia de monstros',W)
+R('fonte-do-poder','a bênção dos deuses nas Familias: nível, atributos, habilidades e magia',[W,PL],sistemas=['familia'])
+R('aquisicao','entrando numa Familia e vencendo monstros mais fortes; grimórios ensinam magia, como o que deu Firebolt a Bell',[W,PL],sistemas=['familia'])
+R('custo','a Masmorra mata; subir de nível exige feitos perigosos',W)
+R('limites','os deuses limitaram os próprios poderes para viver como mortais',W)
+R('quem-pode','pessoas da cidade que entram na Familia de um deus',W)
+R('heranca','a família Crozzo de ferreiros passa o ofício; Welf é neto de Garon',PL)
+R('tecnologia','medieval de fantasia, com itens mágicos feitos dos cristais dos monstros',W)
+R('morte','em geral definitiva; Asterius renasce com as memórias, e Zeus só fingiu morrer',PL)
+R('tempo-e-dimensoes','não há viagem no tempo; os deuses vieram do céu',W)
+R('divindades','sim: Hestia, Loki, Freya, Apollon, Ishtar, Zeus e muitos outros vivem em Orario',PL)
+R('especies','humanos, deuses, elfos, anões, pallum, amazonas, homens-fera, monstros e Xenos',[W,PL])
+L.gravar({"id":"danmachi","formato":1,"nome":"DanMachi","criadores":["Fujino Ōmori","Suzuhito Yasuda"],"generos":["fantasia","acao"],"tags":["masmorra","deuses","aventureiros"],
+ "obras":[{"id":"ln","titulo":"Is It Wrong to Try to Pick Up Girls in a Dungeon? (light novels, 21 volumes)","tipo":"livro","anos":"2013–","cont":"ln"},{"id":"sword-oratoria","titulo":"Sword Oratoria (light novels)","tipo":"livro","anos":"2014–","cont":"spinoffs"},
+  {"id":"familia-chronicle","titulo":"Familia Chronicle","tipo":"livro","anos":"2017–","cont":"spinoffs"},{"id":"manga","titulo":"mangás","tipo":"manga","anos":"2013–2018","cont":"ln"},
+  {"id":"anime","titulo":"anime, temporadas 1 a 5","tipo":"anime","anos":"2015–2025","cont":"anime"},{"id":"filme","titulo":"Arrow of the Orion (filme)","tipo":"filme","anos":"2019","cont":"filme"},{"id":"so-anime","titulo":"Sword Oratoria (anime)","tipo":"anime","anos":"2017","cont":"spinoffs"}],
+ "continuidades":[{"id":"ln","nome":"light novels","canonicidade":"principal"},{"id":"anime","nome":"anime","canonicidade":"secundaria","semDivergenciaRegistrada":{"fonte":W,"nota":"o anime adapta as light novels"}},
+  {"id":"spinoffs","nome":"Sword Oratoria e Familia Chronicle","canonicidade":"secundaria","semDivergenciaRegistrada":{"fonte":W,"nota":"spin-offs do mesmo mundo"}},
+  {"id":"filme","nome":"Arrow of the Orion","canonicidade":"divergente","divergeDe":"ln","eventos":["ev-artemis"],"nota":"história própria do filme, com Artemis e Antares"}],
+ "referencias":{"arcos":["Os primeiros andares","O Jogo de Guerra contra Apollon","Ishtar e os Xenos","A guerra contra Freya"],"fonte":PL,"personagensNomeados":58,"personagensNomeadosNota":"o elenco principal da lista de personagens da Wikipedia (a lista completa é maior)"}})

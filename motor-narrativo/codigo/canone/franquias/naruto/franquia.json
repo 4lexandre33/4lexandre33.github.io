@@ -75,6 +75,34 @@
    "tipo": "anime",
    "anos": "2002–2023",
    "cont": "anime"
+  },
+  {
+   "id": "filmes",
+   "titulo": "11 filmes e 12 OVAs, incluindo The Last e Boruto: Naruto the Movie",
+   "tipo": "filme",
+   "anos": "2004–2015",
+   "cont": "anime"
+  },
+  {
+   "id": "rock-lee",
+   "titulo": "Rock Lee & His Ninja Pals (anime)",
+   "tipo": "anime",
+   "anos": "2012",
+   "cont": "outros"
+  },
+  {
+   "id": "novels",
+   "titulo": "26 light novels, incluindo Itachi Shinden e Sasuke Shinden",
+   "tipo": "light-novel",
+   "anos": "",
+   "cont": "outros"
+  },
+  {
+   "id": "jogos",
+   "titulo": "jogos, a partir de Konoha Ninpōchō",
+   "tipo": "jogo",
+   "anos": "2003–",
+   "cont": "outros"
   }
  ],
  "continuidades": [
@@ -87,6 +115,15 @@
    "id": "anime",
    "nome": "anime (adaptação com episódios originais) e filmes",
    "canonicidade": "secundaria"
+  },
+  {
+   "id": "outros",
+   "nome": "spin-off, livros e jogos",
+   "canonicidade": "secundaria",
+   "semDivergenciaRegistrada": {
+    "fonte": "wp-naruto",
+    "nota": "a fonte só os lista"
+   }
   }
  ],
  "generos": [

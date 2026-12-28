@@ -1,0 +1,28 @@
+{
+ "sistemas": [
+  {
+   "id": "nobres",
+   "nome": "poder dos nobres e modificações",
+   "recurso": "sangue e ciência",
+   "regras": [
+    "os nobres usam poder de sangue e armas de alma passadas nos clãs",
+    "a Union cria humanos modificados com experimentos",
+    "Rai usa o poder do sangue, que gasta a própria vida"
+   ],
+   "limites": [
+    "usar o poder cobra de Rai, que precisa hibernar, conforme a obra"
+   ],
+   "niveis": [
+    "nobre",
+    "arma de alma",
+    "modificado",
+    "lobisomem"
+   ],
+   "fontes": [
+    "wp-noblesse",
+    "fandom-noblesse-temporadas",
+    "tvtropes-noblesse"
+   ]
+  }
+ ]
+}

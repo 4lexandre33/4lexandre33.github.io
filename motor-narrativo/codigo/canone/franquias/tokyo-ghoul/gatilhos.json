@@ -1,0 +1,107 @@
+{
+ "gatilhos": [
+  {
+   "id": "tokyo-ghoul:orgaos-do-monstro",
+   "nivel": 3,
+   "universo": "tokyo-ghoul",
+   "nome": "os órgãos do monstro",
+   "def": "um humano recebe órgãos de quem o atacou e passa a ter a fome dele",
+   "pais": [
+    "virar-monstro",
+    "projeto-secreto"
+   ],
+   "exemplos": [
+    "ev-cirurgia"
+   ],
+   "fontes": [
+    "wp-tokyo-ghoul-personagens"
+   ]
+  },
+  {
+   "id": "tokyo-ghoul:cafe-dos-ghouls",
+   "nivel": 3,
+   "universo": "tokyo-ghoul",
+   "nome": "o café dos ghouls",
+   "def": "monstros que comem gente mantêm um café e ensinam o novato a sobreviver sem matar",
+   "pais": [
+    "familia-adotiva",
+    "segredo-guardado"
+   ],
+   "exemplos": [
+    "ev-anteiku"
+   ],
+   "fontes": [
+    "wp-tokyo-ghoul-personagens"
+   ]
+  },
+  {
+   "id": "tokyo-ghoul:heroi-sem-memoria",
+   "nivel": 3,
+   "universo": "tokyo-ghoul",
+   "nome": "o herói sem memória",
+   "def": "o protagonista volta com outro nome, servindo à organização que o caçava",
+   "pais": [
+    "perda-de-memoria",
+    "identidade-dupla"
+   ],
+   "exemplos": [
+    "ev-haise"
+   ],
+   "fontes": [
+    "wp-tokyo-ghoul-personagens"
+   ]
+  },
+  {
+   "id": "tokyo-ghoul:rei-de-um-olho",
+   "nivel": 3,
+   "universo": "tokyo-ghoul",
+   "nome": "o rei de um olho",
+   "def": "o meio-monstro herda o título do inimigo e une humanos e monstros",
+   "pais": [
+    "papel-herdado",
+    "ascensao-ao-poder"
+   ],
+   "exemplos": [
+    "ev-arima",
+    "ev-goat"
+   ],
+   "fontes": [
+    "wp-tokyo-ghoul-personagens"
+   ]
+  },
+  {
+   "id": "tokyo-ghoul:cacador-vira-presa",
+   "nivel": 3,
+   "universo": "tokyo-ghoul",
+   "nome": "o caçador vira presa",
+   "def": "um investigador vira o próprio monstro que caçava",
+   "pais": [
+    "virar-monstro",
+    "traicao-da-organizacao"
+   ],
+   "exemplos": [
+    "ev-takizawa"
+   ],
+   "fontes": [
+    "wp-tokyo-ghoul-personagens"
+   ]
+  },
+  {
+   "id": "tokyo-ghoul:organizacao-podre",
+   "nivel": 3,
+   "universo": "tokyo-ghoul",
+   "nome": "a organização podre",
+   "def": "a agência de caça aos monstros é comandada em segredo por eles",
+   "pais": [
+    "governo-mundial-esconde",
+    "golpe-de-estado"
+   ],
+   "exemplos": [
+    "ev-washu"
+   ],
+   "fontes": [
+    "wp-tokyo-ghoul-personagens"
+   ]
+  }
+ ]
+}

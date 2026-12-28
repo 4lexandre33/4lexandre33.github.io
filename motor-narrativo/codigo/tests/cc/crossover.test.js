@@ -11,7 +11,7 @@ const novas = () => [...franquiasCC()].sort(); const escopo = () => [...franquia
 
 describe('programa CC · fase G', () => {
   it('CC-G01 todo par de franquias tem regra (converter, enfraquecer ou proibir) com motivo tirado das regras do mundo', () => {
-    const ids = escopo().sort(); expect(ids).toHaveLength(97); expect(novas()).toHaveLength(5); expect(listarFranquias().sort()).toEqual(ids);
+    const ids = escopo().sort(); expect(ids).toHaveLength(97); expect(novas()).toHaveLength(5); for (const i of ids) expect(listarFranquias()).toContain(i); /* a base cresce em programas seguintes; o CC olha o próprio escopo */
     expect(Object.keys(FAM.franquias).sort()).toEqual(ids);
     const CB = ler('canone/crossover/familias-cb.json'); for (const [k, v] of Object.entries(CB.franquias)) expect(FAM.franquias[k]).toEqual(v); /* as 92 do CB não mudam */
     for (const [, [familia]] of Object.entries(FAM.franquias)) expect(Object.keys(FAM.familias)).toContain(familia);

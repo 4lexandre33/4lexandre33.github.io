@@ -1,0 +1,788 @@
+{
+ "personagens": [
+  {
+   "id": "train",
+   "nome": "Train Heartnet",
+   "papel": "protagonista",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "alianca"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "revólver Hades",
+     "sistema": "tao"
+    },
+    {
+     "nome": "railgun",
+     "sistema": "tao"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "amiga",
+     "id": "saya"
+    },
+    {
+     "rel": "parceiro",
+     "id": "sven"
+    }
+   ],
+   "fontes": [
+    "wp-black-cat",
+    "wp-black-cat-personagens"
+   ],
+   "tracos": [
+    "ex-assassino Número XIII de Chronos, o Black Cat"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "sven",
+   "nome": "Sven Vollfied",
+   "papel": "protagonista",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "alianca"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Olho Visionário",
+     "sistema": "tao"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "protegida",
+     "id": "eve"
+    }
+   ],
+   "fontes": [
+    "wp-black-cat",
+    "wp-black-cat-personagens"
+   ],
+   "tracos": [
+    "varredor, ex-agente do governo"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "eve",
+   "nome": "Eve",
+   "papel": "protagonista",
+   "especie": "nanomaquina",
+   "afiliacoes": [
+    {
+     "org": "alianca"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "nanomáquinas",
+     "sistema": "tao"
+    },
+    {
+     "nome": "transformação do corpo",
+     "sistema": "tao"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-black-cat",
+    "wp-black-cat-personagens"
+   ],
+   "tracos": [
+    "arma biológica mantida por Torneo",
+    "adotada por Sven"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "saya",
+   "nome": "Saya Minatsuki",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "Tao",
+     "sistema": "tao"
+    },
+    {
+     "nome": "balas de gelo",
+     "sistema": "tao"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-black-cat",
+    "wp-black-cat-personagens"
+   ],
+   "tracos": [
+    "varredora que mudou a vida de Train",
+    "morta por Creed"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "creed",
+   "nome": "Creed Diskenth",
+   "papel": "antagonista",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "apostolos"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Imagine Blade",
+     "sistema": "tao"
+    },
+    {
+     "nome": "Tao",
+     "sistema": "tao"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-black-cat",
+    "wp-black-cat-personagens"
+   ],
+   "tracos": [
+    "ex-agente de Chronos obcecado por Train",
+    "líder dos Apóstolos"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "rinslet",
+   "nome": "Rinslet Walker",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "alianca"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "ladra",
+     "sistema": "tao"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-black-cat",
+    "wp-black-cat-personagens"
+   ],
+   "tracos": [
+    "ladra que se junta ao grupo"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "sephiria",
+   "nome": "Sephiria Arks",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "chronos"
+    },
+    {
+     "org": "numeros"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "espada Crisis",
+     "sistema": "tao"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-black-cat-personagens"
+   ],
+   "tracos": [
+    "Número I, líder dos Números"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "jenos",
+   "nome": "Jenos Hazard",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "numeros"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "fios de orichalcum",
+     "sistema": "tao"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-black-cat-personagens"
+   ],
+   "tracos": [
+    "Número VII"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "belze",
+   "nome": "Belze Rochefort",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "numeros"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "lança",
+     "sistema": "tao"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-black-cat-personagens"
+   ],
+   "tracos": [
+    "Número II"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "emilio",
+   "nome": "Emilio Lowe",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "numeros"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-black-cat-personagens"
+   ],
+   "tracos": [
+    "Número III, só do anime"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "kranz",
+   "nome": "Kranz Maduke",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "numeros"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-black-cat-personagens"
+   ],
+   "tracos": [
+    "Número IV"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "nizer",
+   "nome": "Nizer Bruckheimer",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "numeros"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-black-cat-personagens"
+   ],
+   "tracos": [
+    "Número V"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "anubis",
+   "nome": "Anubis",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "numeros"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-black-cat-personagens"
+   ],
+   "tracos": [
+    "Número VI, só do anime"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "baldorias",
+   "nome": "Baldorias S. Fanghini",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "numeros"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-black-cat-personagens"
+   ],
+   "tracos": [
+    "Número VIII"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "david",
+   "nome": "David Pepper",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "numeros"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-black-cat-personagens"
+   ],
+   "tracos": [
+    "Número IX, só do anime"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "ash",
+   "nome": "Ash",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "numeros"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-black-cat-personagens"
+   ],
+   "tracos": [
+    "antigo Número X, só do anime"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "lin",
+   "nome": "Lin Shaolee",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "numeros"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-black-cat-personagens"
+   ],
+   "tracos": [
+    "Número X"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "beluga",
+   "nome": "Beluga J. Heard",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "numeros"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-black-cat-personagens"
+   ],
+   "tracos": [
+    "Número XI"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "mason",
+   "nome": "Mason Ordrosso",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "numeros"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-black-cat-personagens"
+   ],
+   "tracos": [
+    "Número XII no mangá; no anime, líder dos Zero Numbers e antagonista principal"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "shiki",
+   "nome": "Shiki",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "apostolos"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "insetos",
+     "sistema": "tao"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-black-cat-personagens"
+   ],
+   "tracos": [
+    "Apóstolo que usa insetos com o Tao"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "echidna",
+   "nome": "Echidna Parass",
+   "papel": "vilã",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "apostolos"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "portais",
+     "sistema": "tao"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-black-cat-personagens"
+   ],
+   "tracos": [
+    "Apóstolo que abre portais"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "kyoko",
+   "nome": "Kyoko Kirisaki",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "apostolos"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "fogo",
+     "sistema": "tao"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-black-cat-personagens"
+   ],
+   "tracos": [
+    "Apóstolo que larga o grupo"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "durham",
+   "nome": "Durham Glaster",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "apostolos"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "revólver",
+     "sistema": "tao"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-black-cat-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "maro",
+   "nome": "Maro",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "apostolos"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "força",
+     "sistema": "tao"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-black-cat-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "leon",
+   "nome": "Leon Elliott",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "apostolos"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "vento",
+     "sistema": "tao"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-black-cat-personagens"
+   ],
+   "tracos": [
+    "garoto Apóstolo"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "deak",
+   "nome": "Deak Slathky",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "apostolos"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-black-cat-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "eathes",
+   "nome": "Eathes",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "apostolos"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-black-cat-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "preta",
+   "nome": "Preta Ghoul",
+   "papel": "vilã",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "apostolos"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-black-cat-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "charden",
+   "nome": "Charden Flamberg",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "apostolos"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "sangue",
+     "sistema": "tao"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-black-cat-personagens"
+   ],
+   "tracos": [
+    "Apóstolo que acaba se afastando de Creed"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "doctor",
+   "nome": "Doutor",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "apostolos"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "nanomáquinas",
+     "sistema": "tao"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-black-cat-personagens"
+   ],
+   "tracos": [
+    "cientista dos Apóstolos"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "torneo",
+   "nome": "Torneo Rudman",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "torneo-org"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-black-cat"
+   ],
+   "tracos": [
+    "empresário que tinha Eve como arma"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "woodney",
+   "nome": "Woodney",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "alianca"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-black-cat-personagens"
+   ],
+   "tracos": [
+    "varredor"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "silphy",
+   "nome": "Silphy",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "alianca"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-black-cat-personagens"
+   ],
+   "tracos": [
+    "varredora"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "layla",
+   "nome": "Layla",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-black-cat-personagens"
+   ],
+   "tracos": [
+    "só do anime"
+   ],
+   "genero": "f"
+  }
+ ]
+}

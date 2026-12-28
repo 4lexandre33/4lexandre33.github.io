@@ -1,0 +1,41 @@
+{
+ "entradas": [
+  {
+   "id": "viajante-do-norte",
+   "nome": "encontrar o grupo de Frieren na estrada para o norte",
+   "modos": [
+    "insercao",
+    "reencarnacao"
+   ],
+   "quando": "ev-norte",
+   "fontes": [
+    "wp-frieren-personagens"
+   ]
+  },
+  {
+   "id": "corpo-de-fern",
+   "nome": "ser Fern no dia em que Heiter pede ajuda a Frieren",
+   "modos": [
+    "transmigracao"
+   ],
+   "quando": "ev-heiter",
+   "corpo": "fern",
+   "fontes": [
+    "wp-frieren-personagens"
+   ]
+  },
+  {
+   "id": "candidato-ao-exame",
+   "nome": "ser candidato ao exame de primeira classe",
+   "modos": [
+    "insercao",
+    "transmigracao"
+   ],
+   "quando": "ev-exame",
+   "corpo": "richter",
+   "fontes": [
+    "wp-frieren-personagens"
+   ]
+  }
+ ]
+}

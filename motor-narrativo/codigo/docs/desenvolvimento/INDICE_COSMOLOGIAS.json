@@ -187,6 +187,29 @@
   ]
  },
  {
+  "id": "black-cat",
+  "nome": "Black Cat",
+  "planos": [
+   "o mundo de Black Cat"
+  ],
+  "eras": [
+   {
+    "id": "era-chronos",
+    "nome": "Os anos de Chronos",
+    "ancora": "antes-da-obra",
+    "primeiro": "Train Heartnet serve Chronos como o assassino Black Cat, Número XIII",
+    "eventos": 4
+   },
+   {
+    "id": "era-sweeper",
+    "nome": "Train varredor",
+    "ancora": "obra",
+    "primeiro": "Train se junta a Sven como dupla de varredores",
+    "eventos": 16
+   }
+  ]
+ },
+ {
   "id": "black-clover",
   "nome": "Black Clover",
   "planos": [
@@ -221,6 +244,29 @@
     "ancora": "obra",
     "primeiro": "a Tríade Sombria, com demônios, ataca o Reino Trevo; Zenon mata Hamon e Siren",
     "eventos": 12
+   }
+  ]
+ },
+ {
+  "id": "black-lagoon",
+  "nome": "Black Lagoon",
+  "planos": [
+   "o mundo real"
+  ],
+  "eras": [
+   {
+    "id": "era-antes",
+    "nome": "Antes de Roanapur",
+    "ancora": "antes-da-obra",
+    "primeiro": null,
+    "eventos": 0
+   },
+   {
+    "id": "era-roanapur",
+    "nome": "Roanapur",
+    "ancora": "obra",
+    "primeiro": "a Lagoon Company sequestra Rock, funcionário da Asahi, junto com um disco que transporta",
+    "eventos": 32
    }
   ]
  },
@@ -456,6 +502,61 @@
     "ancora": "depois-da-obra",
     "primeiro": "Spike, ferido de morte, vê Julia, desce as escadas rumo ao sol nascente e cai; o destino dele nunca foi confirmado",
     "eventos": 1
+   }
+  ]
+ },
+ {
+  "id": "dance-in-the-vampire-bund",
+  "nome": "Dance in the Vampire Bund",
+  "planos": [
+   "o mundo real"
+  ],
+  "eras": [
+   {
+    "id": "era-oculta",
+    "nome": "Os vampiros ocultos",
+    "ancora": "antes-da-obra",
+    "primeiro": "os Três Clãs matam Lucretia, mãe de Mina",
+    "eventos": 1
+   },
+   {
+    "id": "era-bund",
+    "nome": "O Bund",
+    "ancora": "obra",
+    "primeiro": "Mina aparece num programa de TV e revela ao mundo que os vampiros existem",
+    "eventos": 12
+   },
+   {
+    "id": "era-scarlet",
+    "nome": "Scarlet Order",
+    "ancora": "obra",
+    "primeiro": "as continuações retomam a história de Mina e Akira em Scarlet Order",
+    "eventos": 1
+   }
+  ]
+ },
+ {
+  "id": "danmachi",
+  "nome": "DanMachi",
+  "planos": [
+   "Orario",
+   "a Masmorra",
+   "o céu dos deuses"
+  ],
+  "eras": [
+   {
+    "id": "era-zeus-hera",
+    "nome": "A era de Zeus",
+    "ancora": "antes-da-obra",
+    "primeiro": "o Juggernaut destrói a Familia de Astraea; só Ryū sobrevive",
+    "eventos": 2
+   },
+   {
+    "id": "era-orario",
+    "nome": "Orario",
+    "ancora": "obra",
+    "primeiro": "na Masmorra, Ais salva Bell de um Minotauro fugido, e ele passa a admirá-la",
+    "eventos": 22
    }
   ]
  },
@@ -858,6 +959,86 @@
   ]
  },
  {
+  "id": "fairy-tail",
+  "nome": "Fairy Tail",
+  "planos": [
+   "Earth-land",
+   "Edolas",
+   "o mundo dos espíritos celestiais"
+  ],
+  "eras": [
+   {
+    "id": "era-dragoes",
+    "nome": "A era dos dragões",
+    "ancora": "antes-da-obra",
+    "primeiro": "dragões como Igneel, Grandeeney e Metalicana criam Caçadores de Dragão e desaparecem",
+    "eventos": 2
+   },
+   {
+    "id": "era-guilda",
+    "nome": "A guilda Fairy Tail",
+    "ancora": "obra",
+    "primeiro": "Lucy entra na guilda Fairy Tail com Natsu e Happy",
+    "eventos": 23
+   },
+   {
+    "id": "era-alvarez",
+    "nome": "A guerra de Alvarez",
+    "ancora": "obra",
+    "primeiro": "o Império Alvarez de Zeref ataca Fiore",
+    "eventos": 7
+   }
+  ]
+ },
+ {
+  "id": "freezing",
+  "nome": "Freezing",
+  "planos": [
+   "Terra",
+   "Elca"
+  ],
+  "eras": [
+   {
+    "id": "era-nova",
+    "nome": "Os Nova Clashes",
+    "ancora": "antes-da-obra",
+    "primeiro": "a irmã de Kazuya, uma Pandora, morre",
+    "eventos": 1
+   },
+   {
+    "id": "era-genetics",
+    "nome": "West Genetics",
+    "ancora": "obra",
+    "primeiro": "Kazuya ajuda Satellizer a vencer lutas e vira o Limiter dela",
+    "eventos": 13
+   }
+  ]
+ },
+ {
+  "id": "frieren",
+  "nome": "Frieren",
+  "planos": [
+   "o continente",
+   "o lugar de descanso das almas"
+  ],
+  "eras": [
+   {
+    "id": "era-heroi",
+    "nome": "A jornada do Herói",
+    "ancora": "antes-da-obra",
+    "primeiro": "Flamme, maga lendária, ensina Frieren e morre de causas naturais",
+    "eventos": 3
+   },
+   {
+    "id": "era-depois",
+    "nome": "Depois do Herói",
+    "ancora": "obra",
+    "primeiro": "cinquenta anos depois, Frieren volta e vê os Meteoros da Era com Himmel; ele morre de velhice",
+    "eventos": 21
+   }
+  ]
+ },
+ {
   "id": "fullmetal-alchemist",
   "nome": "Fullmetal Alchemist",
   "planos": [
@@ -898,6 +1079,30 @@
     "ancora": "depois-da-obra",
     "primeiro": "Hohenheim morre no túmulo de Trisha; Lin vira imperador de Xing; Olivier assume o governo; Ed e Winry se casam",
     "eventos": 1
+   }
+  ]
+ },
+ {
+  "id": "ghost-in-the-shell",
+  "nome": "Ghost in the Shell",
+  "planos": [
+   "o Japão do século 21",
+   "a rede"
+  ],
+  "eras": [
+   {
+    "id": "era-guerras",
+    "nome": "As guerras mundiais",
+    "ancora": "antes-da-obra",
+    "primeiro": "guerras mundiais deixam o Japão como potência de próteses e de redes",
+    "eventos": 1
+   },
+   {
+    "id": "era-secao-9",
+    "nome": "A Seção 9",
+    "ancora": "obra",
+    "primeiro": "a Seção 9, liderada por Aramaki e com Motoko em campo, combate o cibercrime",
+    "eventos": 6
    }
   ]
  },
@@ -2266,6 +2471,31 @@
   ]
  },
  {
+  "id": "konosuba",
+  "nome": "KonoSuba",
+  "planos": [
+   "Terra",
+   "o mundo de fantasia",
+   "o reino dos deuses"
+  ],
+  "eras": [
+   {
+    "id": "era-rei-demonio",
+    "nome": "A guerra do Rei Demônio",
+    "ancora": "antes-da-obra",
+    "primeiro": "o Rei Demônio e seus oito generais ameaçam o mundo, e os deuses mandam mortos da Terra para lutar",
+    "eventos": 1
+   },
+   {
+    "id": "era-axel",
+    "nome": "As aventuras em Axel",
+    "ancora": "obra",
+    "primeiro": "Kazuma morre tentando salvar uma colega; diante de Aqua, escolhe levar a própria deusa como seu item",
+    "eventos": 17
+   }
+  ]
+ },
+ {
   "id": "lord-of-mysteries",
   "nome": "Lord of the Mysteries",
   "planos": [
@@ -2849,6 +3079,30 @@
   ]
  },
  {
+  "id": "noblesse",
+  "nome": "Noblesse",
+  "planos": [
+   "o mundo humano",
+   "Lukedonia"
+  ],
+  "eras": [
+   {
+    "id": "era-sono",
+    "nome": "O sono de Rai",
+    "ancora": "antes-da-obra",
+    "primeiro": "Rai é ferido num duelo com Muzaka, senhor dos lobisomens, e cai num sono de 820 anos",
+    "eventos": 1
+   },
+   {
+    "id": "era-yeran",
+    "nome": "Ye Ran",
+    "ancora": "obra",
+    "primeiro": "Rai acorda num prédio abandonado na Coreia do Sul",
+    "eventos": 20
+   }
+  ]
+ },
+ {
   "id": "one-piece",
   "nome": "One Piece",
   "planos": [
@@ -2897,6 +3151,37 @@
     "ancora": "depois-da-obra",
     "primeiro": null,
     "eventos": 0
+   }
+  ]
+ },
+ {
+  "id": "one-punch-man",
+  "nome": "One-Punch Man",
+  "planos": [
+   "Terra",
+   "o espaço"
+  ],
+  "eras": [
+   {
+    "id": "era-antes",
+    "nome": "Antes da Associação",
+    "ancora": "antes-da-obra",
+    "primeiro": "Empty Void, fundador da aldeia ninja, é manipulado por Deus; Maya, esposa de Blast, morre quando Blue é criança",
+    "eventos": 2
+   },
+   {
+    "id": "era-herois",
+    "nome": "A Associação de Heróis",
+    "ancora": "obra",
+    "primeiro": "Saitama, herói por hobby, vence tudo com um soco e se entedia",
+    "eventos": 22
+   },
+   {
+    "id": "era-neo",
+    "nome": "Os Neo Heróis",
+    "ancora": "obra",
+    "primeiro": "surgem os Neo Heróis, fachada liderada por um Kuseno disfarçado; Suiryu é manipulado por um tempo",
+    "eventos": 6
    }
   ]
  },
@@ -3135,6 +3420,38 @@
   ]
  },
  {
+  "id": "solo-leveling",
+  "nome": "Solo Leveling",
+  "planos": [
+   "Terra",
+   "as masmorras",
+   "as fendas entre mundos"
+  ],
+  "eras": [
+   {
+    "id": "era-guerra-antiga",
+    "nome": "A guerra dos Governantes e Monarcas",
+    "ancora": "antes-da-obra",
+    "primeiro": "Governantes e Monarcas, criados por um Ser Absoluto, travam uma guerra sem fim",
+    "eventos": 4
+   },
+   {
+    "id": "era-portais",
+    "nome": "A era dos portais",
+    "ancora": "obra",
+    "primeiro": "Jin-woo, caçador fraco de rank E, sobrevive a uma masmorra dupla que quase mata o grupo; seis sobrevivem",
+    "eventos": 19
+   },
+   {
+    "id": "era-nova-linha",
+    "nome": "A nova linha do tempo",
+    "ancora": "obra",
+    "primeiro": "na nova linha do tempo, Il-hwan revive com as memórias, e Jin-woo derrota Antares de novo",
+    "eventos": 2
+   }
+  ]
+ },
+ {
   "id": "spy-x-family",
   "nome": "Spy x Family",
   "planos": [
@@ -3227,6 +3544,67 @@
     "ancora": "obra",
     "primeiro": "o lutador criado pelo jogador e o novato Bosch treinam com Luke em Metro City; depois Bosch some e entra na gangue Mad Gear",
     "eventos": 3
+   }
+  ]
+ },
+ {
+  "id": "to-love-ru",
+  "nome": "To Love-Ru",
+  "planos": [
+   "Terra",
+   "a galáxia"
+  ],
+  "eras": [
+   {
+    "id": "era-guerras",
+    "nome": "As guerras galácticas",
+    "ancora": "antes-da-obra",
+    "primeiro": "Gid Lucion Deviluke vence as guerras galácticas e encolhe ao tamanho de um bebê",
+    "eventos": 1
+   },
+   {
+    "id": "era-to-love-ru",
+    "nome": "To Love-Ru",
+    "ancora": "obra",
+    "primeiro": "Lala, princesa fugida de Deviluke, chega à Terra e fica noiva de Rito por acidente",
+    "eventos": 7
+   },
+   {
+    "id": "era-darkness",
+    "nome": "To Love-Ru Darkness",
+    "ancora": "obra",
+    "primeiro": "em Darkness, Momo arma o plano de um harém em torno de Rito",
+    "eventos": 5
+   }
+  ]
+ },
+ {
+  "id": "tokyo-ghoul",
+  "nome": "Tokyo Ghoul",
+  "planos": [
+   "Tóquio"
+  ],
+  "eras": [
+   {
+    "id": "era-jack",
+    "nome": "Jack",
+    "ancora": "antes-da-obra",
+    "primeiro": "Arima e Taishi Fura investigam a morte de um amigo de Taishi, que depois entra na CCG",
+    "eventos": 1
+   },
+   {
+    "id": "era-tg",
+    "nome": "Tokyo Ghoul",
+    "ancora": "obra",
+    "primeiro": "Rize, a garota com quem Kaneki tinha um encontro, se revela ghoul e o ataca; vigas caem sobre ela",
+    "eventos": 7
+   },
+   {
+    "id": "era-re",
+    "nome": "Tokyo Ghoul:re",
+    "ancora": "obra",
+    "primeiro": "Kaneki, sem memória depois de dano cerebral causado por Arima, vive como Haise Sasaki",
+    "eventos": 16
    }
   ]
  },

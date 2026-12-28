@@ -1,0 +1,922 @@
+{
+ "formato": "plano-canone@1",
+ "base": "5.94.0",
+ "namespace": "CD-",
+ "pedido": "mensagem do dono, 2026-12-28 14:00 (America/Sao_Paulo)",
+ "fases": {
+  "A": {
+   "titulo": "Triagem da lista",
+   "prioridade": "P0",
+   "areas": "tools/canone"
+  },
+  "M": {
+   "titulo": "Revisão das franquias existentes",
+   "prioridade": "P2",
+   "areas": "canone/"
+  },
+  "D": {
+   "titulo": "Franquias novas: núcleo canônico",
+   "prioridade": "P1",
+   "areas": "canone/"
+  },
+  "E": {
+   "titulo": "Franquias novas: aprofundamento",
+   "prioridade": "P2",
+   "areas": "canone/"
+  },
+  "F": {
+   "titulo": "Catálogos pedidos",
+   "prioridade": "P1",
+   "areas": "canone/"
+  },
+  "G": {
+   "titulo": "Crossover e geração com as franquias novas",
+   "prioridade": "P1",
+   "areas": "canone-compilar.js, canone-crossover.js, canone/crossover"
+  },
+  "H": {
+   "titulo": "Verificação e entrega",
+   "prioridade": "P0",
+   "areas": "tools/canone, docs"
+  }
+ },
+ "existentes": [
+  "prison-school",
+  "chobits",
+  "kenichi",
+  "pokemon",
+  "sekirei",
+  "spy-x-family",
+  "hells-paradise",
+  "cowboy-bebop",
+  "rosario-vampire",
+  "hunter-x-hunter",
+  "akame-ga-kill",
+  "fullmetal-alchemist",
+  "my-hero-academia",
+  "code-geass",
+  "mushoku-tensei",
+  "jujutsu-kaisen",
+  "magi",
+  "one-piece",
+  "evangelion",
+  "naruto",
+  "black-clover",
+  "nanatsu-no-taizai",
+  "bleach",
+  "dragon-ball"
+ ],
+ "franquias": [
+  {
+   "id": "to-love-ru",
+   "nome": "To Love-Ru",
+   "obras": "mangá (To Love-Ru e To Love-Ru Darkness) como continuidade principal, animes e OVAs; conteúdo ecchi com estudantes: só fatos de enredo",
+   "personagensMinimos": 30,
+   "observacao": "nada sexualizado"
+  },
+  {
+   "id": "black-lagoon",
+   "nome": "Black Lagoon",
+   "obras": "mangá de Rei Hiroe (principal), anime de 2006, The Second Barrage e Roberta's Blood Trail",
+   "personagensMinimos": 30,
+   "observacao": null
+  },
+  {
+   "id": "black-cat",
+   "nome": "Black Cat",
+   "obras": "mangá de Kentaro Yabuki (principal) e anime de 2005, que diverge",
+   "personagensMinimos": 30,
+   "observacao": null
+  },
+  {
+   "id": "dance-in-the-vampire-bund",
+   "nome": "Dance in the Vampire Bund",
+   "obras": "mangá de Nozomu Tamaki (principal), anime de 2010 e continuações (Age of Scarlet Order, Secret Chronicles); só fatos de enredo",
+   "personagensMinimos": 25,
+   "observacao": "nada sexualizado"
+  },
+  {
+   "id": "ghost-in-the-shell",
+   "nome": "Ghost in the Shell",
+   "obras": "mangá de Masamune Shirow (principal), filmes de Oshii, Stand Alone Complex, Arise, SAC_2045 e o filme live-action, cada um como continuidade",
+   "personagensMinimos": 30,
+   "observacao": "continuidades separadas"
+  },
+  {
+   "id": "konosuba",
+   "nome": "KonoSuba",
+   "obras": "light novel de Natsume Akatsuki (principal), mangá, anime, filme Legend of Crimson e spin-offs",
+   "personagensMinimos": 30,
+   "observacao": null
+  },
+  {
+   "id": "noblesse",
+   "nome": "Noblesse",
+   "obras": "webtoon de Son Jeho e Lee Kwangsu (principal), anime de 2020 e ONAs",
+   "personagensMinimos": 25,
+   "observacao": null
+  },
+  {
+   "id": "danmachi",
+   "nome": "DanMachi",
+   "obras": "light novel de Fujino Ōmori (principal), Sword Oratoria e os animes",
+   "personagensMinimos": 40,
+   "observacao": null
+  },
+  {
+   "id": "tokyo-ghoul",
+   "nome": "Tokyo Ghoul",
+   "obras": "mangá de Sui Ishida (Tokyo Ghoul e :re, principal), anime com √A divergente e filmes live-action",
+   "personagensMinimos": 40,
+   "observacao": null
+  },
+  {
+   "id": "frieren",
+   "nome": "Frieren",
+   "obras": "mangá de Kanehito Yamada e Tsukasa Abe (principal) e anime",
+   "personagensMinimos": 30,
+   "observacao": null
+  },
+  {
+   "id": "fairy-tail",
+   "nome": "Fairy Tail",
+   "obras": "mangá de Hiro Mashima (principal), anime, filmes e 100 Years Quest",
+   "personagensMinimos": 50,
+   "observacao": null
+  },
+  {
+   "id": "freezing",
+   "nome": "Freezing",
+   "obras": "manhwa de Dall-Young Lim e Kwang-Hyun Kim (principal) e anime; só fatos de enredo",
+   "personagensMinimos": 10,
+   "observacao": "nada sexualizado"
+  },
+  {
+   "id": "solo-leveling",
+   "nome": "Solo Leveling",
+   "obras": "web novel de Chugong (principal), webtoon, anime e Ragnarok",
+   "personagensMinimos": 30,
+   "observacao": null
+  },
+  {
+   "id": "one-punch-man",
+   "nome": "One Punch Man",
+   "obras": "webcomic de ONE e mangá de Yusuke Murata (principal) e anime",
+   "personagensMinimos": 50,
+   "observacao": null
+  }
+ ],
+ "tarefas": [
+  {
+   "id": "A01",
+   "fase": "A",
+   "prioridade": "P0",
+   "dependencias": [],
+   "tarefa": "Triagem da lista de 38: quais já estão na base, com que nível, e quais faltam (com os nomes equivalentes, como Boku no Hero = my-hero-academia)",
+   "aceite": "relatório de triagem gerado pelos dados, cobrindo os 38 títulos sem faltar nenhum"
+  },
+  {
+   "id": "D01",
+   "fase": "D",
+   "prioridade": "P1",
+   "dependencias": [
+    "A01"
+   ],
+   "tarefa": "Núcleo canônico de To Love-Ru (mangá (To Love-Ru e To Love-Ru Darkness) como continuidade principal, animes e OVAs; conteúdo ecchi com estudantes: só fatos de enredo)",
+   "aceite": "cosmologia e origem; linha do tempo com todos os arcos; pelo menos 30 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo"
+  },
+  {
+   "id": "D02",
+   "fase": "D",
+   "prioridade": "P1",
+   "dependencias": [
+    "A01"
+   ],
+   "tarefa": "Núcleo canônico de Black Lagoon (mangá de Rei Hiroe (principal), anime de 2006, The Second Barrage e Roberta's Blood Trail)",
+   "aceite": "cosmologia e origem; linha do tempo com todos os arcos; pelo menos 30 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo"
+  },
+  {
+   "id": "D03",
+   "fase": "D",
+   "prioridade": "P1",
+   "dependencias": [
+    "A01"
+   ],
+   "tarefa": "Núcleo canônico de Black Cat (mangá de Kentaro Yabuki (principal) e anime de 2005, que diverge)",
+   "aceite": "cosmologia e origem; linha do tempo com todos os arcos; pelo menos 30 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo"
+  },
+  {
+   "id": "D04",
+   "fase": "D",
+   "prioridade": "P1",
+   "dependencias": [
+    "A01"
+   ],
+   "tarefa": "Núcleo canônico de Dance in the Vampire Bund (mangá de Nozomu Tamaki (principal), anime de 2010 e continuações (Age of Scarlet Order, Secret Chronicles); só fatos de enredo)",
+   "aceite": "cosmologia e origem; linha do tempo com todos os arcos; pelo menos 25 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo"
+  },
+  {
+   "id": "D05",
+   "fase": "D",
+   "prioridade": "P1",
+   "dependencias": [
+    "A01"
+   ],
+   "tarefa": "Núcleo canônico de Ghost in the Shell (mangá de Masamune Shirow (principal), filmes de Oshii, Stand Alone Complex, Arise, SAC_2045 e o filme live-action, cada um como continuidade)",
+   "aceite": "cosmologia e origem; linha do tempo com todos os arcos; pelo menos 30 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo"
+  },
+  {
+   "id": "D06",
+   "fase": "D",
+   "prioridade": "P1",
+   "dependencias": [
+    "A01"
+   ],
+   "tarefa": "Núcleo canônico de KonoSuba (light novel de Natsume Akatsuki (principal), mangá, anime, filme Legend of Crimson e spin-offs)",
+   "aceite": "cosmologia e origem; linha do tempo com todos os arcos; pelo menos 30 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo"
+  },
+  {
+   "id": "D07",
+   "fase": "D",
+   "prioridade": "P1",
+   "dependencias": [
+    "A01"
+   ],
+   "tarefa": "Núcleo canônico de Noblesse (webtoon de Son Jeho e Lee Kwangsu (principal), anime de 2020 e ONAs)",
+   "aceite": "cosmologia e origem; linha do tempo com todos os arcos; pelo menos 25 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo"
+  },
+  {
+   "id": "D08",
+   "fase": "D",
+   "prioridade": "P1",
+   "dependencias": [
+    "A01"
+   ],
+   "tarefa": "Núcleo canônico de DanMachi (light novel de Fujino Ōmori (principal), Sword Oratoria e os animes)",
+   "aceite": "cosmologia e origem; linha do tempo com todos os arcos; pelo menos 40 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo"
+  },
+  {
+   "id": "D09",
+   "fase": "D",
+   "prioridade": "P1",
+   "dependencias": [
+    "A01"
+   ],
+   "tarefa": "Núcleo canônico de Tokyo Ghoul (mangá de Sui Ishida (Tokyo Ghoul e :re, principal), anime com √A divergente e filmes live-action)",
+   "aceite": "cosmologia e origem; linha do tempo com todos os arcos; pelo menos 40 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo"
+  },
+  {
+   "id": "D10",
+   "fase": "D",
+   "prioridade": "P1",
+   "dependencias": [
+    "A01"
+   ],
+   "tarefa": "Núcleo canônico de Frieren (mangá de Kanehito Yamada e Tsukasa Abe (principal) e anime)",
+   "aceite": "cosmologia e origem; linha do tempo com todos os arcos; pelo menos 30 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo"
+  },
+  {
+   "id": "D11",
+   "fase": "D",
+   "prioridade": "P1",
+   "dependencias": [
+    "A01"
+   ],
+   "tarefa": "Núcleo canônico de Fairy Tail (mangá de Hiro Mashima (principal), anime, filmes e 100 Years Quest)",
+   "aceite": "cosmologia e origem; linha do tempo com todos os arcos; pelo menos 50 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo"
+  },
+  {
+   "id": "D12",
+   "fase": "D",
+   "prioridade": "P1",
+   "dependencias": [
+    "A01"
+   ],
+   "tarefa": "Núcleo canônico de Freezing (manhwa de Dall-Young Lim e Kwang-Hyun Kim (principal) e anime; só fatos de enredo)",
+   "aceite": "cosmologia e origem; linha do tempo com todos os arcos; pelo menos 10 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo"
+  },
+  {
+   "id": "D13",
+   "fase": "D",
+   "prioridade": "P1",
+   "dependencias": [
+    "A01"
+   ],
+   "tarefa": "Núcleo canônico de Solo Leveling (web novel de Chugong (principal), webtoon, anime e Ragnarok)",
+   "aceite": "cosmologia e origem; linha do tempo com todos os arcos; pelo menos 30 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo"
+  },
+  {
+   "id": "D14",
+   "fase": "D",
+   "prioridade": "P1",
+   "dependencias": [
+    "A01"
+   ],
+   "tarefa": "Núcleo canônico de One Punch Man (webcomic de ONE e mangá de Yusuke Murata (principal) e anime)",
+   "aceite": "cosmologia e origem; linha do tempo com todos os arcos; pelo menos 50 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo"
+  },
+  {
+   "id": "E01",
+   "fase": "E",
+   "prioridade": "P2",
+   "dependencias": [
+    "D01"
+   ],
+   "tarefa": "Aprofundar To Love-Ru: personagens nomeados, eventos por arco, continuidades secundárias e glossário",
+   "aceite": "cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas"
+  },
+  {
+   "id": "E02",
+   "fase": "E",
+   "prioridade": "P2",
+   "dependencias": [
+    "D02"
+   ],
+   "tarefa": "Aprofundar Black Lagoon: personagens nomeados, eventos por arco, continuidades secundárias e glossário",
+   "aceite": "cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas"
+  },
+  {
+   "id": "E03",
+   "fase": "E",
+   "prioridade": "P2",
+   "dependencias": [
+    "D03"
+   ],
+   "tarefa": "Aprofundar Black Cat: personagens nomeados, eventos por arco, continuidades secundárias e glossário",
+   "aceite": "cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas"
+  },
+  {
+   "id": "E04",
+   "fase": "E",
+   "prioridade": "P2",
+   "dependencias": [
+    "D04"
+   ],
+   "tarefa": "Aprofundar Dance in the Vampire Bund: personagens nomeados, eventos por arco, continuidades secundárias e glossário",
+   "aceite": "cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas"
+  },
+  {
+   "id": "E05",
+   "fase": "E",
+   "prioridade": "P2",
+   "dependencias": [
+    "D05"
+   ],
+   "tarefa": "Aprofundar Ghost in the Shell: personagens nomeados, eventos por arco, continuidades secundárias e glossário",
+   "aceite": "cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas"
+  },
+  {
+   "id": "E06",
+   "fase": "E",
+   "prioridade": "P2",
+   "dependencias": [
+    "D06"
+   ],
+   "tarefa": "Aprofundar KonoSuba: personagens nomeados, eventos por arco, continuidades secundárias e glossário",
+   "aceite": "cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas"
+  },
+  {
+   "id": "E07",
+   "fase": "E",
+   "prioridade": "P2",
+   "dependencias": [
+    "D07"
+   ],
+   "tarefa": "Aprofundar Noblesse: personagens nomeados, eventos por arco, continuidades secundárias e glossário",
+   "aceite": "cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas"
+  },
+  {
+   "id": "E08",
+   "fase": "E",
+   "prioridade": "P2",
+   "dependencias": [
+    "D08"
+   ],
+   "tarefa": "Aprofundar DanMachi: personagens nomeados, eventos por arco, continuidades secundárias e glossário",
+   "aceite": "cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas"
+  },
+  {
+   "id": "E09",
+   "fase": "E",
+   "prioridade": "P2",
+   "dependencias": [
+    "D09"
+   ],
+   "tarefa": "Aprofundar Tokyo Ghoul: personagens nomeados, eventos por arco, continuidades secundárias e glossário",
+   "aceite": "cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas"
+  },
+  {
+   "id": "E10",
+   "fase": "E",
+   "prioridade": "P2",
+   "dependencias": [
+    "D10"
+   ],
+   "tarefa": "Aprofundar Frieren: personagens nomeados, eventos por arco, continuidades secundárias e glossário",
+   "aceite": "cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas"
+  },
+  {
+   "id": "E11",
+   "fase": "E",
+   "prioridade": "P2",
+   "dependencias": [
+    "D11"
+   ],
+   "tarefa": "Aprofundar Fairy Tail: personagens nomeados, eventos por arco, continuidades secundárias e glossário",
+   "aceite": "cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas"
+  },
+  {
+   "id": "E12",
+   "fase": "E",
+   "prioridade": "P2",
+   "dependencias": [
+    "D12"
+   ],
+   "tarefa": "Aprofundar Freezing: personagens nomeados, eventos por arco, continuidades secundárias e glossário",
+   "aceite": "cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas"
+  },
+  {
+   "id": "E13",
+   "fase": "E",
+   "prioridade": "P2",
+   "dependencias": [
+    "D13"
+   ],
+   "tarefa": "Aprofundar Solo Leveling: personagens nomeados, eventos por arco, continuidades secundárias e glossário",
+   "aceite": "cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas"
+  },
+  {
+   "id": "E14",
+   "fase": "E",
+   "prioridade": "P2",
+   "dependencias": [
+    "D14"
+   ],
+   "tarefa": "Aprofundar One Punch Man: personagens nomeados, eventos por arco, continuidades secundárias e glossário",
+   "aceite": "cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas"
+  },
+  {
+   "id": "M01",
+   "fase": "M",
+   "prioridade": "P2",
+   "dependencias": [
+    "A01"
+   ],
+   "tarefa": "Revisar prison-school: todas as mídias (mangá, anime, filmes, novels, jogos) como continuidades, pelo menos três fontes e as 12 regras do mundo",
+   "aceite": "toda obra conhecida registrada como continuidade com eventos ou sem divergência registrada; três ou mais fontes; nível R"
+  },
+  {
+   "id": "M02",
+   "fase": "M",
+   "prioridade": "P2",
+   "dependencias": [
+    "A01"
+   ],
+   "tarefa": "Revisar chobits: todas as mídias (mangá, anime, filmes, novels, jogos) como continuidades, pelo menos três fontes e as 12 regras do mundo",
+   "aceite": "toda obra conhecida registrada como continuidade com eventos ou sem divergência registrada; três ou mais fontes; nível R"
+  },
+  {
+   "id": "M03",
+   "fase": "M",
+   "prioridade": "P2",
+   "dependencias": [
+    "A01"
+   ],
+   "tarefa": "Revisar kenichi: todas as mídias (mangá, anime, filmes, novels, jogos) como continuidades, pelo menos três fontes e as 12 regras do mundo",
+   "aceite": "toda obra conhecida registrada como continuidade com eventos ou sem divergência registrada; três ou mais fontes; nível R"
+  },
+  {
+   "id": "M04",
+   "fase": "M",
+   "prioridade": "P2",
+   "dependencias": [
+    "A01"
+   ],
+   "tarefa": "Revisar pokemon: todas as mídias (mangá, anime, filmes, novels, jogos) como continuidades, pelo menos três fontes e as 12 regras do mundo",
+   "aceite": "toda obra conhecida registrada como continuidade com eventos ou sem divergência registrada; três ou mais fontes; nível R"
+  },
+  {
+   "id": "M05",
+   "fase": "M",
+   "prioridade": "P2",
+   "dependencias": [
+    "A01"
+   ],
+   "tarefa": "Revisar sekirei: todas as mídias (mangá, anime, filmes, novels, jogos) como continuidades, pelo menos três fontes e as 12 regras do mundo",
+   "aceite": "toda obra conhecida registrada como continuidade com eventos ou sem divergência registrada; três ou mais fontes; nível R"
+  },
+  {
+   "id": "M06",
+   "fase": "M",
+   "prioridade": "P2",
+   "dependencias": [
+    "A01"
+   ],
+   "tarefa": "Revisar spy-x-family: todas as mídias (mangá, anime, filmes, novels, jogos) como continuidades, pelo menos três fontes e as 12 regras do mundo",
+   "aceite": "toda obra conhecida registrada como continuidade com eventos ou sem divergência registrada; três ou mais fontes; nível R"
+  },
+  {
+   "id": "M07",
+   "fase": "M",
+   "prioridade": "P2",
+   "dependencias": [
+    "A01"
+   ],
+   "tarefa": "Revisar hells-paradise: todas as mídias (mangá, anime, filmes, novels, jogos) como continuidades, pelo menos três fontes e as 12 regras do mundo",
+   "aceite": "toda obra conhecida registrada como continuidade com eventos ou sem divergência registrada; três ou mais fontes; nível R"
+  },
+  {
+   "id": "M08",
+   "fase": "M",
+   "prioridade": "P2",
+   "dependencias": [
+    "A01"
+   ],
+   "tarefa": "Revisar cowboy-bebop: todas as mídias (mangá, anime, filmes, novels, jogos) como continuidades, pelo menos três fontes e as 12 regras do mundo",
+   "aceite": "toda obra conhecida registrada como continuidade com eventos ou sem divergência registrada; três ou mais fontes; nível R"
+  },
+  {
+   "id": "M09",
+   "fase": "M",
+   "prioridade": "P2",
+   "dependencias": [
+    "A01"
+   ],
+   "tarefa": "Revisar rosario-vampire: todas as mídias (mangá, anime, filmes, novels, jogos) como continuidades, pelo menos três fontes e as 12 regras do mundo",
+   "aceite": "toda obra conhecida registrada como continuidade com eventos ou sem divergência registrada; três ou mais fontes; nível R"
+  },
+  {
+   "id": "M10",
+   "fase": "M",
+   "prioridade": "P2",
+   "dependencias": [
+    "A01"
+   ],
+   "tarefa": "Revisar hunter-x-hunter: todas as mídias (mangá, anime, filmes, novels, jogos) como continuidades, pelo menos três fontes e as 12 regras do mundo",
+   "aceite": "toda obra conhecida registrada como continuidade com eventos ou sem divergência registrada; três ou mais fontes; nível R"
+  },
+  {
+   "id": "M11",
+   "fase": "M",
+   "prioridade": "P2",
+   "dependencias": [
+    "A01"
+   ],
+   "tarefa": "Revisar akame-ga-kill: todas as mídias (mangá, anime, filmes, novels, jogos) como continuidades, pelo menos três fontes e as 12 regras do mundo",
+   "aceite": "toda obra conhecida registrada como continuidade com eventos ou sem divergência registrada; três ou mais fontes; nível R"
+  },
+  {
+   "id": "M12",
+   "fase": "M",
+   "prioridade": "P2",
+   "dependencias": [
+    "A01"
+   ],
+   "tarefa": "Revisar fullmetal-alchemist: todas as mídias (mangá, anime, filmes, novels, jogos) como continuidades, pelo menos três fontes e as 12 regras do mundo",
+   "aceite": "toda obra conhecida registrada como continuidade com eventos ou sem divergência registrada; três ou mais fontes; nível R"
+  },
+  {
+   "id": "M13",
+   "fase": "M",
+   "prioridade": "P2",
+   "dependencias": [
+    "A01"
+   ],
+   "tarefa": "Revisar my-hero-academia: todas as mídias (mangá, anime, filmes, novels, jogos) como continuidades, pelo menos três fontes e as 12 regras do mundo",
+   "aceite": "toda obra conhecida registrada como continuidade com eventos ou sem divergência registrada; três ou mais fontes; nível R"
+  },
+  {
+   "id": "M14",
+   "fase": "M",
+   "prioridade": "P2",
+   "dependencias": [
+    "A01"
+   ],
+   "tarefa": "Revisar code-geass: todas as mídias (mangá, anime, filmes, novels, jogos) como continuidades, pelo menos três fontes e as 12 regras do mundo",
+   "aceite": "toda obra conhecida registrada como continuidade com eventos ou sem divergência registrada; três ou mais fontes; nível R"
+  },
+  {
+   "id": "M15",
+   "fase": "M",
+   "prioridade": "P2",
+   "dependencias": [
+    "A01"
+   ],
+   "tarefa": "Revisar mushoku-tensei: todas as mídias (mangá, anime, filmes, novels, jogos) como continuidades, pelo menos três fontes e as 12 regras do mundo",
+   "aceite": "toda obra conhecida registrada como continuidade com eventos ou sem divergência registrada; três ou mais fontes; nível R"
+  },
+  {
+   "id": "M16",
+   "fase": "M",
+   "prioridade": "P2",
+   "dependencias": [
+    "A01"
+   ],
+   "tarefa": "Revisar jujutsu-kaisen: todas as mídias (mangá, anime, filmes, novels, jogos) como continuidades, pelo menos três fontes e as 12 regras do mundo",
+   "aceite": "toda obra conhecida registrada como continuidade com eventos ou sem divergência registrada; três ou mais fontes; nível R"
+  },
+  {
+   "id": "M17",
+   "fase": "M",
+   "prioridade": "P2",
+   "dependencias": [
+    "A01"
+   ],
+   "tarefa": "Revisar magi: todas as mídias (mangá, anime, filmes, novels, jogos) como continuidades, pelo menos três fontes e as 12 regras do mundo",
+   "aceite": "toda obra conhecida registrada como continuidade com eventos ou sem divergência registrada; três ou mais fontes; nível R"
+  },
+  {
+   "id": "M18",
+   "fase": "M",
+   "prioridade": "P2",
+   "dependencias": [
+    "A01"
+   ],
+   "tarefa": "Revisar one-piece: todas as mídias (mangá, anime, filmes, novels, jogos) como continuidades, pelo menos três fontes e as 12 regras do mundo",
+   "aceite": "toda obra conhecida registrada como continuidade com eventos ou sem divergência registrada; três ou mais fontes; nível R"
+  },
+  {
+   "id": "M19",
+   "fase": "M",
+   "prioridade": "P2",
+   "dependencias": [
+    "A01"
+   ],
+   "tarefa": "Revisar evangelion: todas as mídias (mangá, anime, filmes, novels, jogos) como continuidades, pelo menos três fontes e as 12 regras do mundo",
+   "aceite": "toda obra conhecida registrada como continuidade com eventos ou sem divergência registrada; três ou mais fontes; nível R"
+  },
+  {
+   "id": "M20",
+   "fase": "M",
+   "prioridade": "P2",
+   "dependencias": [
+    "A01"
+   ],
+   "tarefa": "Revisar naruto: todas as mídias (mangá, anime, filmes, novels, jogos) como continuidades, pelo menos três fontes e as 12 regras do mundo",
+   "aceite": "toda obra conhecida registrada como continuidade com eventos ou sem divergência registrada; três ou mais fontes; nível R"
+  },
+  {
+   "id": "M21",
+   "fase": "M",
+   "prioridade": "P2",
+   "dependencias": [
+    "A01"
+   ],
+   "tarefa": "Revisar black-clover: todas as mídias (mangá, anime, filmes, novels, jogos) como continuidades, pelo menos três fontes e as 12 regras do mundo",
+   "aceite": "toda obra conhecida registrada como continuidade com eventos ou sem divergência registrada; três ou mais fontes; nível R"
+  },
+  {
+   "id": "M22",
+   "fase": "M",
+   "prioridade": "P2",
+   "dependencias": [
+    "A01"
+   ],
+   "tarefa": "Revisar nanatsu-no-taizai: todas as mídias (mangá, anime, filmes, novels, jogos) como continuidades, pelo menos três fontes e as 12 regras do mundo",
+   "aceite": "toda obra conhecida registrada como continuidade com eventos ou sem divergência registrada; três ou mais fontes; nível R"
+  },
+  {
+   "id": "M23",
+   "fase": "M",
+   "prioridade": "P2",
+   "dependencias": [
+    "A01"
+   ],
+   "tarefa": "Revisar bleach: todas as mídias (mangá, anime, filmes, novels, jogos) como continuidades, pelo menos três fontes e as 12 regras do mundo",
+   "aceite": "toda obra conhecida registrada como continuidade com eventos ou sem divergência registrada; três ou mais fontes; nível R"
+  },
+  {
+   "id": "M24",
+   "fase": "M",
+   "prioridade": "P2",
+   "dependencias": [
+    "A01"
+   ],
+   "tarefa": "Revisar dragon-ball: todas as mídias (mangá, anime, filmes, novels, jogos) como continuidades, pelo menos três fontes e as 12 regras do mundo",
+   "aceite": "toda obra conhecida registrada como continuidade com eventos ou sem divergência registrada; três ou mais fontes; nível R"
+  },
+  {
+   "id": "F01",
+   "fase": "F",
+   "prioridade": "P1",
+   "dependencias": [
+    "D01",
+    "D02",
+    "D03",
+    "D04",
+    "D05",
+    "D06",
+    "D07",
+    "D08",
+    "D09",
+    "D10",
+    "D11",
+    "D12",
+    "D13",
+    "D14",
+    "M01",
+    "M02",
+    "M03",
+    "M04",
+    "M05",
+    "M06",
+    "M07",
+    "M08",
+    "M09",
+    "M10",
+    "M11",
+    "M12",
+    "M13",
+    "M14",
+    "M15",
+    "M16",
+    "M17",
+    "M18",
+    "M19",
+    "M20",
+    "M21",
+    "M22",
+    "M23",
+    "M24"
+   ],
+   "tarefa": "Catálogo de mídias dos 38 títulos: cada obra (mangá, anime, filme, novel, jogo) com tipo, anos e continuidade",
+   "aceite": "catálogo cobre os 38 títulos; nenhuma obra sem continuidade"
+  },
+  {
+   "id": "F02",
+   "fase": "F",
+   "prioridade": "P2",
+   "dependencias": [
+    "D01",
+    "D02",
+    "D03",
+    "D04",
+    "D05",
+    "D06",
+    "D07",
+    "D08",
+    "D09",
+    "D10",
+    "D11",
+    "D12",
+    "D13",
+    "D14"
+   ],
+   "tarefa": "Catálogo dos sistemas de poder das 14 franquias novas (níveis, ranques, tipos), ligado às regras do mundo",
+   "aceite": "cada sistema com níveis ou tipos e fonte, ligado à regra fonte-do-poder"
+  },
+  {
+   "id": "G01",
+   "fase": "G",
+   "prioridade": "P1",
+   "dependencias": [
+    "D01",
+    "D02",
+    "D03",
+    "D04",
+    "D05",
+    "D06",
+    "D07",
+    "D08",
+    "D09",
+    "D10",
+    "D11",
+    "D12",
+    "D13",
+    "D14"
+   ],
+   "tarefa": "Matriz de compatibilidade ampliada às 14 franquias novas, a partir das regras do mundo",
+   "aceite": "todo par de franquias tem regra (converter, enfraquecer ou proibir) com motivo tirado das regras do mundo"
+  },
+  {
+   "id": "G02",
+   "fase": "G",
+   "prioridade": "P1",
+   "dependencias": [
+    "D01",
+    "D02",
+    "D03",
+    "D04",
+    "D05",
+    "D06",
+    "D07",
+    "D08",
+    "D09",
+    "D10",
+    "D11",
+    "D12",
+    "D13",
+    "D14"
+   ],
+   "tarefa": "Gerar um capítulo de transmigração ou reencarnação em cada franquia nova",
+   "aceite": "todas as franquias novas geram sem erro, respeitando os marcos do ponto de corte"
+  },
+  {
+   "id": "G03",
+   "fase": "G",
+   "prioridade": "P1",
+   "dependencias": [
+    "G01",
+    "G02"
+   ],
+   "tarefa": "Demonstração: um viajante atravessa Frieren, Solo Leveling e One Punch Man, com memória, inventário e poderes convertidos pelas regras do mundo",
+   "aceite": "obra de demonstração gerada com as conversões explicadas"
+  },
+  {
+   "id": "H01",
+   "fase": "H",
+   "prioridade": "P0",
+   "dependencias": [
+    "E01",
+    "E02",
+    "E03",
+    "E04",
+    "E05",
+    "E06",
+    "E07",
+    "E08",
+    "E09",
+    "E10",
+    "E11",
+    "E12",
+    "E13",
+    "E14",
+    "F01"
+   ],
+   "tarefa": "Auditoria de amostra das 14 franquias novas e das revisões contra as fontes citadas, por revisores separados",
+   "aceite": "amostra de cada franquia conferida; erros corrigidos e taxa registrada"
+  },
+  {
+   "id": "H02",
+   "fase": "H",
+   "prioridade": "P0",
+   "dependencias": [
+    "E01",
+    "E02",
+    "E03",
+    "E04",
+    "E05",
+    "E06",
+    "E07",
+    "E08",
+    "E09",
+    "E10",
+    "E11",
+    "E12",
+    "E13",
+    "E14"
+   ],
+   "tarefa": "Consistência temporal e de estado em todas as franquias",
+   "aceite": "verificador sem contradição em todas as franquias"
+  },
+  {
+   "id": "H03",
+   "fase": "H",
+   "prioridade": "P0",
+   "dependencias": [
+    "E01",
+    "E02",
+    "E03",
+    "E04",
+    "E05",
+    "E06",
+    "E07",
+    "E08",
+    "E09",
+    "E10",
+    "E11",
+    "E12",
+    "E13",
+    "E14",
+    "F01",
+    "F02"
+   ],
+   "tarefa": "Relatório final de cobertura (níveis A, B, C e R) dos 38 títulos, com as lacunas",
+   "aceite": "relatório gerado pelos dados, sem número escrito à mão"
+  },
+  {
+   "id": "H04",
+   "fase": "H",
+   "prioridade": "P1",
+   "dependencias": [
+    "G03",
+    "H03"
+   ],
+   "tarefa": "Manual do autor atualizado: triagem de listas e revisão de franquias existentes",
+   "aceite": "manual com exemplo que roda em uma franquia nova"
+  },
+  {
+   "id": "H05",
+   "fase": "H",
+   "prioridade": "P0",
+   "dependencias": [
+    "H01",
+    "H02",
+    "H03",
+    "H04"
+   ],
+   "tarefa": "Encerrar o programa CD: IDs, dependências e evidências reconciliados, nenhuma afirmação sem fonte",
+   "aceite": "teste de encerramento passa"
+  }
+ ]
+}

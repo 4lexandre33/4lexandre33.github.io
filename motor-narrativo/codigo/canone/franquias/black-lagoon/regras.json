@@ -1,0 +1,95 @@
+{
+ "regras": [
+  {
+   "id": "sobrenatural",
+   "resposta": "não: o mundo é realista, sem magia nem poderes",
+   "fontes": [
+    "wp-black-lagoon"
+   ]
+  },
+  {
+   "id": "fonte-do-poder",
+   "resposta": "não há poderes; o que conta é perícia com armas, treino militar e as organizações por trás de cada um",
+   "fontes": [
+    "wp-black-lagoon",
+    "wp-black-lagoon-personagens"
+   ],
+   "sistemas": [
+    "armas"
+   ]
+  },
+  {
+   "id": "aquisicao",
+   "resposta": "por treino e experiência: guerras, guerrilha, exército e a vida no crime",
+   "fontes": [
+    "wp-black-lagoon-personagens"
+   ],
+   "sistemas": [
+    "armas"
+   ]
+  },
+  {
+   "id": "custo",
+   "resposta": "ferimentos e morte; Roberta perde um braço e uma perna",
+   "fontes": [
+    "wp-black-lagoon-episodios"
+   ]
+  },
+  {
+   "id": "limites",
+   "resposta": "corpos humanos comuns; qualquer um pode morrer de um tiro",
+   "fontes": [
+    "wp-black-lagoon"
+   ]
+  },
+  {
+   "id": "quem-pode",
+   "resposta": "qualquer pessoa treinada, sem escolhidos; Ginji chega a desviar balas com a espada",
+   "fontes": [
+    "wp-black-lagoon-personagens"
+   ]
+  },
+  {
+   "id": "heranca",
+   "resposta": "não há poder herdado; liderança de clãs passa por família, como com Yukio",
+   "fontes": [
+    "wp-black-lagoon-episodios"
+   ]
+  },
+  {
+   "id": "tecnologia",
+   "resposta": "a dos anos 1990: armas de fogo, barcos, computadores e telefones",
+   "fontes": [
+    "wp-black-lagoon"
+   ]
+  },
+  {
+   "id": "morte",
+   "resposta": "definitiva; muitos personagens morrem e não voltam",
+   "fontes": [
+    "wp-black-lagoon-episodios"
+   ]
+  },
+  {
+   "id": "tempo-e-dimensoes",
+   "resposta": "não há viagem no tempo nem outras dimensões na fonte; o cenário é realista",
+   "fontes": [
+    "wp-black-lagoon"
+   ]
+  },
+  {
+   "id": "divindades",
+   "resposta": "não há deuses; a Igreja da Violência é uma fachada para venda de armas",
+   "fontes": [
+    "wp-black-lagoon-personagens"
+   ]
+  },
+  {
+   "id": "especies",
+   "resposta": "só humanos; a fonte não registra outras espécies",
+   "fontes": [
+    "wp-black-lagoon"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,27 @@
+{
+ "sistemas": [
+  {
+   "id": "magia",
+   "nome": "magia",
+   "recurso": "mana",
+   "regras": [
+    "magos estudam feitiços como Zoltraak, criado por Qual e aprimorado",
+    "a Associação Mágica Continental dá graus de mago, como primeira classe",
+    "demônios têm uma magia própria, como a de Aura e Macht"
+   ],
+   "limites": [
+    "a fonte descreve magia aprendida por estudo"
+   ],
+   "niveis": [
+    "mago",
+    "mago de primeira classe",
+    "sacerdote",
+    "guerreiro"
+   ],
+   "fontes": [
+    "wp-frieren",
+    "wp-frieren-personagens"
+   ]
+  }
+ ]
+}

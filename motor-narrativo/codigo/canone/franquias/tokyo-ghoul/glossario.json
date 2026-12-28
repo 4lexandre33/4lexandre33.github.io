@@ -1,0 +1,274 @@
+{
+ "termos": [
+  {
+   "id": "ghoul-t",
+   "termo": "ghoul",
+   "original": "ghoul",
+   "def": "ser que come gente",
+   "fontes": [
+    "wp-tokyo-ghoul-personagens"
+   ]
+  },
+  {
+   "id": "kagune-t",
+   "termo": "kagune",
+   "original": "kagune",
+   "def": "o órgão predador",
+   "fontes": [
+    "wp-tokyo-ghoul-personagens"
+   ]
+  },
+  {
+   "id": "quinque-t",
+   "termo": "quinque",
+   "original": "quinque",
+   "def": "arma feita de kagune",
+   "fontes": [
+    "wp-tokyo-ghoul-personagens"
+   ]
+  },
+  {
+   "id": "kakuja-t",
+   "termo": "kakuja",
+   "original": "kakuja",
+   "def": "forma de ghoul que come ghouls",
+   "fontes": [
+    "wp-tokyo-ghoul-personagens"
+   ]
+  },
+  {
+   "id": "ccg-t",
+   "termo": "CCG",
+   "original": "Commission of Counter Ghoul",
+   "def": "a agência de caça",
+   "fontes": [
+    "wp-tokyo-ghoul-personagens"
+   ]
+  },
+  {
+   "id": "anteiku-t",
+   "termo": "Anteiku",
+   "original": "Anteiku",
+   "def": "o café",
+   "fontes": [
+    "wp-tokyo-ghoul-personagens"
+   ]
+  },
+  {
+   "id": "aogiri-t",
+   "termo": "Árvore Aogiri",
+   "original": "Aogiri Tree",
+   "def": "a organização de ghouls",
+   "fontes": [
+    "wp-tokyo-ghoul-personagens"
+   ]
+  },
+  {
+   "id": "quinx-t",
+   "termo": "Quinx",
+   "original": "Quinx",
+   "def": "investigadores com kagune",
+   "fontes": [
+    "wp-tokyo-ghoul-personagens"
+   ]
+  },
+  {
+   "id": "cochlea-t",
+   "termo": "Cochlea",
+   "original": "Cochlea",
+   "def": "a prisão",
+   "fontes": [
+    "wp-tokyo-ghoul-personagens"
+   ]
+  },
+  {
+   "id": "goat-t",
+   "termo": "Goat",
+   "original": "Goat",
+   "def": "o grupo de Kaneki",
+   "fontes": [
+    "wp-tokyo-ghoul-personagens"
+   ]
+  },
+  {
+   "id": "rei-olho",
+   "termo": "Rei de Um Olho",
+   "original": "One-Eyed King",
+   "def": "título de Kaneki",
+   "fontes": [
+    "wp-tokyo-ghoul-personagens"
+   ]
+  },
+  {
+   "id": "dragao-t",
+   "termo": "Dragão",
+   "original": "Dragon",
+   "def": "a forma gigante de Kaneki",
+   "fontes": [
+    "wp-tokyo-ghoul-personagens"
+   ]
+  },
+  {
+   "id": "v-t",
+   "termo": "V",
+   "original": "V",
+   "def": "organização secreta",
+   "fontes": [
+    "wp-tokyo-ghoul-personagens"
+   ]
+  },
+  {
+   "id": "palhacos-t",
+   "termo": "Palhaços",
+   "original": "Clowns",
+   "def": "grupo de ghouls",
+   "fontes": [
+    "wp-tokyo-ghoul-personagens"
+   ]
+  },
+  {
+   "id": "coruja",
+   "termo": "Coruja",
+   "original": "Owl",
+   "def": "apelido de Yoshimura e Eto",
+   "fontes": [
+    "wp-tokyo-ghoul-personagens"
+   ]
+  },
+  {
+   "id": "kakugan",
+   "termo": "kakugan",
+   "original": "kakugan",
+   "def": "o olho vermelho do ghoul",
+   "fontes": [
+    "wp-tokyo-ghoul-personagens"
+   ]
+  },
+  {
+   "id": "meio-ghoul-t",
+   "termo": "meio-ghoul",
+   "original": "half-ghoul",
+   "def": "como Kaneki",
+   "fontes": [
+    "wp-tokyo-ghoul-personagens"
+   ]
+  },
+  {
+   "id": "gourmet",
+   "termo": "Gourmet",
+   "original": "Gourmet",
+   "def": "o apelido de Tsukiyama",
+   "fontes": [
+    "wp-tokyo-ghoul-personagens"
+   ]
+  },
+  {
+   "id": "rushima-t",
+   "termo": "Rushima",
+   "original": "Rushima",
+   "def": "a ilha",
+   "fontes": [
+    "wp-tokyo-ghoul-personagens"
+   ]
+  },
+  {
+   "id": "washu",
+   "termo": "Washū",
+   "original": "Washū",
+   "def": "a família que comanda a CCG",
+   "fontes": [
+    "wp-tokyo-ghoul-personagens"
+   ]
+  },
+  {
+   "id": "classe-especial",
+   "termo": "Classe Especial",
+   "original": "Special Class",
+   "def": "posto da CCG",
+   "fontes": [
+    "wp-tokyo-ghoul-personagens"
+   ]
+  },
+  {
+   "id": "distrito",
+   "termo": "distrito",
+   "original": "ward",
+   "def": "as divisões de Tóquio",
+   "fontes": [
+    "wp-tokyo-ghoul-personagens"
+   ]
+  },
+  {
+   "id": "mascara",
+   "termo": "máscara",
+   "original": "mask",
+   "def": "o que esconde o rosto dos ghouls",
+   "fontes": [
+    "wp-tokyo-ghoul-personagens"
+   ]
+  },
+  {
+   "id": "jack-t",
+   "termo": "Jack",
+   "original": "Tokyo Ghoul [Jack]",
+   "def": "o prelúdio",
+   "fontes": [
+    "wp-tokyo-ghoul"
+   ]
+  },
+  {
+   "id": "raiz-a-t",
+   "termo": "√A",
+   "original": "Tokyo Ghoul √A",
+   "def": "a segunda temporada do anime",
+   "fontes": [
+    "wp-tokyo-ghoul"
+   ]
+  },
+  {
+   "id": "re-t",
+   "termo": ":re",
+   "original": ":re",
+   "def": "a continuação",
+   "fontes": [
+    "wp-tokyo-ghoul"
+   ]
+  },
+  {
+   "id": "pierrot",
+   "termo": "Pierrot",
+   "original": "Pierrot",
+   "def": "o estúdio do anime",
+   "fontes": [
+    "wp-tokyo-ghoul"
+   ]
+  },
+  {
+   "id": "young-jump",
+   "termo": "Weekly Young Jump",
+   "original": "Weekly Young Jump",
+   "def": "a revista",
+   "fontes": [
+    "wp-tokyo-ghoul"
+   ]
+  },
+  {
+   "id": "pinto",
+   "termo": "Pinto",
+   "original": "Tokyo Ghoul: Pinto",
+   "def": "OVA",
+   "fontes": [
+    "wp-tokyo-ghoul"
+   ]
+  },
+  {
+   "id": "live",
+   "termo": "filme com atores",
+   "original": "live-action",
+   "def": "os filmes de 2017 e 2019",
+   "fontes": [
+    "wp-tokyo-ghoul"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,274 @@
+{
+ "termos": [
+  {
+   "id": "noblesse-t",
+   "termo": "Noblesse",
+   "original": "Noblesse",
+   "def": "o protetor dos nobres",
+   "fontes": [
+    "tvtropes-noblesse"
+   ]
+  },
+  {
+   "id": "nobre-t",
+   "termo": "nobre",
+   "original": "Noble",
+   "def": "a raça de Rai",
+   "fontes": [
+    "tvtropes-noblesse"
+   ]
+  },
+  {
+   "id": "lorde",
+   "termo": "Lorde",
+   "original": "Lord",
+   "def": "a soberana dos nobres",
+   "fontes": [
+    "tvtropes-noblesse"
+   ]
+  },
+  {
+   "id": "lukedonia-t",
+   "termo": "Lukedonia",
+   "original": "Lukedonia",
+   "def": "a terra dos nobres",
+   "fontes": [
+    "tvtropes-noblesse"
+   ]
+  },
+  {
+   "id": "union-t",
+   "termo": "Union",
+   "original": "Union",
+   "def": "a organização secreta",
+   "fontes": [
+    "tvtropes-noblesse"
+   ]
+  },
+  {
+   "id": "anciao",
+   "termo": "Ancião",
+   "original": "Elder",
+   "def": "líder da Union",
+   "fontes": [
+    "fandom-noblesse-temporadas"
+   ]
+  },
+  {
+   "id": "rk-t",
+   "termo": "Raizel Knights",
+   "original": "RK",
+   "def": "o grupo de Frankenstein",
+   "fontes": [
+    "tvtropes-noblesse"
+   ]
+  },
+  {
+   "id": "arma-alma",
+   "termo": "arma de alma",
+   "original": "Soul Weapon",
+   "def": "a arma dos clãs",
+   "fontes": [
+    "tvtropes-noblesse"
+   ]
+  },
+  {
+   "id": "lider-cla",
+   "termo": "líder de clã",
+   "original": "clan leader",
+   "def": "chefe de uma casa nobre",
+   "fontes": [
+    "tvtropes-noblesse"
+   ]
+  },
+  {
+   "id": "modificado-t",
+   "termo": "humano modificado",
+   "original": "modified human",
+   "def": "experimento da Union",
+   "fontes": [
+    "tvtropes-noblesse"
+   ]
+  },
+  {
+   "id": "da5-t",
+   "termo": "DA-5",
+   "original": "DA-5",
+   "def": "time de armas",
+   "fontes": [
+    "fandom-noblesse-temporadas"
+   ]
+  },
+  {
+   "id": "ksa-t",
+   "termo": "KSA",
+   "original": "KSA",
+   "def": "a agência coreana",
+   "fontes": [
+    "fandom-noblesse-temporadas"
+   ]
+  },
+  {
+   "id": "cerberus-t",
+   "termo": "Cerberus",
+   "original": "Cerberus",
+   "def": "esquadrão de assassinos",
+   "fontes": [
+    "fandom-noblesse-temporadas"
+   ]
+  },
+  {
+   "id": "lobisomem-t",
+   "termo": "lobisomem",
+   "original": "werewolf",
+   "def": "a raça de Muzaka",
+   "fontes": [
+    "tvtropes-noblesse"
+   ]
+  },
+  {
+   "id": "dark-spear",
+   "termo": "Dark Spear",
+   "original": "Dark Spear",
+   "def": "a arma de Frankenstein",
+   "fontes": [
+    "tvtropes-noblesse"
+   ]
+  },
+  {
+   "id": "ye-ran-t",
+   "termo": "Ye Ran",
+   "original": "Ye Ran High School",
+   "def": "o colégio",
+   "fontes": [
+    "tvtropes-noblesse"
+   ]
+  },
+  {
+   "id": "caixao",
+   "termo": "caixão",
+   "original": "casket",
+   "def": "onde Rai dormia",
+   "fontes": [
+    "tvtropes-noblesse"
+   ]
+  },
+  {
+   "id": "sono",
+   "termo": "sono",
+   "original": "sleep",
+   "def": "a hibernação de Rai",
+   "fontes": [
+    "tvtropes-noblesse"
+   ]
+  },
+  {
+   "id": "poder-sangue",
+   "termo": "poder do sangue",
+   "original": "blood power",
+   "def": "a força dos nobres",
+   "fontes": [
+    "tvtropes-noblesse"
+   ]
+  },
+  {
+   "id": "triangulo",
+   "termo": "Triângulo das Bermudas",
+   "original": "Bermuda Triangle",
+   "def": "onde fica Lukedonia",
+   "fontes": [
+    "tvtropes-noblesse"
+   ]
+  },
+  {
+   "id": "kertia-t",
+   "termo": "Kertia",
+   "original": "Kertia",
+   "def": "um clã nobre",
+   "fontes": [
+    "tvtropes-noblesse"
+   ]
+  },
+  {
+   "id": "landegre-t",
+   "termo": "Landegre",
+   "original": "Landegre",
+   "def": "o clã de Regis",
+   "fontes": [
+    "tvtropes-noblesse"
+   ]
+  },
+  {
+   "id": "loyard-t",
+   "termo": "Loyard",
+   "original": "Loyard",
+   "def": "o clã de Seira",
+   "fontes": [
+    "tvtropes-noblesse"
+   ]
+  },
+  {
+   "id": "naver",
+   "termo": "Naver Webtoon",
+   "original": "Naver Webtoon",
+   "def": "onde saiu o webtoon",
+   "fontes": [
+    "wp-noblesse"
+   ]
+  },
+  {
+   "id": "line",
+   "termo": "LINE Webtoon",
+   "original": "LINE Webtoon",
+   "def": "a edição em inglês",
+   "fontes": [
+    "wp-noblesse"
+   ]
+  },
+  {
+   "id": "production-ig",
+   "termo": "Production I.G",
+   "original": "Production I.G",
+   "def": "o estúdio do anime",
+   "fontes": [
+    "wp-noblesse"
+   ]
+  },
+  {
+   "id": "awakening",
+   "termo": "Awakening",
+   "original": "Noblesse: Awakening",
+   "def": "a ONA de 2016",
+   "fontes": [
+    "wp-noblesse"
+   ]
+  },
+  {
+   "id": "traidor",
+   "termo": "líder traidor",
+   "original": "traitor clan leader",
+   "def": "os nobres da Union",
+   "fontes": [
+    "tvtropes-noblesse"
+   ]
+  },
+  {
+   "id": "tregua",
+   "termo": "trégua",
+   "original": "ceasefire",
+   "def": "o fim da temporada 5",
+   "fontes": [
+    "fandom-noblesse-temporadas"
+   ]
+  },
+  {
+   "id": "juiz",
+   "termo": "juiz",
+   "original": "judge",
+   "def": "o papel de Rai",
+   "fontes": [
+    "tvtropes-noblesse"
+   ]
+  }
+ ]
+}

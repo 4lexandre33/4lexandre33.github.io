@@ -1,0 +1,96 @@
+{
+ "regras": [
+  {
+   "id": "sobrenatural",
+   "resposta": "sim: há magia, demônios, elfos e um lugar onde descansam as almas",
+   "fontes": [
+    "wp-frieren"
+   ]
+  },
+  {
+   "id": "fonte-do-poder",
+   "resposta": "a magia estudada, com feitiços como Zoltraak, e a magia própria dos demônios",
+   "fontes": [
+    "wp-frieren",
+    "wp-frieren-personagens"
+   ],
+   "sistemas": [
+    "magia"
+   ]
+  },
+  {
+   "id": "aquisicao",
+   "resposta": "por estudo e treino com mestres; a Associação Mágica Continental promove magos no exame de primeira classe, a critério de Serie",
+   "fontes": [
+    "wp-frieren-personagens"
+   ],
+   "sistemas": [
+    "magia"
+   ]
+  },
+  {
+   "id": "custo",
+   "resposta": "a fonte não descreve custo formal da magia",
+   "fontes": [
+    "wp-frieren"
+   ]
+  },
+  {
+   "id": "limites",
+   "resposta": "a magia do ouro de Macht só foi desfeita por Frieren; Aura acaba presa à ordem de Frieren",
+   "fontes": [
+    "wp-frieren-personagens"
+   ]
+  },
+  {
+   "id": "quem-pode",
+   "resposta": "magos treinados, sacerdotes e demônios",
+   "fontes": [
+    "wp-frieren-personagens"
+   ]
+  },
+  {
+   "id": "heranca",
+   "resposta": "não há poder herdado na fonte; o saber passa de mestre a aprendiz, de Flamme a Frieren e a Fern",
+   "fontes": [
+    "wp-frieren-personagens"
+   ]
+  },
+  {
+   "id": "tecnologia",
+   "resposta": "medieval de fantasia",
+   "fontes": [
+    "wp-frieren"
+   ]
+  },
+  {
+   "id": "morte",
+   "resposta": "definitiva, mas as almas descansam num lugar ao norte que Frieren quer alcançar",
+   "fontes": [
+    "wp-frieren"
+   ]
+  },
+  {
+   "id": "tempo-e-dimensoes",
+   "resposta": "não há viagem no tempo; elfos vivem muito mais que humanos",
+   "fontes": [
+    "wp-frieren"
+   ]
+  },
+  {
+   "id": "divindades",
+   "resposta": "a fonte não descreve deuses em cena",
+   "fontes": [
+    "wp-frieren-personagens"
+   ]
+  },
+  {
+   "id": "especies",
+   "resposta": "humanos, elfos, anões e demônios",
+   "fontes": [
+    "wp-frieren",
+    "wp-frieren-personagens"
+   ]
+  }
+ ]
+}

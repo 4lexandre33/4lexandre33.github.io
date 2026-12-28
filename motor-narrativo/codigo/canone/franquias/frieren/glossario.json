@@ -1,0 +1,274 @@
+{
+ "termos": [
+  {
+   "id": "zoltraak",
+   "termo": "Zoltraak",
+   "original": "Zoltraak",
+   "def": "feitiço que mata",
+   "fontes": [
+    "wp-frieren-personagens"
+   ]
+  },
+  {
+   "id": "mago-1",
+   "termo": "mago de primeira classe",
+   "original": "first-class mage",
+   "def": "grau da Associação",
+   "fontes": [
+    "wp-frieren-personagens"
+   ]
+  },
+  {
+   "id": "associacao-t",
+   "termo": "Associação Mágica Continental",
+   "original": "Continental Magic Association",
+   "def": "a ordem dos magos",
+   "fontes": [
+    "wp-frieren-personagens"
+   ]
+  },
+  {
+   "id": "sabios-t",
+   "termo": "Sábios da Destruição",
+   "original": "Seven Sages of Destruction",
+   "def": "os generais do Rei Demônio",
+   "fontes": [
+    "wp-frieren-personagens"
+   ]
+  },
+  {
+   "id": "aureole-t",
+   "termo": "Aureole",
+   "original": "Aureole",
+   "def": "o lugar das almas",
+   "fontes": [
+    "wp-frieren"
+   ]
+  },
+  {
+   "id": "meteoros",
+   "termo": "Meteoros da Era",
+   "original": "Era Meteors",
+   "def": "chuva de estrelas",
+   "fontes": [
+    "wp-frieren"
+   ]
+  },
+  {
+   "id": "guilhotina",
+   "termo": "Guilhotina",
+   "original": "The Guillotine",
+   "def": "o apelido de Aura",
+   "fontes": [
+    "wp-frieren-personagens"
+   ]
+  },
+  {
+   "id": "sabio-imortal",
+   "termo": "Sábio Imortal",
+   "original": "Immortal Sage",
+   "def": "o título de Böse",
+   "fontes": [
+    "wp-frieren-personagens"
+   ]
+  },
+  {
+   "id": "mana-t",
+   "termo": "mana",
+   "original": "mana",
+   "def": "a energia da magia",
+   "fontes": [
+    "wp-frieren-personagens"
+   ]
+  },
+  {
+   "id": "heroi-sul-t",
+   "termo": "Herói do Sul",
+   "original": "Hero of the South",
+   "def": "o guerreiro mais forte da humanidade",
+   "fontes": [
+    "wp-frieren-personagens"
+   ]
+  },
+  {
+   "id": "demonio-t",
+   "termo": "demônio",
+   "original": "demon",
+   "def": "o inimigo",
+   "fontes": [
+    "wp-frieren-personagens"
+   ]
+  },
+  {
+   "id": "elfo-t",
+   "termo": "elfo",
+   "original": "elf",
+   "def": "a raça de Frieren",
+   "fontes": [
+    "wp-frieren-personagens"
+   ]
+  },
+  {
+   "id": "anao-t",
+   "termo": "anão",
+   "original": "dwarf",
+   "def": "a raça de Eisen",
+   "fontes": [
+    "wp-frieren-personagens"
+   ]
+  },
+  {
+   "id": "heroi-t",
+   "termo": "Herói",
+   "original": "Hero",
+   "def": "o título de Himmel",
+   "fontes": [
+    "wp-frieren-personagens"
+   ]
+  },
+  {
+   "id": "sacerdote",
+   "termo": "sacerdote",
+   "original": "priest",
+   "def": "Heiter e Sein",
+   "fontes": [
+    "wp-frieren-personagens"
+   ]
+  },
+  {
+   "id": "weise-t",
+   "termo": "Weise",
+   "original": "Weise",
+   "def": "a cidade do ouro",
+   "fontes": [
+    "wp-frieren-personagens"
+   ]
+  },
+  {
+   "id": "imperio-t",
+   "termo": "Império do Norte",
+   "original": "Northern Empire",
+   "def": "o reino ao norte",
+   "fontes": [
+    "wp-frieren-personagens"
+   ]
+  },
+  {
+   "id": "sombras-t",
+   "termo": "Guerreiros das Sombras",
+   "original": "Shadow Warriors",
+   "def": "agentes secretos",
+   "fontes": [
+    "wp-frieren-personagens"
+   ]
+  },
+  {
+   "id": "planalto",
+   "termo": "Planalto do Norte",
+   "original": "Northern Plateau",
+   "def": "região perigosa",
+   "fontes": [
+    "wp-frieren-personagens"
+   ]
+  },
+  {
+   "id": "grimorio",
+   "termo": "grimório",
+   "original": "grimoire",
+   "def": "livro de feitiços",
+   "fontes": [
+    "wp-frieren-personagens"
+   ]
+  },
+  {
+   "id": "omnisciente",
+   "termo": "Onisciente",
+   "original": "Omniscient",
+   "def": "o título de Schlacht",
+   "fontes": [
+    "wp-frieren-personagens"
+   ]
+  },
+  {
+   "id": "ouro-t",
+   "termo": "magia do ouro",
+   "original": "gold magic",
+   "def": "a de Macht",
+   "fontes": [
+    "wp-frieren-personagens"
+   ]
+  },
+  {
+   "id": "corrupcao",
+   "termo": "Velho Sábio da Corrupção",
+   "original": "Elder Sage of Corruption",
+   "def": "o título de Qual",
+   "fontes": [
+    "wp-frieren-personagens"
+   ]
+  },
+  {
+   "id": "exame-t",
+   "termo": "exame",
+   "original": "exam",
+   "def": "as provas de magos",
+   "fontes": [
+    "wp-frieren-personagens"
+   ]
+  },
+  {
+   "id": "sunday",
+   "termo": "Weekly Shōnen Sunday",
+   "original": "Weekly Shōnen Sunday",
+   "def": "a revista",
+   "fontes": [
+    "wp-frieren"
+   ]
+  },
+  {
+   "id": "madhouse",
+   "termo": "Madhouse",
+   "original": "Madhouse",
+   "def": "o estúdio do anime",
+   "fontes": [
+    "wp-frieren"
+   ]
+  },
+  {
+   "id": "prelude",
+   "termo": "-Prelude-",
+   "original": "-Prelude-",
+   "def": "o romance prequela",
+   "fontes": [
+    "wp-frieren"
+   ]
+  },
+  {
+   "id": "ooo",
+   "termo": "Spell That Does OOO",
+   "original": "Spell That Does OOO",
+   "def": "mini-anime",
+   "fontes": [
+    "wp-frieren"
+   ]
+  },
+  {
+   "id": "betsutan",
+   "termo": "Betsutan",
+   "original": "Betsutan",
+   "def": "o spin-off",
+   "fontes": [
+    "wp-frieren"
+   ]
+  },
+  {
+   "id": "hiato",
+   "termo": "hiato",
+   "original": "hiatus",
+   "def": "pausa do mangá",
+   "fontes": [
+    "wp-frieren"
+   ]
+  }
+ ]
+}

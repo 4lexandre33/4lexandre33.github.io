@@ -20,24 +20,38 @@
  "obras": [
   {
    "id": "manga",
-   "titulo": "Magi: The Labyrinth of Magic (mangá)",
+   "titulo": "Magi: The Labyrinth of Magic (mangá, 37 volumes)",
    "tipo": "manga",
-   "anos": "",
+   "anos": "2009–2017",
    "cont": "manga"
   },
   {
    "id": "sinbad",
    "titulo": "Magi: Adventure of Sinbad (mangá)",
    "tipo": "manga",
-   "anos": "",
+   "anos": "2013–2018",
    "cont": "manga"
   },
   {
    "id": "anime",
-   "titulo": "Magi (anime)",
+   "titulo": "Magi: The Labyrinth of Magic (anime)",
    "tipo": "anime",
-   "anos": "",
+   "anos": "2012–2013",
    "cont": "anime"
+  },
+  {
+   "id": "kingdom",
+   "titulo": "Magi: The Kingdom of Magic (anime)",
+   "tipo": "anime",
+   "anos": "2013–2014",
+   "cont": "anime"
+  },
+  {
+   "id": "jogos",
+   "titulo": "jogos de 3DS e celular",
+   "tipo": "jogo",
+   "anos": "2012–2015",
+   "cont": "jogos"
   }
  ],
  "continuidades": [
@@ -52,6 +66,15 @@
    "canonicidade": "secundaria",
    "semDivergenciaRegistrada": {
     "fonte": "wp-magi-episodios"
+   }
+  },
+  {
+   "id": "jogos",
+   "nome": "jogos",
+   "canonicidade": "secundaria",
+   "semDivergenciaRegistrada": {
+    "fonte": "wp-magi",
+    "nota": "a fonte só os lista"
    }
   }
  ],

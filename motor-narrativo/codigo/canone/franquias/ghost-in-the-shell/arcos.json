@@ -1,0 +1,55 @@
+{
+ "arcos": [
+  {
+   "id": "arco-mestre",
+   "nome": "O Mestre dos Fantoches",
+   "ordem": 1,
+   "obra": "manga",
+   "eventos": [
+    "ev-secao-9",
+    "ev-fantoches",
+    "ev-2501",
+    "ev-duvida",
+    "ev-fusao",
+    "ev-depois"
+   ],
+   "fontes": [
+    "wp-ghost-in-the-shell"
+   ]
+  },
+  {
+   "id": "arco-risonho",
+   "nome": "O Homem Risonho",
+   "ordem": 2,
+   "obra": "sac",
+   "eventos": [
+    "ev-risonho",
+    "ev-ishikawa",
+    "ev-tachikomas",
+    "ev-kurutan",
+    "ev-kubota"
+   ],
+   "fontes": [
+    "wp-ghost-in-the-shell"
+   ]
+  },
+  {
+   "id": "arco-onze",
+   "nome": "Individual Eleven",
+   "ordem": 3,
+   "obra": "sac",
+   "eventos": [
+    "ev-onze",
+    "ev-yano",
+    "ev-paz",
+    "ev-dejima",
+    "ev-kuze-morre",
+    "ev-goda",
+    "ev-tachikoma-sac"
+   ],
+   "fontes": [
+    "wp-ghost-in-the-shell"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,61 @@
+{
+ "especies": [
+  {
+   "id": "humano",
+   "nome": "humano",
+   "fontes": [
+    "wp-solo-leveling",
+    "fandom-solo-leveling-monarcas"
+   ]
+  },
+  {
+   "id": "desperto",
+   "nome": "caçador desperto",
+   "fontes": [
+    "wp-solo-leveling",
+    "fandom-solo-leveling-monarcas"
+   ]
+  },
+  {
+   "id": "monarca",
+   "nome": "Monarca",
+   "fontes": [
+    "wp-solo-leveling",
+    "fandom-solo-leveling-monarcas"
+   ]
+  },
+  {
+   "id": "governante",
+   "nome": "Governante",
+   "fontes": [
+    "wp-solo-leveling",
+    "fandom-solo-leveling-monarcas"
+   ]
+  },
+  {
+   "id": "sombra",
+   "nome": "soldado de sombra",
+   "fontes": [
+    "wp-solo-leveling",
+    "fandom-solo-leveling-monarcas"
+   ]
+  },
+  {
+   "id": "monstro",
+   "nome": "monstro",
+   "fontes": [
+    "wp-solo-leveling",
+    "fandom-solo-leveling-monarcas"
+   ]
+  },
+  {
+   "id": "formiga",
+   "nome": "formiga",
+   "descricao": "raça de Jeju",
+   "fontes": [
+    "wp-solo-leveling",
+    "fandom-solo-leveling-monarcas"
+   ]
+  }
+ ]
+}

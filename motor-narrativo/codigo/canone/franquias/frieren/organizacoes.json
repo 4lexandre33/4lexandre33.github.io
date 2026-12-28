@@ -1,0 +1,64 @@
+{
+ "organizacoes": [
+  {
+   "id": "grupo-heroi",
+   "nome": "o grupo do Herói",
+   "lideres": [
+    "himmel"
+   ],
+   "fontes": [
+    "wp-frieren-personagens"
+   ]
+  },
+  {
+   "id": "grupo-frieren",
+   "nome": "o grupo de Frieren",
+   "lideres": [
+    "frieren"
+   ],
+   "fontes": [
+    "wp-frieren-personagens"
+   ]
+  },
+  {
+   "id": "sabios",
+   "nome": "os Sete Sábios da Destruição",
+   "lideres": [
+    "rei-demonio"
+   ],
+   "fontes": [
+    "wp-frieren-personagens"
+   ]
+  },
+  {
+   "id": "associacao",
+   "nome": "Associação Mágica Continental",
+   "lideres": [
+    "serie"
+   ],
+   "fontes": [
+    "wp-frieren-personagens"
+   ]
+  },
+  {
+   "id": "imperio-o",
+   "nome": "Império do Norte",
+   "lideres": [
+    "imperador"
+   ],
+   "fontes": [
+    "wp-frieren-personagens"
+   ]
+  },
+  {
+   "id": "sombras",
+   "nome": "Guerreiros das Sombras",
+   "lideres": [
+    "radar"
+   ],
+   "fontes": [
+    "wp-frieren-personagens"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,79 @@
+{
+ "especies": [
+  {
+   "id": "humano",
+   "nome": "humano",
+   "fontes": [
+    "wp-to-love-ru-personagens"
+   ]
+  },
+  {
+   "id": "devilukeano",
+   "nome": "devilukeano",
+   "descricao": "povo de Deviluke",
+   "fontes": [
+    "wp-to-love-ru-personagens"
+   ]
+  },
+  {
+   "id": "memorziano",
+   "nome": "memorziano",
+   "descricao": "muda entre duas identidades",
+   "fontes": [
+    "wp-to-love-ru-personagens"
+   ]
+  },
+  {
+   "id": "charmiano",
+   "nome": "charmiano",
+   "descricao": "raça de encanto, da qual Sephie é a última pura",
+   "fontes": [
+    "wp-to-love-ru-personagens"
+   ]
+  },
+  {
+   "id": "flayme",
+   "nome": "flayme",
+   "fontes": [
+    "wp-to-love-ru-personagens"
+   ]
+  },
+  {
+   "id": "bioarma",
+   "nome": "arma viva",
+   "descricao": "criada por biotecnologia",
+   "fontes": [
+    "wp-to-love-ru-personagens"
+   ]
+  },
+  {
+   "id": "fantasma",
+   "nome": "fantasma",
+   "fontes": [
+    "wp-to-love-ru-personagens"
+   ]
+  },
+  {
+   "id": "plantiano",
+   "nome": "planta de Plantas",
+   "fontes": [
+    "wp-to-love-ru-personagens"
+   ]
+  },
+  {
+   "id": "robo",
+   "nome": "robô",
+   "fontes": [
+    "wp-to-love-ru-personagens"
+   ]
+  },
+  {
+   "id": "gaamano",
+   "nome": "gaamano",
+   "descricao": "povo de Gaama",
+   "fontes": [
+    "wp-to-love-ru-personagens"
+   ]
+  }
+ ]
+}

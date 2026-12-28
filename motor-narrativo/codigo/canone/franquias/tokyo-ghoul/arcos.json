@@ -1,0 +1,60 @@
+{
+ "arcos": [
+  {
+   "id": "arco-anteiku",
+   "nome": "Anteiku e Aogiri",
+   "ordem": 1,
+   "obra": "tg",
+   "eventos": [
+    "ev-rize",
+    "ev-cirurgia",
+    "ev-anteiku",
+    "ev-mado",
+    "ev-yamori",
+    "ev-coruja",
+    "ev-takizawa"
+   ],
+   "fontes": [
+    "wp-tokyo-ghoul"
+   ]
+  },
+  {
+   "id": "arco-quinx",
+   "nome": "Haise e os Quinx",
+   "ordem": 2,
+   "obra": "re",
+   "eventos": [
+    "ev-haise",
+    "ev-quinx",
+    "ev-torso",
+    "ev-shirazu",
+    "ev-tsukiyama",
+    "ev-tatara"
+   ],
+   "fontes": [
+    "wp-tokyo-ghoul"
+   ]
+  },
+  {
+   "id": "arco-dragao",
+   "nome": "O Rei de Um Olho e o Dragão",
+   "ordem": 3,
+   "obra": "re",
+   "eventos": [
+    "ev-cochlea",
+    "ev-arima",
+    "ev-goat",
+    "ev-casamento",
+    "ev-washu",
+    "ev-dragao",
+    "ev-hide",
+    "ev-furuta",
+    "ev-roma",
+    "ev-ichika"
+   ],
+   "fontes": [
+    "wp-tokyo-ghoul"
+   ]
+  }
+ ]
+}

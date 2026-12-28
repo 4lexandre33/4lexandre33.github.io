@@ -5,7 +5,9 @@
   "akame-ga-kill": {
    "temManga": true,
    "continuidades": [
-    "manga"
+    "hinowa",
+    "manga",
+    "zero"
    ],
    "fonte": "lote da franquia"
   },
@@ -38,10 +40,25 @@
    ],
    "fonte": "lote da franquia"
   },
+  "black-cat": {
+   "temManga": true,
+   "continuidades": [
+    "manga"
+   ],
+   "fonte": "lote da franquia"
+  },
   "black-clover": {
    "temManga": true,
    "continuidades": [
     "manga"
+   ],
+   "fonte": "lote da franquia"
+  },
+  "black-lagoon": {
+   "temManga": true,
+   "continuidades": [
+    "manga",
+    "spinoffs"
    ],
    "fonte": "lote da franquia"
   },
@@ -82,6 +99,20 @@
    "continuidades": [
     "manga-nanten",
     "manga-shooting-star"
+   ],
+   "fonte": "lote da franquia"
+  },
+  "dance-in-the-vampire-bund": {
+   "temManga": true,
+   "continuidades": [
+    "manga"
+   ],
+   "fonte": "lote da franquia"
+  },
+  "danmachi": {
+   "temManga": true,
+   "continuidades": [
+    "ln"
    ],
    "fonte": "lote da franquia"
   },
@@ -142,7 +173,38 @@
    ],
    "fonte": "lote da franquia"
   },
+  "fairy-tail": {
+   "temManga": true,
+   "continuidades": [
+    "cem-anos",
+    "manga"
+   ],
+   "fonte": "lote da franquia"
+  },
+  "freezing": {
+   "temManga": true,
+   "continuidades": [
+    "manga",
+    "spinoffs"
+   ],
+   "fonte": "lote da franquia"
+  },
+  "frieren": {
+   "temManga": true,
+   "continuidades": [
+    "anime",
+    "manga"
+   ],
+   "fonte": "lote da franquia"
+  },
   "fullmetal-alchemist": {
+   "temManga": true,
+   "continuidades": [
+    "manga"
+   ],
+   "fonte": "lote da franquia"
+  },
+  "ghost-in-the-shell": {
    "temManga": true,
    "continuidades": [
     "manga"
@@ -404,6 +466,10 @@
    ],
    "fonte": "lote da franquia"
   },
+  "konosuba": {
+   "temManga": false,
+   "nota": "nenhum mangá encontrado nas fontes consultadas"
+  },
   "lord-of-mysteries": {
    "temManga": false,
    "nota": "a obra tem adaptação em quadrinhos chinesa (manhua), não mangá"
@@ -485,10 +551,25 @@
    ],
    "fonte": "lote da franquia"
   },
+  "noblesse": {
+   "temManga": true,
+   "continuidades": [
+    "webtoon"
+   ],
+   "fonte": "lote da franquia"
+  },
   "one-piece": {
    "temManga": true,
    "continuidades": [
     "manga"
+   ],
+   "fonte": "lote da franquia"
+  },
+  "one-punch-man": {
+   "temManga": true,
+   "continuidades": [
+    "remake",
+    "webcomic"
    ],
    "fonte": "lote da franquia"
   },
@@ -541,6 +622,13 @@
    ],
    "fonte": "lote da franquia"
   },
+  "solo-leveling": {
+   "temManga": true,
+   "continuidades": [
+    "webtoon"
+   ],
+   "fonte": "lote da franquia"
+  },
   "spy-x-family": {
    "temManga": true,
    "continuidades": [
@@ -553,6 +641,20 @@
    "continuidades": [
     "manga-kanzaki",
     "manga-nakahira"
+   ],
+   "fonte": "lote da franquia"
+  },
+  "to-love-ru": {
+   "temManga": true,
+   "continuidades": [
+    "manga"
+   ],
+   "fonte": "lote da franquia"
+  },
+  "tokyo-ghoul": {
+   "temManga": true,
+   "continuidades": [
+    "tg"
    ],
    "fonte": "lote da franquia"
   },

@@ -1,0 +1,308 @@
+{
+ "eventos": [
+  {
+   "id": "ev-guerras",
+   "titulo": "Gid Lucion Deviluke vence as guerras galácticas e encolhe ao tamanho de um bebê",
+   "ordem": 1,
+   "era": "era-guerras",
+   "participantes": [
+    "gid"
+   ],
+   "causas": [],
+   "gatilhos": [
+    "ascensao-ao-poder",
+    "limite-atingido"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-to-love-ru-personagens"
+   ],
+   "lugar": "deviluke-l"
+  },
+  {
+   "id": "ev-lala-chega",
+   "titulo": "Lala, princesa fugida de Deviluke, chega à Terra e fica noiva de Rito por acidente",
+   "ordem": 10,
+   "era": "era-to-love-ru",
+   "participantes": [
+    "lala",
+    "rito",
+    "peke"
+   ],
+   "causas": [
+    "ev-guerras"
+   ],
+   "gatilhos": [
+    "estrangeiro-chega",
+    "primeiro-encontro-com-amor"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-to-love-ru",
+    "wp-to-love-ru-personagens"
+   ],
+   "arco": "arco-noivado",
+   "lugar": "casa-yuki"
+  },
+  {
+   "id": "ev-zastin",
+   "titulo": "o rei quer Lala de volta para casar com um pretendente; Zastin, comandante da guarda, acaba apoiando o noivado",
+   "ordem": 11,
+   "era": "era-to-love-ru",
+   "participantes": [
+    "zastin",
+    "gid",
+    "lala",
+    "rito"
+   ],
+   "causas": [
+    "ev-lala-chega"
+   ],
+   "gatilhos": [
+    "dever-contra-desejo",
+    "competicao-de-amor"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-to-love-ru",
+    "wp-to-love-ru-personagens"
+   ],
+   "arco": "arco-noivado",
+   "lugar": "casa-yuki"
+  },
+  {
+   "id": "ev-pretendentes",
+   "titulo": "Rito ajuda Lala a se adaptar à Terra enquanto enfrenta os pretendentes dela",
+   "ordem": 12,
+   "era": "era-to-love-ru",
+   "participantes": [
+    "rito",
+    "lala",
+    "lacospo"
+   ],
+   "causas": [
+    "ev-zastin"
+   ],
+   "gatilhos": [
+    "competicao-de-amor",
+    "desafio-de-rival"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-to-love-ru"
+   ],
+   "arco": "arco-noivado",
+   "lugar": "sainan"
+  },
+  {
+   "id": "ev-yami",
+   "titulo": "Lacospo, pretendente de Gaama, contrata a assassina Golden Darkness para matar Rito; ela desiste e fica vivendo na Terra",
+   "ordem": 13,
+   "era": "era-to-love-ru",
+   "participantes": [
+    "lacospo",
+    "yami",
+    "rito"
+   ],
+   "causas": [
+    "ev-pretendentes"
+   ],
+   "gatilhos": [
+    "alvo-com-recompensa",
+    "aliado-improvavel"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-to-love-ru-personagens"
+   ],
+   "arco": "arco-noivado",
+   "lugar": "sainan"
+  },
+  {
+   "id": "ev-tearju",
+   "titulo": "Ryouko traz para a Terra Tearju, a cientista que criou Golden Darkness",
+   "ordem": 14,
+   "era": "era-to-love-ru",
+   "participantes": [
+    "ryouko",
+    "tearju",
+    "yami"
+   ],
+   "causas": [
+    "ev-yami"
+   ],
+   "gatilhos": [
+    "verdadeira-origem",
+    "reencontro"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-to-love-ru-personagens"
+   ],
+   "arco": "arco-noivado",
+   "lugar": "clinica"
+  },
+  {
+   "id": "ev-irmas",
+   "titulo": "Nana e Momo, irmãs mais novas de Lala, vêm morar na casa de Rito",
+   "ordem": 15,
+   "era": "era-to-love-ru",
+   "participantes": [
+    "nana",
+    "momo",
+    "rito"
+   ],
+   "causas": [
+    "ev-lala-chega"
+   ],
+   "gatilhos": [
+    "estrangeiro-chega"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-to-love-ru"
+   ],
+   "arco": "arco-noivado",
+   "lugar": "casa-yuki"
+  },
+  {
+   "id": "ev-fim-1",
+   "titulo": "o primeiro mangá termina com Rito percebendo que ama Haruna, sem fazer uma escolha formal",
+   "ordem": 16,
+   "era": "era-to-love-ru",
+   "participantes": [
+    "rito",
+    "haruna",
+    "lala"
+   ],
+   "causas": [
+    "ev-pretendentes"
+   ],
+   "gatilhos": [
+    "declaracao",
+    "amadurecimento"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-to-love-ru"
+   ],
+   "arco": "arco-noivado",
+   "lugar": "sainan"
+  },
+  {
+   "id": "ev-plano-momo",
+   "titulo": "em Darkness, Momo arma o plano de um harém em torno de Rito",
+   "ordem": 20,
+   "era": "era-darkness",
+   "participantes": [
+    "momo",
+    "rito"
+   ],
+   "causas": [
+    "ev-fim-1",
+    "ev-irmas"
+   ],
+   "gatilhos": [
+    "competicao-de-amor"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-to-love-ru",
+    "wp-to-love-ru-personagens"
+   ],
+   "arco": "arco-darkness",
+   "lugar": "casa-yuki"
+  },
+  {
+   "id": "ev-mea",
+   "titulo": "Mea Kurosaki, \"irmã\" de Yami e arma viva, entra no Sainan; sem saber, ela hospeda Nemesis",
+   "ordem": 21,
+   "era": "era-darkness",
+   "participantes": [
+    "mea",
+    "yami",
+    "nemesis"
+   ],
+   "causas": [
+    "ev-yami"
+   ],
+   "gatilhos": [
+    "espiao-no-grupo",
+    "segredo-guardado"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-to-love-ru-personagens"
+   ],
+   "arco": "arco-darkness",
+   "lugar": "sainan"
+  },
+  {
+   "id": "ev-nemesis",
+   "titulo": "Nemesis, entidade de matéria escura que se funde com hospedeiros, é ferida de morte por Gid e passa a viver no corpo de Rito",
+   "ordem": 22,
+   "era": "era-darkness",
+   "participantes": [
+    "nemesis",
+    "gid",
+    "rito"
+   ],
+   "causas": [
+    "ev-mea"
+   ],
+   "gatilhos": [
+    "mudanca-de-corpo",
+    "derrota-esmagadora"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-to-love-ru-personagens"
+   ],
+   "arco": "arco-darkness"
+  },
+  {
+   "id": "ev-run-ren",
+   "titulo": "Run e Ren se separam em dois corpos",
+   "ordem": 23,
+   "era": "era-darkness",
+   "participantes": [
+    "run"
+   ],
+   "causas": [
+    "ev-plano-momo"
+   ],
+   "gatilhos": [
+    "transformacao"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-to-love-ru-personagens"
+   ],
+   "arco": "arco-darkness"
+  },
+  {
+   "id": "ev-fim-darkness",
+   "titulo": "Darkness termina como uma pausa no caminho, deixando aberto o que vem depois",
+   "ordem": 24,
+   "era": "era-darkness",
+   "participantes": [
+    "rito",
+    "momo",
+    "yami"
+   ],
+   "causas": [
+    "ev-nemesis",
+    "ev-run-ren"
+   ],
+   "gatilhos": [
+    "misterio"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-to-love-ru"
+   ],
+   "arco": "arco-darkness",
+   "lugar": "sainan"
+  }
+ ]
+}

@@ -1,0 +1,97 @@
+{
+ "regras": [
+  {
+   "id": "sobrenatural",
+   "resposta": "sim: magia, dragões, demônios e espíritos celestiais",
+   "fontes": [
+    "wp-fairy-tail"
+   ]
+  },
+  {
+   "id": "fonte-do-poder",
+   "resposta": "o poder mágico de cada mago, com magias aprendidas, ensinadas por dragões ou ligadas a espíritos",
+   "fontes": [
+    "wp-fairy-tail",
+    "wp-fairy-tail-personagens"
+   ],
+   "sistemas": [
+    "magia"
+   ]
+  },
+  {
+   "id": "aquisicao",
+   "resposta": "por estudo, por ensino de dragões ou mestres, por contratos com espíritos e por herança, como Gray com a magia de Silver",
+   "fontes": [
+    "wp-fairy-tail-personagens"
+   ],
+   "sistemas": [
+    "magia"
+   ]
+  },
+  {
+   "id": "custo",
+   "resposta": "a magia gasta poder mágico; a maldição de Ankhseram mata quem Zeref ama",
+   "fontes": [
+    "wp-fairy-tail-personagens"
+   ]
+  },
+  {
+   "id": "limites",
+   "resposta": "Acnologia é imune à magia; a Fairy Sphere congela por sete anos quem protege",
+   "fontes": [
+    "wp-fairy-tail",
+    "wp-fairy-tail-personagens"
+   ]
+  },
+  {
+   "id": "quem-pode",
+   "resposta": "magos, Caçadores de Dragão, Exceed, espíritos celestiais e demônios",
+   "fontes": [
+    "wp-fairy-tail-personagens"
+   ]
+  },
+  {
+   "id": "heranca",
+   "resposta": "Gray herda a magia de Silver; Laxus é neto de Makarov",
+   "fontes": [
+    "wp-fairy-tail-personagens"
+   ]
+  },
+  {
+   "id": "tecnologia",
+   "resposta": "fantasia com lacrimas e canhões mágicos, como o Júpiter da Phantom Lord",
+   "fontes": [
+    "wp-fairy-tail-personagens"
+   ]
+  },
+  {
+   "id": "morte",
+   "resposta": "em geral definitiva, mas Makarov é ressuscitado e demônios podem ser reanimados, como Silver",
+   "fontes": [
+    "wp-fairy-tail-personagens"
+   ]
+  },
+  {
+   "id": "tempo-e-dimensoes",
+   "resposta": "há o mundo paralelo de Edolas e o mundo dos espíritos; a Fairy Sphere para o tempo do grupo por sete anos",
+   "fontes": [
+    "wp-fairy-tail",
+    "wp-fairy-tail-personagens"
+   ]
+  },
+  {
+   "id": "divindades",
+   "resposta": "a fonte fala de Ankhseram, deus da maldição de Zeref, sem o pôr em cena",
+   "fontes": [
+    "wp-fairy-tail-personagens"
+   ]
+  },
+  {
+   "id": "especies",
+   "resposta": "humanos, dragões, Exceed, espíritos celestiais e demônios Etherious",
+   "fontes": [
+    "wp-fairy-tail-personagens"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,46 @@
+{
+ "especies": [
+  {
+   "id": "humano",
+   "nome": "humano",
+   "fontes": [
+    "wp-fairy-tail",
+    "wp-fairy-tail-personagens"
+   ]
+  },
+  {
+   "id": "dragao",
+   "nome": "dragão",
+   "fontes": [
+    "wp-fairy-tail",
+    "wp-fairy-tail-personagens"
+   ]
+  },
+  {
+   "id": "exceed",
+   "nome": "Exceed",
+   "descricao": "gatos que falam e voam",
+   "fontes": [
+    "wp-fairy-tail",
+    "wp-fairy-tail-personagens"
+   ]
+  },
+  {
+   "id": "espirito",
+   "nome": "espírito celestial",
+   "fontes": [
+    "wp-fairy-tail",
+    "wp-fairy-tail-personagens"
+   ]
+  },
+  {
+   "id": "etherious",
+   "nome": "Etherious",
+   "descricao": "demônios de Zeref",
+   "fontes": [
+    "wp-fairy-tail",
+    "wp-fairy-tail-personagens"
+   ]
+  }
+ ]
+}

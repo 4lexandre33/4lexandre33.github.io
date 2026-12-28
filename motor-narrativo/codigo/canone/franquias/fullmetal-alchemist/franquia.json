@@ -38,6 +38,41 @@
    "tipo": "anime",
    "anos": "",
    "cont": "brotherhood"
+  },
+  {
+   "id": "shamballa",
+   "titulo": "Conqueror of Shamballa (filme)",
+   "tipo": "filme",
+   "anos": "2005",
+   "cont": "anime-2003"
+  },
+  {
+   "id": "milos",
+   "titulo": "The Sacred Star of Milos (filme)",
+   "tipo": "filme",
+   "anos": "2011",
+   "cont": "brotherhood"
+  },
+  {
+   "id": "live",
+   "titulo": "Fullmetal Alchemist, The Revenge of Scar e The Last Transmutation (filmes com atores)",
+   "tipo": "filme",
+   "anos": "2017–2022",
+   "cont": "live"
+  },
+  {
+   "id": "novels",
+   "titulo": "light novels de Makoto Inoue",
+   "tipo": "livro",
+   "anos": "",
+   "cont": "outros"
+  },
+  {
+   "id": "jogos",
+   "titulo": "doze jogos japoneses",
+   "tipo": "jogo",
+   "anos": "",
+   "cont": "outros"
   }
  ],
  "continuidades": [
@@ -49,12 +84,34 @@
   {
    "id": "brotherhood",
    "nome": "Brotherhood",
-   "canonicidade": "secundaria"
+   "canonicidade": "secundaria",
+   "semDivergenciaRegistrada": {
+    "fonte": "wp-fma",
+    "nota": "adapta fielmente o mangá; Milos é história original no mesmo período"
+   }
   },
   {
    "id": "anime-2003",
    "nome": "anime de 2003",
    "canonicidade": "secundaria"
+  },
+  {
+   "id": "live",
+   "nome": "filmes com atores",
+   "canonicidade": "secundaria",
+   "semDivergenciaRegistrada": {
+    "fonte": "wp-fma",
+    "nota": "a fonte só lista os filmes"
+   }
+  },
+  {
+   "id": "outros",
+   "nome": "livros e jogos",
+   "canonicidade": "secundaria",
+   "semDivergenciaRegistrada": {
+    "fonte": "wp-fma",
+    "nota": "a fonte só os lista"
+   }
   }
  ],
  "generos": [

@@ -1,0 +1,97 @@
+{
+ "regras": [
+  {
+   "id": "sobrenatural",
+   "resposta": "sim: deuses vivem na cidade, há magia e uma Masmorra cheia de monstros",
+   "fontes": [
+    "wp-danmachi"
+   ]
+  },
+  {
+   "id": "fonte-do-poder",
+   "resposta": "a bênção dos deuses nas Familias: nível, atributos, habilidades e magia",
+   "fontes": [
+    "wp-danmachi",
+    "wp-danmachi-personagens"
+   ],
+   "sistemas": [
+    "familia"
+   ]
+  },
+  {
+   "id": "aquisicao",
+   "resposta": "entrando numa Familia e vencendo monstros mais fortes; grimórios ensinam magia, como o que deu Firebolt a Bell",
+   "fontes": [
+    "wp-danmachi",
+    "wp-danmachi-personagens"
+   ],
+   "sistemas": [
+    "familia"
+   ]
+  },
+  {
+   "id": "custo",
+   "resposta": "a Masmorra mata; subir de nível exige feitos perigosos",
+   "fontes": [
+    "wp-danmachi"
+   ]
+  },
+  {
+   "id": "limites",
+   "resposta": "os deuses limitaram os próprios poderes para viver como mortais",
+   "fontes": [
+    "wp-danmachi"
+   ]
+  },
+  {
+   "id": "quem-pode",
+   "resposta": "pessoas da cidade que entram na Familia de um deus",
+   "fontes": [
+    "wp-danmachi"
+   ]
+  },
+  {
+   "id": "heranca",
+   "resposta": "a família Crozzo de ferreiros passa o ofício; Welf é neto de Garon",
+   "fontes": [
+    "wp-danmachi-personagens"
+   ]
+  },
+  {
+   "id": "tecnologia",
+   "resposta": "medieval de fantasia, com itens mágicos feitos dos cristais dos monstros",
+   "fontes": [
+    "wp-danmachi"
+   ]
+  },
+  {
+   "id": "morte",
+   "resposta": "em geral definitiva; Asterius renasce com as memórias, e Zeus só fingiu morrer",
+   "fontes": [
+    "wp-danmachi-personagens"
+   ]
+  },
+  {
+   "id": "tempo-e-dimensoes",
+   "resposta": "não há viagem no tempo; os deuses vieram do céu",
+   "fontes": [
+    "wp-danmachi"
+   ]
+  },
+  {
+   "id": "divindades",
+   "resposta": "sim: Hestia, Loki, Freya, Apollon, Ishtar, Zeus e muitos outros vivem em Orario",
+   "fontes": [
+    "wp-danmachi-personagens"
+   ]
+  },
+  {
+   "id": "especies",
+   "resposta": "humanos, deuses, elfos, anões, pallum, amazonas, homens-fera, monstros e Xenos",
+   "fontes": [
+    "wp-danmachi",
+    "wp-danmachi-personagens"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,37 @@
+{
+ "especies": [
+  {
+   "id": "humano",
+   "nome": "humano",
+   "fontes": [
+    "wp-ghost-in-the-shell",
+    "wp-ghost-in-the-shell-personagens"
+   ]
+  },
+  {
+   "id": "ciborgue",
+   "nome": "ciborgue",
+   "descricao": "corpo protético total ou parcial",
+   "fontes": [
+    "wp-ghost-in-the-shell",
+    "wp-ghost-in-the-shell-personagens"
+   ]
+  },
+  {
+   "id": "ia",
+   "nome": "inteligência artificial",
+   "fontes": [
+    "wp-ghost-in-the-shell",
+    "wp-ghost-in-the-shell-personagens"
+   ]
+  },
+  {
+   "id": "bioroide",
+   "nome": "bioroide",
+   "fontes": [
+    "wp-ghost-in-the-shell",
+    "wp-ghost-in-the-shell-personagens"
+   ]
+  }
+ ]
+}

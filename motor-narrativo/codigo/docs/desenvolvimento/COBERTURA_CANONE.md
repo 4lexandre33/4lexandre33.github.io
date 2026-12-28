@@ -1,6 +1,6 @@
 # Cobertura da base canônica
 
-Gerado por `tools/canone/cobertura.mjs` a partir de `canone/franquias/`. Franquias com dados: 97 de 40.
+Gerado por `tools/canone/cobertura.mjs` a partir de `canone/franquias/`. Franquias com dados: 111 de 40.
 
 Níveis: **A** núcleo (o mínimo para a franquia ser usável), **B** aprofundado (elenco nomeado, eventos por arco, continuidades secundárias, glossário), **C** exaustivo (catálogos contados contra a fonte).
 
@@ -11,13 +11,17 @@ Níveis: **A** núcleo (o mínimo para a franquia ser usável), **B** aprofundad
 | Baki | completo | completo | — | 67 | 23 | 4 |
 | Basilisk (Kōga Ninpō Chō) | completo | completo | — | 31 | 28 | 3 |
 | Berserk | completo | completo | — | 79 | 35 | 5 |
+| Black Cat | completo | completo | — | 34 | 20 | 3 |
 | Black Clover | completo | completo | — | 143 | 28 | 4 |
+| Black Lagoon | completo | completo | — | 33 | 32 | 6 |
 | Blade & Soul | completo | completo | — | 25 | 22 | 3 |
 | Bleach | completo | completo | — | 143 | 46 | 7 |
 | Cardcaptor Sakura | completo | completo | — | 30 | 28 | 4 |
 | Chobits | completo | completo | — | 17 | 19 | 3 |
 | Code Geass | completo | completo | — | 75 | 40 | 6 |
 | Cowboy Bebop | completo | completo | — | 52 | 33 | 4 |
+| Dance in the Vampire Bund | completo | completo | — | 39 | 15 | 2 |
+| DanMachi | completo | completo | — | 56 | 25 | 4 |
 | Darkstalkers | completo | completo | — | 37 | 25 | 3 |
 | DC (quadrinhos) | completo | completo | — | 98 | 49 | 5 |
 | DC em animação | completo | completo | — | 62 | 26 | 4 |
@@ -27,7 +31,11 @@ Níveis: **A** núcleo (o mínimo para a franquia ser usável), **B** aprofundad
 | Digimon | completo | completo | — | 110 | 67 | 8 |
 | Dragon Ball | completo | completo | — | 97 | 81 | 15 |
 | Neon Genesis Evangelion | completo | completo | — | 37 | 34 | 4 |
+| Fairy Tail | completo | completo | — | 67 | 32 | 5 |
+| Freezing | 13/14 | completo | — | 14 | 14 | 2 |
+| Frieren | completo | completo | — | 43 | 24 | 4 |
 | Fullmetal Alchemist | completo | completo | — | 74 | 46 | 7 |
+| Ghost in the Shell | completo | completo | — | 31 | 19 | 3 |
 | Guilty Gear | completo | completo | — | 39 | 31 | 4 |
 | Harry Potter | completo | completo | — | 62 | 52 | 7 |
 | Hell's Paradise (Jigokuraku) | completo | completo | — | 38 | 21 | 3 |
@@ -76,6 +84,7 @@ Níveis: **A** núcleo (o mínimo para a franquia ser usável), **B** aprofundad
 | Kamen Rider Zi-O | completo | completo | — | 21 | 9 | 1 |
 | Kenichi: O Discípulo Mais Forte da História | completo | completo | — | 72 | 25 | 3 |
 | The King of Fighters | completo | completo | — | 93 | 29 | 4 |
+| KonoSuba | completo | completo | — | 35 | 18 | 3 |
 | Lord of the Mysteries | completo | completo | — | 88 | 19 | 3 |
 | Magi: The Labyrinth of Magic e Adventure of Sinbad | completo | completo | — | 93 | 48 | 7 |
 | Marvel (quadrinhos) | completo | completo | — | 135 | 45 | 5 |
@@ -89,7 +98,9 @@ Níveis: **A** núcleo (o mínimo para a franquia ser usável), **B** aprofundad
 | The Seven Deadly Sins (Nanatsu no Taizai) | completo | completo | — | 112 | 38 | 5 |
 | Naruto e Boruto | completo | completo | — | 92 | 74 | 11 |
 | Mahou Sensei Negima! e UQ Holder! | completo | completo | — | 69 | 48 | 7 |
+| Noblesse | completo | completo | — | 37 | 21 | 3 |
 | One Piece | completo | completo | — | 200 | 76 | 11 |
+| One-Punch Man | completo | completo | — | 67 | 30 | 4 |
 | Overlord | completo | completo | — | 110 | 37 | 6 |
 | Pokémon | completo | completo | completo | 117 | 105 | 19 |
 | Prison School | completo | completo | — | 16 | 31 | 5 |
@@ -97,8 +108,11 @@ Níveis: **A** núcleo (o mínimo para a franquia ser usável), **B** aprofundad
 | Rurouni Kenshin (Samurai X) | completo | completo | — | 77 | 35 | 4 |
 | Sakamoto Days | completo | completo | — | 64 | 25 | 4 |
 | Sekirei | completo | completo | — | 65 | 31 | 5 |
+| Solo Leveling | completo | completo | — | 37 | 25 | 3 |
 | Spy x Family | completo | completo | — | 51 | 36 | 6 |
 | Street Fighter | completo | completo | — | 93 | 40 | 3 |
+| To Love-Ru | completo | completo | — | 35 | 13 | 2 |
+| Tokyo Ghoul | completo | completo | — | 57 | 25 | 3 |
 | Toriko | completo | completo | — | 57 | 20 | 3 |
 | Yu-Gi-Oh! | completo | completo | — | 152 | 64 | 8 |
 | Yu Yu Hakusho | completo | completo | — | 77 | 52 | 7 |
@@ -106,6 +120,7 @@ Níveis: **A** núcleo (o mínimo para a franquia ser usável), **B** aprofundad
 
 ## Lacunas
 
+- **Freezing**: A: personagens (14 de 20)
 - **Kamen Rider 555**: A: personagens (18 de 20)
 - **Kamen Rider Amazon**: A: personagens (15 de 20)
 - **Kamen Rider Decade**: A: personagens (18 de 20)

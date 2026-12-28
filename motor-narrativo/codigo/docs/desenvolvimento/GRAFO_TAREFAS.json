@@ -1,6 +1,6 @@
 {
  "versao": 1,
- "gerado": "2026-12-28T11:33:18.634Z",
+ "gerado": "2026-12-28T18:32:31.748Z",
  "estados": [
   "pendente",
   "pronta",
@@ -45458,6 +45458,3141 @@
    "requisitos": [
     "REQ-CC-H",
     "REQ-CC-CR-04"
+   ]
+  },
+  {
+   "id": "CD-A01",
+   "programa": "CD",
+   "refPrompt": "A01",
+   "fase": "CD-A",
+   "titulo": "Triagem da lista de 38: quais já estão na base, com que nível, e quais faltam (com os nomes equivalentes, como Boku no Hero = my-hero-academia)",
+   "descricao": "Triagem da lista: Triagem da lista de 38: quais já estão na base, com que nível, e quais faltam (com os nomes equivalentes, como Boku no Hero = my-hero-academia). Aceite mínimo: relatório de triagem gerado pelos dados, cobrindo os 38 títulos sem faltar nenhum.",
+   "categoria": "Triagem da lista",
+   "tipo": "macrotarefa",
+   "origem": "pedido",
+   "prioridade": "P0",
+   "onda": 1,
+   "legado": [],
+   "dependencias": [],
+   "subtarefas": [],
+   "criteriosAceitacao": [
+    "relatório de triagem gerado pelos dados, cobrindo os 38 títulos sem faltar nenhum",
+    "Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda"
+   ],
+   "testesObrigatorios": [
+    "tests/cd/fase-a.test.js › CD-A01 relatório de triagem gerado pelos dados, cobrindo os 38 títulos sem faltar nenhum"
+   ],
+   "arquivosAfetados": [
+    "tools/canone"
+   ],
+   "riscos": [
+    "dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra"
+   ],
+   "migracao": null,
+   "rollback": "reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela",
+   "estimativaComplexidade": 3,
+   "notas": "triagem dos 38 títulos gerada por tools/canone/triagem-cd.mjs em docs/desenvolvimento/TRIAGEM_CD.md: 24 já na base, 14 novos",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/cd/fase-a.test.js › CD-A01 relatório de triagem gerado pelos dados, cobrindo os 38 títulos sem faltar nenhum",
+     "data": "2026-12-28"
+    }
+   ],
+   "invariantes": [],
+   "requisitos": [
+    "REQ-CD-A",
+    "REQ-CD-CR-02"
+   ]
+  },
+  {
+   "id": "CD-D01",
+   "programa": "CD",
+   "refPrompt": "D01",
+   "fase": "CD-D",
+   "titulo": "Núcleo canônico de To Love-Ru (mangá (To Love-Ru e To Love-Ru Darkness) como continuidade principal, animes e OVAs; conteúdo ecchi com estudantes: só fatos de enredo)",
+   "descricao": "Franquias novas: núcleo canônico: Núcleo canônico de To Love-Ru (mangá (To Love-Ru e To Love-Ru Darkness) como continuidade principal, animes e OVAs; conteúdo ecchi com estudantes: só fatos de enredo). Aceite mínimo: cosmologia e origem; linha do tempo com todos os arcos; pelo menos 30 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo.",
+   "categoria": "Franquias novas: núcleo canônico",
+   "tipo": "macrotarefa",
+   "origem": "pedido",
+   "prioridade": "P1",
+   "onda": 2,
+   "legado": [],
+   "dependencias": [
+    "CD-A01"
+   ],
+   "subtarefas": [],
+   "criteriosAceitacao": [
+    "cosmologia e origem; linha do tempo com todos os arcos; pelo menos 30 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo",
+    "Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda"
+   ],
+   "testesObrigatorios": [
+    "tests/cd/franquias-nucleo.test.js › CD-D01 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 30 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo"
+   ],
+   "arquivosAfetados": [
+    "canone/"
+   ],
+   "riscos": [
+    "dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra"
+   ],
+   "migracao": null,
+   "rollback": "reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela",
+   "estimativaComplexidade": 4,
+   "notas": "lote canone/lotes/to-love-ru.py escrito com fontes da web e ingerido; níveis A, B e R completos",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/cd/franquias-nucleo.test.js › CD-D01 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 30 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo",
+     "data": "2026-12-28"
+    }
+   ],
+   "invariantes": [],
+   "requisitos": [
+    "REQ-CD-D",
+    "REQ-CD-CR-01"
+   ]
+  },
+  {
+   "id": "CD-D02",
+   "programa": "CD",
+   "refPrompt": "D02",
+   "fase": "CD-D",
+   "titulo": "Núcleo canônico de Black Lagoon (mangá de Rei Hiroe (principal), anime de 2006, The Second Barrage e Roberta's Blood Trail)",
+   "descricao": "Franquias novas: núcleo canônico: Núcleo canônico de Black Lagoon (mangá de Rei Hiroe (principal), anime de 2006, The Second Barrage e Roberta's Blood Trail). Aceite mínimo: cosmologia e origem; linha do tempo com todos os arcos; pelo menos 30 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo.",
+   "categoria": "Franquias novas: núcleo canônico",
+   "tipo": "macrotarefa",
+   "origem": "pedido",
+   "prioridade": "P1",
+   "onda": 2,
+   "legado": [],
+   "dependencias": [
+    "CD-A01"
+   ],
+   "subtarefas": [],
+   "criteriosAceitacao": [
+    "cosmologia e origem; linha do tempo com todos os arcos; pelo menos 30 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo",
+    "Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda"
+   ],
+   "testesObrigatorios": [
+    "tests/cd/franquias-nucleo.test.js › CD-D02 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 30 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo"
+   ],
+   "arquivosAfetados": [
+    "canone/"
+   ],
+   "riscos": [
+    "dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra"
+   ],
+   "migracao": null,
+   "rollback": "reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela",
+   "estimativaComplexidade": 4,
+   "notas": "lote canone/lotes/black-lagoon.py escrito com fontes da web e ingerido; níveis A, B e R completos",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/cd/franquias-nucleo.test.js › CD-D02 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 30 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo",
+     "data": "2026-12-28"
+    }
+   ],
+   "invariantes": [],
+   "requisitos": [
+    "REQ-CD-D",
+    "REQ-CD-CR-01"
+   ]
+  },
+  {
+   "id": "CD-D03",
+   "programa": "CD",
+   "refPrompt": "D03",
+   "fase": "CD-D",
+   "titulo": "Núcleo canônico de Black Cat (mangá de Kentaro Yabuki (principal) e anime de 2005, que diverge)",
+   "descricao": "Franquias novas: núcleo canônico: Núcleo canônico de Black Cat (mangá de Kentaro Yabuki (principal) e anime de 2005, que diverge). Aceite mínimo: cosmologia e origem; linha do tempo com todos os arcos; pelo menos 30 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo.",
+   "categoria": "Franquias novas: núcleo canônico",
+   "tipo": "macrotarefa",
+   "origem": "pedido",
+   "prioridade": "P1",
+   "onda": 2,
+   "legado": [],
+   "dependencias": [
+    "CD-A01"
+   ],
+   "subtarefas": [],
+   "criteriosAceitacao": [
+    "cosmologia e origem; linha do tempo com todos os arcos; pelo menos 30 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo",
+    "Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda"
+   ],
+   "testesObrigatorios": [
+    "tests/cd/franquias-nucleo.test.js › CD-D03 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 30 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo"
+   ],
+   "arquivosAfetados": [
+    "canone/"
+   ],
+   "riscos": [
+    "dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra"
+   ],
+   "migracao": null,
+   "rollback": "reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela",
+   "estimativaComplexidade": 4,
+   "notas": "lote canone/lotes/black-cat.py escrito com fontes da web e ingerido; níveis A, B e R completos",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/cd/franquias-nucleo.test.js › CD-D03 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 30 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo",
+     "data": "2026-12-28"
+    }
+   ],
+   "invariantes": [],
+   "requisitos": [
+    "REQ-CD-D",
+    "REQ-CD-CR-01"
+   ]
+  },
+  {
+   "id": "CD-D04",
+   "programa": "CD",
+   "refPrompt": "D04",
+   "fase": "CD-D",
+   "titulo": "Núcleo canônico de Dance in the Vampire Bund (mangá de Nozomu Tamaki (principal), anime de 2010 e continuações (Age of Scarlet Order, Secret Chronicles); só fatos de enredo)",
+   "descricao": "Franquias novas: núcleo canônico: Núcleo canônico de Dance in the Vampire Bund (mangá de Nozomu Tamaki (principal), anime de 2010 e continuações (Age of Scarlet Order, Secret Chronicles); só fatos de enredo). Aceite mínimo: cosmologia e origem; linha do tempo com todos os arcos; pelo menos 25 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo.",
+   "categoria": "Franquias novas: núcleo canônico",
+   "tipo": "macrotarefa",
+   "origem": "pedido",
+   "prioridade": "P1",
+   "onda": 2,
+   "legado": [],
+   "dependencias": [
+    "CD-A01"
+   ],
+   "subtarefas": [],
+   "criteriosAceitacao": [
+    "cosmologia e origem; linha do tempo com todos os arcos; pelo menos 25 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo",
+    "Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda"
+   ],
+   "testesObrigatorios": [
+    "tests/cd/franquias-nucleo.test.js › CD-D04 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 25 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo"
+   ],
+   "arquivosAfetados": [
+    "canone/"
+   ],
+   "riscos": [
+    "dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra"
+   ],
+   "migracao": null,
+   "rollback": "reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela",
+   "estimativaComplexidade": 4,
+   "notas": "lote canone/lotes/dance-in-the-vampire-bund.py escrito com fontes da web e ingerido; níveis A, B e R completos",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/cd/franquias-nucleo.test.js › CD-D04 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 25 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo",
+     "data": "2026-12-28"
+    }
+   ],
+   "invariantes": [],
+   "requisitos": [
+    "REQ-CD-D",
+    "REQ-CD-CR-01"
+   ]
+  },
+  {
+   "id": "CD-D05",
+   "programa": "CD",
+   "refPrompt": "D05",
+   "fase": "CD-D",
+   "titulo": "Núcleo canônico de Ghost in the Shell (mangá de Masamune Shirow (principal), filmes de Oshii, Stand Alone Complex, Arise, SAC_2045 e o filme live-action, cada um como continuidade)",
+   "descricao": "Franquias novas: núcleo canônico: Núcleo canônico de Ghost in the Shell (mangá de Masamune Shirow (principal), filmes de Oshii, Stand Alone Complex, Arise, SAC_2045 e o filme live-action, cada um como continuidade). Aceite mínimo: cosmologia e origem; linha do tempo com todos os arcos; pelo menos 30 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo.",
+   "categoria": "Franquias novas: núcleo canônico",
+   "tipo": "macrotarefa",
+   "origem": "pedido",
+   "prioridade": "P1",
+   "onda": 2,
+   "legado": [],
+   "dependencias": [
+    "CD-A01"
+   ],
+   "subtarefas": [],
+   "criteriosAceitacao": [
+    "cosmologia e origem; linha do tempo com todos os arcos; pelo menos 30 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo",
+    "Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda"
+   ],
+   "testesObrigatorios": [
+    "tests/cd/franquias-nucleo.test.js › CD-D05 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 30 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo"
+   ],
+   "arquivosAfetados": [
+    "canone/"
+   ],
+   "riscos": [
+    "dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra"
+   ],
+   "migracao": null,
+   "rollback": "reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela",
+   "estimativaComplexidade": 4,
+   "notas": "lote canone/lotes/ghost-in-the-shell.py escrito com fontes da web e ingerido; níveis A, B e R completos",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/cd/franquias-nucleo.test.js › CD-D05 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 30 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo",
+     "data": "2026-12-28"
+    }
+   ],
+   "invariantes": [],
+   "requisitos": [
+    "REQ-CD-D",
+    "REQ-CD-CR-01"
+   ]
+  },
+  {
+   "id": "CD-D06",
+   "programa": "CD",
+   "refPrompt": "D06",
+   "fase": "CD-D",
+   "titulo": "Núcleo canônico de KonoSuba (light novel de Natsume Akatsuki (principal), mangá, anime, filme Legend of Crimson e spin-offs)",
+   "descricao": "Franquias novas: núcleo canônico: Núcleo canônico de KonoSuba (light novel de Natsume Akatsuki (principal), mangá, anime, filme Legend of Crimson e spin-offs). Aceite mínimo: cosmologia e origem; linha do tempo com todos os arcos; pelo menos 30 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo.",
+   "categoria": "Franquias novas: núcleo canônico",
+   "tipo": "macrotarefa",
+   "origem": "pedido",
+   "prioridade": "P1",
+   "onda": 2,
+   "legado": [],
+   "dependencias": [
+    "CD-A01"
+   ],
+   "subtarefas": [],
+   "criteriosAceitacao": [
+    "cosmologia e origem; linha do tempo com todos os arcos; pelo menos 30 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo",
+    "Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda"
+   ],
+   "testesObrigatorios": [
+    "tests/cd/franquias-nucleo.test.js › CD-D06 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 30 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo"
+   ],
+   "arquivosAfetados": [
+    "canone/"
+   ],
+   "riscos": [
+    "dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra"
+   ],
+   "migracao": null,
+   "rollback": "reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela",
+   "estimativaComplexidade": 4,
+   "notas": "lote canone/lotes/konosuba.py escrito com fontes da web e ingerido; níveis A, B e R completos",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/cd/franquias-nucleo.test.js › CD-D06 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 30 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo",
+     "data": "2026-12-28"
+    }
+   ],
+   "invariantes": [],
+   "requisitos": [
+    "REQ-CD-D",
+    "REQ-CD-CR-01"
+   ]
+  },
+  {
+   "id": "CD-D07",
+   "programa": "CD",
+   "refPrompt": "D07",
+   "fase": "CD-D",
+   "titulo": "Núcleo canônico de Noblesse (webtoon de Son Jeho e Lee Kwangsu (principal), anime de 2020 e ONAs)",
+   "descricao": "Franquias novas: núcleo canônico: Núcleo canônico de Noblesse (webtoon de Son Jeho e Lee Kwangsu (principal), anime de 2020 e ONAs). Aceite mínimo: cosmologia e origem; linha do tempo com todos os arcos; pelo menos 25 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo.",
+   "categoria": "Franquias novas: núcleo canônico",
+   "tipo": "macrotarefa",
+   "origem": "pedido",
+   "prioridade": "P1",
+   "onda": 2,
+   "legado": [],
+   "dependencias": [
+    "CD-A01"
+   ],
+   "subtarefas": [],
+   "criteriosAceitacao": [
+    "cosmologia e origem; linha do tempo com todos os arcos; pelo menos 25 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo",
+    "Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda"
+   ],
+   "testesObrigatorios": [
+    "tests/cd/franquias-nucleo.test.js › CD-D07 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 25 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo"
+   ],
+   "arquivosAfetados": [
+    "canone/"
+   ],
+   "riscos": [
+    "dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra"
+   ],
+   "migracao": null,
+   "rollback": "reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela",
+   "estimativaComplexidade": 4,
+   "notas": "lote canone/lotes/noblesse.py escrito com fontes da web e ingerido; níveis A, B e R completos",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/cd/franquias-nucleo.test.js › CD-D07 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 25 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo",
+     "data": "2026-12-28"
+    }
+   ],
+   "invariantes": [],
+   "requisitos": [
+    "REQ-CD-D",
+    "REQ-CD-CR-01"
+   ]
+  },
+  {
+   "id": "CD-D08",
+   "programa": "CD",
+   "refPrompt": "D08",
+   "fase": "CD-D",
+   "titulo": "Núcleo canônico de DanMachi (light novel de Fujino Ōmori (principal), Sword Oratoria e os animes)",
+   "descricao": "Franquias novas: núcleo canônico: Núcleo canônico de DanMachi (light novel de Fujino Ōmori (principal), Sword Oratoria e os animes). Aceite mínimo: cosmologia e origem; linha do tempo com todos os arcos; pelo menos 40 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo.",
+   "categoria": "Franquias novas: núcleo canônico",
+   "tipo": "macrotarefa",
+   "origem": "pedido",
+   "prioridade": "P1",
+   "onda": 2,
+   "legado": [],
+   "dependencias": [
+    "CD-A01"
+   ],
+   "subtarefas": [],
+   "criteriosAceitacao": [
+    "cosmologia e origem; linha do tempo com todos os arcos; pelo menos 40 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo",
+    "Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda"
+   ],
+   "testesObrigatorios": [
+    "tests/cd/franquias-nucleo.test.js › CD-D08 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 40 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo"
+   ],
+   "arquivosAfetados": [
+    "canone/"
+   ],
+   "riscos": [
+    "dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra"
+   ],
+   "migracao": null,
+   "rollback": "reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela",
+   "estimativaComplexidade": 4,
+   "notas": "lote canone/lotes/danmachi.py escrito com fontes da web e ingerido; níveis A, B e R completos",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/cd/franquias-nucleo.test.js › CD-D08 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 40 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo",
+     "data": "2026-12-28"
+    }
+   ],
+   "invariantes": [],
+   "requisitos": [
+    "REQ-CD-D",
+    "REQ-CD-CR-01"
+   ]
+  },
+  {
+   "id": "CD-D09",
+   "programa": "CD",
+   "refPrompt": "D09",
+   "fase": "CD-D",
+   "titulo": "Núcleo canônico de Tokyo Ghoul (mangá de Sui Ishida (Tokyo Ghoul e :re, principal), anime com √A divergente e filmes live-action)",
+   "descricao": "Franquias novas: núcleo canônico: Núcleo canônico de Tokyo Ghoul (mangá de Sui Ishida (Tokyo Ghoul e :re, principal), anime com √A divergente e filmes live-action). Aceite mínimo: cosmologia e origem; linha do tempo com todos os arcos; pelo menos 40 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo.",
+   "categoria": "Franquias novas: núcleo canônico",
+   "tipo": "macrotarefa",
+   "origem": "pedido",
+   "prioridade": "P1",
+   "onda": 2,
+   "legado": [],
+   "dependencias": [
+    "CD-A01"
+   ],
+   "subtarefas": [],
+   "criteriosAceitacao": [
+    "cosmologia e origem; linha do tempo com todos os arcos; pelo menos 40 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo",
+    "Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda"
+   ],
+   "testesObrigatorios": [
+    "tests/cd/franquias-nucleo.test.js › CD-D09 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 40 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo"
+   ],
+   "arquivosAfetados": [
+    "canone/"
+   ],
+   "riscos": [
+    "dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra"
+   ],
+   "migracao": null,
+   "rollback": "reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela",
+   "estimativaComplexidade": 4,
+   "notas": "lote canone/lotes/tokyo-ghoul.py escrito com fontes da web e ingerido; níveis A, B e R completos",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/cd/franquias-nucleo.test.js › CD-D09 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 40 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo",
+     "data": "2026-12-28"
+    }
+   ],
+   "invariantes": [],
+   "requisitos": [
+    "REQ-CD-D",
+    "REQ-CD-CR-01"
+   ]
+  },
+  {
+   "id": "CD-D10",
+   "programa": "CD",
+   "refPrompt": "D10",
+   "fase": "CD-D",
+   "titulo": "Núcleo canônico de Frieren (mangá de Kanehito Yamada e Tsukasa Abe (principal) e anime)",
+   "descricao": "Franquias novas: núcleo canônico: Núcleo canônico de Frieren (mangá de Kanehito Yamada e Tsukasa Abe (principal) e anime). Aceite mínimo: cosmologia e origem; linha do tempo com todos os arcos; pelo menos 30 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo.",
+   "categoria": "Franquias novas: núcleo canônico",
+   "tipo": "macrotarefa",
+   "origem": "pedido",
+   "prioridade": "P1",
+   "onda": 2,
+   "legado": [],
+   "dependencias": [
+    "CD-A01"
+   ],
+   "subtarefas": [],
+   "criteriosAceitacao": [
+    "cosmologia e origem; linha do tempo com todos os arcos; pelo menos 30 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo",
+    "Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda"
+   ],
+   "testesObrigatorios": [
+    "tests/cd/franquias-nucleo.test.js › CD-D10 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 30 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo"
+   ],
+   "arquivosAfetados": [
+    "canone/"
+   ],
+   "riscos": [
+    "dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra"
+   ],
+   "migracao": null,
+   "rollback": "reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela",
+   "estimativaComplexidade": 4,
+   "notas": "lote canone/lotes/frieren.py escrito com fontes da web e ingerido; níveis A, B e R completos",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/cd/franquias-nucleo.test.js › CD-D10 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 30 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo",
+     "data": "2026-12-28"
+    }
+   ],
+   "invariantes": [],
+   "requisitos": [
+    "REQ-CD-D",
+    "REQ-CD-CR-01"
+   ]
+  },
+  {
+   "id": "CD-D11",
+   "programa": "CD",
+   "refPrompt": "D11",
+   "fase": "CD-D",
+   "titulo": "Núcleo canônico de Fairy Tail (mangá de Hiro Mashima (principal), anime, filmes e 100 Years Quest)",
+   "descricao": "Franquias novas: núcleo canônico: Núcleo canônico de Fairy Tail (mangá de Hiro Mashima (principal), anime, filmes e 100 Years Quest). Aceite mínimo: cosmologia e origem; linha do tempo com todos os arcos; pelo menos 50 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo.",
+   "categoria": "Franquias novas: núcleo canônico",
+   "tipo": "macrotarefa",
+   "origem": "pedido",
+   "prioridade": "P1",
+   "onda": 2,
+   "legado": [],
+   "dependencias": [
+    "CD-A01"
+   ],
+   "subtarefas": [],
+   "criteriosAceitacao": [
+    "cosmologia e origem; linha do tempo com todos os arcos; pelo menos 50 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo",
+    "Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda"
+   ],
+   "testesObrigatorios": [
+    "tests/cd/franquias-nucleo.test.js › CD-D11 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 50 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo"
+   ],
+   "arquivosAfetados": [
+    "canone/"
+   ],
+   "riscos": [
+    "dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra"
+   ],
+   "migracao": null,
+   "rollback": "reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela",
+   "estimativaComplexidade": 4,
+   "notas": "lote canone/lotes/fairy-tail.py escrito com fontes da web e ingerido; níveis A, B e R completos",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/cd/franquias-nucleo.test.js › CD-D11 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 50 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo",
+     "data": "2026-12-28"
+    }
+   ],
+   "invariantes": [],
+   "requisitos": [
+    "REQ-CD-D",
+    "REQ-CD-CR-01"
+   ]
+  },
+  {
+   "id": "CD-D12",
+   "programa": "CD",
+   "refPrompt": "D12",
+   "fase": "CD-D",
+   "titulo": "Núcleo canônico de Freezing (manhwa de Dall-Young Lim e Kwang-Hyun Kim (principal) e anime; só fatos de enredo)",
+   "descricao": "Franquias novas: núcleo canônico: Núcleo canônico de Freezing (manhwa de Dall-Young Lim e Kwang-Hyun Kim (principal) e anime; só fatos de enredo). Aceite mínimo: cosmologia e origem; linha do tempo com todos os arcos; pelo menos 10 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo.",
+   "categoria": "Franquias novas: núcleo canônico",
+   "tipo": "macrotarefa",
+   "origem": "pedido",
+   "prioridade": "P1",
+   "onda": 2,
+   "legado": [],
+   "dependencias": [
+    "CD-A01"
+   ],
+   "subtarefas": [],
+   "criteriosAceitacao": [
+    "cosmologia e origem; linha do tempo com todos os arcos; pelo menos 10 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo",
+    "Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda"
+   ],
+   "testesObrigatorios": [
+    "tests/cd/franquias-nucleo.test.js › CD-D12 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 10 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo"
+   ],
+   "arquivosAfetados": [
+    "canone/"
+   ],
+   "riscos": [
+    "dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra"
+   ],
+   "migracao": null,
+   "rollback": "reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela",
+   "estimativaComplexidade": 4,
+   "notas": "lote canone/lotes/freezing.py escrito com fontes da web e ingerido; níveis A, B e R completos",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/cd/franquias-nucleo.test.js › CD-D12 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 10 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo",
+     "data": "2026-12-28"
+    }
+   ],
+   "invariantes": [],
+   "requisitos": [
+    "REQ-CD-D",
+    "REQ-CD-CR-01"
+   ]
+  },
+  {
+   "id": "CD-D13",
+   "programa": "CD",
+   "refPrompt": "D13",
+   "fase": "CD-D",
+   "titulo": "Núcleo canônico de Solo Leveling (web novel de Chugong (principal), webtoon, anime e Ragnarok)",
+   "descricao": "Franquias novas: núcleo canônico: Núcleo canônico de Solo Leveling (web novel de Chugong (principal), webtoon, anime e Ragnarok). Aceite mínimo: cosmologia e origem; linha do tempo com todos os arcos; pelo menos 30 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo.",
+   "categoria": "Franquias novas: núcleo canônico",
+   "tipo": "macrotarefa",
+   "origem": "pedido",
+   "prioridade": "P1",
+   "onda": 2,
+   "legado": [],
+   "dependencias": [
+    "CD-A01"
+   ],
+   "subtarefas": [],
+   "criteriosAceitacao": [
+    "cosmologia e origem; linha do tempo com todos os arcos; pelo menos 30 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo",
+    "Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda"
+   ],
+   "testesObrigatorios": [
+    "tests/cd/franquias-nucleo.test.js › CD-D13 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 30 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo"
+   ],
+   "arquivosAfetados": [
+    "canone/"
+   ],
+   "riscos": [
+    "dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra"
+   ],
+   "migracao": null,
+   "rollback": "reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela",
+   "estimativaComplexidade": 4,
+   "notas": "lote canone/lotes/solo-leveling.py escrito com fontes da web e ingerido; níveis A, B e R completos",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/cd/franquias-nucleo.test.js › CD-D13 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 30 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo",
+     "data": "2026-12-28"
+    }
+   ],
+   "invariantes": [],
+   "requisitos": [
+    "REQ-CD-D",
+    "REQ-CD-CR-01"
+   ]
+  },
+  {
+   "id": "CD-D14",
+   "programa": "CD",
+   "refPrompt": "D14",
+   "fase": "CD-D",
+   "titulo": "Núcleo canônico de One Punch Man (webcomic de ONE e mangá de Yusuke Murata (principal) e anime)",
+   "descricao": "Franquias novas: núcleo canônico: Núcleo canônico de One Punch Man (webcomic de ONE e mangá de Yusuke Murata (principal) e anime). Aceite mínimo: cosmologia e origem; linha do tempo com todos os arcos; pelo menos 50 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo.",
+   "categoria": "Franquias novas: núcleo canônico",
+   "tipo": "macrotarefa",
+   "origem": "pedido",
+   "prioridade": "P1",
+   "onda": 2,
+   "legado": [],
+   "dependencias": [
+    "CD-A01"
+   ],
+   "subtarefas": [],
+   "criteriosAceitacao": [
+    "cosmologia e origem; linha do tempo com todos os arcos; pelo menos 50 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo",
+    "Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda"
+   ],
+   "testesObrigatorios": [
+    "tests/cd/franquias-nucleo.test.js › CD-D14 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 50 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo"
+   ],
+   "arquivosAfetados": [
+    "canone/"
+   ],
+   "riscos": [
+    "dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra"
+   ],
+   "migracao": null,
+   "rollback": "reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela",
+   "estimativaComplexidade": 4,
+   "notas": "lote canone/lotes/one-punch-man.py escrito com fontes da web e ingerido; níveis A, B e R completos",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/cd/franquias-nucleo.test.js › CD-D14 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 50 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo",
+     "data": "2026-12-28"
+    }
+   ],
+   "invariantes": [],
+   "requisitos": [
+    "REQ-CD-D",
+    "REQ-CD-CR-01"
+   ]
+  },
+  {
+   "id": "CD-E01",
+   "programa": "CD",
+   "refPrompt": "E01",
+   "fase": "CD-E",
+   "titulo": "Aprofundar To Love-Ru: personagens nomeados, eventos por arco, continuidades secundárias e glossário",
+   "descricao": "Franquias novas: aprofundamento: Aprofundar To Love-Ru: personagens nomeados, eventos por arco, continuidades secundárias e glossário. Aceite mínimo: cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas.",
+   "categoria": "Franquias novas: aprofundamento",
+   "tipo": "macrotarefa",
+   "origem": "pedido",
+   "prioridade": "P2",
+   "onda": 3,
+   "legado": [],
+   "dependencias": [
+    "CD-D01"
+   ],
+   "subtarefas": [],
+   "criteriosAceitacao": [
+    "cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas",
+    "Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda"
+   ],
+   "testesObrigatorios": [
+    "tests/cd/franquias-aprofundamento.test.js › CD-E01 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas"
+   ],
+   "arquivosAfetados": [
+    "canone/"
+   ],
+   "riscos": [
+    "dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra"
+   ],
+   "migracao": null,
+   "rollback": "reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela",
+   "estimativaComplexidade": 4,
+   "notas": "aprofundamento de to-love-ru: todas as obras como continuidades, nível B completo",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/cd/franquias-aprofundamento.test.js › CD-E01 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas",
+     "data": "2026-12-28"
+    }
+   ],
+   "invariantes": [],
+   "requisitos": [
+    "REQ-CD-E"
+   ]
+  },
+  {
+   "id": "CD-E02",
+   "programa": "CD",
+   "refPrompt": "E02",
+   "fase": "CD-E",
+   "titulo": "Aprofundar Black Lagoon: personagens nomeados, eventos por arco, continuidades secundárias e glossário",
+   "descricao": "Franquias novas: aprofundamento: Aprofundar Black Lagoon: personagens nomeados, eventos por arco, continuidades secundárias e glossário. Aceite mínimo: cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas.",
+   "categoria": "Franquias novas: aprofundamento",
+   "tipo": "macrotarefa",
+   "origem": "pedido",
+   "prioridade": "P2",
+   "onda": 3,
+   "legado": [],
+   "dependencias": [
+    "CD-D02"
+   ],
+   "subtarefas": [],
+   "criteriosAceitacao": [
+    "cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas",
+    "Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda"
+   ],
+   "testesObrigatorios": [
+    "tests/cd/franquias-aprofundamento.test.js › CD-E02 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas"
+   ],
+   "arquivosAfetados": [
+    "canone/"
+   ],
+   "riscos": [
+    "dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra"
+   ],
+   "migracao": null,
+   "rollback": "reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela",
+   "estimativaComplexidade": 4,
+   "notas": "aprofundamento de black-lagoon: todas as obras como continuidades, nível B completo",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/cd/franquias-aprofundamento.test.js › CD-E02 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas",
+     "data": "2026-12-28"
+    }
+   ],
+   "invariantes": [],
+   "requisitos": [
+    "REQ-CD-E"
+   ]
+  },
+  {
+   "id": "CD-E03",
+   "programa": "CD",
+   "refPrompt": "E03",
+   "fase": "CD-E",
+   "titulo": "Aprofundar Black Cat: personagens nomeados, eventos por arco, continuidades secundárias e glossário",
+   "descricao": "Franquias novas: aprofundamento: Aprofundar Black Cat: personagens nomeados, eventos por arco, continuidades secundárias e glossário. Aceite mínimo: cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas.",
+   "categoria": "Franquias novas: aprofundamento",
+   "tipo": "macrotarefa",
+   "origem": "pedido",
+   "prioridade": "P2",
+   "onda": 3,
+   "legado": [],
+   "dependencias": [
+    "CD-D03"
+   ],
+   "subtarefas": [],
+   "criteriosAceitacao": [
+    "cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas",
+    "Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda"
+   ],
+   "testesObrigatorios": [
+    "tests/cd/franquias-aprofundamento.test.js › CD-E03 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas"
+   ],
+   "arquivosAfetados": [
+    "canone/"
+   ],
+   "riscos": [
+    "dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra"
+   ],
+   "migracao": null,
+   "rollback": "reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela",
+   "estimativaComplexidade": 4,
+   "notas": "aprofundamento de black-cat: todas as obras como continuidades, nível B completo",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/cd/franquias-aprofundamento.test.js › CD-E03 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas",
+     "data": "2026-12-28"
+    }
+   ],
+   "invariantes": [],
+   "requisitos": [
+    "REQ-CD-E"
+   ]
+  },
+  {
+   "id": "CD-E04",
+   "programa": "CD",
+   "refPrompt": "E04",
+   "fase": "CD-E",
+   "titulo": "Aprofundar Dance in the Vampire Bund: personagens nomeados, eventos por arco, continuidades secundárias e glossário",
+   "descricao": "Franquias novas: aprofundamento: Aprofundar Dance in the Vampire Bund: personagens nomeados, eventos por arco, continuidades secundárias e glossário. Aceite mínimo: cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas.",
+   "categoria": "Franquias novas: aprofundamento",
+   "tipo": "macrotarefa",
+   "origem": "pedido",
+   "prioridade": "P2",
+   "onda": 3,
+   "legado": [],
+   "dependencias": [
+    "CD-D04"
+   ],
+   "subtarefas": [],
+   "criteriosAceitacao": [
+    "cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas",
+    "Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda"
+   ],
+   "testesObrigatorios": [
+    "tests/cd/franquias-aprofundamento.test.js › CD-E04 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas"
+   ],
+   "arquivosAfetados": [
+    "canone/"
+   ],
+   "riscos": [
+    "dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra"
+   ],
+   "migracao": null,
+   "rollback": "reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela",
+   "estimativaComplexidade": 4,
+   "notas": "aprofundamento de dance-in-the-vampire-bund: todas as obras como continuidades, nível B completo",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/cd/franquias-aprofundamento.test.js › CD-E04 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas",
+     "data": "2026-12-28"
+    }
+   ],
+   "invariantes": [],
+   "requisitos": [
+    "REQ-CD-E"
+   ]
+  },
+  {
+   "id": "CD-E05",
+   "programa": "CD",
+   "refPrompt": "E05",
+   "fase": "CD-E",
+   "titulo": "Aprofundar Ghost in the Shell: personagens nomeados, eventos por arco, continuidades secundárias e glossário",
+   "descricao": "Franquias novas: aprofundamento: Aprofundar Ghost in the Shell: personagens nomeados, eventos por arco, continuidades secundárias e glossário. Aceite mínimo: cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas.",
+   "categoria": "Franquias novas: aprofundamento",
+   "tipo": "macrotarefa",
+   "origem": "pedido",
+   "prioridade": "P2",
+   "onda": 3,
+   "legado": [],
+   "dependencias": [
+    "CD-D05"
+   ],
+   "subtarefas": [],
+   "criteriosAceitacao": [
+    "cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas",
+    "Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda"
+   ],
+   "testesObrigatorios": [
+    "tests/cd/franquias-aprofundamento.test.js › CD-E05 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas"
+   ],
+   "arquivosAfetados": [
+    "canone/"
+   ],
+   "riscos": [
+    "dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra"
+   ],
+   "migracao": null,
+   "rollback": "reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela",
+   "estimativaComplexidade": 4,
+   "notas": "aprofundamento de ghost-in-the-shell: todas as obras como continuidades, nível B completo",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/cd/franquias-aprofundamento.test.js › CD-E05 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas",
+     "data": "2026-12-28"
+    }
+   ],
+   "invariantes": [],
+   "requisitos": [
+    "REQ-CD-E"
+   ]
+  },
+  {
+   "id": "CD-E06",
+   "programa": "CD",
+   "refPrompt": "E06",
+   "fase": "CD-E",
+   "titulo": "Aprofundar KonoSuba: personagens nomeados, eventos por arco, continuidades secundárias e glossário",
+   "descricao": "Franquias novas: aprofundamento: Aprofundar KonoSuba: personagens nomeados, eventos por arco, continuidades secundárias e glossário. Aceite mínimo: cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas.",
+   "categoria": "Franquias novas: aprofundamento",
+   "tipo": "macrotarefa",
+   "origem": "pedido",
+   "prioridade": "P2",
+   "onda": 3,
+   "legado": [],
+   "dependencias": [
+    "CD-D06"
+   ],
+   "subtarefas": [],
+   "criteriosAceitacao": [
+    "cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas",
+    "Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda"
+   ],
+   "testesObrigatorios": [
+    "tests/cd/franquias-aprofundamento.test.js › CD-E06 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas"
+   ],
+   "arquivosAfetados": [
+    "canone/"
+   ],
+   "riscos": [
+    "dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra"
+   ],
+   "migracao": null,
+   "rollback": "reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela",
+   "estimativaComplexidade": 4,
+   "notas": "aprofundamento de konosuba: todas as obras como continuidades, nível B completo",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/cd/franquias-aprofundamento.test.js › CD-E06 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas",
+     "data": "2026-12-28"
+    }
+   ],
+   "invariantes": [],
+   "requisitos": [
+    "REQ-CD-E"
+   ]
+  },
+  {
+   "id": "CD-E07",
+   "programa": "CD",
+   "refPrompt": "E07",
+   "fase": "CD-E",
+   "titulo": "Aprofundar Noblesse: personagens nomeados, eventos por arco, continuidades secundárias e glossário",
+   "descricao": "Franquias novas: aprofundamento: Aprofundar Noblesse: personagens nomeados, eventos por arco, continuidades secundárias e glossário. Aceite mínimo: cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas.",
+   "categoria": "Franquias novas: aprofundamento",
+   "tipo": "macrotarefa",
+   "origem": "pedido",
+   "prioridade": "P2",
+   "onda": 3,
+   "legado": [],
+   "dependencias": [
+    "CD-D07"
+   ],
+   "subtarefas": [],
+   "criteriosAceitacao": [
+    "cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas",
+    "Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda"
+   ],
+   "testesObrigatorios": [
+    "tests/cd/franquias-aprofundamento.test.js › CD-E07 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas"
+   ],
+   "arquivosAfetados": [
+    "canone/"
+   ],
+   "riscos": [
+    "dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra"
+   ],
+   "migracao": null,
+   "rollback": "reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela",
+   "estimativaComplexidade": 4,
+   "notas": "aprofundamento de noblesse: todas as obras como continuidades, nível B completo",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/cd/franquias-aprofundamento.test.js › CD-E07 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas",
+     "data": "2026-12-28"
+    }
+   ],
+   "invariantes": [],
+   "requisitos": [
+    "REQ-CD-E"
+   ]
+  },
+  {
+   "id": "CD-E08",
+   "programa": "CD",
+   "refPrompt": "E08",
+   "fase": "CD-E",
+   "titulo": "Aprofundar DanMachi: personagens nomeados, eventos por arco, continuidades secundárias e glossário",
+   "descricao": "Franquias novas: aprofundamento: Aprofundar DanMachi: personagens nomeados, eventos por arco, continuidades secundárias e glossário. Aceite mínimo: cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas.",
+   "categoria": "Franquias novas: aprofundamento",
+   "tipo": "macrotarefa",
+   "origem": "pedido",
+   "prioridade": "P2",
+   "onda": 3,
+   "legado": [],
+   "dependencias": [
+    "CD-D08"
+   ],
+   "subtarefas": [],
+   "criteriosAceitacao": [
+    "cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas",
+    "Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda"
+   ],
+   "testesObrigatorios": [
+    "tests/cd/franquias-aprofundamento.test.js › CD-E08 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas"
+   ],
+   "arquivosAfetados": [
+    "canone/"
+   ],
+   "riscos": [
+    "dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra"
+   ],
+   "migracao": null,
+   "rollback": "reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela",
+   "estimativaComplexidade": 4,
+   "notas": "aprofundamento de danmachi: todas as obras como continuidades, nível B completo",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/cd/franquias-aprofundamento.test.js › CD-E08 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas",
+     "data": "2026-12-28"
+    }
+   ],
+   "invariantes": [],
+   "requisitos": [
+    "REQ-CD-E"
+   ]
+  },
+  {
+   "id": "CD-E09",
+   "programa": "CD",
+   "refPrompt": "E09",
+   "fase": "CD-E",
+   "titulo": "Aprofundar Tokyo Ghoul: personagens nomeados, eventos por arco, continuidades secundárias e glossário",
+   "descricao": "Franquias novas: aprofundamento: Aprofundar Tokyo Ghoul: personagens nomeados, eventos por arco, continuidades secundárias e glossário. Aceite mínimo: cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas.",
+   "categoria": "Franquias novas: aprofundamento",
+   "tipo": "macrotarefa",
+   "origem": "pedido",
+   "prioridade": "P2",
+   "onda": 3,
+   "legado": [],
+   "dependencias": [
+    "CD-D09"
+   ],
+   "subtarefas": [],
+   "criteriosAceitacao": [
+    "cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas",
+    "Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda"
+   ],
+   "testesObrigatorios": [
+    "tests/cd/franquias-aprofundamento.test.js › CD-E09 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas"
+   ],
+   "arquivosAfetados": [
+    "canone/"
+   ],
+   "riscos": [
+    "dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra"
+   ],
+   "migracao": null,
+   "rollback": "reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela",
+   "estimativaComplexidade": 4,
+   "notas": "aprofundamento de tokyo-ghoul: todas as obras como continuidades, nível B completo",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/cd/franquias-aprofundamento.test.js › CD-E09 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas",
+     "data": "2026-12-28"
+    }
+   ],
+   "invariantes": [],
+   "requisitos": [
+    "REQ-CD-E"
+   ]
+  },
+  {
+   "id": "CD-E10",
+   "programa": "CD",
+   "refPrompt": "E10",
+   "fase": "CD-E",
+   "titulo": "Aprofundar Frieren: personagens nomeados, eventos por arco, continuidades secundárias e glossário",
+   "descricao": "Franquias novas: aprofundamento: Aprofundar Frieren: personagens nomeados, eventos por arco, continuidades secundárias e glossário. Aceite mínimo: cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas.",
+   "categoria": "Franquias novas: aprofundamento",
+   "tipo": "macrotarefa",
+   "origem": "pedido",
+   "prioridade": "P2",
+   "onda": 3,
+   "legado": [],
+   "dependencias": [
+    "CD-D10"
+   ],
+   "subtarefas": [],
+   "criteriosAceitacao": [
+    "cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas",
+    "Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda"
+   ],
+   "testesObrigatorios": [
+    "tests/cd/franquias-aprofundamento.test.js › CD-E10 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas"
+   ],
+   "arquivosAfetados": [
+    "canone/"
+   ],
+   "riscos": [
+    "dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra"
+   ],
+   "migracao": null,
+   "rollback": "reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela",
+   "estimativaComplexidade": 4,
+   "notas": "aprofundamento de frieren: todas as obras como continuidades, nível B completo",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/cd/franquias-aprofundamento.test.js › CD-E10 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas",
+     "data": "2026-12-28"
+    }
+   ],
+   "invariantes": [],
+   "requisitos": [
+    "REQ-CD-E"
+   ]
+  },
+  {
+   "id": "CD-E11",
+   "programa": "CD",
+   "refPrompt": "E11",
+   "fase": "CD-E",
+   "titulo": "Aprofundar Fairy Tail: personagens nomeados, eventos por arco, continuidades secundárias e glossário",
+   "descricao": "Franquias novas: aprofundamento: Aprofundar Fairy Tail: personagens nomeados, eventos por arco, continuidades secundárias e glossário. Aceite mínimo: cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas.",
+   "categoria": "Franquias novas: aprofundamento",
+   "tipo": "macrotarefa",
+   "origem": "pedido",
+   "prioridade": "P2",
+   "onda": 3,
+   "legado": [],
+   "dependencias": [
+    "CD-D11"
+   ],
+   "subtarefas": [],
+   "criteriosAceitacao": [
+    "cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas",
+    "Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda"
+   ],
+   "testesObrigatorios": [
+    "tests/cd/franquias-aprofundamento.test.js › CD-E11 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas"
+   ],
+   "arquivosAfetados": [
+    "canone/"
+   ],
+   "riscos": [
+    "dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra"
+   ],
+   "migracao": null,
+   "rollback": "reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela",
+   "estimativaComplexidade": 4,
+   "notas": "aprofundamento de fairy-tail: todas as obras como continuidades, nível B completo",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/cd/franquias-aprofundamento.test.js › CD-E11 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas",
+     "data": "2026-12-28"
+    }
+   ],
+   "invariantes": [],
+   "requisitos": [
+    "REQ-CD-E"
+   ]
+  },
+  {
+   "id": "CD-E12",
+   "programa": "CD",
+   "refPrompt": "E12",
+   "fase": "CD-E",
+   "titulo": "Aprofundar Freezing: personagens nomeados, eventos por arco, continuidades secundárias e glossário",
+   "descricao": "Franquias novas: aprofundamento: Aprofundar Freezing: personagens nomeados, eventos por arco, continuidades secundárias e glossário. Aceite mínimo: cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas.",
+   "categoria": "Franquias novas: aprofundamento",
+   "tipo": "macrotarefa",
+   "origem": "pedido",
+   "prioridade": "P2",
+   "onda": 3,
+   "legado": [],
+   "dependencias": [
+    "CD-D12"
+   ],
+   "subtarefas": [],
+   "criteriosAceitacao": [
+    "cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas",
+    "Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda"
+   ],
+   "testesObrigatorios": [
+    "tests/cd/franquias-aprofundamento.test.js › CD-E12 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas"
+   ],
+   "arquivosAfetados": [
+    "canone/"
+   ],
+   "riscos": [
+    "dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra"
+   ],
+   "migracao": null,
+   "rollback": "reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela",
+   "estimativaComplexidade": 4,
+   "notas": "aprofundamento de freezing: todas as obras como continuidades, nível B completo",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/cd/franquias-aprofundamento.test.js › CD-E12 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas",
+     "data": "2026-12-28"
+    }
+   ],
+   "invariantes": [],
+   "requisitos": [
+    "REQ-CD-E"
+   ]
+  },
+  {
+   "id": "CD-E13",
+   "programa": "CD",
+   "refPrompt": "E13",
+   "fase": "CD-E",
+   "titulo": "Aprofundar Solo Leveling: personagens nomeados, eventos por arco, continuidades secundárias e glossário",
+   "descricao": "Franquias novas: aprofundamento: Aprofundar Solo Leveling: personagens nomeados, eventos por arco, continuidades secundárias e glossário. Aceite mínimo: cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas.",
+   "categoria": "Franquias novas: aprofundamento",
+   "tipo": "macrotarefa",
+   "origem": "pedido",
+   "prioridade": "P2",
+   "onda": 3,
+   "legado": [],
+   "dependencias": [
+    "CD-D13"
+   ],
+   "subtarefas": [],
+   "criteriosAceitacao": [
+    "cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas",
+    "Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda"
+   ],
+   "testesObrigatorios": [
+    "tests/cd/franquias-aprofundamento.test.js › CD-E13 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas"
+   ],
+   "arquivosAfetados": [
+    "canone/"
+   ],
+   "riscos": [
+    "dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra"
+   ],
+   "migracao": null,
+   "rollback": "reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela",
+   "estimativaComplexidade": 4,
+   "notas": "aprofundamento de solo-leveling: todas as obras como continuidades, nível B completo",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/cd/franquias-aprofundamento.test.js › CD-E13 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas",
+     "data": "2026-12-28"
+    }
+   ],
+   "invariantes": [],
+   "requisitos": [
+    "REQ-CD-E"
+   ]
+  },
+  {
+   "id": "CD-E14",
+   "programa": "CD",
+   "refPrompt": "E14",
+   "fase": "CD-E",
+   "titulo": "Aprofundar One Punch Man: personagens nomeados, eventos por arco, continuidades secundárias e glossário",
+   "descricao": "Franquias novas: aprofundamento: Aprofundar One Punch Man: personagens nomeados, eventos por arco, continuidades secundárias e glossário. Aceite mínimo: cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas.",
+   "categoria": "Franquias novas: aprofundamento",
+   "tipo": "macrotarefa",
+   "origem": "pedido",
+   "prioridade": "P2",
+   "onda": 3,
+   "legado": [],
+   "dependencias": [
+    "CD-D14"
+   ],
+   "subtarefas": [],
+   "criteriosAceitacao": [
+    "cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas",
+    "Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda"
+   ],
+   "testesObrigatorios": [
+    "tests/cd/franquias-aprofundamento.test.js › CD-E14 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas"
+   ],
+   "arquivosAfetados": [
+    "canone/"
+   ],
+   "riscos": [
+    "dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra"
+   ],
+   "migracao": null,
+   "rollback": "reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela",
+   "estimativaComplexidade": 4,
+   "notas": "aprofundamento de one-punch-man: todas as obras como continuidades, nível B completo",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/cd/franquias-aprofundamento.test.js › CD-E14 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas",
+     "data": "2026-12-28"
+    }
+   ],
+   "invariantes": [],
+   "requisitos": [
+    "REQ-CD-E"
+   ]
+  },
+  {
+   "id": "CD-M01",
+   "programa": "CD",
+   "refPrompt": "M01",
+   "fase": "CD-M",
+   "titulo": "Revisar prison-school: todas as mídias (mangá, anime, filmes, novels, jogos) como continuidades, pelo menos três fontes e as 12 regras do mundo",
+   "descricao": "Revisão das franquias existentes: Revisar prison-school: todas as mídias (mangá, anime, filmes, novels, jogos) como continuidades, pelo menos três fontes e as 12 regras do mundo. Aceite mínimo: toda obra conhecida registrada como continuidade com eventos ou sem divergência registrada; três ou mais fontes; nível R.",
+   "categoria": "Revisão das franquias existentes",
+   "tipo": "macrotarefa",
+   "origem": "pedido",
+   "prioridade": "P2",
+   "onda": 2,
+   "legado": [],
+   "dependencias": [
+    "CD-A01"
+   ],
+   "subtarefas": [],
+   "criteriosAceitacao": [
+    "toda obra conhecida registrada como continuidade com eventos ou sem divergência registrada; três ou mais fontes; nível R",
+    "Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda"
+   ],
+   "testesObrigatorios": [
+    "tests/cd/revisao.test.js › CD-M01 toda obra conhecida registrada como continuidade com eventos ou sem divergência registrada; três ou mais fontes; nível R"
+   ],
+   "arquivosAfetados": [
+    "canone/"
+   ],
+   "riscos": [
+    "dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra"
+   ],
+   "migracao": null,
+   "rollback": "reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela",
+   "estimativaComplexidade": 3,
+   "notas": "prison-school revisada: obras com continuidade, 4 fontes, nível R; nível A segue em 16 de 20 personagens",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/cd/revisao.test.js › CD-M01 toda obra conhecida registrada como continuidade com eventos ou sem divergência registrada; três ou mais fontes; nível R",
+     "data": "2026-12-28"
+    }
+   ],
+   "invariantes": [],
+   "requisitos": [
+    "REQ-CD-M",
+    "REQ-CD-CR-03"
+   ]
+  },
+  {
+   "id": "CD-M02",
+   "programa": "CD",
+   "refPrompt": "M02",
+   "fase": "CD-M",
+   "titulo": "Revisar chobits: todas as mídias (mangá, anime, filmes, novels, jogos) como continuidades, pelo menos três fontes e as 12 regras do mundo",
+   "descricao": "Revisão das franquias existentes: Revisar chobits: todas as mídias (mangá, anime, filmes, novels, jogos) como continuidades, pelo menos três fontes e as 12 regras do mundo. Aceite mínimo: toda obra conhecida registrada como continuidade com eventos ou sem divergência registrada; três ou mais fontes; nível R.",
+   "categoria": "Revisão das franquias existentes",
+   "tipo": "macrotarefa",
+   "origem": "pedido",
+   "prioridade": "P2",
+   "onda": 2,
+   "legado": [],
+   "dependencias": [
+    "CD-A01"
+   ],
+   "subtarefas": [],
+   "criteriosAceitacao": [
+    "toda obra conhecida registrada como continuidade com eventos ou sem divergência registrada; três ou mais fontes; nível R",
+    "Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda"
+   ],
+   "testesObrigatorios": [
+    "tests/cd/revisao.test.js › CD-M02 toda obra conhecida registrada como continuidade com eventos ou sem divergência registrada; três ou mais fontes; nível R"
+   ],
+   "arquivosAfetados": [
+    "canone/"
+   ],
+   "riscos": [
+    "dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra"
+   ],
+   "migracao": null,
+   "rollback": "reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela",
+   "estimativaComplexidade": 3,
+   "notas": "chobits revisada: fonte japonesa somada (3 fontes), jogo e OVA registrados; nível A segue em 17 de 20 personagens, que é o que a fonte nomeia",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/cd/revisao.test.js › CD-M02 toda obra conhecida registrada como continuidade com eventos ou sem divergência registrada; três ou mais fontes; nível R",
+     "data": "2026-12-28"
+    }
+   ],
+   "invariantes": [],
+   "requisitos": [
+    "REQ-CD-M",
+    "REQ-CD-CR-03"
+   ]
+  },
+  {
+   "id": "CD-M03",
+   "programa": "CD",
+   "refPrompt": "M03",
+   "fase": "CD-M",
+   "titulo": "Revisar kenichi: todas as mídias (mangá, anime, filmes, novels, jogos) como continuidades, pelo menos três fontes e as 12 regras do mundo",
+   "descricao": "Revisão das franquias existentes: Revisar kenichi: todas as mídias (mangá, anime, filmes, novels, jogos) como continuidades, pelo menos três fontes e as 12 regras do mundo. Aceite mínimo: toda obra conhecida registrada como continuidade com eventos ou sem divergência registrada; três ou mais fontes; nível R.",
+   "categoria": "Revisão das franquias existentes",
+   "tipo": "macrotarefa",
+   "origem": "pedido",
+   "prioridade": "P2",
+   "onda": 2,
+   "legado": [],
+   "dependencias": [
+    "CD-A01"
+   ],
+   "subtarefas": [],
+   "criteriosAceitacao": [
+    "toda obra conhecida registrada como continuidade com eventos ou sem divergência registrada; três ou mais fontes; nível R",
+    "Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda"
+   ],
+   "testesObrigatorios": [
+    "tests/cd/revisao.test.js › CD-M03 toda obra conhecida registrada como continuidade com eventos ou sem divergência registrada; três ou mais fontes; nível R"
+   ],
+   "arquivosAfetados": [
+    "canone/"
+   ],
+   "riscos": [
+    "dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra"
+   ],
+   "migracao": null,
+   "rollback": "reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela",
+   "estimativaComplexidade": 3,
+   "notas": "kenichi revisada: obras com continuidade, três ou mais fontes e nível R",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/cd/revisao.test.js › CD-M03 toda obra conhecida registrada como continuidade com eventos ou sem divergência registrada; três ou mais fontes; nível R",
+     "data": "2026-12-28"
+    }
+   ],
+   "invariantes": [],
+   "requisitos": [
+    "REQ-CD-M",
+    "REQ-CD-CR-03"
+   ]
+  },
+  {
+   "id": "CD-M04",
+   "programa": "CD",
+   "refPrompt": "M04",
+   "fase": "CD-M",
+   "titulo": "Revisar pokemon: todas as mídias (mangá, anime, filmes, novels, jogos) como continuidades, pelo menos três fontes e as 12 regras do mundo",
+   "descricao": "Revisão das franquias existentes: Revisar pokemon: todas as mídias (mangá, anime, filmes, novels, jogos) como continuidades, pelo menos três fontes e as 12 regras do mundo. Aceite mínimo: toda obra conhecida registrada como continuidade com eventos ou sem divergência registrada; três ou mais fontes; nível R.",
+   "categoria": "Revisão das franquias existentes",
+   "tipo": "macrotarefa",
+   "origem": "pedido",
+   "prioridade": "P2",
+   "onda": 2,
+   "legado": [],
+   "dependencias": [
+    "CD-A01"
+   ],
+   "subtarefas": [],
+   "criteriosAceitacao": [
+    "toda obra conhecida registrada como continuidade com eventos ou sem divergência registrada; três ou mais fontes; nível R",
+    "Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda"
+   ],
+   "testesObrigatorios": [
+    "tests/cd/revisao.test.js › CD-M04 toda obra conhecida registrada como continuidade com eventos ou sem divergência registrada; três ou mais fontes; nível R"
+   ],
+   "arquivosAfetados": [
+    "canone/"
+   ],
+   "riscos": [
+    "dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra"
+   ],
+   "migracao": null,
+   "rollback": "reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela",
+   "estimativaComplexidade": 3,
+   "notas": "pokemon revisada: obras com continuidade, três ou mais fontes e nível R",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/cd/revisao.test.js › CD-M04 toda obra conhecida registrada como continuidade com eventos ou sem divergência registrada; três ou mais fontes; nível R",
+     "data": "2026-12-28"
+    }
+   ],
+   "invariantes": [],
+   "requisitos": [
+    "REQ-CD-M",
+    "REQ-CD-CR-03"
+   ]
+  },
+  {
+   "id": "CD-M05",
+   "programa": "CD",
+   "refPrompt": "M05",
+   "fase": "CD-M",
+   "titulo": "Revisar sekirei: todas as mídias (mangá, anime, filmes, novels, jogos) como continuidades, pelo menos três fontes e as 12 regras do mundo",
+   "descricao": "Revisão das franquias existentes: Revisar sekirei: todas as mídias (mangá, anime, filmes, novels, jogos) como continuidades, pelo menos três fontes e as 12 regras do mundo. Aceite mínimo: toda obra conhecida registrada como continuidade com eventos ou sem divergência registrada; três ou mais fontes; nível R.",
+   "categoria": "Revisão das franquias existentes",
+   "tipo": "macrotarefa",
+   "origem": "pedido",
+   "prioridade": "P2",
+   "onda": 2,
+   "legado": [],
+   "dependencias": [
+    "CD-A01"
+   ],
+   "subtarefas": [],
+   "criteriosAceitacao": [
+    "toda obra conhecida registrada como continuidade com eventos ou sem divergência registrada; três ou mais fontes; nível R",
+    "Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda"
+   ],
+   "testesObrigatorios": [
+    "tests/cd/revisao.test.js › CD-M05 toda obra conhecida registrada como continuidade com eventos ou sem divergência registrada; três ou mais fontes; nível R"
+   ],
+   "arquivosAfetados": [
+    "canone/"
+   ],
+   "riscos": [
+    "dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra"
+   ],
+   "migracao": null,
+   "rollback": "reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela",
+   "estimativaComplexidade": 3,
+   "notas": "sekirei revisada: obras com continuidade, três ou mais fontes e nível R",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/cd/revisao.test.js › CD-M05 toda obra conhecida registrada como continuidade com eventos ou sem divergência registrada; três ou mais fontes; nível R",
+     "data": "2026-12-28"
+    }
+   ],
+   "invariantes": [],
+   "requisitos": [
+    "REQ-CD-M",
+    "REQ-CD-CR-03"
+   ]
+  },
+  {
+   "id": "CD-M06",
+   "programa": "CD",
+   "refPrompt": "M06",
+   "fase": "CD-M",
+   "titulo": "Revisar spy-x-family: todas as mídias (mangá, anime, filmes, novels, jogos) como continuidades, pelo menos três fontes e as 12 regras do mundo",
+   "descricao": "Revisão das franquias existentes: Revisar spy-x-family: todas as mídias (mangá, anime, filmes, novels, jogos) como continuidades, pelo menos três fontes e as 12 regras do mundo. Aceite mínimo: toda obra conhecida registrada como continuidade com eventos ou sem divergência registrada; três ou mais fontes; nível R.",
+   "categoria": "Revisão das franquias existentes",
+   "tipo": "macrotarefa",
+   "origem": "pedido",
+   "prioridade": "P2",
+   "onda": 2,
+   "legado": [],
+   "dependencias": [
+    "CD-A01"
+   ],
+   "subtarefas": [],
+   "criteriosAceitacao": [
+    "toda obra conhecida registrada como continuidade com eventos ou sem divergência registrada; três ou mais fontes; nível R",
+    "Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda"
+   ],
+   "testesObrigatorios": [
+    "tests/cd/revisao.test.js › CD-M06 toda obra conhecida registrada como continuidade com eventos ou sem divergência registrada; três ou mais fontes; nível R"
+   ],
+   "arquivosAfetados": [
+    "canone/"
+   ],
+   "riscos": [
+    "dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra"
+   ],
+   "migracao": null,
+   "rollback": "reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela",
+   "estimativaComplexidade": 3,
+   "notas": "spy-x-family revisada: obras com continuidade, três ou mais fontes e nível R",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/cd/revisao.test.js › CD-M06 toda obra conhecida registrada como continuidade com eventos ou sem divergência registrada; três ou mais fontes; nível R",
+     "data": "2026-12-28"
+    }
+   ],
+   "invariantes": [],
+   "requisitos": [
+    "REQ-CD-M",
+    "REQ-CD-CR-03"
+   ]
+  },
+  {
+   "id": "CD-M07",
+   "programa": "CD",
+   "refPrompt": "M07",
+   "fase": "CD-M",
+   "titulo": "Revisar hells-paradise: todas as mídias (mangá, anime, filmes, novels, jogos) como continuidades, pelo menos três fontes e as 12 regras do mundo",
+   "descricao": "Revisão das franquias existentes: Revisar hells-paradise: todas as mídias (mangá, anime, filmes, novels, jogos) como continuidades, pelo menos três fontes e as 12 regras do mundo. Aceite mínimo: toda obra conhecida registrada como continuidade com eventos ou sem divergência registrada; três ou mais fontes; nível R.",
+   "categoria": "Revisão das franquias existentes",
+   "tipo": "macrotarefa",
+   "origem": "pedido",
+   "prioridade": "P2",
+   "onda": 2,
+   "legado": [],
+   "dependencias": [
+    "CD-A01"
+   ],
+   "subtarefas": [],
+   "criteriosAceitacao": [
+    "toda obra conhecida registrada como continuidade com eventos ou sem divergência registrada; três ou mais fontes; nível R",
+    "Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda"
+   ],
+   "testesObrigatorios": [
+    "tests/cd/revisao.test.js › CD-M07 toda obra conhecida registrada como continuidade com eventos ou sem divergência registrada; três ou mais fontes; nível R"
+   ],
+   "arquivosAfetados": [
+    "canone/"
+   ],
+   "riscos": [
+    "dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra"
+   ],
+   "migracao": null,
+   "rollback": "reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela",
+   "estimativaComplexidade": 3,
+   "notas": "hells-paradise revisada: obras com continuidade, três ou mais fontes e nível R",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/cd/revisao.test.js › CD-M07 toda obra conhecida registrada como continuidade com eventos ou sem divergência registrada; três ou mais fontes; nível R",
+     "data": "2026-12-28"
+    }
+   ],
+   "invariantes": [],
+   "requisitos": [
+    "REQ-CD-M",
+    "REQ-CD-CR-03"
+   ]
+  },
+  {
+   "id": "CD-M08",
+   "programa": "CD",
+   "refPrompt": "M08",
+   "fase": "CD-M",
+   "titulo": "Revisar cowboy-bebop: todas as mídias (mangá, anime, filmes, novels, jogos) como continuidades, pelo menos três fontes e as 12 regras do mundo",
+   "descricao": "Revisão das franquias existentes: Revisar cowboy-bebop: todas as mídias (mangá, anime, filmes, novels, jogos) como continuidades, pelo menos três fontes e as 12 regras do mundo. Aceite mínimo: toda obra conhecida registrada como continuidade com eventos ou sem divergência registrada; três ou mais fontes; nível R.",
+   "categoria": "Revisão das franquias existentes",
+   "tipo": "macrotarefa",
+   "origem": "pedido",
+   "prioridade": "P2",
+   "onda": 2,
+   "legado": [],
+   "dependencias": [
+    "CD-A01"
+   ],
+   "subtarefas": [],
+   "criteriosAceitacao": [
+    "toda obra conhecida registrada como continuidade com eventos ou sem divergência registrada; três ou mais fontes; nível R",
+    "Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda"
+   ],
+   "testesObrigatorios": [
+    "tests/cd/revisao.test.js › CD-M08 toda obra conhecida registrada como continuidade com eventos ou sem divergência registrada; três ou mais fontes; nível R"
+   ],
+   "arquivosAfetados": [
+    "canone/"
+   ],
+   "riscos": [
+    "dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra"
+   ],
+   "migracao": null,
+   "rollback": "reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela",
+   "estimativaComplexidade": 3,
+   "notas": "cowboy-bebop revisada: obras com continuidade, três ou mais fontes e nível R",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/cd/revisao.test.js › CD-M08 toda obra conhecida registrada como continuidade com eventos ou sem divergência registrada; três ou mais fontes; nível R",
+     "data": "2026-12-28"
+    }
+   ],
+   "invariantes": [],
+   "requisitos": [
+    "REQ-CD-M",
+    "REQ-CD-CR-03"
+   ]
+  },
+  {
+   "id": "CD-M09",
+   "programa": "CD",
+   "refPrompt": "M09",
+   "fase": "CD-M",
+   "titulo": "Revisar rosario-vampire: todas as mídias (mangá, anime, filmes, novels, jogos) como continuidades, pelo menos três fontes e as 12 regras do mundo",
+   "descricao": "Revisão das franquias existentes: Revisar rosario-vampire: todas as mídias (mangá, anime, filmes, novels, jogos) como continuidades, pelo menos três fontes e as 12 regras do mundo. Aceite mínimo: toda obra conhecida registrada como continuidade com eventos ou sem divergência registrada; três ou mais fontes; nível R.",
+   "categoria": "Revisão das franquias existentes",
+   "tipo": "macrotarefa",
+   "origem": "pedido",
+   "prioridade": "P2",
+   "onda": 2,
+   "legado": [],
+   "dependencias": [
+    "CD-A01"
+   ],
+   "subtarefas": [],
+   "criteriosAceitacao": [
+    "toda obra conhecida registrada como continuidade com eventos ou sem divergência registrada; três ou mais fontes; nível R",
+    "Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda"
+   ],
+   "testesObrigatorios": [
+    "tests/cd/revisao.test.js › CD-M09 toda obra conhecida registrada como continuidade com eventos ou sem divergência registrada; três ou mais fontes; nível R"
+   ],
+   "arquivosAfetados": [
+    "canone/"
+   ],
+   "riscos": [
+    "dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra"
+   ],
+   "migracao": null,
+   "rollback": "reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela",
+   "estimativaComplexidade": 3,
+   "notas": "rosario-vampire revisada: obras com continuidade, três ou mais fontes e nível R",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/cd/revisao.test.js › CD-M09 toda obra conhecida registrada como continuidade com eventos ou sem divergência registrada; três ou mais fontes; nível R",
+     "data": "2026-12-28"
+    }
+   ],
+   "invariantes": [],
+   "requisitos": [
+    "REQ-CD-M",
+    "REQ-CD-CR-03"
+   ]
+  },
+  {
+   "id": "CD-M10",
+   "programa": "CD",
+   "refPrompt": "M10",
+   "fase": "CD-M",
+   "titulo": "Revisar hunter-x-hunter: todas as mídias (mangá, anime, filmes, novels, jogos) como continuidades, pelo menos três fontes e as 12 regras do mundo",
+   "descricao": "Revisão das franquias existentes: Revisar hunter-x-hunter: todas as mídias (mangá, anime, filmes, novels, jogos) como continuidades, pelo menos três fontes e as 12 regras do mundo. Aceite mínimo: toda obra conhecida registrada como continuidade com eventos ou sem divergência registrada; três ou mais fontes; nível R.",
+   "categoria": "Revisão das franquias existentes",
+   "tipo": "macrotarefa",
+   "origem": "pedido",
+   "prioridade": "P2",
+   "onda": 2,
+   "legado": [],
+   "dependencias": [
+    "CD-A01"
+   ],
+   "subtarefas": [],
+   "criteriosAceitacao": [
+    "toda obra conhecida registrada como continuidade com eventos ou sem divergência registrada; três ou mais fontes; nível R",
+    "Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda"
+   ],
+   "testesObrigatorios": [
+    "tests/cd/revisao.test.js › CD-M10 toda obra conhecida registrada como continuidade com eventos ou sem divergência registrada; três ou mais fontes; nível R"
+   ],
+   "arquivosAfetados": [
+    "canone/"
+   ],
+   "riscos": [
+    "dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra"
+   ],
+   "migracao": null,
+   "rollback": "reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela",
+   "estimativaComplexidade": 3,
+   "notas": "hunter-x-hunter revisada: obras com continuidade, três ou mais fontes e nível R",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/cd/revisao.test.js › CD-M10 toda obra conhecida registrada como continuidade com eventos ou sem divergência registrada; três ou mais fontes; nível R",
+     "data": "2026-12-28"
+    }
+   ],
+   "invariantes": [],
+   "requisitos": [
+    "REQ-CD-M",
+    "REQ-CD-CR-03"
+   ]
+  },
+  {
+   "id": "CD-M11",
+   "programa": "CD",
+   "refPrompt": "M11",
+   "fase": "CD-M",
+   "titulo": "Revisar akame-ga-kill: todas as mídias (mangá, anime, filmes, novels, jogos) como continuidades, pelo menos três fontes e as 12 regras do mundo",
+   "descricao": "Revisão das franquias existentes: Revisar akame-ga-kill: todas as mídias (mangá, anime, filmes, novels, jogos) como continuidades, pelo menos três fontes e as 12 regras do mundo. Aceite mínimo: toda obra conhecida registrada como continuidade com eventos ou sem divergência registrada; três ou mais fontes; nível R.",
+   "categoria": "Revisão das franquias existentes",
+   "tipo": "macrotarefa",
+   "origem": "pedido",
+   "prioridade": "P2",
+   "onda": 2,
+   "legado": [],
+   "dependencias": [
+    "CD-A01"
+   ],
+   "subtarefas": [],
+   "criteriosAceitacao": [
+    "toda obra conhecida registrada como continuidade com eventos ou sem divergência registrada; três ou mais fontes; nível R",
+    "Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda"
+   ],
+   "testesObrigatorios": [
+    "tests/cd/revisao.test.js › CD-M11 toda obra conhecida registrada como continuidade com eventos ou sem divergência registrada; três ou mais fontes; nível R"
+   ],
+   "arquivosAfetados": [
+    "canone/"
+   ],
+   "riscos": [
+    "dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra"
+   ],
+   "migracao": null,
+   "rollback": "reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela",
+   "estimativaComplexidade": 3,
+   "notas": "akame-ga-kill revisada: obras com continuidade, três ou mais fontes e nível R",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/cd/revisao.test.js › CD-M11 toda obra conhecida registrada como continuidade com eventos ou sem divergência registrada; três ou mais fontes; nível R",
+     "data": "2026-12-28"
+    }
+   ],
+   "invariantes": [],
+   "requisitos": [
+    "REQ-CD-M",
+    "REQ-CD-CR-03"
+   ]
+  },
+  {
+   "id": "CD-M12",
+   "programa": "CD",
+   "refPrompt": "M12",
+   "fase": "CD-M",
+   "titulo": "Revisar fullmetal-alchemist: todas as mídias (mangá, anime, filmes, novels, jogos) como continuidades, pelo menos três fontes e as 12 regras do mundo",
+   "descricao": "Revisão das franquias existentes: Revisar fullmetal-alchemist: todas as mídias (mangá, anime, filmes, novels, jogos) como continuidades, pelo menos três fontes e as 12 regras do mundo. Aceite mínimo: toda obra conhecida registrada como continuidade com eventos ou sem divergência registrada; três ou mais fontes; nível R.",
+   "categoria": "Revisão das franquias existentes",
+   "tipo": "macrotarefa",
+   "origem": "pedido",
+   "prioridade": "P2",
+   "onda": 2,
+   "legado": [],
+   "dependencias": [
+    "CD-A01"
+   ],
+   "subtarefas": [],
+   "criteriosAceitacao": [
+    "toda obra conhecida registrada como continuidade com eventos ou sem divergência registrada; três ou mais fontes; nível R",
+    "Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda"
+   ],
+   "testesObrigatorios": [
+    "tests/cd/revisao.test.js › CD-M12 toda obra conhecida registrada como continuidade com eventos ou sem divergência registrada; três ou mais fontes; nível R"
+   ],
+   "arquivosAfetados": [
+    "canone/"
+   ],
+   "riscos": [
+    "dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra"
+   ],
+   "migracao": null,
+   "rollback": "reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela",
+   "estimativaComplexidade": 3,
+   "notas": "fullmetal-alchemist revisada: obras com continuidade, três ou mais fontes e nível R",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/cd/revisao.test.js › CD-M12 toda obra conhecida registrada como continuidade com eventos ou sem divergência registrada; três ou mais fontes; nível R",
+     "data": "2026-12-28"
+    }
+   ],
+   "invariantes": [],
+   "requisitos": [
+    "REQ-CD-M",
+    "REQ-CD-CR-03"
+   ]
+  },
+  {
+   "id": "CD-M13",
+   "programa": "CD",
+   "refPrompt": "M13",
+   "fase": "CD-M",
+   "titulo": "Revisar my-hero-academia: todas as mídias (mangá, anime, filmes, novels, jogos) como continuidades, pelo menos três fontes e as 12 regras do mundo",
+   "descricao": "Revisão das franquias existentes: Revisar my-hero-academia: todas as mídias (mangá, anime, filmes, novels, jogos) como continuidades, pelo menos três fontes e as 12 regras do mundo. Aceite mínimo: toda obra conhecida registrada como continuidade com eventos ou sem divergência registrada; três ou mais fontes; nível R.",
+   "categoria": "Revisão das franquias existentes",
+   "tipo": "macrotarefa",
+   "origem": "pedido",
+   "prioridade": "P2",
+   "onda": 2,
+   "legado": [],
+   "dependencias": [
+    "CD-A01"
+   ],
+   "subtarefas": [],
+   "criteriosAceitacao": [
+    "toda obra conhecida registrada como continuidade com eventos ou sem divergência registrada; três ou mais fontes; nível R",
+    "Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda"
+   ],
+   "testesObrigatorios": [
+    "tests/cd/revisao.test.js › CD-M13 toda obra conhecida registrada como continuidade com eventos ou sem divergência registrada; três ou mais fontes; nível R"
+   ],
+   "arquivosAfetados": [
+    "canone/"
+   ],
+   "riscos": [
+    "dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra"
+   ],
+   "migracao": null,
+   "rollback": "reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela",
+   "estimativaComplexidade": 3,
+   "notas": "my-hero-academia revisada: obras com continuidade, três ou mais fontes e nível R",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/cd/revisao.test.js › CD-M13 toda obra conhecida registrada como continuidade com eventos ou sem divergência registrada; três ou mais fontes; nível R",
+     "data": "2026-12-28"
+    }
+   ],
+   "invariantes": [],
+   "requisitos": [
+    "REQ-CD-M",
+    "REQ-CD-CR-03"
+   ]
+  },
+  {
+   "id": "CD-M14",
+   "programa": "CD",
+   "refPrompt": "M14",
+   "fase": "CD-M",
+   "titulo": "Revisar code-geass: todas as mídias (mangá, anime, filmes, novels, jogos) como continuidades, pelo menos três fontes e as 12 regras do mundo",
+   "descricao": "Revisão das franquias existentes: Revisar code-geass: todas as mídias (mangá, anime, filmes, novels, jogos) como continuidades, pelo menos três fontes e as 12 regras do mundo. Aceite mínimo: toda obra conhecida registrada como continuidade com eventos ou sem divergência registrada; três ou mais fontes; nível R.",
+   "categoria": "Revisão das franquias existentes",
+   "tipo": "macrotarefa",
+   "origem": "pedido",
+   "prioridade": "P2",
+   "onda": 2,
+   "legado": [],
+   "dependencias": [
+    "CD-A01"
+   ],
+   "subtarefas": [],
+   "criteriosAceitacao": [
+    "toda obra conhecida registrada como continuidade com eventos ou sem divergência registrada; três ou mais fontes; nível R",
+    "Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda"
+   ],
+   "testesObrigatorios": [
+    "tests/cd/revisao.test.js › CD-M14 toda obra conhecida registrada como continuidade com eventos ou sem divergência registrada; três ou mais fontes; nível R"
+   ],
+   "arquivosAfetados": [
+    "canone/"
+   ],
+   "riscos": [
+    "dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra"
+   ],
+   "migracao": null,
+   "rollback": "reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela",
+   "estimativaComplexidade": 3,
+   "notas": "code-geass revisada: obras com continuidade, três ou mais fontes e nível R",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/cd/revisao.test.js › CD-M14 toda obra conhecida registrada como continuidade com eventos ou sem divergência registrada; três ou mais fontes; nível R",
+     "data": "2026-12-28"
+    }
+   ],
+   "invariantes": [],
+   "requisitos": [
+    "REQ-CD-M",
+    "REQ-CD-CR-03"
+   ]
+  },
+  {
+   "id": "CD-M15",
+   "programa": "CD",
+   "refPrompt": "M15",
+   "fase": "CD-M",
+   "titulo": "Revisar mushoku-tensei: todas as mídias (mangá, anime, filmes, novels, jogos) como continuidades, pelo menos três fontes e as 12 regras do mundo",
+   "descricao": "Revisão das franquias existentes: Revisar mushoku-tensei: todas as mídias (mangá, anime, filmes, novels, jogos) como continuidades, pelo menos três fontes e as 12 regras do mundo. Aceite mínimo: toda obra conhecida registrada como continuidade com eventos ou sem divergência registrada; três ou mais fontes; nível R.",
+   "categoria": "Revisão das franquias existentes",
+   "tipo": "macrotarefa",
+   "origem": "pedido",
+   "prioridade": "P2",
+   "onda": 2,
+   "legado": [],
+   "dependencias": [
+    "CD-A01"
+   ],
+   "subtarefas": [],
+   "criteriosAceitacao": [
+    "toda obra conhecida registrada como continuidade com eventos ou sem divergência registrada; três ou mais fontes; nível R",
+    "Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda"
+   ],
+   "testesObrigatorios": [
+    "tests/cd/revisao.test.js › CD-M15 toda obra conhecida registrada como continuidade com eventos ou sem divergência registrada; três ou mais fontes; nível R"
+   ],
+   "arquivosAfetados": [
+    "canone/"
+   ],
+   "riscos": [
+    "dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra"
+   ],
+   "migracao": null,
+   "rollback": "reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela",
+   "estimativaComplexidade": 3,
+   "notas": "mushoku-tensei revisada: obras com continuidade, três ou mais fontes e nível R",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/cd/revisao.test.js › CD-M15 toda obra conhecida registrada como continuidade com eventos ou sem divergência registrada; três ou mais fontes; nível R",
+     "data": "2026-12-28"
+    }
+   ],
+   "invariantes": [],
+   "requisitos": [
+    "REQ-CD-M",
+    "REQ-CD-CR-03"
+   ]
+  },
+  {
+   "id": "CD-M16",
+   "programa": "CD",
+   "refPrompt": "M16",
+   "fase": "CD-M",
+   "titulo": "Revisar jujutsu-kaisen: todas as mídias (mangá, anime, filmes, novels, jogos) como continuidades, pelo menos três fontes e as 12 regras do mundo",
+   "descricao": "Revisão das franquias existentes: Revisar jujutsu-kaisen: todas as mídias (mangá, anime, filmes, novels, jogos) como continuidades, pelo menos três fontes e as 12 regras do mundo. Aceite mínimo: toda obra conhecida registrada como continuidade com eventos ou sem divergência registrada; três ou mais fontes; nível R.",
+   "categoria": "Revisão das franquias existentes",
+   "tipo": "macrotarefa",
+   "origem": "pedido",
+   "prioridade": "P2",
+   "onda": 2,
+   "legado": [],
+   "dependencias": [
+    "CD-A01"
+   ],
+   "subtarefas": [],
+   "criteriosAceitacao": [
+    "toda obra conhecida registrada como continuidade com eventos ou sem divergência registrada; três ou mais fontes; nível R",
+    "Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda"
+   ],
+   "testesObrigatorios": [
+    "tests/cd/revisao.test.js › CD-M16 toda obra conhecida registrada como continuidade com eventos ou sem divergência registrada; três ou mais fontes; nível R"
+   ],
+   "arquivosAfetados": [
+    "canone/"
+   ],
+   "riscos": [
+    "dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra"
+   ],
+   "migracao": null,
+   "rollback": "reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela",
+   "estimativaComplexidade": 3,
+   "notas": "jujutsu-kaisen revisada: obras com continuidade, três ou mais fontes e nível R",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/cd/revisao.test.js › CD-M16 toda obra conhecida registrada como continuidade com eventos ou sem divergência registrada; três ou mais fontes; nível R",
+     "data": "2026-12-28"
+    }
+   ],
+   "invariantes": [],
+   "requisitos": [
+    "REQ-CD-M",
+    "REQ-CD-CR-03"
+   ]
+  },
+  {
+   "id": "CD-M17",
+   "programa": "CD",
+   "refPrompt": "M17",
+   "fase": "CD-M",
+   "titulo": "Revisar magi: todas as mídias (mangá, anime, filmes, novels, jogos) como continuidades, pelo menos três fontes e as 12 regras do mundo",
+   "descricao": "Revisão das franquias existentes: Revisar magi: todas as mídias (mangá, anime, filmes, novels, jogos) como continuidades, pelo menos três fontes e as 12 regras do mundo. Aceite mínimo: toda obra conhecida registrada como continuidade com eventos ou sem divergência registrada; três ou mais fontes; nível R.",
+   "categoria": "Revisão das franquias existentes",
+   "tipo": "macrotarefa",
+   "origem": "pedido",
+   "prioridade": "P2",
+   "onda": 2,
+   "legado": [],
+   "dependencias": [
+    "CD-A01"
+   ],
+   "subtarefas": [],
+   "criteriosAceitacao": [
+    "toda obra conhecida registrada como continuidade com eventos ou sem divergência registrada; três ou mais fontes; nível R",
+    "Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda"
+   ],
+   "testesObrigatorios": [
+    "tests/cd/revisao.test.js › CD-M17 toda obra conhecida registrada como continuidade com eventos ou sem divergência registrada; três ou mais fontes; nível R"
+   ],
+   "arquivosAfetados": [
+    "canone/"
+   ],
+   "riscos": [
+    "dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra"
+   ],
+   "migracao": null,
+   "rollback": "reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela",
+   "estimativaComplexidade": 3,
+   "notas": "magi revisada: obras com continuidade, três ou mais fontes e nível R",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/cd/revisao.test.js › CD-M17 toda obra conhecida registrada como continuidade com eventos ou sem divergência registrada; três ou mais fontes; nível R",
+     "data": "2026-12-28"
+    }
+   ],
+   "invariantes": [],
+   "requisitos": [
+    "REQ-CD-M",
+    "REQ-CD-CR-03"
+   ]
+  },
+  {
+   "id": "CD-M18",
+   "programa": "CD",
+   "refPrompt": "M18",
+   "fase": "CD-M",
+   "titulo": "Revisar one-piece: todas as mídias (mangá, anime, filmes, novels, jogos) como continuidades, pelo menos três fontes e as 12 regras do mundo",
+   "descricao": "Revisão das franquias existentes: Revisar one-piece: todas as mídias (mangá, anime, filmes, novels, jogos) como continuidades, pelo menos três fontes e as 12 regras do mundo. Aceite mínimo: toda obra conhecida registrada como continuidade com eventos ou sem divergência registrada; três ou mais fontes; nível R.",
+   "categoria": "Revisão das franquias existentes",
+   "tipo": "macrotarefa",
+   "origem": "pedido",
+   "prioridade": "P2",
+   "onda": 2,
+   "legado": [],
+   "dependencias": [
+    "CD-A01"
+   ],
+   "subtarefas": [],
+   "criteriosAceitacao": [
+    "toda obra conhecida registrada como continuidade com eventos ou sem divergência registrada; três ou mais fontes; nível R",
+    "Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda"
+   ],
+   "testesObrigatorios": [
+    "tests/cd/revisao.test.js › CD-M18 toda obra conhecida registrada como continuidade com eventos ou sem divergência registrada; três ou mais fontes; nível R"
+   ],
+   "arquivosAfetados": [
+    "canone/"
+   ],
+   "riscos": [
+    "dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra"
+   ],
+   "migracao": null,
+   "rollback": "reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela",
+   "estimativaComplexidade": 3,
+   "notas": "one-piece revisada: obras com continuidade, três ou mais fontes e nível R",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/cd/revisao.test.js › CD-M18 toda obra conhecida registrada como continuidade com eventos ou sem divergência registrada; três ou mais fontes; nível R",
+     "data": "2026-12-28"
+    }
+   ],
+   "invariantes": [],
+   "requisitos": [
+    "REQ-CD-M",
+    "REQ-CD-CR-03"
+   ]
+  },
+  {
+   "id": "CD-M19",
+   "programa": "CD",
+   "refPrompt": "M19",
+   "fase": "CD-M",
+   "titulo": "Revisar evangelion: todas as mídias (mangá, anime, filmes, novels, jogos) como continuidades, pelo menos três fontes e as 12 regras do mundo",
+   "descricao": "Revisão das franquias existentes: Revisar evangelion: todas as mídias (mangá, anime, filmes, novels, jogos) como continuidades, pelo menos três fontes e as 12 regras do mundo. Aceite mínimo: toda obra conhecida registrada como continuidade com eventos ou sem divergência registrada; três ou mais fontes; nível R.",
+   "categoria": "Revisão das franquias existentes",
+   "tipo": "macrotarefa",
+   "origem": "pedido",
+   "prioridade": "P2",
+   "onda": 2,
+   "legado": [],
+   "dependencias": [
+    "CD-A01"
+   ],
+   "subtarefas": [],
+   "criteriosAceitacao": [
+    "toda obra conhecida registrada como continuidade com eventos ou sem divergência registrada; três ou mais fontes; nível R",
+    "Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda"
+   ],
+   "testesObrigatorios": [
+    "tests/cd/revisao.test.js › CD-M19 toda obra conhecida registrada como continuidade com eventos ou sem divergência registrada; três ou mais fontes; nível R"
+   ],
+   "arquivosAfetados": [
+    "canone/"
+   ],
+   "riscos": [
+    "dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra"
+   ],
+   "migracao": null,
+   "rollback": "reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela",
+   "estimativaComplexidade": 3,
+   "notas": "evangelion revisada: obras com continuidade, três ou mais fontes e nível R",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/cd/revisao.test.js › CD-M19 toda obra conhecida registrada como continuidade com eventos ou sem divergência registrada; três ou mais fontes; nível R",
+     "data": "2026-12-28"
+    }
+   ],
+   "invariantes": [],
+   "requisitos": [
+    "REQ-CD-M",
+    "REQ-CD-CR-03"
+   ]
+  },
+  {
+   "id": "CD-M20",
+   "programa": "CD",
+   "refPrompt": "M20",
+   "fase": "CD-M",
+   "titulo": "Revisar naruto: todas as mídias (mangá, anime, filmes, novels, jogos) como continuidades, pelo menos três fontes e as 12 regras do mundo",
+   "descricao": "Revisão das franquias existentes: Revisar naruto: todas as mídias (mangá, anime, filmes, novels, jogos) como continuidades, pelo menos três fontes e as 12 regras do mundo. Aceite mínimo: toda obra conhecida registrada como continuidade com eventos ou sem divergência registrada; três ou mais fontes; nível R.",
+   "categoria": "Revisão das franquias existentes",
+   "tipo": "macrotarefa",
+   "origem": "pedido",
+   "prioridade": "P2",
+   "onda": 2,
+   "legado": [],
+   "dependencias": [
+    "CD-A01"
+   ],
+   "subtarefas": [],
+   "criteriosAceitacao": [
+    "toda obra conhecida registrada como continuidade com eventos ou sem divergência registrada; três ou mais fontes; nível R",
+    "Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda"
+   ],
+   "testesObrigatorios": [
+    "tests/cd/revisao.test.js › CD-M20 toda obra conhecida registrada como continuidade com eventos ou sem divergência registrada; três ou mais fontes; nível R"
+   ],
+   "arquivosAfetados": [
+    "canone/"
+   ],
+   "riscos": [
+    "dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra"
+   ],
+   "migracao": null,
+   "rollback": "reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela",
+   "estimativaComplexidade": 3,
+   "notas": "naruto revisada: obras com continuidade, três ou mais fontes e nível R",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/cd/revisao.test.js › CD-M20 toda obra conhecida registrada como continuidade com eventos ou sem divergência registrada; três ou mais fontes; nível R",
+     "data": "2026-12-28"
+    }
+   ],
+   "invariantes": [],
+   "requisitos": [
+    "REQ-CD-M",
+    "REQ-CD-CR-03"
+   ]
+  },
+  {
+   "id": "CD-M21",
+   "programa": "CD",
+   "refPrompt": "M21",
+   "fase": "CD-M",
+   "titulo": "Revisar black-clover: todas as mídias (mangá, anime, filmes, novels, jogos) como continuidades, pelo menos três fontes e as 12 regras do mundo",
+   "descricao": "Revisão das franquias existentes: Revisar black-clover: todas as mídias (mangá, anime, filmes, novels, jogos) como continuidades, pelo menos três fontes e as 12 regras do mundo. Aceite mínimo: toda obra conhecida registrada como continuidade com eventos ou sem divergência registrada; três ou mais fontes; nível R.",
+   "categoria": "Revisão das franquias existentes",
+   "tipo": "macrotarefa",
+   "origem": "pedido",
+   "prioridade": "P2",
+   "onda": 2,
+   "legado": [],
+   "dependencias": [
+    "CD-A01"
+   ],
+   "subtarefas": [],
+   "criteriosAceitacao": [
+    "toda obra conhecida registrada como continuidade com eventos ou sem divergência registrada; três ou mais fontes; nível R",
+    "Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda"
+   ],
+   "testesObrigatorios": [
+    "tests/cd/revisao.test.js › CD-M21 toda obra conhecida registrada como continuidade com eventos ou sem divergência registrada; três ou mais fontes; nível R"
+   ],
+   "arquivosAfetados": [
+    "canone/"
+   ],
+   "riscos": [
+    "dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra"
+   ],
+   "migracao": null,
+   "rollback": "reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela",
+   "estimativaComplexidade": 3,
+   "notas": "black-clover revisada: obras com continuidade, três ou mais fontes e nível R",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/cd/revisao.test.js › CD-M21 toda obra conhecida registrada como continuidade com eventos ou sem divergência registrada; três ou mais fontes; nível R",
+     "data": "2026-12-28"
+    }
+   ],
+   "invariantes": [],
+   "requisitos": [
+    "REQ-CD-M",
+    "REQ-CD-CR-03"
+   ]
+  },
+  {
+   "id": "CD-M22",
+   "programa": "CD",
+   "refPrompt": "M22",
+   "fase": "CD-M",
+   "titulo": "Revisar nanatsu-no-taizai: todas as mídias (mangá, anime, filmes, novels, jogos) como continuidades, pelo menos três fontes e as 12 regras do mundo",
+   "descricao": "Revisão das franquias existentes: Revisar nanatsu-no-taizai: todas as mídias (mangá, anime, filmes, novels, jogos) como continuidades, pelo menos três fontes e as 12 regras do mundo. Aceite mínimo: toda obra conhecida registrada como continuidade com eventos ou sem divergência registrada; três ou mais fontes; nível R.",
+   "categoria": "Revisão das franquias existentes",
+   "tipo": "macrotarefa",
+   "origem": "pedido",
+   "prioridade": "P2",
+   "onda": 2,
+   "legado": [],
+   "dependencias": [
+    "CD-A01"
+   ],
+   "subtarefas": [],
+   "criteriosAceitacao": [
+    "toda obra conhecida registrada como continuidade com eventos ou sem divergência registrada; três ou mais fontes; nível R",
+    "Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda"
+   ],
+   "testesObrigatorios": [
+    "tests/cd/revisao.test.js › CD-M22 toda obra conhecida registrada como continuidade com eventos ou sem divergência registrada; três ou mais fontes; nível R"
+   ],
+   "arquivosAfetados": [
+    "canone/"
+   ],
+   "riscos": [
+    "dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra"
+   ],
+   "migracao": null,
+   "rollback": "reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela",
+   "estimativaComplexidade": 3,
+   "notas": "nanatsu-no-taizai revisada: obras com continuidade, três ou mais fontes e nível R",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/cd/revisao.test.js › CD-M22 toda obra conhecida registrada como continuidade com eventos ou sem divergência registrada; três ou mais fontes; nível R",
+     "data": "2026-12-28"
+    }
+   ],
+   "invariantes": [],
+   "requisitos": [
+    "REQ-CD-M",
+    "REQ-CD-CR-03"
+   ]
+  },
+  {
+   "id": "CD-M23",
+   "programa": "CD",
+   "refPrompt": "M23",
+   "fase": "CD-M",
+   "titulo": "Revisar bleach: todas as mídias (mangá, anime, filmes, novels, jogos) como continuidades, pelo menos três fontes e as 12 regras do mundo",
+   "descricao": "Revisão das franquias existentes: Revisar bleach: todas as mídias (mangá, anime, filmes, novels, jogos) como continuidades, pelo menos três fontes e as 12 regras do mundo. Aceite mínimo: toda obra conhecida registrada como continuidade com eventos ou sem divergência registrada; três ou mais fontes; nível R.",
+   "categoria": "Revisão das franquias existentes",
+   "tipo": "macrotarefa",
+   "origem": "pedido",
+   "prioridade": "P2",
+   "onda": 2,
+   "legado": [],
+   "dependencias": [
+    "CD-A01"
+   ],
+   "subtarefas": [],
+   "criteriosAceitacao": [
+    "toda obra conhecida registrada como continuidade com eventos ou sem divergência registrada; três ou mais fontes; nível R",
+    "Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda"
+   ],
+   "testesObrigatorios": [
+    "tests/cd/revisao.test.js › CD-M23 toda obra conhecida registrada como continuidade com eventos ou sem divergência registrada; três ou mais fontes; nível R"
+   ],
+   "arquivosAfetados": [
+    "canone/"
+   ],
+   "riscos": [
+    "dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra"
+   ],
+   "migracao": null,
+   "rollback": "reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela",
+   "estimativaComplexidade": 3,
+   "notas": "bleach revisada: obras com continuidade, três ou mais fontes e nível R",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/cd/revisao.test.js › CD-M23 toda obra conhecida registrada como continuidade com eventos ou sem divergência registrada; três ou mais fontes; nível R",
+     "data": "2026-12-28"
+    }
+   ],
+   "invariantes": [],
+   "requisitos": [
+    "REQ-CD-M",
+    "REQ-CD-CR-03"
+   ]
+  },
+  {
+   "id": "CD-M24",
+   "programa": "CD",
+   "refPrompt": "M24",
+   "fase": "CD-M",
+   "titulo": "Revisar dragon-ball: todas as mídias (mangá, anime, filmes, novels, jogos) como continuidades, pelo menos três fontes e as 12 regras do mundo",
+   "descricao": "Revisão das franquias existentes: Revisar dragon-ball: todas as mídias (mangá, anime, filmes, novels, jogos) como continuidades, pelo menos três fontes e as 12 regras do mundo. Aceite mínimo: toda obra conhecida registrada como continuidade com eventos ou sem divergência registrada; três ou mais fontes; nível R.",
+   "categoria": "Revisão das franquias existentes",
+   "tipo": "macrotarefa",
+   "origem": "pedido",
+   "prioridade": "P2",
+   "onda": 2,
+   "legado": [],
+   "dependencias": [
+    "CD-A01"
+   ],
+   "subtarefas": [],
+   "criteriosAceitacao": [
+    "toda obra conhecida registrada como continuidade com eventos ou sem divergência registrada; três ou mais fontes; nível R",
+    "Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda"
+   ],
+   "testesObrigatorios": [
+    "tests/cd/revisao.test.js › CD-M24 toda obra conhecida registrada como continuidade com eventos ou sem divergência registrada; três ou mais fontes; nível R"
+   ],
+   "arquivosAfetados": [
+    "canone/"
+   ],
+   "riscos": [
+    "dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra"
+   ],
+   "migracao": null,
+   "rollback": "reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela",
+   "estimativaComplexidade": 3,
+   "notas": "dragon-ball revisada: obras com continuidade, três ou mais fontes e nível R",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/cd/revisao.test.js › CD-M24 toda obra conhecida registrada como continuidade com eventos ou sem divergência registrada; três ou mais fontes; nível R",
+     "data": "2026-12-28"
+    }
+   ],
+   "invariantes": [],
+   "requisitos": [
+    "REQ-CD-M",
+    "REQ-CD-CR-03"
+   ]
+  },
+  {
+   "id": "CD-F01",
+   "programa": "CD",
+   "refPrompt": "F01",
+   "fase": "CD-F",
+   "titulo": "Catálogo de mídias dos 38 títulos: cada obra (mangá, anime, filme, novel, jogo) com tipo, anos e continuidade",
+   "descricao": "Catálogos pedidos: Catálogo de mídias dos 38 títulos: cada obra (mangá, anime, filme, novel, jogo) com tipo, anos e continuidade. Aceite mínimo: catálogo cobre os 38 títulos; nenhuma obra sem continuidade.",
+   "categoria": "Catálogos pedidos",
+   "tipo": "macrotarefa",
+   "origem": "pedido",
+   "prioridade": "P1",
+   "onda": 3,
+   "legado": [],
+   "dependencias": [
+    "CD-D01",
+    "CD-D02",
+    "CD-D03",
+    "CD-D04",
+    "CD-D05",
+    "CD-D06",
+    "CD-D07",
+    "CD-D08",
+    "CD-D09",
+    "CD-D10",
+    "CD-D11",
+    "CD-D12",
+    "CD-D13",
+    "CD-D14",
+    "CD-M01",
+    "CD-M02",
+    "CD-M03",
+    "CD-M04",
+    "CD-M05",
+    "CD-M06",
+    "CD-M07",
+    "CD-M08",
+    "CD-M09",
+    "CD-M10",
+    "CD-M11",
+    "CD-M12",
+    "CD-M13",
+    "CD-M14",
+    "CD-M15",
+    "CD-M16",
+    "CD-M17",
+    "CD-M18",
+    "CD-M19",
+    "CD-M20",
+    "CD-M21",
+    "CD-M22",
+    "CD-M23",
+    "CD-M24"
+   ],
+   "subtarefas": [],
+   "criteriosAceitacao": [
+    "catálogo cobre os 38 títulos; nenhuma obra sem continuidade",
+    "Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda"
+   ],
+   "testesObrigatorios": [
+    "tests/cd/catalogos.test.js › CD-F01 catálogo cobre os 38 títulos; nenhuma obra sem continuidade"
+   ],
+   "arquivosAfetados": [
+    "canone/"
+   ],
+   "riscos": [
+    "dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra"
+   ],
+   "migracao": null,
+   "rollback": "reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela",
+   "estimativaComplexidade": 3,
+   "notas": "catálogo de mídias dos 38 títulos em canone/catalogos-cd/midias.json; toda obra numa continuidade",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/cd/catalogos.test.js › CD-F01 catálogo cobre os 38 títulos; nenhuma obra sem continuidade",
+     "data": "2026-12-28"
+    }
+   ],
+   "invariantes": [],
+   "requisitos": [
+    "REQ-CD-F",
+    "REQ-CD-CR-03"
+   ]
+  },
+  {
+   "id": "CD-F02",
+   "programa": "CD",
+   "refPrompt": "F02",
+   "fase": "CD-F",
+   "titulo": "Catálogo dos sistemas de poder das 14 franquias novas (níveis, ranques, tipos), ligado às regras do mundo",
+   "descricao": "Catálogos pedidos: Catálogo dos sistemas de poder das 14 franquias novas (níveis, ranques, tipos), ligado às regras do mundo. Aceite mínimo: cada sistema com níveis ou tipos e fonte, ligado à regra fonte-do-poder.",
+   "categoria": "Catálogos pedidos",
+   "tipo": "macrotarefa",
+   "origem": "pedido",
+   "prioridade": "P2",
+   "onda": 3,
+   "legado": [],
+   "dependencias": [
+    "CD-D01",
+    "CD-D02",
+    "CD-D03",
+    "CD-D04",
+    "CD-D05",
+    "CD-D06",
+    "CD-D07",
+    "CD-D08",
+    "CD-D09",
+    "CD-D10",
+    "CD-D11",
+    "CD-D12",
+    "CD-D13",
+    "CD-D14"
+   ],
+   "subtarefas": [],
+   "criteriosAceitacao": [
+    "cada sistema com níveis ou tipos e fonte, ligado à regra fonte-do-poder",
+    "Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda"
+   ],
+   "testesObrigatorios": [
+    "tests/cd/catalogos.test.js › CD-F02 cada sistema com níveis ou tipos e fonte, ligado à regra fonte-do-poder"
+   ],
+   "arquivosAfetados": [
+    "canone/"
+   ],
+   "riscos": [
+    "dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra"
+   ],
+   "migracao": null,
+   "rollback": "reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela",
+   "estimativaComplexidade": 3,
+   "notas": "catálogo dos sistemas de poder das 14 novas em canone/catalogos-cd/sistemas.json, ligados à regra fonte-do-poder",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/cd/catalogos.test.js › CD-F02 cada sistema com níveis ou tipos e fonte, ligado à regra fonte-do-poder",
+     "data": "2026-12-28"
+    }
+   ],
+   "invariantes": [],
+   "requisitos": [
+    "REQ-CD-F"
+   ]
+  },
+  {
+   "id": "CD-G01",
+   "programa": "CD",
+   "refPrompt": "G01",
+   "fase": "CD-G",
+   "titulo": "Matriz de compatibilidade ampliada às 14 franquias novas, a partir das regras do mundo",
+   "descricao": "Crossover e geração com as franquias novas: Matriz de compatibilidade ampliada às 14 franquias novas, a partir das regras do mundo. Aceite mínimo: todo par de franquias tem regra (converter, enfraquecer ou proibir) com motivo tirado das regras do mundo.",
+   "categoria": "Crossover e geração com as franquias novas",
+   "tipo": "macrotarefa",
+   "origem": "pedido",
+   "prioridade": "P1",
+   "onda": 3,
+   "legado": [],
+   "dependencias": [
+    "CD-D01",
+    "CD-D02",
+    "CD-D03",
+    "CD-D04",
+    "CD-D05",
+    "CD-D06",
+    "CD-D07",
+    "CD-D08",
+    "CD-D09",
+    "CD-D10",
+    "CD-D11",
+    "CD-D12",
+    "CD-D13",
+    "CD-D14"
+   ],
+   "subtarefas": [],
+   "criteriosAceitacao": [
+    "todo par de franquias tem regra (converter, enfraquecer ou proibir) com motivo tirado das regras do mundo",
+    "Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda"
+   ],
+   "testesObrigatorios": [
+    "tests/cd/crossover.test.js › CD-G01 todo par de franquias tem regra (converter, enfraquecer ou proibir) com motivo tirado das regras do mundo"
+   ],
+   "arquivosAfetados": [
+    "engine/src/canone-compilar.js",
+    "engine/src/canone-crossover.js",
+    "canone/crossover"
+   ],
+   "riscos": [
+    "pode mudar o texto gerado: atrás de opção até o A/B aprovar; textos de controle conferidos"
+   ],
+   "migracao": null,
+   "rollback": "reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela",
+   "estimativaComplexidade": 3,
+   "notas": "famílias e matriz 111×110 em canone/crossover/familias-cd.json e compatibilidade-cd.json; familias-cc.json inalterado",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/cd/crossover.test.js › CD-G01 todo par de franquias tem regra (converter, enfraquecer ou proibir) com motivo tirado das regras do mundo",
+     "data": "2026-12-28"
+    }
+   ],
+   "invariantes": [],
+   "requisitos": [
+    "REQ-CD-G"
+   ]
+  },
+  {
+   "id": "CD-G02",
+   "programa": "CD",
+   "refPrompt": "G02",
+   "fase": "CD-G",
+   "titulo": "Gerar um capítulo de transmigração ou reencarnação em cada franquia nova",
+   "descricao": "Crossover e geração com as franquias novas: Gerar um capítulo de transmigração ou reencarnação em cada franquia nova. Aceite mínimo: todas as franquias novas geram sem erro, respeitando os marcos do ponto de corte.",
+   "categoria": "Crossover e geração com as franquias novas",
+   "tipo": "macrotarefa",
+   "origem": "pedido",
+   "prioridade": "P1",
+   "onda": 3,
+   "legado": [],
+   "dependencias": [
+    "CD-D01",
+    "CD-D02",
+    "CD-D03",
+    "CD-D04",
+    "CD-D05",
+    "CD-D06",
+    "CD-D07",
+    "CD-D08",
+    "CD-D09",
+    "CD-D10",
+    "CD-D11",
+    "CD-D12",
+    "CD-D13",
+    "CD-D14"
+   ],
+   "subtarefas": [],
+   "criteriosAceitacao": [
+    "todas as franquias novas geram sem erro, respeitando os marcos do ponto de corte",
+    "Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda"
+   ],
+   "testesObrigatorios": [
+    "tests/cd/crossover.test.js › CD-G02 todas as franquias novas geram sem erro, respeitando os marcos do ponto de corte"
+   ],
+   "arquivosAfetados": [
+    "engine/src/canone-compilar.js",
+    "engine/src/canone-crossover.js",
+    "canone/crossover"
+   ],
+   "riscos": [
+    "pode mudar o texto gerado: atrás de opção até o A/B aprovar; textos de controle conferidos"
+   ],
+   "migracao": null,
+   "rollback": "reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela",
+   "estimativaComplexidade": 3,
+   "notas": "as 14 franquias novas geram capítulo sem erro a partir de uma entrada, com marcos depois do corte",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/cd/crossover.test.js › CD-G02 todas as franquias novas geram sem erro, respeitando os marcos do ponto de corte",
+     "data": "2026-12-28"
+    }
+   ],
+   "invariantes": [],
+   "requisitos": [
+    "REQ-CD-G"
+   ]
+  },
+  {
+   "id": "CD-G03",
+   "programa": "CD",
+   "refPrompt": "G03",
+   "fase": "CD-G",
+   "titulo": "Demonstração: um viajante atravessa Frieren, Solo Leveling e One Punch Man, com memória, inventário e poderes convertidos pelas regras do mundo",
+   "descricao": "Crossover e geração com as franquias novas: Demonstração: um viajante atravessa Frieren, Solo Leveling e One Punch Man, com memória, inventário e poderes convertidos pelas regras do mundo. Aceite mínimo: obra de demonstração gerada com as conversões explicadas.",
+   "categoria": "Crossover e geração com as franquias novas",
+   "tipo": "macrotarefa",
+   "origem": "pedido",
+   "prioridade": "P1",
+   "onda": 4,
+   "legado": [],
+   "dependencias": [
+    "CD-G01",
+    "CD-G02"
+   ],
+   "subtarefas": [],
+   "criteriosAceitacao": [
+    "obra de demonstração gerada com as conversões explicadas",
+    "Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda"
+   ],
+   "testesObrigatorios": [
+    "tests/cd/crossover.test.js › CD-G03 obra de demonstração gerada com as conversões explicadas"
+   ],
+   "arquivosAfetados": [
+    "engine/src/canone-compilar.js",
+    "engine/src/canone-crossover.js",
+    "canone/crossover"
+   ],
+   "riscos": [
+    "pode mudar o texto gerado: atrás de opção até o A/B aprovar; textos de controle conferidos"
+   ],
+   "migracao": null,
+   "rollback": "reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela",
+   "estimativaComplexidade": 3,
+   "notas": "demonstração Frieren → Solo Leveling → One-Punch Man em docs/desenvolvimento/execucoes/cd-g03/",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/cd/crossover.test.js › CD-G03 obra de demonstração gerada com as conversões explicadas",
+     "data": "2026-12-28"
+    }
+   ],
+   "invariantes": [],
+   "requisitos": [
+    "REQ-CD-G"
+   ]
+  },
+  {
+   "id": "CD-H01",
+   "programa": "CD",
+   "refPrompt": "H01",
+   "fase": "CD-H",
+   "titulo": "Auditoria de amostra das 14 franquias novas e das revisões contra as fontes citadas, por revisores separados",
+   "descricao": "Verificação e entrega: Auditoria de amostra das 14 franquias novas e das revisões contra as fontes citadas, por revisores separados. Aceite mínimo: amostra de cada franquia conferida; erros corrigidos e taxa registrada.",
+   "categoria": "Verificação e entrega",
+   "tipo": "macrotarefa",
+   "origem": "pedido",
+   "prioridade": "P0",
+   "onda": 4,
+   "legado": [],
+   "dependencias": [
+    "CD-E01",
+    "CD-E02",
+    "CD-E03",
+    "CD-E04",
+    "CD-E05",
+    "CD-E06",
+    "CD-E07",
+    "CD-E08",
+    "CD-E09",
+    "CD-E10",
+    "CD-E11",
+    "CD-E12",
+    "CD-E13",
+    "CD-E14",
+    "CD-F01"
+   ],
+   "subtarefas": [],
+   "criteriosAceitacao": [
+    "amostra de cada franquia conferida; erros corrigidos e taxa registrada",
+    "Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda"
+   ],
+   "testesObrigatorios": [
+    "tests/cd/encerramento.test.js › CD-H01 amostra de cada franquia conferida; erros corrigidos e taxa registrada"
+   ],
+   "arquivosAfetados": [
+    "tools/canone",
+    "docs"
+   ],
+   "riscos": [
+    "dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra"
+   ],
+   "migracao": null,
+   "rollback": "reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela",
+   "estimativaComplexidade": 3,
+   "notas": "auditoria por três revisores separados: 126 afirmações, 73 confirmadas de primeira (57.9%), 53 corrigidas",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/cd/encerramento.test.js › CD-H01 amostra de cada franquia conferida; erros corrigidos e taxa registrada",
+     "data": "2026-12-28"
+    }
+   ],
+   "invariantes": [],
+   "requisitos": [
+    "REQ-CD-H",
+    "REQ-CD-CR-04"
+   ]
+  },
+  {
+   "id": "CD-H02",
+   "programa": "CD",
+   "refPrompt": "H02",
+   "fase": "CD-H",
+   "titulo": "Consistência temporal e de estado em todas as franquias",
+   "descricao": "Verificação e entrega: Consistência temporal e de estado em todas as franquias. Aceite mínimo: verificador sem contradição em todas as franquias.",
+   "categoria": "Verificação e entrega",
+   "tipo": "macrotarefa",
+   "origem": "pedido",
+   "prioridade": "P0",
+   "onda": 4,
+   "legado": [],
+   "dependencias": [
+    "CD-E01",
+    "CD-E02",
+    "CD-E03",
+    "CD-E04",
+    "CD-E05",
+    "CD-E06",
+    "CD-E07",
+    "CD-E08",
+    "CD-E09",
+    "CD-E10",
+    "CD-E11",
+    "CD-E12",
+    "CD-E13",
+    "CD-E14"
+   ],
+   "subtarefas": [],
+   "criteriosAceitacao": [
+    "verificador sem contradição em todas as franquias",
+    "Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda"
+   ],
+   "testesObrigatorios": [
+    "tests/cd/encerramento.test.js › CD-H02 verificador sem contradição em todas as franquias"
+   ],
+   "arquivosAfetados": [
+    "tools/canone",
+    "docs"
+   ],
+   "riscos": [
+    "dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra"
+   ],
+   "migracao": null,
+   "rollback": "reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela",
+   "estimativaComplexidade": 3,
+   "notas": "verificador sem contradição nas 111 franquias",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/cd/encerramento.test.js › CD-H02 verificador sem contradição em todas as franquias",
+     "data": "2026-12-28"
+    }
+   ],
+   "invariantes": [],
+   "requisitos": [
+    "REQ-CD-H"
+   ]
+  },
+  {
+   "id": "CD-H03",
+   "programa": "CD",
+   "refPrompt": "H03",
+   "fase": "CD-H",
+   "titulo": "Relatório final de cobertura (níveis A, B, C e R) dos 38 títulos, com as lacunas",
+   "descricao": "Verificação e entrega: Relatório final de cobertura (níveis A, B, C e R) dos 38 títulos, com as lacunas. Aceite mínimo: relatório gerado pelos dados, sem número escrito à mão.",
+   "categoria": "Verificação e entrega",
+   "tipo": "macrotarefa",
+   "origem": "pedido",
+   "prioridade": "P0",
+   "onda": 4,
+   "legado": [],
+   "dependencias": [
+    "CD-E01",
+    "CD-E02",
+    "CD-E03",
+    "CD-E04",
+    "CD-E05",
+    "CD-E06",
+    "CD-E07",
+    "CD-E08",
+    "CD-E09",
+    "CD-E10",
+    "CD-E11",
+    "CD-E12",
+    "CD-E13",
+    "CD-E14",
+    "CD-F01",
+    "CD-F02"
+   ],
+   "subtarefas": [],
+   "criteriosAceitacao": [
+    "relatório gerado pelos dados, sem número escrito à mão",
+    "Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda"
+   ],
+   "testesObrigatorios": [
+    "tests/cd/encerramento.test.js › CD-H03 relatório gerado pelos dados, sem número escrito à mão"
+   ],
+   "arquivosAfetados": [
+    "tools/canone",
+    "docs"
+   ],
+   "riscos": [
+    "dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra"
+   ],
+   "migracao": null,
+   "rollback": "reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela",
+   "estimativaComplexidade": 3,
+   "notas": "relatório final gerado em docs/desenvolvimento/RELATORIO_FINAL_CD.md",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/cd/encerramento.test.js › CD-H03 relatório gerado pelos dados, sem número escrito à mão",
+     "data": "2026-12-28"
+    }
+   ],
+   "invariantes": [],
+   "requisitos": [
+    "REQ-CD-H"
+   ]
+  },
+  {
+   "id": "CD-H04",
+   "programa": "CD",
+   "refPrompt": "H04",
+   "fase": "CD-H",
+   "titulo": "Manual do autor atualizado: triagem de listas e revisão de franquias existentes",
+   "descricao": "Verificação e entrega: Manual do autor atualizado: triagem de listas e revisão de franquias existentes. Aceite mínimo: manual com exemplo que roda em uma franquia nova.",
+   "categoria": "Verificação e entrega",
+   "tipo": "macrotarefa",
+   "origem": "pedido",
+   "prioridade": "P1",
+   "onda": 5,
+   "legado": [],
+   "dependencias": [
+    "CD-G03",
+    "CD-H03"
+   ],
+   "subtarefas": [],
+   "criteriosAceitacao": [
+    "manual com exemplo que roda em uma franquia nova",
+    "Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda"
+   ],
+   "testesObrigatorios": [
+    "tests/cd/encerramento.test.js › CD-H04 manual com exemplo que roda em uma franquia nova"
+   ],
+   "arquivosAfetados": [
+    "tools/canone",
+    "docs"
+   ],
+   "riscos": [
+    "dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra"
+   ],
+   "migracao": null,
+   "rollback": "reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela",
+   "estimativaComplexidade": 3,
+   "notas": "seção 14 do manual e exemplos/canone/manual-autor-cd.mjs em Frieren",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/cd/encerramento.test.js › CD-H04 manual com exemplo que roda em uma franquia nova",
+     "data": "2026-12-28"
+    }
+   ],
+   "invariantes": [],
+   "requisitos": [
+    "REQ-CD-H"
+   ]
+  },
+  {
+   "id": "CD-H05",
+   "programa": "CD",
+   "refPrompt": "H05",
+   "fase": "CD-H",
+   "titulo": "Encerrar o programa CD: IDs, dependências e evidências reconciliados, nenhuma afirmação sem fonte",
+   "descricao": "Verificação e entrega: Encerrar o programa CD: IDs, dependências e evidências reconciliados, nenhuma afirmação sem fonte. Aceite mínimo: teste de encerramento passa.",
+   "categoria": "Verificação e entrega",
+   "tipo": "macrotarefa",
+   "origem": "pedido",
+   "prioridade": "P0",
+   "onda": 6,
+   "legado": [],
+   "dependencias": [
+    "CD-H01",
+    "CD-H02",
+    "CD-H03",
+    "CD-H04"
+   ],
+   "subtarefas": [],
+   "criteriosAceitacao": [
+    "teste de encerramento passa",
+    "Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda"
+   ],
+   "testesObrigatorios": [
+    "tests/cd/encerramento.test.js › CD-H05 teste de encerramento passa"
+   ],
+   "arquivosAfetados": [
+    "tools/canone",
+    "docs"
+   ],
+   "riscos": [
+    "dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra"
+   ],
+   "migracao": null,
+   "rollback": "reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela",
+   "estimativaComplexidade": 3,
+   "notas": "teste de encerramento passa: 62 tarefas concluídas com evidência, as 14 franquias novas validadas e todo registro com fonte",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/cd/encerramento.test.js › CD-H05 teste de encerramento passa",
+     "data": "2026-12-28"
+    }
+   ],
+   "invariantes": [],
+   "requisitos": [
+    "REQ-CD-H",
+    "REQ-CD-CR-04"
    ]
   }
  ]

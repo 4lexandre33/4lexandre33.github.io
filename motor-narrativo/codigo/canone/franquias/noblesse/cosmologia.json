@@ -1,0 +1,54 @@
+{
+ "eras": [
+  {
+   "id": "era-sono",
+   "nome": "O sono de Rai",
+   "ancora": "antes-da-obra",
+   "ordem": 1,
+   "descricao": "Rai, o Noblesse, dorme 820 anos depois de ser ferido num duelo com Muzaka, senhor dos lobisomens",
+   "fontes": [
+    "wp-noblesse",
+    "tvtropes-noblesse"
+   ]
+  },
+  {
+   "id": "era-yeran",
+   "nome": "Ye Ran",
+   "ancora": "obra",
+   "ordem": 2,
+   "descricao": "Rai acorda na Coreia do Sul e vira aluno do colégio Ye Ran, fundado por Frankenstein",
+   "fontes": [
+    "wp-noblesse"
+   ]
+  }
+ ],
+ "planos": [
+  {
+   "id": "mundo",
+   "nome": "o mundo humano",
+   "descricao": "a Coreia do Sul de hoje",
+   "fontes": [
+    "wp-noblesse"
+   ]
+  },
+  {
+   "id": "lukedonia",
+   "nome": "Lukedonia",
+   "descricao": "a terra escondida dos nobres, no Triângulo das Bermudas",
+   "fontes": [
+    "tvtropes-noblesse"
+   ]
+  }
+ ],
+ "leis": [
+  {
+   "id": "lei-noblesse",
+   "nome": "o Noblesse",
+   "descricao": "o Noblesse é o protetor e juiz dos nobres, acima dos líderes de clã, e quase ninguém sabe que ele existe",
+   "fontes": [
+    "tvtropes-noblesse",
+    "fandom-noblesse-temporadas"
+   ]
+  }
+ ]
+}

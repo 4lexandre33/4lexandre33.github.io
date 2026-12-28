@@ -1,0 +1,70 @@
+{
+ "arcos": [
+  {
+   "id": "arco-inicio",
+   "nome": "Os primeiros andares",
+   "ordem": 1,
+   "obra": "ln",
+   "eventos": [
+    "ev-minotauro",
+    "ev-liaris",
+    "ev-faca",
+    "ev-lilly",
+    "ev-firebolt",
+    "ev-golias"
+   ],
+   "fontes": [
+    "wp-danmachi-personagens"
+   ]
+  },
+  {
+   "id": "arco-guerra-apollon",
+   "nome": "O Jogo de Guerra contra Apollon",
+   "ordem": 2,
+   "obra": "ln",
+   "eventos": [
+    "ev-apollon",
+    "ev-jogo",
+    "ev-cassandra",
+    "ev-welf",
+    "ev-nivel"
+   ],
+   "fontes": [
+    "wp-danmachi-personagens"
+   ]
+  },
+  {
+   "id": "arco-xenos",
+   "nome": "Ishtar e os Xenos",
+   "ordem": 3,
+   "obra": "ln",
+   "eventos": [
+    "ev-ishtar",
+    "ev-haruhime",
+    "ev-wiene",
+    "ev-xenos",
+    "ev-asterius",
+    "ev-udaeus"
+   ],
+   "fontes": [
+    "wp-danmachi-personagens"
+   ]
+  },
+  {
+   "id": "arco-freya",
+   "nome": "A guerra contra Freya",
+   "ordem": 4,
+   "obra": "ln",
+   "eventos": [
+    "ev-freya-sequestra",
+    "ev-ryu",
+    "ev-grande-guerra",
+    "ev-freya-perde",
+    "ev-syr"
+   ],
+   "fontes": [
+    "wp-danmachi-personagens"
+   ]
+  }
+ ]
+}

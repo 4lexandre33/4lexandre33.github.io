@@ -1,0 +1,78 @@
+{
+ "especies": [
+  {
+   "id": "humano",
+   "nome": "humano",
+   "fontes": [
+    "wp-danmachi",
+    "wp-danmachi-personagens"
+   ]
+  },
+  {
+   "id": "deus",
+   "nome": "deus",
+   "descricao": "deuses que limitaram seus poderes",
+   "fontes": [
+    "wp-danmachi",
+    "wp-danmachi-personagens"
+   ]
+  },
+  {
+   "id": "elfo",
+   "nome": "elfo",
+   "fontes": [
+    "wp-danmachi",
+    "wp-danmachi-personagens"
+   ]
+  },
+  {
+   "id": "anao",
+   "nome": "anão",
+   "fontes": [
+    "wp-danmachi",
+    "wp-danmachi-personagens"
+   ]
+  },
+  {
+   "id": "pallum",
+   "nome": "pallum",
+   "fontes": [
+    "wp-danmachi",
+    "wp-danmachi-personagens"
+   ]
+  },
+  {
+   "id": "amazona",
+   "nome": "amazona",
+   "fontes": [
+    "wp-danmachi",
+    "wp-danmachi-personagens"
+   ]
+  },
+  {
+   "id": "homem-fera",
+   "nome": "homem-fera",
+   "fontes": [
+    "wp-danmachi",
+    "wp-danmachi-personagens"
+   ]
+  },
+  {
+   "id": "monstro",
+   "nome": "monstro",
+   "fontes": [
+    "wp-danmachi",
+    "wp-danmachi-personagens"
+   ]
+  },
+  {
+   "id": "xenos",
+   "nome": "Xenos",
+   "descricao": "monstros com inteligência",
+   "fontes": [
+    "wp-danmachi",
+    "wp-danmachi-personagens"
+   ]
+  }
+ ]
+}

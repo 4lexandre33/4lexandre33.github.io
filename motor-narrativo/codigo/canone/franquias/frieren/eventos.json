@@ -1,0 +1,622 @@
+{
+ "eventos": [
+  {
+   "id": "ev-flamme",
+   "titulo": "Flamme, maga lendária, ensina Frieren e morre de causas naturais",
+   "ordem": 1,
+   "era": "era-heroi",
+   "participantes": [
+    "flamme",
+    "frieren"
+   ],
+   "causas": [],
+   "gatilhos": [
+    "treino-com-mestre",
+    "morte-do-mentor"
+   ],
+   "muda": [
+    {
+     "personagem": "flamme",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-frieren-personagens"
+   ],
+   "lugar": "capital"
+  },
+  {
+   "id": "ev-rei-demonio",
+   "titulo": "o grupo de Himmel derrota o Rei Demônio e o Sábio Imortal Böse",
+   "ordem": 3,
+   "era": "era-heroi",
+   "participantes": [
+    "himmel",
+    "frieren",
+    "heiter",
+    "eisen",
+    "rei-demonio",
+    "bose"
+   ],
+   "causas": [],
+   "gatilhos": [
+    "grande-guerra-final",
+    "guerra-acabou"
+   ],
+   "muda": [
+    {
+     "personagem": "rei-demonio",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-frieren-personagens"
+   ],
+   "lugar": "planalto-norte"
+  },
+  {
+   "id": "ev-heroi-sul",
+   "titulo": "o Herói do Sul cai no Planalto do Norte, depois de derrotar Schlacht com três Sábios",
+   "ordem": 4,
+   "era": "era-heroi",
+   "participantes": [
+    "heroi-sul",
+    "schlacht"
+   ],
+   "causas": [],
+   "gatilhos": [
+    "sacrificio-por-ele"
+   ],
+   "muda": [
+    {
+     "personagem": "heroi-sul",
+     "campo": "vivo",
+     "valor": false
+    },
+    {
+     "personagem": "schlacht",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-frieren-personagens"
+   ],
+   "lugar": "planalto-norte"
+  },
+  {
+   "id": "ev-meteoros",
+   "titulo": "cinquenta anos depois, Frieren volta e vê os Meteoros da Era com Himmel; ele morre de velhice",
+   "ordem": 10,
+   "era": "era-depois",
+   "participantes": [
+    "frieren",
+    "himmel"
+   ],
+   "causas": [
+    "ev-rei-demonio"
+   ],
+   "gatilhos": [
+    "morte-de-amigo",
+    "culpa-por-morte"
+   ],
+   "muda": [
+    {
+     "personagem": "himmel",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-frieren"
+   ],
+   "arco": "arco-partida",
+   "lugar": "capital"
+  },
+  {
+   "id": "ev-heiter",
+   "titulo": "Heiter pede a Frieren que ensine e cuide de Fern, órfã que ele adotou",
+   "ordem": 11,
+   "era": "era-depois",
+   "participantes": [
+    "heiter",
+    "frieren",
+    "fern"
+   ],
+   "causas": [
+    "ev-meteoros"
+   ],
+   "gatilhos": [
+    "crianca-sob-cuidado",
+    "pedido-de-ajuda"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-frieren"
+   ],
+   "arco": "arco-partida",
+   "lugar": "aldeia-heiter"
+  },
+  {
+   "id": "ev-heiter-morre",
+   "titulo": "Heiter morre",
+   "ordem": 12,
+   "era": "era-depois",
+   "participantes": [
+    "heiter",
+    "fern"
+   ],
+   "causas": [
+    "ev-heiter"
+   ],
+   "gatilhos": [
+    "morte-de-quem-cuidava"
+   ],
+   "muda": [
+    {
+     "personagem": "heiter",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-frieren-personagens"
+   ],
+   "arco": "arco-partida",
+   "lugar": "aldeia-heiter"
+  },
+  {
+   "id": "ev-norte",
+   "titulo": "Frieren decide ir ao lugar onde descansam as almas para rever Himmel e se despedir",
+   "ordem": 13,
+   "era": "era-depois",
+   "participantes": [
+    "frieren",
+    "fern"
+   ],
+   "causas": [
+    "ev-heiter-morre"
+   ],
+   "gatilhos": [
+    "viagem-obrigatoria",
+    "chamado"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-frieren"
+   ],
+   "arco": "arco-partida",
+   "lugar": "capital"
+  },
+  {
+   "id": "ev-stark",
+   "titulo": "Stark, guerreiro treinado por Eisen, se junta ao grupo",
+   "ordem": 14,
+   "era": "era-depois",
+   "participantes": [
+    "stark",
+    "eisen",
+    "frieren"
+   ],
+   "causas": [
+    "ev-norte"
+   ],
+   "gatilhos": [
+    "recrutar-companheiro"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-frieren"
+   ],
+   "arco": "arco-partida",
+   "lugar": "aldeia-stark"
+  },
+  {
+   "id": "ev-qual-fim",
+   "titulo": "Frieren destrói Qual com a ajuda de Fern",
+   "ordem": 15,
+   "era": "era-depois",
+   "participantes": [
+    "frieren",
+    "fern",
+    "qual"
+   ],
+   "causas": [
+    "ev-norte"
+   ],
+   "gatilhos": [
+    "inimigo-volta",
+    "primeira-vitoria"
+   ],
+   "muda": [
+    {
+     "personagem": "qual",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-frieren-personagens"
+   ],
+   "arco": "arco-partida",
+   "lugar": "capital"
+  },
+  {
+   "id": "ev-aura",
+   "titulo": "Aura, Sábia da Destruição, volta a atacar a região",
+   "ordem": 20,
+   "era": "era-depois",
+   "participantes": [
+    "aura",
+    "lugner"
+   ],
+   "causas": [
+    "ev-norte"
+   ],
+   "gatilhos": [
+    "inimigo-volta",
+    "invasao"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-frieren-personagens"
+   ],
+   "arco": "arco-aura",
+   "lugar": "capital"
+  },
+  {
+   "id": "ev-lugner",
+   "titulo": "Fern mata Lügner num duelo",
+   "ordem": 21,
+   "era": "era-depois",
+   "participantes": [
+    "fern",
+    "lugner"
+   ],
+   "causas": [
+    "ev-aura"
+   ],
+   "gatilhos": [
+    "duelo-decisivo",
+    "primeira-vitoria"
+   ],
+   "muda": [
+    {
+     "personagem": "lugner",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-frieren-personagens"
+   ],
+   "arco": "arco-aura",
+   "lugar": "capital"
+  },
+  {
+   "id": "ev-linie",
+   "titulo": "Stark mata Linie num duelo",
+   "ordem": 22,
+   "era": "era-depois",
+   "participantes": [
+    "stark",
+    "linie"
+   ],
+   "causas": [
+    "ev-aura"
+   ],
+   "gatilhos": [
+    "duelo-decisivo"
+   ],
+   "muda": [
+    {
+     "personagem": "linie",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-frieren-personagens"
+   ],
+   "arco": "arco-aura",
+   "lugar": "capital"
+  },
+  {
+   "id": "ev-draht",
+   "titulo": "Draht morre atacando a cela de Frieren",
+   "ordem": 23,
+   "era": "era-depois",
+   "participantes": [
+    "draht",
+    "frieren"
+   ],
+   "causas": [
+    "ev-aura"
+   ],
+   "gatilhos": [
+    "ataque-surpresa"
+   ],
+   "muda": [
+    {
+     "personagem": "draht",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-frieren-personagens"
+   ],
+   "arco": "arco-aura",
+   "lugar": "capital"
+  },
+  {
+   "id": "ev-aura-morre",
+   "titulo": "sob a ordem de Frieren, Aura se decapita",
+   "ordem": 24,
+   "era": "era-depois",
+   "participantes": [
+    "aura",
+    "frieren"
+   ],
+   "causas": [
+    "ev-lugner"
+   ],
+   "gatilhos": [
+    "derrota-esmagadora"
+   ],
+   "muda": [
+    {
+     "personagem": "aura",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-frieren-personagens"
+   ],
+   "arco": "arco-aura",
+   "lugar": "capital"
+  },
+  {
+   "id": "ev-exame",
+   "titulo": "Frieren e Fern fazem o exame de mago de primeira classe da Associação Mágica Continental",
+   "ordem": 30,
+   "era": "era-depois",
+   "participantes": [
+    "frieren",
+    "fern",
+    "serie",
+    "genau",
+    "sense"
+   ],
+   "causas": [
+    "ev-norte"
+   ],
+   "gatilhos": [
+    "exame-ou-prova"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-frieren-personagens"
+   ],
+   "arco": "arco-exame",
+   "lugar": "exame"
+  },
+  {
+   "id": "ev-candidatos",
+   "titulo": "candidatos como Denken, Übel, Land, Wirbel, Kanne e Lawine disputam as provas",
+   "ordem": 31,
+   "era": "era-depois",
+   "participantes": [
+    "denken",
+    "ubel",
+    "land",
+    "wirbel",
+    "kanne",
+    "lawine"
+   ],
+   "causas": [
+    "ev-exame"
+   ],
+   "gatilhos": [
+    "exame-de-promocao",
+    "alianca-instavel"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-frieren-personagens"
+   ],
+   "arco": "arco-exame",
+   "lugar": "exame"
+  },
+  {
+   "id": "ev-serie",
+   "titulo": "Serie, fundadora da Associação, examina os candidatos",
+   "ordem": 32,
+   "era": "era-depois",
+   "participantes": [
+    "serie",
+    "fern"
+   ],
+   "causas": [
+    "ev-candidatos"
+   ],
+   "gatilhos": [
+    "encontro-com-mentor"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-frieren-personagens"
+   ],
+   "arco": "arco-exame",
+   "lugar": "exame"
+  },
+  {
+   "id": "ev-sein",
+   "titulo": "Sein, sacerdote de aldeia, se junta ao grupo",
+   "ordem": 33,
+   "era": "era-depois",
+   "participantes": [
+    "sein",
+    "frieren"
+   ],
+   "causas": [
+    "ev-exame"
+   ],
+   "gatilhos": [
+    "recrutar-companheiro"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-frieren-personagens"
+   ],
+   "arco": "arco-exame",
+   "lugar": "capital"
+  },
+  {
+   "id": "ev-kreis",
+   "titulo": "Sein busca o amigo de infância Kreis, desaparecido",
+   "ordem": 34,
+   "era": "era-depois",
+   "participantes": [
+    "sein",
+    "kreis"
+   ],
+   "causas": [
+    "ev-sein"
+   ],
+   "gatilhos": [
+    "desaparecimento"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-frieren-personagens"
+   ],
+   "arco": "arco-exame",
+   "lugar": "capital"
+  },
+  {
+   "id": "ev-macht",
+   "titulo": "Macht transforma em ouro a cidade de Weise e seu senhor Glück",
+   "ordem": 40,
+   "era": "era-depois",
+   "participantes": [
+    "macht",
+    "gluck"
+   ],
+   "causas": [
+    "ev-rei-demonio"
+   ],
+   "gatilhos": [
+    "maldicao",
+    "quarentena-ou-cerco"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-frieren-personagens"
+   ],
+   "arco": "arco-ouro",
+   "lugar": "weise"
+  },
+  {
+   "id": "ev-denken",
+   "titulo": "Denken, que treinou com Macht, o derrota com Zoltraak",
+   "ordem": 41,
+   "era": "era-depois",
+   "participantes": [
+    "denken",
+    "macht"
+   ],
+   "causas": [
+    "ev-macht"
+   ],
+   "gatilhos": [
+    "duelo-decisivo",
+    "volta-para-casa"
+   ],
+   "muda": [
+    {
+     "personagem": "macht",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-frieren-personagens"
+   ],
+   "arco": "arco-ouro",
+   "lugar": "weise"
+  },
+  {
+   "id": "ev-ouro-desfeito",
+   "titulo": "Frieren desfaz o ouro e restaura Denken e Glück",
+   "ordem": 42,
+   "era": "era-depois",
+   "participantes": [
+    "frieren",
+    "denken",
+    "gluck"
+   ],
+   "causas": [
+    "ev-denken"
+   ],
+   "gatilhos": [
+    "cura-encontrada"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-frieren-personagens"
+   ],
+   "arco": "arco-ouro",
+   "lugar": "weise"
+  },
+  {
+   "id": "ev-lekture",
+   "titulo": "Denken lembra da esposa Lektüre, morta de doença",
+   "ordem": 43,
+   "era": "era-depois",
+   "participantes": [
+    "denken",
+    "lekture"
+   ],
+   "causas": [
+    "ev-macht"
+   ],
+   "gatilhos": [
+    "morte-do-amor"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-frieren-personagens"
+   ],
+   "arco": "arco-ouro",
+   "lugar": "weise"
+  },
+  {
+   "id": "ev-imperio",
+   "titulo": "no Império do Norte, Löwe, governador-geral, se revela Held dos Guerreiros das Sombras",
+   "ordem": 44,
+   "era": "era-depois",
+   "participantes": [
+    "lowe",
+    "radar",
+    "lineal"
+   ],
+   "causas": [
+    "ev-ouro-desfeito"
+   ],
+   "gatilhos": [
+    "mascara-caida",
+    "espiao-no-grupo"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-frieren-personagens"
+   ],
+   "arco": "arco-ouro",
+   "lugar": "imperio"
+  }
+ ]
+}

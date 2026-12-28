@@ -1,0 +1,54 @@
+{
+ "organizacoes": [
+  {
+   "id": "realeza",
+   "nome": "família real de Deviluke",
+   "lideres": [
+    "gid"
+   ],
+   "fontes": [
+    "wp-to-love-ru-personagens"
+   ]
+  },
+  {
+   "id": "guarda",
+   "nome": "Guarda Real de Deviluke",
+   "lideres": [
+    "zastin"
+   ],
+   "fontes": [
+    "wp-to-love-ru-personagens"
+   ]
+  },
+  {
+   "id": "yuki",
+   "nome": "família Yuki",
+   "lideres": [
+    "saibai"
+   ],
+   "fontes": [
+    "wp-to-love-ru-personagens"
+   ]
+  },
+  {
+   "id": "tenjouin",
+   "nome": "grupo de Saki",
+   "lideres": [
+    "saki"
+   ],
+   "fontes": [
+    "wp-to-love-ru-personagens"
+   ]
+  },
+  {
+   "id": "clube-momo",
+   "nome": "Clube Vênus Momo",
+   "lideres": [
+    "nakajima"
+   ],
+   "fontes": [
+    "wp-to-love-ru-personagens"
+   ]
+  }
+ ]
+}

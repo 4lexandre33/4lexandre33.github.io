@@ -1,0 +1,52 @@
+{
+ "eras": [
+  {
+   "id": "era-nova",
+   "nome": "Os Nova Clashes",
+   "ancora": "antes-da-obra",
+   "ordem": 1,
+   "descricao": "seres de outra dimensão, os Nova, atacam a Terra; meninas com Estigmas, as Pandoras, são treinadas para enfrentá-los",
+   "fontes": [
+    "wp-freezing"
+   ]
+  },
+  {
+   "id": "era-genetics",
+   "nome": "West Genetics",
+   "ancora": "obra",
+   "ordem": 2,
+   "descricao": "Kazuya Aoi entra na academia West Genetics, onde Pandoras e Limiters se formam",
+   "fontes": [
+    "wp-freezing"
+   ]
+  }
+ ],
+ "planos": [
+  {
+   "id": "terra",
+   "nome": "Terra",
+   "descricao": "o mundo de 2065, sob ataques dos Nova",
+   "fontes": [
+    "wp-freezing"
+   ]
+  },
+  {
+   "id": "elca-p",
+   "nome": "Elca",
+   "descricao": "o mundo de origem dos Nova",
+   "fontes": [
+    "wp-freezing"
+   ]
+  }
+ ],
+ "leis": [
+  {
+   "id": "lei-pandora",
+   "nome": "Pandoras e Limiters",
+   "descricao": "Pandoras lutam com Estigmas implantados; Limiters as acompanham e usam o freezing para imobilizar inimigos",
+   "fontes": [
+    "wp-freezing"
+   ]
+  }
+ ]
+}

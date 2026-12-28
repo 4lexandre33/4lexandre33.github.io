@@ -1,0 +1,108 @@
+{
+ "gatilhos": [
+  {
+   "id": "ghost-in-the-shell:ia-pede-asilo",
+   "nivel": 3,
+   "universo": "ghost-in-the-shell",
+   "nome": "a IA que pede asilo",
+   "def": "um programa ganha consciência e pede para ser reconhecido como ser vivo",
+   "pais": [
+    "androide-com-sentimentos",
+    "verdadeira-origem"
+   ],
+   "exemplos": [
+    "ev-2501"
+   ],
+   "fontes": [
+    "wp-ghost-in-the-shell-personagens"
+   ]
+  },
+  {
+   "id": "ghost-in-the-shell:ghost-em-duvida",
+   "nivel": 3,
+   "universo": "ghost-in-the-shell",
+   "nome": "o ghost em dúvida",
+   "def": "alguém de corpo todo artificial se pergunta se a própria alma é real ou fabricada",
+   "pais": [
+    "dilema",
+    "mudanca-de-corpo"
+   ],
+   "exemplos": [
+    "ev-duvida",
+    "ev-fusao"
+   ],
+   "fontes": [
+    "wp-ghost-in-the-shell-personagens"
+   ]
+  },
+  {
+   "id": "ghost-in-the-shell:memorias-implantadas",
+   "nivel": 3,
+   "universo": "ghost-in-the-shell",
+   "nome": "as memórias implantadas",
+   "def": "um hacker invade cérebros e faz pessoas viverem lembranças falsas",
+   "pais": [
+    "perda-de-memoria",
+    "misterio"
+   ],
+   "exemplos": [
+    "ev-fantoches"
+   ],
+   "fontes": [
+    "wp-ghost-in-the-shell-personagens"
+   ]
+  },
+  {
+   "id": "ghost-in-the-shell:hacker-que-expoe",
+   "nivel": 3,
+   "universo": "ghost-in-the-shell",
+   "nome": "o hacker que expõe",
+   "def": "um hacker anônimo revela uma conspiração entre empresas e governo",
+   "pais": [
+    "verdade-do-mundo",
+    "misterio"
+   ],
+   "exemplos": [
+    "ev-risonho"
+   ],
+   "fontes": [
+    "wp-ghost-in-the-shell-personagens"
+   ]
+  },
+  {
+   "id": "ghost-in-the-shell:refugiados-armados",
+   "nivel": 3,
+   "universo": "ghost-in-the-shell",
+   "nome": "os refugiados armados",
+   "def": "refugiados de guerra se organizam sob um líder carismático e o Estado responde com força",
+   "pais": [
+    "injustica-social",
+    "mascarado-lider-rebelde"
+   ],
+   "exemplos": [
+    "ev-dejima"
+   ],
+   "fontes": [
+    "wp-ghost-in-the-shell-personagens"
+   ]
+  },
+  {
+   "id": "ghost-in-the-shell:tanques-com-alma",
+   "nivel": 3,
+   "universo": "ghost-in-the-shell",
+   "nome": "os tanques com alma",
+   "def": "máquinas de combate ganham individualidade e escolhem se sacrificar",
+   "pais": [
+    "androide-com-sentimentos",
+    "sacrificio-por-ele"
+   ],
+   "exemplos": [
+    "ev-tachikomas",
+    "ev-tachikoma-sac"
+   ],
+   "fontes": [
+    "wp-ghost-in-the-shell-personagens"
+   ]
+  }
+ ]
+}

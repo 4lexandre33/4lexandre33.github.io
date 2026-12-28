@@ -1,0 +1,56 @@
+{
+ "arcos": [
+  {
+   "id": "arco-despertar",
+   "nome": "O jogador único",
+   "ordem": 1,
+   "obra": "webtoon",
+   "eventos": [
+    "ev-dupla",
+    "ev-sistema",
+    "ev-mae",
+    "ev-portao-vermelho",
+    "ev-baran",
+    "ev-guilda"
+   ],
+   "fontes": [
+    "wp-solo-leveling"
+   ]
+  },
+  {
+   "id": "arco-jeju",
+   "nome": "A Ilha de Jeju",
+   "ordem": 2,
+   "obra": "webtoon",
+   "eventos": [
+    "ev-jeju-plano",
+    "ev-thomas",
+    "ev-rainha",
+    "ev-goto",
+    "ev-rei-formiga",
+    "ev-beru"
+   ],
+   "fontes": [
+    "wp-solo-leveling"
+   ]
+  },
+  {
+   "id": "arco-monarcas",
+   "nome": "A guerra dos Monarcas",
+   "ordem": 3,
+   "obra": "webtoon",
+   "eventos": [
+    "ev-monarcas",
+    "ev-go-morre",
+    "ev-sucessor",
+    "ev-tres",
+    "ev-ilhwan",
+    "ev-antares",
+    "ev-ultima-taca"
+   ],
+   "fontes": [
+    "wp-solo-leveling"
+   ]
+  }
+ ]
+}

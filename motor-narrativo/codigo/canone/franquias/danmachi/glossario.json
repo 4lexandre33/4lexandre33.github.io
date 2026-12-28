@@ -1,0 +1,274 @@
+{
+ "termos": [
+  {
+   "id": "orario-t",
+   "termo": "Orario",
+   "original": "Orario",
+   "def": "a cidade",
+   "fontes": [
+    "wp-danmachi"
+   ]
+  },
+  {
+   "id": "masmorra-t",
+   "termo": "Masmorra",
+   "original": "Dungeon",
+   "def": "o labirinto",
+   "fontes": [
+    "wp-danmachi"
+   ]
+  },
+  {
+   "id": "familia-t",
+   "termo": "Familia",
+   "original": "Familia",
+   "def": "o grupo de um deus",
+   "fontes": [
+    "wp-danmachi"
+   ]
+  },
+  {
+   "id": "nivel",
+   "termo": "nível",
+   "original": "level",
+   "def": "o grau do aventureiro",
+   "fontes": [
+    "wp-danmachi"
+   ]
+  },
+  {
+   "id": "atributo",
+   "termo": "atributos",
+   "original": "status",
+   "def": "força, resistência, destreza, agilidade e magia",
+   "fontes": [
+    "wp-danmachi-personagens"
+   ]
+  },
+  {
+   "id": "liaris",
+   "termo": "Liaris Freese",
+   "original": "Liaris Freese",
+   "def": "a habilidade de Bell",
+   "fontes": [
+    "wp-danmachi"
+   ]
+  },
+  {
+   "id": "firebolt-t",
+   "termo": "Firebolt",
+   "original": "Firebolt",
+   "def": "o feitiço de Bell",
+   "fontes": [
+    "wp-danmachi-personagens"
+   ]
+  },
+  {
+   "id": "faca-hestia",
+   "termo": "Faca de Hestia",
+   "original": "Hestia Knife",
+   "def": "a arma de Bell",
+   "fontes": [
+    "wp-danmachi-personagens"
+   ]
+  },
+  {
+   "id": "jogo-guerra",
+   "termo": "Jogo de Guerra",
+   "original": "War Game",
+   "def": "duelo entre Familias",
+   "fontes": [
+    "wp-danmachi-personagens"
+   ]
+  },
+  {
+   "id": "xenos-t",
+   "termo": "Xenos",
+   "original": "Xenos",
+   "def": "monstros inteligentes",
+   "fontes": [
+    "wp-danmachi-personagens"
+   ]
+  },
+  {
+   "id": "juggernaut-t",
+   "termo": "Juggernaut",
+   "original": "Juggernaut",
+   "def": "monstro da Masmorra ferida",
+   "fontes": [
+    "wp-danmachi-personagens"
+   ]
+  },
+  {
+   "id": "golias",
+   "termo": "Golias Negro",
+   "original": "Black Goliath",
+   "def": "variante rara",
+   "fontes": [
+    "wp-danmachi-personagens"
+   ]
+  },
+  {
+   "id": "guilda-t",
+   "termo": "Guilda",
+   "original": "Guild",
+   "def": "administra a Masmorra",
+   "fontes": [
+    "wp-danmachi-personagens"
+   ]
+  },
+  {
+   "id": "rivira-t",
+   "termo": "Rivira",
+   "original": "Rivira",
+   "def": "a vila do 18º andar",
+   "fontes": [
+    "wp-danmachi-personagens"
+   ]
+  },
+  {
+   "id": "pallum-t",
+   "termo": "pallum",
+   "original": "pallum",
+   "def": "raça pequena",
+   "fontes": [
+    "wp-danmachi-personagens"
+   ]
+  },
+  {
+   "id": "amazona-t",
+   "termo": "amazona",
+   "original": "Amazon",
+   "def": "raça guerreira",
+   "fontes": [
+    "wp-danmachi-personagens"
+   ]
+  },
+  {
+   "id": "homem-fera-t",
+   "termo": "homem-fera",
+   "original": "beastman",
+   "def": "raça animal",
+   "fontes": [
+    "wp-danmachi-personagens"
+   ]
+  },
+  {
+   "id": "grimorio",
+   "termo": "grimório",
+   "original": "grimoire",
+   "def": "livro que ensina magia",
+   "fontes": [
+    "wp-danmachi-personagens"
+   ]
+  },
+  {
+   "id": "carregador",
+   "termo": "carregador",
+   "original": "supporter",
+   "def": "quem leva o saque",
+   "fontes": [
+    "wp-danmachi-personagens"
+   ]
+  },
+  {
+   "id": "pedra",
+   "termo": "cristal mágico",
+   "original": "magic stone",
+   "def": "o que os monstros deixam",
+   "fontes": [
+    "wp-danmachi-personagens"
+   ]
+  },
+  {
+   "id": "vouivre",
+   "termo": "vouivre",
+   "original": "vouivre",
+   "def": "a raça de Wiene",
+   "fontes": [
+    "wp-danmachi-personagens"
+   ]
+  },
+  {
+   "id": "minotauro-t",
+   "termo": "Minotauro",
+   "original": "Minotaur",
+   "def": "monstro do 15º andar",
+   "fontes": [
+    "wp-danmachi-personagens"
+   ]
+  },
+  {
+   "id": "udaeus-t",
+   "termo": "Udaeus",
+   "original": "Udaeus",
+   "def": "chefe do 37º andar",
+   "fontes": [
+    "wp-danmachi-personagens"
+   ]
+  },
+  {
+   "id": "hostess-t",
+   "termo": "Hostess of Fertility",
+   "original": "Hostess of Fertility",
+   "def": "a taverna",
+   "fontes": [
+    "wp-danmachi-personagens"
+   ]
+  },
+  {
+   "id": "grande-guerra",
+   "termo": "Grande Guerra de Facções",
+   "original": "Great Faction War",
+   "def": "a guerra contra Freya",
+   "fontes": [
+    "wp-danmachi-personagens"
+   ]
+  },
+  {
+   "id": "sword-oratoria",
+   "termo": "Sword Oratoria",
+   "original": "Sword Oratoria",
+   "def": "o spin-off de Ais",
+   "fontes": [
+    "wp-danmachi"
+   ]
+  },
+  {
+   "id": "familia-chronicle",
+   "termo": "Familia Chronicle",
+   "original": "Familia Chronicle",
+   "def": "spin-off",
+   "fontes": [
+    "wp-danmachi"
+   ]
+  },
+  {
+   "id": "orion",
+   "termo": "Arrow of the Orion",
+   "original": "Arrow of the Orion",
+   "def": "o filme",
+   "fontes": [
+    "wp-danmachi"
+   ]
+  },
+  {
+   "id": "ga-bunko",
+   "termo": "GA Bunko",
+   "original": "GA Bunko",
+   "def": "a coleção das light novels",
+   "fontes": [
+    "wp-danmachi"
+   ]
+  },
+  {
+   "id": "jc-staff",
+   "termo": "J.C.Staff",
+   "original": "J.C.Staff",
+   "def": "o estúdio do anime",
+   "fontes": [
+    "wp-danmachi"
+   ]
+  }
+ ]
+}

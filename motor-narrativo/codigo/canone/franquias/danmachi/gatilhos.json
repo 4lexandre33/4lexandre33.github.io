@@ -1,0 +1,109 @@
+{
+ "gatilhos": [
+  {
+   "id": "danmachi:familia-de-um",
+   "nivel": 3,
+   "universo": "danmachi",
+   "nome": "a Familia de um só",
+   "def": "o herói é o único membro de uma Familia pobre de uma deusa pouco conhecida",
+   "pais": [
+    "grupo-formado",
+    "pobreza"
+   ],
+   "exemplos": [
+    "ev-minotauro"
+   ],
+   "fontes": [
+    "wp-danmachi-personagens"
+   ]
+  },
+  {
+   "id": "danmachi:crescimento-pelo-sentimento",
+   "nivel": 3,
+   "universo": "danmachi",
+   "nome": "o crescimento pelo sentimento",
+   "def": "a admiração por alguém vira uma habilidade de crescimento acelerado",
+   "pais": [
+    "despertar-de-poder",
+    "primeiro-encontro-com-amor"
+   ],
+   "exemplos": [
+    "ev-liaris"
+   ],
+   "fontes": [
+    "wp-danmachi-personagens"
+   ]
+  },
+  {
+   "id": "danmachi:jogo-de-guerra",
+   "nivel": 3,
+   "universo": "danmachi",
+   "nome": "o jogo de guerra",
+   "def": "deuses rivais decidem uma disputa colocando as Familias para lutar sob regras públicas",
+   "pais": [
+    "torneio",
+    "desafio-de-rival"
+   ],
+   "exemplos": [
+    "ev-jogo",
+    "ev-grande-guerra"
+   ],
+   "fontes": [
+    "wp-danmachi-personagens"
+   ]
+  },
+  {
+   "id": "danmachi:monstro-que-fala",
+   "nivel": 3,
+   "universo": "danmachi",
+   "nome": "o monstro que fala",
+   "def": "um monstro com inteligência pede ajuda, e protegê-lo vira traição aos olhos da cidade",
+   "pais": [
+    "monstro-com-forma-humana",
+    "lealdade-dividida"
+   ],
+   "exemplos": [
+    "ev-wiene",
+    "ev-xenos"
+   ],
+   "fontes": [
+    "wp-danmachi-personagens"
+   ]
+  },
+  {
+   "id": "danmachi:deusa-obcecada",
+   "nivel": 3,
+   "universo": "danmachi",
+   "nome": "a deusa obcecada",
+   "def": "uma deusa poderosa quer o herói para si e derruba rivais para tê-lo",
+   "pais": [
+    "sequestro",
+    "ciume"
+   ],
+   "exemplos": [
+    "ev-ishtar",
+    "ev-freya-sequestra"
+   ],
+   "fontes": [
+    "wp-danmachi-personagens"
+   ]
+  },
+  {
+   "id": "danmachi:rival-renascido",
+   "nivel": 3,
+   "universo": "danmachi",
+   "nome": "o rival renascido",
+   "def": "o monstro que o herói venceu renasce lembrando dele e quer a revanche",
+   "pais": [
+    "rival-mais-forte",
+    "inimigo-volta"
+   ],
+   "exemplos": [
+    "ev-asterius"
+   ],
+   "fontes": [
+    "wp-danmachi-personagens"
+   ]
+  }
+ ]
+}

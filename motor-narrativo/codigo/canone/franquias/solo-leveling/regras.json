@@ -1,0 +1,97 @@
+{
+ "regras": [
+  {
+   "id": "sobrenatural",
+   "resposta": "sim: portais, monstros, Monarcas e Governantes",
+   "fontes": [
+    "wp-solo-leveling"
+   ]
+  },
+  {
+   "id": "fonte-do-poder",
+   "resposta": "o despertar dos caçadores e, para Jin-woo, o Sistema e o poder do Monarca das Sombras",
+   "fontes": [
+    "wp-solo-leveling"
+   ],
+   "sistemas": [
+    "sistema"
+   ]
+  },
+  {
+   "id": "aquisicao",
+   "resposta": "o despertar dá um rank fixo; Jin-woo sobe de nível pelo Sistema e herda o poder de Ashborn",
+   "fontes": [
+    "wp-solo-leveling"
+   ],
+   "sistemas": [
+    "sistema"
+   ]
+  },
+  {
+   "id": "custo",
+   "resposta": "masmorras matam; o Sistema impõe provas a Jin-woo",
+   "fontes": [
+    "wp-solo-leveling"
+   ]
+  },
+  {
+   "id": "limites",
+   "resposta": "caçadores não sobem de rank; a Taça da Reencarnação só voltou o tempo até se esgotar",
+   "fontes": [
+    "wp-solo-leveling",
+    "sportskeeda-solo-leveling-177"
+   ]
+  },
+  {
+   "id": "quem-pode",
+   "resposta": "despertos, Monarcas, Governantes e seus receptáculos",
+   "fontes": [
+    "wp-solo-leveling"
+   ]
+  },
+  {
+   "id": "heranca",
+   "resposta": "Ashborn passa o poder a Jin-woo; Suho é o herdeiro em Ragnarok",
+   "fontes": [
+    "wp-solo-leveling"
+   ]
+  },
+  {
+   "id": "tecnologia",
+   "resposta": "sem tecnologia especial descrita na fonte, que não diz a época do mundo",
+   "fontes": [
+    "wp-solo-leveling"
+   ]
+  },
+  {
+   "id": "morte",
+   "resposta": "Jin-woo levanta mortos como sombras; a nova linha do tempo revive Il-hwan",
+   "fontes": [
+    "wp-solo-leveling"
+   ]
+  },
+  {
+   "id": "tempo-e-dimensoes",
+   "resposta": "a Taça da Reencarnação volta o tempo dez anos; os portais ligam a Terra a outros mundos",
+   "fontes": [
+    "wp-solo-leveling",
+    "sportskeeda-solo-leveling-177"
+   ]
+  },
+  {
+   "id": "divindades",
+   "resposta": "um Ser Absoluto criou Governantes e Monarcas",
+   "fontes": [
+    "fandom-solo-leveling-monarcas"
+   ]
+  },
+  {
+   "id": "especies",
+   "resposta": "humanos e despertos, Monarcas, Governantes e soldados de sombra; monstros como as formigas de Jeju são feras ligadas aos Monarcas",
+   "fontes": [
+    "wp-solo-leveling",
+    "fandom-solo-leveling-monarcas"
+   ]
+  }
+ ]
+}

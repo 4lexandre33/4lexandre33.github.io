@@ -1,0 +1,140 @@
+{
+ "formato": 1,
+ "fontes": [
+  {
+   "id": "wp-tokyo-ghoul",
+   "titulo": "Tokyo Ghoul — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Tokyo_Ghoul"
+  },
+  {
+   "id": "wp-tokyo-ghoul-personagens",
+   "titulo": "List of Tokyo Ghoul characters — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/List_of_Tokyo_Ghoul_characters"
+  }
+ ],
+ "obras": [
+  {
+   "id": "tg",
+   "titulo": "Tokyo Ghoul (mangá, 14 volumes)",
+   "tipo": "manga",
+   "anos": "2011–2014",
+   "cont": "tg"
+  },
+  {
+   "id": "jack",
+   "titulo": "Tokyo Ghoul [Jack]",
+   "tipo": "manga",
+   "anos": "2013",
+   "cont": "tg"
+  },
+  {
+   "id": "re",
+   "titulo": "Tokyo Ghoul:re (mangá, 16 volumes)",
+   "tipo": "manga",
+   "anos": "2014–2018",
+   "cont": "tg"
+  },
+  {
+   "id": "anime-1",
+   "titulo": "Tokyo Ghoul (anime)",
+   "tipo": "anime",
+   "anos": "2014",
+   "cont": "anime"
+  },
+  {
+   "id": "raiz-a",
+   "titulo": "Tokyo Ghoul √A",
+   "tipo": "anime",
+   "anos": "2015",
+   "cont": "raiz-a"
+  },
+  {
+   "id": "ovas",
+   "titulo": "Jack e Pinto (OVAs)",
+   "tipo": "anime",
+   "anos": "2015",
+   "cont": "anime"
+  },
+  {
+   "id": "re-anime",
+   "titulo": "Tokyo Ghoul:re (anime, duas temporadas)",
+   "tipo": "anime",
+   "anos": "2018",
+   "cont": "anime"
+  },
+  {
+   "id": "novels",
+   "titulo": "light novels Days, Void, Past e re: quest",
+   "tipo": "livro",
+   "anos": "2013–2016",
+   "cont": "anime"
+  },
+  {
+   "id": "live",
+   "titulo": "Tokyo Ghoul e Tokyo Ghoul S (filmes com atores)",
+   "tipo": "filme",
+   "anos": "2017–2019",
+   "cont": "live"
+  }
+ ],
+ "continuidades": [
+  {
+   "id": "tg",
+   "nome": "mangás",
+   "canonicidade": "principal"
+  },
+  {
+   "id": "anime",
+   "nome": "anime de 2014, :re, OVAs e livros",
+   "canonicidade": "secundaria",
+   "semDivergenciaRegistrada": {
+    "fonte": "wp-tokyo-ghoul",
+    "nota": "a fonte só os lista"
+   }
+  },
+  {
+   "id": "raiz-a",
+   "nome": "√A",
+   "canonicidade": "divergente",
+   "divergeDe": "tg",
+   "eventos": [
+    "ev-root-a"
+   ],
+   "nota": "história original do anime"
+  },
+  {
+   "id": "live",
+   "nome": "filmes com atores",
+   "canonicidade": "secundaria",
+   "semDivergenciaRegistrada": {
+    "fonte": "wp-tokyo-ghoul",
+    "nota": "a fonte só os lista"
+   }
+  }
+ ],
+ "generos": [
+  "horror",
+  "acao",
+  "sobrenatural"
+ ],
+ "tags": [
+  "ghouls",
+  "toquio",
+  "identidade"
+ ],
+ "id": "tokyo-ghoul",
+ "nome": "Tokyo Ghoul",
+ "criadores": [
+  "Sui Ishida"
+ ],
+ "referencias": {
+  "arcos": [
+   "Anteiku e Aogiri",
+   "Haise e os Quinx",
+   "O Rei de Um Olho e o Dragão"
+  ],
+  "fonte": "wp-tokyo-ghoul",
+  "personagensNomeados": 60,
+  "personagensNomeadosNota": "o elenco principal da lista de personagens da Wikipedia"
+ }
+}

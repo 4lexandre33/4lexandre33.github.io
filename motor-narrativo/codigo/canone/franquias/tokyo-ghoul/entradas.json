@@ -1,0 +1,41 @@
+{
+ "entradas": [
+  {
+   "id": "cliente-da-anteiku",
+   "nome": "frequentar a Anteiku quando Kaneki chega",
+   "modos": [
+    "insercao",
+    "reencarnacao"
+   ],
+   "quando": "ev-anteiku",
+   "fontes": [
+    "wp-tokyo-ghoul-personagens"
+   ]
+  },
+  {
+   "id": "corpo-de-kaneki",
+   "nome": "ser Kaneki no dia do encontro com Rize",
+   "modos": [
+    "transmigracao"
+   ],
+   "quando": "ev-rize",
+   "corpo": "kaneki",
+   "fontes": [
+    "wp-tokyo-ghoul-personagens"
+   ]
+  },
+  {
+   "id": "quinx-novo",
+   "nome": "entrar no Esquadrão Quinx com Haise",
+   "modos": [
+    "insercao",
+    "transmigracao"
+   ],
+   "quando": "ev-quinx",
+   "corpo": "urie",
+   "fontes": [
+    "wp-tokyo-ghoul-personagens"
+   ]
+  }
+ ]
+}

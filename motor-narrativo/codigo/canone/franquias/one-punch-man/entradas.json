@@ -1,0 +1,41 @@
+{
+ "entradas": [
+  {
+   "id": "heroi-novato",
+   "nome": "entrar na Associação de Heróis junto com Saitama",
+   "modos": [
+    "insercao",
+    "reencarnacao"
+   ],
+   "quando": "ev-associacao",
+   "fontes": [
+    "wp-one-punch-man-personagens"
+   ]
+  },
+  {
+   "id": "corpo-de-mumen",
+   "nome": "ser Mumen Rider antes do Rei do Mar",
+   "modos": [
+    "transmigracao"
+   ],
+   "quando": "ev-mar",
+   "corpo": "mumen",
+   "fontes": [
+    "wp-one-punch-man-personagens"
+   ]
+  },
+  {
+   "id": "heroi-classe-s",
+   "nome": "ser herói de classe S antes da invasão do ninho",
+   "modos": [
+    "insercao",
+    "transmigracao"
+   ],
+   "quando": "ev-ninho",
+   "corpo": "metal-bat",
+   "fontes": [
+    "wp-one-punch-man-personagens"
+   ]
+  }
+ ]
+}

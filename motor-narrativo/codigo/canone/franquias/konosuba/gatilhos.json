@@ -1,0 +1,106 @@
+{
+ "gatilhos": [
+  {
+   "id": "konosuba:deusa-como-item",
+   "nivel": 3,
+   "universo": "konosuba",
+   "nome": "a deusa como item",
+   "def": "o morto escolhe levar a própria deusa que o recebeu como o seu prêmio, e ela vira um peso para o grupo",
+   "pais": [
+    "morte-e-isekai",
+    "deus-oferece-poder"
+   ],
+   "exemplos": [
+    "ev-morte-kazuma"
+   ],
+   "fontes": [
+    "wp-konosuba-personagens"
+   ]
+  },
+  {
+   "id": "konosuba:grupo-disfuncional",
+   "nivel": 3,
+   "universo": "konosuba",
+   "nome": "o grupo disfuncional",
+   "def": "os companheiros têm poderes enormes e defeitos que tornam cada missão um desastre",
+   "pais": [
+    "grupo-formado",
+    "plano-falha"
+   ],
+   "exemplos": [
+    "ev-grupo"
+   ],
+   "fontes": [
+    "wp-konosuba-personagens"
+   ]
+  },
+  {
+   "id": "konosuba:general-que-vira-lojista",
+   "nivel": 3,
+   "universo": "konosuba",
+   "nome": "o general que vira lojista",
+   "def": "um general do vilão derrotado acaba trabalhando numa loja da cidade dos heróis",
+   "pais": [
+    "aliado-improvavel",
+    "derrota-esmagadora"
+   ],
+   "exemplos": [
+    "ev-vanir",
+    "ev-wiz"
+   ],
+   "fontes": [
+    "wp-konosuba-personagens"
+   ]
+  },
+  {
+   "id": "konosuba:um-so-feitico",
+   "nivel": 3,
+   "universo": "konosuba",
+   "nome": "o feitiço único",
+   "def": "a maga recusa aprender qualquer coisa que não seja um único feitiço destrutivo",
+   "pais": [
+    "limite-atingido",
+    "primeira-vitoria"
+   ],
+   "exemplos": [
+    "ev-vanir"
+   ],
+   "fontes": [
+    "wp-konosuba-personagens"
+   ]
+  },
+  {
+   "id": "konosuba:deusa-disfarcada",
+   "nivel": 3,
+   "universo": "konosuba",
+   "nome": "a deusa disfarçada",
+   "def": "uma ladra comum é a forma humana da deusa do mundo",
+   "pais": [
+    "identidade-dupla",
+    "mascara-caida"
+   ],
+   "exemplos": [
+    "ev-chris"
+   ],
+   "fontes": [
+    "wp-konosuba-personagens"
+   ]
+  },
+  {
+   "id": "konosuba:heroi-de-outro-isekai",
+   "nivel": 3,
+   "universo": "konosuba",
+   "nome": "o outro herói",
+   "def": "outro enviado da Terra, com um item muito mais forte, se acha o verdadeiro herói",
+   "pais": [
+    "primeiro-encontro-com-rival"
+   ],
+   "exemplos": [
+    "ev-mitsurugi"
+   ],
+   "fontes": [
+    "wp-konosuba-personagens"
+   ]
+  }
+ ]
+}

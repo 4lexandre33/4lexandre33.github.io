@@ -1,0 +1,25 @@
+{
+ "sistemas": [
+  {
+   "id": "sistema",
+   "nome": "o Sistema e o poder das Sombras",
+   "recurso": "sistema de jogo",
+   "regras": [
+    "o Sistema escolhe Jin-woo como único jogador e o deixa subir de nível",
+    "Jin-woo levanta mortos como soldados de sombra",
+    "os caçadores despertam com um rank fixo"
+   ],
+   "limites": [
+    "só Jin-woo sobe de nível, segundo a obra"
+   ],
+   "niveis": [
+    "caçador",
+    "Monarca das Sombras",
+    "soldado de sombra"
+   ],
+   "fontes": [
+    "wp-solo-leveling"
+   ]
+  }
+ ]
+}

@@ -4,7 +4,7 @@ Gerado por `tools/canone/relatorio-final-cb.mjs` a partir dos dados. Franquias d
 
 Níveis em toda a base: A 92, B 92, C 1 de 1 com catálogo, R (12 regras do mundo) 92. Só nas franquias do CB: A 52, B 52, R 52 de 52.
 
-Totais: 4900 personagens, 2540 eventos, 352 arcos, 2792 termos de glossário, 1104 respostas de regras do mundo, 294 modos de entrada e 433 fontes citadas. Nas franquias do CB: 1685 personagens e 829 eventos.
+Totais: 4900 personagens, 2540 eventos, 352 arcos, 2792 termos de glossário, 1104 respostas de regras do mundo, 294 modos de entrada e 439 fontes citadas. Nas franquias do CB: 1685 personagens e 829 eventos.
 
 Consistência temporal e de estado (`tools/canone/consistencia.mjs`): 0 contradições em 92 franquias.
 
@@ -18,15 +18,15 @@ Auditoria por revisores separados (`canone/auditoria/auditoria-cb-h01.json`): 19
 
 | Franquia | Programa | A | B | C | R | Personagens | Eventos | Termos | Continuidades |
 |---|---|---|---|---|---|---|---|---|---|
-| Akame ga Kill! | CA | sim | sim | — | sim | 45 | 25 | 30 | 2 |
+| Akame ga Kill! | CA | sim | sim | — | sim | 45 | 25 | 30 | 4 |
 | Astra Lost in Space | CA | sim | sim | — | sim | 17 | 32 | 30 | 2 |
 | Basilisk (Kōga Ninpō Chō) | CA | sim | sim | — | sim | 31 | 28 | 30 | 2 |
 | Berserk | CA | sim | sim | — | sim | 79 | 35 | 30 | 2 |
 | Black Clover | CA | sim | sim | — | sim | 143 | 28 | 30 | 3 |
 | Blade & Soul | CB | sim | sim | — | sim | 25 | 22 | 30 | 4 |
-| Bleach | CA | sim | sim | — | sim | 143 | 46 | 30 | 2 |
+| Bleach | CA | sim | sim | — | sim | 143 | 46 | 30 | 3 |
 | Cardcaptor Sakura | CA | sim | sim | — | sim | 30 | 28 | 30 | 2 |
-| Chobits | CA | sim | sim | — | sim | 17 | 19 | 30 | 2 |
+| Chobits | CA | sim | sim | — | sim | 17 | 19 | 30 | 3 |
 | Code Geass | CA | sim | sim | — | sim | 75 | 40 | 31 | 4 |
 | Cowboy Bebop | CB | sim | sim | — | sim | 52 | 33 | 31 | 5 |
 | DC (quadrinhos) | CB | sim | sim | — | sim | 98 | 49 | 31 | 4 |
@@ -35,14 +35,14 @@ Auditoria por revisores separados (`canone/auditoria/auditoria-cb-h01.json`): 19
 | DC em mangá | CB | sim | sim | — | sim | 20 | 13 | 30 | 2 |
 | Demon Slayer (Kimetsu no Yaiba) | CA | sim | sim | — | sim | 93 | 48 | 30 | 2 |
 | Digimon | CA | sim | sim | — | sim | 110 | 67 | 31 | 10 |
-| Dragon Ball | CA | sim | sim | — | sim | 97 | 81 | 30 | 2 |
+| Dragon Ball | CA | sim | sim | — | sim | 97 | 81 | 30 | 4 |
 | Neon Genesis Evangelion | CA | sim | sim | — | sim | 37 | 34 | 31 | 3 |
-| Fullmetal Alchemist | CA | sim | sim | — | sim | 74 | 46 | 30 | 3 |
+| Fullmetal Alchemist | CA | sim | sim | — | sim | 74 | 46 | 30 | 5 |
 | Guilty Gear | CB | sim | sim | — | sim | 39 | 31 | 30 | 2 |
 | Harry Potter | CB | sim | sim | — | sim | 62 | 52 | 34 | 4 |
 | Hell's Paradise (Jigokuraku) | CA | sim | sim | — | sim | 38 | 21 | 30 | 2 |
 | Highschool of the Dead | CA | sim | sim | — | sim | 23 | 22 | 30 | 2 |
-| Hunter x Hunter | CA | sim | sim | — | sim | 85 | 48 | 30 | 3 |
+| Hunter x Hunter | CA | sim | sim | — | sim | 85 | 48 | 30 | 4 |
 | InuYasha | CA | sim | sim | — | sim | 90 | 34 | 31 | 3 |
 | JoJo's Bizarre Adventure | CA | sim | sim | — | sim | 127 | 66 | 30 | 3 |
 | Jujutsu Kaisen | CA | sim | sim | — | sim | 118 | 81 | 30 | 3 |
@@ -85,7 +85,7 @@ Auditoria por revisores separados (`canone/auditoria/auditoria-cb-h01.json`): 19
 | Kamen Rider ZEZTZ | CB | sim | sim | — | sim | 18 | 9 | 30 | 1 |
 | Kamen Rider Zi-O | CB | sim | sim | — | sim | 21 | 9 | 30 | 2 |
 | Lord of the Mysteries | CA | sim | sim | — | sim | 88 | 19 | 31 | 2 |
-| Magi: The Labyrinth of Magic e Adventure of Sinbad | CA | sim | sim | — | sim | 93 | 48 | 31 | 2 |
+| Magi: The Labyrinth of Magic e Adventure of Sinbad | CA | sim | sim | — | sim | 93 | 48 | 31 | 3 |
 | Marvel (quadrinhos) | CB | sim | sim | — | sim | 135 | 45 | 30 | 4 |
 | Marvel em animação | CB | sim | sim | — | sim | 72 | 28 | 30 | 4 |
 | Marvel nos filmes (MCU e outros) | CB | sim | sim | — | sim | 118 | 50 | 31 | 4 |
@@ -95,13 +95,13 @@ Auditoria por revisores separados (`canone/auditoria/auditoria-cb-h01.json`): 19
 | Mushoku Tensei | CB | sim | sim | — | sim | 64 | 35 | 32 | 3 |
 | My Hero Academia (Boku no Hero Academia) | CA | sim | sim | — | sim | 112 | 59 | 30 | 2 |
 | The Seven Deadly Sins (Nanatsu no Taizai) | CA | sim | sim | — | sim | 112 | 38 | 30 | 2 |
-| Naruto e Boruto | CA | sim | sim | — | sim | 92 | 74 | 30 | 2 |
+| Naruto e Boruto | CA | sim | sim | — | sim | 92 | 74 | 30 | 3 |
 | Mahou Sensei Negima! e UQ Holder! | CA | sim | sim | — | sim | 69 | 48 | 32 | 4 |
-| One Piece | CA | sim | sim | — | sim | 200 | 76 | 30 | 2 |
+| One Piece | CA | sim | sim | — | sim | 200 | 76 | 30 | 4 |
 | Overlord | CA | sim | sim | — | sim | 110 | 37 | 31 | 3 |
 | Pokémon | CA | sim | sim | sim | sim | 117 | 105 | 31 | 3 |
 | Prison School | CA | sim | sim | — | sim | 16 | 31 | 30 | 3 |
-| Rosario + Vampire | CA | sim | sim | — | sim | 56 | 25 | 30 | 2 |
+| Rosario + Vampire | CA | sim | sim | — | sim | 56 | 25 | 30 | 3 |
 | Rurouni Kenshin (Samurai X) | CA | sim | sim | — | sim | 77 | 35 | 30 | 2 |
 | Sakamoto Days | CA | sim | sim | — | sim | 64 | 25 | 30 | 2 |
 | Sekirei | CA | sim | sim | — | sim | 65 | 31 | 30 | 2 |

@@ -1,0 +1,274 @@
+{
+ "termos": [
+  {
+   "id": "chronos-t",
+   "termo": "Chronos",
+   "original": "Chronos",
+   "def": "a organização secreta",
+   "fontes": [
+    "wp-black-cat-personagens"
+   ]
+  },
+  {
+   "id": "numeros-t",
+   "termo": "Números",
+   "original": "Chronos Numbers",
+   "def": "os treze agentes de Chronos",
+   "fontes": [
+    "wp-black-cat-personagens"
+   ]
+  },
+  {
+   "id": "black-cat-t",
+   "termo": "Black Cat",
+   "original": "Black Cat",
+   "def": "o codinome de Train",
+   "fontes": [
+    "wp-black-cat-personagens"
+   ]
+  },
+  {
+   "id": "hades-t",
+   "termo": "Hades",
+   "original": "Hades",
+   "def": "o revólver de Train",
+   "fontes": [
+    "wp-black-cat-personagens"
+   ]
+  },
+  {
+   "id": "orichalcum",
+   "termo": "orichalcum",
+   "original": "orichalcum",
+   "def": "metal das armas dos Números",
+   "fontes": [
+    "wp-black-cat-personagens"
+   ]
+  },
+  {
+   "id": "varredor",
+   "termo": "varredor",
+   "original": "sweeper",
+   "def": "caçador de recompensas",
+   "fontes": [
+    "wp-black-cat-personagens"
+   ]
+  },
+  {
+   "id": "apostolos-t",
+   "termo": "Apóstolos das Estrelas",
+   "original": "Apostles of the Stars",
+   "def": "o grupo de Creed",
+   "fontes": [
+    "wp-black-cat-personagens"
+   ]
+  },
+  {
+   "id": "tao-t",
+   "termo": "Tao",
+   "original": "Tao",
+   "def": "poder da energia vital",
+   "fontes": [
+    "wp-black-cat-personagens"
+   ]
+  },
+  {
+   "id": "imagine-blade",
+   "termo": "Imagine Blade",
+   "original": "Imagine Blade",
+   "def": "a espada de Creed",
+   "fontes": [
+    "wp-black-cat-personagens"
+   ]
+  },
+  {
+   "id": "railgun-t",
+   "termo": "railgun",
+   "original": "railgun",
+   "def": "o tiro elétrico de Train",
+   "fontes": [
+    "wp-black-cat-personagens"
+   ]
+  },
+  {
+   "id": "nanomaquinas-t",
+   "termo": "nanomáquinas",
+   "original": "nanomachines",
+   "def": "a base dos poderes de Eve",
+   "fontes": [
+    "wp-black-cat-personagens"
+   ]
+  },
+  {
+   "id": "cupula-t",
+   "termo": "Cúpula Mundial",
+   "original": "World Summit",
+   "def": "o encontro de líderes",
+   "fontes": [
+    "wp-black-cat-personagens"
+   ]
+  },
+  {
+   "id": "olho",
+   "termo": "Olho Visionário",
+   "original": "Visionary Eye",
+   "def": "o olho de Sven",
+   "fontes": [
+    "wp-black-cat-personagens"
+   ]
+  },
+  {
+   "id": "alianca-t",
+   "termo": "Aliança dos Varredores",
+   "original": "Sweeper Alliance",
+   "def": "a união dos varredores",
+   "fontes": [
+    "wp-black-cat-personagens"
+   ]
+  },
+  {
+   "id": "crisis",
+   "termo": "Crisis",
+   "original": "Crisis",
+   "def": "a espada de Sephiria",
+   "fontes": [
+    "wp-black-cat-personagens"
+   ]
+  },
+  {
+   "id": "sweeper-t",
+   "termo": "Sweeper",
+   "original": "Sweeper",
+   "def": "o nome em inglês de varredor",
+   "fontes": [
+    "wp-black-cat-personagens"
+   ]
+  },
+  {
+   "id": "bala-gelo",
+   "termo": "bala de gelo",
+   "original": "ice bullet",
+   "def": "o Tao de Saya",
+   "fontes": [
+    "wp-black-cat-personagens"
+   ]
+  },
+  {
+   "id": "numero-xiii",
+   "termo": "Número XIII",
+   "original": "Number XIII",
+   "def": "o posto de Train",
+   "fontes": [
+    "wp-black-cat-personagens"
+   ]
+  },
+  {
+   "id": "jump",
+   "termo": "Weekly Shōnen Jump",
+   "original": "Weekly Shōnen Jump",
+   "def": "a revista do mangá",
+   "fontes": [
+    "wp-black-cat"
+   ]
+  },
+  {
+   "id": "gonzo",
+   "termo": "Gonzo",
+   "original": "Gonzo",
+   "def": "o estúdio do anime",
+   "fontes": [
+    "wp-black-cat"
+   ]
+  },
+  {
+   "id": "light-novel",
+   "termo": "light novel",
+   "original": "light novel",
+   "def": "os três romances",
+   "fontes": [
+    "wp-black-cat"
+   ]
+  },
+  {
+   "id": "recompensa",
+   "termo": "recompensa",
+   "original": "bounty",
+   "def": "o pagamento dos varredores",
+   "fontes": [
+    "wp-black-cat-personagens"
+   ]
+  },
+  {
+   "id": "anime-original",
+   "termo": "anime original",
+   "original": "anime-only",
+   "def": "personagens que só existem no anime",
+   "fontes": [
+    "wp-black-cat-personagens"
+   ]
+  },
+  {
+   "id": "ilha",
+   "termo": "ilha de Creed",
+   "original": "Creed's island",
+   "def": "o refúgio dos Apóstolos",
+   "fontes": [
+    "wp-black-cat-personagens"
+   ]
+  },
+  {
+   "id": "portal-t",
+   "termo": "portal",
+   "original": "gate",
+   "def": "o Tao de Echidna",
+   "fontes": [
+    "wp-black-cat-personagens"
+   ]
+  },
+  {
+   "id": "fios",
+   "termo": "fios de aço",
+   "original": "steel wires",
+   "def": "a arma de Jenos",
+   "fontes": [
+    "wp-black-cat-personagens"
+   ]
+  },
+  {
+   "id": "insetos",
+   "termo": "insetos",
+   "original": "insects",
+   "def": "o Tao de Shiki",
+   "fontes": [
+    "wp-black-cat-personagens"
+   ]
+  },
+  {
+   "id": "traidor",
+   "termo": "traidor",
+   "original": "traitor",
+   "def": "como Chronos vê Train",
+   "fontes": [
+    "wp-black-cat-personagens"
+   ]
+  },
+  {
+   "id": "assassino",
+   "termo": "assassino",
+   "original": "assassin",
+   "def": "o antigo ofício de Train",
+   "fontes": [
+    "wp-black-cat-personagens"
+   ]
+  },
+  {
+   "id": "numero-i",
+   "termo": "Número I",
+   "original": "Number I",
+   "def": "o posto de Sephiria",
+   "fontes": [
+    "wp-black-cat-personagens"
+   ]
+  }
+ ]
+}

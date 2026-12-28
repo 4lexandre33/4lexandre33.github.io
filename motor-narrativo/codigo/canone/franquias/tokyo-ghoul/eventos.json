@@ -1,0 +1,656 @@
+{
+ "eventos": [
+  {
+   "id": "ev-jack",
+   "titulo": "Arima e Taishi Fura investigam a morte de um amigo de Taishi, que depois entra na CCG",
+   "ordem": 1,
+   "era": "era-jack",
+   "participantes": [
+    "arima",
+    "fura"
+   ],
+   "causas": [],
+   "gatilhos": [
+    "assassinato-testemunhado",
+    "iniciacao"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-tokyo-ghoul"
+   ],
+   "lugar": "toquio"
+  },
+  {
+   "id": "ev-rize",
+   "titulo": "Rize, a garota com quem Kaneki tinha um encontro, se revela ghoul e o ataca; vigas caem sobre ela",
+   "ordem": 10,
+   "era": "era-tg",
+   "participantes": [
+    "kaneki",
+    "rize"
+   ],
+   "causas": [
+    "ev-jack"
+   ],
+   "gatilhos": [
+    "acidente",
+    "ataque-surpresa"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-tokyo-ghoul"
+   ],
+   "arco": "arco-anteiku",
+   "lugar": "distrito-20"
+  },
+  {
+   "id": "ev-cirurgia",
+   "titulo": "uma cirurgia põe órgãos de Rize em Kaneki, que vira meio-ghoul",
+   "ordem": 11,
+   "era": "era-tg",
+   "participantes": [
+    "kaneki",
+    "rize",
+    "kano"
+   ],
+   "causas": [
+    "ev-rize"
+   ],
+   "gatilhos": [
+    "virar-monstro",
+    "projeto-secreto"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-tokyo-ghoul",
+    "wp-tokyo-ghoul-personagens"
+   ],
+   "arco": "arco-anteiku",
+   "lugar": "distrito-20"
+  },
+  {
+   "id": "ev-anteiku",
+   "titulo": "os ghouls da Anteiku acolhem Kaneki e o ensinam a viver como meio-ghoul, escondendo isso de Hide",
+   "ordem": 12,
+   "era": "era-tg",
+   "participantes": [
+    "kaneki",
+    "yoshimura",
+    "touka",
+    "hide"
+   ],
+   "causas": [
+    "ev-cirurgia"
+   ],
+   "gatilhos": [
+    "familia-adotiva",
+    "segredo-guardado"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-tokyo-ghoul"
+   ],
+   "arco": "arco-anteiku",
+   "lugar": "anteiku"
+  },
+  {
+   "id": "ev-mado",
+   "titulo": "Touka e Hinami matam o investigador Kureo Mado",
+   "ordem": 13,
+   "era": "era-tg",
+   "participantes": [
+    "touka",
+    "hinami",
+    "mado"
+   ],
+   "causas": [
+    "ev-anteiku"
+   ],
+   "gatilhos": [
+    "juramento-de-vinganca"
+   ],
+   "muda": [
+    {
+     "personagem": "mado",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-tokyo-ghoul-personagens"
+   ],
+   "arco": "arco-anteiku",
+   "lugar": "distrito-20"
+  },
+  {
+   "id": "ev-yamori",
+   "titulo": "a Aogiri captura Kaneki e Yamori o tortura; Kaneki derrota Yamori, que Juuzou depois mata",
+   "ordem": 14,
+   "era": "era-tg",
+   "participantes": [
+    "kaneki",
+    "yamori",
+    "juuzou"
+   ],
+   "causas": [
+    "ev-anteiku"
+   ],
+   "gatilhos": [
+    "membro-capturado",
+    "despertar-na-crise"
+   ],
+   "muda": [
+    {
+     "personagem": "yamori",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-tokyo-ghoul-personagens"
+   ],
+   "arco": "arco-anteiku",
+   "lugar": "distrito-20"
+  },
+  {
+   "id": "ev-coruja",
+   "titulo": "Eto captura Yoshimura e o entrega a Kanō para experimentos",
+   "ordem": 15,
+   "era": "era-tg",
+   "participantes": [
+    "eto",
+    "yoshimura",
+    "kano"
+   ],
+   "causas": [
+    "ev-yamori"
+   ],
+   "gatilhos": [
+    "traicao-de-amor",
+    "perda"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-tokyo-ghoul-personagens"
+   ],
+   "arco": "arco-anteiku",
+   "lugar": "anteiku"
+  },
+  {
+   "id": "ev-takizawa",
+   "titulo": "Takizawa vira meio-ghoul e se volta contra a CCG",
+   "ordem": 16,
+   "era": "era-tg",
+   "participantes": [
+    "takizawa"
+   ],
+   "causas": [
+    "ev-coruja"
+   ],
+   "gatilhos": [
+    "virar-monstro"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-tokyo-ghoul-personagens"
+   ],
+   "arco": "arco-anteiku",
+   "lugar": "toquio"
+  },
+  {
+   "id": "ev-haise",
+   "titulo": "Kaneki, sem memória depois de dano cerebral causado por Arima, vive como Haise Sasaki",
+   "ordem": 20,
+   "era": "era-re",
+   "participantes": [
+    "haise",
+    "arima"
+   ],
+   "causas": [
+    "ev-coruja"
+   ],
+   "gatilhos": [
+    "perda-de-memoria",
+    "identidade-dupla"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-tokyo-ghoul"
+   ],
+   "arco": "arco-quinx",
+   "lugar": "sede-ccg"
+  },
+  {
+   "id": "ev-quinx",
+   "titulo": "Haise orienta o Esquadrão Quinx, investigadores com habilidades de ghoul",
+   "ordem": 21,
+   "era": "era-re",
+   "participantes": [
+    "haise",
+    "urie",
+    "shirazu",
+    "mutsuki",
+    "saiko"
+   ],
+   "causas": [
+    "ev-haise"
+   ],
+   "gatilhos": [
+    "treino-com-mestre",
+    "grupo-formado"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-tokyo-ghoul"
+   ],
+   "arco": "arco-quinx",
+   "lugar": "sede-ccg"
+  },
+  {
+   "id": "ev-torso",
+   "titulo": "Mutsuki recupera as memórias e Torso é morto",
+   "ordem": 22,
+   "era": "era-re",
+   "participantes": [
+    "mutsuki",
+    "torso"
+   ],
+   "causas": [
+    "ev-quinx"
+   ],
+   "gatilhos": [
+    "memorias-de-outra-vida"
+   ],
+   "muda": [
+    {
+     "personagem": "torso",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-tokyo-ghoul-personagens"
+   ],
+   "arco": "arco-quinx",
+   "lugar": "toquio"
+  },
+  {
+   "id": "ev-shirazu",
+   "titulo": "Shirazu mata Noro num ataque suicida e morre; Saiko vira vice-capitã",
+   "ordem": 23,
+   "era": "era-re",
+   "participantes": [
+    "shirazu",
+    "noro",
+    "saiko"
+   ],
+   "causas": [
+    "ev-quinx"
+   ],
+   "gatilhos": [
+    "sacrificio-por-ele",
+    "morte-de-amigo"
+   ],
+   "muda": [
+    {
+     "personagem": "shirazu",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-tokyo-ghoul-personagens"
+   ],
+   "arco": "arco-quinx",
+   "lugar": "toquio"
+  },
+  {
+   "id": "ev-tsukiyama",
+   "titulo": "Mirumo resgata Shū; Kanae morre ao salvá-lo",
+   "ordem": 24,
+   "era": "era-re",
+   "participantes": [
+    "mirumo",
+    "kanae",
+    "tsukiyama"
+   ],
+   "causas": [
+    "ev-quinx"
+   ],
+   "gatilhos": [
+    "missao-recebida",
+    "sacrificio-por-ele"
+   ],
+   "muda": [
+    {
+     "personagem": "kanae",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-tokyo-ghoul-personagens"
+   ],
+   "arco": "arco-quinx",
+   "lugar": "toquio"
+  },
+  {
+   "id": "ev-tatara",
+   "titulo": "Takizawa mata Tatara",
+   "ordem": 25,
+   "era": "era-re",
+   "participantes": [
+    "takizawa",
+    "tatara"
+   ],
+   "causas": [
+    "ev-takizawa"
+   ],
+   "gatilhos": [
+    "duelo-decisivo"
+   ],
+   "muda": [
+    {
+     "personagem": "tatara",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-tokyo-ghoul-personagens"
+   ],
+   "arco": "arco-quinx",
+   "lugar": "rushima"
+  },
+  {
+   "id": "ev-cochlea",
+   "titulo": "Kaneki trai a CCG para resgatar Hinami da Cochlea; Hirako o ajuda a fugir",
+   "ordem": 30,
+   "era": "era-re",
+   "participantes": [
+    "kaneki",
+    "hinami",
+    "hirako",
+    "ayato"
+   ],
+   "causas": [
+    "ev-quinx"
+   ],
+   "gatilhos": [
+    "traicao-da-organizacao",
+    "missao-recebida"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-tokyo-ghoul-personagens"
+   ],
+   "arco": "arco-dragao",
+   "lugar": "cochlea"
+  },
+  {
+   "id": "ev-arima",
+   "titulo": "Kaneki poupa Arima, que se mata",
+   "ordem": 31,
+   "era": "era-re",
+   "participantes": [
+    "kaneki",
+    "arima"
+   ],
+   "causas": [
+    "ev-cochlea"
+   ],
+   "gatilhos": [
+    "morte-do-mentor",
+    "papel-herdado"
+   ],
+   "muda": [
+    {
+     "personagem": "arima",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-tokyo-ghoul-personagens"
+   ],
+   "arco": "arco-dragao",
+   "lugar": "cochlea"
+  },
+  {
+   "id": "ev-goat",
+   "titulo": "Kaneki vira o Rei de Um Olho e funda o Goat",
+   "ordem": 32,
+   "era": "era-re",
+   "participantes": [
+    "kaneki",
+    "naki",
+    "amon",
+    "akira"
+   ],
+   "causas": [
+    "ev-arima"
+   ],
+   "gatilhos": [
+    "ascensao-ao-poder",
+    "grupo-formado"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-tokyo-ghoul-personagens"
+   ],
+   "arco": "arco-dragao",
+   "lugar": "toquio"
+  },
+  {
+   "id": "ev-casamento",
+   "titulo": "Kaneki e Touka se casam",
+   "ordem": 33,
+   "era": "era-re",
+   "participantes": [
+    "kaneki",
+    "touka"
+   ],
+   "causas": [
+    "ev-goat"
+   ],
+   "gatilhos": [
+    "declaracao",
+    "festa-ou-celebracao"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-tokyo-ghoul-personagens"
+   ],
+   "arco": "arco-dragao",
+   "lugar": "re-cafe"
+  },
+  {
+   "id": "ev-washu",
+   "titulo": "Furuta mata o presidente Tsuneyoshi Washū com ajuda de Donato e toma a CCG",
+   "ordem": 34,
+   "era": "era-re",
+   "participantes": [
+    "furuta",
+    "tsuneyoshi",
+    "donato"
+   ],
+   "causas": [
+    "ev-cochlea"
+   ],
+   "gatilhos": [
+    "golpe-de-estado",
+    "traicao-da-organizacao"
+   ],
+   "muda": [
+    {
+     "personagem": "tsuneyoshi",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-tokyo-ghoul-personagens"
+   ],
+   "arco": "arco-dragao",
+   "lugar": "sede-ccg"
+  },
+  {
+   "id": "ev-dragao",
+   "titulo": "Kaneki vira o Dragão; Amon mata Donato; Kaneki mata Rize tentando parar o Dragão",
+   "ordem": 35,
+   "era": "era-re",
+   "participantes": [
+    "kaneki",
+    "amon",
+    "donato",
+    "rize"
+   ],
+   "causas": [
+    "ev-washu"
+   ],
+   "gatilhos": [
+    "virar-monstro",
+    "fim-do-mundo-iminente"
+   ],
+   "muda": [
+    {
+     "personagem": "donato",
+     "campo": "vivo",
+     "valor": false
+    },
+    {
+     "personagem": "rize",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-tokyo-ghoul-personagens"
+   ],
+   "arco": "arco-dragao",
+   "lugar": "toquio"
+  },
+  {
+   "id": "ev-hide",
+   "titulo": "Kaneki recobra a consciência e reencontra Hide",
+   "ordem": 36,
+   "era": "era-re",
+   "participantes": [
+    "kaneki",
+    "hide"
+   ],
+   "causas": [
+    "ev-dragao"
+   ],
+   "gatilhos": [
+    "reencontro"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-tokyo-ghoul-personagens"
+   ],
+   "arco": "arco-dragao",
+   "lugar": "toquio"
+  },
+  {
+   "id": "ev-furuta",
+   "titulo": "Kaneki mata Furuta dentro do Dragão",
+   "ordem": 37,
+   "era": "era-re",
+   "participantes": [
+    "kaneki",
+    "furuta"
+   ],
+   "causas": [
+    "ev-hide"
+   ],
+   "gatilhos": [
+    "duelo-decisivo"
+   ],
+   "muda": [
+    {
+     "personagem": "furuta",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-tokyo-ghoul-personagens"
+   ],
+   "arco": "arco-dragao",
+   "lugar": "toquio"
+  },
+  {
+   "id": "ev-roma",
+   "titulo": "Urie decapita Roma",
+   "ordem": 38,
+   "era": "era-re",
+   "participantes": [
+    "urie",
+    "roma"
+   ],
+   "causas": [
+    "ev-dragao"
+   ],
+   "gatilhos": [
+    "duelo-decisivo"
+   ],
+   "muda": [
+    {
+     "personagem": "roma",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-tokyo-ghoul-personagens"
+   ],
+   "arco": "arco-dragao",
+   "lugar": "toquio"
+  },
+  {
+   "id": "ev-ichika",
+   "titulo": "no epílogo, seis anos depois da derrota de Furuta, aparece Ichika, filha de Kaneki e Touka",
+   "ordem": 39,
+   "era": "era-re",
+   "participantes": [
+    "kaneki",
+    "touka",
+    "ichika"
+   ],
+   "causas": [
+    "ev-casamento",
+    "ev-furuta"
+   ],
+   "gatilhos": [
+    "nascimento",
+    "guerra-acabou"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-tokyo-ghoul-personagens"
+   ],
+   "arco": "arco-dragao",
+   "lugar": "re-cafe"
+  },
+  {
+   "id": "ev-root-a",
+   "titulo": "em √A, o anime segue uma história original em vez de adaptar o mangá",
+   "ordem": 50,
+   "era": "era-tg",
+   "participantes": [
+    "kaneki"
+   ],
+   "causas": [],
+   "gatilhos": [
+    "o-enredo-diverge"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-tokyo-ghoul"
+   ],
+   "lugar": "toquio",
+   "cont": "raiz-a"
+  }
+ ]
+}

@@ -2940,6 +2940,199 @@
     "CC-H05"
    ],
    "obrigatorio": true
+  },
+  {
+   "id": "REQ-CD-A",
+   "origem": "pedido do dono 2026-12-28 · A",
+   "titulo": "Triagem da lista (P0)",
+   "tarefas": [
+    "CD-A01"
+   ],
+   "obrigatorio": true
+  },
+  {
+   "id": "REQ-CD-M",
+   "origem": "pedido do dono 2026-12-28 · M",
+   "titulo": "Revisão das franquias existentes (P2)",
+   "tarefas": [
+    "CD-M01",
+    "CD-M02",
+    "CD-M03",
+    "CD-M04",
+    "CD-M05",
+    "CD-M06",
+    "CD-M07",
+    "CD-M08",
+    "CD-M09",
+    "CD-M10",
+    "CD-M11",
+    "CD-M12",
+    "CD-M13",
+    "CD-M14",
+    "CD-M15",
+    "CD-M16",
+    "CD-M17",
+    "CD-M18",
+    "CD-M19",
+    "CD-M20",
+    "CD-M21",
+    "CD-M22",
+    "CD-M23",
+    "CD-M24"
+   ],
+   "obrigatorio": false
+  },
+  {
+   "id": "REQ-CD-D",
+   "origem": "pedido do dono 2026-12-28 · D",
+   "titulo": "Franquias novas: núcleo canônico (P1)",
+   "tarefas": [
+    "CD-D01",
+    "CD-D02",
+    "CD-D03",
+    "CD-D04",
+    "CD-D05",
+    "CD-D06",
+    "CD-D07",
+    "CD-D08",
+    "CD-D09",
+    "CD-D10",
+    "CD-D11",
+    "CD-D12",
+    "CD-D13",
+    "CD-D14"
+   ],
+   "obrigatorio": true
+  },
+  {
+   "id": "REQ-CD-E",
+   "origem": "pedido do dono 2026-12-28 · E",
+   "titulo": "Franquias novas: aprofundamento (P2)",
+   "tarefas": [
+    "CD-E01",
+    "CD-E02",
+    "CD-E03",
+    "CD-E04",
+    "CD-E05",
+    "CD-E06",
+    "CD-E07",
+    "CD-E08",
+    "CD-E09",
+    "CD-E10",
+    "CD-E11",
+    "CD-E12",
+    "CD-E13",
+    "CD-E14"
+   ],
+   "obrigatorio": false
+  },
+  {
+   "id": "REQ-CD-F",
+   "origem": "pedido do dono 2026-12-28 · F",
+   "titulo": "Catálogos pedidos (P1)",
+   "tarefas": [
+    "CD-F01",
+    "CD-F02"
+   ],
+   "obrigatorio": true
+  },
+  {
+   "id": "REQ-CD-G",
+   "origem": "pedido do dono 2026-12-28 · G",
+   "titulo": "Crossover e geração com as franquias novas (P1)",
+   "tarefas": [
+    "CD-G01",
+    "CD-G02",
+    "CD-G03"
+   ],
+   "obrigatorio": true
+  },
+  {
+   "id": "REQ-CD-H",
+   "origem": "pedido do dono 2026-12-28 · H",
+   "titulo": "Verificação e entrega (P0)",
+   "tarefas": [
+    "CD-H01",
+    "CD-H02",
+    "CD-H03",
+    "CD-H04",
+    "CD-H05"
+   ],
+   "obrigatorio": true
+  },
+  {
+   "id": "REQ-CD-CR-01",
+   "origem": "pedido do dono 2026-12-28 · critérios",
+   "titulo": "As 14 franquias da lista que faltavam, com todas as mídias e as regras do mundo",
+   "tarefas": [
+    "CD-D01",
+    "CD-D02",
+    "CD-D03",
+    "CD-D04",
+    "CD-D05",
+    "CD-D06",
+    "CD-D07",
+    "CD-D08",
+    "CD-D09",
+    "CD-D10",
+    "CD-D11",
+    "CD-D12",
+    "CD-D13",
+    "CD-D14"
+   ],
+   "obrigatorio": true
+  },
+  {
+   "id": "REQ-CD-CR-02",
+   "origem": "pedido do dono 2026-12-28 · critérios",
+   "titulo": "Triagem dos 38 títulos: o que já estava na base e o que faltava",
+   "tarefas": [
+    "CD-A01"
+   ],
+   "obrigatorio": true
+  },
+  {
+   "id": "REQ-CD-CR-03",
+   "origem": "pedido do dono 2026-12-28 · critérios",
+   "titulo": "As 24 franquias que já estavam na base revisadas: mídias, fontes e regras do mundo",
+   "tarefas": [
+    "CD-M01",
+    "CD-M02",
+    "CD-M03",
+    "CD-M04",
+    "CD-M05",
+    "CD-M06",
+    "CD-M07",
+    "CD-M08",
+    "CD-M09",
+    "CD-M10",
+    "CD-M11",
+    "CD-M12",
+    "CD-M13",
+    "CD-M14",
+    "CD-M15",
+    "CD-M16",
+    "CD-M17",
+    "CD-M18",
+    "CD-M19",
+    "CD-M20",
+    "CD-M21",
+    "CD-M22",
+    "CD-M23",
+    "CD-M24",
+    "CD-F01"
+   ],
+   "obrigatorio": true
+  },
+  {
+   "id": "REQ-CD-CR-04",
+   "origem": "pedido do dono 2026-12-28 · critérios",
+   "titulo": "Toda afirmação com fonte, auditada por revisores separados",
+   "tarefas": [
+    "CD-H01",
+    "CD-H05"
+   ],
+   "obrigatorio": true
   }
  ]
 }

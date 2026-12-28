@@ -1,0 +1,107 @@
+{
+ "gatilhos": [
+  {
+   "id": "black-cat:assassino-aposentado",
+   "nivel": 3,
+   "universo": "black-cat",
+   "nome": "o assassino que se aposenta",
+   "def": "o melhor matador de uma organização secreta larga o serviço por causa de uma pessoa e passa a ser caçado como traidor",
+   "pais": [
+    "traicao-da-organizacao",
+    "amadurecimento"
+   ],
+   "exemplos": [
+    "ev-saya",
+    "ev-deixa-chronos"
+   ],
+   "fontes": [
+    "wp-black-cat-personagens"
+   ]
+  },
+  {
+   "id": "black-cat:rival-obcecado",
+   "nivel": 3,
+   "universo": "black-cat",
+   "nome": "o rival obcecado",
+   "def": "um inimigo admira o herói a ponto de matar quem o mudou, querendo-o de volta",
+   "pais": [
+    "inimigo-volta",
+    "morte-de-amigo"
+   ],
+   "exemplos": [
+    "ev-saya-morre",
+    "ev-creed-volta"
+   ],
+   "fontes": [
+    "wp-black-cat-personagens"
+   ]
+  },
+  {
+   "id": "black-cat:menina-arma",
+   "nivel": 3,
+   "universo": "black-cat",
+   "nome": "a menina arma",
+   "def": "uma criança criada como arma biológica é libertada e aprende a viver",
+   "pais": [
+    "crianca-sob-cuidado",
+    "projeto-secreto"
+   ],
+   "exemplos": [
+    "ev-eve"
+   ],
+   "fontes": [
+    "wp-black-cat-personagens"
+   ]
+  },
+  {
+   "id": "black-cat:cupula-atacada",
+   "nivel": 3,
+   "universo": "black-cat",
+   "nome": "a cúpula atacada",
+   "def": "terroristas com poderes atacam os líderes do mundo de uma só vez",
+   "pais": [
+    "ataque-surpresa",
+    "colapso-da-ordem"
+   ],
+   "exemplos": [
+    "ev-cupula"
+   ],
+   "fontes": [
+    "wp-black-cat-personagens"
+   ]
+  },
+  {
+   "id": "black-cat:heroi-crianca",
+   "nivel": 3,
+   "universo": "black-cat",
+   "nome": "o herói em criança",
+   "def": "uma arma transforma o herói em criança e ele precisa recuperar o corpo",
+   "pais": [
+    "envelhecimento-ou-rejuvenescimento"
+   ],
+   "exemplos": [
+    "ev-bala"
+   ],
+   "fontes": [
+    "wp-black-cat-personagens"
+   ]
+  },
+  {
+   "id": "black-cat:alianca-de-cacadores",
+   "nivel": 3,
+   "universo": "black-cat",
+   "nome": "a aliança de caçadores",
+   "def": "caçadores de recompensa rivais se unem contra um inimigo maior",
+   "pais": [
+    "proposta-de-alianca",
+    "grupo-formado"
+   ],
+   "exemplos": [
+    "ev-alianca"
+   ],
+   "fontes": [
+    "wp-black-cat-personagens"
+   ]
+  }
+ ]
+}

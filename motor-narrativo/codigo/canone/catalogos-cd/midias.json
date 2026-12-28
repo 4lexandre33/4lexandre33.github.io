@@ -1,0 +1,2468 @@
+{
+ "formato": 1,
+ "descricao": "todas as obras registradas dos 38 títulos do pedido, cada uma com a continuidade a que pertence",
+ "fonte": "dados das franquias em canone/franquias",
+ "titulos": [
+  {
+   "titulo": "Prison School",
+   "id": "prison-school",
+   "fontes": [
+    "anibase-ps",
+    "wp-ps",
+    "tvt-ps",
+    "jawp-ps"
+   ],
+   "obras": [
+    {
+     "titulo": "Prison School (mangá, 28 volumes)",
+     "tipo": "manga",
+     "anos": "2011–2017",
+     "cont": "manga",
+     "canonicidade": "principal",
+     "eventosProprios": 0,
+     "semDivergencia": null
+    },
+    {
+     "titulo": "Prison School (anime, J.C.Staff)",
+     "tipo": "anime",
+     "anos": "2015",
+     "cont": "anime",
+     "canonicidade": "secundaria",
+     "eventosProprios": 1,
+     "semDivergencia": null
+    },
+    {
+     "titulo": "Prison School (drama)",
+     "tipo": "live-action",
+     "anos": "2015",
+     "cont": "drama",
+     "canonicidade": "secundaria",
+     "eventosProprios": 0,
+     "semDivergencia": {
+      "fonte": "jawp-ps"
+     }
+    }
+   ]
+  },
+  {
+   "titulo": "Chobits",
+   "id": "chobits",
+   "fontes": [
+    "wp-chobits",
+    "jawp-chobits",
+    "wp-chobits-personagens"
+   ],
+   "obras": [
+    {
+     "titulo": "Chobits (mangá, 8 volumes)",
+     "tipo": "manga",
+     "anos": "2000–2002",
+     "cont": "manga",
+     "canonicidade": "principal",
+     "eventosProprios": 0,
+     "semDivergencia": null
+    },
+    {
+     "titulo": "Chobits (anime, Madhouse, 26 episódios)",
+     "tipo": "anime",
+     "anos": "2002",
+     "cont": "anime",
+     "canonicidade": "secundaria",
+     "eventosProprios": 2,
+     "semDivergencia": null
+    },
+    {
+     "titulo": "OVA bônus da caixa de DVD",
+     "tipo": "anime",
+     "anos": "2002",
+     "cont": "anime",
+     "canonicidade": "secundaria",
+     "eventosProprios": 2,
+     "semDivergencia": null
+    },
+    {
+     "titulo": "Chobits for Game Boy Advance: Atashi Dake no Hito",
+     "tipo": "jogo",
+     "anos": "2002",
+     "cont": "jogo",
+     "canonicidade": "secundaria",
+     "eventosProprios": 0,
+     "semDivergencia": {
+      "fonte": "jawp-chobits",
+      "nota": "a fonte só lista o jogo"
+     }
+    }
+   ]
+  },
+  {
+   "titulo": "Kenichi: The Mightiest Disciple",
+   "id": "kenichi",
+   "fontes": [
+    "wp-kenichi",
+    "wp-kenichi-personagens",
+    "fandom-vilao-yami",
+    "fandom-kenichi-kensei",
+    "wp-kenichi-episodios"
+   ],
+   "obras": [
+    {
+     "titulo": "Shijō Saikyō no Deshi Kenichi (mangá, 61 volumes)",
+     "tipo": "manga",
+     "anos": "2002–2014",
+     "cont": "manga",
+     "canonicidade": "principal",
+     "eventosProprios": 0,
+     "semDivergencia": null
+    },
+    {
+     "titulo": "Tatakae! Ryōzanpaku Shijō Saikyō no Deshi (mangá anterior)",
+     "tipo": "manga",
+     "anos": "1999–2002",
+     "cont": "tatakae",
+     "canonicidade": "secundaria",
+     "eventosProprios": 0,
+     "semDivergencia": {
+      "fonte": "wp-kenichi",
+      "nota": "a fonte só registra a publicação de 28 capítulos"
+     }
+    },
+    {
+     "titulo": "Kenichi (anime, 50 episódios)",
+     "tipo": "anime",
+     "anos": "2006–2007",
+     "cont": "anime",
+     "canonicidade": "secundaria",
+     "eventosProprios": 1,
+     "semDivergencia": null
+    },
+    {
+     "titulo": "Kenichi: The Attack of Darkness (OVA, 11 episódios)",
+     "tipo": "anime",
+     "anos": "2012–2014",
+     "cont": "ova",
+     "canonicidade": "secundaria",
+     "eventosProprios": 1,
+     "semDivergencia": null
+    },
+    {
+     "titulo": "Kenichi 2: Tatsujin-hen (continuação)",
+     "tipo": "manga",
+     "anos": "2026–",
+     "cont": "tatsujin",
+     "canonicidade": "secundaria",
+     "eventosProprios": 0,
+     "semDivergencia": {
+      "fonte": "wp-kenichi",
+      "nota": "a fonte só registra o começo da publicação em 2026"
+     }
+    }
+   ]
+  },
+  {
+   "titulo": "Pokémon",
+   "id": "pokemon",
+   "fontes": [
+    "wp-serie-jogos",
+    "wp-anime",
+    "wp-pokemon-personagens",
+    "pokeapi",
+    "wp-pk-rby",
+    "wp-pk-gs",
+    "wp-pk-rs",
+    "wp-pk-dp",
+    "wp-pk-bw",
+    "wp-pk-xy",
+    "wp-pk-sm",
+    "wp-pk-swsh",
+    "wp-pk-sv",
+    "wp-pk-la",
+    "wp-pk-za",
+    "wp-pk-indigo",
+    "wp-pk-advanced",
+    "wp-pk-anime-dp",
+    "wp-pk-anime-bw",
+    "wp-pk-anime-xy",
+    "wp-pk-anime-sm",
+    "wp-pk-journeys",
+    "wp-pk-horizons",
+    "wp-pk-adventures"
+   ],
+   "obras": [
+    {
+     "titulo": "jogos da série principal",
+     "tipo": "jogo",
+     "anos": "1996–",
+     "cont": "jogos",
+     "canonicidade": "principal",
+     "eventosProprios": 59,
+     "semDivergencia": null
+    },
+    {
+     "titulo": "Pokémon (anime, série com Ash)",
+     "tipo": "anime",
+     "anos": "1997–2023",
+     "cont": "anime",
+     "canonicidade": "secundaria",
+     "eventosProprios": 41,
+     "semDivergencia": null
+    },
+    {
+     "titulo": "Pokémon Horizons",
+     "tipo": "anime",
+     "anos": "2023–2025",
+     "cont": "anime",
+     "canonicidade": "secundaria",
+     "eventosProprios": 41,
+     "semDivergencia": null
+    },
+    {
+     "titulo": "Pokémon Adventures",
+     "tipo": "manga",
+     "anos": "1997–",
+     "cont": "adventures",
+     "canonicidade": "secundaria",
+     "eventosProprios": 5,
+     "semDivergencia": null
+    }
+   ]
+  },
+  {
+   "titulo": "To Love-Ru",
+   "id": "to-love-ru",
+   "fontes": [
+    "wp-to-love-ru",
+    "wp-to-love-ru-personagens"
+   ],
+   "obras": [
+    {
+     "titulo": "To Love-Ru (mangá, 18 volumes)",
+     "tipo": "manga",
+     "anos": "2006–2009",
+     "cont": "manga",
+     "canonicidade": "principal",
+     "eventosProprios": 0,
+     "semDivergencia": null
+    },
+    {
+     "titulo": "To Love-Ru Darkness (mangá, 18 volumes)",
+     "tipo": "manga",
+     "anos": "2010–2017",
+     "cont": "manga",
+     "canonicidade": "principal",
+     "eventosProprios": 0,
+     "semDivergencia": null
+    },
+    {
+     "titulo": "To Love-Ru (anime, 26 episódios)",
+     "tipo": "anime",
+     "anos": "2008",
+     "cont": "anime-2008",
+     "canonicidade": "secundaria",
+     "eventosProprios": 0,
+     "semDivergencia": {
+      "fonte": "wp-to-love-ru",
+      "nota": "a fonte só registra as temporadas e episódios"
+     }
+    },
+    {
+     "titulo": "Motto To Love-Ru",
+     "tipo": "anime",
+     "anos": "2010",
+     "cont": "motto",
+     "canonicidade": "secundaria",
+     "eventosProprios": 0,
+     "semDivergencia": {
+      "fonte": "wp-to-love-ru",
+      "nota": "a fonte só registra as temporadas e episódios"
+     }
+    },
+    {
+     "titulo": "To Love-Ru Darkness e Darkness 2nd (anime)",
+     "tipo": "anime",
+     "anos": "2012–2015",
+     "cont": "darkness-anime",
+     "canonicidade": "secundaria",
+     "eventosProprios": 0,
+     "semDivergencia": {
+      "fonte": "wp-to-love-ru",
+      "nota": "a fonte só registra as temporadas e episódios"
+     }
+    },
+    {
+     "titulo": "OVAs de To Love-Ru e Darkness",
+     "tipo": "anime",
+     "anos": "2009–2017",
+     "cont": "ovas",
+     "canonicidade": "secundaria",
+     "eventosProprios": 0,
+     "semDivergencia": {
+      "fonte": "wp-to-love-ru",
+      "nota": "a fonte só registra as temporadas e episódios"
+     }
+    }
+   ]
+  },
+  {
+   "titulo": "Sekirei",
+   "id": "sekirei",
+   "fontes": [
+    "wp-sekirei",
+    "wp-sekirei-personagens",
+    "jawp-sekirei"
+   ],
+   "obras": [
+    {
+     "titulo": "Sekirei (mangá, 18 volumes) e 365 Days Without Her",
+     "tipo": "manga",
+     "anos": "2004–2018",
+     "cont": "manga",
+     "canonicidade": "principal",
+     "eventosProprios": 0,
+     "semDivergencia": null
+    },
+    {
+     "titulo": "Sekirei e Pure Engagement (anime)",
+     "tipo": "anime",
+     "anos": "2008–2010",
+     "cont": "anime",
+     "canonicidade": "divergente",
+     "eventosProprios": 2,
+     "semDivergencia": null
+    }
+   ]
+  },
+  {
+   "titulo": "Black Lagoon",
+   "id": "black-lagoon",
+   "fontes": [
+    "wp-black-lagoon",
+    "wp-black-lagoon-capitulos",
+    "wp-black-lagoon-episodios",
+    "wp-black-lagoon-personagens"
+   ],
+   "obras": [
+    {
+     "titulo": "Black Lagoon (mangá, 14 volumes, com hiatos)",
+     "tipo": "manga",
+     "anos": "2002–",
+     "cont": "manga",
+     "canonicidade": "principal",
+     "eventosProprios": 0,
+     "semDivergencia": null
+    },
+    {
+     "titulo": "Black Lagoon e The Second Barrage (anime, 24 episódios)",
+     "tipo": "anime",
+     "anos": "2006",
+     "cont": "anime",
+     "canonicidade": "secundaria",
+     "eventosProprios": 0,
+     "semDivergencia": {
+      "fonte": "wp-black-lagoon-episodios",
+      "nota": "a fonte segue os arcos do mangá"
+     }
+    },
+    {
+     "titulo": "Black Lagoon: Roberta's Blood Trail (OVA, 5 episódios)",
+     "tipo": "anime",
+     "anos": "2010–2011",
+     "cont": "anime",
+     "canonicidade": "secundaria",
+     "eventosProprios": 0,
+     "semDivergencia": {
+      "fonte": "wp-black-lagoon-episodios",
+      "nota": "a fonte segue os arcos do mangá"
+     }
+    },
+    {
+     "titulo": "Sawyer the Cleaner (spin-off)",
+     "tipo": "manga",
+     "anos": "2019",
+     "cont": "spinoffs",
+     "canonicidade": "secundaria",
+     "eventosProprios": 0,
+     "semDivergencia": {
+      "fonte": "wp-black-lagoon-capitulos",
+      "nota": "a fonte só os lista"
+     }
+    },
+    {
+     "titulo": "Eda Initial Stage (spin-off)",
+     "tipo": "manga",
+     "anos": "2022",
+     "cont": "spinoffs",
+     "canonicidade": "secundaria",
+     "eventosProprios": 0,
+     "semDivergencia": {
+      "fonte": "wp-black-lagoon-capitulos",
+      "nota": "a fonte só os lista"
+     }
+    }
+   ]
+  },
+  {
+   "titulo": "Spy x Family",
+   "id": "spy-x-family",
+   "fontes": [
+    "wp-sxf-t1",
+    "wp-sxf-t2",
+    "wp-sxf-t3",
+    "wp-sxf-code-white",
+    "wp-sxf",
+    "wp-sxf-personagens"
+   ],
+   "obras": [
+    {
+     "titulo": "Spy × Family (mangá, 17 volumes até 2026)",
+     "tipo": "manga",
+     "anos": "2019–",
+     "cont": "manga",
+     "canonicidade": "principal",
+     "eventosProprios": 0,
+     "semDivergencia": null
+    },
+    {
+     "titulo": "Spy × Family (anime, Wit e CloverWorks)",
+     "tipo": "anime",
+     "anos": "2022–",
+     "cont": "anime",
+     "canonicidade": "secundaria",
+     "eventosProprios": 0,
+     "semDivergencia": {
+      "fonte": "wp-sxf-t3",
+      "nota": "as temporadas adaptam os capítulos do mangá e algumas histórias extras; as páginas das três temporadas não registram mudanças"
+     }
+    },
+    {
+     "titulo": "Spy × Family Code: White",
+     "tipo": "filme",
+     "anos": "2023",
+     "cont": "filme",
+     "canonicidade": "secundaria",
+     "eventosProprios": 2,
+     "semDivergencia": null
+    }
+   ]
+  },
+  {
+   "titulo": "Hell's Paradise",
+   "id": "hells-paradise",
+   "fontes": [
+    "wp-hp",
+    "wp-hp-personagens",
+    "jawp-jigokuraku",
+    "wp-hp-episodios"
+   ],
+   "obras": [
+    {
+     "titulo": "Jigokuraku (mangá, 13 volumes)",
+     "tipo": "manga",
+     "anos": "2018–2021",
+     "cont": "manga",
+     "canonicidade": "principal",
+     "eventosProprios": 0,
+     "semDivergencia": null
+    },
+    {
+     "titulo": "Hell's Paradise (anime, MAPPA)",
+     "tipo": "anime",
+     "anos": "2023–2026",
+     "cont": "anime",
+     "canonicidade": "secundaria",
+     "eventosProprios": 0,
+     "semDivergencia": {
+      "fonte": "wp-hp-episodios"
+     }
+    }
+   ]
+  },
+  {
+   "titulo": "Cowboy Bebop",
+   "id": "cowboy-bebop",
+   "fontes": [
+    "wp-bebop",
+    "wp-bebop-episodios",
+    "wp-bebop-personagens"
+   ],
+   "obras": [
+    {
+     "titulo": "Cowboy Bebop (anime, 26 sessões)",
+     "tipo": "anime",
+     "anos": "1998–1999",
+     "cont": "anime",
+     "canonicidade": "principal",
+     "eventosProprios": 0,
+     "semDivergencia": null
+    },
+    {
+     "titulo": "Cowboy Bebop: Knockin' on Heaven's Door",
+     "tipo": "filme",
+     "anos": "2001",
+     "cont": "filme",
+     "canonicidade": "secundaria",
+     "eventosProprios": 1,
+     "semDivergencia": null
+    },
+    {
+     "titulo": "Cowboy Bebop: Shooting Star (mangá de Cain Kuga)",
+     "tipo": "manga",
+     "anos": "1997–1998",
+     "cont": "manga-shooting-star",
+     "canonicidade": "secundaria",
+     "eventosProprios": 0,
+     "semDivergencia": {
+      "fonte": "wp-bebop",
+      "nota": "a fonte só registra a publicação"
+     }
+    },
+    {
+     "titulo": "Cowboy Bebop (mangá de Yutaka Nanten)",
+     "tipo": "manga",
+     "anos": "1998–2000",
+     "cont": "manga-nanten",
+     "canonicidade": "secundaria",
+     "eventosProprios": 1,
+     "semDivergencia": null
+    },
+    {
+     "titulo": "Cowboy Bebop (série live-action da Netflix)",
+     "tipo": "live-action",
+     "anos": "2021",
+     "cont": "netflix",
+     "canonicidade": "secundaria",
+     "eventosProprios": 0,
+     "semDivergencia": {
+      "fonte": "wp-bebop",
+      "nota": "a fonte não descreve como a história difere do anime"
+     }
+    }
+   ]
+  },
+  {
+   "titulo": "Rosario + Vampire",
+   "id": "rosario-vampire",
+   "fontes": [
+    "wp-rv",
+    "wp-rv-s2",
+    "wp-rv-episodios",
+    "wp-rv-personagens"
+   ],
+   "obras": [
+    {
+     "titulo": "Rosario + Vampire (mangá, 10 volumes)",
+     "tipo": "manga",
+     "anos": "2004–2007",
+     "cont": "manga",
+     "canonicidade": "principal",
+     "eventosProprios": 0,
+     "semDivergencia": null
+    },
+    {
+     "titulo": "Rosario + Vampire Season II (mangá, 14 volumes)",
+     "tipo": "manga",
+     "anos": "2007–2014",
+     "cont": "manga",
+     "canonicidade": "principal",
+     "eventosProprios": 0,
+     "semDivergencia": null
+    },
+    {
+     "titulo": "Rosario + Vampire e Capu2 (anime, Gonzo)",
+     "tipo": "anime",
+     "anos": "2008",
+     "cont": "anime",
+     "canonicidade": "divergente",
+     "eventosProprios": 3,
+     "semDivergencia": null
+    },
+    {
+     "titulo": "Tanabata's Miss Yokai Academy (Nintendo DS)",
+     "tipo": "jogo",
+     "anos": "2008",
+     "cont": "jogos",
+     "canonicidade": "secundaria",
+     "eventosProprios": 0,
+     "semDivergencia": {
+      "fonte": "wp-rv",
+      "nota": "a fonte só lista os dois romances visuais"
+     }
+    },
+    {
+     "titulo": "Capu2: The Rhapsody of Love and Dreams (PlayStation 2)",
+     "tipo": "jogo",
+     "anos": "2009",
+     "cont": "jogos",
+     "canonicidade": "secundaria",
+     "eventosProprios": 0,
+     "semDivergencia": {
+      "fonte": "wp-rv",
+      "nota": "a fonte só lista os dois romances visuais"
+     }
+    }
+   ]
+  },
+  {
+   "titulo": "Black Cat",
+   "id": "black-cat",
+   "fontes": [
+    "wp-black-cat",
+    "wp-black-cat-personagens"
+   ],
+   "obras": [
+    {
+     "titulo": "Black Cat (mangá, 20 volumes)",
+     "tipo": "manga",
+     "anos": "2000–2004",
+     "cont": "manga",
+     "canonicidade": "principal",
+     "eventosProprios": 0,
+     "semDivergencia": null
+    },
+    {
+     "titulo": "Black Cat (anime da Gonzo, 24 episódios)",
+     "tipo": "anime",
+     "anos": "2005–2006",
+     "cont": "anime",
+     "canonicidade": "secundaria",
+     "eventosProprios": 0,
+     "semDivergencia": {
+      "fonte": "wp-black-cat-personagens",
+      "nota": "a fonte registra personagens só do anime, como Zagine, mas não descreve um enredo divergente"
+     }
+    },
+    {
+     "titulo": "Black Cat (três light novels)",
+     "tipo": "livro",
+     "anos": "2005–2006",
+     "cont": "novels",
+     "canonicidade": "secundaria",
+     "eventosProprios": 0,
+     "semDivergencia": {
+      "fonte": "wp-black-cat",
+      "nota": "a fonte só as lista"
+     }
+    }
+   ]
+  },
+  {
+   "titulo": "Dance in the Vampire Bund",
+   "id": "dance-in-the-vampire-bund",
+   "fontes": [
+    "wp-vampire-bund",
+    "wp-vampire-bund-personagens"
+   ],
+   "obras": [
+    {
+     "titulo": "Dance in the Vampire Bund (mangá, 14 volumes)",
+     "tipo": "manga",
+     "anos": "2005–2012",
+     "cont": "manga",
+     "canonicidade": "principal",
+     "eventosProprios": 0,
+     "semDivergencia": null
+    },
+    {
+     "titulo": "Dive e Memories of Sledgehammer",
+     "tipo": "manga",
+     "anos": "2010–2012",
+     "cont": "manga",
+     "canonicidade": "principal",
+     "eventosProprios": 0,
+     "semDivergencia": null
+    },
+    {
+     "titulo": "Dance in the Vampire Bund II: Scarlet Order (4 volumes)",
+     "tipo": "manga",
+     "anos": "2013–2015",
+     "cont": "manga",
+     "canonicidade": "principal",
+     "eventosProprios": 0,
+     "semDivergencia": null
+    },
+    {
+     "titulo": "Dance in the Vampire Bund: Age of Scarlet Order",
+     "tipo": "manga",
+     "anos": "2018–",
+     "cont": "manga",
+     "canonicidade": "principal",
+     "eventosProprios": 0,
+     "semDivergencia": null
+    },
+    {
+     "titulo": "Dance in the Vampire Bund (anime da Shaft, 12 episódios)",
+     "tipo": "anime",
+     "anos": "2010",
+     "cont": "anime",
+     "canonicidade": "divergente",
+     "eventosProprios": 1,
+     "semDivergencia": null
+    }
+   ]
+  },
+  {
+   "titulo": "Ghost in the Shell",
+   "id": "ghost-in-the-shell",
+   "fontes": [
+    "wp-ghost-in-the-shell",
+    "wp-ghost-in-the-shell-personagens"
+   ],
+   "obras": [
+    {
+     "titulo": "The Ghost in the Shell (mangá)",
+     "tipo": "manga",
+     "anos": "1989–1991",
+     "cont": "manga",
+     "canonicidade": "principal",
+     "eventosProprios": 0,
+     "semDivergencia": null
+    },
+    {
+     "titulo": "Man-Machine Interface e 1.5: Human-Error Processor",
+     "tipo": "manga",
+     "anos": "1997–2003",
+     "cont": "manga",
+     "canonicidade": "principal",
+     "eventosProprios": 0,
+     "semDivergencia": null
+    },
+    {
+     "titulo": "Ghost in the Shell (filme)",
+     "tipo": "filme",
+     "anos": "1995",
+     "cont": "filmes",
+     "canonicidade": "secundaria",
+     "eventosProprios": 0,
+     "semDivergencia": {
+      "fonte": "wp-ghost-in-the-shell",
+      "nota": "o filme de 1995 segue o caso do Mestre dos Fantoches"
+     }
+    },
+    {
+     "titulo": "Ghost in the Shell 2: Innocence",
+     "tipo": "filme",
+     "anos": "2004",
+     "cont": "filmes",
+     "canonicidade": "secundaria",
+     "eventosProprios": 0,
+     "semDivergencia": {
+      "fonte": "wp-ghost-in-the-shell",
+      "nota": "o filme de 1995 segue o caso do Mestre dos Fantoches"
+     }
+    },
+    {
+     "titulo": "Stand Alone Complex e 2nd GIG",
+     "tipo": "anime",
+     "anos": "2002–2005",
+     "cont": "sac",
+     "canonicidade": "divergente",
+     "eventosProprios": 12,
+     "semDivergencia": null
+    },
+    {
+     "titulo": "Solid State Society",
+     "tipo": "filme",
+     "anos": "2006",
+     "cont": "sac",
+     "canonicidade": "divergente",
+     "eventosProprios": 12,
+     "semDivergencia": null
+    },
+    {
+     "titulo": "SAC_2045",
+     "tipo": "anime",
+     "anos": "2020–2022",
+     "cont": "sac",
+     "canonicidade": "divergente",
+     "eventosProprios": 12,
+     "semDivergencia": null
+    },
+    {
+     "titulo": "Arise e The New Movie",
+     "tipo": "anime",
+     "anos": "2013–2015",
+     "cont": "arise",
+     "canonicidade": "secundaria",
+     "eventosProprios": 0,
+     "semDivergencia": {
+      "fonte": "wp-ghost-in-the-shell",
+      "nota": "a fonte só lista a série"
+     }
+    },
+    {
+     "titulo": "Ghost in the Shell (filme com atores)",
+     "tipo": "filme",
+     "anos": "2017",
+     "cont": "live",
+     "canonicidade": "secundaria",
+     "eventosProprios": 0,
+     "semDivergencia": {
+      "fonte": "wp-ghost-in-the-shell-personagens",
+      "nota": "a fonte só registra o elenco, como Ladriya"
+     }
+    },
+    {
+     "titulo": "anime da Science Saru",
+     "tipo": "anime",
+     "anos": "2026",
+     "cont": "saru",
+     "canonicidade": "secundaria",
+     "eventosProprios": 0,
+     "semDivergencia": {
+      "fonte": "wp-ghost-in-the-shell",
+      "nota": "a fonte só anuncia a série"
+     }
+    }
+   ]
+  },
+  {
+   "titulo": "Hunter x Hunter",
+   "id": "hunter-x-hunter",
+   "fontes": [
+    "wp-hxh",
+    "wp-hxh-personagens",
+    "wp-hxh-2011-episodios",
+    "wp-hxh-1999"
+   ],
+   "obras": [
+    {
+     "titulo": "Hunter × Hunter (mangá, 39 volumes até 2026)",
+     "tipo": "manga",
+     "anos": "1998–",
+     "cont": "manga",
+     "canonicidade": "principal",
+     "eventosProprios": 0,
+     "semDivergencia": null
+    },
+    {
+     "titulo": "Hunter × Hunter (anime, Nippon Animation)",
+     "tipo": "anime",
+     "anos": "1999–2001",
+     "cont": "anime-1999",
+     "canonicidade": "secundaria",
+     "eventosProprios": 0,
+     "semDivergencia": {
+      "fonte": "wp-hxh-1999",
+      "nota": "para em Yorknew em vez de inventar episódios, e as OVAs adaptam Greed Island; a fonte não registra mudanças de enredo"
+     }
+    },
+    {
+     "titulo": "Hunter × Hunter (anime, Madhouse)",
+     "tipo": "anime",
+     "anos": "2011–2014",
+     "cont": "anime-2011",
+     "canonicidade": "secundaria",
+     "eventosProprios": 0,
+     "semDivergencia": {
+      "fonte": "wp-hxh-2011-episodios",
+      "nota": "recomeço completo a partir do início do mangá; a lista de episódios não registra mudanças"
+     }
+    },
+    {
+     "titulo": "curta da Pierrot (Jump Super Anime Tour)",
+     "tipo": "anime",
+     "anos": "1998",
+     "cont": "anime-1999",
+     "canonicidade": "secundaria",
+     "eventosProprios": 0,
+     "semDivergencia": {
+      "fonte": "wp-hxh-1999",
+      "nota": "para em Yorknew em vez de inventar episódios, e as OVAs adaptam Greed Island; a fonte não registra mudanças de enredo"
+     }
+    },
+    {
+     "titulo": "Phantom Rouge e The Last Mission (filmes)",
+     "tipo": "filme",
+     "anos": "2013",
+     "cont": "anime-2011",
+     "canonicidade": "secundaria",
+     "eventosProprios": 0,
+     "semDivergencia": {
+      "fonte": "wp-hxh-2011-episodios",
+      "nota": "recomeço completo a partir do início do mangá; a lista de episódios não registra mudanças"
+     }
+    },
+    {
+     "titulo": "musicais e peças",
+     "tipo": "peca",
+     "anos": "2000–2027",
+     "cont": "palco",
+     "canonicidade": "secundaria",
+     "eventosProprios": 0,
+     "semDivergencia": {
+      "fonte": "wp-hxh",
+      "nota": "a fonte só os lista"
+     }
+    },
+    {
+     "titulo": "jogos japoneses, incluindo Nen × Impact",
+     "tipo": "jogo",
+     "anos": null,
+     "cont": "palco",
+     "canonicidade": "secundaria",
+     "eventosProprios": 0,
+     "semDivergencia": {
+      "fonte": "wp-hxh",
+      "nota": "a fonte só os lista"
+     }
+    }
+   ]
+  },
+  {
+   "titulo": "KonoSuba",
+   "id": "konosuba",
+   "fontes": [
+    "wp-konosuba",
+    "wp-konosuba-personagens"
+   ],
+   "obras": [
+    {
+     "titulo": "KonoSuba (light novels, 17 volumes)",
+     "tipo": "livro",
+     "anos": "2013–2020",
+     "cont": "ln",
+     "canonicidade": "principal",
+     "eventosProprios": 0,
+     "semDivergencia": null
+    },
+    {
+     "titulo": "KonoSuba (anime, temporadas 1 e 2)",
+     "tipo": "anime",
+     "anos": "2016–2017",
+     "cont": "anime",
+     "canonicidade": "secundaria",
+     "eventosProprios": 0,
+     "semDivergencia": {
+      "fonte": "wp-konosuba",
+      "nota": "o anime adapta as light novels"
+     }
+    },
+    {
+     "titulo": "KonoSuba: Legend of Crimson (filme)",
+     "tipo": "filme",
+     "anos": "2019",
+     "cont": "anime",
+     "canonicidade": "secundaria",
+     "eventosProprios": 0,
+     "semDivergencia": {
+      "fonte": "wp-konosuba",
+      "nota": "o anime adapta as light novels"
+     }
+    },
+    {
+     "titulo": "An Explosion on This Wonderful World! (anime)",
+     "tipo": "anime",
+     "anos": "2023",
+     "cont": "anime",
+     "canonicidade": "secundaria",
+     "eventosProprios": 0,
+     "semDivergencia": {
+      "fonte": "wp-konosuba",
+      "nota": "o anime adapta as light novels"
+     }
+    },
+    {
+     "titulo": "KonoSuba (anime, temporada 3)",
+     "tipo": "anime",
+     "anos": "2024",
+     "cont": "anime",
+     "canonicidade": "secundaria",
+     "eventosProprios": 0,
+     "semDivergencia": {
+      "fonte": "wp-konosuba",
+      "nota": "o anime adapta as light novels"
+     }
+    }
+   ]
+  },
+  {
+   "titulo": "Noblesse",
+   "id": "noblesse",
+   "fontes": [
+    "wp-noblesse",
+    "fandom-noblesse-temporadas",
+    "tvtropes-noblesse",
+    "tvtropes-noblesse-rk"
+   ],
+   "obras": [
+    {
+     "titulo": "Noblesse (webtoon, 25 volumes)",
+     "tipo": "manga",
+     "anos": "2007–2019",
+     "cont": "webtoon",
+     "canonicidade": "principal",
+     "eventosProprios": 0,
+     "semDivergencia": null
+    },
+    {
+     "titulo": "Noblesse: Awakening (ONA)",
+     "tipo": "anime",
+     "anos": "2016",
+     "cont": "anime",
+     "canonicidade": "secundaria",
+     "eventosProprios": 0,
+     "semDivergencia": {
+      "fonte": "wp-noblesse",
+      "nota": "a fonte só lista as adaptações e o elenco"
+     }
+    },
+    {
+     "titulo": "Noblesse (anime da Production I.G, 13 episódios)",
+     "tipo": "anime",
+     "anos": "2020",
+     "cont": "anime",
+     "canonicidade": "secundaria",
+     "eventosProprios": 0,
+     "semDivergencia": {
+      "fonte": "wp-noblesse",
+      "nota": "a fonte só lista as adaptações e o elenco"
+     }
+    }
+   ]
+  },
+  {
+   "titulo": "Akame ga Kill!",
+   "id": "akame-ga-kill",
+   "fontes": [
+    "wp-agk-personagens",
+    "wp-agk",
+    "wp-agk-episodios"
+   ],
+   "obras": [
+    {
+     "titulo": "Akame ga Kill! (mangá, 15 volumes)",
+     "tipo": "manga",
+     "anos": "2010–2016",
+     "cont": "manga",
+     "canonicidade": "principal",
+     "eventosProprios": 0,
+     "semDivergencia": null
+    },
+    {
+     "titulo": "Akame ga Kill! (anime, White Fox, 24 episódios)",
+     "tipo": "anime",
+     "anos": "2014",
+     "cont": "anime",
+     "canonicidade": "divergente",
+     "eventosProprios": 2,
+     "semDivergencia": null
+    },
+    {
+     "titulo": "Akame ga Kill! Zero (prequela, 10 volumes)",
+     "tipo": "manga",
+     "anos": "2013–2019",
+     "cont": "zero",
+     "canonicidade": "secundaria",
+     "eventosProprios": 0,
+     "semDivergencia": {
+      "fonte": "wp-agk",
+      "nota": "prequela sobre o passado de Akame como assassina do Império"
+     }
+    },
+    {
+     "titulo": "Hinowa ga Crush! (spin-off, 8 volumes)",
+     "tipo": "manga",
+     "anos": "2017–2022",
+     "cont": "hinowa",
+     "canonicidade": "secundaria",
+     "eventosProprios": 0,
+     "semDivergencia": {
+      "fonte": "wp-agk",
+      "nota": "spin-off com história e personagens sem relação com a série principal"
+     }
+    }
+   ]
+  },
+  {
+   "titulo": "DanMachi",
+   "id": "danmachi",
+   "fontes": [
+    "wp-danmachi",
+    "wp-danmachi-personagens"
+   ],
+   "obras": [
+    {
+     "titulo": "Is It Wrong to Try to Pick Up Girls in a Dungeon? (light novels, 21 volumes)",
+     "tipo": "livro",
+     "anos": "2013–",
+     "cont": "ln",
+     "canonicidade": "principal",
+     "eventosProprios": 0,
+     "semDivergencia": null
+    },
+    {
+     "titulo": "Sword Oratoria (light novels)",
+     "tipo": "livro",
+     "anos": "2014–",
+     "cont": "spinoffs",
+     "canonicidade": "secundaria",
+     "eventosProprios": 0,
+     "semDivergencia": {
+      "fonte": "wp-danmachi",
+      "nota": "spin-offs do mesmo mundo"
+     }
+    },
+    {
+     "titulo": "Familia Chronicle",
+     "tipo": "livro",
+     "anos": "2017–",
+     "cont": "spinoffs",
+     "canonicidade": "secundaria",
+     "eventosProprios": 0,
+     "semDivergencia": {
+      "fonte": "wp-danmachi",
+      "nota": "spin-offs do mesmo mundo"
+     }
+    },
+    {
+     "titulo": "mangás",
+     "tipo": "manga",
+     "anos": "2013–2018",
+     "cont": "ln",
+     "canonicidade": "principal",
+     "eventosProprios": 0,
+     "semDivergencia": null
+    },
+    {
+     "titulo": "anime, temporadas 1 a 5",
+     "tipo": "anime",
+     "anos": "2015–2025",
+     "cont": "anime",
+     "canonicidade": "secundaria",
+     "eventosProprios": 0,
+     "semDivergencia": {
+      "fonte": "wp-danmachi",
+      "nota": "o anime adapta as light novels"
+     }
+    },
+    {
+     "titulo": "Arrow of the Orion (filme)",
+     "tipo": "filme",
+     "anos": "2019",
+     "cont": "filme",
+     "canonicidade": "divergente",
+     "eventosProprios": 1,
+     "semDivergencia": null
+    },
+    {
+     "titulo": "Sword Oratoria (anime)",
+     "tipo": "anime",
+     "anos": "2017",
+     "cont": "spinoffs",
+     "canonicidade": "secundaria",
+     "eventosProprios": 0,
+     "semDivergencia": {
+      "fonte": "wp-danmachi",
+      "nota": "spin-offs do mesmo mundo"
+     }
+    }
+   ]
+  },
+  {
+   "titulo": "Tokyo Ghoul",
+   "id": "tokyo-ghoul",
+   "fontes": [
+    "wp-tokyo-ghoul",
+    "wp-tokyo-ghoul-personagens"
+   ],
+   "obras": [
+    {
+     "titulo": "Tokyo Ghoul (mangá, 14 volumes)",
+     "tipo": "manga",
+     "anos": "2011–2014",
+     "cont": "tg",
+     "canonicidade": "principal",
+     "eventosProprios": 0,
+     "semDivergencia": null
+    },
+    {
+     "titulo": "Tokyo Ghoul [Jack]",
+     "tipo": "manga",
+     "anos": "2013",
+     "cont": "tg",
+     "canonicidade": "principal",
+     "eventosProprios": 0,
+     "semDivergencia": null
+    },
+    {
+     "titulo": "Tokyo Ghoul:re (mangá, 16 volumes)",
+     "tipo": "manga",
+     "anos": "2014–2018",
+     "cont": "tg",
+     "canonicidade": "principal",
+     "eventosProprios": 0,
+     "semDivergencia": null
+    },
+    {
+     "titulo": "Tokyo Ghoul (anime)",
+     "tipo": "anime",
+     "anos": "2014",
+     "cont": "anime",
+     "canonicidade": "secundaria",
+     "eventosProprios": 0,
+     "semDivergencia": {
+      "fonte": "wp-tokyo-ghoul",
+      "nota": "a fonte só os lista"
+     }
+    },
+    {
+     "titulo": "Tokyo Ghoul √A",
+     "tipo": "anime",
+     "anos": "2015",
+     "cont": "raiz-a",
+     "canonicidade": "divergente",
+     "eventosProprios": 1,
+     "semDivergencia": null
+    },
+    {
+     "titulo": "Jack e Pinto (OVAs)",
+     "tipo": "anime",
+     "anos": "2015",
+     "cont": "anime",
+     "canonicidade": "secundaria",
+     "eventosProprios": 0,
+     "semDivergencia": {
+      "fonte": "wp-tokyo-ghoul",
+      "nota": "a fonte só os lista"
+     }
+    },
+    {
+     "titulo": "Tokyo Ghoul:re (anime, duas temporadas)",
+     "tipo": "anime",
+     "anos": "2018",
+     "cont": "anime",
+     "canonicidade": "secundaria",
+     "eventosProprios": 0,
+     "semDivergencia": {
+      "fonte": "wp-tokyo-ghoul",
+      "nota": "a fonte só os lista"
+     }
+    },
+    {
+     "titulo": "light novels Days, Void, Past e re: quest",
+     "tipo": "livro",
+     "anos": "2013–2016",
+     "cont": "anime",
+     "canonicidade": "secundaria",
+     "eventosProprios": 0,
+     "semDivergencia": {
+      "fonte": "wp-tokyo-ghoul",
+      "nota": "a fonte só os lista"
+     }
+    },
+    {
+     "titulo": "Tokyo Ghoul e Tokyo Ghoul S (filmes com atores)",
+     "tipo": "filme",
+     "anos": "2017–2019",
+     "cont": "live",
+     "canonicidade": "secundaria",
+     "eventosProprios": 0,
+     "semDivergencia": {
+      "fonte": "wp-tokyo-ghoul",
+      "nota": "a fonte só os lista"
+     }
+    }
+   ]
+  },
+  {
+   "titulo": "Fullmetal Alchemist",
+   "id": "fullmetal-alchemist",
+   "fontes": [
+    "wp-fmab-episodios",
+    "wp-fma-personagens",
+    "wp-fma"
+   ],
+   "obras": [
+    {
+     "titulo": "Fullmetal Alchemist (mangá)",
+     "tipo": "manga",
+     "anos": null,
+     "cont": "manga",
+     "canonicidade": "principal",
+     "eventosProprios": 0,
+     "semDivergencia": null
+    },
+    {
+     "titulo": "Fullmetal Alchemist (anime de 2003)",
+     "tipo": "anime",
+     "anos": null,
+     "cont": "anime-2003",
+     "canonicidade": "secundaria",
+     "eventosProprios": 4,
+     "semDivergencia": null
+    },
+    {
+     "titulo": "Fullmetal Alchemist: Brotherhood",
+     "tipo": "anime",
+     "anos": null,
+     "cont": "brotherhood",
+     "canonicidade": "secundaria",
+     "eventosProprios": 1,
+     "semDivergencia": {
+      "fonte": "wp-fma",
+      "nota": "adapta fielmente o mangá; Milos é história original no mesmo período"
+     }
+    },
+    {
+     "titulo": "Conqueror of Shamballa (filme)",
+     "tipo": "filme",
+     "anos": "2005",
+     "cont": "anime-2003",
+     "canonicidade": "secundaria",
+     "eventosProprios": 4,
+     "semDivergencia": null
+    },
+    {
+     "titulo": "The Sacred Star of Milos (filme)",
+     "tipo": "filme",
+     "anos": "2011",
+     "cont": "brotherhood",
+     "canonicidade": "secundaria",
+     "eventosProprios": 1,
+     "semDivergencia": {
+      "fonte": "wp-fma",
+      "nota": "adapta fielmente o mangá; Milos é história original no mesmo período"
+     }
+    },
+    {
+     "titulo": "Fullmetal Alchemist, The Revenge of Scar e The Last Transmutation (filmes com atores)",
+     "tipo": "filme",
+     "anos": "2017–2022",
+     "cont": "live",
+     "canonicidade": "secundaria",
+     "eventosProprios": 0,
+     "semDivergencia": {
+      "fonte": "wp-fma",
+      "nota": "a fonte só lista os filmes"
+     }
+    },
+    {
+     "titulo": "light novels de Makoto Inoue",
+     "tipo": "livro",
+     "anos": null,
+     "cont": "outros",
+     "canonicidade": "secundaria",
+     "eventosProprios": 0,
+     "semDivergencia": {
+      "fonte": "wp-fma",
+      "nota": "a fonte só os lista"
+     }
+    },
+    {
+     "titulo": "doze jogos japoneses",
+     "tipo": "jogo",
+     "anos": null,
+     "cont": "outros",
+     "canonicidade": "secundaria",
+     "eventosProprios": 0,
+     "semDivergencia": {
+      "fonte": "wp-fma",
+      "nota": "a fonte só os lista"
+     }
+    }
+   ]
+  },
+  {
+   "titulo": "Boku no Hero Academia",
+   "id": "my-hero-academia",
+   "fontes": [
+    "wp-mha",
+    "wp-mha-personagens",
+    "wp-mha-t1",
+    "wp-mha-t2",
+    "wp-mha-t3",
+    "wp-mha-t4",
+    "wp-mha-t5",
+    "wp-mha-t6"
+   ],
+   "obras": [
+    {
+     "titulo": "Boku no Hero Academia (mangá, 42 volumes)",
+     "tipo": "manga",
+     "anos": "2014–2024",
+     "cont": "manga",
+     "canonicidade": "principal",
+     "eventosProprios": 0,
+     "semDivergencia": null
+    },
+    {
+     "titulo": "My Hero Academia: Vigilantes (prequela)",
+     "tipo": "manga",
+     "anos": "2016–2022",
+     "cont": "manga",
+     "canonicidade": "principal",
+     "eventosProprios": 0,
+     "semDivergencia": null
+    },
+    {
+     "titulo": "My Hero Academia (anime, Bones) e filmes",
+     "tipo": "anime",
+     "anos": "2016–2025",
+     "cont": "anime",
+     "canonicidade": "secundaria",
+     "eventosProprios": 2,
+     "semDivergencia": null
+    }
+   ]
+  },
+  {
+   "titulo": "Frieren",
+   "id": "frieren",
+   "fontes": [
+    "wp-frieren",
+    "wp-frieren-personagens"
+   ],
+   "obras": [
+    {
+     "titulo": "Frieren: Beyond Journey's End (mangá, 15 volumes)",
+     "tipo": "manga",
+     "anos": "2020–",
+     "cont": "manga",
+     "canonicidade": "principal",
+     "eventosProprios": 0,
+     "semDivergencia": null
+    },
+    {
+     "titulo": "Frieren (anime, temporada 1)",
+     "tipo": "anime",
+     "anos": "2023–2024",
+     "cont": "anime",
+     "canonicidade": "secundaria",
+     "eventosProprios": 0,
+     "semDivergencia": {
+      "fonte": "wp-frieren",
+      "nota": "a fonte só os lista"
+     }
+    },
+    {
+     "titulo": "Frieren (anime, temporada 2)",
+     "tipo": "anime",
+     "anos": "2026",
+     "cont": "anime",
+     "canonicidade": "secundaria",
+     "eventosProprios": 0,
+     "semDivergencia": {
+      "fonte": "wp-frieren",
+      "nota": "a fonte só os lista"
+     }
+    },
+    {
+     "titulo": "Frieren -Prelude- (romance prequela)",
+     "tipo": "livro",
+     "anos": "2024",
+     "cont": "anime",
+     "canonicidade": "secundaria",
+     "eventosProprios": 0,
+     "semDivergencia": {
+      "fonte": "wp-frieren",
+      "nota": "a fonte só os lista"
+     }
+    },
+    {
+     "titulo": "Betsutan (spin-off)",
+     "tipo": "manga",
+     "anos": "2026–",
+     "cont": "anime",
+     "canonicidade": "secundaria",
+     "eventosProprios": 0,
+     "semDivergencia": {
+      "fonte": "wp-frieren",
+      "nota": "a fonte só os lista"
+     }
+    }
+   ]
+  },
+  {
+   "titulo": "Code Geass",
+   "id": "code-geass",
+   "fontes": [
+    "wp-cg",
+    "wp-cg-personagens",
+    "wp-cg-akito",
+    "wp-cg-resurrection",
+    "wp-code-geass-capitulos"
+   ],
+   "obras": [
+    {
+     "titulo": "Code Geass: Lelouch of the Rebellion",
+     "tipo": "anime",
+     "anos": "2006–2007",
+     "cont": "principal",
+     "canonicidade": "principal",
+     "eventosProprios": 0,
+     "semDivergencia": null
+    },
+    {
+     "titulo": "Code Geass R2",
+     "tipo": "anime",
+     "anos": "2008",
+     "cont": "principal",
+     "canonicidade": "principal",
+     "eventosProprios": 0,
+     "semDivergencia": null
+    },
+    {
+     "titulo": "Lelouch of the Re;surrection",
+     "tipo": "filme",
+     "anos": "2019",
+     "cont": "filmes",
+     "canonicidade": "secundaria",
+     "eventosProprios": 5,
+     "semDivergencia": null
+    },
+    {
+     "titulo": "Akito the Exiled",
+     "tipo": "ova",
+     "anos": "2012–2016",
+     "cont": "akito",
+     "canonicidade": "secundaria",
+     "eventosProprios": 7,
+     "semDivergencia": null
+    },
+    {
+     "titulo": "Rozé of the Recapture",
+     "tipo": "filme",
+     "anos": "2024",
+     "cont": "filmes",
+     "canonicidade": "secundaria",
+     "eventosProprios": 5,
+     "semDivergencia": null
+    },
+    {
+     "titulo": "Code Geass: Lelouch of the Rebellion (mangá de Majiko!)",
+     "tipo": "manga",
+     "anos": "2006–2010",
+     "cont": "manga",
+     "canonicidade": "secundaria",
+     "eventosProprios": 0,
+     "semDivergencia": {
+      "fonte": "wp-code-geass-capitulos",
+      "nota": "o primeiro mangá segue Lelouch com poucas diferenças da série; a Kadokawa fez cinco mangás, cada um com enredo alternativo"
+     }
+    }
+   ]
+  },
+  {
+   "titulo": "Mushoku Tensei",
+   "id": "mushoku-tensei",
+   "fontes": [
+    "wp-mt",
+    "wp-mt-personagens",
+    "wp-mt-t1",
+    "wp-mt-t2",
+    "fd-mt-sete-poderes",
+    "fd-mt-cura"
+   ],
+   "obras": [
+    {
+     "titulo": "Mushoku Tensei (web novel e light novel, 26 volumes)",
+     "tipo": "light-novel",
+     "anos": "2012–2022",
+     "cont": "novel",
+     "canonicidade": "principal",
+     "eventosProprios": 0,
+     "semDivergencia": null
+    },
+    {
+     "titulo": "Mushoku Tensei (mangá de Yuka Fujikawa)",
+     "tipo": "manga",
+     "anos": "2014–",
+     "cont": "manga",
+     "canonicidade": "secundaria",
+     "eventosProprios": 0,
+     "semDivergencia": {
+      "fonte": "wp-mt",
+      "nota": "a fonte só registra a adaptação"
+     }
+    },
+    {
+     "titulo": "Mushoku Tensei (anime, Studio Bind)",
+     "tipo": "anime",
+     "anos": "2021–",
+     "cont": "anime",
+     "canonicidade": "secundaria",
+     "eventosProprios": 0,
+     "semDivergencia": {
+      "fonte": "wp-mt-t2",
+      "nota": "as páginas das temporadas resumem os episódios como adaptação da light novel"
+     }
+    },
+    {
+     "titulo": "Redundant Reincarnation (histórias paralelas)",
+     "tipo": "webnovel",
+     "anos": "2015–2017",
+     "cont": "novel",
+     "canonicidade": "principal",
+     "eventosProprios": 0,
+     "semDivergencia": null
+    }
+   ]
+  },
+  {
+   "titulo": "Fairy Tail",
+   "id": "fairy-tail",
+   "fontes": [
+    "wp-fairy-tail",
+    "wp-fairy-tail-personagens"
+   ],
+   "obras": [
+    {
+     "titulo": "Fairy Tail (mangá, 63 volumes)",
+     "tipo": "manga",
+     "anos": "2006–2017",
+     "cont": "manga",
+     "canonicidade": "principal",
+     "eventosProprios": 0,
+     "semDivergencia": null
+    },
+    {
+     "titulo": "Fairy Tail (anime, três séries)",
+     "tipo": "anime",
+     "anos": "2009–2019",
+     "cont": "anime",
+     "canonicidade": "secundaria",
+     "eventosProprios": 0,
+     "semDivergencia": {
+      "fonte": "wp-fairy-tail",
+      "nota": "o anime adapta o mangá"
+     }
+    },
+    {
+     "titulo": "Phoenix Priestess e Dragon Cry (filmes)",
+     "tipo": "filme",
+     "anos": "2012–2017",
+     "cont": "anime",
+     "canonicidade": "secundaria",
+     "eventosProprios": 0,
+     "semDivergencia": {
+      "fonte": "wp-fairy-tail",
+      "nota": "o anime adapta o mangá"
+     }
+    },
+    {
+     "titulo": "Fairy Tail: 100 Years Quest",
+     "tipo": "manga",
+     "anos": "2018–",
+     "cont": "cem-anos",
+     "canonicidade": "secundaria",
+     "eventosProprios": 0,
+     "semDivergencia": {
+      "fonte": "wp-fairy-tail",
+      "nota": "continuação depois do fim do mangá"
+     }
+    }
+   ]
+  },
+  {
+   "titulo": "Jujutsu Kaisen",
+   "id": "jujutsu-kaisen",
+   "fontes": [
+    "wp-jjk",
+    "wp-jjk-personagens",
+    "wp-jjk-capitulos",
+    "wp-jjk-t1",
+    "wp-jjk-t3",
+    "wp-jjk0-filme",
+    "viz-jjk-novels",
+    "ss-jjk-thorny"
+   ],
+   "obras": [
+    {
+     "titulo": "Jujutsu Kaisen 0 (Escola Técnica de Jujutsu da Metrópole de Tóquio)",
+     "tipo": "manga",
+     "anos": "2017",
+     "cont": "manga",
+     "canonicidade": "principal",
+     "eventosProprios": 0,
+     "semDivergencia": null
+    },
+    {
+     "titulo": "Jujutsu Kaisen (Weekly Shōnen Jump, 30 volumes)",
+     "tipo": "manga",
+     "anos": "2018–2024",
+     "cont": "manga",
+     "canonicidade": "principal",
+     "eventosProprios": 0,
+     "semDivergencia": null
+    },
+    {
+     "titulo": "Jujutsu Kaisen Modulo",
+     "tipo": "manga",
+     "anos": "2025–2026",
+     "cont": "manga",
+     "canonicidade": "principal",
+     "eventosProprios": 0,
+     "semDivergencia": null
+    },
+    {
+     "titulo": "Jujutsu Kaisen (anime, MAPPA)",
+     "tipo": "anime",
+     "anos": "2020–",
+     "cont": "anime",
+     "canonicidade": "secundaria",
+     "eventosProprios": 0,
+     "semDivergencia": {
+      "fonte": "wp-jjk-t1",
+      "nota": "as páginas das temporadas resumem os episódios sem registrar mudanças em relação ao mangá"
+     }
+    },
+    {
+     "titulo": "Jujutsu Kaisen 0 (filme)",
+     "tipo": "filme",
+     "anos": "2021",
+     "cont": "anime",
+     "canonicidade": "secundaria",
+     "eventosProprios": 0,
+     "semDivergencia": {
+      "fonte": "wp-jjk-t1",
+      "nota": "as páginas das temporadas resumem os episódios sem registrar mudanças em relação ao mangá"
+     }
+    },
+    {
+     "titulo": "romances leves de Ballad Kitaguni",
+     "tipo": "light-novel",
+     "anos": "2019–2020",
+     "cont": "novels",
+     "canonicidade": "secundaria",
+     "eventosProprios": 2,
+     "semDivergencia": null
+    }
+   ]
+  },
+  {
+   "titulo": "Freezing",
+   "id": "freezing",
+   "fontes": [
+    "wp-freezing"
+   ],
+   "obras": [
+    {
+     "titulo": "Freezing (mangá, em hiato)",
+     "tipo": "manga",
+     "anos": "2007–2019",
+     "cont": "manga",
+     "canonicidade": "principal",
+     "eventosProprios": 0,
+     "semDivergencia": null
+    },
+    {
+     "titulo": "Freezing (anime)",
+     "tipo": "anime",
+     "anos": "2011",
+     "cont": "anime",
+     "canonicidade": "secundaria",
+     "eventosProprios": 0,
+     "semDivergencia": {
+      "fonte": "wp-freezing",
+      "nota": "a fonte só lista as temporadas"
+     }
+    },
+    {
+     "titulo": "Freezing Vibration (anime)",
+     "tipo": "anime",
+     "anos": "2013",
+     "cont": "anime",
+     "canonicidade": "secundaria",
+     "eventosProprios": 0,
+     "semDivergencia": {
+      "fonte": "wp-freezing",
+      "nota": "a fonte só lista as temporadas"
+     }
+    },
+    {
+     "titulo": "Freezing: First Chronicle",
+     "tipo": "manga",
+     "anos": "2011–2012",
+     "cont": "spinoffs",
+     "canonicidade": "secundaria",
+     "eventosProprios": 0,
+     "semDivergencia": {
+      "fonte": "wp-freezing",
+      "nota": "a fonte só os lista"
+     }
+    },
+    {
+     "titulo": "Freezing: Zero",
+     "tipo": "manga",
+     "anos": "2012–2015",
+     "cont": "spinoffs",
+     "canonicidade": "secundaria",
+     "eventosProprios": 0,
+     "semDivergencia": {
+      "fonte": "wp-freezing",
+      "nota": "a fonte só os lista"
+     }
+    },
+    {
+     "titulo": "Freezing Pair Love Stories",
+     "tipo": "manga",
+     "anos": "2013–2014",
+     "cont": "spinoffs",
+     "canonicidade": "secundaria",
+     "eventosProprios": 0,
+     "semDivergencia": {
+      "fonte": "wp-freezing",
+      "nota": "a fonte só os lista"
+     }
+    }
+   ]
+  },
+  {
+   "titulo": "Magi: The Labyrinth of Magic",
+   "id": "magi",
+   "fontes": [
+    "wp-magi-personagens",
+    "wp-magi",
+    "wp-magi-episodios"
+   ],
+   "obras": [
+    {
+     "titulo": "Magi: The Labyrinth of Magic (mangá, 37 volumes)",
+     "tipo": "manga",
+     "anos": "2009–2017",
+     "cont": "manga",
+     "canonicidade": "principal",
+     "eventosProprios": 0,
+     "semDivergencia": null
+    },
+    {
+     "titulo": "Magi: Adventure of Sinbad (mangá)",
+     "tipo": "manga",
+     "anos": "2013–2018",
+     "cont": "manga",
+     "canonicidade": "principal",
+     "eventosProprios": 0,
+     "semDivergencia": null
+    },
+    {
+     "titulo": "Magi: The Labyrinth of Magic (anime)",
+     "tipo": "anime",
+     "anos": "2012–2013",
+     "cont": "anime",
+     "canonicidade": "secundaria",
+     "eventosProprios": 0,
+     "semDivergencia": {
+      "fonte": "wp-magi-episodios"
+     }
+    },
+    {
+     "titulo": "Magi: The Kingdom of Magic (anime)",
+     "tipo": "anime",
+     "anos": "2013–2014",
+     "cont": "anime",
+     "canonicidade": "secundaria",
+     "eventosProprios": 0,
+     "semDivergencia": {
+      "fonte": "wp-magi-episodios"
+     }
+    },
+    {
+     "titulo": "jogos de 3DS e celular",
+     "tipo": "jogo",
+     "anos": "2012–2015",
+     "cont": "jogos",
+     "canonicidade": "secundaria",
+     "eventosProprios": 0,
+     "semDivergencia": {
+      "fonte": "wp-magi",
+      "nota": "a fonte só os lista"
+     }
+    }
+   ]
+  },
+  {
+   "titulo": "One Piece",
+   "id": "one-piece",
+   "fontes": [
+    "wp-op",
+    "wp-op-personagens",
+    "wp-luffy",
+    "wp-op-t1",
+    "wp-op-t4",
+    "wp-op-t6",
+    "wp-op-t9",
+    "wp-op-t10",
+    "wp-op-t13",
+    "wp-op-t14",
+    "wp-op-t15",
+    "wp-op-t17",
+    "wp-op-t19",
+    "wp-op-t20",
+    "wp-op-t21"
+   ],
+   "obras": [
+    {
+     "titulo": "One Piece (mangá, em publicação)",
+     "tipo": "manga",
+     "anos": "1997–",
+     "cont": "manga",
+     "canonicidade": "principal",
+     "eventosProprios": 0,
+     "semDivergencia": null
+    },
+    {
+     "titulo": "One Piece (anime, Toei) e filmes",
+     "tipo": "anime",
+     "anos": "1999–",
+     "cont": "anime",
+     "canonicidade": "secundaria",
+     "eventosProprios": 1,
+     "semDivergencia": null
+    },
+    {
+     "titulo": "One Piece (série com atores da Netflix)",
+     "tipo": "live-action",
+     "anos": "2023–",
+     "cont": "netflix",
+     "canonicidade": "secundaria",
+     "eventosProprios": 0,
+     "semDivergencia": {
+      "fonte": "wp-op",
+      "nota": "a fonte só registra as temporadas"
+     }
+    },
+    {
+     "titulo": "mais de quarenta jogos",
+     "tipo": "jogo",
+     "anos": "2000–",
+     "cont": "outros",
+     "canonicidade": "secundaria",
+     "eventosProprios": 0,
+     "semDivergencia": {
+      "fonte": "wp-op",
+      "nota": "a fonte só os lista"
+     }
+    },
+    {
+     "titulo": "light novels",
+     "tipo": "light-novel",
+     "anos": "1999–2008",
+     "cont": "outros",
+     "canonicidade": "secundaria",
+     "eventosProprios": 0,
+     "semDivergencia": {
+      "fonte": "wp-op",
+      "nota": "a fonte só os lista"
+     }
+    },
+    {
+     "titulo": "The One Piece (refilmagem da Wit Studio)",
+     "tipo": "anime",
+     "anos": "2027",
+     "cont": "anime",
+     "canonicidade": "secundaria",
+     "eventosProprios": 1,
+     "semDivergencia": null
+    }
+   ]
+  },
+  {
+   "titulo": "Neon Genesis Evangelion",
+   "id": "evangelion",
+   "fontes": [
+    "wp-nge",
+    "wp-nge-personagens",
+    "wp-eoe",
+    "wp-nge-episodios",
+    "wp-rebuild",
+    "wp-nge-manga"
+   ],
+   "obras": [
+    {
+     "titulo": "Neon Genesis Evangelion (série de TV)",
+     "tipo": "anime",
+     "anos": "1995–1996",
+     "cont": "principal",
+     "canonicidade": "principal",
+     "eventosProprios": 0,
+     "semDivergencia": null
+    },
+    {
+     "titulo": "The End of Evangelion",
+     "tipo": "filme",
+     "anos": "1997",
+     "cont": "principal",
+     "canonicidade": "principal",
+     "eventosProprios": 0,
+     "semDivergencia": null
+    },
+    {
+     "titulo": "mangá de Sadamoto",
+     "tipo": "manga",
+     "anos": "1994–2013",
+     "cont": "manga",
+     "canonicidade": "secundaria",
+     "eventosProprios": 3,
+     "semDivergencia": null
+    },
+    {
+     "titulo": "Rebuild of Evangelion (4 filmes)",
+     "tipo": "filme",
+     "anos": "2007–2021",
+     "cont": "rebuild",
+     "canonicidade": "divergente",
+     "eventosProprios": 3,
+     "semDivergencia": null
+    }
+   ]
+  },
+  {
+   "titulo": "Naruto",
+   "id": "naruto",
+   "fontes": [
+    "wp-naruto",
+    "wp-naruto-personagens",
+    "wp-boruto",
+    "wp-naruto-t1",
+    "wp-naruto-t3",
+    "wp-shippuden-t1",
+    "wp-shippuden-t8",
+    "wp-the-last",
+    "wp-boruto-capitulos"
+   ],
+   "obras": [
+    {
+     "titulo": "Naruto (mangá, 72 volumes)",
+     "tipo": "manga",
+     "anos": "1999–2014",
+     "cont": "manga",
+     "canonicidade": "principal",
+     "eventosProprios": 0,
+     "semDivergencia": null
+    },
+    {
+     "titulo": "Boruto: Naruto Next Generations",
+     "tipo": "manga",
+     "anos": "2016–2023",
+     "cont": "manga",
+     "canonicidade": "principal",
+     "eventosProprios": 0,
+     "semDivergencia": null
+    },
+    {
+     "titulo": "Boruto: Two Blue Vortex",
+     "tipo": "manga",
+     "anos": "2023–",
+     "cont": "manga",
+     "canonicidade": "principal",
+     "eventosProprios": 0,
+     "semDivergencia": null
+    },
+    {
+     "titulo": "Naruto, Shippuden e Boruto (anime, com fillers)",
+     "tipo": "anime",
+     "anos": "2002–2023",
+     "cont": "anime",
+     "canonicidade": "secundaria",
+     "eventosProprios": 6,
+     "semDivergencia": null
+    },
+    {
+     "titulo": "11 filmes e 12 OVAs, incluindo The Last e Boruto: Naruto the Movie",
+     "tipo": "filme",
+     "anos": "2004–2015",
+     "cont": "anime",
+     "canonicidade": "secundaria",
+     "eventosProprios": 6,
+     "semDivergencia": null
+    },
+    {
+     "titulo": "Rock Lee & His Ninja Pals (anime)",
+     "tipo": "anime",
+     "anos": "2012",
+     "cont": "outros",
+     "canonicidade": "secundaria",
+     "eventosProprios": 0,
+     "semDivergencia": {
+      "fonte": "wp-naruto",
+      "nota": "a fonte só os lista"
+     }
+    },
+    {
+     "titulo": "26 light novels, incluindo Itachi Shinden e Sasuke Shinden",
+     "tipo": "light-novel",
+     "anos": null,
+     "cont": "outros",
+     "canonicidade": "secundaria",
+     "eventosProprios": 0,
+     "semDivergencia": {
+      "fonte": "wp-naruto",
+      "nota": "a fonte só os lista"
+     }
+    },
+    {
+     "titulo": "jogos, a partir de Konoha Ninpōchō",
+     "tipo": "jogo",
+     "anos": "2003–",
+     "cont": "outros",
+     "canonicidade": "secundaria",
+     "eventosProprios": 0,
+     "semDivergencia": {
+      "fonte": "wp-naruto",
+      "nota": "a fonte só os lista"
+     }
+    }
+   ]
+  },
+  {
+   "titulo": "Black Clover",
+   "id": "black-clover",
+   "fontes": [
+    "wp-bc",
+    "wp-bc-personagens",
+    "wp-bc-t1",
+    "wp-bc-filme"
+   ],
+   "obras": [
+    {
+     "titulo": "Black Clover (mangá, 38 volumes)",
+     "tipo": "manga",
+     "anos": "2015–2026",
+     "cont": "manga",
+     "canonicidade": "principal",
+     "eventosProprios": 0,
+     "semDivergencia": null
+    },
+    {
+     "titulo": "Black Clover (anime, Pierrot)",
+     "tipo": "anime",
+     "anos": "2017–2021",
+     "cont": "anime",
+     "canonicidade": "secundaria",
+     "eventosProprios": 0,
+     "semDivergencia": {
+      "fonte": "wp-bc-t1",
+      "nota": "a página da temporada resume os episódios sem registrar mudanças em relação ao mangá"
+     }
+    },
+    {
+     "titulo": "Black Clover: A Espada do Rei Mago",
+     "tipo": "filme",
+     "anos": "2023",
+     "cont": "filme",
+     "canonicidade": "secundaria",
+     "eventosProprios": 1,
+     "semDivergencia": null
+    }
+   ]
+  },
+  {
+   "titulo": "Nanatsu no Taizai",
+   "id": "nanatsu-no-taizai",
+   "fontes": [
+    "wp-sds",
+    "wp-sds-personagens",
+    "wp-sds-filme-ceu"
+   ],
+   "obras": [
+    {
+     "titulo": "Nanatsu no Taizai (mangá, 41 volumes)",
+     "tipo": "manga",
+     "anos": "2012–2020",
+     "cont": "manga",
+     "canonicidade": "principal",
+     "eventosProprios": 0,
+     "semDivergencia": null
+    },
+    {
+     "titulo": "Four Knights of the Apocalypse",
+     "tipo": "manga",
+     "anos": "2021–",
+     "cont": "manga",
+     "canonicidade": "principal",
+     "eventosProprios": 0,
+     "semDivergencia": null
+    },
+    {
+     "titulo": "The Seven Deadly Sins (anime e filmes)",
+     "tipo": "anime",
+     "anos": "2014–2023",
+     "cont": "anime",
+     "canonicidade": "secundaria",
+     "eventosProprios": 2,
+     "semDivergencia": null
+    }
+   ]
+  },
+  {
+   "titulo": "Bleach",
+   "id": "bleach",
+   "fontes": [
+    "wp-bleach",
+    "wp-bleach-personagens",
+    "wp-bleach-shinigamis",
+    "wp-bleach-t1",
+    "wp-bleach-t3",
+    "wp-bleach-t4",
+    "wp-bleach-t16"
+   ],
+   "obras": [
+    {
+     "titulo": "Bleach (mangá, 74 volumes)",
+     "tipo": "manga",
+     "anos": "2001–2016",
+     "cont": "manga",
+     "canonicidade": "principal",
+     "eventosProprios": 0,
+     "semDivergencia": null
+    },
+    {
+     "titulo": "Bleach (anime) e Thousand-Year Blood War",
+     "tipo": "anime",
+     "anos": "2004–2026",
+     "cont": "anime",
+     "canonicidade": "secundaria",
+     "eventosProprios": 1,
+     "semDivergencia": null
+    },
+    {
+     "titulo": "Bleach: Can't Fear Your Own World",
+     "tipo": "light-novel",
+     "anos": "2017–2018",
+     "cont": "manga",
+     "canonicidade": "principal",
+     "eventosProprios": 0,
+     "semDivergencia": null
+    },
+    {
+     "titulo": "Memories of Nobody, The DiamondDust Rebellion, Fade to Black e Hell Verse (filmes)",
+     "tipo": "filme",
+     "anos": "2006–2010",
+     "cont": "anime",
+     "canonicidade": "secundaria",
+     "eventosProprios": 1,
+     "semDivergencia": null
+    },
+    {
+     "titulo": "Bleach (filme com atores)",
+     "tipo": "live-action",
+     "anos": "2018",
+     "cont": "live",
+     "canonicidade": "secundaria",
+     "eventosProprios": 0,
+     "semDivergencia": {
+      "fonte": "wp-bleach",
+      "nota": "a fonte só os lista"
+     }
+    },
+    {
+     "titulo": "Rock Musical Bleach",
+     "tipo": "peca",
+     "anos": null,
+     "cont": "live",
+     "canonicidade": "secundaria",
+     "eventosProprios": 0,
+     "semDivergencia": {
+      "fonte": "wp-bleach",
+      "nota": "a fonte só os lista"
+     }
+    },
+    {
+     "titulo": "jogos, a partir de Heat the Soul",
+     "tipo": "jogo",
+     "anos": "2005–",
+     "cont": "live",
+     "canonicidade": "secundaria",
+     "eventosProprios": 0,
+     "semDivergencia": {
+      "fonte": "wp-bleach",
+      "nota": "a fonte só os lista"
+     }
+    }
+   ]
+  },
+  {
+   "titulo": "Solo Leveling",
+   "id": "solo-leveling",
+   "fontes": [
+    "wp-solo-leveling",
+    "fandom-solo-leveling-monarcas",
+    "sportskeeda-solo-leveling-jeju",
+    "sportskeeda-solo-leveling-177"
+   ],
+   "obras": [
+    {
+     "titulo": "Solo Leveling (romance web)",
+     "tipo": "livro",
+     "anos": "2016–",
+     "cont": "webtoon",
+     "canonicidade": "principal",
+     "eventosProprios": 0,
+     "semDivergencia": null
+    },
+    {
+     "titulo": "Solo Leveling (webtoon)",
+     "tipo": "manga",
+     "anos": "2018–2021",
+     "cont": "webtoon",
+     "canonicidade": "principal",
+     "eventosProprios": 0,
+     "semDivergencia": null
+    },
+    {
+     "titulo": "Solo Leveling e Arise from the Shadow (anime)",
+     "tipo": "anime",
+     "anos": "2024–2025",
+     "cont": "anime",
+     "canonicidade": "secundaria",
+     "eventosProprios": 0,
+     "semDivergencia": {
+      "fonte": "wp-solo-leveling",
+      "nota": "o anime adapta o webtoon"
+     }
+    },
+    {
+     "titulo": "Solo Leveling: Ragnarok",
+     "tipo": "livro",
+     "anos": "2023–",
+     "cont": "ragnarok",
+     "canonicidade": "secundaria",
+     "eventosProprios": 0,
+     "semDivergencia": {
+      "fonte": "wp-solo-leveling",
+      "nota": "continuação com Suho"
+     }
+    },
+    {
+     "titulo": "Solo Leveling: Arise (jogo)",
+     "tipo": "jogo",
+     "anos": "2024",
+     "cont": "anime",
+     "canonicidade": "secundaria",
+     "eventosProprios": 0,
+     "semDivergencia": {
+      "fonte": "wp-solo-leveling",
+      "nota": "o anime adapta o webtoon"
+     }
+    }
+   ]
+  },
+  {
+   "titulo": "One Punch Man",
+   "id": "one-punch-man",
+   "fontes": [
+    "wp-one-punch-man",
+    "wp-one-punch-man-personagens"
+   ],
+   "obras": [
+    {
+     "titulo": "One-Punch Man (webcomic de ONE, 155 capítulos)",
+     "tipo": "manga",
+     "anos": "2009–",
+     "cont": "webcomic",
+     "canonicidade": "secundaria",
+     "eventosProprios": 0,
+     "semDivergencia": {
+      "fonte": "wp-one-punch-man",
+      "nota": "a fonte trata o remake como adaptação ampliada do webcomic"
+     }
+    },
+    {
+     "titulo": "One-Punch Man (remake de Murata, 37 volumes)",
+     "tipo": "manga",
+     "anos": "2012–",
+     "cont": "remake",
+     "canonicidade": "principal",
+     "eventosProprios": 0,
+     "semDivergencia": null
+    },
+    {
+     "titulo": "One-Punch Man (anime, três temporadas)",
+     "tipo": "anime",
+     "anos": "2015–2025",
+     "cont": "anime",
+     "canonicidade": "secundaria",
+     "eventosProprios": 0,
+     "semDivergencia": {
+      "fonte": "wp-one-punch-man",
+      "nota": "o anime adapta o remake"
+     }
+    }
+   ]
+  },
+  {
+   "titulo": "Dragon Ball",
+   "id": "dragon-ball",
+   "fontes": [
+    "wp-db",
+    "wp-db-personagens",
+    "wp-db-super",
+    "wp-db-franquia",
+    "wp-db-episodios",
+    "wp-dbz-episodios",
+    "wp-dbs-capitulos",
+    "wp-resurrection-f"
+   ],
+   "obras": [
+    {
+     "titulo": "Dragon Ball (mangá, 42 volumes)",
+     "tipo": "manga",
+     "anos": "1984–1995",
+     "cont": "manga",
+     "canonicidade": "principal",
+     "eventosProprios": 0,
+     "semDivergencia": null
+    },
+    {
+     "titulo": "Dragon Ball Super (mangá)",
+     "tipo": "manga",
+     "anos": "2015–",
+     "cont": "manga",
+     "canonicidade": "principal",
+     "eventosProprios": 0,
+     "semDivergencia": null
+    },
+    {
+     "titulo": "Dragon Ball, Dragon Ball Z, Kai e Super (anime)",
+     "tipo": "anime",
+     "anos": "1986–2018",
+     "cont": "anime",
+     "canonicidade": "secundaria",
+     "eventosProprios": 1,
+     "semDivergencia": null
+    },
+    {
+     "titulo": "Dragon Ball GT (anime original da Toei)",
+     "tipo": "anime",
+     "anos": "1996–1997",
+     "cont": "gt",
+     "canonicidade": "secundaria",
+     "eventosProprios": 0,
+     "semDivergencia": {
+      "fonte": "wp-db-franquia",
+      "nota": "continuação criada pela Toei, fora do mangá de Toriyama"
+     }
+    },
+    {
+     "titulo": "Dragon Ball Daima",
+     "tipo": "anime",
+     "anos": "2024–2025",
+     "cont": "anime",
+     "canonicidade": "secundaria",
+     "eventosProprios": 1,
+     "semDivergencia": null
+    },
+    {
+     "titulo": "Battle of Gods, Resurrection F, Super: Broly e Super: Super Hero",
+     "tipo": "filme",
+     "anos": "2013–2022",
+     "cont": "anime",
+     "canonicidade": "secundaria",
+     "eventosProprios": 1,
+     "semDivergencia": null
+    },
+    {
+     "titulo": "Dragonball Evolution (filme com atores)",
+     "tipo": "filme",
+     "anos": "2009",
+     "cont": "evolution",
+     "canonicidade": "secundaria",
+     "eventosProprios": 0,
+     "semDivergencia": {
+      "fonte": "wp-db-franquia",
+      "nota": "a fonte só registra o lançamento"
+     }
+    }
+   ]
+  }
+ ]
+}

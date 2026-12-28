@@ -1,0 +1,96 @@
+{
+ "regras": [
+  {
+   "id": "sobrenatural",
+   "resposta": "não: tudo é tecnologia; o ghost é a consciência, não uma alma mágica",
+   "fontes": [
+    "wp-ghost-in-the-shell"
+   ]
+  },
+  {
+   "id": "fonte-do-poder",
+   "resposta": "próteses, cérebros cibernéticos e a perícia em hacking",
+   "fontes": [
+    "wp-ghost-in-the-shell",
+    "wp-ghost-in-the-shell-personagens"
+   ],
+   "sistemas": [
+    "ciberneticos"
+   ]
+  },
+  {
+   "id": "aquisicao",
+   "resposta": "por cirurgia e implantes; Motoko tem corpo protético total",
+   "fontes": [
+    "wp-ghost-in-the-shell-personagens"
+   ],
+   "sistemas": [
+    "ciberneticos"
+   ]
+  },
+  {
+   "id": "custo",
+   "resposta": "quem tem cérebro cibernético fica exposto a hackers que podem controlá-lo",
+   "fontes": [
+    "wp-ghost-in-the-shell"
+   ]
+  },
+  {
+   "id": "limites",
+   "resposta": "um corpo protético pode ser destruído, como o de Motoko na fusão",
+   "fontes": [
+    "wp-ghost-in-the-shell-personagens"
+   ]
+  },
+  {
+   "id": "quem-pode",
+   "resposta": "hackers com cérebro cibernético, como Ishikawa e o Homem Risonho, e IAs como o Mestre dos Fantoches agem na rede",
+   "fontes": [
+    "wp-ghost-in-the-shell-personagens"
+   ]
+  },
+  {
+   "id": "heranca",
+   "resposta": "não há poder herdado",
+   "fontes": [
+    "wp-ghost-in-the-shell"
+   ]
+  },
+  {
+   "id": "tecnologia",
+   "resposta": "muito alta: corpos protéticos, camuflagem óptica, tanques com IA, cérebros na rede",
+   "fontes": [
+    "wp-ghost-in-the-shell"
+   ]
+  },
+  {
+   "id": "morte",
+   "resposta": "definitiva para o corpo; o ghost de Motoko continua depois de se fundir com o Mestre dos Fantoches",
+   "fontes": [
+    "wp-ghost-in-the-shell",
+    "wp-ghost-in-the-shell-personagens"
+   ]
+  },
+  {
+   "id": "tempo-e-dimensoes",
+   "resposta": "não há viagem no tempo; a rede é um espaço de dados, não outra dimensão",
+   "fontes": [
+    "wp-ghost-in-the-shell"
+   ]
+  },
+  {
+   "id": "divindades",
+   "resposta": "a fonte não descreve deuses",
+   "fontes": [
+    "wp-ghost-in-the-shell"
+   ]
+  },
+  {
+   "id": "especies",
+   "resposta": "humanos, ciborgues, IAs e bioroides",
+   "fontes": [
+    "wp-ghost-in-the-shell-personagens"
+   ]
+  }
+ ]
+}

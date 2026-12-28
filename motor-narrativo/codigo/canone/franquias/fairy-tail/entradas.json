@@ -1,0 +1,41 @@
+{
+ "entradas": [
+  {
+   "id": "mago-novo",
+   "nome": "entrar na Fairy Tail junto com Lucy",
+   "modos": [
+    "insercao",
+    "reencarnacao"
+   ],
+   "quando": "ev-lucy",
+   "fontes": [
+    "wp-fairy-tail-personagens"
+   ]
+  },
+  {
+   "id": "corpo-de-lucy",
+   "nome": "ser Lucy no dia em que conhece Natsu",
+   "modos": [
+    "transmigracao"
+   ],
+   "quando": "ev-lucy",
+   "corpo": "lucy",
+   "fontes": [
+    "wp-fairy-tail-personagens"
+   ]
+  },
+  {
+   "id": "membro-em-tenrou",
+   "nome": "ser candidato na prova da Ilha Tenrou",
+   "modos": [
+    "insercao",
+    "transmigracao"
+   ],
+   "quando": "ev-tenrou",
+   "corpo": "levy",
+   "fontes": [
+    "wp-fairy-tail-personagens"
+   ]
+  }
+ ]
+}

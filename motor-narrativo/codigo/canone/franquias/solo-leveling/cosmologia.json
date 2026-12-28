@@ -1,0 +1,71 @@
+{
+ "eras": [
+  {
+   "id": "era-guerra-antiga",
+   "nome": "A guerra dos Governantes e Monarcas",
+   "ancora": "antes-da-obra",
+   "ordem": 1,
+   "descricao": "Governantes e Monarcas, criados por um Ser Absoluto, travam uma guerra sem fim; Ashborn é traído pelos Monarcas",
+   "fontes": [
+    "fandom-solo-leveling-monarcas",
+    "sportskeeda-solo-leveling-177"
+   ]
+  },
+  {
+   "id": "era-portais",
+   "nome": "A era dos portais",
+   "ancora": "obra",
+   "ordem": 2,
+   "descricao": "portais ligam a Terra a masmorras de monstros, e despertos viram caçadores de rank E a S",
+   "fontes": [
+    "wp-solo-leveling"
+   ]
+  },
+  {
+   "id": "era-nova-linha",
+   "nome": "A nova linha do tempo",
+   "ancora": "obra",
+   "ordem": 3,
+   "descricao": "depois da Taça da Reencarnação, Jin-woo refaz a guerra numa nova linha do tempo",
+   "fontes": [
+    "wp-solo-leveling"
+   ]
+  }
+ ],
+ "planos": [
+  {
+   "id": "terra",
+   "nome": "Terra",
+   "descricao": "a Coreia do Sul e o mundo, com portais",
+   "fontes": [
+    "wp-solo-leveling"
+   ]
+  },
+  {
+   "id": "masmorras",
+   "nome": "as masmorras",
+   "descricao": "os mundos por trás dos portais",
+   "fontes": [
+    "wp-solo-leveling"
+   ]
+  },
+  {
+   "id": "fendas",
+   "nome": "as fendas entre mundos",
+   "descricao": "onde os Monarcas se esconderam",
+   "fontes": [
+    "fandom-solo-leveling-monarcas"
+   ]
+  }
+ ],
+ "leis": [
+  {
+   "id": "lei-ranks",
+   "nome": "os ranks",
+   "descricao": "caçadores vão do rank E ao S; ninguém sobe de nível, exceto Jin-woo com o Sistema",
+   "fontes": [
+    "wp-solo-leveling"
+   ]
+  }
+ ]
+}

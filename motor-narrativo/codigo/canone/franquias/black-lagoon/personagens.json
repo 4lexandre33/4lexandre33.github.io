@@ -1,0 +1,727 @@
+{
+ "personagens": [
+  {
+   "id": "rock",
+   "nome": "Rokuro \"Rock\" Okajima",
+   "papel": "protagonista",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "lagoon"
+    },
+    {
+     "org": "asahi"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "negociação",
+     "sistema": "armas"
+    },
+    {
+     "nome": "idiomas",
+     "sistema": "armas"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "parceira",
+     "id": "revy"
+    }
+   ],
+   "fontes": [
+    "wp-black-lagoon",
+    "wp-black-lagoon-personagens"
+   ],
+   "tracos": [
+    "funcionário japonês sequestrado que entra para a Lagoon Company"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "revy",
+   "nome": "Revy (Rebecca Lee)",
+   "papel": "protagonista",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "lagoon"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "duas pistolas",
+     "sistema": "armas"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "parceiro",
+     "id": "rock"
+    }
+   ],
+   "fontes": [
+    "wp-black-lagoon",
+    "wp-black-lagoon-personagens"
+   ],
+   "tracos": [
+    "atiradora sino-americana de Nova York, \"Duas Mãos\""
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "dutch",
+   "nome": "Dutch",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "lagoon"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "liderança",
+     "sistema": "armas"
+    },
+    {
+     "nome": "espingarda",
+     "sistema": "armas"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-black-lagoon",
+    "wp-black-lagoon-personagens"
+   ],
+   "tracos": [
+    "líder da Lagoon Company, ex-fuzileiro"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "benny",
+   "nome": "Benny",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "lagoon"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "computadores",
+     "sistema": "armas"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-black-lagoon",
+    "wp-black-lagoon-personagens"
+   ],
+   "tracos": [
+    "técnico, fugiu da máfia e do FBI"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "balalaika",
+   "nome": "Balalaika",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "hotel-moscow"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "comando militar",
+     "sistema": "armas"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-black-lagoon",
+    "wp-black-lagoon-personagens"
+   ],
+   "tracos": [
+    "chefe da Hotel Moscow, ex-paraquedista soviética"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "boris",
+   "nome": "Boris",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "hotel-moscow"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-black-lagoon-personagens"
+   ],
+   "tracos": [
+    "sargento e braço direito de Balalaika"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "chang",
+   "nome": "Mr. Chang",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "triade"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "duas pistolas",
+     "sistema": "armas"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-black-lagoon",
+    "wp-black-lagoon-personagens"
+   ],
+   "tracos": [
+    "chefe da Tríade em Roanapur"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "eda",
+   "nome": "Eda",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "rip-off"
+    },
+    {
+     "org": "cia"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "pistola",
+     "sistema": "armas"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-black-lagoon",
+    "wp-black-lagoon-personagens"
+   ],
+   "tracos": [
+    "freira da Igreja da Violência, agente da CIA"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "yolanda",
+   "nome": "Irmã Yolanda",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "rip-off"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-black-lagoon-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "rico",
+   "nome": "Rico",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "rip-off"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-black-lagoon-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "roberta",
+   "nome": "Roberta",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "lovelace"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "combate de guerrilha",
+     "sistema": "armas"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-black-lagoon",
+    "wp-black-lagoon-personagens"
+   ],
+   "tracos": [
+    "empregada da família Lovelace, ex-guerrilheira das FARC"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "garcia",
+   "nome": "Garcia Lovelace",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "lovelace"
+    }
+   ],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "pai",
+     "id": "diego"
+    }
+   ],
+   "fontes": [
+    "wp-black-lagoon-personagens"
+   ],
+   "tracos": [
+    "herdeiro da família Lovelace"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "diego",
+   "nome": "Diego Lovelace",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "lovelace"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-black-lagoon-personagens"
+   ],
+   "tracos": [
+    "chefe da família, morto no Rastro de Sangue"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "fabiola",
+   "nome": "Fabiola Iglesias",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "lovelace"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-black-lagoon-personagens"
+   ],
+   "tracos": [
+    "empregada aprendiz"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "shenhua",
+   "nome": "Shenhua",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "facas",
+     "sistema": "armas"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-black-lagoon-personagens"
+   ],
+   "tracos": [
+    "assassina taiwanesa de aluguel"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "sawyer",
+   "nome": "Sawyer, a Limpadora",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "motosserra",
+     "sistema": "armas"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-black-lagoon-personagens"
+   ],
+   "tracos": [
+    "faz sumir cadáveres",
+    "tem spin-off de 2019"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "lotton",
+   "nome": "Lotton, o Mago",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-black-lagoon-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "hansel",
+   "nome": "Hansel",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "machado",
+     "sistema": "armas"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "irmã",
+     "id": "gretel"
+    }
+   ],
+   "fontes": [
+    "wp-black-lagoon-episodios",
+    "wp-black-lagoon-personagens"
+   ],
+   "tracos": [
+    "gêmeo romeno assassino"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "gretel",
+   "nome": "Gretel",
+   "papel": "vilã",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "fuzil automático",
+     "sistema": "armas"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "irmão",
+     "id": "hansel"
+    }
+   ],
+   "fontes": [
+    "wp-black-lagoon-episodios",
+    "wp-black-lagoon-personagens"
+   ],
+   "tracos": [
+    "gêmea assassina"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "bao",
+   "nome": "Bao",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-black-lagoon-personagens"
+   ],
+   "tracos": [
+    "dono do Yellow Flag"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "yukio",
+   "nome": "Yukio Washimine",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "washimine"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-black-lagoon-episodios",
+    "wp-black-lagoon-personagens"
+   ],
+   "tracos": [
+    "estudante que vira chefe do clã"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "ginji",
+   "nome": "Ginji Matsuzaki",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "washimine"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "espada",
+     "sistema": "armas"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-black-lagoon-episodios",
+    "wp-black-lagoon-personagens"
+   ],
+   "tracos": [
+    "espadachim que protege Yukio"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "bando",
+   "nome": "Tsugio Bando",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "washimine"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-black-lagoon-episodios",
+    "wp-black-lagoon-personagens"
+   ],
+   "tracos": [
+    "chefe local do Grupo Washimine"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "kageyama",
+   "nome": "Kageyama",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "asahi"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-black-lagoon-personagens"
+   ],
+   "tracos": [
+    "chefe de Rock na Asahi"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "ratchman",
+   "nome": "Ratchman",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-black-lagoon-episodios"
+   ],
+   "tracos": [
+    "neonazista do submarino"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "takenaka",
+   "nome": "Takenaka",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-black-lagoon-episodios"
+   ],
+   "tracos": [
+    "ex-militante japonês"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "ibraha",
+   "nome": "Ibraha",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-black-lagoon-episodios"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "jane",
+   "nome": "Greenback Jane",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "falsificação",
+     "sistema": "armas"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-black-lagoon-episodios",
+    "wp-black-lagoon-personagens"
+   ],
+   "tracos": [
+    "falsificadora de dólares"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "russel",
+   "nome": "Russel",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-black-lagoon-episodios"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "xinlin",
+   "nome": "Li Xinlin (Feng Yifei)",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "hacker",
+     "sistema": "armas"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-black-lagoon-personagens"
+   ],
+   "tracos": [
+    "hacker do Exército chinês"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "leigharch",
+   "nome": "Leigharch",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "triade"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-black-lagoon-personagens"
+   ],
+   "tracos": [
+    "motorista de fuga de Chang"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "caxton",
+   "nome": "Major Shane Caxton",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-black-lagoon-personagens"
+   ],
+   "tracos": [
+    "comandante da unidade Gray Fox"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "chaka",
+   "nome": "Chaka",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "espada",
+     "sistema": "armas"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-black-lagoon-episodios"
+   ],
+   "tracos": [
+    "yakuza que Ginji mata"
+   ],
+   "genero": "m"
+  }
+ ]
+}

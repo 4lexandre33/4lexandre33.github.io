@@ -1,0 +1,1377 @@
+{
+ "personagens": [
+  {
+   "id": "saitama",
+   "nome": "Saitama",
+   "papel": "protagonista",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "associacao"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "soco único",
+     "sistema": "treino"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "discípulo",
+     "id": "genos"
+    }
+   ],
+   "fontes": [
+    "wp-one-punch-man",
+    "wp-one-punch-man-personagens"
+   ],
+   "tracos": [
+    "herói careca que vence quase tudo com um soco",
+    "entrou com rank baixo"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "genos",
+   "nome": "Genos",
+   "papel": "aliado",
+   "especie": "ciborgue",
+   "afiliacoes": [
+    {
+     "org": "associacao"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "corpo de ciborgue",
+     "sistema": "treino"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "mestre",
+     "id": "saitama"
+    },
+    {
+     "rel": "criador",
+     "id": "kuseno"
+    }
+   ],
+   "fontes": [
+    "wp-one-punch-man",
+    "wp-one-punch-man-personagens"
+   ],
+   "tracos": [
+    "ciborgue de classe S, quer destruir o Ciborgue Louco que matou sua família"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "blast",
+   "nome": "Blast",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "associacao"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "traje de teleporte",
+     "sistema": "treino"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-one-punch-man-personagens"
+   ],
+   "tracos": [
+    "herói nº 1, caça cubos de Deus pelo universo"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "tatsumaki",
+   "nome": "Tatsumaki (Terrible Tornado)",
+   "papel": "aliada",
+   "especie": "esper",
+   "afiliacoes": [
+    {
+     "org": "associacao"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "telecinese",
+     "sistema": "treino"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "irmã",
+     "id": "fubuki"
+    }
+   ],
+   "fontes": [
+    "wp-one-punch-man-personagens"
+   ],
+   "tracos": [
+    "nº 2, esper"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "bang",
+   "nome": "Bang (Silverfang)",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "associacao"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "artes marciais",
+     "sistema": "treino"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "irmão",
+     "id": "bomb"
+    },
+    {
+     "rel": "discípulo",
+     "id": "garou"
+    }
+   ],
+   "fontes": [
+    "wp-one-punch-man-personagens"
+   ],
+   "tracos": [
+    "nº 3, dono de dojô"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "atomic",
+   "nome": "Atomic Samurai",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "associacao"
+    },
+    {
+     "org": "espada"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "espada",
+     "sistema": "treino"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-one-punch-man-personagens"
+   ],
+   "tracos": [
+    "nº 4"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "child-emperor",
+   "nome": "Child Emperor",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "associacao"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "invenções",
+     "sistema": "treino"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-one-punch-man-personagens"
+   ],
+   "tracos": [
+    "nº 5, inventor de dez anos"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "king",
+   "nome": "King",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "associacao"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-one-punch-man-personagens"
+   ],
+   "tracos": [
+    "otaku comum que leva o crédito das vitórias de Saitama"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "zombieman",
+   "nome": "Zombieman",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "associacao"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "regeneração",
+     "sistema": "treino"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-one-punch-man-personagens"
+   ],
+   "tracos": [
+    "ex-cobaia da Casa da Evolução"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "drive-knight",
+   "nome": "Drive Knight",
+   "papel": "neutro",
+   "especie": "ciborgue",
+   "afiliacoes": [
+    {
+     "org": "associacao"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-one-punch-man-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "pig-god",
+   "nome": "Pig God",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "associacao"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-one-punch-man-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "blackluster",
+   "nome": "Superalloy Blackluster",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "associacao"
+    },
+    {
+     "org": "neo"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "resistência",
+     "sistema": "treino"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-one-punch-man-personagens"
+   ],
+   "tracos": [
+    "se aposenta e vira instrutor dos Neo Heróis"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "watchdog",
+   "nome": "Watchdog Man",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "associacao"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-one-punch-man-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "flash",
+   "nome": "Flashy Flash",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "associacao"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "velocidade",
+     "sistema": "treino"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "amigo de infância",
+     "id": "sonic"
+    }
+   ],
+   "fontes": [
+    "wp-one-punch-man-personagens"
+   ],
+   "tracos": [
+    "ninja da aldeia de Empty Void"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "tank-top-master",
+   "nome": "Tank-Top Master",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "associacao"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-one-punch-man-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "metal-bat",
+   "nome": "Metal Bat",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "associacao"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "taco",
+     "sistema": "treino"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-one-punch-man-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "puri-puri",
+   "nome": "Puri-Puri Prisoner",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "associacao"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-one-punch-man-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "metal-knight",
+   "nome": "Metal Knight (Dr. Bofoi)",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "associacao"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "robôs",
+     "sistema": "treino"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-one-punch-man-personagens"
+   ],
+   "tracos": [
+    "cientista ligado a uma conspiração"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "amai",
+   "nome": "Amai Mask",
+   "papel": "neutro",
+   "especie": "monstro",
+   "afiliacoes": [
+    {
+     "org": "associacao"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "forma de monstro",
+     "sistema": "treino"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-one-punch-man-personagens"
+   ],
+   "tracos": [
+    "nº 1 da classe A, monstro que se redime depois de falar com Saitama"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "snek",
+   "nome": "Snakebite Snek",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "associacao"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-one-punch-man-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "stinger",
+   "nome": "Stinger",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "associacao"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "lança",
+     "sistema": "treino"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-one-punch-man-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "iaian",
+   "nome": "Iaian",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "associacao"
+    },
+    {
+     "org": "espada"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-one-punch-man-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "fubuki",
+   "nome": "Fubuki (Hellish Blizzard)",
+   "papel": "neutra",
+   "especie": "esper",
+   "afiliacoes": [
+    {
+     "org": "associacao"
+    },
+    {
+     "org": "blizzard"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "telecinese",
+     "sistema": "treino"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "irmã",
+     "id": "tatsumaki"
+    }
+   ],
+   "fontes": [
+    "wp-one-punch-man-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "lilly",
+   "nome": "Triple-Staff Lilly",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "blizzard"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-one-punch-man-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "mumen",
+   "nome": "Mumen Rider",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "associacao"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "bicicleta",
+     "sistema": "treino"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-one-punch-man-personagens"
+   ],
+   "tracos": [
+    "nº 1 da classe C, amigo de Saitama"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "agoni",
+   "nome": "Agoni",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "associacao"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-one-punch-man-personagens"
+   ],
+   "tracos": [
+    "fundador, cujo neto Saitama salvou"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "sitch",
+   "nome": "Sitch",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "associacao"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-one-punch-man-personagens"
+   ],
+   "tracos": [
+    "previu a ameaça de Deus"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "genus",
+   "nome": "Dr. Genus",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "evolucao"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "clonagem",
+     "sistema": "treino"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-one-punch-man-personagens"
+   ],
+   "tracos": [
+    "fundador da Casa da Evolução, depois vende takoyaki"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "sonic",
+   "nome": "Speed-o'-Sound Sonic",
+   "papel": "rival",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "velocidade",
+     "sistema": "treino"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-one-punch-man-personagens"
+   ],
+   "tracos": [
+    "ninja assassino, rival de Saitama"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "garou",
+   "nome": "Garou",
+   "papel": "antagonista",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "associacao-m"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "artes marciais",
+     "sistema": "treino"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-one-punch-man-personagens"
+   ],
+   "tracos": [
+    "o Caçador de Heróis, ex-discípulo de Bang"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "void",
+   "nome": "Empty Void",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "espadas",
+     "sistema": "treino"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-one-punch-man-personagens"
+   ],
+   "tracos": [
+    "fundador da aldeia ninja, manipulado por Deus"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "maya",
+   "nome": "Maya",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-one-punch-man-personagens"
+   ],
+   "tracos": [
+    "esposa de Blast, mãe de Blue"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "vaccine",
+   "nome": "Vaccine Man",
+   "papel": "vilão",
+   "especie": "monstro",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-one-punch-man-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "crablante",
+   "nome": "Crablante",
+   "papel": "vilão",
+   "especie": "monstro",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-one-punch-man-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "mosquito",
+   "nome": "Mosquito Girl",
+   "papel": "vilã",
+   "especie": "monstro",
+   "afiliacoes": [
+    {
+     "org": "evolucao"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-one-punch-man-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "gorila",
+   "nome": "Armored Gorilla",
+   "papel": "neutro",
+   "especie": "monstro",
+   "afiliacoes": [
+    {
+     "org": "evolucao"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-one-punch-man-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "kabuto",
+   "nome": "Carnage Kabuto",
+   "papel": "vilão",
+   "especie": "monstro",
+   "afiliacoes": [
+    {
+     "org": "evolucao"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-one-punch-man-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "boros",
+   "nome": "Boros",
+   "papel": "antagonista",
+   "especie": "alienigena",
+   "afiliacoes": [
+    {
+     "org": "ladroes"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-one-punch-man-personagens"
+   ],
+   "tracos": [
+    "líder dos Ladrões da Matéria Escura"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "melzargard",
+   "nome": "Melzargard",
+   "papel": "vilão",
+   "especie": "alienigena",
+   "afiliacoes": [
+    {
+     "org": "ladroes"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-one-punch-man-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "geryuganshoop",
+   "nome": "Geryuganshoop",
+   "papel": "vilão",
+   "especie": "alienigena",
+   "afiliacoes": [
+    {
+     "org": "ladroes"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-one-punch-man-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "orochi",
+   "nome": "Orochi",
+   "papel": "vilão",
+   "especie": "monstro",
+   "afiliacoes": [
+    {
+     "org": "associacao-m"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-one-punch-man-personagens"
+   ],
+   "tracos": [
+    "líder de fachada da Associação de Monstros"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "psykos",
+   "nome": "Psykos",
+   "papel": "vilã",
+   "especie": "esper",
+   "afiliacoes": [
+    {
+     "org": "associacao-m"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "telecinese",
+     "sistema": "treino"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-one-punch-man-personagens"
+   ],
+   "tracos": [
+    "a verdadeira líder"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "phoenix",
+   "nome": "Phoenix Man",
+   "papel": "vilão",
+   "especie": "monstro",
+   "afiliacoes": [
+    {
+     "org": "associacao-m"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-one-punch-man-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "homeless",
+   "nome": "Homeless Emperor",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "associacao-m"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-one-punch-man-personagens"
+   ],
+   "tracos": [
+    "recebeu poderes de Deus"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "gouketsu",
+   "nome": "Gouketsu",
+   "papel": "vilão",
+   "especie": "monstro",
+   "afiliacoes": [
+    {
+     "org": "associacao-m"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-one-punch-man-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "centichoro",
+   "nome": "Centichoro (Centopeia Ancestral)",
+   "papel": "vilão",
+   "especie": "monstro",
+   "afiliacoes": [
+    {
+     "org": "associacao-m"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-one-punch-man-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "deep-sea-king",
+   "nome": "Rei do Mar Profundo",
+   "papel": "vilão",
+   "especie": "povo-mar",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-one-punch-man-personagens"
+   ],
+   "tracos": [
+    "líder do povo do mar"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "rover",
+   "nome": "Overgrown Rover",
+   "papel": "neutro",
+   "especie": "monstro",
+   "afiliacoes": [
+    {
+     "org": "associacao-m"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-one-punch-man-personagens"
+   ],
+   "tracos": [
+    "vira o bicho de estimação de Saitama"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "kuseno",
+   "nome": "Dr. Kuseno",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "neo"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "ciência",
+     "sistema": "treino"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-one-punch-man-personagens"
+   ],
+   "tracos": [
+    "cientista que fez de Genos um ciborgue"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "mad-cyborg",
+   "nome": "Ciborgue Louco",
+   "papel": "vilão",
+   "especie": "ciborgue",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-one-punch-man-personagens"
+   ],
+   "tracos": [
+    "roubou a pesquisa de Kuseno e tomou sua identidade"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "blue",
+   "nome": "Blue",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "neo"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-one-punch-man-personagens"
+   ],
+   "tracos": [
+    "filho de Blast e Maya, sobrinho de Void"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "suiryu",
+   "nome": "Suiryu",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "artes marciais",
+     "sistema": "treino"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-one-punch-man-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "charanko",
+   "nome": "Charanko",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-one-punch-man-personagens"
+   ],
+   "tracos": [
+    "discípulo de Bang"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "bomb",
+   "nome": "Bomb",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "artes marciais",
+     "sistema": "treino"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "irmão",
+     "id": "bang"
+    }
+   ],
+   "fontes": [
+    "wp-one-punch-man-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "tareo",
+   "nome": "Tareo",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-one-punch-man-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "hammerhead",
+   "nome": "Hammerhead",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "paradisers"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-one-punch-man-personagens"
+   ],
+   "tracos": [
+    "líder dos Paradisers, que não queria trabalhar"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "sourface",
+   "nome": "Sourface",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-one-punch-man-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "waganma",
+   "nome": "Waganma",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-one-punch-man-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "suiko",
+   "nome": "Suiko",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-one-punch-man-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "smileman",
+   "nome": "Smileman",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "associacao"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-one-punch-man-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "golden-ball",
+   "nome": "Golden Ball",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "associacao"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "estilingue",
+     "sistema": "treino"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-one-punch-man-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "mustachio",
+   "nome": "Spring Mustachio",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "associacao"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "rapieira de mola",
+     "sistema": "treino"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-one-punch-man-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "eyelashes",
+   "nome": "Eyelashes",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "blizzard"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-one-punch-man-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "fukegao",
+   "nome": "Fukegao",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "ciência",
+     "sistema": "treino"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-one-punch-man-personagens"
+   ],
+   "tracos": [
+    "cientista louco esmagado sem querer por Marugori"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "marugori",
+   "nome": "Marugori",
+   "papel": "vilão",
+   "especie": "monstro",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-one-punch-man-personagens"
+   ],
+   "tracos": [
+    "gigante criado por Fukegao, morto por Saitama"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "narinki",
+   "nome": "Narinki",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "associacao"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-one-punch-man-personagens"
+   ],
+   "tracos": [
+    "patrocinador da Associação"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "lightning-max",
+   "nome": "Lightning Max",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "associacao"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-one-punch-man-personagens"
+   ],
+   "genero": "m"
+  }
+ ]
+}

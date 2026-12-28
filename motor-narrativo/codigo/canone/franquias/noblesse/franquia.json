@@ -1,0 +1,89 @@
+{
+ "formato": 1,
+ "fontes": [
+  {
+   "id": "wp-noblesse",
+   "titulo": "Noblesse (manhwa) — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Noblesse_(manhwa)"
+  },
+  {
+   "id": "fandom-noblesse-temporadas",
+   "titulo": "Noblesse Wiki — temporadas e arcos",
+   "url": "https://noblesse.fandom.com/wiki/File:Volume4.jpg"
+  },
+  {
+   "id": "tvtropes-noblesse",
+   "titulo": "Noblesse — TV Tropes (personagens)",
+   "url": "https://tvtropes.org/pmwiki/pmwiki.php/Characters/NoblesseProtagonists"
+  },
+  {
+   "id": "tvtropes-noblesse-rk",
+   "titulo": "Noblesse — TV Tropes (Raizel Knights)",
+   "url": "https://tvtropes.org/pmwiki/pmwiki.php/Characters/NoblesseRaizelKnights"
+  }
+ ],
+ "obras": [
+  {
+   "id": "webtoon",
+   "titulo": "Noblesse (webtoon, 25 volumes)",
+   "tipo": "manga",
+   "anos": "2007–2019",
+   "cont": "webtoon"
+  },
+  {
+   "id": "awakening",
+   "titulo": "Noblesse: Awakening (ONA)",
+   "tipo": "anime",
+   "anos": "2016",
+   "cont": "anime"
+  },
+  {
+   "id": "anime",
+   "titulo": "Noblesse (anime da Production I.G, 13 episódios)",
+   "tipo": "anime",
+   "anos": "2020",
+   "cont": "anime"
+  }
+ ],
+ "continuidades": [
+  {
+   "id": "webtoon",
+   "nome": "webtoon",
+   "canonicidade": "principal"
+  },
+  {
+   "id": "anime",
+   "nome": "anime e ONA",
+   "canonicidade": "secundaria",
+   "semDivergenciaRegistrada": {
+    "fonte": "wp-noblesse",
+    "nota": "a fonte só lista as adaptações e o elenco"
+   }
+  }
+ ],
+ "generos": [
+  "fantasia-sombria",
+  "acao"
+ ],
+ "tags": [
+  "vampiros",
+  "escola",
+  "organizacao-secreta"
+ ],
+ "id": "noblesse",
+ "nome": "Noblesse",
+ "criadores": [
+  "Son Jeho",
+  "Lee Kwangsu"
+ ],
+ "referencias": {
+  "arcos": [
+   "O despertar",
+   "DA-5 e Lukedonia",
+   "Os Anciãos da Union"
+  ],
+  "fonte": "fandom-noblesse-temporadas",
+  "personagensNomeados": 39,
+  "personagensNomeadosNota": "Wikipedia, Fandom e TV Tropes; o enredo das temporadas 6 em diante não tem fonte aqui"
+ }
+}

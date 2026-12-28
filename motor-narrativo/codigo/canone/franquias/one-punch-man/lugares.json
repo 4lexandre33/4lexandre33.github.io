@@ -1,0 +1,60 @@
+{
+ "lugares": [
+  {
+   "id": "cidade-z",
+   "nome": "Cidade Z",
+   "fontes": [
+    "wp-one-punch-man",
+    "wp-one-punch-man-personagens"
+   ]
+  },
+  {
+   "id": "cidade-a",
+   "nome": "Cidade A, sede da Associação",
+   "fontes": [
+    "wp-one-punch-man",
+    "wp-one-punch-man-personagens"
+   ]
+  },
+  {
+   "id": "casa-evolucao",
+   "nome": "a Casa da Evolução",
+   "fontes": [
+    "wp-one-punch-man",
+    "wp-one-punch-man-personagens"
+   ]
+  },
+  {
+   "id": "ninho",
+   "nome": "o ninho da Associação de Monstros",
+   "fontes": [
+    "wp-one-punch-man",
+    "wp-one-punch-man-personagens"
+   ]
+  },
+  {
+   "id": "nave",
+   "nome": "a nave de Boros",
+   "fontes": [
+    "wp-one-punch-man",
+    "wp-one-punch-man-personagens"
+   ]
+  },
+  {
+   "id": "aldeia",
+   "nome": "a aldeia ninja de Empty Void",
+   "fontes": [
+    "wp-one-punch-man",
+    "wp-one-punch-man-personagens"
+   ]
+  },
+  {
+   "id": "cidade-j",
+   "nome": "Cidade J",
+   "fontes": [
+    "wp-one-punch-man",
+    "wp-one-punch-man-personagens"
+   ]
+  }
+ ]
+}

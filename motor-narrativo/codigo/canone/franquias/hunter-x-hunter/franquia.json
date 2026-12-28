@@ -43,6 +43,34 @@
    "tipo": "anime",
    "anos": "2011–2014",
    "cont": "anime-2011"
+  },
+  {
+   "id": "curta-1998",
+   "titulo": "curta da Pierrot (Jump Super Anime Tour)",
+   "tipo": "anime",
+   "anos": "1998",
+   "cont": "anime-1999"
+  },
+  {
+   "id": "filmes-2013",
+   "titulo": "Phantom Rouge e The Last Mission (filmes)",
+   "tipo": "filme",
+   "anos": "2013",
+   "cont": "anime-2011"
+  },
+  {
+   "id": "palco",
+   "titulo": "musicais e peças",
+   "tipo": "peca",
+   "anos": "2000–2027",
+   "cont": "palco"
+  },
+  {
+   "id": "jogos",
+   "titulo": "jogos japoneses, incluindo Nen × Impact",
+   "tipo": "jogo",
+   "anos": "",
+   "cont": "palco"
   }
  ],
  "continuidades": [
@@ -67,6 +95,15 @@
    "semDivergenciaRegistrada": {
     "fonte": "wp-hxh-1999",
     "nota": "para em Yorknew em vez de inventar episódios, e as OVAs adaptam Greed Island; a fonte não registra mudanças de enredo"
+   }
+  },
+  {
+   "id": "palco",
+   "nome": "palco e jogos",
+   "canonicidade": "secundaria",
+   "semDivergenciaRegistrada": {
+    "fonte": "wp-hxh",
+    "nota": "a fonte só os lista"
    }
   }
  ],

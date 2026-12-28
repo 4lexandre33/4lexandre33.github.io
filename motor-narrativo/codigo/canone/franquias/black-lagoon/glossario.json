@@ -1,0 +1,274 @@
+{
+ "termos": [
+  {
+   "id": "roanapur-t",
+   "termo": "Roanapur",
+   "original": "Roanapur",
+   "def": "a cidade do crime",
+   "fontes": [
+    "wp-black-lagoon-personagens"
+   ]
+  },
+  {
+   "id": "lagoon-t",
+   "termo": "Lagoon Company",
+   "original": "Lagoon Company",
+   "def": "a empresa de transporte de Dutch",
+   "fontes": [
+    "wp-black-lagoon-personagens"
+   ]
+  },
+  {
+   "id": "hotel-moscow-t",
+   "termo": "Hotel Moscow",
+   "original": "Hotel Moscow",
+   "def": "a máfia russa",
+   "fontes": [
+    "wp-black-lagoon-personagens"
+   ]
+  },
+  {
+   "id": "triade-t",
+   "termo": "Tríade",
+   "original": "Triad",
+   "def": "a máfia chinesa",
+   "fontes": [
+    "wp-black-lagoon-personagens"
+   ]
+  },
+  {
+   "id": "igreja-t",
+   "termo": "Igreja da Violência",
+   "original": "Rip-Off Church",
+   "def": "igreja que vende armas",
+   "fontes": [
+    "wp-black-lagoon-personagens"
+   ]
+  },
+  {
+   "id": "yellow-flag-t",
+   "termo": "Yellow Flag",
+   "original": "Yellow Flag",
+   "def": "o bar",
+   "fontes": [
+    "wp-black-lagoon-personagens"
+   ]
+  },
+  {
+   "id": "duas-maos",
+   "termo": "Duas Mãos",
+   "original": "Two Hands",
+   "def": "o apelido de Revy",
+   "fontes": [
+    "wp-black-lagoon-personagens"
+   ]
+  },
+  {
+   "id": "vysotniki",
+   "termo": "Vysotniki",
+   "original": "Vysotniki",
+   "def": "os ex-paraquedistas de Balalaika",
+   "fontes": [
+    "wp-black-lagoon-personagens"
+   ]
+  },
+  {
+   "id": "limpador",
+   "termo": "limpador",
+   "original": "cleaner",
+   "def": "quem some com cadáveres",
+   "fontes": [
+    "wp-black-lagoon-personagens"
+   ]
+  },
+  {
+   "id": "lovelace-t",
+   "termo": "Lovelace",
+   "original": "Lovelace",
+   "def": "a família venezuelana",
+   "fontes": [
+    "wp-black-lagoon-personagens"
+   ]
+  },
+  {
+   "id": "washimine-t",
+   "termo": "Washimine",
+   "original": "Washimine-gumi",
+   "def": "o clã yakuza",
+   "fontes": [
+    "wp-black-lagoon-personagens"
+   ]
+  },
+  {
+   "id": "yakuza",
+   "termo": "yakuza",
+   "original": "yakuza",
+   "def": "as máfias japonesas",
+   "fontes": [
+    "wp-black-lagoon-personagens"
+   ]
+  },
+  {
+   "id": "asahi-t",
+   "termo": "Asahi Industries",
+   "original": "Asahi Industries",
+   "def": "a empresa de Rock",
+   "fontes": [
+    "wp-black-lagoon-personagens"
+   ]
+  },
+  {
+   "id": "cia-t",
+   "termo": "CIA",
+   "original": "CIA",
+   "def": "a agência de Eda",
+   "fontes": [
+    "wp-black-lagoon-personagens"
+   ]
+  },
+  {
+   "id": "farc",
+   "termo": "FARC",
+   "original": "FARC",
+   "def": "a guerrilha de Roberta",
+   "fontes": [
+    "wp-black-lagoon-personagens"
+   ]
+  },
+  {
+   "id": "pt-boat",
+   "termo": "lancha torpedeira",
+   "original": "PT boat",
+   "def": "o barco da Lagoon",
+   "fontes": [
+    "wp-black-lagoon-personagens"
+   ]
+  },
+  {
+   "id": "uboat",
+   "termo": "U-boat",
+   "original": "U-boat",
+   "def": "o submarino alemão",
+   "fontes": [
+    "wp-black-lagoon-personagens"
+   ]
+  },
+  {
+   "id": "falsificacao",
+   "termo": "falsificação",
+   "original": "counterfeiting",
+   "def": "o ofício de Jane",
+   "fontes": [
+    "wp-black-lagoon-personagens"
+   ]
+  },
+  {
+   "id": "sword-cutlass",
+   "termo": "Cutlass",
+   "original": "Sword Cutlass",
+   "def": "as pistolas de Revy",
+   "fontes": [
+    "wp-black-lagoon-personagens"
+   ]
+  },
+  {
+   "id": "dragao",
+   "termo": "Bloodsport Fairy Tale",
+   "original": "Bloodsport Fairy Tale",
+   "def": "o arco dos gêmeos",
+   "fontes": [
+    "wp-black-lagoon-personagens"
+   ]
+  },
+  {
+   "id": "fujiyama",
+   "termo": "Fujiyama Gangsta Paradise",
+   "original": "Fujiyama Gangsta Paradise",
+   "def": "o arco do Japão",
+   "fontes": [
+    "wp-black-lagoon-personagens"
+   ]
+  },
+  {
+   "id": "baile",
+   "termo": "El Baile de la Muerte",
+   "original": "El Baile de la Muerte",
+   "def": "o arco de Roberta",
+   "fontes": [
+    "wp-black-lagoon-personagens"
+   ]
+  },
+  {
+   "id": "rastro",
+   "termo": "Rastro de Sangue de Roberta",
+   "original": "Roberta's Blood Trail",
+   "def": "o OVA",
+   "fontes": [
+    "wp-black-lagoon-personagens"
+   ]
+  },
+  {
+   "id": "sunday-gx",
+   "termo": "Sunday GX",
+   "original": "Monthly Sunday Gene-X",
+   "def": "a revista do mangá",
+   "fontes": [
+    "wp-black-lagoon"
+   ]
+  },
+  {
+   "id": "madhouse",
+   "termo": "Madhouse",
+   "original": "Madhouse",
+   "def": "o estúdio do anime",
+   "fontes": [
+    "wp-black-lagoon"
+   ]
+  },
+  {
+   "id": "hiato",
+   "termo": "hiato",
+   "original": "hiatus",
+   "def": "as pausas do mangá",
+   "fontes": [
+    "wp-black-lagoon"
+   ]
+  },
+  {
+   "id": "tailandia",
+   "termo": "Tailândia",
+   "original": "Thailand",
+   "def": "o país de Roanapur",
+   "fontes": [
+    "wp-black-lagoon"
+   ]
+  },
+  {
+   "id": "mercenario",
+   "termo": "mercenário",
+   "original": "mercenary",
+   "def": "soldado de aluguel",
+   "fontes": [
+    "wp-black-lagoon-personagens"
+   ]
+  },
+  {
+   "id": "contrabando",
+   "termo": "contrabando",
+   "original": "smuggling",
+   "def": "o trabalho da Lagoon",
+   "fontes": [
+    "wp-black-lagoon-personagens"
+   ]
+  },
+  {
+   "id": "recompensa",
+   "termo": "recompensa",
+   "original": "bounty",
+   "def": "o prêmio por um alvo",
+   "fontes": [
+    "wp-black-lagoon-personagens"
+   ]
+  }
+ ]
+}

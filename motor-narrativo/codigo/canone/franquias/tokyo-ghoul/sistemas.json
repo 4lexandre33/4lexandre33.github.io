@@ -1,0 +1,27 @@
+{
+ "sistemas": [
+  {
+   "id": "kagune",
+   "nome": "kagune e quinque",
+   "recurso": "órgão predador",
+   "regras": [
+    "ghouls lutam com o kagune, um órgão predador",
+    "investigadores da CCG lutam com quinques feitas de kagune",
+    "os Quinx têm habilidades de ghoul implantadas"
+   ],
+   "limites": [
+    "a fonte não descreve limites formais"
+   ],
+   "niveis": [
+    "kagune",
+    "quinque",
+    "kakuja",
+    "Quinx"
+   ],
+   "fontes": [
+    "wp-tokyo-ghoul",
+    "wp-tokyo-ghoul-personagens"
+   ]
+  }
+ ]
+}

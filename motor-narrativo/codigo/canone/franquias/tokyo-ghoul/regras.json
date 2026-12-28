@@ -1,0 +1,98 @@
+{
+ "regras": [
+  {
+   "id": "sobrenatural",
+   "resposta": "em parte: ghouls são uma espécie predadora, explicada pela biologia, não por magia",
+   "fontes": [
+    "wp-tokyo-ghoul"
+   ]
+  },
+  {
+   "id": "fonte-do-poder",
+   "resposta": "o kagune dos ghouls; as quinques feitas de kagune; os implantes dos Quinx",
+   "fontes": [
+    "wp-tokyo-ghoul",
+    "wp-tokyo-ghoul-personagens"
+   ],
+   "sistemas": [
+    "kagune"
+   ]
+  },
+  {
+   "id": "aquisicao",
+   "resposta": "pelo nascimento ghoul ou por cirurgia, como Kaneki com os órgãos de Rize",
+   "fontes": [
+    "wp-tokyo-ghoul"
+   ],
+   "sistemas": [
+    "kagune"
+   ]
+  },
+  {
+   "id": "custo",
+   "resposta": "ghouls só se alimentam de carne humana",
+   "fontes": [
+    "wp-tokyo-ghoul"
+   ]
+  },
+  {
+   "id": "limites",
+   "resposta": "a fonte não descreve limites formais do kagune",
+   "fontes": [
+    "wp-tokyo-ghoul-personagens"
+   ]
+  },
+  {
+   "id": "quem-pode",
+   "resposta": "ghouls, meio-ghouls, Quinx e investigadores com quinque",
+   "fontes": [
+    "wp-tokyo-ghoul",
+    "wp-tokyo-ghoul-personagens"
+   ]
+  },
+  {
+   "id": "heranca",
+   "resposta": "ghouls nascem de pais ghouls; Eto é filha de Yoshimura; Ichika é filha de Kaneki e Touka",
+   "fontes": [
+    "wp-tokyo-ghoul-personagens"
+   ]
+  },
+  {
+   "id": "tecnologia",
+   "resposta": "a de hoje, com cirurgias experimentais e armas de kagune",
+   "fontes": [
+    "wp-tokyo-ghoul",
+    "wp-tokyo-ghoul-personagens"
+   ]
+  },
+  {
+   "id": "morte",
+   "resposta": "definitiva; muitos morrem, como Arima e Shirazu",
+   "fontes": [
+    "wp-tokyo-ghoul-personagens"
+   ]
+  },
+  {
+   "id": "tempo-e-dimensoes",
+   "resposta": "não há viagem no tempo nem outras dimensões",
+   "fontes": [
+    "wp-tokyo-ghoul"
+   ]
+  },
+  {
+   "id": "divindades",
+   "resposta": "não há deuses",
+   "fontes": [
+    "wp-tokyo-ghoul"
+   ]
+  },
+  {
+   "id": "especies",
+   "resposta": "humanos, ghouls, meio-ghouls e Quinx",
+   "fontes": [
+    "wp-tokyo-ghoul",
+    "wp-tokyo-ghoul-personagens"
+   ]
+  }
+ ]
+}

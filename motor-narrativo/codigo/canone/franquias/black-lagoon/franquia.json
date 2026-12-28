@@ -1,0 +1,114 @@
+{
+ "formato": 1,
+ "fontes": [
+  {
+   "id": "wp-black-lagoon",
+   "titulo": "Black Lagoon — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Black_Lagoon"
+  },
+  {
+   "id": "wp-black-lagoon-capitulos",
+   "titulo": "List of Black Lagoon chapters — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/List_of_Black_Lagoon_chapters"
+  },
+  {
+   "id": "wp-black-lagoon-episodios",
+   "titulo": "List of Black Lagoon episodes — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/List_of_Black_Lagoon_episodes"
+  },
+  {
+   "id": "wp-black-lagoon-personagens",
+   "titulo": "List of Black Lagoon characters — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/List_of_Black_Lagoon_characters"
+  }
+ ],
+ "obras": [
+  {
+   "id": "manga",
+   "titulo": "Black Lagoon (mangá, 14 volumes, com hiatos)",
+   "tipo": "manga",
+   "anos": "2002–",
+   "cont": "manga"
+  },
+  {
+   "id": "anime",
+   "titulo": "Black Lagoon e The Second Barrage (anime, 24 episódios)",
+   "tipo": "anime",
+   "anos": "2006",
+   "cont": "anime"
+  },
+  {
+   "id": "ova",
+   "titulo": "Black Lagoon: Roberta's Blood Trail (OVA, 5 episódios)",
+   "tipo": "anime",
+   "anos": "2010–2011",
+   "cont": "anime"
+  },
+  {
+   "id": "sawyer",
+   "titulo": "Sawyer the Cleaner (spin-off)",
+   "tipo": "manga",
+   "anos": "2019",
+   "cont": "spinoffs"
+  },
+  {
+   "id": "eda",
+   "titulo": "Eda Initial Stage (spin-off)",
+   "tipo": "manga",
+   "anos": "2022",
+   "cont": "spinoffs"
+  }
+ ],
+ "continuidades": [
+  {
+   "id": "manga",
+   "nome": "mangá",
+   "canonicidade": "principal"
+  },
+  {
+   "id": "anime",
+   "nome": "anime e OVA",
+   "canonicidade": "secundaria",
+   "semDivergenciaRegistrada": {
+    "fonte": "wp-black-lagoon-episodios",
+    "nota": "a fonte segue os arcos do mangá"
+   }
+  },
+  {
+   "id": "spinoffs",
+   "nome": "spin-offs",
+   "canonicidade": "secundaria",
+   "semDivergenciaRegistrada": {
+    "fonte": "wp-black-lagoon-capitulos",
+    "nota": "a fonte só os lista"
+   }
+  }
+ ],
+ "generos": [
+  "acao",
+  "crime"
+ ],
+ "tags": [
+  "mafia",
+  "mercenarios",
+  "sudeste-asiatico"
+ ],
+ "id": "black-lagoon",
+ "nome": "Black Lagoon",
+ "criadores": [
+  "Rei Hiroe"
+ ],
+ "referencias": {
+  "arcos": [
+   "O sequestro de Rock",
+   "Trabalhos em Roanapur",
+   "Os gêmeos",
+   "O Japão",
+   "Greenback Jane",
+   "O Rastro de Sangue de Roberta"
+  ],
+  "fonte": "wp-black-lagoon-episodios",
+  "personagensNomeados": 34,
+  "personagensNomeadosNota": "o elenco das listas da Wikipedia"
+ }
+}

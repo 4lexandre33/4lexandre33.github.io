@@ -1,0 +1,425 @@
+{
+ "eventos": [
+  {
+   "id": "ev-guerra",
+   "titulo": "o Rei Demônio e seus oito generais ameaçam o mundo, e os deuses mandam mortos da Terra para lutar",
+   "ordem": 1,
+   "era": "era-rei-demonio",
+   "participantes": [
+    "rei-demonio"
+   ],
+   "causas": [],
+   "gatilhos": [
+    "guerra-declarada",
+    "invocado-para-outro-mundo"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-konosuba",
+    "wp-konosuba-personagens"
+   ],
+   "lugar": "castelo"
+  },
+  {
+   "id": "ev-morte-kazuma",
+   "titulo": "Kazuma morre tentando salvar uma colega; diante de Aqua, escolhe levar a própria deusa como seu item",
+   "ordem": 10,
+   "era": "era-axel",
+   "participantes": [
+    "kazuma",
+    "aqua"
+   ],
+   "causas": [
+    "ev-guerra"
+   ],
+   "gatilhos": [
+    "morte-e-isekai",
+    "deus-oferece-poder"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-konosuba",
+    "wp-konosuba-personagens"
+   ],
+   "arco": "arco-axel",
+   "lugar": "axel"
+  },
+  {
+   "id": "ev-grupo",
+   "titulo": "em Axel, Megumin e Darkness entram no grupo de Kazuma e Aqua",
+   "ordem": 11,
+   "era": "era-axel",
+   "participantes": [
+    "megumin",
+    "darkness",
+    "kazuma",
+    "aqua"
+   ],
+   "causas": [
+    "ev-morte-kazuma"
+   ],
+   "gatilhos": [
+    "grupo-formado",
+    "recrutar-companheiro"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-konosuba"
+   ],
+   "arco": "arco-axel",
+   "lugar": "guilda"
+  },
+  {
+   "id": "ev-verdia",
+   "titulo": "o general Verdia, um dullahan, ataca Axel e é derrotado pela magia de purificação de Aqua",
+   "ordem": 12,
+   "era": "era-axel",
+   "participantes": [
+    "verdia",
+    "aqua"
+   ],
+   "causas": [
+    "ev-grupo"
+   ],
+   "gatilhos": [
+    "invasao",
+    "primeira-vitoria"
+   ],
+   "muda": [
+    {
+     "personagem": "verdia",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-konosuba-personagens"
+   ],
+   "arco": "arco-axel",
+   "lugar": "axel"
+  },
+  {
+   "id": "ev-mitsurugi",
+   "titulo": "Kazuma enfrenta Kyouya Mitsurugi, outro enviado de Aqua",
+   "ordem": 13,
+   "era": "era-axel",
+   "participantes": [
+    "kazuma",
+    "mitsurugi"
+   ],
+   "causas": [
+    "ev-grupo"
+   ],
+   "gatilhos": [
+    "desafio-de-rival",
+    "primeiro-encontro-com-rival"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-konosuba-personagens"
+   ],
+   "arco": "arco-axel",
+   "lugar": "axel"
+  },
+  {
+   "id": "ev-vanir",
+   "titulo": "o general Vanir é derrotado pela Explosão de Megumin e acaba gerente da loja de Wiz",
+   "ordem": 14,
+   "era": "era-axel",
+   "participantes": [
+    "vanir",
+    "megumin",
+    "wiz"
+   ],
+   "causas": [
+    "ev-verdia"
+   ],
+   "gatilhos": [
+    "derrota-esmagadora",
+    "aliado-improvavel"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-konosuba-personagens"
+   ],
+   "arco": "arco-axel",
+   "lugar": "loja-wiz"
+  },
+  {
+   "id": "ev-wiz",
+   "titulo": "Wiz, lich e ex-general neutra, mantém uma loja de magia em Axel",
+   "ordem": 15,
+   "era": "era-axel",
+   "participantes": [
+    "wiz",
+    "kazuma"
+   ],
+   "causas": [
+    "ev-grupo"
+   ],
+   "gatilhos": [
+    "monstro-com-forma-humana",
+    "segredo-guardado"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-konosuba-personagens"
+   ],
+   "arco": "arco-axel",
+   "lugar": "loja-wiz"
+  },
+  {
+   "id": "ev-alderp",
+   "titulo": "a mansão de Alderp é destruída e ele some; Ignis vira senhor de Axel",
+   "ordem": 20,
+   "era": "era-axel",
+   "participantes": [
+    "alderp",
+    "ignis",
+    "darkness"
+   ],
+   "causas": [
+    "ev-grupo"
+   ],
+   "gatilhos": [
+    "queda-em-desgraca",
+    "eleicao-ou-sucessao"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-konosuba-personagens"
+   ],
+   "arco": "arco-viagens",
+   "lugar": "axel"
+  },
+  {
+   "id": "ev-walther",
+   "titulo": "Walther, filho de Alderp, recusa o casamento com Darkness",
+   "ordem": 21,
+   "era": "era-axel",
+   "participantes": [
+    "walther",
+    "darkness"
+   ],
+   "causas": [
+    "ev-alderp"
+   ],
+   "gatilhos": [
+    "casamento-arranjado"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-konosuba-personagens"
+   ],
+   "arco": "arco-viagens",
+   "lugar": "axel"
+  },
+  {
+   "id": "ev-hans",
+   "titulo": "em Alcanretia, o slime Hans tenta envenenar as termas e falha",
+   "ordem": 22,
+   "era": "era-axel",
+   "participantes": [
+    "hans",
+    "aqua",
+    "kazuma"
+   ],
+   "causas": [
+    "ev-grupo"
+   ],
+   "gatilhos": [
+    "ameaca",
+    "plano-falha"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-konosuba-personagens"
+   ],
+   "arco": "arco-viagens",
+   "lugar": "alcanretia"
+  },
+  {
+   "id": "ev-sylvia",
+   "titulo": "a quimera Sylvia ataca a vila dos Demônios Carmesim",
+   "ordem": 23,
+   "era": "era-axel",
+   "participantes": [
+    "sylvia",
+    "megumin",
+    "yunyun"
+   ],
+   "causas": [
+    "ev-grupo"
+   ],
+   "gatilhos": [
+    "vila-atacada-pelo-vilao",
+    "volta-para-casa"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-konosuba-personagens"
+   ],
+   "arco": "arco-viagens",
+   "lugar": "vila-carmesim"
+  },
+  {
+   "id": "ev-iris",
+   "titulo": "Kazuma conhece a princesa Iris na capital",
+   "ordem": 24,
+   "era": "era-axel",
+   "participantes": [
+    "iris",
+    "kazuma"
+   ],
+   "causas": [
+    "ev-alderp"
+   ],
+   "gatilhos": [
+    "encontro"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-konosuba-personagens"
+   ],
+   "arco": "arco-viagens",
+   "lugar": "capital"
+  },
+  {
+   "id": "ev-chris",
+   "titulo": "revela-se que a ladra Chris é a forma humana da deusa Eris",
+   "ordem": 25,
+   "era": "era-axel",
+   "participantes": [
+    "chris",
+    "eris",
+    "darkness"
+   ],
+   "causas": [
+    "ev-iris"
+   ],
+   "gatilhos": [
+    "identidade-dupla",
+    "mascara-caida"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-konosuba-personagens"
+   ],
+   "arco": "arco-viagens",
+   "lugar": "capital"
+  },
+  {
+   "id": "ev-wolbach",
+   "titulo": "a deusa maligna Wolbach, dividida em duas, tem Chomusuke como uma das metades",
+   "ordem": 30,
+   "era": "era-axel",
+   "participantes": [
+    "wolbach",
+    "chomusuke",
+    "megumin"
+   ],
+   "causas": [
+    "ev-sylvia"
+   ],
+   "gatilhos": [
+    "verdadeira-origem",
+    "deus-ou-ser-superior-intervem"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-konosuba-personagens"
+   ],
+   "arco": "arco-final",
+   "lugar": "vila-carmesim"
+  },
+  {
+   "id": "ev-mitsurugi-guarda",
+   "titulo": "Mitsurugi é chamado à capital para servir de guarda",
+   "ordem": 31,
+   "era": "era-axel",
+   "participantes": [
+    "mitsurugi"
+   ],
+   "causas": [
+    "ev-iris"
+   ],
+   "gatilhos": [
+    "missao-recebida"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-konosuba-personagens"
+   ],
+   "arco": "arco-final",
+   "lugar": "capital"
+  },
+  {
+   "id": "ev-zesta",
+   "titulo": "Zesta, sumo sacerdote da Igreja de Axis, contamina a água com slime roxo",
+   "ordem": 32,
+   "era": "era-axel",
+   "participantes": [
+    "zesta",
+    "cecily"
+   ],
+   "causas": [
+    "ev-hans"
+   ],
+   "gatilhos": [
+    "crime-cometido"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-konosuba-personagens"
+   ],
+   "arco": "arco-final",
+   "lugar": "axel"
+  },
+  {
+   "id": "ev-castelo",
+   "titulo": "o grupo vai ao castelo do Rei Demônio",
+   "ordem": 33,
+   "era": "era-axel",
+   "participantes": [
+    "kazuma",
+    "aqua",
+    "megumin",
+    "darkness"
+   ],
+   "causas": [
+    "ev-wolbach"
+   ],
+   "gatilhos": [
+    "grande-guerra-final"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-konosuba"
+   ],
+   "arco": "arco-final",
+   "lugar": "castelo"
+  },
+  {
+   "id": "ev-nome",
+   "titulo": "o último volume revela que o nome verdadeiro do Rei Demônio é Kyoichi Yasaka",
+   "ordem": 34,
+   "era": "era-axel",
+   "participantes": [
+    "rei-demonio",
+    "kazuma"
+   ],
+   "causas": [
+    "ev-castelo"
+   ],
+   "gatilhos": [
+    "identidade-do-vilao"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-konosuba-personagens"
+   ],
+   "arco": "arco-final",
+   "lugar": "castelo"
+  }
+ ]
+}

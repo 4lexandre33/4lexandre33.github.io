@@ -1,0 +1,108 @@
+# Lote Tokyo Ghoul (CD-D09). Mangás Tokyo Ghoul e :re de Sui Ishida como continuidade principal; √A é divergente.
+# Fontes: Wikipedia (obra e lista de personagens).
+import sys, os; sys.path.insert(0, os.path.dirname(__file__)); from _base import Lote
+W='wp-tokyo-ghoul'; PL='wp-tokyo-ghoul-personagens'
+L=Lote('tokyo-ghoul','kagune',PL)
+L.src(W,'Tokyo Ghoul — Wikipedia','https://en.wikipedia.org/wiki/Tokyo_Ghoul')
+L.src(PL,'List of Tokyo Ghoul characters — Wikipedia','https://en.wikipedia.org/wiki/List_of_Tokyo_Ghoul_characters')
+L.era('era-jack','Jack','antes-da-obra',1,'o prelúdio: Kishō Arima e Taishi Fura investigam a morte de um amigo de Taishi, que depois entra na CCG',W)
+L.era('era-tg','Tokyo Ghoul','obra',2,'Kaneki vira meio-ghoul e vive com os ghouls da Anteiku',W)
+L.era('era-re','Tokyo Ghoul:re','obra',3,'Kaneki, sem memória, é Haise Sasaki, mentor do Esquadrão Quinx da CCG',W)
+L.plano('toquio','Tóquio','uma Tóquio onde ghouls que comem gente vivem escondidos entre humanos',W)
+L.lei('lei-ghoul','a fome dos ghouls','ghouls só se alimentam de carne humana e são caçados pela CCG',W)
+for i,n,d in [('humano','humano',None),('ghoul','ghoul','come carne humana'),('meio-ghoul','meio-ghoul',None),('quinx','Quinx','humano com habilidades de ghoul implantadas')]: L.esp(i,n,d,[W,PL])
+L.sis('kagune','kagune e quinque','órgão predador',['ghouls lutam com o kagune, um órgão predador','investigadores da CCG lutam com quinques feitas de kagune','os Quinx têm habilidades de ghoul implantadas'],['a fonte não descreve limites formais'],['kagune','quinque','kakuja','Quinx'],[W,PL])
+for i,n in [('toquio','Tóquio'),('anteiku','café Anteiku'),('re-cafe','café :re'),('cochlea','Cochlea, a prisão de ghouls'),('rushima','ilha de Rushima'),('sede-ccg','sede da CCG'),('distrito-20','o 20º distrito'),('distrito-6','o 6º distrito')]: L.lugar(i,n,None,f=PL)
+for i,n,lid in [('anteiku-o','Anteiku',['yoshimura']),('aogiri','Árvore Aogiri',['eto']),('ccg','CCG',['tsuneyoshi']),('quinx-o','Esquadrão Quinx',['haise']),('goat','Goat (Bode Negro)',['kaneki']),('v','V',[]),('palhacos','Palhaços',['roma']),('tsukiyama-o','casa Tsukiyama',['mirumo'])]: L.org(i,n,None,lid,PL)
+L.fem=set('touka rize hinami kaya itori roma eto miza kurona nashiro mayu big-madam uruka kiyoko-x matsuri akira saiko hsiao chie haru yoriko ichika kanae matsumae mairo hakatori'.split())-{'kiyoko-x'}
+p=L.p
+p('kaneki','Ken Kaneki','protagonista',['anteiku-o','aogiri','ccg','goat'],['kagune de Rize','kakuja'],[('esposa','touka'),('amigo','hide'),('filha','ichika')],tracos=['universitário que vira meio-ghoul','depois o Rei de Um Olho'],esp='meio-ghoul',f=[W,PL])
+p('haise','Haise Sasaki','protagonista',['ccg','quinx-o'],['kagune'],tracos=['a identidade de Kaneki sem memória, mentor dos Quinx'],esp='meio-ghoul',f=W)
+p('touka','Touka Kirishima','protagonista',['anteiku-o'],['kagune'],[('marido','kaneki'),('irmão','ayato')],tracos=['garçonete e lutadora da Anteiku'],esp='ghoul',f=PL)
+p('rize','Rize Kamishiro','antagonista',['v'],['kagune'],tracos=['ghoul cujos órgãos foram postos em Kaneki'],esp='ghoul',f=[W,PL])
+p('tsukiyama','Shū Tsukiyama','neutro',['tsukiyama-o'],['kagune'],tracos=['o ghoul gourmet'],esp='ghoul',f=PL); p('yoshimura','Yoshimura','aliado',['anteiku-o'],['kagune'],[('filha','eto')],tracos=['gerente da Anteiku, a Coruja que não mata'],esp='ghoul',f=PL)
+p('hinami','Hinami Fueguchi','aliada',['anteiku-o','aogiri'],['kagune'],esp='ghoul',f=PL); p('nishiki','Nishiki Nishio','neutro',[],['kagune'],esp='ghoul',f=PL)
+p('hide','Hideyoshi Nagachika','aliado',['ccg'],[],tracos=['melhor amigo de Kaneki'],f=[W,PL]); p('yomo','Renji Yomo','aliado',['anteiku-o'],['kagune'],tracos=['tio de Touka e Ayato'],esp='ghoul',f=PL)
+p('koma','Enji Koma','aliado',['anteiku-o'],[],esp='ghoul',f=PL); p('kaya','Kaya Irimi','aliada',['anteiku-o'],[],esp='ghoul',f=PL); p('uta','Uta','neutro',[],[],tracos=['fazedor de máscaras'],esp='ghoul',f=PL)
+p('itori','Itori','neutra',['palhacos'],[],esp='ghoul',f=PL); p('roma','Roma Hoito','vilã',['palhacos'],[],tracos=['fundadora dos Palhaços, decapitada por Urie'],esp='ghoul',f=PL); p('donato','Donato Porpora','vilão',['palhacos'],[],esp='ghoul',f=PL)
+p('eto','Eto Yoshimura','antagonista',['aogiri'],['kakuja'],[('pai','yoshimura')],tracos=['líder da Aogiri'],esp='ghoul',f=PL); p('tatara','Tatara','vilão',['aogiri'],[],esp='ghoul',f=PL)
+p('noro','Noro','vilão',['aogiri'],[],esp='ghoul',f=PL); p('ayato','Ayato Kirishima','neutro',['aogiri'],['kagune'],[('irmã','touka')],esp='ghoul',f=PL)
+p('yamori','Yakumo Ōmori (Yamori)','vilão',['aogiri'],[],tracos=['tortura Kaneki'],esp='ghoul',f=PL); p('naki','Naki','neutro',['aogiri','goat'],[],esp='ghoul',f=PL)
+p('miza','Miza Kusakari','neutra',['aogiri','goat'],[],esp='ghoul',f=PL); p('kano','Akihiro Kanō','vilão',['aogiri'],['ciência'],tracos=['médico que fez a cirurgia de Kaneki'],f=PL)
+p('torso','Karao Saeki (Torso)','vilão',[],[],esp='ghoul',f=PL); p('mirumo','Mirumo Tsukiyama','neutro',['tsukiyama-o'],[],esp='ghoul',f=PL); p('kanae','Kanae von Rosewald','neutra',['tsukiyama-o'],[],esp='ghoul',f=PL)
+p('matsumae','Matsumae','neutra',['tsukiyama-o'],[],esp='ghoul',f=PL); p('mairo','Mairo','neutra',['tsukiyama-o'],[],esp='ghoul',f=PL); p('banjo','Kazuichi Banjō','aliado',[],[],esp='ghoul',f=PL)
+p('kurona','Kurona Yasuhisa','neutra',['goat'],[],esp='meio-ghoul',f=PL); p('nashiro','Nashiro Yasuhisa','neutra',[],[],f=PL); p('mayu','Mayu','vilã',[],[],esp='ghoul',f=PL); p('big-madam','Big Madam','vilã',[],[],esp='ghoul',f=PL)
+p('tsuneyoshi','Tsuneyoshi Washū','neutro',['ccg'],[],tracos=['presidente da CCG'],f=PL); p('yoshitoki','Yoshitoki Washū','neutro',['ccg'],[],f=PL)
+p('furuta','Nimura Furuta (Kichimura Washū)','antagonista',['ccg','v'],['kagune'],tracos=['morto por Kaneki dentro do Dragão'],f=PL)
+p('arima','Kishō Arima','rival',['ccg'],['quinque'],tracos=['o investigador mais forte da CCG'],f=[W,PL]); p('amon','Kōtarō Amon','neutro',['ccg','goat'],['quinque'],f=PL)
+p('juuzou','Jūzō Suzuya','neutro',['ccg'],['quinque'],tracos=['vira Classe Especial aos 22'],f=PL); p('shinohara','Yukinori Shinohara','neutro',['ccg'],[],f=PL)
+p('akira','Akira Mado','neutra',['ccg','goat'],[],[('pai','mado')],f=PL); p('mado','Kureo Mado','antagonista',['ccg'],['quinque'],tracos=['investigador obcecado por quinques','morto por Touka e Hinami'],f=PL)
+p('hirako','Take Hirako','neutro',['ccg'],[],f=PL); p('takizawa','Seidō Takizawa','neutro',['ccg','goat'],[],tracos=['vira meio-ghoul e mata Tatara'],esp='meio-ghoul',f=PL)
+p('urie','Kuki Urie','neutro',['quinx-o'],['kagune'],esp='quinx',f=PL); p('shirazu','Ginshi Shirazu','aliado',['quinx-o'],['kagune'],esp='quinx',f=PL)
+p('mutsuki','Tōru Mutsuki','neutro',['quinx-o'],['kagune'],esp='quinx',f=PL); p('saiko','Saiko Yonebayashi','aliada',['quinx-o'],['kagune'],esp='quinx',f=PL)
+p('ihei','Hairu Ihei','neutra',['ccg'],[],f=PL); p('fura','Taishi Fura','aliado',['ccg'],[],tracos=['protagonista de Jack, investigador da CCG'],f=[W,PL]); p('marude','Itsuki Marude','neutro',['ccg'],[],f=PL)
+p('matsuri','Matsuri Washū','neutro',['ccg'],[],f=PL); p('chie','Chie Hori','neutra',[],[],f=PL); p('ichika','Ichika Kaneki','família',[],[],tracos=['filha de Kaneki e Touka, no epílogo'],f=PL)
+p('takeomi','Takeomi Kuroiwa','neutro',['ccg'],[],[('esposa','yoriko')],f=PL); p('yoriko','Yoriko Kosaka','neutra',[],[],f=PL)
+for a,(i,n) in enumerate([('arco-anteiku','Anteiku e Aogiri'),('arco-quinx','Haise e os Quinx'),('arco-dragao','O Rei de Um Olho e o Dragão')]): L.arco(i,n,a+1,'tg' if a==0 else 're',[],f=W)
+ev=L.ev
+ev('ev-jack','Arima e Taishi Fura investigam a morte de um amigo de Taishi, que depois entra na CCG',1,'era-jack',None,['arima','fura'],'toquio',gat=['assassinato-testemunhado','iniciacao'],f=W)
+ev('ev-rize','Rize, a garota com quem Kaneki tinha um encontro, se revela ghoul e o ataca; vigas caem sobre ela',10,'era-tg','arco-anteiku',['kaneki','rize'],'distrito-20',causas=['ev-jack'],gat=['acidente','ataque-surpresa'],f=W)
+ev('ev-cirurgia','uma cirurgia põe órgãos de Rize em Kaneki, que vira meio-ghoul',11,'era-tg','arco-anteiku',['kaneki','rize','kano'],'distrito-20',causas=['ev-rize'],gat=['virar-monstro','projeto-secreto'],f=[W,PL])
+ev('ev-anteiku','os ghouls da Anteiku acolhem Kaneki e o ensinam a viver como meio-ghoul, escondendo isso de Hide',12,'era-tg','arco-anteiku',['kaneki','yoshimura','touka','hide'],'anteiku',causas=['ev-cirurgia'],gat=['familia-adotiva','segredo-guardado'],f=W)
+ev('ev-mado','Touka e Hinami matam o investigador Kureo Mado',13,'era-tg','arco-anteiku',['touka','hinami','mado'],'distrito-20',causas=['ev-anteiku'],muda=[('mado','vivo',False)],gat=['juramento-de-vinganca'],f=PL)
+ev('ev-yamori','a Aogiri captura Kaneki e Yamori o tortura; Kaneki derrota Yamori, que Juuzou depois mata',14,'era-tg','arco-anteiku',['kaneki','yamori','juuzou'],'distrito-20',causas=['ev-anteiku'],muda=[('yamori','vivo',False)],gat=['membro-capturado','despertar-na-crise'],f=PL)
+ev('ev-coruja','Eto captura Yoshimura e o entrega a Kanō para experimentos',15,'era-tg','arco-anteiku',['eto','yoshimura','kano'],'anteiku',causas=['ev-yamori'],gat=['traicao-de-amor','perda'],f=PL)
+ev('ev-takizawa','Takizawa vira meio-ghoul e se volta contra a CCG',16,'era-tg','arco-anteiku',['takizawa'],'toquio',causas=['ev-coruja'],gat=['virar-monstro'],f=PL)
+ev('ev-haise','Kaneki, sem memória depois de dano cerebral causado por Arima, vive como Haise Sasaki',20,'era-re','arco-quinx',['haise','arima'],'sede-ccg',causas=['ev-coruja'],gat=['perda-de-memoria','identidade-dupla'],f=W)
+ev('ev-quinx','Haise orienta o Esquadrão Quinx, investigadores com habilidades de ghoul',21,'era-re','arco-quinx',['haise','urie','shirazu','mutsuki','saiko'],'sede-ccg',causas=['ev-haise'],gat=['treino-com-mestre','grupo-formado'],f=W)
+ev('ev-torso','Mutsuki recupera as memórias e Torso é morto',22,'era-re','arco-quinx',['mutsuki','torso'],'toquio',causas=['ev-quinx'],muda=[('torso','vivo',False)],gat=['memorias-de-outra-vida'],f=PL)
+ev('ev-shirazu','Shirazu mata Noro num ataque suicida e morre; Saiko vira vice-capitã',23,'era-re','arco-quinx',['shirazu','noro','saiko'],'toquio',causas=['ev-quinx'],muda=[('shirazu','vivo',False)],gat=['sacrificio-por-ele','morte-de-amigo'],f=PL)
+ev('ev-tsukiyama','Mirumo resgata Shū; Kanae morre ao salvá-lo',24,'era-re','arco-quinx',['mirumo','kanae','tsukiyama'],'toquio',causas=['ev-quinx'],muda=[('kanae','vivo',False)],gat=['missao-recebida','sacrificio-por-ele'],f=PL)
+ev('ev-tatara','Takizawa mata Tatara',25,'era-re','arco-quinx',['takizawa','tatara'],'rushima',causas=['ev-takizawa'],muda=[('tatara','vivo',False)],gat=['duelo-decisivo'],f=PL)
+ev('ev-cochlea','Kaneki trai a CCG para resgatar Hinami da Cochlea; Hirako o ajuda a fugir',30,'era-re','arco-dragao',['kaneki','hinami','hirako','ayato'],'cochlea',causas=['ev-quinx'],gat=['traicao-da-organizacao','missao-recebida'],f=PL)
+ev('ev-arima','Kaneki poupa Arima, que se mata',31,'era-re','arco-dragao',['kaneki','arima'],'cochlea',causas=['ev-cochlea'],muda=[('arima','vivo',False)],gat=['morte-do-mentor','papel-herdado'],f=PL)
+ev('ev-goat','Kaneki vira o Rei de Um Olho e funda o Goat',32,'era-re','arco-dragao',['kaneki','naki','amon','akira'],'toquio',causas=['ev-arima'],gat=['ascensao-ao-poder','grupo-formado'],f=PL)
+ev('ev-casamento','Kaneki e Touka se casam',33,'era-re','arco-dragao',['kaneki','touka'],'re-cafe',causas=['ev-goat'],gat=['declaracao','festa-ou-celebracao'],f=PL)
+ev('ev-washu','Furuta mata o presidente Tsuneyoshi Washū com ajuda de Donato e toma a CCG',34,'era-re','arco-dragao',['furuta','tsuneyoshi','donato'],'sede-ccg',causas=['ev-cochlea'],muda=[('tsuneyoshi','vivo',False)],gat=['golpe-de-estado','traicao-da-organizacao'],f=PL)
+ev('ev-dragao','Kaneki vira o Dragão; Amon mata Donato; Kaneki mata Rize tentando parar o Dragão',35,'era-re','arco-dragao',['kaneki','amon','donato','rize'],'toquio',causas=['ev-washu'],muda=[('donato','vivo',False),('rize','vivo',False)],gat=['virar-monstro','fim-do-mundo-iminente'],f=PL)
+ev('ev-hide','Kaneki recobra a consciência e reencontra Hide',36,'era-re','arco-dragao',['kaneki','hide'],'toquio',causas=['ev-dragao'],gat=['reencontro'],f=PL)
+ev('ev-furuta','Kaneki mata Furuta dentro do Dragão',37,'era-re','arco-dragao',['kaneki','furuta'],'toquio',causas=['ev-hide'],muda=[('furuta','vivo',False)],gat=['duelo-decisivo'],f=PL)
+ev('ev-roma','Urie decapita Roma',38,'era-re','arco-dragao',['urie','roma'],'toquio',causas=['ev-dragao'],muda=[('roma','vivo',False)],gat=['duelo-decisivo'],f=PL)
+ev('ev-ichika','no epílogo, seis anos depois da derrota de Furuta, aparece Ichika, filha de Kaneki e Touka',39,'era-re','arco-dragao',['kaneki','touka','ichika'],'re-cafe',causas=['ev-casamento','ev-furuta'],gat=['nascimento','guerra-acabou'],f=PL)
+ev('ev-root-a','em √A, o anime segue uma história original em vez de adaptar o mangá',50,'era-tg',None,['kaneki'],'toquio',cont='raiz-a',gat=['o-enredo-diverge'],f=W)
+g=L.gat
+g('orgaos-do-monstro','os órgãos do monstro',3,'um humano recebe órgãos de quem o atacou e passa a ter a fome dele',['virar-monstro','projeto-secreto'],['ev-cirurgia'])
+g('cafe-dos-ghouls','o café dos ghouls',3,'monstros que comem gente mantêm um café e ensinam o novato a sobreviver sem matar',['familia-adotiva','segredo-guardado'],['ev-anteiku'])
+g('heroi-sem-memoria','o herói sem memória',3,'o protagonista volta com outro nome, servindo à organização que o caçava',['perda-de-memoria','identidade-dupla'],['ev-haise'])
+g('rei-de-um-olho','o rei de um olho',3,'o meio-monstro herda o título do inimigo e une humanos e monstros',['papel-herdado','ascensao-ao-poder'],['ev-arima','ev-goat'])
+g('cacador-vira-presa','o caçador vira presa',3,'um investigador vira o próprio monstro que caçava',['virar-monstro','traicao-da-organizacao'],['ev-takizawa'])
+g('organizacao-podre','a organização podre',3,'a agência de caça aos monstros é comandada em segredo por eles',['governo-mundial-esconde','golpe-de-estado'],['ev-washu'])
+L.entrada('cliente-da-anteiku','frequentar a Anteiku quando Kaneki chega',['insercao','reencarnacao'],'ev-anteiku')
+L.entrada('corpo-de-kaneki','ser Kaneki no dia do encontro com Rize',['transmigracao'],'ev-rize',corpo='kaneki')
+L.entrada('quinx-novo','entrar no Esquadrão Quinx com Haise',['insercao','transmigracao'],'ev-quinx',corpo='urie')
+for i,t,o,d in [('ghoul-t','ghoul','ghoul','ser que come gente'),('kagune-t','kagune','kagune','o órgão predador'),('quinque-t','quinque','quinque','arma feita de kagune'),('kakuja-t','kakuja','kakuja','forma de ghoul que come ghouls'),('ccg-t','CCG','Commission of Counter Ghoul','a agência de caça'),
+ ('anteiku-t','Anteiku','Anteiku','o café'),('aogiri-t','Árvore Aogiri','Aogiri Tree','a organização de ghouls'),('quinx-t','Quinx','Quinx','investigadores com kagune'),('cochlea-t','Cochlea','Cochlea','a prisão'),('goat-t','Goat','Goat','o grupo de Kaneki'),
+ ('rei-olho','Rei de Um Olho','One-Eyed King','título de Kaneki'),('dragao-t','Dragão','Dragon','a forma gigante de Kaneki'),('v-t','V','V','organização secreta'),('palhacos-t','Palhaços','Clowns','grupo de ghouls'),('coruja','Coruja','Owl','apelido de Yoshimura e Eto'),
+ ('kakugan','kakugan','kakugan','o olho vermelho do ghoul'),('meio-ghoul-t','meio-ghoul','half-ghoul','como Kaneki'),('gourmet','Gourmet','Gourmet','o apelido de Tsukiyama'),('rushima-t','Rushima','Rushima','a ilha'),('washu','Washū','Washū','a família que comanda a CCG'),
+ ('classe-especial','Classe Especial','Special Class','posto da CCG'),('distrito','distrito','ward','as divisões de Tóquio'),('mascara','máscara','mask','o que esconde o rosto dos ghouls'),('jack-t','Jack','Tokyo Ghoul [Jack]','o prelúdio'),('raiz-a-t','√A','Tokyo Ghoul √A','a segunda temporada do anime'),
+ ('re-t',':re',':re','a continuação'),('pierrot','Pierrot','Pierrot','o estúdio do anime'),('young-jump','Weekly Young Jump','Weekly Young Jump','a revista'),('pinto','Pinto','Tokyo Ghoul: Pinto','OVA'),('live','filme com atores','live-action','os filmes de 2017 e 2019')]: L.termo(i,t,o,d,[W] if i in ('jack-t','raiz-a-t','re-t','pierrot','young-jump','pinto','live') else [PL])
+R=L.regra
+R('sobrenatural','em parte: ghouls são uma espécie predadora, explicada pela biologia, não por magia',W)
+R('fonte-do-poder','o kagune dos ghouls; as quinques feitas de kagune; os implantes dos Quinx',[W,PL],sistemas=['kagune'])
+R('aquisicao','pelo nascimento ghoul ou por cirurgia, como Kaneki com os órgãos de Rize',W,sistemas=['kagune'])
+R('custo','ghouls só se alimentam de carne humana',W)
+R('limites','a fonte não descreve limites formais do kagune',PL)
+R('quem-pode','ghouls, meio-ghouls, Quinx e investigadores com quinque',[W,PL])
+R('heranca','ghouls nascem de pais ghouls; Eto é filha de Yoshimura; Ichika é filha de Kaneki e Touka',PL)
+R('tecnologia','a de hoje, com cirurgias experimentais e armas de kagune',[W,PL])
+R('morte','definitiva; muitos morrem, como Arima e Shirazu',PL)
+R('tempo-e-dimensoes','não há viagem no tempo nem outras dimensões',W)
+R('divindades','não há deuses',W)
+R('especies','humanos, ghouls, meio-ghouls e Quinx',[W,PL])
+L.gravar({"id":"tokyo-ghoul","formato":1,"nome":"Tokyo Ghoul","criadores":["Sui Ishida"],"generos":["horror","acao","sobrenatural"],"tags":["ghouls","toquio","identidade"],
+ "obras":[{"id":"tg","titulo":"Tokyo Ghoul (mangá, 14 volumes)","tipo":"manga","anos":"2011–2014","cont":"tg"},{"id":"jack","titulo":"Tokyo Ghoul [Jack]","tipo":"manga","anos":"2013","cont":"tg"},{"id":"re","titulo":"Tokyo Ghoul:re (mangá, 16 volumes)","tipo":"manga","anos":"2014–2018","cont":"tg"},
+  {"id":"anime-1","titulo":"Tokyo Ghoul (anime)","tipo":"anime","anos":"2014","cont":"anime"},{"id":"raiz-a","titulo":"Tokyo Ghoul √A","tipo":"anime","anos":"2015","cont":"raiz-a"},{"id":"ovas","titulo":"Jack e Pinto (OVAs)","tipo":"anime","anos":"2015","cont":"anime"},
+  {"id":"re-anime","titulo":"Tokyo Ghoul:re (anime, duas temporadas)","tipo":"anime","anos":"2018","cont":"anime"},{"id":"novels","titulo":"light novels Days, Void, Past e re: quest","tipo":"livro","anos":"2013–2016","cont":"anime"},{"id":"live","titulo":"Tokyo Ghoul e Tokyo Ghoul S (filmes com atores)","tipo":"filme","anos":"2017–2019","cont":"live"}],
+ "continuidades":[{"id":"tg","nome":"mangás","canonicidade":"principal"},{"id":"anime","nome":"anime de 2014, :re, OVAs e livros","canonicidade":"secundaria","semDivergenciaRegistrada":{"fonte":W,"nota":"a fonte só os lista"}},
+  {"id":"raiz-a","nome":"√A","canonicidade":"divergente","divergeDe":"tg","eventos":["ev-root-a"],"nota":"história original do anime"},{"id":"live","nome":"filmes com atores","canonicidade":"secundaria","semDivergenciaRegistrada":{"fonte":W,"nota":"a fonte só os lista"}}],
+ "referencias":{"arcos":["Anteiku e Aogiri","Haise e os Quinx","O Rei de Um Olho e o Dragão"],"fonte":W,"personagensNomeados":60,"personagensNomeadosNota":"o elenco principal da lista de personagens da Wikipedia"}})

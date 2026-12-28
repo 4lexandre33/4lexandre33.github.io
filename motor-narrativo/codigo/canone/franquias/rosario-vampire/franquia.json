@@ -7,6 +7,16 @@
    "url": "https://en.wikipedia.org/wiki/Rosario_%2B_Vampire"
   },
   {
+   "id": "wp-rv-s2",
+   "titulo": "List of Rosario + Vampire: Season II chapters — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/List_of_Rosario_%2B_Vampire:_Season_II_chapters"
+  },
+  {
+   "id": "wp-rv-episodios",
+   "titulo": "List of Rosario + Vampire episodes — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/List_of_Rosario_%2B_Vampire_episodes"
+  },
+  {
    "id": "wp-rv-personagens",
    "titulo": "List of Rosario + Vampire characters — Wikipedia",
    "url": "https://en.wikipedia.org/wiki/List_of_Rosario_%2B_Vampire_characters"
@@ -33,6 +43,20 @@
    "tipo": "anime",
    "anos": "2008",
    "cont": "anime"
+  },
+  {
+   "id": "jogo-ds",
+   "titulo": "Tanabata's Miss Yokai Academy (Nintendo DS)",
+   "tipo": "jogo",
+   "anos": "2008",
+   "cont": "jogos"
+  },
+  {
+   "id": "jogo-ps2",
+   "titulo": "Capu2: The Rhapsody of Love and Dreams (PlayStation 2)",
+   "tipo": "jogo",
+   "anos": "2009",
+   "cont": "jogos"
   }
  ],
  "continuidades": [
@@ -46,7 +70,18 @@
    "nome": "anime",
    "canonicidade": "divergente",
    "divergeDe": "manga",
-   "divergeEm": "ev-clube"
+   "divergeEm": "ev-clube",
+   "nota": "Capu2 segue outra história, com personagens só do anime",
+   "fonteNota": "wp-rv-episodios"
+  },
+  {
+   "id": "jogos",
+   "nome": "jogos",
+   "canonicidade": "secundaria",
+   "semDivergenciaRegistrada": {
+    "fonte": "wp-rv",
+    "nota": "a fonte só lista os dois romances visuais"
+   }
   }
  ],
  "generos": [

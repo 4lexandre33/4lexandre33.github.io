@@ -1,0 +1,27 @@
+{
+ "sistemas": [
+  {
+   "id": "ciberneticos",
+   "nome": "próteses e cérebros cibernéticos",
+   "recurso": "tecnologia",
+   "regras": [
+    "cérebros cibernéticos ligam a mente à rede",
+    "corpos protéticos dão força e camuflagem óptica",
+    "hackers invadem cérebros e apagam memórias"
+   ],
+   "limites": [
+    "o ghost não se copia sem perda, segundo a obra"
+   ],
+   "niveis": [
+    "cérebro cibernético",
+    "corpo protético",
+    "camuflagem óptica",
+    "tanque pensante"
+   ],
+   "fontes": [
+    "wp-ghost-in-the-shell",
+    "wp-ghost-in-the-shell-personagens"
+   ]
+  }
+ ]
+}

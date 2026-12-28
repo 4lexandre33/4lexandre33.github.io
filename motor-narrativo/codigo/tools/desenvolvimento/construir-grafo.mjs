@@ -6,6 +6,7 @@ import { tarefasMN, requisitosMN } from './definicao-mn.mjs';
 import { tarefasCA, requisitosCA } from './definicao-ca.mjs';
 import { tarefasCB, requisitosCB } from './definicao-cb.mjs';
 import { tarefasCC, requisitosCC } from './definicao-cc.mjs';
+import { tarefasCD, requisitosCD } from './definicao-cd.mjs';
 const D = new URL('../../docs/desenvolvimento/', import.meta.url).pathname;
 const espec = readFileSync(D + 'ESPECIFICACAO_MESTRA.md', 'utf8');
 const titulos = Object.fromEntries([...espec.matchAll(/^## (\d+)\. (.+)$/gm)].map((m) => [+m[1], m[2].trim()]));
@@ -59,6 +60,10 @@ for (const t of tarefas.filter((x) => x.programa === 'CB')) t.requisitos = req.f
 for (const t of tarefasCC()) { const ant0 = ant.get(t.id); tarefas.push({ ...t, invariantes: [], ...(ant0 ? { estado: ant0.estado, evidencias: ant0.evidencias } : {}) }); }
 req.push(...requisitosCC(tarefas.filter((t) => t.programa === 'CC')));
 for (const t of tarefas.filter((x) => x.programa === 'CC')) t.requisitos = req.filter((r) => r.tarefas.includes(t.id)).map((r) => r.id);
+// programa CD (2026-12-28 14:00, fontes/Grafo-Canone-Lista38.json): a lista de 38 animes do dono
+for (const t of tarefasCD()) { const ant0 = ant.get(t.id); tarefas.push({ ...t, invariantes: [], ...(ant0 ? { estado: ant0.estado, evidencias: ant0.evidencias } : {}) }); }
+req.push(...requisitosCD(tarefas.filter((t) => t.programa === 'CD')));
+for (const t of tarefas.filter((x) => x.programa === 'CD')) t.requisitos = req.filter((r) => r.tarefas.includes(t.id)).map((r) => r.id);
 // o pai só conclui depois das correções e subtarefas que lhe pertencem (dependência real)
 for (const t of tarefas) if (t.subtarefas?.length) for (const s of t.subtarefas) if (!t.dependencias.includes(s)) t.dependencias = [...t.dependencias, s];
 // seção 6: todos os campos obrigatórios em toda tarefa (macro e correção herdam das partes)

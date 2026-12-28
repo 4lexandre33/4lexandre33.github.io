@@ -1,0 +1,70 @@
+{
+ "organizacoes": [
+  {
+   "id": "associacao-o",
+   "nome": "Associação de Caçadores da Coreia",
+   "lideres": [
+    "go-gun-hee"
+   ],
+   "fontes": [
+    "wp-solo-leveling",
+    "fandom-solo-leveling-monarcas"
+   ]
+  },
+  {
+   "id": "ahjin",
+   "nome": "guilda de Jin-woo",
+   "lideres": [
+    "jinwoo"
+   ],
+   "fontes": [
+    "wp-solo-leveling",
+    "fandom-solo-leveling-monarcas"
+   ]
+  },
+  {
+   "id": "sombras",
+   "nome": "exército das sombras",
+   "lideres": [
+    "jinwoo"
+   ],
+   "fontes": [
+    "wp-solo-leveling",
+    "fandom-solo-leveling-monarcas"
+   ]
+  },
+  {
+   "id": "monarcas",
+   "nome": "os Monarcas",
+   "lideres": [
+    "antares"
+   ],
+   "fontes": [
+    "wp-solo-leveling",
+    "fandom-solo-leveling-monarcas"
+   ]
+  },
+  {
+   "id": "governantes",
+   "nome": "os Governantes",
+   "lideres": [
+    "fragmento"
+   ],
+   "fontes": [
+    "wp-solo-leveling",
+    "fandom-solo-leveling-monarcas"
+   ]
+  },
+  {
+   "id": "nacionais",
+   "nome": "caçadores de nível nacional",
+   "lideres": [
+    "thomas"
+   ],
+   "fontes": [
+    "wp-solo-leveling",
+    "fandom-solo-leveling-monarcas"
+   ]
+  }
+ ]
+}

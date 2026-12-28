@@ -1,0 +1,53 @@
+{
+ "lugares": [
+  {
+   "id": "sainan",
+   "nome": "Colégio Sainan",
+   "fontes": [
+    "wp-to-love-ru-personagens"
+   ]
+  },
+  {
+   "id": "casa-yuki",
+   "nome": "casa dos Yuki",
+   "fontes": [
+    "wp-to-love-ru-personagens"
+   ]
+  },
+  {
+   "id": "deviluke-l",
+   "nome": "planeta Deviluke",
+   "fontes": [
+    "wp-to-love-ru-personagens"
+   ]
+  },
+  {
+   "id": "memorze",
+   "nome": "planeta Memorze",
+   "fontes": [
+    "wp-to-love-ru-personagens"
+   ]
+  },
+  {
+   "id": "plantas-l",
+   "nome": "planeta Plantas",
+   "fontes": [
+    "wp-to-love-ru-personagens"
+   ]
+  },
+  {
+   "id": "gaama-l",
+   "nome": "planeta Gaama",
+   "fontes": [
+    "wp-to-love-ru-personagens"
+   ]
+  },
+  {
+   "id": "clinica",
+   "nome": "clínica de Mikado",
+   "fontes": [
+    "wp-to-love-ru-personagens"
+   ]
+  }
+ ]
+}

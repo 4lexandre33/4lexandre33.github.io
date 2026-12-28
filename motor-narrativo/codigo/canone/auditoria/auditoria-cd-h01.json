@@ -1,0 +1,2205 @@
+{
+ "revisor": "três agentes revisores separados, que não escreveram os dados; cada um conferiu de 36 a 45 afirmações abrindo a fonte citada",
+ "data": "2026-12-28",
+ "semente": "cd-h01",
+ "taxa": {
+  "itens": 126,
+  "confirmadas": 73,
+  "taxaConfirmacao": 57.9,
+  "corrigidas": 53
+ },
+ "itens": [
+  {
+   "franquia": "to-love-ru",
+   "modulo": "eventos",
+   "id": "ev-irmas",
+   "afirmacao": "Nana e Momo, irmãs mais novas de Lala, vêm morar na casa de Rito",
+   "fontes": [
+    {
+     "id": "wp-to-love-ru",
+     "titulo": "To Love Ru — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/To_Love_Ru"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "A página da obra diz que as irmãs mais novas de Lala, Momo e Nana, vieram morar na casa de Rito."
+  },
+  {
+   "franquia": "to-love-ru",
+   "modulo": "eventos",
+   "id": "ev-run-ren",
+   "afirmacao": "Run e Ren se separam em dois corpos",
+   "fontes": [
+    {
+     "id": "wp-to-love-ru-personagens",
+     "titulo": "List of To Love Ru characters — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_To_Love_Ru_characters"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "A lista de personagens diz que, em To Love Ru Darkness, as duas personalidades de Ren e Run se separam de vez em dois corpos distintos."
+  },
+  {
+   "franquia": "to-love-ru",
+   "modulo": "eventos",
+   "id": "ev-zastin",
+   "afirmacao": "o rei quer Lala de volta para casar com um pretendente; Zastin, comandante da guarda, acaba apoiando o noivado",
+   "fontes": [
+    {
+     "id": "wp-to-love-ru",
+     "titulo": "To Love Ru — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/To_Love_Ru"
+    },
+    {
+     "id": "wp-to-love-ru-personagens",
+     "titulo": "List of To Love Ru characters — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_To_Love_Ru_characters"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "A página da obra diz que o pai de Lala quer que ela volte para casar com um dos pretendentes e que Zastin aprova o noivado; a lista de personagens o chama de comandante da Guarda Real de Deviluke."
+  },
+  {
+   "franquia": "to-love-ru",
+   "modulo": "personagens",
+   "id": "rin",
+   "afirmacao": "Rin Kujou · neutra · kendô",
+   "fontes": [
+    {
+     "id": "wp-to-love-ru-personagens",
+     "titulo": "List of To Love Ru characters — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_To_Love_Ru_characters"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "A lista diz que Rin é amiga e guarda-costas de Saki, hábil em kendô; o papel neutro é compatível."
+  },
+  {
+   "franquia": "to-love-ru",
+   "modulo": "personagens",
+   "id": "kuro",
+   "afirmacao": "Kuro · neutro · arma Hades",
+   "fontes": [
+    {
+     "id": "wp-to-love-ru-personagens",
+     "titulo": "List of To Love Ru characters — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_To_Love_Ru_characters"
+    }
+   ],
+   "veredito": "parcial",
+   "nota": "A lista descreve Kuro como assassino alienígena que usa uma arma preta ornamentada chamada Hades, feita de oricalco, mas não diz que é um revólver.",
+   "correcao": {
+    "acao": "corrigida",
+    "descricao": "poder trocado de revólver para arma Hades"
+   }
+  },
+  {
+   "franquia": "to-love-ru",
+   "modulo": "personagens",
+   "id": "saruyama",
+   "afirmacao": "Kenichi Saruyama · neutro",
+   "fontes": [
+    {
+     "id": "wp-to-love-ru-personagens",
+     "titulo": "List of To Love Ru characters — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_To_Love_Ru_characters"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "A lista o descreve como o melhor amigo pervertido de Rito desde o fundamental; o papel neutro é compatível."
+  },
+  {
+   "franquia": "to-love-ru",
+   "modulo": "regras",
+   "id": "fonte-do-poder",
+   "afirmacao": "de onde vem o poder ou a habilidade especial → a raça e a tecnologia alienígena: as invenções de Lala, os dons das princesas de Deviluke e as armas vivas criadas por biotecnologia",
+   "fontes": [
+    {
+     "id": "wp-to-love-ru",
+     "titulo": "To Love Ru — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/To_Love_Ru"
+    },
+    {
+     "id": "wp-to-love-ru-personagens",
+     "titulo": "List of To Love Ru characters — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_To_Love_Ru_characters"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "A página da obra não fala disso, mas a lista cita as invenções de Lala, os dons de Nana e Momo (talvez herdados das características charmianas da mãe) e armas vivas de transformação como Mea e Yami, esta criada com biotecnologia."
+  },
+  {
+   "franquia": "to-love-ru",
+   "modulo": "regras",
+   "id": "tecnologia",
+   "afirmacao": "o nível de tecnologia do mundo e como ela convive com o poder → alta: invenções de Lala, robôs como Peke, corpos artificiais e biotecnologia que cria armas vivas",
+   "fontes": [
+    {
+     "id": "wp-to-love-ru-personagens",
+     "titulo": "List of To Love Ru characters — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_To_Love_Ru_characters"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "A lista cita as invenções de Lala, o robô Peke, o corpo artificial que Ryouko fez para Oshizu e as armas vivas de transformação criadas por biotecnologia."
+  },
+  {
+   "franquia": "to-love-ru",
+   "modulo": "regras",
+   "id": "aquisicao",
+   "afirmacao": "como alguém obtém o poder (nasce com ele, treina, ganha, rouba, faz contrato, usa um aparelho) → pelo nascimento numa raça alienígena ou por criação em laboratório, como Yami a partir do DNA de Tearju",
+   "fontes": [
+    {
+     "id": "wp-to-love-ru-personagens",
+     "titulo": "List of To Love Ru characters — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_To_Love_Ru_characters"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "A lista diz que os dons de Nana e Momo viriam das características charmianas da mãe e que Tearju, cientista de biotecnologia espacial, criou Golden Darkness (Yami) com o próprio DNA."
+  },
+  {
+   "franquia": "black-lagoon",
+   "modulo": "eventos",
+   "id": "ev-ginji",
+   "afirmacao": "Revy enfrenta Ginji e o mata a tiros",
+   "fontes": [
+    {
+     "id": "wp-black-lagoon-episodios",
+     "titulo": "List of Black Lagoon episodes — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_Black_Lagoon_episodes"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "A lista de episódios (ep. 24) diz que Ginji hesita e isso permite que Revy o mate a tiros."
+  },
+  {
+   "franquia": "black-lagoon",
+   "modulo": "eventos",
+   "id": "ev-rock-plano",
+   "afirmacao": "Rock arma um plano, num envelope entregue a Garcia, para tirar os americanos da cidade e encerrar o conflito em torno de Roberta",
+   "fontes": [
+    {
+     "id": "wp-black-lagoon-episodios",
+     "titulo": "List of Black Lagoon episodes — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_Black_Lagoon_episodes"
+    }
+   ],
+   "veredito": "parcial",
+   "nota": "A fonte diz que Rock dá a Garcia um envelope com um plano e que Garcia decide segui-lo, mas não diz que o plano deixa todos os lados satisfeitos; Roberta termina mutilada e Garcia ferido.",
+   "correcao": {
+    "acao": "corrigida",
+    "descricao": "texto reescrito com o plano do envelope entregue a Garcia para tirar os americanos da cidade"
+   }
+  },
+  {
+   "franquia": "black-lagoon",
+   "modulo": "eventos",
+   "id": "ev-garcia-volta",
+   "afirmacao": "Garcia volta para casa com Roberta",
+   "fontes": [
+    {
+     "id": "wp-black-lagoon-episodios",
+     "titulo": "List of Black Lagoon episodes — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_Black_Lagoon_episodes"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "No ep. 10, depois da briga entre Roberta e Revy, Garcia declara Roberta membro da família Lovelace e volta para casa com ela."
+  },
+  {
+   "franquia": "black-lagoon",
+   "modulo": "personagens",
+   "id": "bando",
+   "afirmacao": "Tsugio Bando · neutro",
+   "fontes": [
+    {
+     "id": "wp-black-lagoon-episodios",
+     "titulo": "List of Black Lagoon episodes — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_Black_Lagoon_episodes"
+    },
+    {
+     "id": "wp-black-lagoon-personagens",
+     "titulo": "List of Black Lagoon characters — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_Black_Lagoon_characters"
+    }
+   ],
+   "veredito": "parcial",
+   "nota": "Tsugio Bando aparece como chefe do Grupo Washimine (yakuza); tenta assassinar Balalaika e é morto por ela, o que não condiz bem com 'neutro'.",
+   "correcao": {
+    "acao": "corrigida",
+    "descricao": "nome completo Tsugio Bando e traço de chefe local do Grupo Washimine, com a lista de personagens como fonte"
+   }
+  },
+  {
+   "franquia": "black-lagoon",
+   "modulo": "personagens",
+   "id": "roberta",
+   "afirmacao": "Roberta · neutra · combate de guerrilha",
+   "fontes": [
+    {
+     "id": "wp-black-lagoon",
+     "titulo": "Black Lagoon — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Black_Lagoon"
+    },
+    {
+     "id": "wp-black-lagoon-personagens",
+     "titulo": "List of Black Lagoon characters — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_Black_Lagoon_characters"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "A lista de personagens a descreve como ex-guerrilheira das FARC treinada como assassina, hoje empregada e guarda-costas dos Lovelace, com artes marciais, furtividade e armas de fogo."
+  },
+  {
+   "franquia": "black-lagoon",
+   "modulo": "personagens",
+   "id": "lotton",
+   "afirmacao": "Lotton, o Mago · neutro",
+   "fontes": [
+    {
+     "id": "wp-black-lagoon-personagens",
+     "titulo": "List of Black Lagoon characters — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_Black_Lagoon_characters"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "Lotton, o Mago, é um caçador de recompensas que entra na caça a Greenback Jane e depois ajuda Garcia; papel neutro compatível."
+  },
+  {
+   "franquia": "black-lagoon",
+   "modulo": "regras",
+   "id": "tempo-e-dimensoes",
+   "afirmacao": "viagem no tempo, outros mundos, dimensões ou multiverso: existem e como funcionam → não há viagem no tempo nem outras dimensões na fonte; o cenário é realista",
+   "fontes": [
+    {
+     "id": "wp-black-lagoon",
+     "titulo": "Black Lagoon — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Black_Lagoon"
+    }
+   ],
+   "veredito": "parcial",
+   "nota": "A página descreve um cenário realista (Roanapur, Tailândia, anos 1990) e não menciona viagem no tempo nem dimensões, mas também não afirma que elas não existem.",
+   "correcao": {
+    "acao": "corrigida",
+    "descricao": "resposta completada: o cenário é realista"
+   }
+  },
+  {
+   "franquia": "black-lagoon",
+   "modulo": "regras",
+   "id": "aquisicao",
+   "afirmacao": "como alguém obtém o poder (nasce com ele, treina, ganha, rouba, faz contrato, usa um aparelho) → por treino e experiência: guerras, guerrilha, exército e a vida no crime",
+   "fontes": [
+    {
+     "id": "wp-black-lagoon-personagens",
+     "titulo": "List of Black Lagoon characters — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_Black_Lagoon_characters"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "A fonte liga as habilidades a guerras e exército (Dutch nos Marines, Balalaika no exército soviético), à guerrilha (Roberta nas FARC) e ao passado criminoso (Revy)."
+  },
+  {
+   "franquia": "black-lagoon",
+   "modulo": "regras",
+   "id": "quem-pode",
+   "afirmacao": "quem pode usar e quem não pode → qualquer pessoa treinada, sem escolhidos; Ginji chega a desviar balas com a espada",
+   "fontes": [
+    {
+     "id": "wp-black-lagoon-personagens",
+     "titulo": "List of Black Lagoon characters — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_Black_Lagoon_characters"
+    }
+   ],
+   "veredito": "parcial",
+   "nota": "A fonte apresenta as habilidades como perícia humana e não fala de 'escolhidos', mas diz que Ginji tem habilidades 'preternaturais', como desviar balas; ela não afirma que qualquer pessoa treinada pode chegar a isso.",
+   "correcao": {
+    "acao": "corrigida",
+    "descricao": "resposta completada com Ginji, que chega a desviar balas"
+   }
+  },
+  {
+   "franquia": "black-cat",
+   "modulo": "eventos",
+   "id": "ev-saya",
+   "afirmacao": "Train conhece a varredora Saya, que o faz repensar a vida de assassino",
+   "fontes": [
+    {
+     "id": "wp-black-cat",
+     "titulo": "Black Cat (manga) — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Black_Cat_(manga)"
+    },
+    {
+     "id": "wp-black-cat-personagens",
+     "titulo": "List of Black Cat characters — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_Black_Cat_characters"
+    }
+   ],
+   "veredito": "parcial",
+   "nota": "A página do mangá diz que Saya mudou a visão de Train sobre a vida e que Creed a matou por isso, mas não a chama de varredora (isso só aparece na lista de personagens, que não é citada aqui).",
+   "correcao": {
+    "acao": "fonte-trocada",
+    "descricao": "lista de personagens somada como fonte para Saya ser varredora"
+   }
+  },
+  {
+   "franquia": "black-cat",
+   "modulo": "eventos",
+   "id": "ev-imagine-blade",
+   "afirmacao": "Train destrói a Imagine Blade de Creed",
+   "fontes": [
+    {
+     "id": "wp-black-cat",
+     "titulo": "Black Cat (manga) — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Black_Cat_(manga)"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "A fonte diz que Train derrota Creed com um último disparo de railgun em potência máxima, que destrói a Imagine Blade."
+  },
+  {
+   "franquia": "black-cat",
+   "modulo": "eventos",
+   "id": "ev-apostolos-caem",
+   "afirmacao": "a Aliança dos Varredores e os Números atacam os Apóstolos das Estrelas",
+   "fontes": [
+    {
+     "id": "wp-black-cat",
+     "titulo": "Black Cat (manga) — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Black_Cat_(manga)"
+    }
+   ],
+   "veredito": "parcial",
+   "nota": "A fonte diz que a Aliança dos Varredores entra no ataque e que Sephiria perde para Creed, mas não descreve os Apóstolos sendo derrotados um a um.",
+   "correcao": {
+    "acao": "corrigida",
+    "descricao": "texto trocado: a Aliança e os Números atacam os Apóstolos"
+   }
+  },
+  {
+   "franquia": "black-cat",
+   "modulo": "personagens",
+   "id": "ash",
+   "afirmacao": "Ash · neutro",
+   "fontes": [
+    {
+     "id": "wp-black-cat-personagens",
+     "titulo": "List of Black Cat characters — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_Black_Cat_characters"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "Ash é o ex-Número X, parceiro de Nizer, usa uma bengala de oricalco e foi criado só para o anime; nada contradiz 'neutro'."
+  },
+  {
+   "franquia": "black-cat",
+   "modulo": "personagens",
+   "id": "mason",
+   "afirmacao": "Mason Ordrosso · neutro",
+   "fontes": [
+    {
+     "id": "wp-black-cat-personagens",
+     "titulo": "List of Black Cat characters — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_Black_Cat_characters"
+    }
+   ],
+   "veredito": "parcial",
+   "nota": "Mason é o Número XII, o mais velho dos Números; no mangá aparece pouco, mas no anime substitui Creed como antagonista principal e lidera os Zero Numbers.",
+   "correcao": {
+    "acao": "corrigida",
+    "descricao": "traço completado: no anime é líder dos Zero Numbers e antagonista principal"
+   }
+  },
+  {
+   "franquia": "black-cat",
+   "modulo": "personagens",
+   "id": "jenos",
+   "afirmacao": "Jenos Hazard · neutro · fios de orichalcum",
+   "fontes": [
+    {
+     "id": "wp-black-cat-personagens",
+     "titulo": "List of Black Cat characters — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_Black_Cat_characters"
+    }
+   ],
+   "veredito": "parcial",
+   "nota": "Jenos é o Número VII da Chronos e vira guarda-costas de Rinslet; a arma é uma luva com fios de oricalco indestrutíveis, não de aço.",
+   "correcao": {
+    "acao": "corrigida",
+    "descricao": "poder trocado para fios de orichalcum"
+   }
+  },
+  {
+   "franquia": "black-cat",
+   "modulo": "regras",
+   "id": "morte",
+   "afirmacao": "a morte é definitiva? há vida após a morte, ressurreição ou mundo dos mortos? → Saya morre e não volta à vida, embora reapareça como lembrança; a fonte não dá regras gerais da morte",
+   "fontes": [
+    {
+     "id": "wp-black-cat",
+     "titulo": "Black Cat (manga) — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Black_Cat_(manga)"
+    }
+   ],
+   "veredito": "parcial",
+   "nota": "A página do mangá só diz que Creed matou Saya e não fala de ressurreição; a lista de personagens diz que ela depois aparece como espírito ou lembrança (por exemplo, no Warp World).",
+   "correcao": {
+    "acao": "corrigida",
+    "descricao": "resposta reescrita: Saya reaparece como lembrança; a fonte não dá regras gerais da morte"
+   }
+  },
+  {
+   "franquia": "black-cat",
+   "modulo": "regras",
+   "id": "tempo-e-dimensoes",
+   "afirmacao": "viagem no tempo, outros mundos, dimensões ou multiverso: existem e como funcionam → não há viagem no tempo; Echidna abre portais entre pontos próximos",
+   "fontes": [
+    {
+     "id": "wp-black-cat-personagens",
+     "titulo": "List of Black Cat characters — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_Black_Cat_characters"
+    }
+   ],
+   "veredito": "parcial",
+   "nota": "A fonte confirma que o Tao Gate de Echidna cria portais entre pontos do espaço (até 15 m), mas não diz nada sobre viagem no tempo.",
+   "correcao": {
+    "acao": "corrigida",
+    "descricao": "portais de Echidna limitados a pontos próximos"
+   }
+  },
+  {
+   "franquia": "black-cat",
+   "modulo": "regras",
+   "id": "aquisicao",
+   "afirmacao": "como alguém obtém o poder (nasce com ele, treina, ganha, rouba, faz contrato, usa um aparelho) → o Tao é despertado com o elixir Shinkitou; Eve tem nanomáquinas no corpo e Train é infectado por elas; a mira vem de treino",
+   "fontes": [
+    {
+     "id": "wp-black-cat-personagens",
+     "titulo": "List of Black Cat characters — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_Black_Cat_characters"
+    }
+   ],
+   "veredito": "parcial",
+   "nota": "A fonte diz que o Tao é despertado pelo Shinkitou, um elixir feito por taoístas natos como Shiki, e não por Creed; não explica como as nanomáquinas entram no corpo; não diz que a mira de Train vem de treino (fala da visão e de Zagine ensinando a matar).",
+   "correcao": {
+    "acao": "corrigida",
+    "descricao": "resposta reescrita com o elixir Shinkitou e a infecção de Train pelas nanomáquinas"
+   }
+  },
+  {
+   "franquia": "dance-in-the-vampire-bund",
+   "modulo": "eventos",
+   "id": "ev-memoria",
+   "afirmacao": "Akira se lembra de que é lobisomem ao lutar contra Tsuchigumo",
+   "fontes": [
+    {
+     "id": "wp-vampire-bund-personagens",
+     "titulo": "List of Dance in the Vampire Bund characters — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_Dance_in_the_Vampire_Bund_characters"
+    }
+   ],
+   "veredito": "parcial",
+   "nota": "A fonte diz que Akira perdeu a memória e que se lembra de que é lobisomem ao lutar contra Tsuchigumo, mas não diz que ele recupera as lembranças do passado com Mina.",
+   "correcao": {
+    "acao": "corrigida",
+    "descricao": "texto trocado: Akira se lembra de que é lobisomem ao lutar contra Tsuchigumo"
+   }
+  },
+  {
+   "franquia": "dance-in-the-vampire-bund",
+   "modulo": "eventos",
+   "id": "ev-lucretia",
+   "afirmacao": "os Três Clãs matam Lucretia, mãe de Mina",
+   "fontes": [
+    {
+     "id": "wp-vampire-bund-personagens",
+     "titulo": "List of Dance in the Vampire Bund characters — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_Dance_in_the_Vampire_Bund_characters"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "A fonte diz que Lucretia, mãe de Mina, foi morta pelos Três Clãs."
+  },
+  {
+   "franquia": "dance-in-the-vampire-bund",
+   "modulo": "eventos",
+   "id": "ev-akira",
+   "afirmacao": "Akira, colega de escola sem memória do passado, descobre que é o lobisomem protetor de Mina",
+   "fontes": [
+    {
+     "id": "wp-vampire-bund",
+     "titulo": "Dance in the Vampire Bund — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Dance_in_the_Vampire_Bund"
+    },
+    {
+     "id": "wp-vampire-bund-personagens",
+     "titulo": "List of Dance in the Vampire Bund characters — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_Dance_in_the_Vampire_Bund_characters"
+    }
+   ],
+   "veredito": "parcial",
+   "nota": "As fontes dizem que Akira é lobisomem, filho de Wolfgang, servo e protetor de Mina e colega de escola, e que perdeu a memória por trauma e só soube que era lobisomem no ep. 2; não o chamam de 'estudante comum'.",
+   "correcao": {
+    "acao": "corrigida",
+    "descricao": "texto reescrito: colega de escola sem memória que descobre ser o protetor de Mina"
+   }
+  },
+  {
+   "franquia": "dance-in-the-vampire-bund",
+   "modulo": "personagens",
+   "id": "juneau",
+   "afirmacao": "Juneau Dermailles · antagonista",
+   "fontes": [
+    {
+     "id": "wp-vampire-bund-personagens",
+     "titulo": "List of Dance in the Vampire Bund characters — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_Dance_in_the_Vampire_Bund_characters"
+    }
+   ],
+   "veredito": "parcial",
+   "nota": "Juneau é um nobre de alto escalão, arrogante e com ódio racista dos lobisomens, mas a fonte não o chama de vilão nem descreve um papel de vilão (quem está por trás dos ataques na escola é o filho dele, Jean).",
+   "correcao": {
+    "acao": "corrigida",
+    "descricao": "papel trocado para antagonista"
+   }
+  },
+  {
+   "franquia": "dance-in-the-vampire-bund",
+   "modulo": "personagens",
+   "id": "hysterica",
+   "afirmacao": "Hysterica (Francesca) · vilã",
+   "fontes": [
+    {
+     "id": "wp-vampire-bund-personagens",
+     "titulo": "List of Dance in the Vampire Bund characters — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_Dance_in_the_Vampire_Bund_characters"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "Hysterica trabalha para o 'Third Kind', que quer a morte de Mina, transforma pessoas em bombas vampiras e é queimada viva por Vera."
+  },
+  {
+   "franquia": "dance-in-the-vampire-bund",
+   "modulo": "personagens",
+   "id": "seiji",
+   "afirmacao": "Seiji Hama · neutro · forma de gato",
+   "fontes": [
+    {
+     "id": "wp-vampire-bund-personagens",
+     "titulo": "List of Dance in the Vampire Bund characters — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_Dance_in_the_Vampire_Bund_characters"
+    }
+   ],
+   "veredito": "parcial",
+   "nota": "Seiji Hama é inspetor de polícia e homem-gato (mata um dos Irmãos na forma de gato); começa como assassino de Rozenmann e depois ajuda Akira, então 'neutro' simplifica demais.",
+   "correcao": {
+    "acao": "corrigida",
+    "descricao": "traço completado: assassino de Rozenmann"
+   }
+  },
+  {
+   "franquia": "dance-in-the-vampire-bund",
+   "modulo": "regras",
+   "id": "quem-pode",
+   "afirmacao": "quem pode usar e quem não pode → vampiros, lobisomens e outros seres que se transformam, como os homens-gato",
+   "fontes": [
+    {
+     "id": "wp-vampire-bund-personagens",
+     "titulo": "List of Dance in the Vampire Bund characters — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_Dance_in_the_Vampire_Bund_characters"
+    }
+   ],
+   "veredito": "parcial",
+   "nota": "A fonte descreve poderes de vampiros e lobisomens, e também de homens-gato e de Tsuchigumo, mas não menciona dampiros.",
+   "correcao": {
+    "acao": "corrigida",
+    "descricao": "dampiros retirados; homens-gato acrescentados"
+   }
+  },
+  {
+   "franquia": "dance-in-the-vampire-bund",
+   "modulo": "regras",
+   "id": "tempo-e-dimensoes",
+   "afirmacao": "viagem no tempo, outros mundos, dimensões ou multiverso: existem e como funcionam → não há viagem no tempo nem outras dimensões na fonte",
+   "fontes": [
+    {
+     "id": "wp-vampire-bund",
+     "titulo": "Dance in the Vampire Bund — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Dance_in_the_Vampire_Bund"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "A página não menciona viagem no tempo nem outras dimensões; o cenário é a Terra, com o Bund numa ilha artificial na baía de Tóquio."
+  },
+  {
+   "franquia": "dance-in-the-vampire-bund",
+   "modulo": "regras",
+   "id": "morte",
+   "afirmacao": "a morte é definitiva? há vida após a morte, ressurreição ou mundo dos mortos? → vampiros podem ser mortos; Lucretia e Hysterica morrem",
+   "fontes": [
+    {
+     "id": "wp-vampire-bund-personagens",
+     "titulo": "List of Dance in the Vampire Bund characters — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_Dance_in_the_Vampire_Bund_characters"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "A fonte mostra vampiros mortos (Hysterica queimada, Nicole com estaca no coração) e diz que Lucretia foi morta pelos Três Clãs."
+  },
+  {
+   "franquia": "ghost-in-the-shell",
+   "modulo": "eventos",
+   "id": "ev-kurutan",
+   "afirmacao": "a enfermeira Kurutan aparece no caso de tráfico de órgãos, e Ran empresta a Motoko o equipamento de realidade virtual para rever o caso do Homem Risonho",
+   "fontes": [
+    {
+     "id": "wp-ghost-in-the-shell-personagens",
+     "titulo": "List of Ghost in the Shell characters — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_Ghost_in_the_Shell_characters"
+    }
+   ],
+   "veredito": "parcial",
+   "nota": "A fonte cita a enfermeira Kurutan no caso de tráfico de órgãos (ep. 8) e Ran no ep. 5, quando Kusanagi usa o equipamento de RV dela para revisar o caso do Homem Risonho; não as põe juntas num mesmo caso.",
+   "correcao": {
+    "acao": "corrigida",
+    "descricao": "texto reescrito com o que a fonte diz: Kurutan no caso de tráfico de órgãos e Ran emprestando o equipamento de realidade virtual"
+   }
+  },
+  {
+   "franquia": "ghost-in-the-shell",
+   "modulo": "eventos",
+   "id": "ev-tachikoma-sac",
+   "afirmacao": "os Tachikomas aparentemente são destruídos no fim de 2nd GIG; Max e Musashi voltam em SSS",
+   "fontes": [
+    {
+     "id": "wp-ghost-in-the-shell-personagens",
+     "titulo": "List of Ghost in the Shell characters — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_Ghost_in_the_Shell_characters"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "A fonte diz que no fim de 2nd GIG os Tachikomas sobem seus ghosts ao satélite para parar um míssil (\"morte aparente\") e que Kusanagi volta em SSS com os ghosts de dois deles, Max e Musashi."
+  },
+  {
+   "franquia": "ghost-in-the-shell",
+   "modulo": "eventos",
+   "id": "ev-risonho",
+   "afirmacao": "em Stand Alone Complex, o hacker anticorporativo Homem Risonho expõe uma conspiração de corporações e do governo",
+   "fontes": [
+    {
+     "id": "wp-ghost-in-the-shell-personagens",
+     "titulo": "List of Ghost in the Shell characters — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_Ghost_in_the_Shell_characters"
+    }
+   ],
+   "veredito": "parcial",
+   "nota": "A fonte descreve o Homem Risonho como hacker terrorista anticorporativo, mas não menciona imitadores que repetem seus atos.",
+   "correcao": {
+    "acao": "corrigida",
+    "descricao": "tirados os imitadores; o Homem Risonho expõe uma conspiração de corporações e do governo; o gatilho que falava de cópias foi reescrito"
+   }
+  },
+  {
+   "franquia": "ghost-in-the-shell",
+   "modulo": "personagens",
+   "id": "yano",
+   "afirmacao": "Yano · aliado",
+   "fontes": [
+    {
+     "id": "wp-ghost-in-the-shell-personagens",
+     "titulo": "List of Ghost in the Shell characters — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_Ghost_in_the_Shell_characters"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "A fonte diz que Yano é um novato da Seção 9 em 2nd GIG, morto em ação; papel de aliado é compatível."
+  },
+  {
+   "franquia": "ghost-in-the-shell",
+   "modulo": "personagens",
+   "id": "ran",
+   "afirmacao": "Ran · aliada",
+   "fontes": [
+    {
+     "id": "wp-ghost-in-the-shell-personagens",
+     "titulo": "List of Ghost in the Shell characters — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_Ghost_in_the_Shell_characters"
+    }
+   ],
+   "veredito": "parcial",
+   "nota": "Ran existe na fonte (cabelo escuro, empresta o equipamento de RV a Kusanagi no ep. 5), mas a fonte não define nenhum papel para ela.",
+   "correcao": {
+    "acao": "corrigida",
+    "descricao": "papel trocado para aliada, com o traço de emprestar o equipamento de realidade virtual a Motoko"
+   }
+  },
+  {
+   "franquia": "ghost-in-the-shell",
+   "modulo": "personagens",
+   "id": "krasnov",
+   "afirmacao": "Koil Krasnov · vilão",
+   "fontes": [
+    {
+     "id": "wp-ghost-in-the-shell-personagens",
+     "titulo": "List of Ghost in the Shell characters — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_Ghost_in_the_Shell_characters"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "A fonte diz que, no mangá, o russo Koil Krasnov matou Yano, que o seguia; papel de vilão é compatível."
+  },
+  {
+   "franquia": "ghost-in-the-shell",
+   "modulo": "regras",
+   "id": "divindades",
+   "afirmacao": "deuses ou seres superiores existem e intervêm? → a fonte não descreve deuses",
+   "fontes": [
+    {
+     "id": "wp-ghost-in-the-shell",
+     "titulo": "Ghost in the Shell — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Ghost_in_the_Shell"
+    }
+   ],
+   "veredito": "nao-confirmada",
+   "nota": "A página principal não fala de deuses nem afirma que não existem; é silenciosa sobre o tema.",
+   "correcao": {
+    "acao": "corrigida",
+    "descricao": "resposta trocada para: a fonte não descreve deuses"
+   }
+  },
+  {
+   "franquia": "ghost-in-the-shell",
+   "modulo": "regras",
+   "id": "quem-pode",
+   "afirmacao": "quem pode usar e quem não pode → hackers com cérebro cibernético, como Ishikawa e o Homem Risonho, e IAs como o Mestre dos Fantoches agem na rede",
+   "fontes": [
+    {
+     "id": "wp-ghost-in-the-shell-personagens",
+     "titulo": "List of Ghost in the Shell characters — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_Ghost_in_the_Shell_characters"
+    }
+   ],
+   "veredito": "parcial",
+   "nota": "A fonte não enuncia a regra geral de que qualquer um com implantes e treino pode hackear; mostra hackers habilidosos (Ishikawa, Homem Risonho) e IAs que agem na rede (Mestre dos Fantoches, Proto com os Tachikomas).",
+   "correcao": {
+    "acao": "corrigida",
+    "descricao": "resposta limitada a hackers com cérebro cibernético e IAs, como a fonte descreve"
+   }
+  },
+  {
+   "franquia": "ghost-in-the-shell",
+   "modulo": "regras",
+   "id": "custo",
+   "afirmacao": "o que o uso custa e que riscos traz → quem tem cérebro cibernético fica exposto a hackers que podem controlá-lo",
+   "fontes": [
+    {
+     "id": "wp-ghost-in-the-shell",
+     "titulo": "Ghost in the Shell — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Ghost_in_the_Shell"
+    }
+   ],
+   "veredito": "parcial",
+   "nota": "A fonte diz que a cibernetização expõe o cérebro a ataques de hackers que podem dobrar a pessoa à vontade deles, mas não fala em memórias apagadas ou falsas.",
+   "correcao": {
+    "acao": "corrigida",
+    "descricao": "resposta trocada para: quem tem cérebro cibernético fica exposto a hackers que podem controlá-lo"
+   }
+  },
+  {
+   "franquia": "konosuba",
+   "modulo": "eventos",
+   "id": "ev-mitsurugi",
+   "afirmacao": "Kazuma enfrenta Kyouya Mitsurugi, outro enviado de Aqua",
+   "fontes": [
+    {
+     "id": "wp-konosuba-personagens",
+     "titulo": "List of KonoSuba characters — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_KonoSuba_characters"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "A fonte diz que Kyouya é outro humano enviado por Aqua e que perde sua espada num duelo com Kazuma, que a rouba com Steal."
+  },
+  {
+   "franquia": "konosuba",
+   "modulo": "eventos",
+   "id": "ev-wiz",
+   "afirmacao": "Wiz, lich e ex-general neutra, mantém uma loja de magia em Axel",
+   "fontes": [
+    {
+     "id": "wp-konosuba-personagens",
+     "titulo": "List of KonoSuba characters — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_KonoSuba_characters"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "A fonte diz que Wiz é uma lich, ex-general do Rei Demônio que saiu sob um acordo de neutralidade, e que mantém uma loja de magia em Axel."
+  },
+  {
+   "franquia": "konosuba",
+   "modulo": "eventos",
+   "id": "ev-chris",
+   "afirmacao": "revela-se que a ladra Chris é a forma humana da deusa Eris",
+   "fontes": [
+    {
+     "id": "wp-konosuba-personagens",
+     "titulo": "List of KonoSuba characters — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_KonoSuba_characters"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "A fonte diz que Chris é a forma mortal/persona humana da deusa Eris."
+  },
+  {
+   "franquia": "konosuba",
+   "modulo": "personagens",
+   "id": "nerimaki",
+   "afirmacao": "Nerimaki · neutro",
+   "fontes": [
+    {
+     "id": "wp-konosuba-personagens",
+     "titulo": "List of KonoSuba characters — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_KonoSuba_characters"
+    }
+   ],
+   "veredito": "parcial",
+   "nota": "Nerimaki aparece na fonte só com os créditos de dublagem, sem descrição de papel.",
+   "correcao": {
+    "acao": "reconferida",
+    "descricao": "o papel neutro é o valor usado quando a fonte não põe o personagem em lado nenhum; o nome e o povo estão na fonte"
+   }
+  },
+  {
+   "franquia": "konosuba",
+   "modulo": "personagens",
+   "id": "pucchin",
+   "afirmacao": "Pucchin · neutro",
+   "fontes": [
+    {
+     "id": "wp-konosuba-personagens",
+     "titulo": "List of KonoSuba characters — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_KonoSuba_characters"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "A fonte diz que Pucchin é o professor de educação física da Blood Academy; papel neutro é compatível."
+  },
+  {
+   "franquia": "konosuba",
+   "modulo": "personagens",
+   "id": "hans",
+   "afirmacao": "Hans · vilão · veneno",
+   "fontes": [
+    {
+     "id": "wp-konosuba-personagens",
+     "titulo": "List of KonoSuba characters — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_KonoSuba_characters"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "A fonte descreve Hans como um slime venenoso que tenta contaminar as fontes termais de Alcanretia; vilão e veneno são compatíveis."
+  },
+  {
+   "franquia": "konosuba",
+   "modulo": "regras",
+   "id": "sobrenatural",
+   "afirmacao": "o sobrenatural (magia, poderes, energia especial) existe no mundo? em que forma? → sim: deuses, magia e demônios fazem parte do mundo de fantasia",
+   "fontes": [
+    {
+     "id": "wp-konosuba",
+     "titulo": "KonoSuba — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/KonoSuba"
+    }
+   ],
+   "veredito": "parcial",
+   "nota": "A página principal cita a deusa Aqua, magia (Megumin) e os generais do Rei Demônio, mas não menciona mortos-vivos.",
+   "correcao": {
+    "acao": "corrigida",
+    "descricao": "tirados os mortos-vivos da resposta"
+   }
+  },
+  {
+   "franquia": "konosuba",
+   "modulo": "regras",
+   "id": "limites",
+   "afirmacao": "o que o poder não pode fazer; fraquezas e regras que o contêm → cada classe limita as habilidades; Kazuma só aprende as básicas de cada uma",
+   "fontes": [
+    {
+     "id": "wp-konosuba-personagens",
+     "titulo": "List of KonoSuba characters — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_KonoSuba_characters"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "A fonte diz que Kazuma, por nunca escolher classe, é um 'aventureiro' que pode aprender habilidades básicas que seriam exclusivas de uma única classe."
+  },
+  {
+   "franquia": "konosuba",
+   "modulo": "regras",
+   "id": "especies",
+   "afirmacao": "que espécies ou povos inteligentes existem além dos humanos → humanos, deusas, Demônios Carmesim, lich, demônios, dullahan, slimes e quimeras",
+   "fontes": [
+    {
+     "id": "wp-konosuba-personagens",
+     "titulo": "List of KonoSuba characters — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_KonoSuba_characters"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "A fonte cita deusas (Aqua, Eris, Wolbach), o clã Demônio Carmesim, a lich Wiz, demônios e o Rei Demônio, o dullahan Verdia, os slimes (Hans) e a quimera Sylvia."
+  },
+  {
+   "franquia": "noblesse",
+   "modulo": "eventos",
+   "id": "ev-m24-espiao",
+   "afirmacao": "um novo M-24 se abriga na casa de Frankenstein e se revela espião-assassino de Crombel",
+   "fontes": [
+    {
+     "id": "fandom-noblesse-temporadas",
+     "titulo": "Noblesse Wiki — temporadas e arcos",
+     "url": "https://noblesse.fandom.com/wiki/File:Volume4.jpg"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "A página do wiki diz que M-24 se abriga na residência de Frankenstein e depois se revela um dos espiões-assassinos do Dr. Crombel."
+  },
+  {
+   "franquia": "noblesse",
+   "modulo": "eventos",
+   "id": "ev-reencontro",
+   "afirmacao": "Rai entra no colégio Ye Ran e reencontra o servo Frankenstein, diretor da escola",
+   "fontes": [
+    {
+     "id": "wp-noblesse",
+     "titulo": "Noblesse (manhwa) — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Noblesse_(manhwa)"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "A fonte diz que Rai vai a uma escola onde reencontra o servo leal Frankenstein, fundador e diretor do colégio Ye Ran."
+  },
+  {
+   "franquia": "noblesse",
+   "modulo": "eventos",
+   "id": "ev-duelo",
+   "afirmacao": "Rai é ferido num duelo com Muzaka, senhor dos lobisomens, e cai num sono de 820 anos",
+   "fontes": [
+    {
+     "id": "tvtropes-noblesse",
+     "titulo": "Noblesse — TV Tropes (personagens)",
+     "url": "https://tvtropes.org/pmwiki/pmwiki.php/Characters/NoblesseProtagonists"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "O TV Tropes diz que Rai caiu num sono sem fim depois de ser gravemente ferido num duelo com o Lorde Lobisomem Muzaka, e acorda de um sono de 820 anos."
+  },
+  {
+   "franquia": "noblesse",
+   "modulo": "personagens",
+   "id": "shark",
+   "afirmacao": "Shark · neutro",
+   "fontes": [
+    {
+     "id": "wp-noblesse",
+     "titulo": "Noblesse (manhwa) — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Noblesse_(manhwa)"
+    }
+   ],
+   "veredito": "parcial",
+   "nota": "Shark aparece na fonte só com o dublador do anime, sem descrição de papel.",
+   "correcao": {
+    "acao": "corrigida",
+    "descricao": "papel trocado de vilão para neutro: a fonte só lista o nome no elenco de vozes"
+   }
+  },
+  {
+   "franquia": "noblesse",
+   "modulo": "personagens",
+   "id": "rael",
+   "afirmacao": "Rael Kertia · neutro · parte da arma de alma",
+   "fontes": [
+    {
+     "id": "tvtropes-noblesse-rk",
+     "titulo": "Noblesse — TV Tropes (Raizel Knights)",
+     "url": "https://tvtropes.org/pmwiki/pmwiki.php/Characters/NoblesseRaizelKnights"
+    }
+   ],
+   "veredito": "nao-confirmada",
+   "nota": "Nenhuma das fontes descreve o papel de Rael Kertia nem uma arma de alma; a Wikipedia só traz o dublador e o TV Tropes só cita 'o nobre Kertia'.",
+   "correcao": {
+    "acao": "fonte-trocada",
+    "descricao": "fonte trocada para a página de TV Tropes dos Raizel Knights, que descreve Rael como irmão mais novo do líder do clã com parte da arma de alma"
+   }
+  },
+  {
+   "franquia": "noblesse",
+   "modulo": "personagens",
+   "id": "tao",
+   "afirmacao": "Tao · aliado",
+   "fontes": [
+    {
+     "id": "fandom-noblesse-temporadas",
+     "titulo": "Noblesse Wiki — temporadas e arcos",
+     "url": "https://noblesse.fandom.com/wiki/File:Volume4.jpg"
+    }
+   ],
+   "veredito": "parcial",
+   "nota": "A página do wiki cita Tao (em perigo com Takeo no Arco da Decisão), mas não fala em hacking.",
+   "correcao": {
+    "acao": "corrigida",
+    "descricao": "poder de hacking retirado: a fonte citada não o descreve"
+   }
+  },
+  {
+   "franquia": "noblesse",
+   "modulo": "regras",
+   "id": "custo",
+   "afirmacao": "o que o uso custa e que riscos traz → Rai entra em hibernação temporária depois de salvar Tao e Takeo, pondo-se em risco",
+   "fontes": [
+    {
+     "id": "fandom-noblesse-temporadas",
+     "titulo": "Noblesse Wiki — temporadas e arcos",
+     "url": "https://noblesse.fandom.com/wiki/File:Volume4.jpg"
+    }
+   ],
+   "veredito": "parcial",
+   "nota": "A página do wiki diz que Rai fica em hibernação temporária enquanto o trio treina, mas não diz que usar o poder o desgasta.",
+   "correcao": {
+    "acao": "corrigida",
+    "descricao": "resposta reescrita: Rai hiberna depois de salvar Tao e Takeo; tirada a ligação com o uso do poder"
+   }
+  },
+  {
+   "franquia": "noblesse",
+   "modulo": "regras",
+   "id": "divindades",
+   "afirmacao": "deuses ou seres superiores existem e intervêm? → não há deuses em cena na fonte",
+   "fontes": [
+    {
+     "id": "wp-noblesse",
+     "titulo": "Noblesse (manhwa) — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Noblesse_(manhwa)"
+    }
+   ],
+   "veredito": "parcial",
+   "nota": "A fonte não descreve deuses reais, mas diz que os Nobres foram adorados como deuses por várias culturas há milhares de anos.",
+   "correcao": {
+    "acao": "corrigida",
+    "descricao": "resposta trocada para: não há deuses em cena na fonte"
+   }
+  },
+  {
+   "franquia": "noblesse",
+   "modulo": "regras",
+   "id": "quem-pode",
+   "afirmacao": "quem pode usar e quem não pode → nobres e humanos modificados; os lobisomens aparecem sem descrição dos poderes",
+   "fontes": [
+    {
+     "id": "wp-noblesse",
+     "titulo": "Noblesse (manhwa) — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Noblesse_(manhwa)"
+    },
+    {
+     "id": "tvtropes-noblesse",
+     "titulo": "Noblesse — TV Tropes (personagens)",
+     "url": "https://tvtropes.org/pmwiki/pmwiki.php/Characters/NoblesseProtagonists"
+    }
+   ],
+   "veredito": "parcial",
+   "nota": "A Wikipedia descreve os poderes dos Nobres e o TV Tropes chama Frankenstein de humano modificado; os lobisomens são citados, mas nenhuma fonte descreve os poderes deles.",
+   "correcao": {
+    "acao": "corrigida",
+    "descricao": "resposta diz que os lobisomens aparecem sem descrição dos poderes"
+   }
+  },
+  {
+   "franquia": "danmachi",
+   "modulo": "eventos",
+   "id": "ev-artemis",
+   "afirmacao": "no filme, Antares usa Artemis como receptáculo, e Bell dá o golpe final",
+   "fontes": [
+    {
+     "id": "wp-danmachi-personagens",
+     "titulo": "List of Is It Wrong to Try to Pick Up Girls in a Dungeon? characters — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_Is_It_Wrong_to_Try_to_Pick_Up_Girls_in_a_Dungeon%3F_characters"
+    }
+   ],
+   "veredito": "parcial",
+   "nota": "A fonte diz que Antares capturou Artemis e a usou como receptáculo; Bell dá o golpe final no corpo dela para acabar com o sofrimento, e Antares é morto por Bell e os outros com a lança de Órion.",
+   "correcao": {
+    "acao": "corrigida",
+    "descricao": "texto trocado: Antares usa Artemis como receptáculo"
+   }
+  },
+  {
+   "franquia": "danmachi",
+   "modulo": "eventos",
+   "id": "ev-welf",
+   "afirmacao": "Welf entra na Familia de Hestia",
+   "fontes": [
+    {
+     "id": "wp-danmachi-personagens",
+     "titulo": "List of Is It Wrong to Try to Pick Up Girls in a Dungeon? characters — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_Is_It_Wrong_to_Try_to_Pick_Up_Girls_in_a_Dungeon%3F_characters"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "A fonte diz que Welf vira o armeiro pessoal de Bell e entra na Familia de Hestia."
+  },
+  {
+   "franquia": "danmachi",
+   "modulo": "eventos",
+   "id": "ev-lilly",
+   "afirmacao": "Bell salva Lilly de formigas assassinas e ela vira sua parceira",
+   "fontes": [
+    {
+     "id": "wp-danmachi-personagens",
+     "titulo": "List of Is It Wrong to Try to Pick Up Girls in a Dungeon? characters — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_Is_It_Wrong_to_Try_to_Pick_Up_Girls_in_a_Dungeon%3F_characters"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "A fonte diz que Bell salva Lilly de uma colônia de Killer Ants e que os dois se tornam parceiros oficiais."
+  },
+  {
+   "franquia": "danmachi",
+   "modulo": "personagens",
+   "id": "ganesha",
+   "afirmacao": "Ganesha · neutro",
+   "fontes": [
+    {
+     "id": "wp-danmachi-personagens",
+     "titulo": "List of Is It Wrong to Try to Pick Up Girls in a Dungeon? characters — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_Is_It_Wrong_to_Try_to_Pick_Up_Girls_in_a_Dungeon%3F_characters"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "Ganesha é o chefe da Ganesha Familia e líder não oficial da cidade, que organiza festivais como o Monsterphilia; papel neutro compatível."
+  },
+  {
+   "franquia": "danmachi",
+   "modulo": "personagens",
+   "id": "bete",
+   "afirmacao": "Bete Loga · neutro",
+   "fontes": [
+    {
+     "id": "wp-danmachi-personagens",
+     "titulo": "List of Is It Wrong to Try to Pick Up Girls in a Dungeon? characters — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_Is_It_Wrong_to_Try_to_Pick_Up_Girls_in_a_Dungeon%3F_characters"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "Bete é um homem-fera da Loki Familia que insulta Bell no começo e depois passa a respeitá-lo; papel neutro compatível."
+  },
+  {
+   "franquia": "danmachi",
+   "modulo": "personagens",
+   "id": "hephaistos",
+   "afirmacao": "Hephaistos · neutra · forja",
+   "fontes": [
+    {
+     "id": "wp-danmachi-personagens",
+     "titulo": "List of Is It Wrong to Try to Pick Up Girls in a Dungeon? characters — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_Is_It_Wrong_to_Try_to_Pick_Up_Girls_in_a_Dungeon%3F_characters"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "Hephaistos é chamada de 'Lord of the Forge', sua Familia é a maior produtora de armas e armaduras da cidade, e ela faz uma arma especial para Bell."
+  },
+  {
+   "franquia": "danmachi",
+   "modulo": "regras",
+   "id": "aquisicao",
+   "afirmacao": "como alguém obtém o poder (nasce com ele, treina, ganha, rouba, faz contrato, usa um aparelho) → entrando numa Familia e vencendo monstros mais fortes; grimórios ensinam magia, como o que deu Firebolt a Bell",
+   "fontes": [
+    {
+     "id": "wp-danmachi",
+     "titulo": "Is It Wrong to Try to Pick Up Girls in a Dungeon? — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Is_It_Wrong_to_Try_to_Pick_Up_Girls_in_a_Dungeon%3F"
+    },
+    {
+     "id": "wp-danmachi-personagens",
+     "titulo": "List of Is It Wrong to Try to Pick Up Girls in a Dungeon? characters — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_Is_It_Wrong_to_Try_to_Pick_Up_Girls_in_a_Dungeon%3F_characters"
+    }
+   ],
+   "veredito": "parcial",
+   "nota": "A fonte confirma a entrada numa Familia e que vencer monstros mais fortes sobe o nível; quanto aos grimórios, só cita o que Syr deixou para Bell aprender Firebolt, não uma regra geral.",
+   "correcao": {
+    "acao": "corrigida",
+    "descricao": "resposta completada com o grimório do Firebolt"
+   }
+  },
+  {
+   "franquia": "danmachi",
+   "modulo": "regras",
+   "id": "quem-pode",
+   "afirmacao": "quem pode usar e quem não pode → pessoas da cidade que entram na Familia de um deus",
+   "fontes": [
+    {
+     "id": "wp-danmachi",
+     "titulo": "Is It Wrong to Try to Pick Up Girls in a Dungeon? — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Is_It_Wrong_to_Try_to_Pick_Up_Girls_in_a_Dungeon%3F"
+    }
+   ],
+   "veredito": "parcial",
+   "nota": "A página diz que as Familias tiram seus membros da população da cidade, mas não diz quais são as condições para entrar nem que qualquer mortal pode.",
+   "correcao": {
+    "acao": "corrigida",
+    "descricao": "resposta trocada para pessoas da cidade que entram numa Familia"
+   }
+  },
+  {
+   "franquia": "danmachi",
+   "modulo": "regras",
+   "id": "especies",
+   "afirmacao": "que espécies ou povos inteligentes existem além dos humanos → humanos, deuses, elfos, anões, pallum, amazonas, homens-fera, monstros e Xenos",
+   "fontes": [
+    {
+     "id": "wp-danmachi",
+     "titulo": "Is It Wrong to Try to Pick Up Girls in a Dungeon? — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Is_It_Wrong_to_Try_to_Pick_Up_Girls_in_a_Dungeon%3F"
+    },
+    {
+     "id": "wp-danmachi-personagens",
+     "titulo": "List of Is It Wrong to Try to Pick Up Girls in a Dungeon? characters — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_Is_It_Wrong_to_Try_to_Pick_Up_Girls_in_a_Dungeon%3F_characters"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "A lista de personagens cita deuses, elfos, anões, pallum, amazonas, homens-fera, monstros, Xenos (monstros com inteligência humana) e humanos."
+  },
+  {
+   "franquia": "tokyo-ghoul",
+   "modulo": "eventos",
+   "id": "ev-jack",
+   "afirmacao": "Arima e Taishi Fura investigam a morte de um amigo de Taishi, que depois entra na CCG",
+   "fontes": [
+    {
+     "id": "wp-tokyo-ghoul",
+     "titulo": "Tokyo Ghoul — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Tokyo_Ghoul"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "A página diz que Arima e Taishi Fura se unem para investigar a morte de um amigo de Taishi, morto por um ghoul, e que Taishi depois segue o caminho de Arima e entra na CCG."
+  },
+  {
+   "franquia": "tokyo-ghoul",
+   "modulo": "eventos",
+   "id": "ev-ichika",
+   "afirmacao": "no epílogo, seis anos depois da derrota de Furuta, aparece Ichika, filha de Kaneki e Touka",
+   "fontes": [
+    {
+     "id": "wp-tokyo-ghoul-personagens",
+     "titulo": "List of Tokyo Ghoul characters — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_Tokyo_Ghoul_characters"
+    }
+   ],
+   "veredito": "parcial",
+   "nota": "A lista só diz que Ichika é filha de Ken Kaneki e Touka Kirishima e que aparece no epílogo, seis anos após Kaneki derrotar Furuta; não diz que os pais aparecem com ela.",
+   "correcao": {
+    "acao": "corrigida",
+    "descricao": "texto reescrito: o epílogo é seis anos depois da derrota de Furuta"
+   }
+  },
+  {
+   "franquia": "tokyo-ghoul",
+   "modulo": "eventos",
+   "id": "ev-root-a",
+   "afirmacao": "em √A, o anime segue uma história original em vez de adaptar o mangá",
+   "fontes": [
+    {
+     "id": "wp-tokyo-ghoul",
+     "titulo": "Tokyo Ghoul — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Tokyo_Ghoul"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "A página diz que a segunda temporada, Tokyo Ghoul √A, segue uma história original."
+  },
+  {
+   "franquia": "tokyo-ghoul",
+   "modulo": "personagens",
+   "id": "banjo",
+   "afirmacao": "Kazuichi Banjō · aliado",
+   "fontes": [
+    {
+     "id": "wp-tokyo-ghoul-personagens",
+     "titulo": "List of Tokyo Ghoul characters — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_Tokyo_Ghoul_characters"
+    }
+   ],
+   "veredito": "parcial",
+   "nota": "O nome está na lista: Banjō é um ghoul pacifista do 11º distrito que vira um dos aliados de Kaneki, ou seja, um aliado e não um neutro.",
+   "correcao": {
+    "acao": "corrigida",
+    "descricao": "papel trocado para aliado"
+   }
+  },
+  {
+   "franquia": "tokyo-ghoul",
+   "modulo": "personagens",
+   "id": "fura",
+   "afirmacao": "Taishi Fura · aliado",
+   "fontes": [
+    {
+     "id": "wp-tokyo-ghoul",
+     "titulo": "Tokyo Ghoul — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Tokyo_Ghoul"
+    },
+    {
+     "id": "wp-tokyo-ghoul-personagens",
+     "titulo": "List of Tokyo Ghoul characters — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_Tokyo_Ghoul_characters"
+    }
+   ],
+   "veredito": "parcial",
+   "nota": "As fontes dizem que Taishi Fura é investigador de primeira classe e o outro protagonista de Tokyo Ghoul: Jack, não um personagem neutro.",
+   "correcao": {
+    "acao": "corrigida",
+    "descricao": "papel trocado para aliado, com o traço de protagonista de Jack"
+   }
+  },
+  {
+   "franquia": "tokyo-ghoul",
+   "modulo": "personagens",
+   "id": "mado",
+   "afirmacao": "Kureo Mado · antagonista · quinque",
+   "fontes": [
+    {
+     "id": "wp-tokyo-ghoul-personagens",
+     "titulo": "List of Tokyo Ghoul characters — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_Tokyo_Ghoul_characters"
+    }
+   ],
+   "veredito": "parcial",
+   "nota": "A lista diz que Mado é investigador de primeira classe, mentor de Amon, impiedoso com ghouls e obcecado por quinques; não o apresenta como vilão nem diz com todas as letras que ele usa quinque.",
+   "correcao": {
+    "acao": "corrigida",
+    "descricao": "papel trocado para antagonista, com o traço de investigador obcecado por quinques"
+   }
+  },
+  {
+   "franquia": "tokyo-ghoul",
+   "modulo": "regras",
+   "id": "quem-pode",
+   "afirmacao": "quem pode usar e quem não pode → ghouls, meio-ghouls, Quinx e investigadores com quinque",
+   "fontes": [
+    {
+     "id": "wp-tokyo-ghoul",
+     "titulo": "Tokyo Ghoul — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Tokyo_Ghoul"
+    },
+    {
+     "id": "wp-tokyo-ghoul-personagens",
+     "titulo": "List of Tokyo Ghoul characters — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_Tokyo_Ghoul_characters"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "As fontes dizem que ghouls têm kagune, Kaneki ganha kagune ao virar meio-ghoul, os Quinx recebem kakuho de ghoul e formam kagune, e os investigadores usam quinques."
+  },
+  {
+   "franquia": "tokyo-ghoul",
+   "modulo": "regras",
+   "id": "custo",
+   "afirmacao": "o que o uso custa e que riscos traz → ghouls só se alimentam de carne humana",
+   "fontes": [
+    {
+     "id": "wp-tokyo-ghoul",
+     "titulo": "Tokyo Ghoul — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Tokyo_Ghoul"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "A página diz que ghouls só sobrevivem comendo carne humana (mas meio-ghouls natos também comem comida comum)."
+  },
+  {
+   "franquia": "tokyo-ghoul",
+   "modulo": "regras",
+   "id": "tecnologia",
+   "afirmacao": "o nível de tecnologia do mundo e como ela convive com o poder → a de hoje, com cirurgias experimentais e armas de kagune",
+   "fontes": [
+    {
+     "id": "wp-tokyo-ghoul",
+     "titulo": "Tokyo Ghoul — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Tokyo_Ghoul"
+    },
+    {
+     "id": "wp-tokyo-ghoul-personagens",
+     "titulo": "List of Tokyo Ghoul characters — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_Tokyo_Ghoul_characters"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "As fontes citam a cirurgia de Kanō que transformou Kaneki em meio-ghoul, o procedimento dos Quinx e as quinques feitas de kagune (por exemplo, Lantern e Narukami)."
+  },
+  {
+   "franquia": "frieren",
+   "modulo": "eventos",
+   "id": "ev-heiter",
+   "afirmacao": "Heiter pede a Frieren que ensine e cuide de Fern, órfã que ele adotou",
+   "fontes": [
+    {
+     "id": "wp-frieren",
+     "titulo": "Frieren — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Frieren"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "A fonte diz que Frieren aceita o pedido de Heiter para ensinar e cuidar de Fern, órfã que ele adotou."
+  },
+  {
+   "franquia": "frieren",
+   "modulo": "eventos",
+   "id": "ev-sein",
+   "afirmacao": "Sein, sacerdote de aldeia, se junta ao grupo",
+   "fontes": [
+    {
+     "id": "wp-frieren-personagens",
+     "titulo": "List of Frieren characters — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_Frieren_characters"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "A fonte diz que Sein é um sacerdote de aldeia que se junta ao grupo de Frieren."
+  },
+  {
+   "franquia": "frieren",
+   "modulo": "eventos",
+   "id": "ev-imperio",
+   "afirmacao": "no Império do Norte, Löwe, governador-geral, se revela Held dos Guerreiros das Sombras",
+   "fontes": [
+    {
+     "id": "wp-frieren-personagens",
+     "titulo": "List of Frieren characters — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_Frieren_characters"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "A fonte diz que Löwe é governador-geral de Lorbeer, território mais ao norte do Império, e na verdade é Held, Guerreiro das Sombras a serviço do Império do Norte."
+  },
+  {
+   "franquia": "frieren",
+   "modulo": "personagens",
+   "id": "denken",
+   "afirmacao": "Denken · rival · magia",
+   "fontes": [
+    {
+     "id": "wp-frieren-personagens",
+     "titulo": "List of Frieren characters — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_Frieren_characters"
+    }
+   ],
+   "veredito": "parcial",
+   "nota": "A fonte diz que Denken é mago veterano e mago da corte; ele desafia Frieren no exame, perde e se inspira nela, sem ser descrito como aliado.",
+   "correcao": {
+    "acao": "corrigida",
+    "descricao": "papel trocado para rival"
+   }
+  },
+  {
+   "franquia": "frieren",
+   "modulo": "personagens",
+   "id": "heiter",
+   "afirmacao": "Heiter · aliado · magia sacerdotal",
+   "fontes": [
+    {
+     "id": "wp-frieren",
+     "titulo": "Frieren — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Frieren"
+    },
+    {
+     "id": "wp-frieren-personagens",
+     "titulo": "List of Frieren characters — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_Frieren_characters"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "As fontes dizem que Heiter é o sacerdote humano do grupo do herói, que adotou Fern; aliado e magia sacerdotal são compatíveis."
+  },
+  {
+   "franquia": "frieren",
+   "modulo": "personagens",
+   "id": "stoltz",
+   "afirmacao": "Stoltz · família",
+   "fontes": [
+    {
+     "id": "wp-frieren-personagens",
+     "titulo": "List of Frieren characters — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_Frieren_characters"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "A fonte diz que Stoltz é o irmão mais velho de Stark."
+  },
+  {
+   "franquia": "frieren",
+   "modulo": "regras",
+   "id": "heranca",
+   "afirmacao": "se o poder passa de pais para filhos ou por linhagem → não há poder herdado na fonte; o saber passa de mestre a aprendiz, de Flamme a Frieren e a Fern",
+   "fontes": [
+    {
+     "id": "wp-frieren-personagens",
+     "titulo": "List of Frieren characters — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_Frieren_characters"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "A fonte não fala em magia herdada e descreve o ensino de mestre a aprendiz: Flamme ensinou Frieren, que depois ensinou Fern."
+  },
+  {
+   "franquia": "frieren",
+   "modulo": "regras",
+   "id": "custo",
+   "afirmacao": "o que o uso custa e que riscos traz → a fonte não descreve custo formal da magia",
+   "fontes": [
+    {
+     "id": "wp-frieren",
+     "titulo": "Frieren — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Frieren"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "A página principal não descreve custo de usar magia."
+  },
+  {
+   "franquia": "frieren",
+   "modulo": "regras",
+   "id": "aquisicao",
+   "afirmacao": "como alguém obtém o poder (nasce com ele, treina, ganha, rouba, faz contrato, usa um aparelho) → por estudo e treino com mestres; a Associação Mágica Continental promove magos no exame de primeira classe, a critério de Serie",
+   "fontes": [
+    {
+     "id": "wp-frieren-personagens",
+     "titulo": "List of Frieren characters — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_Frieren_characters"
+    }
+   ],
+   "veredito": "parcial",
+   "nota": "A fonte mostra a magia aprendida por estudo e cita a Associação Continental de Magia criada por Serie, mas as promoções a primeira classe são decididas por Serie com base em julgamento instintivo, não por nota de exame.",
+   "correcao": {
+    "acao": "corrigida",
+    "descricao": "resposta completada com o exame de primeira classe a critério de Serie"
+   }
+  },
+  {
+   "franquia": "fairy-tail",
+   "modulo": "eventos",
+   "id": "ev-phantom",
+   "afirmacao": "a guilda Phantom Lord ataca a Fairy Tail; Elfman resgata Mirajane",
+   "fontes": [
+    {
+     "id": "wp-fairy-tail-personagens",
+     "titulo": "List of Fairy Tail characters — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_Fairy_Tail_characters"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "A fonte diz que Elfman domina sua forma Beast Soul para resgatar Mirajane da Phantom Lord."
+  },
+  {
+   "franquia": "fairy-tail",
+   "modulo": "eventos",
+   "id": "ev-alvarez",
+   "afirmacao": "o Império Alvarez de Zeref ataca Fiore",
+   "fontes": [
+    {
+     "id": "wp-fairy-tail",
+     "titulo": "Fairy Tail — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Fairy_Tail"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "A fonte diz que Fiore é invadida pelo Império Alvarez, nação militar governada por Zeref."
+  },
+  {
+   "franquia": "fairy-tail",
+   "modulo": "eventos",
+   "id": "ev-oracion",
+   "afirmacao": "na luta contra a Oración Seis, revela-se que Angel matou Karen Lilica no passado",
+   "fontes": [
+    {
+     "id": "wp-fairy-tail-personagens",
+     "titulo": "List of Fairy Tail characters — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_Fairy_Tail_characters"
+    }
+   ],
+   "veredito": "parcial",
+   "nota": "A fonte diz que Karen foi morta por Angel, da Oración Seis, depois que Loke se recusou a acompanhá-la numa missão; foi no passado, não durante a luta contra a Oración Seis.",
+   "correcao": {
+    "acao": "corrigida",
+    "descricao": "texto trocado: a morte de Karen é revelada, não acontece na luta"
+   }
+  },
+  {
+   "franquia": "fairy-tail",
+   "modulo": "personagens",
+   "id": "warren",
+   "afirmacao": "Warren Rocko · aliado · telepatia",
+   "fontes": [
+    {
+     "id": "wp-fairy-tail-personagens",
+     "titulo": "List of Fairy Tail characters — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_Fairy_Tail_characters"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "A fonte cita Warren Rocko como membro telepata da guilda, amigo de Max Alors."
+  },
+  {
+   "franquia": "fairy-tail",
+   "modulo": "personagens",
+   "id": "acnologia",
+   "afirmacao": "Acnologia · antagonista · imunidade à magia",
+   "fontes": [
+    {
+     "id": "wp-fairy-tail-personagens",
+     "titulo": "List of Fairy Tail characters — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_Fairy_Tail_characters"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "A fonte chama Acnologia de 'Rei Dragão' e diz que ele não tem traço elemental de Dragon Slayer, o que lhe dá imunidade a toda magia."
+  },
+  {
+   "franquia": "fairy-tail",
+   "modulo": "personagens",
+   "id": "igneel",
+   "afirmacao": "Igneel · aliado · fogo de dragão",
+   "fontes": [
+    {
+     "id": "wp-fairy-tail-personagens",
+     "titulo": "List of Fairy Tail characters — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_Fairy_Tail_characters"
+    }
+   ],
+   "veredito": "parcial",
+   "nota": "A fonte diz que o dragão Igneel criou Natsu para ser Dragon Slayer (Natsu usa magia de Dragon Slayer de fogo) e morre lutando contra Acnologia, mas não descreve o próprio Igneel usando fogo.",
+   "correcao": {
+    "acao": "corrigida",
+    "descricao": "traço completado com o ensino da magia de Caçador de Dragão a Natsu"
+   }
+  },
+  {
+   "franquia": "fairy-tail",
+   "modulo": "regras",
+   "id": "tempo-e-dimensoes",
+   "afirmacao": "viagem no tempo, outros mundos, dimensões ou multiverso: existem e como funcionam → há o mundo paralelo de Edolas e o mundo dos espíritos; a Fairy Sphere para o tempo do grupo por sete anos",
+   "fontes": [
+    {
+     "id": "wp-fairy-tail",
+     "titulo": "Fairy Tail — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Fairy_Tail"
+    },
+    {
+     "id": "wp-fairy-tail-personagens",
+     "titulo": "List of Fairy Tail characters — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_Fairy_Tail_characters"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "A lista de personagens cita o universo paralelo de Edolas e o mundo dos espíritos celestiais; a página principal diz que a Fairy Sphere deixa o grupo sete anos em animação suspensa."
+  },
+  {
+   "franquia": "fairy-tail",
+   "modulo": "regras",
+   "id": "quem-pode",
+   "afirmacao": "quem pode usar e quem não pode → magos, Caçadores de Dragão, Exceed, espíritos celestiais e demônios",
+   "fontes": [
+    {
+     "id": "wp-fairy-tail-personagens",
+     "titulo": "List of Fairy Tail characters — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_Fairy_Tail_characters"
+    }
+   ],
+   "veredito": "parcial",
+   "nota": "A fonte cita magos profissionais, Dragon Slayers, Exceed (Aera), espíritos celestiais e demônios, mas não diz que os próprios dragões usam magia.",
+   "correcao": {
+    "acao": "corrigida",
+    "descricao": "resposta trocada para magos, Caçadores de Dragão, Exceed, espíritos celestiais e demônios"
+   }
+  },
+  {
+   "franquia": "fairy-tail",
+   "modulo": "regras",
+   "id": "heranca",
+   "afirmacao": "se o poder passa de pais para filhos ou por linhagem → Gray herda a magia de Silver; Laxus é neto de Makarov",
+   "fontes": [
+    {
+     "id": "wp-fairy-tail-personagens",
+     "titulo": "List of Fairy Tail characters — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_Fairy_Tail_characters"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "A fonte diz que Gray herda a magia Ice Demon Slayer do pai, Silver, e que Laxus é neto de Makarov."
+  },
+  {
+   "franquia": "freezing",
+   "modulo": "eventos",
+   "id": "ev-arcadia",
+   "afirmacao": "Arcadia 01 desperta da estase em resposta ao poder do irmão",
+   "fontes": [
+    {
+     "id": "wp-freezing",
+     "titulo": "Freezing (manga) — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Freezing_(manga)"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "A fonte diz que Arcadia 01 desperta da estase em resposta ao poder despertado do irmão."
+  },
+  {
+   "franquia": "freezing",
+   "modulo": "eventos",
+   "id": "ev-freezing",
+   "afirmacao": "o poder de freezing de Kazuya derrota as Pandoras Lendárias transformadas",
+   "fontes": [
+    {
+     "id": "wp-freezing",
+     "titulo": "Freezing (manga) — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Freezing_(manga)"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "A fonte diz que algumas Pandoras Lendárias viram Novas por causa do anti-freezing dos Busters e são derrotadas pelo freezing especial de Kazuya."
+  },
+  {
+   "franquia": "freezing",
+   "modulo": "eventos",
+   "id": "ev-nova-lab",
+   "afirmacao": "Novas atacam o laboratório subterrâneo da escola e a rivalidade é posta de lado",
+   "fontes": [
+    {
+     "id": "wp-freezing",
+     "titulo": "Freezing (manga) — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Freezing_(manga)"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "A fonte diz que a rivalidade é posta de lado quando os Novas atacam a escola para chegar ao laboratório subterrâneo."
+  },
+  {
+   "franquia": "freezing",
+   "modulo": "personagens",
+   "id": "chiffon",
+   "afirmacao": "Chiffon Fairchild · neutra",
+   "fontes": [
+    {
+     "id": "wp-freezing",
+     "titulo": "Freezing (manga) — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Freezing_(manga)"
+    }
+   ],
+   "veredito": "parcial",
+   "nota": "A fonte apresenta Chiffon Fairchild como protagonista de First Chronicle em West Genetics, mas não define papel neutro nem cita os Estigmas dela.",
+   "correcao": {
+    "acao": "corrigida",
+    "descricao": "poder retirado: a fonte não cita Estigmas para ela"
+   }
+  },
+  {
+   "franquia": "freezing",
+   "modulo": "personagens",
+   "id": "rana",
+   "afirmacao": "Rana Linchen · rival",
+   "fontes": [
+    {
+     "id": "wp-freezing",
+     "titulo": "Freezing (manga) — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Freezing_(manga)"
+    }
+   ],
+   "veredito": "parcial",
+   "nota": "A fonte diz que Rana Linchen é uma rival amorosa, mas não cita os Estigmas dela (só diz que Pandoras usam Estigmas).",
+   "correcao": {
+    "acao": "corrigida",
+    "descricao": "poder retirado: a fonte não cita Estigmas para ela"
+   }
+  },
+  {
+   "franquia": "freezing",
+   "modulo": "personagens",
+   "id": "elize",
+   "afirmacao": "Elize Schmitz · neutra",
+   "fontes": [
+    {
+     "id": "wp-freezing",
+     "titulo": "Freezing (manga) — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Freezing_(manga)"
+    }
+   ],
+   "veredito": "parcial",
+   "nota": "A fonte só cita Elize Schmitz como colega de Kazuha Aoi em Zero, sem definir papel.",
+   "correcao": {
+    "acao": "corrigida",
+    "descricao": "traço trocado para companheira de Kazuha Aoi em Zero"
+   }
+  },
+  {
+   "franquia": "freezing",
+   "modulo": "regras",
+   "id": "limites",
+   "afirmacao": "o que o poder não pode fazer; fraquezas e regras que o contêm → o anti-freezing dos Busters faz algumas Pandoras Lendárias virarem Novas",
+   "fontes": [
+    {
+     "id": "wp-freezing",
+     "titulo": "Freezing (manga) — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Freezing_(manga)"
+    }
+   ],
+   "veredito": "parcial",
+   "nota": "A fonte diz que o anti-freezing dos Busters faz algumas Pandoras Lendárias virarem Novas, não que afete as Pandoras em geral.",
+   "correcao": {
+    "acao": "corrigida",
+    "descricao": "resposta trocada para o que a fonte diz: o anti-freezing fez Pandoras Lendárias virarem Novas"
+   }
+  },
+  {
+   "franquia": "freezing",
+   "modulo": "regras",
+   "id": "tempo-e-dimensoes",
+   "afirmacao": "viagem no tempo, outros mundos, dimensões ou multiverso: existem e como funcionam → os Nova vêm de Elca, outro mundo que pode estar ligado diretamente à Terra",
+   "fontes": [
+    {
+     "id": "wp-freezing",
+     "titulo": "Freezing (manga) — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Freezing_(manga)"
+    }
+   ],
+   "veredito": "parcial",
+   "nota": "A fonte diz que Elca é o mundo de onde vêm os Novas e que pode haver uma ligação direta entre os dois mundos (não afirma a ligação).",
+   "correcao": {
+    "acao": "corrigida",
+    "descricao": "a ligação entre Elca e a Terra passou a ser só possível, como na fonte"
+   }
+  },
+  {
+   "franquia": "freezing",
+   "modulo": "regras",
+   "id": "heranca",
+   "afirmacao": "se o poder passa de pais para filhos ou por linhagem → a família Aoi está ligada ao projeto: as Pandoras Lendárias são tias de Kazuya",
+   "fontes": [
+    {
+     "id": "wp-freezing",
+     "titulo": "Freezing (manga) — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Freezing_(manga)"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "A fonte diz que Kazuya descobre as ligações da família com Pandoras e Novas e que as Pandoras Lendárias são tias dele."
+  },
+  {
+   "franquia": "solo-leveling",
+   "modulo": "eventos",
+   "id": "ev-ashborn",
+   "afirmacao": "Ashborn é traído pelos Monarcas, mata Baran em retaliação e perde quase todo o exército",
+   "fontes": [
+    {
+     "id": "fandom-solo-leveling-monarcas",
+     "titulo": "Monarchs — Solo Leveling Wiki",
+     "url": "https://solo-leveling.fandom.com/wiki/Monarchs"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "A wiki diz que Rakan e Baran traíram e emboscaram Ashborn, que ele matou Baran em retaliação e que o exército de sombras dele foi quase aniquilado."
+  },
+  {
+   "franquia": "solo-leveling",
+   "modulo": "eventos",
+   "id": "ev-rei-formiga",
+   "afirmacao": "Jin-woo domina o Rei Formiga e suas sombras limpam a ilha",
+   "fontes": [
+    {
+     "id": "sportskeeda-solo-leveling-jeju",
+     "titulo": "What is Jeju Island arc? — Sportskeeda",
+     "url": "https://sportskeeda.com/anime/what-jeju-island-arc-everything-know-sung-jinwoo-s-next-ordeal-solo-leveling"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "A matéria diz que Jinwoo vence o Rei Formiga, que é revivido e entra no Exército de Sombras, e que as sombras derrotam as formigas restantes."
+  },
+  {
+   "franquia": "solo-leveling",
+   "modulo": "eventos",
+   "id": "ev-ultima-taca",
+   "afirmacao": "Jin-woo pede para usar a Taça da Reencarnação uma última vez e cria uma nova linha do tempo",
+   "fontes": [
+    {
+     "id": "wp-solo-leveling",
+     "titulo": "Solo Leveling — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Solo_Leveling"
+    },
+    {
+     "id": "sportskeeda-solo-leveling-177",
+     "titulo": "Solo Leveling 177 — Sportskeeda",
+     "url": "https://sportskeeda.com/anime/solo-leveling-177-a-thrilling-conclusion-jinwoo-vs-antares-read"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "A Sportskeeda diz que Jinwoo pede para usar a Taça da Reencarnação uma última vez e que o tempo volta 10 anos; a Wikipedia diz que ele usa a taça para criar uma nova linha do tempo."
+  },
+  {
+   "franquia": "solo-leveling",
+   "modulo": "personagens",
+   "id": "fragmento",
+   "afirmacao": "o Fragmento Mais Brilhante da Luminosidade · aliado",
+   "fontes": [
+    {
+     "id": "sportskeeda-solo-leveling-177",
+     "titulo": "Solo Leveling 177 — Sportskeeda",
+     "url": "https://sportskeeda.com/anime/solo-leveling-177-a-thrilling-conclusion-jinwoo-vs-antares-read"
+    }
+   ],
+   "veredito": "parcial",
+   "nota": "A matéria diz que o Fragmento Mais Brilhante da Luminosidade é o líder dos Governantes e agradece a Jinwoo por tudo, o que o põe mais como aliado do que como neutro.",
+   "correcao": {
+    "acao": "corrigida",
+    "descricao": "papel trocado para aliado"
+   }
+  },
+  {
+   "franquia": "solo-leveling",
+   "modulo": "personagens",
+   "id": "liu",
+   "afirmacao": "Liu Zhigang · neutro",
+   "fontes": [
+    {
+     "id": "wp-solo-leveling",
+     "titulo": "Solo Leveling — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Solo_Leveling"
+    },
+    {
+     "id": "sportskeeda-solo-leveling-177",
+     "titulo": "Solo Leveling 177 — Sportskeeda",
+     "url": "https://sportskeeda.com/anime/solo-leveling-177-a-thrilling-conclusion-jinwoo-vs-antares-read"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "As fontes o descrevem como o caçador mais forte da China e receptáculo humano dos Governantes, que ajuda Jinwoo a abrir um portal; o papel neutro é compatível."
+  },
+  {
+   "franquia": "solo-leveling",
+   "modulo": "personagens",
+   "id": "ma",
+   "afirmacao": "Ma Dong-wook · neutro",
+   "fontes": [
+    {
+     "id": "wp-solo-leveling",
+     "titulo": "Solo Leveling — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Solo_Leveling"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "A Wikipedia o descreve como caçador rank S coreano, do tipo tanque, especialista em gigantificação e mestre da guilda Fame; o papel neutro é compatível."
+  },
+  {
+   "franquia": "solo-leveling",
+   "modulo": "regras",
+   "id": "especies",
+   "afirmacao": "que espécies ou povos inteligentes existem além dos humanos → humanos e despertos, Monarcas, Governantes e soldados de sombra; monstros como as formigas de Jeju são feras ligadas aos Monarcas",
+   "fontes": [
+    {
+     "id": "wp-solo-leveling",
+     "titulo": "Solo Leveling — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Solo_Leveling"
+    },
+    {
+     "id": "fandom-solo-leveling-monarcas",
+     "titulo": "Monarchs — Solo Leveling Wiki",
+     "url": "https://solo-leveling.fandom.com/wiki/Monarchs"
+    }
+   ],
+   "veredito": "parcial",
+   "nota": "As fontes citam caçadores (humanos com poderes), Monarcas, Governantes, os Itarim e soldados de sombra que falam (só os de patente alta); os monstros não são descritos como inteligentes, e o Rei Formiga é uma fera rank S.",
+   "correcao": {
+    "acao": "corrigida",
+    "descricao": "resposta reescrita: as formigas de Jeju são feras ligadas aos Monarcas"
+   }
+  },
+  {
+   "franquia": "solo-leveling",
+   "modulo": "regras",
+   "id": "quem-pode",
+   "afirmacao": "quem pode usar e quem não pode → despertos, Monarcas, Governantes e seus receptáculos",
+   "fontes": [
+    {
+     "id": "wp-solo-leveling",
+     "titulo": "Solo Leveling — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Solo_Leveling"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "A Wikipedia diz que os caçadores têm poderes sobrenaturais, os Governantes usam a Autoridade do Governante, os receptáculos são humanos possuídos por Governantes e os Monarcas são bem mais fortes que os caçadores."
+  },
+  {
+   "franquia": "solo-leveling",
+   "modulo": "regras",
+   "id": "tecnologia",
+   "afirmacao": "o nível de tecnologia do mundo e como ela convive com o poder → sem tecnologia especial descrita na fonte, que não diz a época do mundo",
+   "fontes": [
+    {
+     "id": "wp-solo-leveling",
+     "titulo": "Solo Leveling — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Solo_Leveling"
+    }
+   ],
+   "veredito": "parcial",
+   "nota": "A Wikipedia não descreve tecnologia especial (cita portais, masmorras, o Sistema e armas mágicas), mas também não diz que a época é a atual.",
+   "correcao": {
+    "acao": "corrigida",
+    "descricao": "resposta não afirma mais a época do mundo"
+   }
+  },
+  {
+   "franquia": "one-punch-man",
+   "modulo": "eventos",
+   "id": "ev-ninho",
+   "afirmacao": "os heróis da Associação invadem a sede da Associação de Monstros; Tatsumaki mata Orochi",
+   "fontes": [
+    {
+     "id": "wp-one-punch-man-personagens",
+     "titulo": "List of One-Punch Man characters — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_One-Punch_Man_characters"
+    }
+   ],
+   "veredito": "parcial",
+   "nota": "A lista fala do ataque da Associação de Heróis à sede da Associação dos Monstros e diz que Orochi é morto por Tornado (Tatsumaki); não diz que foram os heróis de classe S que invadiram.",
+   "correcao": {
+    "acao": "corrigida",
+    "descricao": "texto trocado: os heróis da Associação, não só os de classe S, invadem a sede da Associação de Monstros"
+   }
+  },
+  {
+   "franquia": "one-punch-man",
+   "modulo": "eventos",
+   "id": "ev-evolucao",
+   "afirmacao": "Saitama derrota a Casa da Evolução; Carnage Kabuto morre e Dr. Genus passa a vender takoyaki",
+   "fontes": [
+    {
+     "id": "wp-one-punch-man-personagens",
+     "titulo": "List of One-Punch Man characters — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_One-Punch_Man_characters"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "A lista diz que Carnage Kabuto foi morto por Saitama e que, depois de serem derrotados por Saitama, Genus e Armored Gorilla abrem uma barraca de takoyaki."
+  },
+  {
+   "franquia": "one-punch-man",
+   "modulo": "eventos",
+   "id": "ev-genos",
+   "afirmacao": "Genos vira discípulo de Saitama",
+   "fontes": [
+    {
+     "id": "wp-one-punch-man-personagens",
+     "titulo": "List of One-Punch Man characters — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_One-Punch_Man_characters"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "A lista diz que Genos vira discípulo de Saitama depois de vê-lo vencer a Mosquito Girl com facilidade."
+  },
+  {
+   "franquia": "one-punch-man",
+   "modulo": "personagens",
+   "id": "gorila",
+   "afirmacao": "Armored Gorilla · neutro",
+   "fontes": [
+    {
+     "id": "wp-one-punch-man-personagens",
+     "titulo": "List of One-Punch Man characters — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_One-Punch_Man_characters"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "A lista diz que é um gorila ciborgue da Casa da Evolução que se rende a Genos, passa informações e depois abre uma barraca de takoyaki com Genus; o papel neutro é compatível com esse ex-inimigo."
+  },
+  {
+   "franquia": "one-punch-man",
+   "modulo": "personagens",
+   "id": "king",
+   "afirmacao": "King · aliado",
+   "fontes": [
+    {
+     "id": "wp-one-punch-man-personagens",
+     "titulo": "List of One-Punch Man characters — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_One-Punch_Man_characters"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "A lista diz que King é herói de classe S sem superpoderes e que ele e Saitama ficam amigos."
+  },
+  {
+   "franquia": "one-punch-man",
+   "modulo": "personagens",
+   "id": "phoenix",
+   "afirmacao": "Phoenix Man · vilão",
+   "fontes": [
+    {
+     "id": "wp-one-punch-man-personagens",
+     "titulo": "List of One-Punch Man characters — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_One-Punch_Man_characters"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "A lista diz que Phoenix Man é um Ser Misterioso e membro da Associação dos Monstros, onde serve de intermediário."
+  },
+  {
+   "franquia": "one-punch-man",
+   "modulo": "regras",
+   "id": "custo",
+   "afirmacao": "o que o uso custa e que riscos traz → quem aceita o poder de Deus ganha força em troca de lealdade; o contato com partes de Deus transforma à força em monstro",
+   "fontes": [
+    {
+     "id": "wp-one-punch-man-personagens",
+     "titulo": "List of One-Punch Man characters — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_One-Punch_Man_characters"
+    }
+   ],
+   "veredito": "parcial",
+   "nota": "A lista diz que quem aceita o poder de Deus recebe um grande aumento de força em troca de lealdade, e que tocar partes do corpo de Deus transforma à força em monstro (como com Garo).",
+   "correcao": {
+    "acao": "corrigida",
+    "descricao": "resposta completada com a troca de força por lealdade, como na fonte"
+   }
+  },
+  {
+   "franquia": "one-punch-man",
+   "modulo": "regras",
+   "id": "fonte-do-poder",
+   "afirmacao": "de onde vem o poder ou a habilidade especial → treino, poderes de esper, peças de ciborgue, experimentos e o poder dado por Deus",
+   "fontes": [
+    {
+     "id": "wp-one-punch-man",
+     "titulo": "One-Punch Man — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/One-Punch_Man"
+    },
+    {
+     "id": "wp-one-punch-man-personagens",
+     "titulo": "List of One-Punch Man characters — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_One-Punch_Man_characters"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "As fontes citam o treino de Saitama, as espers Tatsumaki e Fubuki com poder psíquico inato, Genos reconstruído como ciborgue, Zombieman como ex-cobaia da Casa da Evolução e o poder dado por Deus."
+  },
+  {
+   "franquia": "one-punch-man",
+   "modulo": "regras",
+   "id": "heranca",
+   "afirmacao": "se o poder passa de pais para filhos ou por linhagem → Tatsumaki e Fubuki são irmãs espers; Blue é filho de Blast",
+   "fontes": [
+    {
+     "id": "wp-one-punch-man-personagens",
+     "titulo": "List of One-Punch Man characters — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_One-Punch_Man_characters"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "A lista diz que Tatsumaki e Fubuki são irmãs (mas é incoerente sobre qual é a mais velha), ambas espers, e que Blue é filho de Blast e Maya."
+  }
+ ]
+}

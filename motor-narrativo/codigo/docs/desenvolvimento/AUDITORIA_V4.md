@@ -877,3 +877,66 @@ Módulos fora do caminho da geração (usados pela análise de texto do site, pe
 | CC-H03 | Relatório final de cobertura (níveis A, B, C e R) das cinco franquias, com as lacunas | undefined | concluida |
 | CC-H04 | Manual do autor atualizado: jogos de luta e mangás de artes marciais | undefined | concluida |
 | CC-H05 | Encerrar o programa CC: IDs, dependências e evidências reconciliados, nenhuma afirmação sem fonte | undefined | concluida |
+| CD-A01 | Triagem da lista de 38: quais já estão na base, com que nível, e quais faltam (com os nomes equivalentes, como Boku no Hero = my-hero-academia) | undefined | concluida |
+| CD-D01 | Núcleo canônico de To Love-Ru (mangá (To Love-Ru e To Love-Ru Darkness) como continuidade principal, animes e OVAs; conteúdo ecchi com estudantes: só fatos de enredo) | undefined | concluida |
+| CD-D02 | Núcleo canônico de Black Lagoon (mangá de Rei Hiroe (principal), anime de 2006, The Second Barrage e Roberta's Blood Trail) | undefined | concluida |
+| CD-D03 | Núcleo canônico de Black Cat (mangá de Kentaro Yabuki (principal) e anime de 2005, que diverge) | undefined | concluida |
+| CD-D04 | Núcleo canônico de Dance in the Vampire Bund (mangá de Nozomu Tamaki (principal), anime de 2010 e continuações (Age of Scarlet Order, Secret Chronicles); só fatos de enredo) | undefined | concluida |
+| CD-D05 | Núcleo canônico de Ghost in the Shell (mangá de Masamune Shirow (principal), filmes de Oshii, Stand Alone Complex, Arise, SAC_2045 e o filme live-action, cada um como continuidade) | undefined | concluida |
+| CD-D06 | Núcleo canônico de KonoSuba (light novel de Natsume Akatsuki (principal), mangá, anime, filme Legend of Crimson e spin-offs) | undefined | concluida |
+| CD-D07 | Núcleo canônico de Noblesse (webtoon de Son Jeho e Lee Kwangsu (principal), anime de 2020 e ONAs) | undefined | concluida |
+| CD-D08 | Núcleo canônico de DanMachi (light novel de Fujino Ōmori (principal), Sword Oratoria e os animes) | undefined | concluida |
+| CD-D09 | Núcleo canônico de Tokyo Ghoul (mangá de Sui Ishida (Tokyo Ghoul e :re, principal), anime com √A divergente e filmes live-action) | undefined | concluida |
+| CD-D10 | Núcleo canônico de Frieren (mangá de Kanehito Yamada e Tsukasa Abe (principal) e anime) | undefined | concluida |
+| CD-D11 | Núcleo canônico de Fairy Tail (mangá de Hiro Mashima (principal), anime, filmes e 100 Years Quest) | undefined | concluida |
+| CD-D12 | Núcleo canônico de Freezing (manhwa de Dall-Young Lim e Kwang-Hyun Kim (principal) e anime; só fatos de enredo) | undefined | concluida |
+| CD-D13 | Núcleo canônico de Solo Leveling (web novel de Chugong (principal), webtoon, anime e Ragnarok) | undefined | concluida |
+| CD-D14 | Núcleo canônico de One Punch Man (webcomic de ONE e mangá de Yusuke Murata (principal) e anime) | undefined | concluida |
+| CD-E01 | Aprofundar To Love-Ru: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | concluida |
+| CD-E02 | Aprofundar Black Lagoon: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | concluida |
+| CD-E03 | Aprofundar Black Cat: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | concluida |
+| CD-E04 | Aprofundar Dance in the Vampire Bund: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | concluida |
+| CD-E05 | Aprofundar Ghost in the Shell: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | concluida |
+| CD-E06 | Aprofundar KonoSuba: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | concluida |
+| CD-E07 | Aprofundar Noblesse: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | concluida |
+| CD-E08 | Aprofundar DanMachi: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | concluida |
+| CD-E09 | Aprofundar Tokyo Ghoul: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | concluida |
+| CD-E10 | Aprofundar Frieren: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | concluida |
+| CD-E11 | Aprofundar Fairy Tail: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | concluida |
+| CD-E12 | Aprofundar Freezing: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | concluida |
+| CD-E13 | Aprofundar Solo Leveling: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | concluida |
+| CD-E14 | Aprofundar One Punch Man: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | concluida |
+| CD-M01 | Revisar prison-school: todas as mídias (mangá, anime, filmes, novels, jogos) como continuidades, pelo menos três fontes e as 12 regras do mundo | undefined | concluida |
+| CD-M02 | Revisar chobits: todas as mídias (mangá, anime, filmes, novels, jogos) como continuidades, pelo menos três fontes e as 12 regras do mundo | undefined | concluida |
+| CD-M03 | Revisar kenichi: todas as mídias (mangá, anime, filmes, novels, jogos) como continuidades, pelo menos três fontes e as 12 regras do mundo | undefined | concluida |
+| CD-M04 | Revisar pokemon: todas as mídias (mangá, anime, filmes, novels, jogos) como continuidades, pelo menos três fontes e as 12 regras do mundo | undefined | concluida |
+| CD-M05 | Revisar sekirei: todas as mídias (mangá, anime, filmes, novels, jogos) como continuidades, pelo menos três fontes e as 12 regras do mundo | undefined | concluida |
+| CD-M06 | Revisar spy-x-family: todas as mídias (mangá, anime, filmes, novels, jogos) como continuidades, pelo menos três fontes e as 12 regras do mundo | undefined | concluida |
+| CD-M07 | Revisar hells-paradise: todas as mídias (mangá, anime, filmes, novels, jogos) como continuidades, pelo menos três fontes e as 12 regras do mundo | undefined | concluida |
+| CD-M08 | Revisar cowboy-bebop: todas as mídias (mangá, anime, filmes, novels, jogos) como continuidades, pelo menos três fontes e as 12 regras do mundo | undefined | concluida |
+| CD-M09 | Revisar rosario-vampire: todas as mídias (mangá, anime, filmes, novels, jogos) como continuidades, pelo menos três fontes e as 12 regras do mundo | undefined | concluida |
+| CD-M10 | Revisar hunter-x-hunter: todas as mídias (mangá, anime, filmes, novels, jogos) como continuidades, pelo menos três fontes e as 12 regras do mundo | undefined | concluida |
+| CD-M11 | Revisar akame-ga-kill: todas as mídias (mangá, anime, filmes, novels, jogos) como continuidades, pelo menos três fontes e as 12 regras do mundo | undefined | concluida |
+| CD-M12 | Revisar fullmetal-alchemist: todas as mídias (mangá, anime, filmes, novels, jogos) como continuidades, pelo menos três fontes e as 12 regras do mundo | undefined | concluida |
+| CD-M13 | Revisar my-hero-academia: todas as mídias (mangá, anime, filmes, novels, jogos) como continuidades, pelo menos três fontes e as 12 regras do mundo | undefined | concluida |
+| CD-M14 | Revisar code-geass: todas as mídias (mangá, anime, filmes, novels, jogos) como continuidades, pelo menos três fontes e as 12 regras do mundo | undefined | concluida |
+| CD-M15 | Revisar mushoku-tensei: todas as mídias (mangá, anime, filmes, novels, jogos) como continuidades, pelo menos três fontes e as 12 regras do mundo | undefined | concluida |
+| CD-M16 | Revisar jujutsu-kaisen: todas as mídias (mangá, anime, filmes, novels, jogos) como continuidades, pelo menos três fontes e as 12 regras do mundo | undefined | concluida |
+| CD-M17 | Revisar magi: todas as mídias (mangá, anime, filmes, novels, jogos) como continuidades, pelo menos três fontes e as 12 regras do mundo | undefined | concluida |
+| CD-M18 | Revisar one-piece: todas as mídias (mangá, anime, filmes, novels, jogos) como continuidades, pelo menos três fontes e as 12 regras do mundo | undefined | concluida |
+| CD-M19 | Revisar evangelion: todas as mídias (mangá, anime, filmes, novels, jogos) como continuidades, pelo menos três fontes e as 12 regras do mundo | undefined | concluida |
+| CD-M20 | Revisar naruto: todas as mídias (mangá, anime, filmes, novels, jogos) como continuidades, pelo menos três fontes e as 12 regras do mundo | undefined | concluida |
+| CD-M21 | Revisar black-clover: todas as mídias (mangá, anime, filmes, novels, jogos) como continuidades, pelo menos três fontes e as 12 regras do mundo | undefined | concluida |
+| CD-M22 | Revisar nanatsu-no-taizai: todas as mídias (mangá, anime, filmes, novels, jogos) como continuidades, pelo menos três fontes e as 12 regras do mundo | undefined | concluida |
+| CD-M23 | Revisar bleach: todas as mídias (mangá, anime, filmes, novels, jogos) como continuidades, pelo menos três fontes e as 12 regras do mundo | undefined | concluida |
+| CD-M24 | Revisar dragon-ball: todas as mídias (mangá, anime, filmes, novels, jogos) como continuidades, pelo menos três fontes e as 12 regras do mundo | undefined | concluida |
+| CD-F01 | Catálogo de mídias dos 38 títulos: cada obra (mangá, anime, filme, novel, jogo) com tipo, anos e continuidade | undefined | concluida |
+| CD-F02 | Catálogo dos sistemas de poder das 14 franquias novas (níveis, ranques, tipos), ligado às regras do mundo | undefined | concluida |
+| CD-G01 | Matriz de compatibilidade ampliada às 14 franquias novas, a partir das regras do mundo | undefined | concluida |
+| CD-G02 | Gerar um capítulo de transmigração ou reencarnação em cada franquia nova | undefined | concluida |
+| CD-G03 | Demonstração: um viajante atravessa Frieren, Solo Leveling e One Punch Man, com memória, inventário e poderes convertidos pelas regras do mundo | undefined | concluida |
+| CD-H01 | Auditoria de amostra das 14 franquias novas e das revisões contra as fontes citadas, por revisores separados | undefined | concluida |
+| CD-H02 | Consistência temporal e de estado em todas as franquias | undefined | concluida |
+| CD-H03 | Relatório final de cobertura (níveis A, B, C e R) dos 38 títulos, com as lacunas | undefined | concluida |
+| CD-H04 | Manual do autor atualizado: triagem de listas e revisão de franquias existentes | undefined | concluida |
+| CD-H05 | Encerrar o programa CD: IDs, dependências e evidências reconciliados, nenhuma afirmação sem fonte | undefined | concluida |

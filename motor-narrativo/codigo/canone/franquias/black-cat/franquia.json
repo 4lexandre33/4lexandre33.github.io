@@ -1,0 +1,86 @@
+{
+ "formato": 1,
+ "fontes": [
+  {
+   "id": "wp-black-cat",
+   "titulo": "Black Cat (manga) — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Black_Cat_(manga)"
+  },
+  {
+   "id": "wp-black-cat-personagens",
+   "titulo": "List of Black Cat characters — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/List_of_Black_Cat_characters"
+  }
+ ],
+ "obras": [
+  {
+   "id": "manga",
+   "titulo": "Black Cat (mangá, 20 volumes)",
+   "tipo": "manga",
+   "anos": "2000–2004",
+   "cont": "manga"
+  },
+  {
+   "id": "anime",
+   "titulo": "Black Cat (anime da Gonzo, 24 episódios)",
+   "tipo": "anime",
+   "anos": "2005–2006",
+   "cont": "anime"
+  },
+  {
+   "id": "novels",
+   "titulo": "Black Cat (três light novels)",
+   "tipo": "livro",
+   "anos": "2005–2006",
+   "cont": "novels"
+  }
+ ],
+ "continuidades": [
+  {
+   "id": "manga",
+   "nome": "mangá",
+   "canonicidade": "principal"
+  },
+  {
+   "id": "anime",
+   "nome": "anime da Gonzo",
+   "canonicidade": "secundaria",
+   "semDivergenciaRegistrada": {
+    "fonte": "wp-black-cat-personagens",
+    "nota": "a fonte registra personagens só do anime, como Zagine, mas não descreve um enredo divergente"
+   }
+  },
+  {
+   "id": "novels",
+   "nome": "light novels",
+   "canonicidade": "secundaria",
+   "semDivergenciaRegistrada": {
+    "fonte": "wp-black-cat",
+    "nota": "a fonte só as lista"
+   }
+  }
+ ],
+ "generos": [
+  "acao"
+ ],
+ "tags": [
+  "cacadores-de-recompensa",
+  "assassinos",
+  "organizacao-secreta"
+ ],
+ "id": "black-cat",
+ "nome": "Black Cat",
+ "criadores": [
+  "Kentaro Yabuki"
+ ],
+ "referencias": {
+  "arcos": [
+   "Os varredores",
+   "Os Apóstolos das Estrelas",
+   "A ilha de Creed"
+  ],
+  "fonte": "wp-black-cat",
+  "personagensNomeados": 36,
+  "personagensNomeadosNota": "o elenco da lista de personagens da Wikipedia"
+ }
+}

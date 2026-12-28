@@ -1,0 +1,67 @@
+{
+ "lugares": [
+  {
+   "id": "fendas",
+   "nome": "as fendas entre mundos",
+   "fontes": [
+    "wp-solo-leveling",
+    "sportskeeda-solo-leveling-jeju",
+    "sportskeeda-solo-leveling-177"
+   ]
+  },
+  {
+   "id": "seul",
+   "nome": "Seul",
+   "fontes": [
+    "wp-solo-leveling",
+    "sportskeeda-solo-leveling-jeju",
+    "sportskeeda-solo-leveling-177"
+   ]
+  },
+  {
+   "id": "masmorra-dupla",
+   "nome": "a masmorra dupla",
+   "fontes": [
+    "wp-solo-leveling",
+    "sportskeeda-solo-leveling-jeju",
+    "sportskeeda-solo-leveling-177"
+   ]
+  },
+  {
+   "id": "castelo",
+   "nome": "o Castelo dos Demônios",
+   "fontes": [
+    "wp-solo-leveling",
+    "sportskeeda-solo-leveling-jeju",
+    "sportskeeda-solo-leveling-177"
+   ]
+  },
+  {
+   "id": "jeju",
+   "nome": "a Ilha de Jeju",
+   "fontes": [
+    "wp-solo-leveling",
+    "sportskeeda-solo-leveling-jeju",
+    "sportskeeda-solo-leveling-177"
+   ]
+  },
+  {
+   "id": "associacao",
+   "nome": "a Associação de Caçadores",
+   "fontes": [
+    "wp-solo-leveling",
+    "sportskeeda-solo-leveling-jeju",
+    "sportskeeda-solo-leveling-177"
+   ]
+  },
+  {
+   "id": "ilha-antares",
+   "nome": "a ilha da luta com Antares",
+   "fontes": [
+    "wp-solo-leveling",
+    "sportskeeda-solo-leveling-jeju",
+    "sportskeeda-solo-leveling-177"
+   ]
+  }
+ ]
+}

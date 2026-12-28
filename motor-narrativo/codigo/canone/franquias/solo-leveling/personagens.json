@@ -1,0 +1,718 @@
+{
+ "personagens": [
+  {
+   "id": "jinwoo",
+   "nome": "Sung Jin-woo",
+   "papel": "protagonista",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "ahjin"
+    },
+    {
+     "org": "sombras"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Sistema",
+     "sistema": "sistema"
+    },
+    {
+     "nome": "extração de sombras",
+     "sistema": "sistema"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "irmã",
+     "id": "jinah"
+    },
+    {
+     "rel": "mãe",
+     "id": "kyunghye"
+    },
+    {
+     "rel": "pai",
+     "id": "ilhwan"
+    },
+    {
+     "rel": "esposa",
+     "id": "haein"
+    },
+    {
+     "rel": "filho",
+     "id": "suho"
+    }
+   ],
+   "fontes": [
+    "wp-solo-leveling"
+   ],
+   "tracos": [
+    "caçador fraco de rank E que vira o Monarca das Sombras"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "jinah",
+   "nome": "Sung Jin-ah",
+   "papel": "família",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-solo-leveling"
+   ],
+   "tracos": [
+    "irmã mais nova, estudante"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "kyunghye",
+   "nome": "Park Kyung-hye",
+   "papel": "família",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-solo-leveling"
+   ],
+   "tracos": [
+    "mãe, curada por uma poção que Jin-woo faz"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "ilhwan",
+   "nome": "Sung Il-hwan",
+   "papel": "família",
+   "especie": "desperto",
+   "afiliacoes": [
+    {
+     "org": "governantes"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-solo-leveling"
+   ],
+   "tracos": [
+    "pai, caçador de rank S e receptáculo de um Governante"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "jinho",
+   "nome": "Yoo Jin-ho",
+   "papel": "aliado",
+   "especie": "desperto",
+   "afiliacoes": [
+    {
+     "org": "ahjin"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-solo-leveling"
+   ],
+   "tracos": [
+    "caçador de rank D, irmão jurado, depois vice-presidente da guilda"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "haein",
+   "nome": "Cha Hae-in",
+   "papel": "aliada",
+   "especie": "desperto",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "espada",
+     "sistema": "sistema"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-solo-leveling"
+   ],
+   "tracos": [
+    "espadachim de rank S, depois esposa de Jin-woo"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "suho",
+   "nome": "Sung Suho",
+   "papel": "família",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-solo-leveling"
+   ],
+   "tracos": [
+    "filho, protagonista de Ragnarok"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "ashborn",
+   "nome": "Ashborn",
+   "papel": "neutro",
+   "especie": "monarca",
+   "afiliacoes": [
+    {
+     "org": "monarcas"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "sombras",
+     "sistema": "sistema"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-solo-leveling",
+    "fandom-solo-leveling-monarcas"
+   ],
+   "tracos": [
+    "o Rei dos Mortos, que escolhe Jin-woo como sucessor"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "igris",
+   "nome": "Igris",
+   "papel": "aliado",
+   "especie": "sombra",
+   "afiliacoes": [
+    {
+     "org": "sombras"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-solo-leveling"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "beru",
+   "nome": "Beru",
+   "papel": "aliado",
+   "especie": "sombra",
+   "afiliacoes": [
+    {
+     "org": "sombras"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-solo-leveling",
+    "sportskeeda-solo-leveling-jeju"
+   ],
+   "tracos": [
+    "o Rei Formiga levantado como sombra"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "bellion",
+   "nome": "Bellion",
+   "papel": "aliado",
+   "especie": "sombra",
+   "afiliacoes": [
+    {
+     "org": "sombras"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-solo-leveling"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "iron",
+   "nome": "Iron",
+   "papel": "aliado",
+   "especie": "sombra",
+   "afiliacoes": [
+    {
+     "org": "sombras"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-solo-leveling"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "tank",
+   "nome": "Tank",
+   "papel": "aliado",
+   "especie": "sombra",
+   "afiliacoes": [
+    {
+     "org": "sombras"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-solo-leveling"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "kaisel",
+   "nome": "Kaisel",
+   "papel": "aliado",
+   "especie": "sombra",
+   "afiliacoes": [
+    {
+     "org": "sombras"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-solo-leveling"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "go-gun-hee",
+   "nome": "Go Gun-hee",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "associacao-o"
+    },
+    {
+     "org": "governantes"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-solo-leveling",
+    "sportskeeda-solo-leveling-jeju"
+   ],
+   "tracos": [
+    "presidente da Associação, receptáculo de um Governante, morto pelos Monarcas"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "baek",
+   "nome": "Baek Yoon-ho",
+   "papel": "neutro",
+   "especie": "desperto",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-solo-leveling"
+   ],
+   "tracos": [
+    "mestre de guilda de rank S"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "choi",
+   "nome": "Choi Jong-in",
+   "papel": "neutro",
+   "especie": "desperto",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-solo-leveling"
+   ],
+   "tracos": [
+    "mestre de guilda de rank S"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "lim",
+   "nome": "Lim Tae-gyu",
+   "papel": "neutro",
+   "especie": "desperto",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-solo-leveling"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "ma",
+   "nome": "Ma Dong-wook",
+   "papel": "neutro",
+   "especie": "desperto",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-solo-leveling"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "goto",
+   "nome": "Goto Ryuji",
+   "papel": "neutro",
+   "especie": "desperto",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-solo-leveling",
+    "sportskeeda-solo-leveling-jeju"
+   ],
+   "tracos": [
+    "o caçador mais forte do Japão"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "antares",
+   "nome": "Antares",
+   "papel": "antagonista",
+   "especie": "monarca",
+   "afiliacoes": [
+    {
+     "org": "monarcas"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-solo-leveling",
+    "fandom-solo-leveling-monarcas"
+   ],
+   "tracos": [
+    "o Rei dos Dragões, líder dos Monarcas"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "baran",
+   "nome": "Baran",
+   "papel": "vilão",
+   "especie": "monarca",
+   "afiliacoes": [
+    {
+     "org": "monarcas"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-solo-leveling",
+    "fandom-solo-leveling-monarcas"
+   ],
+   "tracos": [
+    "o Rei dos Demônios"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "joohee",
+   "nome": "Lee Joo-hee",
+   "papel": "aliada",
+   "especie": "desperto",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "cura",
+     "sistema": "sistema"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-solo-leveling"
+   ],
+   "tracos": [
+    "sobrevivente da masmorra dupla"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "chiyul",
+   "nome": "Song Chi-yul",
+   "papel": "aliado",
+   "especie": "desperto",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-solo-leveling"
+   ],
+   "tracos": [
+    "sobrevivente da masmorra dupla"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "thomas",
+   "nome": "Thomas Andre",
+   "papel": "neutro",
+   "especie": "desperto",
+   "afiliacoes": [
+    {
+     "org": "nacionais"
+    },
+    {
+     "org": "governantes"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-solo-leveling",
+    "sportskeeda-solo-leveling-177"
+   ],
+   "tracos": [
+    "caçador americano de nível nacional, receptáculo de um Governante"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "liu",
+   "nome": "Liu Zhigang",
+   "papel": "neutro",
+   "especie": "desperto",
+   "afiliacoes": [
+    {
+     "org": "nacionais"
+    },
+    {
+     "org": "governantes"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-solo-leveling",
+    "sportskeeda-solo-leveling-177"
+   ],
+   "tracos": [
+    "caçador chinês de nível nacional, receptáculo de um Governante"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "reed",
+   "nome": "Christopher Reed",
+   "papel": "neutro",
+   "especie": "desperto",
+   "afiliacoes": [
+    {
+     "org": "nacionais"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-solo-leveling"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "siddharth",
+   "nome": "Siddharth Bachchan",
+   "papel": "neutro",
+   "especie": "desperto",
+   "afiliacoes": [
+    {
+     "org": "nacionais"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-solo-leveling"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "heejin",
+   "nome": "Park Heejin",
+   "papel": "neutra",
+   "especie": "desperto",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-solo-leveling"
+   ],
+   "tracos": [
+    "luta com Jin-woo no Portão Vermelho"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "esil",
+   "nome": "Esil Radiru",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-solo-leveling"
+   ],
+   "tracos": [
+    "demônia do 80º andar que vira aliada"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "eunseok",
+   "nome": "Lee Eunseok",
+   "papel": "neutro",
+   "especie": "desperto",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-solo-leveling"
+   ],
+   "tracos": [
+    "morto em Jeju"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "minbyunggyu",
+   "nome": "Min Byung-gyu",
+   "papel": "neutro",
+   "especie": "desperto",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "cura",
+     "sistema": "sistema"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-solo-leveling",
+    "sportskeeda-solo-leveling-jeju"
+   ],
+   "tracos": [
+    "morto em Jeju"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "rakan",
+   "nome": "Rakan",
+   "papel": "vilão",
+   "especie": "monarca",
+   "afiliacoes": [
+    {
+     "org": "monarcas"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "fandom-solo-leveling-monarcas"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "querehsha",
+   "nome": "Querehsha",
+   "papel": "vilã",
+   "especie": "monarca",
+   "afiliacoes": [
+    {
+     "org": "monarcas"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "fandom-solo-leveling-monarcas"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "legia",
+   "nome": "Legia",
+   "papel": "vilão",
+   "especie": "monarca",
+   "afiliacoes": [
+    {
+     "org": "monarcas"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "fandom-solo-leveling-monarcas"
+   ],
+   "tracos": [
+    "Monarca capturado vivo pelos Governantes"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "fragmento",
+   "nome": "o Fragmento Mais Brilhante da Luminosidade",
+   "papel": "aliado",
+   "especie": "governante",
+   "afiliacoes": [
+    {
+     "org": "governantes"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "sportskeeda-solo-leveling-177"
+   ],
+   "tracos": [
+    "líder dos Governantes"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "kamish",
+   "nome": "Kamish",
+   "papel": "vilão",
+   "especie": "monstro",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "sportskeeda-solo-leveling-jeju"
+   ],
+   "tracos": [
+    "dragão cujos restos a Agência Federal guarda"
+   ],
+   "genero": "m"
+  }
+ ]
+}

@@ -1,0 +1,107 @@
+{
+ "gatilhos": [
+  {
+   "id": "fairy-tail:filho-de-dragao",
+   "nivel": 3,
+   "universo": "fairy-tail",
+   "nome": "o filho do dragão",
+   "def": "um mago criado por um dragão procura o pai que sumiu e o perde de novo",
+   "pais": [
+    "pai-ausente",
+    "morte-de-quem-cuidava"
+   ],
+   "exemplos": [
+    "ev-igneel-some",
+    "ev-igneel-morre"
+   ],
+   "fontes": [
+    "wp-fairy-tail-personagens"
+   ]
+  },
+  {
+   "id": "fairy-tail:guilda-familia",
+   "nivel": 3,
+   "universo": "fairy-tail",
+   "nome": "a guilda família",
+   "def": "uma guilda bagunceira trata cada membro como família e entra em guerra por eles",
+   "pais": [
+    "familia-adotiva",
+    "guerra-declarada"
+   ],
+   "exemplos": [
+    "ev-phantom"
+   ],
+   "fontes": [
+    "wp-fairy-tail-personagens"
+   ]
+  },
+  {
+   "id": "fairy-tail:inimigo-que-entra",
+   "nivel": 3,
+   "universo": "fairy-tail",
+   "nome": "o inimigo que entra",
+   "def": "os magos da guilda que atacou viram membros da guilda atacada",
+   "pais": [
+    "rival-deserta",
+    "aliado-improvavel"
+   ],
+   "exemplos": [
+    "ev-gajeel-entra"
+   ],
+   "fontes": [
+    "wp-fairy-tail-personagens"
+   ]
+  },
+  {
+   "id": "fairy-tail:sete-anos-perdidos",
+   "nivel": 3,
+   "universo": "fairy-tail",
+   "nome": "os sete anos perdidos",
+   "def": "o grupo principal fica sete anos congelado e volta a um mundo onde a guilda decaiu",
+   "pais": [
+    "era-mudou",
+    "casa-mudada"
+   ],
+   "exemplos": [
+    "ev-sphere",
+    "ev-macao"
+   ],
+   "fontes": [
+    "wp-fairy-tail-personagens"
+   ]
+  },
+  {
+   "id": "fairy-tail:irmao-demonio",
+   "nivel": 3,
+   "universo": "fairy-tail",
+   "nome": "o irmão demônio",
+   "def": "o herói descobre que é o demônio criado pelo vilão, seu irmão",
+   "pais": [
+    "verdadeira-origem",
+    "segredo-de-familia"
+   ],
+   "exemplos": [
+    "ev-end"
+   ],
+   "fontes": [
+    "wp-fairy-tail-personagens"
+   ]
+  },
+  {
+   "id": "fairy-tail:mundo-espelho",
+   "nivel": 3,
+   "universo": "fairy-tail",
+   "nome": "o mundo espelho",
+   "def": "os heróis vão a um mundo paralelo onde todos têm cópias diferentes",
+   "pais": [
+    "portal-para-outro-reino"
+   ],
+   "exemplos": [
+    "ev-edolas"
+   ],
+   "fontes": [
+    "wp-fairy-tail-personagens"
+   ]
+  }
+ ]
+}

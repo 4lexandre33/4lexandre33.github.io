@@ -1,0 +1,41 @@
+{
+ "entradas": [
+  {
+   "id": "enviado-por-aqua",
+   "nome": "morrer e ser enviado por Aqua a Axel antes de Kazuma",
+   "modos": [
+    "reencarnacao",
+    "insercao"
+   ],
+   "quando": "ev-guerra",
+   "fontes": [
+    "wp-konosuba-personagens"
+   ]
+  },
+  {
+   "id": "corpo-de-kazuma",
+   "nome": "ser Kazuma no dia em que morre",
+   "modos": [
+    "transmigracao"
+   ],
+   "quando": "ev-morte-kazuma",
+   "corpo": "kazuma",
+   "fontes": [
+    "wp-konosuba-personagens"
+   ]
+  },
+  {
+   "id": "aventureiro-de-axel",
+   "nome": "ser um aventureiro de Axel quando o grupo se forma",
+   "modos": [
+    "insercao",
+    "transmigracao"
+   ],
+   "quando": "ev-grupo",
+   "corpo": "dust",
+   "fontes": [
+    "wp-konosuba-personagens"
+   ]
+  }
+ ]
+}

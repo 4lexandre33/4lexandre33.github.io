@@ -1,0 +1,57 @@
+{
+ "arcos": [
+  {
+   "id": "arco-despertar",
+   "nome": "O despertar",
+   "ordem": 1,
+   "obra": "webtoon",
+   "eventos": [
+    "ev-acorda",
+    "ev-reencontro",
+    "ev-amigos",
+    "ev-caixao",
+    "ev-sequestro",
+    "ev-m24",
+    "ev-m21"
+   ],
+   "fontes": [
+    "fandom-noblesse-temporadas"
+   ]
+  },
+  {
+   "id": "arco-da5",
+   "nome": "DA-5 e Lukedonia",
+   "ordem": 2,
+   "obra": "webtoon",
+   "eventos": [
+    "ev-regis-seira",
+    "ev-da5",
+    "ev-tao-takeo",
+    "ev-lukedonia",
+    "ev-hierarquia"
+   ],
+   "fontes": [
+    "fandom-noblesse-temporadas"
+   ]
+  },
+  {
+   "id": "arco-anciaos",
+   "nome": "Os Anciãos da Union",
+   "ordem": 3,
+   "obra": "webtoon",
+   "eventos": [
+    "ev-ksa",
+    "ev-cerberus",
+    "ev-rk5",
+    "ev-m24-espiao",
+    "ev-rai-hiberna",
+    "ev-guerra",
+    "ev-execucao",
+    "ev-tregua"
+   ],
+   "fontes": [
+    "fandom-noblesse-temporadas"
+   ]
+  }
+ ]
+}

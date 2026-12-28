@@ -1,0 +1,182 @@
+[
+ {
+  "mundo": "frieren",
+  "nome": "Frieren",
+  "viagem": {
+   "indice": 0,
+   "mundos": [
+    "frieren",
+    "solo-leveling",
+    "one-punch-man"
+   ],
+   "memoria": [],
+   "inventario": [
+    {
+     "nome": "um grimório de feitiços comuns",
+     "origem": "frieren"
+    }
+   ],
+   "poderes": {
+    "origem": "frieren",
+    "regra": "converter",
+    "fator": 1,
+    "motivo": "mundo de origem",
+    "ativos": [
+     "Zoltraak"
+    ],
+    "selados": []
+   }
+  },
+  "conversao": null,
+  "marcos": [],
+  "capitulos": [
+   {
+    "titulo": "Capítulo 1 — O começo",
+    "palavras": 727
+   }
+  ]
+ },
+ {
+  "mundo": "solo-leveling",
+  "nome": "Solo Leveling",
+  "viagem": {
+   "indice": 1,
+   "mundos": [
+    "frieren",
+    "solo-leveling",
+    "one-punch-man"
+   ],
+   "memoria": [
+    {
+     "mundo": "frieren",
+     "oque": "o que viu em Frieren"
+    }
+   ],
+   "inventario": [
+    {
+     "nome": "um grimório de feitiços comuns",
+     "origem": "frieren"
+    },
+    {
+     "nome": "uma lembrança de a capital do reino",
+     "origem": "frieren"
+    }
+   ],
+   "poderes": {
+    "origem": "frieren",
+    "regra": "enfraquecer",
+    "fator": 0.75,
+    "motivo": "magia e contrato são vizinhas: o poder se adapta com perda",
+    "ativos": [
+     "Zoltraak"
+    ],
+    "selados": []
+   }
+  },
+  "conversao": {
+   "regra": "enfraquecer",
+   "fator": 0.75,
+   "motivo": "magia e contrato são vizinhas: o poder se adapta com perda. Na origem, a magia estudada, com feitiços como Zoltraak, e a magia própria dos demônios; no destino, sim: portais, monstros, Monarcas e Governantes",
+   "regrasDoMundo": {
+    "origem": {
+     "pergunta": "fonte-do-poder",
+     "resposta": "a magia estudada, com feitiços como Zoltraak, e a magia própria dos demônios",
+     "fontes": [
+      "wp-frieren",
+      "wp-frieren-personagens"
+     ]
+    },
+    "destino": {
+     "pergunta": "sobrenatural",
+     "resposta": "sim: portais, monstros, Monarcas e Governantes",
+     "fontes": [
+      "wp-solo-leveling"
+     ]
+    }
+   }
+  },
+  "marcos": [],
+  "capitulos": [
+   {
+    "titulo": "Capítulo 1 — O começo",
+    "palavras": 798
+   }
+  ]
+ },
+ {
+  "mundo": "one-punch-man",
+  "nome": "One-Punch Man",
+  "viagem": {
+   "indice": 2,
+   "mundos": [
+    "frieren",
+    "solo-leveling",
+    "one-punch-man"
+   ],
+   "memoria": [
+    {
+     "mundo": "frieren",
+     "oque": "o que viu em Frieren"
+    },
+    {
+     "mundo": "solo-leveling",
+     "oque": "o que viu em Solo Leveling"
+    }
+   ],
+   "inventario": [
+    {
+     "nome": "um grimório de feitiços comuns",
+     "origem": "frieren"
+    },
+    {
+     "nome": "uma lembrança de a capital do reino",
+     "origem": "frieren"
+    },
+    {
+     "nome": "uma lembrança de as fendas entre mundos",
+     "origem": "solo-leveling"
+    }
+   ],
+   "poderes": {
+    "origem": "frieren",
+    "regra": "enfraquecer",
+    "fator": 0.5,
+    "motivo": "magia não tem equivalente em biologico: o poder funciona pela metade",
+    "ativos": [
+     "Zoltraak"
+    ],
+    "selados": []
+   }
+  },
+  "conversao": {
+   "regra": "enfraquecer",
+   "fator": 0.5,
+   "motivo": "magia não tem equivalente em biologico: o poder funciona pela metade. Na origem, a magia estudada, com feitiços como Zoltraak, e a magia própria dos demônios; no destino, sim: monstros, espers, alienígenas e um ser chamado Deus",
+   "regrasDoMundo": {
+    "origem": {
+     "pergunta": "fonte-do-poder",
+     "resposta": "a magia estudada, com feitiços como Zoltraak, e a magia própria dos demônios",
+     "fontes": [
+      "wp-frieren",
+      "wp-frieren-personagens"
+     ]
+    },
+    "destino": {
+     "pergunta": "sobrenatural",
+     "resposta": "sim: monstros, espers, alienígenas e um ser chamado Deus",
+     "fontes": [
+      "wp-one-punch-man",
+      "wp-one-punch-man-personagens"
+     ]
+    }
+   }
+  },
+  "marcos": [],
+  "capitulos": [
+   {
+    "titulo": "Capítulo 1 — O começo",
+    "palavras": 789
+   }
+  ]
+ }
+]

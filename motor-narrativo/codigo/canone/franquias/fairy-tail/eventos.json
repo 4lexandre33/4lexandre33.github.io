@@ -1,0 +1,789 @@
+{
+ "eventos": [
+  {
+   "id": "ev-igneel-some",
+   "titulo": "dragões como Igneel, Grandeeney e Metalicana criam Caçadores de Dragão e desaparecem",
+   "ordem": 1,
+   "era": "era-dragoes",
+   "participantes": [
+    "igneel",
+    "natsu",
+    "grandeeney",
+    "metalicana",
+    "gajeel",
+    "wendy"
+   ],
+   "causas": [],
+   "gatilhos": [
+    "pai-ausente",
+    "desaparecimento"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-fairy-tail-personagens"
+   ],
+   "lugar": "fiore"
+  },
+  {
+   "id": "ev-ur",
+   "titulo": "Ur se sacrifica para salvar Gray",
+   "ordem": 2,
+   "era": "era-dragoes",
+   "participantes": [
+    "ur",
+    "gray"
+   ],
+   "causas": [],
+   "gatilhos": [
+    "sacrificio-por-ele",
+    "morte-do-mentor"
+   ],
+   "muda": [
+    {
+     "personagem": "ur",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-fairy-tail-personagens"
+   ],
+   "lugar": "fiore"
+  },
+  {
+   "id": "ev-lucy",
+   "titulo": "Lucy entra na guilda Fairy Tail com Natsu e Happy",
+   "ordem": 10,
+   "era": "era-guilda",
+   "participantes": [
+    "lucy",
+    "natsu",
+    "happy"
+   ],
+   "causas": [
+    "ev-igneel-some"
+   ],
+   "gatilhos": [
+    "recrutar-companheiro",
+    "grupo-formado"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-fairy-tail"
+   ],
+   "arco": "arco-phantom",
+   "lugar": "sede-guilda"
+  },
+  {
+   "id": "ev-phantom",
+   "titulo": "a guilda Phantom Lord ataca a Fairy Tail; Elfman resgata Mirajane",
+   "ordem": 11,
+   "era": "era-guilda",
+   "participantes": [
+    "jose",
+    "gajeel",
+    "juvia",
+    "elfman",
+    "mirajane"
+   ],
+   "causas": [
+    "ev-lucy"
+   ],
+   "gatilhos": [
+    "guerra-declarada",
+    "invasao"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-fairy-tail-personagens"
+   ],
+   "arco": "arco-phantom",
+   "lugar": "magnolia"
+  },
+  {
+   "id": "ev-jose",
+   "titulo": "Makarov derrota Jose Porla, que perde o título de mago santo",
+   "ordem": 12,
+   "era": "era-guilda",
+   "participantes": [
+    "makarov",
+    "jose"
+   ],
+   "causas": [
+    "ev-phantom"
+   ],
+   "gatilhos": [
+    "derrota-esmagadora",
+    "queda-em-desgraca"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-fairy-tail-personagens"
+   ],
+   "arco": "arco-phantom",
+   "lugar": "magnolia"
+  },
+  {
+   "id": "ev-gajeel-entra",
+   "titulo": "Gajeel e Juvia deixam a Phantom Lord e entram na Fairy Tail",
+   "ordem": 13,
+   "era": "era-guilda",
+   "participantes": [
+    "gajeel",
+    "juvia"
+   ],
+   "causas": [
+    "ev-jose"
+   ],
+   "gatilhos": [
+    "rival-deserta",
+    "aliado-improvavel"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-fairy-tail-personagens"
+   ],
+   "arco": "arco-phantom",
+   "lugar": "sede-guilda"
+  },
+  {
+   "id": "ev-loke",
+   "titulo": "Loke se revela espírito celestial e volta ao mundo dos espíritos depois do apelo de Lucy",
+   "ordem": 14,
+   "era": "era-guilda",
+   "participantes": [
+    "loke",
+    "lucy"
+   ],
+   "causas": [
+    "ev-lucy"
+   ],
+   "gatilhos": [
+    "mascara-caida",
+    "pacto-de-vinculo"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-fairy-tail-personagens"
+   ],
+   "arco": "arco-phantom",
+   "lugar": "magnolia"
+  },
+  {
+   "id": "ev-laxus",
+   "titulo": "Laxus é expulso da guilda",
+   "ordem": 15,
+   "era": "era-guilda",
+   "participantes": [
+    "laxus",
+    "makarov"
+   ],
+   "causas": [
+    "ev-lucy"
+   ],
+   "gatilhos": [
+    "exilio"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-fairy-tail-personagens"
+   ],
+   "arco": "arco-phantom",
+   "lugar": "sede-guilda"
+  },
+  {
+   "id": "ev-jellal",
+   "titulo": "Jellal, manipulado, trai Erza",
+   "ordem": 16,
+   "era": "era-guilda",
+   "participantes": [
+    "jellal",
+    "erza"
+   ],
+   "causas": [
+    "ev-lucy"
+   ],
+   "gatilhos": [
+    "traicao-de-amigo"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-fairy-tail-personagens"
+   ],
+   "arco": "arco-phantom",
+   "lugar": "fiore"
+  },
+  {
+   "id": "ev-oracion",
+   "titulo": "na luta contra a Oración Seis, revela-se que Angel matou Karen Lilica no passado",
+   "ordem": 20,
+   "era": "era-guilda",
+   "participantes": [
+    "angel",
+    "karen",
+    "cobra"
+   ],
+   "causas": [
+    "ev-jellal"
+   ],
+   "gatilhos": [
+    "proposta-de-alianca",
+    "morte-anunciada"
+   ],
+   "muda": [
+    {
+     "personagem": "karen",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-fairy-tail-personagens"
+   ],
+   "arco": "arco-edolas",
+   "lugar": "fiore"
+  },
+  {
+   "id": "ev-cait",
+   "titulo": "a guilda Cait Shelter some, e Wendy entra na Fairy Tail",
+   "ordem": 21,
+   "era": "era-guilda",
+   "participantes": [
+    "wendy",
+    "carla",
+    "robaul"
+   ],
+   "causas": [
+    "ev-oracion"
+   ],
+   "gatilhos": [
+    "destruicao-do-lar",
+    "familia-adotiva"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-fairy-tail-personagens"
+   ],
+   "arco": "arco-edolas",
+   "lugar": "cait-shelter"
+  },
+  {
+   "id": "ev-edolas",
+   "titulo": "a Fairy Tail vai a Edolas, onde os Exceed e o rei Faust tomam a magia de Earth-land",
+   "ordem": 22,
+   "era": "era-guilda",
+   "participantes": [
+    "natsu",
+    "happy",
+    "carla",
+    "faust",
+    "chagot"
+   ],
+   "causas": [
+    "ev-cait"
+   ],
+   "gatilhos": [
+    "portal-para-outro-reino",
+    "mundo-novo"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-fairy-tail-personagens"
+   ],
+   "arco": "arco-edolas",
+   "lugar": "edolas-l"
+  },
+  {
+   "id": "ev-lily",
+   "titulo": "Panther Lily entra na Fairy Tail como parceiro de Gajeel",
+   "ordem": 23,
+   "era": "era-guilda",
+   "participantes": [
+    "lily",
+    "gajeel"
+   ],
+   "causas": [
+    "ev-edolas"
+   ],
+   "gatilhos": [
+    "aliado-improvavel"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-fairy-tail-personagens"
+   ],
+   "arco": "arco-edolas",
+   "lugar": "edolas-l"
+  },
+  {
+   "id": "ev-mystogan",
+   "titulo": "Mystogan fica em Edolas como rei",
+   "ordem": 24,
+   "era": "era-guilda",
+   "participantes": [
+    "mystogan"
+   ],
+   "causas": [
+    "ev-edolas"
+   ],
+   "gatilhos": [
+    "ascensao-ao-poder",
+    "partida-de-alguem"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-fairy-tail-personagens"
+   ],
+   "arco": "arco-edolas",
+   "lugar": "edolas-l"
+  },
+  {
+   "id": "ev-lisanna",
+   "titulo": "Lisanna volta a Earth-land quando o Anima é revertido",
+   "ordem": 25,
+   "era": "era-guilda",
+   "participantes": [
+    "lisanna",
+    "mirajane",
+    "elfman"
+   ],
+   "causas": [
+    "ev-edolas"
+   ],
+   "gatilhos": [
+    "reencontro"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-fairy-tail-personagens"
+   ],
+   "arco": "arco-edolas",
+   "lugar": "magnolia"
+  },
+  {
+   "id": "ev-tenrou",
+   "titulo": "na Ilha Tenrou, a Grimoire Heart ataca durante a prova da guilda",
+   "ordem": 30,
+   "era": "era-guilda",
+   "participantes": [
+    "hades",
+    "makarov",
+    "natsu"
+   ],
+   "causas": [
+    "ev-lisanna"
+   ],
+   "gatilhos": [
+    "exame-ou-prova",
+    "ataque-surpresa"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-fairy-tail",
+    "wp-fairy-tail-personagens"
+   ],
+   "arco": "arco-tenrou",
+   "lugar": "tenrou"
+  },
+  {
+   "id": "ev-hades-coracao",
+   "titulo": "Happy e Carla destroem o coração de Hades",
+   "ordem": 31,
+   "era": "era-guilda",
+   "participantes": [
+    "happy",
+    "carla",
+    "hades"
+   ],
+   "causas": [
+    "ev-tenrou"
+   ],
+   "gatilhos": [
+    "plano-falha"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-fairy-tail-personagens"
+   ],
+   "arco": "arco-tenrou",
+   "lugar": "tenrou"
+  },
+  {
+   "id": "ev-hades-morre",
+   "titulo": "Zeref mata Hades depois que ele invoca Acnologia",
+   "ordem": 32,
+   "era": "era-guilda",
+   "participantes": [
+    "zeref",
+    "hades",
+    "acnologia"
+   ],
+   "causas": [
+    "ev-hades-coracao"
+   ],
+   "gatilhos": [
+    "monstro-solto"
+   ],
+   "muda": [
+    {
+     "personagem": "hades",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-fairy-tail-personagens"
+   ],
+   "arco": "arco-tenrou",
+   "lugar": "tenrou"
+  },
+  {
+   "id": "ev-sphere",
+   "titulo": "Acnologia ataca Tenrou; a Fairy Sphere de Mavis protege o grupo, que some por sete anos",
+   "ordem": 33,
+   "era": "era-guilda",
+   "participantes": [
+    "acnologia",
+    "mavis",
+    "makarov"
+   ],
+   "causas": [
+    "ev-hades-morre"
+   ],
+   "gatilhos": [
+    "tempo-se-esgotando",
+    "era-mudou"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-fairy-tail"
+   ],
+   "arco": "arco-tenrou",
+   "lugar": "tenrou"
+  },
+  {
+   "id": "ev-macao",
+   "titulo": "sem eles, Macao serve como quarto mestre interino",
+   "ordem": 34,
+   "era": "era-guilda",
+   "participantes": [
+    "macao",
+    "wakaba",
+    "romeo"
+   ],
+   "causas": [
+    "ev-sphere"
+   ],
+   "gatilhos": [
+    "papel-herdado",
+    "casa-mudada"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-fairy-tail-personagens"
+   ],
+   "arco": "arco-tenrou",
+   "lugar": "sede-guilda"
+  },
+  {
+   "id": "ev-tartaros",
+   "titulo": "a guilda das trevas Tartaros, de demônios Etherious, ataca; Silver, pai de Gray, volta reanimado",
+   "ordem": 40,
+   "era": "era-guilda",
+   "participantes": [
+    "silver",
+    "gray"
+   ],
+   "causas": [
+    "ev-sphere"
+   ],
+   "gatilhos": [
+    "invasao",
+    "reencontro"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-fairy-tail",
+    "wp-fairy-tail-personagens"
+   ],
+   "arco": "arco-tartaros",
+   "lugar": "magnolia"
+  },
+  {
+   "id": "ev-silver",
+   "titulo": "Gray herda a magia de Caçador de Demônio de Silver",
+   "ordem": 41,
+   "era": "era-guilda",
+   "participantes": [
+    "gray",
+    "silver"
+   ],
+   "causas": [
+    "ev-tartaros"
+   ],
+   "gatilhos": [
+    "heranca",
+    "despertar-de-poder"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-fairy-tail-personagens"
+   ],
+   "arco": "arco-tartaros",
+   "lugar": "magnolia"
+  },
+  {
+   "id": "ev-igneel-morre",
+   "titulo": "Igneel sai do corpo de Natsu e morre perdendo um braço para Acnologia",
+   "ordem": 42,
+   "era": "era-guilda",
+   "participantes": [
+    "igneel",
+    "acnologia",
+    "natsu"
+   ],
+   "causas": [
+    "ev-tartaros"
+   ],
+   "gatilhos": [
+    "morte-de-quem-cuidava",
+    "juramento-de-vinganca"
+   ],
+   "muda": [
+    {
+     "personagem": "igneel",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-fairy-tail",
+    "wp-fairy-tail-personagens"
+   ],
+   "arco": "arco-tartaros",
+   "lugar": "magnolia"
+  },
+  {
+   "id": "ev-gildarts",
+   "titulo": "Gildarts já tinha perdido membros para Acnologia",
+   "ordem": 43,
+   "era": "era-guilda",
+   "participantes": [
+    "gildarts",
+    "acnologia"
+   ],
+   "causas": [
+    "ev-tenrou"
+   ],
+   "gatilhos": [
+    "perda-de-membro"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-fairy-tail-personagens"
+   ],
+   "arco": "arco-tartaros",
+   "lugar": "fiore"
+  },
+  {
+   "id": "ev-makarov-sac",
+   "titulo": "Makarov dá a vida, e depois é ressuscitado paraplégico",
+   "ordem": 44,
+   "era": "era-guilda",
+   "participantes": [
+    "makarov"
+   ],
+   "causas": [
+    "ev-tartaros"
+   ],
+   "gatilhos": [
+    "sacrificio-por-ele"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-fairy-tail-personagens"
+   ],
+   "arco": "arco-tartaros",
+   "lugar": "magnolia"
+  },
+  {
+   "id": "ev-alvarez",
+   "titulo": "o Império Alvarez de Zeref ataca Fiore",
+   "ordem": 50,
+   "era": "era-alvarez",
+   "participantes": [
+    "zeref",
+    "irene",
+    "august"
+   ],
+   "causas": [
+    "ev-igneel-morre"
+   ],
+   "gatilhos": [
+    "guerra-declarada",
+    "grande-guerra-final"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-fairy-tail"
+   ],
+   "arco": "arco-alvarez",
+   "lugar": "fiore"
+  },
+  {
+   "id": "ev-end",
+   "titulo": "revela-se que Natsu é END, irmão de Zeref",
+   "ordem": 51,
+   "era": "era-alvarez",
+   "participantes": [
+    "natsu",
+    "zeref"
+   ],
+   "causas": [
+    "ev-alvarez"
+   ],
+   "gatilhos": [
+    "verdadeira-origem",
+    "segredo-de-familia"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-fairy-tail"
+   ],
+   "arco": "arco-alvarez",
+   "lugar": "fiore"
+  },
+  {
+   "id": "ev-etherious",
+   "titulo": "Gray ajuda a tirar de Natsu a identidade Etherious",
+   "ordem": 52,
+   "era": "era-alvarez",
+   "participantes": [
+    "gray",
+    "natsu"
+   ],
+   "causas": [
+    "ev-end"
+   ],
+   "gatilhos": [
+    "reconciliacao"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-fairy-tail-personagens"
+   ],
+   "arco": "arco-alvarez",
+   "lugar": "fiore"
+  },
+  {
+   "id": "ev-august",
+   "titulo": "revela-se que August é filho de Mavis e Zeref",
+   "ordem": 53,
+   "era": "era-alvarez",
+   "participantes": [
+    "august",
+    "mavis",
+    "zeref"
+   ],
+   "causas": [
+    "ev-alvarez"
+   ],
+   "gatilhos": [
+    "segredo-de-familia"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-fairy-tail-personagens"
+   ],
+   "arco": "arco-alvarez",
+   "lugar": "fiore"
+  },
+  {
+   "id": "ev-mavis-zeref",
+   "titulo": "Mavis desfaz a maldição com Zeref e os dois morrem",
+   "ordem": 54,
+   "era": "era-alvarez",
+   "participantes": [
+    "mavis",
+    "zeref"
+   ],
+   "causas": [
+    "ev-end"
+   ],
+   "gatilhos": [
+    "morte-do-amor",
+    "cura-encontrada"
+   ],
+   "muda": [
+    {
+     "personagem": "zeref",
+     "campo": "vivo",
+     "valor": false
+    },
+    {
+     "personagem": "mavis",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-fairy-tail",
+    "wp-fairy-tail-personagens"
+   ],
+   "arco": "arco-alvarez",
+   "lugar": "fiore"
+  },
+  {
+   "id": "ev-acnologia",
+   "titulo": "Natsu mata Acnologia destruindo sua alma imobilizada",
+   "ordem": 55,
+   "era": "era-alvarez",
+   "participantes": [
+    "natsu",
+    "acnologia"
+   ],
+   "causas": [
+    "ev-mavis-zeref"
+   ],
+   "gatilhos": [
+    "duelo-decisivo",
+    "juramento-de-vinganca"
+   ],
+   "muda": [
+    {
+     "personagem": "acnologia",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-fairy-tail",
+    "wp-fairy-tail-personagens"
+   ],
+   "arco": "arco-alvarez",
+   "lugar": "fiore"
+  },
+  {
+   "id": "ev-epilogo",
+   "titulo": "no epílogo, Lucy publica o primeiro romance e a guilda continua",
+   "ordem": 56,
+   "era": "era-alvarez",
+   "participantes": [
+    "lucy",
+    "natsu"
+   ],
+   "causas": [
+    "ev-acnologia"
+   ],
+   "gatilhos": [
+    "guerra-acabou"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-fairy-tail-personagens"
+   ],
+   "arco": "arco-alvarez",
+   "lugar": "sede-guilda"
+  }
+ ]
+}

@@ -1,0 +1,1099 @@
+{
+ "personagens": [
+  {
+   "id": "bell",
+   "nome": "Bell Cranel",
+   "papel": "protagonista",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "hestia-f"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Liaris Freese",
+     "sistema": "familia"
+    },
+    {
+     "nome": "Firebolt",
+     "sistema": "familia"
+    },
+    {
+     "nome": "Faca de Hestia",
+     "sistema": "familia"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "deusa",
+     "id": "hestia"
+    },
+    {
+     "rel": "admiração",
+     "id": "ais"
+    }
+   ],
+   "fontes": [
+    "wp-danmachi",
+    "wp-danmachi-personagens"
+   ],
+   "tracos": [
+    "aventureiro novato de 14 anos, único membro da Familia de Hestia"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "hestia",
+   "nome": "Hestia",
+   "papel": "protagonista",
+   "especie": "deus",
+   "afiliacoes": [
+    {
+     "org": "hestia-f"
+    }
+   ],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "filho",
+     "id": "bell"
+    }
+   ],
+   "fontes": [
+    "wp-danmachi",
+    "wp-danmachi-personagens"
+   ],
+   "tracos": [
+    "deusa da Familia de Bell"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "ais",
+   "nome": "Ais Wallenstein",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "loki-f"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "espada",
+     "sistema": "familia"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-danmachi",
+    "wp-danmachi-personagens"
+   ],
+   "tracos": [
+    "espadachim que salvou Bell de um Minotauro"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "ryu",
+   "nome": "Ryū Lion",
+   "papel": "aliada",
+   "especie": "elfo",
+   "afiliacoes": [
+    {
+     "org": "hestia-f"
+    },
+    {
+     "org": "astraea-f"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "magia",
+     "sistema": "familia"
+    },
+    {
+     "nome": "espada",
+     "sistema": "familia"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-danmachi-personagens"
+   ],
+   "tracos": [
+    "sobrevivente da Familia de Astraea"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "lefiya",
+   "nome": "Lefiya Viridis",
+   "papel": "aliada",
+   "especie": "elfo",
+   "afiliacoes": [
+    {
+     "org": "loki-f"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "magia",
+     "sistema": "familia"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-danmachi-personagens"
+   ],
+   "tracos": [
+    "amiga de Ais"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "lilly",
+   "nome": "Lilly (Lililuka Arde)",
+   "papel": "aliada",
+   "especie": "pallum",
+   "afiliacoes": [
+    {
+     "org": "hestia-f"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "carregadora",
+     "sistema": "familia"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-danmachi-personagens"
+   ],
+   "tracos": [
+    "ex-Familia de Soma, salva por Bell"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "welf",
+   "nome": "Welf Crozzo",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "hestia-f"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "forja",
+     "sistema": "familia"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "avô",
+     "id": "garon"
+    },
+    {
+     "rel": "pai",
+     "id": "vil"
+    }
+   ],
+   "fontes": [
+    "wp-danmachi-personagens"
+   ],
+   "tracos": [
+    "ferreiro, ex-Familia de Hephaistos"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "mikoto",
+   "nome": "Mikoto Yamato",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "hestia-f"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-danmachi-personagens"
+   ],
+   "tracos": [
+    "ex-Familia de Takemikazuchi"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "haruhime",
+   "nome": "Haruhime Sanjōno",
+   "papel": "aliada",
+   "especie": "homem-fera",
+   "afiliacoes": [
+    {
+     "org": "hestia-f"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-danmachi-personagens"
+   ],
+   "tracos": [
+    "ex-Familia de Ishtar, salva por Bell e Mikoto"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "loki",
+   "nome": "Loki",
+   "papel": "neutra",
+   "especie": "deus",
+   "afiliacoes": [
+    {
+     "org": "loki-f"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-danmachi-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "finn",
+   "nome": "Finn Deimne",
+   "papel": "neutro",
+   "especie": "pallum",
+   "afiliacoes": [
+    {
+     "org": "loki-f"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-danmachi-personagens"
+   ],
+   "tracos": [
+    "líder nível 6"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "riveria",
+   "nome": "Riveria Ljos Alf",
+   "papel": "neutra",
+   "especie": "elfo",
+   "afiliacoes": [
+    {
+     "org": "loki-f"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "magia",
+     "sistema": "familia"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-danmachi-personagens"
+   ],
+   "tracos": [
+    "feiticeira alta elfa"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "gareth",
+   "nome": "Gareth Landrock",
+   "papel": "neutro",
+   "especie": "anao",
+   "afiliacoes": [
+    {
+     "org": "loki-f"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-danmachi-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "tione",
+   "nome": "Tione Hiryute",
+   "papel": "neutra",
+   "especie": "amazona",
+   "afiliacoes": [
+    {
+     "org": "loki-f"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-danmachi-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "tiona",
+   "nome": "Tiona Hiryute",
+   "papel": "neutra",
+   "especie": "amazona",
+   "afiliacoes": [
+    {
+     "org": "loki-f"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-danmachi-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "bete",
+   "nome": "Bete Loga",
+   "papel": "neutro",
+   "especie": "homem-fera",
+   "afiliacoes": [
+    {
+     "org": "loki-f"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-danmachi-personagens"
+   ],
+   "tracos": [
+    "despreza os fracos, depois respeita Bell"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "freya",
+   "nome": "Freya",
+   "papel": "antagonista",
+   "especie": "deus",
+   "afiliacoes": [
+    {
+     "org": "freya-f"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-danmachi-personagens"
+   ],
+   "tracos": [
+    "deusa antagonista da primeira metade"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "syr",
+   "nome": "Syr Flova",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "freya-f"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-danmachi-personagens"
+   ],
+   "tracos": [
+    "o disfarce de Freya na taverna"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "ottar",
+   "nome": "Ottar",
+   "papel": "vilão",
+   "especie": "homem-fera",
+   "afiliacoes": [
+    {
+     "org": "freya-f"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-danmachi-personagens"
+   ],
+   "tracos": [
+    "capitão nível 7, treinou o Minotauro que virou Asterius"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "allen",
+   "nome": "Allen Fromel",
+   "papel": "vilão",
+   "especie": "homem-fera",
+   "afiliacoes": [
+    {
+     "org": "freya-f"
+    }
+   ],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "irmã",
+     "id": "anya"
+    }
+   ],
+   "fontes": [
+    "wp-danmachi-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "hogni",
+   "nome": "Hogni Ragnar",
+   "papel": "vilão",
+   "especie": "elfo",
+   "afiliacoes": [
+    {
+     "org": "freya-f"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-danmachi-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "hedin",
+   "nome": "Hedin Selland",
+   "papel": "vilão",
+   "especie": "elfo",
+   "afiliacoes": [
+    {
+     "org": "freya-f"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-danmachi-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "heith",
+   "nome": "Heith Velvet",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "freya-f"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "cura",
+     "sistema": "familia"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-danmachi-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "hephaistos",
+   "nome": "Hephaistos",
+   "papel": "neutra",
+   "especie": "deus",
+   "afiliacoes": [
+    {
+     "org": "hephaistos-f"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "forja",
+     "sistema": "familia"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-danmachi-personagens"
+   ],
+   "tracos": [
+    "fez a Faca de Hestia"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "tsubaki",
+   "nome": "Tsubaki Collbrande",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "hephaistos-f"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-danmachi-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "miach",
+   "nome": "Miach",
+   "papel": "neutro",
+   "especie": "deus",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-danmachi-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "naaza",
+   "nome": "Naaza Erisuis",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-danmachi-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "takemikazuchi",
+   "nome": "Takemikazuchi",
+   "papel": "neutro",
+   "especie": "deus",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-danmachi-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "hermes",
+   "nome": "Hermes",
+   "papel": "neutro",
+   "especie": "deus",
+   "afiliacoes": [
+    {
+     "org": "hermes-f"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-danmachi-personagens"
+   ],
+   "tracos": [
+    "acompanha o crescimento de Bell"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "asfi",
+   "nome": "Asfi Al Andromeda",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "hermes-f"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-danmachi-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "ganesha",
+   "nome": "Ganesha",
+   "papel": "neutro",
+   "especie": "deus",
+   "afiliacoes": [
+    {
+     "org": "ganesha-f"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-danmachi-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "shakti",
+   "nome": "Shakti Varma",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "ganesha-f"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-danmachi-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "apollon",
+   "nome": "Apollon",
+   "papel": "vilão",
+   "especie": "deus",
+   "afiliacoes": [
+    {
+     "org": "apollon-f"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-danmachi-personagens"
+   ],
+   "tracos": [
+    "sua Familia é desfeita no Jogo de Guerra"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "hyakinthos",
+   "nome": "Hyakinthos Clio",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "apollon-f"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-danmachi-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "cassandra",
+   "nome": "Cassandra Illion",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "apollon-f"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "visões",
+     "sistema": "familia"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-danmachi-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "daphne",
+   "nome": "Daphne Lauros",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "apollon-f"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-danmachi-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "ishtar",
+   "nome": "Ishtar",
+   "papel": "vilã",
+   "especie": "deus",
+   "afiliacoes": [
+    {
+     "org": "ishtar-f"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-danmachi-personagens"
+   ],
+   "tracos": [
+    "manda sequestrar Bell; Freya destrói sua Familia"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "phryne",
+   "nome": "Phryne Jameel",
+   "papel": "vilã",
+   "especie": "amazona",
+   "afiliacoes": [
+    {
+     "org": "ishtar-f"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-danmachi-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "astraea",
+   "nome": "Astraea",
+   "papel": "neutra",
+   "especie": "deus",
+   "afiliacoes": [
+    {
+     "org": "astraea-f"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-danmachi-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "alise",
+   "nome": "Alise Lovell",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "astraea-f"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-danmachi-personagens"
+   ],
+   "tracos": [
+    "morta no ataque do Juggernaut"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "dix",
+   "nome": "Dix Perdix",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-danmachi-personagens"
+   ],
+   "tracos": [
+    "capitão da Familia de Ikelos, morto por Asterius"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "uranus",
+   "nome": "Uranus",
+   "papel": "neutro",
+   "especie": "deus",
+   "afiliacoes": [
+    {
+     "org": "guilda-o"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-danmachi-personagens"
+   ],
+   "tracos": [
+    "deus que chefia a Guilda"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "eina",
+   "nome": "Eina Tulle",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "guilda-o"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-danmachi-personagens"
+   ],
+   "tracos": [
+    "recepcionista da Guilda que cuida de Bell"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "misha",
+   "nome": "Misha Flott",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "guilda-o"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-danmachi-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "fels",
+   "nome": "Fels",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "guilda-o"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-danmachi-personagens"
+   ],
+   "tracos": [
+    "o Sábio, elo entre Uranus e os Xenos"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "mia",
+   "nome": "Mia Grand",
+   "papel": "neutra",
+   "especie": "anao",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-danmachi-personagens"
+   ],
+   "tracos": [
+    "dona da taverna, ex-capitã de Freya"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "anya",
+   "nome": "Anya Fromel",
+   "papel": "neutra",
+   "especie": "homem-fera",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-danmachi-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "chloe",
+   "nome": "Chloe Rollo",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-danmachi-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "wiene",
+   "nome": "Wiene",
+   "papel": "aliada",
+   "especie": "xenos",
+   "afiliacoes": [
+    {
+     "org": "xenos-o"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-danmachi-personagens"
+   ],
+   "tracos": [
+    "Xenos vouivre protegida por Bell"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "lido",
+   "nome": "Lido",
+   "papel": "neutro",
+   "especie": "xenos",
+   "afiliacoes": [
+    {
+     "org": "xenos-o"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-danmachi-personagens"
+   ],
+   "tracos": [
+    "Xenos homem-lagarto"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "asterius",
+   "nome": "Asterius",
+   "papel": "rival",
+   "especie": "xenos",
+   "afiliacoes": [
+    {
+     "org": "xenos-o"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "força",
+     "sistema": "familia"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-danmachi-personagens"
+   ],
+   "tracos": [
+    "o Xenos mais forte, um Minotauro treinado por Ottar"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "zeus",
+   "nome": "Zeus",
+   "papel": "família",
+   "especie": "deus",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-danmachi-personagens"
+   ],
+   "tracos": [
+    "avô adotivo de Bell, que fingiu a morte"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "artemis",
+   "nome": "Artemis",
+   "papel": "neutra",
+   "especie": "deus",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-danmachi-personagens"
+   ],
+   "tracos": [
+    "capturada por Antares"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "mord",
+   "nome": "Mord Latro",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-danmachi-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "garon",
+   "nome": "Garon Crozzo",
+   "papel": "família",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-danmachi-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "vil",
+   "nome": "Vil Crozzo",
+   "papel": "família",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-danmachi-personagens"
+   ],
+   "genero": "m"
+  }
+ ]
+}

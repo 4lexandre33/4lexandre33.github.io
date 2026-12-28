@@ -1,0 +1,68 @@
+{
+ "lugares": [
+  {
+   "id": "orario-l",
+   "nome": "Orario",
+   "fontes": [
+    "wp-danmachi",
+    "wp-danmachi-personagens"
+   ]
+  },
+  {
+   "id": "masmorra",
+   "nome": "a Masmorra",
+   "fontes": [
+    "wp-danmachi",
+    "wp-danmachi-personagens"
+   ]
+  },
+  {
+   "id": "rivira",
+   "nome": "Rivira, no 18º andar",
+   "fontes": [
+    "wp-danmachi",
+    "wp-danmachi-personagens"
+   ]
+  },
+  {
+   "id": "guilda",
+   "nome": "a Guilda",
+   "fontes": [
+    "wp-danmachi",
+    "wp-danmachi-personagens"
+   ]
+  },
+  {
+   "id": "hostess",
+   "nome": "a taverna Hostess of Fertility",
+   "fontes": [
+    "wp-danmachi",
+    "wp-danmachi-personagens"
+   ]
+  },
+  {
+   "id": "igreja-hestia",
+   "nome": "a igreja da Familia de Hestia",
+   "fontes": [
+    "wp-danmachi",
+    "wp-danmachi-personagens"
+   ]
+  },
+  {
+   "id": "elsos",
+   "nome": "as Ruínas de Elsos",
+   "fontes": [
+    "wp-danmachi",
+    "wp-danmachi-personagens"
+   ]
+  },
+  {
+   "id": "rakia-l",
+   "nome": "Rakia",
+   "fontes": [
+    "wp-danmachi",
+    "wp-danmachi-personagens"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,54 @@
+{
+ "organizacoes": [
+  {
+   "id": "chronos",
+   "nome": "Chronos",
+   "lideres": [
+    "sephiria"
+   ],
+   "fontes": [
+    "wp-black-cat-personagens"
+   ]
+  },
+  {
+   "id": "numeros",
+   "nome": "os Números de Chronos",
+   "lideres": [
+    "sephiria"
+   ],
+   "fontes": [
+    "wp-black-cat-personagens"
+   ]
+  },
+  {
+   "id": "apostolos",
+   "nome": "Apóstolos das Estrelas",
+   "lideres": [
+    "creed"
+   ],
+   "fontes": [
+    "wp-black-cat-personagens"
+   ]
+  },
+  {
+   "id": "alianca",
+   "nome": "Aliança dos Varredores",
+   "lideres": [
+    "train"
+   ],
+   "fontes": [
+    "wp-black-cat-personagens"
+   ]
+  },
+  {
+   "id": "torneo-org",
+   "nome": "o grupo de Torneo",
+   "lideres": [
+    "torneo"
+   ],
+   "fontes": [
+    "wp-black-cat-personagens"
+   ]
+  }
+ ]
+}

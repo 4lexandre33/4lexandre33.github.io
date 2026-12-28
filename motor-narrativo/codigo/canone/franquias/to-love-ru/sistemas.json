@@ -1,0 +1,26 @@
+{
+ "sistemas": [
+  {
+   "id": "invencoes",
+   "nome": "tecnologia alienígena e poderes de raça",
+   "recurso": "raça e tecnologia",
+   "regras": [
+    "as invenções de Lala, feitas pelo D-Dial, causam boa parte das confusões",
+    "as princesas de Deviluke falam com animais e plantas",
+    "Golden Darkness e Mea são armas vivas"
+   ],
+   "limites": [
+    "a fonte não descreve limites formais"
+   ],
+   "niveis": [
+    "invenção",
+    "poder de raça",
+    "transformação"
+   ],
+   "fontes": [
+    "wp-to-love-ru",
+    "wp-to-love-ru-personagens"
+   ]
+  }
+ ]
+}

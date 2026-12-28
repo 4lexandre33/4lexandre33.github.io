@@ -1,0 +1,54 @@
+{
+ "arcos": [
+  {
+   "id": "arco-axel",
+   "nome": "Os generais em Axel",
+   "ordem": 1,
+   "obra": "ln",
+   "eventos": [
+    "ev-morte-kazuma",
+    "ev-grupo",
+    "ev-verdia",
+    "ev-mitsurugi",
+    "ev-vanir",
+    "ev-wiz"
+   ],
+   "fontes": [
+    "wp-konosuba"
+   ]
+  },
+  {
+   "id": "arco-viagens",
+   "nome": "As viagens",
+   "ordem": 2,
+   "obra": "ln",
+   "eventos": [
+    "ev-alderp",
+    "ev-walther",
+    "ev-hans",
+    "ev-sylvia",
+    "ev-iris",
+    "ev-chris"
+   ],
+   "fontes": [
+    "wp-konosuba"
+   ]
+  },
+  {
+   "id": "arco-final",
+   "nome": "O Rei Demônio",
+   "ordem": 3,
+   "obra": "ln",
+   "eventos": [
+    "ev-wolbach",
+    "ev-mitsurugi-guarda",
+    "ev-zesta",
+    "ev-castelo",
+    "ev-nome"
+   ],
+   "fontes": [
+    "wp-konosuba"
+   ]
+  }
+ ]
+}

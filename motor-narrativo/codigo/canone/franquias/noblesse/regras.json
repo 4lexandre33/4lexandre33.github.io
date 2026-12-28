@@ -1,0 +1,101 @@
+{
+ "regras": [
+  {
+   "id": "sobrenatural",
+   "resposta": "sim: nobres de vida longa, lobisomens e o poder do sangue",
+   "fontes": [
+    "wp-noblesse",
+    "tvtropes-noblesse"
+   ]
+  },
+  {
+   "id": "fonte-do-poder",
+   "resposta": "o sangue dos nobres e dos lobisomens, as armas de alma e a ciência da Union",
+   "fontes": [
+    "wp-noblesse",
+    "tvtropes-noblesse",
+    "fandom-noblesse-temporadas"
+   ],
+   "sistemas": [
+    "nobres"
+   ]
+  },
+  {
+   "id": "aquisicao",
+   "resposta": "pelo nascimento na raça; armas de alma passam nos clãs; humanos são modificados em laboratório",
+   "fontes": [
+    "tvtropes-noblesse",
+    "fandom-noblesse-temporadas"
+   ],
+   "sistemas": [
+    "nobres"
+   ]
+  },
+  {
+   "id": "custo",
+   "resposta": "Rai entra em hibernação temporária depois de salvar Tao e Takeo, pondo-se em risco",
+   "fontes": [
+    "fandom-noblesse-temporadas"
+   ]
+  },
+  {
+   "id": "limites",
+   "resposta": "Rajak luta com só metade da arma de alma do clã",
+   "fontes": [
+    "tvtropes-noblesse"
+   ]
+  },
+  {
+   "id": "quem-pode",
+   "resposta": "nobres e humanos modificados; os lobisomens aparecem sem descrição dos poderes",
+   "fontes": [
+    "wp-noblesse",
+    "tvtropes-noblesse"
+   ]
+  },
+  {
+   "id": "heranca",
+   "resposta": "as armas de alma passam aos descendentes diretos dos líderes de clã",
+   "fontes": [
+    "tvtropes-noblesse"
+   ]
+  },
+  {
+   "id": "tecnologia",
+   "resposta": "moderna com laboratórios secretos que criam humanos modificados",
+   "fontes": [
+    "wp-noblesse",
+    "fandom-noblesse-temporadas"
+   ]
+  },
+  {
+   "id": "morte",
+   "resposta": "definitiva; ex-líderes traidores são executados",
+   "fontes": [
+    "fandom-noblesse-temporadas"
+   ]
+  },
+  {
+   "id": "tempo-e-dimensoes",
+   "resposta": "não há viagem no tempo; Rai dormiu 820 anos",
+   "fontes": [
+    "wp-noblesse"
+   ]
+  },
+  {
+   "id": "divindades",
+   "resposta": "não há deuses em cena na fonte",
+   "fontes": [
+    "wp-noblesse"
+   ]
+  },
+  {
+   "id": "especies",
+   "resposta": "humanos, nobres, lobisomens e humanos modificados",
+   "fontes": [
+    "wp-noblesse",
+    "tvtropes-noblesse"
+   ]
+  }
+ ]
+}

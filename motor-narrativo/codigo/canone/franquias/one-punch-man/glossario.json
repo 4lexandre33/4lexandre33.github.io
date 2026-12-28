@@ -1,0 +1,274 @@
+{
+ "termos": [
+  {
+   "id": "associacao-t",
+   "termo": "Associação de Heróis",
+   "original": "Hero Association",
+   "def": "órgão que ranqueia heróis",
+   "fontes": [
+    "wp-one-punch-man-personagens"
+   ]
+  },
+  {
+   "id": "classe-s",
+   "termo": "classe S",
+   "original": "S-Class",
+   "def": "os heróis mais fortes",
+   "fontes": [
+    "wp-one-punch-man-personagens"
+   ]
+  },
+  {
+   "id": "classe-a",
+   "termo": "classe A",
+   "original": "A-Class",
+   "def": "segundo nível",
+   "fontes": [
+    "wp-one-punch-man-personagens"
+   ]
+  },
+  {
+   "id": "classe-b",
+   "termo": "classe B",
+   "original": "B-Class",
+   "def": "terceiro nível",
+   "fontes": [
+    "wp-one-punch-man-personagens"
+   ]
+  },
+  {
+   "id": "classe-c",
+   "termo": "classe C",
+   "original": "C-Class",
+   "def": "nível de entrada",
+   "fontes": [
+    "wp-one-punch-man-personagens"
+   ]
+  },
+  {
+   "id": "desastre",
+   "termo": "nível de desastre",
+   "original": "disaster level",
+   "def": "escala da ameaça dos monstros",
+   "fontes": [
+    "wp-one-punch-man"
+   ]
+  },
+  {
+   "id": "deus",
+   "termo": "Deus",
+   "original": "God",
+   "def": "o ser que dá poder",
+   "fontes": [
+    "wp-one-punch-man-personagens"
+   ]
+  },
+  {
+   "id": "cubo",
+   "termo": "cubo de Deus",
+   "original": "God cube",
+   "def": "o que Blast caça",
+   "fontes": [
+    "wp-one-punch-man-personagens"
+   ]
+  },
+  {
+   "id": "associacao-m-t",
+   "termo": "Associação de Monstros",
+   "original": "Monster Association",
+   "def": "o exército de monstros",
+   "fontes": [
+    "wp-one-punch-man-personagens"
+   ]
+  },
+  {
+   "id": "casa-ev",
+   "termo": "Casa da Evolução",
+   "original": "House of Evolution",
+   "def": "o laboratório de Genus",
+   "fontes": [
+    "wp-one-punch-man-personagens"
+   ]
+  },
+  {
+   "id": "neo-t",
+   "termo": "Neo Heróis",
+   "original": "Neo Heroes",
+   "def": "a organização rival",
+   "fontes": [
+    "wp-one-punch-man-personagens"
+   ]
+  },
+  {
+   "id": "cacador",
+   "termo": "Caçador de Heróis",
+   "original": "Hero Hunter",
+   "def": "o título de Garou",
+   "fontes": [
+    "wp-one-punch-man-personagens"
+   ]
+  },
+  {
+   "id": "esper-t",
+   "termo": "esper",
+   "original": "esper",
+   "def": "quem tem poder psíquico",
+   "fontes": [
+    "wp-one-punch-man-personagens"
+   ]
+  },
+  {
+   "id": "ciborgue-t",
+   "termo": "ciborgue",
+   "original": "cyborg",
+   "def": "como Genos",
+   "fontes": [
+    "wp-one-punch-man-personagens"
+   ]
+  },
+  {
+   "id": "cidade-a-t",
+   "termo": "Cidade A",
+   "original": "City A",
+   "def": "sede da Associação",
+   "fontes": [
+    "wp-one-punch-man-personagens"
+   ]
+  },
+  {
+   "id": "cidade-z-t",
+   "termo": "Cidade Z",
+   "original": "City Z",
+   "def": "onde Saitama mora",
+   "fontes": [
+    "wp-one-punch-man-personagens"
+   ]
+  },
+  {
+   "id": "ladroes-t",
+   "termo": "Ladrões da Matéria Escura",
+   "original": "Dark Matter Thieves",
+   "def": "o grupo de Boros",
+   "fontes": [
+    "wp-one-punch-man-personagens"
+   ]
+  },
+  {
+   "id": "povo-mar-t",
+   "termo": "povo do mar",
+   "original": "Seafolk",
+   "def": "o povo do Rei do Mar",
+   "fontes": [
+    "wp-one-punch-man-personagens"
+   ]
+  },
+  {
+   "id": "blizzard-t",
+   "termo": "Grupo Blizzard",
+   "original": "Blizzard Group",
+   "def": "o grupo de Fubuki",
+   "fontes": [
+    "wp-one-punch-man-personagens"
+   ]
+  },
+  {
+   "id": "ordem-espada",
+   "termo": "Ordem Sagrada da Espada",
+   "original": "Holy Order of the Sword",
+   "def": "o grupo de Atomic Samurai",
+   "fontes": [
+    "wp-one-punch-man-personagens"
+   ]
+  },
+  {
+   "id": "takoyaki",
+   "termo": "takoyaki",
+   "original": "takoyaki",
+   "def": "o que Genus passa a vender",
+   "fontes": [
+    "wp-one-punch-man-personagens"
+   ]
+  },
+  {
+   "id": "aldeia-t",
+   "termo": "aldeia ninja",
+   "original": "ninja village",
+   "def": "a de Void",
+   "fontes": [
+    "wp-one-punch-man-personagens"
+   ]
+  },
+  {
+   "id": "webcomic",
+   "termo": "webcomic",
+   "original": "webcomic",
+   "def": "a versão original de ONE",
+   "fontes": [
+    "wp-one-punch-man"
+   ]
+  },
+  {
+   "id": "remake-t",
+   "termo": "remake",
+   "original": "remake",
+   "def": "o mangá de Murata",
+   "fontes": [
+    "wp-one-punch-man"
+   ]
+  },
+  {
+   "id": "jump-plus",
+   "termo": "Shōnen Jump+",
+   "original": "Shōnen Jump+",
+   "def": "onde sai o remake",
+   "fontes": [
+    "wp-one-punch-man"
+   ]
+  },
+  {
+   "id": "madhouse",
+   "termo": "Madhouse",
+   "original": "Madhouse",
+   "def": "estúdio da primeira temporada",
+   "fontes": [
+    "wp-one-punch-man"
+   ]
+  },
+  {
+   "id": "jc-staff",
+   "termo": "J.C.Staff",
+   "original": "J.C.Staff",
+   "def": "estúdio das seguintes",
+   "fontes": [
+    "wp-one-punch-man"
+   ]
+  },
+  {
+   "id": "one-t",
+   "termo": "ONE",
+   "original": "ONE",
+   "def": "o autor",
+   "fontes": [
+    "wp-one-punch-man"
+   ]
+  },
+  {
+   "id": "murata",
+   "termo": "Yusuke Murata",
+   "original": "Yusuke Murata",
+   "def": "o desenhista",
+   "fontes": [
+    "wp-one-punch-man"
+   ]
+  },
+  {
+   "id": "hobby",
+   "termo": "herói por hobby",
+   "original": "hero for fun",
+   "def": "como Saitama se vê",
+   "fontes": [
+    "wp-one-punch-man"
+   ]
+  }
+ ]
+}

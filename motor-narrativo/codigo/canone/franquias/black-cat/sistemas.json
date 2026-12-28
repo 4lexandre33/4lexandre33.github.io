@@ -1,0 +1,27 @@
+{
+ "sistemas": [
+  {
+   "id": "tao",
+   "nome": "Tao",
+   "recurso": "técnica espiritual",
+   "regras": [
+    "os Apóstolos usam o Tao, que transforma a energia vital em poderes",
+    "as nanomáquinas de Eve mudam o corpo dela",
+    "Train dispara o railgun com eletricidade"
+   ],
+   "limites": [
+    "o Tao pode matar quem não o domina"
+   ],
+   "niveis": [
+    "Tao",
+    "nanomáquinas",
+    "railgun",
+    "orichalcum"
+   ],
+   "fontes": [
+    "wp-black-cat",
+    "wp-black-cat-personagens"
+   ]
+  }
+ ]
+}

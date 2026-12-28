@@ -1,0 +1,54 @@
+{
+ "eras": [
+  {
+   "id": "era-jack",
+   "nome": "Jack",
+   "ancora": "antes-da-obra",
+   "ordem": 1,
+   "descricao": "o prelúdio: Kishō Arima e Taishi Fura investigam a morte de um amigo de Taishi, que depois entra na CCG",
+   "fontes": [
+    "wp-tokyo-ghoul"
+   ]
+  },
+  {
+   "id": "era-tg",
+   "nome": "Tokyo Ghoul",
+   "ancora": "obra",
+   "ordem": 2,
+   "descricao": "Kaneki vira meio-ghoul e vive com os ghouls da Anteiku",
+   "fontes": [
+    "wp-tokyo-ghoul"
+   ]
+  },
+  {
+   "id": "era-re",
+   "nome": "Tokyo Ghoul:re",
+   "ancora": "obra",
+   "ordem": 3,
+   "descricao": "Kaneki, sem memória, é Haise Sasaki, mentor do Esquadrão Quinx da CCG",
+   "fontes": [
+    "wp-tokyo-ghoul"
+   ]
+  }
+ ],
+ "planos": [
+  {
+   "id": "toquio",
+   "nome": "Tóquio",
+   "descricao": "uma Tóquio onde ghouls que comem gente vivem escondidos entre humanos",
+   "fontes": [
+    "wp-tokyo-ghoul"
+   ]
+  }
+ ],
+ "leis": [
+  {
+   "id": "lei-ghoul",
+   "nome": "a fome dos ghouls",
+   "descricao": "ghouls só se alimentam de carne humana e são caçados pela CCG",
+   "fontes": [
+    "wp-tokyo-ghoul"
+   ]
+  }
+ ]
+}

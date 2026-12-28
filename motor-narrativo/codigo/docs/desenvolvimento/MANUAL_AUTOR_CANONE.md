@@ -109,3 +109,21 @@ Street Fighter, The King of Fighters, Darkstalkers, Kenichi e Baki entraram no p
 
 Em mangás de artes marciais, as regras do mundo costumam dizer que não há sobrenatural (Kenichi e Baki): a família de poder é `sem-poder`, e uma técnica que chega de outro mundo enfraquece. Quando há energia de luta, como o ki de Street Fighter, a família é `energia-interna` e converte com outros mundos de ki. A matriz do CC está em `canone/crossover/compatibilidade-cc.json`, e a demonstração `tools/canone/demo-cc.mjs` leva um lutador de Street Fighter a Darkstalkers e a Baki. O exemplo `node exemplos/canone/manual-autor-cc.mjs` valida o catálogo, entra no corpo de Ryu e faz a viagem até Baki.
 - `tools/canone/relatorio-final-cc.mjs` e `tools/canone/amostra-auditoria-cc.mjs`: relatório e amostra de auditoria do programa CC.
+
+## 14. Listas de títulos: triagem, revisão e franquias novas
+
+O programa CD partiu de uma lista de 38 animes. O primeiro passo é a triagem: `canone/catalogos-cd/lista-38.json` guarda os títulos como o pedido os escreveu, cada um com o id na base (Boku no Hero Academia é `my-hero-academia`), e `tools/canone/triagem-cd.mjs` gera `docs/desenvolvimento/TRIAGEM_CD.md` com o que já existia, o que é novo e o nível de cada um. Nada desse relatório é escrito à mão.
+
+Franquias que já estavam na base passam por revisão (`tests/cd/revisao.test.js`): toda obra conhecida precisa estar numa continuidade, e uma continuidade que não é a principal precisa ter eventos próprios ou uma nota `semDivergenciaRegistrada` com fonte; são três ou mais fontes e o nível R. Uma obra nova (um filme, um jogo, uma série com atores) entra no manifesto do lote com o `cont` certo, e o lote é ingerido de novo.
+
+Franquias novas seguem o roteiro de sempre, com três cuidados que apareceram aqui:
+
+- Obras com conteúdo adulto ou ecchi (To Love-Ru, Freezing, Dance in the Vampire Bund) entram só com fatos de enredo. Nada sexualizado vai para o lote.
+- Quando a fonte nomeia poucos personagens (Freezing), o mínimo de elenco da tarefa acompanha a fonte. Não se inventam nomes para completar a conta.
+- Quando a fonte não cobre o fim da obra (Noblesse a partir da temporada 6), o lote para onde a fonte para, e o relatório deixa isso registrado.
+
+O catálogo de mídias (`canone/catalogos-cd/midias.json`) lista as obras dos 38 títulos com a continuidade de cada uma. O catálogo de sistemas (`canone/catalogos-cd/sistemas.json`) liga cada sistema de poder das franquias novas à regra `fonte-do-poder`. Os dois são gerados por `tools/canone/gerar-catalogos-cd.mjs`.
+
+O exemplo `exemplos/canone/manual-autor-cd.mjs` roda em Frieren: lê a triagem, confere o catálogo de mídias, entra no corpo de Fern no dia em que Heiter pede ajuda a Frieren, gera um capítulo curto e leva a viajante a Black Lagoon pela matriz do CD (`canone/crossover/familias-cd.json`), onde a magia enfraquece porque não há sobrenatural.
+
+- `tools/canone/relatorio-final-cd.mjs` e `tools/canone/amostra-auditoria-cd.mjs`: relatório e amostra de auditoria do programa CD.

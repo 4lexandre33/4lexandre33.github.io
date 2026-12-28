@@ -1,0 +1,60 @@
+{
+ "lugares": [
+  {
+   "id": "toquio",
+   "nome": "Tóquio",
+   "fontes": [
+    "wp-tokyo-ghoul-personagens"
+   ]
+  },
+  {
+   "id": "anteiku",
+   "nome": "café Anteiku",
+   "fontes": [
+    "wp-tokyo-ghoul-personagens"
+   ]
+  },
+  {
+   "id": "re-cafe",
+   "nome": "café :re",
+   "fontes": [
+    "wp-tokyo-ghoul-personagens"
+   ]
+  },
+  {
+   "id": "cochlea",
+   "nome": "Cochlea, a prisão de ghouls",
+   "fontes": [
+    "wp-tokyo-ghoul-personagens"
+   ]
+  },
+  {
+   "id": "rushima",
+   "nome": "ilha de Rushima",
+   "fontes": [
+    "wp-tokyo-ghoul-personagens"
+   ]
+  },
+  {
+   "id": "sede-ccg",
+   "nome": "sede da CCG",
+   "fontes": [
+    "wp-tokyo-ghoul-personagens"
+   ]
+  },
+  {
+   "id": "distrito-20",
+   "nome": "o 20º distrito",
+   "fontes": [
+    "wp-tokyo-ghoul-personagens"
+   ]
+  },
+  {
+   "id": "distrito-6",
+   "nome": "o 6º distrito",
+   "fontes": [
+    "wp-tokyo-ghoul-personagens"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,770 @@
+{
+ "personagens": [
+  {
+   "id": "rito",
+   "nome": "Rito Yuuki",
+   "papel": "protagonista",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "yuki"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "jardinagem",
+     "sistema": "invencoes"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "irmã",
+     "id": "mikan"
+    }
+   ],
+   "fontes": [
+    "wp-to-love-ru",
+    "wp-to-love-ru-personagens"
+   ],
+   "tracos": [
+    "estudante de 15 anos do Colégio Sainan",
+    "fica noivo de Lala por acidente"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "lala",
+   "nome": "Lala Satalin Deviluke",
+   "papel": "protagonista",
+   "especie": "devilukeano",
+   "afiliacoes": [
+    {
+     "org": "realeza"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "invenções",
+     "sistema": "invencoes"
+    },
+    {
+     "nome": "D-Dial",
+     "sistema": "invencoes"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "pai",
+     "id": "gid"
+    },
+    {
+     "rel": "mãe",
+     "id": "sephie"
+    },
+    {
+     "rel": "irmã",
+     "id": "nana"
+    },
+    {
+     "rel": "irmã",
+     "id": "momo"
+    }
+   ],
+   "fontes": [
+    "wp-to-love-ru",
+    "wp-to-love-ru-personagens"
+   ],
+   "tracos": [
+    "primeira princesa de Deviluke, fugida de casa"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "haruna",
+   "nome": "Haruna Sairenji",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "irmã",
+     "id": "akiho"
+    }
+   ],
+   "fontes": [
+    "wp-to-love-ru",
+    "wp-to-love-ru-personagens"
+   ],
+   "tracos": [
+    "a paixão de Rito"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "mikan",
+   "nome": "Mikan Yuuki",
+   "papel": "família",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "yuki"
+    }
+   ],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "irmão",
+     "id": "rito"
+    }
+   ],
+   "fontes": [
+    "wp-to-love-ru-personagens"
+   ],
+   "tracos": [
+    "cuida da casa"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "yui",
+   "nome": "Yui Kotegawa",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "irmão",
+     "id": "yuu"
+    }
+   ],
+   "fontes": [
+    "wp-to-love-ru",
+    "wp-to-love-ru-personagens"
+   ],
+   "tracos": [
+    "colega séria e rígida"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "yami",
+   "nome": "Golden Darkness (Yami)",
+   "papel": "neutra",
+   "especie": "bioarma",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "transformação do corpo",
+     "sistema": "invencoes"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-to-love-ru",
+    "wp-to-love-ru-personagens"
+   ],
+   "tracos": [
+    "assassina galáctica contratada por Lacospo para matar Rito",
+    "criada por Tearju",
+    "fica vivendo na Terra"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "nana",
+   "nome": "Nana Astar Deviluke",
+   "papel": "neutra",
+   "especie": "devilukeano",
+   "afiliacoes": [
+    {
+     "org": "realeza"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "fala com animais",
+     "sistema": "invencoes"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "irmã",
+     "id": "momo"
+    }
+   ],
+   "fontes": [
+    "wp-to-love-ru",
+    "wp-to-love-ru-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "momo",
+   "nome": "Momo Belia Deviluke",
+   "papel": "neutra",
+   "especie": "devilukeano",
+   "afiliacoes": [
+    {
+     "org": "realeza"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "fala com plantas",
+     "sistema": "invencoes"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "irmã",
+     "id": "nana"
+    }
+   ],
+   "fontes": [
+    "wp-to-love-ru",
+    "wp-to-love-ru-personagens"
+   ],
+   "tracos": [
+    "heroína de Darkness, com o plano de um harém em torno de Rito"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "mea",
+   "nome": "Mea Kurosaki",
+   "papel": "neutra",
+   "especie": "bioarma",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "Psycho Dive",
+     "sistema": "invencoes"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-to-love-ru-personagens"
+   ],
+   "tracos": [
+    "\"irmã\" de Yami, arma viva",
+    "hospedava Nemesis sem saber"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "nemesis",
+   "nome": "Nemesis",
+   "papel": "antagonista",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "fusão com hospedeiros",
+     "sistema": "invencoes"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-to-love-ru-personagens"
+   ],
+   "tracos": [
+    "entidade de matéria escura",
+    "depois vive no corpo de Rito"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "peke",
+   "nome": "Peke",
+   "papel": "aliado",
+   "especie": "robo",
+   "afiliacoes": [
+    {
+     "org": "realeza"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "forma roupas",
+     "sistema": "invencoes"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-to-love-ru",
+    "wp-to-love-ru-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "risa",
+   "nome": "Risa Momioka",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-to-love-ru-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "mio",
+   "nome": "Mio Sawada",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-to-love-ru-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "run",
+   "nome": "Run e Ren Elise Jewelria",
+   "papel": "neutro",
+   "especie": "memorziano",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "troca de identidade",
+     "sistema": "invencoes"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-to-love-ru",
+    "wp-to-love-ru-personagens"
+   ],
+   "tracos": [
+    "amigos de infância de Lala, da realeza de Memorze",
+    "separam-se em dois corpos em Darkness"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "saki",
+   "nome": "Saki Tenjouin",
+   "papel": "rival",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "tenjouin"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-to-love-ru",
+    "wp-to-love-ru-personagens"
+   ],
+   "tracos": [
+    "rival de Lala"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "rin",
+   "nome": "Rin Kujou",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "tenjouin"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "kendô",
+     "sistema": "invencoes"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-to-love-ru-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "aya",
+   "nome": "Aya Fujisaki",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "tenjouin"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-to-love-ru-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "saruyama",
+   "nome": "Kenichi Saruyama",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-to-love-ru-personagens"
+   ],
+   "tracos": [
+    "melhor amigo de Rito"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "zastin",
+   "nome": "Zastin",
+   "papel": "neutro",
+   "especie": "devilukeano",
+   "afiliacoes": [
+    {
+     "org": "guarda"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "espada",
+     "sistema": "invencoes"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-to-love-ru",
+    "wp-to-love-ru-personagens"
+   ],
+   "tracos": [
+    "comandante da Guarda Real e guarda-costas de Lala"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "ryouko",
+   "nome": "Ryouko Mikado",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "medicina",
+     "sistema": "invencoes"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-to-love-ru",
+    "wp-to-love-ru-personagens"
+   ],
+   "tracos": [
+    "enfermeira e médica de alienígenas",
+    "colega antiga de Tearju"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "oshizu",
+   "nome": "Oshizu",
+   "papel": "neutra",
+   "especie": "fantasma",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "telecinese",
+     "sistema": "invencoes"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-to-love-ru-personagens"
+   ],
+   "tracos": [
+    "fantasma de 400 anos num corpo artificial"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "celine",
+   "nome": "Celine",
+   "papel": "neutra",
+   "especie": "plantiano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-to-love-ru-personagens"
+   ],
+   "tracos": [
+    "flor alienígena que virou bebê"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "kyouko",
+   "nome": "Kyouko Kirisaki",
+   "papel": "neutra",
+   "especie": "flayme",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-to-love-ru-personagens"
+   ],
+   "tracos": [
+    "ídolo meio humana, meio flayme"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "tearju",
+   "nome": "Tearju Lunatique",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "biotecnologia",
+     "sistema": "invencoes"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-to-love-ru-personagens"
+   ],
+   "tracos": [
+    "cientista que criou Golden Darkness"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "gid",
+   "nome": "Gid Lucion Deviluke",
+   "papel": "neutro",
+   "especie": "devilukeano",
+   "afiliacoes": [
+    {
+     "org": "realeza"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "poder de destruição",
+     "sistema": "invencoes"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "filha",
+     "id": "lala"
+    },
+    {
+     "rel": "esposa",
+     "id": "sephie"
+    }
+   ],
+   "fontes": [
+    "wp-to-love-ru",
+    "wp-to-love-ru-personagens"
+   ],
+   "tracos": [
+    "rei de Deviluke",
+    "luta com Nemesis"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "sephie",
+   "nome": "Sephie Michaela Deviluke",
+   "papel": "neutra",
+   "especie": "charmiano",
+   "afiliacoes": [
+    {
+     "org": "realeza"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "encanto",
+     "sistema": "invencoes"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-to-love-ru-personagens"
+   ],
+   "tracos": [
+    "rainha, a última charmiana pura"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "saibai",
+   "nome": "Saibai Yuuki",
+   "papel": "família",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "yuki"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-to-love-ru-personagens"
+   ],
+   "tracos": [
+    "pai de Rito, mangaká"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "ringo",
+   "nome": "Ringo Yuuki",
+   "papel": "família",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "yuki"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-to-love-ru-personagens"
+   ],
+   "tracos": [
+    "mãe de Rito, estilista"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "akiho",
+   "nome": "Akiho Sairenji",
+   "papel": "família",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "irmã",
+     "id": "haruna"
+    }
+   ],
+   "fontes": [
+    "wp-to-love-ru-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "yuu",
+   "nome": "Yuu Kotegawa",
+   "papel": "família",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "irmã",
+     "id": "yui"
+    }
+   ],
+   "fontes": [
+    "wp-to-love-ru-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "motemitsu",
+   "nome": "Taizou Motemitsu",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-to-love-ru-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "lacospo",
+   "nome": "Lacospo",
+   "papel": "vilão",
+   "especie": "gaamano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-to-love-ru-personagens"
+   ],
+   "tracos": [
+    "príncipe de Gaama, pretendente de Lala, que contratou Yami"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "kuro",
+   "nome": "Kuro",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "arma Hades",
+     "sistema": "invencoes"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-to-love-ru-personagens"
+   ],
+   "tracos": [
+    "assassino que depois para de matar"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "azenda",
+   "nome": "Azenda",
+   "papel": "vilã",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-to-love-ru-personagens"
+   ],
+   "tracos": [
+    "quer vingança contra Yami"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "nakajima",
+   "nome": "Nakajima",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "clube-momo"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-to-love-ru-personagens"
+   ],
+   "genero": "m"
+  }
+ ]
+}

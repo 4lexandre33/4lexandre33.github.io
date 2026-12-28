@@ -1,0 +1,818 @@
+{
+ "personagens": [
+  {
+   "id": "rai",
+   "nome": "Cadis Etrama Di Raizel (Rai)",
+   "papel": "protagonista",
+   "especie": "nobre",
+   "afiliacoes": [
+    {
+     "org": "rk"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "poder do sangue",
+     "sistema": "nobres"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "servo",
+     "id": "frankenstein"
+    },
+    {
+     "rel": "antigo amigo",
+     "id": "muzaka"
+    }
+   ],
+   "fontes": [
+    "wp-noblesse",
+    "tvtropes-noblesse"
+   ],
+   "tracos": [
+    "o Noblesse, que acorda depois de 820 anos"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "frankenstein",
+   "nome": "Frankenstein",
+   "papel": "protagonista",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "rk"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "ciência",
+     "sistema": "nobres"
+    },
+    {
+     "nome": "Dark Spear",
+     "sistema": "nobres"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "senhor",
+     "id": "rai"
+    }
+   ],
+   "fontes": [
+    "wp-noblesse",
+    "fandom-noblesse-temporadas"
+   ],
+   "tracos": [
+    "servo leal de Rai, cientista e diretor do Ye Ran"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "shinwoo",
+   "nome": "Han Shinwoo",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "artes marciais",
+     "sistema": "nobres"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-noblesse"
+   ],
+   "tracos": [
+    "primeiro aluno a fazer amizade com Rai"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "ikhan",
+   "nome": "Woo Ikhan",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "hacking",
+     "sistema": "nobres"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-noblesse"
+   ],
+   "tracos": [
+    "melhor amigo de Shinwoo"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "yuna",
+   "nome": "Seo Yuna",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-noblesse"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "sui",
+   "nome": "Lim Sui",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-noblesse"
+   ],
+   "tracos": [
+    "ídolo pop aluna do colégio"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "m21",
+   "nome": "M-21",
+   "papel": "aliado",
+   "especie": "modificado",
+   "afiliacoes": [
+    {
+     "org": "rk"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "modificação",
+     "sistema": "nobres"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-noblesse"
+   ],
+   "tracos": [
+    "ex-experimento da Union, segurança do colégio"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "m24",
+   "nome": "M-24",
+   "papel": "aliado",
+   "especie": "modificado",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "modificação",
+     "sistema": "nobres"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-noblesse"
+   ],
+   "tracos": [
+    "experimento da Union que se explode para proteger alunos"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "jake",
+   "nome": "Jake",
+   "papel": "vilão",
+   "especie": "modificado",
+   "afiliacoes": [
+    {
+     "org": "union"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-noblesse"
+   ],
+   "tracos": [
+    "sequestra alunos para atrair Rai"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "marie",
+   "nome": "Marie",
+   "papel": "vilã",
+   "especie": "modificado",
+   "afiliacoes": [
+    {
+     "org": "union"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-noblesse"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "regis",
+   "nome": "Regis K. Landegre",
+   "papel": "aliado",
+   "especie": "nobre",
+   "afiliacoes": [
+    {
+     "org": "rk"
+    },
+    {
+     "org": "nobres-org"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "poder de sangue",
+     "sistema": "nobres"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-noblesse",
+    "fandom-noblesse-temporadas"
+   ],
+   "tracos": [
+    "nobre que investiga o colégio"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "seira",
+   "nome": "Seira J. Loyard",
+   "papel": "aliada",
+   "especie": "nobre",
+   "afiliacoes": [
+    {
+     "org": "rk"
+    },
+    {
+     "org": "nobres-org"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "foice de alma",
+     "sistema": "nobres"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-noblesse",
+    "tvtropes-noblesse"
+   ],
+   "tracos": [
+    "nobre que vai morar na casa de Frankenstein"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "tao",
+   "nome": "Tao",
+   "papel": "aliado",
+   "especie": "modificado",
+   "afiliacoes": [
+    {
+     "org": "da5"
+    },
+    {
+     "org": "rk"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "fandom-noblesse-temporadas"
+   ],
+   "tracos": [
+    "membro do DA-5"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "takeo",
+   "nome": "Takeo",
+   "papel": "aliado",
+   "especie": "modificado",
+   "afiliacoes": [
+    {
+     "org": "da5"
+    },
+    {
+     "org": "rk"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "tiro",
+     "sistema": "nobres"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "fandom-noblesse-temporadas"
+   ],
+   "tracos": [
+    "membro do DA-5"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "muzaka",
+   "nome": "Muzaka",
+   "papel": "neutro",
+   "especie": "lobisomem",
+   "afiliacoes": [
+    {
+     "org": "lobisomens"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "força de lobisomem",
+     "sistema": "nobres"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-noblesse",
+    "tvtropes-noblesse"
+   ],
+   "tracos": [
+    "senhor dos lobisomens, que feriu Rai num duelo"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "previous-lord",
+   "nome": "o antigo Lorde",
+   "papel": "neutro",
+   "especie": "nobre",
+   "afiliacoes": [
+    {
+     "org": "nobres-org"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "armas de alma",
+     "sistema": "nobres"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-noblesse",
+    "tvtropes-noblesse"
+   ],
+   "tracos": [
+    "criador de armas de alma"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "raskreia",
+   "nome": "Erga Kenesis Di Raskreia",
+   "papel": "neutra",
+   "especie": "nobre",
+   "afiliacoes": [
+    {
+     "org": "nobres-org"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-noblesse",
+    "tvtropes-noblesse"
+   ],
+   "tracos": [
+    "a Lorde atual dos nobres"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "gejutel",
+   "nome": "Gejutel K. Landegre",
+   "papel": "neutro",
+   "especie": "nobre",
+   "afiliacoes": [
+    {
+     "org": "nobres-org"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-noblesse",
+    "fandom-noblesse-temporadas"
+   ],
+   "tracos": [
+    "líder de clã que pode esconder a identidade de Rai"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "lagus",
+   "nome": "Lagus Tradio",
+   "papel": "neutro",
+   "especie": "nobre",
+   "afiliacoes": [
+    {
+     "org": "nobres-org"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-noblesse"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "roctis",
+   "nome": "Roctis Kravei",
+   "papel": "vilão",
+   "especie": "nobre",
+   "afiliacoes": [
+    {
+     "org": "union"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-noblesse",
+    "fandom-noblesse-temporadas"
+   ],
+   "tracos": [
+    "líder de clã traidor"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "urokai",
+   "nome": "Urokai Agvain",
+   "papel": "vilão",
+   "especie": "nobre",
+   "afiliacoes": [
+    {
+     "org": "union"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-noblesse",
+    "fandom-noblesse-temporadas"
+   ],
+   "tracos": [
+    "ex-líder de clã traidor, executado por Rai"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "zarga",
+   "nome": "Zarga Siriana",
+   "papel": "vilão",
+   "especie": "nobre",
+   "afiliacoes": [
+    {
+     "org": "union"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-noblesse",
+    "fandom-noblesse-temporadas"
+   ],
+   "tracos": [
+    "ex-líder de clã traidor, executado por Rai"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "ashleen",
+   "nome": "Ashleen",
+   "papel": "neutra",
+   "especie": "nobre",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-noblesse"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "maduke",
+   "nome": "Maduke",
+   "papel": "vilão",
+   "especie": "lobisomem",
+   "afiliacoes": [
+    {
+     "org": "union"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-noblesse",
+    "tvtropes-noblesse"
+   ],
+   "tracos": [
+    "lobisomem"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "kranz",
+   "nome": "Kranz",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "union"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-noblesse"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "shark",
+   "nome": "Shark",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "union"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-noblesse"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "hammer",
+   "nome": "Hammer",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "union"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-noblesse"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "ludis",
+   "nome": "Ludis Mergas",
+   "papel": "neutro",
+   "especie": "nobre",
+   "afiliacoes": [
+    {
+     "org": "nobres-org"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-noblesse"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "karias",
+   "nome": "Karias Blerster",
+   "papel": "neutro",
+   "especie": "nobre",
+   "afiliacoes": [
+    {
+     "org": "nobres-org"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-noblesse",
+    "tvtropes-noblesse"
+   ],
+   "tracos": [
+    "estrategista"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "ragar",
+   "nome": "Ragar Kertia",
+   "papel": "neutro",
+   "especie": "nobre",
+   "afiliacoes": [
+    {
+     "org": "kertia"
+    }
+   ],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "filho",
+     "id": "rajak"
+    },
+    {
+     "rel": "filho",
+     "id": "rael"
+    }
+   ],
+   "fontes": [
+    "tvtropes-noblesse"
+   ],
+   "tracos": [
+    "antigo líder do clã Kertia, leal ao antigo Lorde"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "rajak",
+   "nome": "Rajak Kertia",
+   "papel": "aliado",
+   "especie": "nobre",
+   "afiliacoes": [
+    {
+     "org": "kertia"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "metade da arma de alma",
+     "sistema": "nobres"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-noblesse",
+    "tvtropes-noblesse"
+   ],
+   "tracos": [
+    "líder atual do clã Kertia, mandado ao mundo humano contra os Anciãos"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "rael",
+   "nome": "Rael Kertia",
+   "papel": "neutro",
+   "especie": "nobre",
+   "afiliacoes": [
+    {
+     "org": "kertia"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "parte da arma de alma",
+     "sistema": "nobres"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "tvtropes-noblesse-rk"
+   ],
+   "tracos": [
+    "irmão mais novo do líder do clã Kertia"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "crombel",
+   "nome": "Dr. Crombel",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "union"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "ciência",
+     "sistema": "nobres"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "fandom-noblesse-temporadas"
+   ],
+   "tracos": [
+    "cientista promovido a Ancião da Union"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "arith",
+   "nome": "Dra. Arith",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "da5"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "ciência",
+     "sistema": "nobres"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "fandom-noblesse-temporadas"
+   ],
+   "tracos": [
+    "criadora do DA-5"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "yuri",
+   "nome": "Yuri",
+   "papel": "vilã",
+   "especie": "modificado",
+   "afiliacoes": [
+    {
+     "org": "cerberus"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "fandom-noblesse-temporadas"
+   ],
+   "tracos": [
+    "agente dupla que mata Yuizi e Lutai"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "yuizi",
+   "nome": "Yuizi",
+   "papel": "vilão",
+   "especie": "modificado",
+   "afiliacoes": [
+    {
+     "org": "cerberus"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "fandom-noblesse-temporadas"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "lutai",
+   "nome": "Lutai",
+   "papel": "vilão",
+   "especie": "modificado",
+   "afiliacoes": [
+    {
+     "org": "cerberus"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "fandom-noblesse-temporadas"
+   ],
+   "genero": "m"
+  }
+ ]
+}

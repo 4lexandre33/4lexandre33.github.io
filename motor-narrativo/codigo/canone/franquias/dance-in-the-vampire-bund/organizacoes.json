@@ -1,0 +1,50 @@
+{
+ "organizacoes": [
+  {
+   "id": "realeza",
+   "nome": "família real de Mina",
+   "lideres": [
+    "mina"
+   ],
+   "fontes": [
+    "wp-vampire-bund-personagens"
+   ]
+  },
+  {
+   "id": "beowulf",
+   "nome": "Beowulf (guarda lobisomem)",
+   "lideres": [
+    "wolfgang"
+   ],
+   "fontes": [
+    "wp-vampire-bund-personagens"
+   ]
+  },
+  {
+   "id": "tres-clas",
+   "nome": "os Três Clãs",
+   "lideres": [
+    "rozenmann",
+    "ivanovic",
+    "li"
+   ],
+   "fontes": [
+    "wp-vampire-bund-personagens"
+   ]
+  },
+  {
+   "id": "governo",
+   "nome": "governo japonês",
+   "fontes": [
+    "wp-vampire-bund-personagens"
+   ]
+  },
+  {
+   "id": "anti-vampiros",
+   "nome": "os grupos antivampiro",
+   "fontes": [
+    "wp-vampire-bund-personagens"
+   ]
+  }
+ ]
+}

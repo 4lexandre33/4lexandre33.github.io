@@ -1,0 +1,28 @@
+{
+ "sistemas": [
+  {
+   "id": "classes",
+   "nome": "classes e habilidades",
+   "recurso": "sistema de jogo",
+   "regras": [
+    "cada aventureiro tem uma classe, atributos e pontos de habilidade",
+    "Kazuma pode aprender habilidades básicas de muitas classes",
+    "Megumin só conhece o feitiço Explosão"
+   ],
+   "limites": [
+    "a magia gasta mana; Megumin desmaia depois de cada Explosão, conforme a obra"
+   ],
+   "niveis": [
+    "aventureiro",
+    "arquimaga",
+    "cruzada",
+    "ladra",
+    "sacerdotisa"
+   ],
+   "fontes": [
+    "wp-konosuba",
+    "wp-konosuba-personagens"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,90 @@
+{
+ "gatilhos": [
+  {
+   "id": "freezing:parceiro-de-batalha",
+   "nivel": 3,
+   "universo": "freezing",
+   "nome": "o parceiro de batalha",
+   "def": "um garoto vira o parceiro de combate da lutadora que todos evitam",
+   "pais": [
+    "primeiro-parceiro",
+    "pacto-de-vinculo"
+   ],
+   "exemplos": [
+    "ev-parceria"
+   ],
+   "fontes": [
+    "wp-freezing"
+   ]
+  },
+  {
+   "id": "freezing:soldadas-artificiais",
+   "nivel": 3,
+   "universo": "freezing",
+   "nome": "as soldadas artificiais",
+   "def": "meninas comuns recebem implantes para lutar, e uma delas perde o controle",
+   "pais": [
+    "projeto-secreto",
+    "monstro-solto"
+   ],
+   "exemplos": [
+    "ev-e-pandora",
+    "ev-berserk"
+   ],
+   "fontes": [
+    "wp-freezing"
+   ]
+  },
+  {
+   "id": "freezing:rebeliao-das-cobaias",
+   "nivel": 3,
+   "universo": "freezing",
+   "nome": "a rebelião das cobaias",
+   "def": "as cobaias de um projeto se revoltam e a revolta vira guerra",
+   "pais": [
+    "golpe-de-estado",
+    "guerra-declarada"
+   ],
+   "exemplos": [
+    "ev-rebeliao"
+   ],
+   "fontes": [
+    "wp-freezing"
+   ]
+  },
+  {
+   "id": "freezing:avo-cientista",
+   "nivel": 3,
+   "universo": "freezing",
+   "nome": "o avô cientista",
+   "def": "o avô do herói comanda experimentos e esconde que as armas são parentes dele",
+   "pais": [
+    "segredo-de-familia",
+    "projeto-secreto"
+   ],
+   "exemplos": [
+    "ev-lendarias"
+   ],
+   "fontes": [
+    "wp-freezing"
+   ]
+  },
+  {
+   "id": "freezing:mundo-dos-invasores",
+   "nivel": 3,
+   "universo": "freezing",
+   "nome": "o mundo dos invasores",
+   "def": "o herói vai ao mundo de onde vêm os monstros e encontra cópias de quem conhece",
+   "pais": [
+    "portal-para-outro-reino",
+    "verdade-do-mundo"
+   ],
+   "exemplos": [
+    "ev-elca"
+   ],
+   "fontes": [
+    "wp-freezing"
+   ]
+  }
+ ]
+}

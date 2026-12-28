@@ -1,0 +1,69 @@
+{
+ "arcos": [
+  {
+   "id": "arco-partida",
+   "nome": "A partida",
+   "ordem": 1,
+   "obra": "manga",
+   "eventos": [
+    "ev-meteoros",
+    "ev-heiter",
+    "ev-heiter-morre",
+    "ev-norte",
+    "ev-stark",
+    "ev-qual-fim"
+   ],
+   "fontes": [
+    "wp-frieren-personagens"
+   ]
+  },
+  {
+   "id": "arco-aura",
+   "nome": "Aura, a Guilhotina",
+   "ordem": 2,
+   "obra": "manga",
+   "eventos": [
+    "ev-aura",
+    "ev-lugner",
+    "ev-linie",
+    "ev-draht",
+    "ev-aura-morre"
+   ],
+   "fontes": [
+    "wp-frieren-personagens"
+   ]
+  },
+  {
+   "id": "arco-exame",
+   "nome": "O exame de mago de primeira classe",
+   "ordem": 3,
+   "obra": "manga",
+   "eventos": [
+    "ev-exame",
+    "ev-candidatos",
+    "ev-serie",
+    "ev-sein",
+    "ev-kreis"
+   ],
+   "fontes": [
+    "wp-frieren-personagens"
+   ]
+  },
+  {
+   "id": "arco-ouro",
+   "nome": "A Terra do Ouro",
+   "ordem": 4,
+   "obra": "manga",
+   "eventos": [
+    "ev-macht",
+    "ev-denken",
+    "ev-ouro-desfeito",
+    "ev-lekture",
+    "ev-imperio"
+   ],
+   "fontes": [
+    "wp-frieren-personagens"
+   ]
+  }
+ ]
+}

@@ -2,6 +2,18 @@
 
 O estado autoritativo é `GRAFO_TAREFAS.json` e `REQUISITOS.json`, com dois programas: o legado (especificação mestra v6, 417 tarefas e 206 requisitos, concluído) e o programa MN (motor procedural local, desde 2026-12-24). Os números saem de `tools/desenvolvimento/calcular-progresso.mjs` (campo `porPrograma`); progresso é contado por **requisito satisfeito**, não por tarefa marcada. A reconciliação do legado (o que cada requisito tem de unidade, integração, efeito na geração e pendência) está em `docs/desenvolvimento/mn/RECONCILIACAO_LEGADO.md`.
 
+## Incremento 196 · 2026-12-28 · v5.95.0 · programa CD concluído (63/63): a lista de 38 animes
+
+- Pedido do dono em 2026-12-28 14:00: uma lista de 38 animes, com a ordem de ver quais faltavam, fazer o grafo e aplicar. Grafo novo: fonte em docs/desenvolvimento/fontes/Grafo-Canone-Lista38.json, importador em tools/desenvolvimento/definicao-cd.mjs.
+- Triagem (docs/desenvolvimento/TRIAGEM_CD.md, gerada por tools/canone/triagem-cd.mjs): 24 já estavam na base e 14 faltavam. Os 14 novos: To Love-Ru, Black Lagoon, Black Cat, Dance in the Vampire Bund, Ghost in the Shell, KonoSuba, Noblesse, DanMachi, Tokyo Ghoul, Frieren, Fairy Tail, Freezing, Solo Leveling e One-Punch Man. Todos entraram nos níveis A, B e R.
+- Obras adultas ou ecchi (To Love-Ru, Freezing, Vampire Bund) entraram só com fatos de enredo, sem nada sexualizado.
+- As 24 que já existiam foram revisadas. Akame ga Kill!, Chobits e Rosario + Vampire ganharam fontes (agora três ou mais). Akame ga Kill! Zero, Hinowa ga Crush!, filmes de FMA e de Dragon Ball, Dragon Ball GT e Daima, filmes de Hunter × Hunter, The Kingdom of Magic, a série da Netflix de One Piece e o filme com atores de Bleach passaram a ter continuidade.
+- Catálogos em canone/catalogos-cd/: a lista dos 38, as mídias de todos com a continuidade de cada obra e os sistemas de poder das 14 novas.
+- A matriz de crossover cobre 111 franquias (familias-cd.json, compatibilidade-cd.json), e a do CC continua com 97. A demonstração leva uma maga de Frieren a Solo Leveling e a One-Punch Man.
+- Três revisores separados conferiram 126 afirmações: 73 bateram de primeira (57,9%), e as 53 restantes (51 parciais, 2 não confirmadas) foram corrigidas. É a taxa mais baixa até aqui; quase tudo eram papéis ou poderes que a fonte não descrevia.
+- Limites conhecidos: Noblesse só cobre até a temporada 5 (não achei fonte acessível para o fim); Freezing tem 14 personagens, que é o que a Wikipedia nomeia; dez das franquias novas usam duas fontes e Freezing usa uma.
+- Os testes do CC passaram a olhar o próprio escopo, para não quebrarem quando a base cresce.
+
 ## Incremento 195 · 2026-12-28 · v5.94.0 · programa CC concluído (25/25): jogos de luta e mangás de artes marciais
 
 - Pedido do dono em 2026-12-28: Street Fighter, The King of Fighters, Darkstalkers, Kenichi e Baki. A mensagem fala em quatro universos, mas lista cinco, e os cinco entraram. Grafo novo: fonte em docs/desenvolvimento/fontes/Grafo-Canone-Luta.json, importador em tools/desenvolvimento/definicao-cc.mjs.

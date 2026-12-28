@@ -1,0 +1,41 @@
+{
+ "entradas": [
+  {
+   "id": "morador-do-bund",
+   "nome": "chegar ao Bund logo depois que ele é criado",
+   "modos": [
+    "insercao",
+    "reencarnacao"
+   ],
+   "quando": "ev-divida",
+   "fontes": [
+    "wp-vampire-bund-personagens"
+   ]
+  },
+  {
+   "id": "colega-de-akira",
+   "nome": "ser colega de Akira quando Mina entra na escola",
+   "modos": [
+    "insercao",
+    "transmigracao"
+   ],
+   "quando": "ev-escola",
+   "corpo": "yuzuru",
+   "fontes": [
+    "wp-vampire-bund-personagens"
+   ]
+  },
+  {
+   "id": "corpo-de-akira",
+   "nome": "ser Akira no dia da revelação",
+   "modos": [
+    "transmigracao"
+   ],
+   "quando": "ev-revelacao",
+   "corpo": "akira",
+   "fontes": [
+    "wp-vampire-bund-personagens"
+   ]
+  }
+ ]
+}

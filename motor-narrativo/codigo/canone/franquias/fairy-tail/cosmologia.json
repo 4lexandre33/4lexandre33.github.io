@@ -1,0 +1,70 @@
+{
+ "eras": [
+  {
+   "id": "era-dragoes",
+   "nome": "A era dos dragões",
+   "ancora": "antes-da-obra",
+   "ordem": 1,
+   "descricao": "dragões como Igneel, Grandeeney e Metalicana criam Caçadores de Dragão e somem; Zeref e Mavis vivem a maldição de Ankhseram",
+   "fontes": [
+    "wp-fairy-tail-personagens"
+   ]
+  },
+  {
+   "id": "era-guilda",
+   "nome": "A guilda Fairy Tail",
+   "ancora": "obra",
+   "ordem": 2,
+   "descricao": "Lucy entra na guilda Fairy Tail com Natsu e Happy",
+   "fontes": [
+    "wp-fairy-tail"
+   ]
+  },
+  {
+   "id": "era-alvarez",
+   "nome": "A guerra de Alvarez",
+   "ancora": "obra",
+   "ordem": 3,
+   "descricao": "o Império Alvarez de Zeref ataca Fiore",
+   "fontes": [
+    "wp-fairy-tail"
+   ]
+  }
+ ],
+ "planos": [
+  {
+   "id": "earth-land",
+   "nome": "Earth-land",
+   "descricao": "o mundo de Fiore e das guildas de magos",
+   "fontes": [
+    "wp-fairy-tail"
+   ]
+  },
+  {
+   "id": "edolas",
+   "nome": "Edolas",
+   "descricao": "o mundo paralelo sem magia livre",
+   "fontes": [
+    "wp-fairy-tail-personagens"
+   ]
+  },
+  {
+   "id": "espiritos",
+   "nome": "o mundo dos espíritos celestiais",
+   "descricao": "de onde vêm os espíritos de Lucy",
+   "fontes": [
+    "wp-fairy-tail-personagens"
+   ]
+  }
+ ],
+ "leis": [
+  {
+   "id": "lei-guildas",
+   "nome": "as guildas",
+   "descricao": "magos se reúnem em guildas que aceitam missões, sob o Conselho de Magia",
+   "fontes": [
+    "wp-fairy-tail"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,49 @@
+{
+ "organizacoes": [
+  {
+   "id": "genetics",
+   "nome": "West Genetics",
+   "fontes": [
+    "wp-freezing"
+   ]
+  },
+  {
+   "id": "chevalier",
+   "nome": "Chevalier",
+   "fontes": [
+    "wp-freezing"
+   ]
+  },
+  {
+   "id": "valquirias",
+   "nome": "Valquírias",
+   "fontes": [
+    "wp-freezing"
+   ]
+  },
+  {
+   "id": "busters",
+   "nome": "Busters",
+   "fontes": [
+    "wp-freezing"
+   ]
+  },
+  {
+   "id": "lendarias",
+   "nome": "Pandoras Lendárias",
+   "fontes": [
+    "wp-freezing"
+   ]
+  },
+  {
+   "id": "projeto-gengo",
+   "nome": "o projeto de Gengo",
+   "lideres": [
+    "gengo"
+   ],
+   "fontes": [
+    "wp-freezing"
+   ]
+  }
+ ]
+}

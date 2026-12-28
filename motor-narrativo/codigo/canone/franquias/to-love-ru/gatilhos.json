@@ -1,0 +1,109 @@
+{
+ "gatilhos": [
+  {
+   "id": "to-love-ru:noiva-por-acidente",
+   "nivel": 3,
+   "universo": "to-love-ru",
+   "nome": "a noiva por acidente",
+   "def": "um garoto comum fica noivo de uma princesa alienígena sem querer, e o casamento vira assunto de Estado galáctico",
+   "pais": [
+    "estrangeiro-chega",
+    "competicao-de-amor"
+   ],
+   "exemplos": [
+    "ev-lala-chega",
+    "ev-zastin"
+   ],
+   "fontes": [
+    "wp-to-love-ru-personagens"
+   ]
+  },
+  {
+   "id": "to-love-ru:assassina-que-fica",
+   "nivel": 3,
+   "universo": "to-love-ru",
+   "nome": "a assassina que fica",
+   "def": "a matadora contratada para eliminar o herói desiste do trabalho e passa a morar na cidade dele",
+   "pais": [
+    "alvo-com-recompensa",
+    "aliado-improvavel"
+   ],
+   "exemplos": [
+    "ev-yami"
+   ],
+   "fontes": [
+    "wp-to-love-ru-personagens"
+   ]
+  },
+  {
+   "id": "to-love-ru:invencao-desastrosa",
+   "nivel": 3,
+   "universo": "to-love-ru",
+   "nome": "a invenção desastrosa",
+   "def": "cada aparelho novo da princesa inventora resolve um problema e cria três",
+   "pais": [
+    "projeto-secreto",
+    "plano-falha"
+   ],
+   "exemplos": [
+    "ev-lala-chega"
+   ],
+   "fontes": [
+    "wp-to-love-ru-personagens"
+   ]
+  },
+  {
+   "id": "to-love-ru:pretendentes-em-fila",
+   "nivel": 3,
+   "universo": "to-love-ru",
+   "nome": "os pretendentes em fila",
+   "def": "príncipes de outros planetas aparecem um a um para disputar a noiva",
+   "pais": [
+    "competicao-de-amor",
+    "desafio-de-rival"
+   ],
+   "exemplos": [
+    "ev-pretendentes"
+   ],
+   "fontes": [
+    "wp-to-love-ru-personagens"
+   ]
+  },
+  {
+   "id": "to-love-ru:arma-viva",
+   "nivel": 3,
+   "universo": "to-love-ru",
+   "nome": "a arma viva",
+   "def": "uma garota criada como arma descobre que pode ter outra vida",
+   "pais": [
+    "androide-com-sentimentos",
+    "verdadeira-origem"
+   ],
+   "exemplos": [
+    "ev-yami",
+    "ev-mea"
+   ],
+   "fontes": [
+    "wp-to-love-ru-personagens"
+   ]
+  },
+  {
+   "id": "to-love-ru:hospede-escuro",
+   "nivel": 3,
+   "universo": "to-love-ru",
+   "nome": "o hóspede escuro",
+   "def": "uma entidade se esconde no corpo de alguém próximo e manipula de dentro",
+   "pais": [
+    "mudanca-de-corpo",
+    "espiao-no-grupo"
+   ],
+   "exemplos": [
+    "ev-mea",
+    "ev-nemesis"
+   ],
+   "fontes": [
+    "wp-to-love-ru-personagens"
+   ]
+  }
+ ]
+}

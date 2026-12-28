@@ -1,0 +1,274 @@
+{
+ "termos": [
+  {
+   "id": "portal",
+   "termo": "portal",
+   "original": "Gate",
+   "def": "passagem para masmorras",
+   "fontes": [
+    "wp-solo-leveling"
+   ]
+  },
+  {
+   "id": "masmorra-t",
+   "termo": "masmorra",
+   "original": "dungeon",
+   "def": "o mundo atrás do portal",
+   "fontes": [
+    "wp-solo-leveling"
+   ]
+  },
+  {
+   "id": "rank",
+   "termo": "rank",
+   "original": "rank",
+   "def": "de E a S",
+   "fontes": [
+    "wp-solo-leveling"
+   ]
+  },
+  {
+   "id": "cacador",
+   "termo": "caçador",
+   "original": "hunter",
+   "def": "desperto que entra em portais",
+   "fontes": [
+    "wp-solo-leveling"
+   ]
+  },
+  {
+   "id": "desperto-t",
+   "termo": "desperto",
+   "original": "awakened",
+   "def": "quem ganhou poderes",
+   "fontes": [
+    "wp-solo-leveling"
+   ]
+  },
+  {
+   "id": "sistema-t",
+   "termo": "Sistema",
+   "original": "System",
+   "def": "a interface de Jin-woo",
+   "fontes": [
+    "wp-solo-leveling"
+   ]
+  },
+  {
+   "id": "nivel",
+   "termo": "nível",
+   "original": "level",
+   "def": "o que só Jin-woo aumenta",
+   "fontes": [
+    "wp-solo-leveling"
+   ]
+  },
+  {
+   "id": "extracao",
+   "termo": "extração de sombras",
+   "original": "Shadow Extraction",
+   "def": "levantar mortos",
+   "fontes": [
+    "wp-solo-leveling"
+   ]
+  },
+  {
+   "id": "sombra-t",
+   "termo": "soldado de sombra",
+   "original": "shadow soldier",
+   "def": "os servos de Jin-woo",
+   "fontes": [
+    "wp-solo-leveling"
+   ]
+  },
+  {
+   "id": "monarca-t",
+   "termo": "Monarca",
+   "original": "Monarch",
+   "def": "os seres da destruição",
+   "fontes": [
+    "fandom-solo-leveling-monarcas"
+   ]
+  },
+  {
+   "id": "governante-t",
+   "termo": "Governante",
+   "original": "Ruler",
+   "def": "os seres da luz",
+   "fontes": [
+    "wp-solo-leveling"
+   ]
+  },
+  {
+   "id": "monarca-sombras",
+   "termo": "Monarca das Sombras",
+   "original": "Shadow Monarch",
+   "def": "o título de Jin-woo",
+   "fontes": [
+    "wp-solo-leveling"
+   ]
+  },
+  {
+   "id": "taca",
+   "termo": "Taça da Reencarnação",
+   "original": "Cup of Reincarnation",
+   "def": "volta o tempo dez anos",
+   "fontes": [
+    "sportskeeda-solo-leveling-177"
+   ]
+  },
+  {
+   "id": "ser-absoluto",
+   "termo": "Ser Absoluto",
+   "original": "Absolute Being",
+   "def": "o criador",
+   "fontes": [
+    "fandom-solo-leveling-monarcas"
+   ]
+  },
+  {
+   "id": "receptaculo",
+   "termo": "receptáculo",
+   "original": "vessel",
+   "def": "humano que carrega um Governante",
+   "fontes": [
+    "sportskeeda-solo-leveling-177"
+   ]
+  },
+  {
+   "id": "nacional",
+   "termo": "caçador de nível nacional",
+   "original": "National Level Hunter",
+   "def": "os mais fortes do mundo",
+   "fontes": [
+    "wp-solo-leveling"
+   ]
+  },
+  {
+   "id": "portao-vermelho",
+   "termo": "Portão Vermelho",
+   "original": "Red Gate",
+   "def": "portal que se fecha atrás",
+   "fontes": [
+    "wp-solo-leveling"
+   ]
+  },
+  {
+   "id": "castelo-t",
+   "termo": "Castelo dos Demônios",
+   "original": "Demon Castle",
+   "def": "masmorra de andares",
+   "fontes": [
+    "wp-solo-leveling"
+   ]
+  },
+  {
+   "id": "jeju-t",
+   "termo": "Jeju",
+   "original": "Jeju Island",
+   "def": "a ilha das formigas",
+   "fontes": [
+    "wp-solo-leveling"
+   ]
+  },
+  {
+   "id": "rei-formiga-t",
+   "termo": "Rei Formiga",
+   "original": "Ant King",
+   "def": "o monstro de Jeju",
+   "fontes": [
+    "wp-solo-leveling"
+   ]
+  },
+  {
+   "id": "associacao-t",
+   "termo": "Associação de Caçadores",
+   "original": "Hunters Association",
+   "def": "órgão coreano",
+   "fontes": [
+    "wp-solo-leveling"
+   ]
+  },
+  {
+   "id": "guilda",
+   "termo": "guilda",
+   "original": "guild",
+   "def": "grupo de caçadores",
+   "fontes": [
+    "wp-solo-leveling"
+   ]
+  },
+  {
+   "id": "pocao",
+   "termo": "poção",
+   "original": "potion",
+   "def": "o que cura a mãe",
+   "fontes": [
+    "wp-solo-leveling"
+   ]
+  },
+  {
+   "id": "dupla",
+   "termo": "masmorra dupla",
+   "original": "double dungeon",
+   "def": "o começo da história",
+   "fontes": [
+    "wp-solo-leveling"
+   ]
+  },
+  {
+   "id": "ragnarok-t",
+   "termo": "Ragnarok",
+   "original": "Solo Leveling: Ragnarok",
+   "def": "a continuação",
+   "fontes": [
+    "wp-solo-leveling"
+   ]
+  },
+  {
+   "id": "arise-t",
+   "termo": "Arise",
+   "original": "Solo Leveling: Arise",
+   "def": "o jogo",
+   "fontes": [
+    "wp-solo-leveling"
+   ]
+  },
+  {
+   "id": "a1",
+   "termo": "A-1 Pictures",
+   "original": "A-1 Pictures",
+   "def": "estúdio do anime",
+   "fontes": [
+    "wp-solo-leveling"
+   ]
+  },
+  {
+   "id": "kakaopage",
+   "termo": "KakaoPage",
+   "original": "KakaoPage",
+   "def": "onde saiu o romance",
+   "fontes": [
+    "wp-solo-leveling"
+   ]
+  },
+  {
+   "id": "reawakening",
+   "termo": "ReAwakening",
+   "original": "ReAwakening",
+   "def": "filme compilado",
+   "fontes": [
+    "wp-solo-leveling"
+   ]
+  },
+  {
+   "id": "dubu",
+   "termo": "DUBU",
+   "original": "DUBU",
+   "def": "o desenhista do webtoon",
+   "fontes": [
+    "wp-solo-leveling"
+   ]
+  }
+ ]
+}

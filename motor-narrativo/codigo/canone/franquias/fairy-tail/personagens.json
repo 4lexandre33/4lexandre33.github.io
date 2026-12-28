@@ -1,0 +1,1511 @@
+{
+ "personagens": [
+  {
+   "id": "natsu",
+   "nome": "Natsu Dragneel",
+   "papel": "protagonista",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "fairy-tail-o"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Caçador de Dragão de Fogo",
+     "sistema": "magia"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "pai adotivo",
+     "id": "igneel"
+    },
+    {
+     "rel": "irmão",
+     "id": "zeref"
+    }
+   ],
+   "fontes": [
+    "wp-fairy-tail",
+    "wp-fairy-tail-personagens"
+   ],
+   "tracos": [
+    "mago criado pelo dragão Igneel",
+    "revelado como END, irmão de Zeref"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "lucy",
+   "nome": "Lucy Heartfilia",
+   "papel": "protagonista",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "fairy-tail-o"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "magia celestial",
+     "sistema": "magia"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-fairy-tail",
+    "wp-fairy-tail-personagens"
+   ],
+   "tracos": [
+    "maga dos espíritos celestiais",
+    "publica o primeiro romance no fim"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "happy",
+   "nome": "Happy",
+   "papel": "aliado",
+   "especie": "exceed",
+   "afiliacoes": [
+    {
+     "org": "fairy-tail-o"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Aera (voo)",
+     "sistema": "magia"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-fairy-tail",
+    "wp-fairy-tail-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "gray",
+   "nome": "Gray Fullbuster",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "fairy-tail-o"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Ice Make",
+     "sistema": "magia"
+    },
+    {
+     "nome": "Caçador de Demônio de Gelo",
+     "sistema": "magia"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "mestra",
+     "id": "ur"
+    },
+    {
+     "rel": "pai",
+     "id": "silver"
+    }
+   ],
+   "fontes": [
+    "wp-fairy-tail",
+    "wp-fairy-tail-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "erza",
+   "nome": "Erza Scarlet",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "fairy-tail-o"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Requip",
+     "sistema": "magia"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-fairy-tail",
+    "wp-fairy-tail-personagens"
+   ],
+   "tracos": [
+    "\"a Titânia\", depois mestra temporária da guilda"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "wendy",
+   "nome": "Wendy Marvell",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "fairy-tail-o"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Caçadora de Dragão do Céu",
+     "sistema": "magia"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-fairy-tail-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "carla",
+   "nome": "Carla",
+   "papel": "aliada",
+   "especie": "exceed",
+   "afiliacoes": [
+    {
+     "org": "fairy-tail-o"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "precognição",
+     "sistema": "magia"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-fairy-tail-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "mavis",
+   "nome": "Mavis Vermillion",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "fairy-tail-o"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Fairy Law",
+     "sistema": "magia"
+    },
+    {
+     "nome": "Fairy Heart",
+     "sistema": "magia"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-fairy-tail-personagens"
+   ],
+   "tracos": [
+    "primeira mestra da guilda"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "zeref",
+   "nome": "Zeref Dragneel",
+   "papel": "antagonista",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "alvarez"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "magia negra de Ankhseram",
+     "sistema": "magia"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "irmão",
+     "id": "natsu"
+    }
+   ],
+   "fontes": [
+    "wp-fairy-tail-personagens"
+   ],
+   "tracos": [
+    "mago negro amaldiçoado, imperador de Alvarez"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "acnologia",
+   "nome": "Acnologia",
+   "papel": "antagonista",
+   "especie": "dragao",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "imunidade à magia",
+     "sistema": "magia"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-fairy-tail-personagens"
+   ],
+   "tracos": [
+    "o Rei Dragão do apocalipse"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "hades",
+   "nome": "Precht Gaebolg (Hades)",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "grimoire"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Grimoire Law",
+     "sistema": "magia"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-fairy-tail-personagens"
+   ],
+   "tracos": [
+    "mestre da Grimoire Heart"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "makarov",
+   "nome": "Makarov Dreyar",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "fairy-tail-o"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Gigante",
+     "sistema": "magia"
+    },
+    {
+     "nome": "Fairy Law",
+     "sistema": "magia"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "neto",
+     "id": "laxus"
+    },
+    {
+     "rel": "filho",
+     "id": "ivan"
+    }
+   ],
+   "fontes": [
+    "wp-fairy-tail-personagens"
+   ],
+   "tracos": [
+    "mestre da guilda"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "mirajane",
+   "nome": "Mirajane Strauss",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "fairy-tail-o"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Satan Soul",
+     "sistema": "magia"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-fairy-tail-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "mystogan",
+   "nome": "Mystogan",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "fairy-tail-o"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "bastões",
+     "sistema": "magia"
+    },
+    {
+     "nome": "ilusões",
+     "sistema": "magia"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-fairy-tail-personagens"
+   ],
+   "tracos": [
+    "fica em Edolas como rei"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "laxus",
+   "nome": "Laxus Dreyar",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "fairy-tail-o"
+    },
+    {
+     "org": "raijin"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Caçador de Dragão do Raio",
+     "sistema": "magia"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-fairy-tail-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "gildarts",
+   "nome": "Gildarts Clive",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "fairy-tail-o"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Crush",
+     "sistema": "magia"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "filha",
+     "id": "cana"
+    }
+   ],
+   "fontes": [
+    "wp-fairy-tail-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "cana",
+   "nome": "Cana Alberona",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "fairy-tail-o"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "cartas mágicas",
+     "sistema": "magia"
+    },
+    {
+     "nome": "Fairy Glitter",
+     "sistema": "magia"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-fairy-tail-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "loke",
+   "nome": "Loke (Leão)",
+   "papel": "aliado",
+   "especie": "espirito",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "luz de Regulus",
+     "sistema": "magia"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-fairy-tail-personagens"
+   ],
+   "tracos": [
+    "espírito celestial"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "elfman",
+   "nome": "Elfman Strauss",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "fairy-tail-o"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Beast Soul",
+     "sistema": "magia"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-fairy-tail-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "levy",
+   "nome": "Levy McGarden",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "fairy-tail-o"
+    },
+    {
+     "org": "shadow-gear"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Solid Script",
+     "sistema": "magia"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-fairy-tail-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "gajeel",
+   "nome": "Gajeel Redfox",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "phantom"
+    },
+    {
+     "org": "fairy-tail-o"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Caçador de Dragão de Ferro",
+     "sistema": "magia"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-fairy-tail-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "juvia",
+   "nome": "Juvia Lockser",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "phantom"
+    },
+    {
+     "org": "fairy-tail-o"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "água",
+     "sistema": "magia"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-fairy-tail-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "porlyusica",
+   "nome": "Porlyusica",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "fairy-tail-o"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-fairy-tail-personagens"
+   ],
+   "tracos": [
+    "conselheira médica"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "lisanna",
+   "nome": "Lisanna Strauss",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "fairy-tail-o"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Animal Soul",
+     "sistema": "magia"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-fairy-tail-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "fried",
+   "nome": "Fried Justine",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "raijin"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Jutsu-Shiki",
+     "sistema": "magia"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-fairy-tail-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "evergreen",
+   "nome": "Evergreen",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "raijin"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "olhos de pedra",
+     "sistema": "magia"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-fairy-tail-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "bickslow",
+   "nome": "Bickslow",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "raijin"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "possessão",
+     "sistema": "magia"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-fairy-tail-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "lily",
+   "nome": "Panther Lily",
+   "papel": "aliado",
+   "especie": "exceed",
+   "afiliacoes": [
+    {
+     "org": "fairy-tail-o"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Musica Sword",
+     "sistema": "magia"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-fairy-tail-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "mest",
+   "nome": "Mest Gryder",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "conselho"
+    },
+    {
+     "org": "fairy-tail-o"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "controle de memória",
+     "sistema": "magia"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-fairy-tail-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "macao",
+   "nome": "Macao Conbolt",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "fairy-tail-o"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "chamas roxas",
+     "sistema": "magia"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "filho",
+     "id": "romeo"
+    }
+   ],
+   "fontes": [
+    "wp-fairy-tail-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "romeo",
+   "nome": "Romeo Conbolt",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "fairy-tail-o"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "chamas de sete cores",
+     "sistema": "magia"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-fairy-tail-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "wakaba",
+   "nome": "Wakaba Mine",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "fairy-tail-o"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "fumaça",
+     "sistema": "magia"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-fairy-tail-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "alzack",
+   "nome": "Alzack Connel",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "fairy-tail-o"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "balas mágicas",
+     "sistema": "magia"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "esposa",
+     "id": "bisca"
+    },
+    {
+     "rel": "filha",
+     "id": "asuka"
+    }
+   ],
+   "fontes": [
+    "wp-fairy-tail-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "bisca",
+   "nome": "Bisca Moulin",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "fairy-tail-o"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "armas de fogo",
+     "sistema": "magia"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-fairy-tail-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "jet",
+   "nome": "Jet",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "fairy-tail-o"
+    },
+    {
+     "org": "shadow-gear"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "velocidade",
+     "sistema": "magia"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-fairy-tail-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "droy",
+   "nome": "Droy",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "fairy-tail-o"
+    },
+    {
+     "org": "shadow-gear"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "plantas",
+     "sistema": "magia"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-fairy-tail-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "kinana",
+   "nome": "Kinana",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "fairy-tail-o"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-fairy-tail-personagens"
+   ],
+   "tracos": [
+    "antes a serpente Cubellios"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "cobra",
+   "nome": "Cobra",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "oracion"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "serpente",
+     "sistema": "magia"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-fairy-tail-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "angel",
+   "nome": "Angel",
+   "papel": "vilã",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "oracion"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-fairy-tail-personagens"
+   ],
+   "tracos": [
+    "mata Karen Lilica"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "karen",
+   "nome": "Karen Lilica",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-fairy-tail-personagens"
+   ],
+   "tracos": [
+    "maga da Blue Pegasus, morta por Angel"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "jose",
+   "nome": "Jose Porla",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "phantom"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Abyss Break",
+     "sistema": "magia"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-fairy-tail-personagens"
+   ],
+   "tracos": [
+    "mestre da Phantom Lord"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "igneel",
+   "nome": "Igneel",
+   "papel": "aliado",
+   "especie": "dragao",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "fogo de dragão",
+     "sistema": "magia"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-fairy-tail-personagens"
+   ],
+   "tracos": [
+    "dragão que criou Natsu e lhe ensinou a magia de Caçador de Dragão de fogo"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "grandeeney",
+   "nome": "Grandeeney",
+   "papel": "aliada",
+   "especie": "dragao",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-fairy-tail-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "metalicana",
+   "nome": "Metalicana",
+   "papel": "neutro",
+   "especie": "dragao",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "ferro",
+     "sistema": "magia"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-fairy-tail-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "ur",
+   "nome": "Ur",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "Ice Make",
+     "sistema": "magia"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-fairy-tail-personagens"
+   ],
+   "tracos": [
+    "mestra de Gray, que se sacrifica por ele"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "silver",
+   "nome": "Silver",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "tartaros"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Caçador de Demônio de Gelo",
+     "sistema": "magia"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-fairy-tail-personagens"
+   ],
+   "tracos": [
+    "pai de Gray, reanimado"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "jellal",
+   "nome": "Jellal Fernandes",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-fairy-tail-personagens"
+   ],
+   "tracos": [
+    "manipulado, trai Erza"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "irene",
+   "nome": "Irene Belserion",
+   "papel": "vilã",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "alvarez"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-fairy-tail-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "ivan",
+   "nome": "Ivan Dreyar",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "raven"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "lacrima",
+     "sistema": "magia"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-fairy-tail-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "chagot",
+   "nome": "Chagot",
+   "papel": "neutra",
+   "especie": "exceed",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "precognição",
+     "sistema": "magia"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-fairy-tail-personagens"
+   ],
+   "tracos": [
+    "rainha dos Exceed"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "robaul",
+   "nome": "Robaul",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "ilusão",
+     "sistema": "magia"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-fairy-tail-personagens"
+   ],
+   "tracos": [
+    "mestre da Cait Shelter"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "august",
+   "nome": "August",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "alvarez"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-fairy-tail-personagens"
+   ],
+   "tracos": [
+    "filho de Mavis e Zeref"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "asuka",
+   "nome": "Asuka Connel",
+   "papel": "família",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "fairy-tail-o"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-fairy-tail-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "faust",
+   "nome": "Faust",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-fairy-tail-personagens"
+   ],
+   "tracos": [
+    "rei de Edolas"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "touka-ft",
+   "nome": "Touka",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "Aqua Aera",
+     "sistema": "magia"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-fairy-tail-personagens"
+   ],
+   "tracos": [
+    "de 100 Years Quest"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "max",
+   "nome": "Max Alors",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "fairy-tail-o"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "areia",
+     "sistema": "magia"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-fairy-tail-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "warren",
+   "nome": "Warren Rocko",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "fairy-tail-o"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "telepatia",
+     "sistema": "magia"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-fairy-tail-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "nab",
+   "nome": "Nab Lasaro",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "fairy-tail-o"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "espíritos animais",
+     "sistema": "magia"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-fairy-tail-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "vijeeter",
+   "nome": "Vijeeter Ecor",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "fairy-tail-o"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "dança",
+     "sistema": "magia"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-fairy-tail-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "laki",
+   "nome": "Laki Olietta",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "fairy-tail-o"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Wood Make",
+     "sistema": "magia"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-fairy-tail-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "reedus",
+   "nome": "Reedus Jonah",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "fairy-tail-o"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "desenhos vivos",
+     "sistema": "magia"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-fairy-tail-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "faris",
+   "nome": "Faris",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "roubo de magia",
+     "sistema": "magia"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-fairy-tail-personagens"
+   ],
+   "tracos": [
+    "de 100 Years Quest"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "lucky",
+   "nome": "Lucky",
+   "papel": "neutro",
+   "especie": "exceed",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-fairy-tail-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "marl",
+   "nome": "Marl",
+   "papel": "neutra",
+   "especie": "exceed",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-fairy-tail-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "cornelia",
+   "nome": "Cornelia",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-fairy-tail-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "alios",
+   "nome": "Alios",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-fairy-tail-personagens"
+   ],
+   "tracos": [
+    "aparece no fim da série"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "mio",
+   "nome": "Mio",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-fairy-tail-personagens"
+   ],
+   "tracos": [
+    "aparece no fim da série"
+   ],
+   "genero": "f"
+  }
+ ]
+}

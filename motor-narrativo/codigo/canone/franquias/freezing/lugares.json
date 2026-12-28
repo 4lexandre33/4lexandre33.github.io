@@ -1,0 +1,39 @@
+{
+ "lugares": [
+  {
+   "id": "west-genetics",
+   "nome": "a academia West Genetics",
+   "fontes": [
+    "wp-freezing"
+   ]
+  },
+  {
+   "id": "lab",
+   "nome": "o laboratório subterrâneo da escola",
+   "fontes": [
+    "wp-freezing"
+   ]
+  },
+  {
+   "id": "alasca",
+   "nome": "a base do Alasca",
+   "fontes": [
+    "wp-freezing"
+   ]
+  },
+  {
+   "id": "chevalier-l",
+   "nome": "a sede da Chevalier",
+   "fontes": [
+    "wp-freezing"
+   ]
+  },
+  {
+   "id": "elca-l",
+   "nome": "Elca",
+   "fontes": [
+    "wp-freezing"
+   ]
+  }
+ ]
+}

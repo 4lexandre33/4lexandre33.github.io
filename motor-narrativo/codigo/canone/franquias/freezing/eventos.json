@@ -1,0 +1,315 @@
+{
+ "eventos": [
+  {
+   "id": "ev-irma",
+   "titulo": "a irmã de Kazuya, uma Pandora, morre",
+   "ordem": 1,
+   "era": "era-nova",
+   "participantes": [
+    "kazuya"
+   ],
+   "causas": [],
+   "gatilhos": [
+    "morte-de-quem-cuidava"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-freezing"
+   ],
+   "lugar": "west-genetics"
+  },
+  {
+   "id": "ev-parceria",
+   "titulo": "Kazuya ajuda Satellizer a vencer lutas e vira o Limiter dela",
+   "ordem": 10,
+   "era": "era-genetics",
+   "participantes": [
+    "kazuya",
+    "satellizer"
+   ],
+   "causas": [
+    "ev-irma"
+   ],
+   "gatilhos": [
+    "primeiro-parceiro",
+    "pacto-de-vinculo"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-freezing"
+   ],
+   "arco": "arco-genetics",
+   "lugar": "west-genetics"
+  },
+  {
+   "id": "ev-rana",
+   "titulo": "Rana chega e disputa Kazuya com Satellizer",
+   "ordem": 11,
+   "era": "era-genetics",
+   "participantes": [
+    "rana",
+    "satellizer",
+    "kazuya"
+   ],
+   "causas": [
+    "ev-parceria"
+   ],
+   "gatilhos": [
+    "competicao-de-amor",
+    "desafio-de-rival"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-freezing"
+   ],
+   "arco": "arco-genetics",
+   "lugar": "west-genetics"
+  },
+  {
+   "id": "ev-nova-lab",
+   "titulo": "Novas atacam o laboratório subterrâneo da escola e a rivalidade é posta de lado",
+   "ordem": 12,
+   "era": "era-genetics",
+   "participantes": [
+    "satellizer",
+    "rana",
+    "kazuya"
+   ],
+   "causas": [
+    "ev-rana"
+   ],
+   "gatilhos": [
+    "ataque-a-escola",
+    "aliado-improvavel"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-freezing"
+   ],
+   "arco": "arco-genetics",
+   "lugar": "lab"
+  },
+  {
+   "id": "ev-e-pandora",
+   "titulo": "Satellizer e Kazuya ajudam no projeto E-Pandora, que dá Estigmas a meninas comuns",
+   "ordem": 13,
+   "era": "era-genetics",
+   "participantes": [
+    "satellizer",
+    "kazuya"
+   ],
+   "causas": [
+    "ev-nova-lab"
+   ],
+   "gatilhos": [
+    "projeto-secreto"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-freezing"
+   ],
+   "arco": "arco-genetics",
+   "lugar": "alasca"
+  },
+  {
+   "id": "ev-berserk",
+   "titulo": "uma E-Pandora perde o controle",
+   "ordem": 14,
+   "era": "era-genetics",
+   "participantes": [
+    "amelia"
+   ],
+   "causas": [
+    "ev-e-pandora"
+   ],
+   "gatilhos": [
+    "monstro-solto"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-freezing"
+   ],
+   "arco": "arco-genetics",
+   "lugar": "alasca"
+  },
+  {
+   "id": "ev-rebeliao",
+   "titulo": "Amelia Evans lidera uma rebelião que vira um Nova Clash completo",
+   "ordem": 15,
+   "era": "era-genetics",
+   "participantes": [
+    "amelia",
+    "satellizer",
+    "kazuya"
+   ],
+   "causas": [
+    "ev-berserk"
+   ],
+   "gatilhos": [
+    "golpe-de-estado",
+    "guerra-declarada"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-freezing"
+   ],
+   "arco": "arco-genetics",
+   "lugar": "alasca"
+  },
+  {
+   "id": "ev-valquirias",
+   "titulo": "Satellizer e Rana entram num time com as Valquírias do projeto de Gengo",
+   "ordem": 20,
+   "era": "era-genetics",
+   "participantes": [
+    "satellizer",
+    "rana",
+    "gengo"
+   ],
+   "causas": [
+    "ev-rebeliao"
+   ],
+   "gatilhos": [
+    "grupo-formado"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-freezing"
+   ],
+   "arco": "arco-gengo",
+   "lugar": "west-genetics"
+  },
+  {
+   "id": "ev-demonstracao",
+   "titulo": "numa demonstração, ilusões e falsos Novas se multiplicam e devastam a Genetics",
+   "ordem": 21,
+   "era": "era-genetics",
+   "participantes": [
+    "gengo"
+   ],
+   "causas": [
+    "ev-valquirias"
+   ],
+   "gatilhos": [
+    "plano-falha",
+    "destruicao-do-lar"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-freezing"
+   ],
+   "arco": "arco-gengo",
+   "lugar": "west-genetics"
+  },
+  {
+   "id": "ev-lendarias",
+   "titulo": "Gengo solta as Pandoras Lendárias, que são tias de Kazuya",
+   "ordem": 22,
+   "era": "era-genetics",
+   "participantes": [
+    "gengo",
+    "kazuya"
+   ],
+   "causas": [
+    "ev-demonstracao"
+   ],
+   "gatilhos": [
+    "segredo-de-familia"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-freezing"
+   ],
+   "arco": "arco-gengo",
+   "lugar": "west-genetics"
+  },
+  {
+   "id": "ev-busters",
+   "titulo": "a Chevalier tenta assassinar Gengo usando os Busters, condenados; o plano falha quando Pandoras Lendárias viram Novas",
+   "ordem": 23,
+   "era": "era-genetics",
+   "participantes": [
+    "gengo"
+   ],
+   "causas": [
+    "ev-lendarias"
+   ],
+   "gatilhos": [
+    "traicao-da-organizacao",
+    "virar-monstro"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-freezing"
+   ],
+   "arco": "arco-gengo",
+   "lugar": "chevalier-l"
+  },
+  {
+   "id": "ev-freezing",
+   "titulo": "o poder de freezing de Kazuya derrota as Pandoras Lendárias transformadas",
+   "ordem": 24,
+   "era": "era-genetics",
+   "participantes": [
+    "kazuya"
+   ],
+   "causas": [
+    "ev-busters"
+   ],
+   "gatilhos": [
+    "despertar-de-poder",
+    "duelo-decisivo"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-freezing"
+   ],
+   "arco": "arco-gengo",
+   "lugar": "west-genetics"
+  },
+  {
+   "id": "ev-arcadia",
+   "titulo": "Arcadia 01 desperta da estase em resposta ao poder do irmão",
+   "ordem": 25,
+   "era": "era-genetics",
+   "participantes": [
+    "arcadia"
+   ],
+   "causas": [
+    "ev-freezing"
+   ],
+   "gatilhos": [
+    "despertar-de-poder"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-freezing"
+   ],
+   "arco": "arco-gengo",
+   "lugar": "chevalier-l"
+  },
+  {
+   "id": "ev-elca",
+   "titulo": "Gengo manda Kazuya a Elca, mundo dos Novas, onde ele acha versões alternativas de conhecidos",
+   "ordem": 26,
+   "era": "era-genetics",
+   "participantes": [
+    "kazuya",
+    "gengo"
+   ],
+   "causas": [
+    "ev-freezing"
+   ],
+   "gatilhos": [
+    "portal-para-outro-reino",
+    "verdade-do-mundo"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-freezing"
+   ],
+   "arco": "arco-gengo",
+   "lugar": "elca-l"
+  }
+ ]
+}

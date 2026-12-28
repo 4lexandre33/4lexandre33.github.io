@@ -1,0 +1,370 @@
+{
+ "eventos": [
+  {
+   "id": "ev-lucretia",
+   "titulo": "os Três Clãs matam Lucretia, mãe de Mina",
+   "ordem": 1,
+   "era": "era-oculta",
+   "participantes": [
+    "lucretia",
+    "rozenmann",
+    "ivanovic",
+    "li"
+   ],
+   "causas": [],
+   "gatilhos": [
+    "morte-de-quem-cuidava",
+    "golpe-de-estado"
+   ],
+   "muda": [
+    {
+     "personagem": "lucretia",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-vampire-bund-personagens"
+   ],
+   "lugar": "europa"
+  },
+  {
+   "id": "ev-revelacao",
+   "titulo": "Mina aparece num programa de TV e revela ao mundo que os vampiros existem",
+   "ordem": 10,
+   "era": "era-bund",
+   "participantes": [
+    "mina"
+   ],
+   "causas": [
+    "ev-lucretia"
+   ],
+   "gatilhos": [
+    "revelacao",
+    "verdade-do-mundo"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-vampire-bund"
+   ],
+   "arco": "arco-bund",
+   "lugar": "toquio"
+  },
+  {
+   "id": "ev-divida",
+   "titulo": "Mina paga a dívida nacional do Japão em troca do território do Bund",
+   "ordem": 11,
+   "era": "era-bund",
+   "participantes": [
+    "mina"
+   ],
+   "causas": [
+    "ev-revelacao"
+   ],
+   "gatilhos": [
+    "negociacao",
+    "ascensao-ao-poder"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-vampire-bund"
+   ],
+   "arco": "arco-bund",
+   "lugar": "bund-l"
+  },
+  {
+   "id": "ev-akira",
+   "titulo": "Akira, colega de escola sem memória do passado, descobre que é o lobisomem protetor de Mina",
+   "ordem": 12,
+   "era": "era-bund",
+   "participantes": [
+    "akira",
+    "mina"
+   ],
+   "causas": [
+    "ev-revelacao"
+   ],
+   "gatilhos": [
+    "perda-de-memoria",
+    "verdadeira-origem"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-vampire-bund",
+    "wp-vampire-bund-personagens"
+   ],
+   "arco": "arco-bund",
+   "lugar": "escola"
+  },
+  {
+   "id": "ev-escola",
+   "titulo": "Mina entra na escola de Akira para viver entre humanos",
+   "ordem": 13,
+   "era": "era-bund",
+   "participantes": [
+    "mina",
+    "akira",
+    "yuki"
+   ],
+   "causas": [
+    "ev-akira"
+   ],
+   "gatilhos": [
+    "estrangeiro-chega"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-vampire-bund-personagens"
+   ],
+   "arco": "arco-bund",
+   "lugar": "escola"
+  },
+  {
+   "id": "ev-antivampiros",
+   "titulo": "grupos antivampiro e humanos hostis atacam o Bund e Mina",
+   "ordem": 14,
+   "era": "era-bund",
+   "participantes": [
+    "mina",
+    "akira"
+   ],
+   "causas": [
+    "ev-divida"
+   ],
+   "gatilhos": [
+    "ataque-surpresa",
+    "injustica-social"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-vampire-bund"
+   ],
+   "arco": "arco-bund",
+   "lugar": "bund-l"
+  },
+  {
+   "id": "ev-nicole",
+   "titulo": "a repórter Nicole Edelman vira terrorista suicida e é morta por Akira e Vera",
+   "ordem": 16,
+   "era": "era-bund",
+   "participantes": [
+    "nicole",
+    "akira",
+    "vera"
+   ],
+   "causas": [
+    "ev-antivampiros"
+   ],
+   "gatilhos": [
+    "ataque-surpresa"
+   ],
+   "muda": [
+    {
+     "personagem": "nicole",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-vampire-bund-personagens"
+   ],
+   "arco": "arco-bund",
+   "lugar": "escola"
+  },
+  {
+   "id": "ev-hysterica",
+   "titulo": "Vera mata a vampira Hysterica",
+   "ordem": 15,
+   "era": "era-bund",
+   "participantes": [
+    "vera",
+    "hysterica"
+   ],
+   "causas": [
+    "ev-antivampiros"
+   ],
+   "gatilhos": [
+    "duelo-decisivo"
+   ],
+   "muda": [
+    {
+     "personagem": "hysterica",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-vampire-bund-personagens"
+   ],
+   "arco": "arco-bund",
+   "lugar": "bund-l"
+  },
+  {
+   "id": "ev-clas",
+   "titulo": "os Três Clãs se opõem a Mina e disputam o poder entre os vampiros",
+   "ordem": 20,
+   "era": "era-bund",
+   "participantes": [
+    "rozenmann",
+    "ivanovic",
+    "li",
+    "mina"
+   ],
+   "causas": [
+    "ev-divida"
+   ],
+   "gatilhos": [
+    "clas-inimigos",
+    "eleicao-ou-sucessao"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-vampire-bund-personagens"
+   ],
+   "arco": "arco-tres-clas",
+   "lugar": "bund-l"
+  },
+  {
+   "id": "ev-impostora",
+   "titulo": "Katie Maurice, uma impostora, se faz passar por Mina e toma o trono, que Mina depois recupera",
+   "ordem": 21,
+   "era": "era-bund",
+   "participantes": [
+    "katie",
+    "mina"
+   ],
+   "causas": [
+    "ev-clas"
+   ],
+   "gatilhos": [
+    "espiao-no-grupo",
+    "mascara-caida"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-vampire-bund-personagens"
+   ],
+   "arco": "arco-tres-clas",
+   "lugar": "bund-l"
+  },
+  {
+   "id": "ev-jean",
+   "titulo": "Jean Marais Dermailles, por trás dos ataques à escola, é morto por Mina",
+   "ordem": 22,
+   "era": "era-bund",
+   "participantes": [
+    "jean",
+    "mina"
+   ],
+   "causas": [
+    "ev-clas"
+   ],
+   "gatilhos": [
+    "duelo-decisivo"
+   ],
+   "muda": [
+    {
+     "personagem": "jean",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-vampire-bund-personagens"
+   ],
+   "arco": "arco-tres-clas",
+   "lugar": "bund-l"
+  },
+  {
+   "id": "ev-memoria",
+   "titulo": "Akira se lembra de que é lobisomem ao lutar contra Tsuchigumo",
+   "ordem": 23,
+   "era": "era-bund",
+   "participantes": [
+    "akira",
+    "mina"
+   ],
+   "causas": [
+    "ev-akira"
+   ],
+   "gatilhos": [
+    "memorias-de-outra-vida",
+    "reencontro"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-vampire-bund-personagens"
+   ],
+   "arco": "arco-tres-clas",
+   "lugar": "bund-l"
+  },
+  {
+   "id": "ev-guerra",
+   "titulo": "a guerra entre os vampiros fiéis a Mina e os Três Clãs decide o futuro do Bund",
+   "ordem": 24,
+   "era": "era-bund",
+   "participantes": [
+    "mina",
+    "akira",
+    "vera"
+   ],
+   "causas": [
+    "ev-clas",
+    "ev-memoria"
+   ],
+   "gatilhos": [
+    "grande-guerra-final"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-vampire-bund"
+   ],
+   "arco": "arco-tres-clas",
+   "lugar": "bund-l"
+  },
+  {
+   "id": "ev-jean-anime",
+   "titulo": "no anime, Jean é morto por Akira, não por Mina",
+   "ordem": 21,
+   "era": "era-bund",
+   "participantes": [
+    "jean",
+    "akira"
+   ],
+   "causas": [
+    "ev-clas"
+   ],
+   "gatilhos": [
+    "duelo-decisivo"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-vampire-bund-personagens"
+   ],
+   "arco": "arco-tres-clas",
+   "lugar": "escola",
+   "cont": "anime"
+  },
+  {
+   "id": "ev-scarlet",
+   "titulo": "as continuações retomam a história de Mina e Akira em Scarlet Order",
+   "ordem": 30,
+   "era": "era-scarlet",
+   "participantes": [
+    "mina",
+    "akira"
+   ],
+   "causas": [
+    "ev-guerra"
+   ],
+   "gatilhos": [
+    "era-mudou"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-vampire-bund"
+   ],
+   "lugar": "bund-l"
+  }
+ ]
+}

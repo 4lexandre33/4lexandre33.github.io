@@ -1,0 +1,767 @@
+{
+ "personagens": [
+  {
+   "id": "kazuma",
+   "nome": "Kazuma Satou",
+   "papel": "protagonista",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "grupo"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "muitas habilidades básicas",
+     "sistema": "classes"
+    },
+    {
+     "nome": "sorte alta",
+     "sistema": "classes"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-konosuba",
+    "wp-konosuba-personagens"
+   ],
+   "tracos": [
+    "morreu tentando salvar uma colega e renasceu no mundo de fantasia",
+    "atributos medianos, sorte e inteligência altas"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "aqua",
+   "nome": "Aqua",
+   "papel": "protagonista",
+   "especie": "deusa",
+   "afiliacoes": [
+    {
+     "org": "grupo"
+    },
+    {
+     "org": "axis"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "magia de purificação",
+     "sistema": "classes"
+    },
+    {
+     "nome": "ressurreição",
+     "sistema": "classes"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-konosuba",
+    "wp-konosuba-personagens"
+   ],
+   "tracos": [
+    "deusa da água arrastada por Kazuma como seu \"item\""
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "megumin",
+   "nome": "Megumin",
+   "papel": "protagonista",
+   "especie": "demonio-carmesim",
+   "afiliacoes": [
+    {
+     "org": "grupo"
+    },
+    {
+     "org": "carmesim"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Explosão",
+     "sistema": "classes"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "irmã",
+     "id": "komekko"
+    },
+    {
+     "rel": "rival",
+     "id": "yunyun"
+    }
+   ],
+   "fontes": [
+    "wp-konosuba",
+    "wp-konosuba-personagens"
+   ],
+   "tracos": [
+    "arquimaga Demônio Carmesim que só usa Explosão"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "darkness",
+   "nome": "Darkness (Lalatina Ford Dustiness)",
+   "papel": "protagonista",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "grupo"
+    },
+    {
+     "org": "belzerg"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "defesa",
+     "sistema": "classes"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "pai",
+     "id": "ignis"
+    }
+   ],
+   "fontes": [
+    "wp-konosuba",
+    "wp-konosuba-personagens"
+   ],
+   "tracos": [
+    "cruzada nobre de ataque forte e mira ruim"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "rei-demonio",
+   "nome": "o Rei Demônio (Kyoichi Yasaka)",
+   "papel": "antagonista",
+   "especie": "demonio",
+   "afiliacoes": [
+    {
+     "org": "exercito"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-konosuba-personagens"
+   ],
+   "tracos": [
+    "tem oito generais",
+    "o último volume revela o nome real"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "verdia",
+   "nome": "Verdia",
+   "papel": "vilão",
+   "especie": "dullahan",
+   "afiliacoes": [
+    {
+     "org": "exercito"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-konosuba-personagens"
+   ],
+   "tracos": [
+    "dullahan, ex-cavaleiro, fraco contra água"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "vanir",
+   "nome": "Vanir",
+   "papel": "neutro",
+   "especie": "demonio",
+   "afiliacoes": [
+    {
+     "org": "exercito"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "previsão",
+     "sistema": "classes"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-konosuba-personagens"
+   ],
+   "tracos": [
+    "demônio da previsão, ex-general, depois gerente da loja de Wiz"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "wolbach",
+   "nome": "Wolbach",
+   "papel": "vilã",
+   "especie": "deusa",
+   "afiliacoes": [
+    {
+     "org": "exercito"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-konosuba-personagens"
+   ],
+   "tracos": [
+    "deusa maligna da violência e da preguiça, dividida em duas"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "wiz",
+   "nome": "Wiz",
+   "papel": "neutra",
+   "especie": "lich",
+   "afiliacoes": [
+    {
+     "org": "exercito"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "magia de lich",
+     "sistema": "classes"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-konosuba-personagens"
+   ],
+   "tracos": [
+    "lich, ex-general neutra, dona de loja em Axel"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "hans",
+   "nome": "Hans",
+   "papel": "vilão",
+   "especie": "slime",
+   "afiliacoes": [
+    {
+     "org": "exercito"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "veneno",
+     "sistema": "classes"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-konosuba-personagens"
+   ],
+   "tracos": [
+    "slime venenoso"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "sylvia",
+   "nome": "Sylvia",
+   "papel": "vilã",
+   "especie": "quimera",
+   "afiliacoes": [
+    {
+     "org": "exercito"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-konosuba-personagens"
+   ],
+   "tracos": [
+    "quimera que ataca os Demônios Carmesim"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "yunyun",
+   "nome": "Yunyun",
+   "papel": "aliada",
+   "especie": "demonio-carmesim",
+   "afiliacoes": [
+    {
+     "org": "carmesim"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "magia",
+     "sistema": "classes"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-konosuba-personagens"
+   ],
+   "tracos": [
+    "arquimaga, filha do chefe, rival e amiga de Megumin"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "komekko",
+   "nome": "Komekko",
+   "papel": "família",
+   "especie": "demonio-carmesim",
+   "afiliacoes": [
+    {
+     "org": "carmesim"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-konosuba-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "arue",
+   "nome": "Arue",
+   "papel": "neutra",
+   "especie": "demonio-carmesim",
+   "afiliacoes": [
+    {
+     "org": "carmesim"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-konosuba-personagens"
+   ],
+   "tracos": [
+    "quer ser escritora"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "funifura",
+   "nome": "Funifura",
+   "papel": "neutra",
+   "especie": "demonio-carmesim",
+   "afiliacoes": [
+    {
+     "org": "carmesim"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-konosuba-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "dodonko",
+   "nome": "Dodonko",
+   "papel": "neutra",
+   "especie": "demonio-carmesim",
+   "afiliacoes": [
+    {
+     "org": "carmesim"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-konosuba-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "nerimaki",
+   "nome": "Nerimaki",
+   "papel": "neutro",
+   "especie": "demonio-carmesim",
+   "afiliacoes": [
+    {
+     "org": "carmesim"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-konosuba-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "chomusuke",
+   "nome": "Chomusuke",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "carmesim"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-konosuba-personagens"
+   ],
+   "tracos": [
+    "gato preto alado de Megumin, uma das metades de Wolbach"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "pucchin",
+   "nome": "Pucchin",
+   "papel": "neutro",
+   "especie": "demonio-carmesim",
+   "afiliacoes": [
+    {
+     "org": "carmesim"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-konosuba-personagens"
+   ],
+   "tracos": [
+    "professor"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "mitsurugi",
+   "nome": "Kyouya Mitsurugi",
+   "papel": "rival",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "espada mágica",
+     "sistema": "classes"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-konosuba-personagens"
+   ],
+   "tracos": [
+    "autointitulado herói, também enviado por Aqua"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "sena",
+   "nome": "Sena",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "belzerg"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-konosuba-personagens"
+   ],
+   "tracos": [
+    "promotora especial"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "alderp",
+   "nome": "Alderp Alexei Barnes",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "belzerg"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-konosuba-personagens"
+   ],
+   "tracos": [
+    "senhor de Axel que some"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "walther",
+   "nome": "Walther Alexei Barnes",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "belzerg"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-konosuba-personagens"
+   ],
+   "tracos": [
+    "filho de Alderp, recusa casar com Darkness"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "ignis",
+   "nome": "Ignis Dustiness Ford",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "belzerg"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-konosuba-personagens"
+   ],
+   "tracos": [
+    "pai de Darkness, depois senhor de Axel"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "iris",
+   "nome": "Iris Belzerg Stylish Sword",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "belzerg"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "espada divina",
+     "sistema": "classes"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-konosuba-personagens"
+   ],
+   "tracos": [
+    "princesa de 12 anos"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "cecily",
+   "nome": "Cecily",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "axis"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-konosuba-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "zesta",
+   "nome": "Zesta",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "axis"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-konosuba-personagens"
+   ],
+   "tracos": [
+    "sumo sacerdote que contamina a água com slime roxo"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "luna",
+   "nome": "Luna",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-konosuba-personagens"
+   ],
+   "tracos": [
+    "recepcionista da guilda"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "ruffian",
+   "nome": "Ruffian",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-konosuba-personagens"
+   ],
+   "tracos": [
+    "tecelão de Axel, só do anime"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "chris",
+   "nome": "Chris",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "furto",
+     "sistema": "classes"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-konosuba-personagens"
+   ],
+   "tracos": [
+    "ladra amiga de Darkness, a Ladra Cavalheiresca, forma humana de Eris"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "eris",
+   "nome": "Eris",
+   "papel": "neutra",
+   "especie": "deusa",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-konosuba-personagens"
+   ],
+   "tracos": [
+    "a deusa bondosa do mundo de fantasia"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "dust",
+   "nome": "Dust",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "grupo-dust"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-konosuba-personagens"
+   ],
+   "tracos": [
+    "ex-cavaleiro de dragão, amigo de Kazuma"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "taylor",
+   "nome": "Taylor",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "grupo-dust"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "espada",
+     "sistema": "classes"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-konosuba-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "rin",
+   "nome": "Rin",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "grupo-dust"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "magia",
+     "sistema": "classes"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-konosuba-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "keith",
+   "nome": "Keith",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "grupo-dust"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "arco",
+     "sistema": "classes"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-konosuba-personagens"
+   ],
+   "genero": "m"
+  }
+ ]
+}

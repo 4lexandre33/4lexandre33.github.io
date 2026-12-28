@@ -1,0 +1,425 @@
+{
+ "formato": 1,
+ "descricao": "sistemas de poder das 14 franquias novas do programa CD, com tipos, fontes e a resposta da regra fonte-do-poder",
+ "fonte": "dados das franquias em canone/franquias",
+ "franquias": [
+  {
+   "id": "to-love-ru",
+   "nome": "To Love-Ru",
+   "sistemas": [
+    {
+     "id": "invencoes",
+     "nome": "tecnologia alienígena e poderes de raça",
+     "tipos": [
+      "invenção",
+      "poder de raça",
+      "transformação"
+     ],
+     "fontes": [
+      "wp-to-love-ru",
+      "wp-to-love-ru-personagens"
+     ]
+    }
+   ],
+   "regraFonteDoPoder": {
+    "resposta": "a raça e a tecnologia alienígena: as invenções de Lala, os dons das princesas de Deviluke e as armas vivas criadas por biotecnologia",
+    "sistemas": [
+     "invencoes"
+    ],
+    "fontes": [
+     "wp-to-love-ru",
+     "wp-to-love-ru-personagens"
+    ]
+   }
+  },
+  {
+   "id": "black-lagoon",
+   "nome": "Black Lagoon",
+   "sistemas": [
+    {
+     "id": "armas",
+     "nome": "combate com armas de fogo",
+     "tipos": [
+      "atirador",
+      "mercenário",
+      "assassino"
+     ],
+     "fontes": [
+      "wp-black-lagoon",
+      "wp-black-lagoon-personagens"
+     ]
+    }
+   ],
+   "regraFonteDoPoder": {
+    "resposta": "não há poderes; o que conta é perícia com armas, treino militar e as organizações por trás de cada um",
+    "sistemas": [
+     "armas"
+    ],
+    "fontes": [
+     "wp-black-lagoon",
+     "wp-black-lagoon-personagens"
+    ]
+   }
+  },
+  {
+   "id": "black-cat",
+   "nome": "Black Cat",
+   "sistemas": [
+    {
+     "id": "tao",
+     "nome": "Tao",
+     "tipos": [
+      "Tao",
+      "nanomáquinas",
+      "railgun",
+      "orichalcum"
+     ],
+     "fontes": [
+      "wp-black-cat",
+      "wp-black-cat-personagens"
+     ]
+    }
+   ],
+   "regraFonteDoPoder": {
+    "resposta": "o Tao, que transforma energia vital em poderes, as nanomáquinas e o treino dos atiradores",
+    "sistemas": [
+     "tao"
+    ],
+    "fontes": [
+     "wp-black-cat",
+     "wp-black-cat-personagens"
+    ]
+   }
+  },
+  {
+   "id": "dance-in-the-vampire-bund",
+   "nome": "Dance in the Vampire Bund",
+   "sistemas": [
+    {
+     "id": "vampirismo",
+     "nome": "vampirismo",
+     "tipos": [
+      "vampiro",
+      "lobisomem",
+      "Beowulf"
+     ],
+     "fontes": [
+      "wp-vampire-bund",
+      "wp-vampire-bund-personagens"
+     ]
+    }
+   ],
+   "regraFonteDoPoder": {
+    "resposta": "o sangue vampírico e a linhagem; os lobisomens servem a família real",
+    "sistemas": [
+     "vampirismo"
+    ],
+    "fontes": [
+     "wp-vampire-bund",
+     "wp-vampire-bund-personagens"
+    ]
+   }
+  },
+  {
+   "id": "ghost-in-the-shell",
+   "nome": "Ghost in the Shell",
+   "sistemas": [
+    {
+     "id": "ciberneticos",
+     "nome": "próteses e cérebros cibernéticos",
+     "tipos": [
+      "cérebro cibernético",
+      "corpo protético",
+      "camuflagem óptica",
+      "tanque pensante"
+     ],
+     "fontes": [
+      "wp-ghost-in-the-shell",
+      "wp-ghost-in-the-shell-personagens"
+     ]
+    }
+   ],
+   "regraFonteDoPoder": {
+    "resposta": "próteses, cérebros cibernéticos e a perícia em hacking",
+    "sistemas": [
+     "ciberneticos"
+    ],
+    "fontes": [
+     "wp-ghost-in-the-shell",
+     "wp-ghost-in-the-shell-personagens"
+    ]
+   }
+  },
+  {
+   "id": "konosuba",
+   "nome": "KonoSuba",
+   "sistemas": [
+    {
+     "id": "classes",
+     "nome": "classes e habilidades",
+     "tipos": [
+      "aventureiro",
+      "arquimaga",
+      "cruzada",
+      "ladra",
+      "sacerdotisa"
+     ],
+     "fontes": [
+      "wp-konosuba",
+      "wp-konosuba-personagens"
+     ]
+    }
+   ],
+   "regraFonteDoPoder": {
+    "resposta": "as classes e habilidades de aventureiro, a magia e as bênçãos dos deuses",
+    "sistemas": [
+     "classes"
+    ],
+    "fontes": [
+     "wp-konosuba",
+     "wp-konosuba-personagens"
+    ]
+   }
+  },
+  {
+   "id": "noblesse",
+   "nome": "Noblesse",
+   "sistemas": [
+    {
+     "id": "nobres",
+     "nome": "poder dos nobres e modificações",
+     "tipos": [
+      "nobre",
+      "arma de alma",
+      "modificado",
+      "lobisomem"
+     ],
+     "fontes": [
+      "wp-noblesse",
+      "fandom-noblesse-temporadas",
+      "tvtropes-noblesse"
+     ]
+    }
+   ],
+   "regraFonteDoPoder": {
+    "resposta": "o sangue dos nobres e dos lobisomens, as armas de alma e a ciência da Union",
+    "sistemas": [
+     "nobres"
+    ],
+    "fontes": [
+     "wp-noblesse",
+     "tvtropes-noblesse",
+     "fandom-noblesse-temporadas"
+    ]
+   }
+  },
+  {
+   "id": "danmachi",
+   "nome": "DanMachi",
+   "sistemas": [
+    {
+     "id": "familia",
+     "nome": "níveis, habilidades e bênçãos",
+     "tipos": [
+      "aventureiro",
+      "ferreiro",
+      "carregador",
+      "curandeiro"
+     ],
+     "fontes": [
+      "wp-danmachi",
+      "wp-danmachi-personagens"
+     ]
+    }
+   ],
+   "regraFonteDoPoder": {
+    "resposta": "a bênção dos deuses nas Familias: nível, atributos, habilidades e magia",
+    "sistemas": [
+     "familia"
+    ],
+    "fontes": [
+     "wp-danmachi",
+     "wp-danmachi-personagens"
+    ]
+   }
+  },
+  {
+   "id": "tokyo-ghoul",
+   "nome": "Tokyo Ghoul",
+   "sistemas": [
+    {
+     "id": "kagune",
+     "nome": "kagune e quinque",
+     "tipos": [
+      "kagune",
+      "quinque",
+      "kakuja",
+      "Quinx"
+     ],
+     "fontes": [
+      "wp-tokyo-ghoul",
+      "wp-tokyo-ghoul-personagens"
+     ]
+    }
+   ],
+   "regraFonteDoPoder": {
+    "resposta": "o kagune dos ghouls; as quinques feitas de kagune; os implantes dos Quinx",
+    "sistemas": [
+     "kagune"
+    ],
+    "fontes": [
+     "wp-tokyo-ghoul",
+     "wp-tokyo-ghoul-personagens"
+    ]
+   }
+  },
+  {
+   "id": "frieren",
+   "nome": "Frieren",
+   "sistemas": [
+    {
+     "id": "magia",
+     "nome": "magia",
+     "tipos": [
+      "mago",
+      "mago de primeira classe",
+      "sacerdote",
+      "guerreiro"
+     ],
+     "fontes": [
+      "wp-frieren",
+      "wp-frieren-personagens"
+     ]
+    }
+   ],
+   "regraFonteDoPoder": {
+    "resposta": "a magia estudada, com feitiços como Zoltraak, e a magia própria dos demônios",
+    "sistemas": [
+     "magia"
+    ],
+    "fontes": [
+     "wp-frieren",
+     "wp-frieren-personagens"
+    ]
+   }
+  },
+  {
+   "id": "fairy-tail",
+   "nome": "Fairy Tail",
+   "sistemas": [
+    {
+     "id": "magia",
+     "nome": "magia",
+     "tipos": [
+      "Caçador de Dragão",
+      "mago celestial",
+      "Ice Make",
+      "Requip",
+      "Takeover"
+     ],
+     "fontes": [
+      "wp-fairy-tail",
+      "wp-fairy-tail-personagens"
+     ]
+    }
+   ],
+   "regraFonteDoPoder": {
+    "resposta": "o poder mágico de cada mago, com magias aprendidas, ensinadas por dragões ou ligadas a espíritos",
+    "sistemas": [
+     "magia"
+    ],
+    "fontes": [
+     "wp-fairy-tail",
+     "wp-fairy-tail-personagens"
+    ]
+   }
+  },
+  {
+   "id": "freezing",
+   "nome": "Freezing",
+   "sistemas": [
+    {
+     "id": "estigmas",
+     "nome": "Estigmas e freezing",
+     "tipos": [
+      "Pandora",
+      "Limiter",
+      "E-Pandora",
+      "Buster",
+      "Valquíria"
+     ],
+     "fontes": [
+      "wp-freezing"
+     ]
+    }
+   ],
+   "regraFonteDoPoder": {
+    "resposta": "os Estigmas implantados nas Pandoras e o freezing dos Limiters",
+    "sistemas": [
+     "estigmas"
+    ],
+    "fontes": [
+     "wp-freezing"
+    ]
+   }
+  },
+  {
+   "id": "solo-leveling",
+   "nome": "Solo Leveling",
+   "sistemas": [
+    {
+     "id": "sistema",
+     "nome": "o Sistema e o poder das Sombras",
+     "tipos": [
+      "caçador",
+      "Monarca das Sombras",
+      "soldado de sombra"
+     ],
+     "fontes": [
+      "wp-solo-leveling"
+     ]
+    }
+   ],
+   "regraFonteDoPoder": {
+    "resposta": "o despertar dos caçadores e, para Jin-woo, o Sistema e o poder do Monarca das Sombras",
+    "sistemas": [
+     "sistema"
+    ],
+    "fontes": [
+     "wp-solo-leveling"
+    ]
+   }
+  },
+  {
+   "id": "one-punch-man",
+   "nome": "One-Punch Man",
+   "sistemas": [
+    {
+     "id": "treino",
+     "nome": "treino, poderes e máquinas",
+     "tipos": [
+      "herói",
+      "esper",
+      "ciborgue",
+      "artista marcial",
+      "monstro"
+     ],
+     "fontes": [
+      "wp-one-punch-man",
+      "wp-one-punch-man-personagens"
+     ]
+    }
+   ],
+   "regraFonteDoPoder": {
+    "resposta": "treino, poderes de esper, peças de ciborgue, experimentos e o poder dado por Deus",
+    "sistemas": [
+     "treino"
+    ],
+    "fontes": [
+     "wp-one-punch-man",
+     "wp-one-punch-man-personagens"
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,60 @@
+{
+ "eras": [
+  {
+   "id": "era-zeus-hera",
+   "nome": "A era de Zeus",
+   "ancora": "antes-da-obra",
+   "ordem": 1,
+   "descricao": "antes da história, o Juggernaut destrói a Familia de Astraea, e Zeus, avô adotivo de Bell, finge a própria morte",
+   "fontes": [
+    "wp-danmachi-personagens"
+   ]
+  },
+  {
+   "id": "era-orario",
+   "nome": "Orario",
+   "ancora": "obra",
+   "ordem": 2,
+   "descricao": "Bell Cranel entra na Familia de Hestia e começa a explorar a Masmorra",
+   "fontes": [
+    "wp-danmachi"
+   ]
+  }
+ ],
+ "planos": [
+  {
+   "id": "orario-p",
+   "nome": "Orario",
+   "descricao": "a cidade onde deuses vivem entre mortais com os poderes limitados",
+   "fontes": [
+    "wp-danmachi"
+   ]
+  },
+  {
+   "id": "masmorra-p",
+   "nome": "a Masmorra",
+   "descricao": "o labirinto sob a cidade, cheio de monstros",
+   "fontes": [
+    "wp-danmachi"
+   ]
+  },
+  {
+   "id": "ceu",
+   "nome": "o céu dos deuses",
+   "descricao": "de onde os deuses desceram",
+   "fontes": [
+    "wp-danmachi"
+   ]
+  }
+ ],
+ "leis": [
+  {
+   "id": "lei-familia",
+   "nome": "as Familias",
+   "descricao": "cada deus lidera uma Familia de aventureiros; os aventureiros sobem de nível derrotando monstros mais fortes",
+   "fontes": [
+    "wp-danmachi"
+   ]
+  }
+ ]
+}

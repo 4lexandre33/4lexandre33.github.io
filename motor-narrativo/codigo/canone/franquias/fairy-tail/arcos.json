@@ -1,0 +1,89 @@
+{
+ "arcos": [
+  {
+   "id": "arco-phantom",
+   "nome": "A Phantom Lord e os primeiros trabalhos",
+   "ordem": 1,
+   "obra": "manga",
+   "eventos": [
+    "ev-lucy",
+    "ev-phantom",
+    "ev-jose",
+    "ev-gajeel-entra",
+    "ev-loke",
+    "ev-laxus",
+    "ev-jellal"
+   ],
+   "fontes": [
+    "wp-fairy-tail"
+   ]
+  },
+  {
+   "id": "arco-edolas",
+   "nome": "Edolas",
+   "ordem": 2,
+   "obra": "manga",
+   "eventos": [
+    "ev-oracion",
+    "ev-cait",
+    "ev-edolas",
+    "ev-lily",
+    "ev-mystogan",
+    "ev-lisanna"
+   ],
+   "fontes": [
+    "wp-fairy-tail"
+   ]
+  },
+  {
+   "id": "arco-tenrou",
+   "nome": "A Ilha Tenrou",
+   "ordem": 3,
+   "obra": "manga",
+   "eventos": [
+    "ev-tenrou",
+    "ev-hades-coracao",
+    "ev-hades-morre",
+    "ev-sphere",
+    "ev-macao"
+   ],
+   "fontes": [
+    "wp-fairy-tail"
+   ]
+  },
+  {
+   "id": "arco-tartaros",
+   "nome": "Tartaros",
+   "ordem": 4,
+   "obra": "manga",
+   "eventos": [
+    "ev-tartaros",
+    "ev-silver",
+    "ev-igneel-morre",
+    "ev-gildarts",
+    "ev-makarov-sac"
+   ],
+   "fontes": [
+    "wp-fairy-tail"
+   ]
+  },
+  {
+   "id": "arco-alvarez",
+   "nome": "O Império Alvarez",
+   "ordem": 5,
+   "obra": "manga",
+   "eventos": [
+    "ev-alvarez",
+    "ev-end",
+    "ev-etherious",
+    "ev-august",
+    "ev-mavis-zeref",
+    "ev-acnologia",
+    "ev-epilogo"
+   ],
+   "fontes": [
+    "wp-fairy-tail"
+   ]
+  }
+ ]
+}

@@ -5,22 +5,46 @@
    "id": "wp-agk-personagens",
    "titulo": "List of Akame ga Kill! characters — Wikipedia",
    "url": "https://en.wikipedia.org/wiki/List_of_Akame_ga_Kill!_characters"
+  },
+  {
+   "id": "wp-agk",
+   "titulo": "Akame ga Kill! — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Akame_ga_Kill!"
+  },
+  {
+   "id": "wp-agk-episodios",
+   "titulo": "List of Akame ga Kill! episodes — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/List_of_Akame_ga_Kill!_episodes"
   }
  ],
  "obras": [
   {
    "id": "manga",
-   "titulo": "Akame ga Kill! (mangá)",
+   "titulo": "Akame ga Kill! (mangá, 15 volumes)",
    "tipo": "manga",
-   "anos": "",
+   "anos": "2010–2016",
    "cont": "manga"
   },
   {
    "id": "anime",
-   "titulo": "Akame ga Kill! (anime)",
+   "titulo": "Akame ga Kill! (anime, White Fox, 24 episódios)",
    "tipo": "anime",
-   "anos": "",
+   "anos": "2014",
    "cont": "anime"
+  },
+  {
+   "id": "zero",
+   "titulo": "Akame ga Kill! Zero (prequela, 10 volumes)",
+   "tipo": "manga",
+   "anos": "2013–2019",
+   "cont": "zero"
+  },
+  {
+   "id": "hinowa",
+   "titulo": "Hinowa ga Crush! (spin-off, 8 volumes)",
+   "tipo": "manga",
+   "anos": "2017–2022",
+   "cont": "hinowa"
   }
  ],
  "continuidades": [
@@ -34,7 +58,27 @@
    "nome": "anime",
    "canonicidade": "divergente",
    "divergeDe": "manga",
-   "divergeEm": "ev-esdeath-cai"
+   "divergeEm": "ev-esdeath-cai",
+   "nota": "os cinco últimos episódios são um arco original com outro final",
+   "fonteNota": "wp-agk-episodios"
+  },
+  {
+   "id": "zero",
+   "nome": "Akame ga Kill! Zero",
+   "canonicidade": "secundaria",
+   "semDivergenciaRegistrada": {
+    "fonte": "wp-agk",
+    "nota": "prequela sobre o passado de Akame como assassina do Império"
+   }
+  },
+  {
+   "id": "hinowa",
+   "nome": "Hinowa ga Crush!",
+   "canonicidade": "secundaria",
+   "semDivergenciaRegistrada": {
+    "fonte": "wp-agk",
+    "nota": "spin-off com história e personagens sem relação com a série principal"
+   }
   }
  ],
  "generos": [

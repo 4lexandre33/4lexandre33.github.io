@@ -1,0 +1,39 @@
+{
+ "arcos": [
+  {
+   "id": "arco-bund",
+   "nome": "A fundação do Bund",
+   "ordem": 1,
+   "obra": "manga",
+   "eventos": [
+    "ev-revelacao",
+    "ev-divida",
+    "ev-akira",
+    "ev-escola",
+    "ev-antivampiros",
+    "ev-nicole",
+    "ev-hysterica"
+   ],
+   "fontes": [
+    "wp-vampire-bund"
+   ]
+  },
+  {
+   "id": "arco-tres-clas",
+   "nome": "Os Três Clãs",
+   "ordem": 2,
+   "obra": "manga",
+   "eventos": [
+    "ev-clas",
+    "ev-impostora",
+    "ev-jean",
+    "ev-memoria",
+    "ev-guerra",
+    "ev-jean-anime"
+   ],
+   "fontes": [
+    "wp-vampire-bund"
+   ]
+  }
+ ]
+}

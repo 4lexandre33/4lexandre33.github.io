@@ -1,0 +1,658 @@
+{
+ "personagens": [
+  {
+   "id": "motoko",
+   "nome": "Motoko Kusanagi",
+   "papel": "protagonista",
+   "especie": "ciborgue",
+   "afiliacoes": [
+    {
+     "org": "secao-9"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "corpo protético total",
+     "sistema": "ciberneticos"
+    },
+    {
+     "nome": "hacking",
+     "sistema": "ciberneticos"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-ghost-in-the-shell",
+    "wp-ghost-in-the-shell-personagens"
+   ],
+   "tracos": [
+    "a Major, líder de esquadrão da Seção 9"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "batou",
+   "nome": "Batou",
+   "papel": "aliado",
+   "especie": "ciborgue",
+   "afiliacoes": [
+    {
+     "org": "secao-9"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "força",
+     "sistema": "ciberneticos"
+    },
+    {
+     "nome": "olhos protéticos",
+     "sistema": "ciberneticos"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-ghost-in-the-shell-personagens"
+   ],
+   "tracos": [
+    "segundo em comando"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "togusa",
+   "nome": "Togusa",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "secao-9"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "investigação",
+     "sistema": "ciberneticos"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-ghost-in-the-shell-personagens"
+   ],
+   "tracos": [
+    "investigador quase sem próteses",
+    "vira líder de esquadrão em SSS"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "aramaki",
+   "nome": "Daisuke Aramaki",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "secao-9"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-ghost-in-the-shell-personagens"
+   ],
+   "tracos": [
+    "diretor-executivo da Seção 9"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "ishikawa",
+   "nome": "Ishikawa",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "secao-9"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "hacking",
+     "sistema": "ciberneticos"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-ghost-in-the-shell-personagens"
+   ],
+   "tracos": [
+    "investigador e hacker"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "saito",
+   "nome": "Saito",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "secao-9"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "tiro de precisão",
+     "sistema": "ciberneticos"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-ghost-in-the-shell-personagens"
+   ],
+   "tracos": [
+    "atirador de elite"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "borma",
+   "nome": "Borma",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "secao-9"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "explosivos",
+     "sistema": "ciberneticos"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-ghost-in-the-shell-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "paz",
+   "nome": "Paz",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "secao-9"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "infiltração",
+     "sistema": "ciberneticos"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-ghost-in-the-shell-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "ladriya",
+   "nome": "Ladriya",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "secao-9"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "armas",
+     "sistema": "ciberneticos"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-ghost-in-the-shell-personagens"
+   ],
+   "tracos": [
+    "só no filme de 2017"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "azuma",
+   "nome": "Azuma",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "secao-9"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-ghost-in-the-shell-personagens"
+   ],
+   "tracos": [
+    "recruta"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "yano",
+   "nome": "Yano",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "secao-9"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-ghost-in-the-shell-personagens"
+   ],
+   "tracos": [
+    "novato morto em \"Chain Reaction\""
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "proto",
+   "nome": "Proto",
+   "papel": "aliado",
+   "especie": "bioroide",
+   "afiliacoes": [
+    {
+     "org": "secao-9"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-ghost-in-the-shell-personagens"
+   ],
+   "tracos": [
+    "recruta bioroide"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "maven",
+   "nome": "Maven",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "secao-9"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-ghost-in-the-shell-personagens"
+   ],
+   "tracos": [
+    "só em First Assault Online"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "tachikoma",
+   "nome": "os Tachikomas",
+   "papel": "aliado",
+   "especie": "ia",
+   "afiliacoes": [
+    {
+     "org": "secao-9"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "tanque pensante",
+     "sistema": "ciberneticos"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-ghost-in-the-shell-personagens"
+   ],
+   "tracos": [
+    "tanques com IA que ganham individualidade"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "uchikoma",
+   "nome": "os Uchikomas",
+   "papel": "neutro",
+   "especie": "ia",
+   "afiliacoes": [
+    {
+     "org": "secao-9"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-ghost-in-the-shell-personagens"
+   ],
+   "tracos": [
+    "tanques de reposição com IA inferior"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "logicoma",
+   "nome": "Logicoma",
+   "papel": "aliado",
+   "especie": "ia",
+   "afiliacoes": [
+    {
+     "org": "secao-9"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-ghost-in-the-shell-personagens"
+   ],
+   "tracos": [
+    "tanque de Arise"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "mestre",
+   "nome": "o Mestre dos Fantoches (Projeto 2501)",
+   "papel": "antagonista",
+   "especie": "ia",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "hacking",
+     "sistema": "ciberneticos"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-ghost-in-the-shell",
+    "wp-ghost-in-the-shell-personagens"
+   ],
+   "tracos": [
+    "IA fugitiva que se funde com Motoko"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "aoi",
+   "nome": "Homem Risonho (Aoi)",
+   "papel": "antagonista",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "hacking",
+     "sistema": "ciberneticos"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-ghost-in-the-shell-personagens"
+   ],
+   "tracos": [
+    "hacker contra corporações"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "kuze",
+   "nome": "Hideo Kuze",
+   "papel": "antagonista",
+   "especie": "ciborgue",
+   "afiliacoes": [
+    {
+     "org": "onze"
+    },
+    {
+     "org": "refugiados"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-ghost-in-the-shell-personagens"
+   ],
+   "tracos": [
+    "líder da resistência dos refugiados",
+    "assassinado por agentes do Império Americano"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "goda",
+   "nome": "Kazundo Goda",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "cis"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-ghost-in-the-shell-personagens"
+   ],
+   "tracos": [
+    "agente do Serviço de Inteligência",
+    "assassinado por Motoko por ordem de Kayabuki"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "koshiki",
+   "nome": "Tateaki Koshiki",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "governo"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-ghost-in-the-shell-personagens"
+   ],
+   "tracos": [
+    "servidor público em SSS, morto por doença"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "kayabuki",
+   "nome": "Yoko Kayabuki",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "governo"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-ghost-in-the-shell-personagens"
+   ],
+   "tracos": [
+    "primeira-ministra"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "kubota",
+   "nome": "Kubota",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "governo"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-ghost-in-the-shell-personagens"
+   ],
+   "tracos": [
+    "oficial de inteligência do Exército"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "takakura",
+   "nome": "Takakura",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "governo"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-ghost-in-the-shell-personagens"
+   ],
+   "tracos": [
+    "secretário-chefe do Gabinete, preso"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "kurutan",
+   "nome": "Kurutan",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-ghost-in-the-shell-personagens"
+   ],
+   "tracos": [
+    "enfermeira"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "ran",
+   "nome": "Ran",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-ghost-in-the-shell-personagens"
+   ],
+   "tracos": [
+    "amiga de Motoko que lhe empresta equipamento de realidade virtual"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "yousuke",
+   "nome": "Yousuke Aramaki",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-ghost-in-the-shell-personagens"
+   ],
+   "tracos": [
+    "irmão de Aramaki"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "tonoda",
+   "nome": "Coronel Tonoda",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "governo"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-ghost-in-the-shell-personagens"
+   ],
+   "tracos": [
+    "antigo mentor de Aramaki, preso"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "kaori",
+   "nome": "Kaori Kawashima",
+   "papel": "vilã",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-ghost-in-the-shell-personagens"
+   ],
+   "tracos": [
+    "tomou o corpo de Paz"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "krasnov",
+   "nome": "Koil Krasnov",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-ghost-in-the-shell-personagens"
+   ],
+   "tracos": [
+    "matou Yano no mangá"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "munei",
+   "nome": "Ito Munei",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "governo"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-ghost-in-the-shell-personagens"
+   ],
+   "genero": "m"
+  }
+ ]
+}

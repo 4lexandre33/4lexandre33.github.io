@@ -1,0 +1,41 @@
+{
+ "entradas": [
+  {
+   "id": "aluno-do-ye-ran",
+   "nome": "entrar no Ye Ran como colega de Rai",
+   "modos": [
+    "insercao",
+    "reencarnacao"
+   ],
+   "quando": "ev-reencontro",
+   "fontes": [
+    "wp-noblesse"
+   ]
+  },
+  {
+   "id": "corpo-de-m21",
+   "nome": "ser M-21 quando ele vira segurança do colégio",
+   "modos": [
+    "transmigracao"
+   ],
+   "quando": "ev-m21",
+   "corpo": "m21",
+   "fontes": [
+    "wp-noblesse"
+   ]
+  },
+  {
+   "id": "nobre-de-lukedonia",
+   "nome": "ser um nobre de Lukedonia quando Rai volta",
+   "modos": [
+    "insercao",
+    "transmigracao"
+   ],
+   "quando": "ev-lukedonia",
+   "corpo": "rael",
+   "fontes": [
+    "wp-noblesse"
+   ]
+  }
+ ]
+}

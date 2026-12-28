@@ -1,0 +1,791 @@
+{
+ "eventos": [
+  {
+   "id": "ev-sequestro",
+   "titulo": "a Lagoon Company sequestra Rock, funcionário da Asahi, junto com um disco que transporta",
+   "ordem": 10,
+   "era": "era-roanapur",
+   "participantes": [
+    "rock",
+    "revy",
+    "dutch",
+    "benny"
+   ],
+   "causas": [],
+   "gatilhos": [
+    "sequestro",
+    "mudancaDeStatus"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-black-lagoon",
+    "wp-black-lagoon-episodios"
+   ],
+   "arco": "arco-sequestro",
+   "lugar": "black-lagoon-b"
+  },
+  {
+   "id": "ev-asahi-abandona",
+   "titulo": "a Asahi decide apagar a operação e manda mercenários matarem todos, inclusive Rock",
+   "ordem": 11,
+   "era": "era-roanapur",
+   "participantes": [
+    "kageyama",
+    "rock"
+   ],
+   "causas": [
+    "ev-sequestro"
+   ],
+   "gatilhos": [
+    "traicao-da-organizacao"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-black-lagoon-episodios"
+   ],
+   "arco": "arco-sequestro",
+   "lugar": "mar-sul"
+  },
+  {
+   "id": "ev-rock-fica",
+   "titulo": "Rock escapa com a Lagoon e decide ficar em Roanapur com eles",
+   "ordem": 12,
+   "era": "era-roanapur",
+   "participantes": [
+    "rock",
+    "dutch"
+   ],
+   "causas": [
+    "ev-asahi-abandona"
+   ],
+   "gatilhos": [
+    "lealdade-dividida",
+    "mundo-novo"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-black-lagoon",
+    "wp-black-lagoon-episodios"
+   ],
+   "arco": "arco-sequestro",
+   "lugar": "roanapur"
+  },
+  {
+   "id": "ev-revy-rock",
+   "titulo": "Revy e Rock brigam sobre a forma de ver o mundo e fazem as pazes",
+   "ordem": 13,
+   "era": "era-roanapur",
+   "participantes": [
+    "revy",
+    "rock"
+   ],
+   "causas": [
+    "ev-rock-fica"
+   ],
+   "gatilhos": [
+    "dilema",
+    "reconciliacao"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-black-lagoon-episodios"
+   ],
+   "arco": "arco-sequestro",
+   "lugar": "roanapur"
+  },
+  {
+   "id": "ev-yellow-flag",
+   "titulo": "o bar Yellow Flag é destruído num tiroteio, como de costume",
+   "ordem": 14,
+   "era": "era-roanapur",
+   "participantes": [
+    "bao",
+    "revy"
+   ],
+   "causas": [
+    "ev-rock-fica"
+   ],
+   "gatilhos": [
+    "ataque-surpresa"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-black-lagoon-episodios"
+   ],
+   "arco": "arco-sequestro",
+   "lugar": "yellow-flag"
+  },
+  {
+   "id": "ev-uboat",
+   "titulo": "na missão do submarino alemão, a Lagoon recupera uma pintura e Revy mata o neonazista Ratchman",
+   "ordem": 20,
+   "era": "era-roanapur",
+   "participantes": [
+    "revy",
+    "rock",
+    "ratchman"
+   ],
+   "causas": [
+    "ev-rock-fica"
+   ],
+   "gatilhos": [
+    "missao-recebida",
+    "duelo-decisivo"
+   ],
+   "muda": [
+    {
+     "personagem": "ratchman",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-black-lagoon-episodios"
+   ],
+   "arco": "arco-uboat",
+   "lugar": "mar-sul"
+  },
+  {
+   "id": "ev-chang-maleta",
+   "titulo": "a Lagoon leva uma maleta para Chang, e a Hotel Moscow e a Tríade disputam a cidade",
+   "ordem": 21,
+   "era": "era-roanapur",
+   "participantes": [
+    "chang",
+    "balalaika",
+    "dutch"
+   ],
+   "causas": [
+    "ev-rock-fica"
+   ],
+   "gatilhos": [
+    "missao-recebida",
+    "clas-inimigos"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-black-lagoon-episodios"
+   ],
+   "arco": "arco-uboat",
+   "lugar": "roanapur"
+  },
+  {
+   "id": "ev-takenaka",
+   "titulo": "na missão do ex-militante Takenaka, seu companheiro Ibraha é morto",
+   "ordem": 22,
+   "era": "era-roanapur",
+   "participantes": [
+    "takenaka",
+    "ibraha",
+    "rock"
+   ],
+   "causas": [
+    "ev-chang-maleta"
+   ],
+   "gatilhos": [
+    "morte-de-amigo"
+   ],
+   "muda": [
+    {
+     "personagem": "ibraha",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-black-lagoon-episodios"
+   ],
+   "arco": "arco-uboat",
+   "lugar": "mar-sul"
+  },
+  {
+   "id": "ev-eda-revy",
+   "titulo": "Eda e Revy mantêm uma rivalidade armada pela cidade",
+   "ordem": 23,
+   "era": "era-roanapur",
+   "participantes": [
+    "eda",
+    "revy"
+   ],
+   "causas": [
+    "ev-rock-fica"
+   ],
+   "gatilhos": [
+    "desafio-de-rival"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-black-lagoon-episodios"
+   ],
+   "arco": "arco-uboat",
+   "lugar": "igreja"
+  },
+  {
+   "id": "ev-garcia",
+   "titulo": "Garcia Lovelace é sequestrado e a empregada Roberta vem resgatá-lo, destruindo tudo no caminho",
+   "ordem": 30,
+   "era": "era-roanapur",
+   "participantes": [
+    "garcia",
+    "roberta",
+    "revy"
+   ],
+   "causas": [
+    "ev-rock-fica"
+   ],
+   "gatilhos": [
+    "sequestro",
+    "missao-recebida"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-black-lagoon-episodios"
+   ],
+   "arco": "arco-uboat",
+   "lugar": "roanapur"
+  },
+  {
+   "id": "ev-roberta-revy",
+   "titulo": "Roberta e Revy se enfrentam numa luta que termina empatada",
+   "ordem": 31,
+   "era": "era-roanapur",
+   "participantes": [
+    "roberta",
+    "revy"
+   ],
+   "causas": [
+    "ev-garcia"
+   ],
+   "gatilhos": [
+    "duelo-decisivo"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-black-lagoon-episodios"
+   ],
+   "arco": "arco-uboat",
+   "lugar": "roanapur"
+  },
+  {
+   "id": "ev-garcia-volta",
+   "titulo": "Garcia volta para casa com Roberta",
+   "ordem": 32,
+   "era": "era-roanapur",
+   "participantes": [
+    "garcia",
+    "roberta"
+   ],
+   "causas": [
+    "ev-roberta-revy"
+   ],
+   "gatilhos": [
+    "reencontro"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-black-lagoon-episodios"
+   ],
+   "arco": "arco-uboat",
+   "lugar": "venezuela"
+  },
+  {
+   "id": "ev-gemeos",
+   "titulo": "os gêmeos Hansel e Gretel chegam a Roanapur e matam membros da Hotel Moscow",
+   "ordem": 40,
+   "era": "era-roanapur",
+   "participantes": [
+    "hansel",
+    "gretel",
+    "balalaika"
+   ],
+   "causas": [
+    "ev-chang-maleta"
+   ],
+   "gatilhos": [
+    "estrangeiro-chega",
+    "juramento-de-vinganca"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-black-lagoon-episodios"
+   ],
+   "arco": "arco-gemeos",
+   "lugar": "roanapur"
+  },
+  {
+   "id": "ev-hansel-morre",
+   "titulo": "Balalaika caça os gêmeos; Hansel é morto",
+   "ordem": 41,
+   "era": "era-roanapur",
+   "participantes": [
+    "balalaika",
+    "hansel"
+   ],
+   "causas": [
+    "ev-gemeos"
+   ],
+   "gatilhos": [
+    "cacada",
+    "derrota-esmagadora"
+   ],
+   "muda": [
+    {
+     "personagem": "hansel",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-black-lagoon-episodios"
+   ],
+   "arco": "arco-gemeos",
+   "lugar": "roanapur"
+  },
+  {
+   "id": "ev-gretel-foge",
+   "titulo": "a Lagoon leva Gretel para fora da cidade",
+   "ordem": 42,
+   "era": "era-roanapur",
+   "participantes": [
+    "gretel",
+    "rock",
+    "dutch"
+   ],
+   "causas": [
+    "ev-hansel-morre"
+   ],
+   "gatilhos": [
+    "separacao"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-black-lagoon-episodios"
+   ],
+   "arco": "arco-gemeos",
+   "lugar": "black-lagoon-b"
+  },
+  {
+   "id": "ev-gretel-morre",
+   "titulo": "Gretel é morta no ponto de fuga",
+   "ordem": 43,
+   "era": "era-roanapur",
+   "participantes": [
+    "gretel"
+   ],
+   "causas": [
+    "ev-gretel-foge"
+   ],
+   "gatilhos": [
+    "perda"
+   ],
+   "muda": [
+    {
+     "personagem": "gretel",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-black-lagoon-episodios"
+   ],
+   "arco": "arco-gemeos",
+   "lugar": "mar-sul"
+  },
+  {
+   "id": "ev-rock-pesa",
+   "titulo": "Rock fica marcado pelo destino dos gêmeos",
+   "ordem": 44,
+   "era": "era-roanapur",
+   "participantes": [
+    "rock"
+   ],
+   "causas": [
+    "ev-gretel-morre"
+   ],
+   "gatilhos": [
+    "culpa-por-morte"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-black-lagoon-episodios"
+   ],
+   "arco": "arco-gemeos",
+   "lugar": "roanapur"
+  },
+  {
+   "id": "ev-japao",
+   "titulo": "Balalaika vai ao Japão com Rock como intérprete para entrar na guerra entre clãs da yakuza",
+   "ordem": 50,
+   "era": "era-roanapur",
+   "participantes": [
+    "balalaika",
+    "rock",
+    "revy"
+   ],
+   "causas": [
+    "ev-rock-fica"
+   ],
+   "gatilhos": [
+    "clas-inimigos",
+    "volta-para-casa"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-black-lagoon-episodios"
+   ],
+   "arco": "arco-japao",
+   "lugar": "toquio"
+  },
+  {
+   "id": "ev-bando",
+   "titulo": "Bando, chefe local dos Washimine, morre, e a estudante Yukio assume o clã",
+   "ordem": 51,
+   "era": "era-roanapur",
+   "participantes": [
+    "bando",
+    "yukio"
+   ],
+   "causas": [
+    "ev-japao"
+   ],
+   "gatilhos": [
+    "papel-herdado"
+   ],
+   "muda": [
+    {
+     "personagem": "bando",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-black-lagoon-episodios"
+   ],
+   "arco": "arco-japao",
+   "lugar": "toquio"
+  },
+  {
+   "id": "ev-chaka",
+   "titulo": "Ginji mata o yakuza Chaka",
+   "ordem": 52,
+   "era": "era-roanapur",
+   "participantes": [
+    "ginji",
+    "chaka"
+   ],
+   "causas": [
+    "ev-bando"
+   ],
+   "gatilhos": [
+    "duelo-decisivo"
+   ],
+   "muda": [
+    {
+     "personagem": "chaka",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-black-lagoon-episodios"
+   ],
+   "arco": "arco-japao",
+   "lugar": "toquio"
+  },
+  {
+   "id": "ev-ginji",
+   "titulo": "Revy enfrenta Ginji e o mata a tiros",
+   "ordem": 53,
+   "era": "era-roanapur",
+   "participantes": [
+    "revy",
+    "ginji"
+   ],
+   "causas": [
+    "ev-bando"
+   ],
+   "gatilhos": [
+    "duelo-decisivo"
+   ],
+   "muda": [
+    {
+     "personagem": "ginji",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-black-lagoon-episodios"
+   ],
+   "arco": "arco-japao",
+   "lugar": "toquio"
+  },
+  {
+   "id": "ev-yukio",
+   "titulo": "Yukio se mata",
+   "ordem": 54,
+   "era": "era-roanapur",
+   "participantes": [
+    "yukio",
+    "rock"
+   ],
+   "causas": [
+    "ev-ginji"
+   ],
+   "gatilhos": [
+    "perda"
+   ],
+   "muda": [
+    {
+     "personagem": "yukio",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-black-lagoon-episodios"
+   ],
+   "arco": "arco-japao",
+   "lugar": "toquio"
+  },
+  {
+   "id": "ev-jane",
+   "titulo": "Greenback Jane, falsificadora de dólares, é caçada e pede proteção à Lagoon",
+   "ordem": 60,
+   "era": "era-roanapur",
+   "participantes": [
+    "jane",
+    "dutch",
+    "revy"
+   ],
+   "causas": [
+    "ev-rock-fica"
+   ],
+   "gatilhos": [
+    "alvo-com-recompensa",
+    "pedido-de-ajuda"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-black-lagoon-episodios"
+   ],
+   "arco": "arco-jane",
+   "lugar": "roanapur"
+  },
+  {
+   "id": "ev-perseguicao",
+   "titulo": "uma perseguição de carros atravessa Roanapur atrás de Jane",
+   "ordem": 61,
+   "era": "era-roanapur",
+   "participantes": [
+    "jane",
+    "revy",
+    "eda"
+   ],
+   "causas": [
+    "ev-jane"
+   ],
+   "gatilhos": [
+    "cacada"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-black-lagoon-episodios"
+   ],
+   "arco": "arco-jane",
+   "lugar": "roanapur"
+  },
+  {
+   "id": "ev-russel",
+   "titulo": "Eda mata Russel",
+   "ordem": 62,
+   "era": "era-roanapur",
+   "participantes": [
+    "eda",
+    "russel"
+   ],
+   "causas": [
+    "ev-perseguicao"
+   ],
+   "gatilhos": [
+    "mentira-descoberta"
+   ],
+   "muda": [
+    {
+     "personagem": "russel",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-black-lagoon-episodios"
+   ],
+   "arco": "arco-jane",
+   "lugar": "roanapur"
+  },
+  {
+   "id": "ev-eda-cia",
+   "titulo": "revela-se que Eda é agente da CIA",
+   "ordem": 63,
+   "era": "era-roanapur",
+   "participantes": [
+    "eda"
+   ],
+   "causas": [
+    "ev-russel"
+   ],
+   "gatilhos": [
+    "mascara-caida"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-black-lagoon-episodios",
+    "wp-black-lagoon-personagens"
+   ],
+   "arco": "arco-jane",
+   "lugar": "igreja"
+  },
+  {
+   "id": "ev-jane-sai",
+   "titulo": "Jane deixa Roanapur viva",
+   "ordem": 64,
+   "era": "era-roanapur",
+   "participantes": [
+    "jane"
+   ],
+   "causas": [
+    "ev-russel"
+   ],
+   "gatilhos": [
+    "separacao"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-black-lagoon-episodios"
+   ],
+   "arco": "arco-jane",
+   "lugar": "roanapur"
+  },
+  {
+   "id": "ev-rastro",
+   "titulo": "no Rastro de Sangue de Roberta, Diego Lovelace é morto e Roberta volta para se vingar",
+   "ordem": 70,
+   "era": "era-roanapur",
+   "participantes": [
+    "diego",
+    "roberta",
+    "garcia"
+   ],
+   "causas": [
+    "ev-garcia-volta"
+   ],
+   "gatilhos": [
+    "juramento-de-vinganca",
+    "morte-de-quem-cuidava"
+   ],
+   "muda": [
+    {
+     "personagem": "diego",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-black-lagoon-episodios"
+   ],
+   "arco": "arco-roberta",
+   "lugar": "roanapur"
+  },
+  {
+   "id": "ev-garcia-volta2",
+   "titulo": "Garcia e Fabiola vêm a Roanapur atrás de Roberta",
+   "ordem": 71,
+   "era": "era-roanapur",
+   "participantes": [
+    "garcia",
+    "fabiola",
+    "rock"
+   ],
+   "causas": [
+    "ev-rastro"
+   ],
+   "gatilhos": [
+    "desaparecimento"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-black-lagoon-episodios"
+   ],
+   "arco": "arco-roberta",
+   "lugar": "roanapur"
+  },
+  {
+   "id": "ev-rock-plano",
+   "titulo": "Rock arma um plano, num envelope entregue a Garcia, para tirar os americanos da cidade e encerrar o conflito em torno de Roberta",
+   "ordem": 72,
+   "era": "era-roanapur",
+   "participantes": [
+    "rock",
+    "balalaika",
+    "caxton"
+   ],
+   "causas": [
+    "ev-garcia-volta2"
+   ],
+   "gatilhos": [
+    "negociacao",
+    "alianca-instavel"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-black-lagoon-episodios"
+   ],
+   "arco": "arco-roberta",
+   "lugar": "roanapur"
+  },
+  {
+   "id": "ev-roberta-ferida",
+   "titulo": "Roberta perde um braço e uma perna na batalha final",
+   "ordem": 73,
+   "era": "era-roanapur",
+   "participantes": [
+    "roberta"
+   ],
+   "causas": [
+    "ev-rock-plano"
+   ],
+   "gatilhos": [
+    "perda-de-membro",
+    "derrota-esmagadora"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-black-lagoon-episodios"
+   ],
+   "arco": "arco-roberta",
+   "lugar": "roanapur"
+  },
+  {
+   "id": "ev-roberta-casa",
+   "titulo": "Roberta termina vivendo na mansão de Garcia",
+   "ordem": 74,
+   "era": "era-roanapur",
+   "participantes": [
+    "roberta",
+    "garcia"
+   ],
+   "causas": [
+    "ev-roberta-ferida"
+   ],
+   "gatilhos": [
+    "volta-para-casa"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-black-lagoon-episodios"
+   ],
+   "arco": "arco-roberta",
+   "lugar": "venezuela"
+  }
+ ]
+}

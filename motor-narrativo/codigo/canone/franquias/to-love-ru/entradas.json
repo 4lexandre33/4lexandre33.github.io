@@ -1,0 +1,41 @@
+{
+ "entradas": [
+  {
+   "id": "aluno-do-sainan",
+   "nome": "entrar como colega de turma de Rito no Sainan",
+   "modos": [
+    "insercao",
+    "reencarnacao"
+   ],
+   "quando": "ev-lala-chega",
+   "fontes": [
+    "wp-to-love-ru-personagens"
+   ]
+  },
+  {
+   "id": "corpo-de-rito",
+   "nome": "ser Rito no dia em que Lala chega",
+   "modos": [
+    "transmigracao"
+   ],
+   "quando": "ev-lala-chega",
+   "corpo": "rito",
+   "fontes": [
+    "wp-to-love-ru-personagens"
+   ]
+  },
+  {
+   "id": "aluno-em-darkness",
+   "nome": "chegar ao Sainan no começo de Darkness",
+   "modos": [
+    "insercao",
+    "transmigracao"
+   ],
+   "quando": "ev-plano-momo",
+   "corpo": "saruyama",
+   "fontes": [
+    "wp-to-love-ru-personagens"
+   ]
+  }
+ ]
+}

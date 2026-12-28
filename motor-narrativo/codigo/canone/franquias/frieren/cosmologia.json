@@ -1,0 +1,53 @@
+{
+ "eras": [
+  {
+   "id": "era-heroi",
+   "nome": "A jornada do Herói",
+   "ancora": "antes-da-obra",
+   "ordem": 1,
+   "descricao": "o grupo do Herói Himmel, com Frieren, Heiter e Eisen, derrota o Rei Demônio",
+   "fontes": [
+    "wp-frieren",
+    "wp-frieren-personagens"
+   ]
+  },
+  {
+   "id": "era-depois",
+   "nome": "Depois do Herói",
+   "ancora": "obra",
+   "ordem": 2,
+   "descricao": "cinquenta anos depois, Himmel morre e Frieren parte rumo ao lugar onde descansam as almas",
+   "fontes": [
+    "wp-frieren"
+   ]
+  }
+ ],
+ "planos": [
+  {
+   "id": "mundo",
+   "nome": "o continente",
+   "descricao": "um mundo de fantasia com elfos, anões, humanos e demônios",
+   "fontes": [
+    "wp-frieren"
+   ]
+  },
+  {
+   "id": "aureole",
+   "nome": "o lugar de descanso das almas",
+   "descricao": "o destino da jornada de Frieren ao norte",
+   "fontes": [
+    "wp-frieren"
+   ]
+  }
+ ],
+ "leis": [
+  {
+   "id": "lei-tempo",
+   "nome": "o tempo dos elfos",
+   "descricao": "Frieren, elfa de vida longa, sente o tempo de outro jeito e se arrepende de não ter conhecido melhor Himmel",
+   "fontes": [
+    "wp-frieren"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,81 @@
+{
+ "organizacoes": [
+  {
+   "id": "anteiku-o",
+   "nome": "Anteiku",
+   "lideres": [
+    "yoshimura"
+   ],
+   "fontes": [
+    "wp-tokyo-ghoul-personagens"
+   ]
+  },
+  {
+   "id": "aogiri",
+   "nome": "Árvore Aogiri",
+   "lideres": [
+    "eto"
+   ],
+   "fontes": [
+    "wp-tokyo-ghoul-personagens"
+   ]
+  },
+  {
+   "id": "ccg",
+   "nome": "CCG",
+   "lideres": [
+    "tsuneyoshi"
+   ],
+   "fontes": [
+    "wp-tokyo-ghoul-personagens"
+   ]
+  },
+  {
+   "id": "quinx-o",
+   "nome": "Esquadrão Quinx",
+   "lideres": [
+    "haise"
+   ],
+   "fontes": [
+    "wp-tokyo-ghoul-personagens"
+   ]
+  },
+  {
+   "id": "goat",
+   "nome": "Goat (Bode Negro)",
+   "lideres": [
+    "kaneki"
+   ],
+   "fontes": [
+    "wp-tokyo-ghoul-personagens"
+   ]
+  },
+  {
+   "id": "v",
+   "nome": "V",
+   "fontes": [
+    "wp-tokyo-ghoul-personagens"
+   ]
+  },
+  {
+   "id": "palhacos",
+   "nome": "Palhaços",
+   "lideres": [
+    "roma"
+   ],
+   "fontes": [
+    "wp-tokyo-ghoul-personagens"
+   ]
+  },
+  {
+   "id": "tsukiyama-o",
+   "nome": "casa Tsukiyama",
+   "lideres": [
+    "mirumo"
+   ],
+   "fontes": [
+    "wp-tokyo-ghoul-personagens"
+   ]
+  }
+ ]
+}

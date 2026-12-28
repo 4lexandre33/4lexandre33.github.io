@@ -1,0 +1,274 @@
+{
+ "termos": [
+  {
+   "id": "ghost-t",
+   "termo": "ghost",
+   "original": "ghost",
+   "def": "a consciência de uma pessoa",
+   "fontes": [
+    "wp-ghost-in-the-shell-personagens"
+   ]
+  },
+  {
+   "id": "shell-t",
+   "termo": "shell",
+   "original": "shell",
+   "def": "o corpo, muitas vezes protético",
+   "fontes": [
+    "wp-ghost-in-the-shell-personagens"
+   ]
+  },
+  {
+   "id": "cerebro",
+   "termo": "cérebro cibernético",
+   "original": "cyberbrain",
+   "def": "cérebro ligado à rede",
+   "fontes": [
+    "wp-ghost-in-the-shell-personagens"
+   ]
+  },
+  {
+   "id": "secao-9-t",
+   "termo": "Seção 9",
+   "original": "Public Security Section 9",
+   "def": "a unidade de Aramaki",
+   "fontes": [
+    "wp-ghost-in-the-shell-personagens"
+   ]
+  },
+  {
+   "id": "camuflagem",
+   "termo": "camuflagem óptica",
+   "original": "thermoptic camouflage",
+   "def": "a invisibilidade dos corpos",
+   "fontes": [
+    "wp-ghost-in-the-shell-personagens"
+   ]
+  },
+  {
+   "id": "tanque",
+   "termo": "tanque pensante",
+   "original": "think tank",
+   "def": "os Tachikomas",
+   "fontes": [
+    "wp-ghost-in-the-shell-personagens"
+   ]
+  },
+  {
+   "id": "hacking-t",
+   "termo": "hacking de ghost",
+   "original": "ghost hacking",
+   "def": "invasão da mente",
+   "fontes": [
+    "wp-ghost-in-the-shell-personagens"
+   ]
+  },
+  {
+   "id": "projeto-2501",
+   "termo": "Projeto 2501",
+   "original": "Project 2501",
+   "def": "o Mestre dos Fantoches",
+   "fontes": [
+    "wp-ghost-in-the-shell-personagens"
+   ]
+  },
+  {
+   "id": "homem-risonho",
+   "termo": "Homem Risonho",
+   "original": "Laughing Man",
+   "def": "o hacker de SAC",
+   "fontes": [
+    "wp-ghost-in-the-shell-personagens"
+   ]
+  },
+  {
+   "id": "onze-t",
+   "termo": "Individual Eleven",
+   "original": "Individual Eleven",
+   "def": "o grupo terrorista",
+   "fontes": [
+    "wp-ghost-in-the-shell-personagens"
+   ]
+  },
+  {
+   "id": "stand-alone",
+   "termo": "Stand Alone Complex",
+   "original": "Stand Alone Complex",
+   "def": "cópias sem original",
+   "fontes": [
+    "wp-ghost-in-the-shell"
+   ]
+  },
+  {
+   "id": "niihama-t",
+   "termo": "Niihama",
+   "original": "New Port City",
+   "def": "a cidade principal",
+   "fontes": [
+    "wp-ghost-in-the-shell-personagens"
+   ]
+  },
+  {
+   "id": "dejima-t",
+   "termo": "Dejima",
+   "original": "Dejima",
+   "def": "a ilha dos refugiados",
+   "fontes": [
+    "wp-ghost-in-the-shell-personagens"
+   ]
+  },
+  {
+   "id": "bioroide-t",
+   "termo": "bioroide",
+   "original": "bioroid",
+   "def": "ser artificial orgânico",
+   "fontes": [
+    "wp-ghost-in-the-shell-personagens"
+   ]
+  },
+  {
+   "id": "protese",
+   "termo": "prótese",
+   "original": "prosthesis",
+   "def": "parte artificial do corpo",
+   "fontes": [
+    "wp-ghost-in-the-shell-personagens"
+   ]
+  },
+  {
+   "id": "major",
+   "termo": "Major",
+   "original": "Major",
+   "def": "o posto de Motoko",
+   "fontes": [
+    "wp-ghost-in-the-shell-personagens"
+   ]
+  },
+  {
+   "id": "rede-t",
+   "termo": "rede",
+   "original": "the net",
+   "def": "o espaço de dados",
+   "fontes": [
+    "wp-ghost-in-the-shell-personagens"
+   ]
+  },
+  {
+   "id": "mergulho",
+   "termo": "mergulho",
+   "original": "dive",
+   "def": "entrar na rede",
+   "fontes": [
+    "wp-ghost-in-the-shell-personagens"
+   ]
+  },
+  {
+   "id": "fantoche",
+   "termo": "fantoche",
+   "original": "puppet",
+   "def": "pessoa controlada por hacking",
+   "fontes": [
+    "wp-ghost-in-the-shell-personagens"
+   ]
+  },
+  {
+   "id": "refugiado",
+   "termo": "refugiado",
+   "original": "refugee",
+   "def": "os sem-pátria de 2nd GIG",
+   "fontes": [
+    "wp-ghost-in-the-shell-personagens"
+   ]
+  },
+  {
+   "id": "sac-t",
+   "termo": "SAC",
+   "original": "SAC",
+   "def": "a série de TV",
+   "fontes": [
+    "wp-ghost-in-the-shell"
+   ]
+  },
+  {
+   "id": "arise-t",
+   "termo": "Arise",
+   "original": "Arise",
+   "def": "a série de 2013",
+   "fontes": [
+    "wp-ghost-in-the-shell"
+   ]
+  },
+  {
+   "id": "innocence-t",
+   "termo": "Innocence",
+   "original": "Innocence",
+   "def": "o filme de 2004",
+   "fontes": [
+    "wp-ghost-in-the-shell"
+   ]
+  },
+  {
+   "id": "sss",
+   "termo": "Solid State Society",
+   "original": "Solid State Society",
+   "def": "o filme de 2006",
+   "fontes": [
+    "wp-ghost-in-the-shell"
+   ]
+  },
+  {
+   "id": "sac2045",
+   "termo": "SAC_2045",
+   "original": "SAC_2045",
+   "def": "a série de 2020",
+   "fontes": [
+    "wp-ghost-in-the-shell"
+   ]
+  },
+  {
+   "id": "production-ig",
+   "termo": "Production I.G",
+   "original": "Production I.G",
+   "def": "o estúdio",
+   "fontes": [
+    "wp-ghost-in-the-shell"
+   ]
+  },
+  {
+   "id": "uchikoma-t",
+   "termo": "Uchikoma",
+   "original": "Uchikoma",
+   "def": "tanques de reposição",
+   "fontes": [
+    "wp-ghost-in-the-shell-personagens"
+   ]
+  },
+  {
+   "id": "logicoma-t",
+   "termo": "Logicoma",
+   "original": "Logicoma",
+   "def": "o tanque de Arise",
+   "fontes": [
+    "wp-ghost-in-the-shell-personagens"
+   ]
+  },
+  {
+   "id": "man-machine",
+   "termo": "Man-Machine Interface",
+   "original": "Man-Machine Interface",
+   "def": "o mangá de 1997",
+   "fontes": [
+    "wp-ghost-in-the-shell"
+   ]
+  },
+  {
+   "id": "science-saru",
+   "termo": "Science Saru",
+   "original": "Science Saru",
+   "def": "o anime de 2026",
+   "fontes": [
+    "wp-ghost-in-the-shell"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,96 @@
+{
+ "regras": [
+  {
+   "id": "sobrenatural",
+   "resposta": "sim: deuses, magia e demônios fazem parte do mundo de fantasia",
+   "fontes": [
+    "wp-konosuba"
+   ]
+  },
+  {
+   "id": "fonte-do-poder",
+   "resposta": "as classes e habilidades de aventureiro, a magia e as bênçãos dos deuses",
+   "fontes": [
+    "wp-konosuba",
+    "wp-konosuba-personagens"
+   ],
+   "sistemas": [
+    "classes"
+   ]
+  },
+  {
+   "id": "aquisicao",
+   "resposta": "pontos de habilidade aprendem técnicas da classe; quem vem da Terra ganha um item ou poder especial",
+   "fontes": [
+    "wp-konosuba",
+    "wp-konosuba-personagens"
+   ],
+   "sistemas": [
+    "classes"
+   ]
+  },
+  {
+   "id": "custo",
+   "resposta": "a magia gasta mana; Megumin fica sem forças depois de cada Explosão",
+   "fontes": [
+    "wp-konosuba"
+   ]
+  },
+  {
+   "id": "limites",
+   "resposta": "cada classe limita as habilidades; Kazuma só aprende as básicas de cada uma",
+   "fontes": [
+    "wp-konosuba-personagens"
+   ]
+  },
+  {
+   "id": "quem-pode",
+   "resposta": "aventureiros registrados na guilda, deuses e criaturas mágicas",
+   "fontes": [
+    "wp-konosuba-personagens"
+   ]
+  },
+  {
+   "id": "heranca",
+   "resposta": "os Demônios Carmesim nascem com dom para a magia",
+   "fontes": [
+    "wp-konosuba-personagens"
+   ]
+  },
+  {
+   "id": "tecnologia",
+   "resposta": "medieval de fantasia, com itens mágicos",
+   "fontes": [
+    "wp-konosuba"
+   ]
+  },
+  {
+   "id": "morte",
+   "resposta": "pode ser desfeita: Aqua ressuscita os mortos, e quem morre na Terra pode renascer lá",
+   "fontes": [
+    "wp-konosuba-personagens"
+   ]
+  },
+  {
+   "id": "tempo-e-dimensoes",
+   "resposta": "há passagem entre a Terra e o mundo de fantasia pelo reino dos deuses",
+   "fontes": [
+    "wp-konosuba"
+   ]
+  },
+  {
+   "id": "divindades",
+   "resposta": "sim: Aqua, Eris e a deusa maligna Wolbach",
+   "fontes": [
+    "wp-konosuba-personagens"
+   ]
+  },
+  {
+   "id": "especies",
+   "resposta": "humanos, deusas, Demônios Carmesim, lich, demônios, dullahan, slimes e quimeras",
+   "fontes": [
+    "wp-konosuba-personagens"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,60 @@
+{
+ "lugares": [
+  {
+   "id": "capital",
+   "nome": "a capital do reino",
+   "fontes": [
+    "wp-frieren",
+    "wp-frieren-personagens"
+   ]
+  },
+  {
+   "id": "aldeia-heiter",
+   "nome": "a casa de Heiter",
+   "fontes": [
+    "wp-frieren",
+    "wp-frieren-personagens"
+   ]
+  },
+  {
+   "id": "aldeia-stark",
+   "nome": "a aldeia de Stark",
+   "fontes": [
+    "wp-frieren",
+    "wp-frieren-personagens"
+   ]
+  },
+  {
+   "id": "weise",
+   "nome": "Weise, a cidade do ouro",
+   "fontes": [
+    "wp-frieren",
+    "wp-frieren-personagens"
+   ]
+  },
+  {
+   "id": "planalto-norte",
+   "nome": "o Planalto do Norte",
+   "fontes": [
+    "wp-frieren",
+    "wp-frieren-personagens"
+   ]
+  },
+  {
+   "id": "imperio",
+   "nome": "o Império do Norte",
+   "fontes": [
+    "wp-frieren",
+    "wp-frieren-personagens"
+   ]
+  },
+  {
+   "id": "exame",
+   "nome": "o local do exame de mago",
+   "fontes": [
+    "wp-frieren",
+    "wp-frieren-personagens"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,44 @@
+{
+ "eras": [
+  {
+   "id": "era-antes",
+   "nome": "Antes de Roanapur",
+   "ancora": "antes-da-obra",
+   "ordem": 1,
+   "descricao": "o passado militar dos personagens: Balalaika foi paraquedista soviética e Dutch, fuzileiro",
+   "fontes": [
+    "wp-black-lagoon-personagens"
+   ]
+  },
+  {
+   "id": "era-roanapur",
+   "nome": "Roanapur",
+   "ancora": "obra",
+   "ordem": 2,
+   "descricao": "a cidade fictícia de Roanapur, na Tailândia dos anos 1990, controlada por organizações criminosas",
+   "fontes": [
+    "wp-black-lagoon"
+   ]
+  }
+ ],
+ "planos": [
+  {
+   "id": "mundo",
+   "nome": "o mundo real",
+   "descricao": "sudeste asiático, Japão e América do Sul nos anos 1990, sem sobrenatural",
+   "fontes": [
+    "wp-black-lagoon"
+   ]
+  }
+ ],
+ "leis": [
+  {
+   "id": "lei-equilibrio",
+   "nome": "o equilíbrio das máfias",
+   "descricao": "Roanapur vive de um equilíbrio frágil entre a Hotel Moscow, a Tríade e as outras organizações",
+   "fontes": [
+    "wp-black-lagoon-personagens"
+   ]
+  }
+ ]
+}

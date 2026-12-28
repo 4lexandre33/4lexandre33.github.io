@@ -1,0 +1,167 @@
+{
+ "formato": 1,
+ "fontes": [
+  {
+   "id": "wp-ghost-in-the-shell",
+   "titulo": "Ghost in the Shell — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Ghost_in_the_Shell"
+  },
+  {
+   "id": "wp-ghost-in-the-shell-personagens",
+   "titulo": "List of Ghost in the Shell characters — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/List_of_Ghost_in_the_Shell_characters"
+  }
+ ],
+ "obras": [
+  {
+   "id": "manga",
+   "titulo": "The Ghost in the Shell (mangá)",
+   "tipo": "manga",
+   "anos": "1989–1991",
+   "cont": "manga"
+  },
+  {
+   "id": "mmi",
+   "titulo": "Man-Machine Interface e 1.5: Human-Error Processor",
+   "tipo": "manga",
+   "anos": "1997–2003",
+   "cont": "manga"
+  },
+  {
+   "id": "filme-1995",
+   "titulo": "Ghost in the Shell (filme)",
+   "tipo": "filme",
+   "anos": "1995",
+   "cont": "filmes"
+  },
+  {
+   "id": "innocence",
+   "titulo": "Ghost in the Shell 2: Innocence",
+   "tipo": "filme",
+   "anos": "2004",
+   "cont": "filmes"
+  },
+  {
+   "id": "sac",
+   "titulo": "Stand Alone Complex e 2nd GIG",
+   "tipo": "anime",
+   "anos": "2002–2005",
+   "cont": "sac"
+  },
+  {
+   "id": "sss",
+   "titulo": "Solid State Society",
+   "tipo": "filme",
+   "anos": "2006",
+   "cont": "sac"
+  },
+  {
+   "id": "sac2045",
+   "titulo": "SAC_2045",
+   "tipo": "anime",
+   "anos": "2020–2022",
+   "cont": "sac"
+  },
+  {
+   "id": "arise",
+   "titulo": "Arise e The New Movie",
+   "tipo": "anime",
+   "anos": "2013–2015",
+   "cont": "arise"
+  },
+  {
+   "id": "live",
+   "titulo": "Ghost in the Shell (filme com atores)",
+   "tipo": "filme",
+   "anos": "2017",
+   "cont": "live"
+  },
+  {
+   "id": "saru",
+   "titulo": "anime da Science Saru",
+   "tipo": "anime",
+   "anos": "2026",
+   "cont": "saru"
+  }
+ ],
+ "continuidades": [
+  {
+   "id": "manga",
+   "nome": "mangá",
+   "canonicidade": "principal"
+  },
+  {
+   "id": "filmes",
+   "nome": "filmes de Oshii",
+   "canonicidade": "secundaria",
+   "semDivergenciaRegistrada": {
+    "fonte": "wp-ghost-in-the-shell",
+    "nota": "o filme de 1995 segue o caso do Mestre dos Fantoches"
+   }
+  },
+  {
+   "id": "sac",
+   "nome": "Stand Alone Complex",
+   "canonicidade": "divergente",
+   "divergeDe": "manga",
+   "eventos": [
+    "ev-risonho",
+    "ev-onze",
+    "ev-kuze-morre",
+    "ev-goda"
+   ],
+   "nota": "outra linha do tempo, sem a fusão de Motoko"
+  },
+  {
+   "id": "arise",
+   "nome": "Arise",
+   "canonicidade": "secundaria",
+   "semDivergenciaRegistrada": {
+    "fonte": "wp-ghost-in-the-shell",
+    "nota": "a fonte só lista a série"
+   }
+  },
+  {
+   "id": "live",
+   "nome": "filme de 2017",
+   "canonicidade": "secundaria",
+   "semDivergenciaRegistrada": {
+    "fonte": "wp-ghost-in-the-shell-personagens",
+    "nota": "a fonte só registra o elenco, como Ladriya"
+   }
+  },
+  {
+   "id": "saru",
+   "nome": "anime de 2026",
+   "canonicidade": "secundaria",
+   "semDivergenciaRegistrada": {
+    "fonte": "wp-ghost-in-the-shell",
+    "nota": "a fonte só anuncia a série"
+   }
+  }
+ ],
+ "generos": [
+  "ficcao-cientifica",
+  "acao"
+ ],
+ "tags": [
+  "cyberpunk",
+  "ciborgues",
+  "policia"
+ ],
+ "id": "ghost-in-the-shell",
+ "nome": "Ghost in the Shell",
+ "criadores": [
+  "Masamune Shirow"
+ ],
+ "referencias": {
+  "arcos": [
+   "O Mestre dos Fantoches",
+   "O Homem Risonho",
+   "Individual Eleven"
+  ],
+  "fonte": "wp-ghost-in-the-shell",
+  "personagensNomeados": 33,
+  "personagensNomeadosNota": "o elenco da lista de personagens da Wikipedia"
+ }
+}

@@ -1,0 +1,46 @@
+{
+ "eras": [
+  {
+   "id": "era-chronos",
+   "nome": "Os anos de Chronos",
+   "ancora": "antes-da-obra",
+   "ordem": 1,
+   "descricao": "Train Heartnet é o Black Cat, assassino Número XIII de Chronos, até conhecer Saya",
+   "fontes": [
+    "wp-black-cat",
+    "wp-black-cat-personagens"
+   ]
+  },
+  {
+   "id": "era-sweeper",
+   "nome": "Train varredor",
+   "ancora": "obra",
+   "ordem": 2,
+   "descricao": "Train vira caçador de recompensas (sweeper) e enfrenta Creed e os Apóstolos das Estrelas",
+   "fontes": [
+    "wp-black-cat"
+   ]
+  }
+ ],
+ "planos": [
+  {
+   "id": "mundo",
+   "nome": "o mundo de Black Cat",
+   "descricao": "um mundo moderno dominado em segredo pela organização Chronos",
+   "fontes": [
+    "wp-black-cat"
+   ]
+  }
+ ],
+ "leis": [
+  {
+   "id": "lei-chronos",
+   "nome": "o domínio de Chronos",
+   "descricao": "Chronos controla um terço da economia mundial e mantém a ordem com os Números",
+   "fontes": [
+    "wp-black-cat",
+    "wp-black-cat-personagens"
+   ]
+  }
+ ]
+}

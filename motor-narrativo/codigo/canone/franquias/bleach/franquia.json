@@ -58,6 +58,34 @@
    "tipo": "light-novel",
    "anos": "2017–2018",
    "cont": "manga"
+  },
+  {
+   "id": "filmes",
+   "titulo": "Memories of Nobody, The DiamondDust Rebellion, Fade to Black e Hell Verse (filmes)",
+   "tipo": "filme",
+   "anos": "2006–2010",
+   "cont": "anime"
+  },
+  {
+   "id": "live",
+   "titulo": "Bleach (filme com atores)",
+   "tipo": "live-action",
+   "anos": "2018",
+   "cont": "live"
+  },
+  {
+   "id": "musicais",
+   "titulo": "Rock Musical Bleach",
+   "tipo": "peca",
+   "anos": "",
+   "cont": "live"
+  },
+  {
+   "id": "jogos",
+   "titulo": "jogos, a partir de Heat the Soul",
+   "tipo": "jogo",
+   "anos": "2005–",
+   "cont": "live"
   }
  ],
  "continuidades": [
@@ -70,6 +98,15 @@
    "id": "anime",
    "nome": "anime (com arcos próprios, como os Bount)",
    "canonicidade": "secundaria"
+  },
+  {
+   "id": "live",
+   "nome": "filme com atores, musicais e jogos",
+   "canonicidade": "secundaria",
+   "semDivergenciaRegistrada": {
+    "fonte": "wp-bleach",
+    "nota": "a fonte só os lista"
+   }
   }
  ],
  "generos": [

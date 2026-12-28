@@ -1,0 +1,52 @@
+{
+ "lugares": [
+  {
+   "id": "niihama",
+   "nome": "Niihama (New Port City)",
+   "fontes": [
+    "wp-ghost-in-the-shell",
+    "wp-ghost-in-the-shell-personagens"
+   ]
+  },
+  {
+   "id": "sede-9",
+   "nome": "a sede da Seção 9",
+   "fontes": [
+    "wp-ghost-in-the-shell",
+    "wp-ghost-in-the-shell-personagens"
+   ]
+  },
+  {
+   "id": "dejima",
+   "nome": "Dejima, a ilha dos refugiados",
+   "fontes": [
+    "wp-ghost-in-the-shell",
+    "wp-ghost-in-the-shell-personagens"
+   ]
+  },
+  {
+   "id": "rede-l",
+   "nome": "a rede",
+   "fontes": [
+    "wp-ghost-in-the-shell",
+    "wp-ghost-in-the-shell-personagens"
+   ]
+  },
+  {
+   "id": "toquio",
+   "nome": "Tóquio",
+   "fontes": [
+    "wp-ghost-in-the-shell",
+    "wp-ghost-in-the-shell-personagens"
+   ]
+  },
+  {
+   "id": "hospital",
+   "nome": "o hospital de Kurutan",
+   "fontes": [
+    "wp-ghost-in-the-shell",
+    "wp-ghost-in-the-shell-personagens"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,466 @@
+{
+ "eventos": [
+  {
+   "id": "ev-black-cat",
+   "titulo": "Train Heartnet serve Chronos como o assassino Black Cat, Número XIII",
+   "ordem": 1,
+   "era": "era-chronos",
+   "participantes": [
+    "train",
+    "sephiria"
+   ],
+   "causas": [],
+   "gatilhos": [
+    "papel-herdado"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-black-cat",
+    "wp-black-cat-personagens"
+   ],
+   "lugar": "quartel-chronos"
+  },
+  {
+   "id": "ev-saya",
+   "titulo": "Train conhece a varredora Saya, que o faz repensar a vida de assassino",
+   "ordem": 2,
+   "era": "era-chronos",
+   "participantes": [
+    "train",
+    "saya"
+   ],
+   "causas": [
+    "ev-black-cat"
+   ],
+   "gatilhos": [
+    "encontro-com-mentor",
+    "amadurecimento"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-black-cat",
+    "wp-black-cat-personagens"
+   ],
+   "lugar": "cidade"
+  },
+  {
+   "id": "ev-saya-morre",
+   "titulo": "Creed, obcecado por Train, mata Saya",
+   "ordem": 3,
+   "era": "era-chronos",
+   "participantes": [
+    "creed",
+    "saya",
+    "train"
+   ],
+   "causas": [
+    "ev-saya"
+   ],
+   "gatilhos": [
+    "morte-de-amigo",
+    "juramento-de-vinganca"
+   ],
+   "muda": [
+    {
+     "personagem": "saya",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-black-cat",
+    "wp-black-cat-personagens"
+   ],
+   "lugar": "cidade"
+  },
+  {
+   "id": "ev-deixa-chronos",
+   "titulo": "Train deixa Chronos e vira varredor; a organização o considera traidor",
+   "ordem": 4,
+   "era": "era-chronos",
+   "participantes": [
+    "train",
+    "sephiria"
+   ],
+   "causas": [
+    "ev-saya-morre"
+   ],
+   "gatilhos": [
+    "traicao-da-organizacao",
+    "fuga-de-casa"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-black-cat"
+   ],
+   "lugar": "quartel-chronos"
+  },
+  {
+   "id": "ev-sven",
+   "titulo": "Train se junta a Sven como dupla de varredores",
+   "ordem": 10,
+   "era": "era-sweeper",
+   "participantes": [
+    "train",
+    "sven"
+   ],
+   "causas": [
+    "ev-deixa-chronos"
+   ],
+   "gatilhos": [
+    "grupo-formado"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-black-cat"
+   ],
+   "arco": "arco-varredores",
+   "lugar": "cidade"
+  },
+  {
+   "id": "ev-eve",
+   "titulo": "a dupla encontra Eve, arma biológica de Torneo, e a liberta; Sven passa a cuidar dela",
+   "ordem": 11,
+   "era": "era-sweeper",
+   "participantes": [
+    "train",
+    "sven",
+    "eve",
+    "torneo"
+   ],
+   "causas": [
+    "ev-sven"
+   ],
+   "gatilhos": [
+    "crianca-sob-cuidado",
+    "projeto-secreto"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-black-cat",
+    "wp-black-cat-personagens"
+   ],
+   "arco": "arco-varredores",
+   "lugar": "laboratorio"
+  },
+  {
+   "id": "ev-rinslet",
+   "titulo": "a ladra Rinslet se junta ao grupo",
+   "ordem": 12,
+   "era": "era-sweeper",
+   "participantes": [
+    "rinslet",
+    "train"
+   ],
+   "causas": [
+    "ev-sven"
+   ],
+   "gatilhos": [
+    "aliado-improvavel"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-black-cat-personagens"
+   ],
+   "arco": "arco-varredores",
+   "lugar": "cidade"
+  },
+  {
+   "id": "ev-creed-volta",
+   "titulo": "Creed reaparece e convida Train a se juntar aos Apóstolos das Estrelas",
+   "ordem": 13,
+   "era": "era-sweeper",
+   "participantes": [
+    "creed",
+    "train"
+   ],
+   "causas": [
+    "ev-sven"
+   ],
+   "gatilhos": [
+    "inimigo-volta",
+    "oferta-de-poder"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-black-cat"
+   ],
+   "arco": "arco-varredores",
+   "lugar": "cidade"
+  },
+  {
+   "id": "ev-recusa",
+   "titulo": "Train recusa e promete deter Creed",
+   "ordem": 14,
+   "era": "era-sweeper",
+   "participantes": [
+    "train",
+    "creed"
+   ],
+   "causas": [
+    "ev-creed-volta"
+   ],
+   "gatilhos": [
+    "desafio-de-rival"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-black-cat"
+   ],
+   "arco": "arco-varredores",
+   "lugar": "cidade"
+  },
+  {
+   "id": "ev-cupula",
+   "titulo": "os Apóstolos atacam a Cúpula Mundial e matam líderes do mundo",
+   "ordem": 20,
+   "era": "era-sweeper",
+   "participantes": [
+    "creed",
+    "echidna",
+    "shiki"
+   ],
+   "causas": [
+    "ev-recusa"
+   ],
+   "gatilhos": [
+    "ataque-surpresa",
+    "colapso-da-ordem"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-black-cat"
+   ],
+   "arco": "arco-apostolos",
+   "lugar": "cupula"
+  },
+  {
+   "id": "ev-bala",
+   "titulo": "uma bala de nanomáquinas do Doutor transforma Train em criança",
+   "ordem": 21,
+   "era": "era-sweeper",
+   "participantes": [
+    "train",
+    "doctor"
+   ],
+   "causas": [
+    "ev-cupula"
+   ],
+   "gatilhos": [
+    "envelhecimento-ou-rejuvenescimento",
+    "perda-de-poder"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-black-cat"
+   ],
+   "arco": "arco-apostolos",
+   "lugar": "cidade"
+  },
+  {
+   "id": "ev-railgun",
+   "titulo": "Train recupera o corpo e aprende a disparar o railgun",
+   "ordem": 22,
+   "era": "era-sweeper",
+   "participantes": [
+    "train"
+   ],
+   "causas": [
+    "ev-bala"
+   ],
+   "gatilhos": [
+    "nova-transformacao",
+    "despertar-de-poder"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-black-cat"
+   ],
+   "arco": "arco-apostolos",
+   "lugar": "cidade"
+  },
+  {
+   "id": "ev-alianca",
+   "titulo": "varredores de todo lado formam a Aliança dos Varredores contra os Apóstolos",
+   "ordem": 23,
+   "era": "era-sweeper",
+   "participantes": [
+    "train",
+    "sven"
+   ],
+   "causas": [
+    "ev-cupula"
+   ],
+   "gatilhos": [
+    "proposta-de-alianca",
+    "grupo-formado"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-black-cat"
+   ],
+   "arco": "arco-apostolos",
+   "lugar": "cidade"
+  },
+  {
+   "id": "ev-kyoko",
+   "titulo": "Kyoko deixa os Apóstolos e passa a seguir Train",
+   "ordem": 24,
+   "era": "era-sweeper",
+   "participantes": [
+    "kyoko",
+    "train"
+   ],
+   "causas": [
+    "ev-cupula"
+   ],
+   "gatilhos": [
+    "rival-deserta"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-black-cat-personagens"
+   ],
+   "arco": "arco-apostolos",
+   "lugar": "cidade"
+  },
+  {
+   "id": "ev-invasao",
+   "titulo": "a Aliança e Chronos invadem a ilha de Creed",
+   "ordem": 30,
+   "era": "era-sweeper",
+   "participantes": [
+    "train",
+    "sven",
+    "eve",
+    "sephiria"
+   ],
+   "causas": [
+    "ev-alianca"
+   ],
+   "gatilhos": [
+    "invasao",
+    "grande-guerra-final"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-black-cat"
+   ],
+   "arco": "arco-ilha",
+   "lugar": "ilha-creed"
+  },
+  {
+   "id": "ev-apostolos-caem",
+   "titulo": "a Aliança dos Varredores e os Números atacam os Apóstolos das Estrelas",
+   "ordem": 31,
+   "era": "era-sweeper",
+   "participantes": [
+    "jenos",
+    "sven",
+    "shiki"
+   ],
+   "causas": [
+    "ev-invasao"
+   ],
+   "gatilhos": [
+    "derrota-esmagadora"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-black-cat"
+   ],
+   "arco": "arco-ilha",
+   "lugar": "ilha-creed"
+  },
+  {
+   "id": "ev-imagine-blade",
+   "titulo": "Train destrói a Imagine Blade de Creed",
+   "ordem": 32,
+   "era": "era-sweeper",
+   "participantes": [
+    "train",
+    "creed"
+   ],
+   "causas": [
+    "ev-invasao"
+   ],
+   "gatilhos": [
+    "duelo-decisivo"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-black-cat"
+   ],
+   "arco": "arco-ilha",
+   "lugar": "ilha-creed"
+  },
+  {
+   "id": "ev-eve-creed",
+   "titulo": "Eve remove as nanomáquinas de Creed",
+   "ordem": 33,
+   "era": "era-sweeper",
+   "participantes": [
+    "eve",
+    "creed"
+   ],
+   "causas": [
+    "ev-imagine-blade"
+   ],
+   "gatilhos": [
+    "perda-de-poder",
+    "inimigo-ferido-a-merce"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-black-cat"
+   ],
+   "arco": "arco-ilha",
+   "lugar": "ilha-creed"
+  },
+  {
+   "id": "ev-poupa",
+   "titulo": "Train poupa Creed, em vez de matá-lo como faria antes",
+   "ordem": 34,
+   "era": "era-sweeper",
+   "participantes": [
+    "train",
+    "creed"
+   ],
+   "causas": [
+    "ev-eve-creed"
+   ],
+   "gatilhos": [
+    "amadurecimento",
+    "espadachim-que-jurou-nao-matar"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-black-cat"
+   ],
+   "arco": "arco-ilha",
+   "lugar": "ilha-creed"
+  },
+  {
+   "id": "ev-livre",
+   "titulo": "Train continua como varredor livre, recusando voltar a Chronos",
+   "ordem": 35,
+   "era": "era-sweeper",
+   "participantes": [
+    "train",
+    "sephiria"
+   ],
+   "causas": [
+    "ev-poupa"
+   ],
+   "gatilhos": [
+    "mundo-novo"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-black-cat"
+   ],
+   "arco": "arco-ilha",
+   "lugar": "cidade"
+  }
+ ]
+}

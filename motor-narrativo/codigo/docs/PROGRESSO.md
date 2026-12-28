@@ -4,6 +4,10 @@
 
 Às vezes o motor escrevia frases certinhas na gramática e estranhas no sentido: alguém "tateando os telhados", alguém que desistia de um gesto porque "os telhados pingaram", alguém que "pisava no tapete sem que ninguém mandasse". Agora essas frases são barradas antes de entrar no livro, e o motor escreve outra no lugar. A avaliação automática não mudou de forma clara, porque ela mede a forma do texto, e o problema aqui era de sentido.
 
+## 2026-12-28 · v5.95.0 · Programa CD: a lista de 38 animes
+
+Dos 38 animes da lista, 24 já estavam na base e foram revisados, com fontes e obras que faltavam. Os outros 14 entraram completos: To Love-Ru, Black Lagoon, Black Cat, Dance in the Vampire Bund, Ghost in the Shell, KonoSuba, Noblesse, DanMachi, Tokyo Ghoul, Frieren, Fairy Tail, Freezing, Solo Leveling e One-Punch Man. A base chega a 111 franquias. Três revisores conferiram 126 afirmações; 57,9% bateram de primeira, e o resto foi corrigido.
+
 ## 2026-12-28 · v5.94.0 · Programa CC: Street Fighter, KOF, Darkstalkers, Kenichi e Baki
 
 Entraram na base os cinco universos pedidos, cada um com jogos, animes, mangás e filmes, as regras do mundo e as linhas do tempo. Em Street Fighter, a história segue a ordem interna dos jogos (Alpha antes de II; IV e V antes de III). A base tem agora 97 franquias, e o crossover funciona entre todas elas.

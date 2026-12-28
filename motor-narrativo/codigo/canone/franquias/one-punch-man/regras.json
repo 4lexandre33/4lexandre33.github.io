@@ -1,0 +1,98 @@
+{
+ "regras": [
+  {
+   "id": "sobrenatural",
+   "resposta": "sim: monstros, espers, alienígenas e um ser chamado Deus",
+   "fontes": [
+    "wp-one-punch-man",
+    "wp-one-punch-man-personagens"
+   ]
+  },
+  {
+   "id": "fonte-do-poder",
+   "resposta": "treino, poderes de esper, peças de ciborgue, experimentos e o poder dado por Deus",
+   "fontes": [
+    "wp-one-punch-man",
+    "wp-one-punch-man-personagens"
+   ],
+   "sistemas": [
+    "treino"
+   ]
+  },
+  {
+   "id": "aquisicao",
+   "resposta": "Saitama ficou forte treinando; espers nascem com o dom; Deus dá poder a quem toca sua mão",
+   "fontes": [
+    "wp-one-punch-man",
+    "wp-one-punch-man-personagens"
+   ],
+   "sistemas": [
+    "treino"
+   ]
+  },
+  {
+   "id": "custo",
+   "resposta": "quem aceita o poder de Deus ganha força em troca de lealdade; o contato com partes de Deus transforma à força em monstro",
+   "fontes": [
+    "wp-one-punch-man-personagens"
+   ]
+  },
+  {
+   "id": "limites",
+   "resposta": "Saitama não encontra limite; os outros heróis caem diante dos monstros mais fortes",
+   "fontes": [
+    "wp-one-punch-man"
+   ]
+  },
+  {
+   "id": "quem-pode",
+   "resposta": "qualquer um que treine, espers, ciborgues e monstros",
+   "fontes": [
+    "wp-one-punch-man-personagens"
+   ]
+  },
+  {
+   "id": "heranca",
+   "resposta": "Tatsumaki e Fubuki são irmãs espers; Blue é filho de Blast",
+   "fontes": [
+    "wp-one-punch-man-personagens"
+   ]
+  },
+  {
+   "id": "tecnologia",
+   "resposta": "alta: ciborgues, robôs de Metal Knight e Child Emperor, teleporte de Blast",
+   "fontes": [
+    "wp-one-punch-man-personagens"
+   ]
+  },
+  {
+   "id": "morte",
+   "resposta": "em geral definitiva, mas a volta no tempo de Saitama desfaz a morte de Genos",
+   "fontes": [
+    "wp-one-punch-man"
+   ]
+  },
+  {
+   "id": "tempo-e-dimensoes",
+   "resposta": "Saitama volta no tempo uma vez; Blast caça cubos pelo universo",
+   "fontes": [
+    "wp-one-punch-man",
+    "wp-one-punch-man-personagens"
+   ]
+  },
+  {
+   "id": "divindades",
+   "resposta": "um ser chamado Deus manipula pessoas e dá poderes",
+   "fontes": [
+    "wp-one-punch-man-personagens"
+   ]
+  },
+  {
+   "id": "especies",
+   "resposta": "humanos, ciborgues, espers, monstros, alienígenas e o povo do mar",
+   "fontes": [
+    "wp-one-punch-man-personagens"
+   ]
+  }
+ ]
+}

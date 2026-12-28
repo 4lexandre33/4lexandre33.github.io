@@ -1,0 +1,54 @@
+{
+ "organizacoes": [
+  {
+   "id": "secao-9",
+   "nome": "Seção 9 de Segurança Pública",
+   "lideres": [
+    "aramaki"
+   ],
+   "fontes": [
+    "wp-ghost-in-the-shell-personagens"
+   ]
+  },
+  {
+   "id": "governo",
+   "nome": "governo japonês",
+   "lideres": [
+    "kayabuki"
+   ],
+   "fontes": [
+    "wp-ghost-in-the-shell-personagens"
+   ]
+  },
+  {
+   "id": "cis",
+   "nome": "Serviço de Inteligência do Gabinete",
+   "lideres": [
+    "goda"
+   ],
+   "fontes": [
+    "wp-ghost-in-the-shell-personagens"
+   ]
+  },
+  {
+   "id": "onze",
+   "nome": "Individual Eleven",
+   "lideres": [
+    "kuze"
+   ],
+   "fontes": [
+    "wp-ghost-in-the-shell-personagens"
+   ]
+  },
+  {
+   "id": "refugiados",
+   "nome": "os refugiados",
+   "lideres": [
+    "kuze"
+   ],
+   "fontes": [
+    "wp-ghost-in-the-shell-personagens"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,1192 @@
+{
+ "personagens": [
+  {
+   "id": "kaneki",
+   "nome": "Ken Kaneki",
+   "papel": "protagonista",
+   "especie": "meio-ghoul",
+   "afiliacoes": [
+    {
+     "org": "anteiku-o"
+    },
+    {
+     "org": "aogiri"
+    },
+    {
+     "org": "ccg"
+    },
+    {
+     "org": "goat"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "kagune de Rize",
+     "sistema": "kagune"
+    },
+    {
+     "nome": "kakuja",
+     "sistema": "kagune"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "esposa",
+     "id": "touka"
+    },
+    {
+     "rel": "amigo",
+     "id": "hide"
+    },
+    {
+     "rel": "filha",
+     "id": "ichika"
+    }
+   ],
+   "fontes": [
+    "wp-tokyo-ghoul",
+    "wp-tokyo-ghoul-personagens"
+   ],
+   "tracos": [
+    "universitário que vira meio-ghoul",
+    "depois o Rei de Um Olho"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "haise",
+   "nome": "Haise Sasaki",
+   "papel": "protagonista",
+   "especie": "meio-ghoul",
+   "afiliacoes": [
+    {
+     "org": "ccg"
+    },
+    {
+     "org": "quinx-o"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "kagune",
+     "sistema": "kagune"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-tokyo-ghoul"
+   ],
+   "tracos": [
+    "a identidade de Kaneki sem memória, mentor dos Quinx"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "touka",
+   "nome": "Touka Kirishima",
+   "papel": "protagonista",
+   "especie": "ghoul",
+   "afiliacoes": [
+    {
+     "org": "anteiku-o"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "kagune",
+     "sistema": "kagune"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "marido",
+     "id": "kaneki"
+    },
+    {
+     "rel": "irmão",
+     "id": "ayato"
+    }
+   ],
+   "fontes": [
+    "wp-tokyo-ghoul-personagens"
+   ],
+   "tracos": [
+    "garçonete e lutadora da Anteiku"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "rize",
+   "nome": "Rize Kamishiro",
+   "papel": "antagonista",
+   "especie": "ghoul",
+   "afiliacoes": [
+    {
+     "org": "v"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "kagune",
+     "sistema": "kagune"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-tokyo-ghoul",
+    "wp-tokyo-ghoul-personagens"
+   ],
+   "tracos": [
+    "ghoul cujos órgãos foram postos em Kaneki"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "tsukiyama",
+   "nome": "Shū Tsukiyama",
+   "papel": "neutro",
+   "especie": "ghoul",
+   "afiliacoes": [
+    {
+     "org": "tsukiyama-o"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "kagune",
+     "sistema": "kagune"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-tokyo-ghoul-personagens"
+   ],
+   "tracos": [
+    "o ghoul gourmet"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "yoshimura",
+   "nome": "Yoshimura",
+   "papel": "aliado",
+   "especie": "ghoul",
+   "afiliacoes": [
+    {
+     "org": "anteiku-o"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "kagune",
+     "sistema": "kagune"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "filha",
+     "id": "eto"
+    }
+   ],
+   "fontes": [
+    "wp-tokyo-ghoul-personagens"
+   ],
+   "tracos": [
+    "gerente da Anteiku, a Coruja que não mata"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "hinami",
+   "nome": "Hinami Fueguchi",
+   "papel": "aliada",
+   "especie": "ghoul",
+   "afiliacoes": [
+    {
+     "org": "anteiku-o"
+    },
+    {
+     "org": "aogiri"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "kagune",
+     "sistema": "kagune"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-tokyo-ghoul-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "nishiki",
+   "nome": "Nishiki Nishio",
+   "papel": "neutro",
+   "especie": "ghoul",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "kagune",
+     "sistema": "kagune"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-tokyo-ghoul-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "hide",
+   "nome": "Hideyoshi Nagachika",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "ccg"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-tokyo-ghoul",
+    "wp-tokyo-ghoul-personagens"
+   ],
+   "tracos": [
+    "melhor amigo de Kaneki"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "yomo",
+   "nome": "Renji Yomo",
+   "papel": "aliado",
+   "especie": "ghoul",
+   "afiliacoes": [
+    {
+     "org": "anteiku-o"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "kagune",
+     "sistema": "kagune"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-tokyo-ghoul-personagens"
+   ],
+   "tracos": [
+    "tio de Touka e Ayato"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "koma",
+   "nome": "Enji Koma",
+   "papel": "aliado",
+   "especie": "ghoul",
+   "afiliacoes": [
+    {
+     "org": "anteiku-o"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-tokyo-ghoul-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "kaya",
+   "nome": "Kaya Irimi",
+   "papel": "aliada",
+   "especie": "ghoul",
+   "afiliacoes": [
+    {
+     "org": "anteiku-o"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-tokyo-ghoul-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "uta",
+   "nome": "Uta",
+   "papel": "neutro",
+   "especie": "ghoul",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-tokyo-ghoul-personagens"
+   ],
+   "tracos": [
+    "fazedor de máscaras"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "itori",
+   "nome": "Itori",
+   "papel": "neutra",
+   "especie": "ghoul",
+   "afiliacoes": [
+    {
+     "org": "palhacos"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-tokyo-ghoul-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "roma",
+   "nome": "Roma Hoito",
+   "papel": "vilã",
+   "especie": "ghoul",
+   "afiliacoes": [
+    {
+     "org": "palhacos"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-tokyo-ghoul-personagens"
+   ],
+   "tracos": [
+    "fundadora dos Palhaços, decapitada por Urie"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "donato",
+   "nome": "Donato Porpora",
+   "papel": "vilão",
+   "especie": "ghoul",
+   "afiliacoes": [
+    {
+     "org": "palhacos"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-tokyo-ghoul-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "eto",
+   "nome": "Eto Yoshimura",
+   "papel": "antagonista",
+   "especie": "ghoul",
+   "afiliacoes": [
+    {
+     "org": "aogiri"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "kakuja",
+     "sistema": "kagune"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "pai",
+     "id": "yoshimura"
+    }
+   ],
+   "fontes": [
+    "wp-tokyo-ghoul-personagens"
+   ],
+   "tracos": [
+    "líder da Aogiri"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "tatara",
+   "nome": "Tatara",
+   "papel": "vilão",
+   "especie": "ghoul",
+   "afiliacoes": [
+    {
+     "org": "aogiri"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-tokyo-ghoul-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "noro",
+   "nome": "Noro",
+   "papel": "vilão",
+   "especie": "ghoul",
+   "afiliacoes": [
+    {
+     "org": "aogiri"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-tokyo-ghoul-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "ayato",
+   "nome": "Ayato Kirishima",
+   "papel": "neutro",
+   "especie": "ghoul",
+   "afiliacoes": [
+    {
+     "org": "aogiri"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "kagune",
+     "sistema": "kagune"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "irmã",
+     "id": "touka"
+    }
+   ],
+   "fontes": [
+    "wp-tokyo-ghoul-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "yamori",
+   "nome": "Yakumo Ōmori (Yamori)",
+   "papel": "vilão",
+   "especie": "ghoul",
+   "afiliacoes": [
+    {
+     "org": "aogiri"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-tokyo-ghoul-personagens"
+   ],
+   "tracos": [
+    "tortura Kaneki"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "naki",
+   "nome": "Naki",
+   "papel": "neutro",
+   "especie": "ghoul",
+   "afiliacoes": [
+    {
+     "org": "aogiri"
+    },
+    {
+     "org": "goat"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-tokyo-ghoul-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "miza",
+   "nome": "Miza Kusakari",
+   "papel": "neutra",
+   "especie": "ghoul",
+   "afiliacoes": [
+    {
+     "org": "aogiri"
+    },
+    {
+     "org": "goat"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-tokyo-ghoul-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "kano",
+   "nome": "Akihiro Kanō",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "aogiri"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "ciência",
+     "sistema": "kagune"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-tokyo-ghoul-personagens"
+   ],
+   "tracos": [
+    "médico que fez a cirurgia de Kaneki"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "torso",
+   "nome": "Karao Saeki (Torso)",
+   "papel": "vilão",
+   "especie": "ghoul",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-tokyo-ghoul-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "mirumo",
+   "nome": "Mirumo Tsukiyama",
+   "papel": "neutro",
+   "especie": "ghoul",
+   "afiliacoes": [
+    {
+     "org": "tsukiyama-o"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-tokyo-ghoul-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "kanae",
+   "nome": "Kanae von Rosewald",
+   "papel": "neutra",
+   "especie": "ghoul",
+   "afiliacoes": [
+    {
+     "org": "tsukiyama-o"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-tokyo-ghoul-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "matsumae",
+   "nome": "Matsumae",
+   "papel": "neutra",
+   "especie": "ghoul",
+   "afiliacoes": [
+    {
+     "org": "tsukiyama-o"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-tokyo-ghoul-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "mairo",
+   "nome": "Mairo",
+   "papel": "neutra",
+   "especie": "ghoul",
+   "afiliacoes": [
+    {
+     "org": "tsukiyama-o"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-tokyo-ghoul-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "banjo",
+   "nome": "Kazuichi Banjō",
+   "papel": "aliado",
+   "especie": "ghoul",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-tokyo-ghoul-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "kurona",
+   "nome": "Kurona Yasuhisa",
+   "papel": "neutra",
+   "especie": "meio-ghoul",
+   "afiliacoes": [
+    {
+     "org": "goat"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-tokyo-ghoul-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "nashiro",
+   "nome": "Nashiro Yasuhisa",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-tokyo-ghoul-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "mayu",
+   "nome": "Mayu",
+   "papel": "vilã",
+   "especie": "ghoul",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-tokyo-ghoul-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "big-madam",
+   "nome": "Big Madam",
+   "papel": "vilã",
+   "especie": "ghoul",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-tokyo-ghoul-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "tsuneyoshi",
+   "nome": "Tsuneyoshi Washū",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "ccg"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-tokyo-ghoul-personagens"
+   ],
+   "tracos": [
+    "presidente da CCG"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "yoshitoki",
+   "nome": "Yoshitoki Washū",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "ccg"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-tokyo-ghoul-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "furuta",
+   "nome": "Nimura Furuta (Kichimura Washū)",
+   "papel": "antagonista",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "ccg"
+    },
+    {
+     "org": "v"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "kagune",
+     "sistema": "kagune"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-tokyo-ghoul-personagens"
+   ],
+   "tracos": [
+    "morto por Kaneki dentro do Dragão"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "arima",
+   "nome": "Kishō Arima",
+   "papel": "rival",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "ccg"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "quinque",
+     "sistema": "kagune"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-tokyo-ghoul",
+    "wp-tokyo-ghoul-personagens"
+   ],
+   "tracos": [
+    "o investigador mais forte da CCG"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "amon",
+   "nome": "Kōtarō Amon",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "ccg"
+    },
+    {
+     "org": "goat"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "quinque",
+     "sistema": "kagune"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-tokyo-ghoul-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "juuzou",
+   "nome": "Jūzō Suzuya",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "ccg"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "quinque",
+     "sistema": "kagune"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-tokyo-ghoul-personagens"
+   ],
+   "tracos": [
+    "vira Classe Especial aos 22"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "shinohara",
+   "nome": "Yukinori Shinohara",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "ccg"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-tokyo-ghoul-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "akira",
+   "nome": "Akira Mado",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "ccg"
+    },
+    {
+     "org": "goat"
+    }
+   ],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "pai",
+     "id": "mado"
+    }
+   ],
+   "fontes": [
+    "wp-tokyo-ghoul-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "mado",
+   "nome": "Kureo Mado",
+   "papel": "antagonista",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "ccg"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "quinque",
+     "sistema": "kagune"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-tokyo-ghoul-personagens"
+   ],
+   "tracos": [
+    "investigador obcecado por quinques",
+    "morto por Touka e Hinami"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "hirako",
+   "nome": "Take Hirako",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "ccg"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-tokyo-ghoul-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "takizawa",
+   "nome": "Seidō Takizawa",
+   "papel": "neutro",
+   "especie": "meio-ghoul",
+   "afiliacoes": [
+    {
+     "org": "ccg"
+    },
+    {
+     "org": "goat"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-tokyo-ghoul-personagens"
+   ],
+   "tracos": [
+    "vira meio-ghoul e mata Tatara"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "urie",
+   "nome": "Kuki Urie",
+   "papel": "neutro",
+   "especie": "quinx",
+   "afiliacoes": [
+    {
+     "org": "quinx-o"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "kagune",
+     "sistema": "kagune"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-tokyo-ghoul-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "shirazu",
+   "nome": "Ginshi Shirazu",
+   "papel": "aliado",
+   "especie": "quinx",
+   "afiliacoes": [
+    {
+     "org": "quinx-o"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "kagune",
+     "sistema": "kagune"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-tokyo-ghoul-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "mutsuki",
+   "nome": "Tōru Mutsuki",
+   "papel": "neutro",
+   "especie": "quinx",
+   "afiliacoes": [
+    {
+     "org": "quinx-o"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "kagune",
+     "sistema": "kagune"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-tokyo-ghoul-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "saiko",
+   "nome": "Saiko Yonebayashi",
+   "papel": "aliada",
+   "especie": "quinx",
+   "afiliacoes": [
+    {
+     "org": "quinx-o"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "kagune",
+     "sistema": "kagune"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-tokyo-ghoul-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "ihei",
+   "nome": "Hairu Ihei",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "ccg"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-tokyo-ghoul-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "fura",
+   "nome": "Taishi Fura",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "ccg"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-tokyo-ghoul",
+    "wp-tokyo-ghoul-personagens"
+   ],
+   "tracos": [
+    "protagonista de Jack, investigador da CCG"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "marude",
+   "nome": "Itsuki Marude",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "ccg"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-tokyo-ghoul-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "matsuri",
+   "nome": "Matsuri Washū",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "ccg"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-tokyo-ghoul-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "chie",
+   "nome": "Chie Hori",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-tokyo-ghoul-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "ichika",
+   "nome": "Ichika Kaneki",
+   "papel": "família",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-tokyo-ghoul-personagens"
+   ],
+   "tracos": [
+    "filha de Kaneki e Touka, no epílogo"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "takeomi",
+   "nome": "Takeomi Kuroiwa",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "ccg"
+    }
+   ],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "esposa",
+     "id": "yoriko"
+    }
+   ],
+   "fontes": [
+    "wp-tokyo-ghoul-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "yoriko",
+   "nome": "Yoriko Kosaka",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-tokyo-ghoul-personagens"
+   ],
+   "genero": "f"
+  }
+ ]
+}

@@ -1,0 +1,55 @@
+{
+ "eras": [
+  {
+   "id": "era-oculta",
+   "nome": "Os vampiros ocultos",
+   "ancora": "antes-da-obra",
+   "ordem": 1,
+   "descricao": "os vampiros vivem escondidos da humanidade, governados pela linhagem real de Mina Tepes",
+   "fontes": [
+    "wp-vampire-bund",
+    "wp-vampire-bund-personagens"
+   ]
+  },
+  {
+   "id": "era-bund",
+   "nome": "O Bund",
+   "ancora": "obra",
+   "ordem": 2,
+   "descricao": "Mina revela os vampiros ao mundo e cria o Bund, um território autônomo na baía de Tóquio",
+   "fontes": [
+    "wp-vampire-bund"
+   ]
+  },
+  {
+   "id": "era-scarlet",
+   "nome": "Scarlet Order",
+   "ancora": "obra",
+   "ordem": 3,
+   "descricao": "as continuações II: Scarlet Order e Age of Scarlet Order",
+   "fontes": [
+    "wp-vampire-bund"
+   ]
+  }
+ ],
+ "planos": [
+  {
+   "id": "mundo",
+   "nome": "o mundo real",
+   "descricao": "o Japão de hoje, com vampiros e lobisomens",
+   "fontes": [
+    "wp-vampire-bund"
+   ]
+  }
+ ],
+ "leis": [
+  {
+   "id": "lei-bund",
+   "nome": "o pacto do Bund",
+   "descricao": "Mina paga a dívida nacional do Japão em troca de um território autônomo para os vampiros",
+   "fontes": [
+    "wp-vampire-bund"
+   ]
+  }
+ ]
+}

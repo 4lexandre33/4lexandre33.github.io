@@ -1,0 +1,127 @@
+{
+ "formato": 1,
+ "fontes": [
+  {
+   "id": "wp-to-love-ru",
+   "titulo": "To Love Ru — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/To_Love_Ru"
+  },
+  {
+   "id": "wp-to-love-ru-personagens",
+   "titulo": "List of To Love Ru characters — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/List_of_To_Love_Ru_characters"
+  }
+ ],
+ "obras": [
+  {
+   "id": "manga",
+   "titulo": "To Love-Ru (mangá, 18 volumes)",
+   "tipo": "manga",
+   "anos": "2006–2009",
+   "cont": "manga"
+  },
+  {
+   "id": "darkness",
+   "titulo": "To Love-Ru Darkness (mangá, 18 volumes)",
+   "tipo": "manga",
+   "anos": "2010–2017",
+   "cont": "manga"
+  },
+  {
+   "id": "anime-2008",
+   "titulo": "To Love-Ru (anime, 26 episódios)",
+   "tipo": "anime",
+   "anos": "2008",
+   "cont": "anime-2008"
+  },
+  {
+   "id": "motto",
+   "titulo": "Motto To Love-Ru",
+   "tipo": "anime",
+   "anos": "2010",
+   "cont": "motto"
+  },
+  {
+   "id": "darkness-anime",
+   "titulo": "To Love-Ru Darkness e Darkness 2nd (anime)",
+   "tipo": "anime",
+   "anos": "2012–2015",
+   "cont": "darkness-anime"
+  },
+  {
+   "id": "ovas",
+   "titulo": "OVAs de To Love-Ru e Darkness",
+   "tipo": "anime",
+   "anos": "2009–2017",
+   "cont": "ovas"
+  }
+ ],
+ "continuidades": [
+  {
+   "id": "manga",
+   "nome": "mangá (To Love-Ru e Darkness)",
+   "canonicidade": "principal"
+  },
+  {
+   "id": "anime-2008",
+   "nome": "anime de 2008",
+   "canonicidade": "secundaria",
+   "semDivergenciaRegistrada": {
+    "fonte": "wp-to-love-ru",
+    "nota": "a fonte só registra as temporadas e episódios"
+   }
+  },
+  {
+   "id": "motto",
+   "nome": "Motto To Love-Ru",
+   "canonicidade": "secundaria",
+   "semDivergenciaRegistrada": {
+    "fonte": "wp-to-love-ru",
+    "nota": "a fonte só registra as temporadas e episódios"
+   }
+  },
+  {
+   "id": "darkness-anime",
+   "nome": "anime de Darkness",
+   "canonicidade": "secundaria",
+   "semDivergenciaRegistrada": {
+    "fonte": "wp-to-love-ru",
+    "nota": "a fonte só registra as temporadas e episódios"
+   }
+  },
+  {
+   "id": "ovas",
+   "nome": "OVAs",
+   "canonicidade": "secundaria",
+   "semDivergenciaRegistrada": {
+    "fonte": "wp-to-love-ru",
+    "nota": "a fonte só registra as temporadas e episódios"
+   }
+  }
+ ],
+ "generos": [
+  "comedia",
+  "romance",
+  "ficcao-cientifica"
+ ],
+ "tags": [
+  "alienigenas",
+  "escola",
+  "comedia-romantica"
+ ],
+ "id": "to-love-ru",
+ "nome": "To Love-Ru",
+ "criadores": [
+  "Saki Hasemi",
+  "Kentaro Yabuki"
+ ],
+ "referencias": {
+  "arcos": [
+   "O noivado acidental",
+   "O arco da Darkness"
+  ],
+  "fonte": "wp-to-love-ru",
+  "personagensNomeados": 35,
+  "personagensNomeadosNota": "o elenco da lista de personagens da Wikipedia"
+ }
+}

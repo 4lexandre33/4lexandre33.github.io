@@ -1,0 +1,41 @@
+{
+ "entradas": [
+  {
+   "id": "morador-de-roanapur",
+   "nome": "chegar a Roanapur como mais um forasteiro",
+   "modos": [
+    "insercao",
+    "reencarnacao"
+   ],
+   "quando": "ev-rock-fica",
+   "fontes": [
+    "wp-black-lagoon-personagens"
+   ]
+  },
+  {
+   "id": "corpo-de-rock",
+   "nome": "ser Rock no dia do sequestro",
+   "modos": [
+    "transmigracao"
+   ],
+   "quando": "ev-sequestro",
+   "corpo": "rock",
+   "fontes": [
+    "wp-black-lagoon-personagens"
+   ]
+  },
+  {
+   "id": "membro-da-lagoon",
+   "nome": "entrar na Lagoon Company antes do arco do Japão",
+   "modos": [
+    "insercao",
+    "transmigracao"
+   ],
+   "quando": "ev-japao",
+   "corpo": "benny",
+   "fontes": [
+    "wp-black-lagoon-personagens"
+   ]
+  }
+ ]
+}

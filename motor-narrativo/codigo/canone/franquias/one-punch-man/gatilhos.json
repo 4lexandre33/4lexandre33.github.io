@@ -1,0 +1,107 @@
+{
+ "gatilhos": [
+  {
+   "id": "one-punch-man:heroi-entediado",
+   "nivel": 3,
+   "universo": "one-punch-man",
+   "nome": "o herói entediado",
+   "def": "o herói é tão forte que nenhuma luta tem graça, e ninguém acredita nele",
+   "pais": [
+    "limite-atingido",
+    "sonho-de-ser-o-maior"
+   ],
+   "exemplos": [
+    "ev-saitama"
+   ],
+   "fontes": [
+    "wp-one-punch-man-personagens"
+   ]
+  },
+  {
+   "id": "one-punch-man:credito-alheio",
+   "nivel": 3,
+   "universo": "one-punch-man",
+   "nome": "o crédito alheio",
+   "def": "alguém comum recebe a fama pelas vitórias do herói de verdade",
+   "pais": [
+    "mentira-descoberta",
+    "rumor"
+   ],
+   "exemplos": [
+    "ev-associacao"
+   ],
+   "fontes": [
+    "wp-one-punch-man-personagens"
+   ]
+  },
+  {
+   "id": "one-punch-man:cacador-de-herois",
+   "nivel": 3,
+   "universo": "one-punch-man",
+   "nome": "o caçador de heróis",
+   "def": "um lutador que torce pelos monstros caça heróis para provar uma ideia",
+   "pais": [
+    "amigo-feito-inimigo",
+    "desafio-de-rival"
+   ],
+   "exemplos": [
+    "ev-garou"
+   ],
+   "fontes": [
+    "wp-one-punch-man-personagens"
+   ]
+  },
+  {
+   "id": "one-punch-man:mao-de-deus",
+   "nivel": 3,
+   "universo": "one-punch-man",
+   "nome": "a mão de Deus",
+   "def": "um ser misterioso oferece poder a quem toca sua mão e transforma o tocado em monstro",
+   "pais": [
+    "oferta-de-poder",
+    "virar-monstro"
+   ],
+   "exemplos": [
+    "ev-homeless",
+    "ev-garou-genos"
+   ],
+   "fontes": [
+    "wp-one-punch-man-personagens"
+   ]
+  },
+  {
+   "id": "one-punch-man:volta-no-tempo-de-soco",
+   "nivel": 3,
+   "universo": "one-punch-man",
+   "nome": "a volta no tempo",
+   "def": "o herói copia um poder, volta no tempo e desfaz a tragédia, e só uma pessoa lembra",
+   "pais": [
+    "regressao-no-tempo",
+    "efeito-borboleta"
+   ],
+   "exemplos": [
+    "ev-viagem"
+   ],
+   "fontes": [
+    "wp-one-punch-man-personagens"
+   ]
+  },
+  {
+   "id": "one-punch-man:discipulo-ciborgue",
+   "nivel": 3,
+   "universo": "one-punch-man",
+   "nome": "o discípulo ciborgue",
+   "def": "um ciborgue em busca de vingança vira discípulo do herói para ficar forte",
+   "pais": [
+    "encontro-com-mentor",
+    "juramento-de-vinganca"
+   ],
+   "exemplos": [
+    "ev-genos"
+   ],
+   "fontes": [
+    "wp-one-punch-man-personagens"
+   ]
+  }
+ ]
+}

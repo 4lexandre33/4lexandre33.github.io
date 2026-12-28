@@ -1,0 +1,94 @@
+{
+ "regras": [
+  {
+   "id": "sobrenatural",
+   "resposta": "em parte: os Nova vêm de outro mundo; os poderes humanos vêm de implantes",
+   "fontes": [
+    "wp-freezing"
+   ]
+  },
+  {
+   "id": "fonte-do-poder",
+   "resposta": "os Estigmas implantados nas Pandoras e o freezing dos Limiters",
+   "fontes": [
+    "wp-freezing"
+   ],
+   "sistemas": [
+    "estigmas"
+   ]
+  },
+  {
+   "id": "aquisicao",
+   "resposta": "por implante de Estigmas; o projeto E-Pandora tenta isso em meninas comuns",
+   "fontes": [
+    "wp-freezing"
+   ],
+   "sistemas": [
+    "estigmas"
+   ]
+  },
+  {
+   "id": "custo",
+   "resposta": "uma E-Pandora perdeu o controle; Pandoras Lendárias viraram Novas",
+   "fontes": [
+    "wp-freezing"
+   ]
+  },
+  {
+   "id": "limites",
+   "resposta": "o anti-freezing dos Busters faz algumas Pandoras Lendárias virarem Novas",
+   "fontes": [
+    "wp-freezing"
+   ]
+  },
+  {
+   "id": "quem-pode",
+   "resposta": "Pandoras, Limiters e quem recebe os implantes",
+   "fontes": [
+    "wp-freezing"
+   ]
+  },
+  {
+   "id": "heranca",
+   "resposta": "a família Aoi está ligada ao projeto: as Pandoras Lendárias são tias de Kazuya",
+   "fontes": [
+    "wp-freezing"
+   ]
+  },
+  {
+   "id": "tecnologia",
+   "resposta": "futurista, de 2065, com implantes e estase",
+   "fontes": [
+    "wp-freezing"
+   ]
+  },
+  {
+   "id": "morte",
+   "resposta": "definitiva; a irmã de Kazuya morreu",
+   "fontes": [
+    "wp-freezing"
+   ]
+  },
+  {
+   "id": "tempo-e-dimensoes",
+   "resposta": "os Nova vêm de Elca, outro mundo que pode estar ligado diretamente à Terra",
+   "fontes": [
+    "wp-freezing"
+   ]
+  },
+  {
+   "id": "divindades",
+   "resposta": "a fonte não descreve deuses",
+   "fontes": [
+    "wp-freezing"
+   ]
+  },
+  {
+   "id": "especies",
+   "resposta": "humanos, Pandoras e Novas",
+   "fontes": [
+    "wp-freezing"
+   ]
+  }
+ ]
+}

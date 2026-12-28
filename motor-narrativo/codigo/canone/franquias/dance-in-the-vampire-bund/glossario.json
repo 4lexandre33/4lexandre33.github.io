@@ -1,0 +1,274 @@
+{
+ "termos": [
+  {
+   "id": "bund-t",
+   "termo": "Bund",
+   "original": "Bund",
+   "def": "o território dos vampiros",
+   "fontes": [
+    "wp-vampire-bund-personagens"
+   ]
+  },
+  {
+   "id": "beowulf-t",
+   "termo": "Beowulf",
+   "original": "Beowulf",
+   "def": "a guarda lobisomem",
+   "fontes": [
+    "wp-vampire-bund-personagens"
+   ]
+  },
+  {
+   "id": "tres-clas-t",
+   "termo": "Três Clãs",
+   "original": "Three Clans",
+   "def": "as casas nobres rivais",
+   "fontes": [
+    "wp-vampire-bund-personagens"
+   ]
+  },
+  {
+   "id": "vampiro-t",
+   "termo": "vampiro",
+   "original": "vampire",
+   "def": "a raça de Mina",
+   "fontes": [
+    "wp-vampire-bund-personagens"
+   ]
+  },
+  {
+   "id": "lobisomem-t",
+   "termo": "lobisomem",
+   "original": "werewolf",
+   "def": "a raça de Akira",
+   "fontes": [
+    "wp-vampire-bund-personagens"
+   ]
+  },
+  {
+   "id": "dampiro-t",
+   "termo": "dampiro",
+   "original": "dhampir",
+   "def": "filho de vampiro e humano",
+   "fontes": [
+    "wp-vampire-bund-personagens"
+   ]
+  },
+  {
+   "id": "divida",
+   "termo": "dívida nacional",
+   "original": "national debt",
+   "def": "o que Mina pagou",
+   "fontes": [
+    "wp-vampire-bund-personagens"
+   ]
+  },
+  {
+   "id": "baia",
+   "termo": "baía de Tóquio",
+   "original": "Tokyo Bay",
+   "def": "onde fica o Bund",
+   "fontes": [
+    "wp-vampire-bund-personagens"
+   ]
+  },
+  {
+   "id": "rainha",
+   "termo": "rainha",
+   "original": "queen",
+   "def": "o título de Mina",
+   "fontes": [
+    "wp-vampire-bund-personagens"
+   ]
+  },
+  {
+   "id": "scarlet-order",
+   "termo": "Scarlet Order",
+   "original": "Scarlet Order",
+   "def": "a continuação",
+   "fontes": [
+    "wp-vampire-bund"
+   ]
+  },
+  {
+   "id": "dive",
+   "termo": "Dive",
+   "original": "Dive",
+   "def": "spin-off",
+   "fontes": [
+    "wp-vampire-bund"
+   ]
+  },
+  {
+   "id": "sledgehammer",
+   "termo": "Memories of Sledgehammer",
+   "original": "Memories of Sledgehammer",
+   "def": "spin-off",
+   "fontes": [
+    "wp-vampire-bund"
+   ]
+  },
+  {
+   "id": "shaft",
+   "termo": "Shaft",
+   "original": "Shaft",
+   "def": "o estúdio do anime",
+   "fontes": [
+    "wp-vampire-bund"
+   ]
+  },
+  {
+   "id": "seven-seas",
+   "termo": "Seven Seas",
+   "original": "Seven Seas",
+   "def": "a editora americana",
+   "fontes": [
+    "wp-vampire-bund"
+   ]
+  },
+  {
+   "id": "gekkan",
+   "termo": "Monthly Comic Flapper",
+   "original": "Monthly Comic Flapper",
+   "def": "a revista",
+   "fontes": [
+    "wp-vampire-bund"
+   ]
+  },
+  {
+   "id": "sangue",
+   "termo": "sangue",
+   "original": "blood",
+   "def": "o alimento dos vampiros",
+   "fontes": [
+    "wp-vampire-bund-personagens"
+   ]
+  },
+  {
+   "id": "imortalidade",
+   "termo": "longevidade",
+   "original": "longevity",
+   "def": "a vida longa dos vampiros",
+   "fontes": [
+    "wp-vampire-bund-personagens"
+   ]
+  },
+  {
+   "id": "herdeiro",
+   "termo": "herdeiro real",
+   "original": "royal heir",
+   "def": "o que só Mina pode gerar",
+   "fontes": [
+    "wp-vampire-bund-personagens"
+   ]
+  },
+  {
+   "id": "antivampiro",
+   "termo": "antivampiro",
+   "original": "anti-vampire",
+   "def": "grupos hostis",
+   "fontes": [
+    "wp-vampire-bund-personagens"
+   ]
+  },
+  {
+   "id": "enclave",
+   "termo": "enclave",
+   "original": "enclave",
+   "def": "território autônomo",
+   "fontes": [
+    "wp-vampire-bund-personagens"
+   ]
+  },
+  {
+   "id": "linhagem",
+   "termo": "linhagem real",
+   "original": "royal bloodline",
+   "def": "a casa de Mina",
+   "fontes": [
+    "wp-vampire-bund-personagens"
+   ]
+  },
+  {
+   "id": "guarda",
+   "termo": "guarda-costas",
+   "original": "bodyguard",
+   "def": "o papel de Vera",
+   "fontes": [
+    "wp-vampire-bund-personagens"
+   ]
+  },
+  {
+   "id": "memoria",
+   "termo": "memória perdida",
+   "original": "lost memory",
+   "def": "o problema de Akira",
+   "fontes": [
+    "wp-vampire-bund-personagens"
+   ]
+  },
+  {
+   "id": "tv",
+   "termo": "programa de TV",
+   "original": "TV broadcast",
+   "def": "onde Mina se revela",
+   "fontes": [
+    "wp-vampire-bund-personagens"
+   ]
+  },
+  {
+   "id": "ilha",
+   "termo": "ilha artificial",
+   "original": "artificial island",
+   "def": "a forma do Bund",
+   "fontes": [
+    "wp-vampire-bund-personagens"
+   ]
+  },
+  {
+   "id": "regendorf",
+   "termo": "Regendorf",
+   "original": "Regendorf",
+   "def": "o sobrenome de Akira",
+   "fontes": [
+    "wp-vampire-bund-personagens"
+   ]
+  },
+  {
+   "id": "tepes",
+   "termo": "Tepes",
+   "original": "Tepes",
+   "def": "o sobrenome de Mina",
+   "fontes": [
+    "wp-vampire-bund-personagens"
+   ]
+  },
+  {
+   "id": "anime-original",
+   "termo": "personagem do anime",
+   "original": "anime-only",
+   "def": "como Seiji Hama",
+   "fontes": [
+    "wp-vampire-bund-personagens"
+   ]
+  },
+  {
+   "id": "escola-t",
+   "termo": "escola",
+   "original": "school",
+   "def": "onde Akira estuda",
+   "fontes": [
+    "wp-vampire-bund-personagens"
+   ]
+  },
+  {
+   "id": "europa-t",
+   "termo": "Europa",
+   "original": "Europe",
+   "def": "origem dos clãs",
+   "fontes": [
+    "wp-vampire-bund-personagens"
+   ]
+  }
+ ]
+}

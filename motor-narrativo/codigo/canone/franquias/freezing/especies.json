@@ -1,0 +1,27 @@
+{
+ "especies": [
+  {
+   "id": "humano",
+   "nome": "humano",
+   "fontes": [
+    "wp-freezing"
+   ]
+  },
+  {
+   "id": "pandora",
+   "nome": "Pandora",
+   "descricao": "menina com Estigmas",
+   "fontes": [
+    "wp-freezing"
+   ]
+  },
+  {
+   "id": "nova",
+   "nome": "Nova",
+   "descricao": "ser de Elca",
+   "fontes": [
+    "wp-freezing"
+   ]
+  }
+ ]
+}

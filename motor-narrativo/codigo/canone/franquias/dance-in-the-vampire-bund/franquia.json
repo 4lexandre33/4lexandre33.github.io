@@ -1,0 +1,91 @@
+{
+ "formato": 1,
+ "fontes": [
+  {
+   "id": "wp-vampire-bund",
+   "titulo": "Dance in the Vampire Bund — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Dance_in_the_Vampire_Bund"
+  },
+  {
+   "id": "wp-vampire-bund-personagens",
+   "titulo": "List of Dance in the Vampire Bund characters — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/List_of_Dance_in_the_Vampire_Bund_characters"
+  }
+ ],
+ "obras": [
+  {
+   "id": "manga",
+   "titulo": "Dance in the Vampire Bund (mangá, 14 volumes)",
+   "tipo": "manga",
+   "anos": "2005–2012",
+   "cont": "manga"
+  },
+  {
+   "id": "spinoffs",
+   "titulo": "Dive e Memories of Sledgehammer",
+   "tipo": "manga",
+   "anos": "2010–2012",
+   "cont": "manga"
+  },
+  {
+   "id": "scarlet",
+   "titulo": "Dance in the Vampire Bund II: Scarlet Order (4 volumes)",
+   "tipo": "manga",
+   "anos": "2013–2015",
+   "cont": "manga"
+  },
+  {
+   "id": "age",
+   "titulo": "Dance in the Vampire Bund: Age of Scarlet Order",
+   "tipo": "manga",
+   "anos": "2018–",
+   "cont": "manga"
+  },
+  {
+   "id": "anime",
+   "titulo": "Dance in the Vampire Bund (anime da Shaft, 12 episódios)",
+   "tipo": "anime",
+   "anos": "2010",
+   "cont": "anime"
+  }
+ ],
+ "continuidades": [
+  {
+   "id": "manga",
+   "nome": "mangá e continuações",
+   "canonicidade": "principal"
+  },
+  {
+   "id": "anime",
+   "nome": "anime da Shaft",
+   "canonicidade": "divergente",
+   "divergeDe": "manga",
+   "eventos": [
+    "ev-jean-anime"
+   ],
+   "nota": "no anime Jean é morto por Akira, e há personagens só do anime"
+  }
+ ],
+ "generos": [
+  "sobrenatural",
+  "acao"
+ ],
+ "tags": [
+  "vampiros",
+  "politica"
+ ],
+ "id": "dance-in-the-vampire-bund",
+ "nome": "Dance in the Vampire Bund",
+ "criadores": [
+  "Nozomu Tamaki"
+ ],
+ "referencias": {
+  "arcos": [
+   "A fundação do Bund",
+   "Os Três Clãs"
+  ],
+  "fonte": "wp-vampire-bund",
+  "personagensNomeados": 39,
+  "personagensNomeadosNota": "o elenco da lista de personagens da Wikipedia"
+ }
+}

@@ -9,13 +9,17 @@ Gerado por `tools/canone/indice-cosmologias.mjs` a partir de `canone/franquias/`
 | Baki | A infância de Baki | Grappler Baki → Baki (os condenados) → Hanma Baki → Baki-Dou → Bakidou e Baki Rahen | — | o mundo de Baki |
 | Basilisk (Kōga Ninpō Chō) | Quatrocentos anos de rivalidade | A guerra de 1614 | Dez anos depois (Ōka Ninpō Chō) | Japão de 1614 |
 | Berserk | Infância de Guts entre mercenários | A Era de Ouro (o Bando do Falcão) → O Espadachim Negro e depois | Arco atual (em publicação) | mundo físico, mundo astral |
+| Black Cat | Os anos de Chronos | Train varredor | — | o mundo de Black Cat |
 | Black Clover | Lumiere e o massacre dos elfos → Os Reis Magos | Asta nos Cavaleiros Mágicos → A guerra contra o Reino de Espadas | — | mundo de Black Clover, submundo dos demônios |
+| Black Lagoon | Antes de Roanapur | Roanapur | — | o mundo real |
 | Blade & Soul | Os Quatro Deuses | A Escola Hongmoon → A vingança | O novo mestre Hongmoon | Reino Terreno, Reino Espiritual |
 | Bleach | O Rei das Almas e a divisão dos mundos → Guerra de mil anos atrás → Experimentos de Aizen (cem anos antes) | Shinigami substituto → Soul Society, Hueco Mundo e Aizen → Fullbring e a Guerra Sangrenta de Mil Anos | Dez anos depois | mundo dos vivos, Soul Society, Hueco Mundo, Inferno, Palácio do Rei das Almas |
 | Cardcaptor Sakura | O mago Clow Reed | A captura das cartas → As Cartas Sakura → Clear Card | — | Terra |
 | Chobits | Mihara e as Chobits | Chi e Hideki | — | Tóquio do futuro próximo |
 | Code Geass | Conquista do Japão (2010 a.t.b.) | Lelouch of the Rebellion (R1) → R2 e o Réquiem Zero | Depois do Réquiem | o mundo de Britannia, mundo C |
 | Cowboy Bebop | O acidente do portal → Spike no Dragão Vermelho | 2071, a bordo da Bebop | Depois do fim | Sistema Solar colonizado |
+| Dance in the Vampire Bund | Os vampiros ocultos | O Bund → Scarlet Order | — | o mundo real |
+| DanMachi | A era de Zeus | Orario | — | Orario, a Masmorra, o céu dos deuses |
 | Darkstalkers | A história do Makai → O banimento de Demitri | Darkstalkers e Night Warriors → Vampire Savior | Depois de Vampire Savior | Makai, Terra, Majigen |
 | DC (quadrinhos) | A Presença e os Monitores → Era de Ouro (1940) | Era de Prata e o multiverso (1960–1985) → Nova Terra (1985–2011) → Novos 52 (2011–2016) → Renascimento em diante (2016–2026) | — | Nova Terra / Terra Principal, Multiverso DC, Força de Aceleração, Multiverso Sombrio, Quarto Mundo |
 | DC em animação | Os quadrinhos de origem | 1992–2000 → 2000–2006 → 2010–2024 | — | Terra de cada série, Rann |
@@ -25,7 +29,11 @@ Gerado por `tools/canone/indice-cosmologias.mjs` a partir de `canone/franquias/`
 | Digimon | Nascimento do Mundo Digital | Digimon Adventure (1999) → Digimon Adventure 02 → Digimon Tamers (continuidade própria) | Epílogo de 02 e Kizuna | mundo real, Mundo Digital, Oceano Escuro |
 | Dragon Ball | Os doze universos e seus deuses → Kami e as Esferas do Dragão → Fim dos saiyajins | Juventude de Goku → Era Z → Entre Boo e o epílogo (Super) | Dez anos depois | Terra, Namek, Outro Mundo, os doze universos |
 | Neon Genesis Evangelion | Segundo Impacto (2000) → Experimentos com as Evas (2004–2005) | Tokyo-3 em 2015 | Terceiro Impacto | a Terra depois do Segundo Impacto, mar de LCL |
+| Fairy Tail | A era dos dragões | A guilda Fairy Tail → A guerra de Alvarez | — | Earth-land, Edolas, o mundo dos espíritos celestiais |
+| Freezing | Os Nova Clashes | West Genetics | — | Terra, Elca |
+| Frieren | A jornada do Herói | Depois do Herói | — | o continente, o lugar de descanso das almas |
 | Fullmetal Alchemist | A queda de Xerxes → A guerra de Ishval | Os irmãos Elric → O Dia Prometido | Epílogo | Amestris e vizinhos |
+| Ghost in the Shell | As guerras mundiais | A Seção 9 | — | o Japão do século 21, a rede |
 | Guilty Gear | O Alvorecer da Revivescência → As Cruzadas | Os torneios (2180–2181) → Illyria e o Homem (2185–2187) → Strive e depois | — | a Terra depois das Cruzadas, prisão dimensional |
 | Harry Potter | A era de Grindelwald (1926–1945) → A primeira queda de Voldemort | Os anos de Harry em Hogwarts (1991–1998) | Dezenove anos depois | o mundo dos trouxas, o mundo bruxo |
 | Hell's Paradise (Jigokuraku) | O eremita e a ilha → As cinco expedições perdidas | A expedição dos condenados | Depois da ilha | Japão do período Edo, Shinsenkyo |
@@ -74,6 +82,7 @@ Gerado por `tools/canone/indice-cosmologias.mjs` a partir de `canone/franquias/`
 | Kamen Rider Zi-O | Antes da série | Kamen Rider Zi-O (2018–2019) | — | o futuro de 2068, Outro Mundo |
 | Kenichi: O Discípulo Mais Forte da História | Ryozanpaku e Yami | Saga de Ragnarok → Saga de Yami e YOMI | Epílogo | Japão e o mundo das artes marciais |
 | The King of Fighters | Antes do torneio: os Tesouros Sagrados e Geese | Saga de Orochi → Saga NESTS → Saga de Ash → Nova Era (saga de Shun'ei) | — | Terra, Cadinho das Almas |
+| KonoSuba | A guerra do Rei Demônio | As aventuras em Axel | — | Terra, o mundo de fantasia, o reino dos deuses |
 | Lord of the Mysteries | Primeira Época (Caos) → Segunda Época → Terceira Época (Cataclismo) → Quarta Época (dos Deuses) | Quinta Época | — | mundo de Lord of the Mysteries, acima da Névoa Cinza |
 | Magi: The Labyrinth of Magic e Adventure of Sinbad | Alma Torran → As aventuras de Sinbad | A jornada de Aladdin → A Aliança Internacional | — | mundo de Solomon, Alma Torran |
 | Marvel (quadrinhos) | O Omniverso e os Celestiais → Era Timely (1939–1950s) | Era de Prata (1961–1970) → Bronze e os anos 1980 → Anos 1990 → Da Queda dos Vingadores ao Cerco (2004–2012) → De Infinito a Rainha de Preto (2013–2026) | — | Terra-616, Multiverso |
@@ -87,7 +96,9 @@ Gerado por `tools/canone/indice-cosmologias.mjs` a partir de `canone/franquias/`
 | The Seven Deadly Sins (Nanatsu no Taizai) | Caos cria os dois soberanos → A Guerra Santa antiga → Os Pecados incriminados (dez anos antes) | Britannia na história | Era dos Quatro Cavaleiros | Britannia, Mundo dos Demônios, reino das deusas, Purgatório |
 | Naruto e Boruto | Kaguya e a Árvore Divina → Indra, Ashura e as reencarnações → Fundação de Konoha e as guerras ninja | Parte I → Parte II (Shippuden) | Era de Boruto → Two Blue Vortex | mundo ninja, a Lua, dimensões de Kaguya |
 | Mahou Sensei Negima! e UQ Holder! | A criação do Mundus Magicus → A Ala Rubra de Nagi | Negi em Mahora → A viagem ao Mundo Mágico | Depois de Negi | Terra, Mundus Magicus |
+| Noblesse | O sono de Rai | Ye Ran | — | o mundo humano, Lukedonia |
 | One Piece | O Século Vazio → Era de Gol D. Roger → Infância de Luffy | A primeira metade da Grand Line → O Novo Mundo | Saga final (em andamento) | Planeta Azul, ilhas do céu |
+| One-Punch Man | Antes da Associação | A Associação de Heróis → Os Neo Heróis | — | Terra, o espaço |
 | Overlord | O jogo YGGDRASIL | O Novo Mundo → O Reino Feiticeiro | — | YGGDRASIL, o Novo Mundo |
 | Pokémon | Hisui (passado de Sinnoh) | As regiões dos jogos principais → Lumiose, cinco anos depois de X e Y → A jornada de Ash (anime) | Horizons (anime) | mundo Pokémon, Ultra-espaço |
 | Prison School | As regras antigas de Hachimitsu | O primeiro ano com meninos → A guerra dos conselhos | — | Tóquio, Japão |
@@ -95,8 +106,11 @@ Gerado por `tools/canone/indice-cosmologias.mjs` a partir de `canone/franquias/`
 | Rurouni Kenshin (Samurai X) | Bakumatsu | Era Meiji (1878) → Arco de Hokkaido | — | Japão |
 | Sakamoto Days | Sakamoto, o assassino lendário | A loja de Sakamoto → Slur contra a JAA | — | Japão |
 | Sekirei | Chegada dos Sekirei e fundação da MBI | O Plano Sekirei em Shinto Teito | Um ano depois | Shinto Teito |
+| Solo Leveling | A guerra dos Governantes e Monarcas | A era dos portais → A nova linha do tempo | — | Terra, as masmorras, as fendas entre mundos |
 | Spy x Family | A guerra fria entre Westalis e Ostania → Os experimentos | A Operação Strix | — | Westalis, Ostania |
 | Street Fighter | Goutetsu e o Ansatsuken | Street Fighter (o primeiro torneio) → Street Fighter Alpha → Street Fighter II → Street Fighter IV → Street Fighter V → Street Fighter III → Street Fighter 6 | — | Terra dos lutadores |
+| To Love-Ru | As guerras galácticas | To Love-Ru → To Love-Ru Darkness | — | Terra, a galáxia |
+| Tokyo Ghoul | Jack | Tokyo Ghoul → Tokyo Ghoul:re | — | Tóquio |
 | Toriko | A guerra que GOD encerrou → Os discípulos de Acacia | A Era Gourmet → No Mundo Gourmet | — | Mundo Humano, Mundo Gourmet |
 | Yu-Gi-Oh! | Egito antigo | Domino, na época de Yugi | Depois do mangá | o mundo de Domino, reino das sombras, mundo das memórias |
 | Yu Yu Hakusho | Os três mundos separados | O detetive espiritual → A sucessão do Mundo dos Demônios | As portas abertas | Mundo Humano (Ningenkai), Mundo Espiritual (Reikai), Mundo dos Demônios (Makai) |
@@ -109,13 +123,17 @@ Gerado por `tools/canone/indice-cosmologias.mjs` a partir de `canone/franquias/`
 - **Baki**: A infância de Baki — aos 13 anos, Baki tenta vencer Yujiro para ganhar o amor de Emi; Yujiro mata Emi, e Baki jura vingança
 - **Basilisk (Kōga Ninpō Chō)**: Quatrocentos anos de rivalidade — Hattori Hanzō negocia a trégua entre Kouga e Iga
 - **Berserk**: Infância de Guts entre mercenários — Guts mata Gambino depois de um ataque do bêbado e foge
+- **Black Cat**: Os anos de Chronos — Train Heartnet serve Chronos como o assassino Black Cat, Número XIII
 - **Black Clover**: Lumiere e o massacre dos elfos — o demônio Zagred provoca o massacre dos elfos
+- **Black Lagoon**: Antes de Roanapur
 - **Blade & Soul**: Os Quatro Deuses — as quatro raças, Gon, Jin, Yun e Lyn, nascem dos Quatro Símbolos do folclore chinês
 - **Bleach**: O Rei das Almas e a divisão dos mundos — Yhwach nasce do Rei das Almas
 - **Cardcaptor Sakura**: O mago Clow Reed — Clow Reed cria as Cartas Clow e os guardiões Kero e Yue
 - **Chobits**: Mihara e as Chobits — Mihara cria Freya; Freya se apaixona pelo pai, adoece e se apaga; Elda guarda o coração dela
 - **Code Geass**: Conquista do Japão (2010 a.t.b.) — Marianne é morta por V.V.; Lelouch e Nunnally são mandados ao Japão
 - **Cowboy Bebop**: O acidente do portal — um acidente com um portal do hiperespaço deixa a Terra quase inabitável, e a humanidade coloniza o Sistema Solar
+- **Dance in the Vampire Bund**: Os vampiros ocultos — os Três Clãs matam Lucretia, mãe de Mina
+- **DanMachi**: A era de Zeus — o Juggernaut destrói a Familia de Astraea; só Ryū sobrevive
 - **Darkstalkers**: A história do Makai — o reinado dos nobres começa com Zeruru Aensland como primeiro imperador do Makai; os registros anteriores se perderam
 - **DC (quadrinhos)**: A Presença e os Monitores — a Presença cria toda a realidade, e os Monitores passam a reger o multiverso
 - **DC em animação**: Os quadrinhos de origem
@@ -125,7 +143,11 @@ Gerado por `tools/canone/indice-cosmologias.mjs` a partir de `canone/franquias/`
 - **Digimon**: Nascimento do Mundo Digital — o Mundo Digital surge das redes de comunicação
 - **Dragon Ball**: Os doze universos e seus deuses
 - **Neon Genesis Evangelion**: Segundo Impacto (2000) — o Segundo Impacto devasta o mundo (2000)
+- **Fairy Tail**: A era dos dragões — dragões como Igneel, Grandeeney e Metalicana criam Caçadores de Dragão e desaparecem
+- **Freezing**: Os Nova Clashes — a irmã de Kazuya, uma Pandora, morre
+- **Frieren**: A jornada do Herói — Flamme, maga lendária, ensina Frieren e morre de causas naturais
 - **Fullmetal Alchemist**: A queda de Xerxes — o Homúnculo e Hohenheim absorvem Xerxes numa Pedra Filosofal
+- **Ghost in the Shell**: As guerras mundiais — guerras mundiais deixam o Japão como potência de próteses e de redes
 - **Guilty Gear**: O Alvorecer da Revivescência — por volta de 2000, a tecnologia moderna falha, e os "apóstolos" trazem a magia como nova energia
 - **Harry Potter**: A era de Grindelwald (1926–1945)
 - **Hell's Paradise (Jigokuraku)**: O eremita e a ilha — o eremita Shufu cria a vida estranha da ilha e os Tensen
@@ -174,6 +196,7 @@ Gerado por `tools/canone/indice-cosmologias.mjs` a partir de `canone/franquias/`
 - **Kamen Rider Zi-O**: Antes da série
 - **Kenichi: O Discípulo Mais Forte da História**: Ryozanpaku e Yami — depois da Segunda Guerra, Yami é formada para preservar as artes marciais antigas, com uma divisão desarmada e uma armada
 - **The King of Fighters**: Antes do torneio: os Tesouros Sagrados e Geese — há 1800 anos, os três clãs dos Tesouros Sagrados selam a serpente Orochi
+- **KonoSuba**: A guerra do Rei Demônio — o Rei Demônio e seus oito generais ameaçam o mundo, e os deuses mandam mortos da Terra para lutar
 - **Lord of the Mysteries**: Primeira Época (Caos) — o Criador Original acorda do caos e os 22 caminhos se concentram na Terra
 - **Magi: The Labyrinth of Magic e Adventure of Sinbad**: Alma Torran — em Alma Torran, Solomon lidera a rebelião contra os magos ortodoxos de David
 - **Marvel (quadrinhos)**: O Omniverso e os Celestiais — os Celestiais fazem experiências com os primeiros humanos e criam Eternos, Deviantes e mutantes
@@ -187,7 +210,9 @@ Gerado por `tools/canone/indice-cosmologias.mjs` a partir de `canone/franquias/`
 - **The Seven Deadly Sins (Nanatsu no Taizai)**: Caos cria os dois soberanos — Caos cria o Rei Demônio e a Deusa Suprema
 - **Naruto e Boruto**: Kaguya e a Árvore Divina — Kaguya chega com a Árvore Divina e come o fruto do chakra
 - **Mahou Sensei Negima! e UQ Holder!**: A criação do Mundus Magicus — o Mundus Magicus é criado por magia sobre Marte
+- **Noblesse**: O sono de Rai — Rai é ferido num duelo com Muzaka, senhor dos lobisomens, e cai num sono de 820 anos
 - **One Piece**: O Século Vazio — o Século Vazio é apagado da história oficial
+- **One-Punch Man**: Antes da Associação — Empty Void, fundador da aldeia ninja, é manipulado por Deus; Maya, esposa de Blast, morre quando Blue é criança
 - **Overlord**: O jogo YGGDRASIL — os membros da guilda Ainz Ooal Gown saem do jogo até sobrar só Momonga
 - **Pokémon**: Hisui (passado de Sinnoh) — em Hisui, no passado de Sinnoh, se passa Legends: Arceus
 - **Prison School**: As regras antigas de Hachimitsu — a academia mantém o código antigo e sua prisão sob o Conselho Subterrâneo
@@ -195,8 +220,11 @@ Gerado por `tools/canone/indice-cosmologias.mjs` a partir de `canone/franquias/`
 - **Rurouni Kenshin (Samurai X)**: Bakumatsu — Kenshin mata como Hitokiri Battōsai para os Ishin Shishi
 - **Sakamoto Days**: Sakamoto, o assassino lendário — Kindaka recruta Sakamoto, Rion, Nagumo e Uzuki para uma missão; Uzuki ataca Kindaka e o deixa em coma
 - **Sekirei**: Chegada dos Sekirei e fundação da MBI — Minaka anuncia o Plano Sekirei
+- **Solo Leveling**: A guerra dos Governantes e Monarcas — Governantes e Monarcas, criados por um Ser Absoluto, travam uma guerra sem fim
 - **Spy x Family**: A guerra fria entre Westalis e Ostania
 - **Street Fighter**: Goutetsu e o Ansatsuken — Goutetsu ensina o Ansatsuken, arte marcial feita para matar, aos irmãos Gouken e Gouki
+- **To Love-Ru**: As guerras galácticas — Gid Lucion Deviluke vence as guerras galácticas e encolhe ao tamanho de um bebê
+- **Tokyo Ghoul**: Jack — Arima e Taishi Fura investigam a morte de um amigo de Taishi, que depois entra na CCG
 - **Toriko**: A guerra que GOD encerrou — Acacia usa o ingrediente GOD para pôr fim a uma guerra
 - **Yu-Gi-Oh!**: Egito antigo — no Egito antigo, os Itens do Milênio são feitos e Zorc ameaça o reino; Atem sela a própria memória
 - **Yu Yu Hakusho**: Os três mundos separados — o Rei Enma mantém os mundos separados falsificando relatórios sobre demônios

@@ -1,0 +1,788 @@
+{
+ "eventos": [
+  {
+   "id": "ev-void",
+   "titulo": "Empty Void, fundador da aldeia ninja, é manipulado por Deus; Maya, esposa de Blast, morre quando Blue é criança",
+   "ordem": 1,
+   "era": "era-antes",
+   "participantes": [
+    "void",
+    "blast",
+    "maya",
+    "blue"
+   ],
+   "causas": [],
+   "gatilhos": [
+    "deus-ou-ser-superior-intervem",
+    "morte-do-amor"
+   ],
+   "muda": [
+    {
+     "personagem": "maya",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-one-punch-man-personagens"
+   ],
+   "lugar": "aldeia"
+  },
+  {
+   "id": "ev-genos-familia",
+   "titulo": "o Ciborgue Louco mata a família de Genos, e Kuseno faz dele um ciborgue",
+   "ordem": 2,
+   "era": "era-antes",
+   "participantes": [
+    "genos",
+    "mad-cyborg",
+    "kuseno"
+   ],
+   "causas": [],
+   "gatilhos": [
+    "massacre-da-familia",
+    "juramento-de-vinganca"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-one-punch-man-personagens"
+   ],
+   "lugar": "cidade-z"
+  },
+  {
+   "id": "ev-saitama",
+   "titulo": "Saitama, herói por hobby, vence tudo com um soco e se entedia",
+   "ordem": 10,
+   "era": "era-herois",
+   "participantes": [
+    "saitama"
+   ],
+   "causas": [
+    "ev-void"
+   ],
+   "gatilhos": [
+    "limite-atingido",
+    "sonho-de-ser-o-maior"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-one-punch-man"
+   ],
+   "arco": "arco-inicio",
+   "lugar": "cidade-z"
+  },
+  {
+   "id": "ev-crablante",
+   "titulo": "Saitama mata Crablante e salva o menino que ele caçava",
+   "ordem": 11,
+   "era": "era-herois",
+   "participantes": [
+    "saitama",
+    "crablante"
+   ],
+   "causas": [
+    "ev-saitama"
+   ],
+   "gatilhos": [
+    "primeira-vitoria"
+   ],
+   "muda": [
+    {
+     "personagem": "crablante",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-one-punch-man-personagens"
+   ],
+   "arco": "arco-inicio",
+   "lugar": "cidade-z"
+  },
+  {
+   "id": "ev-vaccine",
+   "titulo": "Vaccine Man mata dois heróis e é morto por Saitama",
+   "ordem": 12,
+   "era": "era-herois",
+   "participantes": [
+    "vaccine",
+    "saitama"
+   ],
+   "causas": [
+    "ev-saitama"
+   ],
+   "gatilhos": [
+    "monstro-solto"
+   ],
+   "muda": [
+    {
+     "personagem": "vaccine",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-one-punch-man-personagens"
+   ],
+   "arco": "arco-inicio",
+   "lugar": "cidade-z"
+  },
+  {
+   "id": "ev-genos",
+   "titulo": "Genos vira discípulo de Saitama",
+   "ordem": 13,
+   "era": "era-herois",
+   "participantes": [
+    "genos",
+    "saitama"
+   ],
+   "causas": [
+    "ev-saitama",
+    "ev-genos-familia"
+   ],
+   "gatilhos": [
+    "encontro-com-mentor",
+    "treino-com-mestre"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-one-punch-man-personagens"
+   ],
+   "arco": "arco-inicio",
+   "lugar": "cidade-z"
+  },
+  {
+   "id": "ev-evolucao",
+   "titulo": "Saitama derrota a Casa da Evolução; Carnage Kabuto morre e Dr. Genus passa a vender takoyaki",
+   "ordem": 14,
+   "era": "era-herois",
+   "participantes": [
+    "saitama",
+    "genus",
+    "kabuto",
+    "gorila"
+   ],
+   "causas": [
+    "ev-genos"
+   ],
+   "gatilhos": [
+    "invasao",
+    "derrota-esmagadora"
+   ],
+   "muda": [
+    {
+     "personagem": "kabuto",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-one-punch-man-personagens"
+   ],
+   "arco": "arco-inicio",
+   "lugar": "casa-evolucao"
+  },
+  {
+   "id": "ev-associacao",
+   "titulo": "Saitama entra na Associação de Heróis com rank baixo, e Genos entra direto na classe S",
+   "ordem": 15,
+   "era": "era-herois",
+   "participantes": [
+    "saitama",
+    "genos"
+   ],
+   "causas": [
+    "ev-evolucao"
+   ],
+   "gatilhos": [
+    "exame-ou-prova",
+    "promocao"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-one-punch-man-personagens"
+   ],
+   "arco": "arco-inicio",
+   "lugar": "cidade-a"
+  },
+  {
+   "id": "ev-sonic",
+   "titulo": "Sonic, ninja assassino, vira rival de Saitama",
+   "ordem": 16,
+   "era": "era-herois",
+   "participantes": [
+    "sonic",
+    "saitama"
+   ],
+   "causas": [
+    "ev-associacao"
+   ],
+   "gatilhos": [
+    "primeiro-encontro-com-rival"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-one-punch-man-personagens"
+   ],
+   "arco": "arco-inicio",
+   "lugar": "cidade-z"
+  },
+  {
+   "id": "ev-mar",
+   "titulo": "o Rei do Mar Profundo ataca; Stinger cai diante dele; Saitama o mata",
+   "ordem": 20,
+   "era": "era-herois",
+   "participantes": [
+    "deep-sea-king",
+    "stinger",
+    "saitama",
+    "mumen"
+   ],
+   "causas": [
+    "ev-associacao"
+   ],
+   "gatilhos": [
+    "invasao",
+    "sacrificio-por-ele"
+   ],
+   "muda": [
+    {
+     "personagem": "deep-sea-king",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-one-punch-man",
+    "wp-one-punch-man-personagens"
+   ],
+   "arco": "arco-boros",
+   "lugar": "cidade-j"
+  },
+  {
+   "id": "ev-meteoro",
+   "titulo": "Saitama destrói um meteoro que ia cair na Cidade Z",
+   "ordem": 21,
+   "era": "era-herois",
+   "participantes": [
+    "saitama",
+    "genos"
+   ],
+   "causas": [
+    "ev-associacao"
+   ],
+   "gatilhos": [
+    "desastre-natural",
+    "fim-do-mundo-iminente"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-one-punch-man"
+   ],
+   "arco": "arco-boros",
+   "lugar": "cidade-z"
+  },
+  {
+   "id": "ev-boros",
+   "titulo": "Boros e os Ladrões da Matéria Escura atacam a Cidade A",
+   "ordem": 22,
+   "era": "era-herois",
+   "participantes": [
+    "boros",
+    "melzargard"
+   ],
+   "causas": [
+    "ev-associacao"
+   ],
+   "gatilhos": [
+    "invasao",
+    "estrangeiro-chega"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-one-punch-man",
+    "wp-one-punch-man-personagens"
+   ],
+   "arco": "arco-boros",
+   "lugar": "cidade-a"
+  },
+  {
+   "id": "ev-melzargard",
+   "titulo": "Metal Bat e outros heróis matam Melzargard; Geryuganshoop morre com uma pedra na cabeça",
+   "ordem": 23,
+   "era": "era-herois",
+   "participantes": [
+    "metal-bat",
+    "melzargard",
+    "geryuganshoop"
+   ],
+   "causas": [
+    "ev-boros"
+   ],
+   "gatilhos": [
+    "grupo-formado"
+   ],
+   "muda": [
+    {
+     "personagem": "melzargard",
+     "campo": "vivo",
+     "valor": false
+    },
+    {
+     "personagem": "geryuganshoop",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-one-punch-man-personagens"
+   ],
+   "arco": "arco-boros",
+   "lugar": "cidade-a"
+  },
+  {
+   "id": "ev-boros-morre",
+   "titulo": "Saitama derrota Boros, que o elogia antes de morrer",
+   "ordem": 24,
+   "era": "era-herois",
+   "participantes": [
+    "saitama",
+    "boros"
+   ],
+   "causas": [
+    "ev-boros"
+   ],
+   "gatilhos": [
+    "duelo-decisivo",
+    "rival-mais-forte"
+   ],
+   "muda": [
+    {
+     "personagem": "boros",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-one-punch-man-personagens"
+   ],
+   "arco": "arco-boros",
+   "lugar": "nave"
+  },
+  {
+   "id": "ev-garou",
+   "titulo": "Garou, ex-discípulo de Bang, vira o Caçador de Heróis",
+   "ordem": 30,
+   "era": "era-herois",
+   "participantes": [
+    "garou",
+    "bang"
+   ],
+   "causas": [
+    "ev-boros-morre"
+   ],
+   "gatilhos": [
+    "amigo-feito-inimigo",
+    "desafio-de-rival"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-one-punch-man",
+    "wp-one-punch-man-personagens"
+   ],
+   "arco": "arco-garou",
+   "lugar": "cidade-z"
+  },
+  {
+   "id": "ev-assoc-monstros",
+   "titulo": "a Associação de Monstros, com Orochi de fachada e Psykos no comando, sequestra o filho de um executivo",
+   "ordem": 31,
+   "era": "era-herois",
+   "participantes": [
+    "orochi",
+    "psykos",
+    "tareo"
+   ],
+   "causas": [
+    "ev-garou"
+   ],
+   "gatilhos": [
+    "sequestro",
+    "guerra-declarada"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-one-punch-man"
+   ],
+   "arco": "arco-garou",
+   "lugar": "ninho"
+  },
+  {
+   "id": "ev-ninho",
+   "titulo": "os heróis da Associação invadem a sede da Associação de Monstros; Tatsumaki mata Orochi",
+   "ordem": 32,
+   "era": "era-herois",
+   "participantes": [
+    "tatsumaki",
+    "orochi",
+    "bang",
+    "child-emperor"
+   ],
+   "causas": [
+    "ev-assoc-monstros"
+   ],
+   "gatilhos": [
+    "invasao",
+    "grande-guerra-final"
+   ],
+   "muda": [
+    {
+     "personagem": "orochi",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-one-punch-man-personagens"
+   ],
+   "arco": "arco-garou",
+   "lugar": "ninho"
+  },
+  {
+   "id": "ev-gouketsu",
+   "titulo": "Saitama mata Gouketsu e destrói Centichoro",
+   "ordem": 33,
+   "era": "era-herois",
+   "participantes": [
+    "saitama",
+    "gouketsu",
+    "centichoro"
+   ],
+   "causas": [
+    "ev-ninho"
+   ],
+   "gatilhos": [
+    "derrota-esmagadora"
+   ],
+   "muda": [
+    {
+     "personagem": "gouketsu",
+     "campo": "vivo",
+     "valor": false
+    },
+    {
+     "personagem": "centichoro",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-one-punch-man-personagens"
+   ],
+   "arco": "arco-garou",
+   "lugar": "ninho"
+  },
+  {
+   "id": "ev-homeless",
+   "titulo": "Deus mata o Homeless Emperor e toma seus poderes",
+   "ordem": 34,
+   "era": "era-herois",
+   "participantes": [
+    "homeless"
+   ],
+   "causas": [
+    "ev-ninho"
+   ],
+   "gatilhos": [
+    "deus-ou-ser-superior-intervem"
+   ],
+   "muda": [
+    {
+     "personagem": "homeless",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-one-punch-man-personagens"
+   ],
+   "arco": "arco-garou",
+   "lugar": "ninho"
+  },
+  {
+   "id": "ev-blast",
+   "titulo": "Blast aparece e avisa sobre Deus",
+   "ordem": 35,
+   "era": "era-herois",
+   "participantes": [
+    "blast"
+   ],
+   "causas": [
+    "ev-ninho"
+   ],
+   "gatilhos": [
+    "revelacao",
+    "verdade-do-mundo"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-one-punch-man"
+   ],
+   "arco": "arco-garou",
+   "lugar": "ninho"
+  },
+  {
+   "id": "ev-garou-genos",
+   "titulo": "Garou, transformado depois de tocar a mão de Deus, mata Genos",
+   "ordem": 36,
+   "era": "era-herois",
+   "participantes": [
+    "garou",
+    "genos"
+   ],
+   "causas": [
+    "ev-blast"
+   ],
+   "gatilhos": [
+    "virar-monstro",
+    "morte-de-amigo"
+   ],
+   "muda": [
+    {
+     "personagem": "genos",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-one-punch-man",
+    "wp-one-punch-man-personagens"
+   ],
+   "arco": "arco-garou",
+   "lugar": "cidade-z"
+  },
+  {
+   "id": "ev-viagem",
+   "titulo": "Saitama copia o poder de Garou, volta no tempo e o impede; só Genos lembra",
+   "ordem": 37,
+   "era": "era-herois",
+   "participantes": [
+    "saitama",
+    "garou",
+    "genos"
+   ],
+   "causas": [
+    "ev-garou-genos"
+   ],
+   "gatilhos": [
+    "regressao-no-tempo",
+    "efeito-borboleta"
+   ],
+   "muda": [
+    {
+     "personagem": "genos",
+     "campo": "vivo",
+     "valor": true
+    }
+   ],
+   "fontes": [
+    "wp-one-punch-man"
+   ],
+   "arco": "arco-garou",
+   "lugar": "cidade-z"
+  },
+  {
+   "id": "ev-garou-bang",
+   "titulo": "Garou volta ao normal com a ajuda de Saitama e recomeça a vida com Bang",
+   "ordem": 38,
+   "era": "era-herois",
+   "participantes": [
+    "garou",
+    "bang",
+    "saitama"
+   ],
+   "causas": [
+    "ev-viagem"
+   ],
+   "gatilhos": [
+    "reconciliacao",
+    "pedido-de-perdao"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-one-punch-man-personagens"
+   ],
+   "arco": "arco-garou",
+   "lugar": "cidade-z"
+  },
+  {
+   "id": "ev-psykos",
+   "titulo": "Fubuki e seu grupo, com a ajuda de Saitama, deixam Psykos presa",
+   "ordem": 39,
+   "era": "era-herois",
+   "participantes": [
+    "fubuki",
+    "psykos",
+    "saitama"
+   ],
+   "causas": [
+    "ev-ninho"
+   ],
+   "gatilhos": [
+    "membro-capturado"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-one-punch-man-personagens"
+   ],
+   "arco": "arco-garou",
+   "lugar": "ninho"
+  },
+  {
+   "id": "ev-neo",
+   "titulo": "surgem os Neo Heróis, fachada liderada por um Kuseno disfarçado; Suiryu é manipulado por um tempo",
+   "ordem": 40,
+   "era": "era-neo",
+   "participantes": [
+    "kuseno",
+    "suiryu",
+    "blackluster"
+   ],
+   "causas": [
+    "ev-garou-bang"
+   ],
+   "gatilhos": [
+    "rei-ou-reino-em-crise",
+    "mascara-caida"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-one-punch-man",
+    "wp-one-punch-man-personagens"
+   ],
+   "arco": "arco-neo",
+   "lugar": "cidade-a"
+  },
+  {
+   "id": "ev-blue",
+   "titulo": "Blue, filho de Blast, entra nos Neo Heróis",
+   "ordem": 41,
+   "era": "era-neo",
+   "participantes": [
+    "blue"
+   ],
+   "causas": [
+    "ev-neo"
+   ],
+   "gatilhos": [
+    "estrangeiro-chega"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-one-punch-man",
+    "wp-one-punch-man-personagens"
+   ],
+   "arco": "arco-neo",
+   "lugar": "cidade-a"
+  },
+  {
+   "id": "ev-sonic-flash",
+   "titulo": "Sonic e Flash matam Tempest Wind e Hellfire Flame",
+   "ordem": 42,
+   "era": "era-neo",
+   "participantes": [
+    "sonic",
+    "flash"
+   ],
+   "causas": [
+    "ev-garou-bang"
+   ],
+   "gatilhos": [
+    "juramento-de-vinganca"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-one-punch-man-personagens"
+   ],
+   "arco": "arco-neo",
+   "lugar": "aldeia"
+  },
+  {
+   "id": "ev-void-soco",
+   "titulo": "o soco de Saitama interrompe a transformação de Empty Void em monstro, e Saitama fica com as espadas dele",
+   "ordem": 43,
+   "era": "era-neo",
+   "participantes": [
+    "saitama",
+    "void"
+   ],
+   "causas": [
+    "ev-sonic-flash"
+   ],
+   "gatilhos": [
+    "derrota-esmagadora",
+    "deus-ou-ser-superior-intervem"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-one-punch-man-personagens"
+   ],
+   "arco": "arco-neo",
+   "lugar": "aldeia"
+  },
+  {
+   "id": "ev-kuseno",
+   "titulo": "assassinos ciborgues matam Kuseno, que deixa um último upgrade para Genos",
+   "ordem": 44,
+   "era": "era-neo",
+   "participantes": [
+    "kuseno",
+    "genos",
+    "mad-cyborg"
+   ],
+   "causas": [
+    "ev-neo"
+   ],
+   "gatilhos": [
+    "morte-de-quem-cuidava",
+    "heranca"
+   ],
+   "muda": [
+    {
+     "personagem": "kuseno",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-one-punch-man",
+    "wp-one-punch-man-personagens"
+   ],
+   "arco": "arco-neo",
+   "lugar": "cidade-z"
+  },
+  {
+   "id": "ev-amai",
+   "titulo": "Amai Mask, monstro herói, se redime depois de falar com Saitama",
+   "ordem": 45,
+   "era": "era-neo",
+   "participantes": [
+    "amai",
+    "saitama"
+   ],
+   "causas": [
+    "ev-garou-bang"
+   ],
+   "gatilhos": [
+    "mascara-caida",
+    "pedido-de-perdao"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-one-punch-man-personagens"
+   ],
+   "arco": "arco-neo",
+   "lugar": "cidade-a"
+  }
+ ]
+}

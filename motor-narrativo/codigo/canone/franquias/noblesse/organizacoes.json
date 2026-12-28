@@ -1,0 +1,91 @@
+{
+ "organizacoes": [
+  {
+   "id": "rk",
+   "nome": "Raizel Knights (RK)",
+   "lideres": [
+    "frankenstein"
+   ],
+   "fontes": [
+    "wp-noblesse",
+    "tvtropes-noblesse",
+    "fandom-noblesse-temporadas"
+   ]
+  },
+  {
+   "id": "nobres-org",
+   "nome": "os nobres de Lukedonia",
+   "lideres": [
+    "raskreia"
+   ],
+   "fontes": [
+    "wp-noblesse",
+    "tvtropes-noblesse",
+    "fandom-noblesse-temporadas"
+   ]
+  },
+  {
+   "id": "union",
+   "nome": "a Union",
+   "fontes": [
+    "wp-noblesse",
+    "tvtropes-noblesse",
+    "fandom-noblesse-temporadas"
+   ]
+  },
+  {
+   "id": "da5",
+   "nome": "DA-5",
+   "lideres": [
+    "tao"
+   ],
+   "fontes": [
+    "wp-noblesse",
+    "tvtropes-noblesse",
+    "fandom-noblesse-temporadas"
+   ]
+  },
+  {
+   "id": "ksa",
+   "nome": "KSA",
+   "fontes": [
+    "wp-noblesse",
+    "tvtropes-noblesse",
+    "fandom-noblesse-temporadas"
+   ]
+  },
+  {
+   "id": "cerberus",
+   "nome": "Cerberus",
+   "fontes": [
+    "wp-noblesse",
+    "tvtropes-noblesse",
+    "fandom-noblesse-temporadas"
+   ]
+  },
+  {
+   "id": "lobisomens",
+   "nome": "os lobisomens",
+   "lideres": [
+    "muzaka"
+   ],
+   "fontes": [
+    "wp-noblesse",
+    "tvtropes-noblesse",
+    "fandom-noblesse-temporadas"
+   ]
+  },
+  {
+   "id": "kertia",
+   "nome": "clã Kertia",
+   "lideres": [
+    "ragar"
+   ],
+   "fontes": [
+    "wp-noblesse",
+    "tvtropes-noblesse",
+    "fandom-noblesse-temporadas"
+   ]
+  }
+ ]
+}

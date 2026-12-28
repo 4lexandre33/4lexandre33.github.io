@@ -1,0 +1,95 @@
+{
+ "regras": [
+  {
+   "id": "sobrenatural",
+   "resposta": "em parte: há alienígenas de muitas raças, uma entidade de matéria escura e um fantasma; quase tudo vem de outros planetas",
+   "fontes": [
+    "wp-to-love-ru-personagens"
+   ]
+  },
+  {
+   "id": "fonte-do-poder",
+   "resposta": "a raça e a tecnologia alienígena: as invenções de Lala, os dons das princesas de Deviluke e as armas vivas criadas por biotecnologia",
+   "fontes": [
+    "wp-to-love-ru",
+    "wp-to-love-ru-personagens"
+   ],
+   "sistemas": [
+    "invencoes"
+   ]
+  },
+  {
+   "id": "aquisicao",
+   "resposta": "pelo nascimento numa raça alienígena ou por criação em laboratório, como Yami a partir do DNA de Tearju",
+   "fontes": [
+    "wp-to-love-ru-personagens"
+   ],
+   "sistemas": [
+    "invencoes"
+   ]
+  },
+  {
+   "id": "custo",
+   "resposta": "a fonte não descreve custo dos poderes; as invenções de Lala costumam sair do controle",
+   "fontes": [
+    "wp-to-love-ru"
+   ]
+  },
+  {
+   "id": "limites",
+   "resposta": "Gid encolheu ao tamanho de um bebê depois das guerras galácticas; a fonte não descreve outros limites",
+   "fontes": [
+    "wp-to-love-ru-personagens"
+   ]
+  },
+  {
+   "id": "quem-pode",
+   "resposta": "alienígenas de raças com dons e as armas vivas; os humanos não têm poderes",
+   "fontes": [
+    "wp-to-love-ru-personagens"
+   ]
+  },
+  {
+   "id": "heranca",
+   "resposta": "os dons passam pela família real de Deviluke; Sephie é a última charmiana pura",
+   "fontes": [
+    "wp-to-love-ru-personagens"
+   ]
+  },
+  {
+   "id": "tecnologia",
+   "resposta": "alta: invenções de Lala, robôs como Peke, corpos artificiais e biotecnologia que cria armas vivas",
+   "fontes": [
+    "wp-to-love-ru-personagens"
+   ]
+  },
+  {
+   "id": "morte",
+   "resposta": "Oshizu é um fantasma de 400 anos num corpo artificial; Nemesis, ferida de morte, passa a viver no corpo de Rito",
+   "fontes": [
+    "wp-to-love-ru-personagens"
+   ]
+  },
+  {
+   "id": "tempo-e-dimensoes",
+   "resposta": "a fonte não descreve viagem no tempo nem outras dimensões; há viagem entre planetas",
+   "fontes": [
+    "wp-to-love-ru-personagens"
+   ]
+  },
+  {
+   "id": "divindades",
+   "resposta": "a fonte não descreve deuses",
+   "fontes": [
+    "wp-to-love-ru"
+   ]
+  },
+  {
+   "id": "especies",
+   "resposta": "humanos, devilukeanos, memorzianos, charmianos, flayme, uma planta de Plantas, gaamanos, armas vivas, um fantasma e robôs",
+   "fontes": [
+    "wp-to-love-ru-personagens"
+   ]
+  }
+ ]
+}

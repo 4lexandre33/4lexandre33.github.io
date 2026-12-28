@@ -1,0 +1,109 @@
+{
+ "gatilhos": [
+  {
+   "id": "black-lagoon:refem-que-fica",
+   "nivel": 3,
+   "universo": "black-lagoon",
+   "nome": "o refém que fica",
+   "def": "o homem comum sequestrado por criminosos acaba escolhendo ficar com eles depois de ser descartado pelos seus",
+   "pais": [
+    "sequestro",
+    "lealdade-dividida"
+   ],
+   "exemplos": [
+    "ev-sequestro",
+    "ev-rock-fica"
+   ],
+   "fontes": [
+    "wp-black-lagoon-personagens"
+   ]
+  },
+  {
+   "id": "black-lagoon:equilibrio-das-mafias",
+   "nivel": 3,
+   "universo": "black-lagoon",
+   "nome": "o equilíbrio das máfias",
+   "def": "uma cidade inteira depende de as facções não se destruírem, e cada recém-chegado ameaça esse equilíbrio",
+   "pais": [
+    "clas-inimigos"
+   ],
+   "exemplos": [
+    "ev-chang-maleta",
+    "ev-gemeos"
+   ],
+   "fontes": [
+    "wp-black-lagoon-personagens"
+   ]
+  },
+  {
+   "id": "black-lagoon:empregada-letal",
+   "nivel": 3,
+   "universo": "black-lagoon",
+   "nome": "a empregada letal",
+   "def": "uma criada de aparência inofensiva é uma ex-guerrilheira capaz de arrasar uma cidade para salvar o patrão",
+   "pais": [
+    "missao-recebida",
+    "juramento-de-vinganca"
+   ],
+   "exemplos": [
+    "ev-garcia",
+    "ev-rastro"
+   ],
+   "fontes": [
+    "wp-black-lagoon-personagens"
+   ]
+  },
+  {
+   "id": "black-lagoon:criancas-assassinas",
+   "nivel": 3,
+   "universo": "black-lagoon",
+   "nome": "as crianças assassinas",
+   "def": "crianças transformadas em assassinas chegam à cidade e não há salvação possível",
+   "pais": [
+    "estrangeiro-chega",
+    "perda"
+   ],
+   "exemplos": [
+    "ev-gemeos",
+    "ev-gretel-morre"
+   ],
+   "fontes": [
+    "wp-black-lagoon-personagens"
+   ]
+  },
+  {
+   "id": "black-lagoon:freira-agente",
+   "nivel": 3,
+   "universo": "black-lagoon",
+   "nome": "a freira agente",
+   "def": "a religiosa armada é na verdade agente de um governo",
+   "pais": [
+    "mascara-caida"
+   ],
+   "exemplos": [
+    "ev-eda-cia"
+   ],
+   "fontes": [
+    "wp-black-lagoon-personagens"
+   ]
+  },
+  {
+   "id": "black-lagoon:herdeira-forcada",
+   "nivel": 3,
+   "universo": "black-lagoon",
+   "nome": "a herdeira forçada",
+   "def": "uma estudante herda um clã criminoso e o peso da posição a destrói",
+   "pais": [
+    "papel-herdado",
+    "perda"
+   ],
+   "exemplos": [
+    "ev-bando",
+    "ev-yukio"
+   ],
+   "fontes": [
+    "wp-black-lagoon-personagens"
+   ]
+  }
+ ]
+}

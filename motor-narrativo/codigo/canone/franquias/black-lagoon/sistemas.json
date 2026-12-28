@@ -1,0 +1,25 @@
+{
+ "sistemas": [
+  {
+   "id": "armas",
+   "nome": "combate com armas de fogo",
+   "recurso": "perícia",
+   "regras": [
+    "Revy luta com duas pistolas",
+    "os combates são de armas, explosivos e lâminas"
+   ],
+   "limites": [
+    "ninguém tem poder sobrenatural"
+   ],
+   "niveis": [
+    "atirador",
+    "mercenário",
+    "assassino"
+   ],
+   "fontes": [
+    "wp-black-lagoon",
+    "wp-black-lagoon-personagens"
+   ]
+  }
+ ]
+}

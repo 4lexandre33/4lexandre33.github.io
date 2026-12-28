@@ -1,0 +1,28 @@
+{
+ "sistemas": [
+  {
+   "id": "magia",
+   "nome": "magia",
+   "recurso": "poder mágico",
+   "regras": [
+    "cada mago tem uma magia: fogo, gelo, espíritos celestiais, troca de armaduras",
+    "Caçadores de Dragão aprendem magia de dragões",
+    "Caçadores de Demônio enfrentam os Etherious"
+   ],
+   "limites": [
+    "a magia gasta poder mágico, conforme a obra"
+   ],
+   "niveis": [
+    "Caçador de Dragão",
+    "mago celestial",
+    "Ice Make",
+    "Requip",
+    "Takeover"
+   ],
+   "fontes": [
+    "wp-fairy-tail",
+    "wp-fairy-tail-personagens"
+   ]
+  }
+ ]
+}

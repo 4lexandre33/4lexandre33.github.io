@@ -1,0 +1,19 @@
+{
+ "especies": [
+  {
+   "id": "humano",
+   "nome": "humano",
+   "fontes": [
+    "wp-black-cat-personagens"
+   ]
+  },
+  {
+   "id": "nanomaquina",
+   "nome": "humano com nanomáquinas",
+   "descricao": "como Eve",
+   "fontes": [
+    "wp-black-cat-personagens"
+   ]
+  }
+ ]
+}

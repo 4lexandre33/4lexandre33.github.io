@@ -1,0 +1,89 @@
+{
+ "formato": 1,
+ "fontes": [
+  {
+   "id": "wp-one-punch-man",
+   "titulo": "One-Punch Man — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/One-Punch_Man"
+  },
+  {
+   "id": "wp-one-punch-man-personagens",
+   "titulo": "List of One-Punch Man characters — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/List_of_One-Punch_Man_characters"
+  }
+ ],
+ "obras": [
+  {
+   "id": "webcomic",
+   "titulo": "One-Punch Man (webcomic de ONE, 155 capítulos)",
+   "tipo": "manga",
+   "anos": "2009–",
+   "cont": "webcomic"
+  },
+  {
+   "id": "remake",
+   "titulo": "One-Punch Man (remake de Murata, 37 volumes)",
+   "tipo": "manga",
+   "anos": "2012–",
+   "cont": "remake"
+  },
+  {
+   "id": "anime",
+   "titulo": "One-Punch Man (anime, três temporadas)",
+   "tipo": "anime",
+   "anos": "2015–2025",
+   "cont": "anime"
+  }
+ ],
+ "continuidades": [
+  {
+   "id": "remake",
+   "nome": "remake de Murata",
+   "canonicidade": "principal"
+  },
+  {
+   "id": "webcomic",
+   "nome": "webcomic de ONE",
+   "canonicidade": "secundaria",
+   "semDivergenciaRegistrada": {
+    "fonte": "wp-one-punch-man",
+    "nota": "a fonte trata o remake como adaptação ampliada do webcomic"
+   }
+  },
+  {
+   "id": "anime",
+   "nome": "anime",
+   "canonicidade": "secundaria",
+   "semDivergenciaRegistrada": {
+    "fonte": "wp-one-punch-man",
+    "nota": "o anime adapta o remake"
+   }
+  }
+ ],
+ "generos": [
+  "acao",
+  "comedia"
+ ],
+ "tags": [
+  "super-herois",
+  "parodia",
+  "monstros"
+ ],
+ "id": "one-punch-man",
+ "nome": "One-Punch Man",
+ "criadores": [
+  "ONE",
+  "Yusuke Murata"
+ ],
+ "referencias": {
+  "arcos": [
+   "O herói de um soco",
+   "O Rei do Mar e Boros",
+   "Garou e a Associação de Monstros",
+   "Os Neo Heróis"
+  ],
+  "fonte": "wp-one-punch-man",
+  "personagensNomeados": 66,
+  "personagensNomeadosNota": "o elenco principal das duas partes da lista da Wikipedia"
+ }
+}

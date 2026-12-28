@@ -1,0 +1,95 @@
+{
+ "organizacoes": [
+  {
+   "id": "fairy-tail-o",
+   "nome": "guilda Fairy Tail",
+   "lideres": [
+    "makarov"
+   ],
+   "fontes": [
+    "wp-fairy-tail-personagens"
+   ]
+  },
+  {
+   "id": "phantom",
+   "nome": "Phantom Lord",
+   "lideres": [
+    "jose"
+   ],
+   "fontes": [
+    "wp-fairy-tail-personagens"
+   ]
+  },
+  {
+   "id": "oracion",
+   "nome": "Oración Seis",
+   "fontes": [
+    "wp-fairy-tail-personagens"
+   ]
+  },
+  {
+   "id": "grimoire",
+   "nome": "Grimoire Heart",
+   "lideres": [
+    "hades"
+   ],
+   "fontes": [
+    "wp-fairy-tail-personagens"
+   ]
+  },
+  {
+   "id": "tartaros",
+   "nome": "Tartaros",
+   "fontes": [
+    "wp-fairy-tail-personagens"
+   ]
+  },
+  {
+   "id": "alvarez",
+   "nome": "Império Alvarez",
+   "lideres": [
+    "zeref"
+   ],
+   "fontes": [
+    "wp-fairy-tail-personagens"
+   ]
+  },
+  {
+   "id": "raijin",
+   "nome": "Tribo Raijin",
+   "lideres": [
+    "laxus"
+   ],
+   "fontes": [
+    "wp-fairy-tail-personagens"
+   ]
+  },
+  {
+   "id": "shadow-gear",
+   "nome": "Shadow Gear",
+   "lideres": [
+    "levy"
+   ],
+   "fontes": [
+    "wp-fairy-tail-personagens"
+   ]
+  },
+  {
+   "id": "raven",
+   "nome": "Raven Tail",
+   "lideres": [
+    "ivan"
+   ],
+   "fontes": [
+    "wp-fairy-tail-personagens"
+   ]
+  },
+  {
+   "id": "conselho",
+   "nome": "Conselho de Magia",
+   "fontes": [
+    "wp-fairy-tail-personagens"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,44 @@
+{
+ "lugares": [
+  {
+   "id": "bund-l",
+   "nome": "o Bund (ilha artificial na baía de Tóquio)",
+   "fontes": [
+    "wp-vampire-bund",
+    "wp-vampire-bund-personagens"
+   ]
+  },
+  {
+   "id": "escola",
+   "nome": "a escola de Akira",
+   "fontes": [
+    "wp-vampire-bund",
+    "wp-vampire-bund-personagens"
+   ]
+  },
+  {
+   "id": "toquio",
+   "nome": "Tóquio",
+   "fontes": [
+    "wp-vampire-bund",
+    "wp-vampire-bund-personagens"
+   ]
+  },
+  {
+   "id": "europa",
+   "nome": "a Europa",
+   "fontes": [
+    "wp-vampire-bund",
+    "wp-vampire-bund-personagens"
+   ]
+  },
+  {
+   "id": "palacio",
+   "nome": "o palácio de Mina",
+   "fontes": [
+    "wp-vampire-bund",
+    "wp-vampire-bund-personagens"
+   ]
+  }
+ ]
+}

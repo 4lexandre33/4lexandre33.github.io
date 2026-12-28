@@ -1,0 +1,38 @@
+{
+ "especies": [
+  {
+   "id": "humano",
+   "nome": "humano",
+   "fontes": [
+    "wp-tokyo-ghoul",
+    "wp-tokyo-ghoul-personagens"
+   ]
+  },
+  {
+   "id": "ghoul",
+   "nome": "ghoul",
+   "descricao": "come carne humana",
+   "fontes": [
+    "wp-tokyo-ghoul",
+    "wp-tokyo-ghoul-personagens"
+   ]
+  },
+  {
+   "id": "meio-ghoul",
+   "nome": "meio-ghoul",
+   "fontes": [
+    "wp-tokyo-ghoul",
+    "wp-tokyo-ghoul-personagens"
+   ]
+  },
+  {
+   "id": "quinx",
+   "nome": "Quinx",
+   "descricao": "humano com habilidades de ghoul implantadas",
+   "fontes": [
+    "wp-tokyo-ghoul",
+    "wp-tokyo-ghoul-personagens"
+   ]
+  }
+ ]
+}

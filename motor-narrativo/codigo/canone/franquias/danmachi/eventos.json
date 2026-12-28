@@ -1,0 +1,586 @@
+{
+ "eventos": [
+  {
+   "id": "ev-juggernaut",
+   "titulo": "o Juggernaut destrói a Familia de Astraea; só Ryū sobrevive",
+   "ordem": 1,
+   "era": "era-zeus-hera",
+   "participantes": [
+    "ryu",
+    "alise",
+    "astraea"
+   ],
+   "causas": [],
+   "gatilhos": [
+    "massacre-da-familia",
+    "sobrevivente-unico"
+   ],
+   "muda": [
+    {
+     "personagem": "alise",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-danmachi-personagens"
+   ],
+   "lugar": "masmorra"
+  },
+  {
+   "id": "ev-zeus",
+   "titulo": "Zeus, avô adotivo de Bell, finge a própria morte para inspirá-lo",
+   "ordem": 2,
+   "era": "era-zeus-hera",
+   "participantes": [
+    "zeus",
+    "bell"
+   ],
+   "causas": [],
+   "gatilhos": [
+    "pai-ausente",
+    "morte-de-quem-cuidava"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-danmachi-personagens"
+   ],
+   "lugar": "orario-l"
+  },
+  {
+   "id": "ev-minotauro",
+   "titulo": "na Masmorra, Ais salva Bell de um Minotauro fugido, e ele passa a admirá-la",
+   "ordem": 10,
+   "era": "era-orario",
+   "participantes": [
+    "bell",
+    "ais"
+   ],
+   "causas": [
+    "ev-zeus"
+   ],
+   "gatilhos": [
+    "encontro-com-mentor",
+    "primeiro-encontro-com-amor"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-danmachi",
+    "wp-danmachi-personagens"
+   ],
+   "arco": "arco-inicio",
+   "lugar": "masmorra"
+  },
+  {
+   "id": "ev-liaris",
+   "titulo": "Bell desenvolve a habilidade Liaris Freese a partir do que sente por Ais",
+   "ordem": 11,
+   "era": "era-orario",
+   "participantes": [
+    "bell"
+   ],
+   "causas": [
+    "ev-minotauro"
+   ],
+   "gatilhos": [
+    "despertar-de-poder"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-danmachi"
+   ],
+   "arco": "arco-inicio",
+   "lugar": "igreja-hestia"
+  },
+  {
+   "id": "ev-faca",
+   "titulo": "Hephaistos forja a Faca de Hestia como favor à deusa",
+   "ordem": 12,
+   "era": "era-orario",
+   "participantes": [
+    "hephaistos",
+    "hestia",
+    "bell"
+   ],
+   "causas": [
+    "ev-liaris"
+   ],
+   "gatilhos": [
+    "artefato-encontrado"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-danmachi-personagens"
+   ],
+   "arco": "arco-inicio",
+   "lugar": "orario-l"
+  },
+  {
+   "id": "ev-lilly",
+   "titulo": "Bell salva Lilly de formigas assassinas e ela vira sua parceira",
+   "ordem": 13,
+   "era": "era-orario",
+   "participantes": [
+    "bell",
+    "lilly"
+   ],
+   "causas": [
+    "ev-faca"
+   ],
+   "gatilhos": [
+    "recrutar-companheiro"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-danmachi-personagens"
+   ],
+   "arco": "arco-inicio",
+   "lugar": "masmorra"
+  },
+  {
+   "id": "ev-firebolt",
+   "titulo": "Syr deixa para Bell um grimório que lhe dá o feitiço Firebolt",
+   "ordem": 14,
+   "era": "era-orario",
+   "participantes": [
+    "syr",
+    "bell"
+   ],
+   "causas": [
+    "ev-liaris"
+   ],
+   "gatilhos": [
+    "grimorio-recebido"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-danmachi-personagens"
+   ],
+   "arco": "arco-inicio",
+   "lugar": "hostess"
+  },
+  {
+   "id": "ev-golias",
+   "titulo": "Hestia vai ao 18º andar e faz surgir um Golias Negro, vencido pelos aventureiros com a espada de Welf",
+   "ordem": 15,
+   "era": "era-orario",
+   "participantes": [
+    "hestia",
+    "welf",
+    "bell",
+    "mord"
+   ],
+   "causas": [
+    "ev-lilly"
+   ],
+   "gatilhos": [
+    "monstro-solto",
+    "primeira-vitoria"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-danmachi-personagens"
+   ],
+   "arco": "arco-inicio",
+   "lugar": "rivira"
+  },
+  {
+   "id": "ev-apollon",
+   "titulo": "Apollon se une a Soma contra Bell e Hestia",
+   "ordem": 20,
+   "era": "era-orario",
+   "participantes": [
+    "apollon",
+    "hyakinthos",
+    "bell"
+   ],
+   "causas": [
+    "ev-golias"
+   ],
+   "gatilhos": [
+    "ameaca",
+    "desafio-de-rival"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-danmachi-personagens"
+   ],
+   "arco": "arco-guerra-apollon",
+   "lugar": "orario-l"
+  },
+  {
+   "id": "ev-jogo",
+   "titulo": "no Jogo de Guerra, a Familia de Hestia derrota a de Apollon, que é desfeita, e Hestia fica com seus bens",
+   "ordem": 21,
+   "era": "era-orario",
+   "participantes": [
+    "bell",
+    "hestia",
+    "apollon",
+    "mikoto"
+   ],
+   "causas": [
+    "ev-apollon"
+   ],
+   "gatilhos": [
+    "torneio",
+    "primeira-vitoria"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-danmachi-personagens"
+   ],
+   "arco": "arco-guerra-apollon",
+   "lugar": "orario-l"
+  },
+  {
+   "id": "ev-cassandra",
+   "titulo": "Cassandra, ex-membro de Apollon com visões, passa a confiar em Bell",
+   "ordem": 22,
+   "era": "era-orario",
+   "participantes": [
+    "cassandra",
+    "daphne",
+    "bell"
+   ],
+   "causas": [
+    "ev-jogo"
+   ],
+   "gatilhos": [
+    "aliado-improvavel",
+    "profecia"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-danmachi-personagens"
+   ],
+   "arco": "arco-guerra-apollon",
+   "lugar": "orario-l"
+  },
+  {
+   "id": "ev-welf",
+   "titulo": "Welf entra na Familia de Hestia",
+   "ordem": 23,
+   "era": "era-orario",
+   "participantes": [
+    "welf",
+    "hestia"
+   ],
+   "causas": [
+    "ev-jogo"
+   ],
+   "gatilhos": [
+    "grupo-formado"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-danmachi-personagens"
+   ],
+   "arco": "arco-guerra-apollon",
+   "lugar": "igreja-hestia"
+  },
+  {
+   "id": "ev-nivel",
+   "titulo": "Bell sobe do nível 1 ao 4 em poucos meses",
+   "ordem": 24,
+   "era": "era-orario",
+   "participantes": [
+    "bell"
+   ],
+   "causas": [
+    "ev-jogo"
+   ],
+   "gatilhos": [
+    "promocao",
+    "limite-atingido"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-danmachi-personagens"
+   ],
+   "arco": "arco-guerra-apollon",
+   "lugar": "masmorra"
+  },
+  {
+   "id": "ev-ishtar",
+   "titulo": "Ishtar manda sequestrar Bell; Freya, em resposta, destrói a Familia de Ishtar",
+   "ordem": 30,
+   "era": "era-orario",
+   "participantes": [
+    "ishtar",
+    "freya",
+    "bell"
+   ],
+   "causas": [
+    "ev-nivel"
+   ],
+   "gatilhos": [
+    "sequestro",
+    "destruicao-do-lar"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-danmachi-personagens"
+   ],
+   "arco": "arco-xenos",
+   "lugar": "orario-l"
+  },
+  {
+   "id": "ev-haruhime",
+   "titulo": "Bell e Mikoto resgatam Haruhime do complexo de Ishtar, e ela entra na Familia de Hestia",
+   "ordem": 31,
+   "era": "era-orario",
+   "participantes": [
+    "bell",
+    "mikoto",
+    "haruhime"
+   ],
+   "causas": [
+    "ev-ishtar"
+   ],
+   "gatilhos": [
+    "missao-recebida",
+    "crianca-sob-cuidado"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-danmachi-personagens"
+   ],
+   "arco": "arco-xenos",
+   "lugar": "orario-l"
+  },
+  {
+   "id": "ev-wiene",
+   "titulo": "Bell protege Wiene, uma Xenos vouivre",
+   "ordem": 32,
+   "era": "era-orario",
+   "participantes": [
+    "bell",
+    "wiene"
+   ],
+   "causas": [
+    "ev-nivel"
+   ],
+   "gatilhos": [
+    "criatura-encontrada",
+    "monstro-com-forma-humana"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-danmachi-personagens"
+   ],
+   "arco": "arco-xenos",
+   "lugar": "masmorra"
+  },
+  {
+   "id": "ev-xenos",
+   "titulo": "Bell trabalha para ajudar os Xenos e chega a lutar com Ais",
+   "ordem": 33,
+   "era": "era-orario",
+   "participantes": [
+    "bell",
+    "ais",
+    "lido",
+    "fels"
+   ],
+   "causas": [
+    "ev-wiene"
+   ],
+   "gatilhos": [
+    "lealdade-dividida",
+    "dever-contra-desejo"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-danmachi-personagens"
+   ],
+   "arco": "arco-xenos",
+   "lugar": "masmorra"
+  },
+  {
+   "id": "ev-asterius",
+   "titulo": "Asterius mata Dix Perdix; Bell mata Asterius, que renasce com as memórias",
+   "ordem": 34,
+   "era": "era-orario",
+   "participantes": [
+    "asterius",
+    "dix",
+    "bell"
+   ],
+   "causas": [
+    "ev-xenos"
+   ],
+   "gatilhos": [
+    "duelo-decisivo",
+    "rival-mais-forte"
+   ],
+   "muda": [
+    {
+     "personagem": "dix",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-danmachi-personagens"
+   ],
+   "arco": "arco-xenos",
+   "lugar": "masmorra"
+  },
+  {
+   "id": "ev-udaeus",
+   "titulo": "Ais derrota sozinha o chefe Udaeus do 37º andar e chega ao nível 6",
+   "ordem": 35,
+   "era": "era-orario",
+   "participantes": [
+    "ais"
+   ],
+   "causas": [
+    "ev-minotauro"
+   ],
+   "gatilhos": [
+    "limite-atingido"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-danmachi-personagens"
+   ],
+   "arco": "arco-xenos",
+   "lugar": "masmorra"
+  },
+  {
+   "id": "ev-freya-sequestra",
+   "titulo": "Freya sequestra Bell",
+   "ordem": 40,
+   "era": "era-orario",
+   "participantes": [
+    "freya",
+    "bell"
+   ],
+   "causas": [
+    "ev-ishtar"
+   ],
+   "gatilhos": [
+    "sequestro"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-danmachi-personagens"
+   ],
+   "arco": "arco-freya",
+   "lugar": "orario-l"
+  },
+  {
+   "id": "ev-ryu",
+   "titulo": "Ryū sobe dois níveis, ao 6, antes do Jogo de Guerra contra Freya",
+   "ordem": 41,
+   "era": "era-orario",
+   "participantes": [
+    "ryu"
+   ],
+   "causas": [
+    "ev-freya-sequestra"
+   ],
+   "gatilhos": [
+    "limite-atingido"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-danmachi-personagens"
+   ],
+   "arco": "arco-freya",
+   "lugar": "orario-l"
+  },
+  {
+   "id": "ev-grande-guerra",
+   "titulo": "na Grande Guerra de Facções, Bell chega ao nível 5",
+   "ordem": 42,
+   "era": "era-orario",
+   "participantes": [
+    "bell",
+    "hestia",
+    "ottar"
+   ],
+   "causas": [
+    "ev-ryu"
+   ],
+   "gatilhos": [
+    "grande-guerra-final",
+    "power-up-pela-raiva"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-danmachi-personagens"
+   ],
+   "arco": "arco-freya",
+   "lugar": "orario-l"
+  },
+  {
+   "id": "ev-freya-perde",
+   "titulo": "Freya perde a guerra para Hestia e é banida",
+   "ordem": 43,
+   "era": "era-orario",
+   "participantes": [
+    "freya",
+    "hestia"
+   ],
+   "causas": [
+    "ev-grande-guerra"
+   ],
+   "gatilhos": [
+    "exilio",
+    "queda-em-desgraca"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-danmachi-personagens"
+   ],
+   "arco": "arco-freya",
+   "lugar": "orario-l"
+  },
+  {
+   "id": "ev-syr",
+   "titulo": "Syr Flova se revela o disfarce de Freya; a Syr original é Hörn",
+   "ordem": 44,
+   "era": "era-orario",
+   "participantes": [
+    "syr",
+    "freya"
+   ],
+   "causas": [
+    "ev-freya-sequestra"
+   ],
+   "gatilhos": [
+    "mascara-caida",
+    "identidade-dupla"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-danmachi-personagens"
+   ],
+   "arco": "arco-freya",
+   "lugar": "hostess"
+  },
+  {
+   "id": "ev-artemis",
+   "titulo": "no filme, Antares usa Artemis como receptáculo, e Bell dá o golpe final",
+   "ordem": 50,
+   "era": "era-orario",
+   "participantes": [
+    "bell",
+    "artemis"
+   ],
+   "causas": [],
+   "gatilhos": [
+    "deus-ou-ser-superior-intervem",
+    "duelo-decisivo"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-danmachi-personagens"
+   ],
+   "lugar": "elsos",
+   "cont": "filme"
+  }
+ ]
+}

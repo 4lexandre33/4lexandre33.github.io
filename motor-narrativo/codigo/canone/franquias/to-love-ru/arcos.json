@@ -1,0 +1,38 @@
+{
+ "arcos": [
+  {
+   "id": "arco-noivado",
+   "nome": "O noivado acidental",
+   "ordem": 1,
+   "obra": "manga",
+   "eventos": [
+    "ev-lala-chega",
+    "ev-zastin",
+    "ev-pretendentes",
+    "ev-yami",
+    "ev-tearju",
+    "ev-irmas",
+    "ev-fim-1"
+   ],
+   "fontes": [
+    "wp-to-love-ru"
+   ]
+  },
+  {
+   "id": "arco-darkness",
+   "nome": "O arco da Darkness",
+   "ordem": 2,
+   "obra": "darkness",
+   "eventos": [
+    "ev-plano-momo",
+    "ev-mea",
+    "ev-nemesis",
+    "ev-run-ren",
+    "ev-fim-darkness"
+   ],
+   "fontes": [
+    "wp-to-love-ru"
+   ]
+  }
+ ]
+}

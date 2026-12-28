@@ -1,0 +1,521 @@
+{
+ "eventos": [
+  {
+   "id": "ev-duelo",
+   "titulo": "Rai é ferido num duelo com Muzaka, senhor dos lobisomens, e cai num sono de 820 anos",
+   "ordem": 1,
+   "era": "era-sono",
+   "participantes": [
+    "rai",
+    "muzaka"
+   ],
+   "causas": [],
+   "gatilhos": [
+    "derrota-esmagadora",
+    "limite-atingido"
+   ],
+   "muda": [],
+   "fontes": [
+    "tvtropes-noblesse"
+   ],
+   "lugar": "lukedonia-l"
+  },
+  {
+   "id": "ev-acorda",
+   "titulo": "Rai acorda num prédio abandonado na Coreia do Sul",
+   "ordem": 10,
+   "era": "era-yeran",
+   "participantes": [
+    "rai"
+   ],
+   "causas": [
+    "ev-duelo"
+   ],
+   "gatilhos": [
+    "era-mudou",
+    "mundo-novo"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-noblesse",
+    "fandom-noblesse-temporadas"
+   ],
+   "arco": "arco-despertar",
+   "lugar": "cidade"
+  },
+  {
+   "id": "ev-reencontro",
+   "titulo": "Rai entra no colégio Ye Ran e reencontra o servo Frankenstein, diretor da escola",
+   "ordem": 11,
+   "era": "era-yeran",
+   "participantes": [
+    "rai",
+    "frankenstein"
+   ],
+   "causas": [
+    "ev-acorda"
+   ],
+   "gatilhos": [
+    "reencontro"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-noblesse"
+   ],
+   "arco": "arco-despertar",
+   "lugar": "yeran"
+  },
+  {
+   "id": "ev-amigos",
+   "titulo": "Shinwoo, Ikhan, Yuna e Sui viram amigos de Rai",
+   "ordem": 12,
+   "era": "era-yeran",
+   "participantes": [
+    "shinwoo",
+    "ikhan",
+    "yuna",
+    "sui",
+    "rai"
+   ],
+   "causas": [
+    "ev-reencontro"
+   ],
+   "gatilhos": [
+    "grupo-formado"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-noblesse"
+   ],
+   "arco": "arco-despertar",
+   "lugar": "yeran"
+  },
+  {
+   "id": "ev-caixao",
+   "titulo": "a Organização procura o caixão onde Rai dormia",
+   "ordem": 13,
+   "era": "era-yeran",
+   "participantes": [
+    "rai",
+    "frankenstein"
+   ],
+   "causas": [
+    "ev-acorda"
+   ],
+   "gatilhos": [
+    "misterio",
+    "artefato-encontrado"
+   ],
+   "muda": [],
+   "fontes": [
+    "fandom-noblesse-temporadas"
+   ],
+   "arco": "arco-despertar",
+   "lugar": "cidade"
+  },
+  {
+   "id": "ev-sequestro",
+   "titulo": "Jake e Marie, da Union, sequestram alunos para atrair Rai",
+   "ordem": 14,
+   "era": "era-yeran",
+   "participantes": [
+    "jake",
+    "marie",
+    "rai"
+   ],
+   "causas": [
+    "ev-caixao"
+   ],
+   "gatilhos": [
+    "sequestro",
+    "ameaca"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-noblesse"
+   ],
+   "arco": "arco-despertar",
+   "lugar": "yeran"
+  },
+  {
+   "id": "ev-m24",
+   "titulo": "M-24 se explode para proteger os alunos de Jake",
+   "ordem": 15,
+   "era": "era-yeran",
+   "participantes": [
+    "m24",
+    "jake"
+   ],
+   "causas": [
+    "ev-sequestro"
+   ],
+   "gatilhos": [
+    "sacrificio-por-ele"
+   ],
+   "muda": [
+    {
+     "personagem": "m24",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-noblesse"
+   ],
+   "arco": "arco-despertar",
+   "lugar": "yeran"
+  },
+  {
+   "id": "ev-m21",
+   "titulo": "M-21, ex-experimento da Union, passa a trabalhar como segurança do colégio",
+   "ordem": 16,
+   "era": "era-yeran",
+   "participantes": [
+    "m21",
+    "frankenstein"
+   ],
+   "causas": [
+    "ev-m24"
+   ],
+   "gatilhos": [
+    "aliado-improvavel"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-noblesse"
+   ],
+   "arco": "arco-despertar",
+   "lugar": "yeran"
+  },
+  {
+   "id": "ev-regis-seira",
+   "titulo": "os nobres Regis e Seira vêm investigar o colégio e enfrentam M-21",
+   "ordem": 20,
+   "era": "era-yeran",
+   "participantes": [
+    "regis",
+    "seira",
+    "m21"
+   ],
+   "causas": [
+    "ev-m21"
+   ],
+   "gatilhos": [
+    "estrangeiro-chega",
+    "desafio-de-rival"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-noblesse"
+   ],
+   "arco": "arco-da5",
+   "lugar": "yeran"
+  },
+  {
+   "id": "ev-da5",
+   "titulo": "o DA-5 e a criadora Dra. Arith investigam Crombel depois que ele vira Ancião da Union",
+   "ordem": 21,
+   "era": "era-yeran",
+   "participantes": [
+    "tao",
+    "takeo",
+    "arith",
+    "crombel"
+   ],
+   "causas": [
+    "ev-sequestro"
+   ],
+   "gatilhos": [
+    "promocao",
+    "missao-de-infiltracao"
+   ],
+   "muda": [],
+   "fontes": [
+    "fandom-noblesse-temporadas"
+   ],
+   "arco": "arco-da5",
+   "lugar": "lab-union"
+  },
+  {
+   "id": "ev-tao-takeo",
+   "titulo": "Tao e Takeo ficam com o grupo de Frankenstein",
+   "ordem": 22,
+   "era": "era-yeran",
+   "participantes": [
+    "tao",
+    "takeo",
+    "frankenstein"
+   ],
+   "causas": [
+    "ev-da5"
+   ],
+   "gatilhos": [
+    "rival-deserta"
+   ],
+   "muda": [],
+   "fontes": [
+    "fandom-noblesse-temporadas"
+   ],
+   "arco": "arco-da5",
+   "lugar": "casa-frank"
+  },
+  {
+   "id": "ev-lukedonia",
+   "titulo": "Rai, Frankenstein, Regis e os RK vão a Lukedonia, porque Gejutel pode estar escondendo a identidade de Rai da Lorde",
+   "ordem": 23,
+   "era": "era-yeran",
+   "participantes": [
+    "rai",
+    "frankenstein",
+    "regis",
+    "gejutel",
+    "raskreia"
+   ],
+   "causas": [
+    "ev-regis-seira"
+   ],
+   "gatilhos": [
+    "volta-para-casa",
+    "segredo-guardado"
+   ],
+   "muda": [],
+   "fontes": [
+    "fandom-noblesse-temporadas"
+   ],
+   "arco": "arco-da5",
+   "lugar": "lukedonia-l"
+  },
+  {
+   "id": "ev-hierarquia",
+   "titulo": "a hierarquia dos nobres é explicada em Lukedonia",
+   "ordem": 24,
+   "era": "era-yeran",
+   "participantes": [
+    "raskreia",
+    "karias",
+    "rajak"
+   ],
+   "causas": [
+    "ev-lukedonia"
+   ],
+   "gatilhos": [
+    "verdade-do-mundo"
+   ],
+   "muda": [],
+   "fontes": [
+    "fandom-noblesse-temporadas"
+   ],
+   "arco": "arco-da5",
+   "lugar": "lukedonia-l"
+  },
+  {
+   "id": "ev-ksa",
+   "titulo": "a KSA chega com dois novos professores no Ye Ran, que não são o que parecem",
+   "ordem": 30,
+   "era": "era-yeran",
+   "participantes": [
+    "frankenstein"
+   ],
+   "causas": [
+    "ev-lukedonia"
+   ],
+   "gatilhos": [
+    "espiao-no-grupo"
+   ],
+   "muda": [],
+   "fontes": [
+    "fandom-noblesse-temporadas"
+   ],
+   "arco": "arco-anciaos",
+   "lugar": "yeran"
+  },
+  {
+   "id": "ev-cerberus",
+   "titulo": "Yuri, agente dupla, mata Yuizi e Lutai para pegar uma amostra da KSA",
+   "ordem": 31,
+   "era": "era-yeran",
+   "participantes": [
+    "yuri",
+    "yuizi",
+    "lutai"
+   ],
+   "causas": [
+    "ev-ksa"
+   ],
+   "gatilhos": [
+    "traicao-de-amigo"
+   ],
+   "muda": [
+    {
+     "personagem": "yuizi",
+     "campo": "vivo",
+     "valor": false
+    },
+    {
+     "personagem": "lutai",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "fandom-noblesse-temporadas"
+   ],
+   "arco": "arco-anciaos",
+   "lugar": "cidade"
+  },
+  {
+   "id": "ev-rk5",
+   "titulo": "o 12º Ancião morre; Roctis Kravei, líder de clã traidor, aparece; RK-4 ganha dois membros e vira RK-5",
+   "ordem": 32,
+   "era": "era-yeran",
+   "participantes": [
+    "roctis",
+    "m21",
+    "tao",
+    "takeo"
+   ],
+   "causas": [
+    "ev-cerberus"
+   ],
+   "gatilhos": [
+    "grupo-formado",
+    "identidade-do-vilao"
+   ],
+   "muda": [],
+   "fontes": [
+    "fandom-noblesse-temporadas"
+   ],
+   "arco": "arco-anciaos",
+   "lugar": "cidade"
+  },
+  {
+   "id": "ev-m24-espiao",
+   "titulo": "um novo M-24 se abriga na casa de Frankenstein e se revela espião-assassino de Crombel",
+   "ordem": 33,
+   "era": "era-yeran",
+   "participantes": [
+    "crombel",
+    "frankenstein"
+   ],
+   "causas": [
+    "ev-rk5"
+   ],
+   "gatilhos": [
+    "espiao-no-grupo",
+    "mascara-caida"
+   ],
+   "muda": [],
+   "fontes": [
+    "fandom-noblesse-temporadas"
+   ],
+   "arco": "arco-anciaos",
+   "lugar": "casa-frank"
+  },
+  {
+   "id": "ev-rai-hiberna",
+   "titulo": "Rai salva Tao e Takeo arriscando a vida e entra em hibernação; os outros treinam",
+   "ordem": 34,
+   "era": "era-yeran",
+   "participantes": [
+    "rai",
+    "tao",
+    "takeo"
+   ],
+   "causas": [
+    "ev-m24-espiao"
+   ],
+   "gatilhos": [
+    "limite-atingido",
+    "treino-com-mestre"
+   ],
+   "muda": [],
+   "fontes": [
+    "fandom-noblesse-temporadas"
+   ],
+   "arco": "arco-anciaos",
+   "lugar": "casa-frank"
+  },
+  {
+   "id": "ev-guerra",
+   "titulo": "Anciãos declaram guerra, com os ex-líderes de clã Zarga e Urokai; humanos modificados lutam no Ye Ran",
+   "ordem": 35,
+   "era": "era-yeran",
+   "participantes": [
+    "zarga",
+    "urokai",
+    "frankenstein"
+   ],
+   "causas": [
+    "ev-rai-hiberna"
+   ],
+   "gatilhos": [
+    "guerra-declarada",
+    "ataque-a-escola"
+   ],
+   "muda": [],
+   "fontes": [
+    "fandom-noblesse-temporadas"
+   ],
+   "arco": "arco-anciaos",
+   "lugar": "yeran"
+  },
+  {
+   "id": "ev-execucao",
+   "titulo": "Rai acorda a tempo e executa Zarga e Urokai como juiz dos nobres",
+   "ordem": 36,
+   "era": "era-yeran",
+   "participantes": [
+    "rai",
+    "zarga",
+    "urokai"
+   ],
+   "causas": [
+    "ev-guerra"
+   ],
+   "gatilhos": [
+    "duelo-decisivo",
+    "despertar-na-crise"
+   ],
+   "muda": [
+    {
+     "personagem": "zarga",
+     "campo": "vivo",
+     "valor": false
+    },
+    {
+     "personagem": "urokai",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "fandom-noblesse-temporadas"
+   ],
+   "arco": "arco-anciaos",
+   "lugar": "yeran"
+  },
+  {
+   "id": "ev-tregua",
+   "titulo": "a Union descobre que o Noblesse existe e aceita uma trégua; um novo ser dorme num tubo de laboratório",
+   "ordem": 37,
+   "era": "era-yeran",
+   "participantes": [
+    "rai",
+    "crombel"
+   ],
+   "causas": [
+    "ev-execucao"
+   ],
+   "gatilhos": [
+    "revelacao",
+    "alianca-instavel"
+   ],
+   "muda": [],
+   "fontes": [
+    "fandom-noblesse-temporadas"
+   ],
+   "arco": "arco-anciaos",
+   "lugar": "lab-union"
+  }
+ ]
+}

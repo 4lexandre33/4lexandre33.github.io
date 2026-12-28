@@ -1,0 +1,52 @@
+{
+ "lugares": [
+  {
+   "id": "cidade",
+   "nome": "a cidade da história",
+   "fontes": [
+    "wp-black-cat",
+    "wp-black-cat-personagens"
+   ]
+  },
+  {
+   "id": "ilha-creed",
+   "nome": "a ilha de Creed",
+   "fontes": [
+    "wp-black-cat",
+    "wp-black-cat-personagens"
+   ]
+  },
+  {
+   "id": "cupula",
+   "nome": "a Cúpula Mundial",
+   "fontes": [
+    "wp-black-cat",
+    "wp-black-cat-personagens"
+   ]
+  },
+  {
+   "id": "quartel-chronos",
+   "nome": "o quartel de Chronos",
+   "fontes": [
+    "wp-black-cat",
+    "wp-black-cat-personagens"
+   ]
+  },
+  {
+   "id": "casa-anette",
+   "nome": "o café de Anette",
+   "fontes": [
+    "wp-black-cat",
+    "wp-black-cat-personagens"
+   ]
+  },
+  {
+   "id": "laboratorio",
+   "nome": "o laboratório de Torneo",
+   "fontes": [
+    "wp-black-cat",
+    "wp-black-cat-personagens"
+   ]
+  }
+ ]
+}

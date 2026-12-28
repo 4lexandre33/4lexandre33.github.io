@@ -1,0 +1,102 @@
+{
+ "formato": 1,
+ "fontes": [
+  {
+   "id": "wp-freezing",
+   "titulo": "Freezing (manga) — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Freezing_(manga)"
+  }
+ ],
+ "obras": [
+  {
+   "id": "manga",
+   "titulo": "Freezing (mangá, em hiato)",
+   "tipo": "manga",
+   "anos": "2007–2019",
+   "cont": "manga"
+  },
+  {
+   "id": "anime-1",
+   "titulo": "Freezing (anime)",
+   "tipo": "anime",
+   "anos": "2011",
+   "cont": "anime"
+  },
+  {
+   "id": "vibration",
+   "titulo": "Freezing Vibration (anime)",
+   "tipo": "anime",
+   "anos": "2013",
+   "cont": "anime"
+  },
+  {
+   "id": "first",
+   "titulo": "Freezing: First Chronicle",
+   "tipo": "manga",
+   "anos": "2011–2012",
+   "cont": "spinoffs"
+  },
+  {
+   "id": "zero",
+   "titulo": "Freezing: Zero",
+   "tipo": "manga",
+   "anos": "2012–2015",
+   "cont": "spinoffs"
+  },
+  {
+   "id": "pair",
+   "titulo": "Freezing Pair Love Stories",
+   "tipo": "manga",
+   "anos": "2013–2014",
+   "cont": "spinoffs"
+  }
+ ],
+ "continuidades": [
+  {
+   "id": "manga",
+   "nome": "mangá",
+   "canonicidade": "principal"
+  },
+  {
+   "id": "anime",
+   "nome": "anime",
+   "canonicidade": "secundaria",
+   "semDivergenciaRegistrada": {
+    "fonte": "wp-freezing",
+    "nota": "a fonte só lista as temporadas"
+   }
+  },
+  {
+   "id": "spinoffs",
+   "nome": "spin-offs",
+   "canonicidade": "secundaria",
+   "semDivergenciaRegistrada": {
+    "fonte": "wp-freezing",
+    "nota": "a fonte só os lista"
+   }
+  }
+ ],
+ "generos": [
+  "acao",
+  "ficcao-cientifica"
+ ],
+ "tags": [
+  "academia",
+  "invasores"
+ ],
+ "id": "freezing",
+ "nome": "Freezing",
+ "criadores": [
+  "Dall-Young Lim",
+  "Kwang-Hyun Kim"
+ ],
+ "referencias": {
+  "arcos": [
+   "West Genetics e o Alasca",
+   "Gengo, os Busters e Elca"
+  ],
+  "fonte": "wp-freezing",
+  "personagensNomeados": 14,
+  "personagensNomeadosNota": "a Wikipedia nomeia poucos personagens; o elenco aqui é o que ela nomeia"
+ }
+}
