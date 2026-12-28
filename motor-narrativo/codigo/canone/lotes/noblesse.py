@@ -1,11 +1,15 @@
 # Lote Noblesse (CD-D07). Webtoon de Son Jeho e Lee Kwangsu como continuidade principal; anime e ONA como secundárias.
-# Fontes: Wikipedia, a wiki Fandom (temporadas 1 a 5) e TV Tropes. As temporadas 6 em diante não têm fonte aqui e ficam de fora.
+# Fontes: Wikipedia, a wiki Fandom (temporadas 1 a 5, páginas de Rai e Rajak, volumes 6 a 8), TV Tropes e a sinopse do epílogo do blog Noblesse Forever.
+# A batalha final contra Titan não tem fonte acessível aqui; o lote registra o que vem antes e o epílogo.
 import sys, os; sys.path.insert(0, os.path.dirname(__file__)); from _base import Lote
 W='wp-noblesse'; FD='fandom-noblesse-temporadas'; TT='tvtropes-noblesse'
 L=Lote('noblesse','nobres',W)
 L.src(W,'Noblesse (manhwa) — Wikipedia','https://en.wikipedia.org/wiki/Noblesse_(manhwa)')
 L.src(FD,'Noblesse Wiki — temporadas e arcos','https://noblesse.fandom.com/wiki/File:Volume4.jpg')
 L.src(TT,'Noblesse — TV Tropes (personagens)','https://tvtropes.org/pmwiki/pmwiki.php/Characters/NoblesseProtagonists')
+FR='fandom-noblesse-rai'; FJ='fandom-noblesse-rajak'; FW='fandom-noblesse-webtoon'; BL='blog-noblesse-epilogo'
+L.src(FR,'Cadis Etrama Di Raizel — Noblesse Wiki','https://noblesse.fandom.com/wiki/Cadis_Etrama_Di_Raizel'); L.src(FJ,'Rajak Kertia — Noblesse Wiki','https://noblesse.fandom.com/wiki/Rajak_Kertia')
+L.src(FW,'Webtoon (personagens) — Noblesse Wiki','https://noblesse.fandom.com/wiki/Webtoon'); L.src(BL,'Noblesse Epilogue Synopsis — Noblesse Forever','http://noblesseforever.blogspot.com/2019/01/noblesse-epilogue-synopsis.html')
 L.src('tvtropes-noblesse-rk','Noblesse — TV Tropes (Raizel Knights)','https://tvtropes.org/pmwiki/pmwiki.php/Characters/NoblesseRaizelKnights')
 L.era('era-sono','O sono de Rai','antes-da-obra',1,'Rai, o Noblesse, dorme 820 anos depois de ser ferido num duelo com Muzaka, senhor dos lobisomens',[W,TT])
 L.era('era-yeran','Ye Ran','obra',2,'Rai acorda na Coreia do Sul e vira aluno do colégio Ye Ran, fundado por Frankenstein',W)
@@ -15,7 +19,7 @@ for i,n,d in [('humano','humano',None),('nobre','nobre','raça de vida longa e g
 L.sis('nobres','poder dos nobres e modificações','sangue e ciência',['os nobres usam poder de sangue e armas de alma passadas nos clãs','a Union cria humanos modificados com experimentos','Rai usa o poder do sangue, que gasta a própria vida'],['usar o poder cobra de Rai, que precisa hibernar, conforme a obra'],['nobre','arma de alma','modificado','lobisomem'],[W,FD,TT])
 for i,n in [('yeran','colégio Ye Ran'),('casa-frank','a casa de Frankenstein'),('lukedonia-l','Lukedonia'),('lab-union','os laboratórios da Union'),('cidade','a cidade de Ye Ran')]: L.lugar(i,n,None,f=[W,FD])
 for i,n,lid in [('rk','Raizel Knights (RK)',['frankenstein']),('nobres-org','os nobres de Lukedonia',['raskreia']),('union','a Union',[]),('da5','DA-5',['tao']),('ksa','KSA',[]),('cerberus','Cerberus',[]),('lobisomens','os lobisomens',['muzaka']),('kertia','clã Kertia',['ragar'])]: L.org(i,n,None,lid,[W,TT,FD])
-L.fem=set('yuna sui marie seira ashleen raskreia yuri'.split())
+L.fem=set('yuna sui marie seira ashleen raskreia yuri ignes lunark'.split())
 p=L.p
 p('rai','Cadis Etrama Di Raizel (Rai)','protagonista',['rk'],['poder do sangue'],[('servo','frankenstein'),('antigo amigo','muzaka')],tracos=['o Noblesse, que acorda depois de 820 anos'],esp='nobre',f=[W,TT])
 p('frankenstein','Frankenstein','protagonista',['rk'],['ciência','Dark Spear'],[('senhor','rai')],tracos=['servo leal de Rai, cientista e diretor do Ye Ran'],f=[W,FD])
@@ -27,7 +31,7 @@ p('regis','Regis K. Landegre','aliado',['rk','nobres-org'],['poder de sangue'],t
 p('tao','Tao','aliado',['da5','rk'],[],tracos=['membro do DA-5'],esp='modificado',f=FD); p('takeo','Takeo','aliado',['da5','rk'],['tiro'],tracos=['membro do DA-5'],esp='modificado',f=FD)
 p('muzaka','Muzaka','neutro',['lobisomens'],['força de lobisomem'],tracos=['senhor dos lobisomens, que feriu Rai num duelo'],esp='lobisomem',f=[W,TT])
 p('previous-lord','o antigo Lorde','neutro',['nobres-org'],['armas de alma'],tracos=['criador de armas de alma'],esp='nobre',f=[W,TT]); p('raskreia','Erga Kenesis Di Raskreia','neutra',['nobres-org'],[],tracos=['a Lorde atual dos nobres'],esp='nobre',f=[W,TT])
-p('gejutel','Gejutel K. Landegre','neutro',['nobres-org'],[],tracos=['líder de clã que pode esconder a identidade de Rai'],esp='nobre',f=[W,FD]); p('lagus','Lagus Tradio','neutro',['nobres-org'],[],esp='nobre',f=W)
+p('gejutel','Gejutel K. Landegre','neutro',['nobres-org'],[],tracos=['líder de clã que pode esconder a identidade de Rai'],esp='nobre',f=[W,FD]); p('lagus','Lagus Tradio','vilão',['union'],[],tracos=['líder de clã traidor, derrotado por Rai'],esp='nobre',f=[W,FR,FJ])
 p('roctis','Roctis Kravei','vilão',['union'],[],tracos=['líder de clã traidor'],esp='nobre',f=[W,FD]); p('urokai','Urokai Agvain','vilão',['union'],[],tracos=['ex-líder de clã traidor, executado por Rai'],esp='nobre',f=[W,FD])
 p('zarga','Zarga Siriana','vilão',['union'],[],tracos=['ex-líder de clã traidor, executado por Rai'],esp='nobre',f=[W,FD]); p('ashleen','Ashleen','neutra',[],[],esp='nobre',f=W); p('maduke','Maduke','vilão',['union'],[],tracos=['lobisomem'],esp='lobisomem',f=[W,TT])
 p('kranz','Kranz','vilão',['union'],[],f=W); p('shark','Shark','neutro',['union'],[],f=W); p('hammer','Hammer','vilão',['union'],[],f=W)
@@ -37,7 +41,11 @@ p('rajak','Rajak Kertia','aliado',['kertia'],['metade da arma de alma'],tracos=[
 p('rael','Rael Kertia','neutro',['kertia'],['parte da arma de alma'],tracos=['irmão mais novo do líder do clã Kertia'],esp='nobre',f=['tvtropes-noblesse-rk'])
 p('crombel','Dr. Crombel','vilão',['union'],['ciência'],tracos=['cientista promovido a Ancião da Union'],f=FD); p('arith','Dra. Arith','neutra',['da5'],['ciência'],tracos=['criadora do DA-5'],f=FD)
 p('yuri','Yuri','vilã',['cerberus'],[],tracos=['agente dupla que mata Yuizi e Lutai'],esp='modificado',f=FD); p('yuizi','Yuizi','vilão',['cerberus'],[],esp='modificado',f=FD); p('lutai','Lutai','vilão',['cerberus'],[],esp='modificado',f=FD)
-for a,(i,n) in enumerate([('arco-despertar','O despertar'),('arco-da5','DA-5 e Lukedonia'),('arco-anciaos','Os Anciãos da Union')]): L.arco(i,n,a+1,'webtoon',[],f=FD)
+p('ignes','Ignes Kravei','antagonista',['union'],['arma de alma'],tracos=['sequestra Seira e drena o sangue de crianças nobres','cria o monstro Titan'],esp='nobre',f=FR)
+p('edian','Edian','aliado',[],[],tracos=['morre protegendo Rai de Lagus'],f=FR); p('gradeus','Gradeus','vilão',['union'],[],tracos=['nobre traidor, liquidado por Frankenstein'],esp='nobre',f=[FR,FJ])
+p('kuharu','Kuharu','vilão',['lobisomens'],[],esp='lobisomem',f=FJ); p('mount','Mount','vilão',['lobisomens'],[],esp='lobisomem',f=FJ); p('kentas','Kentas','neutro',['lobisomens'],[],tracos=['lobisomem que duela com Rajak'],esp='lobisomem',f=[FJ,FR])
+p('lunark','Lunark','neutra',['lobisomens'],[],tracos=['lobisomem que pede a Frankenstein um encontro com Muzaka'],esp='lobisomem',f=FR)
+for a,(i,n) in enumerate([('arco-despertar','O despertar'),('arco-da5','DA-5 e Lukedonia'),('arco-anciaos','Os Anciãos da Union'),('arco-ignes','Ignes, Muzaka e Titan')]): L.arco(i,n,a+1,'webtoon',[],f=FD if a<3 else FR)
 ev=L.ev
 ev('ev-duelo','Rai é ferido num duelo com Muzaka, senhor dos lobisomens, e cai num sono de 820 anos',1,'era-sono',None,['rai','muzaka'],'lukedonia-l',gat=['derrota-esmagadora','limite-atingido'],f=TT)
 ev('ev-acorda','Rai acorda num prédio abandonado na Coreia do Sul',10,'era-yeran','arco-despertar',['rai'],'cidade',causas=['ev-duelo'],gat=['era-mudou','mundo-novo'],f=[W,FD])
@@ -60,6 +68,16 @@ ev('ev-rai-hiberna','Rai salva Tao e Takeo arriscando a vida e entra em hiberna�
 ev('ev-guerra','Anciãos declaram guerra, com os ex-líderes de clã Zarga e Urokai; humanos modificados lutam no Ye Ran',35,'era-yeran','arco-anciaos',['zarga','urokai','frankenstein'],'yeran',causas=['ev-rai-hiberna'],gat=['guerra-declarada','ataque-a-escola'],f=FD)
 ev('ev-execucao','Rai acorda a tempo e executa Zarga e Urokai como juiz dos nobres',36,'era-yeran','arco-anciaos',['rai','zarga','urokai'],'yeran',causas=['ev-guerra'],muda=[('zarga','vivo',False),('urokai','vivo',False)],gat=['duelo-decisivo','despertar-na-crise'],f=FD)
 ev('ev-tregua','a Union descobre que o Noblesse existe e aceita uma trégua; um novo ser dorme num tubo de laboratório',37,'era-yeran','arco-anciaos',['rai','crombel'],'lab-union',causas=['ev-execucao'],gat=['revelacao','alianca-instavel'],f=FD)
+ev('ev-ignes','Ignes Kravei sequestra Seira e drena o sangue de crianças nobres; Rai a proíbe de olhar para ele e os olhos dela sangram; Roctis a deixa fugir',40,'era-yeran','arco-ignes',['ignes','seira','rai','roctis'],'lukedonia-l',causas=['ev-tregua'],gat=['sequestro','crime-cometido'],f=FR)
+ev('ev-muzaka-volta','Ignes acorda Muzaka; Rai o derrota a um custo terrível, e Muzaka some',41,'era-yeran','arco-ignes',['ignes','muzaka','rai'],'cidade',causas=['ev-ignes'],gat=['inimigo-volta','limite-atingido'],f=FR)
+ev('ev-roctis-cai','Rai derrota Roctis com a Fênix de Sangue',42,'era-yeran','arco-ignes',['rai','roctis'],'cidade',causas=['ev-ignes'],gat=['duelo-decisivo'],f=FR)
+ev('ev-ragnarok','sabendo do estado de Rai depois da luta com Muzaka, a Lorde decide sacrificar a Ragnarok para repor a força vital dele',43,'era-yeran','arco-ignes',['raskreia','rai'],'lukedonia-l',causas=['ev-muzaka-volta'],incerto=True,gat=['sacrificio-por-ele','reconciliacao'],f=FW)
+ev('ev-rajak-morre','Gradeus, Lagus e os lobisomens Kuharu e Mount emboscam Rajak a caminho da Coreia e o levam ao sono eterno; ele pede desculpas à Lorde e a Rael',44,'era-yeran','arco-ignes',['rajak','gradeus','lagus','kuharu','mount'],'lukedonia-l',causas=['ev-roctis-cai'],muda=[('rajak','vivo',False)],gat=['ataque-surpresa','morte-de-amigo'],f=FJ)
+ev('ev-lukedonia-salva','o atraso causado por Rajak dá tempo a Rai e Frankenstein de chegar e salvar Lukedonia',45,'era-yeran','arco-ignes',['rai','frankenstein'],'lukedonia-l',causas=['ev-rajak-morre'],gat=['invasao'],f=FJ)
+ev('ev-lagus','Rai derrota Lagus mas perde uma asa; Edian morre protegendo-o; Frankenstein liquida Gradeus',46,'era-yeran','arco-ignes',['rai','lagus','edian','frankenstein','gradeus'],'lukedonia-l',causas=['ev-lukedonia-salva'],muda=[('edian','vivo',False)],gat=['perda-de-membro','sacrificio-por-ele'],f=FR)
+ev('ev-titan','Ignes cria Titan com dados de experimentos em nobres, humanos e lobisomens; Lunark e Muzaka vão com Rai e Frankenstein ao covil dos lobisomens, e Muzaka vem enfrentar Maduke',47,'era-yeran','arco-ignes',['ignes','muzaka','lunark','maduke','frankenstein'],'cidade',causas=['ev-lagus'],gat=['projeto-secreto','proposta-de-alianca'],f=FR)
+ev('ev-ignes-fere','com uma só asa de sangue, Rai chega ao limite contra Titan; Ignes o fere com a arma de alma e há uma explosão',48,'era-yeran','arco-ignes',['rai','ignes'],'cidade',causas=['ev-titan'],gat=['limite-atingido','ataque-surpresa'],f=FR)
+ev('ev-epilogo','no epílogo, Tao assume a direção do colégio; os alunos esqueceram Rai, mas ele reaparece na cadeira vazia e as lembranças voltam; a fonte não explica como ele sobreviveu',50,'era-yeran','arco-ignes',['tao','rai','shinwoo','ikhan','yuna','sui'],'yeran',causas=['ev-ignes-fere'],incerto=True,gat=['perda-de-memoria','reencontro'],f=BL)
 g=L.gat
 g('nobre-que-acorda','o nobre que acorda',3,'um ser poderosíssimo desperta depois de séculos e precisa aprender a viver no mundo moderno',['era-mudou','mundo-novo'],['ev-acorda'])
 g('servo-diretor','o servo diretor',3,'o servo leal preparou uma escola inteira à espera do retorno do senhor',['reencontro'],['ev-reencontro'])
@@ -91,4 +109,4 @@ R('especies','humanos, nobres, lobisomens e humanos modificados',[W,TT])
 L.gravar({"id":"noblesse","formato":1,"nome":"Noblesse","criadores":["Son Jeho","Lee Kwangsu"],"generos":["fantasia-sombria","acao"],"tags":["vampiros","escola","organizacao-secreta"],
  "obras":[{"id":"webtoon","titulo":"Noblesse (webtoon, 25 volumes)","tipo":"manga","anos":"2007–2019","cont":"webtoon"},{"id":"awakening","titulo":"Noblesse: Awakening (ONA)","tipo":"anime","anos":"2016","cont":"anime"},{"id":"anime","titulo":"Noblesse (anime da Production I.G, 13 episódios)","tipo":"anime","anos":"2020","cont":"anime"}],
  "continuidades":[{"id":"webtoon","nome":"webtoon","canonicidade":"principal"},{"id":"anime","nome":"anime e ONA","canonicidade":"secundaria","semDivergenciaRegistrada":{"fonte":W,"nota":"a fonte só lista as adaptações e o elenco"}}],
- "referencias":{"arcos":["O despertar","DA-5 e Lukedonia","Os Anciãos da Union"],"fonte":FD,"personagensNomeados":39,"personagensNomeadosNota":"Wikipedia, Fandom e TV Tropes; o enredo das temporadas 6 em diante não tem fonte aqui"}})
+ "referencias":{"arcos":["O despertar","DA-5 e Lukedonia","Os Anciãos da Union","Ignes, Muzaka e Titan"],"fonte":FD,"personagensNomeados":46,"personagensNomeadosNota":"Wikipedia, Fandom e TV Tropes; a batalha final contra Titan não tem fonte acessível aqui"}})

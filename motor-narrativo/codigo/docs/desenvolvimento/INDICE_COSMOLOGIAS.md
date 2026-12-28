@@ -144,7 +144,7 @@ Gerado por `tools/canone/indice-cosmologias.mjs` a partir de `canone/franquias/`
 - **Dragon Ball**: Os doze universos e seus deuses
 - **Neon Genesis Evangelion**: Segundo Impacto (2000) — o Segundo Impacto devasta o mundo (2000)
 - **Fairy Tail**: A era dos dragões — dragões como Igneel, Grandeeney e Metalicana criam Caçadores de Dragão e desaparecem
-- **Freezing**: Os Nova Clashes — a irmã de Kazuya, uma Pandora, morre
+- **Freezing**: Os Nova Clashes — Kazuha Aoi, a Pandora mais forte do 8º Nova Clash, mata a mãe Orie para proteger Kazuya
 - **Frieren**: A jornada do Herói — Flamme, maga lendária, ensina Frieren e morre de causas naturais
 - **Fullmetal Alchemist**: A queda de Xerxes — o Homúnculo e Hohenheim absorvem Xerxes numa Pedra Filosofal
 - **Ghost in the Shell**: As guerras mundiais — guerras mundiais deixam o Japão como potência de próteses e de redes

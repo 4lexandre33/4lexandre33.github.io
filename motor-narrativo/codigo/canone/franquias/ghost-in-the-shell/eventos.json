@@ -451,6 +451,75 @@
    "arco": "arco-onze",
    "lugar": "niihama",
    "cont": "sac"
+  },
+  {
+   "id": "ev-filme-diplomata",
+   "titulo": "no filme de 1995, Motoko assassina um diplomata estrangeiro a pedido de Nakamura, da Seção 6, para impedir a deserção de um programador",
+   "ordem": 16,
+   "era": "era-secao-9",
+   "participantes": [
+    "motoko",
+    "nakamura"
+   ],
+   "causas": [
+    "ev-secao-9"
+   ],
+   "gatilhos": [
+    "ordem-imoral"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-ghost-in-the-shell-1995"
+   ],
+   "lugar": "niihama",
+   "cont": "filmes"
+  },
+  {
+   "id": "ev-filme-secao6",
+   "titulo": "no filme, Aramaki conclui que a Seção 6 criou o Mestre dos Fantoches para fins políticos, e atiradores da Seção 6 atacam para apagar o Projeto 2501",
+   "ordem": 17,
+   "era": "era-secao-9",
+   "participantes": [
+    "aramaki",
+    "nakamura",
+    "mestre"
+   ],
+   "causas": [
+    "ev-filme-diplomata"
+   ],
+   "gatilhos": [
+    "identidade-do-vilao",
+    "governo-mundial-esconde"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-ghost-in-the-shell-1995"
+   ],
+   "lugar": "niihama",
+   "cont": "filmes"
+  },
+  {
+   "id": "ev-filme-fim",
+   "titulo": "no filme, Batou salva a cabeça de Motoko; ela acorda num corpo de criança no esconderijo dele, nem a Major nem o Mestre, mas a soma dos dois",
+   "ordem": 18,
+   "era": "era-secao-9",
+   "participantes": [
+    "motoko",
+    "batou"
+   ],
+   "causas": [
+    "ev-filme-secao6"
+   ],
+   "gatilhos": [
+    "mudanca-de-corpo",
+    "partida-de-alguem"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-ghost-in-the-shell-1995"
+   ],
+   "lugar": "niihama",
+   "cont": "filmes"
   }
  ]
 }

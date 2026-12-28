@@ -653,6 +653,26 @@
     "wp-ghost-in-the-shell-personagens"
    ],
    "genero": "m"
+  },
+  {
+   "id": "nakamura",
+   "nome": "Nakamura",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "secao-6"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-ghost-in-the-shell-1995"
+   ],
+   "tracos": [
+    "chefe da Seção 6 no filme de 1995"
+   ],
+   "genero": "m"
   }
  ]
 }

@@ -52,6 +52,27 @@
    "fontes": [
     "fandom-noblesse-temporadas"
    ]
+  },
+  {
+   "id": "arco-ignes",
+   "nome": "Ignes, Muzaka e Titan",
+   "ordem": 4,
+   "obra": "webtoon",
+   "eventos": [
+    "ev-ignes",
+    "ev-muzaka-volta",
+    "ev-roctis-cai",
+    "ev-ragnarok",
+    "ev-rajak-morre",
+    "ev-lukedonia-salva",
+    "ev-lagus",
+    "ev-titan",
+    "ev-ignes-fere",
+    "ev-epilogo"
+   ],
+   "fontes": [
+    "fandom-noblesse-rai"
+   ]
   }
  ]
 }

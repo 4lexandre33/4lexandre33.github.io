@@ -430,17 +430,22 @@
   {
    "id": "lagus",
    "nome": "Lagus Tradio",
-   "papel": "neutro",
+   "papel": "vilão",
    "especie": "nobre",
    "afiliacoes": [
     {
-     "org": "nobres-org"
+     "org": "union"
     }
    ],
    "poderes": [],
    "familia": [],
    "fontes": [
-    "wp-noblesse"
+    "wp-noblesse",
+    "fandom-noblesse-rai",
+    "fandom-noblesse-rajak"
+   ],
+   "tracos": [
+    "líder de clã traidor, derrotado por Rai"
    ],
    "genero": "m"
   },
@@ -813,6 +818,144 @@
     "fandom-noblesse-temporadas"
    ],
    "genero": "m"
+  },
+  {
+   "id": "ignes",
+   "nome": "Ignes Kravei",
+   "papel": "antagonista",
+   "especie": "nobre",
+   "afiliacoes": [
+    {
+     "org": "union"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "arma de alma",
+     "sistema": "nobres"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "fandom-noblesse-rai"
+   ],
+   "tracos": [
+    "sequestra Seira e drena o sangue de crianças nobres",
+    "cria o monstro Titan"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "edian",
+   "nome": "Edian",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "fandom-noblesse-rai"
+   ],
+   "tracos": [
+    "morre protegendo Rai de Lagus"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "gradeus",
+   "nome": "Gradeus",
+   "papel": "vilão",
+   "especie": "nobre",
+   "afiliacoes": [
+    {
+     "org": "union"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "fandom-noblesse-rai",
+    "fandom-noblesse-rajak"
+   ],
+   "tracos": [
+    "nobre traidor, liquidado por Frankenstein"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "kuharu",
+   "nome": "Kuharu",
+   "papel": "vilão",
+   "especie": "lobisomem",
+   "afiliacoes": [
+    {
+     "org": "lobisomens"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "fandom-noblesse-rajak"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "mount",
+   "nome": "Mount",
+   "papel": "vilão",
+   "especie": "lobisomem",
+   "afiliacoes": [
+    {
+     "org": "lobisomens"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "fandom-noblesse-rajak"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "kentas",
+   "nome": "Kentas",
+   "papel": "neutro",
+   "especie": "lobisomem",
+   "afiliacoes": [
+    {
+     "org": "lobisomens"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "fandom-noblesse-rajak",
+    "fandom-noblesse-rai"
+   ],
+   "tracos": [
+    "lobisomem que duela com Rajak"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "lunark",
+   "nome": "Lunark",
+   "papel": "neutra",
+   "especie": "lobisomem",
+   "afiliacoes": [
+    {
+     "org": "lobisomens"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "fandom-noblesse-rai"
+   ],
+   "tracos": [
+    "lobisomem que pede a Frankenstein um encontro com Muzaka"
+   ],
+   "genero": "f"
   }
  ]
 }

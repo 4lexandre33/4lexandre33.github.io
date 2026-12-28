@@ -7,7 +7,7 @@ describe('programa CD · fase F', () => {
   it('CD-F01 catálogo cobre os 38 títulos; nenhuma obra sem continuidade', () => {
     const lista = ler('canone/catalogos-cd/lista-38.json').titulos; const C = ler('canone/catalogos-cd/midias.json');
     expect(C.titulos.map((t) => t.id)).toEqual(lista.map(([, id]) => id));
-    for (const t of C.titulos) { const F = carregarFranquia(t.id); expect(t.obras.length, t.id).toBe(F.franquia.obras.length); expect(t.fontes.length, t.id).toBeGreaterThan(0);
+    for (const t of C.titulos) { const F = carregarFranquia(t.id); expect(t.obras.length, t.id).toBe(F.franquia.obras.length); expect(t.fontes.length, t.id).toBeGreaterThanOrEqual(3); /* desde a v5.96 os 38 títulos têm três ou mais fontes */
       for (const o of t.obras) { expect(o.canonicidade, `${t.id}/${o.titulo}`).toMatch(/^(principal|secundaria|divergente)$/);
         if (o.canonicidade !== 'principal') expect(o.eventosProprios > 0 || !!o.semDivergencia, `${t.id}/${o.titulo}`).toBe(true); } }
     const total = C.titulos.reduce((n, t) => n + t.obras.length, 0); expect(total).toBeGreaterThan(38 * 2);

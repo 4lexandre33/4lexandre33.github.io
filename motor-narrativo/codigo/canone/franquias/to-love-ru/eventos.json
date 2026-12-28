@@ -208,7 +208,8 @@
    "muda": [],
    "fontes": [
     "wp-to-love-ru",
-    "wp-to-love-ru-personagens"
+    "wp-to-love-ru-personagens",
+    "wp-to-love-ru-episodios"
    ],
    "arco": "arco-darkness",
    "lugar": "casa-yuki"
@@ -303,6 +304,26 @@
    ],
    "arco": "arco-darkness",
    "lugar": "sainan"
+  },
+  {
+   "id": "ev-anime-2008",
+   "titulo": "a primeira temporada do anime, de 2008, conta sobretudo histórias originais em vez de adaptar o mangá",
+   "ordem": 30,
+   "era": "era-to-love-ru",
+   "participantes": [
+    "rito",
+    "lala"
+   ],
+   "causas": [],
+   "gatilhos": [
+    "o-enredo-diverge"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-to-love-ru-episodios"
+   ],
+   "lugar": "sainan",
+   "cont": "anime-2008"
   }
  ]
 }

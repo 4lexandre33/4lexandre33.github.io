@@ -1,4 +1,4 @@
-# Relatório final — Motor narrativo v5.95.0
+# Relatório final — Motor narrativo v5.96.0
 
 Cada número abaixo vem com o comando que o reproduz e o arquivo onde ele está registrado. Este arquivo é gerado por `node tools/desenvolvimento/gerar-relatorio-final.mjs`, e `--verificar` confere que ele bate com os arquivos de estado.
 

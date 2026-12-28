@@ -7,6 +7,11 @@
    "url": "https://en.wikipedia.org/wiki/Is_It_Wrong_to_Try_to_Pick_Up_Girls_in_a_Dungeon%3F"
   },
   {
+   "id": "wp-danmachi-episodios",
+   "titulo": "List of Is It Wrong to Try to Pick Up Girls in a Dungeon? episodes — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/List_of_Is_It_Wrong_to_Try_to_Pick_Up_Girls_in_a_Dungeon%3F_episodes"
+  },
+  {
    "id": "wp-danmachi-personagens",
    "titulo": "List of Is It Wrong to Try to Pick Up Girls in a Dungeon? characters — Wikipedia",
    "url": "https://en.wikipedia.org/wiki/List_of_Is_It_Wrong_to_Try_to_Pick_Up_Girls_in_a_Dungeon%3F_characters"
@@ -74,8 +79,8 @@
    "nome": "anime",
    "canonicidade": "secundaria",
    "semDivergenciaRegistrada": {
-    "fonte": "wp-danmachi",
-    "nota": "o anime adapta as light novels"
+    "fonte": "wp-danmachi-episodios",
+    "nota": "temporada 2 com o Jogo de Guerra contra Apollon e a Familia de Ishtar, temporada 3 com Wiene e os Xenos, temporada 4 com o Juggernaut e o arco da Calamidade, temporada 5 com a invasão e o Jogo de Guerra da Familia de Freya"
    }
   },
   {

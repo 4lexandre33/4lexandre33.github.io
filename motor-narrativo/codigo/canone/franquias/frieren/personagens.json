@@ -838,14 +838,59 @@
    "especie": "humano",
    "afiliacoes": [],
    "poderes": [],
+   "familia": [
+    {
+     "rel": "genro",
+     "id": "denken"
+    }
+   ],
+   "fontes": [
+    "wp-frieren-personagens",
+    "wp-frieren-capitulos"
+   ],
+   "tracos": [
+    "senhor de Weise, sogro de Denken"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "granat",
+   "nome": "Granat",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-frieren-personagens",
+    "wp-frieren-capitulos"
+   ],
+   "tracos": [
+    "conde da cidade que negocia com Lügner"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "methode",
+   "nome": "Methode",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "cura",
+     "sistema": "magia"
+    },
+    {
+     "nome": "amarras",
+     "sistema": "magia"
+    }
+   ],
    "familia": [],
    "fontes": [
     "wp-frieren-personagens"
    ],
-   "tracos": [
-    "senhor de Weise"
-   ],
-   "genero": "m"
+   "genero": "f"
   },
   {
    "id": "lekture",

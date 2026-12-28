@@ -17,6 +17,26 @@
    "url": "https://tvtropes.org/pmwiki/pmwiki.php/Characters/NoblesseProtagonists"
   },
   {
+   "id": "fandom-noblesse-rai",
+   "titulo": "Cadis Etrama Di Raizel — Noblesse Wiki",
+   "url": "https://noblesse.fandom.com/wiki/Cadis_Etrama_Di_Raizel"
+  },
+  {
+   "id": "fandom-noblesse-rajak",
+   "titulo": "Rajak Kertia — Noblesse Wiki",
+   "url": "https://noblesse.fandom.com/wiki/Rajak_Kertia"
+  },
+  {
+   "id": "fandom-noblesse-webtoon",
+   "titulo": "Webtoon (personagens) — Noblesse Wiki",
+   "url": "https://noblesse.fandom.com/wiki/Webtoon"
+  },
+  {
+   "id": "blog-noblesse-epilogo",
+   "titulo": "Noblesse Epilogue Synopsis — Noblesse Forever",
+   "url": "http://noblesseforever.blogspot.com/2019/01/noblesse-epilogue-synopsis.html"
+  },
+  {
    "id": "tvtropes-noblesse-rk",
    "titulo": "Noblesse — TV Tropes (Raizel Knights)",
    "url": "https://tvtropes.org/pmwiki/pmwiki.php/Characters/NoblesseRaizelKnights"
@@ -80,10 +100,11 @@
   "arcos": [
    "O despertar",
    "DA-5 e Lukedonia",
-   "Os Anciãos da Union"
+   "Os Anciãos da Union",
+   "Ignes, Muzaka e Titan"
   ],
   "fonte": "fandom-noblesse-temporadas",
-  "personagensNomeados": 39,
-  "personagensNomeadosNota": "Wikipedia, Fandom e TV Tropes; o enredo das temporadas 6 em diante não tem fonte aqui"
+  "personagensNomeados": 46,
+  "personagensNomeadosNota": "Wikipedia, Fandom e TV Tropes; a batalha final contra Titan não tem fonte acessível aqui"
  }
 }

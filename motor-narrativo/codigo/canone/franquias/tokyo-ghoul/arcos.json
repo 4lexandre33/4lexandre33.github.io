@@ -26,9 +26,12 @@
    "eventos": [
     "ev-haise",
     "ev-quinx",
+    "ev-serpente",
+    "ev-leilao",
     "ev-torso",
     "ev-shirazu",
     "ev-tsukiyama",
+    "ev-memoria",
     "ev-tatara"
    ],
    "fontes": [
@@ -42,6 +45,7 @@
    "obra": "re",
    "eventos": [
     "ev-cochlea",
+    "ev-eto-ferida",
     "ev-arima",
     "ev-goat",
     "ev-casamento",

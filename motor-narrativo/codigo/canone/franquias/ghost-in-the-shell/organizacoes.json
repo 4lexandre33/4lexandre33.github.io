@@ -49,6 +49,16 @@
    "fontes": [
     "wp-ghost-in-the-shell-personagens"
    ]
+  },
+  {
+   "id": "secao-6",
+   "nome": "Seção 6",
+   "lideres": [
+    "nakamura"
+   ],
+   "fontes": [
+    "wp-ghost-in-the-shell-personagens"
+   ]
   }
  ]
 }

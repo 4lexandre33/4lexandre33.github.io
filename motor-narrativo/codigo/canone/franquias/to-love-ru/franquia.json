@@ -7,6 +7,11 @@
    "url": "https://en.wikipedia.org/wiki/To_Love_Ru"
   },
   {
+   "id": "wp-to-love-ru-episodios",
+   "titulo": "List of To Love Ru episodes — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/List_of_To_Love_Ru_episodes"
+  },
+  {
    "id": "wp-to-love-ru-personagens",
    "titulo": "List of To Love Ru characters — Wikipedia",
    "url": "https://en.wikipedia.org/wiki/List_of_To_Love_Ru_characters"
@@ -65,19 +70,20 @@
   {
    "id": "anime-2008",
    "nome": "anime de 2008",
-   "canonicidade": "secundaria",
-   "semDivergenciaRegistrada": {
-    "fonte": "wp-to-love-ru",
-    "nota": "a fonte só registra as temporadas e episódios"
-   }
+   "canonicidade": "divergente",
+   "divergeDe": "manga",
+   "eventos": [
+    "ev-anime-2008"
+   ],
+   "nota": "a maior parte da temporada é original do anime"
   },
   {
    "id": "motto",
    "nome": "Motto To Love-Ru",
    "canonicidade": "secundaria",
    "semDivergenciaRegistrada": {
-    "fonte": "wp-to-love-ru",
-    "nota": "a fonte só registra as temporadas e episódios"
+    "fonte": "wp-to-love-ru-episodios",
+    "nota": "a partir daqui o anime segue o mangá à risca"
    }
   },
   {
@@ -85,8 +91,8 @@
    "nome": "anime de Darkness",
    "canonicidade": "secundaria",
    "semDivergenciaRegistrada": {
-    "fonte": "wp-to-love-ru",
-    "nota": "a fonte só registra as temporadas e episódios"
+    "fonte": "wp-to-love-ru-episodios",
+    "nota": "adapta a continuação Darkness; as OVAs se passam depois de Motto"
    }
   },
   {
@@ -94,8 +100,8 @@
    "nome": "OVAs",
    "canonicidade": "secundaria",
    "semDivergenciaRegistrada": {
-    "fonte": "wp-to-love-ru",
-    "nota": "a fonte só registra as temporadas e episódios"
+    "fonte": "wp-to-love-ru-episodios",
+    "nota": "histórias paralelas lançadas com volumes do mangá"
    }
   }
  ],

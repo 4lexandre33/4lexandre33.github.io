@@ -524,13 +524,13 @@
     "nome": "O Bund",
     "ancora": "obra",
     "primeiro": "Mina aparece num programa de TV e revela ao mundo que os vampiros existem",
-    "eventos": 12
+    "eventos": 13
    },
    {
     "id": "era-scarlet",
     "nome": "Scarlet Order",
     "ancora": "obra",
-    "primeiro": "as continuações retomam a história de Mina e Akira em Scarlet Order",
+    "primeiro": "Scarlet Order retoma a história depois da guerra, em torno da misteriosa pedra Baby Soul",
     "eventos": 1
    }
   ]
@@ -1002,15 +1002,15 @@
     "id": "era-nova",
     "nome": "Os Nova Clashes",
     "ancora": "antes-da-obra",
-    "primeiro": "a irmã de Kazuya, uma Pandora, morre",
-    "eventos": 1
+    "primeiro": "Kazuha Aoi, a Pandora mais forte do 8º Nova Clash, mata a mãe Orie para proteger Kazuya",
+    "eventos": 2
    },
    {
     "id": "era-genetics",
     "nome": "West Genetics",
     "ancora": "obra",
     "primeiro": "Kazuya ajuda Satellizer a vencer lutas e vira o Limiter dela",
-    "eventos": 13
+    "eventos": 22
    }
   ]
  },
@@ -1034,7 +1034,7 @@
     "nome": "Depois do Herói",
     "ancora": "obra",
     "primeiro": "cinquenta anos depois, Frieren volta e vê os Meteoros da Era com Himmel; ele morre de velhice",
-    "eventos": 21
+    "eventos": 31
    }
   ]
  },
@@ -3098,7 +3098,7 @@
     "nome": "Ye Ran",
     "ancora": "obra",
     "primeiro": "Rai acorda num prédio abandonado na Coreia do Sul",
-    "eventos": 20
+    "eventos": 30
    }
   ]
  },
@@ -3174,7 +3174,7 @@
     "nome": "A Associação de Heróis",
     "ancora": "obra",
     "primeiro": "Saitama, herói por hobby, vence tudo com um soco e se entedia",
-    "eventos": 22
+    "eventos": 27
    },
    {
     "id": "era-neo",
@@ -3604,7 +3604,7 @@
     "nome": "Tokyo Ghoul:re",
     "ancora": "obra",
     "primeiro": "Kaneki, sem memória depois de dano cerebral causado por Arima, vive como Haise Sasaki",
-    "eventos": 16
+    "eventos": 20
    }
   ]
  },

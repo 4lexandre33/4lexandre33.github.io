@@ -24,13 +24,19 @@
     {
      "rel": "avô",
      "id": "gengo"
+    },
+    {
+     "rel": "irmã",
+     "id": "kazuha"
     }
    ],
    "fontes": [
-    "wp-freezing"
+    "wp-freezing",
+    "wp-freezing-personagens"
    ],
    "tracos": [
-    "Limiter da West Genetics, cuja irmã falecida era Pandora"
+    "Limiter do primeiro ano da West Genetics, cuja irmã Kazuha era Pandora",
+    "no 13º Nova Clash passa a controlar várias Pandoras ao mesmo tempo"
    ],
    "genero": "m"
   },
@@ -56,15 +62,21 @@
      "id": "kazuya"
     },
     {
-     "rel": "irmão",
+     "rel": "meio-irmão",
      "id": "louis"
+    },
+    {
+     "rel": "pai",
+     "id": "howard"
     }
    ],
    "fontes": [
-    "wp-freezing"
+    "wp-freezing",
+    "wp-freezing-personagens"
    ],
    "tracos": [
-    "Pandora conhecida como \"Rainha Intocável\""
+    "Pandora conhecida como \"Rainha Intocável\"",
+    "a primeira do ano até perder o Carnaval"
    ],
    "genero": "f"
   },
@@ -81,62 +93,68 @@
    "poderes": [],
    "familia": [],
    "fontes": [
-    "wp-freezing"
+    "wp-freezing",
+    "wp-freezing-personagens"
    ],
    "tracos": [
+    "Pandora do segundo ano, transferida do Tibete",
     "rival de Satellizer, acha que Kazuya é sua alma gêmea"
    ],
    "genero": "f"
   },
   {
-   "id": "amelia",
-   "nome": "Amelia Evans",
-   "papel": "vilã",
+   "id": "ganessa",
+   "nome": "Ganessa Roland",
+   "papel": "rival",
    "especie": "pandora",
-   "afiliacoes": [],
-   "poderes": [
+   "afiliacoes": [
     {
-     "nome": "Estigmas",
-     "sistema": "estigmas"
+     "org": "genetics"
     }
    ],
-   "familia": [],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "limiter",
+     "id": "arthur"
+    }
+   ],
    "fontes": [
-    "wp-freezing"
+    "wp-freezing-personagens"
    ],
    "tracos": [
-    "E-Pandora que lidera a rebelião no Alasca"
+    "Pandora inglesa do segundo ano que vence Satellizer no Carnaval"
    ],
    "genero": "f"
   },
   {
-   "id": "gengo",
-   "nome": "Gengo Aoi",
+   "id": "arthur",
+   "nome": "Arthur Clipton",
    "papel": "neutro",
    "especie": "humano",
    "afiliacoes": [
     {
-     "org": "projeto-gengo"
+     "org": "genetics"
     }
    ],
    "poderes": [
     {
-     "nome": "ciência",
+     "nome": "freezing",
      "sistema": "estigmas"
     }
    ],
    "familia": [],
    "fontes": [
-    "wp-freezing"
+    "wp-freezing-personagens"
    ],
    "tracos": [
-    "avô de Kazuya, dono de um projeto de Pandoras"
+    "Limiter de Ganessa"
    ],
    "genero": "m"
   },
   {
-   "id": "kazuha",
-   "nome": "Kazuha Aoi",
+   "id": "kaho",
+   "nome": "Kaho Hiiragi",
    "papel": "neutra",
    "especie": "pandora",
    "afiliacoes": [
@@ -146,22 +164,22 @@
    ],
    "poderes": [
     {
-     "nome": "Estigmas",
+     "nome": "duas katanas",
      "sistema": "estigmas"
     }
    ],
    "familia": [],
    "fontes": [
-    "wp-freezing"
+    "wp-freezing-personagens"
    ],
    "tracos": [
-    "protagonista de Zero, no segundo ano da West Genetics"
+    "representante da turma"
    ],
    "genero": "f"
   },
   {
-   "id": "chiffon",
-   "nome": "Chiffon Fairchild",
+   "id": "audrey",
+   "nome": "Audrey Duval",
    "papel": "neutra",
    "especie": "pandora",
    "afiliacoes": [
@@ -172,12 +190,106 @@
    "poderes": [],
    "familia": [],
    "fontes": [
-    "wp-freezing"
-   ],
-   "tracos": [
-    "de First Chronicle, depois presidente do conselho estudantil"
+    "wp-freezing-personagens"
    ],
    "genero": "f"
+  },
+  {
+   "id": "aika",
+   "nome": "Aika Takeuchi",
+   "papel": "neutra",
+   "especie": "pandora",
+   "afiliacoes": [
+    {
+     "org": "genetics"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "mangual de corrente",
+     "sistema": "estigmas"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-freezing-personagens"
+   ],
+   "tracos": [
+    "Pandora japonesa do segundo ano, quinta colocada"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "tris",
+   "nome": "Tris McKenzie",
+   "papel": "neutra",
+   "especie": "pandora",
+   "afiliacoes": [
+    {
+     "org": "genetics"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-freezing-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "chiffon",
+   "nome": "Chiffon Fairchild",
+   "papel": "aliada",
+   "especie": "pandora",
+   "afiliacoes": [
+    {
+     "org": "genetics"
+    },
+    {
+     "org": "lendarias"
+    }
+   ],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "limiter",
+     "id": "yujin"
+    }
+   ],
+   "fontes": [
+    "wp-freezing",
+    "wp-freezing-personagens"
+   ],
+   "tracos": [
+    "presidente do conselho estudantil e a mais forte do terceiro ano",
+    "Pandora Lendária, morre absorvendo a explosão nuclear da Nova Amelia"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "yujin",
+   "nome": "Yujin",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "genetics"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "freezing",
+     "sistema": "estigmas"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-freezing-personagens"
+   ],
+   "tracos": [
+    "Limiter de Chiffon"
+   ],
+   "genero": "m"
   },
   {
    "id": "ticy",
@@ -189,18 +301,236 @@
      "org": "genetics"
     }
    ],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "limiter",
+     "id": "abel"
+    }
+   ],
+   "fontes": [
+    "wp-freezing",
+    "wp-freezing-personagens"
+   ],
+   "tracos": [
+    "vice-presidente do conselho, depois presidente"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "abel",
+   "nome": "Abel Rotomaster",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "genetics"
+    }
+   ],
    "poderes": [
     {
-     "nome": "Estigmas",
+     "nome": "freezing",
      "sistema": "estigmas"
     }
    ],
    "familia": [],
    "fontes": [
-    "wp-freezing"
+    "wp-freezing-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "miyabi",
+   "nome": "Miyabi Kannazuki",
+   "papel": "neutra",
+   "especie": "pandora",
+   "afiliacoes": [
+    {
+     "org": "genetics"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-freezing-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "ingrid",
+   "nome": "Ingrid Bernstein",
+   "papel": "neutra",
+   "especie": "pandora",
+   "afiliacoes": [
+    {
+     "org": "genetics"
+    }
+   ],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "limiter",
+     "id": "leo"
+    }
+   ],
+   "fontes": [
+    "wp-freezing-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "leo",
+   "nome": "Leo Bernard",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "genetics"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "freezing",
+     "sistema": "estigmas"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-freezing-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "attia",
+   "nome": "Attia Simmons",
+   "papel": "rival",
+   "especie": "pandora",
+   "afiliacoes": [
+    {
+     "org": "genetics"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-freezing-personagens"
    ],
    "tracos": [
-    "depois vice-presidente do conselho"
+    "trama contra Satellizer"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "arnett",
+   "nome": "Arnett McMillan",
+   "papel": "neutra",
+   "especie": "pandora",
+   "afiliacoes": [
+    {
+     "org": "genetics"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-freezing-personagens"
+   ],
+   "tracos": [
+    "corrompida por uma Nova, vencida por Roxanne e revivida por Windy May"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "creo",
+   "nome": "Creo Brand",
+   "papel": "neutra",
+   "especie": "pandora",
+   "afiliacoes": [
+    {
+     "org": "genetics"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-freezing",
+    "wp-freezing-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "elizabeth",
+   "nome": "Elizabeth Mably",
+   "papel": "neutra",
+   "especie": "pandora",
+   "afiliacoes": [
+    {
+     "org": "genetics"
+    }
+   ],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "limiter",
+     "id": "andrei"
+    }
+   ],
+   "fontes": [
+    "wp-freezing",
+    "wp-freezing-personagens"
+   ],
+   "tracos": [
+    "a segunda do terceiro ano"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "andrei",
+   "nome": "Andrei Francoise",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "genetics"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "freezing",
+     "sistema": "estigmas"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-freezing-personagens"
+   ],
+   "tracos": [
+    "perde a visão apoiando Elizabeth"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "margaret",
+   "nome": "Irmã Margaret",
+   "papel": "aliada",
+   "especie": "pandora",
+   "afiliacoes": [
+    {
+     "org": "genetics"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "tonfas",
+     "sistema": "estigmas"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-freezing-personagens"
+   ],
+   "tracos": [
+    "freira diretora da West Genetics, ex-Pandora da Chevalier"
    ],
    "genero": "f"
   },
@@ -217,16 +547,70 @@
    "poderes": [],
    "familia": [],
    "fontes": [
-    "wp-freezing"
+    "wp-freezing",
+    "wp-freezing-personagens"
    ],
    "tracos": [
-    "de Zero"
+    "professora de física coreana, ex-integrante da unidade Numbers"
    ],
    "genero": "f"
   },
   {
-   "id": "elize",
-   "nome": "Elize Schmitz",
+   "id": "elise",
+   "nome": "Elise Schmitz",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "genetics"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-freezing",
+    "wp-freezing-personagens"
+   ],
+   "tracos": [
+    "médica alemã e ex-Pandora que cura Pandoras"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "kazuha",
+   "nome": "Kazuha Aoi",
+   "papel": "aliada",
+   "especie": "pandora",
+   "afiliacoes": [
+    {
+     "org": "genetics"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Estigmas",
+     "sistema": "estigmas"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "irmão",
+     "id": "kazuya"
+    }
+   ],
+   "fontes": [
+    "wp-freezing",
+    "wp-freezing-personagens"
+   ],
+   "tracos": [
+    "irmã mais velha de Kazuya, a Pandora mais forte do 8º Nova Clash, protagonista de Zero",
+    "morre se sacrificando"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "marin",
+   "nome": "Marin Maxwell",
    "papel": "neutra",
    "especie": "pandora",
    "afiliacoes": [
@@ -237,48 +621,543 @@
    "poderes": [],
    "familia": [],
    "fontes": [
-    "wp-freezing"
+    "wp-freezing-personagens"
    ],
    "tracos": [
-    "companheira de Kazuha Aoi em Zero"
+    "morre lutando contra uma Nova"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "shion",
+   "nome": "Shion Nayfield",
+   "papel": "neutra",
+   "especie": "pandora",
+   "afiliacoes": [
+    {
+     "org": "genetics"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-freezing-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "cathy",
+   "nome": "Cathy Lockharte",
+   "papel": "neutra",
+   "especie": "pandora",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-freezing-personagens"
+   ],
+   "tracos": [
+    "a primeira do terceiro ano da East Genetics, depois no projeto E-Pandora"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "milena",
+   "nome": "Milena Marius",
+   "papel": "neutra",
+   "especie": "pandora",
+   "afiliacoes": [
+    {
+     "org": "chevalier"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-freezing-personagens"
+   ],
+   "tracos": [
+    "vencida por Chiffon no 10º Nova Clash"
    ],
    "genero": "f"
   },
   {
    "id": "louis",
-   "nome": "Louis",
+   "nome": "Louis el Bridget",
+   "papel": "antagonista",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "meia-irmã",
+     "id": "satellizer"
+    }
+   ],
+   "fontes": [
+    "wp-freezing",
+    "wp-freezing-personagens"
+   ],
+   "tracos": [
+    "meio-irmão de Satellizer; esfaqueado por Holly, sobrevive"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "holly",
+   "nome": "Holly Rose",
+   "papel": "neutra",
+   "especie": "pandora",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-freezing-personagens"
+   ],
+   "tracos": [
+    "a primeira do terceiro ano da Genetics UK"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "roxanne",
+   "nome": "Roxanne Elipton",
+   "papel": "neutra",
+   "especie": "pandora",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-freezing-personagens"
+   ],
+   "tracos": [
+    "virou Nova e foi revivida por Windy May"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "charles",
+   "nome": "Charles Bonaparte",
+   "papel": "neutra",
+   "especie": "pandora",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-freezing-personagens"
+   ],
+   "tracos": [
+    "perde os dois braços para Novas e tem os membros restaurados por Windy May"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "howard",
+   "nome": "Howard el Bridget",
    "papel": "neutro",
    "especie": "humano",
    "afiliacoes": [],
    "poderes": [],
    "familia": [],
    "fontes": [
-    "wp-freezing"
+    "wp-freezing-personagens"
    ],
    "tracos": [
-    "irmão de Satellizer"
+    "patriarca, dono da El Corporation"
    ],
    "genero": "m"
   },
   {
-   "id": "arcadia",
-   "nome": "Arcadia 01 (Filha de Cassandra)",
+   "id": "violet",
+   "nome": "Violet el Bridget",
    "papel": "neutra",
    "especie": "humano",
    "afiliacoes": [],
    "poderes": [],
    "familia": [],
    "fontes": [
-    "wp-freezing"
+    "wp-freezing-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "noel",
+   "nome": "Noel Alon-Grache",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-freezing-personagens"
    ],
    "tracos": [
-    "desperta da estase em resposta ao poder do irmão"
+    "mãe falecida de Satellizer"
    ],
    "genero": "f"
   },
   {
-   "id": "elizabeth",
-   "nome": "Elizabeth",
+   "id": "orie",
+   "nome": "Orie Aoi",
+   "papel": "família",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-freezing-personagens"
+   ],
+   "tracos": [
+    "mãe de Kazuya, morta por Kazuha para protegê-lo"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "ryuuichi",
+   "nome": "Ryuuichi Aoi",
+   "papel": "família",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-freezing-personagens"
+   ],
+   "tracos": [
+    "pai de Kazuya, morto"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "arcadia",
+   "nome": "Arcadia Aoi",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-freezing",
+    "wp-freezing-personagens"
+   ],
+   "tracos": [
+    "meia-irmã mais nova de Kazuya, que encerra o 13º Nova Clash"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "lucy",
+   "nome": "Lucy Renault",
+   "papel": "neutra",
+   "especie": "pandora",
+   "afiliacoes": [
+    {
+     "org": "lendarias"
+    },
+    {
+     "org": "valquirias"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-freezing-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "windy",
+   "nome": "Windy May",
+   "papel": "aliada",
+   "especie": "pandora",
+   "afiliacoes": [
+    {
+     "org": "lendarias"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "cura",
+     "sistema": "estigmas"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-freezing-personagens"
+   ],
+   "tracos": [
+    "revive e restaura Pandoras"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "cassandra",
+   "nome": "Cassandra",
+   "papel": "antagonista",
+   "especie": "pandora",
+   "afiliacoes": [
+    {
+     "org": "lendarias"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-freezing-personagens"
+   ],
+   "tracos": [
+    "tia de Kazuya, vira uma Nova N3"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "maria",
+   "nome": "Maria Lancelot",
+   "papel": "neutra",
+   "especie": "pandora",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-freezing-personagens"
+   ],
+   "tracos": [
+    "a primeira Pandora, \"Mãe de todas as Pandoras\""
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "ouka",
+   "nome": "Ouka Tenjouin",
+   "papel": "neutra",
+   "especie": "pandora",
+   "afiliacoes": [
+    {
+     "org": "valquirias"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Tachyon Accel",
+     "sistema": "estigmas"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-freezing-personagens"
+   ],
+   "tracos": [
+    "prima de Kazuya"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "petty",
+   "nome": "Petty Layner",
+   "papel": "vilã",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "busters"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-freezing-personagens"
+   ],
+   "tracos": [
+    "líder dos Busters, morta depois da segunda luta com Sawatari"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "jessica",
+   "nome": "Jessica Edwin",
+   "papel": "vilã",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "busters"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-freezing-personagens"
+   ],
+   "tracos": [
+    "transformada em Nova por Cassandra"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "isuzu",
+   "nome": "Isuzu Sawatari",
+   "papel": "vilã",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "busters"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-freezing-personagens"
+   ],
+   "tracos": [
+    "vencida por Suna Lee e capturada"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "suna",
+   "nome": "Suna Lee",
+   "papel": "aliada",
+   "especie": "pandora",
+   "afiliacoes": [
+    {
+     "org": "chevalier"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-freezing-personagens"
+   ],
+   "tracos": [
+    "tenente coreana da Chevalier, capitã do Time 13"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "scarlet",
+   "nome": "Scarlet Ohara",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "chevalier"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-freezing-personagens"
+   ],
+   "tracos": [
+    "fundadora do projeto E-Pandora"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "gengo",
+   "nome": "Gengo Aoi",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "projeto-gengo"
+    },
+    {
+     "org": "chevalier"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "ciência",
+     "sistema": "estigmas"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-freezing",
+    "wp-freezing-personagens"
+   ],
+   "tracos": [
+    "avô de Kazuya e cientista-chefe"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "marks",
+   "nome": "Marks Spencer",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "chevalier"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-freezing-personagens"
+   ],
+   "tracos": [
+    "ex-vice-diretor da Chevalier, pai adotivo de Charles, preso"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "amelia",
+   "nome": "Amelia Evans",
+   "papel": "vilã",
+   "especie": "pandora",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "Estigmas",
+     "sistema": "estigmas"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-freezing",
+    "wp-freezing-personagens"
+   ],
+   "tracos": [
+    "E-Pandora que lidera a rebelião no Alasca",
+    "vira Nova e depois assessora de Ohara"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "jina",
+   "nome": "Jina Purpleton",
+   "papel": "vilã",
+   "especie": "pandora",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-freezing-personagens"
+   ],
+   "tracos": [
+    "E-Pandora morta por Charles"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "olivia",
+   "nome": "Olivia el Bridget",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-freezing-personagens"
+   ],
+   "tracos": [
+    "madrasta de Satellizer"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "miryung",
+   "nome": "Mi-Ryung Baek",
    "papel": "neutra",
    "especie": "humano",
    "afiliacoes": [
@@ -289,24 +1168,140 @@
    "poderes": [],
    "familia": [],
    "fontes": [
-    "wp-freezing"
+    "wp-freezing-personagens"
+   ],
+   "tracos": [
+    "ex-cadete, professora de educação física"
    ],
    "genero": "f"
   },
   {
-   "id": "cleo",
-   "nome": "Cleo Brand",
+   "id": "julia",
+   "nome": "Julia Munberk",
    "papel": "neutra",
-   "especie": "humano",
+   "especie": "pandora",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-freezing-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "teslad",
+   "nome": "Teslad",
+   "papel": "neutra",
+   "especie": "pandora",
    "afiliacoes": [
     {
-     "org": "genetics"
+     "org": "lendarias"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "tonfas com lâminas que soltam ondas sônicas",
+     "sistema": "estigmas"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "irmã",
+     "id": "lucy"
+    }
+   ],
+   "fontes": [
+    "wp-freezing-personagens"
+   ],
+   "tracos": [
+    "vira Nova N3 pelo anti-freezing de Sawatari e luta contra a irmã Lucy"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "franka",
+   "nome": "Franka Porsche",
+   "papel": "neutra",
+   "especie": "pandora",
+   "afiliacoes": [
+    {
+     "org": "valquirias"
     }
    ],
    "poderes": [],
    "familia": [],
    "fontes": [
-    "wp-freezing"
+    "wp-freezing-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "christine",
+   "nome": "Christine Evora",
+   "papel": "neutra",
+   "especie": "pandora",
+   "afiliacoes": [
+    {
+     "org": "valquirias"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-freezing-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "tiziana",
+   "nome": "Tiziana Ferrari",
+   "papel": "neutra",
+   "especie": "pandora",
+   "afiliacoes": [
+    {
+     "org": "valquirias"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-freezing-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "isabella",
+   "nome": "Isabella Lucas",
+   "papel": "vilã",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "busters"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-freezing-personagens"
+   ],
+   "tracos": [
+    "foge quando Cassandra vira Nova N3"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "rattle",
+   "nome": "Rattle",
+   "papel": "neutra",
+   "especie": "pandora",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-freezing-personagens"
+   ],
+   "tracos": [
+    "E-Pandora dada como morta"
    ],
    "genero": "f"
   }

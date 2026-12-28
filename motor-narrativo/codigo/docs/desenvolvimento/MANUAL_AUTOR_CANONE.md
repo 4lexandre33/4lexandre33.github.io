@@ -119,8 +119,10 @@ Franquias que já estavam na base passam por revisão (`tests/cd/revisao.test.js
 Franquias novas seguem o roteiro de sempre, com três cuidados que apareceram aqui:
 
 - Obras com conteúdo adulto ou ecchi (To Love-Ru, Freezing, Dance in the Vampire Bund) entram só com fatos de enredo. Nada sexualizado vai para o lote.
-- Quando a fonte nomeia poucos personagens (Freezing), o mínimo de elenco da tarefa acompanha a fonte. Não se inventam nomes para completar a conta.
-- Quando a fonte não cobre o fim da obra (Noblesse a partir da temporada 6), o lote para onde a fonte para, e o relatório deixa isso registrado.
+- Quando a fonte nomeia poucos personagens, procure outra antes de baixar o mínimo de elenco. Freezing começou com 14 personagens da página da obra; com a lista de personagens da Wikipedia chegou a 62. Não se inventam nomes para completar a conta.
+- Quando a fonte não cobre o fim da obra, o lote para onde a fonte para. Noblesse ganhou as temporadas finais e o epílogo pelas páginas de personagens da wiki Fandom e por uma sinopse do epílogo; a batalha final contra Titan segue sem fonte acessível, e o relatório registra isso.
+- Toda franquia fica com três ou mais fontes, e a terceira precisa sustentar alguma coisa no lote. Listas de capítulos e de episódios costumam render eventos e notas de continuidade (em Frieren, a lista de capítulos mostrou a viagem ao passado e corrigiu a regra de tempo).
+- Quando duas fontes discordam, o evento leva `incerto` e o texto diz o que cada uma afirma (em One-Punch Man, quem derrota Orochi).
 
 O catálogo de mídias (`canone/catalogos-cd/midias.json`) lista as obras dos 38 títulos com a continuidade de cada uma. O catálogo de sistemas (`canone/catalogos-cd/sistemas.json`) liga cada sistema de poder das franquias novas à regra `fonte-do-poder`. Os dois são gerados por `tools/canone/gerar-catalogos-cd.mjs`.
 

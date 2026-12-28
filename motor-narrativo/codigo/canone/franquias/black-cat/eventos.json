@@ -461,6 +461,109 @@
    ],
    "arco": "arco-ilha",
    "lugar": "cidade"
+  },
+  {
+   "id": "ev-anime-creed",
+   "titulo": "no anime, a bala de orichalcum de Train quebra a Imagine Blade, mas as nanomáquinas mantêm Creed vivo e ele sai com Echidna",
+   "ordem": 36,
+   "era": "era-sweeper",
+   "participantes": [
+    "train",
+    "creed",
+    "echidna"
+   ],
+   "causas": [
+    "ev-invasao"
+   ],
+   "gatilhos": [
+    "o-enredo-diverge",
+    "inimigo-volta"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-black-cat-episodios"
+   ],
+   "lugar": "ilha-creed",
+   "cont": "anime"
+  },
+  {
+   "id": "ev-anime-zero",
+   "titulo": "no arco original do anime, Mason e Números e Apóstolos traidores formam os Zero Numbers, sequestram Eve e implantam nela um aparelho que apaga a personalidade",
+   "ordem": 37,
+   "era": "era-sweeper",
+   "participantes": [
+    "mason",
+    "eve"
+   ],
+   "causas": [
+    "ev-anime-creed"
+   ],
+   "gatilhos": [
+    "sequestro",
+    "traicao-da-organizacao"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-black-cat-episodios"
+   ],
+   "lugar": "cidade",
+   "cont": "anime"
+  },
+  {
+   "id": "ev-anime-eden",
+   "titulo": "Mason funde Eve à máquina gigante Eden, que solta uma chuva de nanomáquinas e põe as pessoas num sonho feliz",
+   "ordem": 38,
+   "era": "era-sweeper",
+   "participantes": [
+    "mason",
+    "eve"
+   ],
+   "causas": [
+    "ev-anime-zero"
+   ],
+   "gatilhos": [
+    "fim-do-mundo-iminente",
+    "projeto-secreto"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-black-cat-episodios"
+   ],
+   "lugar": "cidade",
+   "cont": "anime"
+  },
+  {
+   "id": "ev-anime-fim",
+   "titulo": "Creed enfrenta Mason; Train corta a ligação de Eve com Eden; os Zero Numbers morrem com a destruição de Eden e Sephiria reconstrói Chronos",
+   "ordem": 39,
+   "era": "era-sweeper",
+   "participantes": [
+    "train",
+    "sven",
+    "eve",
+    "creed",
+    "mason",
+    "sephiria"
+   ],
+   "causas": [
+    "ev-anime-eden"
+   ],
+   "gatilhos": [
+    "missao-recebida",
+    "guerra-acabou"
+   ],
+   "muda": [
+    {
+     "personagem": "mason",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-black-cat-episodios"
+   ],
+   "lugar": "cidade",
+   "cont": "anime"
   }
  ]
 }

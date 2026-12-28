@@ -7,6 +7,11 @@
    "url": "https://en.wikipedia.org/wiki/Fairy_Tail"
   },
   {
+   "id": "wp-fairy-tail-capitulos",
+   "titulo": "List of Fairy Tail chapters — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/List_of_Fairy_Tail_chapters"
+  },
+  {
    "id": "wp-fairy-tail-personagens",
    "titulo": "List of Fairy Tail characters — Wikipedia",
    "url": "https://en.wikipedia.org/wiki/List_of_Fairy_Tail_characters"
@@ -15,7 +20,7 @@
  "obras": [
   {
    "id": "manga",
-   "titulo": "Fairy Tail (mangá, 63 volumes)",
+   "titulo": "Fairy Tail (mangá, 545 capítulos em 63 volumes)",
    "tipo": "manga",
    "anos": "2006–2017",
    "cont": "manga"
@@ -40,6 +45,13 @@
    "tipo": "manga",
    "anos": "2018–",
    "cont": "cem-anos"
+  },
+  {
+   "id": "spinoffs",
+   "titulo": "Ice Trail, Blue Mistral, Fairy Girls, Gaiden, Happy's Heroic Adventure e City Hero (spin-offs)",
+   "tipo": "manga",
+   "anos": "",
+   "cont": "spinoffs"
   }
  ],
  "continuidades": [
@@ -64,6 +76,15 @@
    "semDivergenciaRegistrada": {
     "fonte": "wp-fairy-tail",
     "nota": "continuação depois do fim do mangá"
+   }
+  },
+  {
+   "id": "spinoffs",
+   "nome": "spin-offs",
+   "canonicidade": "secundaria",
+   "semDivergenciaRegistrada": {
+    "fonte": "wp-fairy-tail-capitulos",
+    "nota": "a fonte só lista os volumes dos spin-offs"
    }
   }
  ],

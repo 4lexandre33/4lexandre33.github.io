@@ -6,7 +6,7 @@ Níveis nas franquias novas do CD: A 14, B 14, C 0 de 0 com catálogo, R (12 reg
 
 Franquias da lista que já estavam na base e foram revisadas: 24; nível A (com o mínimo de 20 personagens) 22, B 24, R 24; com três ou mais fontes 24.
 
-Totais nas franquias novas: 585 personagens, 313 eventos, 47 arcos, 420 termos de glossário, 168 respostas de regras do mundo, 42 modos de entrada e 33 fontes citadas. 
+Totais nas franquias novas: 646 personagens, 361 eventos, 50 arcos, 421 termos de glossário, 168 respostas de regras do mundo, 42 modos de entrada e 49 fontes citadas. 
 
 Consistência temporal e de estado na base inteira (`tools/canone/consistencia.mjs`): 0 contradições em 111 franquias.
 
@@ -18,22 +18,24 @@ Matriz de crossover (`canone/crossover/compatibilidade-cd.json`): 111 franquias,
 
 Auditoria por revisores separados (`canone/auditoria/auditoria-cd-h01.json`): 126 afirmações de 14 franquias; confirmadas de primeira 73, parciais 51, não confirmadas 2, fonte inacessível 0; corrigidas depois 53.
 
+Afirmações novas das terceiras fontes, conferidas à parte: 19; confirmadas de primeira 14 (73.7%), corrigidas 5. Todas as franquias novas têm três ou mais fontes: sim.
+
 | Franquia | Programa | A | B | C | R | Personagens | Eventos | Termos | Continuidades |
 |---|---|---|---|---|---|---|---|---|---|
-| To Love-Ru | CD (nova) | sim | sim | — | sim | 35 | 13 | 30 | 5 |
+| To Love-Ru | CD (nova) | sim | sim | — | sim | 35 | 14 | 30 | 5 |
 | Black Lagoon | CD (nova) | sim | sim | — | sim | 33 | 32 | 30 | 3 |
-| Black Cat | CD (nova) | sim | sim | — | sim | 34 | 20 | 30 | 3 |
-| Dance in the Vampire Bund | CD (nova) | sim | sim | — | sim | 39 | 15 | 30 | 2 |
-| Ghost in the Shell | CD (nova) | sim | sim | — | sim | 31 | 19 | 30 | 6 |
+| Black Cat | CD (nova) | sim | sim | — | sim | 34 | 24 | 30 | 3 |
+| Dance in the Vampire Bund | CD (nova) | sim | sim | — | sim | 42 | 16 | 30 | 2 |
+| Ghost in the Shell | CD (nova) | sim | sim | — | sim | 32 | 22 | 30 | 6 |
 | KonoSuba | CD (nova) | sim | sim | — | sim | 35 | 18 | 30 | 2 |
-| Noblesse | CD (nova) | sim | sim | — | sim | 37 | 21 | 30 | 2 |
+| Noblesse | CD (nova) | sim | sim | — | sim | 44 | 31 | 30 | 2 |
 | DanMachi | CD (nova) | sim | sim | — | sim | 56 | 25 | 30 | 4 |
-| Tokyo Ghoul | CD (nova) | sim | sim | — | sim | 57 | 25 | 30 | 4 |
-| Frieren | CD (nova) | sim | sim | — | sim | 43 | 24 | 30 | 2 |
-| Fairy Tail | CD (nova) | sim | sim | — | sim | 67 | 32 | 30 | 3 |
-| Freezing | CD (nova) | sim | sim | — | sim | 14 | 14 | 30 | 3 |
+| Tokyo Ghoul | CD (nova) | sim | sim | — | sim | 57 | 29 | 30 | 4 |
+| Frieren | CD (nova) | sim | sim | — | sim | 45 | 34 | 30 | 2 |
+| Fairy Tail | CD (nova) | sim | sim | — | sim | 67 | 32 | 30 | 4 |
+| Freezing | CD (nova) | sim | sim | — | sim | 62 | 24 | 30 | 3 |
 | Solo Leveling | CD (nova) | sim | sim | — | sim | 37 | 25 | 30 | 3 |
-| One-Punch Man | CD (nova) | sim | sim | — | sim | 67 | 30 | 30 | 3 |
+| One-Punch Man | CD (nova) | sim | sim | — | sim | 67 | 35 | 31 | 3 |
 | Prison School | revisada | 13/14 | sim | — | sim | 16 | 31 | 30 | 3 |
 | Chobits | revisada | 13/14 | sim | — | sim | 17 | 19 | 30 | 3 |
 | Kenichi: O Discípulo Mais Forte da História | revisada | sim | sim | — | sim | 72 | 25 | 31 | 5 |

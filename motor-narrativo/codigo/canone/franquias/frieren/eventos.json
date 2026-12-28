@@ -324,8 +324,32 @@
    "lugar": "capital"
   },
   {
+   "id": "ev-granat",
+   "titulo": "no norte, o conde Granat negocia com Lügner, servo de Aura; Frieren é presa",
+   "ordem": 20.5,
+   "era": "era-depois",
+   "participantes": [
+    "granat",
+    "lugner",
+    "frieren"
+   ],
+   "causas": [
+    "ev-aura"
+   ],
+   "gatilhos": [
+    "negociacao",
+    "prisao"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-frieren-capitulos"
+   ],
+   "arco": "arco-aura",
+   "lugar": "capital"
+  },
+  {
    "id": "ev-draht",
-   "titulo": "Draht morre atacando a cela de Frieren",
+   "titulo": "presa, Frieren mata Draht e foge",
    "ordem": 23,
    "era": "era-depois",
    "participantes": [
@@ -333,10 +357,11 @@
     "frieren"
    ],
    "causas": [
-    "ev-aura"
+    "ev-granat"
    ],
    "gatilhos": [
-    "ataque-surpresa"
+    "ataque-surpresa",
+    "fuga-de-casa"
    ],
    "muda": [
     {
@@ -346,14 +371,15 @@
     }
    ],
    "fontes": [
-    "wp-frieren-personagens"
+    "wp-frieren-personagens",
+    "wp-frieren-capitulos"
    ],
    "arco": "arco-aura",
    "lugar": "capital"
   },
   {
    "id": "ev-aura-morre",
-   "titulo": "sob a ordem de Frieren, Aura se decapita",
+   "titulo": "Frieren vence Aura com a própria magia de submissão dela, e Aura se decapita sob a ordem de Frieren",
    "ordem": 24,
    "era": "era-depois",
    "participantes": [
@@ -374,7 +400,8 @@
     }
    ],
    "fontes": [
-    "wp-frieren-personagens"
+    "wp-frieren-personagens",
+    "wp-frieren-capitulos"
    ],
    "arco": "arco-aura",
    "lugar": "capital"
@@ -432,53 +459,82 @@
    "lugar": "exame"
   },
   {
-   "id": "ev-serie",
-   "titulo": "Serie, fundadora da Associação, examina os candidatos",
-   "ordem": 32,
+   "id": "ev-masmorra",
+   "titulo": "na segunda fase, numa masmorra, um demônio cria cópias dos candidatos, e os sobreviventes o vencem juntos",
+   "ordem": 31.5,
    "era": "era-depois",
    "participantes": [
-    "serie",
-    "fern"
+    "frieren",
+    "fern",
+    "denken",
+    "ubel"
    ],
    "causas": [
     "ev-candidatos"
    ],
    "gatilhos": [
-    "encontro-com-mentor"
+    "masmorra-ou-labirinto",
+    "alianca-instavel"
    ],
    "muda": [],
    "fontes": [
-    "wp-frieren-personagens"
+    "wp-frieren-capitulos"
+   ],
+   "arco": "arco-exame",
+   "lugar": "exame"
+  },
+  {
+   "id": "ev-serie",
+   "titulo": "Serie reprova Frieren e aprova Fern, a quem convida para aprendiz; Fern recusa",
+   "ordem": 32,
+   "era": "era-depois",
+   "participantes": [
+    "serie",
+    "fern",
+    "frieren"
+   ],
+   "causas": [
+    "ev-masmorra"
+   ],
+   "gatilhos": [
+    "encontro-com-mentor",
+    "exame-ou-prova"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-frieren-personagens",
+    "wp-frieren-capitulos"
    ],
    "arco": "arco-exame",
    "lugar": "exame"
   },
   {
    "id": "ev-sein",
-   "titulo": "Sein, sacerdote de aldeia, se junta ao grupo",
-   "ordem": 33,
+   "titulo": "o grupo descobre que precisa de um mago de primeira classe para entrar nas Terras do Norte e recruta o sacerdote Sein",
+   "ordem": 25,
    "era": "era-depois",
    "participantes": [
     "sein",
     "frieren"
    ],
    "causas": [
-    "ev-exame"
+    "ev-aura-morre"
    ],
    "gatilhos": [
     "recrutar-companheiro"
    ],
    "muda": [],
    "fontes": [
-    "wp-frieren-personagens"
+    "wp-frieren-personagens",
+    "wp-frieren-capitulos"
    ],
-   "arco": "arco-exame",
+   "arco": "arco-aura",
    "lugar": "capital"
   },
   {
    "id": "ev-kreis",
-   "titulo": "Sein busca o amigo de infância Kreis, desaparecido",
-   "ordem": 34,
+   "titulo": "Sein parte em busca do amigo de infância Kreis, desaparecido",
+   "ordem": 29.5,
    "era": "era-depois",
    "participantes": [
     "sein",
@@ -488,18 +544,45 @@
     "ev-sein"
    ],
    "gatilhos": [
-    "desaparecimento"
+    "desaparecimento",
+    "partida-de-alguem"
    ],
    "muda": [],
    "fontes": [
-    "wp-frieren-personagens"
+    "wp-frieren-personagens",
+    "wp-frieren-capitulos"
    ],
    "arco": "arco-exame",
    "lugar": "capital"
   },
   {
+   "id": "ev-revolte",
+   "titulo": "com Genau e Methode, o grupo derrota o General Demônio Revolte",
+   "ordem": 39,
+   "era": "era-depois",
+   "participantes": [
+    "genau",
+    "revolte",
+    "frieren",
+    "fern",
+    "stark"
+   ],
+   "causas": [
+    "ev-serie"
+   ],
+   "gatilhos": [
+    "primeira-vitoria"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-frieren-capitulos"
+   ],
+   "arco": "arco-ouro",
+   "lugar": "planalto-norte"
+  },
+  {
    "id": "ev-macht",
-   "titulo": "Macht transforma em ouro a cidade de Weise e seu senhor Glück",
+   "titulo": "Macht, demônio que servia Glück, sogro de Denken, o traiu e transformou Weise em ouro com a maldição Diagoldze",
    "ordem": 40,
    "era": "era-depois",
    "participantes": [
@@ -511,11 +594,12 @@
    ],
    "gatilhos": [
     "maldicao",
-    "quarentena-ou-cerco"
+    "traicao-do-mestre"
    ],
    "muda": [],
    "fontes": [
-    "wp-frieren-personagens"
+    "wp-frieren-personagens",
+    "wp-frieren-capitulos"
    ],
    "arco": "arco-ouro",
    "lugar": "weise"
@@ -550,8 +634,38 @@
    "lugar": "weise"
   },
   {
+   "id": "ev-solitar",
+   "titulo": "Solitär quebra a barreira, e Frieren e os outros viram ouro; Fern mata Solitär",
+   "ordem": 41.5,
+   "era": "era-depois",
+   "participantes": [
+    "solitar",
+    "fern",
+    "frieren"
+   ],
+   "causas": [
+    "ev-macht"
+   ],
+   "gatilhos": [
+    "maldicao",
+    "duelo-decisivo"
+   ],
+   "muda": [
+    {
+     "personagem": "solitar",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-frieren-capitulos"
+   ],
+   "arco": "arco-ouro",
+   "lugar": "weise"
+  },
+  {
    "id": "ev-ouro-desfeito",
-   "titulo": "Frieren desfaz o ouro e restaura Denken e Glück",
+   "titulo": "Frieren usa a última mana para desfazer a Diagoldze e restaura Denken e Glück, que depois vai a julgamento",
    "ordem": 42,
    "era": "era-depois",
    "participantes": [
@@ -567,7 +681,8 @@
    ],
    "muda": [],
    "fontes": [
-    "wp-frieren-personagens"
+    "wp-frieren-personagens",
+    "wp-frieren-capitulos"
    ],
    "arco": "arco-ouro",
    "lugar": "weise"
@@ -595,9 +710,100 @@
    "lugar": "weise"
   },
   {
+   "id": "ev-monumento",
+   "titulo": "num monumento deixado pela Deusa, a mente de Frieren é mandada décadas ao passado",
+   "ordem": 50,
+   "era": "era-depois",
+   "participantes": [
+    "frieren"
+   ],
+   "causas": [
+    "ev-ouro-desfeito"
+   ],
+   "gatilhos": [
+    "regressao-no-tempo",
+    "deus-ou-ser-superior-intervem"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-frieren-capitulos"
+   ],
+   "arco": "arco-imperio",
+   "lugar": "planalto-norte"
+  },
+  {
+   "id": "ev-grausam",
+   "titulo": "no passado, o Sábio Grausam prende o grupo numa ilusão do casamento de Himmel e Frieren; Himmel quebra a ilusão e a leva de volta ao monumento",
+   "ordem": 51,
+   "era": "era-depois",
+   "participantes": [
+    "grausam",
+    "frieren"
+   ],
+   "causas": [
+    "ev-monumento"
+   ],
+   "gatilhos": [
+    "armadilha",
+    "reencontro"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-frieren-capitulos"
+   ],
+   "arco": "arco-imperio",
+   "lugar": "planalto-norte"
+  },
+  {
+   "id": "ev-radar",
+   "titulo": "de volta ao presente, no Império, Radar ataca o grupo e é poupado",
+   "ordem": 52,
+   "era": "era-depois",
+   "participantes": [
+    "radar",
+    "frieren"
+   ],
+   "causas": [
+    "ev-grausam"
+   ],
+   "gatilhos": [
+    "ataque-surpresa"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-frieren-capitulos"
+   ],
+   "arco": "arco-imperio",
+   "lugar": "imperio"
+  },
+  {
+   "id": "ev-festival",
+   "titulo": "em Eiseberg, o grupo aceita proteger Serie no Festival da Fundação, porque o Império a caça",
+   "ordem": 53,
+   "era": "era-depois",
+   "participantes": [
+    "serie",
+    "frieren",
+    "fern"
+   ],
+   "causas": [
+    "ev-radar"
+   ],
+   "gatilhos": [
+    "pedido-de-ajuda",
+    "cacada"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-frieren-capitulos"
+   ],
+   "arco": "arco-imperio",
+   "lugar": "imperio"
+  },
+  {
    "id": "ev-imperio",
    "titulo": "no Império do Norte, Löwe, governador-geral, se revela Held dos Guerreiros das Sombras",
-   "ordem": 44,
+   "ordem": 54,
    "era": "era-depois",
    "participantes": [
     "lowe",
@@ -605,7 +811,7 @@
     "lineal"
    ],
    "causas": [
-    "ev-ouro-desfeito"
+    "ev-festival"
    ],
    "gatilhos": [
     "mascara-caida",
@@ -615,7 +821,57 @@
    "fontes": [
     "wp-frieren-personagens"
    ],
-   "arco": "arco-ouro",
+   "arco": "arco-imperio",
+   "lugar": "imperio"
+  },
+  {
+   "id": "ev-kreis-sombra",
+   "titulo": "Sein volta ao grupo e descobre que Kreis é um Guerreiro das Sombras com ordem de matar Serie",
+   "ordem": 55,
+   "era": "era-depois",
+   "participantes": [
+    "sein",
+    "kreis",
+    "serie"
+   ],
+   "causas": [
+    "ev-festival"
+   ],
+   "gatilhos": [
+    "amigo-feito-inimigo",
+    "reencontro"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-frieren-capitulos"
+   ],
+   "arco": "arco-imperio",
+   "lugar": "imperio"
+  },
+  {
+   "id": "ev-baile",
+   "titulo": "no baile, Guerreiros das Sombras, Forças Especiais Mágicas e o grupo de Serie entram numa luta de três lados",
+   "ordem": 56,
+   "era": "era-depois",
+   "participantes": [
+    "serie",
+    "kreis",
+    "frieren",
+    "fern",
+    "sein"
+   ],
+   "causas": [
+    "ev-kreis-sombra"
+   ],
+   "gatilhos": [
+    "alianca-instavel",
+    "grande-guerra-final"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-frieren-capitulos"
+   ],
+   "arco": "arco-imperio",
    "lugar": "imperio"
   }
  ]

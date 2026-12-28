@@ -4,6 +4,10 @@
 
 Às vezes o motor escrevia frases certinhas na gramática e estranhas no sentido: alguém "tateando os telhados", alguém que desistia de um gesto porque "os telhados pingaram", alguém que "pisava no tapete sem que ninguém mandasse". Agora essas frases são barradas antes de entrar no livro, e o motor escreve outra no lugar. A avaliação automática não mudou de forma clara, porque ela mede a forma do texto, e o problema aqui era de sentido.
 
+## 2026-12-28 · v5.96.0 · Terceira fonte nas franquias novas
+
+As franquias novas da lista de 38 agora têm três ou mais fontes. Freezing passou de 14 para 62 personagens, e Noblesse ganhou as temporadas finais e o epílogo. Black Cat, Ghost in the Shell, Tokyo Ghoul, Frieren e as outras ganharam eventos e notas de continuidade tirados das fontes novas. Em Frieren, isso corrigiu uma regra do mundo: há, sim, uma viagem ao passado.
+
 ## 2026-12-28 · v5.95.0 · Programa CD: a lista de 38 animes
 
 Dos 38 animes da lista, 24 já estavam na base e foram revisados, com fontes e obras que faltavam. Os outros 14 entraram completos: To Love-Ru, Black Lagoon, Black Cat, Dance in the Vampire Bund, Ghost in the Shell, KonoSuba, Noblesse, DanMachi, Tokyo Ghoul, Frieren, Fairy Tail, Freezing, Solo Leveling e One-Punch Man. A base chega a 111 franquias. Três revisores conferiram 126 afirmações; 57,9% bateram de primeira, e o resto foi corrigido.

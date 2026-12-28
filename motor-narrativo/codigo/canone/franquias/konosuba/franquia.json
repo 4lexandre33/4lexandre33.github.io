@@ -7,6 +7,11 @@
    "url": "https://en.wikipedia.org/wiki/KonoSuba"
   },
   {
+   "id": "wp-konosuba-episodios",
+   "titulo": "List of KonoSuba episodes — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/List_of_KonoSuba_episodes"
+  },
+  {
    "id": "wp-konosuba-personagens",
    "titulo": "List of KonoSuba characters — Wikipedia",
    "url": "https://en.wikipedia.org/wiki/List_of_KonoSuba_characters"
@@ -60,8 +65,8 @@
    "nome": "anime e filme",
    "canonicidade": "secundaria",
    "semDivergenciaRegistrada": {
-    "fonte": "wp-konosuba",
-    "nota": "o anime adapta as light novels"
+    "fonte": "wp-konosuba-episodios",
+    "nota": "as temporadas 1 e 2 adaptam os volumes 1 a 4, o filme Legend of Crimson o volume 5, a temporada 3 os volumes 6 e 7, e Explosion a trilogia derivada; uma quarta temporada foi anunciada em 2026"
    }
   }
  ],

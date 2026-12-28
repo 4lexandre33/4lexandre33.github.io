@@ -26,8 +26,10 @@
     "ev-aura",
     "ev-lugner",
     "ev-linie",
+    "ev-granat",
     "ev-draht",
-    "ev-aura-morre"
+    "ev-aura-morre",
+    "ev-sein"
    ],
    "fontes": [
     "wp-frieren-personagens"
@@ -41,8 +43,8 @@
    "eventos": [
     "ev-exame",
     "ev-candidatos",
+    "ev-masmorra",
     "ev-serie",
-    "ev-sein",
     "ev-kreis"
    ],
    "fontes": [
@@ -55,11 +57,30 @@
    "ordem": 4,
    "obra": "manga",
    "eventos": [
+    "ev-revolte",
     "ev-macht",
     "ev-denken",
+    "ev-solitar",
     "ev-ouro-desfeito",
-    "ev-lekture",
-    "ev-imperio"
+    "ev-lekture"
+   ],
+   "fontes": [
+    "wp-frieren-personagens"
+   ]
+  },
+  {
+   "id": "arco-imperio",
+   "nome": "O passado e o Império do Norte",
+   "ordem": 5,
+   "obra": "manga",
+   "eventos": [
+    "ev-monumento",
+    "ev-grausam",
+    "ev-radar",
+    "ev-festival",
+    "ev-imperio",
+    "ev-kreis-sombra",
+    "ev-baile"
    ],
    "fontes": [
     "wp-frieren-personagens"

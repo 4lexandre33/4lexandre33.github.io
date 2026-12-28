@@ -4,6 +4,7 @@ import sys, os; sys.path.insert(0, os.path.dirname(__file__)); from _base import
 W='wp-vampire-bund'; PL='wp-vampire-bund-personagens'
 L=Lote('dance-in-the-vampire-bund','vampirismo',PL)
 L.src(W,'Dance in the Vampire Bund — Wikipedia','https://en.wikipedia.org/wiki/Dance_in_the_Vampire_Bund')
+JW='jawp-vampire-bund'; L.src(JW,'ダンス イン ザ ヴァンパイアバンド — Wikipedia (japonês)','https://ja.wikipedia.org/wiki/ダンス_イン_ザ_ヴァンパイアバンド')
 L.src(PL,'List of Dance in the Vampire Bund characters — Wikipedia','https://en.wikipedia.org/wiki/List_of_Dance_in_the_Vampire_Bund_characters')
 L.era('era-oculta','Os vampiros ocultos','antes-da-obra',1,'os vampiros vivem escondidos da humanidade, governados pela linhagem real de Mina Tepes',[W,PL])
 L.era('era-bund','O Bund','obra',2,'Mina revela os vampiros ao mundo e cria o Bund, um território autônomo na baía de Tóquio',W)
@@ -14,7 +15,7 @@ for i,n,d in [('humano','humano',None),('vampiro','vampiro',None),('lobisomem','
 L.sis('vampirismo','vampirismo','sangue',['os vampiros bebem sangue e têm força e longevidade','os lobisomens servem a família real','Mina é a única que pode gerar herdeiros reais'],['a luz e a linhagem limitam os vampiros, conforme a obra'],['vampiro','lobisomem','Beowulf'],[W,PL])
 for i,n in [('bund-l','o Bund (ilha artificial na baía de Tóquio)'),('escola','a escola de Akira'),('toquio','Tóquio'),('europa','a Europa'),('palacio','o palácio de Mina')]: L.lugar(i,n,None,f=[W,PL])
 for i,n,lid in [('realeza','família real de Mina',['mina']),('beowulf','Beowulf (guarda lobisomem)',['wolfgang']),('tres-clas','os Três Clãs',['rozenmann','ivanovic','li']),('governo','governo japonês',[]),('anti-vampiros','os grupos antivampiro',[])]: L.org(i,n,None,lid,PL)
-L.fem=set('mina yuki vera nanami lucretia hysterica katie angie camille josee nicole tatiana nelly nella nero mei-ren'.split())
+L.fem=set('mina yuki vera nanami lucretia hysterica katie angie camille josee nicole tatiana nelly nella nero mei-ren kurara anna'.split())
 p=L.p
 p('mina','Mina Tepes','protagonista',['realeza'],['vampirismo real','comando'],[('servo','akira')],tracos=['rainha dos vampiros, de aparência infantil','cria o Bund'],esp='vampiro',f=[W,PL])
 p('akira','Akira Kaburagi Regendorf','protagonista',['beowulf'],['transformação em lobo'],[('senhora','mina')],tracos=['lobisomem e guardião de Mina, que esqueceu o passado'],esp='lobisomem',f=[W,PL])
@@ -36,6 +37,7 @@ p('josee','Josée Reiko Gotoh','neutra',[],[],tracos=['conselheira, parceira de 
 p('juneau','Juneau Dermailles','antagonista',[],[],[('herdeiro','jean')],tracos=['nobre hostil aos lobisomens'],esp='vampiro',f=PL)
 p('jean','Jean Marais Dermailles','vilão',[],[],tracos=['herdeiro de Juneau, por trás dos ataques à escola'],esp='vampiro',f=PL)
 p('tatiana','Tatiana','neutra',['beowulf'],[],tracos=['a única lobisomem mulher conhecida'],esp='lobisomem',f=PL)
+p('jiji','Jiji','neutro',[],[],tracos=['criança sem presas que vive no Bund'],f=JW); p('kurara','Kurara','neutra',[],[],f=JW); p('anna','Anna','aliada',[],[],tracos=['vampira sem presas do lado de Mina, irmã adotiva de Jiji e Kurara, colega de Akira e Mina'],f=JW)
 p('nelly','Nelly','neutra',['realeza'],[],tracos=['criada'],f=PL); p('nella','Nella','neutra',['realeza'],[],tracos=['criada'],f=PL); p('nero','Nero','neutra',['realeza'],[],tracos=['criada'],f=PL)
 p('hirai','Seiichi Hirai','neutro',[],[],tracos=['ator vampiro, só do anime'],esp='vampiro',f=PL); p('tsuchigumo','Tsuchigumo','vilão',[],[],tracos=['vampiro que ataca Mina, só do anime'],esp='vampiro',f=PL); p('saijo','Takashi Saijō','vilão',[],[],tracos=['aliado de Jean, só do anime'],f=PL); p('mei-ren','Mei Ren','vilã',[],['forma de gato'],tracos=['só do anime'],f=PL)
 for a,(i,n) in enumerate([('arco-bund','A fundação do Bund'),('arco-tres-clas','Os Três Clãs')]): L.arco(i,n,a+1,'manga',[],f=W)
@@ -50,11 +52,12 @@ ev('ev-nicole','a repórter Nicole Edelman vira terrorista suicida e é morta po
 ev('ev-hysterica','Vera mata a vampira Hysterica',15,'era-bund','arco-bund',['vera','hysterica'],'bund-l',causas=['ev-antivampiros'],muda=[('hysterica','vivo',False)],gat=['duelo-decisivo'],f=PL)
 ev('ev-clas','os Três Clãs se opõem a Mina e disputam o poder entre os vampiros',20,'era-bund','arco-tres-clas',['rozenmann','ivanovic','li','mina'],'bund-l',causas=['ev-divida'],gat=['clas-inimigos','eleicao-ou-sucessao'],f=PL)
 ev('ev-impostora','Katie Maurice, uma impostora, se faz passar por Mina e toma o trono, que Mina depois recupera',21,'era-bund','arco-tres-clas',['katie','mina'],'bund-l',causas=['ev-clas'],gat=['espiao-no-grupo','mascara-caida'],f=PL)
+ev('ev-telomere','a primeira parte termina com a líder da Telomere, sósia de Mina que se dizia a verdadeira, rechaçada por Mina e Akira, num fim só provisório do conflito',25,'era-bund','arco-tres-clas',['mina','akira','angie'],'bund-l',causas=['ev-impostora'],gat=['identidade-do-vilao','primeira-vitoria'],f=JW)
 ev('ev-jean','Jean Marais Dermailles, por trás dos ataques à escola, é morto por Mina',22,'era-bund','arco-tres-clas',['jean','mina'],'bund-l',causas=['ev-clas'],muda=[('jean','vivo',False)],gat=['duelo-decisivo'],f=PL)
 ev('ev-memoria','Akira se lembra de que é lobisomem ao lutar contra Tsuchigumo',23,'era-bund','arco-tres-clas',['akira','mina'],'bund-l',causas=['ev-akira'],gat=['memorias-de-outra-vida','reencontro'],f=PL)
 ev('ev-guerra','a guerra entre os vampiros fiéis a Mina e os Três Clãs decide o futuro do Bund',24,'era-bund','arco-tres-clas',['mina','akira','vera'],'bund-l',causas=['ev-clas','ev-memoria'],gat=['grande-guerra-final'],f=W)
 ev('ev-jean-anime','no anime, Jean é morto por Akira, não por Mina',21,'era-bund','arco-tres-clas',['jean','akira'],'escola',causas=['ev-clas'],cont='anime',gat=['duelo-decisivo'],f=PL)
-ev('ev-scarlet','as continuações retomam a história de Mina e Akira em Scarlet Order',30,'era-scarlet',None,['mina','akira'],'bund-l',causas=['ev-guerra'],gat=['era-mudou'],f=W)
+ev('ev-scarlet','Scarlet Order retoma a história depois da guerra, em torno da misteriosa pedra Baby Soul',30,'era-scarlet',None,['mina','akira'],'bund-l',causas=['ev-guerra'],gat=['era-mudou'],f=W)
 g=L.gat
 g('rainha-revelada','a rainha revelada',3,'a soberana oculta de uma raça escondida aparece em público e anuncia ao mundo que ela existe',['revelacao','verdade-do-mundo'],['ev-revelacao'])
 g('territorio-comprado','o território comprado',3,'uma raça compra um pedaço de um país pagando sua dívida e funda nele um enclave autônomo',['negociacao','ascensao-ao-poder'],['ev-divida'])
@@ -87,5 +90,5 @@ L.gravar({"id":"dance-in-the-vampire-bund","formato":1,"nome":"Dance in the Vamp
  "obras":[{"id":"manga","titulo":"Dance in the Vampire Bund (mangá, 14 volumes)","tipo":"manga","anos":"2005–2012","cont":"manga"},{"id":"spinoffs","titulo":"Dive e Memories of Sledgehammer","tipo":"manga","anos":"2010–2012","cont":"manga"},
   {"id":"scarlet","titulo":"Dance in the Vampire Bund II: Scarlet Order (4 volumes)","tipo":"manga","anos":"2013–2015","cont":"manga"},{"id":"age","titulo":"Dance in the Vampire Bund: Age of Scarlet Order","tipo":"manga","anos":"2018–","cont":"manga"},
   {"id":"anime","titulo":"Dance in the Vampire Bund (anime da Shaft, 12 episódios)","tipo":"anime","anos":"2010","cont":"anime"}],
- "continuidades":[{"id":"manga","nome":"mangá e continuações","canonicidade":"principal"},{"id":"anime","nome":"anime da Shaft","canonicidade":"divergente","divergeDe":"manga","eventos":["ev-jean-anime"],"nota":"no anime Jean é morto por Akira, e há personagens só do anime"}],
- "referencias":{"arcos":["A fundação do Bund","Os Três Clãs"],"fonte":W,"personagensNomeados":39,"personagensNomeadosNota":"o elenco da lista de personagens da Wikipedia"}})
+ "continuidades":[{"id":"manga","nome":"mangá e continuações","canonicidade":"principal"},{"id":"anime","nome":"anime da Shaft","canonicidade":"divergente","divergeDe":"manga","eventos":["ev-jean-anime"],"nota":"no anime Akira está sem memória desde uma missão um ano antes, o primeiro episódio é original, Jean é morto por Akira e há personagens só do anime","fonteNota":"jawp-vampire-bund"}],
+ "referencias":{"arcos":["A fundação do Bund","Os Três Clãs"],"fonte":W,"personagensNomeados":42,"personagensNomeadosNota":"o elenco da lista de personagens da Wikipedia"}})

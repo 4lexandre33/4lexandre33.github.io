@@ -4,6 +4,19 @@
   {
    "franquia": "to-love-ru",
    "modulo": "eventos",
+   "id": "ev-anime-2008",
+   "afirmacao": "a primeira temporada do anime, de 2008, conta sobretudo histórias originais em vez de adaptar o mangá",
+   "fontes": [
+    {
+     "id": "wp-to-love-ru-episodios",
+     "titulo": "List of To Love Ru episodes — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_To_Love_Ru_episodes"
+    }
+   ]
+  },
+  {
+   "franquia": "to-love-ru",
+   "modulo": "eventos",
    "id": "ev-irmas",
    "afirmacao": "Nana e Momo, irmãs mais novas de Lala, vêm morar na casa de Rito",
    "fontes": [
@@ -20,24 +33,6 @@
    "id": "ev-run-ren",
    "afirmacao": "Run e Ren se separam em dois corpos",
    "fontes": [
-    {
-     "id": "wp-to-love-ru-personagens",
-     "titulo": "List of To Love Ru characters — Wikipedia",
-     "url": "https://en.wikipedia.org/wiki/List_of_To_Love_Ru_characters"
-    }
-   ]
-  },
-  {
-   "franquia": "to-love-ru",
-   "modulo": "eventos",
-   "id": "ev-zastin",
-   "afirmacao": "o rei quer Lala de volta para casar com um pretendente; Zastin, comandante da guarda, acaba apoiando o noivado",
-   "fontes": [
-    {
-     "id": "wp-to-love-ru",
-     "titulo": "To Love Ru — Wikipedia",
-     "url": "https://en.wikipedia.org/wiki/To_Love_Ru"
-    },
     {
      "id": "wp-to-love-ru-personagens",
      "titulo": "List of To Love Ru characters — Wikipedia",
@@ -437,21 +432,21 @@
   {
    "franquia": "dance-in-the-vampire-bund",
    "modulo": "personagens",
-   "id": "hysterica",
-   "afirmacao": "Hysterica (Francesca) · vilã",
+   "id": "anna",
+   "afirmacao": "Anna · aliada",
    "fontes": [
     {
-     "id": "wp-vampire-bund-personagens",
-     "titulo": "List of Dance in the Vampire Bund characters — Wikipedia",
-     "url": "https://en.wikipedia.org/wiki/List_of_Dance_in_the_Vampire_Bund_characters"
+     "id": "jawp-vampire-bund",
+     "titulo": "ダンス イン ザ ヴァンパイアバンド — Wikipedia (japonês)",
+     "url": "https://ja.wikipedia.org/wiki/ダンス_イン_ザ_ヴァンパイアバンド"
     }
    ]
   },
   {
    "franquia": "dance-in-the-vampire-bund",
    "modulo": "personagens",
-   "id": "seiji",
-   "afirmacao": "Seiji Hama · neutro · forma de gato",
+   "id": "hysterica",
+   "afirmacao": "Hysterica (Francesca) · vilã",
    "fontes": [
     {
      "id": "wp-vampire-bund-personagens",
@@ -515,21 +510,21 @@
   {
    "franquia": "ghost-in-the-shell",
    "modulo": "eventos",
-   "id": "ev-tachikoma-sac",
-   "afirmacao": "os Tachikomas aparentemente são destruídos no fim de 2nd GIG; Max e Musashi voltam em SSS",
+   "id": "ev-filme-diplomata",
+   "afirmacao": "no filme de 1995, Motoko assassina um diplomata estrangeiro a pedido de Nakamura, da Seção 6, para impedir a deserção de um programador",
    "fontes": [
     {
-     "id": "wp-ghost-in-the-shell-personagens",
-     "titulo": "List of Ghost in the Shell characters — Wikipedia",
-     "url": "https://en.wikipedia.org/wiki/List_of_Ghost_in_the_Shell_characters"
+     "id": "wp-ghost-in-the-shell-1995",
+     "titulo": "Ghost in the Shell (1995 film) — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Ghost_in_the_Shell_(1995_film)"
     }
    ]
   },
   {
    "franquia": "ghost-in-the-shell",
    "modulo": "eventos",
-   "id": "ev-risonho",
-   "afirmacao": "em Stand Alone Complex, o hacker anticorporativo Homem Risonho expõe uma conspiração de corporações e do governo",
+   "id": "ev-tachikoma-sac",
+   "afirmacao": "os Tachikomas aparentemente são destruídos no fim de 2nd GIG; Max e Musashi voltam em SSS",
    "fontes": [
     {
      "id": "wp-ghost-in-the-shell-personagens",
@@ -736,6 +731,19 @@
   {
    "franquia": "noblesse",
    "modulo": "eventos",
+   "id": "ev-titan",
+   "afirmacao": "Ignes cria Titan com dados de experimentos em nobres, humanos e lobisomens; Lunark e Muzaka vão com Rai e Frankenstein ao covil dos lobisomens, e Muzaka vem enfrentar Maduke",
+   "fontes": [
+    {
+     "id": "fandom-noblesse-rai",
+     "titulo": "Cadis Etrama Di Raizel — Noblesse Wiki",
+     "url": "https://noblesse.fandom.com/wiki/Cadis_Etrama_Di_Raizel"
+    }
+   ]
+  },
+  {
+   "franquia": "noblesse",
+   "modulo": "eventos",
    "id": "ev-m24-espiao",
    "afirmacao": "um novo M-24 se abriga na casa de Frankenstein e se revela espião-assassino de Crombel",
    "fontes": [
@@ -756,19 +764,6 @@
      "id": "wp-noblesse",
      "titulo": "Noblesse (manhwa) — Wikipedia",
      "url": "https://en.wikipedia.org/wiki/Noblesse_(manhwa)"
-    }
-   ]
-  },
-  {
-   "franquia": "noblesse",
-   "modulo": "eventos",
-   "id": "ev-duelo",
-   "afirmacao": "Rai é ferido num duelo com Muzaka, senhor dos lobisomens, e cai num sono de 820 anos",
-   "fontes": [
-    {
-     "id": "tvtropes-noblesse",
-     "titulo": "Noblesse — TV Tropes (personagens)",
-     "url": "https://tvtropes.org/pmwiki/pmwiki.php/Characters/NoblesseProtagonists"
     }
    ]
   },
@@ -1131,25 +1126,30 @@
    "franquia": "frieren",
    "modulo": "eventos",
    "id": "ev-sein",
-   "afirmacao": "Sein, sacerdote de aldeia, se junta ao grupo",
+   "afirmacao": "o grupo descobre que precisa de um mago de primeira classe para entrar nas Terras do Norte e recruta o sacerdote Sein",
    "fontes": [
     {
      "id": "wp-frieren-personagens",
      "titulo": "List of Frieren characters — Wikipedia",
      "url": "https://en.wikipedia.org/wiki/List_of_Frieren_characters"
+    },
+    {
+     "id": "wp-frieren-capitulos",
+     "titulo": "List of Frieren chapters — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_Frieren_chapters"
     }
    ]
   },
   {
    "franquia": "frieren",
    "modulo": "eventos",
-   "id": "ev-imperio",
-   "afirmacao": "no Império do Norte, Löwe, governador-geral, se revela Held dos Guerreiros das Sombras",
+   "id": "ev-solitar",
+   "afirmacao": "Solitär quebra a barreira, e Frieren e os outros viram ouro; Fern mata Solitär",
    "fontes": [
     {
-     "id": "wp-frieren-personagens",
-     "titulo": "List of Frieren characters — Wikipedia",
-     "url": "https://en.wikipedia.org/wiki/List_of_Frieren_characters"
+     "id": "wp-frieren-capitulos",
+     "titulo": "List of Frieren chapters — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_Frieren_chapters"
     }
    ]
   },
@@ -1374,6 +1374,19 @@
   {
    "franquia": "freezing",
    "modulo": "eventos",
+   "id": "ev-windy",
+   "afirmacao": "Windy May revive Arnett e Roxanne, que tinham sido corrompidas ou convertidas em Nova, e restaura os membros de Charles",
+   "fontes": [
+    {
+     "id": "wp-freezing-personagens",
+     "titulo": "List of Freezing characters — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_Freezing_characters"
+    }
+   ]
+  },
+  {
+   "franquia": "freezing",
+   "modulo": "eventos",
    "id": "ev-freezing",
    "afirmacao": "o poder de freezing de Kazuya derrota as Pandoras Lendárias transformadas",
    "fontes": [
@@ -1386,53 +1399,40 @@
   },
   {
    "franquia": "freezing",
-   "modulo": "eventos",
-   "id": "ev-nova-lab",
-   "afirmacao": "Novas atacam o laboratório subterrâneo da escola e a rivalidade é posta de lado",
+   "modulo": "personagens",
+   "id": "aika",
+   "afirmacao": "Aika Takeuchi · neutra · mangual de corrente",
    "fontes": [
     {
-     "id": "wp-freezing",
-     "titulo": "Freezing (manga) — Wikipedia",
-     "url": "https://en.wikipedia.org/wiki/Freezing_(manga)"
+     "id": "wp-freezing-personagens",
+     "titulo": "List of Freezing characters — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_Freezing_characters"
     }
    ]
   },
   {
    "franquia": "freezing",
    "modulo": "personagens",
-   "id": "chiffon",
-   "afirmacao": "Chiffon Fairchild · neutra",
+   "id": "teslad",
+   "afirmacao": "Teslad · neutra · tonfas com lâminas que soltam ondas sônicas",
    "fontes": [
     {
-     "id": "wp-freezing",
-     "titulo": "Freezing (manga) — Wikipedia",
-     "url": "https://en.wikipedia.org/wiki/Freezing_(manga)"
+     "id": "wp-freezing-personagens",
+     "titulo": "List of Freezing characters — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_Freezing_characters"
     }
    ]
   },
   {
    "franquia": "freezing",
    "modulo": "personagens",
-   "id": "rana",
-   "afirmacao": "Rana Linchen · rival",
+   "id": "margaret",
+   "afirmacao": "Irmã Margaret · aliada · tonfas",
    "fontes": [
     {
-     "id": "wp-freezing",
-     "titulo": "Freezing (manga) — Wikipedia",
-     "url": "https://en.wikipedia.org/wiki/Freezing_(manga)"
-    }
-   ]
-  },
-  {
-   "franquia": "freezing",
-   "modulo": "personagens",
-   "id": "elize",
-   "afirmacao": "Elize Schmitz · neutra",
-   "fontes": [
-    {
-     "id": "wp-freezing",
-     "titulo": "Freezing (manga) — Wikipedia",
-     "url": "https://en.wikipedia.org/wiki/Freezing_(manga)"
+     "id": "wp-freezing-personagens",
+     "titulo": "List of Freezing characters — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_Freezing_characters"
     }
    ]
   },
@@ -1611,12 +1611,17 @@
    "franquia": "one-punch-man",
    "modulo": "eventos",
    "id": "ev-ninho",
-   "afirmacao": "os heróis da Associação invadem a sede da Associação de Monstros; Tatsumaki mata Orochi",
+   "afirmacao": "os heróis de classe S invadem o covil da Associação de Monstros e Orochi cai; a lista de personagens diz que Tatsumaki o mata, a lista de capítulos diz que Saitama o derrota",
    "fontes": [
     {
      "id": "wp-one-punch-man-personagens",
      "titulo": "List of One-Punch Man characters — Wikipedia",
      "url": "https://en.wikipedia.org/wiki/List_of_One-Punch_Man_characters"
+    },
+    {
+     "id": "wp-one-punch-man-capitulos",
+     "titulo": "List of One-Punch Man chapters — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_One-Punch_Man_chapters"
     }
    ]
   },

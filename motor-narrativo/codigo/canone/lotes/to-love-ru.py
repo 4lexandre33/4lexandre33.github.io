@@ -4,6 +4,7 @@ import sys, os; sys.path.insert(0, os.path.dirname(__file__)); from _base import
 W='wp-to-love-ru'; PL='wp-to-love-ru-personagens'
 L=Lote('to-love-ru','invencoes',PL)
 L.src(W,'To Love Ru — Wikipedia','https://en.wikipedia.org/wiki/To_Love_Ru')
+EP='wp-to-love-ru-episodios'; L.src(EP,'List of To Love Ru episodes — Wikipedia','https://en.wikipedia.org/wiki/List_of_To_Love_Ru_episodes')
 L.src(PL,'List of To Love Ru characters — Wikipedia','https://en.wikipedia.org/wiki/List_of_To_Love_Ru_characters')
 L.era('era-guerras','As guerras galácticas','antes-da-obra',1,'Gid Lucion Deviluke vence as guerras galácticas e encolhe ao tamanho de um bebê depois delas',PL)
 L.era('era-to-love-ru','To Love-Ru','obra',2,'o mangá de 2006 a 2009: Lala chega à Terra e fica noiva de Rito por acidente',W)
@@ -45,11 +46,12 @@ ev('ev-yami','Lacospo, pretendente de Gaama, contrata a assassina Golden Darknes
 ev('ev-tearju','Ryouko traz para a Terra Tearju, a cientista que criou Golden Darkness',14,'era-to-love-ru','arco-noivado',['ryouko','tearju','yami'],'clinica',causas=['ev-yami'],gat=['verdadeira-origem','reencontro'],f=PL)
 ev('ev-irmas','Nana e Momo, irmãs mais novas de Lala, vêm morar na casa de Rito',15,'era-to-love-ru','arco-noivado',['nana','momo','rito'],'casa-yuki',causas=['ev-lala-chega'],gat=['estrangeiro-chega'],f=W)
 ev('ev-fim-1','o primeiro mangá termina com Rito percebendo que ama Haruna, sem fazer uma escolha formal',16,'era-to-love-ru','arco-noivado',['rito','haruna','lala'],'sainan',causas=['ev-pretendentes'],gat=['declaracao','amadurecimento'],f=W)
-ev('ev-plano-momo','em Darkness, Momo arma o plano de um harém em torno de Rito',20,'era-darkness','arco-darkness',['momo','rito'],'casa-yuki',causas=['ev-fim-1','ev-irmas'],gat=['competicao-de-amor'],f=[W,PL])
+ev('ev-plano-momo','em Darkness, Momo arma o plano de um harém em torno de Rito',20,'era-darkness','arco-darkness',['momo','rito'],'casa-yuki',causas=['ev-fim-1','ev-irmas'],gat=['competicao-de-amor'],f=[W,PL,EP])
 ev('ev-mea','Mea Kurosaki, "irmã" de Yami e arma viva, entra no Sainan; sem saber, ela hospeda Nemesis',21,'era-darkness','arco-darkness',['mea','yami','nemesis'],'sainan',causas=['ev-yami'],gat=['espiao-no-grupo','segredo-guardado'],f=PL)
 ev('ev-nemesis','Nemesis, entidade de matéria escura que se funde com hospedeiros, é ferida de morte por Gid e passa a viver no corpo de Rito',22,'era-darkness','arco-darkness',['nemesis','gid','rito'],None,causas=['ev-mea'],gat=['mudanca-de-corpo','derrota-esmagadora'],f=PL)
 ev('ev-run-ren','Run e Ren se separam em dois corpos',23,'era-darkness','arco-darkness',['run'],None,causas=['ev-plano-momo'],gat=['transformacao'],f=PL)
 ev('ev-fim-darkness','Darkness termina como uma pausa no caminho, deixando aberto o que vem depois',24,'era-darkness','arco-darkness',['rito','momo','yami'],'sainan',causas=['ev-nemesis','ev-run-ren'],gat=['misterio'],f=W)
+ev('ev-anime-2008','a primeira temporada do anime, de 2008, conta sobretudo histórias originais em vez de adaptar o mangá',30,'era-to-love-ru',None,['rito','lala'],'sainan',cont='anime-2008',gat=['o-enredo-diverge'],f=EP)
 g=L.gat
 g('noiva-por-acidente','a noiva por acidente',3,'um garoto comum fica noivo de uma princesa alienígena sem querer, e o casamento vira assunto de Estado galáctico',['estrangeiro-chega','competicao-de-amor'],['ev-lala-chega','ev-zastin'])
 g('assassina-que-fica','a assassina que fica',3,'a matadora contratada para eliminar o herói desiste do trabalho e passa a morar na cidade dele',['alvo-com-recompensa','aliado-improvavel'],['ev-yami'])
@@ -83,5 +85,5 @@ L.gravar({"id":"to-love-ru","formato":1,"nome":"To Love-Ru","criadores":["Saki H
  "obras":[{"id":"manga","titulo":"To Love-Ru (mangá, 18 volumes)","tipo":"manga","anos":"2006–2009","cont":"manga"},{"id":"darkness","titulo":"To Love-Ru Darkness (mangá, 18 volumes)","tipo":"manga","anos":"2010–2017","cont":"manga"},
   {"id":"anime-2008","titulo":"To Love-Ru (anime, 26 episódios)","tipo":"anime","anos":"2008","cont":"anime-2008"},{"id":"motto","titulo":"Motto To Love-Ru","tipo":"anime","anos":"2010","cont":"motto"},
   {"id":"darkness-anime","titulo":"To Love-Ru Darkness e Darkness 2nd (anime)","tipo":"anime","anos":"2012–2015","cont":"darkness-anime"},{"id":"ovas","titulo":"OVAs de To Love-Ru e Darkness","tipo":"anime","anos":"2009–2017","cont":"ovas"}],
- "continuidades":[{"id":"manga","nome":"mangá (To Love-Ru e Darkness)","canonicidade":"principal"}]+[{"id":c,"nome":n,"canonicidade":"secundaria","semDivergenciaRegistrada":{"fonte":W,"nota":"a fonte só registra as temporadas e episódios"}} for c,n in [('anime-2008','anime de 2008'),('motto','Motto To Love-Ru'),('darkness-anime','anime de Darkness'),('ovas','OVAs')]],
+ "continuidades":[{"id":"manga","nome":"mangá (To Love-Ru e Darkness)","canonicidade":"principal"}]+[{"id":"anime-2008","nome":"anime de 2008","canonicidade":"divergente","divergeDe":"manga","eventos":["ev-anime-2008"],"nota":"a maior parte da temporada é original do anime"}]+[{"id":c,"nome":n,"canonicidade":"secundaria","semDivergenciaRegistrada":{"fonte":EP,"nota":nota}} for c,n,nota in [('motto','Motto To Love-Ru','a partir daqui o anime segue o mangá à risca'),('darkness-anime','anime de Darkness','adapta a continuação Darkness; as OVAs se passam depois de Motto'),('ovas','OVAs','histórias paralelas lançadas com volumes do mangá')]],
  "referencias":{"arcos":["O noivado acidental","O arco da Darkness"],"fonte":W,"personagensNomeados":35,"personagensNomeadosNota":"o elenco da lista de personagens da Wikipedia"}})

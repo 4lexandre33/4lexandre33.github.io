@@ -2,13 +2,13 @@
 
 Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/desenvolvimento/gerar-grafo-markdown.mjs`. Não edite à mão: mude o grafo com as ferramentas abaixo e gere de novo.
 
-- **Versão do motor:** 5.95.0
+- **Versão do motor:** 5.96.0
 - **Versão do grafo:** 1
-- **Grafo gerado em:** 2026-12-28T18:32:31.748Z
+- **Grafo gerado em:** 2026-12-28T20:01:07.164Z
 - **Tarefas:** 934 (638 macrotarefas, 259 subtarefas, 37 correções de defeito)
-- **Concluídas:** 867 de 871
-- **Requisitos:** 268, satisfeitos 266 (99,3%)
-- **Por estado:** concluida 867 · dispensada 1 · falhou 3
+- **Concluídas:** 930 de 934
+- **Requisitos:** 279, satisfeitos 277 (99,3%)
+- **Por estado:** concluida 930 · dispensada 1 · falhou 3
 
 ## Como usar (Claude Code)
 
@@ -11258,7 +11258,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Evidências:**
   - [x] teste: `tests/cd/franquias-nucleo.test.js › CD-D01 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 30 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo` (2026-12-28)
 - **Notas (correções, alterações, reaberturas, auditoria):**
-  - lote canone/lotes/to-love-ru.py escrito com fontes da web e ingerido; níveis A, B e R completos
+  - lote canone/lotes/to-love-ru.py escrito com três ou mais fontes da web e ingerido; níveis A, B e R completos
 - **programa:** CD
 - **refPrompt:** D01
 - **origem:** pedido
@@ -11294,7 +11294,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Evidências:**
   - [x] teste: `tests/cd/franquias-nucleo.test.js › CD-D02 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 30 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo` (2026-12-28)
 - **Notas (correções, alterações, reaberturas, auditoria):**
-  - lote canone/lotes/black-lagoon.py escrito com fontes da web e ingerido; níveis A, B e R completos
+  - lote canone/lotes/black-lagoon.py escrito com três ou mais fontes da web e ingerido; níveis A, B e R completos
 - **programa:** CD
 - **refPrompt:** D02
 - **origem:** pedido
@@ -11330,7 +11330,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Evidências:**
   - [x] teste: `tests/cd/franquias-nucleo.test.js › CD-D03 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 30 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo` (2026-12-28)
 - **Notas (correções, alterações, reaberturas, auditoria):**
-  - lote canone/lotes/black-cat.py escrito com fontes da web e ingerido; níveis A, B e R completos
+  - lote canone/lotes/black-cat.py escrito com três ou mais fontes da web e ingerido; níveis A, B e R completos
 - **programa:** CD
 - **refPrompt:** D03
 - **origem:** pedido
@@ -11366,7 +11366,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Evidências:**
   - [x] teste: `tests/cd/franquias-nucleo.test.js › CD-D04 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 25 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo` (2026-12-28)
 - **Notas (correções, alterações, reaberturas, auditoria):**
-  - lote canone/lotes/dance-in-the-vampire-bund.py escrito com fontes da web e ingerido; níveis A, B e R completos
+  - lote canone/lotes/dance-in-the-vampire-bund.py escrito com três ou mais fontes da web e ingerido; níveis A, B e R completos
 - **programa:** CD
 - **refPrompt:** D04
 - **origem:** pedido
@@ -11402,7 +11402,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Evidências:**
   - [x] teste: `tests/cd/franquias-nucleo.test.js › CD-D05 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 30 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo` (2026-12-28)
 - **Notas (correções, alterações, reaberturas, auditoria):**
-  - lote canone/lotes/ghost-in-the-shell.py escrito com fontes da web e ingerido; níveis A, B e R completos
+  - lote canone/lotes/ghost-in-the-shell.py escrito com três ou mais fontes da web e ingerido; níveis A, B e R completos
 - **programa:** CD
 - **refPrompt:** D05
 - **origem:** pedido
@@ -11438,7 +11438,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Evidências:**
   - [x] teste: `tests/cd/franquias-nucleo.test.js › CD-D06 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 30 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo` (2026-12-28)
 - **Notas (correções, alterações, reaberturas, auditoria):**
-  - lote canone/lotes/konosuba.py escrito com fontes da web e ingerido; níveis A, B e R completos
+  - lote canone/lotes/konosuba.py escrito com três ou mais fontes da web e ingerido; níveis A, B e R completos
 - **programa:** CD
 - **refPrompt:** D06
 - **origem:** pedido
@@ -11456,25 +11456,25 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Prioridade:** P1
 - **Classificação na auditoria:** —
 - **Complexidade estimada:** 4
-- **Descrição:** Franquias novas: núcleo canônico: Núcleo canônico de Noblesse (webtoon de Son Jeho e Lee Kwangsu (principal), anime de 2020 e ONAs). Aceite mínimo: cosmologia e origem; linha do tempo com todos os arcos; pelo menos 25 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo.
+- **Descrição:** Franquias novas: núcleo canônico: Núcleo canônico de Noblesse (webtoon de Son Jeho e Lee Kwangsu (principal), anime de 2020 e ONAs). Aceite mínimo: cosmologia e origem; linha do tempo com todos os arcos; pelo menos 30 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo.
 - **Dependências:** `CD-A01` (concluída)
 - **Subtarefas:** —
 - **Requisitos:** `REQ-CD-D`, `REQ-CD-CR-01`
 - **Arquivos afetados:** `canone/`
 - **Invariantes:** —
 - **Critérios de aceitação:**
-  - [x] cosmologia e origem; linha do tempo com todos os arcos; pelo menos 25 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo
+  - [x] cosmologia e origem; linha do tempo com todos os arcos; pelo menos 30 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo
   - [x] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
 - **Testes obrigatórios:**
-  - [x] `tests/cd/franquias-nucleo.test.js › CD-D07 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 25 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo`
+  - [x] `tests/cd/franquias-nucleo.test.js › CD-D07 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 30 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo`
 - **Riscos:**
   - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
 - **Migração:** —
 - **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
 - **Evidências:**
-  - [x] teste: `tests/cd/franquias-nucleo.test.js › CD-D07 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 25 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo` (2026-12-28)
+  - [x] teste: `tests/cd/franquias-nucleo.test.js › CD-D07 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 30 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo` (2026-12-28)
 - **Notas (correções, alterações, reaberturas, auditoria):**
-  - lote canone/lotes/noblesse.py escrito com fontes da web e ingerido; níveis A, B e R completos
+  - lote canone/lotes/noblesse.py com 8 fontes; na v5.96 ganhou as temporadas finais e o epílogo pela wiki Fandom e por uma sinopse do epílogo; a batalha final contra Titan segue sem fonte acessível
 - **programa:** CD
 - **refPrompt:** D07
 - **origem:** pedido
@@ -11510,7 +11510,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Evidências:**
   - [x] teste: `tests/cd/franquias-nucleo.test.js › CD-D08 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 40 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo` (2026-12-28)
 - **Notas (correções, alterações, reaberturas, auditoria):**
-  - lote canone/lotes/danmachi.py escrito com fontes da web e ingerido; níveis A, B e R completos
+  - lote canone/lotes/danmachi.py escrito com três ou mais fontes da web e ingerido; níveis A, B e R completos
 - **programa:** CD
 - **refPrompt:** D08
 - **origem:** pedido
@@ -11546,7 +11546,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Evidências:**
   - [x] teste: `tests/cd/franquias-nucleo.test.js › CD-D09 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 40 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo` (2026-12-28)
 - **Notas (correções, alterações, reaberturas, auditoria):**
-  - lote canone/lotes/tokyo-ghoul.py escrito com fontes da web e ingerido; níveis A, B e R completos
+  - lote canone/lotes/tokyo-ghoul.py escrito com três ou mais fontes da web e ingerido; níveis A, B e R completos
 - **programa:** CD
 - **refPrompt:** D09
 - **origem:** pedido
@@ -11582,7 +11582,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Evidências:**
   - [x] teste: `tests/cd/franquias-nucleo.test.js › CD-D10 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 30 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo` (2026-12-28)
 - **Notas (correções, alterações, reaberturas, auditoria):**
-  - lote canone/lotes/frieren.py escrito com fontes da web e ingerido; níveis A, B e R completos
+  - lote canone/lotes/frieren.py escrito com três ou mais fontes da web e ingerido; níveis A, B e R completos
 - **programa:** CD
 - **refPrompt:** D10
 - **origem:** pedido
@@ -11618,7 +11618,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Evidências:**
   - [x] teste: `tests/cd/franquias-nucleo.test.js › CD-D11 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 50 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo` (2026-12-28)
 - **Notas (correções, alterações, reaberturas, auditoria):**
-  - lote canone/lotes/fairy-tail.py escrito com fontes da web e ingerido; níveis A, B e R completos
+  - lote canone/lotes/fairy-tail.py escrito com três ou mais fontes da web e ingerido; níveis A, B e R completos
 - **programa:** CD
 - **refPrompt:** D11
 - **origem:** pedido
@@ -11636,25 +11636,25 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Prioridade:** P1
 - **Classificação na auditoria:** —
 - **Complexidade estimada:** 4
-- **Descrição:** Franquias novas: núcleo canônico: Núcleo canônico de Freezing (manhwa de Dall-Young Lim e Kwang-Hyun Kim (principal) e anime; só fatos de enredo). Aceite mínimo: cosmologia e origem; linha do tempo com todos os arcos; pelo menos 10 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo.
+- **Descrição:** Franquias novas: núcleo canônico: Núcleo canônico de Freezing (manhwa de Dall-Young Lim e Kwang-Hyun Kim (principal) e anime; só fatos de enredo). Aceite mínimo: cosmologia e origem; linha do tempo com todos os arcos; pelo menos 25 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo.
 - **Dependências:** `CD-A01` (concluída)
 - **Subtarefas:** —
 - **Requisitos:** `REQ-CD-D`, `REQ-CD-CR-01`
 - **Arquivos afetados:** `canone/`
 - **Invariantes:** —
 - **Critérios de aceitação:**
-  - [x] cosmologia e origem; linha do tempo com todos os arcos; pelo menos 10 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo
+  - [x] cosmologia e origem; linha do tempo com todos os arcos; pelo menos 25 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo
   - [x] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
 - **Testes obrigatórios:**
-  - [x] `tests/cd/franquias-nucleo.test.js › CD-D12 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 10 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo`
+  - [x] `tests/cd/franquias-nucleo.test.js › CD-D12 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 25 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo`
 - **Riscos:**
   - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
 - **Migração:** —
 - **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
 - **Evidências:**
-  - [x] teste: `tests/cd/franquias-nucleo.test.js › CD-D12 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 10 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo` (2026-12-28)
+  - [x] teste: `tests/cd/franquias-nucleo.test.js › CD-D12 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 25 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo` (2026-12-28)
 - **Notas (correções, alterações, reaberturas, auditoria):**
-  - lote canone/lotes/freezing.py escrito com fontes da web e ingerido; níveis A, B e R completos
+  - lote canone/lotes/freezing.py; na v5.96 a lista de personagens da Wikipedia e o TV Tropes levaram o elenco de 14 para 62 e o mínimo voltou a 25
 - **programa:** CD
 - **refPrompt:** D12
 - **origem:** pedido
@@ -11690,7 +11690,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Evidências:**
   - [x] teste: `tests/cd/franquias-nucleo.test.js › CD-D13 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 30 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo` (2026-12-28)
 - **Notas (correções, alterações, reaberturas, auditoria):**
-  - lote canone/lotes/solo-leveling.py escrito com fontes da web e ingerido; níveis A, B e R completos
+  - lote canone/lotes/solo-leveling.py escrito com três ou mais fontes da web e ingerido; níveis A, B e R completos
 - **programa:** CD
 - **refPrompt:** D13
 - **origem:** pedido
@@ -11726,7 +11726,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Evidências:**
   - [x] teste: `tests/cd/franquias-nucleo.test.js › CD-D14 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 50 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo` (2026-12-28)
 - **Notas (correções, alterações, reaberturas, auditoria):**
-  - lote canone/lotes/one-punch-man.py escrito com fontes da web e ingerido; níveis A, B e R completos
+  - lote canone/lotes/one-punch-man.py escrito com três ou mais fontes da web e ingerido; níveis A, B e R completos
 - **programa:** CD
 - **refPrompt:** D14
 - **origem:** pedido
@@ -12466,7 +12466,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **Evidências:**
   - [x] teste: `tests/cd/encerramento.test.js › CD-H01 amostra de cada franquia conferida; erros corrigidos e taxa registrada` (2026-12-28)
 - **Notas (correções, alterações, reaberturas, auditoria):**
-  - auditoria por três revisores separados: 126 afirmações, 73 confirmadas de primeira (57.9%), 53 corrigidas
+  - auditoria por quatro revisores separados: 126 afirmações da amostra, 73 confirmadas de primeira (57,9%), 53 corrigidas; mais 19 afirmações novas das terceiras fontes (73,7% de primeira, 5 corrigidas)
 - **programa:** CD
 - **refPrompt:** H01
 - **origem:** pedido
@@ -36991,33 +36991,33 @@ Um requisito está satisfeito quando todas as tarefas que o cobrem estão conclu
 - [x] `CD-A01` Triagem da lista de 38: quais já estão na base, com que nível, e quais faltam (com os nomes equivalentes, como Boku no Hero = my-hero-academia)
   - triagem dos 38 títulos gerada por tools/canone/triagem-cd.mjs em docs/desenvolvimento/TRIAGEM_CD.md: 24 já na base, 14 novos
 - [x] `CD-D01` Núcleo canônico de To Love-Ru (mangá (To Love-Ru e To Love-Ru Darkness) como continuidade principal, animes e OVAs; conteúdo ecchi com estudantes: só fatos de enredo)
-  - lote canone/lotes/to-love-ru.py escrito com fontes da web e ingerido; níveis A, B e R completos
+  - lote canone/lotes/to-love-ru.py escrito com três ou mais fontes da web e ingerido; níveis A, B e R completos
 - [x] `CD-D02` Núcleo canônico de Black Lagoon (mangá de Rei Hiroe (principal), anime de 2006, The Second Barrage e Roberta's Blood Trail)
-  - lote canone/lotes/black-lagoon.py escrito com fontes da web e ingerido; níveis A, B e R completos
+  - lote canone/lotes/black-lagoon.py escrito com três ou mais fontes da web e ingerido; níveis A, B e R completos
 - [x] `CD-D03` Núcleo canônico de Black Cat (mangá de Kentaro Yabuki (principal) e anime de 2005, que diverge)
-  - lote canone/lotes/black-cat.py escrito com fontes da web e ingerido; níveis A, B e R completos
+  - lote canone/lotes/black-cat.py escrito com três ou mais fontes da web e ingerido; níveis A, B e R completos
 - [x] `CD-D04` Núcleo canônico de Dance in the Vampire Bund (mangá de Nozomu Tamaki (principal), anime de 2010 e continuações (Age of Scarlet Order, Secret Chronicles); só fatos de enredo)
-  - lote canone/lotes/dance-in-the-vampire-bund.py escrito com fontes da web e ingerido; níveis A, B e R completos
+  - lote canone/lotes/dance-in-the-vampire-bund.py escrito com três ou mais fontes da web e ingerido; níveis A, B e R completos
 - [x] `CD-D05` Núcleo canônico de Ghost in the Shell (mangá de Masamune Shirow (principal), filmes de Oshii, Stand Alone Complex, Arise, SAC_2045 e o filme live-action, cada um como continuidade)
-  - lote canone/lotes/ghost-in-the-shell.py escrito com fontes da web e ingerido; níveis A, B e R completos
+  - lote canone/lotes/ghost-in-the-shell.py escrito com três ou mais fontes da web e ingerido; níveis A, B e R completos
 - [x] `CD-D06` Núcleo canônico de KonoSuba (light novel de Natsume Akatsuki (principal), mangá, anime, filme Legend of Crimson e spin-offs)
-  - lote canone/lotes/konosuba.py escrito com fontes da web e ingerido; níveis A, B e R completos
+  - lote canone/lotes/konosuba.py escrito com três ou mais fontes da web e ingerido; níveis A, B e R completos
 - [x] `CD-D07` Núcleo canônico de Noblesse (webtoon de Son Jeho e Lee Kwangsu (principal), anime de 2020 e ONAs)
-  - lote canone/lotes/noblesse.py escrito com fontes da web e ingerido; níveis A, B e R completos
+  - lote canone/lotes/noblesse.py com 8 fontes; na v5.96 ganhou as temporadas finais e o epílogo pela wiki Fandom e por uma sinopse do epílogo; a batalha final contra Titan segue sem fonte acessível
 - [x] `CD-D08` Núcleo canônico de DanMachi (light novel de Fujino Ōmori (principal), Sword Oratoria e os animes)
-  - lote canone/lotes/danmachi.py escrito com fontes da web e ingerido; níveis A, B e R completos
+  - lote canone/lotes/danmachi.py escrito com três ou mais fontes da web e ingerido; níveis A, B e R completos
 - [x] `CD-D09` Núcleo canônico de Tokyo Ghoul (mangá de Sui Ishida (Tokyo Ghoul e :re, principal), anime com √A divergente e filmes live-action)
-  - lote canone/lotes/tokyo-ghoul.py escrito com fontes da web e ingerido; níveis A, B e R completos
+  - lote canone/lotes/tokyo-ghoul.py escrito com três ou mais fontes da web e ingerido; níveis A, B e R completos
 - [x] `CD-D10` Núcleo canônico de Frieren (mangá de Kanehito Yamada e Tsukasa Abe (principal) e anime)
-  - lote canone/lotes/frieren.py escrito com fontes da web e ingerido; níveis A, B e R completos
+  - lote canone/lotes/frieren.py escrito com três ou mais fontes da web e ingerido; níveis A, B e R completos
 - [x] `CD-D11` Núcleo canônico de Fairy Tail (mangá de Hiro Mashima (principal), anime, filmes e 100 Years Quest)
-  - lote canone/lotes/fairy-tail.py escrito com fontes da web e ingerido; níveis A, B e R completos
+  - lote canone/lotes/fairy-tail.py escrito com três ou mais fontes da web e ingerido; níveis A, B e R completos
 - [x] `CD-D12` Núcleo canônico de Freezing (manhwa de Dall-Young Lim e Kwang-Hyun Kim (principal) e anime; só fatos de enredo)
-  - lote canone/lotes/freezing.py escrito com fontes da web e ingerido; níveis A, B e R completos
+  - lote canone/lotes/freezing.py; na v5.96 a lista de personagens da Wikipedia e o TV Tropes levaram o elenco de 14 para 62 e o mínimo voltou a 25
 - [x] `CD-D13` Núcleo canônico de Solo Leveling (web novel de Chugong (principal), webtoon, anime e Ragnarok)
-  - lote canone/lotes/solo-leveling.py escrito com fontes da web e ingerido; níveis A, B e R completos
+  - lote canone/lotes/solo-leveling.py escrito com três ou mais fontes da web e ingerido; níveis A, B e R completos
 - [x] `CD-D14` Núcleo canônico de One Punch Man (webcomic de ONE e mangá de Yusuke Murata (principal) e anime)
-  - lote canone/lotes/one-punch-man.py escrito com fontes da web e ingerido; níveis A, B e R completos
+  - lote canone/lotes/one-punch-man.py escrito com três ou mais fontes da web e ingerido; níveis A, B e R completos
 - [x] `CD-E01` Aprofundar To Love-Ru: personagens nomeados, eventos por arco, continuidades secundárias e glossário
   - aprofundamento de to-love-ru: todas as obras como continuidades, nível B completo
 - [x] `CD-E02` Aprofundar Black Lagoon: personagens nomeados, eventos por arco, continuidades secundárias e glossário
@@ -37105,7 +37105,7 @@ Um requisito está satisfeito quando todas as tarefas que o cobrem estão conclu
 - [x] `CD-G03` Demonstração: um viajante atravessa Frieren, Solo Leveling e One Punch Man, com memória, inventário e poderes convertidos pelas regras do mundo
   - demonstração Frieren → Solo Leveling → One-Punch Man em docs/desenvolvimento/execucoes/cd-g03/
 - [x] `CD-H01` Auditoria de amostra das 14 franquias novas e das revisões contra as fontes citadas, por revisores separados
-  - auditoria por três revisores separados: 126 afirmações, 73 confirmadas de primeira (57.9%), 53 corrigidas
+  - auditoria por quatro revisores separados: 126 afirmações da amostra, 73 confirmadas de primeira (57,9%), 53 corrigidas; mais 19 afirmações novas das terceiras fontes (73,7% de primeira, 5 corrigidas)
 - [x] `CD-H02` Consistência temporal e de estado em todas as franquias
   - verificador sem contradição nas 111 franquias
 - [x] `CD-H03` Relatório final de cobertura (níveis A, B, C e R) dos 38 títulos, com as lacunas
@@ -38243,12 +38243,12 @@ Um requisito está satisfeito quando todas as tarefas que o cobrem estão conclu
 - [x] `CD-D04` — teste: `tests/cd/franquias-nucleo.test.js › CD-D04 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 25 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo`
 - [x] `CD-D05` — teste: `tests/cd/franquias-nucleo.test.js › CD-D05 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 30 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo`
 - [x] `CD-D06` — teste: `tests/cd/franquias-nucleo.test.js › CD-D06 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 30 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo`
-- [x] `CD-D07` — teste: `tests/cd/franquias-nucleo.test.js › CD-D07 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 25 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo`
+- [x] `CD-D07` — teste: `tests/cd/franquias-nucleo.test.js › CD-D07 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 30 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo`
 - [x] `CD-D08` — teste: `tests/cd/franquias-nucleo.test.js › CD-D08 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 40 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo`
 - [x] `CD-D09` — teste: `tests/cd/franquias-nucleo.test.js › CD-D09 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 40 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo`
 - [x] `CD-D10` — teste: `tests/cd/franquias-nucleo.test.js › CD-D10 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 30 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo`
 - [x] `CD-D11` — teste: `tests/cd/franquias-nucleo.test.js › CD-D11 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 50 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo`
-- [x] `CD-D12` — teste: `tests/cd/franquias-nucleo.test.js › CD-D12 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 10 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo`
+- [x] `CD-D12` — teste: `tests/cd/franquias-nucleo.test.js › CD-D12 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 25 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo`
 - [x] `CD-D13` — teste: `tests/cd/franquias-nucleo.test.js › CD-D13 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 30 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo`
 - [x] `CD-D14` — teste: `tests/cd/franquias-nucleo.test.js › CD-D14 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 50 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo`
 - [x] `CD-E01` — teste: `tests/cd/franquias-aprofundamento.test.js › CD-E01 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas`

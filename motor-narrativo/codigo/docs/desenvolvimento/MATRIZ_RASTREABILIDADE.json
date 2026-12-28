@@ -9804,7 +9804,7 @@
    },
    {
     "tipo": "teste",
-    "ref": "tests/cd/franquias-nucleo.test.js › CD-D07 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 25 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo",
+    "ref": "tests/cd/franquias-nucleo.test.js › CD-D07 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 30 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo",
     "data": "2026-12-28"
    },
    {
@@ -9829,7 +9829,7 @@
    },
    {
     "tipo": "teste",
-    "ref": "tests/cd/franquias-nucleo.test.js › CD-D12 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 10 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo",
+    "ref": "tests/cd/franquias-nucleo.test.js › CD-D12 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 25 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo",
     "data": "2026-12-28"
    },
    {
@@ -10022,7 +10022,7 @@
    "concluida",
    "concluida",
    "concluida",
-   "pendente"
+   "concluida"
   ],
   "evidencias": [
    {
@@ -10043,6 +10043,11 @@
    {
     "tipo": "teste",
     "ref": "tests/cd/encerramento.test.js › CD-H04 manual com exemplo que roda em uma franquia nova",
+    "data": "2026-12-28"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/cd/encerramento.test.js › CD-H05 teste de encerramento passa",
     "data": "2026-12-28"
    }
   ]
@@ -10115,7 +10120,7 @@
    },
    {
     "tipo": "teste",
-    "ref": "tests/cd/franquias-nucleo.test.js › CD-D07 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 25 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo",
+    "ref": "tests/cd/franquias-nucleo.test.js › CD-D07 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 30 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo",
     "data": "2026-12-28"
    },
    {
@@ -10140,7 +10145,7 @@
    },
    {
     "tipo": "teste",
-    "ref": "tests/cd/franquias-nucleo.test.js › CD-D12 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 10 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo",
+    "ref": "tests/cd/franquias-nucleo.test.js › CD-D12 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 25 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo",
     "data": "2026-12-28"
    },
    {
@@ -10366,12 +10371,17 @@
   ],
   "estados": [
    "concluida",
-   "pendente"
+   "concluida"
   ],
   "evidencias": [
    {
     "tipo": "teste",
     "ref": "tests/cd/encerramento.test.js › CD-H01 amostra de cada franquia conferida; erros corrigidos e taxa registrada",
+    "data": "2026-12-28"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/cd/encerramento.test.js › CD-H05 teste de encerramento passa",
     "data": "2026-12-28"
    }
   ]

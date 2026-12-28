@@ -4,6 +4,7 @@ import sys, os; sys.path.insert(0, os.path.dirname(__file__)); from _base import
 W='wp-fairy-tail'; PL='wp-fairy-tail-personagens'
 L=Lote('fairy-tail','magia',PL)
 L.src(W,'Fairy Tail — Wikipedia','https://en.wikipedia.org/wiki/Fairy_Tail')
+CH='wp-fairy-tail-capitulos'; L.src(CH,'List of Fairy Tail chapters — Wikipedia','https://en.wikipedia.org/wiki/List_of_Fairy_Tail_chapters')
 L.src(PL,'List of Fairy Tail characters — Wikipedia','https://en.wikipedia.org/wiki/List_of_Fairy_Tail_characters')
 L.era('era-dragoes','A era dos dragões','antes-da-obra',1,'dragões como Igneel, Grandeeney e Metalicana criam Caçadores de Dragão e somem; Zeref e Mavis vivem a maldição de Ankhseram',PL)
 L.era('era-guilda','A guilda Fairy Tail','obra',2,'Lucy entra na guilda Fairy Tail com Natsu e Happy',W)
@@ -111,8 +112,8 @@ R('tempo-e-dimensoes','há o mundo paralelo de Edolas e o mundo dos espíritos; 
 R('divindades','a fonte fala de Ankhseram, deus da maldição de Zeref, sem o pôr em cena',PL)
 R('especies','humanos, dragões, Exceed, espíritos celestiais e demônios Etherious',PL)
 L.gravar({"id":"fairy-tail","formato":1,"nome":"Fairy Tail","criadores":["Hiro Mashima"],"generos":["fantasia","acao","aventura"],"tags":["guildas","magia","dragoes"],
- "obras":[{"id":"manga","titulo":"Fairy Tail (mangá, 63 volumes)","tipo":"manga","anos":"2006–2017","cont":"manga"},{"id":"anime","titulo":"Fairy Tail (anime, três séries)","tipo":"anime","anos":"2009–2019","cont":"anime"},
-  {"id":"filmes","titulo":"Phoenix Priestess e Dragon Cry (filmes)","tipo":"filme","anos":"2012–2017","cont":"anime"},{"id":"100-anos","titulo":"Fairy Tail: 100 Years Quest","tipo":"manga","anos":"2018–","cont":"cem-anos"}],
+ "obras":[{"id":"manga","titulo":"Fairy Tail (mangá, 545 capítulos em 63 volumes)","tipo":"manga","anos":"2006–2017","cont":"manga"},{"id":"anime","titulo":"Fairy Tail (anime, três séries)","tipo":"anime","anos":"2009–2019","cont":"anime"},
+  {"id":"filmes","titulo":"Phoenix Priestess e Dragon Cry (filmes)","tipo":"filme","anos":"2012–2017","cont":"anime"},{"id":"100-anos","titulo":"Fairy Tail: 100 Years Quest","tipo":"manga","anos":"2018–","cont":"cem-anos"},{"id":"spinoffs","titulo":"Ice Trail, Blue Mistral, Fairy Girls, Gaiden, Happy's Heroic Adventure e City Hero (spin-offs)","tipo":"manga","anos":"","cont":"spinoffs"}],
  "continuidades":[{"id":"manga","nome":"mangá","canonicidade":"principal"},{"id":"anime","nome":"anime e filmes","canonicidade":"secundaria","semDivergenciaRegistrada":{"fonte":W,"nota":"o anime adapta o mangá"}},
-  {"id":"cem-anos","nome":"100 Years Quest","canonicidade":"secundaria","semDivergenciaRegistrada":{"fonte":W,"nota":"continuação depois do fim do mangá"}}],
+  {"id":"cem-anos","nome":"100 Years Quest","canonicidade":"secundaria","semDivergenciaRegistrada":{"fonte":W,"nota":"continuação depois do fim do mangá"}},{"id":"spinoffs","nome":"spin-offs","canonicidade":"secundaria","semDivergenciaRegistrada":{"fonte":CH,"nota":"a fonte só lista os volumes dos spin-offs"}}],
  "referencias":{"arcos":["A Phantom Lord e os primeiros trabalhos","Edolas","A Ilha Tenrou","Tartaros","O Império Alvarez"],"fonte":W,"personagensNomeados":67,"personagensNomeadosNota":"o elenco principal da parte acessível da lista da Wikipedia"}})

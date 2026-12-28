@@ -1,6 +1,6 @@
 {
  "versao": 1,
- "gerado": "2026-12-28T18:32:31.748Z",
+ "gerado": "2026-12-28T20:01:07.164Z",
  "estados": [
   "pendente",
   "pronta",
@@ -45539,7 +45539,7 @@
    "migracao": null,
    "rollback": "reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela",
    "estimativaComplexidade": 4,
-   "notas": "lote canone/lotes/to-love-ru.py escrito com fontes da web e ingerido; níveis A, B e R completos",
+   "notas": "lote canone/lotes/to-love-ru.py escrito com três ou mais fontes da web e ingerido; níveis A, B e R completos",
    "estado": "concluida",
    "evidencias": [
     {
@@ -45587,7 +45587,7 @@
    "migracao": null,
    "rollback": "reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela",
    "estimativaComplexidade": 4,
-   "notas": "lote canone/lotes/black-lagoon.py escrito com fontes da web e ingerido; níveis A, B e R completos",
+   "notas": "lote canone/lotes/black-lagoon.py escrito com três ou mais fontes da web e ingerido; níveis A, B e R completos",
    "estado": "concluida",
    "evidencias": [
     {
@@ -45635,7 +45635,7 @@
    "migracao": null,
    "rollback": "reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela",
    "estimativaComplexidade": 4,
-   "notas": "lote canone/lotes/black-cat.py escrito com fontes da web e ingerido; níveis A, B e R completos",
+   "notas": "lote canone/lotes/black-cat.py escrito com três ou mais fontes da web e ingerido; níveis A, B e R completos",
    "estado": "concluida",
    "evidencias": [
     {
@@ -45683,7 +45683,7 @@
    "migracao": null,
    "rollback": "reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela",
    "estimativaComplexidade": 4,
-   "notas": "lote canone/lotes/dance-in-the-vampire-bund.py escrito com fontes da web e ingerido; níveis A, B e R completos",
+   "notas": "lote canone/lotes/dance-in-the-vampire-bund.py escrito com três ou mais fontes da web e ingerido; níveis A, B e R completos",
    "estado": "concluida",
    "evidencias": [
     {
@@ -45731,7 +45731,7 @@
    "migracao": null,
    "rollback": "reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela",
    "estimativaComplexidade": 4,
-   "notas": "lote canone/lotes/ghost-in-the-shell.py escrito com fontes da web e ingerido; níveis A, B e R completos",
+   "notas": "lote canone/lotes/ghost-in-the-shell.py escrito com três ou mais fontes da web e ingerido; níveis A, B e R completos",
    "estado": "concluida",
    "evidencias": [
     {
@@ -45779,7 +45779,7 @@
    "migracao": null,
    "rollback": "reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela",
    "estimativaComplexidade": 4,
-   "notas": "lote canone/lotes/konosuba.py escrito com fontes da web e ingerido; níveis A, B e R completos",
+   "notas": "lote canone/lotes/konosuba.py escrito com três ou mais fontes da web e ingerido; níveis A, B e R completos",
    "estado": "concluida",
    "evidencias": [
     {
@@ -45800,7 +45800,7 @@
    "refPrompt": "D07",
    "fase": "CD-D",
    "titulo": "Núcleo canônico de Noblesse (webtoon de Son Jeho e Lee Kwangsu (principal), anime de 2020 e ONAs)",
-   "descricao": "Franquias novas: núcleo canônico: Núcleo canônico de Noblesse (webtoon de Son Jeho e Lee Kwangsu (principal), anime de 2020 e ONAs). Aceite mínimo: cosmologia e origem; linha do tempo com todos os arcos; pelo menos 25 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo.",
+   "descricao": "Franquias novas: núcleo canônico: Núcleo canônico de Noblesse (webtoon de Son Jeho e Lee Kwangsu (principal), anime de 2020 e ONAs). Aceite mínimo: cosmologia e origem; linha do tempo com todos os arcos; pelo menos 30 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo.",
    "categoria": "Franquias novas: núcleo canônico",
    "tipo": "macrotarefa",
    "origem": "pedido",
@@ -45812,11 +45812,11 @@
    ],
    "subtarefas": [],
    "criteriosAceitacao": [
-    "cosmologia e origem; linha do tempo com todos os arcos; pelo menos 25 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo",
+    "cosmologia e origem; linha do tempo com todos os arcos; pelo menos 30 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo",
     "Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda"
    ],
    "testesObrigatorios": [
-    "tests/cd/franquias-nucleo.test.js › CD-D07 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 25 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo"
+    "tests/cd/franquias-nucleo.test.js › CD-D07 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 30 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo"
    ],
    "arquivosAfetados": [
     "canone/"
@@ -45827,12 +45827,12 @@
    "migracao": null,
    "rollback": "reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela",
    "estimativaComplexidade": 4,
-   "notas": "lote canone/lotes/noblesse.py escrito com fontes da web e ingerido; níveis A, B e R completos",
+   "notas": "lote canone/lotes/noblesse.py com 8 fontes; na v5.96 ganhou as temporadas finais e o epílogo pela wiki Fandom e por uma sinopse do epílogo; a batalha final contra Titan segue sem fonte acessível",
    "estado": "concluida",
    "evidencias": [
     {
      "tipo": "teste",
-     "ref": "tests/cd/franquias-nucleo.test.js › CD-D07 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 25 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo",
+     "ref": "tests/cd/franquias-nucleo.test.js › CD-D07 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 30 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo",
      "data": "2026-12-28"
     }
    ],
@@ -45875,7 +45875,7 @@
    "migracao": null,
    "rollback": "reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela",
    "estimativaComplexidade": 4,
-   "notas": "lote canone/lotes/danmachi.py escrito com fontes da web e ingerido; níveis A, B e R completos",
+   "notas": "lote canone/lotes/danmachi.py escrito com três ou mais fontes da web e ingerido; níveis A, B e R completos",
    "estado": "concluida",
    "evidencias": [
     {
@@ -45923,7 +45923,7 @@
    "migracao": null,
    "rollback": "reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela",
    "estimativaComplexidade": 4,
-   "notas": "lote canone/lotes/tokyo-ghoul.py escrito com fontes da web e ingerido; níveis A, B e R completos",
+   "notas": "lote canone/lotes/tokyo-ghoul.py escrito com três ou mais fontes da web e ingerido; níveis A, B e R completos",
    "estado": "concluida",
    "evidencias": [
     {
@@ -45971,7 +45971,7 @@
    "migracao": null,
    "rollback": "reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela",
    "estimativaComplexidade": 4,
-   "notas": "lote canone/lotes/frieren.py escrito com fontes da web e ingerido; níveis A, B e R completos",
+   "notas": "lote canone/lotes/frieren.py escrito com três ou mais fontes da web e ingerido; níveis A, B e R completos",
    "estado": "concluida",
    "evidencias": [
     {
@@ -46019,7 +46019,7 @@
    "migracao": null,
    "rollback": "reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela",
    "estimativaComplexidade": 4,
-   "notas": "lote canone/lotes/fairy-tail.py escrito com fontes da web e ingerido; níveis A, B e R completos",
+   "notas": "lote canone/lotes/fairy-tail.py escrito com três ou mais fontes da web e ingerido; níveis A, B e R completos",
    "estado": "concluida",
    "evidencias": [
     {
@@ -46040,7 +46040,7 @@
    "refPrompt": "D12",
    "fase": "CD-D",
    "titulo": "Núcleo canônico de Freezing (manhwa de Dall-Young Lim e Kwang-Hyun Kim (principal) e anime; só fatos de enredo)",
-   "descricao": "Franquias novas: núcleo canônico: Núcleo canônico de Freezing (manhwa de Dall-Young Lim e Kwang-Hyun Kim (principal) e anime; só fatos de enredo). Aceite mínimo: cosmologia e origem; linha do tempo com todos os arcos; pelo menos 10 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo.",
+   "descricao": "Franquias novas: núcleo canônico: Núcleo canônico de Freezing (manhwa de Dall-Young Lim e Kwang-Hyun Kim (principal) e anime; só fatos de enredo). Aceite mínimo: cosmologia e origem; linha do tempo com todos os arcos; pelo menos 25 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo.",
    "categoria": "Franquias novas: núcleo canônico",
    "tipo": "macrotarefa",
    "origem": "pedido",
@@ -46052,11 +46052,11 @@
    ],
    "subtarefas": [],
    "criteriosAceitacao": [
-    "cosmologia e origem; linha do tempo com todos os arcos; pelo menos 10 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo",
+    "cosmologia e origem; linha do tempo com todos os arcos; pelo menos 25 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo",
     "Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda"
    ],
    "testesObrigatorios": [
-    "tests/cd/franquias-nucleo.test.js › CD-D12 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 10 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo"
+    "tests/cd/franquias-nucleo.test.js › CD-D12 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 25 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo"
    ],
    "arquivosAfetados": [
     "canone/"
@@ -46067,12 +46067,12 @@
    "migracao": null,
    "rollback": "reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela",
    "estimativaComplexidade": 4,
-   "notas": "lote canone/lotes/freezing.py escrito com fontes da web e ingerido; níveis A, B e R completos",
+   "notas": "lote canone/lotes/freezing.py; na v5.96 a lista de personagens da Wikipedia e o TV Tropes levaram o elenco de 14 para 62 e o mínimo voltou a 25",
    "estado": "concluida",
    "evidencias": [
     {
      "tipo": "teste",
-     "ref": "tests/cd/franquias-nucleo.test.js › CD-D12 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 10 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo",
+     "ref": "tests/cd/franquias-nucleo.test.js › CD-D12 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 25 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo",
      "data": "2026-12-28"
     }
    ],
@@ -46115,7 +46115,7 @@
    "migracao": null,
    "rollback": "reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela",
    "estimativaComplexidade": 4,
-   "notas": "lote canone/lotes/solo-leveling.py escrito com fontes da web e ingerido; níveis A, B e R completos",
+   "notas": "lote canone/lotes/solo-leveling.py escrito com três ou mais fontes da web e ingerido; níveis A, B e R completos",
    "estado": "concluida",
    "evidencias": [
     {
@@ -46163,7 +46163,7 @@
    "migracao": null,
    "rollback": "reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela",
    "estimativaComplexidade": 4,
-   "notas": "lote canone/lotes/one-punch-man.py escrito com fontes da web e ingerido; níveis A, B e R completos",
+   "notas": "lote canone/lotes/one-punch-man.py escrito com três ou mais fontes da web e ingerido; níveis A, B e R completos",
    "estado": "concluida",
    "evidencias": [
     {
@@ -48355,7 +48355,7 @@
    "migracao": null,
    "rollback": "reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela",
    "estimativaComplexidade": 3,
-   "notas": "auditoria por três revisores separados: 126 afirmações, 73 confirmadas de primeira (57.9%), 53 corrigidas",
+   "notas": "auditoria por quatro revisores separados: 126 afirmações da amostra, 73 confirmadas de primeira (57,9%), 53 corrigidas; mais 19 afirmações novas das terceiras fontes (73,7% de primeira, 5 corrigidas)",
    "estado": "concluida",
    "evidencias": [
     {

@@ -25,6 +25,7 @@
    "obra": "remake",
    "eventos": [
     "ev-mar",
+    "ev-rank1",
     "ev-meteoro",
     "ev-boros",
     "ev-melzargard",
@@ -42,9 +43,13 @@
    "eventos": [
     "ev-garou",
     "ev-assoc-monstros",
+    "ev-super-fight",
+    "ev-recrutado",
+    "ev-gouketsu-genos",
     "ev-ninho",
     "ev-gouketsu",
     "ev-homeless",
+    "ev-metal-knight",
     "ev-blast",
     "ev-garou-genos",
     "ev-viagem",

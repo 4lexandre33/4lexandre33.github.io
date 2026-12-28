@@ -10,6 +10,11 @@
    "id": "wp-black-cat-personagens",
    "titulo": "List of Black Cat characters — Wikipedia",
    "url": "https://en.wikipedia.org/wiki/List_of_Black_Cat_characters"
+  },
+  {
+   "id": "wp-black-cat-episodios",
+   "titulo": "List of Black Cat episodes — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/List_of_Black_Cat_episodes"
   }
  ],
  "obras": [
@@ -44,11 +49,14 @@
   {
    "id": "anime",
    "nome": "anime da Gonzo",
-   "canonicidade": "secundaria",
-   "semDivergenciaRegistrada": {
-    "fonte": "wp-black-cat-personagens",
-    "nota": "a fonte registra personagens só do anime, como Zagine, mas não descreve um enredo divergente"
-   }
+   "canonicidade": "divergente",
+   "divergeDe": "manga",
+   "eventos": [
+    "ev-anime-zero",
+    "ev-anime-eden",
+    "ev-anime-fim"
+   ],
+   "nota": "os episódios 21 a 24 são um arco original, e no anime Creed sobrevive e sai com Echidna"
   },
   {
    "id": "novels",

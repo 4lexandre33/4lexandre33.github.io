@@ -3014,13 +3014,13 @@
      },
      {
       "criterio": "personagens",
-      "valor": 39,
+      "valor": 42,
       "alvo": 20,
       "ok": true
      },
      {
       "criterio": "personagens com papel ou afiliação",
-      "valor": 39,
+      "valor": 42,
       "alvo": 20,
       "ok": true
      },
@@ -3056,7 +3056,7 @@
      },
      {
       "criterio": "eventos da obra principal",
-      "valor": 14,
+      "valor": 15,
       "alvo": 4,
       "ok": true
      }
@@ -3069,8 +3069,8 @@
     "criterios": [
      {
       "criterio": "elenco nomeado da fonte",
-      "valor": 39,
-      "alvo": 39,
+      "valor": 42,
+      "alvo": 42,
       "ok": true
      },
      {
@@ -5413,8 +5413,8 @@
      },
      {
       "criterio": "continuidades secundárias com eventos marcados ou sem divergência registrada na fonte",
-      "valor": 2,
-      "alvo": 2,
+      "valor": 3,
+      "alvo": 3,
       "ok": true
      },
      {
@@ -5516,8 +5516,8 @@
    "id": "freezing",
    "nome": "Freezing",
    "A": {
-    "ok": false,
-    "feitos": 13,
+    "ok": true,
+    "feitos": 14,
     "total": 14,
     "criterios": [
      {
@@ -5540,32 +5540,32 @@
      },
      {
       "criterio": "lista de arcos de referência com fonte",
-      "valor": 2,
+      "valor": 3,
       "alvo": 1,
       "ok": true
      },
      {
       "criterio": "arcos de referência cobertos",
-      "valor": 2,
-      "alvo": 2,
+      "valor": 3,
+      "alvo": 3,
       "ok": true
      },
      {
       "criterio": "todo arco com evento",
-      "valor": 2,
-      "alvo": 2,
+      "valor": 3,
+      "alvo": 3,
       "ok": true
      },
      {
       "criterio": "personagens",
-      "valor": 14,
+      "valor": 62,
       "alvo": 20,
-      "ok": false
+      "ok": true
      },
      {
       "criterio": "personagens com papel ou afiliação",
-      "valor": 14,
-      "alvo": 14,
+      "valor": 62,
+      "alvo": 20,
       "ok": true
      },
      {
@@ -5600,8 +5600,8 @@
      },
      {
       "criterio": "eventos da obra principal",
-      "valor": 14,
-      "alvo": 4,
+      "valor": 24,
+      "alvo": 6,
       "ok": true
      }
     ]
@@ -5613,14 +5613,14 @@
     "criterios": [
      {
       "criterio": "elenco nomeado da fonte",
-      "valor": 14,
-      "alvo": 14,
+      "valor": 62,
+      "alvo": 66,
       "ok": true
      },
      {
       "criterio": "arcos com pelo menos 5 eventos",
-      "valor": 2,
-      "alvo": 2,
+      "valor": 3,
+      "alvo": 3,
       "ok": true
      },
      {
@@ -5764,19 +5764,19 @@
      },
      {
       "criterio": "todo arco com evento",
-      "valor": 4,
-      "alvo": 4,
+      "valor": 5,
+      "alvo": 5,
       "ok": true
      },
      {
       "criterio": "personagens",
-      "valor": 43,
+      "valor": 45,
       "alvo": 20,
       "ok": true
      },
      {
       "criterio": "personagens com papel ou afiliação",
-      "valor": 43,
+      "valor": 45,
       "alvo": 20,
       "ok": true
      },
@@ -5812,8 +5812,8 @@
      },
      {
       "criterio": "eventos da obra principal",
-      "valor": 24,
-      "alvo": 8,
+      "valor": 34,
+      "alvo": 10,
       "ok": true
      }
     ]
@@ -5825,14 +5825,14 @@
     "criterios": [
      {
       "criterio": "elenco nomeado da fonte",
-      "valor": 43,
+      "valor": 45,
       "alvo": 46,
       "ok": true
      },
      {
       "criterio": "arcos com pelo menos 5 eventos",
-      "valor": 4,
-      "alvo": 4,
+      "valor": 5,
+      "alvo": 5,
       "ok": true
      },
      {
@@ -6194,13 +6194,13 @@
      },
      {
       "criterio": "personagens",
-      "valor": 31,
+      "valor": 32,
       "alvo": 20,
       "ok": true
      },
      {
       "criterio": "personagens com papel ou afiliação",
-      "valor": 31,
+      "valor": 32,
       "alvo": 20,
       "ok": true
      },
@@ -6218,7 +6218,7 @@
      },
      {
       "criterio": "organizações",
-      "valor": 5,
+      "valor": 6,
       "alvo": 1,
       "ok": true
      },
@@ -6249,7 +6249,7 @@
     "criterios": [
      {
       "criterio": "elenco nomeado da fonte",
-      "valor": 31,
+      "valor": 32,
       "alvo": 33,
       "ok": true
      },
@@ -19532,31 +19532,31 @@
      },
      {
       "criterio": "lista de arcos de referência com fonte",
-      "valor": 3,
+      "valor": 4,
       "alvo": 1,
       "ok": true
      },
      {
       "criterio": "arcos de referência cobertos",
-      "valor": 3,
-      "alvo": 3,
+      "valor": 4,
+      "alvo": 4,
       "ok": true
      },
      {
       "criterio": "todo arco com evento",
-      "valor": 3,
-      "alvo": 3,
+      "valor": 4,
+      "alvo": 4,
       "ok": true
      },
      {
       "criterio": "personagens",
-      "valor": 37,
+      "valor": 44,
       "alvo": 20,
       "ok": true
      },
      {
       "criterio": "personagens com papel ou afiliação",
-      "valor": 37,
+      "valor": 44,
       "alvo": 20,
       "ok": true
      },
@@ -19592,8 +19592,8 @@
      },
      {
       "criterio": "eventos da obra principal",
-      "valor": 21,
-      "alvo": 6,
+      "valor": 31,
+      "alvo": 8,
       "ok": true
      }
     ]
@@ -19605,14 +19605,14 @@
     "criterios": [
      {
       "criterio": "elenco nomeado da fonte",
-      "valor": 37,
-      "alvo": 39,
+      "valor": 44,
+      "alvo": 46,
       "ok": true
      },
      {
       "criterio": "arcos com pelo menos 5 eventos",
-      "valor": 3,
-      "alvo": 3,
+      "valor": 4,
+      "alvo": 4,
       "ok": true
      },
      {
@@ -20016,7 +20016,7 @@
      },
      {
       "criterio": "eventos da obra principal",
-      "valor": 30,
+      "valor": 35,
       "alvo": 8,
       "ok": true
      }
@@ -20047,7 +20047,7 @@
      },
      {
       "criterio": "glossário",
-      "valor": 30,
+      "valor": 31,
       "alvo": 30,
       "ok": true
      }
@@ -22566,7 +22566,7 @@
      },
      {
       "criterio": "eventos da obra principal",
-      "valor": 24,
+      "valor": 28,
       "alvo": 6,
       "ok": true
      }

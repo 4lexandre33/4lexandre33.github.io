@@ -4,6 +4,7 @@ import sys, os; sys.path.insert(0, os.path.dirname(__file__)); from _base import
 W='wp-konosuba'; PL='wp-konosuba-personagens'
 L=Lote('konosuba','classes',PL)
 L.src(W,'KonoSuba — Wikipedia','https://en.wikipedia.org/wiki/KonoSuba')
+EP='wp-konosuba-episodios'; L.src(EP,'List of KonoSuba episodes — Wikipedia','https://en.wikipedia.org/wiki/List_of_KonoSuba_episodes')
 L.src(PL,'List of KonoSuba characters — Wikipedia','https://en.wikipedia.org/wiki/List_of_KonoSuba_characters')
 L.era('era-rei-demonio','A guerra do Rei Demônio','antes-da-obra',1,'o Rei Demônio e seus oito generais ameaçam o mundo de fantasia, e deuses mandam pessoas mortas da Terra para lutar',[W,PL])
 L.era('era-axel','As aventuras em Axel','obra',2,'Kazuma e Aqua vivem em Axel, cidade de aventureiros iniciantes',W)
@@ -84,5 +85,5 @@ R('especies','humanos, deusas, Demônios Carmesim, lich, demônios, dullahan, sl
 L.gravar({"id":"konosuba","formato":1,"nome":"KonoSuba","criadores":["Natsume Akatsuki","Kurone Mishima"],"generos":["comedia","fantasia"],"tags":["isekai","parodia","aventureiros"],
  "obras":[{"id":"ln","titulo":"KonoSuba (light novels, 17 volumes)","tipo":"livro","anos":"2013–2020","cont":"ln"},{"id":"anime-1","titulo":"KonoSuba (anime, temporadas 1 e 2)","tipo":"anime","anos":"2016–2017","cont":"anime"},
   {"id":"filme","titulo":"KonoSuba: Legend of Crimson (filme)","tipo":"filme","anos":"2019","cont":"anime"},{"id":"explosion","titulo":"An Explosion on This Wonderful World! (anime)","tipo":"anime","anos":"2023","cont":"anime"},{"id":"anime-3","titulo":"KonoSuba (anime, temporada 3)","tipo":"anime","anos":"2024","cont":"anime"}],
- "continuidades":[{"id":"ln","nome":"light novels","canonicidade":"principal"},{"id":"anime","nome":"anime e filme","canonicidade":"secundaria","semDivergenciaRegistrada":{"fonte":W,"nota":"o anime adapta as light novels"}}],
+ "continuidades":[{"id":"ln","nome":"light novels","canonicidade":"principal"},{"id":"anime","nome":"anime e filme","canonicidade":"secundaria","semDivergenciaRegistrada":{"fonte":EP,"nota":"as temporadas 1 e 2 adaptam os volumes 1 a 4, o filme Legend of Crimson o volume 5, a temporada 3 os volumes 6 e 7, e Explosion a trilogia derivada; uma quarta temporada foi anunciada em 2026"}}],
  "referencias":{"arcos":["Os generais em Axel","As viagens","O Rei Demônio"],"fonte":W,"personagensNomeados":35,"personagensNomeadosNota":"o elenco da lista de personagens da Wikipedia"}})

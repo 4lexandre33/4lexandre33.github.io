@@ -621,6 +621,51 @@
    "genero": "f"
   },
   {
+   "id": "jiji",
+   "nome": "Jiji",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "jawp-vampire-bund"
+   ],
+   "tracos": [
+    "criança sem presas que vive no Bund"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "kurara",
+   "nome": "Kurara",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "jawp-vampire-bund"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "anna",
+   "nome": "Anna",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "jawp-vampire-bund"
+   ],
+   "tracos": [
+    "vampira sem presas do lado de Mina, irmã adotiva de Jiji e Kurara, colega de Akira e Mina"
+   ],
+   "genero": "f"
+  },
+  {
    "id": "nelly",
    "nome": "Nelly",
    "papel": "neutra",

@@ -248,6 +248,30 @@
    "lugar": "bund-l"
   },
   {
+   "id": "ev-telomere",
+   "titulo": "a primeira parte termina com a líder da Telomere, sósia de Mina que se dizia a verdadeira, rechaçada por Mina e Akira, num fim só provisório do conflito",
+   "ordem": 25,
+   "era": "era-bund",
+   "participantes": [
+    "mina",
+    "akira",
+    "angie"
+   ],
+   "causas": [
+    "ev-impostora"
+   ],
+   "gatilhos": [
+    "identidade-do-vilao",
+    "primeira-vitoria"
+   ],
+   "muda": [],
+   "fontes": [
+    "jawp-vampire-bund"
+   ],
+   "arco": "arco-tres-clas",
+   "lugar": "bund-l"
+  },
+  {
    "id": "ev-jean",
    "titulo": "Jean Marais Dermailles, por trás dos ataques à escola, é morto por Mina",
    "ordem": 22,
@@ -347,7 +371,7 @@
   },
   {
    "id": "ev-scarlet",
-   "titulo": "as continuações retomam a história de Mina e Akira em Scarlet Order",
+   "titulo": "Scarlet Order retoma a história depois da guerra, em torno da misteriosa pedra Baby Soul",
    "ordem": 30,
    "era": "era-scarlet",
    "participantes": [

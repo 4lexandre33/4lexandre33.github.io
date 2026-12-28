@@ -5,6 +5,7 @@ W='wp-ghost-in-the-shell'; PL='wp-ghost-in-the-shell-personagens'
 L=Lote('ghost-in-the-shell','ciberneticos',PL)
 L.src(W,'Ghost in the Shell — Wikipedia','https://en.wikipedia.org/wiki/Ghost_in_the_Shell')
 L.src(PL,'List of Ghost in the Shell characters — Wikipedia','https://en.wikipedia.org/wiki/List_of_Ghost_in_the_Shell_characters')
+FM='wp-ghost-in-the-shell-1995'; L.src(FM,'Ghost in the Shell (1995 film) — Wikipedia','https://en.wikipedia.org/wiki/Ghost_in_the_Shell_(1995_film)')
 L.era('era-guerras','As guerras mundiais','antes-da-obra',1,'depois de guerras mundiais, o Japão do século 21 é uma potência de próteses e redes',W)
 L.era('era-secao-9','A Seção 9','obra',2,'a Seção 9 de Segurança Pública combate o cibercrime e o terrorismo',W)
 L.plano('mundo','o Japão do século 21','Niihama (New Port City) e outras cidades, cheias de ciborgues e redes',W)
@@ -13,7 +14,7 @@ L.lei('lei-ghost','o ghost','o que distingue uma pessoa de uma máquina é o gho
 for i,n,d in [('humano','humano',None),('ciborgue','ciborgue','corpo protético total ou parcial'),('ia','inteligência artificial',None),('bioroide','bioroide',None)]: L.esp(i,n,d,[W,PL])
 L.sis('ciberneticos','próteses e cérebros cibernéticos','tecnologia',['cérebros cibernéticos ligam a mente à rede','corpos protéticos dão força e camuflagem óptica','hackers invadem cérebros e apagam memórias'],['o ghost não se copia sem perda, segundo a obra'],['cérebro cibernético','corpo protético','camuflagem óptica','tanque pensante'],[W,PL])
 for i,n in [('niihama','Niihama (New Port City)'),('sede-9','a sede da Seção 9'),('dejima','Dejima, a ilha dos refugiados'),('rede-l','a rede'),('toquio','Tóquio'),('hospital','o hospital de Kurutan')]: L.lugar(i,n,None,f=[W,PL])
-for i,n,lid in [('secao-9','Seção 9 de Segurança Pública',['aramaki']),('governo','governo japonês',['kayabuki']),('cis','Serviço de Inteligência do Gabinete',['goda']),('onze','Individual Eleven',['kuze']),('refugiados','os refugiados',['kuze'])]: L.org(i,n,None,lid,PL)
+for i,n,lid in [('secao-9','Seção 9 de Segurança Pública',['aramaki']),('governo','governo japonês',['kayabuki']),('cis','Serviço de Inteligência do Gabinete',['goda']),('onze','Individual Eleven',['kuze']),('refugiados','os refugiados',['kuze']),('secao-6','Seção 6',['nakamura'])]: L.org(i,n,None,lid,PL)
 L.fem=set('motoko kayabuki kurutan ran kaori maven ladriya'.split())
 p=L.p
 p('motoko','Motoko Kusanagi','protagonista',['secao-9'],['corpo protético total','hacking'],tracos=['a Major, líder de esquadrão da Seção 9'],esp='ciborgue',f=[W,PL])
@@ -32,7 +33,7 @@ p('koshiki','Tateaki Koshiki','vilão',['governo'],[],tracos=['servidor público
 p('kubota','Kubota','neutro',['governo'],[],tracos=['oficial de inteligência do Exército'],f=PL); p('takakura','Takakura','vilão',['governo'],[],tracos=['secretário-chefe do Gabinete, preso'],f=PL)
 p('kurutan','Kurutan','neutra',[],[],tracos=['enfermeira'],f=PL); p('ran','Ran','aliada',[],[],tracos=['amiga de Motoko que lhe empresta equipamento de realidade virtual'],f=PL); p('yousuke','Yousuke Aramaki','neutro',[],[],tracos=['irmão de Aramaki'],f=PL)
 p('tonoda','Coronel Tonoda','vilão',['governo'],[],tracos=['antigo mentor de Aramaki, preso'],f=PL); p('kaori','Kaori Kawashima','vilã',[],[],tracos=['tomou o corpo de Paz'],f=PL)
-p('krasnov','Koil Krasnov','vilão',[],[],tracos=['matou Yano no mangá'],f=PL); p('munei','Ito Munei','neutro',['governo'],[],f=PL)
+p('krasnov','Koil Krasnov','vilão',[],[],tracos=['matou Yano no mangá'],f=PL); p('munei','Ito Munei','neutro',['governo'],[],f=PL); p('nakamura','Nakamura','vilão',['secao-6'],[],tracos=['chefe da Seção 6 no filme de 1995'],f=FM)
 for a,(i,n) in enumerate([('arco-mestre','O Mestre dos Fantoches'),('arco-risonho','O Homem Risonho'),('arco-onze','Individual Eleven')]): L.arco(i,n,a+1,'manga' if a==0 else 'sac',[],f=W)
 ev=L.ev
 ev('ev-guerras','guerras mundiais deixam o Japão como potência de próteses e de redes',1,'era-guerras',None,[],'toquio',gat=['guerra-acabou','era-mudou'],f=W)
@@ -54,6 +55,9 @@ ev('ev-dejima','Kuze lidera a resistência dos refugiados em Dejima',33,'era-sec
 ev('ev-kuze-morre','Kuze é assassinado por agentes do Império Americano',34,'era-secao-9','arco-onze',['kuze'],'dejima',causas=['ev-dejima'],cont='sac',muda=[('kuze','vivo',False)],gat=['perda'],f=PL)
 ev('ev-goda','Motoko assassina Goda por ordem de Kayabuki; Takakura é preso',35,'era-secao-9','arco-onze',['motoko','goda','kayabuki','takakura'],'niihama',causas=['ev-dejima'],cont='sac',muda=[('goda','vivo',False)],gat=['ordem-imoral','identidade-do-vilao'],f=PL)
 ev('ev-tachikoma-sac','os Tachikomas aparentemente são destruídos no fim de 2nd GIG; Max e Musashi voltam em SSS',36,'era-secao-9','arco-onze',['tachikoma'],'niihama',causas=['ev-goda'],cont='sac',gat=['sacrificio-por-ele'],f=PL)
+ev('ev-filme-diplomata','no filme de 1995, Motoko assassina um diplomata estrangeiro a pedido de Nakamura, da Seção 6, para impedir a deserção de um programador',16,'era-secao-9',None,['motoko','nakamura'],'niihama',causas=['ev-secao-9'],cont='filmes',gat=['ordem-imoral'],f=FM)
+ev('ev-filme-secao6','no filme, Aramaki conclui que a Seção 6 criou o Mestre dos Fantoches para fins políticos, e atiradores da Seção 6 atacam para apagar o Projeto 2501',17,'era-secao-9',None,['aramaki','nakamura','mestre'],'niihama',causas=['ev-filme-diplomata'],cont='filmes',gat=['identidade-do-vilao','governo-mundial-esconde'],f=FM)
+ev('ev-filme-fim','no filme, Batou salva a cabeça de Motoko; ela acorda num corpo de criança no esconderijo dele, nem a Major nem o Mestre, mas a soma dos dois',18,'era-secao-9',None,['motoko','batou'],'niihama',causas=['ev-filme-secao6'],cont='filmes',gat=['mudanca-de-corpo','partida-de-alguem'],f=FM)
 g=L.gat
 g('ia-pede-asilo','a IA que pede asilo',3,'um programa ganha consciência e pede para ser reconhecido como ser vivo',['androide-com-sentimentos','verdadeira-origem'],['ev-2501'])
 g('ghost-em-duvida','o ghost em dúvida',3,'alguém de corpo todo artificial se pergunta se a própria alma é real ou fabricada',['dilema','mudanca-de-corpo'],['ev-duvida','ev-fusao'])
@@ -88,7 +92,7 @@ L.gravar({"id":"ghost-in-the-shell","formato":1,"nome":"Ghost in the Shell","cri
   {"id":"filme-1995","titulo":"Ghost in the Shell (filme)","tipo":"filme","anos":"1995","cont":"filmes"},{"id":"innocence","titulo":"Ghost in the Shell 2: Innocence","tipo":"filme","anos":"2004","cont":"filmes"},
   {"id":"sac","titulo":"Stand Alone Complex e 2nd GIG","tipo":"anime","anos":"2002–2005","cont":"sac"},{"id":"sss","titulo":"Solid State Society","tipo":"filme","anos":"2006","cont":"sac"},{"id":"sac2045","titulo":"SAC_2045","tipo":"anime","anos":"2020–2022","cont":"sac"},
   {"id":"arise","titulo":"Arise e The New Movie","tipo":"anime","anos":"2013–2015","cont":"arise"},{"id":"live","titulo":"Ghost in the Shell (filme com atores)","tipo":"filme","anos":"2017","cont":"live"},{"id":"saru","titulo":"anime da Science Saru","tipo":"anime","anos":"2026","cont":"saru"}],
- "continuidades":[{"id":"manga","nome":"mangá","canonicidade":"principal"},{"id":"filmes","nome":"filmes de Oshii","canonicidade":"secundaria","semDivergenciaRegistrada":{"fonte":W,"nota":"o filme de 1995 segue o caso do Mestre dos Fantoches"}},
+ "continuidades":[{"id":"manga","nome":"mangá","canonicidade":"principal"},{"id":"filmes","nome":"filmes de Oshii","canonicidade":"secundaria","semDivergenciaRegistrada":{"fonte":W,"nota":"o filme de 1995 segue o caso do Mestre dos Fantoches"},"nota":"o filme dá à Seção 6 o papel de criadora do Mestre dos Fantoches","fonteNota":"wp-ghost-in-the-shell-1995"},
   {"id":"sac","nome":"Stand Alone Complex","canonicidade":"divergente","divergeDe":"manga","eventos":["ev-risonho","ev-onze","ev-kuze-morre","ev-goda"],"nota":"outra linha do tempo, sem a fusão de Motoko"},
   {"id":"arise","nome":"Arise","canonicidade":"secundaria","semDivergenciaRegistrada":{"fonte":W,"nota":"a fonte só lista a série"}},{"id":"live","nome":"filme de 2017","canonicidade":"secundaria","semDivergenciaRegistrada":{"fonte":PL,"nota":"a fonte só registra o elenco, como Ladriya"}},
   {"id":"saru","nome":"anime de 2026","canonicidade":"secundaria","semDivergenciaRegistrada":{"fonte":W,"nota":"a fonte só anuncia a série"}}],

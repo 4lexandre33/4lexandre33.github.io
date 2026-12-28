@@ -247,6 +247,55 @@
    "lugar": "sede-ccg"
   },
   {
+   "id": "ev-serpente",
+   "titulo": "os Quinx caçam Torso e encontram a ghoul Serpente; Haise reconhece Nishio e lembra por um instante que é Kaneki",
+   "ordem": 21.3,
+   "era": "era-re",
+   "participantes": [
+    "haise",
+    "nishiki",
+    "urie"
+   ],
+   "causas": [
+    "ev-quinx"
+   ],
+   "gatilhos": [
+    "memorias-de-outra-vida",
+    "reencontro"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-tokyo-ghoul-capitulos"
+   ],
+   "arco": "arco-quinx",
+   "lugar": "toquio"
+  },
+  {
+   "id": "ev-leilao",
+   "titulo": "Mutsuki se infiltra como cativo num leilão clandestino de humanos; o ataque da equipe de Haise mata a ghoul Nutcracker; Hinami ajuda Haise e é presa por Arima",
+   "ordem": 21.6,
+   "era": "era-re",
+   "participantes": [
+    "mutsuki",
+    "haise",
+    "hinami",
+    "arima"
+   ],
+   "causas": [
+    "ev-serpente"
+   ],
+   "gatilhos": [
+    "missao-de-infiltracao",
+    "membro-capturado"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-tokyo-ghoul-capitulos"
+   ],
+   "arco": "arco-quinx",
+   "lugar": "toquio"
+  },
+  {
    "id": "ev-torso",
    "titulo": "Mutsuki recupera as memórias e Torso é morto",
    "ordem": 22,
@@ -335,6 +384,29 @@
    "lugar": "toquio"
   },
   {
+   "id": "ev-memoria",
+   "titulo": "Haise recupera as memórias de Kaneki e derrota Eto, que foge; Eto, a escritora Sen Takatsuki, depois se revela ghoul e é presa",
+   "ordem": 24.5,
+   "era": "era-re",
+   "participantes": [
+    "haise",
+    "eto"
+   ],
+   "causas": [
+    "ev-tsukiyama"
+   ],
+   "gatilhos": [
+    "memorias-de-outra-vida",
+    "identidade-dupla"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-tokyo-ghoul-capitulos"
+   ],
+   "arco": "arco-quinx",
+   "lugar": "toquio"
+  },
+  {
    "id": "ev-tatara",
    "titulo": "Takizawa mata Tatara",
    "ordem": 25,
@@ -364,7 +436,7 @@
   },
   {
    "id": "ev-cochlea",
-   "titulo": "Kaneki trai a CCG para resgatar Hinami da Cochlea; Hirako o ajuda a fugir",
+   "titulo": "Kaneki trai a CCG, resgata Hinami da Cochlea e reencontra Touka e Renji; Hirako o ajuda a fugir",
    "ordem": 30,
    "era": "era-re",
    "participantes": [
@@ -382,14 +454,37 @@
    ],
    "muda": [],
    "fontes": [
-    "wp-tokyo-ghoul-personagens"
+    "wp-tokyo-ghoul-personagens",
+    "wp-tokyo-ghoul-capitulos"
+   ],
+   "arco": "arco-dragao",
+   "lugar": "cochlea"
+  },
+  {
+   "id": "ev-eto-ferida",
+   "titulo": "Furuta fere Eto de morte",
+   "ordem": 30.5,
+   "era": "era-re",
+   "participantes": [
+    "furuta",
+    "eto"
+   ],
+   "causas": [
+    "ev-cochlea"
+   ],
+   "gatilhos": [
+    "traicao-de-amigo"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-tokyo-ghoul-capitulos"
    ],
    "arco": "arco-dragao",
    "lugar": "cochlea"
   },
   {
    "id": "ev-arima",
-   "titulo": "Kaneki poupa Arima, que se mata",
+   "titulo": "Kaneki vence Arima, que se mata depois de revelar que o clã Washū é de ghouls; Eto conclui que Kaneki pode ser o Rei de Um Olho",
    "ordem": 31,
    "era": "era-re",
    "participantes": [
@@ -411,7 +506,8 @@
     }
    ],
    "fontes": [
-    "wp-tokyo-ghoul-personagens"
+    "wp-tokyo-ghoul-personagens",
+    "wp-tokyo-ghoul-capitulos"
    ],
    "arco": "arco-dragao",
    "lugar": "cochlea"

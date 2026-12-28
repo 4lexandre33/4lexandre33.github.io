@@ -184,7 +184,7 @@
   },
   {
    "id": "ev-associacao",
-   "titulo": "Saitama entra na Associação de Heróis com rank baixo, e Genos entra direto na classe S",
+   "titulo": "Saitama passa no exame da Associação de Heróis como classe C, e Genos entra direto na classe S",
    "ordem": 15,
    "era": "era-herois",
    "participantes": [
@@ -200,7 +200,8 @@
    ],
    "muda": [],
    "fontes": [
-    "wp-one-punch-man-personagens"
+    "wp-one-punch-man-personagens",
+    "wp-one-punch-man-capitulos"
    ],
    "arco": "arco-inicio",
    "lugar": "cidade-a"
@@ -255,6 +256,27 @@
    "fontes": [
     "wp-one-punch-man",
     "wp-one-punch-man-personagens"
+   ],
+   "arco": "arco-boros",
+   "lugar": "cidade-j"
+  },
+  {
+   "id": "ev-rank1",
+   "titulo": "depois do Rei do Mar Profundo, Saitama sobe ao primeiro lugar da classe C",
+   "ordem": 20.5,
+   "era": "era-herois",
+   "participantes": [
+    "saitama"
+   ],
+   "causas": [
+    "ev-mar"
+   ],
+   "gatilhos": [
+    "promocao"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-one-punch-man-capitulos"
    ],
    "arco": "arco-boros",
    "lugar": "cidade-j"
@@ -342,7 +364,7 @@
   },
   {
    "id": "ev-boros-morre",
-   "titulo": "Saitama derrota Boros, que o elogia antes de morrer",
+   "titulo": "Saitama derrota Boros com o Soco Sério, e Boros o elogia antes de morrer; a Cidade A fica destruída",
    "ordem": 24,
    "era": "era-herois",
    "participantes": [
@@ -364,7 +386,8 @@
     }
    ],
    "fontes": [
-    "wp-one-punch-man-personagens"
+    "wp-one-punch-man-personagens",
+    "wp-one-punch-man-capitulos"
    ],
    "arco": "arco-boros",
    "lugar": "nave"
@@ -418,15 +441,82 @@
    "lugar": "ninho"
   },
   {
+   "id": "ev-super-fight",
+   "titulo": "no torneio Super Fight, Saitama é desclassificado depois que Suiryu derruba sua peruca",
+   "ordem": 30.4,
+   "era": "era-herois",
+   "participantes": [
+    "saitama",
+    "suiryu"
+   ],
+   "causas": [
+    "ev-garou"
+   ],
+   "gatilhos": [
+    "torneio-de-artes-marciais"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-one-punch-man-capitulos"
+   ],
+   "arco": "arco-garou",
+   "lugar": "cidade-z"
+  },
+  {
+   "id": "ev-recrutado",
+   "titulo": "a Associação de Monstros recruta Garou",
+   "ordem": 30.6,
+   "era": "era-herois",
+   "participantes": [
+    "garou"
+   ],
+   "causas": [
+    "ev-garou"
+   ],
+   "gatilhos": [
+    "oferta-de-poder",
+    "recrutar-companheiro"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-one-punch-man-capitulos"
+   ],
+   "arco": "arco-garou",
+   "lugar": "ninho"
+  },
+  {
+   "id": "ev-gouketsu-genos",
+   "titulo": "Gouketsu derrota Genos",
+   "ordem": 30.8,
+   "era": "era-herois",
+   "participantes": [
+    "gouketsu",
+    "genos"
+   ],
+   "causas": [
+    "ev-recrutado"
+   ],
+   "gatilhos": [
+    "derrota-esmagadora"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-one-punch-man-capitulos"
+   ],
+   "arco": "arco-garou",
+   "lugar": "cidade-z"
+  },
+  {
    "id": "ev-ninho",
-   "titulo": "os heróis da Associação invadem a sede da Associação de Monstros; Tatsumaki mata Orochi",
+   "titulo": "os heróis de classe S invadem o covil da Associação de Monstros e Orochi cai; a lista de personagens diz que Tatsumaki o mata, a lista de capítulos diz que Saitama o derrota",
    "ordem": 32,
    "era": "era-herois",
    "participantes": [
     "tatsumaki",
     "orochi",
     "bang",
-    "child-emperor"
+    "child-emperor",
+    "saitama"
    ],
    "causas": [
     "ev-assoc-monstros"
@@ -443,10 +533,12 @@
     }
    ],
    "fontes": [
-    "wp-one-punch-man-personagens"
+    "wp-one-punch-man-personagens",
+    "wp-one-punch-man-capitulos"
    ],
    "arco": "arco-garou",
-   "lugar": "ninho"
+   "lugar": "ninho",
+   "incerto": true
   },
   {
    "id": "ev-gouketsu",
@@ -505,6 +597,29 @@
    ],
    "fontes": [
     "wp-one-punch-man-personagens"
+   ],
+   "arco": "arco-garou",
+   "lugar": "ninho"
+  },
+  {
+   "id": "ev-metal-knight",
+   "titulo": "Metal Knight, o Dr. Bofoi, se revela traidor, e Genos destrói o Deus Máquina G5",
+   "ordem": 34.5,
+   "era": "era-herois",
+   "participantes": [
+    "metal-knight",
+    "genos"
+   ],
+   "causas": [
+    "ev-ninho"
+   ],
+   "gatilhos": [
+    "traicao-da-organizacao",
+    "mascara-caida"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-one-punch-man-capitulos"
    ],
    "arco": "arco-garou",
    "lugar": "ninho"

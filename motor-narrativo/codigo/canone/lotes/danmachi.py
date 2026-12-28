@@ -4,6 +4,7 @@ import sys, os; sys.path.insert(0, os.path.dirname(__file__)); from _base import
 W='wp-danmachi'; PL='wp-danmachi-personagens'
 L=Lote('danmachi','familia',PL)
 L.src(W,'Is It Wrong to Try to Pick Up Girls in a Dungeon? — Wikipedia','https://en.wikipedia.org/wiki/Is_It_Wrong_to_Try_to_Pick_Up_Girls_in_a_Dungeon%3F')
+EP='wp-danmachi-episodios'; L.src(EP,'List of Is It Wrong to Try to Pick Up Girls in a Dungeon? episodes — Wikipedia','https://en.wikipedia.org/wiki/List_of_Is_It_Wrong_to_Try_to_Pick_Up_Girls_in_a_Dungeon%3F_episodes')
 L.src(PL,'List of Is It Wrong to Try to Pick Up Girls in a Dungeon? characters — Wikipedia','https://en.wikipedia.org/wiki/List_of_Is_It_Wrong_to_Try_to_Pick_Up_Girls_in_a_Dungeon%3F_characters')
 L.era('era-zeus-hera','A era de Zeus','antes-da-obra',1,'antes da história, o Juggernaut destrói a Familia de Astraea, e Zeus, avô adotivo de Bell, finge a própria morte',PL)
 L.era('era-orario','Orario','obra',2,'Bell Cranel entra na Familia de Hestia e começa a explorar a Masmorra',W)
@@ -102,7 +103,7 @@ L.gravar({"id":"danmachi","formato":1,"nome":"DanMachi","criadores":["Fujino Ōm
  "obras":[{"id":"ln","titulo":"Is It Wrong to Try to Pick Up Girls in a Dungeon? (light novels, 21 volumes)","tipo":"livro","anos":"2013–","cont":"ln"},{"id":"sword-oratoria","titulo":"Sword Oratoria (light novels)","tipo":"livro","anos":"2014–","cont":"spinoffs"},
   {"id":"familia-chronicle","titulo":"Familia Chronicle","tipo":"livro","anos":"2017–","cont":"spinoffs"},{"id":"manga","titulo":"mangás","tipo":"manga","anos":"2013–2018","cont":"ln"},
   {"id":"anime","titulo":"anime, temporadas 1 a 5","tipo":"anime","anos":"2015–2025","cont":"anime"},{"id":"filme","titulo":"Arrow of the Orion (filme)","tipo":"filme","anos":"2019","cont":"filme"},{"id":"so-anime","titulo":"Sword Oratoria (anime)","tipo":"anime","anos":"2017","cont":"spinoffs"}],
- "continuidades":[{"id":"ln","nome":"light novels","canonicidade":"principal"},{"id":"anime","nome":"anime","canonicidade":"secundaria","semDivergenciaRegistrada":{"fonte":W,"nota":"o anime adapta as light novels"}},
+ "continuidades":[{"id":"ln","nome":"light novels","canonicidade":"principal"},{"id":"anime","nome":"anime","canonicidade":"secundaria","semDivergenciaRegistrada":{"fonte":EP,"nota":"temporada 2 com o Jogo de Guerra contra Apollon e a Familia de Ishtar, temporada 3 com Wiene e os Xenos, temporada 4 com o Juggernaut e o arco da Calamidade, temporada 5 com a invasão e o Jogo de Guerra da Familia de Freya"}},
   {"id":"spinoffs","nome":"Sword Oratoria e Familia Chronicle","canonicidade":"secundaria","semDivergenciaRegistrada":{"fonte":W,"nota":"spin-offs do mesmo mundo"}},
   {"id":"filme","nome":"Arrow of the Orion","canonicidade":"divergente","divergeDe":"ln","eventos":["ev-artemis"],"nota":"história própria do filme, com Artemis e Antares"}],
  "referencias":{"arcos":["Os primeiros andares","O Jogo de Guerra contra Apollon","Ishtar e os Xenos","A guerra contra Freya"],"fonte":PL,"personagensNomeados":58,"personagensNomeadosNota":"o elenco principal da lista de personagens da Wikipedia (a lista completa é maior)"}})

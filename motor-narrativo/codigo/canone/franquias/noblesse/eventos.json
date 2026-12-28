@@ -516,6 +516,264 @@
    ],
    "arco": "arco-anciaos",
    "lugar": "lab-union"
+  },
+  {
+   "id": "ev-ignes",
+   "titulo": "Ignes Kravei sequestra Seira e drena o sangue de crianças nobres; Rai a proíbe de olhar para ele e os olhos dela sangram; Roctis a deixa fugir",
+   "ordem": 40,
+   "era": "era-yeran",
+   "participantes": [
+    "ignes",
+    "seira",
+    "rai",
+    "roctis"
+   ],
+   "causas": [
+    "ev-tregua"
+   ],
+   "gatilhos": [
+    "sequestro",
+    "crime-cometido"
+   ],
+   "muda": [],
+   "fontes": [
+    "fandom-noblesse-rai"
+   ],
+   "arco": "arco-ignes",
+   "lugar": "lukedonia-l"
+  },
+  {
+   "id": "ev-muzaka-volta",
+   "titulo": "Ignes acorda Muzaka; Rai o derrota a um custo terrível, e Muzaka some",
+   "ordem": 41,
+   "era": "era-yeran",
+   "participantes": [
+    "ignes",
+    "muzaka",
+    "rai"
+   ],
+   "causas": [
+    "ev-ignes"
+   ],
+   "gatilhos": [
+    "inimigo-volta",
+    "limite-atingido"
+   ],
+   "muda": [],
+   "fontes": [
+    "fandom-noblesse-rai"
+   ],
+   "arco": "arco-ignes",
+   "lugar": "cidade"
+  },
+  {
+   "id": "ev-roctis-cai",
+   "titulo": "Rai derrota Roctis com a Fênix de Sangue",
+   "ordem": 42,
+   "era": "era-yeran",
+   "participantes": [
+    "rai",
+    "roctis"
+   ],
+   "causas": [
+    "ev-ignes"
+   ],
+   "gatilhos": [
+    "duelo-decisivo"
+   ],
+   "muda": [],
+   "fontes": [
+    "fandom-noblesse-rai"
+   ],
+   "arco": "arco-ignes",
+   "lugar": "cidade"
+  },
+  {
+   "id": "ev-ragnarok",
+   "titulo": "sabendo do estado de Rai depois da luta com Muzaka, a Lorde decide sacrificar a Ragnarok para repor a força vital dele",
+   "ordem": 43,
+   "era": "era-yeran",
+   "participantes": [
+    "raskreia",
+    "rai"
+   ],
+   "causas": [
+    "ev-muzaka-volta"
+   ],
+   "gatilhos": [
+    "sacrificio-por-ele",
+    "reconciliacao"
+   ],
+   "muda": [],
+   "fontes": [
+    "fandom-noblesse-webtoon"
+   ],
+   "arco": "arco-ignes",
+   "lugar": "lukedonia-l",
+   "incerto": true
+  },
+  {
+   "id": "ev-rajak-morre",
+   "titulo": "Gradeus, Lagus e os lobisomens Kuharu e Mount emboscam Rajak a caminho da Coreia e o levam ao sono eterno; ele pede desculpas à Lorde e a Rael",
+   "ordem": 44,
+   "era": "era-yeran",
+   "participantes": [
+    "rajak",
+    "gradeus",
+    "lagus",
+    "kuharu",
+    "mount"
+   ],
+   "causas": [
+    "ev-roctis-cai"
+   ],
+   "gatilhos": [
+    "ataque-surpresa",
+    "morte-de-amigo"
+   ],
+   "muda": [
+    {
+     "personagem": "rajak",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "fandom-noblesse-rajak"
+   ],
+   "arco": "arco-ignes",
+   "lugar": "lukedonia-l"
+  },
+  {
+   "id": "ev-lukedonia-salva",
+   "titulo": "o atraso causado por Rajak dá tempo a Rai e Frankenstein de chegar e salvar Lukedonia",
+   "ordem": 45,
+   "era": "era-yeran",
+   "participantes": [
+    "rai",
+    "frankenstein"
+   ],
+   "causas": [
+    "ev-rajak-morre"
+   ],
+   "gatilhos": [
+    "invasao"
+   ],
+   "muda": [],
+   "fontes": [
+    "fandom-noblesse-rajak"
+   ],
+   "arco": "arco-ignes",
+   "lugar": "lukedonia-l"
+  },
+  {
+   "id": "ev-lagus",
+   "titulo": "Rai derrota Lagus mas perde uma asa; Edian morre protegendo-o; Frankenstein liquida Gradeus",
+   "ordem": 46,
+   "era": "era-yeran",
+   "participantes": [
+    "rai",
+    "lagus",
+    "edian",
+    "frankenstein",
+    "gradeus"
+   ],
+   "causas": [
+    "ev-lukedonia-salva"
+   ],
+   "gatilhos": [
+    "perda-de-membro",
+    "sacrificio-por-ele"
+   ],
+   "muda": [
+    {
+     "personagem": "edian",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "fandom-noblesse-rai"
+   ],
+   "arco": "arco-ignes",
+   "lugar": "lukedonia-l"
+  },
+  {
+   "id": "ev-titan",
+   "titulo": "Ignes cria Titan com dados de experimentos em nobres, humanos e lobisomens; Lunark e Muzaka vão com Rai e Frankenstein ao covil dos lobisomens, e Muzaka vem enfrentar Maduke",
+   "ordem": 47,
+   "era": "era-yeran",
+   "participantes": [
+    "ignes",
+    "muzaka",
+    "lunark",
+    "maduke",
+    "frankenstein"
+   ],
+   "causas": [
+    "ev-lagus"
+   ],
+   "gatilhos": [
+    "projeto-secreto",
+    "proposta-de-alianca"
+   ],
+   "muda": [],
+   "fontes": [
+    "fandom-noblesse-rai"
+   ],
+   "arco": "arco-ignes",
+   "lugar": "cidade"
+  },
+  {
+   "id": "ev-ignes-fere",
+   "titulo": "com uma só asa de sangue, Rai chega ao limite contra Titan; Ignes o fere com a arma de alma e há uma explosão",
+   "ordem": 48,
+   "era": "era-yeran",
+   "participantes": [
+    "rai",
+    "ignes"
+   ],
+   "causas": [
+    "ev-titan"
+   ],
+   "gatilhos": [
+    "limite-atingido",
+    "ataque-surpresa"
+   ],
+   "muda": [],
+   "fontes": [
+    "fandom-noblesse-rai"
+   ],
+   "arco": "arco-ignes",
+   "lugar": "cidade"
+  },
+  {
+   "id": "ev-epilogo",
+   "titulo": "no epílogo, Tao assume a direção do colégio; os alunos esqueceram Rai, mas ele reaparece na cadeira vazia e as lembranças voltam; a fonte não explica como ele sobreviveu",
+   "ordem": 50,
+   "era": "era-yeran",
+   "participantes": [
+    "tao",
+    "rai",
+    "shinwoo",
+    "ikhan",
+    "yuna",
+    "sui"
+   ],
+   "causas": [
+    "ev-ignes-fere"
+   ],
+   "gatilhos": [
+    "perda-de-memoria",
+    "reencontro"
+   ],
+   "muda": [],
+   "fontes": [
+    "blog-noblesse-epilogo"
+   ],
+   "arco": "arco-ignes",
+   "lugar": "yeran",
+   "incerto": true
   }
  ]
 }

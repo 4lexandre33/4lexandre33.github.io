@@ -231,6 +231,7 @@
    "id": "to-love-ru",
    "fontes": [
     "wp-to-love-ru",
+    "wp-to-love-ru-episodios",
     "wp-to-love-ru-personagens"
    ],
    "obras": [
@@ -257,12 +258,9 @@
      "tipo": "anime",
      "anos": "2008",
      "cont": "anime-2008",
-     "canonicidade": "secundaria",
-     "eventosProprios": 0,
-     "semDivergencia": {
-      "fonte": "wp-to-love-ru",
-      "nota": "a fonte só registra as temporadas e episódios"
-     }
+     "canonicidade": "divergente",
+     "eventosProprios": 1,
+     "semDivergencia": null
     },
     {
      "titulo": "Motto To Love-Ru",
@@ -272,8 +270,8 @@
      "canonicidade": "secundaria",
      "eventosProprios": 0,
      "semDivergencia": {
-      "fonte": "wp-to-love-ru",
-      "nota": "a fonte só registra as temporadas e episódios"
+      "fonte": "wp-to-love-ru-episodios",
+      "nota": "a partir daqui o anime segue o mangá à risca"
      }
     },
     {
@@ -284,8 +282,8 @@
      "canonicidade": "secundaria",
      "eventosProprios": 0,
      "semDivergencia": {
-      "fonte": "wp-to-love-ru",
-      "nota": "a fonte só registra as temporadas e episódios"
+      "fonte": "wp-to-love-ru-episodios",
+      "nota": "adapta a continuação Darkness; as OVAs se passam depois de Motto"
      }
     },
     {
@@ -296,8 +294,8 @@
      "canonicidade": "secundaria",
      "eventosProprios": 0,
      "semDivergencia": {
-      "fonte": "wp-to-love-ru",
-      "nota": "a fonte só registra as temporadas e episódios"
+      "fonte": "wp-to-love-ru-episodios",
+      "nota": "histórias paralelas lançadas com volumes do mangá"
      }
     }
    ]
@@ -606,7 +604,8 @@
    "id": "black-cat",
    "fontes": [
     "wp-black-cat",
-    "wp-black-cat-personagens"
+    "wp-black-cat-personagens",
+    "wp-black-cat-episodios"
    ],
    "obras": [
     {
@@ -623,12 +622,9 @@
      "tipo": "anime",
      "anos": "2005–2006",
      "cont": "anime",
-     "canonicidade": "secundaria",
-     "eventosProprios": 0,
-     "semDivergencia": {
-      "fonte": "wp-black-cat-personagens",
-      "nota": "a fonte registra personagens só do anime, como Zagine, mas não descreve um enredo divergente"
-     }
+     "canonicidade": "divergente",
+     "eventosProprios": 4,
+     "semDivergencia": null
     },
     {
      "titulo": "Black Cat (três light novels)",
@@ -649,6 +645,7 @@
    "id": "dance-in-the-vampire-bund",
    "fontes": [
     "wp-vampire-bund",
+    "jawp-vampire-bund",
     "wp-vampire-bund-personagens"
    ],
    "obras": [
@@ -704,7 +701,8 @@
    "id": "ghost-in-the-shell",
    "fontes": [
     "wp-ghost-in-the-shell",
-    "wp-ghost-in-the-shell-personagens"
+    "wp-ghost-in-the-shell-personagens",
+    "wp-ghost-in-the-shell-1995"
    ],
    "obras": [
     {
@@ -731,7 +729,7 @@
      "anos": "1995",
      "cont": "filmes",
      "canonicidade": "secundaria",
-     "eventosProprios": 0,
+     "eventosProprios": 3,
      "semDivergencia": {
       "fonte": "wp-ghost-in-the-shell",
       "nota": "o filme de 1995 segue o caso do Mestre dos Fantoches"
@@ -743,7 +741,7 @@
      "anos": "2004",
      "cont": "filmes",
      "canonicidade": "secundaria",
-     "eventosProprios": 0,
+     "eventosProprios": 3,
      "semDivergencia": {
       "fonte": "wp-ghost-in-the-shell",
       "nota": "o filme de 1995 segue o caso do Mestre dos Fantoches"
@@ -912,6 +910,7 @@
    "id": "konosuba",
    "fontes": [
     "wp-konosuba",
+    "wp-konosuba-episodios",
     "wp-konosuba-personagens"
    ],
    "obras": [
@@ -932,8 +931,8 @@
      "canonicidade": "secundaria",
      "eventosProprios": 0,
      "semDivergencia": {
-      "fonte": "wp-konosuba",
-      "nota": "o anime adapta as light novels"
+      "fonte": "wp-konosuba-episodios",
+      "nota": "as temporadas 1 e 2 adaptam os volumes 1 a 4, o filme Legend of Crimson o volume 5, a temporada 3 os volumes 6 e 7, e Explosion a trilogia derivada; uma quarta temporada foi anunciada em 2026"
      }
     },
     {
@@ -944,8 +943,8 @@
      "canonicidade": "secundaria",
      "eventosProprios": 0,
      "semDivergencia": {
-      "fonte": "wp-konosuba",
-      "nota": "o anime adapta as light novels"
+      "fonte": "wp-konosuba-episodios",
+      "nota": "as temporadas 1 e 2 adaptam os volumes 1 a 4, o filme Legend of Crimson o volume 5, a temporada 3 os volumes 6 e 7, e Explosion a trilogia derivada; uma quarta temporada foi anunciada em 2026"
      }
     },
     {
@@ -956,8 +955,8 @@
      "canonicidade": "secundaria",
      "eventosProprios": 0,
      "semDivergencia": {
-      "fonte": "wp-konosuba",
-      "nota": "o anime adapta as light novels"
+      "fonte": "wp-konosuba-episodios",
+      "nota": "as temporadas 1 e 2 adaptam os volumes 1 a 4, o filme Legend of Crimson o volume 5, a temporada 3 os volumes 6 e 7, e Explosion a trilogia derivada; uma quarta temporada foi anunciada em 2026"
      }
     },
     {
@@ -968,8 +967,8 @@
      "canonicidade": "secundaria",
      "eventosProprios": 0,
      "semDivergencia": {
-      "fonte": "wp-konosuba",
-      "nota": "o anime adapta as light novels"
+      "fonte": "wp-konosuba-episodios",
+      "nota": "as temporadas 1 e 2 adaptam os volumes 1 a 4, o filme Legend of Crimson o volume 5, a temporada 3 os volumes 6 e 7, e Explosion a trilogia derivada; uma quarta temporada foi anunciada em 2026"
      }
     }
    ]
@@ -981,6 +980,10 @@
     "wp-noblesse",
     "fandom-noblesse-temporadas",
     "tvtropes-noblesse",
+    "fandom-noblesse-rai",
+    "fandom-noblesse-rajak",
+    "fandom-noblesse-webtoon",
+    "blog-noblesse-epilogo",
     "tvtropes-noblesse-rk"
    ],
    "obras": [
@@ -1077,6 +1080,7 @@
    "id": "danmachi",
    "fontes": [
     "wp-danmachi",
+    "wp-danmachi-episodios",
     "wp-danmachi-personagens"
    ],
    "obras": [
@@ -1130,8 +1134,8 @@
      "canonicidade": "secundaria",
      "eventosProprios": 0,
      "semDivergencia": {
-      "fonte": "wp-danmachi",
-      "nota": "o anime adapta as light novels"
+      "fonte": "wp-danmachi-episodios",
+      "nota": "temporada 2 com o Jogo de Guerra contra Apollon e a Familia de Ishtar, temporada 3 com Wiene e os Xenos, temporada 4 com o Juggernaut e o arco da Calamidade, temporada 5 com a invasão e o Jogo de Guerra da Familia de Freya"
      }
     },
     {
@@ -1162,7 +1166,8 @@
    "id": "tokyo-ghoul",
    "fontes": [
     "wp-tokyo-ghoul",
-    "wp-tokyo-ghoul-personagens"
+    "wp-tokyo-ghoul-personagens",
+    "wp-tokyo-ghoul-capitulos"
    ],
    "obras": [
     {
@@ -1409,7 +1414,8 @@
    "id": "frieren",
    "fontes": [
     "wp-frieren",
-    "wp-frieren-personagens"
+    "wp-frieren-personagens",
+    "wp-frieren-capitulos"
    ],
    "obras": [
     {
@@ -1602,11 +1608,12 @@
    "id": "fairy-tail",
    "fontes": [
     "wp-fairy-tail",
+    "wp-fairy-tail-capitulos",
     "wp-fairy-tail-personagens"
    ],
    "obras": [
     {
-     "titulo": "Fairy Tail (mangá, 63 volumes)",
+     "titulo": "Fairy Tail (mangá, 545 capítulos em 63 volumes)",
      "tipo": "manga",
      "anos": "2006–2017",
      "cont": "manga",
@@ -1648,6 +1655,18 @@
      "semDivergencia": {
       "fonte": "wp-fairy-tail",
       "nota": "continuação depois do fim do mangá"
+     }
+    },
+    {
+     "titulo": "Ice Trail, Blue Mistral, Fairy Girls, Gaiden, Happy's Heroic Adventure e City Hero (spin-offs)",
+     "tipo": "manga",
+     "anos": null,
+     "cont": "spinoffs",
+     "canonicidade": "secundaria",
+     "eventosProprios": 0,
+     "semDivergencia": {
+      "fonte": "wp-fairy-tail-capitulos",
+      "nota": "a fonte só lista os volumes dos spin-offs"
      }
     }
    ]
@@ -1732,7 +1751,9 @@
    "titulo": "Freezing",
    "id": "freezing",
    "fontes": [
-    "wp-freezing"
+    "wp-freezing",
+    "wp-freezing-personagens",
+    "tvtropes-freezing"
    ],
    "obras": [
     {
@@ -1776,8 +1797,8 @@
      "canonicidade": "secundaria",
      "eventosProprios": 0,
      "semDivergencia": {
-      "fonte": "wp-freezing",
-      "nota": "a fonte só os lista"
+      "fonte": "tvtropes-freezing",
+      "nota": "Zero conta o passado de várias Pandoras antes da Genetics, e Pair Love Stories mostra como Pandoras e Limiters se conheceram"
      }
     },
     {
@@ -1788,8 +1809,8 @@
      "canonicidade": "secundaria",
      "eventosProprios": 0,
      "semDivergencia": {
-      "fonte": "wp-freezing",
-      "nota": "a fonte só os lista"
+      "fonte": "tvtropes-freezing",
+      "nota": "Zero conta o passado de várias Pandoras antes da Genetics, e Pair Love Stories mostra como Pandoras e Limiters se conheceram"
      }
     },
     {
@@ -1800,8 +1821,8 @@
      "canonicidade": "secundaria",
      "eventosProprios": 0,
      "semDivergencia": {
-      "fonte": "wp-freezing",
-      "nota": "a fonte só os lista"
+      "fonte": "tvtropes-freezing",
+      "nota": "Zero conta o passado de várias Pandoras antes da Genetics, e Pair Love Stories mostra como Pandoras e Limiters se conheceram"
      }
     }
    ]
@@ -2341,6 +2362,7 @@
    "id": "one-punch-man",
    "fontes": [
     "wp-one-punch-man",
+    "wp-one-punch-man-capitulos",
     "wp-one-punch-man-personagens"
    ],
    "obras": [

@@ -1,5 +1,5 @@
 {
- "revisor": "três agentes revisores separados, que não escreveram os dados; cada um conferiu de 36 a 45 afirmações abrindo a fonte citada",
+ "revisor": "quatro agentes revisores separados, que não escreveram os dados; cada um conferiu de 29 a 45 afirmações abrindo a fonte citada",
  "data": "2026-12-28",
  "semente": "cd-h01",
  "taxa": {
@@ -9,6 +9,21 @@
   "corrigidas": 53
  },
  "itens": [
+  {
+   "franquia": "to-love-ru",
+   "modulo": "eventos",
+   "id": "ev-anime-2008",
+   "afirmacao": "a primeira temporada do anime, de 2008, conta sobretudo histórias originais em vez de adaptar o mangá",
+   "fontes": [
+    {
+     "id": "wp-to-love-ru-episodios",
+     "titulo": "List of To Love Ru episodes — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_To_Love_Ru_episodes"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "A página diz que a primeira temporada usou personagens e temas do mangá, mas a grande maioria foi original do anime; a segunda temporada passou a seguir o mangá."
+  },
   {
    "franquia": "to-love-ru",
    "modulo": "eventos",
@@ -38,26 +53,6 @@
    ],
    "veredito": "confirmada",
    "nota": "A lista de personagens diz que, em To Love Ru Darkness, as duas personalidades de Ren e Run se separam de vez em dois corpos distintos."
-  },
-  {
-   "franquia": "to-love-ru",
-   "modulo": "eventos",
-   "id": "ev-zastin",
-   "afirmacao": "o rei quer Lala de volta para casar com um pretendente; Zastin, comandante da guarda, acaba apoiando o noivado",
-   "fontes": [
-    {
-     "id": "wp-to-love-ru",
-     "titulo": "To Love Ru — Wikipedia",
-     "url": "https://en.wikipedia.org/wiki/To_Love_Ru"
-    },
-    {
-     "id": "wp-to-love-ru-personagens",
-     "titulo": "List of To Love Ru characters — Wikipedia",
-     "url": "https://en.wikipedia.org/wiki/List_of_To_Love_Ru_characters"
-    }
-   ],
-   "veredito": "confirmada",
-   "nota": "A página da obra diz que o pai de Lala quer que ela volte para casar com um dos pretendentes e que Zastin aprova o noivado; a lista de personagens o chama de comandante da Guarda Real de Deviluke."
   },
   {
    "franquia": "to-love-ru",
@@ -567,6 +562,25 @@
   {
    "franquia": "dance-in-the-vampire-bund",
    "modulo": "personagens",
+   "id": "anna",
+   "afirmacao": "Anna · aliada",
+   "fontes": [
+    {
+     "id": "jawp-vampire-bund",
+     "titulo": "ダンス イン ザ ヴァンパイアバンド — Wikipedia (japonês)",
+     "url": "https://ja.wikipedia.org/wiki/ダンス_イン_ザ_ヴァンパイアバンド"
+    }
+   ],
+   "veredito": "parcial",
+   "nota": "A página japonesa grafa あんな: menina 'sem presas', irmã adotiva de Jiji e Clara, estuda na turma de Akira e Mina e é 'vice-delegada' na delegacia do Bund; fica do lado de Mina, não neutra.",
+   "correcao": {
+    "acao": "corrigida",
+    "descricao": "papel trocado para aliada, com os traços da fonte japonesa"
+   }
+  },
+  {
+   "franquia": "dance-in-the-vampire-bund",
+   "modulo": "personagens",
    "id": "hysterica",
    "afirmacao": "Hysterica (Francesca) · vilã",
    "fontes": [
@@ -578,25 +592,6 @@
    ],
    "veredito": "confirmada",
    "nota": "Hysterica trabalha para o 'Third Kind', que quer a morte de Mina, transforma pessoas em bombas vampiras e é queimada viva por Vera."
-  },
-  {
-   "franquia": "dance-in-the-vampire-bund",
-   "modulo": "personagens",
-   "id": "seiji",
-   "afirmacao": "Seiji Hama · neutro · forma de gato",
-   "fontes": [
-    {
-     "id": "wp-vampire-bund-personagens",
-     "titulo": "List of Dance in the Vampire Bund characters — Wikipedia",
-     "url": "https://en.wikipedia.org/wiki/List_of_Dance_in_the_Vampire_Bund_characters"
-    }
-   ],
-   "veredito": "parcial",
-   "nota": "Seiji Hama é inspetor de polícia e homem-gato (mata um dos Irmãos na forma de gato); começa como assassino de Rozenmann e depois ajuda Akira, então 'neutro' simplifica demais.",
-   "correcao": {
-    "acao": "corrigida",
-    "descricao": "traço completado: assassino de Rozenmann"
-   }
   },
   {
    "franquia": "dance-in-the-vampire-bund",
@@ -669,6 +664,21 @@
   {
    "franquia": "ghost-in-the-shell",
    "modulo": "eventos",
+   "id": "ev-filme-diplomata",
+   "afirmacao": "no filme de 1995, Motoko assassina um diplomata estrangeiro a pedido de Nakamura, da Seção 6, para impedir a deserção de um programador",
+   "fontes": [
+    {
+     "id": "wp-ghost-in-the-shell-1995",
+     "titulo": "Ghost in the Shell (1995 film) — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Ghost_in_the_Shell_(1995_film)"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "A página diz que, a pedido de Nakamura, chefe da Seção 6, ela assassina um diplomata de país estrangeiro para impedir a deserção do programador Daita."
+  },
+  {
+   "franquia": "ghost-in-the-shell",
+   "modulo": "eventos",
    "id": "ev-tachikoma-sac",
    "afirmacao": "os Tachikomas aparentemente são destruídos no fim de 2nd GIG; Max e Musashi voltam em SSS",
    "fontes": [
@@ -680,25 +690,6 @@
    ],
    "veredito": "confirmada",
    "nota": "A fonte diz que no fim de 2nd GIG os Tachikomas sobem seus ghosts ao satélite para parar um míssil (\"morte aparente\") e que Kusanagi volta em SSS com os ghosts de dois deles, Max e Musashi."
-  },
-  {
-   "franquia": "ghost-in-the-shell",
-   "modulo": "eventos",
-   "id": "ev-risonho",
-   "afirmacao": "em Stand Alone Complex, o hacker anticorporativo Homem Risonho expõe uma conspiração de corporações e do governo",
-   "fontes": [
-    {
-     "id": "wp-ghost-in-the-shell-personagens",
-     "titulo": "List of Ghost in the Shell characters — Wikipedia",
-     "url": "https://en.wikipedia.org/wiki/List_of_Ghost_in_the_Shell_characters"
-    }
-   ],
-   "veredito": "parcial",
-   "nota": "A fonte descreve o Homem Risonho como hacker terrorista anticorporativo, mas não menciona imitadores que repetem seus atos.",
-   "correcao": {
-    "acao": "corrigida",
-    "descricao": "tirados os imitadores; o Homem Risonho expõe uma conspiração de corporações e do governo; o gatilho que falava de cópias foi reescrito"
-   }
   },
   {
    "franquia": "ghost-in-the-shell",
@@ -952,6 +943,25 @@
   {
    "franquia": "noblesse",
    "modulo": "eventos",
+   "id": "ev-titan",
+   "afirmacao": "Ignes cria Titan com dados de experimentos em nobres, humanos e lobisomens; Lunark e Muzaka vão com Rai e Frankenstein ao covil dos lobisomens, e Muzaka vem enfrentar Maduke",
+   "fontes": [
+    {
+     "id": "fandom-noblesse-rai",
+     "titulo": "Cadis Etrama Di Raizel — Noblesse Wiki",
+     "url": "https://noblesse.fandom.com/wiki/Cadis_Etrama_Di_Raizel"
+    }
+   ],
+   "veredito": "parcial",
+   "nota": "A fonte confirma que Ignes criou Titan com dados de experimentos em nobres, humanos e lobisomens, e que Muzaka e Lunark seguem com Rai e Frankenstein ao covil dos lobisomens; mas Muzaka diz que veio enfrentar Maduke, não resgatar ninguém, e a fonte não descreve lobisomens atacando Maduke.",
+   "correcao": {
+    "acao": "corrigida",
+    "descricao": "texto reescrito: Lunark e Muzaka vão ao covil dos lobisomens com Rai e Frankenstein, e Muzaka vem enfrentar Maduke"
+   }
+  },
+  {
+   "franquia": "noblesse",
+   "modulo": "eventos",
    "id": "ev-m24-espiao",
    "afirmacao": "um novo M-24 se abriga na casa de Frankenstein e se revela espião-assassino de Crombel",
    "fontes": [
@@ -978,21 +988,6 @@
    ],
    "veredito": "confirmada",
    "nota": "A fonte diz que Rai vai a uma escola onde reencontra o servo leal Frankenstein, fundador e diretor do colégio Ye Ran."
-  },
-  {
-   "franquia": "noblesse",
-   "modulo": "eventos",
-   "id": "ev-duelo",
-   "afirmacao": "Rai é ferido num duelo com Muzaka, senhor dos lobisomens, e cai num sono de 820 anos",
-   "fontes": [
-    {
-     "id": "tvtropes-noblesse",
-     "titulo": "Noblesse — TV Tropes (personagens)",
-     "url": "https://tvtropes.org/pmwiki/pmwiki.php/Characters/NoblesseProtagonists"
-    }
-   ],
-   "veredito": "confirmada",
-   "nota": "O TV Tropes diz que Rai caiu num sono sem fim depois de ser gravemente ferido num duelo com o Lorde Lobisomem Muzaka, e acorda de um sono de 820 anos."
   },
   {
    "franquia": "noblesse",
@@ -1455,12 +1450,17 @@
    "franquia": "frieren",
    "modulo": "eventos",
    "id": "ev-sein",
-   "afirmacao": "Sein, sacerdote de aldeia, se junta ao grupo",
+   "afirmacao": "o grupo descobre que precisa de um mago de primeira classe para entrar nas Terras do Norte e recruta o sacerdote Sein",
    "fontes": [
     {
      "id": "wp-frieren-personagens",
      "titulo": "List of Frieren characters — Wikipedia",
      "url": "https://en.wikipedia.org/wiki/List_of_Frieren_characters"
+    },
+    {
+     "id": "wp-frieren-capitulos",
+     "titulo": "List of Frieren chapters — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_Frieren_chapters"
     }
    ],
    "veredito": "confirmada",
@@ -1469,17 +1469,17 @@
   {
    "franquia": "frieren",
    "modulo": "eventos",
-   "id": "ev-imperio",
-   "afirmacao": "no Império do Norte, Löwe, governador-geral, se revela Held dos Guerreiros das Sombras",
+   "id": "ev-solitar",
+   "afirmacao": "Solitär quebra a barreira, e Frieren e os outros viram ouro; Fern mata Solitär",
    "fontes": [
     {
-     "id": "wp-frieren-personagens",
-     "titulo": "List of Frieren characters — Wikipedia",
-     "url": "https://en.wikipedia.org/wiki/List_of_Frieren_characters"
+     "id": "wp-frieren-capitulos",
+     "titulo": "List of Frieren chapters — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_Frieren_chapters"
     }
    ],
    "veredito": "confirmada",
-   "nota": "A fonte diz que Löwe é governador-geral de Lorbeer, território mais ao norte do Império, e na verdade é Held, Guerreiro das Sombras a serviço do Império do Norte."
+   "nota": "Cap. 10: Solitär desfaz a barreira, Macht escapa e o Diagoldze se espalha, transformando Frieren e os outros em ouro; cap. 11: Fern, restaurada, mata Solitär com um tiro de longa distância."
   },
   {
    "franquia": "frieren",
@@ -1754,6 +1754,25 @@
   {
    "franquia": "freezing",
    "modulo": "eventos",
+   "id": "ev-windy",
+   "afirmacao": "Windy May revive Arnett e Roxanne, que tinham sido corrompidas ou convertidas em Nova, e restaura os membros de Charles",
+   "fontes": [
+    {
+     "id": "wp-freezing-personagens",
+     "titulo": "List of Freezing characters — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_Freezing_characters"
+    }
+   ],
+   "veredito": "parcial",
+   "nota": "A fonte diz que Windy reviveu Roxanne (convertida em Nova, que se autodestruiu) e Arnett (corrompida pela Nova e derrotada), e que restaurou os membros ('limbs') de Charles, sem especificar braços.",
+   "correcao": {
+    "acao": "corrigida",
+    "descricao": "braços trocados por membros, como na fonte"
+   }
+  },
+  {
+   "franquia": "freezing",
+   "modulo": "eventos",
    "id": "ev-freezing",
    "afirmacao": "o poder de freezing de Kazuya derrota as Pandoras Lendárias transformadas",
    "fontes": [
@@ -1768,74 +1787,59 @@
   },
   {
    "franquia": "freezing",
-   "modulo": "eventos",
-   "id": "ev-nova-lab",
-   "afirmacao": "Novas atacam o laboratório subterrâneo da escola e a rivalidade é posta de lado",
-   "fontes": [
-    {
-     "id": "wp-freezing",
-     "titulo": "Freezing (manga) — Wikipedia",
-     "url": "https://en.wikipedia.org/wiki/Freezing_(manga)"
-    }
-   ],
-   "veredito": "confirmada",
-   "nota": "A fonte diz que a rivalidade é posta de lado quando os Novas atacam a escola para chegar ao laboratório subterrâneo."
-  },
-  {
-   "franquia": "freezing",
    "modulo": "personagens",
-   "id": "chiffon",
-   "afirmacao": "Chiffon Fairchild · neutra",
+   "id": "aika",
+   "afirmacao": "Aika Takeuchi · neutra · mangual de corrente",
    "fontes": [
     {
-     "id": "wp-freezing",
-     "titulo": "Freezing (manga) — Wikipedia",
-     "url": "https://en.wikipedia.org/wiki/Freezing_(manga)"
+     "id": "wp-freezing-personagens",
+     "titulo": "List of Freezing characters — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_Freezing_characters"
     }
    ],
    "veredito": "parcial",
-   "nota": "A fonte apresenta Chiffon Fairchild como protagonista de First Chronicle em West Genetics, mas não define papel neutro nem cita os Estigmas dela.",
+   "nota": "O nome existe: Pandora japonesa do 2º ano, 5ª colocada, apelidada 'Intoxicating Bondage', com mangual de corrente como Volt Weapon; a fonte não indica papel ou lealdade, então 'neutra' não é sustentado.",
    "correcao": {
     "acao": "corrigida",
-    "descricao": "poder retirado: a fonte não cita Estigmas para ela"
+    "descricao": "poder (mangual de corrente) e posição no ano acrescentados; papel neutro mantido porque a fonte não a põe em nenhum lado"
    }
   },
   {
    "franquia": "freezing",
    "modulo": "personagens",
-   "id": "rana",
-   "afirmacao": "Rana Linchen · rival",
+   "id": "teslad",
+   "afirmacao": "Teslad · neutra · tonfas com lâminas que soltam ondas sônicas",
    "fontes": [
     {
-     "id": "wp-freezing",
-     "titulo": "Freezing (manga) — Wikipedia",
-     "url": "https://en.wikipedia.org/wiki/Freezing_(manga)"
+     "id": "wp-freezing-personagens",
+     "titulo": "List of Freezing characters — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_Freezing_characters"
     }
    ],
    "veredito": "parcial",
-   "nota": "A fonte diz que Rana Linchen é uma rival amorosa, mas não cita os Estigmas dela (só diz que Pandoras usam Estigmas).",
+   "nota": "O nome existe: cabelo roxo-escuro, tonfas com lâminas que soltam ondas sônicas, calada; vira Nova N3 pelo Anti-Freezing de Sawatari e luta contra a irmã Lucy. Não há indicação de papel 'neutra'.",
    "correcao": {
     "acao": "corrigida",
-    "descricao": "poder retirado: a fonte não cita Estigmas para ela"
+    "descricao": "poder e traços acrescentados; papel neutro mantido porque a fonte não a põe em nenhum lado"
    }
   },
   {
    "franquia": "freezing",
    "modulo": "personagens",
-   "id": "elize",
-   "afirmacao": "Elize Schmitz · neutra",
+   "id": "margaret",
+   "afirmacao": "Irmã Margaret · aliada · tonfas",
    "fontes": [
     {
-     "id": "wp-freezing",
-     "titulo": "Freezing (manga) — Wikipedia",
-     "url": "https://en.wikipedia.org/wiki/Freezing_(manga)"
+     "id": "wp-freezing-personagens",
+     "titulo": "List of Freezing characters — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_Freezing_characters"
     }
    ],
    "veredito": "parcial",
-   "nota": "A fonte só cita Elize Schmitz como colega de Kazuha Aoi em Zero, sem definir papel.",
+   "nota": "A fonte diz que a Irmã Margaret é a freira diretora da West Genetics e foi uma Pandora Chevalier famosa com tonfas; não a classifica como neutra (é a diretora da escola dos protagonistas).",
    "correcao": {
     "acao": "corrigida",
-    "descricao": "traço trocado para companheira de Kazuha Aoi em Zero"
+    "descricao": "papel trocado para aliada, com as tonfas e o traço de freira diretora"
    }
   },
   {
@@ -2057,20 +2061,21 @@
    "franquia": "one-punch-man",
    "modulo": "eventos",
    "id": "ev-ninho",
-   "afirmacao": "os heróis da Associação invadem a sede da Associação de Monstros; Tatsumaki mata Orochi",
+   "afirmacao": "os heróis de classe S invadem o covil da Associação de Monstros e Orochi cai; a lista de personagens diz que Tatsumaki o mata, a lista de capítulos diz que Saitama o derrota",
    "fontes": [
     {
      "id": "wp-one-punch-man-personagens",
      "titulo": "List of One-Punch Man characters — Wikipedia",
      "url": "https://en.wikipedia.org/wiki/List_of_One-Punch_Man_characters"
+    },
+    {
+     "id": "wp-one-punch-man-capitulos",
+     "titulo": "List of One-Punch Man chapters — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_One-Punch_Man_chapters"
     }
    ],
-   "veredito": "parcial",
-   "nota": "A lista fala do ataque da Associação de Heróis à sede da Associação dos Monstros e diz que Orochi é morto por Tornado (Tatsumaki); não diz que foram os heróis de classe S que invadiram.",
-   "correcao": {
-    "acao": "corrigida",
-    "descricao": "texto trocado: os heróis da Associação, não só os de classe S, invadem a sede da Associação de Monstros"
-   }
+   "veredito": "confirmada",
+   "nota": "A lista de capítulos diz que, após o plano de ataque dos classe S, Saitama enfrenta e derrota Orochi rapidamente (cap. 24); a lista de personagens diz que Orochi, já derrotado por Saitama, depois é morto por Tornado (Tatsumaki) quando os heróis os dominam. Cada fonte diz o que o texto atribui a ela."
   },
   {
    "franquia": "one-punch-man",
@@ -2201,5 +2206,496 @@
    "veredito": "confirmada",
    "nota": "A lista diz que Tatsumaki e Fubuki são irmãs (mas é incoerente sobre qual é a mais velha), ambas espers, e que Blue é filho de Blast e Maya."
   }
- ]
+ ],
+ "terceiraFonte": {
+  "descricao": "afirmações novas tiradas das terceiras fontes da v5.96, conferidas por um revisor separado",
+  "taxa": {
+   "itens": 19,
+   "confirmadas": 14,
+   "taxaConfirmacao": 73.7,
+   "corrigidas": 5
+  },
+  "itens": [
+   {
+    "franquia": "freezing",
+    "modulo": "eventos",
+    "id": "ev-chiffon",
+    "afirmacao": "Chiffon Fairchild morre absorvendo a explosão nuclear da Nova Amelia",
+    "fontes": [
+     {
+      "id": "wp-freezing-personagens",
+      "titulo": "List of Freezing characters — Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/List_of_Freezing_characters"
+     }
+    ],
+    "veredito": "confirmada",
+    "nota": "A fonte diz que Chiffon Fairchild morreu absorvendo a explosão nuclear da Nova Amelia."
+   },
+   {
+    "franquia": "freezing",
+    "modulo": "eventos",
+    "id": "ev-cassandra",
+    "afirmacao": "Cassandra, tia de Kazuya, vira uma Nova N3 e transforma Jessica Edwin em Nova; Isabella Lucas foge",
+    "fontes": [
+     {
+      "id": "wp-freezing-personagens",
+      "titulo": "List of Freezing characters — Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/List_of_Freezing_characters"
+     }
+    ],
+    "veredito": "confirmada",
+    "nota": "A fonte diz que Cassandra, tia de Kazuya, vira Nova N3 pelo Anti-Freezing de Jessica Edwin e depois converte Jessica em Nova; Isabella foge quando Cassandra invoca mais cinco Novas N3."
+   },
+   {
+    "franquia": "freezing",
+    "modulo": "eventos",
+    "id": "ev-carnaval",
+    "afirmacao": "Ganessa Roland vence Satellizer no Carnaval e vira a primeira do segundo ano",
+    "fontes": [
+     {
+      "id": "wp-freezing-personagens",
+      "titulo": "List of Freezing characters — Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/List_of_Freezing_characters"
+     }
+    ],
+    "veredito": "confirmada",
+    "nota": "A fonte diz que Ganessa Roland virou a primeira do segundo ano depois de vencer Satellizer no Carnaval, com ajuda da interferência de Kazuya."
+   },
+   {
+    "franquia": "freezing",
+    "modulo": "personagens",
+    "id": "kazuha",
+    "afirmacao": "Kazuha Aoi · aliada · Estigmas · irmã mais velha de Kazuya, a Pandora mais forte do 8º Nova Clash, protagonista de Zero; morre se sacrificando",
+    "fontes": [
+     {
+      "id": "wp-freezing",
+      "titulo": "Freezing (manga) — Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Freezing_(manga)"
+     },
+     {
+      "id": "wp-freezing-personagens",
+      "titulo": "List of Freezing characters — Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/List_of_Freezing_characters"
+     }
+    ],
+    "veredito": "confirmada",
+    "nota": "A lista de personagens diz que Kazuha é a irmã mais velha de Kazuya, a Pandora mais poderosa do 8º Nova Clash, onde se sacrificou, e recebeu 20 estigmas; a página do mangá diz que Freezing Zero é centrado no 2º ano dela na West Genetics."
+   },
+   {
+    "franquia": "noblesse",
+    "modulo": "eventos",
+    "id": "ev-rajak-morre",
+    "afirmacao": "Gradeus, Lagus e os lobisomens Kuharu e Mount emboscam Rajak a caminho da Coreia e o levam ao sono eterno; ele pede desculpas à Lorde e a Rael",
+    "fontes": [
+     {
+      "id": "fandom-noblesse-rajak",
+      "titulo": "Rajak Kertia — Noblesse Wiki",
+      "url": "https://noblesse.fandom.com/wiki/Rajak_Kertia"
+     }
+    ],
+    "veredito": "confirmada",
+    "nota": "A fonte diz que Rajak, a caminho de cumprir ordens da Lorde na Coreia do Sul, é atacado e levado ao sono eterno por Gradeus e Lagus com os lobisomens Kuharu e Mount, e que pede desculpas à Lorde e a Rael."
+   },
+   {
+    "franquia": "noblesse",
+    "modulo": "eventos",
+    "id": "ev-lagus",
+    "afirmacao": "Rai derrota Lagus mas perde uma asa; Edian morre protegendo-o; Frankenstein liquida Gradeus",
+    "fontes": [
+     {
+      "id": "fandom-noblesse-rai",
+      "titulo": "Cadis Etrama Di Raizel — Noblesse Wiki",
+      "url": "https://noblesse.fandom.com/wiki/Cadis_Etrama_Di_Raizel"
+     }
+    ],
+    "veredito": "confirmada",
+    "nota": "A fonte diz que Rai aniquila Lagus, tem uma asa arrancada, que Edian bloqueia um golpe no lugar dele e entra no sono eterno, e que Frankenstein chega depois de liquidar Gradeus."
+   },
+   {
+    "franquia": "noblesse",
+    "modulo": "eventos",
+    "id": "ev-ragnarok",
+    "afirmacao": "sabendo do estado de Rai depois da luta com Muzaka, a Lorde decide sacrificar a Ragnarok para repor a força vital dele",
+    "fontes": [
+     {
+      "id": "fandom-noblesse-webtoon",
+      "titulo": "Webtoon (personagens) — Noblesse Wiki",
+      "url": "https://noblesse.fandom.com/wiki/Webtoon"
+     }
+    ],
+    "veredito": "fonte-inacessivel",
+    "nota": "A página Webtoon da Noblesse Wiki deu erro do site nas duas tentativas.",
+    "correcao": {
+     "acao": "reconferida",
+     "descricao": "o revisor não abriu a página da wiki (erro do site); o texto veio do trecho da página mostrado na busca, e o evento passou a ser marcado como incerto"
+    }
+   },
+   {
+    "franquia": "noblesse",
+    "modulo": "eventos",
+    "id": "ev-epilogo",
+    "afirmacao": "no epílogo, Tao assume a direção do colégio; os alunos esqueceram Rai, mas ele reaparece na cadeira vazia e as lembranças voltam; a fonte não explica como ele sobreviveu",
+    "fontes": [
+     {
+      "id": "blog-noblesse-epilogo",
+      "titulo": "Noblesse Epilogue Synopsis — Noblesse Forever",
+      "url": "http://noblesseforever.blogspot.com/2019/01/noblesse-epilogue-synopsis.html"
+     }
+    ],
+    "veredito": "fonte-inacessivel",
+    "nota": "O blog redireciona entre http e https sem carregar; testadas as duas variantes, sem sucesso.",
+    "correcao": {
+     "acao": "reconferida",
+     "descricao": "o revisor não abriu o blog (redirecionamento entre http e https); o texto veio do trecho da página mostrado na busca, e o evento passou a ser marcado como incerto"
+    }
+   },
+   {
+    "franquia": "black-cat",
+    "modulo": "eventos",
+    "id": "ev-anime-zero",
+    "afirmacao": "no arco original do anime, Mason e Números e Apóstolos traidores formam os Zero Numbers, sequestram Eve e implantam nela um aparelho que apaga a personalidade",
+    "fontes": [
+     {
+      "id": "wp-black-cat-episodios",
+      "titulo": "List of Black Cat episodes — Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/List_of_Black_Cat_episodes"
+     }
+    ],
+    "veredito": "confirmada",
+    "nota": "Episódio 21: Mason, com alguns Números e Apóstolos traidores, forma os Zero Numbers, que sequestram Eve com um aparelho que remove sua personalidade."
+   },
+   {
+    "franquia": "black-cat",
+    "modulo": "eventos",
+    "id": "ev-anime-fim",
+    "afirmacao": "Creed enfrenta Mason; Train corta a ligação de Eve com Eden; os Zero Numbers morrem com a destruição de Eden e Sephiria reconstrói Chronos",
+    "fontes": [
+     {
+      "id": "wp-black-cat-episodios",
+      "titulo": "List of Black Cat episodes — Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/List_of_Black_Cat_episodes"
+     }
+    ],
+    "veredito": "confirmada",
+    "nota": "Episódio 24: Creed enfrenta Mason, Train corta a ligação entre Eve e Eden, os Zero Numbers morrem com a destruição de Eden e Sephiria e os Números restantes reconstroem Chronos."
+   },
+   {
+    "franquia": "ghost-in-the-shell",
+    "modulo": "eventos",
+    "id": "ev-filme-fim",
+    "afirmacao": "no filme, Batou salva a cabeça de Motoko; ela acorda num corpo de criança no esconderijo dele, nem a Major nem o Mestre, mas a soma dos dois",
+    "fontes": [
+     {
+      "id": "wp-ghost-in-the-shell-1995",
+      "titulo": "Ghost in the Shell (1995 film) — Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Ghost_in_the_Shell_(1995_film)"
+     }
+    ],
+    "veredito": "confirmada",
+    "nota": "A página diz que Batou protege a cabeça de Kusanagi, salvando seu cérebro; ela acorda no esconderijo dele num corpo de criança e diz que não é nem a Major nem o Mestre dos Fantoches, mas a combinação dos dois."
+   },
+   {
+    "franquia": "tokyo-ghoul",
+    "modulo": "eventos",
+    "id": "ev-leilao",
+    "afirmacao": "Mutsuki se infiltra como cativo num leilão clandestino de humanos; o ataque da equipe de Haise mata a ghoul Nutcracker; Hinami ajuda Haise e é presa por Arima",
+    "fontes": [
+     {
+      "id": "wp-tokyo-ghoul-capitulos",
+      "titulo": "List of Tokyo Ghoul chapters — Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/List_of_Tokyo_Ghoul_chapters"
+     }
+    ],
+    "veredito": "confirmada",
+    "nota": "Tokyo Ghoul:re vol. 2-3: Mutsuki se infiltra no leilão disfarçado de cativo; o ataque mata vários ghouls procurados, entre eles Nutcracker; Hinami ajuda Haise e é capturada por Arima."
+   },
+   {
+    "franquia": "tokyo-ghoul",
+    "modulo": "eventos",
+    "id": "ev-memoria",
+    "afirmacao": "Haise recupera as memórias de Kaneki e derrota Eto, que foge; Eto, a escritora Sen Takatsuki, depois se revela ghoul e é presa",
+    "fontes": [
+     {
+      "id": "wp-tokyo-ghoul-capitulos",
+      "titulo": "List of Tokyo Ghoul chapters — Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/List_of_Tokyo_Ghoul_chapters"
+     }
+    ],
+    "veredito": "confirmada",
+    "nota": "Vol. 6 de :re: Haise recupera as memórias de Kaneki e derrota Eto, que escapa; depois confirma que Eto é Sen Takatsuki, expõe e prende a escritora, e ela revela ser ghoul numa última declaração à imprensa."
+   },
+   {
+    "franquia": "frieren",
+    "modulo": "eventos",
+    "id": "ev-monumento",
+    "afirmacao": "num monumento deixado pela Deusa, Frieren é mandada de volta no tempo",
+    "fontes": [
+     {
+      "id": "wp-frieren-capitulos",
+      "titulo": "List of Frieren chapters — Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/List_of_Frieren_chapters"
+     }
+    ],
+    "veredito": "parcial",
+    "nota": "A fonte diz que, ao examinar o monumento da Deusa, a mente de Frieren viaja várias décadas ao passado; é a mente dela que volta, não o corpo.",
+    "correcao": {
+     "acao": "corrigida",
+     "descricao": "texto trocado: é a mente de Frieren que vai décadas ao passado"
+    }
+   },
+   {
+    "franquia": "frieren",
+    "modulo": "eventos",
+    "id": "ev-kreis-sombra",
+    "afirmacao": "Sein volta ao grupo e descobre que Kreis é um Guerreiro das Sombras com ordem de matar Serie",
+    "fontes": [
+     {
+      "id": "wp-frieren-capitulos",
+      "titulo": "List of Frieren chapters — Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/List_of_Frieren_chapters"
+     }
+    ],
+    "veredito": "confirmada",
+    "nota": "Cap. 14: o grupo reencontra Sein, que seguia o rastro do amigo de infância; cap. 15: Sein descobre que Kreis é um dos Guerreiros das Sombras, com ordem de matar Serie."
+   },
+   {
+    "franquia": "frieren",
+    "modulo": "regras",
+    "id": "tempo-e-dimensoes",
+    "afirmacao": "viagem no tempo, outros mundos, dimensões ou multiverso: existem e como funcionam → um monumento deixado pela Deusa manda Frieren de volta no tempo, e ela retorna ao presente; elfos vivem muito mais que humanos",
+    "fontes": [
+     {
+      "id": "wp-frieren",
+      "titulo": "Frieren — Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Frieren"
+     },
+     {
+      "id": "wp-frieren-capitulos",
+      "titulo": "List of Frieren chapters — Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/List_of_Frieren_chapters"
+     }
+    ],
+    "veredito": "parcial",
+    "nota": "A lista de capítulos diz que a mente de Frieren viaja décadas ao passado ao examinar o monumento da Deusa e que ela volta ao presente no monumento; a página principal confirma que elfos vivem mais que humanos, mas não fala de viagem no tempo.",
+    "correcao": {
+     "acao": "corrigida",
+     "descricao": "resposta trocada: a mente de Frieren vai ao passado e volta pelo monumento"
+    }
+   },
+   {
+    "franquia": "dance-in-the-vampire-bund",
+    "modulo": "eventos",
+    "id": "ev-telomere",
+    "afirmacao": "a primeira parte termina com a derrota da Telomere, a organização secreta que tinha posto uma sósia no lugar de Mina",
+    "fontes": [
+     {
+      "id": "jawp-vampire-bund",
+      "titulo": "ダンス イン ザ ヴァンパイアバンド — Wikipedia (japonês)",
+      "url": "https://ja.wikipedia.org/wiki/ダンス_イン_ザ_ヴァンパイアバンド"
+     }
+    ],
+    "veredito": "parcial",
+    "nota": "A página diz que o líder da Telomere (uma sósia de Mina que se dizia a verdadeira) foi rechaçado após fugir para o subsolo do Monte Fuji, dando um fim apenas provisório ao conflito, e que o 1º arco acabou em 2012; não fala em derrota definitiva da organização.",
+    "correcao": {
+     "acao": "corrigida",
+     "descricao": "texto reescrito: a líder da Telomere, sósia de Mina, é rechaçada, num fim provisório"
+    }
+   },
+   {
+    "franquia": "one-punch-man",
+    "modulo": "eventos",
+    "id": "ev-super-fight",
+    "afirmacao": "no torneio Super Fight, Saitama é desclassificado depois que Suiryu derruba sua peruca",
+    "fontes": [
+     {
+      "id": "wp-one-punch-man-capitulos",
+      "titulo": "List of One-Punch Man chapters — Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/List_of_One-Punch_Man_chapters"
+     }
+    ],
+    "veredito": "confirmada",
+    "nota": "Cap. 13: Suiryu dá um golpe que derruba a peruca de Saitama, disfarçado de Charanko, e Saitama é desclassificado do torneio."
+   },
+   {
+    "franquia": "one-punch-man",
+    "modulo": "eventos",
+    "id": "ev-metal-knight",
+    "afirmacao": "Metal Knight, o Dr. Bofoi, se revela traidor, e Genos destrói o Deus Máquina G5",
+    "fontes": [
+     {
+      "id": "wp-one-punch-man-capitulos",
+      "titulo": "List of One-Punch Man chapters — Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/List_of_One-Punch_Man_chapters"
+     }
+    ],
+    "veredito": "confirmada",
+    "nota": "Cap. 25: Drive Knight revela que Metal Knight, o Dr. Bofoi, é traidor; quando o Machine God G5 os embosca, Genos chega e destrói o G5."
+   }
+  ]
+ },
+ "foraDaAmostraAtual": {
+  "descricao": "itens da amostra da v5.95 que saíram da amostra quando os lotes ganharam registros novos; foram conferidos e corrigidos na época",
+  "itens": [
+   {
+    "franquia": "dance-in-the-vampire-bund",
+    "modulo": "personagens",
+    "id": "seiji",
+    "afirmacao": "Seiji Hama · neutro · forma de gato",
+    "fontes": [
+     {
+      "id": "wp-vampire-bund-personagens",
+      "titulo": "List of Dance in the Vampire Bund characters — Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/List_of_Dance_in_the_Vampire_Bund_characters"
+     }
+    ],
+    "veredito": "parcial",
+    "nota": "Seiji Hama é inspetor de polícia e homem-gato (mata um dos Irmãos na forma de gato); começa como assassino de Rozenmann e depois ajuda Akira, então 'neutro' simplifica demais.",
+    "correcao": {
+     "acao": "corrigida",
+     "descricao": "traço completado: assassino de Rozenmann"
+    }
+   },
+   {
+    "franquia": "ghost-in-the-shell",
+    "modulo": "eventos",
+    "id": "ev-risonho",
+    "afirmacao": "em Stand Alone Complex, o hacker Homem Risonho ataca corporações, e imitadores repetem seus atos",
+    "fontes": [
+     {
+      "id": "wp-ghost-in-the-shell-personagens",
+      "titulo": "List of Ghost in the Shell characters — Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/List_of_Ghost_in_the_Shell_characters"
+     }
+    ],
+    "veredito": "parcial",
+    "nota": "A fonte descreve o Homem Risonho como hacker terrorista anticorporativo, mas não menciona imitadores que repetem seus atos.",
+    "correcao": {
+     "acao": "corrigida",
+     "descricao": "tirados os imitadores; o Homem Risonho expõe uma conspiração de corporações e do governo; o gatilho que falava de cópias foi reescrito"
+    }
+   },
+   {
+    "franquia": "noblesse",
+    "modulo": "eventos",
+    "id": "ev-duelo",
+    "afirmacao": "Rai é ferido num duelo com Muzaka, senhor dos lobisomens, e cai num sono de 820 anos",
+    "fontes": [
+     {
+      "id": "tvtropes-noblesse",
+      "titulo": "Noblesse — TV Tropes (personagens)",
+      "url": "https://tvtropes.org/pmwiki/pmwiki.php/Characters/NoblesseProtagonists"
+     }
+    ],
+    "veredito": "confirmada",
+    "nota": "O TV Tropes diz que Rai caiu num sono sem fim depois de ser gravemente ferido num duelo com o Lorde Lobisomem Muzaka, e acorda de um sono de 820 anos."
+   },
+   {
+    "franquia": "frieren",
+    "modulo": "eventos",
+    "id": "ev-imperio",
+    "afirmacao": "no Império do Norte, Löwe, governador-geral, se revela Held dos Guerreiros das Sombras",
+    "fontes": [
+     {
+      "id": "wp-frieren-personagens",
+      "titulo": "List of Frieren characters — Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/List_of_Frieren_characters"
+     }
+    ],
+    "veredito": "confirmada",
+    "nota": "A fonte diz que Löwe é governador-geral de Lorbeer, território mais ao norte do Império, e na verdade é Held, Guerreiro das Sombras a serviço do Império do Norte."
+   },
+   {
+    "franquia": "freezing",
+    "modulo": "eventos",
+    "id": "ev-nova-lab",
+    "afirmacao": "Novas atacam o laboratório subterrâneo da escola e a rivalidade é posta de lado",
+    "fontes": [
+     {
+      "id": "wp-freezing",
+      "titulo": "Freezing (manga) — Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Freezing_(manga)"
+     }
+    ],
+    "veredito": "confirmada",
+    "nota": "A fonte diz que a rivalidade é posta de lado quando os Novas atacam a escola para chegar ao laboratório subterrâneo."
+   },
+   {
+    "franquia": "freezing",
+    "modulo": "personagens",
+    "id": "chiffon",
+    "afirmacao": "Chiffon Fairchild · neutra · Estigmas",
+    "fontes": [
+     {
+      "id": "wp-freezing",
+      "titulo": "Freezing (manga) — Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Freezing_(manga)"
+     }
+    ],
+    "veredito": "parcial",
+    "nota": "A fonte apresenta Chiffon Fairchild como protagonista de First Chronicle em West Genetics, mas não define papel neutro nem cita os Estigmas dela.",
+    "correcao": {
+     "acao": "corrigida",
+     "descricao": "poder retirado: a fonte não cita Estigmas para ela"
+    }
+   },
+   {
+    "franquia": "freezing",
+    "modulo": "personagens",
+    "id": "rana",
+    "afirmacao": "Rana Linchen · rival · Estigmas",
+    "fontes": [
+     {
+      "id": "wp-freezing",
+      "titulo": "Freezing (manga) — Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Freezing_(manga)"
+     }
+    ],
+    "veredito": "parcial",
+    "nota": "A fonte diz que Rana Linchen é uma rival amorosa, mas não cita os Estigmas dela (só diz que Pandoras usam Estigmas).",
+    "correcao": {
+     "acao": "corrigida",
+     "descricao": "poder retirado: a fonte não cita Estigmas para ela"
+    }
+   },
+   {
+    "franquia": "freezing",
+    "modulo": "personagens",
+    "id": "elize",
+    "afirmacao": "Elize Schmitz · neutra",
+    "fontes": [
+     {
+      "id": "wp-freezing",
+      "titulo": "Freezing (manga) — Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Freezing_(manga)"
+     }
+    ],
+    "veredito": "parcial",
+    "nota": "A fonte só cita Elize Schmitz como colega de Kazuha Aoi em Zero, sem definir papel.",
+    "correcao": {
+     "acao": "corrigida",
+     "descricao": "traço trocado para companheira de Kazuha Aoi em Zero"
+    }
+   },
+   {
+    "franquia": "to-love-ru",
+    "modulo": "eventos",
+    "id": "ev-zastin",
+    "afirmacao": "o rei quer Lala de volta para casar com um pretendente; Zastin, comandante da guarda, acaba apoiando o noivado",
+    "fontes": [
+     {
+      "id": "wp-to-love-ru",
+      "titulo": "To Love Ru — Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/To_Love_Ru"
+     },
+     {
+      "id": "wp-to-love-ru-personagens",
+      "titulo": "List of To Love Ru characters — Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/List_of_To_Love_Ru_characters"
+     }
+    ],
+    "veredito": "confirmada",
+    "nota": "A página da obra diz que o pai de Lala quer que ela volte para casar com um dos pretendentes e que Zastin aprova o noivado; a lista de personagens o chama de comandante da Guarda Real de Deviluke."
+   }
+  ]
+ }
 }

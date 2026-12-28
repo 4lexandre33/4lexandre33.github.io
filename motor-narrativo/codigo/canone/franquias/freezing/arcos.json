@@ -9,12 +9,16 @@
     "ev-parceria",
     "ev-rana",
     "ev-nova-lab",
+    "ev-carnaval",
     "ev-e-pandora",
     "ev-berserk",
-    "ev-rebeliao"
+    "ev-rebeliao",
+    "ev-chiffon",
+    "ev-jina"
    ],
    "fontes": [
-    "wp-freezing"
+    "wp-freezing",
+    "wp-freezing-personagens"
    ]
   },
   {
@@ -32,7 +36,26 @@
     "ev-elca"
    ],
    "fontes": [
-    "wp-freezing"
+    "wp-freezing",
+    "wp-freezing-personagens"
+   ]
+  },
+  {
+   "id": "arco-clash13",
+   "nome": "O 13º Nova Clash",
+   "ordem": 3,
+   "obra": "manga",
+   "eventos": [
+    "ev-cassandra",
+    "ev-sawatari",
+    "ev-varios",
+    "ev-windy",
+    "ev-fim-clash",
+    "ev-marks"
+   ],
+   "fontes": [
+    "wp-freezing",
+    "wp-freezing-personagens"
    ]
   }
  ]

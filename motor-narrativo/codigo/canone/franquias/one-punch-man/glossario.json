@@ -136,6 +136,15 @@
    ]
   },
   {
+   "id": "soco-serio",
+   "termo": "Soco Sério",
+   "original": "Serious Strike",
+   "def": "o golpe com que Saitama vence Boros",
+   "fontes": [
+    "wp-one-punch-man-capitulos"
+   ]
+  },
+  {
    "id": "cidade-z-t",
    "termo": "Cidade Z",
    "original": "City Z",
@@ -262,12 +271,12 @@
    ]
   },
   {
-   "id": "hobby",
-   "termo": "herói por hobby",
-   "original": "hero for fun",
-   "def": "como Saitama se vê",
+   "id": "g5",
+   "termo": "Deus Máquina G5",
+   "original": "Machine God G5",
+   "def": "o robô que Genos destrói",
    "fontes": [
-    "wp-one-punch-man"
+    "wp-one-punch-man-capitulos"
    ]
   }
  ]

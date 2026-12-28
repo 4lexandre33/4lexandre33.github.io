@@ -5,6 +5,16 @@
    "id": "wp-freezing",
    "titulo": "Freezing (manga) — Wikipedia",
    "url": "https://en.wikipedia.org/wiki/Freezing_(manga)"
+  },
+  {
+   "id": "wp-freezing-personagens",
+   "titulo": "List of Freezing characters — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/List_of_Freezing_characters"
+  },
+  {
+   "id": "tvtropes-freezing",
+   "titulo": "Freezing — TV Tropes",
+   "url": "https://www.tvtropes.org/pmwiki/pmwiki.php/Manga/Freezing"
   }
  ],
  "obras": [
@@ -71,8 +81,8 @@
    "nome": "spin-offs",
    "canonicidade": "secundaria",
    "semDivergenciaRegistrada": {
-    "fonte": "wp-freezing",
-    "nota": "a fonte só os lista"
+    "fonte": "tvtropes-freezing",
+    "nota": "Zero conta o passado de várias Pandoras antes da Genetics, e Pair Love Stories mostra como Pandoras e Limiters se conheceram"
    }
   }
  ],
@@ -93,10 +103,11 @@
  "referencias": {
   "arcos": [
    "West Genetics e o Alasca",
-   "Gengo, os Busters e Elca"
+   "Gengo, os Busters e Elca",
+   "O 13º Nova Clash"
   ],
-  "fonte": "wp-freezing",
-  "personagensNomeados": 14,
-  "personagensNomeadosNota": "a Wikipedia nomeia poucos personagens; o elenco aqui é o que ela nomeia"
+  "fonte": "wp-freezing-personagens",
+  "personagensNomeados": 66,
+  "personagensNomeadosNota": "o elenco da lista de personagens da Wikipedia (parte acessível)"
  }
 }

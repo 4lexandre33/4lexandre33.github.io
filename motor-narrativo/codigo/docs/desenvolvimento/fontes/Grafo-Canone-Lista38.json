@@ -113,7 +113,7 @@
    "id": "noblesse",
    "nome": "Noblesse",
    "obras": "webtoon de Son Jeho e Lee Kwangsu (principal), anime de 2020 e ONAs",
-   "personagensMinimos": 25,
+   "personagensMinimos": 30,
    "observacao": null
   },
   {
@@ -148,7 +148,7 @@
    "id": "freezing",
    "nome": "Freezing",
    "obras": "manhwa de Dall-Young Lim e Kwang-Hyun Kim (principal) e anime; só fatos de enredo",
-   "personagensMinimos": 10,
+   "personagensMinimos": 25,
    "observacao": "nada sexualizado"
   },
   {
@@ -243,7 +243,7 @@
     "A01"
    ],
    "tarefa": "Núcleo canônico de Noblesse (webtoon de Son Jeho e Lee Kwangsu (principal), anime de 2020 e ONAs)",
-   "aceite": "cosmologia e origem; linha do tempo com todos os arcos; pelo menos 25 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo"
+   "aceite": "cosmologia e origem; linha do tempo com todos os arcos; pelo menos 30 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo"
   },
   {
    "id": "D08",
@@ -293,7 +293,7 @@
     "A01"
    ],
    "tarefa": "Núcleo canônico de Freezing (manhwa de Dall-Young Lim e Kwang-Hyun Kim (principal) e anime; só fatos de enredo)",
-   "aceite": "cosmologia e origem; linha do tempo com todos os arcos; pelo menos 10 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo"
+   "aceite": "cosmologia e origem; linha do tempo com todos os arcos; pelo menos 25 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo"
   },
   {
    "id": "D13",

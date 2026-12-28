@@ -1,20 +1,57 @@
 {
  "eventos": [
   {
-   "id": "ev-irma",
-   "titulo": "a irmã de Kazuya, uma Pandora, morre",
-   "ordem": 1,
+   "id": "ev-kazuha",
+   "titulo": "Kazuha Aoi, a Pandora mais forte do 8º Nova Clash, mata a mãe Orie para proteger Kazuya",
+   "ordem": 0,
    "era": "era-nova",
    "participantes": [
+    "kazuha",
+    "orie",
     "kazuya"
    ],
    "causas": [],
    "gatilhos": [
-    "morte-de-quem-cuidava"
+    "segredo-de-familia"
    ],
-   "muda": [],
+   "muda": [
+    {
+     "personagem": "orie",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
    "fontes": [
-    "wp-freezing"
+    "wp-freezing-personagens"
+   ],
+   "lugar": "west-genetics"
+  },
+  {
+   "id": "ev-irma",
+   "titulo": "Kazuha, irmã de Kazuya, morre se sacrificando",
+   "ordem": 1,
+   "era": "era-nova",
+   "participantes": [
+    "kazuha",
+    "kazuya"
+   ],
+   "causas": [
+    "ev-kazuha"
+   ],
+   "gatilhos": [
+    "morte-de-quem-cuidava",
+    "sacrificio-por-ele"
+   ],
+   "muda": [
+    {
+     "personagem": "kazuha",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-freezing",
+    "wp-freezing-personagens"
    ],
    "lugar": "west-genetics"
   },
@@ -90,6 +127,29 @@
    "lugar": "lab"
   },
   {
+   "id": "ev-carnaval",
+   "titulo": "Ganessa Roland vence Satellizer no Carnaval e vira a primeira do segundo ano",
+   "ordem": 12.5,
+   "era": "era-genetics",
+   "participantes": [
+    "ganessa",
+    "satellizer"
+   ],
+   "causas": [
+    "ev-rana"
+   ],
+   "gatilhos": [
+    "torneio",
+    "derrota-esmagadora"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-freezing-personagens"
+   ],
+   "arco": "arco-genetics",
+   "lugar": "west-genetics"
+  },
+  {
    "id": "ev-e-pandora",
    "titulo": "Satellizer e Kazuya ajudam no projeto E-Pandora, que dá Estigmas a meninas comuns",
    "ordem": 13,
@@ -152,6 +212,62 @@
    "muda": [],
    "fontes": [
     "wp-freezing"
+   ],
+   "arco": "arco-genetics",
+   "lugar": "alasca"
+  },
+  {
+   "id": "ev-chiffon",
+   "titulo": "Chiffon Fairchild morre absorvendo a explosão nuclear da Nova Amelia",
+   "ordem": 16,
+   "era": "era-genetics",
+   "participantes": [
+    "chiffon",
+    "amelia"
+   ],
+   "causas": [
+    "ev-rebeliao"
+   ],
+   "gatilhos": [
+    "sacrificio-por-ele"
+   ],
+   "muda": [
+    {
+     "personagem": "chiffon",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-freezing-personagens"
+   ],
+   "arco": "arco-genetics",
+   "lugar": "alasca"
+  },
+  {
+   "id": "ev-jina",
+   "titulo": "Charles mata a E-Pandora Jina Purpleton",
+   "ordem": 17,
+   "era": "era-genetics",
+   "participantes": [
+    "charles",
+    "jina"
+   ],
+   "causas": [
+    "ev-rebeliao"
+   ],
+   "gatilhos": [
+    "duelo-decisivo"
+   ],
+   "muda": [
+    {
+     "personagem": "jina",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-freezing-personagens"
    ],
    "arco": "arco-genetics",
    "lugar": "alasca"
@@ -289,9 +405,156 @@
    "lugar": "chevalier-l"
   },
   {
+   "id": "ev-cassandra",
+   "titulo": "Cassandra, tia de Kazuya, vira uma Nova N3 e transforma Jessica Edwin em Nova; Isabella Lucas foge",
+   "ordem": 25.2,
+   "era": "era-genetics",
+   "participantes": [
+    "cassandra",
+    "jessica",
+    "isabella"
+   ],
+   "causas": [
+    "ev-busters"
+   ],
+   "gatilhos": [
+    "virar-monstro",
+    "traicao-de-amigo"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-freezing-personagens"
+   ],
+   "arco": "arco-clash13",
+   "lugar": "west-genetics"
+  },
+  {
+   "id": "ev-sawatari",
+   "titulo": "Suna Lee vence Isuzu Sawatari com a ajuda de Amelia; Petty Layner morre depois da segunda luta com Sawatari",
+   "ordem": 25.3,
+   "era": "era-genetics",
+   "participantes": [
+    "suna",
+    "isuzu",
+    "amelia",
+    "petty"
+   ],
+   "causas": [
+    "ev-busters"
+   ],
+   "gatilhos": [
+    "duelo-decisivo",
+    "membro-capturado"
+   ],
+   "muda": [
+    {
+     "personagem": "petty",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-freezing-personagens"
+   ],
+   "arco": "arco-clash13",
+   "lugar": "chevalier-l"
+  },
+  {
+   "id": "ev-varios",
+   "titulo": "no 13º Nova Clash, Kazuya passa a controlar várias Pandoras ao mesmo tempo",
+   "ordem": 25.4,
+   "era": "era-genetics",
+   "participantes": [
+    "kazuya",
+    "satellizer",
+    "rana"
+   ],
+   "causas": [
+    "ev-cassandra"
+   ],
+   "gatilhos": [
+    "nova-transformacao",
+    "power-up-pela-raiva"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-freezing-personagens"
+   ],
+   "arco": "arco-clash13",
+   "lugar": "west-genetics"
+  },
+  {
+   "id": "ev-windy",
+   "titulo": "Windy May revive Arnett e Roxanne, que tinham sido corrompidas ou convertidas em Nova, e restaura os membros de Charles",
+   "ordem": 25.5,
+   "era": "era-genetics",
+   "participantes": [
+    "windy",
+    "arnett",
+    "roxanne",
+    "charles"
+   ],
+   "causas": [
+    "ev-cassandra"
+   ],
+   "gatilhos": [
+    "cura-encontrada"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-freezing-personagens"
+   ],
+   "arco": "arco-clash13",
+   "lugar": "west-genetics"
+  },
+  {
+   "id": "ev-fim-clash",
+   "titulo": "Arcadia Aoi encerra o 13º Nova Clash",
+   "ordem": 25.6,
+   "era": "era-genetics",
+   "participantes": [
+    "arcadia",
+    "kazuya"
+   ],
+   "causas": [
+    "ev-varios"
+   ],
+   "gatilhos": [
+    "guerra-acabou",
+    "deus-ou-ser-superior-intervem"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-freezing-personagens"
+   ],
+   "arco": "arco-clash13",
+   "lugar": "west-genetics"
+  },
+  {
+   "id": "ev-marks",
+   "titulo": "Marks Spencer, ex-vice-diretor da Chevalier, é preso",
+   "ordem": 25.7,
+   "era": "era-genetics",
+   "participantes": [
+    "marks"
+   ],
+   "causas": [
+    "ev-busters"
+   ],
+   "gatilhos": [
+    "queda-em-desgraca"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-freezing-personagens"
+   ],
+   "arco": "arco-clash13",
+   "lugar": "chevalier-l"
+  },
+  {
    "id": "ev-elca",
    "titulo": "Gengo manda Kazuya a Elca, mundo dos Novas, onde ele acha versões alternativas de conhecidos",
-   "ordem": 26,
+   "ordem": 40,
    "era": "era-genetics",
    "participantes": [
     "kazuya",

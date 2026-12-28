@@ -72,16 +72,17 @@
   },
   {
    "id": "tempo-e-dimensoes",
-   "resposta": "não há viagem no tempo; elfos vivem muito mais que humanos",
+   "resposta": "um monumento deixado pela Deusa manda a mente de Frieren décadas ao passado, e ela retorna ao presente pelo monumento; elfos vivem muito mais que humanos",
    "fontes": [
-    "wp-frieren"
+    "wp-frieren",
+    "wp-frieren-capitulos"
    ]
   },
   {
    "id": "divindades",
-   "resposta": "a fonte não descreve deuses em cena",
+   "resposta": "uma Deusa deixou monumentos no mundo, sem aparecer em cena",
    "fontes": [
-    "wp-frieren-personagens"
+    "wp-frieren-capitulos"
    ]
   },
   {

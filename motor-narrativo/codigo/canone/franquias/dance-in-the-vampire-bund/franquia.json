@@ -7,6 +7,11 @@
    "url": "https://en.wikipedia.org/wiki/Dance_in_the_Vampire_Bund"
   },
   {
+   "id": "jawp-vampire-bund",
+   "titulo": "ダンス イン ザ ヴァンパイアバンド — Wikipedia (japonês)",
+   "url": "https://ja.wikipedia.org/wiki/ダンス_イン_ザ_ヴァンパイアバンド"
+  },
+  {
    "id": "wp-vampire-bund-personagens",
    "titulo": "List of Dance in the Vampire Bund characters — Wikipedia",
    "url": "https://en.wikipedia.org/wiki/List_of_Dance_in_the_Vampire_Bund_characters"
@@ -63,7 +68,8 @@
    "eventos": [
     "ev-jean-anime"
    ],
-   "nota": "no anime Jean é morto por Akira, e há personagens só do anime"
+   "nota": "no anime Akira está sem memória desde uma missão um ano antes, o primeiro episódio é original, Jean é morto por Akira e há personagens só do anime",
+   "fonteNota": "jawp-vampire-bund"
   }
  ],
  "generos": [
@@ -85,7 +91,7 @@
    "Os Três Clãs"
   ],
   "fonte": "wp-vampire-bund",
-  "personagensNomeados": 39,
+  "personagensNomeados": 42,
   "personagensNomeadosNota": "o elenco da lista de personagens da Wikipedia"
  }
 }

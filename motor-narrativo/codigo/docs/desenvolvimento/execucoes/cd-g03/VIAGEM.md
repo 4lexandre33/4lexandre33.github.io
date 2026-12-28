@@ -1,6 +1,6 @@
 # Demonstração CD: Ren atravessa Frieren, Solo Leveling e One-Punch Man
 
-Gerado por `tools/canone/demo-cd.mjs`. O viajante aprende o Zoltraak na jornada de Frieren; em cada mundo leva a memória e o inventário dos anteriores, e a técnica de origem é convertida pela matriz do programa CC, com o motivo tirado das regras do mundo de cada lado.
+Gerado por `tools/canone/demo-cd.mjs`. O viajante aprende o Zoltraak na jornada de Frieren; em cada mundo leva a memória e o inventário dos anteriores, e a técnica de origem é convertida pela matriz do programa CD, com o motivo tirado das regras do mundo de cada lado.
 
 ## Frieren
 
@@ -16,29 +16,29 @@ Havia uma luz sem fonte na capital do reino, e o ar denso demais. Ren e Stark fi
 
 Ren ainda pensava nisso: de onde tinha vindo um grimório de feitiços comuns. Ren e Eisen ficaram um pouco mais perto do que estavam. De onde tinha vindo um grimório de feitiços comuns? Ren decidiu não esperar mais: entender onde está.
 
-Havia asfalto quente e comida de rua no local do exame de mago, e o empurrão da multidão. Os dias seguiam iguais, um atrás do outro. Ren se lembrou de como as coisas eram antes.
+Havia asfalto quente e comida de rua em Weise, a cidade do ouro, e o empurrão da multidão. Os dias seguiam iguais, um atrás do outro. Ren se lembrou de como as coisas eram antes.
 
-Havia sal e alcatrão no Império do Norte, e gaivotas. Ren chegou ao Império do Norte. Ren reparou logo em gaivotas. O que vinha pela frente ainda não tinha nome. Ren escolheu, de vez: entender onde está.
+Havia asfalto quente e comida de rua no local do exame de mago, e o trem passando ao longe. Ren chegou ao local do exame de mago. Ren reparou logo no trem passando ao longe. O que vinha pela frente ainda não tinha nome.
 
-Havia o trem passando ao longe em Weise, a cidade do ouro, e o brilho dos letreiros. Ren e Eisen riram da mesma coisa, pela primeira vez. Naquela época, ninguém fazia muitas perguntas. Ren escolheu, de vez: proteger um grimório de feitiços comuns.
+Havia gaivotas no Império do Norte, e o reflexo do sol na água. Ren e Eisen riram da mesma coisa, pela primeira vez. Naquela época, ninguém fazia muitas perguntas. Ren escolheu, de vez: proteger um grimório de feitiços comuns.
 
-Ren guardou o que sentia para mais tarde. Ren e Fern ficaram um pouco mais perto do que estavam. Ren queria entender de onde tinha vindo um grimório de feitiços comuns. Ren pesou o que perdia e o que ganhava, e escolheu entender onde está.
+Ren guardou o que sentia para mais tarde. Ren e Fern ficaram um pouco mais perto do que estavam. Ren queria entender de onde tinha vindo um grimório de feitiços comuns. Ren escolheu, de vez: entender onde está.
 
 O trem passando ao longe — era assim no Planalto do Norte. E o empurrão da multidão. Ren reparou primeiro em asfalto quente e comida de rua. Ren lembrou de uma tarde parecida, muito tempo antes. Por dentro, Ren ainda não sabia o que fazer com aquilo.
 
 Havia um zumbido que não vem de lugar nenhum na capital do reino, e algo que ele não conseguia nomear. Quando Ren chegou à capital do reino, já era tarde. Ren reparou logo em algo que ele não conseguia nomear. Algo estava por vir, e ninguém sabia o quê.
 
-O brilho dos letreiros — era assim no Planalto do Norte. E asfalto quente e comida de rua. Eisen ofereceu ajuda, e Ren aceitou. O mundo seguia o seu passo. Ren resolveu, sem dizer nada a ninguém: entender onde está.
+O brilho dos letreiros — era assim no Planalto do Norte. E asfalto quente e comida de rua. Eisen ofereceu ajuda, e Ren aceitou. O mundo seguia o seu passo. Ren pesou o que perdia e o que ganhava, e escolheu entender onde está.
 
-Ren respirou fundo e não disse nada. Ren e Stark riram da mesma coisa, pela primeira vez. A pergunta não saía da cabeça de Ren: de onde tinha vindo um grimório de feitiços comuns? Ren entendeu que, se não fosse agora, não seria nunca: entender onde está.
+Ren respirou fundo e não disse nada. Ren e Stark riram da mesma coisa, pela primeira vez. A pergunta não saía da cabeça de Ren: de onde tinha vindo um grimório de feitiços comuns? Ren resolveu, sem dizer nada a ninguém: entender onde está.
 
 Na capital do reino, um zumbido que não vem de lugar nenhum; e o ar denso demais. Os dias seguiam iguais, um atrás do outro. Veio a lembrança de casa, sem pedir licença.
 
-Havia o vento úmido no rosto no Império do Norte, e as ondas contra o casco. Quando Ren chegou ao Império do Norte, já era tarde. Ren reparou logo no vento úmido no rosto. Faltava pouco para tudo mudar.
+Havia o empurrão da multidão no local do exame de mago, e buzinas e passos apressados. Quando Ren chegou ao local do exame de mago, já era tarde. Ren reparou logo no empurrão da multidão. Faltava pouco para tudo mudar.
 
-Havia chá e madeira velha na casa de Heiter, e o rangido do assoalho. Ficou mais fácil conversar com Eisen depois daquilo. Naquela época, ninguém fazia muitas perguntas. Ren tomou partido — entender onde está.
+Havia chá e madeira velha na casa de Heiter, e o rangido do assoalho. Ficou mais fácil conversar com Eisen depois daquilo. Naquela época, ninguém fazia muitas perguntas. Ren entendeu que, se não fosse agora, não seria nunca: entender onde está.
 
-Ren ainda pensava nisso: de onde tinha vindo um grimório de feitiços comuns. Ren e Eisen ficaram um pouco mais perto do que estavam. De onde tinha vindo um grimório de feitiços comuns? Ren riscou as outras saídas e ficou com uma só: entender onde está.
+Ren ainda pensava nisso: de onde tinha vindo um grimório de feitiços comuns. Ren e Eisen ficaram um pouco mais perto do que estavam. De onde tinha vindo um grimório de feitiços comuns? Ren tomou partido — entender onde está.
 
 O mundo seguia o seu passo. Ren decidiu: proteger um grimório de feitiços comuns. Alguma coisa estava para acontecer. Ren pesou o que perdia e o que ganhava, e escolheu proteger um grimório de feitiços comuns.
 
@@ -106,9 +106,9 @@ Capítulo 1 — O começo
 
 Havia o empurrão da multidão no ninho da Associação de Monstros, e o brilho dos letreiros. Ren chegou ao ninho da Associação de Monstros. Ren reparou logo no brilho dos letreiros. Alguma coisa estava para acontecer.
 
-Em Cidade Z, asfalto quente e comida de rua; e buzinas e passos apressados. Ren e Blast ficaram um pouco mais perto do que estavam. O mundo seguia o seu passo. Ren decidiu não esperar mais: proteger uma lembrança das fendas entre mundos.
+Em Cidade Z, asfalto quente e comida de rua; e buzinas e passos apressados. Ren e Blue ficaram um pouco mais perto do que estavam. O mundo seguia o seu passo. Ren decidiu não esperar mais: proteger uma lembrança das fendas entre mundos.
 
-Ren ainda pensava nisso: de onde tinha vindo um grimório de feitiços comuns. Ren e Bang ficaram um pouco mais perto do que estavam. De onde tinha vindo um grimório de feitiços comuns? Ren escolheu, de vez: proteger uma lembrança das fendas entre mundos.
+Ren ainda pensava nisso: de onde tinha vindo um grimório de feitiços comuns. Ren e Blast ficaram um pouco mais perto do que estavam. De onde tinha vindo um grimório de feitiços comuns? Ren escolheu, de vez: proteger uma lembrança das fendas entre mundos.
 
 Os dias seguiam iguais, um atrás do outro. Ren decidiu: não esquecer o que viu em Solo Leveling. O que vinha pela frente ainda não tinha nome. Ren decidiu não esperar mais: não esquecer o que viu em Solo Leveling.
 
@@ -116,17 +116,17 @@ Havia asfalto quente e comida de rua na nave de Boros, e o empurrão da multidã
 
 Havia o brilho dos letreiros em Cidade Z, e asfalto quente e comida de rua. Ren e Saitama ficaram um pouco mais perto do que estavam. Naquela época, ninguém fazia muitas perguntas. Ren pesou o que perdia e o que ganhava, e escolheu proteger uma lembrança das fendas entre mundos.
 
-Ren guardou o que sentia para mais tarde. Ren e Blast riram da mesma coisa, pela primeira vez. Ren queria entender de onde tinha vindo um grimório de feitiços comuns. Ren resolveu, sem dizer nada a ninguém: proteger uma lembrança das fendas entre mundos.
+Ren guardou o que sentia para mais tarde. Ren e Blue riram da mesma coisa, pela primeira vez. Ren queria entender de onde tinha vindo um grimório de feitiços comuns. Ren resolveu, sem dizer nada a ninguém: proteger uma lembrança das fendas entre mundos.
 
 Saitama não recuou, e Ren também não. Alguma coisa entre Ren e Saitama se fechou. Estava decidido: não esquecer o que viu em Solo Leveling. Ren escolheu, de vez: não esquecer o que viu em Solo Leveling. Saitama prometeu a Ren ajudar no que pudesse. Ren teve de refazer os planos do dia seguinte.
 
 Havia uma porta batendo lá dentro na Casa da Evolução, e a luz baixa de uma lâmpada. Ren chegou à Casa da Evolução. Ren reparou logo no tatame sob os pés. Faltava pouco para tudo mudar.
 
-O brilho dos letreiros — era assim na aldeia ninja de Empty Void. E o trem passando ao longe. Ren e Bang riram da mesma coisa, pela primeira vez. O mundo seguia o seu passo.
+O brilho dos letreiros — era assim na aldeia ninja de Empty Void. E o trem passando ao longe. Ren e Blast riram da mesma coisa, pela primeira vez. O mundo seguia o seu passo.
 
-Por dentro, Ren ainda não sabia o que fazer com aquilo. Blast ofereceu ajuda, e Ren aceitou. A pergunta não saía da cabeça de Ren: de onde tinha vindo um grimório de feitiços comuns? Ren pesou o que perdia e o que ganhava, e escolheu não esquecer o que viu em Solo Leveling.
+Por dentro, Ren ainda não sabia o que fazer com aquilo. Blue ofereceu ajuda, e Ren aceitou. A pergunta não saía da cabeça de Ren: de onde tinha vindo um grimório de feitiços comuns? Ren pesou o que perdia e o que ganhava, e escolheu não esquecer o que viu em Solo Leveling.
 
-Ren reparou logo no rangido do assoalho. Foi ali que Ren entendeu: um grimório de feitiços comuns tinha vindo de Frieren. Ren ficou pensando no que aquilo mudava. Ren resolveu, sem dizer nada a ninguém: não esquecer o que viu em Solo Leveling. Blast prometeu a Ren ajudar no que pudesse.
+Ren reparou logo no rangido do assoalho. Foi ali que Ren entendeu: um grimório de feitiços comuns tinha vindo de Frieren. Ren ficou pensando no que aquilo mudava. Ren resolveu, sem dizer nada a ninguém: não esquecer o que viu em Solo Leveling. Blue prometeu a Ren ajudar no que pudesse.
 
 Asfalto quente e comida de rua — era assim em Cidade J. E o brilho dos letreiros. Ren chegou a Cidade J. Ren reparou primeiro no empurrão da multidão. Alguma coisa estava para acontecer.
 
@@ -138,4 +138,4 @@ O brilho dos letreiros — era assim na nave de Boros. E o trem passando ao long
 
 Havia o empurrão da multidão no ninho da Associação de Monstros, e buzinas e passos apressados. Quando Ren chegou ao ninho da Associação de Monstros, já era tarde. Ren olhou em volta antes de dizer qualquer coisa. O que vinha pela frente ainda não tinha nome.
 
-Havia o brilho dos letreiros em Cidade Z, e o trem passando ao longe. Ficou mais fácil conversar com Blast depois daquilo. Naquela época, ninguém fazia muitas perguntas. Ren riscou as outras saídas e ficou com uma só: proteger uma lembrança das fendas entre mundos.
+Havia o brilho dos letreiros em Cidade Z, e o trem passando ao longe. Ficou mais fácil conversar com Blue depois daquilo. Naquela época, ninguém fazia muitas perguntas. Ren riscou as outras saídas e ficou com uma só: proteger uma lembrança das fendas entre mundos.

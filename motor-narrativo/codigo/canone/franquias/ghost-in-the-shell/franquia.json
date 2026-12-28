@@ -10,6 +10,11 @@
    "id": "wp-ghost-in-the-shell-personagens",
    "titulo": "List of Ghost in the Shell characters — Wikipedia",
    "url": "https://en.wikipedia.org/wiki/List_of_Ghost_in_the_Shell_characters"
+  },
+  {
+   "id": "wp-ghost-in-the-shell-1995",
+   "titulo": "Ghost in the Shell (1995 film) — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Ghost_in_the_Shell_(1995_film)"
   }
  ],
  "obras": [
@@ -97,7 +102,9 @@
    "semDivergenciaRegistrada": {
     "fonte": "wp-ghost-in-the-shell",
     "nota": "o filme de 1995 segue o caso do Mestre dos Fantoches"
-   }
+   },
+   "nota": "o filme dá à Seção 6 o papel de criadora do Mestre dos Fantoches",
+   "fonteNota": "wp-ghost-in-the-shell-1995"
   },
   {
    "id": "sac",

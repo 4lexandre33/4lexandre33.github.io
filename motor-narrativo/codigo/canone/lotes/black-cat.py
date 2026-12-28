@@ -5,6 +5,7 @@ W='wp-black-cat'; PL='wp-black-cat-personagens'
 L=Lote('black-cat','tao',PL)
 L.src(W,'Black Cat (manga) — Wikipedia','https://en.wikipedia.org/wiki/Black_Cat_(manga)')
 L.src(PL,'List of Black Cat characters — Wikipedia','https://en.wikipedia.org/wiki/List_of_Black_Cat_characters')
+EP='wp-black-cat-episodios'; L.src(EP,'List of Black Cat episodes — Wikipedia','https://en.wikipedia.org/wiki/List_of_Black_Cat_episodes')
 L.era('era-chronos','Os anos de Chronos','antes-da-obra',1,'Train Heartnet é o Black Cat, assassino Número XIII de Chronos, até conhecer Saya',[W,PL])
 L.era('era-sweeper','Train varredor','obra',2,'Train vira caçador de recompensas (sweeper) e enfrenta Creed e os Apóstolos das Estrelas',W)
 L.plano('mundo','o mundo de Black Cat','um mundo moderno dominado em segredo pela organização Chronos',W)
@@ -55,6 +56,10 @@ ev('ev-imagine-blade','Train destrói a Imagine Blade de Creed',32,'era-sweeper'
 ev('ev-eve-creed','Eve remove as nanomáquinas de Creed',33,'era-sweeper','arco-ilha',['eve','creed'],'ilha-creed',causas=['ev-imagine-blade'],gat=['perda-de-poder','inimigo-ferido-a-merce'],f=W)
 ev('ev-poupa','Train poupa Creed, em vez de matá-lo como faria antes',34,'era-sweeper','arco-ilha',['train','creed'],'ilha-creed',causas=['ev-eve-creed'],gat=['amadurecimento','espadachim-que-jurou-nao-matar'],f=W)
 ev('ev-livre','Train continua como varredor livre, recusando voltar a Chronos',35,'era-sweeper','arco-ilha',['train','sephiria'],'cidade',causas=['ev-poupa'],gat=['mundo-novo'],f=W)
+ev('ev-anime-creed','no anime, a bala de orichalcum de Train quebra a Imagine Blade, mas as nanomáquinas mantêm Creed vivo e ele sai com Echidna',36,'era-sweeper',None,['train','creed','echidna'],'ilha-creed',causas=['ev-invasao'],cont='anime',gat=['o-enredo-diverge','inimigo-volta'],f=EP)
+ev('ev-anime-zero','no arco original do anime, Mason e Números e Apóstolos traidores formam os Zero Numbers, sequestram Eve e implantam nela um aparelho que apaga a personalidade',37,'era-sweeper',None,['mason','eve'],'cidade',causas=['ev-anime-creed'],cont='anime',gat=['sequestro','traicao-da-organizacao'],f=EP)
+ev('ev-anime-eden','Mason funde Eve à máquina gigante Eden, que solta uma chuva de nanomáquinas e põe as pessoas num sonho feliz',38,'era-sweeper',None,['mason','eve'],'cidade',causas=['ev-anime-zero'],cont='anime',gat=['fim-do-mundo-iminente','projeto-secreto'],f=EP)
+ev('ev-anime-fim','Creed enfrenta Mason; Train corta a ligação de Eve com Eden; os Zero Numbers morrem com a destruição de Eden e Sephiria reconstrói Chronos',39,'era-sweeper',None,['train','sven','eve','creed','mason','sephiria'],'cidade',causas=['ev-anime-eden'],cont='anime',muda=[('mason','vivo',False)],gat=['missao-recebida','guerra-acabou'],f=EP)
 g=L.gat
 g('assassino-aposentado','o assassino que se aposenta',3,'o melhor matador de uma organização secreta larga o serviço por causa de uma pessoa e passa a ser caçado como traidor',['traicao-da-organizacao','amadurecimento'],['ev-saya','ev-deixa-chronos'])
 g('rival-obcecado','o rival obcecado',3,'um inimigo admira o herói a ponto de matar quem o mudou, querendo-o de volta',['inimigo-volta','morte-de-amigo'],['ev-saya-morre','ev-creed-volta'])
@@ -86,5 +91,5 @@ R('divindades','não há deuses na fonte',W)
 R('especies','humanos, alguns modificados por nanomáquinas; o Número X é um cão',PL)
 L.gravar({"id":"black-cat","formato":1,"nome":"Black Cat","criadores":["Kentaro Yabuki"],"generos":["acao"],"tags":["cacadores-de-recompensa","assassinos","organizacao-secreta"],
  "obras":[{"id":"manga","titulo":"Black Cat (mangá, 20 volumes)","tipo":"manga","anos":"2000–2004","cont":"manga"},{"id":"anime","titulo":"Black Cat (anime da Gonzo, 24 episódios)","tipo":"anime","anos":"2005–2006","cont":"anime"},{"id":"novels","titulo":"Black Cat (três light novels)","tipo":"livro","anos":"2005–2006","cont":"novels"}],
- "continuidades":[{"id":"manga","nome":"mangá","canonicidade":"principal"},{"id":"anime","nome":"anime da Gonzo","canonicidade":"secundaria","semDivergenciaRegistrada":{"fonte":PL,"nota":"a fonte registra personagens só do anime, como Zagine, mas não descreve um enredo divergente"}},{"id":"novels","nome":"light novels","canonicidade":"secundaria","semDivergenciaRegistrada":{"fonte":W,"nota":"a fonte só as lista"}}],
+ "continuidades":[{"id":"manga","nome":"mangá","canonicidade":"principal"},{"id":"anime","nome":"anime da Gonzo","canonicidade":"divergente","divergeDe":"manga","eventos":["ev-anime-zero","ev-anime-eden","ev-anime-fim"],"nota":"os episódios 21 a 24 são um arco original, e no anime Creed sobrevive e sai com Echidna"},{"id":"novels","nome":"light novels","canonicidade":"secundaria","semDivergenciaRegistrada":{"fonte":W,"nota":"a fonte só as lista"}}],
  "referencias":{"arcos":["Os varredores","Os Apóstolos das Estrelas","A ilha de Creed"],"fonte":W,"personagensNomeados":36,"personagensNomeadosNota":"o elenco da lista de personagens da Wikipedia"}})
