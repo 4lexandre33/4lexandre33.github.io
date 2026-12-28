@@ -1,0 +1,151 @@
+{
+ "formato": 1,
+ "fontes": [
+  {
+   "id": "wp-darkstalkers",
+   "titulo": "Darkstalkers — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Darkstalkers"
+  },
+  {
+   "id": "sw-darkstalkers-historia",
+   "titulo": "Darkstalkers/Plot — StrategyWiki",
+   "url": "https://strategywiki.org/wiki/Darkstalkers/Plot"
+  },
+  {
+   "id": "hg101-darkstalkers",
+   "titulo": "Darkstalkers (Introduction / Characters) — Hardcore Gaming 101",
+   "url": "https://www.hardcoregaming101.net/darkstalkers-introduction-characters/"
+  },
+  {
+   "id": "hg101-vampire-savior",
+   "titulo": "Vampire Savior — Hardcore Gaming 101",
+   "url": "https://www.hardcoregaming101.net/vampire-savior/"
+  },
+  {
+   "id": "tvt-darkstalkers-outros",
+   "titulo": "Darkstalkers Other Characters — TV Tropes",
+   "url": "https://tvtropes.org/pmwiki/pmwiki.php/Characters/DarkstalkersOtherCharacters"
+  },
+  {
+   "id": "ww-darkstalkers-3",
+   "titulo": "Darkstalkers 3 — Wikiwand (Wikipedia)",
+   "url": "https://wikiwand.com/en/Darkstalkers_3"
+  }
+ ],
+ "obras": [
+  {
+   "id": "jogos",
+   "titulo": "Darkstalkers (Vampire), Night Warriors e Vampire Savior",
+   "tipo": "jogo",
+   "anos": "1994–1997",
+   "cont": "jogos"
+  },
+  {
+   "id": "colecao",
+   "titulo": "Vampire: Darkstalkers Collection (com Dee)",
+   "tipo": "jogo",
+   "anos": "2005",
+   "cont": "colecao"
+  },
+  {
+   "id": "ova",
+   "titulo": "Night Warriors: Darkstalkers' Revenge (OVA)",
+   "tipo": "anime",
+   "anos": "1997–1998",
+   "cont": "ova"
+  },
+  {
+   "id": "serie-eua",
+   "titulo": "Darkstalkers (série animada dos EUA)",
+   "tipo": "animacao",
+   "anos": "1995",
+   "cont": "serie-eua"
+  },
+  {
+   "id": "manga",
+   "titulo": "Darkstalkers (mangá de Run Ishida)",
+   "tipo": "manga",
+   "anos": "1996",
+   "cont": "manga"
+  },
+  {
+   "id": "udon",
+   "titulo": "Darkstalkers (quadrinhos da UDON)",
+   "tipo": "quadrinho",
+   "cont": "udon"
+  }
+ ],
+ "continuidades": [
+  {
+   "id": "jogos",
+   "nome": "jogos",
+   "canonicidade": "principal"
+  },
+  {
+   "id": "colecao",
+   "nome": "Darkstalkers Collection (Dee)",
+   "canonicidade": "secundaria"
+  },
+  {
+   "id": "ova",
+   "nome": "OVA",
+   "canonicidade": "secundaria",
+   "semDivergenciaRegistrada": {
+    "fonte": "wp-darkstalkers",
+    "nota": "a fonte diz que o OVA é fiel aos dois primeiros jogos"
+   }
+  },
+  {
+   "id": "serie-eua",
+   "nome": "série dos EUA (enredo próprio)",
+   "canonicidade": "secundaria",
+   "semDivergenciaRegistrada": {
+    "fonte": "wp-darkstalkers",
+    "nota": "a fonte diz que a série largou a história dos jogos por um enredo simples de bem contra o mal, sem eventos detalhados"
+   }
+  },
+  {
+   "id": "manga",
+   "nome": "mangá",
+   "canonicidade": "secundaria",
+   "semDivergenciaRegistrada": {
+    "fonte": "wp-darkstalkers",
+    "nota": "a fonte só registra a publicação"
+   }
+  },
+  {
+   "id": "udon",
+   "nome": "quadrinhos da UDON",
+   "canonicidade": "secundaria",
+   "semDivergenciaRegistrada": {
+    "fonte": "wp-darkstalkers",
+    "nota": "a fonte só registra a publicação"
+   }
+  }
+ ],
+ "generos": [
+  "luta",
+  "terror",
+  "fantasia"
+ ],
+ "tags": [
+  "jogo-de-luta",
+  "monstros",
+  "demonios"
+ ],
+ "id": "darkstalkers",
+ "nome": "Darkstalkers",
+ "criadores": [
+  "Capcom"
+ ],
+ "referencias": {
+  "arcos": [
+   "O Makai e os nobres",
+   "A guerra pela noite",
+   "O Majigen de Jedah"
+  ],
+  "fonte": "hg101-darkstalkers",
+  "personagensNomeados": 37,
+  "personagensNomeadosNota": "o elenco dos jogos e os nobres do Makai citados nas fontes"
+ }
+}

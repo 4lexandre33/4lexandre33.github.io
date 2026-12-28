@@ -1,0 +1,57 @@
+{
+ "arcos": [
+  {
+   "id": "arco-ragnarok",
+   "nome": "Saga de Ragnarok",
+   "ordem": 1,
+   "obra": "manga",
+   "eventos": [
+    "ev-inicio",
+    "ev-tsukuba",
+    "ev-takeda",
+    "ev-shinpaku",
+    "ev-sogetsu",
+    "ev-honoka",
+    "ev-vale",
+    "ev-odin"
+   ],
+   "fontes": [
+    "fandom-kenichi-kensei"
+   ]
+  },
+  {
+   "id": "arco-yomi",
+   "nome": "Saga de Yami e YOMI",
+   "ordem": 2,
+   "obra": "manga",
+   "eventos": [
+    "ev-tenmon",
+    "ev-fica",
+    "ev-dofd",
+    "ev-tag",
+    "ev-okinawa",
+    "ev-sho-morre",
+    "ev-silcardo"
+   ],
+   "fontes": [
+    "fandom-kenichi-kensei"
+   ]
+  },
+  {
+   "id": "arco-sol-poente",
+   "nome": "Arcos de Titã e do Sol Poente Eterno",
+   "ordem": 3,
+   "obra": "manga",
+   "eventos": [
+    "ev-tanaka",
+    "ev-honmaki",
+    "ev-docas",
+    "ev-missil",
+    "ev-sol-poente"
+   ],
+   "fontes": [
+    "fandom-kenichi-kensei"
+   ]
+  }
+ ]
+}

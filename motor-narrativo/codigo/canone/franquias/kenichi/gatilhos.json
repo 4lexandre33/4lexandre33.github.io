@@ -1,0 +1,112 @@
+{
+ "gatilhos": [
+  {
+   "id": "kenichi:fraco-no-dojo",
+   "nivel": 3,
+   "universo": "kenichi",
+   "nome": "o fraco no dojo dos invictos",
+   "def": "um garoto que só apanha entra num dojo de mestres lendários e aprende a sobreviver ao treino antes de aprender a lutar",
+   "pais": [
+    "treino-com-mestre",
+    "jogador-sem-poder-num-mundo-de-poderes"
+   ],
+   "exemplos": [
+    "ev-inicio",
+    "ev-takeda"
+   ],
+   "fontes": [
+    "wp-kenichi-personagens"
+   ]
+  },
+  {
+   "id": "kenichi:punho-que-salva",
+   "nivel": 3,
+   "universo": "kenichi",
+   "nome": "o punho que salva contra o punho que mata",
+   "def": "duas filosofias de artes marciais, uma que poupa e outra que mata, se enfrentam por meio dos discípulos",
+   "pais": [
+    "clas-inimigos",
+    "espadachim-que-jurou-nao-matar"
+   ],
+   "exemplos": [
+    "ev-tenmon",
+    "ev-tag"
+   ],
+   "fontes": [
+    "wp-kenichi-personagens"
+   ]
+  },
+  {
+   "id": "kenichi:inimigo-vira-amigo",
+   "nivel": 3,
+   "universo": "kenichi",
+   "nome": "o inimigo que entra na aliança",
+   "def": "cada líder da gangue derrotado pelo herói vira membro da aliança dele",
+   "pais": [
+    "amigo-feito-inimigo",
+    "recrutar-companheiro"
+   ],
+   "exemplos": [
+    "ev-shinpaku",
+    "ev-odin"
+   ],
+   "fontes": [
+    "wp-kenichi-personagens"
+   ]
+  },
+  {
+   "id": "kenichi:discipulos-dos-rivais",
+   "nivel": 3,
+   "universo": "kenichi",
+   "nome": "os discípulos dos rivais",
+   "def": "os alunos de duas escolas lutam entre si enquanto os mestres medem forças em outro nível",
+   "pais": [
+    "desafio-de-rival",
+    "torneio-de-artes-marciais"
+   ],
+   "exemplos": [
+    "ev-dofd",
+    "ev-tag"
+   ],
+   "fontes": [
+    "wp-kenichi-personagens"
+   ]
+  },
+  {
+   "id": "kenichi:guerra-para-nao-enferrujar",
+   "nivel": 3,
+   "universo": "kenichi",
+   "nome": "a guerra para não enferrujar",
+   "def": "uma organização de matadores quer uma guerra mundial para que as artes deles não morram na paz",
+   "pais": [
+    "vilao-revela-plano",
+    "grande-guerra-final"
+   ],
+   "exemplos": [
+    "ev-sol-poente",
+    "ev-missil"
+   ],
+   "fontes": [
+    "wp-kenichi-personagens"
+   ]
+  },
+  {
+   "id": "kenichi:irmao-do-outro-lado",
+   "nivel": 3,
+   "universo": "kenichi",
+   "nome": "o irmão do outro lado",
+   "def": "o mestre do herói tem um irmão entre os inimigos e precisa decidir se o salva ou o vence",
+   "pais": [
+    "rivalidade-de-irmaos",
+    "lealdade-dividida"
+   ],
+   "exemplos": [
+    "ev-sogetsu",
+    "ev-docas"
+   ],
+   "fontes": [
+    "wp-kenichi-personagens"
+   ]
+  }
+ ]
+}

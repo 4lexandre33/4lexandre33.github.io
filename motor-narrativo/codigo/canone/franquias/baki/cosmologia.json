@@ -1,0 +1,85 @@
+{
+ "eras": [
+  {
+   "id": "era-infancia",
+   "nome": "A infância de Baki",
+   "ancora": "antes-da-obra",
+   "ordem": 1,
+   "descricao": "aos 13 anos Baki tenta vencer o pai, Yujiro Hanma, para ganhar o amor da mãe, Emi",
+   "fontes": [
+    "wp-baki"
+   ]
+  },
+  {
+   "id": "era-grappler",
+   "nome": "Grappler Baki",
+   "ancora": "obra",
+   "ordem": 2,
+   "descricao": "1991–1999: a arena subterrânea e o Torneio Máximo",
+   "fontes": [
+    "wp-baki"
+   ]
+  },
+  {
+   "id": "era-baki",
+   "nome": "Baki (os condenados)",
+   "ancora": "obra",
+   "ordem": 3,
+   "descricao": "1999–2005: os cinco condenados à morte e o Grande Raitai",
+   "fontes": [
+    "wp-baki"
+   ]
+  },
+  {
+   "id": "era-hanma",
+   "nome": "Hanma Baki",
+   "ancora": "obra",
+   "ordem": 4,
+   "descricao": "2005–2012: Oliva, Pickle e a luta de pai e filho",
+   "fontes": [
+    "wp-baki"
+   ]
+  },
+  {
+   "id": "era-dou",
+   "nome": "Baki-Dou",
+   "ancora": "obra",
+   "ordem": 5,
+   "descricao": "2014–2018: Musashi Miyamoto clonado",
+   "fontes": [
+    "wp-baki"
+   ]
+  },
+  {
+   "id": "era-bakidou",
+   "nome": "Bakidou e Baki Rahen",
+   "ancora": "obra",
+   "ordem": 6,
+   "descricao": "2018 em diante: Nomi no Sukune II, o sumô, e Jack Hanma com o Goudou",
+   "fontes": [
+    "wp-baki"
+   ]
+  }
+ ],
+ "planos": [
+  {
+   "id": "mundo",
+   "nome": "o mundo de Baki",
+   "descricao": "o mundo moderno, com a arena subterrânea sob o Tokyo Dome",
+   "fontes": [
+    "wp-baki"
+   ]
+  }
+ ],
+ "leis": [
+  {
+   "id": "lei-arena",
+   "nome": "a arena subterrânea",
+   "descricao": "lutadores de qualquer estilo lutam sem regras sob o Tokyo Dome, numa arena mantida por Mitsunari Tokugawa",
+   "fontes": [
+    "wp-baki",
+    "wp-baki-personagens"
+   ]
+  }
+ ]
+}

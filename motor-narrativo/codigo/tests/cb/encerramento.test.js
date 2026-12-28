@@ -1,7 +1,7 @@
 // Programa CB · fase H (auditoria, consistência, relatório, manual e encerramento).
 import { describe, it, expect } from 'vitest';
 import { readFileSync, existsSync, readdirSync } from 'node:fs';
-import { listarFranquias, carregarFranquia, franquiasCA } from '../../tools/canone/lib-canone.mjs';
+import { listarFranquias, carregarFranquia, franquiasCA, franquiasCB } from '../../tools/canone/lib-canone.mjs';
 import { consistenciaDaBase, verificarConsistencia } from '../../tools/canone/consistencia.mjs';
 import { relatorioFinalCB, ARQUIVO_RELATORIO_CB } from '../../tools/canone/relatorio-final-cb.mjs';
 import { amostraAuditoriaCB } from '../../tools/canone/amostra-auditoria-cb.mjs';
@@ -11,7 +11,7 @@ import { carregar, evidenciaExiste } from '../../tools/desenvolvimento/lib-grafo
 
 const R = (p) => new URL('../../' + p, import.meta.url);
 const ler = (p) => JSON.parse(readFileSync(R(p), 'utf8'));
-const novas = () => { const ca = new Set(franquiasCA()); return listarFranquias().filter((i) => !ca.has(i)); };
+const novas = () => franquiasCB(); const escopoCB = () => [...franquiasCA(), ...franquiasCB()];
 
 describe('programa CB · fase H', () => {
   it('CB-H01 amostra de cada franquia nova e das regras do mundo conferida; erros corrigidos e taxa registrada', () => {
@@ -30,7 +30,7 @@ describe('programa CB · fase H', () => {
   });
 
   it('CB-H02 verificador sem contradição em todas as franquias', () => {
-    const C = consistenciaDaBase(listarFranquias()); expect(C.franquias).toHaveLength(92);
+    const C = consistenciaDaBase(escopoCB()); expect(C.franquias).toHaveLength(92);
     expect(C.franquias.filter((f) => f.contradicoes.length).map((f) => [f.id, f.contradicoes])).toEqual([]);
     /* numa franquia de tokusatsu: alguém que age depois de morrer é pego */
     const G = JSON.parse(JSON.stringify(carregarFranquia('kamen-rider-ghost'))); const ultimo = G.eventos.eventos.at(-1); const quem = G.personagens.personagens.at(-1).id;
@@ -42,7 +42,7 @@ describe('programa CB · fase H', () => {
 
   it('CB-H03 relatório gerado pelos dados, sem número escrito à mão', () => {
     const texto = relatorioFinalCB(); expect(readFileSync(ARQUIVO_RELATORIO_CB, 'utf8')).toBe(texto);
-    expect(texto).toContain('Franquias na base: 92 (52 do programa CB e 40 do programa CA)'); for (const f of listarFranquias()) expect(texto).toContain(carregarFranquia(f).franquia.nome);
+    expect(texto).toContain('Franquias dos programas CA e CB: 92 (52 do programa CB e 40 do programa CA)'); for (const f of escopoCB()) expect(texto).toContain(carregarFranquia(f).franquia.nome);
     expect(texto).toMatch(/## Lacunas/); expect(texto).toMatch(/0 contradições em 92 franquias/); expect(texto).toMatch(/\| R \|/);
   }, 300000);
 

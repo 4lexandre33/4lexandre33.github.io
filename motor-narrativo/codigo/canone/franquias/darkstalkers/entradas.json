@@ -1,0 +1,41 @@
+{
+ "entradas": [
+  {
+   "id": "darkstalker-novo",
+   "nome": "chegar à Terra como uma das criaturas na fusão com o Makai",
+   "modos": [
+    "insercao",
+    "reencarnacao"
+   ],
+   "quando": "ev-fusao",
+   "fontes": [
+    "hg101-darkstalkers"
+   ]
+  },
+  {
+   "id": "corpo-de-demitri",
+   "nome": "ser Demitri ao organizar o primeiro torneio",
+   "modos": [
+    "transmigracao"
+   ],
+   "quando": "ev-torneio",
+   "corpo": "demitri",
+   "fontes": [
+    "hg101-darkstalkers"
+   ]
+  },
+  {
+   "id": "alma-no-majigen",
+   "nome": "acordar como uma alma puxada para o Majigen",
+   "modos": [
+    "insercao",
+    "transmigracao"
+   ],
+   "quando": "ev-majigen",
+   "corpo": "felicia",
+   "fontes": [
+    "hg101-darkstalkers"
+   ]
+  }
+ ]
+}

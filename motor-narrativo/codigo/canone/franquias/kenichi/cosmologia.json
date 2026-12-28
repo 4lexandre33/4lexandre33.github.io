@@ -1,0 +1,77 @@
+{
+ "eras": [
+  {
+   "id": "era-antes",
+   "nome": "Ryozanpaku e Yami",
+   "ancora": "antes-da-obra",
+   "ordem": 1,
+   "descricao": "Yami surge depois da Segunda Guerra para preservar as artes antigas; o dojo Ryozanpaku reúne mestres invictos em torno de Hayato Furinji",
+   "fontes": [
+    "fandom-vilao-yami",
+    "wp-kenichi"
+   ]
+  },
+  {
+   "id": "era-ragnarok",
+   "nome": "Saga de Ragnarok",
+   "ancora": "obra",
+   "ordem": 2,
+   "descricao": "Kenichi treina em Ryozanpaku e enfrenta a gangue Ragnarok",
+   "fontes": [
+    "fandom-kenichi-kensei",
+    "wp-kenichi"
+   ]
+  },
+  {
+   "id": "era-yomi",
+   "nome": "Saga de Yami e YOMI",
+   "ancora": "obra",
+   "ordem": 3,
+   "descricao": "os discípulos de Yami (YOMI) atacam Kenichi, e os mestres enfrentam Yami até o Sol Poente Eterno",
+   "fontes": [
+    "fandom-kenichi-kensei",
+    "wp-kenichi"
+   ]
+  },
+  {
+   "id": "era-epilogo",
+   "nome": "Epílogo",
+   "ancora": "depois-da-obra",
+   "ordem": 4,
+   "descricao": "anos depois, Kenichi é romancista e parece se casar com Miu",
+   "fontes": [
+    "wp-kenichi",
+    "fandom-kenichi-kensei"
+   ]
+  }
+ ],
+ "planos": [
+  {
+   "id": "mundo",
+   "nome": "Japão e o mundo das artes marciais",
+   "descricao": "o Japão moderno e o mundo dos mestres de artes marciais",
+   "fontes": [
+    "wp-kenichi"
+   ]
+  }
+ ],
+ "leis": [
+  {
+   "id": "lei-katsujin",
+   "nome": "Katsujin-ken e Satsujin-ken",
+   "descricao": "Ryozanpaku poupa os adversários; Yami aceita vencer por qualquer meio, inclusive matando",
+   "fontes": [
+    "wp-kenichi",
+    "fandom-vilao-yami"
+   ]
+  },
+  {
+   "id": "lei-casamento",
+   "nome": "o voto de Hayato",
+   "descricao": "só quem derrotar Hayato pode se casar com Miu",
+   "fontes": [
+    "wp-kenichi"
+   ]
+  }
+ ]
+}

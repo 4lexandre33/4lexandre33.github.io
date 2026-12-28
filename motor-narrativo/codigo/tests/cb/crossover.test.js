@@ -2,16 +2,16 @@
 import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
 import * as M from '../../engine/src/index.js';
-import { listarFranquias, carregarFranquia, franquiasCA } from '../../tools/canone/lib-canone.mjs';
+import { carregarFranquia, franquiasCA, franquiasCB } from '../../tools/canone/lib-canone.mjs';
 import { demoCB } from '../../tools/canone/demo-cb.mjs';
 
 const ler = (p) => JSON.parse(readFileSync(new URL(`../../${p}`, import.meta.url), 'utf8'));
 const FAM = ler('canone/crossover/familias-cb.json'); const MATRIZ = ler('canone/crossover/compatibilidade-cb.json');
-const novas = () => { const ca = new Set(franquiasCA()); return listarFranquias().filter((i) => !ca.has(i)).sort(); };
+const novas = () => [...franquiasCB()].sort(); const escopoCB = () => [...franquiasCA(), ...franquiasCB()]; /* a base cresce em programas seguintes; o CB fica no próprio escopo */
 
 describe('programa CB · fase G', () => {
   it('CB-G01 todo par de franquias tem regra (converter, enfraquecer ou proibir) com motivo tirado das regras do mundo', () => {
-    const ids = listarFranquias().sort(); expect(ids).toHaveLength(92); expect(novas()).toHaveLength(52);
+    const ids = escopoCB().sort(); expect(ids).toHaveLength(92); expect(novas()).toHaveLength(52);
     expect(Object.keys(FAM.franquias).sort()).toEqual(ids);
     const CA = ler('canone/crossover/familias.json'); for (const [k, v] of Object.entries(CA.franquias)) expect(FAM.franquias[k]).toEqual(v); /* as 40 do CA não mudam */
     for (const [, [familia]] of Object.entries(FAM.franquias)) expect(Object.keys(FAM.familias)).toContain(familia);

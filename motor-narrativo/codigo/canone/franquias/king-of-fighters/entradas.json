@@ -1,0 +1,41 @@
+{
+ "entradas": [
+  {
+   "id": "lutador-convidado",
+   "nome": "receber o convite para o KOF '94",
+   "modos": [
+    "insercao",
+    "reencarnacao"
+   ],
+   "quando": "ev-94-black-noah",
+   "fontes": [
+    "wp-kof-personagens"
+   ]
+  },
+  {
+   "id": "corpo-de-kyo",
+   "nome": "ser Kyo logo depois de vencer Rugal",
+   "modos": [
+    "transmigracao"
+   ],
+   "quando": "ev-94-kyo-vence",
+   "corpo": "kyo",
+   "fontes": [
+    "wp-kof-personagens"
+   ]
+  },
+  {
+   "id": "fugitivo-da-nests",
+   "nome": "acordar como um dos fugitivos da NESTS no KOF '99",
+   "modos": [
+    "insercao",
+    "transmigracao"
+   ],
+   "quando": "ev-99-krizalid",
+   "corpo": "k-dash",
+   "fontes": [
+    "wp-kof-personagens"
+   ]
+  }
+ ]
+}

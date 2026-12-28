@@ -1,0 +1,1736 @@
+{
+ "personagens": [
+  {
+   "id": "kenichi",
+   "nome": "Kenichi Shirahama",
+   "papel": "protagonista",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "ryozanpaku"
+    },
+    {
+     "org": "shinpaku"
+    },
+    {
+     "org": "shirahama"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "técnicas de todos os mestres",
+     "sistema": "artes-marciais"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "irmã",
+     "id": "honoka"
+    },
+    {
+     "rel": "pai",
+     "id": "mototsugu"
+    },
+    {
+     "rel": "mãe",
+     "id": "saori"
+    }
+   ],
+   "fontes": [
+    "wp-kenichi",
+    "wp-kenichi-personagens"
+   ],
+   "tracos": [
+    "estudante que sofria bullying"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "miu",
+   "nome": "Miu Furinji",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "ryozanpaku"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "pencak silat",
+     "sistema": "artes-marciais"
+    },
+    {
+     "nome": "artes híbridas",
+     "sistema": "artes-marciais"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "avô",
+     "id": "hayato"
+    },
+    {
+     "rel": "pai",
+     "id": "saiga"
+    },
+    {
+     "rel": "mãe",
+     "id": "shizuha"
+    }
+   ],
+   "fontes": [
+    "wp-kenichi",
+    "wp-kenichi-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "hayato",
+   "nome": "Hayato Furinji",
+   "papel": "mentor",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "ryozanpaku"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "estilo Furinji",
+     "sistema": "artes-marciais"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "neta",
+     "id": "miu"
+    },
+    {
+     "rel": "filho",
+     "id": "saiga"
+    }
+   ],
+   "fontes": [
+    "wp-kenichi",
+    "wp-kenichi-personagens"
+   ],
+   "tracos": [
+    "o Ancião, líder invicto de Ryozanpaku"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "sakaki",
+   "nome": "Shio Sakaki",
+   "papel": "mentor",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "ryozanpaku"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "caratê",
+     "sistema": "artes-marciais"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-kenichi",
+    "wp-kenichi-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "apachai",
+   "nome": "Apachai Hopachai",
+   "papel": "mentor",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "ryozanpaku"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "muay thai",
+     "sistema": "artes-marciais"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-kenichi",
+    "wp-kenichi-personagens"
+   ],
+   "tracos": [
+    "o \"Deus da Morte\""
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "shigure",
+   "nome": "Shigure Kosaka",
+   "papel": "mentor",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "ryozanpaku"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "armas",
+     "sistema": "artes-marciais"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-kenichi",
+    "wp-kenichi-personagens"
+   ],
+   "tracos": [
+    "criada por Akisame"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "akisame",
+   "nome": "Akisame Koetsuji",
+   "papel": "mentor",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "ryozanpaku"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "jujutsu",
+     "sistema": "artes-marciais"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-kenichi",
+    "wp-kenichi-personagens"
+   ],
+   "tracos": [
+    "primeiro mestre de Kenichi",
+    "cirurgião e inventor"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "kensei",
+   "nome": "Kensei Ma",
+   "papel": "mentor",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "ryozanpaku"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "kenpo chinês",
+     "sistema": "artes-marciais"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "filha",
+     "id": "renka"
+    },
+    {
+     "rel": "irmão",
+     "id": "sogetsu"
+    }
+   ],
+   "fontes": [
+    "wp-kenichi",
+    "wp-kenichi-personagens",
+    "fandom-kenichi-kensei"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "honoka",
+   "nome": "Honoka Shirahama",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "shirahama"
+    }
+   ],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "irmão",
+     "id": "kenichi"
+    }
+   ],
+   "fontes": [
+    "wp-kenichi-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "mototsugu",
+   "nome": "Mototsugu Shirahama",
+   "papel": "família",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "shirahama"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kenichi-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "saori",
+   "nome": "Saori Shirahama",
+   "papel": "família",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "shirahama"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kenichi-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "niijima",
+   "nome": "Haruo Niijima",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "shinpaku"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "fuga",
+     "sistema": "artes-marciais"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-kenichi-personagens"
+   ],
+   "tracos": [
+    "fundador e estrategista da Aliança Shinpaku"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "tanimoto",
+   "nome": "Natsu Tanimoto (Hermit)",
+   "papel": "rival",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "ragnarok"
+    },
+    {
+     "org": "shinpaku"
+    },
+    {
+     "org": "yomi"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kenichi-personagens",
+    "fandom-vilao-yami"
+   ],
+   "tracos": [
+    "ex-Sexto Punho, discípulo de Sogetsu Ma"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "takeda",
+   "nome": "Ikki Takeda (Puncher)",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "ragnarok"
+    },
+    {
+     "org": "shinpaku"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "boxe",
+     "sistema": "artes-marciais"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-kenichi-personagens"
+   ],
+   "tracos": [
+    "discípulo de James Shiba"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "ukita",
+   "nome": "Kozo Ukita (Thrower)",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "ragnarok"
+    },
+    {
+     "org": "shinpaku"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "judô",
+     "sistema": "artes-marciais"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-kenichi-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "siegfried",
+   "nome": "Hibiki Kugenin (Siegfried)",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "ragnarok"
+    },
+    {
+     "org": "shinpaku"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kenichi-personagens"
+   ],
+   "tracos": [
+    "ex-Quinto Punho"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "thor",
+   "nome": "Yuma Chiaki (Thor)",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "ragnarok"
+    },
+    {
+     "org": "shinpaku"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "sumô",
+     "sistema": "artes-marciais"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-kenichi-personagens"
+   ],
+   "tracos": [
+    "ex-Sétimo Punho"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "kisara",
+   "nome": "Kisara Nanjo (Valkyrie)",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "ragnarok"
+    },
+    {
+     "org": "shinpaku"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "taekwondo",
+     "sistema": "artes-marciais"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-kenichi-personagens"
+   ],
+   "tracos": [
+    "ex-Oitavo Punho"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "kaname",
+   "nome": "Kaname Kugatachi (Freya)",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "ragnarok"
+    },
+    {
+     "org": "shinpaku"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "bastão",
+     "sistema": "artes-marciais"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "avô",
+     "id": "danki"
+    }
+   ],
+   "fontes": [
+    "wp-kenichi-personagens"
+   ],
+   "tracos": [
+    "ex-Terceiro Punho"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "renka",
+   "nome": "Renka Ma",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "shinpaku"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "kenpo chinês",
+     "sistema": "artes-marciais"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "pai",
+     "id": "kensei"
+    }
+   ],
+   "fontes": [
+    "wp-kenichi-personagens",
+    "fandom-kenichi-kensei"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "odin",
+   "nome": "Ryuto Asamiya (Odin)",
+   "papel": "antagonista",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "ragnarok"
+    },
+    {
+     "org": "yomi"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Seikuken",
+     "sistema": "artes-marciais"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-kenichi-personagens",
+    "wp-kenichi-episodios"
+   ],
+   "tracos": [
+    "líder de Ragnarok e amigo de infância de Kenichi"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "berserker",
+   "nome": "Shogo Kitsukawa (Berserker)",
+   "papel": "rival",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "ragnarok"
+    },
+    {
+     "org": "yomi"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kenichi-personagens"
+   ],
+   "tracos": [
+    "discípulo de Ogata"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "loki",
+   "nome": "Loki",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "ragnarok"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "mão de lança",
+     "sistema": "artes-marciais"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-kenichi-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "tsukuba",
+   "nome": "Tsukuba",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "ragnarok"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "caratê",
+     "sistema": "artes-marciais"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-kenichi-personagens",
+    "wp-kenichi-episodios"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "tsuji",
+   "nome": "Shinnosuke Tsuji",
+   "papel": "rival",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "ragnarok"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kenichi-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "koga",
+   "nome": "Koga (Kicker)",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "ragnarok"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kenichi-personagens",
+    "fandom-kenichi-kensei"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "numero-20",
+   "nome": "Número 20",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "ragnarok"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kenichi-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "furukawa",
+   "nome": "Takashi Furukawa",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "ragnarok"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "faca",
+     "sistema": "artes-marciais"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-kenichi-personagens",
+    "wp-kenichi-episodios"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "kajima",
+   "nome": "Kajima Satomi",
+   "papel": "antagonista",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "yomi"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "estilo Furinji",
+     "sistema": "artes-marciais"
+    },
+    {
+     "nome": "estilo Kuremisago",
+     "sistema": "artes-marciais"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-kenichi-personagens"
+   ],
+   "tracos": [
+    "líder de YOMI depois da morte de Sho"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "sho",
+   "nome": "Sho Kano (Suparna)",
+   "papel": "antagonista",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "yomi"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "caratê",
+     "sistema": "artes-marciais"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-kenichi-personagens",
+    "fandom-kenichi-kensei"
+   ],
+   "tracos": [
+    "discípulo de Akira Hongo"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "radin",
+   "nome": "Radin Tidat Jihan",
+   "papel": "rival",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "yomi"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "pencak silat",
+     "sistema": "artes-marciais"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-kenichi-personagens",
+    "wp-kenichi-episodios"
+   ],
+   "tracos": [
+    "príncipe herdeiro de Tidat, discípulo de Silcardo"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "tirawit",
+   "nome": "Tirawit Kokin",
+   "papel": "rival",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "yomi"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "muay thai",
+     "sistema": "artes-marciais"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-kenichi-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "ethan",
+   "nome": "Ethan Stanley",
+   "papel": "rival",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "yomi"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "kalaripayattu",
+     "sistema": "artes-marciais"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "irmã",
+     "id": "rachel"
+    }
+   ],
+   "fontes": [
+    "wp-kenichi-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "rachel",
+   "nome": "Rachel Stanley",
+   "papel": "rival",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "yomi"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "lucha libre",
+     "sistema": "artes-marciais"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "irmão",
+     "id": "ethan"
+    }
+   ],
+   "fontes": [
+    "wp-kenichi-personagens",
+    "fandom-kenichi-kensei"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "boris",
+   "nome": "Boris Ivanov",
+   "papel": "rival",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "yomi"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "sambo",
+     "sistema": "artes-marciais"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-kenichi-personagens",
+    "wp-kenichi-episodios"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "chikage",
+   "nome": "Chikage Kushinada",
+   "papel": "rival",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "yomi"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "jujutsu",
+     "sistema": "artes-marciais"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-kenichi-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "chou-enshin",
+   "nome": "Chou Enshin",
+   "papel": "rival",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "yomi"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kenichi-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "li-raichi",
+   "nome": "Li Raichi",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "yomi"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "zui quan",
+     "sistema": "artes-marciais"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "pai",
+     "id": "li-tenmon"
+    }
+   ],
+   "fontes": [
+    "wp-kenichi-personagens",
+    "fandom-kenichi-kensei"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "rimi",
+   "nome": "Rimi Kokorone",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "yomi"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kenichi-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "senzui",
+   "nome": "Senzui",
+   "papel": "antagonista",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "yami"
+    },
+    {
+     "org": "punho-nove"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "estilo Kuremisago",
+     "sistema": "artes-marciais"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-kenichi-personagens",
+    "fandom-vilao-yami"
+   ],
+   "tracos": [
+    "o verdadeiro antagonista, se passava por Saiga"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "ogata",
+   "nome": "Isshinsai Ogata",
+   "papel": "antagonista",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "yami"
+    },
+    {
+     "org": "punho-nove"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "artes híbridas",
+     "sistema": "artes-marciais"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-kenichi-personagens",
+    "fandom-kenichi-kensei"
+   ],
+   "tracos": [
+    "quase foi o primeiro discípulo de Ryozanpaku"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "gaidar",
+   "nome": "Alexander Gaidar",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "yami"
+    },
+    {
+     "org": "punho-nove"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "sambo",
+     "sistema": "artes-marciais"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-kenichi-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "silcardo",
+   "nome": "Silcardo Jenazad",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "yami"
+    },
+    {
+     "org": "punho-nove"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "pencak silat",
+     "sistema": "artes-marciais"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-kenichi-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "diego",
+   "nome": "Diego Carlo",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "yami"
+    },
+    {
+     "org": "punho-nove"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "lucha libre",
+     "sistema": "artes-marciais"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-kenichi-personagens",
+    "fandom-kenichi-kensei"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "hongo",
+   "nome": "Akira Hongo",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "yami"
+    },
+    {
+     "org": "punho-nove"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "caratê",
+     "sistema": "artes-marciais"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-kenichi-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "mikumo",
+   "nome": "Mikumo Kushinada",
+   "papel": "vilã",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "yami"
+    },
+    {
+     "org": "punho-nove"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "jujutsu",
+     "sistema": "artes-marciais"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-kenichi-personagens",
+    "fandom-kenichi-kensei"
+   ],
+   "tracos": [
+    "a única mulher dos Nove Punhos"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "agaard",
+   "nome": "Agaard Jum Sai",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "yami"
+    },
+    {
+     "org": "punho-nove"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "muay thai",
+     "sistema": "artes-marciais"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-kenichi-personagens",
+    "fandom-kenichi-kensei"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "cyril",
+   "nome": "Cyril Rahman (Sehrul)",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "yami"
+    },
+    {
+     "org": "punho-nove"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "kalaripayattu",
+     "sistema": "artes-marciais"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-kenichi-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "sogetsu",
+   "nome": "Sogetsu Ma",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "yami"
+    },
+    {
+     "org": "punho-nove"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "kenpo chinês",
+     "sistema": "artes-marciais"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "irmão",
+     "id": "kensei"
+    }
+   ],
+   "fontes": [
+    "wp-kenichi-personagens",
+    "fandom-kenichi-kensei"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "raigo",
+   "nome": "Seitaro Raigo",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "yami"
+    },
+    {
+     "org": "hachiou"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "fandom-vilao-yami",
+    "fandom-kenichi-kensei"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "rin",
+   "nome": "Rin Tachibana",
+   "papel": "vilã",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "yami"
+    },
+    {
+     "org": "hachiou"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "fandom-vilao-yami",
+    "fandom-kenichi-kensei"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "mildred",
+   "nome": "Mildred Lawrence",
+   "papel": "vilã",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "yami"
+    },
+    {
+     "org": "hachiou"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "fandom-vilao-yami",
+    "fandom-kenichi-kensei"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "marmaduke",
+   "nome": "Marmaduke Brown",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "yami"
+    },
+    {
+     "org": "hachiou"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "fandom-vilao-yami",
+    "fandom-kenichi-kensei"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "raki",
+   "nome": "Raki Hoshinano",
+   "papel": "vilã",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "yami"
+    },
+    {
+     "org": "hachiou"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "fandom-vilao-yami",
+    "fandom-kenichi-kensei"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "edeltraft",
+   "nome": "Edeltraft von Schiller",
+   "papel": "vilã",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "yami"
+    },
+    {
+     "org": "hachiou"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "fandom-vilao-yami",
+    "fandom-kenichi-kensei"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "stirbey",
+   "nome": "Mihai Știrbey",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "yami"
+    },
+    {
+     "org": "hachiou"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "fandom-vilao-yami"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "saiga",
+   "nome": "Saiga Furinji",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "yami"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "artes híbridas",
+     "sistema": "artes-marciais"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "pai",
+     "id": "hayato"
+    },
+    {
+     "rel": "filha",
+     "id": "miu"
+    }
+   ],
+   "fontes": [
+    "wp-kenichi-personagens"
+   ],
+   "tracos": [
+    "escondido como \"John\""
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "shizuha",
+   "nome": "Shizuha Furinji",
+   "papel": "família",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kenichi-personagens"
+   ],
+   "tracos": [
+    "mãe falecida de Miu, do clã Kuremisago"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "danki",
+   "nome": "Danki Kugatachi",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "armas",
+     "sistema": "artes-marciais"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "neta",
+     "id": "kaname"
+    }
+   ],
+   "fontes": [
+    "wp-kenichi-personagens",
+    "fandom-kenichi-kensei"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "li-tenmon",
+   "nome": "Li Tenmon",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "yami"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "ditangquan",
+     "sistema": "artes-marciais"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "filha",
+     "id": "li-raichi"
+    }
+   ],
+   "fontes": [
+    "wp-kenichi-personagens",
+    "fandom-kenichi-kensei"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "ro-jisei",
+   "nome": "Ro Jisei",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "yami"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kenichi-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "eclair",
+   "nome": "Christopher Eclair",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "yami"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "savate",
+     "sistema": "artes-marciais"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-kenichi-personagens",
+    "wp-kenichi-episodios"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "fortuna",
+   "nome": "Fortuna",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kenichi-personagens"
+   ],
+   "tracos": [
+    "traficante de armas, dono da ilha do D of D"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "sai",
+   "nome": "Sai Kagerou",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "yami"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "iaido",
+     "sistema": "artes-marciais"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-kenichi-personagens",
+    "fandom-kenichi-kensei"
+   ],
+   "tracos": [
+    "deixou Yami para proteger Kenichi"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "james-shiba",
+   "nome": "James Shiba",
+   "papel": "mentor",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "boxe",
+     "sistema": "artes-marciais"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-kenichi-personagens",
+    "wp-kenichi-episodios"
+   ],
+   "tracos": [
+    "mestre de Takeda"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "tanaka",
+   "nome": "Tsutomu Tanaka",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "Tenchi Mushin Ryu",
+     "sistema": "artes-marciais"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-kenichi-personagens",
+    "fandom-kenichi-kensei"
+   ],
+   "tracos": [
+    "morto por Ogata"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "ryo-ma",
+   "nome": "Ryo Ma",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kenichi-personagens"
+   ],
+   "tracos": [
+    "tio de Kensei, dono de restaurante em Yokohama"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "jennifer",
+   "nome": "Jennifer Gray",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kenichi-personagens"
+   ],
+   "tracos": [
+    "agente do FBI"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "honmaki",
+   "nome": "inspetor Honmaki",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "fandom-kenichi-kensei"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "kaku",
+   "nome": "Kaku Shin Ten",
+   "papel": "rival",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "taiji",
+     "sistema": "artes-marciais"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "fandom-kenichi-kensei"
+   ],
+   "tracos": [
+    "líder do time Dragão de Três Cabeças"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "yuka",
+   "nome": "Yuka Izumi",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kenichi-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "fukujiro",
+   "nome": "Yasunaga Fukujiro",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kenichi-personagens"
+   ],
+   "tracos": [
+    "professor de Kenichi"
+   ],
+   "genero": "m"
+  }
+ ]
+}

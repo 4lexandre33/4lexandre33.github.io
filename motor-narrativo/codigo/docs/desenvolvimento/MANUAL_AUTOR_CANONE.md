@@ -1,6 +1,6 @@
 # Manual do autor: a base canônica
 
-Este manual explica como usar a base canônica de 92 franquias (40 do programa CA e 52 do programa CB, que trouxe quadrinhos, livros, filmes, tokusatsu e jogos, mais as regras do mundo de todas) para escrever histórias de transmigração, reencarnação e crossover. O exemplo completo, que roda, está em `exemplos/canone/manual-autor.mjs`:
+Este manual explica como usar a base canônica de 97 franquias (40 do programa CA, 52 do programa CB, que trouxe quadrinhos, livros, filmes, tokusatsu e jogos, mais as regras do mundo de todas, e 5 do programa CC, de jogos de luta e mangás de artes marciais) para escrever histórias de transmigração, reencarnação e crossover. O exemplo completo, que roda, está em `exemplos/canone/manual-autor.mjs`:
 
 ```
 node exemplos/canone/manual-autor.mjs
@@ -102,3 +102,10 @@ const pacote = M.compilarPacote(F, { apos: 'ev-decade', modo: 'transmigracao', c
 ```
 
 Para levar o viajante a outro mundo, use a matriz do CB (`canone/crossover/familias-cb.json` com `M.planejarViagem`); `compatibilidade-cb.json` traz, para cada par, a regra e o motivo com as regras do mundo de origem (de onde vem o poder) e de destino (há sobrenatural?). A demonstração `tools/canone/demo-cb.mjs` leva um bruxo de Harry Potter à Matrix e a Kamen Rider W.
+
+## 13. Jogos de luta e mangás de artes marciais
+
+Street Fighter, The King of Fighters, Darkstalkers, Kenichi e Baki entraram no programa CC. Em jogos de luta, a ordem da história quase nunca é a de lançamento: em Street Fighter, Alpha (1995) vem antes de II (1991), e IV e V vêm antes de III. Os eventos da franquia seguem a ordem da história, e o catálogo de jogos (`canone/catalogos-cc/<id>.json`) guarda as duas ordens: `ordemHistoria` e `ano`. O validador `validarCatalogoJogos` (`tools/canone/lib-jogos.mjs`) confere que cada jogo tem fonte e ordem única, que os eventos do enredo são da continuidade principal e que nenhum final de personagem não canônico (`naoCanonico: true`) está na continuidade principal. Jogos sem história, como KOF '98 e 2002, entram no catálogo sem enredo.
+
+Em mangás de artes marciais, as regras do mundo costumam dizer que não há sobrenatural (Kenichi e Baki): a família de poder é `sem-poder`, e uma técnica que chega de outro mundo enfraquece. Quando há energia de luta, como o ki de Street Fighter, a família é `energia-interna` e converte com outros mundos de ki. A matriz do CC está em `canone/crossover/compatibilidade-cc.json`, e a demonstração `tools/canone/demo-cc.mjs` leva um lutador de Street Fighter a Darkstalkers e a Baki. O exemplo `node exemplos/canone/manual-autor-cc.mjs` valida o catálogo, entra no corpo de Ryu e faz a viagem até Baki.
+- `tools/canone/relatorio-final-cc.mjs` e `tools/canone/amostra-auditoria-cc.mjs`: relatório e amostra de auditoria do programa CC.

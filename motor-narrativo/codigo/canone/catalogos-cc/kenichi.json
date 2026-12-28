@@ -1,0 +1,532 @@
+{
+ "formato": 1,
+ "descricao": "mestres de Ryozanpaku e as artes, Yami (Nove Punhos com os símbolos, Lâmina Hachiou), YOMI com os mestres, Ragnarok, níveis de força e a comparação entre mangá, anime e OVAs",
+ "fontes": [
+  {
+   "id": "wp-kenichi",
+   "titulo": "History's Strongest Disciple Kenichi — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/History%27s_Strongest_Disciple_Kenichi"
+  },
+  {
+   "id": "wp-kenichi-personagens",
+   "titulo": "List of Kenichi: The Mightiest Disciple characters — Wikipedia (cópia arquivada)",
+   "url": "https://ipfs.aleph.im/ipfs/QmXoypizjW3WknFiJnKLwHCnL72vedxjQkDDP1mXWo6uco/wiki/Miu_F%C5%ABrinji.html"
+  },
+  {
+   "id": "fandom-vilao-yami",
+   "titulo": "Yami (History's Strongest Disciple Kenichi) — Villains Wiki",
+   "url": "https://villains.fandom.com/wiki/Yami_(History%27s_Strongest_Disciple_Kenichi)"
+  },
+  {
+   "id": "fandom-kenichi-kensei",
+   "titulo": "Kensei Ma/History — Kenichi Wiki",
+   "url": "https://kenichi.fandom.com/wiki/Kensei_Ma/History"
+  },
+  {
+   "id": "wp-kenichi-episodios",
+   "titulo": "List of Kenichi: The Mightiest Disciple episodes — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/List_of_Kenichi:_The_Mightiest_Disciple_episodes"
+  }
+ ],
+ "mestresRyozanpaku": [
+  {
+   "nome": "Hayato Furinji",
+   "arte": [
+    "estilo Furinji"
+   ],
+   "fontes": [
+    "wp-kenichi",
+    "wp-kenichi-personagens"
+   ]
+  },
+  {
+   "nome": "Shio Sakaki",
+   "arte": [
+    "caratê"
+   ],
+   "fontes": [
+    "wp-kenichi",
+    "wp-kenichi-personagens"
+   ]
+  },
+  {
+   "nome": "Apachai Hopachai",
+   "arte": [
+    "muay thai"
+   ],
+   "fontes": [
+    "wp-kenichi",
+    "wp-kenichi-personagens"
+   ]
+  },
+  {
+   "nome": "Shigure Kosaka",
+   "arte": [
+    "armas"
+   ],
+   "fontes": [
+    "wp-kenichi",
+    "wp-kenichi-personagens"
+   ]
+  },
+  {
+   "nome": "Akisame Koetsuji",
+   "arte": [
+    "jujutsu"
+   ],
+   "fontes": [
+    "wp-kenichi",
+    "wp-kenichi-personagens"
+   ]
+  },
+  {
+   "nome": "Kensei Ma",
+   "arte": [
+    "kenpo chinês"
+   ],
+   "fontes": [
+    "wp-kenichi",
+    "wp-kenichi-personagens",
+    "fandom-kenichi-kensei"
+   ]
+  }
+ ],
+ "novePunhos": [
+  {
+   "nome": "Senzui",
+   "simbolo": "Sombra",
+   "arte": [
+    "estilo Kuremisago"
+   ],
+   "fontes": [
+    "wp-kenichi-personagens"
+   ]
+  },
+  {
+   "nome": "Isshinsai Ogata",
+   "simbolo": "Fluxo",
+   "arte": [
+    "artes híbridas"
+   ],
+   "fontes": [
+    "wp-kenichi-personagens"
+   ]
+  },
+  {
+   "nome": "Alexander Gaidar",
+   "simbolo": "Gelo",
+   "arte": [
+    "sambo"
+   ],
+   "fontes": [
+    "wp-kenichi-personagens"
+   ]
+  },
+  {
+   "nome": "Silcardo Jenazad",
+   "simbolo": "Rei",
+   "arte": [
+    "pencak silat"
+   ],
+   "fontes": [
+    "wp-kenichi-personagens"
+   ]
+  },
+  {
+   "nome": "Diego Carlo",
+   "simbolo": "Aço",
+   "arte": [
+    "lucha libre"
+   ],
+   "fontes": [
+    "wp-kenichi-personagens"
+   ]
+  },
+  {
+   "nome": "Akira Hongo",
+   "simbolo": "Céu",
+   "arte": [
+    "caratê"
+   ],
+   "fontes": [
+    "wp-kenichi-personagens"
+   ]
+  },
+  {
+   "nome": "Mikumo Kushinada",
+   "simbolo": "Água",
+   "arte": [
+    "jujutsu"
+   ],
+   "fontes": [
+    "wp-kenichi-personagens"
+   ]
+  },
+  {
+   "nome": "Agaard Jum Sai",
+   "simbolo": "Chama",
+   "arte": [
+    "muay thai"
+   ],
+   "fontes": [
+    "wp-kenichi-personagens"
+   ]
+  },
+  {
+   "nome": "Cyril Rahman (Sehrul)",
+   "simbolo": "Vazio",
+   "arte": [
+    "kalaripayattu"
+   ],
+   "fontes": [
+    "wp-kenichi-personagens"
+   ]
+  },
+  {
+   "nome": "Sogetsu Ma",
+   "simbolo": "Lua",
+   "arte": [
+    "kenpo chinês"
+   ],
+   "fontes": [
+    "wp-kenichi-personagens"
+   ]
+  }
+ ],
+ "laminaHachiou": [
+  {
+   "nome": "Seitaro Raigo",
+   "fontes": [
+    "fandom-vilao-yami",
+    "fandom-kenichi-kensei"
+   ]
+  },
+  {
+   "nome": "Rin Tachibana",
+   "fontes": [
+    "fandom-vilao-yami",
+    "fandom-kenichi-kensei"
+   ]
+  },
+  {
+   "nome": "Mildred Lawrence",
+   "fontes": [
+    "fandom-vilao-yami",
+    "fandom-kenichi-kensei"
+   ]
+  },
+  {
+   "nome": "Marmaduke Brown",
+   "fontes": [
+    "fandom-vilao-yami",
+    "fandom-kenichi-kensei"
+   ]
+  },
+  {
+   "nome": "Raki Hoshinano",
+   "fontes": [
+    "fandom-vilao-yami",
+    "fandom-kenichi-kensei"
+   ]
+  },
+  {
+   "nome": "Edeltraft von Schiller",
+   "fontes": [
+    "fandom-vilao-yami",
+    "fandom-kenichi-kensei"
+   ]
+  },
+  {
+   "nome": "Mihai Știrbey",
+   "fontes": [
+    "fandom-vilao-yami"
+   ]
+  }
+ ],
+ "yomi": [
+  {
+   "nome": "Natsu Tanimoto (Hermit)",
+   "arte": [],
+   "fontes": [
+    "wp-kenichi-personagens",
+    "fandom-vilao-yami"
+   ]
+  },
+  {
+   "nome": "Ryuto Asamiya (Odin)",
+   "arte": [
+    "Seikuken"
+   ],
+   "fontes": [
+    "wp-kenichi-personagens",
+    "wp-kenichi-episodios"
+   ]
+  },
+  {
+   "nome": "Shogo Kitsukawa (Berserker)",
+   "arte": [],
+   "fontes": [
+    "wp-kenichi-personagens"
+   ]
+  },
+  {
+   "nome": "Kajima Satomi",
+   "arte": [
+    "estilo Furinji",
+    "estilo Kuremisago"
+   ],
+   "fontes": [
+    "wp-kenichi-personagens"
+   ]
+  },
+  {
+   "nome": "Sho Kano (Suparna)",
+   "arte": [
+    "caratê"
+   ],
+   "fontes": [
+    "wp-kenichi-personagens",
+    "fandom-kenichi-kensei"
+   ]
+  },
+  {
+   "nome": "Radin Tidat Jihan",
+   "arte": [
+    "pencak silat"
+   ],
+   "fontes": [
+    "wp-kenichi-personagens",
+    "wp-kenichi-episodios"
+   ]
+  },
+  {
+   "nome": "Tirawit Kokin",
+   "arte": [
+    "muay thai"
+   ],
+   "fontes": [
+    "wp-kenichi-personagens"
+   ]
+  },
+  {
+   "nome": "Ethan Stanley",
+   "arte": [
+    "kalaripayattu"
+   ],
+   "fontes": [
+    "wp-kenichi-personagens"
+   ]
+  },
+  {
+   "nome": "Rachel Stanley",
+   "arte": [
+    "lucha libre"
+   ],
+   "fontes": [
+    "wp-kenichi-personagens",
+    "fandom-kenichi-kensei"
+   ]
+  },
+  {
+   "nome": "Boris Ivanov",
+   "arte": [
+    "sambo"
+   ],
+   "fontes": [
+    "wp-kenichi-personagens",
+    "wp-kenichi-episodios"
+   ]
+  },
+  {
+   "nome": "Chikage Kushinada",
+   "arte": [
+    "jujutsu"
+   ],
+   "fontes": [
+    "wp-kenichi-personagens"
+   ]
+  },
+  {
+   "nome": "Chou Enshin",
+   "arte": [],
+   "fontes": [
+    "wp-kenichi-personagens"
+   ]
+  },
+  {
+   "nome": "Li Raichi",
+   "arte": [
+    "zui quan"
+   ],
+   "fontes": [
+    "wp-kenichi-personagens",
+    "fandom-kenichi-kensei"
+   ]
+  },
+  {
+   "nome": "Rimi Kokorone",
+   "arte": [],
+   "fontes": [
+    "wp-kenichi-personagens"
+   ]
+  }
+ ],
+ "oitoPunhosRagnarok": [
+  {
+   "posicao": 1,
+   "nome": "Ryuto Asamiya (Odin)",
+   "fontes": [
+    "wp-kenichi-personagens"
+   ]
+  },
+  {
+   "posicao": 2,
+   "nome": "Shogo Kitsukawa (Berserker)",
+   "fontes": [
+    "wp-kenichi-personagens"
+   ]
+  },
+  {
+   "posicao": 3,
+   "nome": "Kaname Kugatachi (Freya)",
+   "fontes": [
+    "wp-kenichi-personagens"
+   ]
+  },
+  {
+   "posicao": 4,
+   "nome": "Loki",
+   "fontes": [
+    "wp-kenichi-personagens"
+   ]
+  },
+  {
+   "posicao": 5,
+   "nome": "Hibiki Kugenin (Siegfried)",
+   "fontes": [
+    "wp-kenichi-personagens"
+   ]
+  },
+  {
+   "posicao": 6,
+   "nome": "Natsu Tanimoto (Hermit)",
+   "fontes": [
+    "wp-kenichi-personagens"
+   ]
+  },
+  {
+   "posicao": 7,
+   "nome": "Yuma Chiaki (Thor)",
+   "fontes": [
+    "wp-kenichi-personagens"
+   ]
+  },
+  {
+   "posicao": 8,
+   "nome": "Kisara Nanjo (Valkyrie)",
+   "fontes": [
+    "wp-kenichi-personagens"
+   ]
+  }
+ ],
+ "niveis": [
+  {
+   "nivel": "discípulo",
+   "fontes": [
+    "wp-kenichi-personagens"
+   ]
+  },
+  {
+   "nivel": "expert",
+   "fontes": [
+    "wp-kenichi-personagens"
+   ]
+  },
+  {
+   "nivel": "mestre",
+   "fontes": [
+    "wp-kenichi-personagens"
+   ]
+  }
+ ],
+ "principios": [
+  {
+   "nome": "Katsujin-ken e Satsujin-ken",
+   "descricao": "Ryozanpaku poupa os adversários; Yami aceita vencer por qualquer meio, inclusive matando",
+   "fontes": [
+    "wp-kenichi",
+    "fandom-vilao-yami"
+   ]
+  }
+ ],
+ "animeMangaComparados": [
+  {
+   "obra": "anime de 2006",
+   "cont": "anime",
+   "diferenca": "termina no fim da saga de Ragnarok, sem Yami e YOMI",
+   "eventos": [
+    "ev-anime-fim"
+   ],
+   "fontes": [
+    "wp-kenichi-episodios"
+   ]
+  },
+  {
+   "obra": "OVAs (2012–2014)",
+   "cont": "ova",
+   "diferenca": "continuam de Ragnarok até o começo de YOMI; Radin morre numa avalanche",
+   "eventos": [
+    "ev-ova-radin"
+   ],
+   "fontes": [
+    "wp-kenichi-episodios"
+   ]
+  }
+ ],
+ "adaptacoes": [
+  {
+   "titulo": "Tatakae! Ryōzanpaku Shijō Saikyō no Deshi (mangá anterior)",
+   "tipo": "manga",
+   "anos": "1999–2002",
+   "cont": "tatakae",
+   "canonicidade": "secundaria",
+   "eventosProprios": [],
+   "semDivergencia": {
+    "fonte": "wp-kenichi",
+    "nota": "a fonte só registra a publicação de 28 capítulos"
+   }
+  },
+  {
+   "titulo": "Kenichi (anime, 50 episódios)",
+   "tipo": "anime",
+   "anos": "2006–2007",
+   "cont": "anime",
+   "canonicidade": "secundaria",
+   "eventosProprios": [
+    "ev-anime-fim"
+   ]
+  },
+  {
+   "titulo": "Kenichi: The Attack of Darkness (OVA, 11 episódios)",
+   "tipo": "anime",
+   "anos": "2012–2014",
+   "cont": "ova",
+   "canonicidade": "secundaria",
+   "eventosProprios": [
+    "ev-ova-radin"
+   ]
+  },
+  {
+   "titulo": "Kenichi 2: Tatsujin-hen (continuação)",
+   "tipo": "manga",
+   "anos": "2026–",
+   "cont": "tatsujin",
+   "canonicidade": "secundaria",
+   "eventosProprios": [],
+   "semDivergencia": {
+    "fonte": "wp-kenichi",
+    "nota": "a fonte só registra o começo da publicação em 2026"
+   }
+  }
+ ]
+}

@@ -1,0 +1,111 @@
+{
+ "gatilhos": [
+  {
+   "id": "baki:filho-do-ogro",
+   "nivel": 3,
+   "universo": "baki",
+   "nome": "o filho do Ogro",
+   "def": "um garoto treina a vida inteira para vencer o pai que matou a mãe, sabendo que o pai é a criatura mais forte da Terra",
+   "pais": [
+    "juramento-de-vinganca",
+    "pai-lendario-ausente"
+   ],
+   "exemplos": [
+    "ev-emi",
+    "ev-pai-filho"
+   ],
+   "fontes": [
+    "wp-baki-personagens"
+   ]
+  },
+  {
+   "id": "baki:arena-sem-regras",
+   "nivel": 3,
+   "universo": "baki",
+   "nome": "a arena sem regras",
+   "def": "sob um estádio, lutadores de todos os estilos se enfrentam sem regras pela vontade de um velho rico",
+   "pais": [
+    "torneio-de-artes-marciais",
+    "lugar-proibido"
+   ],
+   "exemplos": [
+    "ev-campeao",
+    "ev-max-final"
+   ],
+   "fontes": [
+    "wp-baki-personagens"
+   ]
+  },
+  {
+   "id": "baki:condenados-querem-perder",
+   "nivel": 3,
+   "universo": "baki",
+   "nome": "os condenados que querem perder",
+   "def": "assassinos fogem do corredor da morte não para escapar, mas para enfim conhecer a derrota",
+   "pais": [
+    "monstro-solto",
+    "desafio-de-rival"
+   ],
+   "exemplos": [
+    "ev-fuga"
+   ],
+   "fontes": [
+    "wp-baki-personagens"
+   ]
+  },
+  {
+   "id": "baki:lenda-revivida",
+   "nivel": 3,
+   "universo": "baki",
+   "nome": "a lenda revivida",
+   "def": "a ciência traz de volta um guerreiro de outra era, e o mundo moderno não sabe lidar com quem luta para matar",
+   "pais": [
+    "renascer-com-memorias",
+    "era-mudou"
+   ],
+   "exemplos": [
+    "ev-musashi",
+    "ev-pickle"
+   ],
+   "fontes": [
+    "wp-baki-personagens"
+   ]
+  },
+  {
+   "id": "baki:corpo-como-preco",
+   "nivel": 3,
+   "universo": "baki",
+   "nome": "o corpo como preço",
+   "def": "cada luta cobra um pedaço: mãos, braços, pernas, rostos",
+   "pais": [
+    "perda-de-membro",
+    "limite-atingido"
+   ],
+   "exemplos": [
+    "ev-dorian",
+    "ev-pickle"
+   ],
+   "fontes": [
+    "wp-baki-personagens"
+   ]
+  },
+  {
+   "id": "baki:irmao-do-mesmo-ogro",
+   "nivel": 3,
+   "universo": "baki",
+   "nome": "o irmão do mesmo Ogro",
+   "def": "dois filhos do mesmo pai disputam quem merece enfrentá-lo",
+   "pais": [
+    "rivalidade-de-irmaos",
+    "desafio-de-rival"
+   ],
+   "exemplos": [
+    "ev-max-final",
+    "ev-rahen"
+   ],
+   "fontes": [
+    "wp-baki-personagens"
+   ]
+  }
+ ]
+}

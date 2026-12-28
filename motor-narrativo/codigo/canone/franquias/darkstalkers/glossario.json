@@ -1,0 +1,284 @@
+{
+ "termos": [
+  {
+   "id": "makai-t",
+   "termo": "Makai",
+   "original": "Makai",
+   "def": "o mundo dos demônios",
+   "fontes": [
+    "wp-darkstalkers"
+   ]
+  },
+  {
+   "id": "darkstalker-t",
+   "termo": "Darkstalker",
+   "original": "Darkstalker",
+   "def": "criatura lendária; na hierarquia, o guerreiro de classe B+",
+   "fontes": [
+    "wp-darkstalkers",
+    "sw-darkstalkers-historia"
+   ]
+  },
+  {
+   "id": "majigen-t",
+   "termo": "Majigen",
+   "original": "Majigen",
+   "def": "dimensão de bolso de Jedah",
+   "fontes": [
+    "ww-darkstalkers-3"
+   ]
+  },
+  {
+   "id": "maryoku-t",
+   "termo": "Maryoku",
+   "original": "Maryoku",
+   "def": "a fonte da vida no mundo humano",
+   "fontes": [
+    "sw-darkstalkers-historia"
+   ]
+  },
+  {
+   "id": "alto-nobre",
+   "termo": "alto nobre",
+   "original": "high noble",
+   "def": "os três nobres de classe S do Makai",
+   "fontes": [
+    "sw-darkstalkers-historia"
+   ]
+  },
+  {
+   "id": "familias-nobres",
+   "termo": "famílias nobres",
+   "original": "noble families",
+   "def": "as famílias de classe A",
+   "fontes": [
+    "sw-darkstalkers-historia"
+   ]
+  },
+  {
+   "id": "classe-s",
+   "termo": "classe S",
+   "original": "Class S",
+   "def": "poder capaz de governar o Makai",
+   "fontes": [
+    "sw-darkstalkers-historia"
+   ]
+  },
+  {
+   "id": "scalephoton",
+   "termo": "Scalephoton",
+   "original": "Scalephoton",
+   "def": "o ataque de Belial",
+   "fontes": [
+    "sw-darkstalkers-historia"
+   ]
+  },
+  {
+   "id": "gilala",
+   "termo": "Gilala Gila",
+   "original": "Gilala Gila",
+   "def": "o vulcão do portão para o mundo humano",
+   "fontes": [
+    "sw-darkstalkers-historia"
+   ]
+  },
+  {
+   "id": "daimakai-t",
+   "termo": "Daimakai",
+   "original": "Daimakai",
+   "def": "o mar ardente do leste do Makai",
+   "fontes": [
+    "sw-darkstalkers-historia"
+   ]
+  },
+  {
+   "id": "daimasou-t",
+   "termo": "Daimasou",
+   "original": "Daimasou",
+   "def": "o mar gelado do oeste",
+   "fontes": [
+    "sw-darkstalkers-historia"
+   ]
+  },
+  {
+   "id": "heaven-to-hell",
+   "termo": "Heaven to Hell",
+   "original": "Heaven to Hell",
+   "def": "a cachoeira nas Montanhas do Diabo",
+   "fontes": [
+    "sw-darkstalkers-historia"
+   ]
+  },
+  {
+   "id": "inkai",
+   "termo": "Inkai",
+   "original": "Inkai",
+   "def": "o mundo das feras que Galnan controlava",
+   "fontes": [
+    "sw-darkstalkers-historia"
+   ]
+  },
+  {
+   "id": "dhylec",
+   "termo": "Dhylec",
+   "original": "Dhylec",
+   "def": "a espada viva de Donovan",
+   "fontes": [
+    "hg101-darkstalkers"
+   ]
+  },
+  {
+   "id": "hannya-t",
+   "termo": "Hannya",
+   "original": "Hannya",
+   "def": "a armadura amaldiçoada de Bishamon",
+   "fontes": [
+    "hg101-darkstalkers"
+   ]
+  },
+  {
+   "id": "kien",
+   "termo": "Kien",
+   "original": "Kien",
+   "def": "arma que Taurus Drey já teve",
+   "fontes": [
+    "sw-darkstalkers-historia"
+   ]
+  },
+  {
+   "id": "soul-bee",
+   "termo": "Soul Bee",
+   "original": "Soul Bee",
+   "def": "os insetos do Makai de Q-Bee",
+   "fontes": [
+    "hg101-darkstalkers"
+   ]
+  },
+  {
+   "id": "jiangshi-t",
+   "termo": "jiangshi",
+   "original": "jiangshi",
+   "def": "morto-vivo que pula",
+   "fontes": [
+    "wp-darkstalkers"
+   ]
+  },
+  {
+   "id": "dampiro-t",
+   "termo": "dampiro",
+   "original": "dhampir",
+   "def": "meio humano, meio vampiro",
+   "fontes": [
+    "wp-darkstalkers"
+   ]
+  },
+  {
+   "id": "sucubo-t",
+   "termo": "súcubo",
+   "original": "succubus",
+   "def": "a espécie de Morrigan",
+   "fontes": [
+    "wp-darkstalkers"
+   ]
+  },
+  {
+   "id": "makenpo",
+   "termo": "Makenpo",
+   "original": "Makenpo",
+   "def": "a arte marcial de Ed Funechika",
+   "fontes": [
+    "sw-darkstalkers-historia"
+   ]
+  },
+  {
+   "id": "night-warriors",
+   "termo": "Night Warriors",
+   "original": "Night Warriors",
+   "def": "o segundo jogo, com a mesma história do primeiro",
+   "fontes": [
+    "wp-darkstalkers"
+   ]
+  },
+  {
+   "id": "vampire-savior",
+   "termo": "Vampire Savior",
+   "original": "Vampire Savior",
+   "def": "o terceiro jogo, também chamado Darkstalkers 3",
+   "fontes": [
+    "wp-darkstalkers"
+   ]
+  },
+  {
+   "id": "vampire-hunter",
+   "termo": "Vampire Hunter",
+   "original": "Vampire Hunter",
+   "def": "o nome japonês do segundo jogo",
+   "fontes": [
+    "wp-darkstalkers"
+   ]
+  },
+  {
+   "id": "shadow-t",
+   "termo": "Shadow",
+   "original": "Shadow",
+   "def": "modo que possui o adversário vencido",
+   "fontes": [
+    "hg101-darkstalkers"
+   ]
+  },
+  {
+   "id": "marionette-t",
+   "termo": "Marionette",
+   "original": "Marionette",
+   "def": "modo que força lutas de espelho",
+   "fontes": [
+    "hg101-darkstalkers"
+   ]
+  },
+  {
+   "id": "talisma",
+   "termo": "talismã",
+   "original": "talisman",
+   "def": "o papel em que Lin-Lin se transformou",
+   "fontes": [
+    "hg101-darkstalkers"
+   ]
+  },
+  {
+   "id": "psychic",
+   "termo": "poderes psíquicos",
+   "original": "psychic powers",
+   "def": "os poderes de Anita",
+   "fontes": [
+    "hg101-darkstalkers"
+   ]
+  },
+  {
+   "id": "pyron-t",
+   "termo": "Hellstorm",
+   "original": "Hellstorm",
+   "def": "a origem cósmica de Pyron",
+   "fontes": [
+    "hg101-darkstalkers"
+   ]
+  },
+  {
+   "id": "cl-a",
+   "termo": "classe A+",
+   "original": "Class A+",
+   "def": "o nível de Ozom",
+   "fontes": [
+    "sw-darkstalkers-historia"
+   ]
+  },
+  {
+   "id": "robo-maia",
+   "termo": "drone maia",
+   "original": "Mayan drone",
+   "def": "Huitzil",
+   "fontes": [
+    "hg101-darkstalkers"
+   ]
+  }
+ ]
+}

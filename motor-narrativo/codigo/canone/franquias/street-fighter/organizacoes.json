@@ -1,0 +1,106 @@
+{
+ "organizacoes": [
+  {
+   "id": "shadaloo",
+   "nome": "Shadaloo",
+   "lideres": [
+    "bison"
+   ],
+   "fontes": [
+    "dog-sf-linha"
+   ]
+  },
+  {
+   "id": "sin",
+   "nome": "S.I.N.",
+   "lideres": [
+    "seth"
+   ],
+   "fontes": [
+    "dog-sf-linha"
+   ]
+  },
+  {
+   "id": "illuminati",
+   "nome": "Illuminati",
+   "lideres": [
+    "gill"
+   ],
+   "fontes": [
+    "dog-sf-linha"
+   ]
+  },
+  {
+   "id": "bonecas",
+   "nome": "bonecas de Bison",
+   "fontes": [
+    "dog-sf-linha"
+   ]
+  },
+  {
+   "id": "neo-shadaloo",
+   "nome": "Neo Shadaloo",
+   "lideres": [
+    "ed",
+    "falke"
+   ],
+   "fontes": [
+    "dog-sf-linha"
+   ]
+  },
+  {
+   "id": "mad-gear",
+   "nome": "gangue Mad Gear",
+   "fontes": [
+    "ww-sf6"
+   ]
+  },
+  {
+   "id": "amnesia",
+   "nome": "grupo Amnesia",
+   "lideres": [
+    "jp"
+   ],
+   "fontes": [
+    "ww-sf6"
+   ]
+  },
+  {
+   "id": "ansatsuken",
+   "nome": "escola de Ansatsuken",
+   "lideres": [
+    "gouken"
+   ],
+   "fontes": [
+    "gb-ansatsuken"
+   ]
+  },
+  {
+   "id": "tribo-thunderfoot",
+   "nome": "tribo Thunderfoot",
+   "fontes": [
+    "ww-sf6"
+   ]
+  },
+  {
+   "id": "faccao-karin",
+   "nome": "facção de Karin Kanzuki",
+   "lideres": [
+    "karin"
+   ],
+   "fontes": [
+    "dog-sf-linha"
+   ]
+  },
+  {
+   "id": "faccao-helen",
+   "nome": "facção de Helen",
+   "lideres": [
+    "kolin"
+   ],
+   "fontes": [
+    "dog-sf-linha"
+   ]
+  }
+ ]
+}

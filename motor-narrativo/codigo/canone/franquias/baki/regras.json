@@ -1,0 +1,103 @@
+{
+ "regras": [
+  {
+   "id": "sobrenatural",
+   "resposta": "quase não: o mundo é de artes marciais com força sobre-humana; o único elemento sobrenatural registrado é o ritual de Sabuko, que põe a alma de Musashi no clone",
+   "fontes": [
+    "wp-baki",
+    "anibase-musashi"
+   ]
+  },
+  {
+   "id": "fonte-do-poder",
+   "resposta": "o treino do corpo e das artes marciais; Yujiro é \"a criatura mais forte da Terra\"",
+   "fontes": [
+    "wp-baki-personagens",
+    "wp-baki"
+   ],
+   "sistemas": [
+    "artes-marciais"
+   ]
+  },
+  {
+   "id": "aquisicao",
+   "resposta": "por treino desde a infância, como Baki, ou por meios como os esteroides de Jack",
+   "fontes": [
+    "wp-baki",
+    "wp-baki-personagens"
+   ],
+   "sistemas": [
+    "artes-marciais"
+   ]
+  },
+  {
+   "id": "custo",
+   "resposta": "lesões graves e permanentes: mãos, braços, pernas, mandíbulas e rostos são perdidos nas lutas",
+   "fontes": [
+    "wp-baki-personagens",
+    "wp-baki-personagens-arquivo"
+   ]
+  },
+  {
+   "id": "limites",
+   "resposta": "a fonte não descreve um limite formal; os lutadores mais fortes, como Yujiro, só são parados por meios externos, como os dardos de Tokugawa",
+   "fontes": [
+    "wp-baki-personagens"
+   ]
+  },
+  {
+   "id": "quem-pode",
+   "resposta": "qualquer lutador que treine até o extremo",
+   "fontes": [
+    "wp-baki"
+   ]
+  },
+  {
+   "id": "heranca",
+   "resposta": "a força da família Hanma passa de Yuichiro a Yujiro e aos filhos Baki e Jack",
+   "fontes": [
+    "wp-baki-personagens"
+   ]
+  },
+  {
+   "id": "tecnologia",
+   "resposta": "moderna, com clonagem capaz de recriar Musashi e trazer de volta o homem pré-histórico Pickle",
+   "fontes": [
+    "wp-baki",
+    "anibase-musashi"
+   ]
+  },
+  {
+   "id": "morte",
+   "resposta": "a morte é definitiva na maior parte; Musashi volta como clone com a alma infundida, e a alma dele depois é libertada",
+   "fontes": [
+    "anibase-musashi",
+    "observatorio-baki-dou",
+    "cinemaholic-retsu"
+   ]
+  },
+  {
+   "id": "tempo-e-dimensoes",
+   "resposta": "a fonte não descreve viagem no tempo; guerreiros de outras eras voltam por clonagem ou revivendo do Jurássico; no spin-off de Retsu Kaioh, ele reencarna em outro mundo",
+   "fontes": [
+    "wp-baki",
+    "anibase-musashi"
+   ]
+  },
+  {
+   "id": "divindades",
+   "resposta": "a fonte não descreve deuses",
+   "fontes": [
+    "wp-baki"
+   ]
+  },
+  {
+   "id": "especies",
+   "resposta": "humanos, o humano pré-histórico Pickle e o clone de Musashi",
+   "fontes": [
+    "wp-baki",
+    "anibase-musashi"
+   ]
+  }
+ ]
+}

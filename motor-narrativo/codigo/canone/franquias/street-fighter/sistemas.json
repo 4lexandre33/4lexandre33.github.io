@@ -1,0 +1,27 @@
+{
+ "sistemas": [
+  {
+   "id": "ki",
+   "nome": "ki e Hado",
+   "recurso": "energia interna",
+   "regras": [
+    "tocando o ki, quem pratica Ansatsuken canaliza a energia chamada Hado",
+    "o Satsui no Hado nasce da intenção de matar; o Poder do Nada é o oposto dele",
+    "o Psycho Power de Bison tem vetor parecido com o do Satsui"
+   ],
+   "limites": [
+    "o Satsui cobra a humanidade de quem o usa",
+    "usado demais, transforma o lutador num ser demoníaco, como Oni"
+   ],
+   "niveis": [
+    "Hado",
+    "Satsui no Hado",
+    "Poder do Nada"
+   ],
+   "fontes": [
+    "gb-ansatsuken",
+    "fandom-satsui"
+   ]
+  }
+ ]
+}

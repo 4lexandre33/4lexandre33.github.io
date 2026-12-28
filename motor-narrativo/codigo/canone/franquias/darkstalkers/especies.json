@@ -1,0 +1,136 @@
+{
+ "especies": [
+  {
+   "id": "humano",
+   "nome": "humano",
+   "fontes": [
+    "wp-darkstalkers",
+    "hg101-darkstalkers"
+   ]
+  },
+  {
+   "id": "vampiro",
+   "nome": "vampiro",
+   "fontes": [
+    "wp-darkstalkers",
+    "hg101-darkstalkers"
+   ]
+  },
+  {
+   "id": "sucubo",
+   "nome": "súcubo",
+   "fontes": [
+    "wp-darkstalkers",
+    "hg101-darkstalkers"
+   ]
+  },
+  {
+   "id": "lobisomem",
+   "nome": "lobisomem",
+   "fontes": [
+    "wp-darkstalkers",
+    "hg101-darkstalkers"
+   ]
+  },
+  {
+   "id": "zumbi",
+   "nome": "zumbi",
+   "fontes": [
+    "wp-darkstalkers",
+    "hg101-darkstalkers"
+   ]
+  },
+  {
+   "id": "mumia",
+   "nome": "múmia",
+   "fontes": [
+    "wp-darkstalkers",
+    "hg101-darkstalkers"
+   ]
+  },
+  {
+   "id": "jiangshi",
+   "nome": "jiangshi",
+   "descricao": "morto-vivo que pula",
+   "fontes": [
+    "wp-darkstalkers",
+    "hg101-darkstalkers"
+   ]
+  },
+  {
+   "id": "homem-gato",
+   "nome": "mulher-gato",
+   "fontes": [
+    "wp-darkstalkers",
+    "hg101-darkstalkers"
+   ]
+  },
+  {
+   "id": "tritao",
+   "nome": "tritão",
+   "descricao": "último de uma raça aquática",
+   "fontes": [
+    "wp-darkstalkers",
+    "hg101-darkstalkers"
+   ]
+  },
+  {
+   "id": "yeti",
+   "nome": "yeti",
+   "fontes": [
+    "wp-darkstalkers",
+    "hg101-darkstalkers"
+   ]
+  },
+  {
+   "id": "criatura-artificial",
+   "nome": "criatura artificial",
+   "fontes": [
+    "wp-darkstalkers",
+    "hg101-darkstalkers"
+   ]
+  },
+  {
+   "id": "dampiro",
+   "nome": "dampiro",
+   "descricao": "meio humano, meio vampiro",
+   "fontes": [
+    "wp-darkstalkers",
+    "hg101-darkstalkers"
+   ]
+  },
+  {
+   "id": "robo",
+   "nome": "guardião robótico",
+   "fontes": [
+    "wp-darkstalkers",
+    "hg101-darkstalkers"
+   ]
+  },
+  {
+   "id": "alienigena",
+   "nome": "ser de fogo cósmico",
+   "fontes": [
+    "wp-darkstalkers",
+    "hg101-darkstalkers"
+   ]
+  },
+  {
+   "id": "demonio-nobre",
+   "nome": "demônio nobre",
+   "fontes": [
+    "wp-darkstalkers",
+    "hg101-darkstalkers"
+   ]
+  },
+  {
+   "id": "abelha-das-almas",
+   "nome": "abelha das almas",
+   "descricao": "inseto do Makai de raça quase extinta",
+   "fontes": [
+    "wp-darkstalkers",
+    "hg101-darkstalkers"
+   ]
+  }
+ ]
+}

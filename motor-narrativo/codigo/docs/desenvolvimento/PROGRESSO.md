@@ -2,6 +2,16 @@
 
 O estado autoritativo é `GRAFO_TAREFAS.json` e `REQUISITOS.json`, com dois programas: o legado (especificação mestra v6, 417 tarefas e 206 requisitos, concluído) e o programa MN (motor procedural local, desde 2026-12-24). Os números saem de `tools/desenvolvimento/calcular-progresso.mjs` (campo `porPrograma`); progresso é contado por **requisito satisfeito**, não por tarefa marcada. A reconciliação do legado (o que cada requisito tem de unidade, integração, efeito na geração e pendência) está em `docs/desenvolvimento/mn/RECONCILIACAO_LEGADO.md`.
 
+## Incremento 195 · 2026-12-28 · v5.94.0 · programa CC concluído (25/25): jogos de luta e mangás de artes marciais
+
+- Pedido do dono em 2026-12-28: Street Fighter, The King of Fighters, Darkstalkers, Kenichi e Baki. A mensagem fala em quatro universos, mas lista cinco, e os cinco entraram. Grafo novo: fonte em docs/desenvolvimento/fontes/Grafo-Canone-Luta.json, importador em tools/desenvolvimento/definicao-cc.mjs.
+- As cinco franquias estão nos níveis A, B e R, com toda mídia registrada (jogos, animes, mangás, filmes, séries). Os números: Street Fighter com 93 personagens e 40 eventos, KOF com 93 e 29, Darkstalkers com 37 e 25, Kenichi com 72 e 25, Baki com 67 e 23.
+- Em Street Fighter, os eventos seguem a ordem da história (o primeiro jogo, Alpha, II, IV, V, III e 6), não a de lançamento. tools/canone/lib-jogos.mjs valida os catálogos de jogos com as duas ordens e recusa final não canônico na continuidade principal.
+- Catálogos em canone/catalogos-cc/: os jogos de SF, KOF e Darkstalkers com enredo e elenco, os mestres e organizações de Kenichi (os Nove Punhos com os símbolos), as sagas de Baki e as mídias das cinco franquias.
+- A matriz de crossover cobre as 97 franquias (familias-cc.json, compatibilidade-cc.json), e a do CB continua com 92. A demonstração leva um lutador de Street Fighter a Darkstalkers e a Baki.
+- Três revisores separados conferiram 45 afirmações: 38 bateram de primeira (84,4%), e as 7 parciais foram corrigidas.
+- Os testes do CB passaram a usar o escopo do próprio programa (as 40 do CA mais as 52 do CB), para não quebrarem quando a base cresce.
+
 ## Incremento 194 · 2026-12-27 · v5.93.0 · programa CB concluído (166/166)
 
 - Fase F: dez catálogos em canone/catalogos-cb/. A linha do tempo da Library of Ohara tem 50 eventos datados e conferidos com One Piece, e as divergências ficam marcadas como incertas. Também há catálogos do mangá em toda franquia (61 das 92 têm mangá), das eras, eventos e Terras de Marvel e DC, dos filmes por fase, dos Riders e dispositivos das 38 séries, e de Harry Potter, Mushoku Tensei, Guilty Gear, Matrix, Blade & Soul e Cowboy Bebop. O mangá de Rosario + Vampire está separado em Temporada I e II, e o anime continua divergente.

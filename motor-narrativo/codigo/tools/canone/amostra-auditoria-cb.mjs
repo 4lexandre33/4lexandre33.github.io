@@ -3,7 +3,7 @@
 // Grava canone/auditoria/amostra-cb-h01.json, que os revisores separados conferem. Uso: node tools/canone/amostra-auditoria-cb.mjs
 import { writeFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
-import { listarFranquias, carregarFranquia, franquiasCA, RAIZ } from './lib-canone.mjs';
+import { carregarFranquia, franquiasCA, franquiasCB, RAIZ } from './lib-canone.mjs';
 import { listaDe, PERGUNTAS_REGRAS } from '../../engine/src/canone-base.js';
 
 const peso = (semente, s) => createHash('sha256').update(semente + '|' + s).digest('hex');
@@ -12,7 +12,7 @@ const texto = { eventos: (e) => e.titulo, personagens: (p) => [p.nome, p.papel, 
 export const SEMENTE_CB_H01 = 'cb-h01';
 export function amostraAuditoriaCB(semente = SEMENTE_CB_H01) {
   const ca = new Set(franquiasCA());
-  return listarFranquias().flatMap((id) => {
+  return [...franquiasCA(), ...franquiasCB()].sort().flatMap((id) => {
     const F = carregarFranquia(id); const fontes = new Map((F.franquia.fontes || []).map((f) => [f.id, f]));
     return (ca.has(id) ? ['regras'] : ['eventos', 'personagens', 'regras']).flatMap((m) => {
       const lista = listaDe(F, m).filter((r) => (r.fontes || []).some((f) => fontes.get(f)?.url)); if (!lista.length) return [];

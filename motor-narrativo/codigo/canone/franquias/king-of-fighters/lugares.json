@@ -1,0 +1,74 @@
+{
+ "lugares": [
+  {
+   "id": "black-noah",
+   "nome": "Black Noah, o porta-aviões de Rugal",
+   "fontes": [
+    "tvt-kof-resumo"
+   ]
+  },
+  {
+   "id": "southtown",
+   "nome": "Southtown",
+   "fontes": [
+    "tvt-kof-resumo"
+   ]
+  },
+  {
+   "id": "base-nests",
+   "nome": "base da NESTS",
+   "fontes": [
+    "tvt-kof-resumo"
+   ]
+  },
+  {
+   "id": "estacao-nests",
+   "nome": "estação espacial da NESTS",
+   "fontes": [
+    "tvt-kof-resumo"
+   ]
+  },
+  {
+   "id": "hungria",
+   "nome": "Hungria",
+   "fontes": [
+    "fandom-snk-nova-era"
+   ]
+  },
+  {
+   "id": "carpatos",
+   "nome": "montes Cárpatos",
+   "fontes": [
+    "fandom-snk-nova-era"
+   ]
+  },
+  {
+   "id": "uluru",
+   "nome": "Ayers Rock",
+   "fontes": [
+    "fandom-snk-nova-era"
+   ]
+  },
+  {
+   "id": "wudang",
+   "nome": "montes Wudang",
+   "fontes": [
+    "wp-kof-personagens"
+   ]
+  },
+  {
+   "id": "franca",
+   "nome": "França",
+   "fontes": [
+    "tvt-kof-resumo"
+   ]
+  },
+  {
+   "id": "estadio-xiv",
+   "nome": "estádio do KOF XIV",
+   "fontes": [
+    "fandom-snk-nova-era"
+   ]
+  }
+ ]
+}

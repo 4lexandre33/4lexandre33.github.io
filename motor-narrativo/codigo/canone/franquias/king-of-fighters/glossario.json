@@ -1,0 +1,283 @@
+{
+ "termos": [
+  {
+   "id": "kof",
+   "termo": "King of Fighters",
+   "original": "The King of Fighters",
+   "def": "o torneio de times de três lutadores",
+   "fontes": [
+    "wp-kof"
+   ]
+  },
+  {
+   "id": "tesouros",
+   "termo": "Tesouros Sagrados",
+   "original": "Three Sacred Treasures",
+   "def": "os três clãs que selaram Orochi",
+   "fontes": [
+    "tvt-kof-resumo"
+   ]
+  },
+  {
+   "id": "kusanagi-t",
+   "termo": "Kusanagi",
+   "original": "Kusanagi",
+   "def": "o clã do fogo de Kyo",
+   "fontes": [
+    "wp-kof-personagens"
+   ]
+  },
+  {
+   "id": "yasakani",
+   "termo": "Yasakani",
+   "original": "Yasakani",
+   "def": "a linhagem de Iori, o Magatama",
+   "fontes": [
+    "wp-kof-personagens"
+   ]
+  },
+  {
+   "id": "espelho-yata",
+   "termo": "Espelho Yata",
+   "original": "Yata no Kagami",
+   "def": "o tesouro do clã de Chizuru",
+   "fontes": [
+    "wp-kof-personagens"
+   ]
+  },
+  {
+   "id": "magatama",
+   "termo": "Magatama",
+   "original": "Yasakani no Magatama",
+   "def": "o tesouro dos Yagami",
+   "fontes": [
+    "tvt-kof-resumo"
+   ]
+  },
+  {
+   "id": "riot",
+   "termo": "Riot of the Blood",
+   "original": "Riot of the Blood",
+   "def": "estado de fúria assassina do sangue de Orochi",
+   "fontes": [
+    "tvt-kof-resumo"
+   ]
+  },
+  {
+   "id": "reis-t",
+   "termo": "Quatro Reis Celestiais",
+   "original": "Four Heavenly Kings",
+   "def": "os servos de Orochi",
+   "fontes": [
+    "wp-kof-personagens"
+   ]
+  },
+  {
+   "id": "orochi-t",
+   "termo": "Orochi",
+   "original": "Orochi",
+   "def": "a serpente selada",
+   "fontes": [
+    "wp-kof-personagens"
+   ]
+  },
+  {
+   "id": "hakkesshu",
+   "termo": "Hakkesshu",
+   "original": "Orochi Hakkesshu",
+   "def": "os clãs ligados a Orochi",
+   "fontes": [
+    "wp-kof"
+   ]
+  },
+  {
+   "id": "black-noah-t",
+   "termo": "Black Noah",
+   "original": "Black Noah",
+   "def": "o porta-aviões de Rugal",
+   "fontes": [
+    "tvt-kof-resumo"
+   ]
+  },
+  {
+   "id": "omega",
+   "termo": "Omega Rugal",
+   "original": "Omega Rugal",
+   "def": "Rugal com o poder de Orochi",
+   "fontes": [
+    "tvt-kof-resumo"
+   ]
+  },
+  {
+   "id": "nests-t",
+   "termo": "NESTS",
+   "original": "NESTS",
+   "def": "corporação que cria lutadores geneticamente alterados",
+   "fontes": [
+    "wp-kof"
+   ]
+  },
+  {
+   "id": "zero-cannon",
+   "termo": "Zero Cannon",
+   "original": "Zero Cannon",
+   "def": "o canhão que destrói Southtown",
+   "fontes": [
+    "tvt-kof-resumo"
+   ]
+  },
+  {
+   "id": "those-t",
+   "termo": "Those From the Past",
+   "original": "Those From the Past",
+   "def": "grupo que quer quebrar o selo de Orochi",
+   "fontes": [
+    "wp-kof"
+   ]
+  },
+  {
+   "id": "monolito",
+   "termo": "monólito",
+   "original": "monolith",
+   "def": "o portal de Saiki para o passado",
+   "fontes": [
+    "tvt-kof-resumo"
+   ]
+  },
+  {
+   "id": "verse-t",
+   "termo": "Verse",
+   "original": "Verse",
+   "def": "entidade de almas do KOF XIV",
+   "fontes": [
+    "fandom-snk-nova-era"
+   ]
+  },
+  {
+   "id": "re-verse-t",
+   "termo": "Re Verse",
+   "original": "Re Verse",
+   "def": "criatura do KOF XV",
+   "fontes": [
+    "wp-kof-xv"
+   ]
+  },
+  {
+   "id": "otoma-t",
+   "termo": "Otoma=Raga",
+   "original": "Otoma=Raga",
+   "def": "a deusa do Cadinho das Almas",
+   "fontes": [
+    "tvt-kof-xv"
+   ]
+  },
+  {
+   "id": "cadinho-t",
+   "termo": "Cadinho das Almas",
+   "original": "Crucible of Souls",
+   "def": "para onde vão os mortos",
+   "fontes": [
+    "tvt-kof-xv"
+   ]
+  },
+  {
+   "id": "specter",
+   "termo": "Specter",
+   "original": "Specter",
+   "def": "o poder multiversal de Isla",
+   "fontes": [
+    "wp-kof-personagens"
+   ]
+  },
+  {
+   "id": "time-t",
+   "termo": "time de três",
+   "original": "team",
+   "def": "a formação de cada inscrição no torneio",
+   "fontes": [
+    "wp-kof-xv"
+   ]
+  },
+  {
+   "id": "southtown-t",
+   "termo": "Southtown",
+   "original": "Southtown",
+   "def": "a cidade de Fatal Fury",
+   "fontes": [
+    "tvt-kof-resumo"
+   ]
+  },
+  {
+   "id": "psycho-soldier-t",
+   "termo": "Psycho Soldier",
+   "original": "Psycho Soldier",
+   "def": "time vindo do jogo de mesmo nome",
+   "fontes": [
+    "wp-kof"
+   ]
+  },
+  {
+   "id": "ikari-t",
+   "termo": "Ikari Warriors",
+   "original": "Ikari Warriors",
+   "def": "o time militar de Heidern",
+   "fontes": [
+    "wp-kof"
+   ]
+  },
+  {
+   "id": "maximum-impact",
+   "termo": "Maximum Impact",
+   "original": "Maximum Impact",
+   "def": "jogos em 3D numa continuidade separada",
+   "fontes": [
+    "wp-kof"
+   ]
+  },
+  {
+   "id": "dream-match",
+   "termo": "dream match",
+   "original": "dream match",
+   "def": "jogo sem história, como '98 e 2002",
+   "fontes": [
+    "wp-kof"
+   ]
+  },
+  {
+   "id": "kushinada",
+   "termo": "Kushinada",
+   "original": "Kushinada",
+   "def": "a linhagem de Yuki",
+   "fontes": [
+    "wp-kof-personagens"
+   ]
+  },
+  {
+   "id": "pirocinese-t",
+   "termo": "pirocinese",
+   "original": "pyrokinesis",
+   "def": "o poder de Kyo",
+   "fontes": [
+    "wp-kof-personagens"
+   ]
+  },
+  {
+   "id": "wudang-t",
+   "termo": "Wudang",
+   "original": "Wudang",
+   "def": "as montanhas para onde o time de Shun'ei volta",
+   "fontes": [
+    "wp-kof-personagens"
+   ]
+  },
+  {
+   "id": "sky-noah",
+   "termo": "Sky Noah",
+   "original": "Sky Noah",
+   "def": "a nave dos filhos de Rugal",
+   "fontes": [
+    "wp-kof-personagens"
+   ]
+  }
+ ]
+}

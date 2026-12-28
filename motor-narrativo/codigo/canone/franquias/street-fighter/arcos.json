@@ -1,0 +1,76 @@
+{
+ "arcos": [
+  {
+   "id": "arco-ansatsuken",
+   "nome": "O Ansatsuken e o Satsui no Hado",
+   "ordem": 1,
+   "obra": "jogos",
+   "eventos": [
+    "ev-ansatsuken",
+    "ev-gouki-satsui",
+    "ev-gouken-ensina",
+    "ev-sf1-sagat",
+    "ev-akuma-gouken",
+    "ev-alpha2-ilha",
+    "ev-sf4-gouken",
+    "ev-gouken-akuma",
+    "ev-sf5-necalli",
+    "ev-sf3-oro"
+   ],
+   "fontes": [
+    "dog-sf-linha"
+   ]
+  },
+  {
+   "id": "arco-shadaloo",
+   "nome": "A Shadaloo de Bison",
+   "ordem": 2,
+   "obra": "jogos",
+   "eventos": [
+    "ev-sagat-shadaloo",
+    "ev-alpha2-oposicao",
+    "ev-alpha2-sagat",
+    "ev-abel",
+    "ev-charlie-cai",
+    "ev-ryu-raptado",
+    "ev-psycho-drive",
+    "ev-alpha3-final",
+    "ev-bison-rose",
+    "ev-sf2-torneio",
+    "ev-sf2-akuma",
+    "ev-sf4-seth",
+    "ev-sf4-seth-cai",
+    "ev-balrog-ed",
+    "ev-sf5-chains",
+    "ev-sf5-chaves",
+    "ev-sf5-helen",
+    "ev-sf5-karin",
+    "ev-sf5-final",
+    "ev-sf5-bonecas",
+    "ev-neo-shadaloo"
+   ],
+   "fontes": [
+    "dog-sf-linha"
+   ]
+  },
+  {
+   "id": "arco-illuminati",
+   "nome": "Depois da Shadaloo: Illuminati, Metro City e Nayshall",
+   "ordem": 3,
+   "obra": "jogos",
+   "eventos": [
+    "ev-sf5-kolin",
+    "ev-sf3-torneio",
+    "ev-sf3-alex",
+    "ev-sf3-ken-sean",
+    "ev-3s",
+    "ev-sf6-treino",
+    "ev-sf6-jp",
+    "ev-sf6-final"
+   ],
+   "fontes": [
+    "dog-sf-linha"
+   ]
+  }
+ ]
+}

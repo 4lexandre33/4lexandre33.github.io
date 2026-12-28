@@ -1,0 +1,114 @@
+{
+ "organizacoes": [
+  {
+   "id": "aensland",
+   "nome": "família Aensland",
+   "lideres": [
+    "belial"
+   ],
+   "fontes": [
+    "sw-darkstalkers-historia"
+   ]
+  },
+  {
+   "id": "dohma",
+   "nome": "família Dohma",
+   "lideres": [
+    "jedah"
+   ],
+   "fontes": [
+    "sw-darkstalkers-historia"
+   ]
+  },
+  {
+   "id": "voshtal",
+   "nome": "família Voshtal",
+   "lideres": [
+    "galnan"
+   ],
+   "fontes": [
+    "sw-darkstalkers-historia"
+   ]
+  },
+  {
+   "id": "maximoff",
+   "nome": "família Maximoff",
+   "lideres": [
+    "demitri"
+   ],
+   "fontes": [
+    "sw-darkstalkers-historia"
+   ]
+  },
+  {
+   "id": "lepe",
+   "nome": "família Lepe",
+   "lideres": [
+    "persimmon"
+   ],
+   "fontes": [
+    "sw-darkstalkers-historia"
+   ]
+  },
+  {
+   "id": "hartland",
+   "nome": "família Hartland",
+   "lideres": [
+    "gregorio"
+   ],
+   "fontes": [
+    "sw-darkstalkers-historia"
+   ]
+  },
+  {
+   "id": "kreutz",
+   "nome": "família Kreutz",
+   "lideres": [
+    "xell"
+   ],
+   "fontes": [
+    "sw-darkstalkers-historia"
+   ]
+  },
+  {
+   "id": "drey",
+   "nome": "família Drey",
+   "lideres": [
+    "taurus"
+   ],
+   "fontes": [
+    "sw-darkstalkers-historia"
+   ]
+  },
+  {
+   "id": "gilman",
+   "nome": "família Gilman",
+   "lideres": [
+    "sierra"
+   ],
+   "fontes": [
+    "sw-darkstalkers-historia"
+   ]
+  },
+  {
+   "id": "funechika",
+   "nome": "família Funechika",
+   "lideres": [
+    "ed-funechika"
+   ],
+   "fontes": [
+    "sw-darkstalkers-historia"
+   ]
+  },
+  {
+   "id": "soul-bees",
+   "nome": "colmeia das Soul Bees",
+   "lideres": [
+    "q-bee"
+   ],
+   "fontes": [
+    "hg101-darkstalkers"
+   ]
+  }
+ ]
+}

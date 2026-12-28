@@ -1,0 +1,35 @@
+{
+ "especies": [
+  {
+   "id": "humano",
+   "nome": "humano",
+   "fontes": [
+    "wp-kof"
+   ]
+  },
+  {
+   "id": "clone",
+   "nome": "clone da NESTS",
+   "descricao": "lutador criado ou alterado pela NESTS a partir do DNA de Kyo",
+   "fontes": [
+    "tvt-kof-resumo"
+   ]
+  },
+  {
+   "id": "orochi",
+   "nome": "Orochi e seus servos",
+   "descricao": "a serpente selada e os Quatro Reis Celestiais",
+   "fontes": [
+    "wp-kof-personagens"
+   ]
+  },
+  {
+   "id": "entidade",
+   "nome": "entidade de almas",
+   "descricao": "seres como Verse, Re Verse e Otoma=Raga",
+   "fontes": [
+    "fandom-snk-nova-era"
+   ]
+  }
+ ]
+}

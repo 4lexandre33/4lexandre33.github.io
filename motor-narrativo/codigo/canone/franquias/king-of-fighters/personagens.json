@@ -1,0 +1,1841 @@
+{
+ "personagens": [
+  {
+   "id": "kyo",
+   "nome": "Kyo Kusanagi",
+   "papel": "protagonista",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "time-japao"
+    },
+    {
+     "org": "kusanagi"
+    },
+    {
+     "org": "time-sagrado"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "pirocinese",
+     "sistema": "chamas"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "pai",
+     "id": "saisyu"
+    },
+    {
+     "rel": "namorada",
+     "id": "yuki"
+    }
+   ],
+   "fontes": [
+    "wp-kof-personagens",
+    "tvt-kof-resumo"
+   ],
+   "tracos": [
+    "rival de Iori"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "iori",
+   "nome": "Iori Yagami",
+   "papel": "rival",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "yagami"
+    },
+    {
+     "org": "time-sagrado"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "chamas azuis",
+     "sistema": "chamas"
+    },
+    {
+     "nome": "Riot of the Blood",
+     "sistema": "chamas"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-kof-personagens",
+    "tvt-kof-resumo"
+   ],
+   "tracos": [
+    "descendente dos Yasakani",
+    "rival de sangue de Kyo"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "chizuru",
+   "nome": "Chizuru Kagura",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "yata"
+    },
+    {
+     "org": "time-sagrado"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Espelho Yata",
+     "sistema": "chamas"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "irmã",
+     "id": "maki-kagura"
+    }
+   ],
+   "fontes": [
+    "wp-kof-personagens",
+    "tvt-kof-resumo"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "maki-kagura",
+   "nome": "Maki Kagura",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "yata"
+    }
+   ],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "irmã",
+     "id": "chizuru"
+    }
+   ],
+   "fontes": [
+    "wp-kof-personagens"
+   ],
+   "tracos": [
+    "irmã gêmea de Chizuru, morta por Goenitz"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "saisyu",
+   "nome": "Saisyu Kusanagi",
+   "papel": "mentor",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "kusanagi"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "pirocinese",
+     "sistema": "chamas"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "filho",
+     "id": "kyo"
+    }
+   ],
+   "fontes": [
+    "wp-kof-personagens",
+    "tvt-kof-resumo"
+   ],
+   "tracos": [
+    "ex-chefe do clã Kusanagi"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "benimaru",
+   "nome": "Benimaru Nikaido",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "time-japao"
+    },
+    {
+     "org": "time-heroi"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "eletrocinese",
+     "sistema": "chamas"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-kof-personagens",
+    "wp-kof-xv"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "daimon",
+   "nome": "Goro Daimon",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "time-japao"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "judô",
+     "sistema": "chamas"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-kof-personagens",
+    "tvt-kof-resumo"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "yuki",
+   "nome": "Yuki",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "namorado",
+     "id": "kyo"
+    }
+   ],
+   "fontes": [
+    "wp-kof-personagens"
+   ],
+   "tracos": [
+    "descendente dos Kushinada"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "shingo",
+   "nome": "Shingo Yabuki",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kof-personagens"
+   ],
+   "tracos": [
+    "estudante que idolatra Kyo"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "rugal",
+   "nome": "Rugal Bernstein",
+   "papel": "antagonista",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "copia técnicas",
+     "sistema": "chamas"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "filho",
+     "id": "adelheid"
+    },
+    {
+     "rel": "filha",
+     "id": "rose"
+    }
+   ],
+   "fontes": [
+    "wp-kof-personagens",
+    "tvt-kof-resumo"
+   ],
+   "tracos": [
+    "traficante de armas e anfitrião do torneio"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "goenitz",
+   "nome": "Goenitz",
+   "papel": "antagonista",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "reis-celestiais"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "vento",
+     "sistema": "chamas"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-kof-personagens",
+    "tvt-kof-resumo"
+   ],
+   "tracos": [
+    "Rei Celestial do Vento, mensageiro de Orochi"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "orochi",
+   "nome": "Orochi",
+   "papel": "antagonista",
+   "especie": "orochi",
+   "afiliacoes": [
+    {
+     "org": "reis-celestiais"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kof-personagens",
+    "tvt-kof-resumo"
+   ],
+   "tracos": [
+    "a serpente selada pelos três Tesouros"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "chris",
+   "nome": "Chris",
+   "papel": "antagonista",
+   "especie": "orochi",
+   "afiliacoes": [
+    {
+     "org": "reis-celestiais"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "chamas",
+     "sistema": "chamas"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-kof-personagens",
+    "tvt-kof-resumo"
+   ],
+   "tracos": [
+    "hospedeiro de Orochi"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "shermie",
+   "nome": "Shermie",
+   "papel": "antagonista",
+   "especie": "orochi",
+   "afiliacoes": [
+    {
+     "org": "reis-celestiais"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "raio",
+     "sistema": "chamas"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-kof-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "yashiro",
+   "nome": "Yashiro Nanakase",
+   "papel": "antagonista",
+   "especie": "orochi",
+   "afiliacoes": [
+    {
+     "org": "reis-celestiais"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "capoeira",
+     "sistema": "chamas"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-kof-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "vice",
+   "nome": "Vice",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "yagami"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "tvt-kof-resumo"
+   ],
+   "tracos": [
+    "secretária de Rugal, serva de Orochi"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "mature",
+   "nome": "Mature",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "yagami"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "tvt-kof-resumo"
+   ],
+   "tracos": [
+    "secretária de Rugal, serva de Orochi"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "heidern",
+   "nome": "Heidern",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "ikari"
+    },
+    {
+     "org": "time-rival"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "luvas com lâminas",
+     "sistema": "chamas"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "filha adotiva",
+     "id": "leona"
+    }
+   ],
+   "fontes": [
+    "wp-kof-personagens",
+    "tvt-kof-xv"
+   ],
+   "tracos": [
+    "comandante dos Ikari Warriors; Rugal matou a família dele"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "leona",
+   "nome": "Leona Heidern",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "ikari"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Riot of the Blood",
+     "sistema": "chamas"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "pai adotivo",
+     "id": "heidern"
+    },
+    {
+     "rel": "pai",
+     "id": "gaidel"
+    }
+   ],
+   "fontes": [
+    "wp-kof-personagens",
+    "tvt-kof-resumo"
+   ],
+   "tracos": [
+    "descendente de Orochi"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "gaidel",
+   "nome": "Gaidel",
+   "papel": "neutro",
+   "especie": "orochi",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "filha",
+     "id": "leona"
+    }
+   ],
+   "fontes": [
+    "tvt-kof-resumo"
+   ],
+   "tracos": [
+    "traiu Orochi e foi morto pela filha"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "ralf",
+   "nome": "Ralf Jones",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "ikari"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "tvt-kof-resumo"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "clark",
+   "nome": "Clark Still",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "ikari"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "tvt-kof-resumo"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "whip",
+   "nome": "Whip",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "ikari"
+    },
+    {
+     "org": "nests"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kof-personagens",
+    "tvt-kof-resumo"
+   ],
+   "tracos": [
+    "clone da irmã de K'"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "k-dash",
+   "nome": "K'",
+   "papel": "protagonista",
+   "especie": "clone",
+   "afiliacoes": [
+    {
+     "org": "nests"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "chamas",
+     "sistema": "chamas"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-kof",
+    "tvt-kof-resumo"
+   ],
+   "tracos": [
+    "fugitivo alterado com o DNA de Kyo"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "maxima",
+   "nome": "Maxima",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "nests"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kof-personagens"
+   ],
+   "tracos": [
+    "soldado ciborgue, parceiro de K'"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "krizalid",
+   "nome": "Krizalid",
+   "papel": "antagonista",
+   "especie": "clone",
+   "afiliacoes": [
+    {
+     "org": "nests"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kof-personagens",
+    "tvt-kof-resumo"
+   ],
+   "tracos": [
+    "humano injetado com o DNA de Kyo"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "zero-clone",
+   "nome": "Zero (clone)",
+   "papel": "antagonista",
+   "especie": "clone",
+   "afiliacoes": [
+    {
+     "org": "nests"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Zero Cannon",
+     "sistema": "chamas"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-kof-personagens",
+    "tvt-kof-resumo"
+   ],
+   "tracos": [
+    "agente rebelde que queria Southtown"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "zero",
+   "nome": "Zero (original)",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "nests"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kof-personagens",
+    "tvt-kof-resumo"
+   ],
+   "tracos": [
+    "subchefe fiel da NESTS"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "igniz",
+   "nome": "Igniz",
+   "papel": "antagonista",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "nests"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kof-personagens",
+    "tvt-kof-resumo"
+   ],
+   "tracos": [
+    "matou o líder da NESTS para virar deus"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "kula",
+   "nome": "Kula Diamond",
+   "papel": "aliada",
+   "especie": "clone",
+   "afiliacoes": [
+    {
+     "org": "nests"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "gelo",
+     "sistema": "chamas"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-kof-personagens",
+    "tvt-kof-resumo"
+   ],
+   "tracos": [
+    "clone criado para matar Kyo"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "foxy",
+   "nome": "Foxy",
+   "papel": "vilã",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "nests"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "esgrima",
+     "sistema": "chamas"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-kof-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "k9999",
+   "nome": "K9999",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "nests"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kof-personagens",
+    "tvt-kof-resumo"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "angel",
+   "nome": "Angel",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "nests"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "tvt-kof-resumo",
+    "fandom-snk-nova-era"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "vanessa",
+   "nome": "Vanessa",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kof-personagens",
+    "tvt-kof-resumo"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "ramon",
+   "nome": "Ramón",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "luta livre",
+     "sistema": "chamas"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-kof-personagens",
+    "tvt-kof-resumo"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "seth-kof",
+   "nome": "Seth",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kof-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "ash",
+   "nome": "Ash Crimson",
+   "papel": "protagonista",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "chamas verdes",
+     "sistema": "chamas"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-kof",
+    "tvt-kof-resumo"
+   ],
+   "tracos": [
+    "rouba os poderes dos Tesouros",
+    "descendente de Saiki"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "shen-woo",
+   "nome": "Shen Woo",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kof-personagens",
+    "tvt-kof-resumo"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "duo-lon",
+   "nome": "Duo Lon",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "hizoku"
+    }
+   ],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "pai",
+     "id": "ron"
+    }
+   ],
+   "fontes": [
+    "wp-kof-personagens",
+    "tvt-kof-resumo"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "elisabeth",
+   "nome": "Elisabeth Blanctorche",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kof-personagens",
+    "tvt-kof-resumo"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "saiki",
+   "nome": "Saiki",
+   "papel": "antagonista",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "those-past"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "controle do tempo",
+     "sistema": "chamas"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-kof-personagens",
+    "tvt-kof-resumo"
+   ],
+   "tracos": [
+    "ancestral de Ash"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "mukai",
+   "nome": "Mukai",
+   "papel": "antagonista",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "those-past"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "pedra",
+     "sistema": "chamas"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-kof-personagens",
+    "tvt-kof-resumo"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "magaki",
+   "nome": "Magaki",
+   "papel": "antagonista",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "those-past"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kof-personagens",
+    "tvt-kof-resumo"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "shion",
+   "nome": "Shion",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "those-past"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "lança",
+     "sistema": "chamas"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-kof-personagens",
+    "tvt-kof-resumo"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "botan",
+   "nome": "Botan",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "those-past"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "tvt-kof-resumo"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "rose",
+   "nome": "Rose Bernstein",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "pai",
+     "id": "rugal"
+    }
+   ],
+   "fontes": [
+    "wp-kof-personagens",
+    "tvt-kof-resumo"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "adelheid",
+   "nome": "Adelheid Bernstein",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "pai",
+     "id": "rugal"
+    }
+   ],
+   "fontes": [
+    "wp-kof-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "shun-ei",
+   "nome": "Shun'ei",
+   "papel": "protagonista",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "time-heroi"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "hidrocinese",
+     "sistema": "chamas"
+    },
+    {
+     "nome": "pirocinese",
+     "sistema": "chamas"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-kof-personagens",
+    "fandom-snk-nova-era"
+   ],
+   "tracos": [
+    "tem um fragmento do poder de Verse"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "meitenkun",
+   "nome": "Meitenkun",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "time-heroi"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kof-personagens",
+    "fandom-snk-nova-era"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "tung",
+   "nome": "Tung Fu Rue",
+   "papel": "mentor",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kof-personagens"
+   ],
+   "tracos": [
+    "mestre de Shun'ei, vindo de Fatal Fury"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "verse",
+   "nome": "Verse",
+   "papel": "antagonista",
+   "especie": "entidade",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kof-personagens",
+    "fandom-snk-nova-era"
+   ],
+   "tracos": [
+    "entidade formada de almas caídas"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "re-verse",
+   "nome": "Re Verse",
+   "papel": "antagonista",
+   "especie": "entidade",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kof-xv",
+    "tvt-kof-xv"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "otoma-raga",
+   "nome": "Otoma=Raga",
+   "papel": "antagonista",
+   "especie": "entidade",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kof-xv",
+    "tvt-kof-xv"
+   ],
+   "tracos": [
+    "deusa que guarda o Cadinho das Almas"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "isla",
+   "nome": "Isla",
+   "papel": "rival",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "time-rival"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Specter",
+     "sistema": "chamas"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-kof-personagens",
+    "tvt-kof-xv"
+   ],
+   "tracos": [
+    "rival de Shun'ei"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "dolores",
+   "nome": "Dolores",
+   "papel": "mentor",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "time-rival"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "tvt-kof-xv",
+    "fandom-snk-nova-era"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "kukri",
+   "nome": "Kukri",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "areia",
+     "sistema": "chamas"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-kof-personagens",
+    "fandom-snk-nova-era"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "antonov",
+   "nome": "Antonov",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kof-personagens",
+    "fandom-snk-nova-era"
+   ],
+   "tracos": [
+    "bilionário russo, anfitrião do KOF XIV"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "krohnen",
+   "nome": "Krohnen McDougall",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "nests"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "tvt-kof-resumo",
+    "fandom-snk-nova-era"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "anastasia",
+   "nome": "Anastasia",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "fandom-snk-nova-era"
+   ],
+   "tracos": [
+    "anfitriã do KOF XV"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "nakoruru",
+   "nome": "Nakoruru",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "tvt-kof-resumo",
+    "fandom-snk-nova-era"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "terry",
+   "nome": "Terry Bogard",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "fatal-fury-t"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "tvt-kof-resumo"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "geese",
+   "nome": "Geese Howard",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "tvt-kof-resumo"
+   ],
+   "tracos": [
+    "criador original do torneio"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "billy",
+   "nome": "Billy Kane",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "yagami"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "tvt-kof-resumo"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "eiji",
+   "nome": "Eiji Kisaragi",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "yagami"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "tvt-kof-resumo"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "ryo",
+   "nome": "Ryo Sakazaki",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "art-of-fighting-t"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kof"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "takuma",
+   "nome": "Takuma Sakazaki",
+   "papel": "mentor",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "art-of-fighting-t"
+    }
+   ],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "filha",
+     "id": "yuri"
+    }
+   ],
+   "fontes": [
+    "tvt-kof-resumo"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "yuri",
+   "nome": "Yuri Sakazaki",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "art-of-fighting-t"
+    }
+   ],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "pai",
+     "id": "takuma"
+    }
+   ],
+   "fontes": [
+    "tvt-kof-resumo"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "kasumi",
+   "nome": "Kasumi Todoh",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "tvt-kof-resumo"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "krauser",
+   "nome": "Wolfgang Krauser",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "tvt-kof-resumo"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "mr-big",
+   "nome": "Mr. Big",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "tvt-kof-resumo"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "yamazaki",
+   "nome": "Ryuji Yamazaki",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "tvt-kof-resumo"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "blue-mary",
+   "nome": "Blue Mary",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "tvt-kof-resumo"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "chin",
+   "nome": "Chin Gentsai",
+   "papel": "mentor",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "psycho-soldier"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "boxe bêbado",
+     "sistema": "chamas"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-kof-personagens"
+   ],
+   "tracos": [
+    "mestre de Athena e Kensou"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "bao",
+   "nome": "Bao",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "psycho-soldier"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kof-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "momoko",
+   "nome": "Momoko",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "psycho-soldier"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "psíquica",
+     "sistema": "chamas"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-kof-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "chang",
+   "nome": "Chang Koehan",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kof-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "choi",
+   "nome": "Choi Bounge",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kof-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "jhun",
+   "nome": "Jhun Hoon",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kof-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "may-lee",
+   "nome": "May Lee",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "taekwondo",
+     "sistema": "chamas"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-kof-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "heavy-d",
+   "nome": "Heavy D!",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kof-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "lucky",
+   "nome": "Lucky Glauber",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kof-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "brian",
+   "nome": "Brian Battler",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kof-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "lin",
+   "nome": "Lin",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "hizoku"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "mão venenosa",
+     "sistema": "chamas"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-kof-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "ron",
+   "nome": "Ron",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "hizoku"
+    },
+    {
+     "org": "nests"
+    }
+   ],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "filho",
+     "id": "duo-lon"
+    }
+   ],
+   "fontes": [
+    "wp-kof-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "hinako",
+   "nome": "Hinako Shijou",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "sumô",
+     "sistema": "chamas"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-kof-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "nelson",
+   "nome": "Nelson",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kof-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "zarina",
+   "nome": "Zarina",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kof-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "bandeiras",
+   "nome": "Bandeiras Hattori",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kof-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "sylvie",
+   "nome": "Sylvie Paula Paula",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "eletromagnetismo",
+     "sistema": "chamas"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-kof-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "mian",
+   "nome": "Mian",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kof-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "oswald",
+   "nome": "Oswald",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kof-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "malin",
+   "nome": "Malin",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kof-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "mizuchi",
+   "nome": "Mizuchi",
+   "papel": "vilão",
+   "especie": "clone",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kof-personagens"
+   ],
+   "tracos": [
+    "clone de Orochi"
+   ],
+   "genero": "m"
+  }
+ ]
+}

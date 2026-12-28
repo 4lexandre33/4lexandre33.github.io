@@ -1,0 +1,64 @@
+{
+ "lugares": [
+  {
+   "id": "arena",
+   "nome": "arena subterrânea sob o Tokyo Dome",
+   "fontes": [
+    "wp-baki"
+   ]
+  },
+  {
+   "id": "toquio",
+   "nome": "Tóquio",
+   "fontes": [
+    "wp-baki"
+   ]
+  },
+  {
+   "id": "shinjuku",
+   "nome": "Shinjuku",
+   "dentro": "toquio",
+   "fontes": [
+    "wp-baki"
+   ]
+  },
+  {
+   "id": "china",
+   "nome": "China",
+   "fontes": [
+    "wp-baki"
+   ]
+  },
+  {
+   "id": "prisao-arizona",
+   "nome": "prisão do Arizona",
+   "fontes": [
+    "wp-baki-personagens"
+   ]
+  },
+  {
+   "id": "mansao-tokugawa",
+   "nome": "mansão de Tokugawa",
+   "dentro": "toquio",
+   "fontes": [
+    "cinemaholic-baki-dou"
+   ]
+  },
+  {
+   "id": "dojo-shinshinkai",
+   "nome": "dojo Shinshinkai",
+   "dentro": "toquio",
+   "fontes": [
+    "wp-baki-personagens"
+   ]
+  },
+  {
+   "id": "laboratorio",
+   "nome": "laboratório de Tokugawa",
+   "dentro": "toquio",
+   "fontes": [
+    "fandom-baki-musashi"
+   ]
+  }
+ ]
+}

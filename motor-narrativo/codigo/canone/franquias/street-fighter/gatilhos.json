@@ -1,0 +1,112 @@
+{
+ "gatilhos": [
+  {
+   "id": "street-fighter:sangue-assassino",
+   "nivel": 3,
+   "universo": "street-fighter",
+   "nome": "o sangue assassino da escola",
+   "def": "quem aprende uma arte feita para matar carrega a semente de um poder que come a própria humanidade",
+   "pais": [
+    "tecnica-proibida",
+    "tentacao"
+   ],
+   "exemplos": [
+    "ev-gouki-satsui",
+    "ev-sf1-sagat"
+   ],
+   "fontes": [
+    "wp-sf-personagens"
+   ]
+  },
+  {
+   "id": "street-fighter:torneio-com-dono",
+   "nivel": 3,
+   "universo": "street-fighter",
+   "nome": "o torneio que tem dono",
+   "def": "um torneio mundial de artes marciais é a isca de uma organização que quer as técnicas ou os corpos dos lutadores",
+   "pais": [
+    "torneio-de-artes-marciais",
+    "organizacao-vila"
+   ],
+   "exemplos": [
+    "ev-sf2-torneio",
+    "ev-sf4-seth"
+   ],
+   "fontes": [
+    "wp-sf-personagens"
+   ]
+  },
+  {
+   "id": "street-fighter:alma-que-nao-morre",
+   "nivel": 3,
+   "universo": "street-fighter",
+   "nome": "a alma que não morre",
+   "def": "o tirano destruído volta num corpo novo, e a vitória dos heróis dura só até o próximo jogo",
+   "pais": [
+    "inimigo-volta",
+    "mudanca-de-corpo"
+   ],
+   "exemplos": [
+    "ev-bison-rose",
+    "ev-sf4-seth-cai"
+   ],
+   "fontes": [
+    "wp-sf-personagens"
+   ]
+  },
+  {
+   "id": "street-fighter:boneca-desperta",
+   "nivel": 3,
+   "universo": "street-fighter",
+   "nome": "a boneca que desperta",
+   "def": "uma soldado criada sem vontade própria recupera a consciência e precisa escolher entre o dono e a liberdade",
+   "pais": [
+    "androide-com-sentimentos",
+    "traicao-da-organizacao"
+   ],
+   "exemplos": [
+    "ev-sf4-seth",
+    "ev-sf5-bonecas"
+   ],
+   "fontes": [
+    "wp-sf-personagens"
+   ]
+  },
+  {
+   "id": "street-fighter:rival-adiado",
+   "nivel": 3,
+   "universo": "street-fighter",
+   "nome": "o rival adiado",
+   "def": "dois lutadores que se respeitam deixam o acerto de contas para outro dia, e esse dia demora anos",
+   "pais": [
+    "desafio-de-rival",
+    "juramento"
+   ],
+   "exemplos": [
+    "ev-alpha3-final",
+    "ev-3s"
+   ],
+   "fontes": [
+    "wp-sf-personagens"
+   ]
+  },
+  {
+   "id": "street-fighter:mestre-dado-como-morto",
+   "nivel": 3,
+   "universo": "street-fighter",
+   "nome": "o mestre dado como morto",
+   "def": "o mestre que todos choram reaparece, mudado pela técnica que o salvou",
+   "pais": [
+    "morte-do-mentor",
+    "reencontro"
+   ],
+   "exemplos": [
+    "ev-akuma-gouken",
+    "ev-sf4-gouken"
+   ],
+   "fontes": [
+    "wp-sf-personagens"
+   ]
+  }
+ ]
+}

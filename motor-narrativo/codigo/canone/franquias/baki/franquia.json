@@ -1,0 +1,165 @@
+{
+ "formato": 1,
+ "fontes": [
+  {
+   "id": "wp-baki",
+   "titulo": "Baki the Grappler — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Baki_the_Grappler"
+  },
+  {
+   "id": "wp-baki-personagens",
+   "titulo": "List of Baki the Grappler characters — Surf Wiki (espelho da Wikipedia)",
+   "url": "https://www.doc.surf/wiki/list-of-baki-the-grappler-characters"
+  },
+  {
+   "id": "wp-baki-personagens-arquivo",
+   "titulo": "List of Baki the Grappler characters — Wikipedia (cópia arquivada)",
+   "url": "https://ipfs.aleph.im/ipfs/QmXoypizjW3WknFiJnKLwHCnL72vedxjQkDDP1mXWo6uco/wiki/List_of_Baki_the_Grappler_characters.html"
+  },
+  {
+   "id": "anibase-musashi",
+   "titulo": "Musashi Miyamoto — Anibase",
+   "url": "https://anibase.net/en/character/1JvjX/Musashi-Miyamoto"
+  },
+  {
+   "id": "fandom-baki-musashi",
+   "titulo": "Musashi Miyamoto — Baki Wiki",
+   "url": "https://baki.fandom.com/wiki/File:Musashi_vs_Retsu.jpg"
+  },
+  {
+   "id": "cinemaholic-retsu",
+   "titulo": "Baki-Dou: Retsu dead? — The Cinemaholic",
+   "url": "https://thecinemaholic.com/baki-dou-retsu-dead"
+  },
+  {
+   "id": "cinemaholic-baki-dou",
+   "titulo": "Baki-Dou The Invincible Samurai Ending Explained — The Cinemaholic",
+   "url": "https://thecinemaholic.com/baki-dou-ending-explained"
+  },
+  {
+   "id": "observatorio-baki-dou",
+   "titulo": "Baki-Dou: O Samurai Invencível – Parte 2, final explicado — Observatório do Cinema",
+   "url": "https://observatoriodocinema.com.br/animes/baki-dou-o-samurai-invencivel-parte-2-final-explicado/"
+  }
+ ],
+ "obras": [
+  {
+   "id": "manga",
+   "titulo": "Baki (mangá: Grappler Baki, Baki, Hanma Baki, Baki-Dou, Bakidou e Baki Rahen)",
+   "tipo": "manga",
+   "anos": "1991–",
+   "cont": "manga"
+  },
+  {
+   "id": "ova-1994",
+   "titulo": "Grappler Baki: The Ultimate Fighter (OVA)",
+   "tipo": "anime",
+   "anos": "1994",
+   "cont": "ova-1994"
+  },
+  {
+   "id": "anime-2001",
+   "titulo": "Grappler Baki (anime de 2001)",
+   "tipo": "anime",
+   "anos": "2001",
+   "cont": "anime-2001"
+  },
+  {
+   "id": "netflix",
+   "titulo": "Baki, Hanma Baki e Baki-Dou (Netflix)",
+   "tipo": "anime",
+   "anos": "2018–2026",
+   "cont": "netflix"
+  },
+  {
+   "id": "kengan",
+   "titulo": "Baki Hanma vs. Kengan Ashura",
+   "tipo": "anime",
+   "anos": "2024",
+   "cont": "kengan"
+  },
+  {
+   "id": "spinoffs",
+   "titulo": "spin-offs (Gaiden, Scarface, Pickle, Retsu Kaioh em outro mundo e outros)",
+   "tipo": "manga",
+   "cont": "spinoffs"
+  }
+ ],
+ "continuidades": [
+  {
+   "id": "manga",
+   "nome": "mangá",
+   "canonicidade": "principal"
+  },
+  {
+   "id": "ova-1994",
+   "nome": "OVA de 1994",
+   "canonicidade": "secundaria",
+   "semDivergenciaRegistrada": {
+    "fonte": "wp-baki",
+    "nota": "a fonte diz que adapta o começo, o arco do torneio de caratê"
+   }
+  },
+  {
+   "id": "anime-2001",
+   "nome": "anime de 2001",
+   "canonicidade": "secundaria",
+   "semDivergenciaRegistrada": {
+    "fonte": "wp-baki",
+    "nota": "a fonte só registra as duas temporadas"
+   }
+  },
+  {
+   "id": "netflix",
+   "nome": "animes da Netflix",
+   "canonicidade": "secundaria",
+   "semDivergenciaRegistrada": {
+    "fonte": "wp-baki",
+    "nota": "a fonte registra as temporadas que adaptam cada saga, sem divergências"
+   }
+  },
+  {
+   "id": "kengan",
+   "nome": "encontro com Kengan Ashura",
+   "canonicidade": "secundaria",
+   "semDivergenciaRegistrada": {
+    "fonte": "wp-baki",
+    "nota": "encontro de duas franquias, fora da linha do mangá"
+   }
+  },
+  {
+   "id": "spinoffs",
+   "nome": "spin-offs",
+   "canonicidade": "secundaria",
+   "semDivergenciaRegistrada": {
+    "fonte": "wp-baki",
+    "nota": "histórias paralelas registradas só pela publicação"
+   }
+  }
+ ],
+ "generos": [
+  "artes-marciais",
+  "acao"
+ ],
+ "tags": [
+  "artes-marciais",
+  "torneio",
+  "violencia"
+ ],
+ "id": "baki",
+ "nome": "Baki",
+ "criadores": [
+  "Keisuke Itagaki"
+ ],
+ "referencias": {
+  "arcos": [
+   "A arena e o Torneio Máximo",
+   "Os condenados e o Grande Raitai",
+   "Oliva, Pickle e o Ogro",
+   "Musashi e depois"
+  ],
+  "fonte": "wp-baki",
+  "personagensNomeados": 67,
+  "personagensNomeadosNota": "o elenco da lista de personagens e das fontes de Baki-Dou"
+ }
+}

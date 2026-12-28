@@ -1,0 +1,61 @@
+{
+ "arcos": [
+  {
+   "id": "arco-makai",
+   "nome": "O Makai e os nobres",
+   "ordem": 1,
+   "obra": "jogos",
+   "eventos": [
+    "ev-zeruru",
+    "ev-portao",
+    "ev-maryoku",
+    "ev-galnan",
+    "ev-jedah-cai",
+    "ev-lilith"
+   ],
+   "fontes": [
+    "hg101-darkstalkers"
+   ]
+  },
+  {
+   "id": "arco-noite",
+   "nome": "A guerra pela noite",
+   "ordem": 2,
+   "obra": "jogos",
+   "eventos": [
+    "ev-demitri-banido",
+    "ev-fusao",
+    "ev-torneio",
+    "ev-pyron",
+    "ev-huitzil",
+    "ev-donovan",
+    "ev-hsien-ko",
+    "ev-raptor"
+   ],
+   "fontes": [
+    "hg101-darkstalkers"
+   ]
+  },
+  {
+   "id": "arco-majigen",
+   "nome": "O Majigen de Jedah",
+   "ordem": 3,
+   "obra": "jogos",
+   "eventos": [
+    "ev-belial-morre",
+    "ev-ozom",
+    "ev-jedah-volta",
+    "ev-majigen",
+    "ev-lilith-solta",
+    "ev-qbee",
+    "ev-victor",
+    "ev-hannya",
+    "ev-cecil",
+    "ev-morrigan-lilith"
+   ],
+   "fontes": [
+    "hg101-darkstalkers"
+   ]
+  }
+ ]
+}

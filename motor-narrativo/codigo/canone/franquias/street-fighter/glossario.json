@@ -1,0 +1,283 @@
+{
+ "termos": [
+  {
+   "id": "ansatsuken-t",
+   "termo": "Ansatsuken",
+   "original": "Ansatsuken",
+   "def": "arte marcial de matar ensinada por Goutetsu",
+   "fontes": [
+    "gb-ansatsuken"
+   ]
+  },
+  {
+   "id": "hado",
+   "termo": "Hado",
+   "original": "Hadou",
+   "def": "a energia que o lutador canaliza a partir do ki",
+   "fontes": [
+    "gb-ansatsuken"
+   ]
+  },
+  {
+   "id": "satsui",
+   "termo": "Satsui no Hado",
+   "original": "Surge of Murderous Intent",
+   "def": "energia da intenção de matar levada ao extremo",
+   "fontes": [
+    "fandom-satsui"
+   ]
+  },
+  {
+   "id": "poder-do-nada",
+   "termo": "Poder do Nada",
+   "original": "Power of Nothingness",
+   "def": "o oposto do Satsui, usado por Gouken e Ryu",
+   "fontes": [
+    "fandom-satsui"
+   ]
+  },
+  {
+   "id": "shun-goku-satsu",
+   "termo": "Shun Goku Satsu",
+   "original": "Raging Demon",
+   "def": "a técnica mais letal, que destrói almas",
+   "fontes": [
+    "fandom-satsui"
+   ]
+  },
+  {
+   "id": "hadoken",
+   "termo": "Hadoken",
+   "original": "Hadoken",
+   "def": "a bola de fogo de Ryu e Ken",
+   "fontes": [
+    "fandom-sf-serie"
+   ]
+  },
+  {
+   "id": "shoryuken",
+   "termo": "Shoryuken",
+   "original": "Shoryuken",
+   "def": "o golpe que deixou a cicatriz de Sagat",
+   "fontes": [
+    "dog-sf-linha"
+   ]
+  },
+  {
+   "id": "psycho-power",
+   "termo": "Psycho Power",
+   "original": "Psycho Power",
+   "def": "o poder de Bison, parecido com o Satsui",
+   "fontes": [
+    "fandom-satsui"
+   ]
+  },
+  {
+   "id": "psycho-drive",
+   "termo": "Psycho Drive",
+   "original": "Psycho Drive",
+   "def": "máquina do fim do mundo de Bison",
+   "fontes": [
+    "dog-sf-linha"
+   ]
+  },
+  {
+   "id": "shadaloo-t",
+   "termo": "Shadaloo",
+   "original": "Shadaloo",
+   "def": "a organização criminosa de Bison",
+   "fontes": [
+    "dog-sf-linha"
+   ]
+  },
+  {
+   "id": "sin-t",
+   "termo": "S.I.N.",
+   "original": "S.I.N.",
+   "def": "braço da Shadaloo comandado por Seth",
+   "fontes": [
+    "dog-sf-linha"
+   ]
+  },
+  {
+   "id": "illuminati-t",
+   "termo": "Illuminati",
+   "original": "Illuminati",
+   "def": "a sociedade de Gill em III",
+   "fontes": [
+    "dog-sf-linha"
+   ]
+  },
+  {
+   "id": "boneca-t",
+   "termo": "boneca",
+   "original": "doll",
+   "def": "soldado com lavagem cerebral criada por Bison",
+   "fontes": [
+    "dog-sf-linha"
+   ]
+  },
+  {
+   "id": "chains",
+   "termo": "Operação CHAINS",
+   "original": "Operation C.H.A.I.N.S.",
+   "def": "o plano de F.A.N.G. com satélites",
+   "fontes": [
+    "dog-sf-linha"
+   ]
+  },
+  {
+   "id": "black-moon",
+   "termo": "Black Moon",
+   "original": "Black Moon",
+   "def": "satélites do pulso eletromagnético da Shadaloo",
+   "fontes": [
+    "dog-sf-linha"
+   ]
+  },
+  {
+   "id": "world-warrior",
+   "termo": "torneio de guerreiros do mundo",
+   "original": "World Warrior tournament",
+   "def": "o torneio organizado pela Shadaloo",
+   "fontes": [
+    "dog-sf-linha"
+   ]
+  },
+  {
+   "id": "oni-t",
+   "termo": "Oni",
+   "original": "Oni",
+   "def": "a forma demoníaca de Akuma tomado pelo Satsui",
+   "fontes": [
+    "fandom-satsui"
+   ]
+  },
+  {
+   "id": "kage-t",
+   "termo": "Kage",
+   "original": "Kage",
+   "def": "a manifestação do poder sombrio de Ryu",
+   "fontes": [
+    "fandom-satsui"
+   ]
+  },
+  {
+   "id": "evil-ryu",
+   "termo": "Evil Ryu",
+   "original": "Evil Ryu",
+   "def": "o lado sombrio que tenta Ryu",
+   "fontes": [
+    "fandom-satsui"
+   ]
+  },
+  {
+   "id": "neo-shadaloo-t",
+   "termo": "Neo Shadaloo",
+   "original": "Neo Shadaloo",
+   "def": "grupo de Ed e Falke",
+   "fontes": [
+    "dog-sf-linha"
+   ]
+  },
+  {
+   "id": "mad-gear-t",
+   "termo": "Mad Gear",
+   "original": "Mad Gear",
+   "def": "a gangue de Metro City em que Bosch entra",
+   "fontes": [
+    "ww-sf6"
+   ]
+  },
+  {
+   "id": "amnesia-t",
+   "termo": "Amnesia",
+   "original": "Amnesia",
+   "def": "o grupo terrorista que JP lidera em segredo",
+   "fontes": [
+    "ww-sf6"
+   ]
+  },
+  {
+   "id": "nayshall-t",
+   "termo": "Nayshall",
+   "original": "Nayshall",
+   "def": "pequeno país fictício da Ásia Central",
+   "fontes": [
+    "ww-sf6"
+   ]
+  },
+  {
+   "id": "world-tour",
+   "termo": "World Tour",
+   "original": "World Tour",
+   "def": "o modo história de SF6",
+   "fontes": [
+    "ww-sf6"
+   ]
+  },
+  {
+   "id": "bartitsu",
+   "termo": "Bartitsu",
+   "original": "Bartitsu",
+   "def": "a arte marcial de JP",
+   "fontes": [
+    "ww-sf6"
+   ]
+  },
+  {
+   "id": "pogamoggan",
+   "termo": "pogamoggan",
+   "original": "Pogamoggan",
+   "def": "os bastões de Lily",
+   "fontes": [
+    "ww-sf6"
+   ]
+  },
+  {
+   "id": "soul-power",
+   "termo": "Soul Power",
+   "original": "Soul Power",
+   "def": "força ligada a Rose e citada com o Psycho Power",
+   "fontes": [
+    "fandom-satsui"
+   ]
+  },
+  {
+   "id": "super-arts",
+   "termo": "Super Arts",
+   "original": "Super Arts",
+   "def": "os supergolpes criados em III",
+   "fontes": [
+    "fandom-sf-serie"
+   ]
+  },
+  {
+   "id": "aparar",
+   "termo": "aparar",
+   "original": "parry",
+   "def": "a defesa criada em III",
+   "fontes": [
+    "fandom-sf-serie"
+   ]
+  },
+  {
+   "id": "drive-system",
+   "termo": "Drive System",
+   "original": "Drive System",
+   "def": "o sistema de luta de SF6",
+   "fontes": [
+    "ww-sf6"
+   ]
+  },
+  {
+   "id": "ex-series",
+   "termo": "série EX",
+   "original": "Street Fighter EX",
+   "def": "jogos da Arika em linha do tempo alternativa, fora do cânone",
+   "fontes": [
+    "fandom-sf-serie"
+   ]
+  }
+ ]
+}

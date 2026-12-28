@@ -1,0 +1,101 @@
+{
+ "regras": [
+  {
+   "id": "sobrenatural",
+   "resposta": "não há magia: os mestres têm força e técnica sobre-humanas, mas a fonte não registra poderes sobrenaturais",
+   "fontes": [
+    "wp-kenichi",
+    "wp-kenichi-personagens"
+   ]
+  },
+  {
+   "id": "fonte-do-poder",
+   "resposta": "o treino nas artes marciais e o controle das energias Dou e Sei",
+   "fontes": [
+    "wp-kenichi",
+    "wp-kenichi-episodios"
+   ],
+   "sistemas": [
+    "artes-marciais"
+   ]
+  },
+  {
+   "id": "aquisicao",
+   "resposta": "por treino com um mestre; Kenichi aprende com os seis mestres de Ryozanpaku e junta as técnicas num estilo só",
+   "fontes": [
+    "wp-kenichi",
+    "wp-kenichi-episodios"
+   ],
+   "sistemas": [
+    "artes-marciais"
+   ]
+  },
+  {
+   "id": "custo",
+   "resposta": "o treino é brutal; Dou e Sei mal controlados destroem o corpo, como aconteceu com Odin",
+   "fontes": [
+    "wp-kenichi-episodios"
+   ]
+  },
+  {
+   "id": "limites",
+   "resposta": "os níveis vão de discípulo a expert e mestre, e os discípulos lutam entre si enquanto os mestres enfrentam os mestres",
+   "fontes": [
+    "wp-kenichi-personagens",
+    "wp-kenichi"
+   ]
+  },
+  {
+   "id": "quem-pode",
+   "resposta": "quem treina com mestres; Kenichi começou fraco e ficou forte treinando, mas a fonte não diz que qualquer pessoa conseguiria",
+   "fontes": [
+    "wp-kenichi"
+   ]
+  },
+  {
+   "id": "heranca",
+   "resposta": "as artes passam de mestre a discípulo; cada membro de YOMI é discípulo de um dos mestres de Yami",
+   "fontes": [
+    "wp-kenichi-personagens",
+    "fandom-vilao-yami"
+   ]
+  },
+  {
+   "id": "tecnologia",
+   "resposta": "do mundo moderno, com armas de fogo, uma divisão balística de Yami e mísseis",
+   "fontes": [
+    "fandom-vilao-yami",
+    "fandom-kenichi-kensei"
+   ]
+  },
+  {
+   "id": "morte",
+   "resposta": "a morte é definitiva; Yami aceita matar, e Ryozanpaku poupa os adversários",
+   "fontes": [
+    "fandom-vilao-yami",
+    "wp-kenichi"
+   ]
+  },
+  {
+   "id": "tempo-e-dimensoes",
+   "resposta": "a fonte não descreve viagem no tempo nem outras dimensões",
+   "fontes": [
+    "wp-kenichi"
+   ]
+  },
+  {
+   "id": "divindades",
+   "resposta": "a fonte não descreve deuses",
+   "fontes": [
+    "wp-kenichi"
+   ]
+  },
+  {
+   "id": "especies",
+   "resposta": "só humanos; a fonte não registra outras espécies",
+   "fontes": [
+    "wp-kenichi"
+   ]
+  }
+ ]
+}

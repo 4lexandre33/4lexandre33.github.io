@@ -1,0 +1,26 @@
+{
+ "sistemas": [
+  {
+   "id": "chamas",
+   "nome": "chamas e poderes de clã",
+   "recurso": "sangue e herança",
+   "regras": [
+    "os Kusanagi controlam o fogo; os Yagami usam chamas azuis ou roxas; o clã Yata guarda o Espelho Yata",
+    "o sangue de Orochi pode despertar o Riot of the Blood"
+   ],
+   "limites": [
+    "o pacto dos Yagami com Orochi mata cedo os herdeiros e as mães no parto",
+    "Rugal morre ao tomar o poder de Orochi sem ter o sangue"
+   ],
+   "niveis": [
+    "chamas dos Kusanagi",
+    "chamas dos Yagami",
+    "Espelho Yata"
+   ],
+   "fontes": [
+    "tvt-kof-resumo",
+    "wp-kof-personagens"
+   ]
+  }
+ ]
+}

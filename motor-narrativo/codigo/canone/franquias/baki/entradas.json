@@ -1,0 +1,41 @@
+{
+ "entradas": [
+  {
+   "id": "lutador-da-arena",
+   "nome": "entrar como lutador novo da arena subterrânea",
+   "modos": [
+    "insercao",
+    "reencarnacao"
+   ],
+   "quando": "ev-campeao",
+   "fontes": [
+    "wp-baki-personagens"
+   ]
+  },
+  {
+   "id": "corpo-de-baki",
+   "nome": "ser Baki depois de vencer o Torneio Máximo",
+   "modos": [
+    "transmigracao"
+   ],
+   "quando": "ev-max-final",
+   "corpo": "baki",
+   "fontes": [
+    "wp-baki-personagens"
+   ]
+  },
+  {
+   "id": "ano-dos-condenados",
+   "nome": "chegar a Tóquio na noite da fuga dos condenados",
+   "modos": [
+    "insercao",
+    "transmigracao"
+   ],
+   "quando": "ev-fuga",
+   "corpo": "hanayama",
+   "fontes": [
+    "wp-baki-personagens"
+   ]
+  }
+ ]
+}

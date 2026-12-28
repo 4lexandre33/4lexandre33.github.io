@@ -16,6 +16,14 @@
    ],
    "fonte": "lote da franquia"
   },
+  "baki": {
+   "temManga": true,
+   "continuidades": [
+    "manga",
+    "spinoffs"
+   ],
+   "fonte": "lote da franquia"
+  },
   "basilisk": {
    "temManga": true,
    "continuidades": [
@@ -74,6 +82,13 @@
    "continuidades": [
     "manga-nanten",
     "manga-shooting-star"
+   ],
+   "fonte": "lote da franquia"
+  },
+  "darkstalkers": {
+   "temManga": true,
+   "continuidades": [
+    "manga"
    ],
    "fonte": "lote da franquia"
   },
@@ -373,6 +388,22 @@
    "temManga": false,
    "nota": "nenhum mangá encontrado nas fontes consultadas"
   },
+  "kenichi": {
+   "temManga": true,
+   "continuidades": [
+    "manga",
+    "tatakae",
+    "tatsujin"
+   ],
+   "fonte": "lote da franquia"
+  },
+  "king-of-fighters": {
+   "temManga": true,
+   "continuidades": [
+    "mangas"
+   ],
+   "fonte": "lote da franquia"
+  },
   "lord-of-mysteries": {
    "temManga": false,
    "nota": "a obra tem adaptação em quadrinhos chinesa (manhua), não mangá"
@@ -514,6 +545,14 @@
    "temManga": true,
    "continuidades": [
     "manga"
+   ],
+   "fonte": "lote da franquia"
+  },
+  "street-fighter": {
+   "temManga": true,
+   "continuidades": [
+    "manga-kanzaki",
+    "manga-nakahira"
    ],
    "fonte": "lote da franquia"
   },

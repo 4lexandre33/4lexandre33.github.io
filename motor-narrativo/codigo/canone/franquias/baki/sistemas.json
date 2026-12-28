@@ -1,0 +1,27 @@
+{
+ "sistemas": [
+  {
+   "id": "artes-marciais",
+   "nome": "artes marciais",
+   "recurso": "treino e corpo",
+   "regras": [
+    "lutadores de vários estilos chegam a habilidades sobre-humanas",
+    "Yujiro é \"a criatura mais forte da Terra\""
+   ],
+   "limites": [
+    "os corpos se quebram: mãos, braços, pernas e rostos são perdidos nas lutas"
+   ],
+   "niveis": [
+    "karatê",
+    "kenpo chinês",
+    "aikido",
+    "sumô",
+    "boxe"
+   ],
+   "fontes": [
+    "wp-baki-personagens",
+    "wp-baki"
+   ]
+  }
+ ]
+}

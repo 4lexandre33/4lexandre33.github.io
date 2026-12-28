@@ -1,0 +1,62 @@
+{
+ "lugares": [
+  {
+   "id": "gilala-gila",
+   "nome": "vulcão Gilala Gila",
+   "dentro": "makai-c",
+   "fontes": [
+    "sw-darkstalkers-historia"
+   ]
+  },
+  {
+   "id": "makai-c",
+   "nome": "continente central do Makai",
+   "fontes": [
+    "sw-darkstalkers-historia"
+   ]
+  },
+  {
+   "id": "montanhas-do-diabo",
+   "nome": "Montanhas do Diabo",
+   "dentro": "makai-c",
+   "fontes": [
+    "sw-darkstalkers-historia"
+   ]
+  },
+  {
+   "id": "daimakai",
+   "nome": "mar ardente Daimakai",
+   "fontes": [
+    "sw-darkstalkers-historia"
+   ]
+  },
+  {
+   "id": "daimasou",
+   "nome": "mar gelado Daimasou",
+   "fontes": [
+    "sw-darkstalkers-historia"
+   ]
+  },
+  {
+   "id": "castelo-demitri",
+   "nome": "castelo de Demitri",
+   "fontes": [
+    "sw-darkstalkers-historia"
+   ]
+  },
+  {
+   "id": "majigen-l",
+   "nome": "Majigen",
+   "fontes": [
+    "ww-darkstalkers-3"
+   ]
+  },
+  {
+   "id": "terra-l",
+   "nome": "a Terra humana",
+   "fontes": [
+    "wp-darkstalkers"
+   ]
+  }
+ ]
+}

@@ -6,6 +6,7 @@ Gerado por `tools/canone/indice-cosmologias.mjs` a partir de `canone/franquias/`
 |---|---|---|---|---|
 | Akame ga Kill! | O Império corrompido | A revolução | Depois do Império | o Império e arredores |
 | Astra Lost in Space | A história que se separou → A conspiração dos clones | A viagem da Astra | Sete anos depois | planeta Astra, espaço profundo |
+| Baki | A infância de Baki | Grappler Baki → Baki (os condenados) → Hanma Baki → Baki-Dou → Bakidou e Baki Rahen | — | o mundo de Baki |
 | Basilisk (Kōga Ninpō Chō) | Quatrocentos anos de rivalidade | A guerra de 1614 | Dez anos depois (Ōka Ninpō Chō) | Japão de 1614 |
 | Berserk | Infância de Guts entre mercenários | A Era de Ouro (o Bando do Falcão) → O Espadachim Negro e depois | Arco atual (em publicação) | mundo físico, mundo astral |
 | Black Clover | Lumiere e o massacre dos elfos → Os Reis Magos | Asta nos Cavaleiros Mágicos → A guerra contra o Reino de Espadas | — | mundo de Black Clover, submundo dos demônios |
@@ -15,6 +16,7 @@ Gerado por `tools/canone/indice-cosmologias.mjs` a partir de `canone/franquias/`
 | Chobits | Mihara e as Chobits | Chi e Hideki | — | Tóquio do futuro próximo |
 | Code Geass | Conquista do Japão (2010 a.t.b.) | Lelouch of the Rebellion (R1) → R2 e o Réquiem Zero | Depois do Réquiem | o mundo de Britannia, mundo C |
 | Cowboy Bebop | O acidente do portal → Spike no Dragão Vermelho | 2071, a bordo da Bebop | Depois do fim | Sistema Solar colonizado |
+| Darkstalkers | A história do Makai → O banimento de Demitri | Darkstalkers e Night Warriors → Vampire Savior | Depois de Vampire Savior | Makai, Terra, Majigen |
 | DC (quadrinhos) | A Presença e os Monitores → Era de Ouro (1940) | Era de Prata e o multiverso (1960–1985) → Nova Terra (1985–2011) → Novos 52 (2011–2016) → Renascimento em diante (2016–2026) | — | Nova Terra / Terra Principal, Multiverso DC, Força de Aceleração, Multiverso Sombrio, Quarto Mundo |
 | DC em animação | Os quadrinhos de origem | 1992–2000 → 2000–2006 → 2010–2024 | — | Terra de cada série, Rann |
 | DC nos filmes (DCEU, DCU e outros) | Os mitos antigos | Primeira Guerra Mundial → Anos 1980 → DCEU (2013–2023) → DCU (desde 2025) | — | Terra do DCEU, multiverso, universo de bolso |
@@ -70,6 +72,8 @@ Gerado por `tools/canone/indice-cosmologias.mjs` a partir de `canone/franquias/`
 | Kamen Rider Zero-One | Antes da série | Kamen Rider Zero-One (2019–2020) | — | Japão com Humagears |
 | Kamen Rider ZEZTZ | Antes da série | Kamen Rider ZEZTZ (2025–2026) | — | o mundo dos sonhos |
 | Kamen Rider Zi-O | Antes da série | Kamen Rider Zi-O (2018–2019) | — | o futuro de 2068, Outro Mundo |
+| Kenichi: O Discípulo Mais Forte da História | Ryozanpaku e Yami | Saga de Ragnarok → Saga de Yami e YOMI | Epílogo | Japão e o mundo das artes marciais |
+| The King of Fighters | Antes do torneio: os Tesouros Sagrados e Geese | Saga de Orochi → Saga NESTS → Saga de Ash → Nova Era (saga de Shun'ei) | — | Terra, Cadinho das Almas |
 | Lord of the Mysteries | Primeira Época (Caos) → Segunda Época → Terceira Época (Cataclismo) → Quarta Época (dos Deuses) | Quinta Época | — | mundo de Lord of the Mysteries, acima da Névoa Cinza |
 | Magi: The Labyrinth of Magic e Adventure of Sinbad | Alma Torran → As aventuras de Sinbad | A jornada de Aladdin → A Aliança Internacional | — | mundo de Solomon, Alma Torran |
 | Marvel (quadrinhos) | O Omniverso e os Celestiais → Era Timely (1939–1950s) | Era de Prata (1961–1970) → Bronze e os anos 1980 → Anos 1990 → Da Queda dos Vingadores ao Cerco (2004–2012) → De Infinito a Rainha de Preto (2013–2026) | — | Terra-616, Multiverso |
@@ -92,6 +96,7 @@ Gerado por `tools/canone/indice-cosmologias.mjs` a partir de `canone/franquias/`
 | Sakamoto Days | Sakamoto, o assassino lendário | A loja de Sakamoto → Slur contra a JAA | — | Japão |
 | Sekirei | Chegada dos Sekirei e fundação da MBI | O Plano Sekirei em Shinto Teito | Um ano depois | Shinto Teito |
 | Spy x Family | A guerra fria entre Westalis e Ostania → Os experimentos | A Operação Strix | — | Westalis, Ostania |
+| Street Fighter | Goutetsu e o Ansatsuken | Street Fighter (o primeiro torneio) → Street Fighter Alpha → Street Fighter II → Street Fighter IV → Street Fighter V → Street Fighter III → Street Fighter 6 | — | Terra dos lutadores |
 | Toriko | A guerra que GOD encerrou → Os discípulos de Acacia | A Era Gourmet → No Mundo Gourmet | — | Mundo Humano, Mundo Gourmet |
 | Yu-Gi-Oh! | Egito antigo | Domino, na época de Yugi | Depois do mangá | o mundo de Domino, reino das sombras, mundo das memórias |
 | Yu Yu Hakusho | Os três mundos separados | O detetive espiritual → A sucessão do Mundo dos Demônios | As portas abertas | Mundo Humano (Ningenkai), Mundo Espiritual (Reikai), Mundo dos Demônios (Makai) |
@@ -101,6 +106,7 @@ Gerado por `tools/canone/indice-cosmologias.mjs` a partir de `canone/franquias/`
 
 - **Akame ga Kill!**: O Império corrompido — Akame deserta dos Sete de Elite para a Night Raid
 - **Astra Lost in Space**: A história que se separou — a história de Astra se separa da Terra depois da Crise dos Mísseis; as Arcas partem para achar mundos habitáveis
+- **Baki**: A infância de Baki — aos 13 anos, Baki tenta vencer Yujiro para ganhar o amor de Emi; Yujiro mata Emi, e Baki jura vingança
 - **Basilisk (Kōga Ninpō Chō)**: Quatrocentos anos de rivalidade — Hattori Hanzō negocia a trégua entre Kouga e Iga
 - **Berserk**: Infância de Guts entre mercenários — Guts mata Gambino depois de um ataque do bêbado e foge
 - **Black Clover**: Lumiere e o massacre dos elfos — o demônio Zagred provoca o massacre dos elfos
@@ -110,6 +116,7 @@ Gerado por `tools/canone/indice-cosmologias.mjs` a partir de `canone/franquias/`
 - **Chobits**: Mihara e as Chobits — Mihara cria Freya; Freya se apaixona pelo pai, adoece e se apaga; Elda guarda o coração dela
 - **Code Geass**: Conquista do Japão (2010 a.t.b.) — Marianne é morta por V.V.; Lelouch e Nunnally são mandados ao Japão
 - **Cowboy Bebop**: O acidente do portal — um acidente com um portal do hiperespaço deixa a Terra quase inabitável, e a humanidade coloniza o Sistema Solar
+- **Darkstalkers**: A história do Makai — o reinado dos nobres começa com Zeruru Aensland como primeiro imperador do Makai; os registros anteriores se perderam
 - **DC (quadrinhos)**: A Presença e os Monitores — a Presença cria toda a realidade, e os Monitores passam a reger o multiverso
 - **DC em animação**: Os quadrinhos de origem
 - **DC nos filmes (DCEU, DCU e outros)**: Os mitos antigos
@@ -165,6 +172,8 @@ Gerado por `tools/canone/indice-cosmologias.mjs` a partir de `canone/franquias/`
 - **Kamen Rider Zero-One**: Antes da série
 - **Kamen Rider ZEZTZ**: Antes da série
 - **Kamen Rider Zi-O**: Antes da série
+- **Kenichi: O Discípulo Mais Forte da História**: Ryozanpaku e Yami — depois da Segunda Guerra, Yami é formada para preservar as artes marciais antigas, com uma divisão desarmada e uma armada
+- **The King of Fighters**: Antes do torneio: os Tesouros Sagrados e Geese — há 1800 anos, os três clãs dos Tesouros Sagrados selam a serpente Orochi
 - **Lord of the Mysteries**: Primeira Época (Caos) — o Criador Original acorda do caos e os 22 caminhos se concentram na Terra
 - **Magi: The Labyrinth of Magic e Adventure of Sinbad**: Alma Torran — em Alma Torran, Solomon lidera a rebelião contra os magos ortodoxos de David
 - **Marvel (quadrinhos)**: O Omniverso e os Celestiais — os Celestiais fazem experiências com os primeiros humanos e criam Eternos, Deviantes e mutantes
@@ -187,6 +196,7 @@ Gerado por `tools/canone/indice-cosmologias.mjs` a partir de `canone/franquias/`
 - **Sakamoto Days**: Sakamoto, o assassino lendário — Kindaka recruta Sakamoto, Rion, Nagumo e Uzuki para uma missão; Uzuki ataca Kindaka e o deixa em coma
 - **Sekirei**: Chegada dos Sekirei e fundação da MBI — Minaka anuncia o Plano Sekirei
 - **Spy x Family**: A guerra fria entre Westalis e Ostania
+- **Street Fighter**: Goutetsu e o Ansatsuken — Goutetsu ensina o Ansatsuken, arte marcial feita para matar, aos irmãos Gouken e Gouki
 - **Toriko**: A guerra que GOD encerrou — Acacia usa o ingrediente GOD para pôr fim a uma guerra
 - **Yu-Gi-Oh!**: Egito antigo — no Egito antigo, os Itens do Milênio são feitos e Zorc ameaça o reino; Atem sela a própria memória
 - **Yu Yu Hakusho**: Os três mundos separados — o Rei Enma mantém os mundos separados falsificando relatórios sobre demônios

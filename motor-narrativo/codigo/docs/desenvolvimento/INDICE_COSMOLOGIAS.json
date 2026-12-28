@@ -68,6 +68,57 @@
   ]
  },
  {
+  "id": "baki",
+  "nome": "Baki",
+  "planos": [
+   "o mundo de Baki"
+  ],
+  "eras": [
+   {
+    "id": "era-infancia",
+    "nome": "A infância de Baki",
+    "ancora": "antes-da-obra",
+    "primeiro": "aos 13 anos, Baki tenta vencer Yujiro para ganhar o amor de Emi; Yujiro mata Emi, e Baki jura vingança",
+    "eventos": 1
+   },
+   {
+    "id": "era-grappler",
+    "nome": "Grappler Baki",
+    "ancora": "obra",
+    "primeiro": "Baki, adolescente, entra nas lutas ilegais e vira campeão da arena sob o Tokyo Dome, mantida por Tokugawa",
+    "eventos": 5
+   },
+   {
+    "id": "era-baki",
+    "nome": "Baki (os condenados)",
+    "ancora": "obra",
+    "primeiro": "cinco condenados à morte — Dorian, Hector Doyle, Sikorsky, Spec e o envenenador Ryuko Yanagi — fogem e vão a Tóquio para \"conhecer a derrota\"",
+    "eventos": 8
+   },
+   {
+    "id": "era-hanma",
+    "nome": "Hanma Baki",
+    "ancora": "obra",
+    "primeiro": "Baki sequestra George W. Bosch para entrar na prisão do Arizona, onde está Biscuit Oliva, e conhece Jun Guevara",
+    "eventos": 4
+   },
+   {
+    "id": "era-dou",
+    "nome": "Baki-Dou",
+    "ancora": "obra",
+    "primeiro": "depois da luta de pai e filho, o tédio toma conta; Tokugawa clona Musashi Miyamoto de tecido da espinha, e a irmã Sabuko põe a alma dele no clone",
+    "eventos": 3
+   },
+   {
+    "id": "era-bakidou",
+    "nome": "Bakidou e Baki Rahen",
+    "ancora": "obra",
+    "primeiro": "Nomi no Sukune II, descendente do fundador do sumô, entra na arena; o ex-yokozuna Kinryuzan recruta lutadores de sumô contra Baki e os veteranos",
+    "eventos": 2
+   }
+  ]
+ },
+ {
   "id": "basilisk",
   "nome": "Basilisk (Kōga Ninpō Chō)",
   "planos": [
@@ -405,6 +456,52 @@
     "ancora": "depois-da-obra",
     "primeiro": "Spike, ferido de morte, vê Julia, desce as escadas rumo ao sol nascente e cai; o destino dele nunca foi confirmado",
     "eventos": 1
+   }
+  ]
+ },
+ {
+  "id": "darkstalkers",
+  "nome": "Darkstalkers",
+  "planos": [
+   "Makai",
+   "Terra",
+   "Majigen"
+  ],
+  "eras": [
+   {
+    "id": "era-makai",
+    "nome": "A história do Makai",
+    "ancora": "antes-da-obra",
+    "primeiro": "o reinado dos nobres começa com Zeruru Aensland como primeiro imperador do Makai; os registros anteriores se perderam",
+    "eventos": 6
+   },
+   {
+    "id": "era-banimento",
+    "nome": "O banimento de Demitri",
+    "ancora": "antes-da-obra",
+    "primeiro": "Demitri desafia Belial pelo trono e perde; Belial destrói o castelo dele e o portão, e Demitri é banido ao mundo humano, voltando a si depois de cem anos",
+    "eventos": 1
+   },
+   {
+    "id": "era-night-warriors",
+    "nome": "Darkstalkers e Night Warriors",
+    "ancora": "obra",
+    "primeiro": "a Terra começa a se fundir com o Makai, e as criaturas lendárias chegam ao mundo humano",
+    "eventos": 7
+   },
+   {
+    "id": "era-savior",
+    "nome": "Vampire Savior",
+    "ancora": "obra",
+    "primeiro": "entre o segundo e o terceiro jogo, Belial Aensland morre, e o vazio de poder abala o Makai",
+    "eventos": 10
+   },
+   {
+    "id": "era-depois",
+    "nome": "Depois de Vampire Savior",
+    "ancora": "depois-da-obra",
+    "primeiro": null,
+    "eventos": 0
    }
   ]
  },
@@ -2087,6 +2184,88 @@
   ]
  },
  {
+  "id": "kenichi",
+  "nome": "Kenichi: O Discípulo Mais Forte da História",
+  "planos": [
+   "Japão e o mundo das artes marciais"
+  ],
+  "eras": [
+   {
+    "id": "era-antes",
+    "nome": "Ryozanpaku e Yami",
+    "ancora": "antes-da-obra",
+    "primeiro": "depois da Segunda Guerra, Yami é formada para preservar as artes marciais antigas, com uma divisão desarmada e uma armada",
+    "eventos": 2
+   },
+   {
+    "id": "era-ragnarok",
+    "nome": "Saga de Ragnarok",
+    "ancora": "obra",
+    "primeiro": "Kenichi, que sofre bullying, conhece a transferida Miu e vai com ela a Ryozanpaku, onde começa a treinar com os mestres",
+    "eventos": 8
+   },
+   {
+    "id": "era-yomi",
+    "nome": "Saga de Yami e YOMI",
+    "ancora": "obra",
+    "primeiro": "Kensei descobre que Li Tenmon é de Yami e que Yami tem um grupo de discípulos, YOMI; ele salva Kenichi de Tenmon e o vence",
+    "eventos": 12
+   },
+   {
+    "id": "era-epilogo",
+    "nome": "Epílogo",
+    "ancora": "depois-da-obra",
+    "primeiro": "anos depois, Kenichi é romancista, o livro sobre Ryozanpaku vira sucesso que os leitores acham que é verdade, e ele parece se casar com Miu depois de superar Hayato",
+    "eventos": 1
+   }
+  ]
+ },
+ {
+  "id": "king-of-fighters",
+  "nome": "The King of Fighters",
+  "planos": [
+   "Terra",
+   "Cadinho das Almas"
+  ],
+  "eras": [
+   {
+    "id": "era-antes",
+    "nome": "Antes do torneio: os Tesouros Sagrados e Geese",
+    "ancora": "antes-da-obra",
+    "primeiro": "há 1800 anos, os três clãs dos Tesouros Sagrados selam a serpente Orochi",
+    "eventos": 2
+   },
+   {
+    "id": "era-orochi",
+    "nome": "Saga de Orochi",
+    "ancora": "obra",
+    "primeiro": "KOF '94: Rugal revive o torneio, e o Time Japão chega à final no porta-aviões Black Noah, onde Saisyu já está preso",
+    "eventos": 11
+   },
+   {
+    "id": "era-nests",
+    "nome": "Saga NESTS",
+    "ancora": "obra",
+    "primeiro": "KOF '99: K', clonado do DNA de Kyo, entra com Maxima; o torneio da NESTS é fachada para coletar dados de exércitos de clones de Kyo",
+    "eventos": 5
+   },
+   {
+    "id": "era-ash",
+    "nome": "Saga de Ash",
+    "ancora": "obra",
+    "primeiro": "KOF 2003: Ash Crimson entra com Shen Woo e Duo Lon; Chizuru é usada por Those From the Past, que querem desfazer o selo de Orochi",
+    "eventos": 6
+   },
+   {
+    "id": "era-nova",
+    "nome": "Nova Era (saga de Shun'ei)",
+    "ancora": "obra",
+    "primeiro": "KOF XIV: Antonov compra o torneio e convida times do mundo todo; o Time Japão o vence na final",
+    "eventos": 5
+   }
+  ]
+ },
+ {
   "id": "lord-of-mysteries",
   "nome": "Lord of the Mysteries",
   "planos": [
@@ -2983,6 +3162,71 @@
     "ancora": "obra",
     "primeiro": "Twilight recebe a Operação Strix: pôr uma criança na Eden para chegar a Donovan Desmond",
     "eventos": 33
+   }
+  ]
+ },
+ {
+  "id": "street-fighter",
+  "nome": "Street Fighter",
+  "planos": [
+   "Terra dos lutadores"
+  ],
+  "eras": [
+   {
+    "id": "era-ansatsuken",
+    "nome": "Goutetsu e o Ansatsuken",
+    "ancora": "antes-da-obra",
+    "primeiro": "Goutetsu ensina o Ansatsuken, arte marcial feita para matar, aos irmãos Gouken e Gouki",
+    "eventos": 3
+   },
+   {
+    "id": "era-sf1",
+    "nome": "Street Fighter (o primeiro torneio)",
+    "ancora": "obra",
+    "primeiro": "Ryu entra no torneio mundial de artes marciais e enfrenta dois adversários em cada um de cinco países",
+    "eventos": 3
+   },
+   {
+    "id": "era-alpha",
+    "nome": "Street Fighter Alpha",
+    "ancora": "obra",
+    "primeiro": "Akuma enfrenta Gouken e o dá como morto",
+    "eventos": 10
+   },
+   {
+    "id": "era-sf2",
+    "nome": "Street Fighter II",
+    "ancora": "obra",
+    "primeiro": "Bison volta e organiza um torneio de guerreiros do mundo para fazer dos lutadores soldados com lavagem cerebral",
+    "eventos": 2
+   },
+   {
+    "id": "era-sf4",
+    "nome": "Street Fighter IV",
+    "ancora": "obra",
+    "primeiro": "Gouken reaparece vivo; ele tinha sobrevivido a Akuma esvaziando a alma com o Poder do Nada",
+    "eventos": 5
+   },
+   {
+    "id": "era-sf5",
+    "nome": "Street Fighter V",
+    "ancora": "obra",
+    "primeiro": "F.A.N.G., no comando da Shadaloo, lança a Operação CHAINS: satélites Black Moon soltariam um pulso eletromagnético mundial que fortalece Bison",
+    "eventos": 9
+   },
+   {
+    "id": "era-sf3",
+    "nome": "Street Fighter III",
+    "ancora": "obra",
+    "primeiro": "sem a Shadaloo, os Illuminati de Gill viram a grande organização; Gill faz um torneio para medir o potencial dos lutadores",
+    "eventos": 5
+   },
+   {
+    "id": "era-sf6",
+    "nome": "Street Fighter 6",
+    "ancora": "obra",
+    "primeiro": "o lutador criado pelo jogador e o novato Bosch treinam com Luke em Metro City; depois Bosch some e entra na gangue Mad Gear",
+    "eventos": 3
    }
   ]
  },

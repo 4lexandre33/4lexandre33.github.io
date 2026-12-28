@@ -2818,6 +2818,128 @@
     "CB-H05"
    ],
    "obrigatorio": true
+  },
+  {
+   "id": "REQ-CC-A",
+   "origem": "pedido do dono 2026-12-28 · A",
+   "titulo": "Formato para jogos de luta (P0)",
+   "tarefas": [
+    "CC-A01"
+   ],
+   "obrigatorio": true
+  },
+  {
+   "id": "REQ-CC-D",
+   "origem": "pedido do dono 2026-12-28 · D",
+   "titulo": "Franquias novas: núcleo canônico (P1)",
+   "tarefas": [
+    "CC-D01",
+    "CC-D02",
+    "CC-D03",
+    "CC-D04",
+    "CC-D05"
+   ],
+   "obrigatorio": true
+  },
+  {
+   "id": "REQ-CC-E",
+   "origem": "pedido do dono 2026-12-28 · E",
+   "titulo": "Franquias novas: aprofundamento (P2)",
+   "tarefas": [
+    "CC-E01",
+    "CC-E02",
+    "CC-E03",
+    "CC-E04",
+    "CC-E05"
+   ],
+   "obrigatorio": false
+  },
+  {
+   "id": "REQ-CC-F",
+   "origem": "pedido do dono 2026-12-28 · F",
+   "titulo": "Catálogos pedidos (P1)",
+   "tarefas": [
+    "CC-F01",
+    "CC-F02",
+    "CC-F03",
+    "CC-F04",
+    "CC-F05",
+    "CC-F06"
+   ],
+   "obrigatorio": true
+  },
+  {
+   "id": "REQ-CC-G",
+   "origem": "pedido do dono 2026-12-28 · G",
+   "titulo": "Crossover e geração com as franquias novas (P1)",
+   "tarefas": [
+    "CC-G01",
+    "CC-G02",
+    "CC-G03"
+   ],
+   "obrigatorio": true
+  },
+  {
+   "id": "REQ-CC-H",
+   "origem": "pedido do dono 2026-12-28 · H",
+   "titulo": "Verificação e entrega (P0)",
+   "tarefas": [
+    "CC-H01",
+    "CC-H02",
+    "CC-H03",
+    "CC-H04",
+    "CC-H05"
+   ],
+   "obrigatorio": true
+  },
+  {
+   "id": "REQ-CC-CR-01",
+   "origem": "pedido do dono 2026-12-28 · critérios",
+   "titulo": "Street Fighter, The King of Fighters, Darkstalkers, Kenichi e Baki com todas as mídias (jogos, anime, mangá, filmes)",
+   "tarefas": [
+    "CC-D01",
+    "CC-D02",
+    "CC-D03",
+    "CC-D04",
+    "CC-D05",
+    "CC-F06"
+   ],
+   "obrigatorio": true
+  },
+  {
+   "id": "REQ-CC-CR-02",
+   "origem": "pedido do dono 2026-12-28 · critérios",
+   "titulo": "Linha do tempo dos jogos de luta na ordem da história",
+   "tarefas": [
+    "CC-A01",
+    "CC-F01",
+    "CC-F02",
+    "CC-F03"
+   ],
+   "obrigatorio": true
+  },
+  {
+   "id": "REQ-CC-CR-03",
+   "origem": "pedido do dono 2026-12-28 · critérios",
+   "titulo": "Regras do mundo (ki, Hado, magia, artes marciais) registradas em cada universo",
+   "tarefas": [
+    "CC-D01",
+    "CC-D02",
+    "CC-D03",
+    "CC-D04",
+    "CC-D05"
+   ],
+   "obrigatorio": true
+  },
+  {
+   "id": "REQ-CC-CR-04",
+   "origem": "pedido do dono 2026-12-28 · critérios",
+   "titulo": "Toda afirmação com fonte, auditada por revisores separados",
+   "tarefas": [
+    "CC-H01",
+    "CC-H05"
+   ],
+   "obrigatorio": true
   }
  ]
 }

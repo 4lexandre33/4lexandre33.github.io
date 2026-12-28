@@ -1,0 +1,70 @@
+{
+ "arcos": [
+  {
+   "id": "arco-arena",
+   "nome": "A arena e o Torneio Máximo",
+   "ordem": 1,
+   "obra": "manga",
+   "eventos": [
+    "ev-campeao",
+    "ev-max-1",
+    "ev-max-shibukawa",
+    "ev-max-retsu",
+    "ev-max-final"
+   ],
+   "fontes": [
+    "wp-baki"
+   ]
+  },
+  {
+   "id": "arco-condenados",
+   "nome": "Os condenados e o Grande Raitai",
+   "ordem": 2,
+   "obra": "manga",
+   "eventos": [
+    "ev-fuga",
+    "ev-dorian",
+    "ev-spec",
+    "ev-doyle",
+    "ev-sikorsky",
+    "ev-yanagi",
+    "ev-raitai"
+   ],
+   "fontes": [
+    "wp-baki"
+   ]
+  },
+  {
+   "id": "arco-ogro",
+   "nome": "Oliva, Pickle e o Ogro",
+   "ordem": 3,
+   "obra": "manga",
+   "eventos": [
+    "ev-alai",
+    "ev-bosch",
+    "ev-oliva-guevara",
+    "ev-pickle",
+    "ev-pai-filho"
+   ],
+   "fontes": [
+    "wp-baki"
+   ]
+  },
+  {
+   "id": "arco-musashi",
+   "nome": "Musashi e depois",
+   "ordem": 4,
+   "obra": "manga",
+   "eventos": [
+    "ev-musashi",
+    "ev-retsu",
+    "ev-musashi-fim",
+    "ev-sukune",
+    "ev-rahen"
+   ],
+   "fontes": [
+    "wp-baki"
+   ]
+  }
+ ]
+}

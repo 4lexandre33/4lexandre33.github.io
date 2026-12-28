@@ -1,0 +1,611 @@
+{
+ "eventos": [
+  {
+   "id": "ev-zeruru",
+   "titulo": "o reinado dos nobres começa com Zeruru Aensland como primeiro imperador do Makai; os registros anteriores se perderam",
+   "ordem": 1,
+   "era": "era-makai",
+   "participantes": [
+    "zeruru"
+   ],
+   "causas": [],
+   "gatilhos": [
+    "ascensao-ao-poder",
+    "segredo-guardado"
+   ],
+   "muda": [],
+   "fontes": [
+    "sw-darkstalkers-historia"
+   ],
+   "arco": "arco-makai",
+   "lugar": "makai-c"
+  },
+  {
+   "id": "ev-portao",
+   "titulo": "há cerca de dois mil anos, abre-se um portão para o mundo humano no vulcão Gilala Gila, e o senhor do clã Lepe é engolido ao investigar",
+   "ordem": 2,
+   "era": "era-makai",
+   "participantes": [],
+   "causas": [
+    "ev-zeruru"
+   ],
+   "gatilhos": [
+    "portal-para-outro-reino",
+    "desaparecimento"
+   ],
+   "muda": [],
+   "fontes": [
+    "sw-darkstalkers-historia"
+   ],
+   "arco": "arco-makai",
+   "lugar": "gilala-gila"
+  },
+  {
+   "id": "ev-maryoku",
+   "titulo": "os nobres selam o portão, mas descobrem que o mundo humano guarda o Maryoku, a fonte da vida, e a disputa vira uma guerra fria",
+   "ordem": 3,
+   "era": "era-makai",
+   "participantes": [
+    "belial",
+    "galnan",
+    "jedah"
+   ],
+   "causas": [
+    "ev-portao"
+   ],
+   "gatilhos": [
+    "verdade-do-mundo",
+    "clas-inimigos"
+   ],
+   "muda": [],
+   "fontes": [
+    "sw-darkstalkers-historia"
+   ],
+   "arco": "arco-makai",
+   "lugar": "makai-c"
+  },
+  {
+   "id": "ev-galnan",
+   "titulo": "o alto nobre Galnan morre, e a guerra fria pelo portão explode",
+   "ordem": 4,
+   "era": "era-makai",
+   "participantes": [
+    "galnan"
+   ],
+   "causas": [
+    "ev-maryoku"
+   ],
+   "gatilhos": [
+    "lider-cai",
+    "guerra-declarada"
+   ],
+   "muda": [
+    {
+     "personagem": "galnan",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "sw-darkstalkers-historia"
+   ],
+   "arco": "arco-makai",
+   "lugar": "makai-c"
+  },
+  {
+   "id": "ev-jedah-cai",
+   "titulo": "Ozom engana Jedah, que se destrói num portal dimensional",
+   "ordem": 5,
+   "era": "era-makai",
+   "participantes": [
+    "ozom",
+    "jedah"
+   ],
+   "causas": [
+    "ev-maryoku"
+   ],
+   "gatilhos": [
+    "traicao-de-amigo",
+    "armadilha"
+   ],
+   "muda": [
+    {
+     "personagem": "jedah",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "tvt-darkstalkers-outros"
+   ],
+   "arco": "arco-makai"
+  },
+  {
+   "id": "ev-lilith",
+   "titulo": "Belial separa parte do poder de Morrigan e a lacra, com medo de que ela perca o controle; esse fragmento vira Lilith",
+   "ordem": 6,
+   "era": "era-makai",
+   "participantes": [
+    "belial",
+    "morrigan",
+    "lilith"
+   ],
+   "causas": [
+    "ev-zeruru"
+   ],
+   "gatilhos": [
+    "poder-selado-dentro",
+    "segredo-de-familia"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-darkstalkers",
+    "hg101-darkstalkers"
+   ],
+   "arco": "arco-makai"
+  },
+  {
+   "id": "ev-demitri-banido",
+   "titulo": "Demitri desafia Belial pelo trono e perde; Belial destrói o castelo dele e o portão, e Demitri é banido ao mundo humano, voltando a si depois de cem anos",
+   "ordem": 7,
+   "era": "era-banimento",
+   "participantes": [
+    "demitri",
+    "belial"
+   ],
+   "causas": [
+    "ev-galnan"
+   ],
+   "gatilhos": [
+    "golpe-de-estado",
+    "exilio",
+    "derrota-esmagadora"
+   ],
+   "muda": [],
+   "fontes": [
+    "sw-darkstalkers-historia",
+    "hg101-darkstalkers"
+   ],
+   "arco": "arco-noite",
+   "lugar": "castelo-demitri"
+  },
+  {
+   "id": "ev-fusao",
+   "titulo": "a Terra começa a se fundir com o Makai, e as criaturas lendárias chegam ao mundo humano",
+   "ordem": 10,
+   "era": "era-night-warriors",
+   "participantes": [],
+   "causas": [
+    "ev-demitri-banido"
+   ],
+   "gatilhos": [
+    "portal-para-outro-reino",
+    "invasao"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-darkstalkers"
+   ],
+   "arco": "arco-noite",
+   "lugar": "terra-l"
+  },
+  {
+   "id": "ev-torneio",
+   "titulo": "Demitri organiza o primeiro torneio entre os Darkstalkers para decidir quem governa a noite",
+   "ordem": 11,
+   "era": "era-night-warriors",
+   "participantes": [
+    "demitri",
+    "morrigan",
+    "talbain",
+    "felicia",
+    "victor",
+    "bishamon",
+    "lord-raptor",
+    "rikuo",
+    "sasquatch",
+    "anakaris"
+   ],
+   "causas": [
+    "ev-fusao"
+   ],
+   "gatilhos": [
+    "torneio",
+    "sonho-de-ser-o-maior"
+   ],
+   "muda": [],
+   "fontes": [
+    "hg101-darkstalkers",
+    "wp-darkstalkers"
+   ],
+   "arco": "arco-noite",
+   "lugar": "terra-l"
+  },
+  {
+   "id": "ev-pyron",
+   "titulo": "Pyron, senhor alienígena que coleciona mundos, volta à Terra com exércitos de robôs para conquistá-la",
+   "ordem": 12,
+   "era": "era-night-warriors",
+   "participantes": [
+    "pyron",
+    "huitzil"
+   ],
+   "causas": [
+    "ev-fusao"
+   ],
+   "gatilhos": [
+    "invasao",
+    "vilao-revela-plano"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-darkstalkers",
+    "hg101-darkstalkers"
+   ],
+   "arco": "arco-noite",
+   "lugar": "terra-l"
+  },
+  {
+   "id": "ev-huitzil",
+   "titulo": "Huitzil, drone de uma civilização maia, é reativado para avaliar as Américas e expurgar quem não é nativo",
+   "ordem": 13,
+   "era": "era-night-warriors",
+   "participantes": [
+    "huitzil"
+   ],
+   "causas": [
+    "ev-pyron"
+   ],
+   "gatilhos": [
+    "monstro-solto"
+   ],
+   "muda": [],
+   "fontes": [
+    "hg101-darkstalkers"
+   ],
+   "arco": "arco-noite",
+   "lugar": "terra-l"
+  },
+  {
+   "id": "ev-donovan",
+   "titulo": "Donovan, meio vampiro e monge, caça demônios com a espada viva Dhylec, acompanhado da órfã psíquica Anita",
+   "ordem": 14,
+   "era": "era-night-warriors",
+   "participantes": [
+    "donovan",
+    "anita"
+   ],
+   "causas": [
+    "ev-fusao"
+   ],
+   "gatilhos": [
+    "cacada-de-demonios",
+    "crianca-sob-cuidado"
+   ],
+   "muda": [],
+   "fontes": [
+    "hg101-darkstalkers"
+   ],
+   "arco": "arco-noite",
+   "lugar": "terra-l"
+  },
+  {
+   "id": "ev-hsien-ko",
+   "titulo": "Hsien-Ko luta contra o mal para melhorar a vida após a morte da mãe; a irmã gêmea Lin-Lin virou um talismã de papel",
+   "ordem": 15,
+   "era": "era-night-warriors",
+   "participantes": [
+    "hsien-ko",
+    "lin-lin"
+   ],
+   "causas": [
+    "ev-fusao"
+   ],
+   "gatilhos": [
+    "dever-contra-desejo",
+    "transformacao"
+   ],
+   "muda": [],
+   "fontes": [
+    "hg101-darkstalkers"
+   ],
+   "arco": "arco-noite"
+  },
+  {
+   "id": "ev-raptor",
+   "titulo": "Lord Raptor, músico zumbi reanimado por Ozom, o serve só até poder tomar o lugar dele; Le Malta espiona para Ozom",
+   "ordem": 16,
+   "era": "era-night-warriors",
+   "participantes": [
+    "lord-raptor",
+    "ozom",
+    "le-malta"
+   ],
+   "causas": [
+    "ev-fusao"
+   ],
+   "gatilhos": [
+    "pacto",
+    "espiao-no-grupo"
+   ],
+   "muda": [],
+   "fontes": [
+    "hg101-darkstalkers"
+   ],
+   "arco": "arco-noite"
+  },
+  {
+   "id": "ev-belial-morre",
+   "titulo": "entre o segundo e o terceiro jogo, Belial Aensland morre, e o vazio de poder abala o Makai",
+   "ordem": 20,
+   "era": "era-savior",
+   "participantes": [
+    "belial",
+    "morrigan"
+   ],
+   "causas": [
+    "ev-demitri-banido"
+   ],
+   "gatilhos": [
+    "lider-cai",
+    "colapso-da-ordem"
+   ],
+   "muda": [
+    {
+     "personagem": "belial",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "tvt-darkstalkers-outros",
+    "hg101-vampire-savior"
+   ],
+   "arco": "arco-majigen",
+   "lugar": "makai-c"
+  },
+  {
+   "id": "ev-ozom",
+   "titulo": "com Jedah destruído e Belial morto, Ozom vira mais ou menos o chefe do Makai, mas não por muito tempo",
+   "ordem": 21,
+   "era": "era-savior",
+   "participantes": [
+    "ozom"
+   ],
+   "causas": [
+    "ev-belial-morre",
+    "ev-jedah-cai"
+   ],
+   "gatilhos": [
+    "ascensao-ao-poder",
+    "golpe-de-estado"
+   ],
+   "muda": [],
+   "fontes": [
+    "tvt-darkstalkers-outros"
+   ],
+   "arco": "arco-majigen",
+   "lugar": "makai-c"
+  },
+  {
+   "id": "ev-jedah-volta",
+   "titulo": "Jedah Dohma, alto nobre morto antes da hora, volta e decide que a única forma de salvar o Makai é recriá-lo pela força",
+   "ordem": 22,
+   "era": "era-savior",
+   "participantes": [
+    "jedah"
+   ],
+   "causas": [
+    "ev-ozom"
+   ],
+   "gatilhos": [
+    "inimigo-volta",
+    "vilao-revela-plano"
+   ],
+   "muda": [
+    {
+     "personagem": "jedah",
+     "campo": "vivo",
+     "valor": true
+    }
+   ],
+   "fontes": [
+    "ww-darkstalkers-3",
+    "wp-darkstalkers"
+   ],
+   "arco": "arco-majigen",
+   "lugar": "makai-c"
+  },
+  {
+   "id": "ev-majigen",
+   "titulo": "Jedah cria o Majigen e puxa para ele as almas dos Darkstalkers, para nutrir o mundo novo e fundir todas num só ser",
+   "ordem": 23,
+   "era": "era-savior",
+   "participantes": [
+    "jedah",
+    "demitri",
+    "morrigan",
+    "felicia",
+    "talbain"
+   ],
+   "causas": [
+    "ev-jedah-volta"
+   ],
+   "gatilhos": [
+    "portal-para-outro-reino",
+    "alma-ceifada"
+   ],
+   "muda": [],
+   "fontes": [
+    "ww-darkstalkers-3",
+    "wp-darkstalkers"
+   ],
+   "arco": "arco-majigen",
+   "lugar": "majigen-l"
+  },
+  {
+   "id": "ev-lilith-solta",
+   "titulo": "Lilith ganha consciência e é libertada por Jedah em troca de servi-lo",
+   "ordem": 24,
+   "era": "era-savior",
+   "participantes": [
+    "lilith",
+    "jedah"
+   ],
+   "causas": [
+    "ev-majigen",
+    "ev-lilith"
+   ],
+   "gatilhos": [
+    "pacto",
+    "despertar-de-poder"
+   ],
+   "muda": [],
+   "fontes": [
+    "hg101-darkstalkers"
+   ],
+   "arco": "arco-majigen",
+   "lugar": "majigen-l"
+  },
+  {
+   "id": "ev-qbee",
+   "titulo": "a colmeia de Q-Bee ajuda Jedah a recolher almas em troca de se alimentar à vontade",
+   "ordem": 25,
+   "era": "era-savior",
+   "participantes": [
+    "q-bee",
+    "jedah"
+   ],
+   "causas": [
+    "ev-majigen"
+   ],
+   "gatilhos": [
+    "pacto",
+    "fome"
+   ],
+   "muda": [],
+   "fontes": [
+    "hg101-darkstalkers"
+   ],
+   "arco": "arco-majigen",
+   "lugar": "majigen-l"
+  },
+  {
+   "id": "ev-victor",
+   "titulo": "Victor entra no reino de Jedah em busca de um jeito de reviver a irmã Emily, que parou de funcionar",
+   "ordem": 26,
+   "era": "era-savior",
+   "participantes": [
+    "victor",
+    "emily"
+   ],
+   "causas": [
+    "ev-majigen"
+   ],
+   "gatilhos": [
+    "cura-encontrada",
+    "pedido-de-ajuda"
+   ],
+   "muda": [],
+   "fontes": [
+    "hg101-darkstalkers"
+   ],
+   "arco": "arco-majigen",
+   "lugar": "majigen-l"
+  },
+  {
+   "id": "ev-hannya",
+   "titulo": "Bishamon já se separou da armadura Hannya, mas ela ganha um corpo fantasma e volta a atacar no Majigen",
+   "ordem": 27,
+   "era": "era-savior",
+   "participantes": [
+    "bishamon",
+    "hannya"
+   ],
+   "causas": [
+    "ev-majigen"
+   ],
+   "gatilhos": [
+    "objeto-amaldicoado",
+    "monstro-solto"
+   ],
+   "muda": [],
+   "fontes": [
+    "hg101-darkstalkers"
+   ],
+   "arco": "arco-majigen",
+   "lugar": "majigen-l"
+  },
+  {
+   "id": "ev-cecil",
+   "titulo": "um defeito de programação faz Huitzil proteger Cecil, menino preso no Majigen, mas ele sai matando com o menino junto",
+   "ordem": 28,
+   "era": "era-savior",
+   "participantes": [
+    "huitzil",
+    "cecil"
+   ],
+   "causas": [
+    "ev-majigen"
+   ],
+   "gatilhos": [
+    "crianca-sob-cuidado",
+    "androide-com-sentimentos"
+   ],
+   "muda": [],
+   "fontes": [
+    "hg101-darkstalkers"
+   ],
+   "arco": "arco-majigen",
+   "lugar": "majigen-l"
+  },
+  {
+   "id": "ev-morrigan-lilith",
+   "titulo": "no final de Morrigan em Vampire Savior, ela se funde com Lilith e ganha o poder",
+   "ordem": 29,
+   "era": "era-savior",
+   "participantes": [
+    "morrigan",
+    "lilith"
+   ],
+   "causas": [
+    "ev-lilith-solta"
+   ],
+   "gatilhos": [
+    "nova-transformacao",
+    "reconciliacao"
+   ],
+   "muda": [],
+   "fontes": [
+    "hg101-darkstalkers"
+   ],
+   "arco": "arco-majigen",
+   "lugar": "majigen-l",
+   "incerto": true
+  },
+  {
+   "id": "ev-dee",
+   "titulo": "anos depois, Donovan abraçou o lado sombrio, Anita o deixou, e ele aparece como Dee, sem memória",
+   "ordem": 40,
+   "era": "era-depois",
+   "participantes": [
+    "dee",
+    "donovan",
+    "anita"
+   ],
+   "causas": [
+    "ev-donovan"
+   ],
+   "gatilhos": [
+    "virar-monstro",
+    "perda-de-memoria"
+   ],
+   "muda": [],
+   "fontes": [
+    "hg101-darkstalkers",
+    "wp-darkstalkers"
+   ],
+   "cont": "colecao"
+  }
+ ]
+}

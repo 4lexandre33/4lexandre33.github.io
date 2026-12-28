@@ -1,0 +1,27 @@
+{
+ "especies": [
+  {
+   "id": "humano",
+   "nome": "humano",
+   "fontes": [
+    "wp-baki"
+   ]
+  },
+  {
+   "id": "pre-historico",
+   "nome": "humano pré-histórico",
+   "descricao": "Pickle, homem do Jurássico revivido",
+   "fontes": [
+    "wp-baki"
+   ]
+  },
+  {
+   "id": "clone",
+   "nome": "clone",
+   "descricao": "Musashi, clonado de tecido da espinha",
+   "fontes": [
+    "anibase-musashi"
+   ]
+  }
+ ]
+}

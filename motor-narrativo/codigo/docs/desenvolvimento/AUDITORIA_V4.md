@@ -852,3 +852,28 @@ Módulos fora do caminho da geração (usados pela análise de texto do site, pe
 | CB-H03 | Relatório final de cobertura (níveis A, B, C e R) de todas as franquias, com as lacunas | undefined | concluida |
 | CB-H04 | Manual do autor atualizado: regras do mundo, grupos de franquias, quadrinhos, tokusatsu e livros | undefined | concluida |
 | CB-H05 | Encerrar o programa CB: IDs, dependências e evidências reconciliados, nenhuma afirmação sem fonte | undefined | concluida |
+| CC-A01 | Linha do tempo de jogos de luta: eventos na ordem da história, com o jogo de origem e o ano de lançamento, e a separação entre enredo canônico e finais de personagem não canônicos | undefined | concluida |
+| CC-D01 | Núcleo canônico de Street Fighter (jogos de luta (principal, de Street Fighter a Street Fighter 6, na ordem da história: Alpha, I, II, IV, V, III, 6), animes e filmes (Street Fighter II: The Animated Movie, Street Fighter II V, Alpha, os filmes live-action), série animada dos EUA e mangás) | undefined | concluida |
+| CC-D02 | Núcleo canônico de The King of Fighters (jogos de luta (principal, de KOF '94 a KOF XV, por sagas: Orochi, NESTS, Ash e a saga de Verse), spin-offs (Maximum Impact, KOF 2000 e Kyo), animes e mangás, ligações com Fatal Fury, Art of Fighting, Ikari Warriors e Psycho Soldier) | undefined | concluida |
+| CC-D03 | Núcleo canônico de Darkstalkers (jogos de luta (principal: Darkstalkers, Night Warriors, Vampire Savior e as revisões), o OVA Night Warriors, a série animada dos EUA, mangás e romances) | undefined | concluida |
+| CC-D04 | Núcleo canônico de Kenichi: O Discípulo Mais Forte da História (mangá de Syun Matsuena (principal, 61 volumes), anime de 2006 (divergente no fim), OVAs e o mangá anterior (Tatsujin Kenichi)) | undefined | concluida |
+| CC-D05 | Núcleo canônico de Baki (mangá de Keisuke Itagaki em sagas (principal: Grappler Baki, Baki, Hanma Baki, Baki-Dou, Baki Rahen e as seguintes), OVA de 1994, anime de 2001 e o da Netflix (2018 em diante), spin-offs e o encontro com Kengan Ashura) | undefined | concluida |
+| CC-E01 | Aprofundar Street Fighter: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | concluida |
+| CC-E02 | Aprofundar The King of Fighters: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | concluida |
+| CC-E03 | Aprofundar Darkstalkers: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | concluida |
+| CC-E04 | Aprofundar Kenichi: O Discípulo Mais Forte da História: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | concluida |
+| CC-E05 | Aprofundar Baki: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | concluida |
+| CC-F01 | Street Fighter: cada jogo principal na ordem da história, com enredo, elenco e o ano; Shadaloo, Satsui no Hado, o Hado e o Psycho Power; animes, filmes e mangás com a continuidade de cada um | undefined | concluida |
+| CC-F02 | The King of Fighters: as sagas com os torneios, os times de cada edição, os clãs (Kusanagi, Yagami, Yata), Orochi, NESTS, Those from the Past e Verse; ligação com Fatal Fury e Art of Fighting | undefined | concluida |
+| CC-F03 | Darkstalkers: os jogos com o enredo, as três casas nobres do Makai, as espécies de monstros do elenco e as adaptações (OVA, série dos EUA, mangás) | undefined | concluida |
+| CC-F04 | Kenichi: os mestres de Ryozanpaku e as artes de cada um, Yami (Um Golpe Nove Reis, Oito Punhos de Yami), Shinpaku e Ragnarok, os níveis de força e os estilos Sei e Dou; anime e mangá comparados | undefined | concluida |
+| CC-F05 | Baki: as sagas do mangá com os torneios e as lutas centrais, a família Hanma, os prisioneiros condenados, Pickle, Musashi, e os animes de cada saga | undefined | concluida |
+| CC-F06 | Mangá e anime nas cinco franquias: toda adaptação registrada como continuidade, com eventos próprios ou sem divergência registrada | undefined | concluida |
+| CC-G01 | Matriz de compatibilidade ampliada às cinco franquias, a partir das regras do mundo (ki, Hado, magia do Makai, artes marciais sem poder) | undefined | concluida |
+| CC-G02 | Gerar um capítulo de transmigração ou reencarnação em cada franquia nova | undefined | concluida |
+| CC-G03 | Demonstração: um lutador atravessa Street Fighter, Darkstalkers e Baki, com memória, inventário e técnicas convertidas pelas regras do mundo | undefined | concluida |
+| CC-H01 | Auditoria de amostra das cinco franquias contra as fontes citadas, por revisores separados | undefined | concluida |
+| CC-H02 | Consistência temporal e de estado em todas as franquias | undefined | concluida |
+| CC-H03 | Relatório final de cobertura (níveis A, B, C e R) das cinco franquias, com as lacunas | undefined | concluida |
+| CC-H04 | Manual do autor atualizado: jogos de luta e mangás de artes marciais | undefined | concluida |
+| CC-H05 | Encerrar o programa CC: IDs, dependências e evidências reconciliados, nenhuma afirmação sem fonte | undefined | concluida |

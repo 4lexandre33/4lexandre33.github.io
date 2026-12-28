@@ -1,0 +1,27 @@
+{
+ "sistemas": [
+  {
+   "id": "artes-marciais",
+   "nome": "artes marciais e ki",
+   "recurso": "treino, técnica e espírito",
+   "regras": [
+    "os mestres de Ryozanpaku ensinam caratê, muay thai, armas, jujutsu e kenpo chinês",
+    "Kenichi junta as técnicas de todos os mestres num estilo só",
+    "o Seikuken é a esfera de defesa do lutador"
+   ],
+   "limites": [
+    "o Dou e o Sei mal controlados destroem o corpo, como o de Odin"
+   ],
+   "niveis": [
+    "discípulo",
+    "expert",
+    "mestre"
+   ],
+   "fontes": [
+    "wp-kenichi",
+    "wp-kenichi-episodios",
+    "wp-kenichi-personagens"
+   ]
+  }
+ ]
+}

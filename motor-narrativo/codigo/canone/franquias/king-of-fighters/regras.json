@@ -1,0 +1,107 @@
+{
+ "regras": [
+  {
+   "id": "sobrenatural",
+   "resposta": "sim: clãs com poder sobre o fogo, a serpente Orochi, entidades de almas como Verse e a deusa Otoma=Raga",
+   "fontes": [
+    "wp-kof-personagens",
+    "tvt-kof-resumo",
+    "tvt-kof-xv"
+   ]
+  },
+  {
+   "id": "fonte-do-poder",
+   "resposta": "o sangue: os clãs Kusanagi, Yagami e Yata herdam poderes ligados aos Tesouros Sagrados; o sangue de Orochi dá o Riot of the Blood; a NESTS cria poderes por DNA",
+   "fontes": [
+    "wp-kof-personagens",
+    "tvt-kof-resumo"
+   ],
+   "sistemas": [
+    "chamas"
+   ]
+  },
+  {
+   "id": "aquisicao",
+   "resposta": "por herança de clã, por alteração genética da NESTS (o DNA de Kyo em K' e Krizalid) ou por fragmento de uma entidade, como Shun'ei com Verse",
+   "fontes": [
+    "wp-kof-personagens",
+    "tvt-kof-resumo"
+   ],
+   "sistemas": [
+    "chamas"
+   ]
+  },
+  {
+   "id": "custo",
+   "resposta": "o pacto dos Yagami mata cedo os herdeiros e as mulheres no parto; o Riot of the Blood tira a razão; Rugal morre ao tomar o poder de Orochi sem o sangue",
+   "fontes": [
+    "tvt-kof-resumo"
+   ],
+   "sistemas": [
+    "chamas"
+   ]
+  },
+  {
+   "id": "limites",
+   "resposta": "o selo de Orochi depende dos três herdeiros juntos; Orochi não se mantém sem um hospedeiro",
+   "fontes": [
+    "tvt-kof-resumo",
+    "fandom-snk-nova-era"
+   ]
+  },
+  {
+   "id": "quem-pode",
+   "resposta": "herdeiros dos clãs, descendentes de Orochi, clones e experimentos da NESTS e lutadores treinados",
+   "fontes": [
+    "wp-kof-personagens",
+    "tvt-kof-resumo"
+   ]
+  },
+  {
+   "id": "heranca",
+   "resposta": "os poderes passam de pai para filho nos clãs, como de Saisyu para Kyo; a linhagem de Saiki chega a Ash",
+   "fontes": [
+    "wp-kof-personagens",
+    "tvt-kof-resumo"
+   ]
+  },
+  {
+   "id": "tecnologia",
+   "resposta": "alta: porta-aviões de Rugal, a estação espacial e o canhão da NESTS, clones e ciborgues como Maxima",
+   "fontes": [
+    "tvt-kof-resumo"
+   ]
+  },
+  {
+   "id": "morte",
+   "resposta": "os mortos podem voltar: depois da queda de Verse, lutadores ressuscitam; a alma de Ash estava presa em Verse, e Kukri o encontra depois nos montes Cárpatos",
+   "fontes": [
+    "fandom-snk-nova-era"
+   ]
+  },
+  {
+   "id": "tempo-e-dimensoes",
+   "resposta": "Saiki controla o tempo e abre um portal para o passado; Ash é apagado da história; Re Verse leva os lutadores para outro mundo",
+   "fontes": [
+    "tvt-kof-resumo",
+    "fandom-snk-nova-era"
+   ]
+  },
+  {
+   "id": "divindades",
+   "resposta": "Otoma=Raga, deusa que guarda o Cadinho das Almas; Igniz quer virar deus",
+   "fontes": [
+    "tvt-kof-xv",
+    "tvt-kof-resumo"
+   ]
+  },
+  {
+   "id": "especies",
+   "resposta": "humanos, a serpente Orochi e seus servos, clones da NESTS e entidades de almas",
+   "fontes": [
+    "wp-kof-personagens",
+    "fandom-snk-nova-era"
+   ]
+  }
+ ]
+}

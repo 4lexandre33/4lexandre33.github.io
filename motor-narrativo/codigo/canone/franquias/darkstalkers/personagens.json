@@ -1,0 +1,712 @@
+{
+ "personagens": [
+  {
+   "id": "demitri",
+   "nome": "Demitri Maximoff",
+   "papel": "protagonista",
+   "especie": "vampiro",
+   "afiliacoes": [
+    {
+     "org": "maximoff"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "hg101-darkstalkers",
+    "wp-darkstalkers",
+    "sw-darkstalkers-historia"
+   ],
+   "tracos": [
+    "vampiro banido depois de perder para Belial",
+    "organiza o primeiro torneio"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "morrigan",
+   "nome": "Morrigan Aensland",
+   "papel": "rival",
+   "especie": "sucubo",
+   "afiliacoes": [
+    {
+     "org": "aensland"
+    }
+   ],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "pai adotivo",
+     "id": "belial"
+    }
+   ],
+   "fontes": [
+    "wp-darkstalkers",
+    "sw-darkstalkers-historia"
+   ],
+   "tracos": [
+    "súcubo de classe S que prefere a diversão ao dever"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "lilith",
+   "nome": "Lilith Aensland",
+   "papel": "neutra",
+   "especie": "sucubo",
+   "afiliacoes": [
+    {
+     "org": "aensland"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-darkstalkers",
+    "hg101-darkstalkers"
+   ],
+   "tracos": [
+    "parte do poder de Morrigan separada por Belial"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "belial",
+   "nome": "Belial Aensland",
+   "papel": "neutro",
+   "especie": "demonio-nobre",
+   "afiliacoes": [
+    {
+     "org": "aensland"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Scalephoton",
+     "sistema": "makai"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "sw-darkstalkers-historia",
+    "tvt-darkstalkers-outros"
+   ],
+   "tracos": [
+    "rei demônio de quatro braços, o mais forte do Makai"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "jedah",
+   "nome": "Jedah Dohma",
+   "papel": "antagonista",
+   "especie": "demonio-nobre",
+   "afiliacoes": [
+    {
+     "org": "dohma"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-darkstalkers",
+    "hg101-darkstalkers",
+    "ww-darkstalkers-3"
+   ],
+   "tracos": [
+    "quer fundir todas as almas num só ser",
+    "cria o Majigen"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "galnan",
+   "nome": "Galnan Voshtal",
+   "papel": "neutro",
+   "especie": "demonio-nobre",
+   "afiliacoes": [
+    {
+     "org": "voshtal"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "sw-darkstalkers-historia"
+   ],
+   "tracos": [
+    "o \"Cérebro do Makai\", morto aos cerca de 32 mil anos"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "ozom",
+   "nome": "Ozom",
+   "papel": "vilão",
+   "especie": "demonio-nobre",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "sw-darkstalkers-historia",
+    "tvt-darkstalkers-outros"
+   ],
+   "tracos": [
+    "autoproclamado imperador do Makai, de classe A+"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "persimmon",
+   "nome": "Persimmon de Lepe",
+   "papel": "neutro",
+   "especie": "demonio-nobre",
+   "afiliacoes": [
+    {
+     "org": "lepe"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "sw-darkstalkers-historia"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "gregorio",
+   "nome": "Gregorio Hartland",
+   "papel": "neutro",
+   "especie": "demonio-nobre",
+   "afiliacoes": [
+    {
+     "org": "hartland"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "sw-darkstalkers-historia"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "mejina",
+   "nome": "Mejina",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "hartland"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "sw-darkstalkers-historia"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "xell",
+   "nome": "Xell Kreutz",
+   "papel": "neutro",
+   "especie": "demonio-nobre",
+   "afiliacoes": [
+    {
+     "org": "kreutz"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "sw-darkstalkers-historia"
+   ],
+   "tracos": [
+    "dragão alado"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "taurus",
+   "nome": "Taurus Drey",
+   "papel": "neutro",
+   "especie": "demonio-nobre",
+   "afiliacoes": [
+    {
+     "org": "drey"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "sw-darkstalkers-historia"
+   ],
+   "tracos": [
+    "colecionador que teve Hannya e Kien"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "sierra",
+   "nome": "Sierra do Gilman",
+   "papel": "neutra",
+   "especie": "demonio-nobre",
+   "afiliacoes": [
+    {
+     "org": "gilman"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "sw-darkstalkers-historia"
+   ],
+   "tracos": [
+    "filósofa que fala 78 línguas"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "ed-funechika",
+   "nome": "Ed Funechika",
+   "papel": "neutro",
+   "especie": "demonio-nobre",
+   "afiliacoes": [
+    {
+     "org": "funechika"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "sw-darkstalkers-historia"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "zeruru",
+   "nome": "Zeruru Aensland",
+   "papel": "neutro",
+   "especie": "demonio-nobre",
+   "afiliacoes": [
+    {
+     "org": "aensland"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "sw-darkstalkers-historia"
+   ],
+   "tracos": [
+    "primeiro imperador do Makai"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "talbain",
+   "nome": "Jon Talbain (Gallon)",
+   "papel": "neutro",
+   "especie": "lobisomem",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "caratê",
+     "sistema": "makai"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "hg101-darkstalkers",
+    "wp-darkstalkers"
+   ],
+   "tracos": [
+    "procura a cura da maldição"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "anakaris",
+   "nome": "Anakaris",
+   "papel": "neutro",
+   "especie": "mumia",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "hg101-darkstalkers",
+    "wp-darkstalkers"
+   ],
+   "tracos": [
+    "faraó revivido depois de 5 mil anos"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "felicia",
+   "nome": "Felicia",
+   "papel": "neutra",
+   "especie": "homem-gato",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-darkstalkers",
+    "hg101-darkstalkers"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "victor",
+   "nome": "Victor von Gerdenheim",
+   "papel": "neutro",
+   "especie": "criatura-artificial",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "irmã",
+     "id": "emily"
+    },
+    {
+     "rel": "criador",
+     "id": "schloss"
+    }
+   ],
+   "fontes": [
+    "hg101-darkstalkers"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "emily",
+   "nome": "Emily",
+   "papel": "neutra",
+   "especie": "criatura-artificial",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "irmão",
+     "id": "victor"
+    }
+   ],
+   "fontes": [
+    "hg101-darkstalkers"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "schloss",
+   "nome": "Schloss von Gerdenheim",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "hg101-darkstalkers"
+   ],
+   "tracos": [
+    "criador de Victor"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "bishamon",
+   "nome": "Bishamon",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "hg101-darkstalkers",
+    "wp-darkstalkers"
+   ],
+   "tracos": [
+    "samurai amaldiçoado pela armadura Hannya"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "hannya",
+   "nome": "Hannya",
+   "papel": "vilão",
+   "especie": "demonio-nobre",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "hg101-darkstalkers"
+   ],
+   "tracos": [
+    "a armadura amaldiçoada que ganha corpo fantasma"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "lord-raptor",
+   "nome": "Lord Raptor (Zabel Zarock)",
+   "papel": "vilão",
+   "especie": "zumbi",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "hg101-darkstalkers",
+    "wp-darkstalkers"
+   ],
+   "tracos": [
+    "zumbi reanimado por Ozom",
+    "músico de rock australiano"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "le-malta",
+   "nome": "Le Malta",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "hg101-darkstalkers"
+   ],
+   "tracos": [
+    "companheira de Raptor e espiã de Ozom"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "rikuo",
+   "nome": "Rikuo (Aulbath)",
+   "papel": "neutro",
+   "especie": "tritao",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "hg101-darkstalkers",
+    "wp-darkstalkers"
+   ],
+   "tracos": [
+    "procura uma companheira para continuar a espécie"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "sasquatch",
+   "nome": "Sasquatch",
+   "papel": "neutro",
+   "especie": "yeti",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "gelo",
+     "sistema": "makai"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "hg101-darkstalkers",
+    "wp-darkstalkers"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "huitzil",
+   "nome": "Huitzil (Phobos)",
+   "papel": "neutro",
+   "especie": "robo",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "hg101-darkstalkers",
+    "wp-darkstalkers"
+   ],
+   "tracos": [
+    "drone maia reativado"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "cecil",
+   "nome": "Cecil",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "hg101-darkstalkers"
+   ],
+   "tracos": [
+    "menino preso no Majigen"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "pyron",
+   "nome": "Pyron",
+   "papel": "antagonista",
+   "especie": "alienigena",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "hg101-darkstalkers",
+    "wp-darkstalkers"
+   ],
+   "tracos": [
+    "entidade cósmica que coleciona mundos"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "donovan",
+   "nome": "Donovan Baine",
+   "papel": "aliado",
+   "especie": "dampiro",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "espada viva Dhylec",
+     "sistema": "makai"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "hg101-darkstalkers",
+    "wp-darkstalkers"
+   ],
+   "tracos": [
+    "caçador de demônios e monge budista"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "anita",
+   "nome": "Anita",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "poderes psíquicos",
+     "sistema": "makai"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "hg101-darkstalkers",
+    "tvt-darkstalkers-outros"
+   ],
+   "tracos": [
+    "órfã que viaja com Donovan; Jedah a teme"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "dee",
+   "nome": "Dee",
+   "papel": "neutro",
+   "especie": "dampiro",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "hg101-darkstalkers",
+    "wp-darkstalkers"
+   ],
+   "tracos": [
+    "Donovan anos depois, entregue ao lado sombrio"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "hsien-ko",
+   "nome": "Hsien-Ko (Lei-Lei)",
+   "papel": "aliada",
+   "especie": "jiangshi",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "irmã",
+     "id": "lin-lin"
+    }
+   ],
+   "fontes": [
+    "hg101-darkstalkers",
+    "wp-darkstalkers"
+   ],
+   "tracos": [
+    "morta-viva chinesa do século XVIII"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "lin-lin",
+   "nome": "Lin-Lin",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "irmã",
+     "id": "hsien-ko"
+    }
+   ],
+   "fontes": [
+    "hg101-darkstalkers"
+   ],
+   "tracos": [
+    "virou um talismã de papel"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "q-bee",
+   "nome": "Q-Bee",
+   "papel": "neutra",
+   "especie": "abelha-das-almas",
+   "afiliacoes": [
+    {
+     "org": "soul-bees"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "hg101-darkstalkers",
+    "wp-darkstalkers"
+   ],
+   "tracos": [
+    "rainha das Soul Bees"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "bb-hood",
+   "nome": "B.B. Hood (Bulleta)",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "hg101-darkstalkers",
+    "wp-darkstalkers"
+   ],
+   "tracos": [
+    "caça demônios por dinheiro"
+   ],
+   "genero": "f"
+  }
+ ]
+}

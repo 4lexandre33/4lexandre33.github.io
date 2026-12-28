@@ -1,0 +1,358 @@
+{
+ "formato": 1,
+ "descricao": "as sagas do mangá com anos, volumes, enredo e lutas, a família Hanma, os condenados, Pickle, Musashi e os animes de cada saga",
+ "fontes": [
+  {
+   "id": "wp-baki",
+   "titulo": "Baki the Grappler — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Baki_the_Grappler"
+  },
+  {
+   "id": "wp-baki-personagens",
+   "titulo": "List of Baki the Grappler characters — Surf Wiki (espelho da Wikipedia)",
+   "url": "https://www.doc.surf/wiki/list-of-baki-the-grappler-characters"
+  },
+  {
+   "id": "wp-baki-personagens-arquivo",
+   "titulo": "List of Baki the Grappler characters — Wikipedia (cópia arquivada)",
+   "url": "https://ipfs.aleph.im/ipfs/QmXoypizjW3WknFiJnKLwHCnL72vedxjQkDDP1mXWo6uco/wiki/List_of_Baki_the_Grappler_characters.html"
+  },
+  {
+   "id": "anibase-musashi",
+   "titulo": "Musashi Miyamoto — Anibase",
+   "url": "https://anibase.net/en/character/1JvjX/Musashi-Miyamoto"
+  },
+  {
+   "id": "fandom-baki-musashi",
+   "titulo": "Musashi Miyamoto — Baki Wiki",
+   "url": "https://baki.fandom.com/wiki/File:Musashi_vs_Retsu.jpg"
+  },
+  {
+   "id": "cinemaholic-retsu",
+   "titulo": "Baki-Dou: Retsu dead? — The Cinemaholic",
+   "url": "https://thecinemaholic.com/baki-dou-retsu-dead"
+  },
+  {
+   "id": "cinemaholic-baki-dou",
+   "titulo": "Baki-Dou The Invincible Samurai Ending Explained — The Cinemaholic",
+   "url": "https://thecinemaholic.com/baki-dou-ending-explained"
+  },
+  {
+   "id": "observatorio-baki-dou",
+   "titulo": "Baki-Dou: O Samurai Invencível – Parte 2, final explicado — Observatório do Cinema",
+   "url": "https://observatoriodocinema.com.br/animes/baki-dou-o-samurai-invencivel-parte-2-final-explicado/"
+  }
+ ],
+ "sagas": [
+  {
+   "ordem": 1,
+   "titulo": "Grappler Baki",
+   "anos": "1991–1999",
+   "volumes": 42,
+   "enredo": [
+    {
+     "id": "ev-campeao",
+     "titulo": "Baki, adolescente, entra nas lutas ilegais e vira campeão da arena sob o Tokyo Dome, mantida por Tokugawa"
+    },
+    {
+     "id": "ev-max-1",
+     "titulo": "no Torneio Máximo, Baki vence Andreas Regan, Zulu e Kanji Igari"
+    },
+    {
+     "id": "ev-max-shibukawa",
+     "titulo": "Goki Shibukawa vence Doppo Orochi, e depois Jack vence Shibukawa"
+    },
+    {
+     "id": "ev-max-retsu",
+     "titulo": "Retsu Kaioh vence Katsumi Orochi; na semifinal, Baki vence Retsu"
+    },
+    {
+     "id": "ev-max-final",
+     "titulo": "na final do Torneio Máximo, Baki vence o meio-irmão Jack, outro filho de Yujiro"
+    }
+   ],
+   "animes": [
+    "ova-1994",
+    "anime-2001"
+   ],
+   "fontes": [
+    "wp-baki"
+   ]
+  },
+  {
+   "ordem": 2,
+   "titulo": "Baki (New Grappler Baki)",
+   "anos": "1999–2005",
+   "volumes": 31,
+   "enredo": [
+    {
+     "id": "ev-fuga",
+     "titulo": "cinco condenados à morte — Dorian, Hector Doyle, Sikorsky, Spec e o envenenador Ryuko Yanagi — fogem e vão a Tóquio para \"conhecer a derrota\""
+    },
+    {
+     "id": "ev-dorian",
+     "titulo": "Dorian corta a mão de Doppo com um arame e depois explode parte do rosto dele; Retsu vence Dorian e o deixa incapacitado"
+    },
+    {
+     "id": "ev-spec",
+     "titulo": "Spec luta duas vezes com Hanayama; na segunda, tem a garganta arrancada e morre"
+    },
+    {
+     "id": "ev-doyle",
+     "titulo": "Hector Doyle enfrenta Shinogi, Katsumi, Retsu e Doppo; Yanagi o cega, e Biscuit Oliva o captura"
+    },
+    {
+     "id": "ev-sikorsky",
+     "titulo": "Gaia vence Sikorsky na arena e o obriga a desistir"
+    },
+    {
+     "id": "ev-yanagi",
+     "titulo": "Yanagi envenena Baki; Izo Motobe o enfrenta e corta a mão venenosa dele"
+    },
+    {
+     "id": "ev-raitai",
+     "titulo": "envenenado, Baki vai à China para o Grande Raitai; Kaku Kaioh transforma o torneio em China contra Japão e EUA, e Yujiro vence Ryu Kaioh e empata com Kaku, que lhe dá o título de Kaioh"
+    },
+    {
+     "id": "ev-alai",
+     "titulo": "Mohammad Alai Jr. desafia Baki por causa de Kozue; Baki pede revanche ao pai, e Yujiro diz que ele já serve como presa"
+    }
+   ],
+   "animes": [
+    "netflix"
+   ],
+   "fontes": [
+    "wp-baki"
+   ]
+  },
+  {
+   "ordem": 3,
+   "titulo": "Hanma Baki",
+   "anos": "2005–2012",
+   "volumes": 37,
+   "enredo": [
+    {
+     "id": "ev-bosch",
+     "titulo": "Baki sequestra George W. Bosch para entrar na prisão do Arizona, onde está Biscuit Oliva, e conhece Jun Guevara"
+    },
+    {
+     "id": "ev-oliva-guevara",
+     "titulo": "Oliva vence Jun Guevara na prisão do Arizona; depois ele e Baki lutam"
+    },
+    {
+     "id": "ev-pickle",
+     "titulo": "Pickle, homem do Jurássico revivido, começa a comer quem derrota; ele arranca parte da mandíbula de Jack, toma o braço direito de Katsumi e a perna de Retsu"
+    },
+    {
+     "id": "ev-pai-filho",
+     "titulo": "Baki e Yujiro lutam a noite inteira em Shinjuku; a luta termina empatada, com respeito mútuo"
+    }
+   ],
+   "animes": [
+    "netflix",
+    "kengan"
+   ],
+   "fontes": [
+    "wp-baki"
+   ]
+  },
+  {
+   "ordem": 4,
+   "titulo": "Baki-Dou",
+   "anos": "2014–2018",
+   "volumes": 22,
+   "enredo": [
+    {
+     "id": "ev-musashi",
+     "titulo": "depois da luta de pai e filho, o tédio toma conta; Tokugawa clona Musashi Miyamoto de tecido da espinha, e a irmã Sabuko põe a alma dele no clone"
+    },
+    {
+     "id": "ev-retsu",
+     "titulo": "Musashi mata Retsu Kaioh, e Tokugawa começa a questionar o que fez"
+    },
+    {
+     "id": "ev-musashi-fim",
+     "titulo": "Baki enfrenta Musashi; depois, Sabuko liberta a alma dele, e o corpo do clone fica guardado no laboratório"
+    }
+   ],
+   "animes": [
+    "netflix"
+   ],
+   "fontes": [
+    "wp-baki"
+   ]
+  },
+  {
+   "ordem": 5,
+   "titulo": "Bakidou",
+   "anos": "2018–2023",
+   "volumes": 17,
+   "enredo": [
+    {
+     "id": "ev-sukune",
+     "titulo": "Nomi no Sukune II, descendente do fundador do sumô, entra na arena; o ex-yokozuna Kinryuzan recruta lutadores de sumô contra Baki e os veteranos"
+    }
+   ],
+   "animes": [],
+   "fontes": [
+    "wp-baki"
+   ]
+  },
+  {
+   "ordem": 6,
+   "titulo": "Baki Rahen",
+   "anos": "2023–",
+   "volumes": null,
+   "enredo": [
+    {
+     "id": "ev-rahen",
+     "titulo": "Jack Hanma desafia quase todo o elenco, cria a própria arte, o Goudou, e busca a revanche com Pickle"
+    }
+   ],
+   "animes": [],
+   "fontes": [
+    "wp-baki"
+   ]
+  }
+ ],
+ "familiaHanma": [
+  {
+   "nome": "Baki Hanma",
+   "fontes": [
+    "wp-baki",
+    "wp-baki-personagens"
+   ]
+  },
+  {
+   "nome": "Yujiro Hanma",
+   "fontes": [
+    "wp-baki-personagens",
+    "wp-baki"
+   ]
+  },
+  {
+   "nome": "Jack Hanma",
+   "fontes": [
+    "wp-baki-personagens",
+    "wp-baki"
+   ]
+  },
+  {
+   "nome": "Yuichiro Hanma",
+   "fontes": [
+    "wp-baki-personagens"
+   ]
+  },
+  {
+   "nome": "Emi Akezawa",
+   "fontes": [
+    "wp-baki-personagens",
+    "wp-baki"
+   ]
+  }
+ ],
+ "condenados": [
+  {
+   "nome": "Dorian",
+   "fontes": [
+    "wp-baki-personagens",
+    "wp-baki-personagens-arquivo",
+    "wp-baki"
+   ]
+  },
+  {
+   "nome": "Hector Doyle",
+   "fontes": [
+    "wp-baki-personagens",
+    "wp-baki-personagens-arquivo",
+    "wp-baki"
+   ]
+  },
+  {
+   "nome": "Sikorsky",
+   "fontes": [
+    "wp-baki-personagens",
+    "wp-baki-personagens-arquivo",
+    "wp-baki"
+   ]
+  },
+  {
+   "nome": "Spec",
+   "fontes": [
+    "wp-baki-personagens",
+    "wp-baki-personagens-arquivo",
+    "wp-baki"
+   ]
+  },
+  {
+   "nome": "Ryuko Yanagi",
+   "fontes": [
+    "wp-baki-personagens",
+    "wp-baki-personagens-arquivo",
+    "wp-baki"
+   ]
+  }
+ ],
+ "adaptacoes": [
+  {
+   "titulo": "Grappler Baki: The Ultimate Fighter (OVA)",
+   "tipo": "anime",
+   "anos": "1994",
+   "cont": "ova-1994",
+   "canonicidade": "secundaria",
+   "eventosProprios": [],
+   "semDivergencia": {
+    "fonte": "wp-baki",
+    "nota": "a fonte diz que adapta o começo, o arco do torneio de caratê"
+   }
+  },
+  {
+   "titulo": "Grappler Baki (anime de 2001)",
+   "tipo": "anime",
+   "anos": "2001",
+   "cont": "anime-2001",
+   "canonicidade": "secundaria",
+   "eventosProprios": [],
+   "semDivergencia": {
+    "fonte": "wp-baki",
+    "nota": "a fonte só registra as duas temporadas"
+   }
+  },
+  {
+   "titulo": "Baki, Hanma Baki e Baki-Dou (Netflix)",
+   "tipo": "anime",
+   "anos": "2018–2026",
+   "cont": "netflix",
+   "canonicidade": "secundaria",
+   "eventosProprios": [],
+   "semDivergencia": {
+    "fonte": "wp-baki",
+    "nota": "a fonte registra as temporadas que adaptam cada saga, sem divergências"
+   }
+  },
+  {
+   "titulo": "Baki Hanma vs. Kengan Ashura",
+   "tipo": "anime",
+   "anos": "2024",
+   "cont": "kengan",
+   "canonicidade": "secundaria",
+   "eventosProprios": [],
+   "semDivergencia": {
+    "fonte": "wp-baki",
+    "nota": "encontro de duas franquias, fora da linha do mangá"
+   }
+  },
+  {
+   "titulo": "spin-offs (Gaiden, Scarface, Pickle, Retsu Kaioh em outro mundo e outros)",
+   "tipo": "manga",
+   "anos": null,
+   "cont": "spinoffs",
+   "canonicidade": "secundaria",
+   "eventosProprios": [],
+   "semDivergencia": {
+    "fonte": "wp-baki",
+    "nota": "histórias paralelas registradas só pela publicação"
+   }
+  }
+ ]
+}

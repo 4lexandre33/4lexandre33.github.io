@@ -1,0 +1,60 @@
+{
+ "lugares": [
+  {
+   "id": "ryozanpaku-l",
+   "nome": "dojo Ryozanpaku",
+   "fontes": [
+    "wp-kenichi"
+   ]
+  },
+  {
+   "id": "escola",
+   "nome": "escola de Kenichi",
+   "fontes": [
+    "wp-kenichi"
+   ]
+  },
+  {
+   "id": "ilha-dofd",
+   "nome": "ilha do torneio D of D",
+   "fontes": [
+    "fandom-kenichi-kensei"
+   ]
+  },
+  {
+   "id": "okinawa",
+   "nome": "base dos EUA em Okinawa",
+   "fontes": [
+    "fandom-kenichi-kensei"
+   ]
+  },
+  {
+   "id": "baia-toquio",
+   "nome": "docas da baía de Tóquio",
+   "fontes": [
+    "fandom-kenichi-kensei"
+   ]
+  },
+  {
+   "id": "castelo-titan",
+   "nome": "castelo da base de Yami",
+   "fontes": [
+    "fandom-kenichi-kensei"
+   ]
+  },
+  {
+   "id": "vale-escuro",
+   "nome": "Vale Escuro",
+   "fontes": [
+    "wp-kenichi-episodios"
+   ]
+  },
+  {
+   "id": "navio",
+   "nome": "navio de cruzeiro",
+   "fontes": [
+    "fandom-kenichi-kensei"
+   ]
+  }
+ ]
+}

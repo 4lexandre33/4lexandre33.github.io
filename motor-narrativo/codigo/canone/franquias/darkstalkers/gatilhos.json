@@ -1,0 +1,110 @@
+{
+ "gatilhos": [
+  {
+   "id": "darkstalkers:noite-em-disputa",
+   "nivel": 3,
+   "universo": "darkstalkers",
+   "nome": "a noite em disputa",
+   "def": "quando o mundo dos demônios encosta no nosso, os monstros mais fortes lutam para decidir quem governa a noite",
+   "pais": [
+    "torneio",
+    "portal-para-outro-reino"
+   ],
+   "exemplos": [
+    "ev-fusao",
+    "ev-torneio"
+   ],
+   "fontes": [
+    "hg101-darkstalkers"
+   ]
+  },
+  {
+   "id": "darkstalkers:nobre-banido",
+   "nivel": 3,
+   "universo": "darkstalkers",
+   "nome": "o nobre banido",
+   "def": "um nobre derrotado pelo rei passa um século no mundo humano juntando forças para voltar",
+   "pais": [
+    "exilio",
+    "juramento-de-vinganca"
+   ],
+   "exemplos": [
+    "ev-demitri-banido"
+   ],
+   "fontes": [
+    "hg101-darkstalkers"
+   ]
+  },
+  {
+   "id": "darkstalkers:vazio-do-trono",
+   "nivel": 3,
+   "universo": "darkstalkers",
+   "nome": "o vazio do trono",
+   "def": "a morte do rei mais forte deixa o mundo demoníaco sem dono, e cada nobre tenta ocupar o lugar",
+   "pais": [
+    "lider-cai",
+    "eleicao-ou-sucessao"
+   ],
+   "exemplos": [
+    "ev-belial-morre",
+    "ev-ozom"
+   ],
+   "fontes": [
+    "hg101-darkstalkers"
+   ]
+  },
+  {
+   "id": "darkstalkers:mundo-de-almas",
+   "nivel": 3,
+   "universo": "darkstalkers",
+   "nome": "o mundo feito de almas",
+   "def": "um salvador sombrio quer refazer o mundo fundindo as almas de todos num só ser",
+   "pais": [
+    "alma-ceifada",
+    "vilao-revela-plano"
+   ],
+   "exemplos": [
+    "ev-majigen"
+   ],
+   "fontes": [
+    "hg101-darkstalkers"
+   ]
+  },
+  {
+   "id": "darkstalkers:cacador-meio-monstro",
+   "nivel": 3,
+   "universo": "darkstalkers",
+   "nome": "o caçador meio monstro",
+   "def": "quem caça demônios tem o sangue deles e luta para não virar o que persegue",
+   "pais": [
+    "identidade-dupla",
+    "virar-monstro"
+   ],
+   "exemplos": [
+    "ev-donovan",
+    "ev-dee"
+   ],
+   "fontes": [
+    "hg101-darkstalkers"
+   ]
+  },
+  {
+   "id": "darkstalkers:metade-separada",
+   "nivel": 3,
+   "universo": "darkstalkers",
+   "nome": "a metade separada",
+   "def": "um pedaço do poder de alguém, cortado na infância, ganha vontade própria e quer voltar a ser inteiro",
+   "pais": [
+    "poder-selado-dentro",
+    "segredo-de-familia"
+   ],
+   "exemplos": [
+    "ev-lilith",
+    "ev-lilith-solta"
+   ],
+   "fontes": [
+    "hg101-darkstalkers"
+   ]
+  }
+ ]
+}

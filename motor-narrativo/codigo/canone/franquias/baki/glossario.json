@@ -1,0 +1,283 @@
+{
+ "termos": [
+  {
+   "id": "arena-t",
+   "termo": "arena subterrânea",
+   "original": "underground arena",
+   "def": "a arena sem regras sob o Tokyo Dome",
+   "fontes": [
+    "wp-baki"
+   ]
+  },
+  {
+   "id": "torneio-maximo",
+   "termo": "Torneio Máximo",
+   "original": "Maximum Tournament",
+   "def": "o grande torneio da primeira série",
+   "fontes": [
+    "wp-baki"
+   ]
+  },
+  {
+   "id": "raitai",
+   "termo": "Grande Raitai",
+   "original": "Great Raitai Tournament",
+   "def": "o torneio na China",
+   "fontes": [
+    "wp-baki"
+   ]
+  },
+  {
+   "id": "kaioh-t",
+   "termo": "Kaioh",
+   "original": "Kaioh",
+   "def": "título dos Reis do Mar do kenpo chinês",
+   "fontes": [
+    "wp-baki-personagens"
+   ]
+  },
+  {
+   "id": "ogro",
+   "termo": "Ogro",
+   "original": "Ogre",
+   "def": "o apelido de Yujiro",
+   "fontes": [
+    "wp-baki-personagens"
+   ]
+  },
+  {
+   "id": "goudou",
+   "termo": "Goudou",
+   "original": "Goudou",
+   "def": "a arte criada por Jack em Baki Rahen",
+   "fontes": [
+    "wp-baki"
+   ]
+  },
+  {
+   "id": "niten",
+   "termo": "Niten Ichi-ryu",
+   "original": "Niten Ichi-ryū",
+   "def": "a escola de Musashi",
+   "fontes": [
+    "anibase-musashi"
+   ]
+  },
+  {
+   "id": "shinshinkai-t",
+   "termo": "Shinshinkai",
+   "original": "Shinshinkai",
+   "def": "o dojo de caratê de Doppo",
+   "fontes": [
+    "wp-baki-personagens"
+   ]
+  },
+  {
+   "id": "condenados-t",
+   "termo": "condenados à morte",
+   "original": "death row convicts",
+   "def": "os cinco fugitivos da segunda série",
+   "fontes": [
+    "wp-baki"
+   ]
+  },
+  {
+   "id": "presa",
+   "termo": "presa",
+   "original": "prey",
+   "def": "o que Yujiro chama Baki quando aceita a revanche",
+   "fontes": [
+    "wp-baki"
+   ]
+  },
+  {
+   "id": "sopa-misso",
+   "termo": "sopa de missô imaginária",
+   "original": "imaginary miso soup",
+   "def": "o gesto que encerra a luta de pai e filho",
+   "fontes": [
+    "wp-baki-personagens-arquivo"
+   ]
+  },
+  {
+   "id": "yakuza-t",
+   "termo": "yakuza",
+   "original": "yakuza",
+   "def": "o mundo de Hanayama",
+   "fontes": [
+    "wp-baki-personagens"
+   ]
+  },
+  {
+   "id": "kenpo",
+   "termo": "kenpo chinês",
+   "original": "Chinese kenpo",
+   "def": "a arte dos Kaioh e de Dorian",
+   "fontes": [
+    "wp-baki-personagens"
+   ]
+  },
+  {
+   "id": "aikido",
+   "termo": "aikido",
+   "original": "aikido",
+   "def": "a arte de Shibukawa",
+   "fontes": [
+    "wp-baki-personagens"
+   ]
+  },
+  {
+   "id": "karate",
+   "termo": "caratê",
+   "original": "karate",
+   "def": "a arte de Doppo e Katsumi",
+   "fontes": [
+    "wp-baki-personagens"
+   ]
+  },
+  {
+   "id": "sumo",
+   "termo": "sumô",
+   "original": "sumo",
+   "def": "a arte de Sukune e Kinryuzan",
+   "fontes": [
+    "wp-baki"
+   ]
+  },
+  {
+   "id": "veneno-t",
+   "termo": "mão venenosa",
+   "original": "poison hand",
+   "def": "a técnica de Yanagi",
+   "fontes": [
+    "wp-baki-personagens-arquivo"
+   ]
+  },
+  {
+   "id": "esteroide",
+   "termo": "soro de esteroides",
+   "original": "steroid serum",
+   "def": "o que Jack usou para crescer",
+   "fontes": [
+    "wp-baki-personagens"
+   ]
+  },
+  {
+   "id": "clone-t",
+   "termo": "clone",
+   "original": "clone",
+   "def": "Musashi, criado de tecido da espinha",
+   "fontes": [
+    "anibase-musashi"
+   ]
+  },
+  {
+   "id": "alma-t",
+   "termo": "infusão de alma",
+   "original": "soul infusion",
+   "def": "o ritual de Sabuko",
+   "fontes": [
+    "anibase-musashi"
+   ]
+  },
+  {
+   "id": "jurassico",
+   "termo": "homem do Jurássico",
+   "original": "Jurassic-era man",
+   "def": "Pickle",
+   "fontes": [
+    "wp-baki"
+   ]
+  },
+  {
+   "id": "dardo",
+   "termo": "dardo tranquilizante",
+   "original": "tranquilizer dart",
+   "def": "como Tokugawa nocauteou Yujiro",
+   "fontes": [
+    "wp-baki-personagens"
+   ]
+  },
+  {
+   "id": "tokyo-dome",
+   "termo": "Tokyo Dome",
+   "original": "Tokyo Dome",
+   "def": "o estádio sobre a arena",
+   "fontes": [
+    "wp-baki"
+   ]
+  },
+  {
+   "id": "brigada-t",
+   "termo": "1ª Brigada Aerotransportada",
+   "original": "1st Airborne Brigade",
+   "def": "os soldados que treinam Baki",
+   "fontes": [
+    "wp-baki-personagens"
+   ]
+  },
+  {
+   "id": "rei-do-mar",
+   "termo": "Rei do Mar",
+   "original": "Sea King",
+   "def": "o título de Retsu",
+   "fontes": [
+    "wp-baki-personagens"
+   ]
+  },
+  {
+   "id": "imperador-mar",
+   "termo": "Imperador do Mar",
+   "original": "Sea Emperor",
+   "def": "o título de Kaku",
+   "fontes": [
+    "wp-baki-personagens"
+   ]
+  },
+  {
+   "id": "kurenai",
+   "termo": "Kurenai",
+   "original": "Kurenai",
+   "def": "a gangue de Chiharu",
+   "fontes": [
+    "wp-baki-personagens"
+   ]
+  },
+  {
+   "id": "vale-tudo",
+   "termo": "vale-tudo",
+   "original": "vale tudo",
+   "def": "a arte de Zulu",
+   "fontes": [
+    "wp-baki-personagens"
+   ]
+  },
+  {
+   "id": "nomi-sukune",
+   "termo": "Nomi no Sukune",
+   "original": "Nomi no Sukune",
+   "def": "o fundador lendário do sumô",
+   "fontes": [
+    "wp-baki"
+   ]
+  },
+  {
+   "id": "scarface",
+   "termo": "Scarface",
+   "original": "Scarface",
+   "def": "o spin-off de Hanayama",
+   "fontes": [
+    "wp-baki"
+   ]
+  },
+  {
+   "id": "kengan",
+   "termo": "Kengan Ashura",
+   "original": "Kengan Ashura",
+   "def": "a série do encontro com Baki na Netflix",
+   "fontes": [
+    "wp-baki"
+   ]
+  }
+ ]
+}

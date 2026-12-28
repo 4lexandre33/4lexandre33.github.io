@@ -1,0 +1,75 @@
+{
+ "arcos": [
+  {
+   "id": "arco-orochi",
+   "nome": "A saga de Orochi",
+   "ordem": 1,
+   "obra": "jogos",
+   "eventos": [
+    "ev-94-black-noah",
+    "ev-94-colecao",
+    "ev-94-kyo-vence",
+    "ev-95-iori",
+    "ev-95-saisyu",
+    "ev-95-omega",
+    "ev-96-chizuru",
+    "ev-96-goenitz",
+    "ev-96-riot",
+    "ev-97-leona",
+    "ev-97-orochi"
+   ],
+   "fontes": [
+    "tvt-kof-resumo"
+   ]
+  },
+  {
+   "id": "arco-nests",
+   "nome": "A saga NESTS",
+   "ordem": 2,
+   "obra": "jogos",
+   "eventos": [
+    "ev-99-krizalid",
+    "ev-99-zero",
+    "ev-2000-cannon",
+    "ev-2001-estacao",
+    "ev-2001-igniz"
+   ],
+   "fontes": [
+    "tvt-kof-resumo"
+   ]
+  },
+  {
+   "id": "arco-ash",
+   "nome": "A saga de Ash",
+   "ordem": 3,
+   "obra": "jogos",
+   "eventos": [
+    "ev-2003-ash",
+    "ev-2003-espelho",
+    "ev-xi-magaki",
+    "ev-xi-magatama",
+    "ev-xiii-saiki",
+    "ev-xiii-ash"
+   ],
+   "fontes": [
+    "tvt-kof-resumo"
+   ]
+  },
+  {
+   "id": "arco-nova",
+   "nome": "A nova era de Verse",
+   "ordem": 4,
+   "obra": "jogos",
+   "eventos": [
+    "ev-xiv-antonov",
+    "ev-xiv-verse",
+    "ev-xiv-mortos",
+    "ev-xv-torneio",
+    "ev-xv-final"
+   ],
+   "fontes": [
+    "tvt-kof-resumo"
+   ]
+  }
+ ]
+}

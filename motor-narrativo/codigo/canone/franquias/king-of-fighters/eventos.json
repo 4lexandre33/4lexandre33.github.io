@@ -1,0 +1,821 @@
+{
+ "eventos": [
+  {
+   "id": "ev-selo",
+   "titulo": "há 1800 anos, os três clãs dos Tesouros Sagrados selam a serpente Orochi",
+   "ordem": 1,
+   "era": "era-antes",
+   "participantes": [],
+   "causas": [],
+   "gatilhos": [
+    "guardiao-escolhido",
+    "poder-selado-dentro"
+   ],
+   "muda": [],
+   "fontes": [
+    "tvt-kof-resumo"
+   ]
+  },
+  {
+   "id": "ev-geese",
+   "titulo": "Geese Howard cria o torneio King of Fighters, que começa canonicamente durante Art of Fighting 2",
+   "ordem": 2,
+   "era": "era-antes",
+   "participantes": [
+    "geese"
+   ],
+   "causas": [
+    "ev-selo"
+   ],
+   "gatilhos": [
+    "torneio-de-artes-marciais"
+   ],
+   "muda": [],
+   "fontes": [
+    "tvt-kof-resumo",
+    "wp-kof"
+   ],
+   "lugar": "southtown"
+  },
+  {
+   "id": "ev-94-black-noah",
+   "titulo": "KOF '94: Rugal revive o torneio, e o Time Japão chega à final no porta-aviões Black Noah, onde Saisyu já está preso",
+   "ordem": 10,
+   "era": "era-orochi",
+   "participantes": [
+    "rugal",
+    "kyo",
+    "benimaru",
+    "daimon",
+    "saisyu"
+   ],
+   "causas": [
+    "ev-geese"
+   ],
+   "gatilhos": [
+    "torneio",
+    "armadilha"
+   ],
+   "muda": [],
+   "fontes": [
+    "tvt-kof-resumo"
+   ],
+   "arco": "arco-orochi",
+   "lugar": "black-noah"
+  },
+  {
+   "id": "ev-94-colecao",
+   "titulo": "Rugal revela que faz o torneio para matar lutadores e guardá-los como troféus de metal líquido",
+   "ordem": 11,
+   "era": "era-orochi",
+   "participantes": [
+    "rugal"
+   ],
+   "causas": [
+    "ev-94-black-noah"
+   ],
+   "gatilhos": [
+    "vilao-revela-plano"
+   ],
+   "muda": [],
+   "fontes": [
+    "tvt-kof-resumo"
+   ],
+   "arco": "arco-orochi",
+   "lugar": "black-noah"
+  },
+  {
+   "id": "ev-94-kyo-vence",
+   "titulo": "Kyo, achando que o pai morreu, entra em fúria e vence Rugal; Rugal arma bombas e o navio explode, mas todos escapam",
+   "ordem": 12,
+   "era": "era-orochi",
+   "participantes": [
+    "kyo",
+    "rugal",
+    "vice",
+    "mature"
+   ],
+   "causas": [
+    "ev-94-colecao"
+   ],
+   "gatilhos": [
+    "power-up-pela-raiva",
+    "duelo-decisivo"
+   ],
+   "muda": [],
+   "fontes": [
+    "tvt-kof-resumo"
+   ],
+   "arco": "arco-orochi",
+   "lugar": "black-noah"
+  },
+  {
+   "id": "ev-95-iori",
+   "titulo": "KOF '95: Rugal sobrevive e volta pela vingança; surge Iori Yagami, rival de sangue de Kyo, que bate nos próprios colegas Billy e Eiji",
+   "ordem": 13,
+   "era": "era-orochi",
+   "participantes": [
+    "rugal",
+    "iori",
+    "billy",
+    "eiji"
+   ],
+   "causas": [
+    "ev-94-kyo-vence"
+   ],
+   "gatilhos": [
+    "inimigo-volta",
+    "primeiro-encontro-com-rival"
+   ],
+   "muda": [],
+   "fontes": [
+    "tvt-kof-resumo"
+   ],
+   "arco": "arco-orochi"
+  },
+  {
+   "id": "ev-95-saisyu",
+   "titulo": "Rugal obriga Kyo a lutar contra o pai com lavagem cerebral; Kyo o vence e o liberta",
+   "ordem": 14,
+   "era": "era-orochi",
+   "participantes": [
+    "kyo",
+    "saisyu",
+    "rugal"
+   ],
+   "causas": [
+    "ev-95-iori"
+   ],
+   "gatilhos": [
+    "ameaca-a-familia",
+    "reencontro"
+   ],
+   "muda": [],
+   "fontes": [
+    "tvt-kof-resumo"
+   ],
+   "arco": "arco-orochi"
+  },
+  {
+   "id": "ev-95-omega",
+   "titulo": "Rugal toma o poder de Orochi e vira Omega Rugal; Kyo vence por pouco, e o poder consome e mata Rugal, que não tem o sangue de Orochi",
+   "ordem": 15,
+   "era": "era-orochi",
+   "participantes": [
+    "rugal",
+    "kyo"
+   ],
+   "causas": [
+    "ev-95-saisyu"
+   ],
+   "gatilhos": [
+    "oferta-de-poder",
+    "limite-atingido"
+   ],
+   "muda": [
+    {
+     "personagem": "rugal",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "tvt-kof-resumo"
+   ],
+   "arco": "arco-orochi"
+  },
+  {
+   "id": "ev-96-chizuru",
+   "titulo": "KOF '96: Chizuru Kagura organiza o torneio e testa Kyo, que a vence",
+   "ordem": 16,
+   "era": "era-orochi",
+   "participantes": [
+    "chizuru",
+    "kyo"
+   ],
+   "causas": [
+    "ev-95-omega"
+   ],
+   "gatilhos": [
+    "exame-ou-prova",
+    "guardiao-escolhido"
+   ],
+   "muda": [],
+   "fontes": [
+    "tvt-kof-resumo"
+   ],
+   "arco": "arco-orochi"
+  },
+  {
+   "id": "ev-96-goenitz",
+   "titulo": "Goenitz, mensageiro de Orochi, tenta quebrar o selo; Kyo está perdendo até Iori ajudar, e Iori mata Goenitz",
+   "ordem": 17,
+   "era": "era-orochi",
+   "participantes": [
+    "goenitz",
+    "kyo",
+    "iori"
+   ],
+   "causas": [
+    "ev-96-chizuru"
+   ],
+   "gatilhos": [
+    "aliado-improvavel",
+    "vilao-revela-plano"
+   ],
+   "muda": [
+    {
+     "personagem": "goenitz",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "tvt-kof-resumo"
+   ],
+   "arco": "arco-orochi"
+  },
+  {
+   "id": "ev-96-riot",
+   "titulo": "Goenitz revela a maldição dos Yagami; Chizuru explica o Riot of the Blood, e Iori enlouquece e corta a garganta de Vice e Mature",
+   "ordem": 18,
+   "era": "era-orochi",
+   "participantes": [
+    "iori",
+    "vice",
+    "mature",
+    "chizuru"
+   ],
+   "causas": [
+    "ev-96-goenitz"
+   ],
+   "gatilhos": [
+    "maldicao",
+    "virar-monstro",
+    "segredo-de-familia"
+   ],
+   "muda": [
+    {
+     "personagem": "vice",
+     "campo": "vivo",
+     "valor": false
+    },
+    {
+     "personagem": "mature",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "tvt-kof-resumo"
+   ],
+   "arco": "arco-orochi"
+  },
+  {
+   "id": "ev-97-leona",
+   "titulo": "KOF '97: Leona também entra no Riot e se revela filha de Gaidel; Goenitz despertou o sangue dela, e ela matou a aldeia e o pai",
+   "ordem": 19,
+   "era": "era-orochi",
+   "participantes": [
+    "leona",
+    "iori",
+    "gaidel"
+   ],
+   "causas": [
+    "ev-96-riot"
+   ],
+   "gatilhos": [
+    "verdadeira-origem",
+    "massacre-da-familia"
+   ],
+   "muda": [
+    {
+     "personagem": "gaidel",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "tvt-kof-resumo"
+   ],
+   "arco": "arco-orochi"
+  },
+  {
+   "id": "ev-97-orochi",
+   "titulo": "o time de Yashiro, Shermie e Chris se revela os Reis Celestiais e revive Orochi em Chris; Iori segura Orochi, Kyo dá o golpe final e Chizuru o sela de novo; Kyo e Iori desaparecem",
+   "ordem": 20,
+   "era": "era-orochi",
+   "participantes": [
+    "yashiro",
+    "shermie",
+    "chris",
+    "orochi",
+    "kyo",
+    "iori",
+    "chizuru"
+   ],
+   "causas": [
+    "ev-97-leona"
+   ],
+   "gatilhos": [
+    "grande-guerra-final",
+    "desaparecimento"
+   ],
+   "muda": [],
+   "fontes": [
+    "tvt-kof-resumo"
+   ],
+   "arco": "arco-orochi"
+  },
+  {
+   "id": "ev-99-krizalid",
+   "titulo": "KOF '99: K', clonado do DNA de Kyo, entra com Maxima; o torneio da NESTS é fachada para coletar dados de exércitos de clones de Kyo",
+   "ordem": 30,
+   "era": "era-nests",
+   "participantes": [
+    "k-dash",
+    "maxima",
+    "krizalid",
+    "benimaru",
+    "shingo"
+   ],
+   "causas": [
+    "ev-97-orochi"
+   ],
+   "gatilhos": [
+    "projeto-secreto",
+    "torneio"
+   ],
+   "muda": [],
+   "fontes": [
+    "tvt-kof-resumo"
+   ],
+   "arco": "arco-nests",
+   "lugar": "base-nests"
+  },
+  {
+   "id": "ev-99-zero",
+   "titulo": "K' e o time vencem Krizalid, e Zero o elimina; Kyo reaparece, e Iori luta com ele na base que desaba",
+   "ordem": 31,
+   "era": "era-nests",
+   "participantes": [
+    "k-dash",
+    "krizalid",
+    "zero-clone",
+    "kyo",
+    "iori"
+   ],
+   "causas": [
+    "ev-99-krizalid"
+   ],
+   "gatilhos": [
+    "traicao-da-organizacao",
+    "reencontro"
+   ],
+   "muda": [
+    {
+     "personagem": "krizalid",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "tvt-kof-resumo"
+   ],
+   "arco": "arco-nests",
+   "lugar": "base-nests"
+  },
+  {
+   "id": "ev-2000-cannon",
+   "titulo": "KOF 2000: Zero, agente rebelde que quer a base de Southtown, usa o Zero Cannon; K' o vence, mas o canhão destrói boa parte de Southtown, e Whip mata Zero",
+   "ordem": 32,
+   "era": "era-nests",
+   "participantes": [
+    "zero-clone",
+    "k-dash",
+    "whip",
+    "kula",
+    "vanessa",
+    "ramon"
+   ],
+   "causas": [
+    "ev-99-zero"
+   ],
+   "gatilhos": [
+    "destruicao-do-lar",
+    "duelo-decisivo"
+   ],
+   "muda": [
+    {
+     "personagem": "zero-clone",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "tvt-kof-resumo"
+   ],
+   "arco": "arco-nests",
+   "lugar": "southtown"
+  },
+  {
+   "id": "ev-2001-estacao",
+   "titulo": "KOF 2001: K' e o time são levados à estação espacial da NESTS, onde está o Zero original, que tinha ressuscitado Krizalid",
+   "ordem": 33,
+   "era": "era-nests",
+   "participantes": [
+    "k-dash",
+    "zero",
+    "krizalid",
+    "foxy",
+    "angel",
+    "k9999"
+   ],
+   "causas": [
+    "ev-2000-cannon"
+   ],
+   "gatilhos": [
+    "missao-de-infiltracao"
+   ],
+   "muda": [
+    {
+     "personagem": "krizalid",
+     "campo": "vivo",
+     "valor": true
+    }
+   ],
+   "fontes": [
+    "tvt-kof-resumo"
+   ],
+   "arco": "arco-nests",
+   "lugar": "estacao-nests"
+  },
+  {
+   "id": "ev-2001-igniz",
+   "titulo": "Igniz mata o líder da NESTS para virar deus; K' o vence, a queda da colônia falha e Igniz morre; Kula recupera as emoções e se junta a K'",
+   "ordem": 34,
+   "era": "era-nests",
+   "participantes": [
+    "igniz",
+    "k-dash",
+    "kula",
+    "foxy",
+    "k9999"
+   ],
+   "causas": [
+    "ev-2001-estacao"
+   ],
+   "gatilhos": [
+    "golpe-de-estado",
+    "lider-cai",
+    "androide-com-sentimentos"
+   ],
+   "muda": [
+    {
+     "personagem": "igniz",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "tvt-kof-resumo"
+   ],
+   "arco": "arco-nests",
+   "lugar": "estacao-nests"
+  },
+  {
+   "id": "ev-2003-ash",
+   "titulo": "KOF 2003: Ash Crimson entra com Shen Woo e Duo Lon; Chizuru é usada por Those From the Past, que querem desfazer o selo de Orochi",
+   "ordem": 40,
+   "era": "era-ash",
+   "participantes": [
+    "ash",
+    "shen-woo",
+    "duo-lon",
+    "chizuru",
+    "mukai"
+   ],
+   "causas": [
+    "ev-2001-igniz"
+   ],
+   "gatilhos": [
+    "organizacao-vila",
+    "espiao-no-grupo"
+   ],
+   "muda": [],
+   "fontes": [
+    "tvt-kof-resumo"
+   ],
+   "arco": "arco-ash"
+  },
+  {
+   "id": "ev-2003-espelho",
+   "titulo": "Mukai é vencido pelo time de K' e foge; Ash rouba o Espelho Yata e revela o que quer",
+   "ordem": 41,
+   "era": "era-ash",
+   "participantes": [
+    "mukai",
+    "ash",
+    "chizuru"
+   ],
+   "causas": [
+    "ev-2003-ash"
+   ],
+   "gatilhos": [
+    "reliquia-roubada",
+    "traicao-de-amigo"
+   ],
+   "muda": [],
+   "fontes": [
+    "tvt-kof-resumo"
+   ],
+   "arco": "arco-ash"
+  },
+  {
+   "id": "ev-xi-magaki",
+   "titulo": "KOF XI: Magaki e Shion, de Those From the Past, organizam o torneio; Magaki perde para o time de Kyo e é morto pela lança de Shion",
+   "ordem": 42,
+   "era": "era-ash",
+   "participantes": [
+    "magaki",
+    "shion",
+    "kyo",
+    "shingo",
+    "iori"
+   ],
+   "causas": [
+    "ev-2003-espelho"
+   ],
+   "gatilhos": [
+    "torneio",
+    "traicao-da-organizacao"
+   ],
+   "muda": [
+    {
+     "personagem": "magaki",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "tvt-kof-resumo"
+   ],
+   "arco": "arco-ash"
+  },
+  {
+   "id": "ev-xi-magatama",
+   "titulo": "Iori entra no Riot, vence Kyo e Shingo, mas Ash toma o Magatama dele; Botan passa a controlar Rose Bernstein",
+   "ordem": 43,
+   "era": "era-ash",
+   "participantes": [
+    "iori",
+    "ash",
+    "botan",
+    "rose"
+   ],
+   "causas": [
+    "ev-xi-magaki"
+   ],
+   "gatilhos": [
+    "perda-de-poder",
+    "membro-capturado"
+   ],
+   "muda": [],
+   "fontes": [
+    "tvt-kof-resumo"
+   ],
+   "arco": "arco-ash"
+  },
+  {
+   "id": "ev-xiii-saiki",
+   "titulo": "KOF XIII: Saiki, igual a Ash e capaz de controlar o tempo, para o tempo e ergue um monólito que é portal para o passado; drena o seguidor Mukai",
+   "ordem": 44,
+   "era": "era-ash",
+   "participantes": [
+    "saiki",
+    "mukai",
+    "ash",
+    "elisabeth"
+   ],
+   "causas": [
+    "ev-xi-magatama"
+   ],
+   "gatilhos": [
+    "vilao-revela-plano",
+    "portal-para-outro-reino"
+   ],
+   "muda": [
+    {
+     "personagem": "mukai",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "tvt-kof-resumo"
+   ],
+   "arco": "arco-ash"
+  },
+  {
+   "id": "ev-xiii-ash",
+   "titulo": "Ash rouba o poder de Saiki, a mente de Saiki toma a de Ash, e Ash fecha o portal e some com Saiki, apagando os dois da história; Iori recupera o Magatama",
+   "ordem": 45,
+   "era": "era-ash",
+   "participantes": [
+    "ash",
+    "saiki",
+    "iori"
+   ],
+   "causas": [
+    "ev-xiii-saiki"
+   ],
+   "gatilhos": [
+    "sacrificio-por-ele",
+    "efeito-borboleta"
+   ],
+   "muda": [
+    {
+     "personagem": "ash",
+     "campo": "vivo",
+     "valor": false
+    },
+    {
+     "personagem": "saiki",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "tvt-kof-resumo",
+    "fandom-snk-nova-era"
+   ],
+   "arco": "arco-ash"
+  },
+  {
+   "id": "ev-xiv-antonov",
+   "titulo": "KOF XIV: Antonov compra o torneio e convida times do mundo todo; o Time Japão o vence na final",
+   "ordem": 50,
+   "era": "era-nova",
+   "participantes": [
+    "antonov",
+    "kyo",
+    "benimaru",
+    "daimon"
+   ],
+   "causas": [
+    "ev-xiii-ash"
+   ],
+   "gatilhos": [
+    "torneio",
+    "festival-esportivo"
+   ],
+   "muda": [],
+   "fontes": [
+    "fandom-snk-nova-era"
+   ],
+   "arco": "arco-nova",
+   "lugar": "estadio-xiv"
+  },
+  {
+   "id": "ev-xiv-verse",
+   "titulo": "Verse, formado das almas caídas depois do sacrifício de Ash, destrói o estádio e mata muita gente; Shun'ei desmaia, depois vence Verse, que explode e espalha uma névoa escura pelo mundo",
+   "ordem": 51,
+   "era": "era-nova",
+   "participantes": [
+    "verse",
+    "shun-ei",
+    "meitenkun",
+    "tung"
+   ],
+   "causas": [
+    "ev-xiv-antonov",
+    "ev-xiii-ash"
+   ],
+   "gatilhos": [
+    "monstro-solto",
+    "despertar-de-poder"
+   ],
+   "muda": [
+    {
+     "personagem": "verse",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "fandom-snk-nova-era",
+    "wp-kof-personagens"
+   ],
+   "arco": "arco-nova",
+   "lugar": "estadio-xiv"
+  },
+  {
+   "id": "ev-xiv-mortos",
+   "titulo": "depois de Verse, mortos voltam à vida, entre eles Gaidel; Orochi cai na Hungria e é selado de novo por Kyo, Iori e Chizuru; Kukri acha Ash preso dentro de Verse nos Cárpatos",
+   "ordem": 52,
+   "era": "era-nova",
+   "participantes": [
+    "gaidel",
+    "orochi",
+    "kyo",
+    "iori",
+    "chizuru",
+    "kukri",
+    "ash",
+    "elisabeth"
+   ],
+   "causas": [
+    "ev-xiv-verse"
+   ],
+   "gatilhos": [
+    "inimigo-volta",
+    "revelacao"
+   ],
+   "muda": [
+    {
+     "personagem": "gaidel",
+     "campo": "vivo",
+     "valor": true
+    },
+    {
+     "personagem": "ash",
+     "campo": "vivo",
+     "valor": true
+    }
+   ],
+   "fontes": [
+    "fandom-snk-nova-era",
+    "tvt-kof-resumo"
+   ],
+   "arco": "arco-nova",
+   "lugar": "hungria"
+  },
+  {
+   "id": "ev-xv-torneio",
+   "titulo": "KOF XV: Anastasia organiza o torneio; Chizuru sente interferência no selo e entra com Kyo e Iori; Shun'ei volta com Meitenkun e Benimaru; Isla, orientada por Dolores, entra como rival",
+   "ordem": 53,
+   "era": "era-nova",
+   "participantes": [
+    "anastasia",
+    "chizuru",
+    "kyo",
+    "iori",
+    "shun-ei",
+    "meitenkun",
+    "benimaru",
+    "isla",
+    "dolores",
+    "heidern"
+   ],
+   "causas": [
+    "ev-xiv-mortos"
+   ],
+   "gatilhos": [
+    "torneio",
+    "desafio-de-rival"
+   ],
+   "muda": [],
+   "fontes": [
+    "fandom-snk-nova-era",
+    "wp-kof-xv"
+   ],
+   "arco": "arco-nova"
+  },
+  {
+   "id": "ev-xv-final",
+   "titulo": "Re Verse puxa os lutadores para outro mundo e é vencido; Otoma=Raga ataca e é vencida, levando Isla ao ser expulsa; o time de Shun'ei é campeão e Isla se aproxima dele",
+   "ordem": 54,
+   "era": "era-nova",
+   "participantes": [
+    "re-verse",
+    "otoma-raga",
+    "shun-ei",
+    "isla"
+   ],
+   "causas": [
+    "ev-xv-torneio"
+   ],
+   "gatilhos": [
+    "grande-guerra-final",
+    "deus-ou-ser-superior-intervem"
+   ],
+   "muda": [
+    {
+     "personagem": "re-verse",
+     "campo": "vivo",
+     "valor": false
+    },
+    {
+     "personagem": "otoma-raga",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "fandom-snk-nova-era",
+    "wp-kof-xv"
+   ],
+   "arco": "arco-nova"
+  }
+ ]
+}

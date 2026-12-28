@@ -850,6 +850,31 @@ flowchart TD
   CB_H03["CB-H03<br/>Relatório final de cobertura (níveis A, B, C e R"]:::ok
   CB_H04["CB-H04<br/>Manual do autor atualizado: regras do mundo, gru"]:::ok
   CB_H05["CB-H05<br/>Encerrar o programa CB: IDs, dependências e evid"]:::ok
+  CC_A01["CC-A01<br/>Linha do tempo de jogos de luta: eventos na orde"]:::ok
+  CC_D01["CC-D01<br/>Núcleo canônico de Street Fighter (jogos de luta"]:::ok
+  CC_D02["CC-D02<br/>Núcleo canônico de The King of Fighters (jogos d"]:::ok
+  CC_D03["CC-D03<br/>Núcleo canônico de Darkstalkers (jogos de luta ("]:::ok
+  CC_D04["CC-D04<br/>Núcleo canônico de Kenichi: O Discípulo Mais For"]:::ok
+  CC_D05["CC-D05<br/>Núcleo canônico de Baki (mangá de Keisuke Itagak"]:::ok
+  CC_E01["CC-E01<br/>Aprofundar Street Fighter: personagens nomeados,"]:::ok
+  CC_E02["CC-E02<br/>Aprofundar The King of Fighters: personagens nom"]:::ok
+  CC_E03["CC-E03<br/>Aprofundar Darkstalkers: personagens nomeados, e"]:::ok
+  CC_E04["CC-E04<br/>Aprofundar Kenichi: O Discípulo Mais Forte da Hi"]:::ok
+  CC_E05["CC-E05<br/>Aprofundar Baki: personagens nomeados, eventos p"]:::ok
+  CC_F01["CC-F01<br/>Street Fighter: cada jogo principal na ordem da "]:::ok
+  CC_F02["CC-F02<br/>The King of Fighters: as sagas com os torneios, "]:::ok
+  CC_F03["CC-F03<br/>Darkstalkers: os jogos com o enredo, as três cas"]:::ok
+  CC_F04["CC-F04<br/>Kenichi: os mestres de Ryozanpaku e as artes de "]:::ok
+  CC_F05["CC-F05<br/>Baki: as sagas do mangá com os torneios e as lut"]:::ok
+  CC_F06["CC-F06<br/>Mangá e anime nas cinco franquias: toda adaptaçã"]:::ok
+  CC_G01["CC-G01<br/>Matriz de compatibilidade ampliada às cinco fran"]:::ok
+  CC_G02["CC-G02<br/>Gerar um capítulo de transmigração ou reencarnaç"]:::ok
+  CC_G03["CC-G03<br/>Demonstração: um lutador atravessa Street Fighte"]:::ok
+  CC_H01["CC-H01<br/>Auditoria de amostra das cinco franquias contra "]:::ok
+  CC_H02["CC-H02<br/>Consistência temporal e de estado em todas as fr"]:::ok
+  CC_H03["CC-H03<br/>Relatório final de cobertura (níveis A, B, C e R"]:::ok
+  CC_H04["CC-H04<br/>Manual do autor atualizado: jogos de luta e mang"]:::ok
+  CC_H05["CC-H05<br/>Encerrar o programa CC: IDs, dependências e evid"]:::ok
   P00_A --> P00_B
   P00_A --> P00_C
   P00_C --> P00_D
@@ -3482,3 +3507,66 @@ flowchart TD
   CB_H02 --> CB_H05
   CB_H03 --> CB_H05
   CB_H04 --> CB_H05
+  CC_A01 --> CC_D01
+  CC_A01 --> CC_D02
+  CC_A01 --> CC_D03
+  CC_A01 --> CC_D04
+  CC_A01 --> CC_D05
+  CC_D01 --> CC_E01
+  CC_D02 --> CC_E02
+  CC_D03 --> CC_E03
+  CC_D04 --> CC_E04
+  CC_D05 --> CC_E05
+  CC_A01 --> CC_F01
+  CC_D01 --> CC_F01
+  CC_A01 --> CC_F02
+  CC_D02 --> CC_F02
+  CC_A01 --> CC_F03
+  CC_D03 --> CC_F03
+  CC_D04 --> CC_F04
+  CC_D05 --> CC_F05
+  CC_D01 --> CC_F06
+  CC_D02 --> CC_F06
+  CC_D03 --> CC_F06
+  CC_D04 --> CC_F06
+  CC_D05 --> CC_F06
+  CC_D01 --> CC_G01
+  CC_D02 --> CC_G01
+  CC_D03 --> CC_G01
+  CC_D04 --> CC_G01
+  CC_D05 --> CC_G01
+  CC_D01 --> CC_G02
+  CC_D02 --> CC_G02
+  CC_D03 --> CC_G02
+  CC_D04 --> CC_G02
+  CC_D05 --> CC_G02
+  CC_G01 --> CC_G03
+  CC_G02 --> CC_G03
+  CC_E01 --> CC_H01
+  CC_E02 --> CC_H01
+  CC_E03 --> CC_H01
+  CC_E04 --> CC_H01
+  CC_E05 --> CC_H01
+  CC_F06 --> CC_H01
+  CC_E01 --> CC_H02
+  CC_E02 --> CC_H02
+  CC_E03 --> CC_H02
+  CC_E04 --> CC_H02
+  CC_E05 --> CC_H02
+  CC_E01 --> CC_H03
+  CC_E02 --> CC_H03
+  CC_E03 --> CC_H03
+  CC_E04 --> CC_H03
+  CC_E05 --> CC_H03
+  CC_F01 --> CC_H03
+  CC_F02 --> CC_H03
+  CC_F03 --> CC_H03
+  CC_F04 --> CC_H03
+  CC_F05 --> CC_H03
+  CC_F06 --> CC_H03
+  CC_G03 --> CC_H04
+  CC_H03 --> CC_H04
+  CC_H01 --> CC_H05
+  CC_H02 --> CC_H05
+  CC_H03 --> CC_H05
+  CC_H04 --> CC_H05

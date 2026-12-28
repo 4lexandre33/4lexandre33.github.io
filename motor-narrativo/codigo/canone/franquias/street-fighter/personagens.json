@@ -1,0 +1,1724 @@
+{
+ "personagens": [
+  {
+   "id": "ryu",
+   "nome": "Ryu",
+   "papel": "protagonista",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "ansatsuken"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Hadoken",
+     "sistema": "ki"
+    },
+    {
+     "nome": "Shoryuken",
+     "sistema": "ki"
+    },
+    {
+     "nome": "Poder do Nada",
+     "sistema": "ki"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "dog-sf-linha",
+    "tvt-sf1"
+   ],
+   "tracos": [
+    "discípulo de Gouken",
+    "luta contra o Satsui no Hado"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "ken",
+   "nome": "Ken Masters",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "ansatsuken"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Hadoken",
+     "sistema": "ki"
+    },
+    {
+     "nome": "Shoryuken",
+     "sistema": "ki"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-sf",
+    "dog-sf-linha"
+   ],
+   "tracos": [
+    "rival e amigo de Ryu",
+    "pai e mestre de Sean em III"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "gouken",
+   "nome": "Gouken",
+   "papel": "mentor",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "ansatsuken"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Poder do Nada",
+     "sistema": "ki"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "irmão",
+     "id": "akuma"
+    }
+   ],
+   "fontes": [
+    "gb-gouken",
+    "fandom-satsui"
+   ],
+   "tracos": [
+    "mestre de Ryu e Ken",
+    "rejeitou o Satsui no Hado"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "akuma",
+   "nome": "Akuma (Gouki)",
+   "papel": "antagonista",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "Satsui no Hado",
+     "sistema": "ki"
+    },
+    {
+     "nome": "Shun Goku Satsu",
+     "sistema": "ki"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "irmão",
+     "id": "gouken"
+    }
+   ],
+   "fontes": [
+    "gb-akuma",
+    "fandom-satsui"
+   ],
+   "tracos": [
+    "abraçou o Satsui no Hado",
+    "matou o mestre Goutetsu"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "goutetsu",
+   "nome": "Goutetsu",
+   "papel": "mentor",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "ansatsuken"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Ansatsuken",
+     "sistema": "ki"
+    },
+    {
+     "nome": "Satsui no Hado em equilíbrio",
+     "sistema": "ki"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "gb-ansatsuken",
+    "fandom-satsui"
+   ],
+   "tracos": [
+    "mestre de Gouken e Gouki"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "bison",
+   "nome": "M. Bison",
+   "papel": "antagonista",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "shadaloo"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Psycho Power",
+     "sistema": "ki"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "dog-sf-linha",
+    "wp-sf"
+   ],
+   "tracos": [
+    "fundador da Shadaloo"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "sagat",
+   "nome": "Sagat",
+   "papel": "rival",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "shadaloo"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Tiger Shot",
+     "sistema": "ki"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "dog-sf-linha"
+   ],
+   "tracos": [
+    "cicatriz deixada pelo Shoryuken de Ryu",
+    "deixa a Shadaloo"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "chun-li",
+   "nome": "Chun-Li",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "dog-sf-linha"
+   ],
+   "tracos": [
+    "quer vingar a morte do pai"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "guile",
+   "nome": "Guile",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-sf"
+   ],
+   "tracos": [
+    "quer vingar o amigo Charlie"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "charlie",
+   "nome": "Charlie Nash",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "dog-sf-linha"
+   ],
+   "tracos": [
+    "oficial da Força Aérea dos EUA",
+    "ressuscitado em V com tempo limitado"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "rose",
+   "nome": "Rose",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "Soul Power",
+     "sistema": "ki"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "dog-sf-linha"
+   ],
+   "tracos": [
+    "a bondade expulsa de Bison em forma humana"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "cammy",
+   "nome": "Cammy",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "bonecas"
+    }
+   ],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "irmã",
+     "id": "decapre"
+    }
+   ],
+   "fontes": [
+    "dog-sf-linha"
+   ],
+   "tracos": [
+    "fugitiva por proteger a irmã gêmea Decapre"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "decapre",
+   "nome": "Decapre",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "bonecas"
+    }
+   ],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "irmã",
+     "id": "cammy"
+    }
+   ],
+   "fontes": [
+    "dog-sf-linha"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "seth",
+   "nome": "Seth",
+   "papel": "antagonista",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "sin"
+    },
+    {
+     "org": "bonecas"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "dog-sf-linha"
+   ],
+   "tracos": [
+    "boneca que ganhou consciência e lidera a S.I.N."
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "abel",
+   "nome": "Abel",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "bonecas"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "dog-sf-linha"
+   ],
+   "tracos": [
+    "boneca libertada por Charlie, mercenário sem memória"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "balrog",
+   "nome": "Balrog",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "shadaloo"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "dog-sf-linha"
+   ],
+   "tracos": [
+    "mentor de Ed por anos"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "ed",
+   "nome": "Ed",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "neo-shadaloo"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Psycho Power",
+     "sistema": "ki"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "dog-sf-linha"
+   ],
+   "tracos": [
+    "experimento da S.I.N.",
+    "funda a Neo Shadaloo com Falke"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "falke",
+   "nome": "Falke",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "neo-shadaloo"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "dog-sf-linha"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "fang",
+   "nome": "F.A.N.G",
+   "papel": "antagonista",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "shadaloo"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "dog-sf-linha"
+   ],
+   "tracos": [
+    "comanda a Shadaloo no lugar de Sagat em V"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "kolin",
+   "nome": "Kolin (Helen)",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "illuminati"
+    },
+    {
+     "org": "faccao-helen"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "dog-sf-linha"
+   ],
+   "tracos": [
+    "agente de Gill"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "gill",
+   "nome": "Gill",
+   "papel": "antagonista",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "illuminati"
+    }
+   ],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "irmão",
+     "id": "urien"
+    }
+   ],
+   "fontes": [
+    "dog-sf-linha"
+   ],
+   "tracos": [
+    "líder dos Illuminati"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "urien",
+   "nome": "Urien",
+   "papel": "antagonista",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "illuminati"
+    }
+   ],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "irmão",
+     "id": "gill"
+    }
+   ],
+   "fontes": [
+    "dog-sf-linha"
+   ],
+   "tracos": [
+    "irmão invejoso de Gill"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "alex",
+   "nome": "Alex",
+   "papel": "protagonista",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-sf",
+    "dog-sf-linha"
+   ],
+   "tracos": [
+    "protagonista de III",
+    "obcecado em lutar com Ryu em 3rd Strike"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "sean",
+   "nome": "Sean",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "dog-sf-linha"
+   ],
+   "tracos": [
+    "discípulo de Ken"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "oro",
+   "nome": "Oro",
+   "papel": "mentor",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "imitação do Satsui",
+     "sistema": "ki"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "dog-sf-linha",
+    "fandom-satsui"
+   ],
+   "tracos": [
+    "eremita que diz a Ryu que lhe faltam décadas de treino"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "q",
+   "nome": "Q",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "dog-sf-linha"
+   ],
+   "tracos": [
+    "figura misteriosa que observa tudo"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "necalli",
+   "nome": "Necalli",
+   "papel": "antagonista",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "dog-sf-linha"
+   ],
+   "tracos": [
+    "selvagem mítico que devora almas"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "rashid",
+   "nome": "Rashid",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "faccao-helen"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "dog-sf-linha"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "juri",
+   "nome": "Juri",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "faccao-helen"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "dog-sf-linha"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "karin",
+   "nome": "Karin Kanzuki",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "faccao-karin"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "dog-sf-linha"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "birdie",
+   "nome": "Birdie",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "faccao-karin"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "dog-sf-linha"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "r-mika",
+   "nome": "Rainbow Mika",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "faccao-karin"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "dog-sf-linha"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "ibuki",
+   "nome": "Ibuki",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "faccao-karin"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "dog-sf-linha"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "menat",
+   "nome": "Menat",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "dog-sf-linha"
+   ],
+   "tracos": [
+    "avisa Ed do perigo"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "adon",
+   "nome": "Adon",
+   "papel": "rival",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "dog-sf-linha"
+   ],
+   "tracos": [
+    "ex-aluno de Sagat"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "dan",
+   "nome": "Dan Hibiki",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "dog-sf-linha"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "sakura",
+   "nome": "Sakura",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "dog-sf-linha"
+   ],
+   "tracos": [
+    "quer conhecer o ídolo Ryu"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "elena",
+   "nome": "Elena",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "dog-sf-linha"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "luke",
+   "nome": "Luke",
+   "papel": "mentor",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "ww-sf6"
+   ],
+   "tracos": [
+    "treina o lutador do jogador em Metro City"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "bosch",
+   "nome": "Bosch",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "mad-gear"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Psycho Power",
+     "sistema": "ki"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "ww-sf6"
+   ],
+   "tracos": [
+    "novato que treina com Luke e se corrompe"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "jp",
+   "nome": "JP",
+   "papel": "antagonista",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "amnesia"
+    },
+    {
+     "org": "shadaloo"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Psycho Power",
+     "sistema": "ki"
+    },
+    {
+     "nome": "Bartitsu",
+     "sistema": "ki"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "ww-sf6"
+   ],
+   "tracos": [
+    "líder secreto do grupo Amnesia",
+    "ex-membro da Shadaloo"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "jamie",
+   "nome": "Jamie Siu",
+   "papel": "rival",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "ww-sf6",
+    "yahoo-sf6"
+   ],
+   "tracos": [
+    "rival de infância de Luke",
+    "admira os irmãos Lee"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "kimberly",
+   "nome": "Kimberly Jackson",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "ww-sf6"
+   ],
+   "tracos": [
+    "ninja, discípula de Guy"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "lily",
+   "nome": "Lily Hawk",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "tribo-thunderfoot"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "ww-sf6"
+   ],
+   "tracos": [
+    "a mais nova da tribo Thunderfoot"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "manon",
+   "nome": "Manon Legrand",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "ww-sf6"
+   ],
+   "tracos": [
+    "bailarina e campeã de judô"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "marisa",
+   "nome": "Marisa Rossetti",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "ww-sf6"
+   ],
+   "tracos": [
+    "designer de joias e lutadora de pancrácio"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "a-k-i",
+   "nome": "A.K.I.",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "shadaloo"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "veneno",
+     "sistema": "ki"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "ww-sf6"
+   ],
+   "tracos": [
+    "aprendiz de F.A.N.G."
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "yun",
+   "nome": "Yun",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "irmão",
+     "id": "yang"
+    }
+   ],
+   "fontes": [
+    "yahoo-sf6"
+   ],
+   "tracos": [
+    "protegeu Jamie"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "yang",
+   "nome": "Yang",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "irmão",
+     "id": "yun"
+    }
+   ],
+   "fontes": [
+    "yahoo-sf6"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "eagle",
+   "nome": "Eagle",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-sf-personagens"
+   ],
+   "tracos": [
+    "estreia em Street Fighter (1987)"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "gen",
+   "nome": "Gen",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-sf-personagens"
+   ],
+   "tracos": [
+    "estreia em Street Fighter (1987)"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "geki",
+   "nome": "Geki",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-sf-personagens"
+   ],
+   "tracos": [
+    "estreia em Street Fighter (1987)"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "joe",
+   "nome": "Joe",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-sf-personagens"
+   ],
+   "tracos": [
+    "estreia em Street Fighter (1987)"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "lee",
+   "nome": "Lee",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-sf-personagens"
+   ],
+   "tracos": [
+    "estreia em Street Fighter (1987)"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "mike",
+   "nome": "Mike",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-sf-personagens"
+   ],
+   "tracos": [
+    "estreia em Street Fighter (1987)"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "retsu",
+   "nome": "Retsu",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-sf-personagens"
+   ],
+   "tracos": [
+    "estreia em Street Fighter (1987)"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "blanka",
+   "nome": "Blanka",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-sf-personagens"
+   ],
+   "tracos": [
+    "estreia em Street Fighter II"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "dee-jay",
+   "nome": "Dee Jay",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-sf-personagens"
+   ],
+   "tracos": [
+    "estreia em Street Fighter II"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "dhalsim",
+   "nome": "Dhalsim",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-sf-personagens"
+   ],
+   "tracos": [
+    "estreia em Street Fighter II"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "e-honda",
+   "nome": "E. Honda",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-sf-personagens"
+   ],
+   "tracos": [
+    "estreia em Street Fighter II"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "fei-long",
+   "nome": "Fei Long",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-sf-personagens"
+   ],
+   "tracos": [
+    "estreia em Street Fighter II"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "t-hawk",
+   "nome": "T. Hawk",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-sf-personagens"
+   ],
+   "tracos": [
+    "estreia em Street Fighter II"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "vega",
+   "nome": "Vega",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-sf-personagens"
+   ],
+   "tracos": [
+    "estreia em Street Fighter II"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "zangief",
+   "nome": "Zangief",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-sf-personagens"
+   ],
+   "tracos": [
+    "estreia em Street Fighter II"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "abigail",
+   "nome": "Abigail",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-sf-personagens"
+   ],
+   "tracos": [
+    "estreia em Street Fighter Alpha"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "cody",
+   "nome": "Cody",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-sf-personagens"
+   ],
+   "tracos": [
+    "estreia em Street Fighter Alpha"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "guy",
+   "nome": "Guy",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-sf-personagens"
+   ],
+   "tracos": [
+    "estreia em Street Fighter Alpha"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "hugo",
+   "nome": "Hugo",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-sf-personagens"
+   ],
+   "tracos": [
+    "estreia em Street Fighter Alpha"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "ingrid",
+   "nome": "Ingrid",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-sf-personagens"
+   ],
+   "tracos": [
+    "estreia em Street Fighter Alpha"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "juli",
+   "nome": "Juli",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-sf-personagens"
+   ],
+   "tracos": [
+    "estreia em Street Fighter Alpha"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "juni",
+   "nome": "Juni",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-sf-personagens"
+   ],
+   "tracos": [
+    "estreia em Street Fighter Alpha"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "maki",
+   "nome": "Maki",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-sf-personagens"
+   ],
+   "tracos": [
+    "estreia em Street Fighter Alpha"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "poison",
+   "nome": "Poison",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-sf-personagens"
+   ],
+   "tracos": [
+    "estreia em Street Fighter Alpha"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "rolento",
+   "nome": "Rolento",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-sf-personagens"
+   ],
+   "tracos": [
+    "estreia em Street Fighter Alpha"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "sodom",
+   "nome": "Sodom",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-sf-personagens"
+   ],
+   "tracos": [
+    "estreia em Street Fighter Alpha"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "zeku",
+   "nome": "Zeku",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-sf-personagens"
+   ],
+   "tracos": [
+    "estreia em Street Fighter Alpha"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "dudley",
+   "nome": "Dudley",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-sf-personagens"
+   ],
+   "tracos": [
+    "estreia em Street Fighter III"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "makoto",
+   "nome": "Makoto",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-sf-personagens"
+   ],
+   "tracos": [
+    "estreia em Street Fighter III"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "necro",
+   "nome": "Necro",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-sf-personagens"
+   ],
+   "tracos": [
+    "estreia em Street Fighter III"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "remy",
+   "nome": "Remy",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-sf-personagens"
+   ],
+   "tracos": [
+    "estreia em Street Fighter III"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "twelve",
+   "nome": "Twelve",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-sf-personagens"
+   ],
+   "tracos": [
+    "estreia em Street Fighter III"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "c-viper",
+   "nome": "C. Viper",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-sf-personagens"
+   ],
+   "tracos": [
+    "estreia em Street Fighter IV"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "hakan",
+   "nome": "Hakan",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-sf-personagens"
+   ],
+   "tracos": [
+    "estreia em Street Fighter IV"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "oni",
+   "nome": "Oni",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-sf-personagens"
+   ],
+   "tracos": [
+    "estreia em Street Fighter IV"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "rufus",
+   "nome": "Rufus",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-sf-personagens"
+   ],
+   "tracos": [
+    "estreia em Street Fighter IV"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "akira",
+   "nome": "Akira",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-sf-personagens"
+   ],
+   "tracos": [
+    "estreia em Street Fighter V"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "eleven",
+   "nome": "Eleven",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-sf-personagens"
+   ],
+   "tracos": [
+    "estreia em Street Fighter V"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "g",
+   "nome": "G",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-sf-personagens"
+   ],
+   "tracos": [
+    "estreia em Street Fighter V"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "kage",
+   "nome": "Kage",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-sf-personagens"
+   ],
+   "tracos": [
+    "estreia em Street Fighter V"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "laura",
+   "nome": "Laura",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-sf-personagens"
+   ],
+   "tracos": [
+    "estreia em Street Fighter V"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "lucia",
+   "nome": "Lucia",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-sf-personagens"
+   ],
+   "tracos": [
+    "estreia em Street Fighter V"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "mai",
+   "nome": "Mai",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-sf-personagens"
+   ],
+   "tracos": [
+    "estreia em Street Fighter 6"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "terry",
+   "nome": "Terry",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-sf-personagens"
+   ],
+   "tracos": [
+    "estreia em Street Fighter 6"
+   ],
+   "genero": "m"
+  }
+ ]
+}

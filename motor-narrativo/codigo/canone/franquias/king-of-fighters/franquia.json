@@ -1,0 +1,188 @@
+{
+ "formato": 1,
+ "fontes": [
+  {
+   "id": "wp-kof",
+   "titulo": "The King of Fighters — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/The_King_of_Fighters"
+  },
+  {
+   "id": "wp-kof-personagens",
+   "titulo": "List of The King of Fighters characters — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/List_of_The_King_of_Fighters_characters"
+  },
+  {
+   "id": "tvt-kof-resumo",
+   "titulo": "The King of Fighters (recap) — TV Tropes",
+   "url": "https://www.tvtropes.org/pmwiki/pmwiki.php/Recap/TheKingOfFighters"
+  },
+  {
+   "id": "fandom-snk-nova-era",
+   "titulo": "New Age Saga — SNK Wiki",
+   "url": "https://snk.fandom.com/wiki/New_Age_Saga"
+  },
+  {
+   "id": "wp-kof-xv",
+   "titulo": "The King of Fighters XV — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/The_King_of_Fighters_XV"
+  },
+  {
+   "id": "tvt-kof-xv",
+   "titulo": "The King of Fighters XV — TV Tropes",
+   "url": "https://tvtropes.org/pmwiki/pmwiki.php/Videogame/TheKingOfFightersXV"
+  }
+ ],
+ "obras": [
+  {
+   "id": "jogos",
+   "titulo": "The King of Fighters (série principal)",
+   "tipo": "jogo",
+   "anos": "1994–2022",
+   "cont": "jogos"
+  },
+  {
+   "id": "maximum-impact",
+   "titulo": "KOF: Maximum Impact",
+   "tipo": "jogo",
+   "anos": "2004–",
+   "cont": "maximum-impact"
+  },
+  {
+   "id": "another-day",
+   "titulo": "The King of Fighters: Another Day (animação)",
+   "tipo": "anime",
+   "anos": "2005",
+   "cont": "another-day"
+  },
+  {
+   "id": "filme-2010",
+   "titulo": "The King of Fighters (filme live-action)",
+   "tipo": "filme",
+   "anos": "2010",
+   "cont": "filme-2010"
+  },
+  {
+   "id": "destiny",
+   "titulo": "The King of Fighters: Destiny (anime em CG)",
+   "tipo": "anime",
+   "anos": "2017",
+   "cont": "destiny"
+  },
+  {
+   "id": "zillion",
+   "titulo": "The King of Fighters: Zillion (manhua de Andy Seto)",
+   "tipo": "quadrinho",
+   "anos": "1999–",
+   "cont": "zillion"
+  },
+  {
+   "id": "iori-isekai",
+   "titulo": "Iori Yagami's Isekai Musou (light novel)",
+   "tipo": "novel",
+   "anos": "2019",
+   "cont": "iori-isekai"
+  },
+  {
+   "id": "mangas",
+   "titulo": "mangás de KOF e romances de Akihiko Ureshino",
+   "tipo": "manga",
+   "cont": "mangas"
+  }
+ ],
+ "continuidades": [
+  {
+   "id": "jogos",
+   "nome": "jogos da série principal",
+   "canonicidade": "principal"
+  },
+  {
+   "id": "maximum-impact",
+   "nome": "Maximum Impact (continuidade separada)",
+   "canonicidade": "secundaria",
+   "semDivergenciaRegistrada": {
+    "fonte": "wp-kof",
+    "nota": "o produtor diz que é uma continuidade à parte, que revisa a história; a fonte não descreve os eventos"
+   }
+  },
+  {
+   "id": "another-day",
+   "nome": "Another Day",
+   "canonicidade": "secundaria",
+   "semDivergenciaRegistrada": {
+    "fonte": "wp-kof",
+    "nota": "a fonte só registra a produção"
+   }
+  },
+  {
+   "id": "filme-2010",
+   "nome": "filme de 2010",
+   "canonicidade": "secundaria",
+   "semDivergenciaRegistrada": {
+    "fonte": "wp-kof",
+    "nota": "a fonte só registra o lançamento"
+   }
+  },
+  {
+   "id": "destiny",
+   "nome": "Destiny",
+   "canonicidade": "secundaria",
+   "semDivergenciaRegistrada": {
+    "fonte": "wp-kof",
+    "nota": "a fonte diz que a primeira temporada reconta os primeiros jogos, sem descrever diferenças"
+   }
+  },
+  {
+   "id": "zillion",
+   "nome": "Zillion",
+   "canonicidade": "secundaria",
+   "semDivergenciaRegistrada": {
+    "fonte": "wp-kof",
+    "nota": "a fonte diz que a história é quase toda original e se passa em 1998, sem descrever eventos"
+   }
+  },
+  {
+   "id": "iori-isekai",
+   "nome": "light novel de Iori",
+   "canonicidade": "secundaria",
+   "semDivergenciaRegistrada": {
+    "fonte": "wp-kof",
+    "nota": "a fonte diz que se passa depois de KOF '97, sem descrever eventos"
+   }
+  },
+  {
+   "id": "mangas",
+   "nome": "mangás e romances",
+   "canonicidade": "secundaria",
+   "semDivergenciaRegistrada": {
+    "fonte": "wp-kof",
+    "nota": "a fonte só registra as publicações"
+   }
+  }
+ ],
+ "generos": [
+  "luta",
+  "artes-marciais",
+  "acao"
+ ],
+ "tags": [
+  "artes-marciais",
+  "jogo-de-luta",
+  "clas"
+ ],
+ "id": "king-of-fighters",
+ "nome": "The King of Fighters",
+ "criadores": [
+  "SNK"
+ ],
+ "referencias": {
+  "arcos": [
+   "A saga de Orochi",
+   "A saga NESTS",
+   "A saga de Ash",
+   "A nova era de Verse"
+  ],
+  "fonte": "tvt-kof-resumo",
+  "personagensNomeados": 93,
+  "personagensNomeadosNota": "o elenco citado na lista de personagens, no resumo dos jogos e na página da nova era"
+ }
+}

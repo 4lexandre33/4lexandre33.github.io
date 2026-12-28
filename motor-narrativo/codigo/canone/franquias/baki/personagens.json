@@ -1,0 +1,1398 @@
+{
+ "personagens": [
+  {
+   "id": "baki",
+   "nome": "Baki Hanma",
+   "papel": "protagonista",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "hanma"
+    },
+    {
+     "org": "arena-tokugawa"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "artes marciais mistas",
+     "sistema": "artes-marciais"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "pai",
+     "id": "yujiro"
+    },
+    {
+     "rel": "mãe",
+     "id": "emi"
+    },
+    {
+     "rel": "meio-irmão",
+     "id": "jack"
+    }
+   ],
+   "fontes": [
+    "wp-baki",
+    "wp-baki-personagens"
+   ],
+   "tracos": [
+    "campeão da arena subterrânea"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "yujiro",
+   "nome": "Yujiro Hanma",
+   "papel": "antagonista",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "hanma"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "força sobre-humana",
+     "sistema": "artes-marciais"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "filho",
+     "id": "baki"
+    },
+    {
+     "rel": "filho",
+     "id": "jack"
+    },
+    {
+     "rel": "pai",
+     "id": "yuichiro"
+    }
+   ],
+   "fontes": [
+    "wp-baki-personagens",
+    "wp-baki"
+   ],
+   "tracos": [
+    "\"a criatura mais forte da Terra\", o Ogro"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "jack",
+   "nome": "Jack Hanma",
+   "papel": "rival",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "hanma"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Goudou",
+     "sistema": "artes-marciais"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "pai",
+     "id": "yujiro"
+    },
+    {
+     "rel": "meio-irmão",
+     "id": "baki"
+    }
+   ],
+   "fontes": [
+    "wp-baki-personagens",
+    "wp-baki"
+   ],
+   "tracos": [
+    "lutador canadense que usou esteroides",
+    "perdeu a mandíbula para Pickle"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "yuichiro",
+   "nome": "Yuichiro Hanma",
+   "papel": "família",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "hanma"
+    }
+   ],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "filho",
+     "id": "yujiro"
+    }
+   ],
+   "fontes": [
+    "wp-baki-personagens"
+   ],
+   "tracos": [
+    "aparece como sombra para encorajar Baki"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "emi",
+   "nome": "Emi Akezawa",
+   "papel": "família",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "hanma"
+    }
+   ],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "filho",
+     "id": "baki"
+    }
+   ],
+   "fontes": [
+    "wp-baki-personagens",
+    "wp-baki"
+   ],
+   "tracos": [
+    "morta por Yujiro"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "doppo",
+   "nome": "Doppo Orochi",
+   "papel": "mentor",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "shinshinkai"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "caratê",
+     "sistema": "artes-marciais"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "filho adotivo",
+     "id": "katsumi"
+    },
+    {
+     "rel": "esposa",
+     "id": "natsue"
+    }
+   ],
+   "fontes": [
+    "wp-baki-personagens"
+   ],
+   "tracos": [
+    "mestre de caratê 10º dan"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "katsumi",
+   "nome": "Katsumi Orochi",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "shinshinkai"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "caratê",
+     "sistema": "artes-marciais"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "pai adotivo",
+     "id": "doppo"
+    }
+   ],
+   "fontes": [
+    "wp-baki-personagens"
+   ],
+   "tracos": [
+    "perdeu o braço direito para Pickle e recebeu o de Retsu"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "natsue",
+   "nome": "Natsue Orochi",
+   "papel": "família",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "shinshinkai"
+    }
+   ],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "marido",
+     "id": "doppo"
+    }
+   ],
+   "fontes": [
+    "wp-baki-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "kato",
+   "nome": "Kiyosumi Kato",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "shinshinkai"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "caratê",
+     "sistema": "artes-marciais"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-baki-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "suedo",
+   "nome": "Atsushi Suedo",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "shinshinkai"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "caratê",
+     "sistema": "artes-marciais"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-baki-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "kosho",
+   "nome": "Kosho Shinogi",
+   "papel": "rival",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "shinogi"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "caratê de cortar nervos",
+     "sistema": "artes-marciais"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "irmão",
+     "id": "kureha"
+    }
+   ],
+   "fontes": [
+    "wp-baki-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "kureha",
+   "nome": "Kureha Shinogi",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "shinogi"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "cirurgia",
+     "sistema": "artes-marciais"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "irmão",
+     "id": "kosho"
+    }
+   ],
+   "fontes": [
+    "wp-baki-personagens"
+   ],
+   "tracos": [
+    "gênio da cirurgia, médico do torneio"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "hanayama",
+   "nome": "Kaoru Hanayama",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "hanayama-gumi"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "força bruta",
+     "sistema": "artes-marciais"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-baki-personagens"
+   ],
+   "tracos": [
+    "líder yakuza adolescente, figura de irmão para Baki"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "kizaki",
+   "nome": "Kizaki",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "hanayama-gumi"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-baki-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "kuriyagawa",
+   "nome": "Hitoshi Kuriyagawa",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-baki-personagens"
+   ],
+   "tracos": [
+    "assistente de Emi que arranja as lutas de Baki"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "kitazawa",
+   "nome": "Kitazawa",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-baki-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "kido",
+   "nome": "detetive Kido",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-baki-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "kozue",
+   "nome": "Kozue Matsumoto",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "mãe",
+     "id": "kinuyo"
+    }
+   ],
+   "fontes": [
+    "wp-baki-personagens"
+   ],
+   "tracos": [
+    "colega e interesse amoroso de Baki"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "kinuyo",
+   "nome": "Kinuyo Matsumoto",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "filha",
+     "id": "kozue"
+    }
+   ],
+   "fontes": [
+    "wp-baki-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "mai",
+   "nome": "Mai",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-baki-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "tokugawa",
+   "nome": "Mitsunari Tokugawa",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "arena-tokugawa"
+    }
+   ],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "irmã",
+     "id": "sabuko"
+    }
+   ],
+   "fontes": [
+    "wp-baki-personagens",
+    "wp-baki"
+   ],
+   "tracos": [
+    "dono da arena subterrânea",
+    "único a nocautear Yujiro, com dardos tranquilizantes"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "sabuko",
+   "nome": "Sabuko Tokugawa",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "irmão",
+     "id": "tokugawa"
+    }
+   ],
+   "fontes": [
+    "anibase-musashi",
+    "observatorio-baki-dou"
+   ],
+   "tracos": [
+    "infundiu e depois libertou a alma de Musashi"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "kanou",
+   "nome": "Shuumei Kanou",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "arena-tokugawa"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-baki-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "motobe",
+   "nome": "Izo Motobe",
+   "papel": "mentor",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "jujutsu",
+     "sistema": "artes-marciais"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-baki-personagens",
+    "wp-baki-personagens-arquivo",
+    "cinemaholic-baki-dou"
+   ],
+   "tracos": [
+    "treina Baki e corta a mão venenosa de Yanagi"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "shibukawa",
+   "nome": "Goki Shibukawa",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "aikido",
+     "sistema": "artes-marciais"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-baki-personagens",
+    "wp-baki-personagens-arquivo"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "ando",
+   "nome": "Reiichi Ando",
+   "papel": "mentor",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-baki-personagens"
+   ],
+   "tracos": [
+    "eremita que treina Baki nas montanhas"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "retsu",
+   "nome": "Retsu Kaioh",
+   "papel": "rival",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "kaioh"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "kenpo chinês",
+     "sistema": "artes-marciais"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-baki-personagens",
+    "cinemaholic-retsu"
+   ],
+   "tracos": [
+    "o Rei do Mar; perdeu a perna para Pickle",
+    "morto por Musashi"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "strydom",
+   "nome": "Gerry Strydom",
+   "papel": "mentor",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-baki-personagens"
+   ],
+   "tracos": [
+    "general do Exército dos EUA, companheiro de Yujiro"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "kunimatsu",
+   "nome": "mestre Kunimatsu",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-baki-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "amanai",
+   "nome": "Amanai Yuu",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-baki-personagens"
+   ],
+   "tracos": [
+    "aprendiz de Yujiro"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "alai",
+   "nome": "Mohammad Alai",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "boxe",
+     "sistema": "artes-marciais"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "filho",
+     "id": "alai-jr"
+    }
+   ],
+   "fontes": [
+    "wp-baki-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "alai-jr",
+   "nome": "Mohammad Alai Jr.",
+   "papel": "rival",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "boxe",
+     "sistema": "artes-marciais"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "pai",
+     "id": "alai"
+    }
+   ],
+   "fontes": [
+    "wp-baki-personagens",
+    "wp-baki"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "gaia",
+   "nome": "Gaia (Nomura)",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "brigada"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-baki-personagens"
+   ],
+   "tracos": [
+    "líder com várias personalidades"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "sanada",
+   "nome": "Sanada",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "brigada"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-baki-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "kuraishi",
+   "nome": "Kuraishi",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "brigada"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-baki-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "toba",
+   "nome": "Mount Toba",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "luta livre",
+     "sistema": "artes-marciais"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-baki-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "igari",
+   "nome": "Kanji Igari",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "luta livre",
+     "sistema": "artes-marciais"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-baki-personagens",
+    "wp-baki-personagens-arquivo"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "regan",
+   "nome": "Andreas Regan",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "luta livre",
+     "sistema": "artes-marciais"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-baki-personagens",
+    "wp-baki-personagens-arquivo"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "zulu",
+   "nome": "Zulu",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "vale-tudo",
+     "sistema": "artes-marciais"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-baki-personagens",
+    "wp-baki-personagens-arquivo"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "kinryuzan",
+   "nome": "Kinryuzan",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "sumô",
+     "sistema": "artes-marciais"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-baki-personagens",
+    "wp-baki"
+   ],
+   "tracos": [
+    "ex-yokozuna que recruta lutadores de sumô"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "taktarov",
+   "nome": "Sergei Taktarov",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "sambo",
+     "sistema": "artes-marciais"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-baki-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "inagi",
+   "nome": "Bunnoshin Inagi",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-baki-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "gustaf",
+   "nome": "Roland Gustaf",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-baki-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "mcgregor",
+   "nome": "Ian McGregor",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "boxe",
+     "sistema": "artes-marciais"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-baki-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "chiharu",
+   "nome": "Chiharu Shiba",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-baki-personagens"
+   ],
+   "tracos": [
+    "líder da gangue Kurenai"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "garland",
+   "nome": "Andreanov Garland",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-baki-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "dorian",
+   "nome": "Dorian",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "condenados"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "kenpo chinês",
+     "sistema": "artes-marciais"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-baki-personagens",
+    "wp-baki-personagens-arquivo",
+    "wp-baki"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "doyle",
+   "nome": "Hector Doyle",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "condenados"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "lâminas nas juntas",
+     "sistema": "artes-marciais"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-baki-personagens",
+    "wp-baki-personagens-arquivo",
+    "wp-baki"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "sikorsky",
+   "nome": "Sikorsky",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "condenados"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-baki-personagens",
+    "wp-baki-personagens-arquivo",
+    "wp-baki"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "spec",
+   "nome": "Spec",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "condenados"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-baki-personagens",
+    "wp-baki-personagens-arquivo",
+    "wp-baki"
+   ],
+   "tracos": [
+    "tinha 97 anos"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "yanagi",
+   "nome": "Ryuko Yanagi",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "condenados"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "veneno",
+     "sistema": "artes-marciais"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-baki-personagens",
+    "wp-baki-personagens-arquivo",
+    "wp-baki"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "oliva",
+   "nome": "Biscuit Oliva",
+   "papel": "rival",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "força bruta",
+     "sistema": "artes-marciais"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "amante",
+     "id": "maria"
+    }
+   ],
+   "fontes": [
+    "wp-baki-personagens",
+    "wp-baki-personagens-arquivo"
+   ],
+   "tracos": [
+    "carcereiro e assassino do governo dos EUA"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "maria",
+   "nome": "Maria",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-baki-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "sonoda",
+   "nome": "Morio Sonoda",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-baki-personagens"
+   ],
+   "tracos": [
+    "inspetor encarregado dos fugitivos"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "holes",
+   "nome": "Michael Holes",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-baki-personagens"
+   ],
+   "tracos": [
+    "diretor da prisão do Arizona"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "kaku",
+   "nome": "Kaku Kaioh",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "kaioh"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "kenpo chinês",
+     "sistema": "artes-marciais"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-baki-personagens",
+    "wp-baki-personagens-arquivo"
+   ],
+   "tracos": [
+    "o Imperador do Mar, com cerca de 146 anos"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "ryu-kaioh",
+   "nome": "Ryu Kaioh",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "kaioh"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-baki-personagens",
+    "wp-baki-personagens-arquivo"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "samwan",
+   "nome": "Samwan Kaioh",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "kaioh"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "muay thai",
+     "sistema": "artes-marciais"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-baki-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "ri-kaioh",
+   "nome": "Ri Kaioh",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "kaioh"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "veneno",
+     "sistema": "artes-marciais"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-baki-personagens",
+    "wp-baki-personagens-arquivo"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "shunsei",
+   "nome": "Shunsei Kaku",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "kaioh"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-baki-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "rumina",
+   "nome": "Rumina Ayukawa",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-baki-personagens",
+    "wp-baki"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "guevara",
+   "nome": "Jun Guevara",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-baki-personagens",
+    "wp-baki"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "pickle",
+   "nome": "Pickle",
+   "papel": "rival",
+   "especie": "pre-historico",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "força pré-histórica",
+     "sistema": "artes-marciais"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-baki",
+    "wp-baki-personagens",
+    "wp-baki-personagens-arquivo"
+   ],
+   "tracos": [
+    "homem do Jurássico revivido que come quem vence"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "payne",
+   "nome": "Dr. Albert Payne",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-baki-personagens"
+   ],
+   "tracos": [
+    "Nobel que estuda Pickle"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "bosch",
+   "nome": "George W. Bosch",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-baki"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "musashi",
+   "nome": "Musashi Miyamoto",
+   "papel": "antagonista",
+   "especie": "clone",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "Niten Ichi-ryu",
+     "sistema": "artes-marciais"
+    },
+    {
+     "nome": "espada",
+     "sistema": "artes-marciais"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "anibase-musashi",
+    "wp-baki"
+   ],
+   "tracos": [
+    "clone do samurai lendário"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "sukune",
+   "nome": "Nomi no Sukune II",
+   "papel": "rival",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "sumô",
+     "sistema": "artes-marciais"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-baki"
+   ],
+   "tracos": [
+    "descendente do fundador lendário do sumô"
+   ],
+   "genero": "m"
+  }
+ ]
+}

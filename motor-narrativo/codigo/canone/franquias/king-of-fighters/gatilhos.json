@@ -1,0 +1,111 @@
+{
+ "gatilhos": [
+  {
+   "id": "king-of-fighters:selo-de-tres",
+   "nivel": 3,
+   "universo": "king-of-fighters",
+   "nome": "o selo que precisa de três",
+   "def": "três herdeiros que se odeiam são as únicas chaves do selo que prende a serpente",
+   "pais": [
+    "guardiao-escolhido",
+    "alianca-instavel"
+   ],
+   "exemplos": [
+    "ev-96-goenitz",
+    "ev-97-orochi"
+   ],
+   "fontes": [
+    "wp-kof-personagens"
+   ]
+  },
+  {
+   "id": "king-of-fighters:sangue-amaldicoado",
+   "nivel": 3,
+   "universo": "king-of-fighters",
+   "nome": "o sangue amaldiçoado",
+   "def": "um herdeiro carrega um pacto antigo que mata cedo e, na fúria, o transforma em assassino",
+   "pais": [
+    "maldicao",
+    "virar-monstro"
+   ],
+   "exemplos": [
+    "ev-96-riot",
+    "ev-97-leona"
+   ],
+   "fontes": [
+    "wp-kof-personagens"
+   ]
+  },
+  {
+   "id": "king-of-fighters:clone-do-heroi",
+   "nivel": 3,
+   "universo": "king-of-fighters",
+   "nome": "o clone do herói",
+   "def": "uma corporação usa o DNA do campeão para fabricar soldados, e um deles foge com o fogo do original",
+   "pais": [
+    "projeto-secreto",
+    "verdadeira-origem"
+   ],
+   "exemplos": [
+    "ev-99-krizalid",
+    "ev-2001-igniz"
+   ],
+   "fontes": [
+    "wp-kof-personagens"
+   ]
+  },
+  {
+   "id": "king-of-fighters:ladrao-de-tesouros",
+   "nivel": 3,
+   "universo": "king-of-fighters",
+   "nome": "o ladrão de tesouros",
+   "def": "um lutador sorridente rouba, um a um, os poderes dos guardiões para enfrentar o próprio ancestral",
+   "pais": [
+    "reliquia-roubada",
+    "segredo-de-familia"
+   ],
+   "exemplos": [
+    "ev-2003-espelho",
+    "ev-xiii-ash"
+   ],
+   "fontes": [
+    "wp-kof-personagens"
+   ]
+  },
+  {
+   "id": "king-of-fighters:torneio-armadilha",
+   "nivel": 3,
+   "universo": "king-of-fighters",
+   "nome": "o torneio armadilha",
+   "def": "o patrocinador do torneio quer os lutadores como troféus, dados ou sacrifícios",
+   "pais": [
+    "torneio",
+    "armadilha"
+   ],
+   "exemplos": [
+    "ev-94-colecao",
+    "ev-99-krizalid"
+   ],
+   "fontes": [
+    "wp-kof-personagens"
+   ]
+  },
+  {
+   "id": "king-of-fighters:almas-que-voltam",
+   "nivel": 3,
+   "universo": "king-of-fighters",
+   "nome": "as almas que voltam",
+   "def": "a queda de uma entidade de almas devolve mortos à vida, e o mundo precisa decidir o que fazer com eles",
+   "pais": [
+    "inimigo-volta",
+    "morte-e-mundo-espiritual"
+   ],
+   "exemplos": [
+    "ev-xiv-mortos"
+   ],
+   "fontes": [
+    "wp-kof-personagens"
+   ]
+  }
+ ]
+}

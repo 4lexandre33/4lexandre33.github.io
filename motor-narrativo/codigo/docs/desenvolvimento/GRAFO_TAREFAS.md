@@ -2,13 +2,13 @@
 
 Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/desenvolvimento/gerar-grafo-markdown.mjs`. Não edite à mão: mude o grafo com as ferramentas abaixo e gere de novo.
 
-- **Versão do motor:** 5.93.0
+- **Versão do motor:** 5.94.0
 - **Versão do grafo:** 1
-- **Grafo gerado em:** 2026-12-27T21:49:02.076Z
-- **Tarefas:** 846 (550 macrotarefas, 259 subtarefas, 37 correções de defeito)
-- **Concluídas:** 823 de 846
-- **Requisitos:** 258, satisfeitos 250 (96,9%)
-- **Por estado:** concluida 823 · dispensada 1 · falhou 3 · pendente 19
+- **Grafo gerado em:** 2026-12-28T11:33:18.634Z
+- **Tarefas:** 871 (575 macrotarefas, 259 subtarefas, 37 correções de defeito)
+- **Concluídas:** 842 de 846
+- **Requisitos:** 258, satisfeitos 256 (99,2%)
+- **Por estado:** concluida 842 · dispensada 1 · falhou 3
 
 ## Como usar (Claude Code)
 
@@ -40,6 +40,12 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 | [x] | [CB-G](#fase-cb-g) | — | 3 | 3 |
 | [x] | [CB-H](#fase-cb-h) | — | 5 | 5 |
 | [x] | [CB-R](#fase-cb-r) | — | 40 | 40 |
+| [x] | [CC-A](#fase-cc-a) | — | 1 | 1 |
+| [x] | [CC-D](#fase-cc-d) | — | 5 | 5 |
+| [x] | [CC-E](#fase-cc-e) | — | 5 | 5 |
+| [x] | [CC-F](#fase-cc-f) | — | 6 | 6 |
+| [x] | [CC-G](#fase-cc-g) | — | 3 | 3 |
+| [x] | [CC-H](#fase-cc-h) | — | 5 | 5 |
 | [x] | [KB](#fase-kb) | — | 10 | 10 |
 | [x] | [MN-A](#fase-mn-a) | PROGRAMA MN · LINHA DE BASE E INTEGRAÇÃO (P0) | 7 | 7 |
 | [x] | [MN-B](#fase-mn-b) | PROGRAMA MN · PERSISTÊNCIA RECUPERÁVEL (P0) | 10 | 10 |
@@ -10238,6 +10244,936 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **refPrompt:** R40
 - **origem:** pedido
 - **onda:** 2
+- **legado:** []
+
+
+## Fase CC-A
+
+**CC-A** — 1 de 1 tarefas concluídas.
+
+### [x] CC-A01 · Linha do tempo de jogos de luta: eventos na ordem da história, com o jogo de origem e o ano de lançamento, e a separação entre enredo canônico e finais de personagem não canônicos
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `CC-A01`
+- **Tipo:** macrotarefa
+- **Fase:** CC-A
+- **Tarefa-mãe:** —
+- **Categoria:** Formato para jogos de luta
+- **Prioridade:** P0
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 3
+- **Descrição:** Formato para jogos de luta: Linha do tempo de jogos de luta: eventos na ordem da história, com o jogo de origem e o ano de lançamento, e a separação entre enredo canônico e finais de personagem não canônicos. Aceite mínimo: catálogo de jogos com ordem da história diferente da ordem de lançamento validado; final não canônico recusado como evento da continuidade principal.
+- **Dependências:** —
+- **Subtarefas:** —
+- **Requisitos:** `REQ-CC-A`, `REQ-CC-CR-02`
+- **Arquivos afetados:** `engine/src/canone-base.js`, `canone/`, `tools/canone`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] catálogo de jogos com ordem da história diferente da ordem de lançamento validado; final não canônico recusado como evento da continuidade principal
+  - [x] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+- **Testes obrigatórios:**
+  - [x] `tests/cc/fase-a.test.js › CC-A01 catálogo de jogos com ordem da história diferente da ordem de lançamento validado; final não canônico recusado como evento da continuidade principal`
+- **Riscos:**
+  - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
+- **Migração:** —
+- **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
+- **Evidências:**
+  - [x] teste: `tests/cc/fase-a.test.js › CC-A01 catálogo de jogos com ordem da história diferente da ordem de lançamento validado; final não canônico recusado como evento da continuidade principal` (2026-12-28)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - tools/canone/lib-jogos.mjs: validarCatalogoJogos confere ordem da história única, ano, fonte e eventos da continuidade principal, e recusa final não canônico na principal; o catálogo de Street Fighter tem a ordem da história (1987, 1995, 1991, 2008, 2016, 1997, 2023) diferente da de lançamento
+- **programa:** CC
+- **refPrompt:** A01
+- **origem:** pedido
+- **onda:** 1
+- **legado:** []
+
+
+## Fase CC-D
+
+**CC-D** — 5 de 5 tarefas concluídas.
+
+### [x] CC-D01 · Núcleo canônico de Street Fighter (jogos de luta (principal, de Street Fighter a Street Fighter 6, na ordem da história: Alpha, I, II, IV, V, III, 6), animes e filmes (Street Fighter II: The Animated Movie, Street Fighter II V, Alpha, os filmes live-action), série animada dos EUA e mangás)
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `CC-D01`
+- **Tipo:** macrotarefa
+- **Fase:** CC-D
+- **Tarefa-mãe:** —
+- **Categoria:** Franquias novas: núcleo canônico
+- **Prioridade:** P1
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 4
+- **Descrição:** Franquias novas: núcleo canônico: Núcleo canônico de Street Fighter (jogos de luta (principal, de Street Fighter a Street Fighter 6, na ordem da história: Alpha, I, II, IV, V, III, 6), animes e filmes (Street Fighter II: The Animated Movie, Street Fighter II V, Alpha, os filmes live-action), série animada dos EUA e mangás). Aceite mínimo: cosmologia e origem; linha do tempo com todos os arcos; pelo menos 40 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo.
+- **Dependências:** `CC-A01` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-CC-D`, `REQ-CC-CR-01`, `REQ-CC-CR-03`
+- **Arquivos afetados:** `canone/`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] cosmologia e origem; linha do tempo com todos os arcos; pelo menos 40 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo
+  - [x] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+- **Testes obrigatórios:**
+  - [x] `tests/cc/franquias-nucleo.test.js › CC-D01 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 40 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo`
+- **Riscos:**
+  - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
+- **Migração:** —
+- **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
+- **Evidências:**
+  - [x] teste: `tests/cc/franquias-nucleo.test.js › CC-D01 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 40 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo` (2026-12-28)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - street-fighter ingerido (canone/lotes/street-fighter.py): 93 personagens, 40 eventos na ordem da história (SF, Alpha, II, IV, V, III, 6), Ansatsuken e Satsui no Hado, Shadaloo, S.I.N., Illuminati, regras do mundo do ki; adaptações como continuidades sem divergência registrada; nível A
+- **programa:** CC
+- **refPrompt:** D01
+- **origem:** pedido
+- **onda:** 2
+- **legado:** []
+
+### [x] CC-D02 · Núcleo canônico de The King of Fighters (jogos de luta (principal, de KOF '94 a KOF XV, por sagas: Orochi, NESTS, Ash e a saga de Verse), spin-offs (Maximum Impact, KOF 2000 e Kyo), animes e mangás, ligações com Fatal Fury, Art of Fighting, Ikari Warriors e Psycho Soldier)
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `CC-D02`
+- **Tipo:** macrotarefa
+- **Fase:** CC-D
+- **Tarefa-mãe:** —
+- **Categoria:** Franquias novas: núcleo canônico
+- **Prioridade:** P1
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 4
+- **Descrição:** Franquias novas: núcleo canônico: Núcleo canônico de The King of Fighters (jogos de luta (principal, de KOF '94 a KOF XV, por sagas: Orochi, NESTS, Ash e a saga de Verse), spin-offs (Maximum Impact, KOF 2000 e Kyo), animes e mangás, ligações com Fatal Fury, Art of Fighting, Ikari Warriors e Psycho Soldier). Aceite mínimo: cosmologia e origem; linha do tempo com todos os arcos; pelo menos 50 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo.
+- **Dependências:** `CC-A01` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-CC-D`, `REQ-CC-CR-01`, `REQ-CC-CR-03`
+- **Arquivos afetados:** `canone/`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] cosmologia e origem; linha do tempo com todos os arcos; pelo menos 50 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo
+  - [x] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+- **Testes obrigatórios:**
+  - [x] `tests/cc/franquias-nucleo.test.js › CC-D02 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 50 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo`
+- **Riscos:**
+  - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
+- **Migração:** —
+- **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
+- **Evidências:**
+  - [x] teste: `tests/cc/franquias-nucleo.test.js › CC-D02 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 50 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo` (2026-12-28)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - king-of-fighters ingerido: 93 personagens, 29 eventos das sagas Orochi, NESTS, Ash e Nova Era, clãs Kusanagi, Yagami e Yata, regras do mundo do sangue dos clãs; nível A
+- **programa:** CC
+- **refPrompt:** D02
+- **origem:** pedido
+- **onda:** 2
+- **legado:** []
+
+### [x] CC-D03 · Núcleo canônico de Darkstalkers (jogos de luta (principal: Darkstalkers, Night Warriors, Vampire Savior e as revisões), o OVA Night Warriors, a série animada dos EUA, mangás e romances)
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `CC-D03`
+- **Tipo:** macrotarefa
+- **Fase:** CC-D
+- **Tarefa-mãe:** —
+- **Categoria:** Franquias novas: núcleo canônico
+- **Prioridade:** P1
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 4
+- **Descrição:** Franquias novas: núcleo canônico: Núcleo canônico de Darkstalkers (jogos de luta (principal: Darkstalkers, Night Warriors, Vampire Savior e as revisões), o OVA Night Warriors, a série animada dos EUA, mangás e romances). Aceite mínimo: cosmologia e origem; linha do tempo com todos os arcos; pelo menos 20 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo.
+- **Dependências:** `CC-A01` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-CC-D`, `REQ-CC-CR-01`, `REQ-CC-CR-03`
+- **Arquivos afetados:** `canone/`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] cosmologia e origem; linha do tempo com todos os arcos; pelo menos 20 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo
+  - [x] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+- **Testes obrigatórios:**
+  - [x] `tests/cc/franquias-nucleo.test.js › CC-D03 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 20 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo`
+- **Riscos:**
+  - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
+- **Migração:** —
+- **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
+- **Evidências:**
+  - [x] teste: `tests/cc/franquias-nucleo.test.js › CC-D03 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 20 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo` (2026-12-28)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - darkstalkers ingerido: 37 personagens, 25 eventos (história do Makai, Night Warriors, Vampire Savior), 16 espécies, casas nobres e classes; nível A
+- **programa:** CC
+- **refPrompt:** D03
+- **origem:** pedido
+- **onda:** 2
+- **legado:** []
+
+### [x] CC-D04 · Núcleo canônico de Kenichi: O Discípulo Mais Forte da História (mangá de Syun Matsuena (principal, 61 volumes), anime de 2006 (divergente no fim), OVAs e o mangá anterior (Tatsujin Kenichi))
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `CC-D04`
+- **Tipo:** macrotarefa
+- **Fase:** CC-D
+- **Tarefa-mãe:** —
+- **Categoria:** Franquias novas: núcleo canônico
+- **Prioridade:** P1
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 4
+- **Descrição:** Franquias novas: núcleo canônico: Núcleo canônico de Kenichi: O Discípulo Mais Forte da História (mangá de Syun Matsuena (principal, 61 volumes), anime de 2006 (divergente no fim), OVAs e o mangá anterior (Tatsujin Kenichi)). Aceite mínimo: cosmologia e origem; linha do tempo com todos os arcos; pelo menos 50 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo.
+- **Dependências:** `CC-A01` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-CC-D`, `REQ-CC-CR-01`, `REQ-CC-CR-03`
+- **Arquivos afetados:** `canone/`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] cosmologia e origem; linha do tempo com todos os arcos; pelo menos 50 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo
+  - [x] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+- **Testes obrigatórios:**
+  - [x] `tests/cc/franquias-nucleo.test.js › CC-D04 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 50 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo`
+- **Riscos:**
+  - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
+- **Migração:** —
+- **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
+- **Evidências:**
+  - [x] teste: `tests/cc/franquias-nucleo.test.js › CC-D04 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 50 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo` (2026-12-28)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - kenichi ingerido: 72 personagens, 25 eventos das sagas de Ragnarok e de Yami/YOMI até o Sol Poente Eterno, com anime e OVAs como continuidades com eventos próprios; nível A
+- **programa:** CC
+- **refPrompt:** D04
+- **origem:** pedido
+- **onda:** 2
+- **legado:** []
+
+### [x] CC-D05 · Núcleo canônico de Baki (mangá de Keisuke Itagaki em sagas (principal: Grappler Baki, Baki, Hanma Baki, Baki-Dou, Baki Rahen e as seguintes), OVA de 1994, anime de 2001 e o da Netflix (2018 em diante), spin-offs e o encontro com Kengan Ashura)
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `CC-D05`
+- **Tipo:** macrotarefa
+- **Fase:** CC-D
+- **Tarefa-mãe:** —
+- **Categoria:** Franquias novas: núcleo canônico
+- **Prioridade:** P1
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 4
+- **Descrição:** Franquias novas: núcleo canônico: Núcleo canônico de Baki (mangá de Keisuke Itagaki em sagas (principal: Grappler Baki, Baki, Hanma Baki, Baki-Dou, Baki Rahen e as seguintes), OVA de 1994, anime de 2001 e o da Netflix (2018 em diante), spin-offs e o encontro com Kengan Ashura). Aceite mínimo: cosmologia e origem; linha do tempo com todos os arcos; pelo menos 50 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo.
+- **Dependências:** `CC-A01` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-CC-D`, `REQ-CC-CR-01`, `REQ-CC-CR-03`
+- **Arquivos afetados:** `canone/`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] cosmologia e origem; linha do tempo com todos os arcos; pelo menos 50 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo
+  - [x] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+- **Testes obrigatórios:**
+  - [x] `tests/cc/franquias-nucleo.test.js › CC-D05 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 50 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo`
+- **Riscos:**
+  - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
+- **Migração:** —
+- **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
+- **Evidências:**
+  - [x] teste: `tests/cc/franquias-nucleo.test.js › CC-D05 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 50 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo` (2026-12-28)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - baki ingerido: 67 personagens, 23 eventos das sagas Grappler Baki, Baki, Hanma Baki, Baki-Dou, Bakidou e Baki Rahen; nível A
+- **programa:** CC
+- **refPrompt:** D05
+- **origem:** pedido
+- **onda:** 2
+- **legado:** []
+
+
+## Fase CC-E
+
+**CC-E** — 5 de 5 tarefas concluídas.
+
+### [x] CC-E01 · Aprofundar Street Fighter: personagens nomeados, eventos por arco, continuidades secundárias e glossário
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `CC-E01`
+- **Tipo:** macrotarefa
+- **Fase:** CC-E
+- **Tarefa-mãe:** —
+- **Categoria:** Franquias novas: aprofundamento
+- **Prioridade:** P2
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 4
+- **Descrição:** Franquias novas: aprofundamento: Aprofundar Street Fighter: personagens nomeados, eventos por arco, continuidades secundárias e glossário. Aceite mínimo: cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas.
+- **Dependências:** `CC-D01` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-CC-E`
+- **Arquivos afetados:** `canone/`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas
+  - [x] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+- **Testes obrigatórios:**
+  - [x] `tests/cc/franquias-aprofundamento.test.js › CC-E01 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas`
+- **Riscos:**
+  - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
+- **Migração:** —
+- **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
+- **Evidências:**
+  - [x] teste: `tests/cc/franquias-aprofundamento.test.js › CC-E01 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas` (2026-12-28)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - street-fighter no nível B: elenco igual ao citado, arcos com 5+ eventos encadeados, glossário de 31 termos
+- **programa:** CC
+- **refPrompt:** E01
+- **origem:** pedido
+- **onda:** 3
+- **legado:** []
+
+### [x] CC-E02 · Aprofundar The King of Fighters: personagens nomeados, eventos por arco, continuidades secundárias e glossário
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `CC-E02`
+- **Tipo:** macrotarefa
+- **Fase:** CC-E
+- **Tarefa-mãe:** —
+- **Categoria:** Franquias novas: aprofundamento
+- **Prioridade:** P2
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 4
+- **Descrição:** Franquias novas: aprofundamento: Aprofundar The King of Fighters: personagens nomeados, eventos por arco, continuidades secundárias e glossário. Aceite mínimo: cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas.
+- **Dependências:** `CC-D02` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-CC-E`
+- **Arquivos afetados:** `canone/`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas
+  - [x] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+- **Testes obrigatórios:**
+  - [x] `tests/cc/franquias-aprofundamento.test.js › CC-E02 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas`
+- **Riscos:**
+  - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
+- **Migração:** —
+- **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
+- **Evidências:**
+  - [x] teste: `tests/cc/franquias-aprofundamento.test.js › CC-E02 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas` (2026-12-28)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - king-of-fighters no nível B: elenco igual ao citado, arcos das quatro sagas, glossário de 31 termos
+- **programa:** CC
+- **refPrompt:** E02
+- **origem:** pedido
+- **onda:** 3
+- **legado:** []
+
+### [x] CC-E03 · Aprofundar Darkstalkers: personagens nomeados, eventos por arco, continuidades secundárias e glossário
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `CC-E03`
+- **Tipo:** macrotarefa
+- **Fase:** CC-E
+- **Tarefa-mãe:** —
+- **Categoria:** Franquias novas: aprofundamento
+- **Prioridade:** P2
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 4
+- **Descrição:** Franquias novas: aprofundamento: Aprofundar Darkstalkers: personagens nomeados, eventos por arco, continuidades secundárias e glossário. Aceite mínimo: cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas.
+- **Dependências:** `CC-D03` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-CC-E`
+- **Arquivos afetados:** `canone/`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas
+  - [x] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+- **Testes obrigatórios:**
+  - [x] `tests/cc/franquias-aprofundamento.test.js › CC-E03 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas`
+- **Riscos:**
+  - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
+- **Migração:** —
+- **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
+- **Evidências:**
+  - [x] teste: `tests/cc/franquias-aprofundamento.test.js › CC-E03 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas` (2026-12-28)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - darkstalkers no nível B: elenco igual ao citado, três arcos, glossário de 31 termos
+- **programa:** CC
+- **refPrompt:** E03
+- **origem:** pedido
+- **onda:** 3
+- **legado:** []
+
+### [x] CC-E04 · Aprofundar Kenichi: O Discípulo Mais Forte da História: personagens nomeados, eventos por arco, continuidades secundárias e glossário
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `CC-E04`
+- **Tipo:** macrotarefa
+- **Fase:** CC-E
+- **Tarefa-mãe:** —
+- **Categoria:** Franquias novas: aprofundamento
+- **Prioridade:** P2
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 4
+- **Descrição:** Franquias novas: aprofundamento: Aprofundar Kenichi: O Discípulo Mais Forte da História: personagens nomeados, eventos por arco, continuidades secundárias e glossário. Aceite mínimo: cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas.
+- **Dependências:** `CC-D04` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-CC-E`
+- **Arquivos afetados:** `canone/`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas
+  - [x] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+- **Testes obrigatórios:**
+  - [x] `tests/cc/franquias-aprofundamento.test.js › CC-E04 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas`
+- **Riscos:**
+  - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
+- **Migração:** —
+- **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
+- **Evidências:**
+  - [x] teste: `tests/cc/franquias-aprofundamento.test.js › CC-E04 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas` (2026-12-28)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - kenichi no nível B: elenco igual ao citado, três arcos, glossário de 31 termos
+- **programa:** CC
+- **refPrompt:** E04
+- **origem:** pedido
+- **onda:** 3
+- **legado:** []
+
+### [x] CC-E05 · Aprofundar Baki: personagens nomeados, eventos por arco, continuidades secundárias e glossário
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `CC-E05`
+- **Tipo:** macrotarefa
+- **Fase:** CC-E
+- **Tarefa-mãe:** —
+- **Categoria:** Franquias novas: aprofundamento
+- **Prioridade:** P2
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 4
+- **Descrição:** Franquias novas: aprofundamento: Aprofundar Baki: personagens nomeados, eventos por arco, continuidades secundárias e glossário. Aceite mínimo: cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas.
+- **Dependências:** `CC-D05` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-CC-E`
+- **Arquivos afetados:** `canone/`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas
+  - [x] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+- **Testes obrigatórios:**
+  - [x] `tests/cc/franquias-aprofundamento.test.js › CC-E05 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas`
+- **Riscos:**
+  - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
+- **Migração:** —
+- **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
+- **Evidências:**
+  - [x] teste: `tests/cc/franquias-aprofundamento.test.js › CC-E05 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas` (2026-12-28)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - baki no nível B: elenco igual ao citado, quatro arcos, glossário de 31 termos
+- **programa:** CC
+- **refPrompt:** E05
+- **origem:** pedido
+- **onda:** 3
+- **legado:** []
+
+
+## Fase CC-F
+
+**CC-F** — 6 de 6 tarefas concluídas.
+
+### [x] CC-F01 · Street Fighter: cada jogo principal na ordem da história, com enredo, elenco e o ano; Shadaloo, Satsui no Hado, o Hado e o Psycho Power; animes, filmes e mangás com a continuidade de cada um
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `CC-F01`
+- **Tipo:** macrotarefa
+- **Fase:** CC-F
+- **Tarefa-mãe:** —
+- **Categoria:** Catálogos pedidos
+- **Prioridade:** P1
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 3
+- **Descrição:** Catálogos pedidos: Street Fighter: cada jogo principal na ordem da história, com enredo, elenco e o ano; Shadaloo, Satsui no Hado, o Hado e o Psycho Power; animes, filmes e mangás com a continuidade de cada um. Aceite mínimo: cada jogo principal com lugar na história, enredo e elenco, com fonte; animes, filmes e mangás ligados às continuidades.
+- **Dependências:** `CC-A01` (concluída), `CC-D01` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-CC-F`, `REQ-CC-CR-02`
+- **Arquivos afetados:** `canone/`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] cada jogo principal com lugar na história, enredo e elenco, com fonte; animes, filmes e mangás ligados às continuidades
+  - [x] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+- **Testes obrigatórios:**
+  - [x] `tests/cc/catalogos.test.js › CC-F01 cada jogo principal com lugar na história, enredo e elenco, com fonte; animes, filmes e mangás ligados às continuidades`
+- **Riscos:**
+  - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
+- **Migração:** —
+- **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
+- **Evidências:**
+  - [x] teste: `tests/cc/catalogos.test.js › CC-F01 cada jogo principal com lugar na história, enredo e elenco, com fonte; animes, filmes e mangás ligados às continuidades` (2026-12-28)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - canone/catalogos-cc/street-fighter.json: sete jogos na ordem da história com enredo, elenco e ano, conceitos (Hado, Satsui, Psycho Power, Shadaloo) e 12 adaptações ligadas às continuidades
+- **programa:** CC
+- **refPrompt:** F01
+- **origem:** pedido
+- **onda:** 3
+- **legado:** []
+
+### [x] CC-F02 · The King of Fighters: as sagas com os torneios, os times de cada edição, os clãs (Kusanagi, Yagami, Yata), Orochi, NESTS, Those from the Past e Verse; ligação com Fatal Fury e Art of Fighting
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `CC-F02`
+- **Tipo:** macrotarefa
+- **Fase:** CC-F
+- **Tarefa-mãe:** —
+- **Categoria:** Catálogos pedidos
+- **Prioridade:** P1
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 3
+- **Descrição:** Catálogos pedidos: The King of Fighters: as sagas com os torneios, os times de cada edição, os clãs (Kusanagi, Yagami, Yata), Orochi, NESTS, Those from the Past e Verse; ligação com Fatal Fury e Art of Fighting. Aceite mínimo: cada jogo principal com saga, enredo e times, com fonte; ligações com as outras séries da SNK registradas.
+- **Dependências:** `CC-A01` (concluída), `CC-D02` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-CC-F`, `REQ-CC-CR-02`
+- **Arquivos afetados:** `canone/`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] cada jogo principal com saga, enredo e times, com fonte; ligações com as outras séries da SNK registradas
+  - [x] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+- **Testes obrigatórios:**
+  - [x] `tests/cc/catalogos.test.js › CC-F02 cada jogo principal com saga, enredo e times, com fonte; ligações com as outras séries da SNK registradas`
+- **Riscos:**
+  - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
+- **Migração:** —
+- **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
+- **Evidências:**
+  - [x] teste: `tests/cc/catalogos.test.js › CC-F02 cada jogo principal com saga, enredo e times, com fonte; ligações com as outras séries da SNK registradas` (2026-12-28)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - canone/catalogos-cc/king-of-fighters.json: 15 jogos com saga, enredo, times e lutadores; clãs; ligações com Fatal Fury, Art of Fighting, Ikari Warriors e Psycho Soldier
+- **programa:** CC
+- **refPrompt:** F02
+- **origem:** pedido
+- **onda:** 3
+- **legado:** []
+
+### [x] CC-F03 · Darkstalkers: os jogos com o enredo, as três casas nobres do Makai, as espécies de monstros do elenco e as adaptações (OVA, série dos EUA, mangás)
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `CC-F03`
+- **Tipo:** macrotarefa
+- **Fase:** CC-F
+- **Tarefa-mãe:** —
+- **Categoria:** Catálogos pedidos
+- **Prioridade:** P2
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 3
+- **Descrição:** Catálogos pedidos: Darkstalkers: os jogos com o enredo, as três casas nobres do Makai, as espécies de monstros do elenco e as adaptações (OVA, série dos EUA, mangás). Aceite mínimo: jogos e adaptações com fonte; espécies e casas ligadas às regras do mundo.
+- **Dependências:** `CC-A01` (concluída), `CC-D03` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-CC-F`, `REQ-CC-CR-02`
+- **Arquivos afetados:** `canone/`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] jogos e adaptações com fonte; espécies e casas ligadas às regras do mundo
+  - [x] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+- **Testes obrigatórios:**
+  - [x] `tests/cc/catalogos.test.js › CC-F03 jogos e adaptações com fonte; espécies e casas ligadas às regras do mundo`
+- **Riscos:**
+  - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
+- **Migração:** —
+- **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
+- **Evidências:**
+  - [x] teste: `tests/cc/catalogos.test.js › CC-F03 jogos e adaptações com fonte; espécies e casas ligadas às regras do mundo` (2026-12-28)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - canone/catalogos-cc/darkstalkers.json: três jogos com enredo, os três altos nobres, as sete famílias nobres, as classes, as espécies com o elenco e as adaptações
+- **programa:** CC
+- **refPrompt:** F03
+- **origem:** pedido
+- **onda:** 3
+- **legado:** []
+
+### [x] CC-F04 · Kenichi: os mestres de Ryozanpaku e as artes de cada um, Yami (Um Golpe Nove Reis, Oito Punhos de Yami), Shinpaku e Ragnarok, os níveis de força e os estilos Sei e Dou; anime e mangá comparados
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `CC-F04`
+- **Tipo:** macrotarefa
+- **Fase:** CC-F
+- **Tarefa-mãe:** —
+- **Categoria:** Catálogos pedidos
+- **Prioridade:** P2
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 3
+- **Descrição:** Catálogos pedidos: Kenichi: os mestres de Ryozanpaku e as artes de cada um, Yami (Um Golpe Nove Reis, Oito Punhos de Yami), Shinpaku e Ragnarok, os níveis de força e os estilos Sei e Dou; anime e mangá comparados. Aceite mínimo: mestres, organizações e níveis com fonte; divergência do anime marcada.
+- **Dependências:** `CC-D04` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-CC-F`
+- **Arquivos afetados:** `canone/`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] mestres, organizações e níveis com fonte; divergência do anime marcada
+  - [x] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+- **Testes obrigatórios:**
+  - [x] `tests/cc/catalogos.test.js › CC-F04 mestres, organizações e níveis com fonte; divergência do anime marcada`
+- **Riscos:**
+  - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
+- **Migração:** —
+- **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
+- **Evidências:**
+  - [x] teste: `tests/cc/catalogos.test.js › CC-F04 mestres, organizações e níveis com fonte; divergência do anime marcada` (2026-12-28)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - canone/catalogos-cc/kenichi.json: seis mestres de Ryozanpaku, os Nove Punhos com os símbolos, a Lâmina Hachiou, YOMI, os Oito Punhos de Ragnarok, níveis e a comparação entre mangá, anime e OVAs
+- **programa:** CC
+- **refPrompt:** F04
+- **origem:** pedido
+- **onda:** 3
+- **legado:** []
+
+### [x] CC-F05 · Baki: as sagas do mangá com os torneios e as lutas centrais, a família Hanma, os prisioneiros condenados, Pickle, Musashi, e os animes de cada saga
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `CC-F05`
+- **Tipo:** macrotarefa
+- **Fase:** CC-F
+- **Tarefa-mãe:** —
+- **Categoria:** Catálogos pedidos
+- **Prioridade:** P2
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 3
+- **Descrição:** Catálogos pedidos: Baki: as sagas do mangá com os torneios e as lutas centrais, a família Hanma, os prisioneiros condenados, Pickle, Musashi, e os animes de cada saga. Aceite mínimo: cada saga com ano, enredo e lutas, com fonte; animes ligados às sagas.
+- **Dependências:** `CC-D05` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-CC-F`
+- **Arquivos afetados:** `canone/`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] cada saga com ano, enredo e lutas, com fonte; animes ligados às sagas
+  - [x] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+- **Testes obrigatórios:**
+  - [x] `tests/cc/catalogos.test.js › CC-F05 cada saga com ano, enredo e lutas, com fonte; animes ligados às sagas`
+- **Riscos:**
+  - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
+- **Migração:** —
+- **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
+- **Evidências:**
+  - [x] teste: `tests/cc/catalogos.test.js › CC-F05 cada saga com ano, enredo e lutas, com fonte; animes ligados às sagas` (2026-12-28)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - canone/catalogos-cc/baki.json: seis sagas com anos, volumes, enredo e animes, a família Hanma e os cinco condenados
+- **programa:** CC
+- **refPrompt:** F05
+- **origem:** pedido
+- **onda:** 3
+- **legado:** []
+
+### [x] CC-F06 · Mangá e anime nas cinco franquias: toda adaptação registrada como continuidade, com eventos próprios ou sem divergência registrada
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `CC-F06`
+- **Tipo:** macrotarefa
+- **Fase:** CC-F
+- **Tarefa-mãe:** —
+- **Categoria:** Catálogos pedidos
+- **Prioridade:** P1
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 3
+- **Descrição:** Catálogos pedidos: Mangá e anime nas cinco franquias: toda adaptação registrada como continuidade, com eventos próprios ou sem divergência registrada. Aceite mínimo: nenhuma das cinco franquias com mangá ou anime conhecido sem a continuidade dele, com fonte.
+- **Dependências:** `CC-D01` (concluída), `CC-D02` (concluída), `CC-D03` (concluída), `CC-D04` (concluída), `CC-D05` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-CC-F`, `REQ-CC-CR-01`
+- **Arquivos afetados:** `canone/`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] nenhuma das cinco franquias com mangá ou anime conhecido sem a continuidade dele, com fonte
+  - [x] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+- **Testes obrigatórios:**
+  - [x] `tests/cc/catalogos.test.js › CC-F06 nenhuma das cinco franquias com mangá ou anime conhecido sem a continuidade dele, com fonte`
+- **Riscos:**
+  - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
+- **Migração:** —
+- **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
+- **Evidências:**
+  - [x] teste: `tests/cc/catalogos.test.js › CC-F06 nenhuma das cinco franquias com mangá ou anime conhecido sem a continuidade dele, com fonte` (2026-12-28)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - canone/catalogos-cc/midias.json: toda obra em mangá, anime, quadrinho ou romance das cinco franquias com a continuidade e eventos próprios ou sem divergência registrada com fonte
+- **programa:** CC
+- **refPrompt:** F06
+- **origem:** pedido
+- **onda:** 3
+- **legado:** []
+
+
+## Fase CC-G
+
+**CC-G** — 3 de 3 tarefas concluídas.
+
+### [x] CC-G01 · Matriz de compatibilidade ampliada às cinco franquias, a partir das regras do mundo (ki, Hado, magia do Makai, artes marciais sem poder)
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `CC-G01`
+- **Tipo:** macrotarefa
+- **Fase:** CC-G
+- **Tarefa-mãe:** —
+- **Categoria:** Crossover e geração com as franquias novas
+- **Prioridade:** P1
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 3
+- **Descrição:** Crossover e geração com as franquias novas: Matriz de compatibilidade ampliada às cinco franquias, a partir das regras do mundo (ki, Hado, magia do Makai, artes marciais sem poder). Aceite mínimo: todo par de franquias tem regra (converter, enfraquecer ou proibir) com motivo tirado das regras do mundo.
+- **Dependências:** `CC-D01` (concluída), `CC-D02` (concluída), `CC-D03` (concluída), `CC-D04` (concluída), `CC-D05` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-CC-G`
+- **Arquivos afetados:** `engine/src/canone-compilar.js`, `engine/src/canone-crossover.js`, `canone/crossover`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] todo par de franquias tem regra (converter, enfraquecer ou proibir) com motivo tirado das regras do mundo
+  - [x] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+- **Testes obrigatórios:**
+  - [x] `tests/cc/crossover.test.js › CC-G01 todo par de franquias tem regra (converter, enfraquecer ou proibir) com motivo tirado das regras do mundo`
+- **Riscos:**
+  - pode mudar o texto gerado: atrás de opção até o A/B aprovar; textos de controle conferidos
+- **Migração:** —
+- **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
+- **Evidências:**
+  - [x] teste: `tests/cc/crossover.test.js › CC-G01 todo par de franquias tem regra (converter, enfraquecer ou proibir) com motivo tirado das regras do mundo` (2026-12-28)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - canone/crossover/familias-cc.json (97 franquias; as 92 do CB iguais) e compatibilidade-cc.json (tools/canone/gerar-familias-cc.mjs): 9312 pares, converter 2580, enfraquecer 6348, proibir 384, com o motivo pelas regras do mundo dos dois lados
+- **programa:** CC
+- **refPrompt:** G01
+- **origem:** pedido
+- **onda:** 3
+- **legado:** []
+
+### [x] CC-G02 · Gerar um capítulo de transmigração ou reencarnação em cada franquia nova
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `CC-G02`
+- **Tipo:** macrotarefa
+- **Fase:** CC-G
+- **Tarefa-mãe:** —
+- **Categoria:** Crossover e geração com as franquias novas
+- **Prioridade:** P1
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 3
+- **Descrição:** Crossover e geração com as franquias novas: Gerar um capítulo de transmigração ou reencarnação em cada franquia nova. Aceite mínimo: todas as franquias novas geram sem erro, respeitando os marcos do ponto de corte.
+- **Dependências:** `CC-D01` (concluída), `CC-D02` (concluída), `CC-D03` (concluída), `CC-D04` (concluída), `CC-D05` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-CC-G`
+- **Arquivos afetados:** `engine/src/canone-compilar.js`, `engine/src/canone-crossover.js`, `canone/crossover`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] todas as franquias novas geram sem erro, respeitando os marcos do ponto de corte
+  - [x] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+- **Testes obrigatórios:**
+  - [x] `tests/cc/crossover.test.js › CC-G02 todas as franquias novas geram sem erro, respeitando os marcos do ponto de corte`
+- **Riscos:**
+  - pode mudar o texto gerado: atrás de opção até o A/B aprovar; textos de controle conferidos
+- **Migração:** —
+- **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
+- **Evidências:**
+  - [x] teste: `tests/cc/crossover.test.js › CC-G02 todas as franquias novas geram sem erro, respeitando os marcos do ponto de corte` (2026-12-28)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - as cinco franquias do CC compilam um capítulo de transmigração ou reencarnação, passam no validador e respeitam marcos e elenco vivo no corte
+- **programa:** CC
+- **refPrompt:** G02
+- **origem:** pedido
+- **onda:** 3
+- **legado:** []
+
+### [x] CC-G03 · Demonstração: um lutador atravessa Street Fighter, Darkstalkers e Baki, com memória, inventário e técnicas convertidas pelas regras do mundo
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `CC-G03`
+- **Tipo:** macrotarefa
+- **Fase:** CC-G
+- **Tarefa-mãe:** —
+- **Categoria:** Crossover e geração com as franquias novas
+- **Prioridade:** P1
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 3
+- **Descrição:** Crossover e geração com as franquias novas: Demonstração: um lutador atravessa Street Fighter, Darkstalkers e Baki, com memória, inventário e técnicas convertidas pelas regras do mundo. Aceite mínimo: obra de demonstração gerada com as conversões explicadas.
+- **Dependências:** `CC-G01` (concluída), `CC-G02` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-CC-G`
+- **Arquivos afetados:** `engine/src/canone-compilar.js`, `engine/src/canone-crossover.js`, `canone/crossover`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] obra de demonstração gerada com as conversões explicadas
+  - [x] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+- **Testes obrigatórios:**
+  - [x] `tests/cc/crossover.test.js › CC-G03 obra de demonstração gerada com as conversões explicadas`
+- **Riscos:**
+  - pode mudar o texto gerado: atrás de opção até o A/B aprovar; textos de controle conferidos
+- **Migração:** —
+- **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
+- **Evidências:**
+  - [x] teste: `tests/cc/crossover.test.js › CC-G03 obra de demonstração gerada com as conversões explicadas` (2026-12-28)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - tools/canone/demo-cc.mjs: Ren, lutador de Street Fighter, vai a Darkstalkers e a Baki (o Hado enfraquece nos dois), com memória e inventário acumulados (docs/desenvolvimento/execucoes/cc-g03/VIAGEM.md)
+- **programa:** CC
+- **refPrompt:** G03
+- **origem:** pedido
+- **onda:** 4
+- **legado:** []
+
+
+## Fase CC-H
+
+**CC-H** — 5 de 5 tarefas concluídas.
+
+### [x] CC-H01 · Auditoria de amostra das cinco franquias contra as fontes citadas, por revisores separados
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `CC-H01`
+- **Tipo:** macrotarefa
+- **Fase:** CC-H
+- **Tarefa-mãe:** —
+- **Categoria:** Verificação e entrega
+- **Prioridade:** P0
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 3
+- **Descrição:** Verificação e entrega: Auditoria de amostra das cinco franquias contra as fontes citadas, por revisores separados. Aceite mínimo: amostra de cada franquia conferida; erros corrigidos e taxa registrada.
+- **Dependências:** `CC-E01` (concluída), `CC-E02` (concluída), `CC-E03` (concluída), `CC-E04` (concluída), `CC-E05` (concluída), `CC-F06` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-CC-H`, `REQ-CC-CR-04`
+- **Arquivos afetados:** `tools/canone`, `docs`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] amostra de cada franquia conferida; erros corrigidos e taxa registrada
+  - [x] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+- **Testes obrigatórios:**
+  - [x] `tests/cc/encerramento.test.js › CC-H01 amostra de cada franquia conferida; erros corrigidos e taxa registrada`
+- **Riscos:**
+  - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
+- **Migração:** —
+- **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
+- **Evidências:**
+  - [x] teste: `tests/cc/encerramento.test.js › CC-H01 amostra de cada franquia conferida; erros corrigidos e taxa registrada` (2026-12-28)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - auditoria por três revisores separados de 45 afirmações (três eventos, três personagens e três regras de cada franquia): 38 confirmadas de primeira (84,4%), 7 parciais corrigidas nos lotes (canone/auditoria/auditoria-cc-h01.json)
+- **programa:** CC
+- **refPrompt:** H01
+- **origem:** pedido
+- **onda:** 4
+- **legado:** []
+
+### [x] CC-H02 · Consistência temporal e de estado em todas as franquias
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `CC-H02`
+- **Tipo:** macrotarefa
+- **Fase:** CC-H
+- **Tarefa-mãe:** —
+- **Categoria:** Verificação e entrega
+- **Prioridade:** P0
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 3
+- **Descrição:** Verificação e entrega: Consistência temporal e de estado em todas as franquias. Aceite mínimo: verificador sem contradição em todas as franquias.
+- **Dependências:** `CC-E01` (concluída), `CC-E02` (concluída), `CC-E03` (concluída), `CC-E04` (concluída), `CC-E05` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-CC-H`
+- **Arquivos afetados:** `tools/canone`, `docs`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] verificador sem contradição em todas as franquias
+  - [x] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+- **Testes obrigatórios:**
+  - [x] `tests/cc/encerramento.test.js › CC-H02 verificador sem contradição em todas as franquias`
+- **Riscos:**
+  - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
+- **Migração:** —
+- **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
+- **Evidências:**
+  - [x] teste: `tests/cc/encerramento.test.js › CC-H02 verificador sem contradição em todas as franquias` (2026-12-28)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - verificador de consistência sem contradição nas 97 franquias
+- **programa:** CC
+- **refPrompt:** H02
+- **origem:** pedido
+- **onda:** 4
+- **legado:** []
+
+### [x] CC-H03 · Relatório final de cobertura (níveis A, B, C e R) das cinco franquias, com as lacunas
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `CC-H03`
+- **Tipo:** macrotarefa
+- **Fase:** CC-H
+- **Tarefa-mãe:** —
+- **Categoria:** Verificação e entrega
+- **Prioridade:** P0
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 3
+- **Descrição:** Verificação e entrega: Relatório final de cobertura (níveis A, B, C e R) das cinco franquias, com as lacunas. Aceite mínimo: relatório gerado pelos dados, sem número escrito à mão.
+- **Dependências:** `CC-E01` (concluída), `CC-E02` (concluída), `CC-E03` (concluída), `CC-E04` (concluída), `CC-E05` (concluída), `CC-F01` (concluída), `CC-F02` (concluída), `CC-F03` (concluída), `CC-F04` (concluída), `CC-F05` (concluída), `CC-F06` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-CC-H`
+- **Arquivos afetados:** `tools/canone`, `docs`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] relatório gerado pelos dados, sem número escrito à mão
+  - [x] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+- **Testes obrigatórios:**
+  - [x] `tests/cc/encerramento.test.js › CC-H03 relatório gerado pelos dados, sem número escrito à mão`
+- **Riscos:**
+  - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
+- **Migração:** —
+- **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
+- **Evidências:**
+  - [x] teste: `tests/cc/encerramento.test.js › CC-H03 relatório gerado pelos dados, sem número escrito à mão` (2026-12-28)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - docs/desenvolvimento/RELATORIO_FINAL_CC.md gerado por tools/canone/relatorio-final-cc.mjs, sem número escrito à mão
+- **programa:** CC
+- **refPrompt:** H03
+- **origem:** pedido
+- **onda:** 4
+- **legado:** []
+
+### [x] CC-H04 · Manual do autor atualizado: jogos de luta e mangás de artes marciais
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `CC-H04`
+- **Tipo:** macrotarefa
+- **Fase:** CC-H
+- **Tarefa-mãe:** —
+- **Categoria:** Verificação e entrega
+- **Prioridade:** P1
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 3
+- **Descrição:** Verificação e entrega: Manual do autor atualizado: jogos de luta e mangás de artes marciais. Aceite mínimo: manual com exemplo que roda em uma franquia nova.
+- **Dependências:** `CC-G03` (concluída), `CC-H03` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-CC-H`
+- **Arquivos afetados:** `tools/canone`, `docs`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] manual com exemplo que roda em uma franquia nova
+  - [x] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+- **Testes obrigatórios:**
+  - [x] `tests/cc/encerramento.test.js › CC-H04 manual com exemplo que roda em uma franquia nova`
+- **Riscos:**
+  - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
+- **Migração:** —
+- **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
+- **Evidências:**
+  - [x] teste: `tests/cc/encerramento.test.js › CC-H04 manual com exemplo que roda em uma franquia nova` (2026-12-28)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - manual do autor com a seção 13 (jogos de luta e mangás de artes marciais) e o exemplo exemplos/canone/manual-autor-cc.mjs, que roda em Street Fighter
+- **programa:** CC
+- **refPrompt:** H04
+- **origem:** pedido
+- **onda:** 5
+- **legado:** []
+
+### [x] CC-H05 · Encerrar o programa CC: IDs, dependências e evidências reconciliados, nenhuma afirmação sem fonte
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `CC-H05`
+- **Tipo:** macrotarefa
+- **Fase:** CC-H
+- **Tarefa-mãe:** —
+- **Categoria:** Verificação e entrega
+- **Prioridade:** P0
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 3
+- **Descrição:** Verificação e entrega: Encerrar o programa CC: IDs, dependências e evidências reconciliados, nenhuma afirmação sem fonte. Aceite mínimo: teste de encerramento passa.
+- **Dependências:** `CC-H01` (concluída), `CC-H02` (concluída), `CC-H03` (concluída), `CC-H04` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-CC-H`, `REQ-CC-CR-04`
+- **Arquivos afetados:** `tools/canone`, `docs`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] teste de encerramento passa
+  - [x] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+- **Testes obrigatórios:**
+  - [x] `tests/cc/encerramento.test.js › CC-H05 teste de encerramento passa`
+- **Riscos:**
+  - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
+- **Migração:** —
+- **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
+- **Evidências:**
+  - [x] teste: `tests/cc/encerramento.test.js › CC-H05 teste de encerramento passa` (2026-12-28)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - encerramento: 25 tarefas CC com dependências dentro do programa, 24 concluídas com evidência que existe; nas cinco franquias todo registro cita fonte do manifesto; validador sem erro
+- **programa:** CC
+- **refPrompt:** H05
+- **origem:** pedido
+- **onda:** 6
 - **legado:** []
 
 
@@ -30605,7 +31541,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **programa:** V6
 
 
-# Requisitos (258)
+# Requisitos (268)
 
 Um requisito está satisfeito quando todas as tarefas que o cobrem estão concluídas.
 
@@ -31125,6 +32061,26 @@ Um requisito está satisfeito quando todas as tarefas que o cobrem estão conclu
   - tarefas: `CB-F02` ✓, `CB-F03` ✓
 - [x] **REQ-CB-CR-04** (pedido do dono 2026-12-27 · critérios) Toda afirmação com fonte, auditada por revisores separados — obrigatório
   - tarefas: `CB-H01` ✓, `CB-H05` ✓
+- [x] **REQ-CC-A** (pedido do dono 2026-12-28 · A) Formato para jogos de luta (P0) — obrigatório
+  - tarefas: `CC-A01` ✓
+- [x] **REQ-CC-D** (pedido do dono 2026-12-28 · D) Franquias novas: núcleo canônico (P1) — obrigatório
+  - tarefas: `CC-D01` ✓, `CC-D02` ✓, `CC-D03` ✓, `CC-D04` ✓, `CC-D05` ✓
+- [x] **REQ-CC-E** (pedido do dono 2026-12-28 · E) Franquias novas: aprofundamento (P2)
+  - tarefas: `CC-E01` ✓, `CC-E02` ✓, `CC-E03` ✓, `CC-E04` ✓, `CC-E05` ✓
+- [x] **REQ-CC-F** (pedido do dono 2026-12-28 · F) Catálogos pedidos (P1) — obrigatório
+  - tarefas: `CC-F01` ✓, `CC-F02` ✓, `CC-F03` ✓, `CC-F04` ✓, `CC-F05` ✓, `CC-F06` ✓
+- [x] **REQ-CC-G** (pedido do dono 2026-12-28 · G) Crossover e geração com as franquias novas (P1) — obrigatório
+  - tarefas: `CC-G01` ✓, `CC-G02` ✓, `CC-G03` ✓
+- [x] **REQ-CC-H** (pedido do dono 2026-12-28 · H) Verificação e entrega (P0) — obrigatório
+  - tarefas: `CC-H01` ✓, `CC-H02` ✓, `CC-H03` ✓, `CC-H04` ✓, `CC-H05` ✓
+- [x] **REQ-CC-CR-01** (pedido do dono 2026-12-28 · critérios) Street Fighter, The King of Fighters, Darkstalkers, Kenichi e Baki com todas as mídias (jogos, anime, mangá, filmes) — obrigatório
+  - tarefas: `CC-D01` ✓, `CC-D02` ✓, `CC-D03` ✓, `CC-D04` ✓, `CC-D05` ✓, `CC-F06` ✓
+- [x] **REQ-CC-CR-02** (pedido do dono 2026-12-28 · critérios) Linha do tempo dos jogos de luta na ordem da história — obrigatório
+  - tarefas: `CC-A01` ✓, `CC-F01` ✓, `CC-F02` ✓, `CC-F03` ✓
+- [x] **REQ-CC-CR-03** (pedido do dono 2026-12-28 · critérios) Regras do mundo (ki, Hado, magia, artes marciais) registradas em cada universo — obrigatório
+  - tarefas: `CC-D01` ✓, `CC-D02` ✓, `CC-D03` ✓, `CC-D04` ✓, `CC-D05` ✓
+- [x] **REQ-CC-CR-04** (pedido do dono 2026-12-28 · critérios) Toda afirmação com fonte, auditada por revisores separados — obrigatório
+  - tarefas: `CC-H01` ✓, `CC-H05` ✓
 
 # Invariantes do sistema
 
@@ -33650,6 +34606,56 @@ Um requisito está satisfeito quando todas as tarefas que o cobrem estão conclu
   - manual do autor com as seções 8 a 12 (regras do mundo, grupos, quadrinhos, livros, tokusatsu) e o exemplo exemplos/canone/manual-autor-cb.mjs, que roda em Kamen Rider Decade
 - [x] `CB-H05` Encerrar o programa CB: IDs, dependências e evidências reconciliados, nenhuma afirmação sem fonte
   - encerramento: 166 tarefas CB com dependências dentro do programa, 165 concluídas com evidência que existe; nas 92 franquias todo registro cita fonte do manifesto, grupos e catálogos com fonte; validador sem erro
+- [x] `CC-A01` Linha do tempo de jogos de luta: eventos na ordem da história, com o jogo de origem e o ano de lançamento, e a separação entre enredo canônico e finais de personagem não canônicos
+  - tools/canone/lib-jogos.mjs: validarCatalogoJogos confere ordem da história única, ano, fonte e eventos da continuidade principal, e recusa final não canônico na principal; o catálogo de Street Fighter tem a ordem da história (1987, 1995, 1991, 2008, 2016, 1997, 2023) diferente da de lançamento
+- [x] `CC-D01` Núcleo canônico de Street Fighter (jogos de luta (principal, de Street Fighter a Street Fighter 6, na ordem da história: Alpha, I, II, IV, V, III, 6), animes e filmes (Street Fighter II: The Animated Movie, Street Fighter II V, Alpha, os filmes live-action), série animada dos EUA e mangás)
+  - street-fighter ingerido (canone/lotes/street-fighter.py): 93 personagens, 40 eventos na ordem da história (SF, Alpha, II, IV, V, III, 6), Ansatsuken e Satsui no Hado, Shadaloo, S.I.N., Illuminati, regras do mundo do ki; adaptações como continuidades sem divergência registrada; nível A
+- [x] `CC-D02` Núcleo canônico de The King of Fighters (jogos de luta (principal, de KOF '94 a KOF XV, por sagas: Orochi, NESTS, Ash e a saga de Verse), spin-offs (Maximum Impact, KOF 2000 e Kyo), animes e mangás, ligações com Fatal Fury, Art of Fighting, Ikari Warriors e Psycho Soldier)
+  - king-of-fighters ingerido: 93 personagens, 29 eventos das sagas Orochi, NESTS, Ash e Nova Era, clãs Kusanagi, Yagami e Yata, regras do mundo do sangue dos clãs; nível A
+- [x] `CC-D03` Núcleo canônico de Darkstalkers (jogos de luta (principal: Darkstalkers, Night Warriors, Vampire Savior e as revisões), o OVA Night Warriors, a série animada dos EUA, mangás e romances)
+  - darkstalkers ingerido: 37 personagens, 25 eventos (história do Makai, Night Warriors, Vampire Savior), 16 espécies, casas nobres e classes; nível A
+- [x] `CC-D04` Núcleo canônico de Kenichi: O Discípulo Mais Forte da História (mangá de Syun Matsuena (principal, 61 volumes), anime de 2006 (divergente no fim), OVAs e o mangá anterior (Tatsujin Kenichi))
+  - kenichi ingerido: 72 personagens, 25 eventos das sagas de Ragnarok e de Yami/YOMI até o Sol Poente Eterno, com anime e OVAs como continuidades com eventos próprios; nível A
+- [x] `CC-D05` Núcleo canônico de Baki (mangá de Keisuke Itagaki em sagas (principal: Grappler Baki, Baki, Hanma Baki, Baki-Dou, Baki Rahen e as seguintes), OVA de 1994, anime de 2001 e o da Netflix (2018 em diante), spin-offs e o encontro com Kengan Ashura)
+  - baki ingerido: 67 personagens, 23 eventos das sagas Grappler Baki, Baki, Hanma Baki, Baki-Dou, Bakidou e Baki Rahen; nível A
+- [x] `CC-E01` Aprofundar Street Fighter: personagens nomeados, eventos por arco, continuidades secundárias e glossário
+  - street-fighter no nível B: elenco igual ao citado, arcos com 5+ eventos encadeados, glossário de 31 termos
+- [x] `CC-E02` Aprofundar The King of Fighters: personagens nomeados, eventos por arco, continuidades secundárias e glossário
+  - king-of-fighters no nível B: elenco igual ao citado, arcos das quatro sagas, glossário de 31 termos
+- [x] `CC-E03` Aprofundar Darkstalkers: personagens nomeados, eventos por arco, continuidades secundárias e glossário
+  - darkstalkers no nível B: elenco igual ao citado, três arcos, glossário de 31 termos
+- [x] `CC-E04` Aprofundar Kenichi: O Discípulo Mais Forte da História: personagens nomeados, eventos por arco, continuidades secundárias e glossário
+  - kenichi no nível B: elenco igual ao citado, três arcos, glossário de 31 termos
+- [x] `CC-E05` Aprofundar Baki: personagens nomeados, eventos por arco, continuidades secundárias e glossário
+  - baki no nível B: elenco igual ao citado, quatro arcos, glossário de 31 termos
+- [x] `CC-F01` Street Fighter: cada jogo principal na ordem da história, com enredo, elenco e o ano; Shadaloo, Satsui no Hado, o Hado e o Psycho Power; animes, filmes e mangás com a continuidade de cada um
+  - canone/catalogos-cc/street-fighter.json: sete jogos na ordem da história com enredo, elenco e ano, conceitos (Hado, Satsui, Psycho Power, Shadaloo) e 12 adaptações ligadas às continuidades
+- [x] `CC-F02` The King of Fighters: as sagas com os torneios, os times de cada edição, os clãs (Kusanagi, Yagami, Yata), Orochi, NESTS, Those from the Past e Verse; ligação com Fatal Fury e Art of Fighting
+  - canone/catalogos-cc/king-of-fighters.json: 15 jogos com saga, enredo, times e lutadores; clãs; ligações com Fatal Fury, Art of Fighting, Ikari Warriors e Psycho Soldier
+- [x] `CC-F03` Darkstalkers: os jogos com o enredo, as três casas nobres do Makai, as espécies de monstros do elenco e as adaptações (OVA, série dos EUA, mangás)
+  - canone/catalogos-cc/darkstalkers.json: três jogos com enredo, os três altos nobres, as sete famílias nobres, as classes, as espécies com o elenco e as adaptações
+- [x] `CC-F04` Kenichi: os mestres de Ryozanpaku e as artes de cada um, Yami (Um Golpe Nove Reis, Oito Punhos de Yami), Shinpaku e Ragnarok, os níveis de força e os estilos Sei e Dou; anime e mangá comparados
+  - canone/catalogos-cc/kenichi.json: seis mestres de Ryozanpaku, os Nove Punhos com os símbolos, a Lâmina Hachiou, YOMI, os Oito Punhos de Ragnarok, níveis e a comparação entre mangá, anime e OVAs
+- [x] `CC-F05` Baki: as sagas do mangá com os torneios e as lutas centrais, a família Hanma, os prisioneiros condenados, Pickle, Musashi, e os animes de cada saga
+  - canone/catalogos-cc/baki.json: seis sagas com anos, volumes, enredo e animes, a família Hanma e os cinco condenados
+- [x] `CC-F06` Mangá e anime nas cinco franquias: toda adaptação registrada como continuidade, com eventos próprios ou sem divergência registrada
+  - canone/catalogos-cc/midias.json: toda obra em mangá, anime, quadrinho ou romance das cinco franquias com a continuidade e eventos próprios ou sem divergência registrada com fonte
+- [x] `CC-G01` Matriz de compatibilidade ampliada às cinco franquias, a partir das regras do mundo (ki, Hado, magia do Makai, artes marciais sem poder)
+  - canone/crossover/familias-cc.json (97 franquias; as 92 do CB iguais) e compatibilidade-cc.json (tools/canone/gerar-familias-cc.mjs): 9312 pares, converter 2580, enfraquecer 6348, proibir 384, com o motivo pelas regras do mundo dos dois lados
+- [x] `CC-G02` Gerar um capítulo de transmigração ou reencarnação em cada franquia nova
+  - as cinco franquias do CC compilam um capítulo de transmigração ou reencarnação, passam no validador e respeitam marcos e elenco vivo no corte
+- [x] `CC-G03` Demonstração: um lutador atravessa Street Fighter, Darkstalkers e Baki, com memória, inventário e técnicas convertidas pelas regras do mundo
+  - tools/canone/demo-cc.mjs: Ren, lutador de Street Fighter, vai a Darkstalkers e a Baki (o Hado enfraquece nos dois), com memória e inventário acumulados (docs/desenvolvimento/execucoes/cc-g03/VIAGEM.md)
+- [x] `CC-H01` Auditoria de amostra das cinco franquias contra as fontes citadas, por revisores separados
+  - auditoria por três revisores separados de 45 afirmações (três eventos, três personagens e três regras de cada franquia): 38 confirmadas de primeira (84,4%), 7 parciais corrigidas nos lotes (canone/auditoria/auditoria-cc-h01.json)
+- [x] `CC-H02` Consistência temporal e de estado em todas as franquias
+  - verificador de consistência sem contradição nas 97 franquias
+- [x] `CC-H03` Relatório final de cobertura (níveis A, B, C e R) das cinco franquias, com as lacunas
+  - docs/desenvolvimento/RELATORIO_FINAL_CC.md gerado por tools/canone/relatorio-final-cc.mjs, sem número escrito à mão
+- [x] `CC-H04` Manual do autor atualizado: jogos de luta e mangás de artes marciais
+  - manual do autor com a seção 13 (jogos de luta e mangás de artes marciais) e o exemplo exemplos/canone/manual-autor-cc.mjs, que roda em Street Fighter
+- [x] `CC-H05` Encerrar o programa CC: IDs, dependências e evidências reconciliados, nenhuma afirmação sem fonte
+  - encerramento: 25 tarefas CC com dependências dentro do programa, 24 concluídas com evidência que existe; nas cinco franquias todo registro cita fonte do manifesto; validador sem erro
 
 ## Conclusões com evidência, por data
 
@@ -34744,6 +35750,34 @@ Um requisito está satisfeito quando todas as tarefas que o cobrem estão conclu
 - [x] `CB-R38` — teste: `tests/cb/regras-do-mundo.test.js › CB-R38 questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura`
 - [x] `CB-R39` — teste: `tests/cb/regras-do-mundo.test.js › CB-R39 questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura`
 - [x] `CB-R40` — teste: `tests/cb/regras-do-mundo.test.js › CB-R40 questionário das regras do mundo completo, cada resposta com fonte, nível R na cobertura`
+
+### 2026-12-28
+
+- [x] `CC-A01` — teste: `tests/cc/fase-a.test.js › CC-A01 catálogo de jogos com ordem da história diferente da ordem de lançamento validado; final não canônico recusado como evento da continuidade principal`
+- [x] `CC-D01` — teste: `tests/cc/franquias-nucleo.test.js › CC-D01 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 40 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo`
+- [x] `CC-D02` — teste: `tests/cc/franquias-nucleo.test.js › CC-D02 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 50 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo`
+- [x] `CC-D03` — teste: `tests/cc/franquias-nucleo.test.js › CC-D03 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 20 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo`
+- [x] `CC-D04` — teste: `tests/cc/franquias-nucleo.test.js › CC-D04 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 50 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo`
+- [x] `CC-D05` — teste: `tests/cc/franquias-nucleo.test.js › CC-D05 cosmologia e origem; linha do tempo com todos os arcos; pelo menos 50 personagens com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo`
+- [x] `CC-E01` — teste: `tests/cc/franquias-aprofundamento.test.js › CC-E01 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas`
+- [x] `CC-E02` — teste: `tests/cc/franquias-aprofundamento.test.js › CC-E02 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas`
+- [x] `CC-E03` — teste: `tests/cc/franquias-aprofundamento.test.js › CC-E03 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas`
+- [x] `CC-E04` — teste: `tests/cc/franquias-aprofundamento.test.js › CC-E04 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas`
+- [x] `CC-E05` — teste: `tests/cc/franquias-aprofundamento.test.js › CC-E05 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e consequências, continuidades secundárias marcadas`
+- [x] `CC-F01` — teste: `tests/cc/catalogos.test.js › CC-F01 cada jogo principal com lugar na história, enredo e elenco, com fonte; animes, filmes e mangás ligados às continuidades`
+- [x] `CC-F02` — teste: `tests/cc/catalogos.test.js › CC-F02 cada jogo principal com saga, enredo e times, com fonte; ligações com as outras séries da SNK registradas`
+- [x] `CC-F03` — teste: `tests/cc/catalogos.test.js › CC-F03 jogos e adaptações com fonte; espécies e casas ligadas às regras do mundo`
+- [x] `CC-F04` — teste: `tests/cc/catalogos.test.js › CC-F04 mestres, organizações e níveis com fonte; divergência do anime marcada`
+- [x] `CC-F05` — teste: `tests/cc/catalogos.test.js › CC-F05 cada saga com ano, enredo e lutas, com fonte; animes ligados às sagas`
+- [x] `CC-F06` — teste: `tests/cc/catalogos.test.js › CC-F06 nenhuma das cinco franquias com mangá ou anime conhecido sem a continuidade dele, com fonte`
+- [x] `CC-G01` — teste: `tests/cc/crossover.test.js › CC-G01 todo par de franquias tem regra (converter, enfraquecer ou proibir) com motivo tirado das regras do mundo`
+- [x] `CC-G02` — teste: `tests/cc/crossover.test.js › CC-G02 todas as franquias novas geram sem erro, respeitando os marcos do ponto de corte`
+- [x] `CC-G03` — teste: `tests/cc/crossover.test.js › CC-G03 obra de demonstração gerada com as conversões explicadas`
+- [x] `CC-H01` — teste: `tests/cc/encerramento.test.js › CC-H01 amostra de cada franquia conferida; erros corrigidos e taxa registrada`
+- [x] `CC-H02` — teste: `tests/cc/encerramento.test.js › CC-H02 verificador sem contradição em todas as franquias`
+- [x] `CC-H03` — teste: `tests/cc/encerramento.test.js › CC-H03 relatório gerado pelos dados, sem número escrito à mão`
+- [x] `CC-H04` — teste: `tests/cc/encerramento.test.js › CC-H04 manual com exemplo que roda em uma franquia nova`
+- [x] `CC-H05` — teste: `tests/cc/encerramento.test.js › CC-H05 teste de encerramento passa`
 
 ## Reavaliações do grafo (texto integral de PROGRESSO.md)
 

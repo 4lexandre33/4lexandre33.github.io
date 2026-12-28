@@ -1,0 +1,102 @@
+{
+ "regras": [
+  {
+   "id": "sobrenatural",
+   "resposta": "sim: energias de luta como o Hado, o Satsui no Hado, o Psycho Power e o Soul Power existem ao lado das artes marciais",
+   "fontes": [
+    "fandom-satsui",
+    "gb-ansatsuken"
+   ]
+  },
+  {
+   "id": "fonte-do-poder",
+   "resposta": "o ki: quem pratica o Ansatsuken toca o próprio ki e canaliza o Hado; o Satsui nasce da intenção de matar levada ao extremo",
+   "fontes": [
+    "gb-ansatsuken",
+    "fandom-satsui"
+   ],
+   "sistemas": [
+    "ki"
+   ]
+  },
+  {
+   "id": "aquisicao",
+   "resposta": "por treino com um mestre; o Satsui pode surgir sozinho pela raiva, como em Ryu contra Sagat",
+   "fontes": [
+    "gb-ansatsuken",
+    "tvt-sf1"
+   ],
+   "sistemas": [
+    "ki"
+   ]
+  },
+  {
+   "id": "custo",
+   "resposta": "o Satsui no Hado tira a compaixão e a humanidade e, usado demais, transforma o lutador num ser demoníaco como Oni",
+   "fontes": [
+    "fandom-satsui"
+   ],
+   "sistemas": [
+    "ki"
+   ]
+  },
+  {
+   "id": "limites",
+   "resposta": "equilibrado com o Poder do Nada, como fazia Goutetsu, o Satsui não faz mal; o Raging Demon pode ser sobrevivido esvaziando a alma",
+   "fontes": [
+    "fandom-satsui"
+   ]
+  },
+  {
+   "id": "quem-pode",
+   "resposta": "as artes feitas para matar, sobretudo o Ansatsuken, carregam o Satsui desde a fundação; a fonte cita também quem o obteve por um manuscrito, como Ken, ou por tecnologia",
+   "fontes": [
+    "fandom-satsui"
+   ]
+  },
+  {
+   "id": "heranca",
+   "resposta": "a arte passa de mestre a discípulo: Goutetsu a Gouken e Gouki, Gouken a Ryu e Ken, Ken a Sean",
+   "fontes": [
+    "gb-ansatsuken",
+    "dog-sf-linha"
+   ]
+  },
+  {
+   "id": "tecnologia",
+   "resposta": "há tecnologia avançada: clones, satélites Black Moon, a máquina Psycho Drive e as bonecas criadas pela Shadaloo",
+   "fontes": [
+    "dog-sf-linha"
+   ]
+  },
+  {
+   "id": "morte",
+   "resposta": "a morte nem sempre é definitiva: a alma de Bison possui Rose e ganha um corpo clonado, e Charlie é ressuscitado por tempo limitado",
+   "fontes": [
+    "dog-sf-linha"
+   ]
+  },
+  {
+   "id": "tempo-e-dimensoes",
+   "resposta": "a fonte não descreve viagem no tempo; a história é contada fora da ordem de lançamento, com Alpha, IV e V antes de III",
+   "fontes": [
+    "wp-sf",
+    "fandom-sf-serie"
+   ]
+  },
+  {
+   "id": "divindades",
+   "resposta": "a fonte não descreve deuses; Gill e os Illuminati se veem como guias do mundo",
+   "fontes": [
+    "dog-sf-linha"
+   ]
+  },
+  {
+   "id": "especies",
+   "resposta": "humanos, as bonecas criadas por Bison e corpos clonados; o selvagem mítico Necalli devora almas",
+   "fontes": [
+    "dog-sf-linha"
+   ]
+  }
+ ]
+}

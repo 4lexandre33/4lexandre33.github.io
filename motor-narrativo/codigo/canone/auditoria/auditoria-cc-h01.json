@@ -1,0 +1,826 @@
+{
+ "revisor": "três agentes revisores separados, que não escreveram os dados; cada um conferiu 15 afirmações abrindo a fonte citada",
+ "data": "2026-12-28",
+ "semente": "cc-h01",
+ "taxa": {
+  "itens": 45,
+  "confirmadas": 38,
+  "taxaConfirmacao": 84.4,
+  "corrigidas": 7
+ },
+ "itens": [
+  {
+   "franquia": "street-fighter",
+   "modulo": "eventos",
+   "id": "ev-sf1-torneio",
+   "afirmacao": "Ryu entra no torneio mundial de artes marciais e enfrenta dois adversários em cada um de cinco países",
+   "fontes": [
+    {
+     "id": "wp-sf",
+     "titulo": "Street Fighter — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Street_Fighter"
+    },
+    {
+     "id": "fandom-sf-serie",
+     "titulo": "Street Fighter series — Street Fighter Wiki",
+     "url": "https://streetfighter.fandom.com/wiki/Street_Fighter_series"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "A Wikipedia diz que Ryu disputa um torneio mundial com 10 oponentes em cinco países, sem dizer como se dividem. A wiki do Fandom completa: são dois oponentes em cada país."
+  },
+  {
+   "franquia": "street-fighter",
+   "modulo": "eventos",
+   "id": "ev-sf6-treino",
+   "afirmacao": "o lutador criado pelo jogador e o novato Bosch treinam com Luke em Metro City; depois Bosch some e entra na gangue Mad Gear",
+   "fontes": [
+    {
+     "id": "ww-sf6",
+     "titulo": "Street Fighter 6 — Wikiwand (Wikipedia)",
+     "url": "https://www.wikiwand.com/en/articles/Street_Fighter_6"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "O avatar do jogador e Bosch são novatos que Luke treina em Metro City. Depois Bosch desaparece, e o jogador descobre que ele passou a se envolver com a organização criminosa Mad Gear."
+  },
+  {
+   "franquia": "street-fighter",
+   "modulo": "eventos",
+   "id": "ev-sf3-alex",
+   "afirmacao": "Alex busca vingança depois que Gill derrota o amigo dele, vence Gill e desperta o interesse dele",
+   "fontes": [
+    {
+     "id": "dog-sf-linha",
+     "titulo": "Street Fighter: Timeline and Story Explained — Den of Geek",
+     "url": "https://www.denofgeek.com/games/street-fighter-timeline-and-story-explained/"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "O melhor amigo de Alex vai parar no hospital depois de uma luta limpa contra Gill. Alex parte em busca de vingança e vence Gill, que passa a se interessar por ele. O amigo não é nomeado."
+  },
+  {
+   "franquia": "street-fighter",
+   "modulo": "personagens",
+   "id": "rolento",
+   "afirmacao": "Rolento · neutro",
+   "fontes": [
+    {
+     "id": "wp-sf-personagens",
+     "titulo": "List of Street Fighter characters — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_Street_Fighter_characters"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "A lista só cita Rolento como personagem adicionado ao Ultra SFIV e informa os jogos em que aparece. Não diz de que lado ele está, então vale o papel padrão neutro."
+  },
+  {
+   "franquia": "street-fighter",
+   "modulo": "personagens",
+   "id": "oni",
+   "afirmacao": "Oni · neutro",
+   "fontes": [
+    {
+     "id": "wp-sf-personagens",
+     "titulo": "List of Street Fighter characters — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_Street_Fighter_characters"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "A lista apresenta Oni como versão alternativa de Akuma, adicionada no SSFIV Arcade Edition. Não diz de que lado ele está, então vale o papel padrão neutro."
+  },
+  {
+   "franquia": "street-fighter",
+   "modulo": "personagens",
+   "id": "sean",
+   "afirmacao": "Sean · aliado",
+   "fontes": [
+    {
+     "id": "dog-sf-linha",
+     "titulo": "Street Fighter: Timeline and Story Explained — Den of Geek",
+     "url": "https://www.denofgeek.com/games/street-fighter-timeline-and-story-explained/"
+    }
+   ],
+   "veredito": "parcial",
+   "nota": "O Den of Geek só diz que Sean é aluno de Ken e o descreve como talvez o lutador mais fraco do cânone. Não o põe explicitamente em nenhum lado nem fala de relação com Ryu.",
+   "correcao": {
+    "acao": "corrigida",
+    "descricao": "papel trocado para neutro: a fonte só diz que ele é aluno de Ken"
+   }
+  },
+  {
+   "franquia": "street-fighter",
+   "modulo": "regras",
+   "id": "fonte-do-poder",
+   "afirmacao": "de onde vem o poder ou a habilidade especial → o ki: quem pratica o Ansatsuken toca o próprio ki e canaliza o Hado; o Satsui nasce da intenção de matar levada ao extremo",
+   "fontes": [
+    {
+     "id": "gb-ansatsuken",
+     "titulo": "Ansatsuken — Giant Bomb",
+     "url": "https://giantbomb.com/wiki/Concepts/Ansatsuken"
+    },
+    {
+     "id": "fandom-satsui",
+     "titulo": "Satsui no Hado — Street Fighter Wiki",
+     "url": "https://streetfighter.fandom.com/wiki/Satsui_no_Hado"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "A Giant Bomb diz que quem usa o Ansatsuken recorre ao ki para canalizar o Hadou. O Fandom descreve o Satsui no Hado como o espírito de matar o adversário levado ao extremo e transformado em poder físico."
+  },
+  {
+   "franquia": "street-fighter",
+   "modulo": "regras",
+   "id": "quem-pode",
+   "afirmacao": "quem pode usar e quem não pode → lutadores treinados; as artes feitas para matar, sobretudo o Ansatsuken, carregam o Satsui desde a fundação",
+   "fontes": [
+    {
+     "id": "fandom-satsui",
+     "titulo": "Satsui no Hado — Street Fighter Wiki",
+     "url": "https://streetfighter.fandom.com/wiki/Satsui_no_Hado"
+    }
+   ],
+   "veredito": "parcial",
+   "nota": "O Fandom confirma que as artes feitas para matar, sobretudo o Ansatsuken, carregam o poder do Satsui desde a fundação. Mas não restringe o uso a lutadores treinados: Akuma treinou para dominá-lo, enquanto Ken aprendeu por um manuscrito e Sadler e Thanos o tomaram com tecnologia ou aparelhos.",
+   "correcao": {
+    "acao": "corrigida",
+    "descricao": "tirada a restrição a lutadores treinados; acrescentados o manuscrito e a tecnologia"
+   }
+  },
+  {
+   "franquia": "street-fighter",
+   "modulo": "regras",
+   "id": "sobrenatural",
+   "afirmacao": "o sobrenatural (magia, poderes, energia especial) existe no mundo? em que forma? → sim: energias de luta como o Hado, o Satsui no Hado, o Psycho Power e o Soul Power existem ao lado das artes marciais",
+   "fontes": [
+    {
+     "id": "fandom-satsui",
+     "titulo": "Satsui no Hado — Street Fighter Wiki",
+     "url": "https://streetfighter.fandom.com/wiki/Satsui_no_Hado"
+    },
+    {
+     "id": "gb-ansatsuken",
+     "titulo": "Ansatsuken — Giant Bomb",
+     "url": "https://giantbomb.com/wiki/Concepts/Ansatsuken"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "O Fandom trata o Satsui no Hado como uma força que vira poder físico, compara-o ao Psycho Power de Bison e cita Oro pondo-o ao lado do Soul Power e do Psycho Power. A Giant Bomb descreve o Hadou canalizado pelo ki."
+  },
+  {
+   "franquia": "king-of-fighters",
+   "modulo": "eventos",
+   "id": "ev-xiv-mortos",
+   "afirmacao": "depois de Verse, mortos voltam à vida, entre eles Gaidel; Orochi cai na Hungria e é selado de novo por Kyo, Iori e Chizuru; Kukri acha Ash preso dentro de Verse nos Cárpatos",
+   "fontes": [
+    {
+     "id": "fandom-snk-nova-era",
+     "titulo": "New Age Saga — SNK Wiki",
+     "url": "https://snk.fandom.com/wiki/New_Age_Saga"
+    },
+    {
+     "id": "tvt-kof-resumo",
+     "titulo": "The King of Fighters (recap) — TV Tropes",
+     "url": "https://www.tvtropes.org/pmwiki/pmwiki.php/Recap/TheKingOfFighters"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "O SNK Wiki diz que várias pessoas reviveram após Verse, que Orochi cai na Hungria e é selado de novo por Kyo, Iori e Chizuru, e que Kukri encontra Ash, cuja alma estava presa em Verse, nos Cárpatos ucranianos. Sobre Gaidel, o SNK Wiki só diz que é provável, sem confirmação; o TV Tropes o inclui entre os que voltaram."
+  },
+  {
+   "franquia": "king-of-fighters",
+   "modulo": "eventos",
+   "id": "ev-96-chizuru",
+   "afirmacao": "KOF '96: Chizuru Kagura organiza o torneio e testa Kyo, que a vence",
+   "fontes": [
+    {
+     "id": "tvt-kof-resumo",
+     "titulo": "The King of Fighters (recap) — TV Tropes",
+     "url": "https://www.tvtropes.org/pmwiki/pmwiki.php/Recap/TheKingOfFighters"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "O TV Tropes apresenta Chizuru como patrocinadora do torneio. Ela testa se Kyo é digno de cumprir o destino contra Orochi, e Kyo a derrota."
+  },
+  {
+   "franquia": "king-of-fighters",
+   "modulo": "eventos",
+   "id": "ev-xv-torneio",
+   "afirmacao": "KOF XV: Anastasia organiza o torneio; Chizuru sente interferência no selo e entra com Kyo e Iori; Shun'ei volta com Meitenkun e Benimaru; Isla, orientada por Dolores, entra como rival",
+   "fontes": [
+    {
+     "id": "fandom-snk-nova-era",
+     "titulo": "New Age Saga — SNK Wiki",
+     "url": "https://snk.fandom.com/wiki/New_Age_Saga"
+    },
+    {
+     "id": "wp-kof-xv",
+     "titulo": "The King of Fighters XV — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/The_King_of_Fighters_XV"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "O SNK Wiki diz que a nova comissária Anastasia envia os convites, que Chizuru sente algo interferindo no selo de Orochi e se junta a Kyo e Iori, que Shun'ei volta com Meitenkun e Benimaru, e que Isla, mentorada por Dolores, é rival. A Wikipedia confirma Anastasia, Shun'ei e a Team Rival com Dolores."
+  },
+  {
+   "franquia": "king-of-fighters",
+   "modulo": "personagens",
+   "id": "sylvie",
+   "afirmacao": "Sylvie Paula Paula · neutra · eletromagnetismo",
+   "fontes": [
+    {
+     "id": "wp-kof-personagens",
+     "titulo": "List of The King of Fighters characters — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_The_King_of_Fighters_characters"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "A lista diz que Sylvie é uma remanescente da NESTS com poderes eletromagnéticos e que integra o Official Invitation Team, formado por Antonov no XIV. Não diz de que lado ela está, então vale neutra."
+  },
+  {
+   "franquia": "king-of-fighters",
+   "modulo": "personagens",
+   "id": "foxy",
+   "afirmacao": "Foxy · neutra · esgrima",
+   "fontes": [
+    {
+     "id": "wp-kof-personagens",
+     "titulo": "List of The King of Fighters characters — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_The_King_of_Fighters_characters"
+    }
+   ],
+   "veredito": "parcial",
+   "nota": "A esgrima está confirmada: a fonte a chama de esgrimista experiente. Mas também a descreve como membro leal da NESTS e figura materna e protetora de Kula. Ou seja, a fonte indica um lado, e o papel neutro não reflete isso.",
+   "correcao": {
+    "acao": "corrigida",
+    "descricao": "papel trocado para vilã: membro leal da NESTS"
+   }
+  },
+  {
+   "franquia": "king-of-fighters",
+   "modulo": "personagens",
+   "id": "eiji",
+   "afirmacao": "Eiji Kisaragi · neutro",
+   "fontes": [
+    {
+     "id": "tvt-kof-resumo",
+     "titulo": "The King of Fighters (recap) — TV Tropes",
+     "url": "https://www.tvtropes.org/pmwiki/pmwiki.php/Recap/TheKingOfFighters"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "O TV Tropes só cita Eiji como colega de equipe que Iori espancou pela derrota no KOF '95. Não diz de que lado ele está, então vale o papel padrão neutro."
+  },
+  {
+   "franquia": "king-of-fighters",
+   "modulo": "regras",
+   "id": "heranca",
+   "afirmacao": "se o poder passa de pais para filhos ou por linhagem → os poderes passam de pai para filho nos clãs, como de Saisyu para Kyo; a linhagem de Saiki chega a Ash",
+   "fontes": [
+    {
+     "id": "wp-kof-personagens",
+     "titulo": "List of The King of Fighters characters — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_The_King_of_Fighters_characters"
+    },
+    {
+     "id": "tvt-kof-resumo",
+     "titulo": "The King of Fighters (recap) — TV Tropes",
+     "url": "https://www.tvtropes.org/pmwiki/pmwiki.php/Recap/TheKingOfFighters"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "A Wikipedia trata as chamas dos Kusanagi como habilidade ancestral da família, apresenta Saisyu como antigo chefe do clã e pai de Kyo, e diz que Saiki é ancestral de Ash. O TV Tropes liga as chamas de Ash às linhagens Yagami e Kusanagi e também diz que Ash descende de Saiki. Nenhuma das duas diz com essas palavras que o poder passa 'de pai para filho', mas o caráter hereditário fica claro."
+  },
+  {
+   "franquia": "king-of-fighters",
+   "modulo": "regras",
+   "id": "custo",
+   "afirmacao": "o que o uso custa e que riscos traz → o pacto dos Yagami mata cedo os herdeiros e as mulheres no parto; o Riot of the Blood tira a razão; Rugal morre ao tomar o poder de Orochi sem o sangue",
+   "fontes": [
+    {
+     "id": "tvt-kof-resumo",
+     "titulo": "The King of Fighters (recap) — TV Tropes",
+     "url": "https://www.tvtropes.org/pmwiki/pmwiki.php/Recap/TheKingOfFighters"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "O resumo do TV Tropes conta que Goenitz revela o pacto dos Yagami como uma maldição: os herdeiros morrem jovens e as mulheres morrem no parto. Chizuru descreve o Riot of the Blood como perda do controle da mente sob a vontade de Orochi. Rugal toma o poder de Orochi sem ter o sangue e é consumido e morto por dentro."
+  },
+  {
+   "franquia": "king-of-fighters",
+   "modulo": "regras",
+   "id": "morte",
+   "afirmacao": "a morte é definitiva? há vida após a morte, ressurreição ou mundo dos mortos? → os mortos podem voltar: depois da queda de Verse, lutadores ressuscitam; Ash é achado vivo dentro de Verse",
+   "fontes": [
+    {
+     "id": "fandom-snk-nova-era",
+     "titulo": "New Age Saga — SNK Wiki",
+     "url": "https://snk.fandom.com/wiki/New_Age_Saga"
+    }
+   ],
+   "veredito": "parcial",
+   "nota": "A wiki diz que, depois da derrota de Verse, vários personagens voltam dos mortos (Orochi, Kukri, Ash, Elisabeth) e outras almas malignas são libertadas. Sobre Ash, diz que a alma dele estava presa no corpo de Verse e que Kukri o encontrou nos Cárpatos, na Ucrânia. Não diz que ele foi achado vivo dentro de Verse.",
+   "correcao": {
+    "acao": "corrigida",
+    "descricao": "Ash não é achado dentro de Verse: a alma dele estava presa lá"
+   }
+  },
+  {
+   "franquia": "darkstalkers",
+   "modulo": "eventos",
+   "id": "ev-pyron",
+   "afirmacao": "Pyron, senhor alienígena que coleciona mundos, volta à Terra com exércitos de robôs para conquistá-la",
+   "fontes": [
+    {
+     "id": "wp-darkstalkers",
+     "titulo": "Darkstalkers — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Darkstalkers"
+    },
+    {
+     "id": "hg101-darkstalkers",
+     "titulo": "Darkstalkers (Introduction / Characters) — Hardcore Gaming 101",
+     "url": "https://www.hardcoregaming101.net/darkstalkers-introduction-characters/"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "Segundo a Wikipedia, Pyron é um alienígena parecido com fogo vivo que volta à Terra depois de anos e usa um exército de robôs para conquistar o mundo. A Hardcore Gaming 101 diz que ele percorre o cosmos atrás de novos mundos para sua 'coleção'."
+  },
+  {
+   "franquia": "darkstalkers",
+   "modulo": "eventos",
+   "id": "ev-portao",
+   "afirmacao": "há cerca de dois mil anos, abre-se um portão para o mundo humano no vulcão Gilala Gila, e o senhor do clã Lepe é engolido ao investigar",
+   "fontes": [
+    {
+     "id": "sw-darkstalkers-historia",
+     "titulo": "Darkstalkers/Plot — StrategyWiki",
+     "url": "https://strategywiki.org/wiki/Darkstalkers/Plot"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "A StrategyWiki conta que o portão, uma distorção que liga o Makai ao mundo humano, fica acima do vulcão Gilala Gila e foi descoberto há uns 2.000 anos. O senhor do clã Lepe mandou um servo investigar, depois foi pessoalmente e acabou engolido."
+  },
+  {
+   "franquia": "darkstalkers",
+   "modulo": "eventos",
+   "id": "ev-belial-morre",
+   "afirmacao": "entre o segundo e o terceiro jogo, Belial Aensland morre, e o vazio de poder abala o Makai",
+   "fontes": [
+    {
+     "id": "tvt-darkstalkers-outros",
+     "titulo": "Darkstalkers Other Characters — TV Tropes",
+     "url": "https://tvtropes.org/pmwiki/pmwiki.php/Characters/DarkstalkersOtherCharacters"
+    },
+    {
+     "id": "hg101-vampire-savior",
+     "titulo": "Vampire Savior — Hardcore Gaming 101",
+     "url": "https://www.hardcoregaming101.net/vampire-savior/"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "O TV Tropes diz que material oficial de Vampire Savior põe a morte de Belial entre o segundo e o terceiro jogo. A Hardcore Gaming 101 diz que Belial morreu antes de Vampire Savior e que o vazio de poder abalou o mundo dos demônios."
+  },
+  {
+   "franquia": "darkstalkers",
+   "modulo": "personagens",
+   "id": "jedah",
+   "afirmacao": "Jedah Dohma · antagonista",
+   "fontes": [
+    {
+     "id": "wp-darkstalkers",
+     "titulo": "Darkstalkers — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Darkstalkers"
+    },
+    {
+     "id": "hg101-darkstalkers",
+     "titulo": "Darkstalkers (Introduction / Characters) — Hardcore Gaming 101",
+     "url": "https://www.hardcoregaming101.net/darkstalkers-introduction-characters/"
+    },
+    {
+     "id": "ww-darkstalkers-3",
+     "titulo": "Darkstalkers 3 — Wikiwand (Wikipedia)",
+     "url": "https://wikiwand.com/en/Darkstalkers_3"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "A Wikipedia e a Hardcore Gaming 101 apresentam Jedah como o vilão principal de Vampire Savior / Darkstalkers 3. Ele é um nobre do Makai que cria o Majigen para fundir as almas. O Wikiwand o mostra como o antagonista central da história, embora também jogável."
+  },
+  {
+   "franquia": "darkstalkers",
+   "modulo": "personagens",
+   "id": "galnan",
+   "afirmacao": "Galnan Voshtal · neutro",
+   "fontes": [
+    {
+     "id": "sw-darkstalkers-historia",
+     "titulo": "Darkstalkers/Plot — StrategyWiki",
+     "url": "https://strategywiki.org/wiki/Darkstalkers/Plot"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "A StrategyWiki descreve Galnan como chefe da família Voshtal, um dos três grandes nobres e 'cérebro do Makai', morto aos 32.000 anos. Não diz de que lado ele estava, então o papel neutro, que é o padrão, está correto."
+  },
+  {
+   "franquia": "darkstalkers",
+   "modulo": "personagens",
+   "id": "anita",
+   "afirmacao": "Anita · aliada · poderes psíquicos",
+   "fontes": [
+    {
+     "id": "hg101-darkstalkers",
+     "titulo": "Darkstalkers (Introduction / Characters) — Hardcore Gaming 101",
+     "url": "https://www.hardcoregaming101.net/darkstalkers-introduction-characters/"
+    },
+    {
+     "id": "tvt-darkstalkers-outros",
+     "titulo": "Darkstalkers Other Characters — TV Tropes",
+     "url": "https://tvtropes.org/pmwiki/pmwiki.php/Characters/DarkstalkersOtherCharacters"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "A Hardcore Gaming 101 diz que Anita tem poderes psíquicos, viaja com o caçador de demônios Donovan e usa esses poderes para rastrear demônios para ele, e que Jedah a vê como ameaça. O TV Tropes fala dos poderes psíquicos e a chama de 'escolhida', destinada a enfrentar Jedah e Dee. As fontes não usam a palavra 'aliada', mas o papel ao lado dos heróis é claro."
+  },
+  {
+   "franquia": "darkstalkers",
+   "modulo": "regras",
+   "id": "tecnologia",
+   "afirmacao": "o nível de tecnologia do mundo e como ela convive com o poder → há criaturas artificiais, como Victor, e robôs guardiões maias, como Huitzil",
+   "fontes": [
+    {
+     "id": "hg101-darkstalkers",
+     "titulo": "Darkstalkers (Introduction / Characters) — Hardcore Gaming 101",
+     "url": "https://www.hardcoregaming101.net/darkstalkers-introduction-characters/"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "A Hardcore Gaming 101 diz que Victor é uma criação artificial do cientista louco Schloss von Gerdenheim. Huitzil é um drone robótico feito pela avançada civilização maia, reativado e depois, por uma falha, passa a proteger um menino."
+  },
+  {
+   "franquia": "darkstalkers",
+   "modulo": "regras",
+   "id": "sobrenatural",
+   "afirmacao": "o sobrenatural (magia, poderes, energia especial) existe no mundo? em que forma? → sim: o Makai, mundo dos demônios, se funde com a Terra e traz vampiros, súcubos, lobisomens, zumbis e outras criaturas lendárias",
+   "fontes": [
+    {
+     "id": "wp-darkstalkers",
+     "titulo": "Darkstalkers — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Darkstalkers"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "A Wikipedia diz que a Terra está se fundindo com o Makai e que isso traz os Darkstalkers, nome geral para criaturas lendárias, ao mundo humano. Cita Morrigan (súcubo), Demitri (senhor vampiro), Jon Talbain (lobisomem) e Lord Raptor (zumbi)."
+  },
+  {
+   "franquia": "darkstalkers",
+   "modulo": "regras",
+   "id": "custo",
+   "afirmacao": "o que o uso custa e que riscos traz → o sangue demoníaco corrói a mente: Donovan luta contra a própria natureza e, anos depois, a abraça como Dee",
+   "fontes": [
+    {
+     "id": "hg101-darkstalkers",
+     "titulo": "Darkstalkers (Introduction / Characters) — Hardcore Gaming 101",
+     "url": "https://www.hardcoregaming101.net/darkstalkers-introduction-characters/"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "A Hardcore Gaming 101 descreve Donovan como meio humano, meio vampiro, em luta constante para reprimir sua natureza sombria. Dee é a forma posterior dele, já entregue de vez ao lado sombrio. Chamar isso de sangue que 'corrói a mente' é uma leve interpretação, mas bate com a fonte."
+  },
+  {
+   "franquia": "kenichi",
+   "modulo": "eventos",
+   "id": "ev-okinawa",
+   "afirmacao": "os mestres invadem uma base dos EUA em Okinawa controlada por Yami",
+   "fontes": [
+    {
+     "id": "fandom-kenichi-kensei",
+     "titulo": "Kensei Ma/History — Kenichi Wiki",
+     "url": "https://kenichi.fandom.com/wiki/Kensei_Ma/History"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "A wiki diz que, durante férias em Okinawa, Kensei e outros membros do Ryōzanpaku entram numa base militar americana controlada por Yami, com o ancião distraindo os soldados enquanto os mestres avançam. A fonte não usa o verbo 'invadir', mas o sentido é o mesmo."
+  },
+  {
+   "franquia": "kenichi",
+   "modulo": "eventos",
+   "id": "ev-takeda",
+   "afirmacao": "Kenichi enfrenta Takeda, Koga, Ukita e Tsuji; vence Takeda depois de descobrir a fraqueza do boxeador e passa a morar no dojo",
+   "fontes": [
+    {
+     "id": "wp-kenichi-episodios",
+     "titulo": "List of Kenichi: The Mightiest Disciple episodes — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_Kenichi:_The_Mightiest_Disciple_episodes"
+    }
+   ],
+   "veredito": "parcial",
+   "nota": "A lista de episódios mostra Kenichi lidando com Koga (ep. 7), Ukita (ep. 10), Takeda (ep. 10 e 11) e Tsuji (ep. 12, 13 e 19). Também mostra os mestres decidindo que ele vai morar no dojo (ep. 13) e a mudança (ep. 14). Kenichi usa o chute baixo, fraqueza do boxeador, para frear Takeda, mas a luta é interrompida quando a grade do telhado cede: Kenichi salva Takeda e ninguém vence.",
+   "correcao": {
+    "acao": "corrigida",
+    "descricao": "a luta com Takeda termina sem vencedor"
+   }
+  },
+  {
+   "franquia": "kenichi",
+   "modulo": "eventos",
+   "id": "ev-tsukuba",
+   "afirmacao": "Kenichi vence Tsukuba, do clube de caratê, e atrai a atenção da gangue Ragnarok",
+   "fontes": [
+    {
+     "id": "wp-kenichi",
+     "titulo": "History's Strongest Disciple Kenichi — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/History%27s_Strongest_Disciple_Kenichi"
+    },
+    {
+     "id": "wp-kenichi-episodios",
+     "titulo": "List of Kenichi: The Mightiest Disciple episodes — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_Kenichi:_The_Mightiest_Disciple_episodes"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "Na lista de episódios, Kenichi perde para Tsukuba, do clube de caratê, e depois o vence juntando técnicas dos mestres (ep. 4). Essa vitória chama a atenção da gangue Ragnarok, que passa a mirar nele (ep. 4 e 5). O artigo principal da Wikipedia só fala de um membro de destaque do clube de caratê e de delinquentes, sem citar nomes."
+  },
+  {
+   "franquia": "kenichi",
+   "modulo": "personagens",
+   "id": "honoka",
+   "afirmacao": "Honoka Shirahama · neutra",
+   "fontes": [
+    {
+     "id": "wp-kenichi-personagens",
+     "titulo": "List of Kenichi: The Mightiest Disciple characters — Wikipedia (cópia arquivada)",
+     "url": "https://ipfs.aleph.im/ipfs/QmXoypizjW3WknFiJnKLwHCnL72vedxjQkDDP1mXWo6uco/wiki/Miu_F%C5%ABrinji.html"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "A lista de personagens apresenta Honoka como a irmã de 12 anos de Kenichi, que não luta, é ótima no Othello e fica amiga de Shigure, Apachai e Natsu Tanimoto. Ela não tem lado no conflito, então 'neutra' (papel padrão) se sustenta."
+  },
+  {
+   "franquia": "kenichi",
+   "modulo": "personagens",
+   "id": "hayato",
+   "afirmacao": "Hayato Furinji · mentor · estilo Furinji",
+   "fontes": [
+    {
+     "id": "wp-kenichi",
+     "titulo": "History's Strongest Disciple Kenichi — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/History%27s_Strongest_Disciple_Kenichi"
+    },
+    {
+     "id": "wp-kenichi-personagens",
+     "titulo": "List of Kenichi: The Mightiest Disciple characters — Wikipedia (cópia arquivada)",
+     "url": "https://ipfs.aleph.im/ipfs/QmXoypizjW3WknFiJnKLwHCnL72vedxjQkDDP1mXWo6uco/wiki/Miu_F%C5%ABrinji.html"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "A lista de personagens traz Hayato como avô de Miu e ancião do dojo Ryozanpaku. Dá o estilo dele como artes marciais híbridas/estilo Furinji. O artigo principal confirma que ele é o mestre mais velho do dojo onde Kenichi treina, mas não diz o estilo."
+  },
+  {
+   "franquia": "kenichi",
+   "modulo": "personagens",
+   "id": "radin",
+   "afirmacao": "Radin Tidat Jihan · rival · pencak silat",
+   "fontes": [
+    {
+     "id": "wp-kenichi-personagens",
+     "titulo": "List of Kenichi: The Mightiest Disciple characters — Wikipedia (cópia arquivada)",
+     "url": "https://ipfs.aleph.im/ipfs/QmXoypizjW3WknFiJnKLwHCnL72vedxjQkDDP1mXWo6uco/wiki/Miu_F%C5%ABrinji.html"
+    },
+    {
+     "id": "wp-kenichi-episodios",
+     "titulo": "List of Kenichi: The Mightiest Disciple episodes — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_Kenichi:_The_Mightiest_Disciple_episodes"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "A lista de personagens traz Radin como príncipe herdeiro de Tidat, discípulo de Silcardo Jenazad, membro do YOMI e lutador de pencak silat. Ele enfrenta Kenichi e perde. A lista de episódios mostra que ele luta para matar. Ele é antagonista, um inimigo do YOMI, e por isso 'rival' é aceitável. A lista de episódios não cita o pencak silat."
+  },
+  {
+   "franquia": "kenichi",
+   "modulo": "regras",
+   "id": "quem-pode",
+   "afirmacao": "quem pode usar e quem não pode → qualquer pessoa que treine, como Kenichi, que começou fraco",
+   "fontes": [
+    {
+     "id": "wp-kenichi",
+     "titulo": "History's Strongest Disciple Kenichi — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/History%27s_Strongest_Disciple_Kenichi"
+    }
+   ],
+   "veredito": "parcial",
+   "nota": "O artigo diz que Kenichi era um aluno fraco e alvo de bullying e que ficou forte com o treino intenso no Ryozanpaku. Não traz uma regra geral dizendo que qualquer pessoa que treine pode chegar lá.",
+   "correcao": {
+    "acao": "corrigida",
+    "descricao": "tirada a generalização \"qualquer pessoa\""
+   }
+  },
+  {
+   "franquia": "kenichi",
+   "modulo": "regras",
+   "id": "fonte-do-poder",
+   "afirmacao": "de onde vem o poder ou a habilidade especial → o treino nas artes marciais e o controle das energias Dou e Sei",
+   "fontes": [
+    {
+     "id": "wp-kenichi",
+     "titulo": "History's Strongest Disciple Kenichi — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/History%27s_Strongest_Disciple_Kenichi"
+    },
+    {
+     "id": "wp-kenichi-episodios",
+     "titulo": "List of Kenichi: The Mightiest Disciple episodes — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_Kenichi:_The_Mightiest_Disciple_episodes"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "O artigo principal liga a força de Kenichi ao treino com os seis mestres, mas não fala de Dou e Sei. A lista de episódios cita as energias Dou e Sei, que Odin junta no corpo, além de Qi e intenção assassina. As duas fontes juntas sustentam a afirmação."
+  },
+  {
+   "franquia": "kenichi",
+   "modulo": "regras",
+   "id": "tecnologia",
+   "afirmacao": "o nível de tecnologia do mundo e como ela convive com o poder → do mundo moderno, com armas de fogo, uma divisão balística de Yami e mísseis",
+   "fontes": [
+    {
+     "id": "fandom-vilao-yami",
+     "titulo": "Yami (History's Strongest Disciple Kenichi) — Villains Wiki",
+     "url": "https://villains.fandom.com/wiki/Yami_(History%27s_Strongest_Disciple_Kenichi)"
+    },
+    {
+     "id": "fandom-kenichi-kensei",
+     "titulo": "Kensei Ma/History — Kenichi Wiki",
+     "url": "https://kenichi.fandom.com/wiki/Kensei_Ma/History"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "A página da Villains Wiki cita uma Divisão Balística de Yami, que faz combate militar com armas de alta tecnologia. A página de história de Kensei Ma mostra tiros, colete à prova de balas, atiradores de elite, um míssil lançado que o Ancião destrói, monitores e fones de comunicação."
+  },
+  {
+   "franquia": "baki",
+   "modulo": "eventos",
+   "id": "ev-rahen",
+   "afirmacao": "Jack Hanma desafia quase todo o elenco, cria a própria arte, o Goudou, e busca a revanche com Pickle",
+   "fontes": [
+    {
+     "id": "wp-baki",
+     "titulo": "Baki the Grappler — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Baki_the_Grappler"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "O artigo diz que a série acompanha Jack Hanma, que enfrenta os outros lutadores com sua arte original, o Goudou ('caminho da mordida'), e que desafiou quase todo o elenco. Também diz que ele volta a lutar com Pickle na arena subterrânea."
+  },
+  {
+   "franquia": "baki",
+   "modulo": "eventos",
+   "id": "ev-oliva-guevara",
+   "afirmacao": "Oliva vence Jun Guevara na prisão do Arizona; depois ele e Baki lutam",
+   "fontes": [
+    {
+     "id": "wp-baki-personagens-arquivo",
+     "titulo": "List of Baki the Grappler characters — Wikipedia (cópia arquivada)",
+     "url": "https://ipfs.aleph.im/ipfs/QmXoypizjW3WknFiJnKLwHCnL72vedxjQkDDP1mXWo6uco/wiki/List_of_Baki_the_Grappler_characters.html"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "A lista arquivada diz que Guevara deixou ser preso para enfrentar Biscuit Oliva na prisão do Arizona e perdeu. Depois Oliva lutou com Baki numa troca de golpes de pura força e ficou inconsciente por um breve momento."
+  },
+  {
+   "franquia": "baki",
+   "modulo": "eventos",
+   "id": "ev-pickle",
+   "afirmacao": "Pickle, homem do Jurássico revivido, começa a comer quem derrota; ele arranca parte da mandíbula de Jack, toma o braço direito de Katsumi e a perna de Retsu",
+   "fontes": [
+    {
+     "id": "wp-baki",
+     "titulo": "Baki the Grappler — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Baki_the_Grappler"
+    },
+    {
+     "id": "wp-baki-personagens-arquivo",
+     "titulo": "List of Baki the Grappler characters — Wikipedia (cópia arquivada)",
+     "url": "https://ipfs.aleph.im/ipfs/QmXoypizjW3WknFiJnKLwHCnL72vedxjQkDDP1mXWo6uco/wiki/List_of_Baki_the_Grappler_characters.html"
+    },
+    {
+     "id": "wp-baki-personagens",
+     "titulo": "List of Baki the Grappler characters — Surf Wiki (espelho da Wikipedia)",
+     "url": "https://www.doc.surf/wiki/list-of-baki-the-grappler-characters"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "O artigo principal diz que Pickle é um homem do Jurássico reanimado por cientistas e que só come quem derrota. As listas de personagens dizem que ele arrancou a carne da mandíbula de Jack e quebrou a mandíbula e os dentes dele. Também arrancou o braço direito de Katsumi e cortou e comeu a perna de Retsu. A cópia arquivada se contradiz em detalhes (se a perna foi comida ou cortada, e quem perdeu a orelha), mas o espelho Surf Wiki confirma todos os pontos."
+  },
+  {
+   "franquia": "baki",
+   "modulo": "personagens",
+   "id": "sabuko",
+   "afirmacao": "Sabuko Tokugawa · neutra",
+   "fontes": [
+    {
+     "id": "anibase-musashi",
+     "titulo": "Musashi Miyamoto — Anibase",
+     "url": "https://anibase.net/en/character/1JvjX/Musashi-Miyamoto"
+    },
+    {
+     "id": "observatorio-baki-dou",
+     "titulo": "Baki-Dou: O Samurai Invencível – Parte 2, final explicado — Observatório do Cinema",
+     "url": "https://observatoriodocinema.com.br/animes/baki-dou-o-samurai-invencivel-parte-2-final-explicado/"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "A página do Observatório do Cinema mostra Sabuko Tokugawa usando poderes espirituais para tirar a alma de Musashi do corpo e decidindo preservar o corpo dele. A página não diz de que lado ela está, então 'neutra' (papel padrão) se sustenta. A segunda fonte (Anibase) não abriu nem na nova tentativa."
+  },
+  {
+   "franquia": "baki",
+   "modulo": "personagens",
+   "id": "kido",
+   "afirmacao": "detetive Kido · aliado",
+   "fontes": [
+    {
+     "id": "wp-baki-personagens",
+     "titulo": "List of Baki the Grappler characters — Surf Wiki (espelho da Wikipedia)",
+     "url": "https://www.doc.surf/wiki/list-of-baki-the-grappler-characters"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "A lista diz que Kido é um detetive do bairro que deixa passar as brigas de rua de Baki, costuma ficar perto da casa dele e funciona como figura paterna para Baki. É um aliado que não luta."
+  },
+  {
+   "franquia": "baki",
+   "modulo": "personagens",
+   "id": "igari",
+   "afirmacao": "Kanji Igari · neutro · luta livre",
+   "fontes": [
+    {
+     "id": "wp-baki-personagens",
+     "titulo": "List of Baki the Grappler characters — Surf Wiki (espelho da Wikipedia)",
+     "url": "https://www.doc.surf/wiki/list-of-baki-the-grappler-characters"
+    },
+    {
+     "id": "wp-baki-personagens-arquivo",
+     "titulo": "List of Baki the Grappler characters — Wikipedia (cópia arquivada)",
+     "url": "https://ipfs.aleph.im/ipfs/QmXoypizjW3WknFiJnKLwHCnL72vedxjQkDDP1mXWo6uco/wiki/List_of_Baki_the_Grappler_characters.html"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "As duas listas dizem que Igari é um lutador veterano de luta livre profissional (ring name 'Antonio Igari'), inspirado em Antonio Inoki. Ele vence Rob Robinson e Kin Ryuzan e perde para Baki no torneio. É um adversário sem lado definido, então 'neutro' se sustenta."
+  },
+  {
+   "franquia": "baki",
+   "modulo": "regras",
+   "id": "divindades",
+   "afirmacao": "deuses ou seres superiores existem e intervêm? → a fonte não descreve deuses",
+   "fontes": [
+    {
+     "id": "wp-baki",
+     "titulo": "Baki the Grappler — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Baki_the_Grappler"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "O artigo da Wikipedia sobre Baki the Grappler não fala de deuses nem de seres superiores."
+  },
+  {
+   "franquia": "baki",
+   "modulo": "regras",
+   "id": "custo",
+   "afirmacao": "o que o uso custa e que riscos traz → lesões graves e permanentes: mãos, braços, pernas, mandíbulas e rostos são perdidos nas lutas",
+   "fontes": [
+    {
+     "id": "wp-baki-personagens",
+     "titulo": "List of Baki the Grappler characters — Surf Wiki (espelho da Wikipedia)",
+     "url": "https://www.doc.surf/wiki/list-of-baki-the-grappler-characters"
+    },
+    {
+     "id": "wp-baki-personagens-arquivo",
+     "titulo": "List of Baki the Grappler characters — Wikipedia (cópia arquivada)",
+     "url": "https://ipfs.aleph.im/ipfs/QmXoypizjW3WknFiJnKLwHCnL72vedxjQkDDP1mXWo6uco/wiki/List_of_Baki_the_Grappler_characters.html"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "As listas trazem várias lesões graves. Doppo perde a mão e parte do rosto. McGregor tem as duas mãos quebradas. Katsumi perde o braço direito e Retsu a perna. Jack tem a mandíbula quebrada. Ryu Kaioh tem o rosto arrancado e Hanayama fica com a boca perfurada. Há também olhos perdidos."
+  },
+  {
+   "franquia": "baki",
+   "modulo": "regras",
+   "id": "tempo-e-dimensoes",
+   "afirmacao": "viagem no tempo, outros mundos, dimensões ou multiverso: existem e como funcionam → a fonte não descreve viagem no tempo; guerreiros de outras eras voltam por clonagem ou revivendo do Jurássico",
+   "fontes": [
+    {
+     "id": "wp-baki",
+     "titulo": "Baki the Grappler — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Baki_the_Grappler"
+    },
+    {
+     "id": "anibase-musashi",
+     "titulo": "Musashi Miyamoto — Anibase",
+     "url": "https://anibase.net/en/character/1JvjX/Musashi-Miyamoto"
+    }
+   ],
+   "veredito": "parcial",
+   "nota": "O artigo não fala de viagem no tempo. Confirma que Musashi Miyamoto volta por clonagem e que Pickle foi reanimado do Jurássico. Mas a afirmação deixa de fora que o artigo cita um spin-off isekai, em que Retsu Kaioh reencarna em outro mundo. A fonte Anibase não abriu nem na nova tentativa.",
+   "correcao": {
+    "acao": "corrigida",
+    "descricao": "acrescentado o spin-off em que Retsu reencarna em outro mundo"
+   }
+  }
+ ]
+}

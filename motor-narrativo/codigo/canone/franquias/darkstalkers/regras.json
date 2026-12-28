@@ -1,0 +1,99 @@
+{
+ "regras": [
+  {
+   "id": "sobrenatural",
+   "resposta": "sim: o Makai, mundo dos demônios, se funde com a Terra e traz vampiros, súcubos, lobisomens, zumbis e outras criaturas lendárias",
+   "fontes": [
+    "wp-darkstalkers"
+   ]
+  },
+  {
+   "id": "fonte-do-poder",
+   "resposta": "a natureza demoníaca e as almas: a força de cada criatura vem da espécie e é medida por classes, dos altos nobres às feras",
+   "fontes": [
+    "sw-darkstalkers-historia",
+    "wp-darkstalkers"
+   ],
+   "sistemas": [
+    "makai"
+   ]
+  },
+  {
+   "id": "aquisicao",
+   "resposta": "pelo nascimento na espécie ou por maldição, como a de Talbain e a armadura de Bishamon; humanos como Anita têm poderes psíquicos",
+   "fontes": [
+    "hg101-darkstalkers"
+   ],
+   "sistemas": [
+    "makai"
+   ]
+  },
+  {
+   "id": "custo",
+   "resposta": "o sangue demoníaco corrói a mente: Donovan luta contra a própria natureza e, anos depois, a abraça como Dee",
+   "fontes": [
+    "hg101-darkstalkers"
+   ]
+  },
+  {
+   "id": "limites",
+   "resposta": "Belial lacra dois dos quatro braços para conter o próprio poder, e o dano ao espaço na luta com Demitri o enfraquece",
+   "fontes": [
+    "sw-darkstalkers-historia"
+   ]
+  },
+  {
+   "id": "quem-pode",
+   "resposta": "as criaturas do Makai e alguns humanos com dom, como Anita e B.B. Hood, que tem alma de Darkstalker",
+   "fontes": [
+    "hg101-darkstalkers"
+   ]
+  },
+  {
+   "id": "heranca",
+   "resposta": "o poder vem da linhagem nobre: os Aensland descendem de Zeruru, e Morrigan nasceu com poder de classe S",
+   "fontes": [
+    "sw-darkstalkers-historia"
+   ]
+  },
+  {
+   "id": "tecnologia",
+   "resposta": "há criaturas artificiais, como Victor, e robôs guardiões maias, como Huitzil",
+   "fontes": [
+    "hg101-darkstalkers"
+   ]
+  },
+  {
+   "id": "morte",
+   "resposta": "os mortos podem voltar: zumbis como Lord Raptor são reanimados, e Jedah, morto antes da hora, retorna",
+   "fontes": [
+    "hg101-darkstalkers",
+    "ww-darkstalkers-3"
+   ]
+  },
+  {
+   "id": "tempo-e-dimensoes",
+   "resposta": "o Makai e a Terra se fundem; Jedah cria a dimensão de bolso Majigen; o portão de Gilala Gila liga os mundos",
+   "fontes": [
+    "wp-darkstalkers",
+    "ww-darkstalkers-3",
+    "sw-darkstalkers-historia"
+   ]
+  },
+  {
+   "id": "divindades",
+   "resposta": "o Makai é descrito como o corpo de um deus, e a primeira forma de vida surgiu do vazio e o criou",
+   "fontes": [
+    "sw-darkstalkers-historia"
+   ]
+  },
+  {
+   "id": "especies",
+   "resposta": "vampiros, súcubos, lobisomens, zumbis, múmias, jiangshi, mulher-gato, tritão, yeti, criaturas artificiais, robôs, abelhas das almas e um ser de fogo cósmico",
+   "fontes": [
+    "wp-darkstalkers",
+    "hg101-darkstalkers"
+   ]
+  }
+ ]
+}

@@ -696,6 +696,10 @@ entidade
 - Fantasma, robô e dragão existem nos dados e nos testes, mas não aparecem no piloto, que só tem o universo Jujutsu.
 - Fome e sono das pessoas existem como atributos, mas o enredo ainda não os move.
 
+## v5.94.0 · Programa CC: jogos de luta e artes marciais
+
+Street Fighter, The King of Fighters, Darkstalkers, Kenichi e Baki entraram na base, que chega a 97 franquias. Os catálogos novos estão em canone/catalogos-cc/, e o relatório em docs/desenvolvimento/RELATORIO_FINAL_CC.md.
+
 ## v5.93.0 · Programa CB concluído
 
 Catálogos novos em canone/catalogos-cb/: linha do tempo da Library of Ohara, mangás, Terras e filmes de Marvel e DC, Riders, Harry Potter, Mushoku Tensei, Guilty Gear, Matrix, Blade & Soul e Cowboy Bebop. A matriz de crossover cobre as 92 franquias, com o motivo tirado das regras do mundo. O relatório final está em docs/desenvolvimento/RELATORIO_FINAL_CB.md.

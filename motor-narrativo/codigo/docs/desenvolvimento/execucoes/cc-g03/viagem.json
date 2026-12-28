@@ -1,0 +1,182 @@
+[
+ {
+  "mundo": "street-fighter",
+  "nome": "Street Fighter",
+  "viagem": {
+   "indice": 0,
+   "mundos": [
+    "street-fighter",
+    "darkstalkers",
+    "baki"
+   ],
+   "memoria": [],
+   "inventario": [
+    {
+     "nome": "uma faixa de karatê gasta",
+     "origem": "street-fighter"
+    }
+   ],
+   "poderes": {
+    "origem": "street-fighter",
+    "regra": "converter",
+    "fator": 1,
+    "motivo": "mundo de origem",
+    "ativos": [
+     "Hadoken"
+    ],
+    "selados": []
+   }
+  },
+  "conversao": null,
+  "marcos": [],
+  "capitulos": [
+   {
+    "titulo": "Capítulo 1 — O começo",
+    "palavras": 743
+   }
+  ]
+ },
+ {
+  "mundo": "darkstalkers",
+  "nome": "Darkstalkers",
+  "viagem": {
+   "indice": 1,
+   "mundos": [
+    "street-fighter",
+    "darkstalkers",
+    "baki"
+   ],
+   "memoria": [
+    {
+     "mundo": "street-fighter",
+     "oque": "o que viu em Street Fighter"
+    }
+   ],
+   "inventario": [
+    {
+     "nome": "uma faixa de karatê gasta",
+     "origem": "street-fighter"
+    },
+    {
+     "nome": "uma lembrança de Japão",
+     "origem": "street-fighter"
+    }
+   ],
+   "poderes": {
+    "origem": "street-fighter",
+    "regra": "enfraquecer",
+    "fator": 0.75,
+    "motivo": "energia-interna e biologico são vizinhas: o poder se adapta com perda",
+    "ativos": [
+     "Hadoken"
+    ],
+    "selados": []
+   }
+  },
+  "conversao": {
+   "regra": "enfraquecer",
+   "fator": 0.75,
+   "motivo": "energia-interna e biologico são vizinhas: o poder se adapta com perda. Na origem, o ki: quem pratica o Ansatsuken toca o próprio ki e canaliza o Hado; o Satsui nasce da intenção de matar levada ao extremo; no destino, sim: o Makai, mundo dos demônios, se funde com a Terra e traz vampiros, súcubos, lobisomens, zumbis e outras criaturas lendárias",
+   "regrasDoMundo": {
+    "origem": {
+     "pergunta": "fonte-do-poder",
+     "resposta": "o ki: quem pratica o Ansatsuken toca o próprio ki e canaliza o Hado; o Satsui nasce da intenção de matar levada ao extremo",
+     "fontes": [
+      "gb-ansatsuken",
+      "fandom-satsui"
+     ]
+    },
+    "destino": {
+     "pergunta": "sobrenatural",
+     "resposta": "sim: o Makai, mundo dos demônios, se funde com a Terra e traz vampiros, súcubos, lobisomens, zumbis e outras criaturas lendárias",
+     "fontes": [
+      "wp-darkstalkers"
+     ]
+    }
+   }
+  },
+  "marcos": [],
+  "capitulos": [
+   {
+    "titulo": "Capítulo 1 — O começo",
+    "palavras": 773
+   }
+  ]
+ },
+ {
+  "mundo": "baki",
+  "nome": "Baki",
+  "viagem": {
+   "indice": 2,
+   "mundos": [
+    "street-fighter",
+    "darkstalkers",
+    "baki"
+   ],
+   "memoria": [
+    {
+     "mundo": "street-fighter",
+     "oque": "o que viu em Street Fighter"
+    },
+    {
+     "mundo": "darkstalkers",
+     "oque": "o que viu em Darkstalkers"
+    }
+   ],
+   "inventario": [
+    {
+     "nome": "uma faixa de karatê gasta",
+     "origem": "street-fighter"
+    },
+    {
+     "nome": "uma lembrança de Japão",
+     "origem": "street-fighter"
+    },
+    {
+     "nome": "uma lembrança de vulcão Gilala Gila",
+     "origem": "darkstalkers"
+    }
+   ],
+   "poderes": {
+    "origem": "street-fighter",
+    "regra": "enfraquecer",
+    "fator": 0.5,
+    "motivo": "o destino não tem poderes sobrenaturais: o poder funciona fraco e chama atenção",
+    "ativos": [
+     "Hadoken"
+    ],
+    "selados": []
+   }
+  },
+  "conversao": {
+   "regra": "enfraquecer",
+   "fator": 0.5,
+   "motivo": "o destino não tem poderes sobrenaturais: o poder funciona fraco e chama atenção. Na origem, o ki: quem pratica o Ansatsuken toca o próprio ki e canaliza o Hado; o Satsui nasce da intenção de matar levada ao extremo; no destino, quase não: o mundo é de artes marciais com força sobre-humana; o único elemento sobrenatural registrado é o ritual de Sabuko, que põe a…",
+   "regrasDoMundo": {
+    "origem": {
+     "pergunta": "fonte-do-poder",
+     "resposta": "o ki: quem pratica o Ansatsuken toca o próprio ki e canaliza o Hado; o Satsui nasce da intenção de matar levada ao extremo",
+     "fontes": [
+      "gb-ansatsuken",
+      "fandom-satsui"
+     ]
+    },
+    "destino": {
+     "pergunta": "sobrenatural",
+     "resposta": "quase não: o mundo é de artes marciais com força sobre-humana; o único elemento sobrenatural registrado é o ritual de Sabuko, que põe a…",
+     "fontes": [
+      "wp-baki",
+      "anibase-musashi"
+     ]
+    }
+   }
+  },
+  "marcos": [],
+  "capitulos": [
+   {
+    "titulo": "Capítulo 1 — O começo",
+    "palavras": 778
+   }
+  ]
+ }
+]

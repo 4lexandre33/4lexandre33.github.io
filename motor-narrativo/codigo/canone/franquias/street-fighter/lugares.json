@@ -1,0 +1,77 @@
+{
+ "lugares": [
+  {
+   "id": "japao",
+   "nome": "Japão",
+   "fontes": [
+    "wp-sf"
+   ]
+  },
+  {
+   "id": "tailandia",
+   "nome": "Tailândia",
+   "fontes": [
+    "fandom-sf-linha"
+   ]
+  },
+  {
+   "id": "eua",
+   "nome": "Estados Unidos",
+   "fontes": [
+    "wp-sf"
+   ]
+  },
+  {
+   "id": "metro-city",
+   "nome": "Metro City",
+   "dentro": "eua",
+   "fontes": [
+    "yahoo-sf6"
+   ]
+  },
+  {
+   "id": "nayshall",
+   "nome": "Nayshall",
+   "fontes": [
+    "ww-sf6"
+   ]
+  },
+  {
+   "id": "ilha-de-akuma",
+   "nome": "a ilha de Akuma",
+   "fontes": [
+    "dog-sf-linha"
+   ]
+  },
+  {
+   "id": "base-shadaloo",
+   "nome": "base da Shadaloo",
+   "fontes": [
+    "dog-sf-linha"
+   ]
+  },
+  {
+   "id": "sede-sin",
+   "nome": "sede da S.I.N.",
+   "fontes": [
+    "dog-sf-linha"
+   ]
+  },
+  {
+   "id": "dojo-goutetsu",
+   "nome": "dojo de Goutetsu",
+   "dentro": "japao",
+   "fontes": [
+    "gb-ansatsuken"
+   ]
+  },
+  {
+   "id": "chinatown-metro",
+   "nome": "Chinatown de Metro City",
+   "dentro": "metro-city",
+   "fontes": [
+    "yahoo-sf6"
+   ]
+  }
+ ]
+}

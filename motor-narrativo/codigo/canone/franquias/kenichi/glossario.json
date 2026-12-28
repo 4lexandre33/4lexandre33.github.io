@@ -1,0 +1,284 @@
+{
+ "termos": [
+  {
+   "id": "ryozanpaku-t",
+   "termo": "Ryozanpaku",
+   "original": "Ryōzanpaku",
+   "def": "dojo de mestres invictos",
+   "fontes": [
+    "wp-kenichi"
+   ]
+  },
+  {
+   "id": "yami-t",
+   "termo": "Yami",
+   "original": "Yami",
+   "def": "organização mundial de artes marciais que mata",
+   "fontes": [
+    "fandom-vilao-yami"
+   ]
+  },
+  {
+   "id": "yomi-t",
+   "termo": "YOMI",
+   "original": "YOMI",
+   "def": "os discípulos de Yami",
+   "fontes": [
+    "wp-kenichi"
+   ]
+  },
+  {
+   "id": "ragnarok-t",
+   "termo": "Ragnarok",
+   "original": "Ragnarok",
+   "def": "gangue de delinquentes lutadores",
+   "fontes": [
+    "wp-kenichi"
+   ]
+  },
+  {
+   "id": "shinpaku-t",
+   "termo": "Aliança Shinpaku",
+   "original": "Shinpaku Alliance",
+   "def": "grupo fundado por Niijima",
+   "fontes": [
+    "wp-kenichi-personagens"
+   ]
+  },
+  {
+   "id": "oito-punhos",
+   "termo": "Oito Punhos",
+   "original": "Eight Fists",
+   "def": "os líderes de Ragnarok com nomes nórdicos",
+   "fontes": [
+    "wp-kenichi-personagens"
+   ]
+  },
+  {
+   "id": "nove-punhos",
+   "termo": "Uma Sombra e Nove Punhos",
+   "original": "One Shadow Nine Fists",
+   "def": "os líderes da divisão desarmada de Yami",
+   "fontes": [
+    "fandom-vilao-yami"
+   ]
+  },
+  {
+   "id": "hachiou-t",
+   "termo": "Lâmina Executora Hachiou",
+   "original": "Hachiou Executioner Blade",
+   "def": "os líderes da divisão armada de Yami",
+   "fontes": [
+    "fandom-vilao-yami"
+   ]
+  },
+  {
+   "id": "sol-poente",
+   "termo": "Sol Poente Eterno",
+   "original": "Eternal Setting Sun",
+   "def": "o plano de Yami de uma Terceira Guerra Mundial",
+   "fontes": [
+    "fandom-vilao-yami"
+   ]
+  },
+  {
+   "id": "katsujin",
+   "termo": "Katsujin-ken",
+   "original": "Katsujin-ken",
+   "def": "o punho que salva, princípio de Ryozanpaku",
+   "fontes": [
+    "wp-kenichi"
+   ]
+  },
+  {
+   "id": "satsujin",
+   "termo": "Satsujin-ken",
+   "original": "Satsujin-ken",
+   "def": "o punho que mata, princípio de Yami",
+   "fontes": [
+    "fandom-vilao-yami"
+   ]
+  },
+  {
+   "id": "seikuken",
+   "termo": "Seikuken",
+   "original": "Seikūken",
+   "def": "esfera de defesa que Kenichi aprende",
+   "fontes": [
+    "wp-kenichi-episodios"
+   ]
+  },
+  {
+   "id": "dou",
+   "termo": "Dou",
+   "original": "Dou",
+   "def": "energia de luta explosiva",
+   "fontes": [
+    "wp-kenichi-episodios"
+   ]
+  },
+  {
+   "id": "sei",
+   "termo": "Sei",
+   "original": "Sei",
+   "def": "energia de luta calma",
+   "fontes": [
+    "wp-kenichi-episodios"
+   ]
+  },
+  {
+   "id": "dofd",
+   "termo": "D of D",
+   "original": "Desperate Fight of Disciples",
+   "def": "o torneio de discípulos na ilha de Fortuna",
+   "fontes": [
+    "wp-kenichi-episodios",
+    "fandom-kenichi-kensei"
+   ]
+  },
+  {
+   "id": "anciao",
+   "termo": "Ancião",
+   "original": "Elder",
+   "def": "o título de Hayato Furinji",
+   "fontes": [
+    "fandom-kenichi-kensei"
+   ]
+  },
+  {
+   "id": "mubyoshi",
+   "termo": "Mubyoshi",
+   "original": "Mubyōshi",
+   "def": "técnica que nasce do princípio de soco de Kensei",
+   "fontes": [
+    "fandom-kenichi-kensei"
+   ]
+  },
+  {
+   "id": "kuremisago",
+   "termo": "estilo Kuremisago",
+   "original": "Kuremisago style",
+   "def": "o estilo de Senzui e da mãe de Miu",
+   "fontes": [
+    "wp-kenichi-personagens"
+   ]
+  },
+  {
+   "id": "kushinada-t",
+   "termo": "estilo Kushinada",
+   "original": "Kushinada Style",
+   "def": "o jujutsu de Mikumo",
+   "fontes": [
+    "fandom-kenichi-kensei"
+   ]
+  },
+  {
+   "id": "fenix",
+   "termo": "Aliança Fênix",
+   "original": "Phoenix Martial Artists Alliance",
+   "def": "o símbolo que Kensei entrega ao time de Kaku",
+   "fontes": [
+    "fandom-kenichi-kensei"
+   ]
+  },
+  {
+   "id": "dragao-3",
+   "termo": "Dragão de Três Cabeças",
+   "original": "Three Headed Dragon",
+   "def": "o time de Kaku no D of D",
+   "fontes": [
+    "fandom-kenichi-kensei"
+   ]
+  },
+  {
+   "id": "pencak",
+   "termo": "pencak silat",
+   "original": "pencak silat",
+   "def": "a arte de Miu e de Radin",
+   "fontes": [
+    "wp-kenichi-personagens"
+   ]
+  },
+  {
+   "id": "muay-boran",
+   "termo": "muay boran",
+   "original": "muay boran",
+   "def": "arte antiga de Tirawit e Agaard",
+   "fontes": [
+    "wp-kenichi-personagens"
+   ]
+  },
+  {
+   "id": "kalari",
+   "termo": "kalaripayattu",
+   "original": "kalaripayattu",
+   "def": "a arte de Ethan e Cyril",
+   "fontes": [
+    "wp-kenichi-personagens"
+   ]
+  },
+  {
+   "id": "sambo",
+   "termo": "sambo",
+   "original": "sambo",
+   "def": "a arte de Boris e Gaidar",
+   "fontes": [
+    "wp-kenichi-personagens"
+   ]
+  },
+  {
+   "id": "lucha",
+   "termo": "lucha libre",
+   "original": "lucha libre",
+   "def": "a arte de Rachel e Diego",
+   "fontes": [
+    "wp-kenichi-personagens"
+   ]
+  },
+  {
+   "id": "tenchi",
+   "termo": "Tenchi Mushin Ryu",
+   "original": "Tenchi Mushin Ryū",
+   "def": "o estilo de Tanaka",
+   "fontes": [
+    "wp-kenichi-personagens"
+   ]
+  },
+  {
+   "id": "nekokwondo",
+   "termo": "Nekokwondo",
+   "original": "Nekokwondo",
+   "def": "o taekwondo de Kisara inspirado em gatos",
+   "fontes": [
+    "wp-kenichi-personagens"
+   ]
+  },
+  {
+   "id": "expert",
+   "termo": "expert",
+   "original": "expert",
+   "def": "nível entre discípulo e mestre",
+   "fontes": [
+    "wp-kenichi-personagens"
+   ]
+  },
+  {
+   "id": "mestre-t",
+   "termo": "mestre",
+   "original": "master",
+   "def": "o nível dos professores de Ryozanpaku e de Yami",
+   "fontes": [
+    "wp-kenichi"
+   ]
+  },
+  {
+   "id": "discipulo-t",
+   "termo": "discípulo",
+   "original": "disciple",
+   "def": "o nível de Kenichi e dos membros de YOMI",
+   "fontes": [
+    "wp-kenichi"
+   ]
+  }
+ ]
+}

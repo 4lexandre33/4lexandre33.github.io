@@ -1,0 +1,617 @@
+{
+ "formato": 1,
+ "descricao": "jogos da série principal de KOF por saga, com enredo, times e lutadores; ligações com as outras séries da SNK",
+ "fontes": [
+  {
+   "id": "wp-kof",
+   "titulo": "The King of Fighters — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/The_King_of_Fighters"
+  },
+  {
+   "id": "wp-kof-personagens",
+   "titulo": "List of The King of Fighters characters — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/List_of_The_King_of_Fighters_characters"
+  },
+  {
+   "id": "tvt-kof-resumo",
+   "titulo": "The King of Fighters (recap) — TV Tropes",
+   "url": "https://www.tvtropes.org/pmwiki/pmwiki.php/Recap/TheKingOfFighters"
+  },
+  {
+   "id": "fandom-snk-nova-era",
+   "titulo": "New Age Saga — SNK Wiki",
+   "url": "https://snk.fandom.com/wiki/New_Age_Saga"
+  },
+  {
+   "id": "wp-kof-xv",
+   "titulo": "The King of Fighters XV — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/The_King_of_Fighters_XV"
+  },
+  {
+   "id": "tvt-kof-xv",
+   "titulo": "The King of Fighters XV — TV Tropes",
+   "url": "https://tvtropes.org/pmwiki/pmwiki.php/Videogame/TheKingOfFightersXV"
+  }
+ ],
+ "jogos": [
+  {
+   "titulo": "KOF '94",
+   "ano": 1994,
+   "ordemHistoria": 1,
+   "saga": "Orochi",
+   "enredo": [
+    "ev-94-black-noah",
+    "ev-94-colecao",
+    "ev-94-kyo-vence"
+   ],
+   "times": [
+    "Time Japão",
+    "clã Kusanagi",
+    "Time dos Tesouros Sagrados",
+    "Time Herói",
+    "clã Yagami"
+   ],
+   "lutadores": [
+    "Rugal Bernstein",
+    "Kyo Kusanagi",
+    "Benimaru Nikaido",
+    "Goro Daimon",
+    "Saisyu Kusanagi",
+    "Vice",
+    "Mature"
+   ],
+   "fontes": [
+    "wp-kof",
+    "tvt-kof-resumo"
+   ]
+  },
+  {
+   "titulo": "KOF '95",
+   "ano": 1995,
+   "ordemHistoria": 2,
+   "saga": "Orochi",
+   "enredo": [
+    "ev-95-iori",
+    "ev-95-saisyu",
+    "ev-95-omega"
+   ],
+   "times": [
+    "clã Yagami",
+    "Time dos Tesouros Sagrados",
+    "Time Japão",
+    "clã Kusanagi"
+   ],
+   "lutadores": [
+    "Rugal Bernstein",
+    "Iori Yagami",
+    "Billy Kane",
+    "Eiji Kisaragi",
+    "Kyo Kusanagi",
+    "Saisyu Kusanagi"
+   ],
+   "fontes": [
+    "wp-kof",
+    "tvt-kof-resumo"
+   ]
+  },
+  {
+   "titulo": "KOF '96",
+   "ano": 1996,
+   "ordemHistoria": 3,
+   "saga": "Orochi",
+   "enredo": [
+    "ev-96-chizuru",
+    "ev-96-goenitz",
+    "ev-96-riot"
+   ],
+   "times": [
+    "clã Yata (Kagura)",
+    "Time dos Tesouros Sagrados",
+    "Time Japão",
+    "clã Kusanagi",
+    "Quatro Reis Celestiais de Orochi",
+    "clã Yagami"
+   ],
+   "lutadores": [
+    "Chizuru Kagura",
+    "Kyo Kusanagi",
+    "Goenitz",
+    "Iori Yagami",
+    "Vice",
+    "Mature"
+   ],
+   "fontes": [
+    "wp-kof",
+    "tvt-kof-resumo"
+   ]
+  },
+  {
+   "titulo": "KOF '97",
+   "ano": 1997,
+   "ordemHistoria": 4,
+   "saga": "Orochi",
+   "enredo": [
+    "ev-97-leona",
+    "ev-97-orochi"
+   ],
+   "times": [
+    "Ikari Warriors",
+    "clã Yagami",
+    "Time dos Tesouros Sagrados",
+    "Quatro Reis Celestiais de Orochi",
+    "Time Japão",
+    "clã Kusanagi",
+    "clã Yata (Kagura)"
+   ],
+   "lutadores": [
+    "Leona Heidern",
+    "Iori Yagami",
+    "Gaidel",
+    "Yashiro Nanakase",
+    "Shermie",
+    "Chris",
+    "Orochi",
+    "Kyo Kusanagi",
+    "Chizuru Kagura"
+   ],
+   "fontes": [
+    "wp-kof",
+    "tvt-kof-resumo"
+   ]
+  },
+  {
+   "titulo": "KOF '98",
+   "ano": 1998,
+   "ordemHistoria": 5,
+   "saga": "dream match, sem história",
+   "enredo": [],
+   "times": [],
+   "lutadores": [],
+   "fontes": [
+    "wp-kof"
+   ]
+  },
+  {
+   "titulo": "KOF '99",
+   "ano": 1999,
+   "ordemHistoria": 6,
+   "saga": "NESTS",
+   "enredo": [
+    "ev-99-krizalid",
+    "ev-99-zero"
+   ],
+   "times": [
+    "NESTS",
+    "Time Japão",
+    "Time Herói",
+    "clã Kusanagi",
+    "Time dos Tesouros Sagrados",
+    "clã Yagami"
+   ],
+   "lutadores": [
+    "K'",
+    "Maxima",
+    "Krizalid",
+    "Benimaru Nikaido",
+    "Shingo Yabuki",
+    "Zero (clone)",
+    "Kyo Kusanagi",
+    "Iori Yagami"
+   ],
+   "fontes": [
+    "wp-kof",
+    "tvt-kof-resumo"
+   ]
+  },
+  {
+   "titulo": "KOF 2000",
+   "ano": 2000,
+   "ordemHistoria": 7,
+   "saga": "NESTS",
+   "enredo": [
+    "ev-2000-cannon"
+   ],
+   "times": [
+    "NESTS",
+    "Ikari Warriors"
+   ],
+   "lutadores": [
+    "Zero (clone)",
+    "K'",
+    "Whip",
+    "Kula Diamond",
+    "Vanessa",
+    "Ramón"
+   ],
+   "fontes": [
+    "wp-kof",
+    "tvt-kof-resumo"
+   ]
+  },
+  {
+   "titulo": "KOF 2001",
+   "ano": 2001,
+   "ordemHistoria": 8,
+   "saga": "NESTS",
+   "enredo": [
+    "ev-2001-estacao",
+    "ev-2001-igniz"
+   ],
+   "times": [
+    "NESTS"
+   ],
+   "lutadores": [
+    "K'",
+    "Zero (original)",
+    "Krizalid",
+    "Foxy",
+    "Angel",
+    "K9999",
+    "Igniz",
+    "Kula Diamond"
+   ],
+   "fontes": [
+    "wp-kof",
+    "tvt-kof-resumo"
+   ]
+  },
+  {
+   "titulo": "KOF 2002",
+   "ano": 2002,
+   "ordemHistoria": 9,
+   "saga": "edição especial, sem história",
+   "enredo": [],
+   "times": [],
+   "lutadores": [],
+   "fontes": [
+    "wp-kof"
+   ]
+  },
+  {
+   "titulo": "KOF 2003",
+   "ano": 2003,
+   "ordemHistoria": 10,
+   "saga": "Ash",
+   "enredo": [
+    "ev-2003-ash",
+    "ev-2003-espelho"
+   ],
+   "times": [
+    "Hizoku",
+    "clã Yata (Kagura)",
+    "Time dos Tesouros Sagrados",
+    "Those From the Past"
+   ],
+   "lutadores": [
+    "Ash Crimson",
+    "Shen Woo",
+    "Duo Lon",
+    "Chizuru Kagura",
+    "Mukai"
+   ],
+   "fontes": [
+    "wp-kof",
+    "tvt-kof-resumo"
+   ]
+  },
+  {
+   "titulo": "KOF XI",
+   "ano": 2005,
+   "ordemHistoria": 11,
+   "saga": "Ash",
+   "enredo": [
+    "ev-xi-magaki",
+    "ev-xi-magatama"
+   ],
+   "times": [
+    "Those From the Past",
+    "Time Japão",
+    "clã Kusanagi",
+    "Time dos Tesouros Sagrados",
+    "clã Yagami"
+   ],
+   "lutadores": [
+    "Magaki",
+    "Shion",
+    "Kyo Kusanagi",
+    "Shingo Yabuki",
+    "Iori Yagami",
+    "Ash Crimson",
+    "Botan",
+    "Rose Bernstein"
+   ],
+   "fontes": [
+    "wp-kof",
+    "tvt-kof-resumo"
+   ]
+  },
+  {
+   "titulo": "KOF XII",
+   "ano": 2009,
+   "ordemHistoria": 12,
+   "saga": "sem história",
+   "enredo": [],
+   "times": [],
+   "lutadores": [],
+   "fontes": [
+    "wp-kof"
+   ]
+  },
+  {
+   "titulo": "KOF XIII",
+   "ano": 2010,
+   "ordemHistoria": 13,
+   "saga": "Ash",
+   "enredo": [
+    "ev-xiii-saiki",
+    "ev-xiii-ash"
+   ],
+   "times": [
+    "Those From the Past",
+    "clã Yagami",
+    "Time dos Tesouros Sagrados"
+   ],
+   "lutadores": [
+    "Saiki",
+    "Mukai",
+    "Ash Crimson",
+    "Elisabeth Blanctorche",
+    "Iori Yagami"
+   ],
+   "fontes": [
+    "wp-kof",
+    "tvt-kof-resumo"
+   ]
+  },
+  {
+   "titulo": "KOF XIV",
+   "ano": 2016,
+   "ordemHistoria": 14,
+   "saga": "Nova Era",
+   "enredo": [
+    "ev-xiv-antonov",
+    "ev-xiv-verse",
+    "ev-xiv-mortos"
+   ],
+   "times": [
+    "Time Japão",
+    "clã Kusanagi",
+    "Time dos Tesouros Sagrados",
+    "Time Herói",
+    "Quatro Reis Celestiais de Orochi",
+    "clã Yagami",
+    "clã Yata (Kagura)"
+   ],
+   "lutadores": [
+    "Antonov",
+    "Kyo Kusanagi",
+    "Benimaru Nikaido",
+    "Goro Daimon",
+    "Verse",
+    "Shun'ei",
+    "Meitenkun",
+    "Tung Fu Rue",
+    "Gaidel",
+    "Orochi",
+    "Iori Yagami",
+    "Chizuru Kagura",
+    "Kukri",
+    "Ash Crimson",
+    "Elisabeth Blanctorche"
+   ],
+   "fontes": [
+    "wp-kof",
+    "tvt-kof-resumo",
+    "fandom-snk-nova-era"
+   ]
+  },
+  {
+   "titulo": "KOF XV",
+   "ano": 2022,
+   "ordemHistoria": 15,
+   "saga": "Nova Era",
+   "enredo": [
+    "ev-xv-torneio",
+    "ev-xv-final"
+   ],
+   "times": [
+    "clã Yata (Kagura)",
+    "Time dos Tesouros Sagrados",
+    "Time Japão",
+    "clã Kusanagi",
+    "clã Yagami",
+    "Time Herói",
+    "Time Rival",
+    "Ikari Warriors"
+   ],
+   "lutadores": [
+    "Anastasia",
+    "Chizuru Kagura",
+    "Kyo Kusanagi",
+    "Iori Yagami",
+    "Shun'ei",
+    "Meitenkun",
+    "Benimaru Nikaido",
+    "Isla",
+    "Dolores",
+    "Heidern",
+    "Re Verse",
+    "Otoma=Raga"
+   ],
+   "fontes": [
+    "wp-kof",
+    "tvt-kof-resumo",
+    "fandom-snk-nova-era"
+   ]
+  }
+ ],
+ "clas": [
+  {
+   "id": "kusanagi",
+   "nome": "clã Kusanagi",
+   "lideres": [
+    "saisyu"
+   ],
+   "fontes": [
+    "wp-kof-personagens"
+   ]
+  },
+  {
+   "id": "yagami",
+   "nome": "clã Yagami",
+   "lideres": [
+    "iori"
+   ],
+   "fontes": [
+    "wp-kof-personagens"
+   ]
+  },
+  {
+   "id": "yata",
+   "nome": "clã Yata (Kagura)",
+   "lideres": [
+    "chizuru"
+   ],
+   "fontes": [
+    "wp-kof-personagens"
+   ]
+  }
+ ],
+ "ligacoes": [
+  {
+   "serie": "Fatal Fury",
+   "ligacao": "o torneio nasce com Geese Howard e o Time Fatal Fury",
+   "fontes": [
+    "wp-kof",
+    "tvt-kof-resumo"
+   ]
+  },
+  {
+   "serie": "Art of Fighting",
+   "ligacao": "o torneio começa canonicamente durante Art of Fighting 2; Ryo entrou em Fatal Fury Special",
+   "fontes": [
+    "wp-kof",
+    "tvt-kof-resumo"
+   ]
+  },
+  {
+   "serie": "Ikari Warriors",
+   "ligacao": "o time militar de Heidern entrou em KOF '94",
+   "fontes": [
+    "wp-kof",
+    "tvt-kof-resumo"
+   ]
+  },
+  {
+   "serie": "Psycho Soldier",
+   "ligacao": "o time de Athena e Chin entrou em KOF '94",
+   "fontes": [
+    "wp-kof",
+    "tvt-kof-resumo"
+   ]
+  }
+ ],
+ "regrasDoMundo": [
+  {
+   "pergunta": "fonte-do-poder",
+   "resposta": "o sangue: os clãs Kusanagi, Yagami e Yata herdam poderes ligados aos Tesouros Sagrados; o sangue de Orochi dá o Riot of the Blood; a NESTS cria poderes por DNA",
+   "fontes": [
+    "wp-kof-personagens",
+    "tvt-kof-resumo"
+   ]
+  },
+  {
+   "pergunta": "custo",
+   "resposta": "o pacto dos Yagami mata cedo os herdeiros e as mulheres no parto; o Riot of the Blood tira a razão; Rugal morre ao tomar o poder de Orochi sem o sangue",
+   "fontes": [
+    "tvt-kof-resumo"
+   ]
+  }
+ ],
+ "adaptacoes": [
+  {
+   "titulo": "KOF: Maximum Impact",
+   "tipo": "jogo",
+   "anos": "2004–",
+   "cont": "maximum-impact",
+   "canonicidade": "secundaria",
+   "eventosProprios": [],
+   "semDivergencia": {
+    "fonte": "wp-kof",
+    "nota": "o produtor diz que é uma continuidade à parte, que revisa a história; a fonte não descreve os eventos"
+   }
+  },
+  {
+   "titulo": "The King of Fighters: Another Day (animação)",
+   "tipo": "anime",
+   "anos": "2005",
+   "cont": "another-day",
+   "canonicidade": "secundaria",
+   "eventosProprios": [],
+   "semDivergencia": {
+    "fonte": "wp-kof",
+    "nota": "a fonte só registra a produção"
+   }
+  },
+  {
+   "titulo": "The King of Fighters (filme live-action)",
+   "tipo": "filme",
+   "anos": "2010",
+   "cont": "filme-2010",
+   "canonicidade": "secundaria",
+   "eventosProprios": [],
+   "semDivergencia": {
+    "fonte": "wp-kof",
+    "nota": "a fonte só registra o lançamento"
+   }
+  },
+  {
+   "titulo": "The King of Fighters: Destiny (anime em CG)",
+   "tipo": "anime",
+   "anos": "2017",
+   "cont": "destiny",
+   "canonicidade": "secundaria",
+   "eventosProprios": [],
+   "semDivergencia": {
+    "fonte": "wp-kof",
+    "nota": "a fonte diz que a primeira temporada reconta os primeiros jogos, sem descrever diferenças"
+   }
+  },
+  {
+   "titulo": "The King of Fighters: Zillion (manhua de Andy Seto)",
+   "tipo": "quadrinho",
+   "anos": "1999–",
+   "cont": "zillion",
+   "canonicidade": "secundaria",
+   "eventosProprios": [],
+   "semDivergencia": {
+    "fonte": "wp-kof",
+    "nota": "a fonte diz que a história é quase toda original e se passa em 1998, sem descrever eventos"
+   }
+  },
+  {
+   "titulo": "Iori Yagami's Isekai Musou (light novel)",
+   "tipo": "novel",
+   "anos": "2019",
+   "cont": "iori-isekai",
+   "canonicidade": "secundaria",
+   "eventosProprios": [],
+   "semDivergencia": {
+    "fonte": "wp-kof",
+    "nota": "a fonte diz que se passa depois de KOF '97, sem descrever eventos"
+   }
+  },
+  {
+   "titulo": "mangás de KOF e romances de Akihiko Ureshino",
+   "tipo": "manga",
+   "anos": null,
+   "cont": "mangas",
+   "canonicidade": "secundaria",
+   "eventosProprios": [],
+   "semDivergencia": {
+    "fonte": "wp-kof",
+    "nota": "a fonte só registra as publicações"
+   }
+  }
+ ]
+}

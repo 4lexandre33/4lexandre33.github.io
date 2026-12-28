@@ -9,6 +9,8 @@ const CHAVE = { arcos: 'arcos', eventos: 'eventos', personagens: 'personagens', 
 export const slug = (s) => String(s).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/['’`]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 /** As 40 franquias do programa CA (fonte do grafo), para os testes e relatórios que são só desse programa. */
 export const franquiasCA = () => JSON.parse(readFileSync(RAIZ + 'docs/desenvolvimento/fontes/Grafo-Canone-Animes.json', 'utf8')).franquias.map((f) => f.id);
+export const franquiasCB = () => JSON.parse(readFileSync(RAIZ + 'docs/desenvolvimento/fontes/Grafo-Canone-Expansao.json', 'utf8')).franquias.map((f) => f.id);
+export const franquiasCC = () => JSON.parse(readFileSync(RAIZ + 'docs/desenvolvimento/fontes/Grafo-Canone-Luta.json', 'utf8')).franquias.map((f) => f.id);
 export function listarFranquias(dir = DIR_FRANQUIAS) { return existsSync(dir) ? readdirSync(dir, { withFileTypes: true }).filter((d) => d.isDirectory() && existsSync(dir + d.name + '/franquia.json')).map((d) => d.name).sort() : []; }
 export function carregarFranquia(id, dir = DIR_FRANQUIAS) {
   const base = dir + id + '/'; if (!existsSync(base + 'franquia.json')) throw new Error(`franquia ${id} não existe em ${dir}`);

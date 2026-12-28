@@ -1,0 +1,29 @@
+{
+ "sistemas": [
+  {
+   "id": "makai",
+   "nome": "poder dos Darkstalkers",
+   "recurso": "energia demoníaca e almas",
+   "regras": [
+    "os Darkstalkers são criaturas lendárias trazidas ao mundo humano pela fusão com o Makai",
+    "os mais fortes disputam quem governa a noite"
+   ],
+   "limites": [
+    "o poder do nobre é medido por classes, e Belial lacra dois dos quatro braços para conter o próprio poder"
+   ],
+   "niveis": [
+    "S+",
+    "S",
+    "A",
+    "B+",
+    "B",
+    "C",
+    "D"
+   ],
+   "fontes": [
+    "wp-darkstalkers",
+    "sw-darkstalkers-historia"
+   ]
+  }
+ ]
+}

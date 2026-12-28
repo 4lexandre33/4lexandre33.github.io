@@ -1,0 +1,41 @@
+{
+ "entradas": [
+  {
+   "id": "novo-discipulo",
+   "nome": "chegar a Ryozanpaku como novo discípulo",
+   "modos": [
+    "insercao",
+    "reencarnacao"
+   ],
+   "quando": "ev-inicio",
+   "fontes": [
+    "wp-kenichi-personagens"
+   ]
+  },
+  {
+   "id": "corpo-de-kenichi",
+   "nome": "ser Kenichi depois de vencer Tsukuba",
+   "modos": [
+    "transmigracao"
+   ],
+   "quando": "ev-tsukuba",
+   "corpo": "kenichi",
+   "fontes": [
+    "wp-kenichi-personagens"
+   ]
+  },
+  {
+   "id": "membro-de-ragnarok",
+   "nome": "acordar como membro de Ragnarok quando Niijima funda a Shinpaku",
+   "modos": [
+    "insercao",
+    "transmigracao"
+   ],
+   "quando": "ev-shinpaku",
+   "corpo": "ukita",
+   "fontes": [
+    "wp-kenichi-personagens"
+   ]
+  }
+ ]
+}

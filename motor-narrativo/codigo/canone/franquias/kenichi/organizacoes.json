@@ -1,0 +1,85 @@
+{
+ "organizacoes": [
+  {
+   "id": "ryozanpaku",
+   "nome": "Ryozanpaku",
+   "lideres": [
+    "hayato"
+   ],
+   "fontes": [
+    "wp-kenichi"
+   ]
+  },
+  {
+   "id": "shinpaku",
+   "nome": "Aliança Shinpaku",
+   "lideres": [
+    "niijima"
+   ],
+   "fontes": [
+    "wp-kenichi-personagens"
+   ]
+  },
+  {
+   "id": "ragnarok",
+   "nome": "Ragnarok",
+   "lideres": [
+    "odin"
+   ],
+   "fontes": [
+    "wp-kenichi-personagens"
+   ]
+  },
+  {
+   "id": "yomi",
+   "nome": "YOMI",
+   "lideres": [
+    "kajima",
+    "sho"
+   ],
+   "fontes": [
+    "wp-kenichi-personagens"
+   ]
+  },
+  {
+   "id": "yami",
+   "nome": "Yami",
+   "lideres": [
+    "senzui"
+   ],
+   "fontes": [
+    "fandom-vilao-yami"
+   ]
+  },
+  {
+   "id": "punho-nove",
+   "nome": "Uma Sombra e Nove Punhos",
+   "lideres": [
+    "senzui"
+   ],
+   "fontes": [
+    "fandom-vilao-yami"
+   ]
+  },
+  {
+   "id": "hachiou",
+   "nome": "Lâmina Executora Hachiou",
+   "lideres": [
+    "raigo"
+   ],
+   "fontes": [
+    "fandom-vilao-yami"
+   ]
+  },
+  {
+   "id": "shirahama",
+   "nome": "família Shirahama",
+   "lideres": [
+    "mototsugu"
+   ],
+   "fontes": [
+    "wp-kenichi-personagens"
+   ]
+  }
+ ]
+}

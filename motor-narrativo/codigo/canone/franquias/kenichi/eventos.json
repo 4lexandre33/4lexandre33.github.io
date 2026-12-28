@@ -1,0 +1,643 @@
+{
+ "eventos": [
+  {
+   "id": "ev-yami-nasce",
+   "titulo": "depois da Segunda Guerra, Yami é formada para preservar as artes marciais antigas, com uma divisão desarmada e uma armada",
+   "ordem": 1,
+   "era": "era-antes",
+   "participantes": [],
+   "causas": [],
+   "gatilhos": [
+    "organizacao-vila"
+   ],
+   "muda": [],
+   "fontes": [
+    "fandom-vilao-yami"
+   ]
+  },
+  {
+   "id": "ev-ogata-recusado",
+   "titulo": "Akisame e Kensei treinam Ogata, mas o Ancião percebe nele más intenções",
+   "ordem": 2,
+   "era": "era-antes",
+   "participantes": [
+    "ogata",
+    "akisame",
+    "kensei",
+    "hayato"
+   ],
+   "causas": [
+    "ev-yami-nasce"
+   ],
+   "gatilhos": [
+    "traicao-do-mestre",
+    "encontro-com-mentor"
+   ],
+   "muda": [],
+   "fontes": [
+    "fandom-kenichi-kensei"
+   ],
+   "lugar": "ryozanpaku-l"
+  },
+  {
+   "id": "ev-inicio",
+   "titulo": "Kenichi, que sofre bullying, conhece a transferida Miu e vai com ela a Ryozanpaku, onde começa a treinar com os mestres",
+   "ordem": 10,
+   "era": "era-ragnarok",
+   "participantes": [
+    "kenichi",
+    "miu",
+    "hayato",
+    "sakaki",
+    "apachai",
+    "shigure",
+    "akisame",
+    "kensei"
+   ],
+   "causas": [
+    "ev-ogata-recusado"
+   ],
+   "gatilhos": [
+    "encontro-com-mentor",
+    "treino-com-mestre",
+    "primeiro-encontro-com-amor"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-kenichi",
+    "wp-kenichi-episodios"
+   ],
+   "arco": "arco-ragnarok",
+   "lugar": "ryozanpaku-l"
+  },
+  {
+   "id": "ev-tsukuba",
+   "titulo": "Kenichi vence Tsukuba, do clube de caratê, e atrai a atenção da gangue Ragnarok",
+   "ordem": 11,
+   "era": "era-ragnarok",
+   "participantes": [
+    "kenichi",
+    "tsukuba"
+   ],
+   "causas": [
+    "ev-inicio"
+   ],
+   "gatilhos": [
+    "primeira-vitoria",
+    "alvo-com-recompensa"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-kenichi",
+    "wp-kenichi-episodios"
+   ],
+   "arco": "arco-ragnarok",
+   "lugar": "escola"
+  },
+  {
+   "id": "ev-takeda",
+   "titulo": "Kenichi enfrenta Takeda, Koga, Ukita e Tsuji; usa a fraqueza de Takeda, mas a luta acaba sem vencedor quando a grade do telhado cede e Kenichi o salva; depois passa a morar no dojo",
+   "ordem": 12,
+   "era": "era-ragnarok",
+   "participantes": [
+    "kenichi",
+    "takeda",
+    "koga",
+    "ukita",
+    "tsuji"
+   ],
+   "causas": [
+    "ev-tsukuba"
+   ],
+   "gatilhos": [
+    "desafio-de-rival",
+    "treino-com-mestre"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-kenichi-episodios"
+   ],
+   "arco": "arco-ragnarok",
+   "lugar": "escola"
+  },
+  {
+   "id": "ev-shinpaku",
+   "titulo": "Niijima funda a Aliança Shinpaku, e os Oito Punhos de Ragnarok aparecem; surge Tanimoto, o Hermit",
+   "ordem": 13,
+   "era": "era-ragnarok",
+   "participantes": [
+    "niijima",
+    "kenichi",
+    "tanimoto"
+   ],
+   "causas": [
+    "ev-takeda"
+   ],
+   "gatilhos": [
+    "grupo-formado",
+    "identidade-dupla"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-kenichi-episodios"
+   ],
+   "arco": "arco-ragnarok",
+   "lugar": "escola"
+  },
+  {
+   "id": "ev-sogetsu",
+   "titulo": "Kensei procura o irmão Sogetsu, salva a filha Renka quando Sogetsu vai matá-la e vence o irmão num prédio em chamas",
+   "ordem": 14,
+   "era": "era-ragnarok",
+   "participantes": [
+    "kensei",
+    "sogetsu",
+    "renka",
+    "kenichi"
+   ],
+   "causas": [
+    "ev-shinpaku"
+   ],
+   "gatilhos": [
+    "rivalidade-de-irmaos",
+    "ameaca-a-familia"
+   ],
+   "muda": [],
+   "fontes": [
+    "fandom-kenichi-kensei"
+   ],
+   "arco": "arco-ragnarok"
+  },
+  {
+   "id": "ev-honoka",
+   "titulo": "Siegfried e Loki são vencidos, Honoka é sequestrada, e Odin se revela Ryuto, amigo de infância de Kenichi",
+   "ordem": 15,
+   "era": "era-ragnarok",
+   "participantes": [
+    "siegfried",
+    "loki",
+    "honoka",
+    "odin",
+    "kenichi"
+   ],
+   "causas": [
+    "ev-sogetsu"
+   ],
+   "gatilhos": [
+    "sequestro",
+    "amigo-feito-inimigo"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-kenichi-episodios"
+   ],
+   "arco": "arco-ragnarok"
+  },
+  {
+   "id": "ev-vale",
+   "titulo": "Kenichi perde para Ryuto, aprende o Seikuken e treina no Vale Escuro com o Ancião; Ragnarok começa a ruir",
+   "ordem": 16,
+   "era": "era-ragnarok",
+   "participantes": [
+    "kenichi",
+    "odin",
+    "hayato",
+    "berserker"
+   ],
+   "causas": [
+    "ev-honoka"
+   ],
+   "gatilhos": [
+    "derrota-esmagadora",
+    "treino-de-montanha"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-kenichi-episodios"
+   ],
+   "arco": "arco-ragnarok",
+   "lugar": "vale-escuro"
+  },
+  {
+   "id": "ev-odin",
+   "titulo": "na guerra contra Ragnarok, Kenichi vence Odin copiando o ritmo de cada mestre; os mestres impedem Ogata de interromper a luta",
+   "ordem": 17,
+   "era": "era-ragnarok",
+   "participantes": [
+    "kenichi",
+    "odin",
+    "ogata",
+    "kensei"
+   ],
+   "causas": [
+    "ev-vale"
+   ],
+   "gatilhos": [
+    "duelo-decisivo",
+    "rival-de-infancia"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-kenichi-episodios",
+    "fandom-kenichi-kensei"
+   ],
+   "arco": "arco-ragnarok"
+  },
+  {
+   "id": "ev-tenmon",
+   "titulo": "Kensei descobre que Li Tenmon é de Yami e que Yami tem um grupo de discípulos, YOMI; ele salva Kenichi de Tenmon e o vence",
+   "ordem": 20,
+   "era": "era-yomi",
+   "participantes": [
+    "kensei",
+    "li-tenmon",
+    "kenichi",
+    "li-raichi"
+   ],
+   "causas": [
+    "ev-odin"
+   ],
+   "gatilhos": [
+    "organizacao-vila",
+    "revelacao"
+   ],
+   "muda": [],
+   "fontes": [
+    "fandom-kenichi-kensei"
+   ],
+   "arco": "arco-yomi"
+  },
+  {
+   "id": "ev-fica",
+   "titulo": "os mestres perguntam se Kenichi quer deixar Ryozanpaku por causa do perigo; ele recusa, e eles dizem ter orgulho dele",
+   "ordem": 21,
+   "era": "era-yomi",
+   "participantes": [
+    "kenichi",
+    "hayato"
+   ],
+   "causas": [
+    "ev-tenmon"
+   ],
+   "gatilhos": [
+    "juramento",
+    "reconhecido-por-alguem-proximo"
+   ],
+   "muda": [],
+   "fontes": [
+    "fandom-kenichi-kensei"
+   ],
+   "arco": "arco-yomi",
+   "lugar": "ryozanpaku-l"
+  },
+  {
+   "id": "ev-dofd",
+   "titulo": "no torneio D of D, Kenichi vence o time de Kaku e depois Sho Kano; os mestres atacam a ilha e associados de Yami são presos",
+   "ordem": 22,
+   "era": "era-yomi",
+   "participantes": [
+    "kenichi",
+    "kaku",
+    "sho",
+    "kensei",
+    "tanimoto"
+   ],
+   "causas": [
+    "ev-fica"
+   ],
+   "gatilhos": [
+    "torneio-de-artes-marciais",
+    "primeira-vitoria"
+   ],
+   "muda": [],
+   "fontes": [
+    "fandom-kenichi-kensei"
+   ],
+   "arco": "arco-yomi",
+   "lugar": "ilha-dofd"
+  },
+  {
+   "id": "ev-tag",
+   "titulo": "num navio de cruzeiro, numa luta de mestre e discípulo, Kensei vence Diego sem matá-lo, e Renka luta com Rachel",
+   "ordem": 23,
+   "era": "era-yomi",
+   "participantes": [
+    "kensei",
+    "diego",
+    "renka",
+    "rachel"
+   ],
+   "causas": [
+    "ev-dofd"
+   ],
+   "gatilhos": [
+    "duelo-decisivo",
+    "espadachim-que-jurou-nao-matar"
+   ],
+   "muda": [],
+   "fontes": [
+    "fandom-kenichi-kensei"
+   ],
+   "arco": "arco-yomi",
+   "lugar": "navio"
+  },
+  {
+   "id": "ev-okinawa",
+   "titulo": "os mestres invadem uma base dos EUA em Okinawa controlada por Yami",
+   "ordem": 24,
+   "era": "era-yomi",
+   "participantes": [
+    "hayato",
+    "kensei",
+    "akisame"
+   ],
+   "causas": [
+    "ev-tag"
+   ],
+   "gatilhos": [
+    "missao-de-infiltracao"
+   ],
+   "muda": [],
+   "fontes": [
+    "fandom-kenichi-kensei"
+   ],
+   "arco": "arco-yomi",
+   "lugar": "okinawa"
+  },
+  {
+   "id": "ev-tanaka",
+   "titulo": "os mestres descobrem que Ogata matou Tanaka, a esposa e o filho que ainda não tinha nascido",
+   "ordem": 25,
+   "era": "era-yomi",
+   "participantes": [
+    "ogata",
+    "tanaka"
+   ],
+   "causas": [
+    "ev-okinawa"
+   ],
+   "gatilhos": [
+    "massacre-da-familia",
+    "culpa-por-morte"
+   ],
+   "muda": [
+    {
+     "personagem": "tanaka",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "fandom-kenichi-kensei"
+   ],
+   "arco": "arco-sol-poente",
+   "lugar": "castelo-titan"
+  },
+  {
+   "id": "ev-sho-morre",
+   "titulo": "Sho Kano, líder de YOMI, morre, e Kajima Satomi assume a liderança",
+   "ordem": 26,
+   "era": "era-yomi",
+   "participantes": [
+    "sho",
+    "kajima"
+   ],
+   "causas": [
+    "ev-dofd"
+   ],
+   "gatilhos": [
+    "lider-cai",
+    "eleicao-ou-sucessao"
+   ],
+   "muda": [
+    {
+     "personagem": "sho",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-kenichi-personagens"
+   ],
+   "arco": "arco-yomi"
+  },
+  {
+   "id": "ev-silcardo",
+   "titulo": "Akira Hongo mata Silcardo Jenazad",
+   "ordem": 27,
+   "era": "era-yomi",
+   "participantes": [
+    "hongo",
+    "silcardo"
+   ],
+   "causas": [
+    "ev-dofd"
+   ],
+   "gatilhos": [
+    "duelo-decisivo"
+   ],
+   "muda": [
+    {
+     "personagem": "silcardo",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-kenichi-personagens"
+   ],
+   "arco": "arco-yomi"
+  },
+  {
+   "id": "ev-honmaki",
+   "titulo": "o inspetor Honmaki avisa que o governo protege Yami e é baleado por um dos seus; o ataque verdadeiro é nas docas, onde Shigure é capturada",
+   "ordem": 30,
+   "era": "era-yomi",
+   "participantes": [
+    "honmaki",
+    "shigure",
+    "sakaki"
+   ],
+   "causas": [
+    "ev-tanaka"
+   ],
+   "gatilhos": [
+    "governo-mundial-esconde",
+    "membro-capturado"
+   ],
+   "muda": [],
+   "fontes": [
+    "fandom-kenichi-kensei"
+   ],
+   "arco": "arco-sol-poente",
+   "lugar": "baia-toquio"
+  },
+  {
+   "id": "ev-docas",
+   "titulo": "os mestres atravessam a água e esmagam os militares na base de Yami; Mikumo mata Sai quando ele demonstra arrependimento; Sogetsu salva Kensei de Edeltraft",
+   "ordem": 31,
+   "era": "era-yomi",
+   "participantes": [
+    "kensei",
+    "mildred",
+    "marmaduke",
+    "mikumo",
+    "sai",
+    "danki",
+    "sogetsu",
+    "edeltraft"
+   ],
+   "causas": [
+    "ev-honmaki"
+   ],
+   "gatilhos": [
+    "grande-guerra-final",
+    "sacrificio-por-ele",
+    "traicao-da-organizacao"
+   ],
+   "muda": [
+    {
+     "personagem": "sai",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "fandom-kenichi-kensei"
+   ],
+   "arco": "arco-sol-poente",
+   "lugar": "baia-toquio"
+  },
+  {
+   "id": "ev-missil",
+   "titulo": "os mestres enfrentam Mikumo, Ogata e Raigo; o Ancião destrói um míssil no último segundo, e as forças de Yami são derrotadas",
+   "ordem": 32,
+   "era": "era-yomi",
+   "participantes": [
+    "hayato",
+    "mikumo",
+    "ogata",
+    "raigo",
+    "agaard",
+    "kensei"
+   ],
+   "causas": [
+    "ev-docas"
+   ],
+   "gatilhos": [
+    "fim-do-mundo-iminente",
+    "plano-falha"
+   ],
+   "muda": [],
+   "fontes": [
+    "fandom-kenichi-kensei"
+   ],
+   "arco": "arco-sol-poente",
+   "lugar": "baia-toquio"
+  },
+  {
+   "id": "ev-sol-poente",
+   "titulo": "o Sol Poente Eterno, plano de Yami de uma Terceira Guerra Mundial, fracassa; seis dos Nove Punhos desertam, Senzui morre, e Yami e YOMI se dissolvem",
+   "ordem": 33,
+   "era": "era-yomi",
+   "participantes": [
+    "senzui",
+    "kenichi",
+    "gaidar",
+    "diego",
+    "sogetsu"
+   ],
+   "causas": [
+    "ev-missil"
+   ],
+   "gatilhos": [
+    "colapso-da-ordem",
+    "rival-deserta",
+    "lider-cai"
+   ],
+   "muda": [
+    {
+     "personagem": "senzui",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "fandom-vilao-yami",
+    "wp-kenichi"
+   ],
+   "arco": "arco-sol-poente"
+  },
+  {
+   "id": "ev-epilogo",
+   "titulo": "anos depois, Kenichi é romancista, o livro sobre Ryozanpaku vira sucesso que os leitores acham que é verdade, e ele parece se casar com Miu depois de superar Hayato",
+   "ordem": 40,
+   "era": "era-epilogo",
+   "participantes": [
+    "kenichi",
+    "miu",
+    "hayato"
+   ],
+   "causas": [
+    "ev-sol-poente"
+   ],
+   "gatilhos": [
+    "amadurecimento",
+    "declaracao"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-kenichi",
+    "fandom-kenichi-kensei"
+   ]
+  },
+  {
+   "id": "ev-anime-fim",
+   "titulo": "no anime de 2006, a história termina no fim de Ragnarok: Kenichi resgata o emblema e decide ser o discípulo número um",
+   "ordem": 18,
+   "era": "era-ragnarok",
+   "participantes": [
+    "kenichi",
+    "odin"
+   ],
+   "causas": [
+    "ev-odin"
+   ],
+   "gatilhos": [
+    "juramento"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-kenichi-episodios"
+   ],
+   "cont": "anime"
+  },
+  {
+   "id": "ev-ova-radin",
+   "titulo": "nos OVAs, Kenichi enfrenta Radin Tidat Jihan numa excursão à montanha, e Radin morre numa avalanche",
+   "ordem": 21.5,
+   "era": "era-yomi",
+   "participantes": [
+    "kenichi",
+    "radin"
+   ],
+   "causas": [
+    "ev-fica"
+   ],
+   "gatilhos": [
+    "desastre-natural"
+   ],
+   "muda": [
+    {
+     "personagem": "radin",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-kenichi-episodios"
+   ],
+   "cont": "ova"
+  }
+ ]
+}

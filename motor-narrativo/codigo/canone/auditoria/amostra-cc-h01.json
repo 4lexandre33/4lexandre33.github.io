@@ -1,0 +1,700 @@
+{
+ "semente": "cc-h01",
+ "itens": [
+  {
+   "franquia": "street-fighter",
+   "modulo": "eventos",
+   "id": "ev-sf1-torneio",
+   "afirmacao": "Ryu entra no torneio mundial de artes marciais e enfrenta dois adversários em cada um de cinco países",
+   "fontes": [
+    {
+     "id": "wp-sf",
+     "titulo": "Street Fighter — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Street_Fighter"
+    },
+    {
+     "id": "fandom-sf-serie",
+     "titulo": "Street Fighter series — Street Fighter Wiki",
+     "url": "https://streetfighter.fandom.com/wiki/Street_Fighter_series"
+    }
+   ]
+  },
+  {
+   "franquia": "street-fighter",
+   "modulo": "eventos",
+   "id": "ev-sf6-treino",
+   "afirmacao": "o lutador criado pelo jogador e o novato Bosch treinam com Luke em Metro City; depois Bosch some e entra na gangue Mad Gear",
+   "fontes": [
+    {
+     "id": "ww-sf6",
+     "titulo": "Street Fighter 6 — Wikiwand (Wikipedia)",
+     "url": "https://www.wikiwand.com/en/articles/Street_Fighter_6"
+    }
+   ]
+  },
+  {
+   "franquia": "street-fighter",
+   "modulo": "eventos",
+   "id": "ev-sf3-alex",
+   "afirmacao": "Alex busca vingança depois que Gill derrota o amigo dele, vence Gill e desperta o interesse dele",
+   "fontes": [
+    {
+     "id": "dog-sf-linha",
+     "titulo": "Street Fighter: Timeline and Story Explained — Den of Geek",
+     "url": "https://www.denofgeek.com/games/street-fighter-timeline-and-story-explained/"
+    }
+   ]
+  },
+  {
+   "franquia": "street-fighter",
+   "modulo": "personagens",
+   "id": "rolento",
+   "afirmacao": "Rolento · neutro",
+   "fontes": [
+    {
+     "id": "wp-sf-personagens",
+     "titulo": "List of Street Fighter characters — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_Street_Fighter_characters"
+    }
+   ]
+  },
+  {
+   "franquia": "street-fighter",
+   "modulo": "personagens",
+   "id": "oni",
+   "afirmacao": "Oni · neutro",
+   "fontes": [
+    {
+     "id": "wp-sf-personagens",
+     "titulo": "List of Street Fighter characters — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_Street_Fighter_characters"
+    }
+   ]
+  },
+  {
+   "franquia": "street-fighter",
+   "modulo": "personagens",
+   "id": "sean",
+   "afirmacao": "Sean · neutro",
+   "fontes": [
+    {
+     "id": "dog-sf-linha",
+     "titulo": "Street Fighter: Timeline and Story Explained — Den of Geek",
+     "url": "https://www.denofgeek.com/games/street-fighter-timeline-and-story-explained/"
+    }
+   ]
+  },
+  {
+   "franquia": "street-fighter",
+   "modulo": "regras",
+   "id": "fonte-do-poder",
+   "afirmacao": "de onde vem o poder ou a habilidade especial → o ki: quem pratica o Ansatsuken toca o próprio ki e canaliza o Hado; o Satsui nasce da intenção de matar levada ao extremo",
+   "fontes": [
+    {
+     "id": "gb-ansatsuken",
+     "titulo": "Ansatsuken — Giant Bomb",
+     "url": "https://giantbomb.com/wiki/Concepts/Ansatsuken"
+    },
+    {
+     "id": "fandom-satsui",
+     "titulo": "Satsui no Hado — Street Fighter Wiki",
+     "url": "https://streetfighter.fandom.com/wiki/Satsui_no_Hado"
+    }
+   ]
+  },
+  {
+   "franquia": "street-fighter",
+   "modulo": "regras",
+   "id": "quem-pode",
+   "afirmacao": "quem pode usar e quem não pode → as artes feitas para matar, sobretudo o Ansatsuken, carregam o Satsui desde a fundação; a fonte cita também quem o obteve por um manuscrito, como Ken, ou por tecnologia",
+   "fontes": [
+    {
+     "id": "fandom-satsui",
+     "titulo": "Satsui no Hado — Street Fighter Wiki",
+     "url": "https://streetfighter.fandom.com/wiki/Satsui_no_Hado"
+    }
+   ]
+  },
+  {
+   "franquia": "street-fighter",
+   "modulo": "regras",
+   "id": "sobrenatural",
+   "afirmacao": "o sobrenatural (magia, poderes, energia especial) existe no mundo? em que forma? → sim: energias de luta como o Hado, o Satsui no Hado, o Psycho Power e o Soul Power existem ao lado das artes marciais",
+   "fontes": [
+    {
+     "id": "fandom-satsui",
+     "titulo": "Satsui no Hado — Street Fighter Wiki",
+     "url": "https://streetfighter.fandom.com/wiki/Satsui_no_Hado"
+    },
+    {
+     "id": "gb-ansatsuken",
+     "titulo": "Ansatsuken — Giant Bomb",
+     "url": "https://giantbomb.com/wiki/Concepts/Ansatsuken"
+    }
+   ]
+  },
+  {
+   "franquia": "king-of-fighters",
+   "modulo": "eventos",
+   "id": "ev-xiv-mortos",
+   "afirmacao": "depois de Verse, mortos voltam à vida, entre eles Gaidel; Orochi cai na Hungria e é selado de novo por Kyo, Iori e Chizuru; Kukri acha Ash preso dentro de Verse nos Cárpatos",
+   "fontes": [
+    {
+     "id": "fandom-snk-nova-era",
+     "titulo": "New Age Saga — SNK Wiki",
+     "url": "https://snk.fandom.com/wiki/New_Age_Saga"
+    },
+    {
+     "id": "tvt-kof-resumo",
+     "titulo": "The King of Fighters (recap) — TV Tropes",
+     "url": "https://www.tvtropes.org/pmwiki/pmwiki.php/Recap/TheKingOfFighters"
+    }
+   ]
+  },
+  {
+   "franquia": "king-of-fighters",
+   "modulo": "eventos",
+   "id": "ev-96-chizuru",
+   "afirmacao": "KOF '96: Chizuru Kagura organiza o torneio e testa Kyo, que a vence",
+   "fontes": [
+    {
+     "id": "tvt-kof-resumo",
+     "titulo": "The King of Fighters (recap) — TV Tropes",
+     "url": "https://www.tvtropes.org/pmwiki/pmwiki.php/Recap/TheKingOfFighters"
+    }
+   ]
+  },
+  {
+   "franquia": "king-of-fighters",
+   "modulo": "eventos",
+   "id": "ev-xv-torneio",
+   "afirmacao": "KOF XV: Anastasia organiza o torneio; Chizuru sente interferência no selo e entra com Kyo e Iori; Shun'ei volta com Meitenkun e Benimaru; Isla, orientada por Dolores, entra como rival",
+   "fontes": [
+    {
+     "id": "fandom-snk-nova-era",
+     "titulo": "New Age Saga — SNK Wiki",
+     "url": "https://snk.fandom.com/wiki/New_Age_Saga"
+    },
+    {
+     "id": "wp-kof-xv",
+     "titulo": "The King of Fighters XV — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/The_King_of_Fighters_XV"
+    }
+   ]
+  },
+  {
+   "franquia": "king-of-fighters",
+   "modulo": "personagens",
+   "id": "sylvie",
+   "afirmacao": "Sylvie Paula Paula · neutra · eletromagnetismo",
+   "fontes": [
+    {
+     "id": "wp-kof-personagens",
+     "titulo": "List of The King of Fighters characters — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_The_King_of_Fighters_characters"
+    }
+   ]
+  },
+  {
+   "franquia": "king-of-fighters",
+   "modulo": "personagens",
+   "id": "foxy",
+   "afirmacao": "Foxy · vilã · esgrima",
+   "fontes": [
+    {
+     "id": "wp-kof-personagens",
+     "titulo": "List of The King of Fighters characters — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_The_King_of_Fighters_characters"
+    }
+   ]
+  },
+  {
+   "franquia": "king-of-fighters",
+   "modulo": "personagens",
+   "id": "eiji",
+   "afirmacao": "Eiji Kisaragi · neutro",
+   "fontes": [
+    {
+     "id": "tvt-kof-resumo",
+     "titulo": "The King of Fighters (recap) — TV Tropes",
+     "url": "https://www.tvtropes.org/pmwiki/pmwiki.php/Recap/TheKingOfFighters"
+    }
+   ]
+  },
+  {
+   "franquia": "king-of-fighters",
+   "modulo": "regras",
+   "id": "heranca",
+   "afirmacao": "se o poder passa de pais para filhos ou por linhagem → os poderes passam de pai para filho nos clãs, como de Saisyu para Kyo; a linhagem de Saiki chega a Ash",
+   "fontes": [
+    {
+     "id": "wp-kof-personagens",
+     "titulo": "List of The King of Fighters characters — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_The_King_of_Fighters_characters"
+    },
+    {
+     "id": "tvt-kof-resumo",
+     "titulo": "The King of Fighters (recap) — TV Tropes",
+     "url": "https://www.tvtropes.org/pmwiki/pmwiki.php/Recap/TheKingOfFighters"
+    }
+   ]
+  },
+  {
+   "franquia": "king-of-fighters",
+   "modulo": "regras",
+   "id": "custo",
+   "afirmacao": "o que o uso custa e que riscos traz → o pacto dos Yagami mata cedo os herdeiros e as mulheres no parto; o Riot of the Blood tira a razão; Rugal morre ao tomar o poder de Orochi sem o sangue",
+   "fontes": [
+    {
+     "id": "tvt-kof-resumo",
+     "titulo": "The King of Fighters (recap) — TV Tropes",
+     "url": "https://www.tvtropes.org/pmwiki/pmwiki.php/Recap/TheKingOfFighters"
+    }
+   ]
+  },
+  {
+   "franquia": "king-of-fighters",
+   "modulo": "regras",
+   "id": "morte",
+   "afirmacao": "a morte é definitiva? há vida após a morte, ressurreição ou mundo dos mortos? → os mortos podem voltar: depois da queda de Verse, lutadores ressuscitam; a alma de Ash estava presa em Verse, e Kukri o encontra depois nos montes Cárpatos",
+   "fontes": [
+    {
+     "id": "fandom-snk-nova-era",
+     "titulo": "New Age Saga — SNK Wiki",
+     "url": "https://snk.fandom.com/wiki/New_Age_Saga"
+    }
+   ]
+  },
+  {
+   "franquia": "darkstalkers",
+   "modulo": "eventos",
+   "id": "ev-pyron",
+   "afirmacao": "Pyron, senhor alienígena que coleciona mundos, volta à Terra com exércitos de robôs para conquistá-la",
+   "fontes": [
+    {
+     "id": "wp-darkstalkers",
+     "titulo": "Darkstalkers — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Darkstalkers"
+    },
+    {
+     "id": "hg101-darkstalkers",
+     "titulo": "Darkstalkers (Introduction / Characters) — Hardcore Gaming 101",
+     "url": "https://www.hardcoregaming101.net/darkstalkers-introduction-characters/"
+    }
+   ]
+  },
+  {
+   "franquia": "darkstalkers",
+   "modulo": "eventos",
+   "id": "ev-portao",
+   "afirmacao": "há cerca de dois mil anos, abre-se um portão para o mundo humano no vulcão Gilala Gila, e o senhor do clã Lepe é engolido ao investigar",
+   "fontes": [
+    {
+     "id": "sw-darkstalkers-historia",
+     "titulo": "Darkstalkers/Plot — StrategyWiki",
+     "url": "https://strategywiki.org/wiki/Darkstalkers/Plot"
+    }
+   ]
+  },
+  {
+   "franquia": "darkstalkers",
+   "modulo": "eventos",
+   "id": "ev-belial-morre",
+   "afirmacao": "entre o segundo e o terceiro jogo, Belial Aensland morre, e o vazio de poder abala o Makai",
+   "fontes": [
+    {
+     "id": "tvt-darkstalkers-outros",
+     "titulo": "Darkstalkers Other Characters — TV Tropes",
+     "url": "https://tvtropes.org/pmwiki/pmwiki.php/Characters/DarkstalkersOtherCharacters"
+    },
+    {
+     "id": "hg101-vampire-savior",
+     "titulo": "Vampire Savior — Hardcore Gaming 101",
+     "url": "https://www.hardcoregaming101.net/vampire-savior/"
+    }
+   ]
+  },
+  {
+   "franquia": "darkstalkers",
+   "modulo": "personagens",
+   "id": "jedah",
+   "afirmacao": "Jedah Dohma · antagonista",
+   "fontes": [
+    {
+     "id": "wp-darkstalkers",
+     "titulo": "Darkstalkers — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Darkstalkers"
+    },
+    {
+     "id": "hg101-darkstalkers",
+     "titulo": "Darkstalkers (Introduction / Characters) — Hardcore Gaming 101",
+     "url": "https://www.hardcoregaming101.net/darkstalkers-introduction-characters/"
+    },
+    {
+     "id": "ww-darkstalkers-3",
+     "titulo": "Darkstalkers 3 — Wikiwand (Wikipedia)",
+     "url": "https://wikiwand.com/en/Darkstalkers_3"
+    }
+   ]
+  },
+  {
+   "franquia": "darkstalkers",
+   "modulo": "personagens",
+   "id": "galnan",
+   "afirmacao": "Galnan Voshtal · neutro",
+   "fontes": [
+    {
+     "id": "sw-darkstalkers-historia",
+     "titulo": "Darkstalkers/Plot — StrategyWiki",
+     "url": "https://strategywiki.org/wiki/Darkstalkers/Plot"
+    }
+   ]
+  },
+  {
+   "franquia": "darkstalkers",
+   "modulo": "personagens",
+   "id": "anita",
+   "afirmacao": "Anita · aliada · poderes psíquicos",
+   "fontes": [
+    {
+     "id": "hg101-darkstalkers",
+     "titulo": "Darkstalkers (Introduction / Characters) — Hardcore Gaming 101",
+     "url": "https://www.hardcoregaming101.net/darkstalkers-introduction-characters/"
+    },
+    {
+     "id": "tvt-darkstalkers-outros",
+     "titulo": "Darkstalkers Other Characters — TV Tropes",
+     "url": "https://tvtropes.org/pmwiki/pmwiki.php/Characters/DarkstalkersOtherCharacters"
+    }
+   ]
+  },
+  {
+   "franquia": "darkstalkers",
+   "modulo": "regras",
+   "id": "tecnologia",
+   "afirmacao": "o nível de tecnologia do mundo e como ela convive com o poder → há criaturas artificiais, como Victor, e robôs guardiões maias, como Huitzil",
+   "fontes": [
+    {
+     "id": "hg101-darkstalkers",
+     "titulo": "Darkstalkers (Introduction / Characters) — Hardcore Gaming 101",
+     "url": "https://www.hardcoregaming101.net/darkstalkers-introduction-characters/"
+    }
+   ]
+  },
+  {
+   "franquia": "darkstalkers",
+   "modulo": "regras",
+   "id": "sobrenatural",
+   "afirmacao": "o sobrenatural (magia, poderes, energia especial) existe no mundo? em que forma? → sim: o Makai, mundo dos demônios, se funde com a Terra e traz vampiros, súcubos, lobisomens, zumbis e outras criaturas lendárias",
+   "fontes": [
+    {
+     "id": "wp-darkstalkers",
+     "titulo": "Darkstalkers — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Darkstalkers"
+    }
+   ]
+  },
+  {
+   "franquia": "darkstalkers",
+   "modulo": "regras",
+   "id": "custo",
+   "afirmacao": "o que o uso custa e que riscos traz → o sangue demoníaco corrói a mente: Donovan luta contra a própria natureza e, anos depois, a abraça como Dee",
+   "fontes": [
+    {
+     "id": "hg101-darkstalkers",
+     "titulo": "Darkstalkers (Introduction / Characters) — Hardcore Gaming 101",
+     "url": "https://www.hardcoregaming101.net/darkstalkers-introduction-characters/"
+    }
+   ]
+  },
+  {
+   "franquia": "kenichi",
+   "modulo": "eventos",
+   "id": "ev-okinawa",
+   "afirmacao": "os mestres invadem uma base dos EUA em Okinawa controlada por Yami",
+   "fontes": [
+    {
+     "id": "fandom-kenichi-kensei",
+     "titulo": "Kensei Ma/History — Kenichi Wiki",
+     "url": "https://kenichi.fandom.com/wiki/Kensei_Ma/History"
+    }
+   ]
+  },
+  {
+   "franquia": "kenichi",
+   "modulo": "eventos",
+   "id": "ev-takeda",
+   "afirmacao": "Kenichi enfrenta Takeda, Koga, Ukita e Tsuji; usa a fraqueza de Takeda, mas a luta acaba sem vencedor quando a grade do telhado cede e Kenichi o salva; depois passa a morar no dojo",
+   "fontes": [
+    {
+     "id": "wp-kenichi-episodios",
+     "titulo": "List of Kenichi: The Mightiest Disciple episodes — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_Kenichi:_The_Mightiest_Disciple_episodes"
+    }
+   ]
+  },
+  {
+   "franquia": "kenichi",
+   "modulo": "eventos",
+   "id": "ev-tsukuba",
+   "afirmacao": "Kenichi vence Tsukuba, do clube de caratê, e atrai a atenção da gangue Ragnarok",
+   "fontes": [
+    {
+     "id": "wp-kenichi",
+     "titulo": "History's Strongest Disciple Kenichi — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/History%27s_Strongest_Disciple_Kenichi"
+    },
+    {
+     "id": "wp-kenichi-episodios",
+     "titulo": "List of Kenichi: The Mightiest Disciple episodes — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_Kenichi:_The_Mightiest_Disciple_episodes"
+    }
+   ]
+  },
+  {
+   "franquia": "kenichi",
+   "modulo": "personagens",
+   "id": "honoka",
+   "afirmacao": "Honoka Shirahama · neutra",
+   "fontes": [
+    {
+     "id": "wp-kenichi-personagens",
+     "titulo": "List of Kenichi: The Mightiest Disciple characters — Wikipedia (cópia arquivada)",
+     "url": "https://ipfs.aleph.im/ipfs/QmXoypizjW3WknFiJnKLwHCnL72vedxjQkDDP1mXWo6uco/wiki/Miu_F%C5%ABrinji.html"
+    }
+   ]
+  },
+  {
+   "franquia": "kenichi",
+   "modulo": "personagens",
+   "id": "hayato",
+   "afirmacao": "Hayato Furinji · mentor · estilo Furinji",
+   "fontes": [
+    {
+     "id": "wp-kenichi",
+     "titulo": "History's Strongest Disciple Kenichi — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/History%27s_Strongest_Disciple_Kenichi"
+    },
+    {
+     "id": "wp-kenichi-personagens",
+     "titulo": "List of Kenichi: The Mightiest Disciple characters — Wikipedia (cópia arquivada)",
+     "url": "https://ipfs.aleph.im/ipfs/QmXoypizjW3WknFiJnKLwHCnL72vedxjQkDDP1mXWo6uco/wiki/Miu_F%C5%ABrinji.html"
+    }
+   ]
+  },
+  {
+   "franquia": "kenichi",
+   "modulo": "personagens",
+   "id": "radin",
+   "afirmacao": "Radin Tidat Jihan · rival · pencak silat",
+   "fontes": [
+    {
+     "id": "wp-kenichi-personagens",
+     "titulo": "List of Kenichi: The Mightiest Disciple characters — Wikipedia (cópia arquivada)",
+     "url": "https://ipfs.aleph.im/ipfs/QmXoypizjW3WknFiJnKLwHCnL72vedxjQkDDP1mXWo6uco/wiki/Miu_F%C5%ABrinji.html"
+    },
+    {
+     "id": "wp-kenichi-episodios",
+     "titulo": "List of Kenichi: The Mightiest Disciple episodes — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_Kenichi:_The_Mightiest_Disciple_episodes"
+    }
+   ]
+  },
+  {
+   "franquia": "kenichi",
+   "modulo": "regras",
+   "id": "quem-pode",
+   "afirmacao": "quem pode usar e quem não pode → quem treina com mestres; Kenichi começou fraco e ficou forte treinando, mas a fonte não diz que qualquer pessoa conseguiria",
+   "fontes": [
+    {
+     "id": "wp-kenichi",
+     "titulo": "History's Strongest Disciple Kenichi — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/History%27s_Strongest_Disciple_Kenichi"
+    }
+   ]
+  },
+  {
+   "franquia": "kenichi",
+   "modulo": "regras",
+   "id": "fonte-do-poder",
+   "afirmacao": "de onde vem o poder ou a habilidade especial → o treino nas artes marciais e o controle das energias Dou e Sei",
+   "fontes": [
+    {
+     "id": "wp-kenichi",
+     "titulo": "History's Strongest Disciple Kenichi — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/History%27s_Strongest_Disciple_Kenichi"
+    },
+    {
+     "id": "wp-kenichi-episodios",
+     "titulo": "List of Kenichi: The Mightiest Disciple episodes — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_Kenichi:_The_Mightiest_Disciple_episodes"
+    }
+   ]
+  },
+  {
+   "franquia": "kenichi",
+   "modulo": "regras",
+   "id": "tecnologia",
+   "afirmacao": "o nível de tecnologia do mundo e como ela convive com o poder → do mundo moderno, com armas de fogo, uma divisão balística de Yami e mísseis",
+   "fontes": [
+    {
+     "id": "fandom-vilao-yami",
+     "titulo": "Yami (History's Strongest Disciple Kenichi) — Villains Wiki",
+     "url": "https://villains.fandom.com/wiki/Yami_(History%27s_Strongest_Disciple_Kenichi)"
+    },
+    {
+     "id": "fandom-kenichi-kensei",
+     "titulo": "Kensei Ma/History — Kenichi Wiki",
+     "url": "https://kenichi.fandom.com/wiki/Kensei_Ma/History"
+    }
+   ]
+  },
+  {
+   "franquia": "baki",
+   "modulo": "eventos",
+   "id": "ev-rahen",
+   "afirmacao": "Jack Hanma desafia quase todo o elenco, cria a própria arte, o Goudou, e busca a revanche com Pickle",
+   "fontes": [
+    {
+     "id": "wp-baki",
+     "titulo": "Baki the Grappler — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Baki_the_Grappler"
+    }
+   ]
+  },
+  {
+   "franquia": "baki",
+   "modulo": "eventos",
+   "id": "ev-oliva-guevara",
+   "afirmacao": "Oliva vence Jun Guevara na prisão do Arizona; depois ele e Baki lutam",
+   "fontes": [
+    {
+     "id": "wp-baki-personagens-arquivo",
+     "titulo": "List of Baki the Grappler characters — Wikipedia (cópia arquivada)",
+     "url": "https://ipfs.aleph.im/ipfs/QmXoypizjW3WknFiJnKLwHCnL72vedxjQkDDP1mXWo6uco/wiki/List_of_Baki_the_Grappler_characters.html"
+    }
+   ]
+  },
+  {
+   "franquia": "baki",
+   "modulo": "eventos",
+   "id": "ev-pickle",
+   "afirmacao": "Pickle, homem do Jurássico revivido, começa a comer quem derrota; ele arranca parte da mandíbula de Jack, toma o braço direito de Katsumi e a perna de Retsu",
+   "fontes": [
+    {
+     "id": "wp-baki",
+     "titulo": "Baki the Grappler — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Baki_the_Grappler"
+    },
+    {
+     "id": "wp-baki-personagens-arquivo",
+     "titulo": "List of Baki the Grappler characters — Wikipedia (cópia arquivada)",
+     "url": "https://ipfs.aleph.im/ipfs/QmXoypizjW3WknFiJnKLwHCnL72vedxjQkDDP1mXWo6uco/wiki/List_of_Baki_the_Grappler_characters.html"
+    },
+    {
+     "id": "wp-baki-personagens",
+     "titulo": "List of Baki the Grappler characters — Surf Wiki (espelho da Wikipedia)",
+     "url": "https://www.doc.surf/wiki/list-of-baki-the-grappler-characters"
+    }
+   ]
+  },
+  {
+   "franquia": "baki",
+   "modulo": "personagens",
+   "id": "sabuko",
+   "afirmacao": "Sabuko Tokugawa · neutra",
+   "fontes": [
+    {
+     "id": "anibase-musashi",
+     "titulo": "Musashi Miyamoto — Anibase",
+     "url": "https://anibase.net/en/character/1JvjX/Musashi-Miyamoto"
+    },
+    {
+     "id": "observatorio-baki-dou",
+     "titulo": "Baki-Dou: O Samurai Invencível – Parte 2, final explicado — Observatório do Cinema",
+     "url": "https://observatoriodocinema.com.br/animes/baki-dou-o-samurai-invencivel-parte-2-final-explicado/"
+    }
+   ]
+  },
+  {
+   "franquia": "baki",
+   "modulo": "personagens",
+   "id": "kido",
+   "afirmacao": "detetive Kido · aliado",
+   "fontes": [
+    {
+     "id": "wp-baki-personagens",
+     "titulo": "List of Baki the Grappler characters — Surf Wiki (espelho da Wikipedia)",
+     "url": "https://www.doc.surf/wiki/list-of-baki-the-grappler-characters"
+    }
+   ]
+  },
+  {
+   "franquia": "baki",
+   "modulo": "personagens",
+   "id": "igari",
+   "afirmacao": "Kanji Igari · neutro · luta livre",
+   "fontes": [
+    {
+     "id": "wp-baki-personagens",
+     "titulo": "List of Baki the Grappler characters — Surf Wiki (espelho da Wikipedia)",
+     "url": "https://www.doc.surf/wiki/list-of-baki-the-grappler-characters"
+    },
+    {
+     "id": "wp-baki-personagens-arquivo",
+     "titulo": "List of Baki the Grappler characters — Wikipedia (cópia arquivada)",
+     "url": "https://ipfs.aleph.im/ipfs/QmXoypizjW3WknFiJnKLwHCnL72vedxjQkDDP1mXWo6uco/wiki/List_of_Baki_the_Grappler_characters.html"
+    }
+   ]
+  },
+  {
+   "franquia": "baki",
+   "modulo": "regras",
+   "id": "divindades",
+   "afirmacao": "deuses ou seres superiores existem e intervêm? → a fonte não descreve deuses",
+   "fontes": [
+    {
+     "id": "wp-baki",
+     "titulo": "Baki the Grappler — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Baki_the_Grappler"
+    }
+   ]
+  },
+  {
+   "franquia": "baki",
+   "modulo": "regras",
+   "id": "custo",
+   "afirmacao": "o que o uso custa e que riscos traz → lesões graves e permanentes: mãos, braços, pernas, mandíbulas e rostos são perdidos nas lutas",
+   "fontes": [
+    {
+     "id": "wp-baki-personagens",
+     "titulo": "List of Baki the Grappler characters — Surf Wiki (espelho da Wikipedia)",
+     "url": "https://www.doc.surf/wiki/list-of-baki-the-grappler-characters"
+    },
+    {
+     "id": "wp-baki-personagens-arquivo",
+     "titulo": "List of Baki the Grappler characters — Wikipedia (cópia arquivada)",
+     "url": "https://ipfs.aleph.im/ipfs/QmXoypizjW3WknFiJnKLwHCnL72vedxjQkDDP1mXWo6uco/wiki/List_of_Baki_the_Grappler_characters.html"
+    }
+   ]
+  },
+  {
+   "franquia": "baki",
+   "modulo": "regras",
+   "id": "tempo-e-dimensoes",
+   "afirmacao": "viagem no tempo, outros mundos, dimensões ou multiverso: existem e como funcionam → a fonte não descreve viagem no tempo; guerreiros de outras eras voltam por clonagem ou revivendo do Jurássico; no spin-off de Retsu Kaioh, ele reencarna em outro mundo",
+   "fontes": [
+    {
+     "id": "wp-baki",
+     "titulo": "Baki the Grappler — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Baki_the_Grappler"
+    },
+    {
+     "id": "anibase-musashi",
+     "titulo": "Musashi Miyamoto — Anibase",
+     "url": "https://anibase.net/en/character/1JvjX/Musashi-Miyamoto"
+    }
+   ]
+  }
+ ]
+}

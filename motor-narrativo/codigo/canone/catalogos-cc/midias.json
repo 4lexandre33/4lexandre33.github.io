@@ -1,0 +1,264 @@
+{
+ "formato": 1,
+ "descricao": "toda obra em mangá, anime, quadrinho ou romance das cinco franquias do CC, com a continuidade e se tem eventos próprios ou sem divergência registrada",
+ "franquias": {
+  "street-fighter": [
+   {
+    "titulo": "Street Fighter II V (anime)",
+    "tipo": "anime",
+    "cont": "sf2v",
+    "canonicidade": "secundaria",
+    "eventosProprios": 0,
+    "semDivergencia": {
+     "fonte": "wp-sf",
+     "nota": "a fonte só registra a produção, sem descrever como a história difere dos jogos"
+    }
+   },
+   {
+    "titulo": "Street Fighter Alpha: The Movie e Generations",
+    "tipo": "anime",
+    "cont": "alpha-filme",
+    "canonicidade": "secundaria",
+    "eventosProprios": 0,
+    "semDivergencia": {
+     "fonte": "wp-sf",
+     "nota": "a fonte só registra a produção, sem descrever como a história difere dos jogos"
+    }
+   },
+   {
+    "titulo": "Street Fighter IV: The Ties That Bind",
+    "tipo": "anime",
+    "cont": "ties",
+    "canonicidade": "secundaria",
+    "eventosProprios": 0,
+    "semDivergencia": {
+     "fonte": "wp-sf",
+     "nota": "a fonte só registra a produção, sem descrever como a história difere dos jogos"
+    }
+   },
+   {
+    "titulo": "Street Fighter II (mangá de Masaomi Kanzaki)",
+    "tipo": "mangá",
+    "cont": "manga-kanzaki",
+    "canonicidade": "secundaria",
+    "eventosProprios": 0,
+    "semDivergencia": {
+     "fonte": "wp-sf",
+     "nota": "a fonte só registra a produção, sem descrever como a história difere dos jogos"
+    }
+   },
+   {
+    "titulo": "mangás de Masahiko Nakahira (Cammy Gaiden, Street Fighter Zero, Sakura Ganbaru!, Ryu Final)",
+    "tipo": "mangá",
+    "cont": "manga-nakahira",
+    "canonicidade": "secundaria",
+    "eventosProprios": 0,
+    "semDivergencia": {
+     "fonte": "wp-sf",
+     "nota": "a fonte só registra a produção, sem descrever como a história difere dos jogos"
+    }
+   }
+  ],
+  "king-of-fighters": [
+   {
+    "titulo": "The King of Fighters: Another Day (animação)",
+    "tipo": "anime",
+    "cont": "another-day",
+    "canonicidade": "secundaria",
+    "eventosProprios": 0,
+    "semDivergencia": {
+     "fonte": "wp-kof",
+     "nota": "a fonte só registra a produção"
+    }
+   },
+   {
+    "titulo": "The King of Fighters: Destiny (anime em CG)",
+    "tipo": "anime",
+    "cont": "destiny",
+    "canonicidade": "secundaria",
+    "eventosProprios": 0,
+    "semDivergencia": {
+     "fonte": "wp-kof",
+     "nota": "a fonte diz que a primeira temporada reconta os primeiros jogos, sem descrever diferenças"
+    }
+   },
+   {
+    "titulo": "The King of Fighters: Zillion (manhua de Andy Seto)",
+    "tipo": "quadrinho",
+    "cont": "zillion",
+    "canonicidade": "secundaria",
+    "eventosProprios": 0,
+    "semDivergencia": {
+     "fonte": "wp-kof",
+     "nota": "a fonte diz que a história é quase toda original e se passa em 1998, sem descrever eventos"
+    }
+   },
+   {
+    "titulo": "Iori Yagami's Isekai Musou (light novel)",
+    "tipo": "romance",
+    "cont": "iori-isekai",
+    "canonicidade": "secundaria",
+    "eventosProprios": 0,
+    "semDivergencia": {
+     "fonte": "wp-kof",
+     "nota": "a fonte diz que se passa depois de KOF '97, sem descrever eventos"
+    }
+   },
+   {
+    "titulo": "mangás de KOF e romances de Akihiko Ureshino",
+    "tipo": "mangá",
+    "cont": "mangas",
+    "canonicidade": "secundaria",
+    "eventosProprios": 0,
+    "semDivergencia": {
+     "fonte": "wp-kof",
+     "nota": "a fonte só registra as publicações"
+    }
+   }
+  ],
+  "darkstalkers": [
+   {
+    "titulo": "Night Warriors: Darkstalkers' Revenge (OVA)",
+    "tipo": "anime",
+    "cont": "ova",
+    "canonicidade": "secundaria",
+    "eventosProprios": 0,
+    "semDivergencia": {
+     "fonte": "wp-darkstalkers",
+     "nota": "a fonte diz que o OVA é fiel aos dois primeiros jogos"
+    }
+   },
+   {
+    "titulo": "Darkstalkers (mangá de Run Ishida)",
+    "tipo": "mangá",
+    "cont": "manga",
+    "canonicidade": "secundaria",
+    "eventosProprios": 0,
+    "semDivergencia": {
+     "fonte": "wp-darkstalkers",
+     "nota": "a fonte só registra a publicação"
+    }
+   },
+   {
+    "titulo": "Darkstalkers (quadrinhos da UDON)",
+    "tipo": "quadrinho",
+    "cont": "udon",
+    "canonicidade": "secundaria",
+    "eventosProprios": 0,
+    "semDivergencia": {
+     "fonte": "wp-darkstalkers",
+     "nota": "a fonte só registra a publicação"
+    }
+   }
+  ],
+  "kenichi": [
+   {
+    "titulo": "Shijō Saikyō no Deshi Kenichi (mangá, 61 volumes)",
+    "tipo": "mangá",
+    "cont": "manga",
+    "canonicidade": "principal",
+    "eventosProprios": 23
+   },
+   {
+    "titulo": "Tatakae! Ryōzanpaku Shijō Saikyō no Deshi (mangá anterior)",
+    "tipo": "mangá",
+    "cont": "tatakae",
+    "canonicidade": "secundaria",
+    "eventosProprios": 0,
+    "semDivergencia": {
+     "fonte": "wp-kenichi",
+     "nota": "a fonte só registra a publicação de 28 capítulos"
+    }
+   },
+   {
+    "titulo": "Kenichi (anime, 50 episódios)",
+    "tipo": "anime",
+    "cont": "anime",
+    "canonicidade": "secundaria",
+    "eventosProprios": 1
+   },
+   {
+    "titulo": "Kenichi: The Attack of Darkness (OVA, 11 episódios)",
+    "tipo": "anime",
+    "cont": "ova",
+    "canonicidade": "secundaria",
+    "eventosProprios": 1
+   },
+   {
+    "titulo": "Kenichi 2: Tatsujin-hen (continuação)",
+    "tipo": "mangá",
+    "cont": "tatsujin",
+    "canonicidade": "secundaria",
+    "eventosProprios": 0,
+    "semDivergencia": {
+     "fonte": "wp-kenichi",
+     "nota": "a fonte só registra o começo da publicação em 2026"
+    }
+   }
+  ],
+  "baki": [
+   {
+    "titulo": "Baki (mangá: Grappler Baki, Baki, Hanma Baki, Baki-Dou, Bakidou e Baki Rahen)",
+    "tipo": "mangá",
+    "cont": "manga",
+    "canonicidade": "principal",
+    "eventosProprios": 23
+   },
+   {
+    "titulo": "Grappler Baki: The Ultimate Fighter (OVA)",
+    "tipo": "anime",
+    "cont": "ova-1994",
+    "canonicidade": "secundaria",
+    "eventosProprios": 0,
+    "semDivergencia": {
+     "fonte": "wp-baki",
+     "nota": "a fonte diz que adapta o começo, o arco do torneio de caratê"
+    }
+   },
+   {
+    "titulo": "Grappler Baki (anime de 2001)",
+    "tipo": "anime",
+    "cont": "anime-2001",
+    "canonicidade": "secundaria",
+    "eventosProprios": 0,
+    "semDivergencia": {
+     "fonte": "wp-baki",
+     "nota": "a fonte só registra as duas temporadas"
+    }
+   },
+   {
+    "titulo": "Baki, Hanma Baki e Baki-Dou (Netflix)",
+    "tipo": "anime",
+    "cont": "netflix",
+    "canonicidade": "secundaria",
+    "eventosProprios": 0,
+    "semDivergencia": {
+     "fonte": "wp-baki",
+     "nota": "a fonte registra as temporadas que adaptam cada saga, sem divergências"
+    }
+   },
+   {
+    "titulo": "Baki Hanma vs. Kengan Ashura",
+    "tipo": "anime",
+    "cont": "kengan",
+    "canonicidade": "secundaria",
+    "eventosProprios": 0,
+    "semDivergencia": {
+     "fonte": "wp-baki",
+     "nota": "encontro de duas franquias, fora da linha do mangá"
+    }
+   },
+   {
+    "titulo": "spin-offs (Gaiden, Scarface, Pickle, Retsu Kaioh em outro mundo e outros)",
+    "tipo": "mangá",
+    "cont": "spinoffs",
+    "canonicidade": "secundaria",
+    "eventosProprios": 0,
+    "semDivergencia": {
+     "fonte": "wp-baki",
+     "nota": "histórias paralelas registradas só pela publicação"
+    }
+   }
+  ]
+ }
+}

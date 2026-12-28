@@ -1,0 +1,41 @@
+{
+ "entradas": [
+  {
+   "id": "lutador-novato",
+   "nome": "entrar como lutador inscrito no primeiro torneio mundial",
+   "modos": [
+    "insercao",
+    "reencarnacao"
+   ],
+   "quando": "ev-sf1-torneio",
+   "fontes": [
+    "wp-sf-personagens"
+   ]
+  },
+  {
+   "id": "corpo-de-ryu",
+   "nome": "ser Ryu logo depois de aprender com Gouken",
+   "modos": [
+    "transmigracao"
+   ],
+   "quando": "ev-gouken-ensina",
+   "corpo": "ryu",
+   "fontes": [
+    "wp-sf-personagens"
+   ]
+  },
+  {
+   "id": "aluno-de-luke",
+   "nome": "ser o novato que treina com Luke em Metro City",
+   "modos": [
+    "insercao",
+    "transmigracao"
+   ],
+   "quando": "ev-sf6-treino",
+   "corpo": "bosch",
+   "fontes": [
+    "wp-sf-personagens"
+   ]
+  }
+ ]
+}

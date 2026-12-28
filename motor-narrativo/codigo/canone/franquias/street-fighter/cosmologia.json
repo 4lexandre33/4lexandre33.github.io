@@ -1,0 +1,112 @@
+{
+ "eras": [
+  {
+   "id": "era-ansatsuken",
+   "nome": "Goutetsu e o Ansatsuken",
+   "ancora": "antes-da-obra",
+   "ordem": 1,
+   "descricao": "Goutetsu ensina a arte marcial de matar, o Ansatsuken, aos irmãos Gouken e Gouki; Gouken depois ensina Ryu e Ken",
+   "fontes": [
+    "gb-ansatsuken"
+   ]
+  },
+  {
+   "id": "era-sf1",
+   "nome": "Street Fighter (o primeiro torneio)",
+   "ancora": "obra",
+   "ordem": 2,
+   "descricao": "Ryu entra no primeiro torneio mundial e enfrenta Sagat; jogo de 1987",
+   "fontes": [
+    "wp-sf"
+   ]
+  },
+  {
+   "id": "era-alpha",
+   "nome": "Street Fighter Alpha",
+   "ancora": "obra",
+   "ordem": 3,
+   "descricao": "entre o primeiro e o segundo jogo: Bison e a Shadaloo, Akuma, Charlie e Chun-Li; jogos de 1995 a 1998",
+   "fontes": [
+    "wp-sf"
+   ]
+  },
+  {
+   "id": "era-sf2",
+   "nome": "Street Fighter II",
+   "ancora": "obra",
+   "ordem": 4,
+   "descricao": "o torneio de guerreiros do mundo da Shadaloo; jogo de 1991 e revisões",
+   "fontes": [
+    "wp-sf"
+   ]
+  },
+  {
+   "id": "era-sf4",
+   "nome": "Street Fighter IV",
+   "ancora": "obra",
+   "ordem": 5,
+   "descricao": "entre II e III: Seth e a S.I.N.; jogo de 2008",
+   "fontes": [
+    "wp-sf"
+   ]
+  },
+  {
+   "id": "era-sf5",
+   "nome": "Street Fighter V",
+   "ancora": "obra",
+   "ordem": 6,
+   "descricao": "o fim da Shadaloo e de Bison; jogo de 2016",
+   "fontes": [
+    "dog-sf-linha"
+   ]
+  },
+  {
+   "id": "era-sf3",
+   "nome": "Street Fighter III",
+   "ancora": "obra",
+   "ordem": 7,
+   "descricao": "Gill e os Illuminati, Alex como protagonista; jogos de 1997 a 1999",
+   "fontes": [
+    "wp-sf"
+   ]
+  },
+  {
+   "id": "era-sf6",
+   "nome": "Street Fighter 6",
+   "ancora": "obra",
+   "ordem": 8,
+   "descricao": "depois de III: Metro City, Nayshall e JP; jogo de 2023",
+   "fontes": [
+    "ww-sf6"
+   ]
+  }
+ ],
+ "planos": [
+  {
+   "id": "mundo",
+   "nome": "Terra dos lutadores",
+   "descricao": "o mundo dos torneios de artes marciais, com Metro City, cidade de Final Fight, no mesmo universo",
+   "fontes": [
+    "yahoo-sf6"
+   ]
+  }
+ ],
+ "leis": [
+  {
+   "id": "lei-satsui",
+   "nome": "o Satsui no Hado",
+   "descricao": "a intenção de matar levada ao extremo vira poder físico; quem o usa ganha força e perde a compaixão",
+   "fontes": [
+    "fandom-satsui"
+   ]
+  },
+  {
+   "id": "lei-ordem",
+   "nome": "a ordem da história",
+   "descricao": "na história, Alpha fica entre o primeiro e o segundo jogo, e IV fica entre II e III",
+   "fontes": [
+    "wp-sf"
+   ]
+  }
+ ]
+}

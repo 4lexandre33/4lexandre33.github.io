@@ -1,0 +1,101 @@
+{
+ "eras": [
+  {
+   "id": "era-makai",
+   "nome": "A história do Makai",
+   "ancora": "antes-da-obra",
+   "ordem": 1,
+   "descricao": "o Makai é o corpo de um deus; o reinado dos nobres começa há cerca de dois milhões de anos, com Zeruru Aensland como primeiro imperador",
+   "fontes": [
+    "sw-darkstalkers-historia"
+   ]
+  },
+  {
+   "id": "era-banimento",
+   "nome": "O banimento de Demitri",
+   "ancora": "antes-da-obra",
+   "ordem": 2,
+   "descricao": "Demitri desafia Belial, perde e é banido para o mundo dos humanos, onde passa um século se recuperando",
+   "fontes": [
+    "sw-darkstalkers-historia",
+    "hg101-darkstalkers"
+   ]
+  },
+  {
+   "id": "era-night-warriors",
+   "nome": "Darkstalkers e Night Warriors",
+   "ancora": "obra",
+   "ordem": 3,
+   "descricao": "jogos de 1994 e 1995: a Terra se funde com o Makai, Demitri faz o torneio e Pyron volta à Terra",
+   "fontes": [
+    "wp-darkstalkers"
+   ]
+  },
+  {
+   "id": "era-savior",
+   "nome": "Vampire Savior",
+   "ancora": "obra",
+   "ordem": 4,
+   "descricao": "jogo de 1997, anos depois: Belial morreu, o Makai está em caos, e Jedah cria o Majigen",
+   "fontes": [
+    "wp-darkstalkers",
+    "hg101-vampire-savior"
+   ]
+  },
+  {
+   "id": "era-depois",
+   "nome": "Depois de Vampire Savior",
+   "ancora": "depois-da-obra",
+   "ordem": 5,
+   "descricao": "Dee, um Donovan anos mais velho que abraçou o lado sombrio",
+   "fontes": [
+    "hg101-darkstalkers"
+   ]
+  }
+ ],
+ "planos": [
+  {
+   "id": "makai",
+   "nome": "Makai",
+   "descricao": "o mundo dos demônios, que se funde com a Terra e traz os Darkstalkers para o mundo humano",
+   "fontes": [
+    "wp-darkstalkers",
+    "sw-darkstalkers-historia"
+   ]
+  },
+  {
+   "id": "terra",
+   "nome": "Terra",
+   "descricao": "o mundo humano, onde está o Maryoku, a fonte da vida",
+   "fontes": [
+    "sw-darkstalkers-historia"
+   ]
+  },
+  {
+   "id": "majigen",
+   "nome": "Majigen",
+   "descricao": "dimensão de bolso criada por Jedah para reunir almas",
+   "fontes": [
+    "ww-darkstalkers-3"
+   ]
+  }
+ ],
+ "leis": [
+  {
+   "id": "lei-classes",
+   "nome": "classes de poder",
+   "descricao": "S para os três altos nobres (Belial, S+), A para as famílias nobres, B+ para os guerreiros chamados Darkstalkers, B para a maioria dos habitantes, C para os escravos e D para as feras",
+   "fontes": [
+    "sw-darkstalkers-historia"
+   ]
+  },
+  {
+   "id": "lei-maryoku",
+   "nome": "o Maryoku",
+   "descricao": "os nobres descobriram que o mundo humano guarda o Maryoku, a fonte da vida, e disputaram o portão para ele",
+   "fontes": [
+    "sw-darkstalkers-historia"
+   ]
+  }
+ ]
+}

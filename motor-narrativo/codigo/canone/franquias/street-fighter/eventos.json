@@ -1,0 +1,1017 @@
+{
+ "eventos": [
+  {
+   "id": "ev-ansatsuken",
+   "titulo": "Goutetsu ensina o Ansatsuken, arte marcial feita para matar, aos irmãos Gouken e Gouki",
+   "ordem": 1,
+   "era": "era-ansatsuken",
+   "participantes": [
+    "goutetsu",
+    "gouken",
+    "akuma"
+   ],
+   "causas": [],
+   "gatilhos": [
+    "treino-com-mestre",
+    "rivalidade-de-irmaos"
+   ],
+   "muda": [],
+   "fontes": [
+    "gb-ansatsuken",
+    "fandom-satsui"
+   ],
+   "arco": "arco-ansatsuken",
+   "lugar": "dojo-goutetsu"
+  },
+  {
+   "id": "ev-gouki-satsui",
+   "titulo": "Gouki abraça o Satsui no Hado, perde a humanidade e volta para matar o mestre Goutetsu",
+   "ordem": 2,
+   "era": "era-ansatsuken",
+   "participantes": [
+    "akuma",
+    "goutetsu"
+   ],
+   "causas": [
+    "ev-ansatsuken"
+   ],
+   "gatilhos": [
+    "tecnica-proibida",
+    "traicao-do-mestre",
+    "morte-do-mentor"
+   ],
+   "muda": [
+    {
+     "personagem": "goutetsu",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "gb-akuma",
+    "fandom-satsui"
+   ],
+   "arco": "arco-ansatsuken",
+   "lugar": "dojo-goutetsu"
+  },
+  {
+   "id": "ev-gouken-ensina",
+   "titulo": "Gouken, que rejeitou o Satsui, ensina o Ansatsuken a Ryu e Ken",
+   "ordem": 3,
+   "era": "era-ansatsuken",
+   "participantes": [
+    "gouken",
+    "ryu",
+    "ken"
+   ],
+   "causas": [
+    "ev-gouki-satsui"
+   ],
+   "gatilhos": [
+    "encontro-com-mentor",
+    "treino-com-mestre"
+   ],
+   "muda": [],
+   "fontes": [
+    "gb-gouken",
+    "fandom-satsui"
+   ],
+   "arco": "arco-ansatsuken",
+   "lugar": "japao"
+  },
+  {
+   "id": "ev-sf1-torneio",
+   "titulo": "Ryu entra no torneio mundial de artes marciais e enfrenta dois adversários em cada um de cinco países",
+   "ordem": 10,
+   "era": "era-sf1",
+   "participantes": [
+    "ryu",
+    "ken",
+    "retsu",
+    "geki",
+    "joe",
+    "mike",
+    "lee",
+    "gen",
+    "birdie",
+    "eagle",
+    "adon"
+   ],
+   "causas": [
+    "ev-gouken-ensina"
+   ],
+   "gatilhos": [
+    "torneio-de-artes-marciais"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-sf",
+    "fandom-sf-serie"
+   ]
+  },
+  {
+   "id": "ev-sf1-sagat",
+   "titulo": "na final, Ryu desperta a intenção de matar e acerta Sagat com um Shoryuken que deixa a cicatriz; Ryu fica com medo do que está virando",
+   "ordem": 11,
+   "era": "era-sf1",
+   "participantes": [
+    "ryu",
+    "sagat"
+   ],
+   "causas": [
+    "ev-sf1-torneio"
+   ],
+   "gatilhos": [
+    "despertar-de-poder",
+    "duelo-decisivo",
+    "humilhacao-publica"
+   ],
+   "muda": [],
+   "fontes": [
+    "dog-sf-linha",
+    "tvt-sf1"
+   ],
+   "arco": "arco-ansatsuken",
+   "lugar": "tailandia"
+  },
+  {
+   "id": "ev-sagat-shadaloo",
+   "titulo": "Sagat, arrasado pela derrota, entra na Shadaloo de M. Bison",
+   "ordem": 12,
+   "era": "era-sf1",
+   "participantes": [
+    "sagat",
+    "bison"
+   ],
+   "causas": [
+    "ev-sf1-sagat"
+   ],
+   "gatilhos": [
+    "queda-em-desgraca",
+    "organizacao-vila"
+   ],
+   "muda": [],
+   "fontes": [
+    "dog-sf-linha"
+   ],
+   "arco": "arco-shadaloo"
+  },
+  {
+   "id": "ev-akuma-gouken",
+   "titulo": "Akuma enfrenta Gouken e o dá como morto",
+   "ordem": 20,
+   "era": "era-alpha",
+   "participantes": [
+    "akuma",
+    "gouken"
+   ],
+   "causas": [
+    "ev-gouki-satsui"
+   ],
+   "gatilhos": [
+    "morte-do-mentor",
+    "rivalidade-de-irmaos"
+   ],
+   "muda": [
+    {
+     "personagem": "gouken",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "dog-sf-linha"
+   ],
+   "arco": "arco-ansatsuken"
+  },
+  {
+   "id": "ev-alpha2-ilha",
+   "titulo": "Ryu e Akuma duelam na ilha de Akuma; Akuma destrói a ilha, deixa Ryu fugir e manda que ele volte mais forte, abraçando a escuridão",
+   "ordem": 21,
+   "era": "era-alpha",
+   "participantes": [
+    "ryu",
+    "akuma"
+   ],
+   "causas": [
+    "ev-akuma-gouken",
+    "ev-sf1-sagat"
+   ],
+   "gatilhos": [
+    "rival-mais-forte",
+    "tentacao",
+    "derrota-esmagadora"
+   ],
+   "muda": [],
+   "fontes": [
+    "dog-sf-linha"
+   ],
+   "arco": "arco-ansatsuken",
+   "lugar": "ilha-de-akuma"
+  },
+  {
+   "id": "ev-alpha2-oposicao",
+   "titulo": "Bison governa a Shadaloo, e Charlie, Chun-Li e Rose, a bondade dele em forma humana, se opõem a ele",
+   "ordem": 22,
+   "era": "era-alpha",
+   "participantes": [
+    "bison",
+    "charlie",
+    "chun-li",
+    "rose",
+    "guile"
+   ],
+   "causas": [
+    "ev-sagat-shadaloo"
+   ],
+   "gatilhos": [
+    "organizacao-vila",
+    "juramento-de-vinganca"
+   ],
+   "muda": [],
+   "fontes": [
+    "dog-sf-linha"
+   ],
+   "arco": "arco-shadaloo"
+  },
+  {
+   "id": "ev-alpha2-sagat",
+   "titulo": "Sagat perde para o ex-aluno Adon, entrega uma luta a Dan Hibiki e percebe que a Shadaloo está errada",
+   "ordem": 23,
+   "era": "era-alpha",
+   "participantes": [
+    "sagat",
+    "adon",
+    "dan"
+   ],
+   "causas": [
+    "ev-sagat-shadaloo"
+   ],
+   "gatilhos": [
+    "derrota-esmagadora",
+    "revelacao"
+   ],
+   "muda": [],
+   "fontes": [
+    "dog-sf-linha"
+   ],
+   "arco": "arco-shadaloo"
+  },
+  {
+   "id": "ev-abel",
+   "titulo": "Charlie liberta Abel, uma das bonecas criadas por Bison, que vira mercenário sem memória",
+   "ordem": 23.5,
+   "era": "era-alpha",
+   "participantes": [
+    "charlie",
+    "abel"
+   ],
+   "causas": [
+    "ev-alpha2-oposicao"
+   ],
+   "gatilhos": [
+    "perda-de-memoria",
+    "projeto-secreto"
+   ],
+   "muda": [],
+   "fontes": [
+    "dog-sf-linha"
+   ],
+   "arco": "arco-shadaloo"
+  },
+  {
+   "id": "ev-charlie-cai",
+   "titulo": "Charlie quase vence Bison, mas é traído por um dos seus homens, baleado de um avião, e cai de um penhasco",
+   "ordem": 24,
+   "era": "era-alpha",
+   "participantes": [
+    "charlie",
+    "bison",
+    "guile"
+   ],
+   "causas": [
+    "ev-alpha2-oposicao"
+   ],
+   "gatilhos": [
+    "traicao-da-organizacao",
+    "morte-de-amigo"
+   ],
+   "muda": [
+    {
+     "personagem": "charlie",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "dog-sf-linha"
+   ],
+   "arco": "arco-shadaloo",
+   "lugar": "base-shadaloo"
+  },
+  {
+   "id": "ev-ryu-raptado",
+   "titulo": "Bison caça Ryu, o sequestra, tortura e faz lavagem cerebral para que ele receba a alma de Bison",
+   "ordem": 25,
+   "era": "era-alpha",
+   "participantes": [
+    "bison",
+    "ryu"
+   ],
+   "causas": [
+    "ev-alpha2-ilha",
+    "ev-alpha2-oposicao"
+   ],
+   "gatilhos": [
+    "sequestro",
+    "membro-capturado"
+   ],
+   "muda": [],
+   "fontes": [
+    "dog-sf-linha"
+   ],
+   "arco": "arco-shadaloo",
+   "lugar": "base-shadaloo"
+  },
+  {
+   "id": "ev-psycho-drive",
+   "titulo": "Bison constrói o Psycho Drive, máquina do fim do mundo que destrói cidades e o deixa quase invencível; um herói a destrói",
+   "ordem": 30,
+   "era": "era-alpha",
+   "participantes": [
+    "bison"
+   ],
+   "causas": [
+    "ev-ryu-raptado"
+   ],
+   "gatilhos": [
+    "vilao-revela-plano",
+    "fim-do-mundo-iminente"
+   ],
+   "muda": [],
+   "fontes": [
+    "dog-sf-linha"
+   ],
+   "arco": "arco-shadaloo",
+   "lugar": "base-shadaloo"
+  },
+  {
+   "id": "ev-alpha3-final",
+   "titulo": "Sagat derrota o Ryu corrompido e o ajuda a voltar a si; Ryu devolve a energia negativa a Bison e o destrói, e os dois rivais adiam o acerto de contas",
+   "ordem": 31,
+   "era": "era-alpha",
+   "participantes": [
+    "ryu",
+    "sagat",
+    "ken",
+    "sakura",
+    "bison"
+   ],
+   "causas": [
+    "ev-psycho-drive"
+   ],
+   "gatilhos": [
+    "reconciliacao",
+    "duelo-decisivo"
+   ],
+   "muda": [
+    {
+     "personagem": "bison",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "dog-sf-linha"
+   ],
+   "arco": "arco-shadaloo",
+   "lugar": "base-shadaloo"
+  },
+  {
+   "id": "ev-bison-rose",
+   "titulo": "a alma de Bison sobrevive e possui Rose; cientistas da Shadaloo clonam um corpo novo para ele",
+   "ordem": 32,
+   "era": "era-alpha",
+   "participantes": [
+    "bison",
+    "rose"
+   ],
+   "causas": [
+    "ev-alpha3-final"
+   ],
+   "gatilhos": [
+    "inimigo-volta",
+    "mudanca-de-corpo"
+   ],
+   "muda": [
+    {
+     "personagem": "bison",
+     "campo": "vivo",
+     "valor": true
+    }
+   ],
+   "fontes": [
+    "dog-sf-linha"
+   ],
+   "arco": "arco-shadaloo"
+  },
+  {
+   "id": "ev-sf2-torneio",
+   "titulo": "Bison volta e organiza um torneio de guerreiros do mundo para fazer dos lutadores soldados com lavagem cerebral",
+   "ordem": 40,
+   "era": "era-sf2",
+   "participantes": [
+    "bison",
+    "ryu",
+    "ken",
+    "chun-li",
+    "guile",
+    "blanka",
+    "dhalsim",
+    "e-honda",
+    "zangief",
+    "vega",
+    "balrog",
+    "sagat"
+   ],
+   "causas": [
+    "ev-bison-rose"
+   ],
+   "gatilhos": [
+    "torneio",
+    "vilao-revela-plano"
+   ],
+   "muda": [],
+   "fontes": [
+    "dog-sf-linha",
+    "fandom-sf-linha"
+   ],
+   "arco": "arco-shadaloo",
+   "lugar": "tailandia"
+  },
+  {
+   "id": "ev-sf2-akuma",
+   "titulo": "Bison tenta atrair Akuma para fazer experiências nele; Akuma o ataca com o Raging Demon, que destrói almas",
+   "ordem": 41,
+   "era": "era-sf2",
+   "participantes": [
+    "akuma",
+    "bison"
+   ],
+   "causas": [
+    "ev-sf2-torneio"
+   ],
+   "gatilhos": [
+    "rival-mais-forte",
+    "plano-falha"
+   ],
+   "muda": [],
+   "fontes": [
+    "dog-sf-linha"
+   ],
+   "arco": "arco-shadaloo"
+  },
+  {
+   "id": "ev-sf4-gouken",
+   "titulo": "Gouken reaparece vivo; ele tinha sobrevivido a Akuma esvaziando a alma com o Poder do Nada",
+   "ordem": 50,
+   "era": "era-sf4",
+   "participantes": [
+    "gouken"
+   ],
+   "causas": [
+    "ev-akuma-gouken"
+   ],
+   "gatilhos": [
+    "reencontro",
+    "revelacao"
+   ],
+   "muda": [
+    {
+     "personagem": "gouken",
+     "campo": "vivo",
+     "valor": true
+    }
+   ],
+   "fontes": [
+    "dog-sf-linha",
+    "fandom-satsui"
+   ],
+   "arco": "arco-ansatsuken"
+  },
+  {
+   "id": "ev-sf4-seth",
+   "titulo": "Seth, boneca que ganhou consciência, lidera a S.I.N., braço da Shadaloo, e faz um torneio para copiar as técnicas dos lutadores, sobretudo as de Ryu",
+   "ordem": 51,
+   "era": "era-sf4",
+   "participantes": [
+    "seth",
+    "ryu"
+   ],
+   "causas": [
+    "ev-sf2-torneio"
+   ],
+   "gatilhos": [
+    "torneio",
+    "projeto-secreto"
+   ],
+   "muda": [],
+   "fontes": [
+    "dog-sf-linha"
+   ],
+   "arco": "arco-shadaloo",
+   "lugar": "sede-sin"
+  },
+  {
+   "id": "ev-sf4-seth-cai",
+   "titulo": "lutadores convergem para a sede de Seth; Bison, que sobreviveu num corpo clonado, volta, mata Seth e solta as outras bonecas",
+   "ordem": 52,
+   "era": "era-sf4",
+   "participantes": [
+    "bison",
+    "seth"
+   ],
+   "causas": [
+    "ev-sf4-seth"
+   ],
+   "gatilhos": [
+    "traicao-da-organizacao",
+    "inimigo-volta"
+   ],
+   "muda": [
+    {
+     "personagem": "seth",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "dog-sf-linha"
+   ],
+   "arco": "arco-shadaloo",
+   "lugar": "sede-sin",
+   "incerto": true
+  },
+  {
+   "id": "ev-balrog-ed",
+   "titulo": "Balrog sequestra Ed, experimento enfaixado da S.I.N., achando que Bison pagaria bem por ele",
+   "ordem": 53,
+   "era": "era-sf4",
+   "participantes": [
+    "balrog",
+    "ed"
+   ],
+   "causas": [
+    "ev-sf4-seth-cai"
+   ],
+   "gatilhos": [
+    "sequestro",
+    "crianca-sob-cuidado"
+   ],
+   "muda": [],
+   "fontes": [
+    "dog-sf-linha"
+   ],
+   "arco": "arco-shadaloo",
+   "lugar": "sede-sin"
+  },
+  {
+   "id": "ev-gouken-akuma",
+   "titulo": "Gouken e Akuma duelam pela alma de Ryu; Gouken vence e ajuda Ryu a controlar a escuridão por um tempo",
+   "ordem": 54,
+   "era": "era-sf4",
+   "participantes": [
+    "gouken",
+    "akuma",
+    "ryu"
+   ],
+   "causas": [
+    "ev-sf4-gouken"
+   ],
+   "gatilhos": [
+    "duelo-decisivo",
+    "rivalidade-de-irmaos"
+   ],
+   "muda": [],
+   "fontes": [
+    "dog-sf-linha"
+   ],
+   "arco": "arco-ansatsuken"
+  },
+  {
+   "id": "ev-sf5-chains",
+   "titulo": "F.A.N.G., no comando da Shadaloo, lança a Operação CHAINS: satélites Black Moon soltariam um pulso eletromagnético mundial que fortalece Bison",
+   "ordem": 60,
+   "era": "era-sf5",
+   "participantes": [
+    "fang",
+    "bison"
+   ],
+   "causas": [
+    "ev-sf4-seth-cai"
+   ],
+   "gatilhos": [
+    "vilao-revela-plano",
+    "fim-do-mundo-iminente"
+   ],
+   "muda": [],
+   "fontes": [
+    "dog-sf-linha"
+   ],
+   "arco": "arco-shadaloo"
+  },
+  {
+   "id": "ev-sf5-chaves",
+   "titulo": "um hacker sequestrado sabota o plano espalhando chaves em forma de peças de xadrez entre lutadores do mundo; F.A.N.G. o mata",
+   "ordem": 61,
+   "era": "era-sf5",
+   "participantes": [
+    "fang"
+   ],
+   "causas": [
+    "ev-sf5-chains"
+   ],
+   "gatilhos": [
+    "pedido-de-ajuda",
+    "sacrificio-por-ele"
+   ],
+   "muda": [],
+   "fontes": [
+    "dog-sf-linha"
+   ],
+   "arco": "arco-shadaloo"
+  },
+  {
+   "id": "ev-sf5-helen",
+   "titulo": "Helen lidera uma facção com Rashid e Juri e ressuscita Charlie como um monstro com tempo de vida curto",
+   "ordem": 62,
+   "era": "era-sf5",
+   "participantes": [
+    "kolin",
+    "rashid",
+    "juri",
+    "charlie"
+   ],
+   "causas": [
+    "ev-sf5-chains",
+    "ev-charlie-cai"
+   ],
+   "gatilhos": [
+    "grupo-formado",
+    "inimigo-volta"
+   ],
+   "muda": [
+    {
+     "personagem": "charlie",
+     "campo": "vivo",
+     "valor": true
+    }
+   ],
+   "fontes": [
+    "dog-sf-linha"
+   ],
+   "arco": "arco-shadaloo"
+  },
+  {
+   "id": "ev-sf5-karin",
+   "titulo": "Karin Kanzuki lidera outra facção com Birdie, Rainbow Mika e Ibuki",
+   "ordem": 63,
+   "era": "era-sf5",
+   "participantes": [
+    "karin",
+    "birdie",
+    "r-mika",
+    "ibuki"
+   ],
+   "causas": [
+    "ev-sf5-chains"
+   ],
+   "gatilhos": [
+    "grupo-formado"
+   ],
+   "muda": [],
+   "fontes": [
+    "dog-sf-linha"
+   ],
+   "arco": "arco-shadaloo"
+  },
+  {
+   "id": "ev-sf5-necalli",
+   "titulo": "Ryu recusa se juntar por medo dos impulsos sombrios, supera a escuridão, desperta o Poder do Nada e destrói Necalli",
+   "ordem": 64,
+   "era": "era-sf5",
+   "participantes": [
+    "ryu",
+    "necalli"
+   ],
+   "causas": [
+    "ev-sf5-chains",
+    "ev-gouken-akuma"
+   ],
+   "gatilhos": [
+    "nova-transformacao",
+    "duelo-decisivo"
+   ],
+   "muda": [
+    {
+     "personagem": "necalli",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "dog-sf-linha",
+    "tvt-sf1"
+   ],
+   "arco": "arco-ansatsuken"
+  },
+  {
+   "id": "ev-sf5-final",
+   "titulo": "o plano de F.A.N.G. falha; Charlie se sacrifica para enfraquecer Bison, e Ryu destrói Bison",
+   "ordem": 65,
+   "era": "era-sf5",
+   "participantes": [
+    "charlie",
+    "ryu",
+    "bison",
+    "fang"
+   ],
+   "causas": [
+    "ev-sf5-helen",
+    "ev-sf5-necalli",
+    "ev-sf5-chaves"
+   ],
+   "gatilhos": [
+    "sacrificio-por-ele",
+    "grande-guerra-final",
+    "lider-cai"
+   ],
+   "muda": [
+    {
+     "personagem": "charlie",
+     "campo": "vivo",
+     "valor": false
+    },
+    {
+     "personagem": "bison",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "dog-sf-linha"
+   ],
+   "arco": "arco-shadaloo",
+   "lugar": "base-shadaloo"
+  },
+  {
+   "id": "ev-sf5-bonecas",
+   "titulo": "as bonecas de Bison se livram do controle mental; Cammy vira fugitiva por se recusar a entregar a irmã gêmea Decapre",
+   "ordem": 66,
+   "era": "era-sf5",
+   "participantes": [
+    "cammy",
+    "decapre"
+   ],
+   "causas": [
+    "ev-sf5-final"
+   ],
+   "gatilhos": [
+    "dever-contra-desejo",
+    "exilio"
+   ],
+   "muda": [],
+   "fontes": [
+    "dog-sf-linha"
+   ],
+   "arco": "arco-shadaloo"
+  },
+  {
+   "id": "ev-sf5-kolin",
+   "titulo": "Helen se revela Kolin, e o líder dela é Gill",
+   "ordem": 67,
+   "era": "era-sf5",
+   "participantes": [
+    "kolin",
+    "gill"
+   ],
+   "causas": [
+    "ev-sf5-helen"
+   ],
+   "gatilhos": [
+    "mascara-caida",
+    "identidade-do-vilao"
+   ],
+   "muda": [],
+   "fontes": [
+    "dog-sf-linha"
+   ],
+   "arco": "arco-illuminati"
+  },
+  {
+   "id": "ev-neo-shadaloo",
+   "titulo": "Ed, avisado por Menat, deixa Balrog e funda com Falke a Neo Shadaloo, mais voltada a libertar os experimentos do que a conquistar",
+   "ordem": 68,
+   "era": "era-sf5",
+   "participantes": [
+    "ed",
+    "falke",
+    "menat",
+    "balrog"
+   ],
+   "causas": [
+    "ev-sf5-final",
+    "ev-balrog-ed"
+   ],
+   "gatilhos": [
+    "grupo-formado",
+    "partida-de-alguem"
+   ],
+   "muda": [],
+   "fontes": [
+    "dog-sf-linha"
+   ],
+   "arco": "arco-shadaloo"
+  },
+  {
+   "id": "ev-sf3-torneio",
+   "titulo": "sem a Shadaloo, os Illuminati de Gill viram a grande organização; Gill faz um torneio para medir o potencial dos lutadores",
+   "ordem": 70,
+   "era": "era-sf3",
+   "participantes": [
+    "gill",
+    "urien"
+   ],
+   "causas": [
+    "ev-sf5-kolin",
+    "ev-sf5-final"
+   ],
+   "gatilhos": [
+    "torneio",
+    "organizacao-vila"
+   ],
+   "muda": [],
+   "fontes": [
+    "dog-sf-linha"
+   ],
+   "arco": "arco-illuminati"
+  },
+  {
+   "id": "ev-sf3-alex",
+   "titulo": "Alex busca vingança depois que Gill derrota o amigo dele, vence Gill e desperta o interesse dele",
+   "ordem": 71,
+   "era": "era-sf3",
+   "participantes": [
+    "alex",
+    "gill"
+   ],
+   "causas": [
+    "ev-sf3-torneio"
+   ],
+   "gatilhos": [
+    "juramento-de-vinganca",
+    "primeira-vitoria"
+   ],
+   "muda": [],
+   "fontes": [
+    "dog-sf-linha"
+   ],
+   "arco": "arco-illuminati"
+  },
+  {
+   "id": "ev-sf3-ken-sean",
+   "titulo": "Ken aproveita a paternidade e treina o discípulo Sean",
+   "ordem": 72,
+   "era": "era-sf3",
+   "participantes": [
+    "ken",
+    "sean"
+   ],
+   "causas": [
+    "ev-sf3-torneio"
+   ],
+   "gatilhos": [
+    "treino-com-mestre"
+   ],
+   "muda": [],
+   "fontes": [
+    "dog-sf-linha"
+   ],
+   "arco": "arco-illuminati"
+  },
+  {
+   "id": "ev-sf3-oro",
+   "titulo": "Ryu conhece o eremita Oro, que diz que ele precisa de décadas de treino antes de enfrentá-lo com força total",
+   "ordem": 73,
+   "era": "era-sf3",
+   "participantes": [
+    "ryu",
+    "oro"
+   ],
+   "causas": [
+    "ev-sf5-necalli"
+   ],
+   "gatilhos": [
+    "encontro-com-mentor",
+    "rival-mais-forte"
+   ],
+   "muda": [],
+   "fontes": [
+    "dog-sf-linha"
+   ],
+   "arco": "arco-ansatsuken"
+  },
+  {
+   "id": "ev-3s",
+   "titulo": "em 3rd Strike não há torneio: os lutadores vagam e se cruzam, Alex fica obcecado em lutar com Ryu, e Q continua observando sem ser identificado",
+   "ordem": 74,
+   "era": "era-sf3",
+   "participantes": [
+    "alex",
+    "ryu",
+    "q"
+   ],
+   "causas": [
+    "ev-sf3-alex"
+   ],
+   "gatilhos": [
+    "desafio-de-rival",
+    "misterio"
+   ],
+   "muda": [],
+   "fontes": [
+    "dog-sf-linha"
+   ],
+   "arco": "arco-illuminati"
+  },
+  {
+   "id": "ev-sf6-treino",
+   "titulo": "o lutador criado pelo jogador e o novato Bosch treinam com Luke em Metro City; depois Bosch some e entra na gangue Mad Gear",
+   "ordem": 80,
+   "era": "era-sf6",
+   "participantes": [
+    "luke",
+    "bosch"
+   ],
+   "causas": [
+    "ev-3s"
+   ],
+   "gatilhos": [
+    "treino-com-mestre",
+    "rival-deserta"
+   ],
+   "muda": [],
+   "fontes": [
+    "ww-sf6"
+   ],
+   "arco": "arco-illuminati",
+   "lugar": "metro-city"
+  },
+  {
+   "id": "ev-sf6-jp",
+   "titulo": "em Nayshall, o jogador conhece JP, que quer o cinturão do próximo torneio e escondeu uma bomba dentro dele",
+   "ordem": 81,
+   "era": "era-sf6",
+   "participantes": [
+    "jp"
+   ],
+   "causas": [
+    "ev-sf6-treino"
+   ],
+   "gatilhos": [
+    "vilao-revela-plano",
+    "torneio"
+   ],
+   "muda": [],
+   "fontes": [
+    "ww-sf6"
+   ],
+   "arco": "arco-illuminati",
+   "lugar": "nayshall"
+  },
+  {
+   "id": "ev-sf6-final",
+   "titulo": "na final, Bosch, corrompido pelo Psycho Power, quer o cinturão; ele interrompe a cerimônia e o entrega a JP, que explode contra o corpo dele; o jogador vence JP e fica com uma vitória vazia",
+   "ordem": 82,
+   "era": "era-sf6",
+   "participantes": [
+    "bosch",
+    "jp"
+   ],
+   "causas": [
+    "ev-sf6-jp"
+   ],
+   "gatilhos": [
+    "duelo-decisivo",
+    "plano-falha",
+    "despertar-na-crise"
+   ],
+   "muda": [],
+   "fontes": [
+    "ww-sf6"
+   ],
+   "arco": "arco-illuminati",
+   "lugar": "nayshall"
+  }
+ ]
+}

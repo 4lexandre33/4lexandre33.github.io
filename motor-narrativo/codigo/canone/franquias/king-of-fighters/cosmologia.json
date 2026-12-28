@@ -1,0 +1,92 @@
+{
+ "eras": [
+  {
+   "id": "era-antes",
+   "nome": "Antes do torneio: os Tesouros Sagrados e Geese",
+   "ancora": "antes-da-obra",
+   "ordem": 1,
+   "descricao": "há 1800 anos, os clãs dos três Tesouros Sagrados selaram a serpente Orochi; o torneio King of Fighters nasce com Geese Howard, nos tempos de Fatal Fury e Art of Fighting",
+   "fontes": [
+    "tvt-kof-resumo",
+    "wp-kof"
+   ]
+  },
+  {
+   "id": "era-orochi",
+   "nome": "Saga de Orochi",
+   "ancora": "obra",
+   "ordem": 2,
+   "descricao": "KOF '94 a '97: Rugal, os clãs Kusanagi, Yagami e Yata e o renascimento de Orochi",
+   "fontes": [
+    "wp-kof"
+   ]
+  },
+  {
+   "id": "era-nests",
+   "nome": "Saga NESTS",
+   "ancora": "obra",
+   "ordem": 3,
+   "descricao": "KOF '99, 2000 e 2001: a corporação NESTS e seus lutadores alterados, com K' como protagonista",
+   "fontes": [
+    "wp-kof"
+   ]
+  },
+  {
+   "id": "era-ash",
+   "nome": "Saga de Ash",
+   "ancora": "obra",
+   "ordem": 4,
+   "descricao": "KOF 2003, XI e XIII: Ash Crimson e Those From the Past",
+   "fontes": [
+    "wp-kof"
+   ]
+  },
+  {
+   "id": "era-nova",
+   "nome": "Nova Era (saga de Shun'ei)",
+   "ancora": "obra",
+   "ordem": 5,
+   "descricao": "KOF XIV e XV: Verse, Shun'ei, Isla e Otoma=Raga",
+   "fontes": [
+    "fandom-snk-nova-era"
+   ]
+  }
+ ],
+ "planos": [
+  {
+   "id": "mundo",
+   "nome": "Terra",
+   "descricao": "o mundo dos torneios da SNK, com Southtown",
+   "fontes": [
+    "tvt-kof-resumo"
+   ]
+  },
+  {
+   "id": "cadinho",
+   "nome": "Cadinho das Almas",
+   "descricao": "o reino para onde vão os mortos, guardado por Otoma=Raga",
+   "fontes": [
+    "tvt-kof-xv"
+   ]
+  }
+ ],
+ "leis": [
+  {
+   "id": "lei-tesouros",
+   "nome": "os três Tesouros Sagrados",
+   "descricao": "os herdeiros dos clãs Kusanagi, Yagami e Yata mantêm o selo de Orochi",
+   "fontes": [
+    "tvt-kof-resumo",
+    "wp-kof-personagens"
+   ]
+  },
+  {
+   "id": "lei-riot",
+   "nome": "o Riot of the Blood",
+   "descricao": "quem tem sangue de Orochi pode virar um matador sem mente",
+   "fontes": [
+    "tvt-kof-resumo"
+   ]
+  }
+ ]
+}

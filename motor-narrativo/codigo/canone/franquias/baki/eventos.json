@@ -1,0 +1,607 @@
+{
+ "eventos": [
+  {
+   "id": "ev-emi",
+   "titulo": "aos 13 anos, Baki tenta vencer Yujiro para ganhar o amor de Emi; Yujiro mata Emi, e Baki jura vingança",
+   "ordem": 1,
+   "era": "era-infancia",
+   "participantes": [
+    "baki",
+    "yujiro",
+    "emi"
+   ],
+   "causas": [],
+   "gatilhos": [
+    "juramento-de-vinganca",
+    "pai-lendario-ausente",
+    "massacre-da-familia"
+   ],
+   "muda": [
+    {
+     "personagem": "emi",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-baki",
+    "wp-baki-personagens"
+   ]
+  },
+  {
+   "id": "ev-campeao",
+   "titulo": "Baki, adolescente, entra nas lutas ilegais e vira campeão da arena sob o Tokyo Dome, mantida por Tokugawa",
+   "ordem": 10,
+   "era": "era-grappler",
+   "participantes": [
+    "baki",
+    "tokugawa",
+    "hanayama",
+    "kosho",
+    "kureha"
+   ],
+   "causas": [
+    "ev-emi"
+   ],
+   "gatilhos": [
+    "torneio-de-artes-marciais",
+    "primeira-vitoria"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-baki",
+    "wp-baki-personagens"
+   ],
+   "arco": "arco-arena",
+   "lugar": "arena"
+  },
+  {
+   "id": "ev-max-1",
+   "titulo": "no Torneio Máximo, Baki vence Andreas Regan, Zulu e Kanji Igari",
+   "ordem": 11,
+   "era": "era-grappler",
+   "participantes": [
+    "baki",
+    "regan",
+    "zulu",
+    "igari"
+   ],
+   "causas": [
+    "ev-campeao"
+   ],
+   "gatilhos": [
+    "torneio"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-baki-personagens-arquivo"
+   ],
+   "arco": "arco-arena",
+   "lugar": "arena"
+  },
+  {
+   "id": "ev-max-shibukawa",
+   "titulo": "Goki Shibukawa vence Doppo Orochi, e depois Jack vence Shibukawa",
+   "ordem": 12,
+   "era": "era-grappler",
+   "participantes": [
+    "shibukawa",
+    "doppo",
+    "jack"
+   ],
+   "causas": [
+    "ev-campeao"
+   ],
+   "gatilhos": [
+    "torneio",
+    "derrota-esmagadora"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-baki-personagens-arquivo"
+   ],
+   "arco": "arco-arena",
+   "lugar": "arena"
+  },
+  {
+   "id": "ev-max-retsu",
+   "titulo": "Retsu Kaioh vence Katsumi Orochi; na semifinal, Baki vence Retsu",
+   "ordem": 13,
+   "era": "era-grappler",
+   "participantes": [
+    "retsu",
+    "katsumi",
+    "baki"
+   ],
+   "causas": [
+    "ev-max-1"
+   ],
+   "gatilhos": [
+    "torneio",
+    "rival-mais-forte"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-baki-personagens-arquivo"
+   ],
+   "arco": "arco-arena",
+   "lugar": "arena"
+  },
+  {
+   "id": "ev-max-final",
+   "titulo": "na final do Torneio Máximo, Baki vence o meio-irmão Jack, outro filho de Yujiro",
+   "ordem": 14,
+   "era": "era-grappler",
+   "participantes": [
+    "baki",
+    "jack"
+   ],
+   "causas": [
+    "ev-max-retsu",
+    "ev-max-shibukawa"
+   ],
+   "gatilhos": [
+    "duelo-decisivo",
+    "rivalidade-de-irmaos"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-baki",
+    "wp-baki-personagens-arquivo"
+   ],
+   "arco": "arco-arena",
+   "lugar": "arena"
+  },
+  {
+   "id": "ev-fuga",
+   "titulo": "cinco condenados à morte — Dorian, Hector Doyle, Sikorsky, Spec e o envenenador Ryuko Yanagi — fogem e vão a Tóquio para \"conhecer a derrota\"",
+   "ordem": 20,
+   "era": "era-baki",
+   "participantes": [
+    "dorian",
+    "doyle",
+    "sikorsky",
+    "spec",
+    "yanagi"
+   ],
+   "causas": [
+    "ev-max-final"
+   ],
+   "gatilhos": [
+    "monstro-solto",
+    "desafio-de-rival"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-baki"
+   ],
+   "arco": "arco-condenados",
+   "lugar": "toquio"
+  },
+  {
+   "id": "ev-dorian",
+   "titulo": "Dorian corta a mão de Doppo com um arame e depois explode parte do rosto dele; Retsu vence Dorian e o deixa incapacitado",
+   "ordem": 21,
+   "era": "era-baki",
+   "participantes": [
+    "dorian",
+    "doppo",
+    "retsu"
+   ],
+   "causas": [
+    "ev-fuga"
+   ],
+   "gatilhos": [
+    "perda-de-membro",
+    "duelo-decisivo"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-baki-personagens-arquivo",
+    "wp-baki-personagens"
+   ],
+   "arco": "arco-condenados",
+   "lugar": "toquio"
+  },
+  {
+   "id": "ev-spec",
+   "titulo": "Spec luta duas vezes com Hanayama; na segunda, tem a garganta arrancada e morre",
+   "ordem": 22,
+   "era": "era-baki",
+   "participantes": [
+    "spec",
+    "hanayama"
+   ],
+   "causas": [
+    "ev-fuga"
+   ],
+   "gatilhos": [
+    "duelo-decisivo"
+   ],
+   "muda": [
+    {
+     "personagem": "spec",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-baki-personagens-arquivo",
+    "wp-baki-personagens"
+   ],
+   "arco": "arco-condenados",
+   "lugar": "toquio"
+  },
+  {
+   "id": "ev-doyle",
+   "titulo": "Hector Doyle enfrenta Shinogi, Katsumi, Retsu e Doppo; Yanagi o cega, e Biscuit Oliva o captura",
+   "ordem": 23,
+   "era": "era-baki",
+   "participantes": [
+    "doyle",
+    "kosho",
+    "katsumi",
+    "retsu",
+    "doppo",
+    "yanagi",
+    "oliva"
+   ],
+   "causas": [
+    "ev-fuga"
+   ],
+   "gatilhos": [
+    "cacada",
+    "traicao-de-amigo"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-baki-personagens-arquivo",
+    "wp-baki-personagens"
+   ],
+   "arco": "arco-condenados",
+   "lugar": "toquio"
+  },
+  {
+   "id": "ev-sikorsky",
+   "titulo": "Gaia vence Sikorsky na arena e o obriga a desistir",
+   "ordem": 24,
+   "era": "era-baki",
+   "participantes": [
+    "gaia",
+    "sikorsky"
+   ],
+   "causas": [
+    "ev-fuga"
+   ],
+   "gatilhos": [
+    "duelo-decisivo"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-baki-personagens-arquivo",
+    "wp-baki-personagens"
+   ],
+   "arco": "arco-condenados",
+   "lugar": "arena"
+  },
+  {
+   "id": "ev-yanagi",
+   "titulo": "Yanagi envenena Baki; Izo Motobe o enfrenta e corta a mão venenosa dele",
+   "ordem": 25,
+   "era": "era-baki",
+   "participantes": [
+    "yanagi",
+    "baki",
+    "motobe"
+   ],
+   "causas": [
+    "ev-fuga"
+   ],
+   "gatilhos": [
+    "doenca-grave",
+    "perda-de-membro"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-baki-personagens-arquivo",
+    "wp-baki"
+   ],
+   "arco": "arco-condenados",
+   "lugar": "toquio"
+  },
+  {
+   "id": "ev-raitai",
+   "titulo": "envenenado, Baki vai à China para o Grande Raitai; Kaku Kaioh transforma o torneio em China contra Japão e EUA, e Yujiro vence Ryu Kaioh e empata com Kaku, que lhe dá o título de Kaioh",
+   "ordem": 26,
+   "era": "era-baki",
+   "participantes": [
+    "baki",
+    "kaku",
+    "yujiro",
+    "ryu-kaioh",
+    "ri-kaioh"
+   ],
+   "causas": [
+    "ev-yanagi"
+   ],
+   "gatilhos": [
+    "torneio-de-artes-marciais",
+    "reconhecido-por-alguem-proximo"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-baki",
+    "wp-baki-personagens-arquivo"
+   ],
+   "arco": "arco-condenados",
+   "lugar": "china"
+  },
+  {
+   "id": "ev-alai",
+   "titulo": "Mohammad Alai Jr. desafia Baki por causa de Kozue; Baki pede revanche ao pai, e Yujiro diz que ele já serve como presa",
+   "ordem": 27,
+   "era": "era-baki",
+   "participantes": [
+    "alai-jr",
+    "baki",
+    "kozue",
+    "yujiro",
+    "alai"
+   ],
+   "causas": [
+    "ev-raitai"
+   ],
+   "gatilhos": [
+    "competicao-de-amor",
+    "desafio-de-rival"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-baki"
+   ],
+   "arco": "arco-ogro",
+   "lugar": "toquio"
+  },
+  {
+   "id": "ev-bosch",
+   "titulo": "Baki sequestra George W. Bosch para entrar na prisão do Arizona, onde está Biscuit Oliva, e conhece Jun Guevara",
+   "ordem": 30,
+   "era": "era-hanma",
+   "participantes": [
+    "baki",
+    "bosch",
+    "oliva",
+    "guevara"
+   ],
+   "causas": [
+    "ev-alai"
+   ],
+   "gatilhos": [
+    "sequestro",
+    "missao-de-infiltracao"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-baki"
+   ],
+   "arco": "arco-ogro",
+   "lugar": "prisao-arizona"
+  },
+  {
+   "id": "ev-oliva-guevara",
+   "titulo": "Oliva vence Jun Guevara na prisão do Arizona; depois ele e Baki lutam",
+   "ordem": 31,
+   "era": "era-hanma",
+   "participantes": [
+    "oliva",
+    "guevara",
+    "baki"
+   ],
+   "causas": [
+    "ev-bosch"
+   ],
+   "gatilhos": [
+    "duelo-decisivo"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-baki-personagens-arquivo"
+   ],
+   "arco": "arco-ogro",
+   "lugar": "prisao-arizona"
+  },
+  {
+   "id": "ev-pickle",
+   "titulo": "Pickle, homem do Jurássico revivido, começa a comer quem derrota; ele arranca parte da mandíbula de Jack, toma o braço direito de Katsumi e a perna de Retsu",
+   "ordem": 32,
+   "era": "era-hanma",
+   "participantes": [
+    "pickle",
+    "jack",
+    "katsumi",
+    "retsu",
+    "payne"
+   ],
+   "causas": [
+    "ev-oliva-guevara"
+   ],
+   "gatilhos": [
+    "monstro-solto",
+    "perda-de-membro",
+    "criatura-lendaria"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-baki",
+    "wp-baki-personagens-arquivo",
+    "wp-baki-personagens"
+   ],
+   "arco": "arco-ogro",
+   "lugar": "arena"
+  },
+  {
+   "id": "ev-pai-filho",
+   "titulo": "Baki e Yujiro lutam a noite inteira em Shinjuku; a luta termina empatada, com respeito mútuo",
+   "ordem": 33,
+   "era": "era-hanma",
+   "participantes": [
+    "baki",
+    "yujiro",
+    "yuichiro"
+   ],
+   "causas": [
+    "ev-pickle",
+    "ev-emi"
+   ],
+   "gatilhos": [
+    "duelo-decisivo",
+    "reconciliacao",
+    "pai-ausente"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-baki",
+    "wp-baki-personagens",
+    "wp-baki-personagens-arquivo"
+   ],
+   "arco": "arco-ogro",
+   "lugar": "shinjuku"
+  },
+  {
+   "id": "ev-musashi",
+   "titulo": "depois da luta de pai e filho, o tédio toma conta; Tokugawa clona Musashi Miyamoto de tecido da espinha, e a irmã Sabuko põe a alma dele no clone",
+   "ordem": 40,
+   "era": "era-dou",
+   "participantes": [
+    "tokugawa",
+    "sabuko",
+    "musashi"
+   ],
+   "causas": [
+    "ev-pai-filho"
+   ],
+   "gatilhos": [
+    "projeto-secreto",
+    "renascer-com-memorias"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-baki",
+    "anibase-musashi",
+    "cinemaholic-baki-dou"
+   ],
+   "arco": "arco-musashi",
+   "lugar": "laboratorio"
+  },
+  {
+   "id": "ev-retsu",
+   "titulo": "Musashi mata Retsu Kaioh, e Tokugawa começa a questionar o que fez",
+   "ordem": 41,
+   "era": "era-dou",
+   "participantes": [
+    "musashi",
+    "retsu",
+    "tokugawa"
+   ],
+   "causas": [
+    "ev-musashi"
+   ],
+   "gatilhos": [
+    "morte-de-amigo",
+    "culpa-por-morte"
+   ],
+   "muda": [
+    {
+     "personagem": "retsu",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "cinemaholic-retsu"
+   ],
+   "arco": "arco-musashi",
+   "lugar": "arena"
+  },
+  {
+   "id": "ev-musashi-fim",
+   "titulo": "Baki enfrenta Musashi; depois, Sabuko liberta a alma dele, e o corpo do clone fica guardado no laboratório",
+   "ordem": 42,
+   "era": "era-dou",
+   "participantes": [
+    "baki",
+    "musashi",
+    "sabuko",
+    "motobe"
+   ],
+   "causas": [
+    "ev-retsu"
+   ],
+   "gatilhos": [
+    "duelo-decisivo",
+    "morte-e-mundo-espiritual"
+   ],
+   "muda": [
+    {
+     "personagem": "musashi",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "observatorio-baki-dou",
+    "fandom-baki-musashi"
+   ],
+   "arco": "arco-musashi",
+   "lugar": "laboratorio"
+  },
+  {
+   "id": "ev-sukune",
+   "titulo": "Nomi no Sukune II, descendente do fundador do sumô, entra na arena; o ex-yokozuna Kinryuzan recruta lutadores de sumô contra Baki e os veteranos",
+   "ordem": 50,
+   "era": "era-bakidou",
+   "participantes": [
+    "sukune",
+    "kinryuzan",
+    "baki"
+   ],
+   "causas": [
+    "ev-musashi-fim"
+   ],
+   "gatilhos": [
+    "desafio-de-rival",
+    "estrangeiro-chega"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-baki"
+   ],
+   "arco": "arco-musashi",
+   "lugar": "arena"
+  },
+  {
+   "id": "ev-rahen",
+   "titulo": "Jack Hanma desafia quase todo o elenco, cria a própria arte, o Goudou, e busca a revanche com Pickle",
+   "ordem": 51,
+   "era": "era-bakidou",
+   "participantes": [
+    "jack",
+    "pickle"
+   ],
+   "causas": [
+    "ev-sukune",
+    "ev-pickle"
+   ],
+   "gatilhos": [
+    "sonho-de-ser-o-maior",
+    "desafio-de-rival"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-baki"
+   ],
+   "arco": "arco-musashi",
+   "lugar": "arena"
+  }
+ ]
+}

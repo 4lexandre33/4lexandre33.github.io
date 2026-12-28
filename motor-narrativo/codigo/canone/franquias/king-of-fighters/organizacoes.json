@@ -1,0 +1,151 @@
+{
+ "organizacoes": [
+  {
+   "id": "time-japao",
+   "nome": "Time Japão",
+   "lideres": [
+    "kyo"
+   ],
+   "fontes": [
+    "tvt-kof-resumo"
+   ]
+  },
+  {
+   "id": "kusanagi",
+   "nome": "clã Kusanagi",
+   "lideres": [
+    "saisyu"
+   ],
+   "fontes": [
+    "wp-kof-personagens"
+   ]
+  },
+  {
+   "id": "yagami",
+   "nome": "clã Yagami",
+   "lideres": [
+    "iori"
+   ],
+   "fontes": [
+    "wp-kof-personagens"
+   ]
+  },
+  {
+   "id": "yata",
+   "nome": "clã Yata (Kagura)",
+   "lideres": [
+    "chizuru"
+   ],
+   "fontes": [
+    "wp-kof-personagens"
+   ]
+  },
+  {
+   "id": "reis-celestiais",
+   "nome": "Quatro Reis Celestiais de Orochi",
+   "lideres": [
+    "goenitz"
+   ],
+   "fontes": [
+    "wp-kof-personagens"
+   ]
+  },
+  {
+   "id": "nests",
+   "nome": "NESTS",
+   "fontes": [
+    "tvt-kof-resumo"
+   ]
+  },
+  {
+   "id": "ikari",
+   "nome": "Ikari Warriors",
+   "lideres": [
+    "heidern"
+   ],
+   "fontes": [
+    "wp-kof-personagens"
+   ]
+  },
+  {
+   "id": "psycho-soldier",
+   "nome": "Psycho Soldier",
+   "lideres": [
+    "chin"
+   ],
+   "fontes": [
+    "wp-kof-personagens"
+   ]
+  },
+  {
+   "id": "those-past",
+   "nome": "Those From the Past",
+   "lideres": [
+    "saiki"
+   ],
+   "fontes": [
+    "tvt-kof-resumo"
+   ]
+  },
+  {
+   "id": "hizoku",
+   "nome": "Hizoku",
+   "lideres": [
+    "ron"
+   ],
+   "fontes": [
+    "wp-kof-personagens"
+   ]
+  },
+  {
+   "id": "time-heroi",
+   "nome": "Time Herói",
+   "lideres": [
+    "shun-ei"
+   ],
+   "fontes": [
+    "wp-kof-xv"
+   ]
+  },
+  {
+   "id": "time-rival",
+   "nome": "Time Rival",
+   "lideres": [
+    "isla"
+   ],
+   "fontes": [
+    "tvt-kof-xv"
+   ]
+  },
+  {
+   "id": "time-sagrado",
+   "nome": "Time dos Tesouros Sagrados",
+   "lideres": [
+    "chizuru"
+   ],
+   "fontes": [
+    "wp-kof-xv"
+   ]
+  },
+  {
+   "id": "fatal-fury-t",
+   "nome": "Time Fatal Fury",
+   "lideres": [
+    "terry"
+   ],
+   "fontes": [
+    "tvt-kof-resumo"
+   ]
+  },
+  {
+   "id": "art-of-fighting-t",
+   "nome": "Time Art of Fighting",
+   "lideres": [
+    "ryo"
+   ],
+   "fontes": [
+    "tvt-kof-resumo"
+   ]
+  }
+ ]
+}

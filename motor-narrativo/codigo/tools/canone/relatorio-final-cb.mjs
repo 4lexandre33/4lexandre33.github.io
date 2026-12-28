@@ -2,7 +2,7 @@
 // (canone/franquias, o verificador de consistência, os catálogos do CB e o registro da auditoria). Nenhum número escrito à mão:
 // o teste regenera o texto e compara com o arquivo. Uso: node tools/canone/relatorio-final-cb.mjs
 import { writeFileSync, readFileSync, existsSync, readdirSync } from 'node:fs';
-import { listarFranquias, carregarFranquia, franquiasCA, RAIZ } from './lib-canone.mjs';
+import { carregarFranquia, franquiasCA, franquiasCB, RAIZ } from './lib-canone.mjs';
 import { coberturaFranquia, listaDe } from '../../engine/src/canone-base.js';
 import { consistenciaDaBase } from './consistencia.mjs';
 
@@ -19,7 +19,7 @@ export function minimosCB() {
 /** Texto do relatório (Markdown), a partir dos dados atuais. */
 export function relatorioFinalCB() {
   const FONTE = ler('docs/desenvolvimento/fontes/Grafo-Canone-Expansao.json'); const minimo = minimosCB(); const ca = new Set(franquiasCA());
-  const ids = listarFranquias(); const linhas = ids.map((id) => { const F = carregarFranquia(id); return { id, F, nova: !ca.has(id), c: coberturaFranquia(F, { personagensMinimos: minimo[id] ?? 20 }) }; });
+  const ids = [...franquiasCA(), ...franquiasCB()].sort(); /* escopo do programa CB; programas seguintes têm relatório próprio */ const linhas = ids.map((id) => { const F = carregarFranquia(id); return { id, F, nova: !ca.has(id), c: coberturaFranquia(F, { personagensMinimos: minimo[id] ?? 20 }) }; });
   const soma = (m, L = linhas) => L.reduce((s, { F }) => s + listaDe(F, m).length, 0);
   const fontes = linhas.reduce((s, { F }) => s + (F.franquia.fontes || []).length, 0);
   const cons = consistenciaDaBase(ids);
@@ -29,7 +29,7 @@ export function relatorioFinalCB() {
   const matriz = existsSync(RAIZ + 'canone/crossover/compatibilidade-cb.json') ? ler('canone/crossover/compatibilidade-cb.json') : null;
   const novas = linhas.filter((l) => l.nova); const conta = (L, n) => L.filter((l) => (n === 'C' ? !l.c.C.semCatalogo && l.c.C.ok : l.c[n].ok)).length;
   const md = ['# Relatório final do programa CB (expansão da base canônica e regras do mundo)', '',
-    `Gerado por \`tools/canone/relatorio-final-cb.mjs\` a partir dos dados. Franquias na base: ${ids.length} (${novas.length} do programa CB e ${ids.length - novas.length} do programa CA); franquias pedidas pelo CB: ${FONTE.franquias.length}.`, '',
+    `Gerado por \`tools/canone/relatorio-final-cb.mjs\` a partir dos dados. Franquias dos programas CA e CB: ${ids.length} (${novas.length} do programa CB e ${ids.length - novas.length} do programa CA); franquias pedidas pelo CB: ${FONTE.franquias.length}.`, '',
     `Níveis em toda a base: A ${conta(linhas, 'A')}, B ${conta(linhas, 'B')}, C ${conta(linhas, 'C')} de ${linhas.filter((l) => !l.c.C.semCatalogo).length} com catálogo, R (12 regras do mundo) ${conta(linhas, 'R')}. Só nas franquias do CB: A ${conta(novas, 'A')}, B ${conta(novas, 'B')}, R ${conta(novas, 'R')} de ${novas.length}.`, '',
     `Totais: ${soma('personagens')} personagens, ${soma('eventos')} eventos, ${soma('arcos')} arcos, ${soma('glossario')} termos de glossário, ${soma('regras')} respostas de regras do mundo, ${soma('entradas')} modos de entrada e ${fontes} fontes citadas. Nas franquias do CB: ${soma('personagens', novas)} personagens e ${soma('eventos', novas)} eventos.`, '',
     `Consistência temporal e de estado (\`tools/canone/consistencia.mjs\`): ${cons.total} contradições em ${cons.franquias.length} franquias.`, '',

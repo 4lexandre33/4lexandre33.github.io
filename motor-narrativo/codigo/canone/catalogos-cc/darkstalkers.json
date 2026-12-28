@@ -1,0 +1,532 @@
+{
+ "formato": 1,
+ "descricao": "jogos de Darkstalkers com enredo, as casas nobres e as classes do Makai, as espécies do elenco e as adaptações",
+ "fontes": [
+  {
+   "id": "wp-darkstalkers",
+   "titulo": "Darkstalkers — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Darkstalkers"
+  },
+  {
+   "id": "sw-darkstalkers-historia",
+   "titulo": "Darkstalkers/Plot — StrategyWiki",
+   "url": "https://strategywiki.org/wiki/Darkstalkers/Plot"
+  },
+  {
+   "id": "hg101-darkstalkers",
+   "titulo": "Darkstalkers (Introduction / Characters) — Hardcore Gaming 101",
+   "url": "https://www.hardcoregaming101.net/darkstalkers-introduction-characters/"
+  },
+  {
+   "id": "hg101-vampire-savior",
+   "titulo": "Vampire Savior — Hardcore Gaming 101",
+   "url": "https://www.hardcoregaming101.net/vampire-savior/"
+  },
+  {
+   "id": "tvt-darkstalkers-outros",
+   "titulo": "Darkstalkers Other Characters — TV Tropes",
+   "url": "https://tvtropes.org/pmwiki/pmwiki.php/Characters/DarkstalkersOtherCharacters"
+  },
+  {
+   "id": "ww-darkstalkers-3",
+   "titulo": "Darkstalkers 3 — Wikiwand (Wikipedia)",
+   "url": "https://wikiwand.com/en/Darkstalkers_3"
+  }
+ ],
+ "jogos": [
+  {
+   "titulo": "Darkstalkers: The Night Warriors (Vampire)",
+   "ano": 1994,
+   "ordemHistoria": 1,
+   "enredo": [
+    "ev-fusao",
+    "ev-torneio",
+    "ev-pyron",
+    "ev-huitzil",
+    "ev-donovan"
+   ],
+   "elenco": [
+    "Demitri Maximoff",
+    "Morrigan Aensland",
+    "Jon Talbain (Gallon)",
+    "Felicia",
+    "Victor von Gerdenheim",
+    "Bishamon",
+    "Lord Raptor (Zabel Zarock)",
+    "Rikuo (Aulbath)",
+    "Sasquatch",
+    "Anakaris",
+    "Pyron",
+    "Huitzil (Phobos)",
+    "Donovan Baine",
+    "Anita"
+   ],
+   "fontes": [
+    "wp-darkstalkers",
+    "hg101-darkstalkers"
+   ]
+  },
+  {
+   "titulo": "Night Warriors: Darkstalkers' Revenge (Vampire Hunter)",
+   "ano": 1995,
+   "ordemHistoria": 2,
+   "enredo": [
+    "ev-hsien-ko",
+    "ev-raptor"
+   ],
+   "elenco": [
+    "Hsien-Ko (Lei-Lei)",
+    "Lin-Lin",
+    "Lord Raptor (Zabel Zarock)",
+    "Ozom",
+    "Le Malta"
+   ],
+   "fontes": [
+    "wp-darkstalkers",
+    "hg101-darkstalkers"
+   ]
+  },
+  {
+   "titulo": "Vampire Savior (Darkstalkers 3) e as versões Hunter 2 e Savior 2",
+   "ano": 1997,
+   "ordemHistoria": 3,
+   "enredo": [
+    "ev-belial-morre",
+    "ev-ozom",
+    "ev-jedah-volta",
+    "ev-majigen",
+    "ev-lilith-solta",
+    "ev-qbee",
+    "ev-victor",
+    "ev-hannya",
+    "ev-cecil",
+    "ev-morrigan-lilith"
+   ],
+   "elenco": [
+    "Belial Aensland",
+    "Morrigan Aensland",
+    "Ozom",
+    "Jedah Dohma",
+    "Demitri Maximoff",
+    "Felicia",
+    "Jon Talbain (Gallon)",
+    "Lilith Aensland",
+    "Q-Bee",
+    "Victor von Gerdenheim",
+    "Emily",
+    "Bishamon",
+    "Hannya",
+    "Huitzil (Phobos)",
+    "Cecil"
+   ],
+   "fontes": [
+    "wp-darkstalkers",
+    "hg101-darkstalkers"
+   ]
+  }
+ ],
+ "altosNobres": [
+  {
+   "casa": "família Aensland",
+   "lider": "belial",
+   "fontes": [
+    "sw-darkstalkers-historia"
+   ]
+  },
+  {
+   "casa": "família Voshtal",
+   "lider": "galnan",
+   "fontes": [
+    "sw-darkstalkers-historia"
+   ]
+  },
+  {
+   "casa": "família Dohma",
+   "lider": "jedah",
+   "fontes": [
+    "sw-darkstalkers-historia"
+   ]
+  }
+ ],
+ "familiasNobres": [
+  {
+   "casa": "família Maximoff",
+   "lider": "demitri",
+   "fontes": [
+    "sw-darkstalkers-historia"
+   ]
+  },
+  {
+   "casa": "família Lepe",
+   "lider": "persimmon",
+   "fontes": [
+    "sw-darkstalkers-historia"
+   ]
+  },
+  {
+   "casa": "família Hartland",
+   "lider": "gregorio",
+   "fontes": [
+    "sw-darkstalkers-historia"
+   ]
+  },
+  {
+   "casa": "família Kreutz",
+   "lider": "xell",
+   "fontes": [
+    "sw-darkstalkers-historia"
+   ]
+  },
+  {
+   "casa": "família Drey",
+   "lider": "taurus",
+   "fontes": [
+    "sw-darkstalkers-historia"
+   ]
+  },
+  {
+   "casa": "família Gilman",
+   "lider": "sierra",
+   "fontes": [
+    "sw-darkstalkers-historia"
+   ]
+  },
+  {
+   "casa": "família Funechika",
+   "lider": "ed-funechika",
+   "fontes": [
+    "sw-darkstalkers-historia"
+   ]
+  }
+ ],
+ "classes": [
+  {
+   "classe": "S+",
+   "fontes": [
+    "sw-darkstalkers-historia"
+   ]
+  },
+  {
+   "classe": "S",
+   "fontes": [
+    "sw-darkstalkers-historia"
+   ]
+  },
+  {
+   "classe": "A",
+   "fontes": [
+    "sw-darkstalkers-historia"
+   ]
+  },
+  {
+   "classe": "B+",
+   "fontes": [
+    "sw-darkstalkers-historia"
+   ]
+  },
+  {
+   "classe": "B",
+   "fontes": [
+    "sw-darkstalkers-historia"
+   ]
+  },
+  {
+   "classe": "C",
+   "fontes": [
+    "sw-darkstalkers-historia"
+   ]
+  },
+  {
+   "classe": "D",
+   "fontes": [
+    "sw-darkstalkers-historia"
+   ]
+  }
+ ],
+ "especies": [
+  {
+   "id": "humano",
+   "nome": "humano",
+   "personagens": [
+    "Mejina",
+    "Schloss von Gerdenheim",
+    "Bishamon",
+    "Le Malta",
+    "Cecil",
+    "Anita",
+    "Lin-Lin",
+    "B.B. Hood (Bulleta)"
+   ],
+   "fontes": [
+    "wp-darkstalkers",
+    "hg101-darkstalkers"
+   ]
+  },
+  {
+   "id": "vampiro",
+   "nome": "vampiro",
+   "personagens": [
+    "Demitri Maximoff"
+   ],
+   "fontes": [
+    "wp-darkstalkers",
+    "hg101-darkstalkers"
+   ]
+  },
+  {
+   "id": "sucubo",
+   "nome": "súcubo",
+   "personagens": [
+    "Morrigan Aensland",
+    "Lilith Aensland"
+   ],
+   "fontes": [
+    "wp-darkstalkers",
+    "hg101-darkstalkers"
+   ]
+  },
+  {
+   "id": "lobisomem",
+   "nome": "lobisomem",
+   "personagens": [
+    "Jon Talbain (Gallon)"
+   ],
+   "fontes": [
+    "wp-darkstalkers",
+    "hg101-darkstalkers"
+   ]
+  },
+  {
+   "id": "zumbi",
+   "nome": "zumbi",
+   "personagens": [
+    "Lord Raptor (Zabel Zarock)"
+   ],
+   "fontes": [
+    "wp-darkstalkers",
+    "hg101-darkstalkers"
+   ]
+  },
+  {
+   "id": "mumia",
+   "nome": "múmia",
+   "personagens": [
+    "Anakaris"
+   ],
+   "fontes": [
+    "wp-darkstalkers",
+    "hg101-darkstalkers"
+   ]
+  },
+  {
+   "id": "jiangshi",
+   "nome": "jiangshi",
+   "personagens": [
+    "Hsien-Ko (Lei-Lei)"
+   ],
+   "fontes": [
+    "wp-darkstalkers",
+    "hg101-darkstalkers"
+   ]
+  },
+  {
+   "id": "homem-gato",
+   "nome": "mulher-gato",
+   "personagens": [
+    "Felicia"
+   ],
+   "fontes": [
+    "wp-darkstalkers",
+    "hg101-darkstalkers"
+   ]
+  },
+  {
+   "id": "tritao",
+   "nome": "tritão",
+   "personagens": [
+    "Rikuo (Aulbath)"
+   ],
+   "fontes": [
+    "wp-darkstalkers",
+    "hg101-darkstalkers"
+   ]
+  },
+  {
+   "id": "yeti",
+   "nome": "yeti",
+   "personagens": [
+    "Sasquatch"
+   ],
+   "fontes": [
+    "wp-darkstalkers",
+    "hg101-darkstalkers"
+   ]
+  },
+  {
+   "id": "criatura-artificial",
+   "nome": "criatura artificial",
+   "personagens": [
+    "Victor von Gerdenheim",
+    "Emily"
+   ],
+   "fontes": [
+    "wp-darkstalkers",
+    "hg101-darkstalkers"
+   ]
+  },
+  {
+   "id": "dampiro",
+   "nome": "dampiro",
+   "personagens": [
+    "Donovan Baine",
+    "Dee"
+   ],
+   "fontes": [
+    "wp-darkstalkers",
+    "hg101-darkstalkers"
+   ]
+  },
+  {
+   "id": "robo",
+   "nome": "guardião robótico",
+   "personagens": [
+    "Huitzil (Phobos)"
+   ],
+   "fontes": [
+    "wp-darkstalkers",
+    "hg101-darkstalkers"
+   ]
+  },
+  {
+   "id": "alienigena",
+   "nome": "ser de fogo cósmico",
+   "personagens": [
+    "Pyron"
+   ],
+   "fontes": [
+    "wp-darkstalkers",
+    "hg101-darkstalkers"
+   ]
+  },
+  {
+   "id": "demonio-nobre",
+   "nome": "demônio nobre",
+   "personagens": [
+    "Belial Aensland",
+    "Jedah Dohma",
+    "Galnan Voshtal",
+    "Ozom",
+    "Persimmon de Lepe",
+    "Gregorio Hartland",
+    "Xell Kreutz",
+    "Taurus Drey",
+    "Sierra do Gilman",
+    "Ed Funechika",
+    "Zeruru Aensland",
+    "Hannya"
+   ],
+   "fontes": [
+    "wp-darkstalkers",
+    "hg101-darkstalkers"
+   ]
+  },
+  {
+   "id": "abelha-das-almas",
+   "nome": "abelha das almas",
+   "personagens": [
+    "Q-Bee"
+   ],
+   "fontes": [
+    "wp-darkstalkers",
+    "hg101-darkstalkers"
+   ]
+  }
+ ],
+ "regrasDoMundo": [
+  {
+   "pergunta": "especies",
+   "resposta": "vampiros, súcubos, lobisomens, zumbis, múmias, jiangshi, mulher-gato, tritão, yeti, criaturas artificiais, robôs, abelhas das almas e um ser de fogo cósmico",
+   "fontes": [
+    "wp-darkstalkers",
+    "hg101-darkstalkers"
+   ]
+  },
+  {
+   "pergunta": "fonte-do-poder",
+   "resposta": "a natureza demoníaca e as almas: a força de cada criatura vem da espécie e é medida por classes, dos altos nobres às feras",
+   "fontes": [
+    "sw-darkstalkers-historia",
+    "wp-darkstalkers"
+   ]
+  },
+  {
+   "pergunta": "tempo-e-dimensoes",
+   "resposta": "o Makai e a Terra se fundem; Jedah cria a dimensão de bolso Majigen; o portão de Gilala Gila liga os mundos",
+   "fontes": [
+    "wp-darkstalkers",
+    "ww-darkstalkers-3",
+    "sw-darkstalkers-historia"
+   ]
+  }
+ ],
+ "adaptacoes": [
+  {
+   "titulo": "Vampire: Darkstalkers Collection (com Dee)",
+   "tipo": "jogo",
+   "anos": "2005",
+   "cont": "colecao",
+   "canonicidade": "secundaria",
+   "eventosProprios": [
+    "ev-dee"
+   ]
+  },
+  {
+   "titulo": "Night Warriors: Darkstalkers' Revenge (OVA)",
+   "tipo": "anime",
+   "anos": "1997–1998",
+   "cont": "ova",
+   "canonicidade": "secundaria",
+   "eventosProprios": [],
+   "semDivergencia": {
+    "fonte": "wp-darkstalkers",
+    "nota": "a fonte diz que o OVA é fiel aos dois primeiros jogos"
+   }
+  },
+  {
+   "titulo": "Darkstalkers (série animada dos EUA)",
+   "tipo": "animacao",
+   "anos": "1995",
+   "cont": "serie-eua",
+   "canonicidade": "secundaria",
+   "eventosProprios": [],
+   "semDivergencia": {
+    "fonte": "wp-darkstalkers",
+    "nota": "a fonte diz que a série largou a história dos jogos por um enredo simples de bem contra o mal, sem eventos detalhados"
+   }
+  },
+  {
+   "titulo": "Darkstalkers (mangá de Run Ishida)",
+   "tipo": "manga",
+   "anos": "1996",
+   "cont": "manga",
+   "canonicidade": "secundaria",
+   "eventosProprios": [],
+   "semDivergencia": {
+    "fonte": "wp-darkstalkers",
+    "nota": "a fonte só registra a publicação"
+   }
+  },
+  {
+   "titulo": "Darkstalkers (quadrinhos da UDON)",
+   "tipo": "quadrinho",
+   "anos": null,
+   "cont": "udon",
+   "canonicidade": "secundaria",
+   "eventosProprios": [],
+   "semDivergencia": {
+    "fonte": "wp-darkstalkers",
+    "nota": "a fonte só registra a publicação"
+   }
+  }
+ ]
+}

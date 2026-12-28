@@ -1,6 +1,6 @@
 # Relatório final do programa CB (expansão da base canônica e regras do mundo)
 
-Gerado por `tools/canone/relatorio-final-cb.mjs` a partir dos dados. Franquias na base: 92 (52 do programa CB e 40 do programa CA); franquias pedidas pelo CB: 52.
+Gerado por `tools/canone/relatorio-final-cb.mjs` a partir dos dados. Franquias dos programas CA e CB: 92 (52 do programa CB e 40 do programa CA); franquias pedidas pelo CB: 52.
 
 Níveis em toda a base: A 92, B 92, C 1 de 1 com catálogo, R (12 regras do mundo) 92. Só nas franquias do CB: A 52, B 52, R 52 de 52.
 

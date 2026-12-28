@@ -1,0 +1,78 @@
+{
+ "organizacoes": [
+  {
+   "id": "hanma",
+   "nome": "família Hanma",
+   "lideres": [
+    "yujiro"
+   ],
+   "fontes": [
+    "wp-baki-personagens"
+   ]
+  },
+  {
+   "id": "shinshinkai",
+   "nome": "Shinshinkai",
+   "lideres": [
+    "doppo"
+   ],
+   "fontes": [
+    "wp-baki-personagens"
+   ]
+  },
+  {
+   "id": "kaioh",
+   "nome": "Kaioh (Reis do Mar)",
+   "lideres": [
+    "kaku"
+   ],
+   "fontes": [
+    "wp-baki-personagens"
+   ]
+  },
+  {
+   "id": "condenados",
+   "nome": "os cinco condenados",
+   "fontes": [
+    "wp-baki"
+   ]
+  },
+  {
+   "id": "arena-tokugawa",
+   "nome": "arena de Tokugawa",
+   "lideres": [
+    "tokugawa"
+   ],
+   "fontes": [
+    "wp-baki"
+   ]
+  },
+  {
+   "id": "brigada",
+   "nome": "1ª Brigada Aerotransportada",
+   "lideres": [
+    "gaia"
+   ],
+   "fontes": [
+    "wp-baki-personagens"
+   ]
+  },
+  {
+   "id": "hanayama-gumi",
+   "nome": "yakuza de Hanayama",
+   "lideres": [
+    "hanayama"
+   ],
+   "fontes": [
+    "wp-baki-personagens"
+   ]
+  },
+  {
+   "id": "shinogi",
+   "nome": "irmãos Shinogi",
+   "fontes": [
+    "wp-baki-personagens"
+   ]
+  }
+ ]
+}

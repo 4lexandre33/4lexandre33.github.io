@@ -1,6 +1,6 @@
 # Cobertura da base canônica
 
-Gerado por `tools/canone/cobertura.mjs` a partir de `canone/franquias/`. Franquias com dados: 92 de 40.
+Gerado por `tools/canone/cobertura.mjs` a partir de `canone/franquias/`. Franquias com dados: 97 de 40.
 
 Níveis: **A** núcleo (o mínimo para a franquia ser usável), **B** aprofundado (elenco nomeado, eventos por arco, continuidades secundárias, glossário), **C** exaustivo (catálogos contados contra a fonte).
 
@@ -8,6 +8,7 @@ Níveis: **A** núcleo (o mínimo para a franquia ser usável), **B** aprofundad
 |---|---|---|---|---|---|---|
 | Akame ga Kill! | completo | completo | — | 45 | 25 | 4 |
 | Astra Lost in Space | completo | completo | — | 17 | 32 | 5 |
+| Baki | completo | completo | — | 67 | 23 | 4 |
 | Basilisk (Kōga Ninpō Chō) | completo | completo | — | 31 | 28 | 3 |
 | Berserk | completo | completo | — | 79 | 35 | 5 |
 | Black Clover | completo | completo | — | 143 | 28 | 4 |
@@ -17,6 +18,7 @@ Níveis: **A** núcleo (o mínimo para a franquia ser usável), **B** aprofundad
 | Chobits | completo | completo | — | 17 | 19 | 3 |
 | Code Geass | completo | completo | — | 75 | 40 | 6 |
 | Cowboy Bebop | completo | completo | — | 52 | 33 | 4 |
+| Darkstalkers | completo | completo | — | 37 | 25 | 3 |
 | DC (quadrinhos) | completo | completo | — | 98 | 49 | 5 |
 | DC em animação | completo | completo | — | 62 | 26 | 4 |
 | DC nos filmes (DCEU, DCU e outros) | completo | completo | — | 81 | 28 | 4 |
@@ -72,6 +74,8 @@ Níveis: **A** núcleo (o mínimo para a franquia ser usável), **B** aprofundad
 | Kamen Rider Zero-One | completo | completo | — | 20 | 9 | 1 |
 | Kamen Rider ZEZTZ | 13/14 | completo | — | 18 | 9 | 1 |
 | Kamen Rider Zi-O | completo | completo | — | 21 | 9 | 1 |
+| Kenichi: O Discípulo Mais Forte da História | completo | completo | — | 72 | 25 | 3 |
+| The King of Fighters | completo | completo | — | 93 | 29 | 4 |
 | Lord of the Mysteries | completo | completo | — | 88 | 19 | 3 |
 | Magi: The Labyrinth of Magic e Adventure of Sinbad | completo | completo | — | 93 | 48 | 7 |
 | Marvel (quadrinhos) | completo | completo | — | 135 | 45 | 5 |
@@ -94,6 +98,7 @@ Níveis: **A** núcleo (o mínimo para a franquia ser usável), **B** aprofundad
 | Sakamoto Days | completo | completo | — | 64 | 25 | 4 |
 | Sekirei | completo | completo | — | 65 | 31 | 5 |
 | Spy x Family | completo | completo | — | 51 | 36 | 6 |
+| Street Fighter | completo | completo | — | 93 | 40 | 3 |
 | Toriko | completo | completo | — | 57 | 20 | 3 |
 | Yu-Gi-Oh! | completo | completo | — | 152 | 64 | 8 |
 | Yu Yu Hakusho | completo | completo | — | 77 | 52 | 7 |

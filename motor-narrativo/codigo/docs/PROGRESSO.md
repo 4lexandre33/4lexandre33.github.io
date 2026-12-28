@@ -4,6 +4,10 @@
 
 Às vezes o motor escrevia frases certinhas na gramática e estranhas no sentido: alguém "tateando os telhados", alguém que desistia de um gesto porque "os telhados pingaram", alguém que "pisava no tapete sem que ninguém mandasse". Agora essas frases são barradas antes de entrar no livro, e o motor escreve outra no lugar. A avaliação automática não mudou de forma clara, porque ela mede a forma do texto, e o problema aqui era de sentido.
 
+## 2026-12-28 · v5.94.0 · Programa CC: Street Fighter, KOF, Darkstalkers, Kenichi e Baki
+
+Entraram na base os cinco universos pedidos, cada um com jogos, animes, mangás e filmes, as regras do mundo e as linhas do tempo. Em Street Fighter, a história segue a ordem interna dos jogos (Alpha antes de II; IV e V antes de III). A base tem agora 97 franquias, e o crossover funciona entre todas elas.
+
 ## 2026-12-27 · v5.93.0 · Programa CB concluído
 
 As 166 tarefas do programa CB estão concluídas. Entraram os catálogos: a linha do tempo da Library of Ohara, o mangá de toda franquia, as Terras e os filmes de Marvel e DC, os Riders de cada série, e os sistemas de Harry Potter, Mushoku Tensei, Guilty Gear, Matrix, Blade & Soul e Cowboy Bebop. A matriz de crossover agora cobre as 92 franquias e explica cada conversão pelas regras do mundo. Uma auditoria por revisores separados conferiu 196 afirmações, e as que não batiam com a fonte foram corrigidas.
