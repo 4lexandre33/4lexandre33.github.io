@@ -1,0 +1,102 @@
+{
+ "formato": 1,
+ "fontes": [
+  {
+   "id": "wp-burn-up",
+   "titulo": "Burn Up! — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Burn_Up!"
+  },
+  {
+   "id": "wp-burn-up-w",
+   "titulo": "Burn-Up W — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Burn-Up_W"
+  },
+  {
+   "id": "wp-burn-up-excess",
+   "titulo": "Burn-Up Excess — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Burn-Up_Excess"
+  },
+  {
+   "id": "wp-burn-up-scramble",
+   "titulo": "Burn-Up Scramble — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Burn-Up_Scramble"
+  },
+  {
+   "id": "ann-burn-up",
+   "titulo": "Burn Up W e Burn Up Excess — Anime News Network",
+   "url": "https://www.animenewsnetwork.com/encyclopedia/anime.php?id=532"
+  }
+ ],
+ "obras": [
+  {
+   "id": "ova-1991",
+   "titulo": "Burn Up! (OVA)",
+   "tipo": "ova",
+   "anos": "1991",
+   "cont": "w"
+  },
+  {
+   "id": "w",
+   "titulo": "Burn-Up W (OVA, 4 episódios)",
+   "tipo": "ova",
+   "anos": "1996",
+   "cont": "w"
+  },
+  {
+   "id": "excess",
+   "titulo": "Burn-Up Excess (anime, 13 episódios)",
+   "tipo": "anime",
+   "anos": "1997–1998",
+   "cont": "w"
+  },
+  {
+   "id": "scramble",
+   "titulo": "Burn-Up Scramble (anime)",
+   "tipo": "anime",
+   "anos": "2004",
+   "cont": "scramble"
+  }
+ ],
+ "continuidades": [
+  {
+   "id": "w",
+   "nome": "OVA de 1991, W e Excess",
+   "canonicidade": "principal"
+  },
+  {
+   "id": "scramble",
+   "nome": "Scramble",
+   "canonicidade": "divergente",
+   "divergeDe": "w",
+   "eventos": [
+    "ev-scramble"
+   ],
+   "nota": "reboot com nomes iguais e personagens diferentes"
+  }
+ ],
+ "generos": [
+  "acao",
+  "comedia",
+  "ficcao-cientifica"
+ ],
+ "tags": [
+  "policia",
+  "equipe",
+  "ecchi"
+ ],
+ "id": "burn-up",
+ "nome": "Burn Up!",
+ "criadores": [
+  "Yasunori Ide",
+  "Jun Kanzaki"
+ ],
+ "referencias": {
+  "arcos": [
+   "Burn-Up W",
+   "Burn-Up Excess"
+  ],
+  "fonte": "wp-burn-up-excess",
+  "personagensNomeados": 10,
+  "personagensNomeadosNota": "Wikipedia e ANN"
+ }
+}

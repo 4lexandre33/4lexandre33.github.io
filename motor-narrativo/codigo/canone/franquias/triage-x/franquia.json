@@ -1,0 +1,84 @@
+{
+ "formato": 1,
+ "fontes": [
+  {
+   "id": "wp-triage-x",
+   "titulo": "Triage X — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Triage_X"
+  },
+  {
+   "id": "tvtropes-triage-x",
+   "titulo": "Triage X — TV Tropes",
+   "url": "https://tvtropes.org/pmwiki/pmwiki.php/Manga/TriageX"
+  },
+  {
+   "id": "fandom-triage-x",
+   "titulo": "Triage X Wiki (Volume 1)",
+   "url": "https://triagex.fandom.com/wiki/Triage_X_Volume_1?oldid=4519"
+  },
+  {
+   "id": "hachette-triage-x",
+   "titulo": "Triage X (volumes 20 a 29) — Hachette",
+   "url": "https://www.hachette.co.uk/contributor/shouji-sato/"
+  },
+  {
+   "id": "ann-triage-x",
+   "titulo": "Triage X (manga) — Anime News Network",
+   "url": "https://www.animenewsnetwork.com/encyclopedia/manga.php?id=14240"
+  }
+ ],
+ "obras": [
+  {
+   "id": "manga",
+   "titulo": "Triage X (mangá)",
+   "tipo": "manga",
+   "anos": "2009–",
+   "cont": "manga"
+  },
+  {
+   "id": "anime",
+   "titulo": "Triage X (anime, 10 episódios)",
+   "tipo": "anime",
+   "anos": "2015",
+   "cont": "anime"
+  }
+ ],
+ "continuidades": [
+  {
+   "id": "manga",
+   "nome": "mangá",
+   "canonicidade": "principal"
+  },
+  {
+   "id": "anime",
+   "nome": "anime",
+   "canonicidade": "secundaria",
+   "semDivergenciaRegistrada": {
+    "fonte": "wp-triage-x",
+    "nota": "adapta o começo do mangá"
+   }
+  }
+ ],
+ "generos": [
+  "acao"
+ ],
+ "tags": [
+  "justiceiros",
+  "hospital",
+  "ecchi"
+ ],
+ "id": "triage-x",
+ "nome": "Triage X",
+ "criadores": [
+  "Shōji Satō"
+ ],
+ "referencias": {
+  "arcos": [
+   "As primeiras operações",
+   "Contra a Syringe"
+  ],
+  "fonte": "wp-triage-x",
+  "personagensNomeados": 16,
+  "personagensNomeadosNota": "Wikipedia e Fandom"
+ }
+}

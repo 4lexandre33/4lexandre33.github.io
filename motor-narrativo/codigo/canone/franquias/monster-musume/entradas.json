@@ -1,0 +1,41 @@
+{
+ "entradas": [
+  {
+   "id": "vizinho-de-kimihito",
+   "nome": "morar no bairro de Kimihito em Asaka",
+   "modos": [
+    "insercao",
+    "reencarnacao"
+   ],
+   "quando": "ev-miia",
+   "fontes": [
+    "wp-monster-musume-personagens"
+   ]
+  },
+  {
+   "id": "corpo-de-kimihito",
+   "nome": "ser Kimihito no dia em que Miia chega",
+   "modos": [
+    "transmigracao"
+   ],
+   "quando": "ev-miia",
+   "corpo": "kimihito",
+   "fontes": [
+    "wp-monster-musume-personagens"
+   ]
+  },
+  {
+   "id": "agente-da-mon",
+   "nome": "entrar na MON como agente",
+   "modos": [
+    "insercao",
+    "transmigracao"
+   ],
+   "quando": "ev-rachnera",
+   "corpo": "manako",
+   "fontes": [
+    "wp-monster-musume-personagens"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,37 @@
+{
+ "organizacoes": [
+  {
+   "id": "setouchi-o",
+   "nome": "Escola de Setouchi (Oeste)",
+   "lideres": [
+    "nozomi"
+   ],
+   "fontes": [
+    "fandom-keijo",
+    "wp-keijo"
+   ]
+  },
+  {
+   "id": "suruga-o",
+   "nome": "Escola de Suruga (Leste)",
+   "lideres": [
+    "maya"
+   ],
+   "fontes": [
+    "fandom-keijo",
+    "wp-keijo"
+   ]
+  },
+  {
+   "id": "elite",
+   "nome": "turma de elite de Setouchi",
+   "lideres": [
+    "mio"
+   ],
+   "fontes": [
+    "fandom-keijo",
+    "wp-keijo"
+   ]
+  }
+ ]
+}

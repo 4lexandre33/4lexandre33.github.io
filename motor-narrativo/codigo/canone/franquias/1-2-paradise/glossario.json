@@ -1,0 +1,274 @@
+{
+ "termos": [
+  {
+   "id": "gemeas",
+   "termo": "gêmeas",
+   "original": "twins",
+   "def": "Yuka e Rika",
+   "fontes": [
+    "wp-1-2-paradise"
+   ]
+  },
+  {
+   "id": "medo",
+   "termo": "medo de mulheres",
+   "original": "fear of women",
+   "def": "o problema de Yusuke",
+   "fontes": [
+    "ann-1-2-paradise"
+   ]
+  },
+  {
+   "id": "ginecologistas",
+   "termo": "ginecologistas",
+   "original": "gynaecologists",
+   "def": "a profissão dos pais",
+   "fontes": [
+    "wp-1-2-paradise"
+   ]
+  },
+  {
+   "id": "vizinhas",
+   "termo": "vizinhas",
+   "original": "neighbours",
+   "def": "as gêmeas na infância",
+   "fontes": [
+    "wp-1-2-paradise"
+   ]
+  },
+  {
+   "id": "cachorro",
+   "termo": "cachorro bravo",
+   "original": "wild dog",
+   "def": "de quem Yusuke as salva",
+   "fontes": [
+    "ann-1-2-paradise-ova"
+   ]
+  },
+  {
+   "id": "faculdade-t",
+   "termo": "faculdade",
+   "original": "college",
+   "def": "onde as gêmeas estudam",
+   "fontes": [
+    "wp-1-2-paradise"
+   ]
+  },
+  {
+   "id": "irmas-rosa",
+   "termo": "Irmãs Rosa",
+   "original": "Pink Sisters",
+   "def": "apelido das gêmeas",
+   "fontes": [
+    "ann-1-2-paradise-ova"
+   ]
+  },
+  {
+   "id": "rival-t",
+   "termo": "rival",
+   "original": "competitor",
+   "def": "a terceira garota",
+   "fontes": [
+    "ann-1-2-paradise-ova"
+   ]
+  },
+  {
+   "id": "kamimura",
+   "termo": "Sumiko Kamimura",
+   "original": "Sumiko Kamimura",
+   "def": "a autora",
+   "fontes": [
+    "wp-1-2-paradise"
+   ]
+  },
+  {
+   "id": "magazine",
+   "termo": "Monthly Shōnen Magazine",
+   "original": "Monthly Shōnen Magazine",
+   "def": "a revista",
+   "fontes": [
+    "wp-1-2-paradise"
+   ]
+  },
+  {
+   "id": "kodansha",
+   "termo": "Kodansha",
+   "original": "Kodansha",
+   "def": "a editora original",
+   "fontes": [
+    "wp-1-2-paradise"
+   ]
+  },
+  {
+   "id": "shobunkan",
+   "termo": "Shōbunkan",
+   "original": "Shōbunkan",
+   "def": "relançou o mangá",
+   "fontes": [
+    "wp-1-2-paradise"
+   ]
+  },
+  {
+   "id": "toei",
+   "termo": "Toei Video",
+   "original": "Toei Video",
+   "def": "a distribuidora da OVA",
+   "fontes": [
+    "wp-1-2-paradise"
+   ]
+  },
+  {
+   "id": "jc-staff",
+   "termo": "J.C.Staff",
+   "original": "J.C.Staff",
+   "def": "o estúdio",
+   "fontes": [
+    "ann-1-2-paradise-ova"
+   ]
+  },
+  {
+   "id": "nocivo",
+   "termo": "mangá nocivo",
+   "original": "harmful manga",
+   "def": "a lista em que entrou",
+   "fontes": [
+    "wp-1-2-paradise"
+   ]
+  },
+  {
+   "id": "animage",
+   "termo": "Animage",
+   "original": "Animage",
+   "def": "a revista que resenhou a OVA",
+   "fontes": [
+    "wp-1-2-paradise"
+   ]
+  },
+  {
+   "id": "cinco-volumes",
+   "termo": "cinco volumes",
+   "original": "5 volumes",
+   "def": "o tamanho do mangá",
+   "fontes": [
+    "wp-1-2-paradise"
+   ]
+  },
+  {
+   "id": "dois-episodios",
+   "termo": "dois episódios",
+   "original": "2 episodes",
+   "def": "a OVA",
+   "fontes": [
+    "ann-1-2-paradise-ova"
+   ]
+  },
+  {
+   "id": "1990",
+   "termo": "1990",
+   "original": "1990",
+   "def": "o ano da OVA",
+   "fontes": [
+    "wp-1-2-paradise"
+   ]
+  },
+  {
+   "id": "parodia",
+   "termo": "paródia",
+   "original": "parody",
+   "def": "como Yusuke é visto pelo crítico",
+   "fontes": [
+    "wp-1-2-paradise"
+   ]
+  },
+  {
+   "id": "nakamura",
+   "termo": "Nakamura",
+   "original": "Nakamura",
+   "def": "o sobrenome das gêmeas",
+   "fontes": [
+    "wp-1-2-paradise"
+   ]
+  },
+  {
+   "id": "yamamoto-t",
+   "termo": "Yamamoto",
+   "original": "Yamamoto",
+   "def": "o sobrenome de Yusuke",
+   "fontes": [
+    "wp-1-2-paradise"
+   ]
+  },
+  {
+   "id": "susto",
+   "termo": "susto",
+   "original": "incident",
+   "def": "o que causou o medo",
+   "fontes": [
+    "wp-1-2-paradise"
+   ]
+  },
+  {
+   "id": "cura",
+   "termo": "cura",
+   "original": "cure",
+   "def": "o plano do pai",
+   "fontes": [
+    "wp-1-2-paradise"
+   ]
+  },
+  {
+   "id": "comedia",
+   "termo": "comédia romântica",
+   "original": "romantic comedy",
+   "def": "o gênero",
+   "fontes": [
+    "wp-1-2-paradise"
+   ]
+  },
+  {
+   "id": "harem",
+   "termo": "harém",
+   "original": "harem",
+   "def": "o tipo de história",
+   "fontes": [
+    "wp-1-2-paradise"
+   ]
+  },
+  {
+   "id": "luna",
+   "termo": "Luna-sensei",
+   "original": "Luna-sensei",
+   "def": "outra obra da autora",
+   "fontes": [
+    "wp-1-2-paradise"
+   ]
+  },
+  {
+   "id": "watanabe",
+   "termo": "Jun'ichi Watanabe",
+   "original": "Jun'ichi Watanabe",
+   "def": "diretor da OVA",
+   "fontes": [
+    "wp-1-2-paradise"
+   ]
+  },
+  {
+   "id": "kappei",
+   "termo": "Kappei Yamaguchi",
+   "original": "Kappei Yamaguchi",
+   "def": "voz de Yusuke",
+   "fontes": [
+    "wp-1-2-paradise"
+   ]
+  },
+  {
+   "id": "agent21",
+   "termo": "Agent 21",
+   "original": "Agent 21",
+   "def": "a produtora",
+   "fontes": [
+    "ann-1-2-paradise-ova"
+   ]
+  }
+ ]
+}

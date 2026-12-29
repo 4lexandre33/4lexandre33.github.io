@@ -1,0 +1,27 @@
+{
+ "sistemas": [
+  {
+   "id": "torneio-rainha",
+   "nome": "o torneio e as armas",
+   "recurso": "torneio",
+   "regras": [
+    "lutadoras de todo o Continente disputam o título de rainha",
+    "Aldra muda as regras para permitir lutas em dupla no anime",
+    "a Bruxa do Pântano manda servas sabotar o torneio"
+   ],
+   "limites": [
+    "as regras mudam conforme a vontade da rainha"
+   ],
+   "niveis": [
+    "rainha",
+    "lutadora",
+    "anjo enviado"
+   ],
+   "fontes": [
+    "wp-queens-blade",
+    "tvtropes-queens-blade",
+    "wp-queens-blade-episodios"
+   ]
+  }
+ ]
+}

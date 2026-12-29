@@ -1,0 +1,40 @@
+{
+ "arcos": [
+  {
+   "id": "arco-azuis",
+   "nome": "As Azuis e as Vermelhas",
+   "ordem": 1,
+   "obra": "ln",
+   "eventos": [
+    "ev-acorda",
+    "ev-salva-kaede",
+    "ev-aliadas",
+    "ev-shizuku",
+    "ev-karaoke"
+   ],
+   "fontes": [
+    "wp-kampfer",
+    "wp-kampfer-episodios"
+   ]
+  },
+  {
+   "id": "arco-moderador",
+   "nome": "As Brancas e o Moderador",
+   "ordem": 2,
+   "obra": "ln",
+   "eventos": [
+    "ev-mikoto",
+    "ev-tregua",
+    "ev-leao",
+    "ev-kaede-moderador",
+    "ev-final-ln",
+    "ev-final-manga",
+    "ev-final-anime"
+   ],
+   "fontes": [
+    "wp-kampfer",
+    "wp-kampfer-episodios"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,41 @@
+{
+ "entradas": [
+  {
+   "id": "aluno-de-shuuhou",
+   "nome": "ser aluno da Academia Shuuhou",
+   "modos": [
+    "insercao",
+    "reencarnacao"
+   ],
+   "quando": "ev-charlotte",
+   "fontes": [
+    "wp-princess-lover"
+   ]
+  },
+  {
+   "id": "corpo-de-teppei",
+   "nome": "ser Teppei no dia da adoção",
+   "modos": [
+    "transmigracao"
+   ],
+   "quando": "ev-adocao",
+   "corpo": "teppei",
+   "fontes": [
+    "wp-princess-lover"
+   ]
+  },
+  {
+   "id": "membro-do-clube",
+   "nome": "entrar no Clube Social",
+   "modos": [
+    "insercao",
+    "transmigracao"
+   ],
+   "quando": "ev-clube",
+   "corpo": "erika",
+   "fontes": [
+    "wp-princess-lover"
+   ]
+  }
+ ]
+}

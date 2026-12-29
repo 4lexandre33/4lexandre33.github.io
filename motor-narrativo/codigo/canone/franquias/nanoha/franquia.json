@@ -1,0 +1,146 @@
+{
+ "formato": 1,
+ "fontes": [
+  {
+   "id": "wp-nanoha",
+   "titulo": "Magical Girl Lyrical Nanoha — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Magical_Girl_Lyrical_Nanoha"
+  },
+  {
+   "id": "wp-nanoha-franquia",
+   "titulo": "Magical Girl Lyrical Nanoha (series) — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Magical_Girl_Lyrical_Nanoha_(series)"
+  },
+  {
+   "id": "wp-nanoha-personagens",
+   "titulo": "List of Magical Girl Lyrical Nanoha characters — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/List_of_Magical_Girl_Lyrical_Nanoha_characters"
+  },
+  {
+   "id": "fandom-nanoha",
+   "titulo": "Magical Girl Lyrical Nanoha Wiki (A's, Numbers, Vivio, Saint's Cradle, NachtWal, Quattro)",
+   "url": "https://nanoha.fandom.com/wiki/Vivio"
+  },
+  {
+   "id": "tvtropes-nanoha",
+   "titulo": "Magical Girl Lyrical Nanoha StrikerS e A's — TV Tropes",
+   "url": "https://tvtropes.org/pmwiki/pmwiki.php/Anime/NanohaStrikers"
+  }
+ ],
+ "obras": [
+  {
+   "id": "anime-1",
+   "titulo": "Magical Girl Lyrical Nanoha (13 episódios)",
+   "tipo": "anime",
+   "anos": "2004",
+   "cont": "anime"
+  },
+  {
+   "id": "as",
+   "titulo": "Magical Girl Lyrical Nanoha A's",
+   "tipo": "anime",
+   "anos": "2005",
+   "cont": "anime"
+  },
+  {
+   "id": "strikers",
+   "titulo": "Magical Girl Lyrical Nanoha StrikerS",
+   "tipo": "anime",
+   "anos": "2007",
+   "cont": "anime"
+  },
+  {
+   "id": "vivid",
+   "titulo": "ViVid e ViVid Strike!",
+   "tipo": "anime",
+   "anos": "2015–2016",
+   "cont": "posteriores"
+  },
+  {
+   "id": "force",
+   "titulo": "Magical Record Lyrical Nanoha Force (mangá)",
+   "tipo": "manga",
+   "anos": "2009–2013",
+   "cont": "posteriores"
+  },
+  {
+   "id": "sound-stage",
+   "titulo": "Sound Stages e StrikerS Sound Stage X (dramas em CD)",
+   "tipo": "especial",
+   "anos": "2005–2008",
+   "cont": "posteriores"
+  },
+  {
+   "id": "filme-1",
+   "titulo": "Movie 1st, Reflection e Detonation (filmes)",
+   "tipo": "filme",
+   "anos": "2010–2018",
+   "cont": "filmes"
+  },
+  {
+   "id": "exceeds",
+   "titulo": "Exceeds Gun Blaze Vengeance",
+   "tipo": "anime",
+   "anos": "2026",
+   "cont": "posteriores"
+  },
+  {
+   "id": "novel",
+   "titulo": "romance da série de 2004",
+   "tipo": "livro",
+   "anos": "2005",
+   "cont": "anime"
+  }
+ ],
+ "continuidades": [
+  {
+   "id": "anime",
+   "nome": "séries de TV (2004, A's, StrikerS)",
+   "canonicidade": "principal"
+  },
+  {
+   "id": "posteriores",
+   "nome": "ViVid, Force, Sound Stages e Exceeds",
+   "canonicidade": "secundaria",
+   "semDivergenciaRegistrada": {
+    "fonte": "wp-nanoha-franquia",
+    "nota": "continuam a linha do tempo das séries de TV"
+   }
+  },
+  {
+   "id": "filmes",
+   "nome": "filmes",
+   "canonicidade": "divergente",
+   "divergeDe": "anime",
+   "eventos": [
+    "ev-filme"
+   ],
+   "nota": "o primeiro filme reconta a série como uma nova história paralela"
+  }
+ ],
+ "generos": [
+  "acao",
+  "fantasia",
+  "ficcao-cientifica"
+ ],
+ "tags": [
+  "garota-magica",
+  "multiverso",
+  "policia-dimensional"
+ ],
+ "id": "nanoha",
+ "nome": "Mahou Shoujo Lyrical Nanoha",
+ "criadores": [
+  "Masaki Tsuzuki"
+ ],
+ "referencias": {
+  "arcos": [
+   "As Jewel Seeds",
+   "O Livro das Trevas",
+   "O incidente JS"
+  ],
+  "fonte": "fandom-nanoha",
+  "personagensNomeados": 39,
+  "personagensNomeadosNota": "Wikipedia, Fandom e TV Tropes"
+ }
+}

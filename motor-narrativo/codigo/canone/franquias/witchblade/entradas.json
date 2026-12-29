@@ -1,0 +1,41 @@
+{
+ "entradas": [
+  {
+   "id": "morador-de-toquio",
+   "nome": "chegar a Tóquio na mesma época que Masane",
+   "modos": [
+    "insercao",
+    "reencarnacao"
+   ],
+   "quando": "ev-volta",
+   "fontes": [
+    "wp-witchblade-2006"
+   ]
+  },
+  {
+   "id": "corpo-de-masane",
+   "nome": "ser Masane no dia em que a Witchblade desperta",
+   "modos": [
+    "transmigracao"
+   ],
+   "quando": "ev-presa",
+   "corpo": "masane",
+   "fontes": [
+    "wp-witchblade-2006"
+   ]
+  },
+  {
+   "id": "funcionario-da-douji",
+   "nome": "trabalhar na Douji quando Takayama contrata Masane",
+   "modos": [
+    "insercao",
+    "transmigracao"
+   ],
+   "quando": "ev-takayama",
+   "corpo": "segawa",
+   "fontes": [
+    "wp-witchblade-2006"
+   ]
+  }
+ ]
+}

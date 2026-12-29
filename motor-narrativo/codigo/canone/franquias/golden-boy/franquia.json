@@ -1,0 +1,81 @@
+{
+ "formato": 1,
+ "fontes": [
+  {
+   "id": "wp-golden-boy",
+   "titulo": "Golden Boy (manga) — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Golden_Boy_(manga)"
+  },
+  {
+   "id": "ann-golden-boy",
+   "titulo": "Golden Boy (OAV) — Anime News Network",
+   "url": "https://www.animenewsnetwork.com/encyclopedia/anime.php?id=373"
+  },
+  {
+   "id": "tvtropes-golden-boy",
+   "titulo": "Golden Boy — TV Tropes",
+   "url": "https://www.tvtropes.org/pmwiki/pmwiki.php/Manga/GoldenBoy"
+  }
+ ],
+ "obras": [
+  {
+   "id": "manga",
+   "titulo": "Golden Boy (mangá)",
+   "tipo": "manga",
+   "anos": "1992–1997",
+   "cont": "manga"
+  },
+  {
+   "id": "ova",
+   "titulo": "Golden Boy (OVA, 6 episódios)",
+   "tipo": "ova",
+   "anos": "1995–1996",
+   "cont": "manga"
+  },
+  {
+   "id": "ii",
+   "titulo": "Golden Boy II (mangá)",
+   "tipo": "manga",
+   "anos": "2010–2011",
+   "cont": "sequencia"
+  }
+ ],
+ "continuidades": [
+  {
+   "id": "manga",
+   "nome": "mangá e OVA",
+   "canonicidade": "principal"
+  },
+  {
+   "id": "sequencia",
+   "nome": "Golden Boy II",
+   "canonicidade": "secundaria",
+   "semDivergenciaRegistrada": {
+    "fonte": "wp-golden-boy",
+    "nota": "continua a história no mundo do entretenimento"
+   }
+  }
+ ],
+ "generos": [
+  "comedia"
+ ],
+ "tags": [
+  "andarilho",
+  "empregos",
+  "ecchi"
+ ],
+ "id": "golden-boy",
+ "nome": "Golden Boy",
+ "criadores": [
+  "Tatsuya Egawa"
+ ],
+ "referencias": {
+  "arcos": [
+   "As lições",
+   "O estúdio de animação"
+  ],
+  "fonte": "wp-golden-boy",
+  "personagensNomeados": 8,
+  "personagensNomeadosNota": "Wikipedia e Anime News Network"
+ }
+}

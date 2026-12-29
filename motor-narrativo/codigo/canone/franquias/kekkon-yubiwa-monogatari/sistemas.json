@@ -1,0 +1,27 @@
+{
+ "sistemas": [
+  {
+   "id": "aneis",
+   "nome": "os anéis e o Rei dos Anéis",
+   "recurso": "magia",
+   "regras": [
+    "cinco anéis elementais, um por reino",
+    "o Rei dos Anéis casa com as herdeiras para reunir o poder",
+    "o poder cresce com o laço do casamento"
+   ],
+   "limites": [
+    "com um só anel, Satou tem um quinto do poder"
+   ],
+   "niveis": [
+    "Rei dos Anéis",
+    "princesa do anel",
+    "Rei do Abismo"
+   ],
+   "fontes": [
+    "wp-kekkon-yubiwa",
+    "tvtropes-kekkon-yubiwa",
+    "anibase-kekkon-yubiwa"
+   ]
+  }
+ ]
+}

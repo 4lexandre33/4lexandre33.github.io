@@ -1,5 +1,75 @@
 [
  {
+  "id": "1-2-paradise",
+  "nome": "1+2=Paradise",
+  "planos": [
+   "Japão de hoje"
+  ],
+  "eras": [
+   {
+    "id": "era-infancia",
+    "nome": "A infância de Yusuke",
+    "ancora": "antes-da-obra",
+    "primeiro": "criança, Yusuke leva um grande susto das gêmeas vizinhas e passa a ter medo de mulheres",
+    "eventos": 1
+   },
+   {
+    "id": "era-gemeas",
+    "nome": "As gêmeas em casa",
+    "ancora": "obra",
+    "primeiro": "Yusuke salva as gêmeas de um cachorro bravo, e elas se apaixonam por ele",
+    "eventos": 6
+   }
+  ]
+ },
+ {
+  "id": "aika",
+  "nome": "AIKa",
+  "planos": [
+   "Terra afundada"
+  ],
+  "eras": [
+   {
+    "id": "era-terremotos",
+    "nome": "Os grandes terremotos",
+    "ancora": "antes-da-obra",
+    "primeiro": "terremotos afundam as cidades, e nasce a profissão de salvador",
+    "eventos": 1
+   },
+   {
+    "id": "era-salvagem",
+    "nome": "A era dos salvadores",
+    "ancora": "obra",
+    "primeiro": "Aika e Rion recebem a missão de recuperar a fonte de energia Lagu",
+    "eventos": 5
+   }
+  ]
+ },
+ {
+  "id": "air-gear",
+  "nome": "Air Gear",
+  "planos": [
+   "Higashi",
+   "o Espaço Cerebral Elétrico"
+  ],
+  "eras": [
+   {
+    "id": "era-incidente",
+    "nome": "O Incidente Kilik",
+    "ancora": "antes-da-obra",
+    "primeiro": "Kilik e Sora brigam pela Regalia do Céu, e o Sleeping Forest original se desfaz",
+    "eventos": 1
+   },
+   {
+    "id": "era-at",
+    "nome": "A febre dos Air Treks",
+    "ancora": "obra",
+    "primeiro": "Ikki vence a primeira disputa de A-T contra Magaki, dos Skull Saders, com o Wheel Spin Drop; as irmãs Noyamano o apoiavam em segredo",
+    "eventos": 16
+   }
+  ]
+ },
+ {
   "id": "akame-ga-kill",
   "nome": "Akame ga Kill!",
   "planos": [
@@ -183,6 +253,29 @@
     "ancora": "depois-da-obra",
     "primeiro": null,
     "eventos": 0
+   }
+  ]
+ },
+ {
+  "id": "bikini-warriors",
+  "nome": "Bikini Warriors",
+  "planos": [
+   "o mundo de RPG"
+  ],
+  "eras": [
+   {
+    "id": "era-lenda",
+    "nome": "O guerreiro lendário",
+    "ancora": "antes-da-obra",
+    "primeiro": "o pai da Guerreira, guerreiro lendário, salva o país",
+    "eventos": 1
+   },
+   {
+    "id": "era-aventura",
+    "nome": "A aventura do grupo",
+    "ancora": "obra",
+    "primeiro": "Guerreira, Paladina, Maga e Elfa Negra aceitam a missão de salvar o mundo",
+    "eventos": 6
    }
   ]
  },
@@ -371,6 +464,29 @@
   ]
  },
  {
+  "id": "burn-up",
+  "nome": "Burn Up!",
+  "planos": [
+   "Neo-Tóquio"
+  ],
+  "eras": [
+   {
+    "id": "era-1991",
+    "nome": "A primeira Team Warrior",
+    "ancora": "antes-da-obra",
+    "primeiro": "na OVA de 1991, Maki, Reimi e Yuka, entediadas no trânsito, entram numa perseguição por conta própria",
+    "eventos": 1
+   },
+   {
+    "id": "era-neo-tokyo",
+    "nome": "Neo-Tóquio",
+    "ancora": "obra",
+    "primeiro": "com crime e terrorismo fora de controle, a polícia solta a Team Warrior",
+    "eventos": 10
+   }
+  ]
+ },
+ {
   "id": "cardcaptor-sakura",
   "nome": "Cardcaptor Sakura",
   "planos": [
@@ -502,6 +618,36 @@
     "ancora": "depois-da-obra",
     "primeiro": "Spike, ferido de morte, vê Julia, desce as escadas rumo ao sol nascente e cai; o destino dele nunca foi confirmado",
     "eventos": 1
+   }
+  ]
+ },
+ {
+  "id": "cutie-honey",
+  "nome": "Cutie Honey",
+  "planos": [
+   "Japão"
+  ],
+  "eras": [
+   {
+    "id": "era-kisaragi",
+    "nome": "O invento do Dr. Kisaragi",
+    "ancora": "antes-da-obra",
+    "primeiro": "o Dr. Kisaragi cria Honey e o Fixador de Elementos do Ar",
+    "eventos": 1
+   },
+   {
+    "id": "era-panther",
+    "nome": "A guerra contra a Panther Claw",
+    "ancora": "obra",
+    "primeiro": "a Panther Claw mata o Dr. Kisaragi para roubar o invento",
+    "eventos": 5
+   },
+   {
+    "id": "era-nova",
+    "nome": "Cidade de Light",
+    "ancora": "obra",
+    "primeiro": null,
+    "eventos": 0
    }
   ]
  },
@@ -921,6 +1067,29 @@
   ]
  },
  {
+  "id": "eiyuu-kyoushitsu",
+  "nome": "Eiyuu Kyoushitsu",
+  "planos": [
+   "o reino"
+  ],
+  "eras": [
+   {
+    "id": "era-lorde",
+    "nome": "O herói e o Lorde Demônio",
+    "ancora": "antes-da-obra",
+    "primeiro": "um herói vence o Lorde Demônio, e a Academia Rosewood é fundada",
+    "eventos": 2
+   },
+   {
+    "id": "era-rosewood",
+    "nome": "A Academia Rosewood",
+    "ancora": "obra",
+    "primeiro": "Blade entra em Rosewood e o rei pede a Arnest que o guie",
+    "eventos": 10
+   }
+  ]
+ },
+ {
   "id": "evangelion",
   "nome": "Neon Genesis Evangelion",
   "planos": [
@@ -1107,6 +1276,29 @@
   ]
  },
  {
+  "id": "golden-boy",
+  "nome": "Golden Boy",
+  "planos": [
+   "Japão dos anos 1990"
+  ],
+  "eras": [
+   {
+    "id": "era-todai",
+    "nome": "A Universidade de Tóquio",
+    "ancora": "antes-da-obra",
+    "primeiro": "Kintaro cumpre o curso de Direito em Tóquio e some antes da formatura",
+    "eventos": 1
+   },
+   {
+    "id": "era-estrada",
+    "nome": "O estudante andarilho",
+    "ancora": "obra",
+    "primeiro": "Kintaro vira faxineiro numa empresa de software de mulheres; um acidente elétrico ameaça a empresa e ele usa o que aprendeu de programação",
+    "eventos": 9
+   }
+  ]
+ },
+ {
   "id": "guilty-gear",
   "nome": "Guilty Gear",
   "planos": [
@@ -1147,6 +1339,59 @@
     "nome": "Strive e depois",
     "ancora": "obra",
     "primeiro": "três semanas depois da queda de Ariels, I-No liberta Happy Chaos; Asuka se entrega ao presidente Vernon para ir à cúpula do G4",
+    "eventos": 6
+   }
+  ]
+ },
+ {
+  "id": "hajimete-no-gal",
+  "nome": "Hajimete no Gal",
+  "planos": [
+   "Japão de hoje"
+  ],
+  "eras": [
+   {
+    "id": "era-infancia",
+    "nome": "A infância de Junichi e Nene",
+    "ancora": "antes-da-obra",
+    "primeiro": "Nene cresce como vizinha e amiga de Junichi",
+    "eventos": 1
+   },
+   {
+    "id": "era-colegio",
+    "nome": "O segundo ano do colegial",
+    "ancora": "obra",
+    "primeiro": "num castigo combinado pelos amigos, Junichi se declara de joelhos a Yukana",
+    "eventos": 8
+   },
+   {
+    "id": "era-faculdade",
+    "nome": "A faculdade",
+    "ancora": "obra",
+    "primeiro": "os protagonistas entram na universidade, e o mangá passa a se chamar JD-hen",
+    "eventos": 1
+   }
+  ]
+ },
+ {
+  "id": "hantsu-x-trash",
+  "nome": "Hantsu × Trash",
+  "planos": [
+   "Japão de hoje"
+  ],
+  "eras": [
+   {
+    "id": "era-ginasio",
+    "nome": "Antes do colegial",
+    "ancora": "antes-da-obra",
+    "primeiro": "Hamaji é tido como \"lixo\" por não agradar às garotas",
+    "eventos": 1
+   },
+   {
+    "id": "era-polo",
+    "nome": "O clube de polo aquático",
+    "ancora": "obra",
+    "primeiro": "um aluno do segundo ano convence Hamaji a entrar num clube com uma promessa enganosa, e ele vai parar no polo aquático",
     "eventos": 6
    }
   ]
@@ -1228,6 +1473,32 @@
   ]
  },
  {
+  "id": "high-school-dxd",
+  "nome": "High School DxD",
+  "planos": [
+   "o mundo humano",
+   "o Submundo",
+   "o Céu",
+   "a Fenda Dimensional"
+  ],
+  "eras": [
+   {
+    "id": "era-grande-guerra",
+    "nome": "A grande guerra",
+    "ancora": "antes-da-obra",
+    "primeiro": "anjos, anjos caídos e demônios travam uma grande guerra; os Satãs originais morrem e a guerra acaba",
+    "eventos": 1
+   },
+   {
+    "id": "era-kuoh",
+    "nome": "A Academia Kuoh",
+    "ancora": "obra",
+    "primeiro": "Issei é morto no encontro com Yuma Amano, a anja caída Raynare",
+    "eventos": 16
+   }
+  ]
+ },
+ {
   "id": "highschool-of-the-dead",
   "nome": "Highschool of the Dead",
   "planos": [
@@ -1254,6 +1525,29 @@
     "ancora": "obra",
     "primeiro": "uma explosão nuclear em grande altitude para o ônibus, corta o contato de Rika com Shizuka e separa Shido",
     "eventos": 7
+   }
+  ]
+ },
+ {
+  "id": "hundred",
+  "nome": "Hundred",
+  "planos": [
+   "Terra invadida"
+  ],
+  "eras": [
+   {
+    "id": "era-infancia",
+    "nome": "O vírus Savage",
+    "ancora": "antes-da-obra",
+    "primeiro": "criança, Hayato é exposto ao vírus Savage ao tentar ajudar Emilia e promete ser o cavaleiro dela",
+    "eventos": 2
+   },
+   {
+    "id": "era-little-garden",
+    "nome": "Little Garden",
+    "ancora": "obra",
+    "primeiro": "num teste ao acaso, Hayato tira a maior compatibilidade com Hundred da história e vai a Little Garden",
+    "eventos": 10
    }
   ]
  },
@@ -1292,6 +1586,96 @@
     "ancora": "obra",
     "primeiro": "Beyond lidera a expedição de Kakin ao Continente Negro, com a Associação a bordo",
     "eventos": 5
+   }
+  ]
+ },
+ {
+  "id": "hyakka-ryouran",
+  "nome": "Hyakka Ryouran",
+  "planos": [
+   "Japão alternativo"
+  ],
+  "eras": [
+   {
+    "id": "era-xogunato",
+    "nome": "O Xogunato que não caiu",
+    "ancora": "antes-da-obra",
+    "primeiro": "o Xogunato Tokugawa segue no poder, e a academia vira palco da disputa com os Toyotomi",
+    "eventos": 1
+   },
+   {
+    "id": "era-academia",
+    "nome": "A Grande Academia Samurai",
+    "ancora": "obra",
+    "primeiro": "uma garota cai do céu, e um beijo acidental com Muneakira a desperta como Mestre Samurai",
+    "eventos": 12
+   }
+  ]
+ },
+ {
+  "id": "ichigo-100",
+  "nome": "Ichigo 100%",
+  "planos": [
+   "Japão"
+  ],
+  "eras": [
+   {
+    "id": "era-infancia",
+    "nome": "A infância",
+    "ancora": "antes-da-obra",
+    "primeiro": "Yui, vizinha de infância de Junpei e um ano mais nova, se muda para o interior",
+    "eventos": 1
+   },
+   {
+    "id": "era-ginasio",
+    "nome": "O último ano do ginásio",
+    "ancora": "obra",
+    "primeiro": "Junpei procura a garota misteriosa que viu no terraço da escola e fica amigo de Aya, que escreve um romance em segredo",
+    "eventos": 5
+   },
+   {
+    "id": "era-colegial",
+    "nome": "O colegial em Izumizaka",
+    "ancora": "obra",
+    "primeiro": "em Izumizaka, Junpei conhece Satsuki depois que a câmera dele quebra",
+    "eventos": 12
+   },
+   {
+    "id": "era-depois",
+    "nome": "Quatro anos depois",
+    "ancora": "obra",
+    "primeiro": "quatro anos depois, o grupo se reencontra no restaurante de Satsuki; Aya é escritora de sucesso e Junpei tem um prêmio",
+    "eventos": 2
+   }
+  ]
+ },
+ {
+  "id": "ikkitousen",
+  "nome": "Ikkitousen",
+  "planos": [
+   "Kanto"
+  ],
+  "eras": [
+   {
+    "id": "era-reinos",
+    "nome": "Os Três Reinos",
+    "ancora": "antes-da-obra",
+    "primeiro": "os guerreiros dos Três Reinos lutam, e seus espíritos passam às magatamas",
+    "eventos": 1
+   },
+   {
+    "id": "era-kanto",
+    "nome": "A guerra das escolas de Kanto",
+    "ancora": "obra",
+    "primeiro": "Hakufu chega a Nanyo e vence uns vinte e sete alunos no portão para causar boa impressão",
+    "eventos": 12
+   },
+   {
+    "id": "era-shin",
+    "nome": "Shin Ikkitousen",
+    "ancora": "obra",
+    "primeiro": "em Shin Ikkitousen, Sonken entra em Nanyo, é alvo de valentões e fica sob a proteção de Roshuku",
+    "eventos": 1
    }
   ]
  },
@@ -1459,6 +1843,29 @@
     "nome": "Depois de Shinjuku",
     "ancora": "depois-da-obra",
     "primeiro": "com a morte de Sukuna, Uraume tira a própria vida",
+    "eventos": 6
+   }
+  ]
+ },
+ {
+  "id": "kakutou-bijin-wulong",
+  "nome": "Kakutou Bijin Wulong",
+  "planos": [
+   "mundo de artes marciais"
+  ],
+  "eras": [
+   {
+    "id": "era-mao",
+    "nome": "O estilo Mao",
+    "ancora": "antes-da-obra",
+    "primeiro": "Gangli aprende o estilo Mao com Mao Hun",
+    "eventos": 1
+   },
+   {
+    "id": "era-lan",
+    "nome": "Mao Lan",
+    "ancora": "obra",
+    "primeiro": "Mao Lan domina o estilo da família",
     "eventos": 6
    }
   ]
@@ -2389,6 +2796,76 @@
   ]
  },
  {
+  "id": "kampfer",
+  "nome": "Kämpfer",
+  "planos": [
+   "Japão de hoje"
+  ],
+  "eras": [
+   {
+    "id": "era-moderador",
+    "nome": "O Moderador",
+    "ancora": "antes-da-obra",
+    "primeiro": "o Moderador escolhe candidatas e manda mensageiros dizer que elas devem lutar até a morte",
+    "eventos": 1
+   },
+   {
+    "id": "era-seitetsu",
+    "nome": "As lutas de Seitetsu",
+    "ancora": "obra",
+    "primeiro": "Natsuru acorda como garota; o tigre de pelúcia Harakiri Tora diz que ele é Kämpfer",
+    "eventos": 10
+   }
+  ]
+ },
+ {
+  "id": "keijo",
+  "nome": "Keijo!!!!!!!!",
+  "planos": [
+   "Japão com keijo"
+  ],
+  "eras": [
+   {
+    "id": "era-infancia",
+    "nome": "A infância pobre de Nozomi",
+    "ancora": "antes-da-obra",
+    "primeiro": "Nozomi cresce pobre e treina ginástica",
+    "eventos": 1
+   },
+   {
+    "id": "era-escola",
+    "nome": "A escola de keijo",
+    "ancora": "obra",
+    "primeiro": "depois do colegial, Nozomi é aceita na escola de Setouchi e reencontra Sayaka, que conheceu nos testes",
+    "eventos": 10
+   }
+  ]
+ },
+ {
+  "id": "kekkon-yubiwa-monogatari",
+  "nome": "Kekkon Yubiwa Monogatari",
+  "planos": [
+   "Japão de hoje",
+   "o outro mundo"
+  ],
+  "eras": [
+   {
+    "id": "era-primeiro-rei",
+    "nome": "O primeiro Rei dos Anéis",
+    "ancora": "antes-da-obra",
+    "primeiro": "o primeiro Rei dos Anéis forja cinco anéis e sela o Rei do Abismo; cada esposa funda um reino",
+    "eventos": 1
+   },
+   {
+    "id": "era-aneis",
+    "nome": "A busca dos anéis",
+    "ancora": "obra",
+    "primeiro": "Hime volta ao seu mundo para se casar, e Satou invade o casamento",
+    "eventos": 10
+   }
+  ]
+ },
+ {
   "id": "kenichi",
   "nome": "Kenichi: O Discípulo Mais Forte da História",
   "planos": [
@@ -2421,6 +2898,36 @@
     "nome": "Epílogo",
     "ancora": "depois-da-obra",
     "primeiro": "anos depois, Kenichi é romancista, o livro sobre Ryozanpaku vira sucesso que os leitores acham que é verdade, e ele parece se casar com Miu depois de superar Hayato",
+    "eventos": 1
+   }
+  ]
+ },
+ {
+  "id": "killing-bites",
+  "nome": "Killing Bites",
+  "planos": [
+   "Japão de hoje"
+  ],
+  "eras": [
+   {
+    "id": "era-zaibatsu",
+    "nome": "Os quatro zaibatsu",
+    "ancora": "antes-da-obra",
+    "primeiro": "os quatro zaibatsu passam a lutar pelo domínio por meio de Brutes",
+    "eventos": 1
+   },
+   {
+    "id": "era-killing-bites",
+    "nome": "O torneio",
+    "ancora": "obra",
+    "primeiro": "colegas forçam Yuuya a dirigir a van em que sequestram Hitomi; ela mata todos menos ele",
+    "eventos": 10
+   },
+   {
+    "id": "era-bye",
+    "nome": "Killing Bites: Bye",
+    "ancora": "obra",
+    "primeiro": "as lutas se tornam públicas, e a história passa a seguir a híbrida de beagle Pure Inui",
     "eventos": 1
    }
   ]
@@ -2541,6 +3048,37 @@
   ]
  },
  {
+  "id": "love-hina",
+  "nome": "Love Hina",
+  "planos": [
+   "Japão de hoje",
+   "Reino de Molmol"
+  ],
+  "eras": [
+   {
+    "id": "era-promessa",
+    "nome": "A promessa de infância",
+    "ancora": "antes-da-obra",
+    "primeiro": "crianças na Hinata, Keitaro, Mutsumi e Naru prometem entrar juntos na Todai; Naru era nova demais e esquece",
+    "eventos": 1
+   },
+   {
+    "id": "era-hinata",
+    "nome": "O pensionato Hinata",
+    "ancora": "obra",
+    "primeiro": "expulso de casa por não passar na Todai, Keitaro vai ao Hinata da avó, agora um pensionato feminino",
+    "eventos": 14
+   },
+   {
+    "id": "era-casamento",
+    "nome": "Três anos depois",
+    "ancora": "obra",
+    "primeiro": "três anos depois, Naru e Keitaro se casam no Hinata, cumprindo a promessa; uma nova moradora, Ema, aparece",
+    "eventos": 1
+   }
+  ]
+ },
+ {
   "id": "magi",
   "nome": "Magi: The Labyrinth of Magic e Adventure of Sinbad",
   "planos": [
@@ -2575,6 +3113,52 @@
     "ancora": "obra",
     "primeiro": "revivido, Alibaba aprende com a Mãe Dragão, ao lado de Judar, que David corrompeu Ill Ilah",
     "eventos": 7
+   }
+  ]
+ },
+ {
+  "id": "maken-ki",
+  "nome": "Maken-Ki!",
+  "planos": [
+   "Japão com Maken"
+  ],
+  "eras": [
+   {
+    "id": "era-yamato",
+    "nome": "Yamato Takeru e o selo",
+    "ancora": "antes-da-obra",
+    "primeiro": "2.000 anos antes, Yabiko mata Yamato Takeru com o Blood Pointer e cria uma barreira em Amonhara que protege Himegami",
+    "eventos": 1
+   },
+   {
+    "id": "era-tenbi",
+    "nome": "A Academia Tenbi",
+    "ancora": "obra",
+    "primeiro": "Takeru entra em Tenbi e reencontra Haruko depois de três anos",
+    "eventos": 10
+   }
+  ]
+ },
+ {
+  "id": "manyuu-hikenchou",
+  "nome": "Manyuu Hikenchou",
+  "planos": [
+   "Edo alternativa"
+  ],
+  "eras": [
+   {
+    "id": "era-cla",
+    "nome": "O domínio do clã Manyuu",
+    "ancora": "antes-da-obra",
+    "primeiro": "o clã Manyuu, aliado ao xogunato, impõe a regra que define o valor das mulheres pela aparência",
+    "eventos": 1
+   },
+   {
+    "id": "era-fuga",
+    "nome": "A fuga de Chifusa",
+    "ancora": "obra",
+    "primeiro": "Chifusa, herdeira do clã, deserta e leva o pergaminho secreto; Kaede vai com ela",
+    "eventos": 6
    }
   ]
  },
@@ -2846,6 +3430,83 @@
   ]
  },
  {
+  "id": "monogatari",
+  "nome": "Monogatari",
+  "planos": [
+   "a cidade de Koyomi",
+   "o Inferno"
+  ],
+  "eras": [
+   {
+    "id": "era-antiga",
+    "nome": "A princesa amaldiçoada",
+    "ancora": "antes-da-obra",
+    "primeiro": "Kiss-shot era uma princesa humana com uma maldição antes de virar vampira",
+    "eventos": 1
+   },
+   {
+    "id": "era-ferias",
+    "nome": "As férias de primavera e a Golden Week",
+    "ancora": "obra",
+    "primeiro": "nas férias de primavera, Koyomi acha a vampira Kiss-shot quase morta e é transformado em vampiro",
+    "eventos": 10
+   },
+   {
+    "id": "era-ensino",
+    "nome": "O último ano do colégio",
+    "ancora": "obra",
+    "primeiro": "Koyomi descobre o caranguejo de Hitagi; os dois começam a namorar",
+    "eventos": 13
+   }
+  ]
+ },
+ {
+  "id": "monster-musume",
+  "nome": "Monster Musume no Iru Nichijou",
+  "planos": [
+   "Japão de hoje"
+  ],
+  "eras": [
+   {
+    "id": "era-revelacao",
+    "nome": "A revelação dos liminais",
+    "ancora": "antes-da-obra",
+    "primeiro": "o governo revela a existência dos liminais e aprova a Lei de Intercâmbio Cultural entre Espécies",
+    "eventos": 1
+   },
+   {
+    "id": "era-intercambio",
+    "nome": "O intercâmbio",
+    "ancora": "obra",
+    "primeiro": "Smith deixa Miia na casa de Kimihito por engano, e ele vira anfitrião",
+    "eventos": 10
+   }
+  ]
+ },
+ {
+  "id": "mouse",
+  "nome": "Mouse",
+  "planos": [
+   "Japão de hoje"
+  ],
+  "eras": [
+   {
+    "id": "era-linhagem",
+    "nome": "Quatrocentos anos de ladrões",
+    "ancora": "antes-da-obra",
+    "primeiro": "a família Muon passa 400 anos roubando bens valiosos, sobretudo os roubados antes",
+    "eventos": 1
+   },
+   {
+    "id": "era-sorata",
+    "nome": "O novo Mouse",
+    "ancora": "obra",
+    "primeiro": "Sorata, jovem professor de arte, assume o nome de Mouse",
+    "eventos": 6
+   }
+  ]
+ },
+ {
   "id": "mushoku-tensei",
   "nome": "Mushoku Tensei",
   "planos": [
@@ -2970,6 +3631,45 @@
     "ancora": "depois-da-obra",
     "primeiro": "Meliodas casa com Elizabeth e vira rei de Liones; Diane casa com King; Ban com Elaine",
     "eventos": 7
+   }
+  ]
+ },
+ {
+  "id": "nanoha",
+  "nome": "Mahou Shoujo Lyrical Nanoha",
+  "planos": [
+   "Terra",
+   "Midchilda",
+   "Al Hazard"
+  ],
+  "eras": [
+   {
+    "id": "era-belka",
+    "nome": "A Antiga Belka",
+    "ancora": "antes-da-obra",
+    "primeiro": "a Saint's Cradle, nave de guerra belkana, era a residência dos Reis Santos; só alguém da linhagem deles a ativa",
+    "eventos": 1
+   },
+   {
+    "id": "era-jewel",
+    "nome": "O incidente das Jewel Seeds",
+    "ancora": "obra",
+    "primeiro": "21 Jewel Seeds, artefatos que transformam seres vivos em monstros, se espalham pela Terra",
+    "eventos": 6
+   },
+   {
+    "id": "era-livro",
+    "nome": "O incidente do Livro das Trevas",
+    "ancora": "obra",
+    "primeiro": "os cavaleiros belkanos atacam magos para encher o Livro das Trevas e proteger a mestra, Hayate",
+    "eventos": 7
+   },
+   {
+    "id": "era-js",
+    "nome": "O incidente Jail Scaglietti",
+    "ancora": "obra",
+    "primeiro": "dez anos depois, Hayate forma a Riot Force 6 com Nanoha, Fate e quatro recrutas: Subaru, Teana, Erio e Caro",
+    "eventos": 6
    }
   ]
  },
@@ -3217,6 +3917,31 @@
   ]
  },
  {
+  "id": "plunderer",
+  "nome": "Plunderer",
+  "planos": [
+   "Alcia",
+   "o Abismo",
+   "o Japão de 300 anos atrás"
+  ],
+  "eras": [
+   {
+    "id": "era-japao",
+    "nome": "O Japão antes da Guerra do Abandono",
+    "ancora": "antes-da-obra",
+    "primeiro": "300 anos antes, no Japão, Rihito Sakai e colegas entram numa escola militar experimental",
+    "eventos": 2
+   },
+   {
+    "id": "era-alcia",
+    "nome": "Alcia, ano 305",
+    "ancora": "obra",
+    "primeiro": "a mãe de Hina chega a Count zero e é puxada para o Abismo, pedindo que ela ache o Ás lendário",
+    "eventos": 11
+   }
+  ]
+ },
+ {
   "id": "pokemon",
   "nome": "Pokémon",
   "planos": [
@@ -3262,6 +3987,30 @@
   ]
  },
  {
+  "id": "princess-lover",
+  "nome": "Princess Lover!",
+  "planos": [
+   "Japão de hoje",
+   "Hazelrink"
+  ],
+  "eras": [
+   {
+    "id": "era-acidente",
+    "nome": "O acidente",
+    "ancora": "antes-da-obra",
+    "primeiro": "os pais de Teppei morrem num acidente",
+    "eventos": 1
+   },
+   {
+    "id": "era-shuuhou",
+    "nome": "A Academia Shuuhou",
+    "ancora": "obra",
+    "primeiro": "o avô Isshin adota Teppei e manda que ele suceda o chefe do Grupo Arima",
+    "eventos": 10
+   }
+  ]
+ },
+ {
   "id": "prison-school",
   "nome": "Prison School",
   "planos": [
@@ -3288,6 +4037,38 @@
     "ancora": "obra",
     "primeiro": "na seleção de cavaleiros, o foguete de garrafa PBR é escolhido",
     "eventos": 13
+   }
+  ]
+ },
+ {
+  "id": "queens-blade",
+  "nome": "Queen's Blade",
+  "planos": [
+   "o Continente",
+   "o céu",
+   "o Pântano"
+  ],
+  "eras": [
+   {
+    "id": "era-aldra",
+    "nome": "O reinado de Aldra",
+    "ancora": "antes-da-obra",
+    "primeiro": "Aldra vence dois torneios seguidos e governa o Continente",
+    "eventos": 1
+   },
+   {
+    "id": "era-torneio",
+    "nome": "O torneio Queen's Blade",
+    "ancora": "obra",
+    "primeiro": "Melona ataca Leina, e Risty a salva",
+    "eventos": 11
+   },
+   {
+    "id": "era-rebellion",
+    "nome": "Rebellion",
+    "ancora": "obra",
+    "primeiro": "Leina renuncia, e Claudette fica como governante de fato de Gainos; nobres vizinhos atacam o Castelo Vance",
+    "eventos": 5
    }
   ]
  },
@@ -3420,6 +4201,60 @@
   ]
  },
  {
+  "id": "shinmai-maou-no-testament",
+  "nome": "Shinmai Maou no Testament",
+  "planos": [
+   "Japão de hoje",
+   "o Reino Demoníaco"
+  ],
+  "eras": [
+   {
+    "id": "era-vila",
+    "nome": "A Vila dos Heróis",
+    "ancora": "antes-da-obra",
+    "primeiro": "vendo um espírito maligno ameaçar Yuki, Basara perde o controle do Banishing Shift e abre uma grande cratera",
+    "eventos": 1
+   },
+   {
+    "id": "era-irmas",
+    "nome": "As irmãs demônias",
+    "ancora": "obra",
+    "primeiro": "o pai de Basara se casa de novo, e ele ganha as meias-irmãs Mio e Maria",
+    "eventos": 16
+   }
+  ]
+ },
+ {
+  "id": "shokugeki-no-souma",
+  "nome": "Shokugeki no Souma",
+  "planos": [
+   "Japão"
+  ],
+  "eras": [
+   {
+    "id": "era-yukihira",
+    "nome": "O restaurante Yukihira",
+    "ancora": "antes-da-obra",
+    "primeiro": "Soma cresce cozinhando no restaurante do pai, Joichiro",
+    "eventos": 1
+   },
+   {
+    "id": "era-totsuki",
+    "nome": "Tōtsuki",
+    "ancora": "obra",
+    "primeiro": "Joichiro fecha o restaurante para viajar, e Soma entra em Tōtsuki; Erina o reprova no exame de entrada",
+    "eventos": 16
+   },
+   {
+    "id": "era-segundo-ano",
+    "nome": "O segundo ano",
+    "ancora": "obra",
+    "primeiro": "Tōtsuki renasce, e Soma e Megumi investigam casos em fontes termais",
+    "eventos": 6
+   }
+  ]
+ },
+ {
   "id": "solo-leveling",
   "nome": "Solo Leveling",
   "planos": [
@@ -3448,6 +4283,30 @@
     "ancora": "obra",
     "primeiro": "na nova linha do tempo, Il-hwan revive com as memórias, e Jin-woo derrota Antares de novo",
     "eventos": 2
+   }
+  ]
+ },
+ {
+  "id": "sora-no-otoshimono",
+  "nome": "Sora no Otoshimono",
+  "planos": [
+   "Sorami",
+   "Synapse"
+  ],
+  "eras": [
+   {
+    "id": "era-babel",
+    "nome": "A Torre de Babel",
+    "ancora": "antes-da-obra",
+    "primeiro": "como Rainha de Urano, Ikaros destruiu a Torre de Babel numa visita anterior à Terra",
+    "eventos": 1
+   },
+   {
+    "id": "era-sorami",
+    "nome": "Os anjos caídos em Sorami",
+    "ancora": "obra",
+    "primeiro": "uma garota alada, Ikaros, cai do céu e vira serva de Tomoki",
+    "eventos": 10
    }
   ]
  },
@@ -3548,6 +4407,29 @@
   ]
  },
  {
+  "id": "tenjou-tenge",
+  "nome": "Tenjou Tenge",
+  "planos": [
+   "Japão com artes marciais"
+  ],
+  "eras": [
+   {
+    "id": "era-shin",
+    "nome": "O Juken Club de Shin",
+    "ancora": "antes-da-obra",
+    "primeiro": "Shin Natsume cria o Juken Club para unir o que restava do Grupo Katana, com Mitsuomi, Bunshichi, Maya e Kagesada",
+    "eventos": 2
+   },
+   {
+    "id": "era-toudou",
+    "nome": "A Academia Toudou",
+    "ancora": "obra",
+    "primeiro": "Souichiro e Bob chegam à Toudou para mandar na escola; Maya joga Souichiro pela janela",
+    "eventos": 10
+   }
+  ]
+ },
+ {
   "id": "to-love-ru",
   "nome": "To Love-Ru",
   "planos": [
@@ -3643,6 +4525,52 @@
     "ancora": "obra",
     "primeiro": "o Eclipse Gourmet anuncia o retorno de GOD; Midora quer controlar todos os ingredientes",
     "eventos": 5
+   }
+  ]
+ },
+ {
+  "id": "triage-x",
+  "nome": "Triage X",
+  "planos": [
+   "Tobioka"
+  ],
+  "eras": [
+   {
+    "id": "era-transplante",
+    "nome": "O transplante de Arashi",
+    "ancora": "antes-da-obra",
+    "primeiro": "menino, Arashi se sacrifica para salvar Ryuu e recebe um transplante",
+    "eventos": 1
+   },
+   {
+    "id": "era-black-label",
+    "nome": "A Black Label",
+    "ancora": "obra",
+    "primeiro": "a Black Label é mandada matar o empresário corrupto Hideo Aranami, com Arashi como executor",
+    "eventos": 10
+   }
+  ]
+ },
+ {
+  "id": "witchblade",
+  "nome": "Witchblade",
+  "planos": [
+   "Tóquio"
+  ],
+  "eras": [
+   {
+    "id": "era-terremoto",
+    "nome": "O Grande Terremoto",
+    "ancora": "antes-da-obra",
+    "primeiro": "uma catástrofe destrói Tóquio; Masane é achada no marco zero com um bebê, uma joia no pulso e sem memória",
+    "eventos": 1
+   },
+   {
+    "id": "era-retorno",
+    "nome": "A volta a Tóquio",
+    "ancora": "obra",
+    "primeiro": "seis anos depois, Masane volta a Tóquio com Rihoko, que acredita ser sua filha",
+    "eventos": 16
    }
   ]
  },

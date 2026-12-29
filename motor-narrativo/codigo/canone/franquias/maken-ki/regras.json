@@ -1,0 +1,94 @@
+{
+ "regras": [
+  {
+   "id": "sobrenatural",
+   "resposta": "sim: há armas mágicas, energia Element e divindades antigas",
+   "fontes": [
+    "wp-maken-ki"
+   ]
+  },
+  {
+   "id": "fonte-do-poder",
+   "resposta": "o Element de cada pessoa, canalizado por um Maken; Takeru tem o Blood Pointer",
+   "fontes": [
+    "wp-maken-ki",
+    "anibase-maken-ki"
+   ],
+   "sistemas": [
+    "maken-element"
+   ]
+  },
+  {
+   "id": "aquisicao",
+   "resposta": "por compatibilidade com um Maken e treino; o Blood Pointer vem da linhagem de Yabiko",
+   "fontes": [
+    "anibase-maken-ki",
+    "tvtropes-maken-ki"
+   ]
+  },
+  {
+   "id": "custo",
+   "resposta": "o Blood Pointer é uma maldição herdada pela linhagem de Yabiko",
+   "fontes": [
+    "tvtropes-maken-ki"
+   ]
+  },
+  {
+   "id": "limites",
+   "resposta": "Takeru não tem compatibilidade comum com Maken",
+   "fontes": [
+    "anibase-maken-ki"
+   ]
+  },
+  {
+   "id": "quem-pode",
+   "resposta": "quem é compatível com um Maken",
+   "fontes": [
+    "wp-maken-ki"
+   ]
+  },
+  {
+   "id": "heranca",
+   "resposta": "o Blood Pointer passa pela linhagem de Yabiko até Takeru",
+   "fontes": [
+    "tvtropes-maken-ki"
+   ]
+  },
+  {
+   "id": "tecnologia",
+   "resposta": "a do Japão de hoje",
+   "fontes": [
+    "wp-maken-ki"
+   ]
+  },
+  {
+   "id": "morte",
+   "resposta": "definitiva; Yamato Takeru volta depois de 2.000 anos, segundo o TV Tropes",
+   "fontes": [
+    "tvtropes-maken-ki"
+   ]
+  },
+  {
+   "id": "tempo-e-dimensoes",
+   "resposta": "não há viagem no tempo registrada",
+   "fontes": [
+    "wp-maken-ki"
+   ]
+  },
+  {
+   "id": "divindades",
+   "resposta": "há figuras lendárias como Yamata no Orochi e Himegami",
+   "fontes": [
+    "wp-maken-ki",
+    "tvtropes-maken-ki"
+   ]
+  },
+  {
+   "id": "especies",
+   "resposta": "humanos e divindades lendárias",
+   "fontes": [
+    "wp-maken-ki"
+   ]
+  }
+ ]
+}

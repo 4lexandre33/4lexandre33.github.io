@@ -1,0 +1,97 @@
+{
+ "personagens": [
+  {
+   "id": "hamaji",
+   "nome": "Yōhei Hamaji",
+   "papel": "protagonista",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "time-masc"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "polo aquático",
+     "sistema": "polo-aquatico"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-hantsu-x-trash",
+    "ann-hantsu-x-trash",
+    "mangaupdates-hantsu-x-trash"
+   ],
+   "tracos": [
+    "calouro sem rumo que entra no clube por um convite enganoso",
+    "se apaixona por Chisato e passa a levar o esporte a sério"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "chisato",
+   "nome": "Chisato Hagiwara",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "time-fem"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "polo aquático",
+     "sistema": "polo-aquatico"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-hantsu-x-trash"
+   ],
+   "tracos": [
+    "aluna do segundo ano, estrela do time feminino; leva o esporte a sério e se importa com Hamaji"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "maki",
+   "nome": "Maki Hayami",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "time-fem"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-hantsu-x-trash"
+   ],
+   "tracos": [
+    "entra no time por causa de Hamaji e se desanima ao saber que ele gosta de Chisato"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "shioda",
+   "nome": "Shioda",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "time-masc"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-hantsu-x-trash"
+   ],
+   "tracos": [
+    "um dos rapazes do time"
+   ],
+   "genero": "m"
+  }
+ ]
+}

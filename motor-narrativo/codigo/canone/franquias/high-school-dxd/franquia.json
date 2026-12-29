@@ -1,0 +1,99 @@
+{
+ "formato": 1,
+ "fontes": [
+  {
+   "id": "wp-dxd",
+   "titulo": "High School DxD — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/High_School_DxD"
+  },
+  {
+   "id": "wp-dxd-personagens",
+   "titulo": "List of High School DxD characters — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/List_of_High_School_DxD_characters"
+  },
+  {
+   "id": "wp-dxd-light-novels",
+   "titulo": "List of High School DxD light novels — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/List_of_High_School_DxD_light_novels"
+  }
+ ],
+ "obras": [
+  {
+   "id": "ln",
+   "titulo": "High School DxD (light novels, 25 volumes)",
+   "tipo": "light-novel",
+   "anos": "2008–2018",
+   "cont": "ln"
+  },
+  {
+   "id": "shin",
+   "titulo": "Shin High School DxD (light novels)",
+   "tipo": "light-novel",
+   "anos": "2018–",
+   "cont": "ln"
+  },
+  {
+   "id": "manga",
+   "titulo": "High School DxD (mangá de Hiroji Mishima, 11 volumes) e spin-offs",
+   "tipo": "manga",
+   "anos": "2010–2019",
+   "cont": "anime"
+  },
+  {
+   "id": "anime",
+   "titulo": "High School DxD, New, BorN e Hero (anime)",
+   "tipo": "anime",
+   "anos": "2012–2018",
+   "cont": "anime"
+  },
+  {
+   "id": "jogos",
+   "titulo": "jogos de 3DS e PS Vita",
+   "tipo": "jogo",
+   "anos": "2013–2014",
+   "cont": "anime"
+  }
+ ],
+ "continuidades": [
+  {
+   "id": "ln",
+   "nome": "light novels",
+   "canonicidade": "principal"
+  },
+  {
+   "id": "anime",
+   "nome": "anime, mangá e jogos",
+   "canonicidade": "secundaria",
+   "semDivergenciaRegistrada": {
+    "fonte": "wp-dxd",
+    "nota": "a fonte só lista temporadas, volumes e jogos"
+   }
+  }
+ ],
+ "generos": [
+  "acao",
+  "sobrenatural",
+  "comedia"
+ ],
+ "tags": [
+  "demonios",
+  "escola",
+  "faccoes"
+ ],
+ "id": "high-school-dxd",
+ "nome": "High School DxD",
+ "criadores": [
+  "Ichiei Ishibumi",
+  "Miyama-Zero"
+ ],
+ "referencias": {
+  "arcos": [
+   "O despertar do Dragão Vermelho",
+   "A aliança das facções",
+   "A Brigada do Caos"
+  ],
+  "fonte": "wp-dxd-personagens",
+  "personagensNomeados": 62,
+  "personagensNomeadosNota": "a parte acessível da lista de personagens da Wikipedia"
+ }
+}

@@ -1,0 +1,92 @@
+{
+ "regras": [
+  {
+   "id": "sobrenatural",
+   "resposta": "não: é ficção científica com armas e invasores alienígenas",
+   "fontes": [
+    "wp-hundred"
+   ]
+  },
+  {
+   "id": "fonte-do-poder",
+   "resposta": "as armas Hundred e a compatibilidade de quem as usa; Variantes ganham poder do vírus Savage",
+   "fontes": [
+    "wp-hundred",
+    "anibase-hundred"
+   ],
+   "sistemas": [
+    "hundred-armas"
+   ]
+  },
+  {
+   "id": "aquisicao",
+   "resposta": "por teste de compatibilidade e treino em Little Garden; ou pela infecção do vírus",
+   "fontes": [
+    "anibase-hundred"
+   ]
+  },
+  {
+   "id": "custo",
+   "resposta": "a fonte não registra custo formal",
+   "fontes": [
+    "wp-hundred"
+   ]
+  },
+  {
+   "id": "limites",
+   "resposta": "só quem tem compatibilidade usa Hundred",
+   "fontes": [
+    "anibase-hundred"
+   ]
+  },
+  {
+   "id": "quem-pode",
+   "resposta": "Slayers com compatibilidade; Variantes têm mais",
+   "fontes": [
+    "anibase-hundred"
+   ]
+  },
+  {
+   "id": "heranca",
+   "resposta": "não há herança registrada",
+   "fontes": [
+    "wp-hundred"
+   ]
+  },
+  {
+   "id": "tecnologia",
+   "resposta": "alta: navios-cidade e armas Hundred",
+   "fontes": [
+    "wp-hundred"
+   ]
+  },
+  {
+   "id": "morte",
+   "resposta": "definitiva, sem volta registrada",
+   "fontes": [
+    "wp-hundred"
+   ]
+  },
+  {
+   "id": "tempo-e-dimensoes",
+   "resposta": "não há viagem no tempo registrada",
+   "fontes": [
+    "wp-hundred"
+   ]
+  },
+  {
+   "id": "divindades",
+   "resposta": "não há deuses",
+   "fontes": [
+    "wp-hundred"
+   ]
+  },
+  {
+   "id": "especies",
+   "resposta": "humanos, Variantes e Savages",
+   "fontes": [
+    "anibase-hundred"
+   ]
+  }
+ ]
+}

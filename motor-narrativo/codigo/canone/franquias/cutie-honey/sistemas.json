@@ -1,0 +1,26 @@
+{
+ "sistemas": [
+  {
+   "id": "fixador-elementos",
+   "nome": "o Fixador de Elementos do Ar",
+   "recurso": "tecnologia",
+   "regras": [
+    "o aparelho do Dr. Kisaragi deixa Honey se transformar",
+    "Honey tem várias formas além de Cutie Honey",
+    "a Panther Claw quer o aparelho"
+   ],
+   "limites": [
+    "o aparelho é o alvo de todos os vilões"
+   ],
+   "niveis": [
+    "Cutie Honey",
+    "Honey Idol",
+    "Panther Claw"
+   ],
+   "fontes": [
+    "wp-cutie-honey-universe",
+    "fandom-go-nagai-cutie-honey"
+   ]
+  }
+ ]
+}

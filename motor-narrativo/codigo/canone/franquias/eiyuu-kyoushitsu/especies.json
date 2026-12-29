@@ -1,0 +1,28 @@
+{
+ "especies": [
+  {
+   "id": "humano",
+   "nome": "humano",
+   "fontes": [
+    "wp-eiyuu-kyoushitsu",
+    "fandom-eiyuu-kyoushitsu"
+   ]
+  },
+  {
+   "id": "demonio",
+   "nome": "demônio",
+   "fontes": [
+    "wp-eiyuu-kyoushitsu",
+    "fandom-eiyuu-kyoushitsu"
+   ]
+  },
+  {
+   "id": "dragao",
+   "nome": "dragão",
+   "fontes": [
+    "wp-eiyuu-kyoushitsu",
+    "fandom-eiyuu-kyoushitsu"
+   ]
+  }
+ ]
+}

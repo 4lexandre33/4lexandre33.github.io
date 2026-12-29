@@ -1,0 +1,90 @@
+{
+ "gatilhos": [
+  {
+   "id": "keijo:atleta-pobre",
+   "nivel": 3,
+   "universo": "keijo",
+   "nome": "a atleta pobre",
+   "def": "uma garota pobre entra num esporte de apostas para sustentar a família",
+   "pais": [
+    "pobreza",
+    "sonho-de-ser-o-maior"
+   ],
+   "exemplos": [
+    "ev-pobreza"
+   ],
+   "fontes": [
+    "wp-keijo"
+   ]
+  },
+  {
+   "id": "keijo:golpe-perigoso",
+   "nivel": 3,
+   "universo": "keijo",
+   "nome": "o golpe perigoso",
+   "def": "a novata cria um golpe que a mestra já usou e sabe o perigo",
+   "pais": [
+    "tecnica-proibida",
+    "despertar-de-poder"
+   ],
+   "exemplos": [
+    "ev-canhao"
+   ],
+   "fontes": [
+    "wp-keijo"
+   ]
+  },
+  {
+   "id": "keijo:escola-azarada",
+   "nivel": 3,
+   "universo": "keijo",
+   "nome": "a escola azarada",
+   "def": "a escola do Oeste nunca venceu o Leste no grande torneio",
+   "pais": [
+    "torneio",
+    "rival-mais-forte"
+   ],
+   "exemplos": [
+    "ev-guerra"
+   ],
+   "fontes": [
+    "wp-keijo"
+   ]
+  },
+  {
+   "id": "keijo:pai-que-aceita",
+   "nivel": 3,
+   "universo": "keijo",
+   "nome": "o pai que aceita",
+   "def": "o pai contra a troca de esporte aceita ao ver a filha vencer",
+   "pais": [
+    "reconciliacao",
+    "primeira-vitoria"
+   ],
+   "exemplos": [
+    "ev-sayaka-pai"
+   ],
+   "fontes": [
+    "wp-keijo"
+   ]
+  },
+  {
+   "id": "keijo:prodigio-que-cai",
+   "nivel": 3,
+   "universo": "keijo",
+   "nome": "a prodígio que cai",
+   "def": "a campeã da escola perde na estreia profissional",
+   "pais": [
+    "humilhacao-publica",
+    "derrota-esmagadora"
+   ],
+   "exemplos": [
+    "ev-pro",
+    "ev-segunda"
+   ],
+   "fontes": [
+    "wp-keijo"
+   ]
+  }
+ ]
+}

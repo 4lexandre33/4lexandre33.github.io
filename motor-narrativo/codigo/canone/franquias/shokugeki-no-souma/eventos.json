@@ -1,0 +1,560 @@
+{
+ "eventos": [
+  {
+   "id": "ev-yukihira",
+   "titulo": "Soma cresce cozinhando no restaurante do pai, Joichiro",
+   "ordem": 1,
+   "era": "era-yukihira",
+   "participantes": [
+    "soma",
+    "joichiro"
+   ],
+   "causas": [],
+   "gatilhos": [
+    "treino-com-mestre"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-food-wars",
+    "wp-food-wars-personagens"
+   ],
+   "lugar": "restaurante-yukihira"
+  },
+  {
+   "id": "ev-entrada",
+   "titulo": "Joichiro fecha o restaurante para viajar, e Soma entra em Tōtsuki; Erina o reprova no exame de entrada",
+   "ordem": 10,
+   "era": "era-totsuki",
+   "participantes": [
+    "soma",
+    "joichiro",
+    "erina"
+   ],
+   "causas": [
+    "ev-yukihira"
+   ],
+   "gatilhos": [
+    "convite-para-escola",
+    "humilhacao-publica"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-food-wars",
+    "wp-food-wars-capitulos"
+   ],
+   "arco": "arco-entrada",
+   "lugar": "totsuki"
+  },
+  {
+   "id": "ev-polaris",
+   "titulo": "Soma vai morar no Dormitório Polaris e faz dupla com Megumi nas aulas",
+   "ordem": 11,
+   "era": "era-totsuki",
+   "participantes": [
+    "soma",
+    "megumi",
+    "fumio"
+   ],
+   "causas": [
+    "ev-entrada"
+   ],
+   "gatilhos": [
+    "grupo-formado"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-food-wars",
+    "wp-food-wars-capitulos"
+   ],
+   "arco": "arco-entrada",
+   "lugar": "polaris"
+  },
+  {
+   "id": "ev-ikumi",
+   "titulo": "Soma vence Ikumi Mito num shokugeki",
+   "ordem": 12,
+   "era": "era-totsuki",
+   "participantes": [
+    "soma",
+    "ikumi"
+   ],
+   "causas": [
+    "ev-polaris"
+   ],
+   "gatilhos": [
+    "primeira-vitoria",
+    "desafio-de-rival"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-food-wars-capitulos"
+   ],
+   "arco": "arco-entrada",
+   "lugar": "totsuki"
+  },
+  {
+   "id": "ev-acampamento",
+   "titulo": "o acampamento de treino, julgado por ex-alunos, expulsa cerca de um terço dos calouros",
+   "ordem": 13,
+   "era": "era-totsuki",
+   "participantes": [
+    "soma",
+    "megumi",
+    "gin"
+   ],
+   "causas": [
+    "ev-polaris"
+   ],
+   "gatilhos": [
+    "exame-ou-prova",
+    "limite-atingido"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-food-wars",
+    "wp-food-wars-capitulos"
+   ],
+   "arco": "arco-entrada",
+   "lugar": "acampamento"
+  },
+  {
+   "id": "ev-shinomiya",
+   "titulo": "no acampamento, Shinomiya demite Megumi; Soma o desafia e vence, e Megumi volta",
+   "ordem": 14,
+   "era": "era-totsuki",
+   "participantes": [
+    "soma",
+    "shinomiya",
+    "megumi"
+   ],
+   "causas": [
+    "ev-acampamento"
+   ],
+   "gatilhos": [
+    "injustica-social",
+    "primeira-vitoria"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-food-wars-capitulos"
+   ],
+   "arco": "arco-entrada",
+   "lugar": "acampamento"
+  },
+  {
+   "id": "ev-mercado",
+   "titulo": "Soma conhece Alice Nakiri, reanima o distrito comercial com frango e recusa o convite de Eizan",
+   "ordem": 15,
+   "era": "era-totsuki",
+   "participantes": [
+    "soma",
+    "alice",
+    "eizan"
+   ],
+   "causas": [
+    "ev-shinomiya"
+   ],
+   "gatilhos": [
+    "pedido-de-ajuda",
+    "tentacao"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-food-wars-capitulos"
+   ],
+   "arco": "arco-entrada",
+   "lugar": "mercado"
+  },
+  {
+   "id": "ev-preliminar",
+   "titulo": "na preliminar de curry da Clássica de Outono, os 60 melhores calouros são reduzidos a oito",
+   "ordem": 20,
+   "era": "era-totsuki",
+   "participantes": [
+    "soma",
+    "hayama",
+    "alice",
+    "ryo",
+    "hisako"
+   ],
+   "causas": [
+    "ev-mercado"
+   ],
+   "gatilhos": [
+    "torneio",
+    "exame-ou-prova"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-food-wars",
+    "wp-food-wars-capitulos"
+   ],
+   "arco": "arco-outono",
+   "lugar": "totsuki"
+  },
+  {
+   "id": "ev-quartas",
+   "titulo": "Soma vence Alice nas quartas; Ryo vence Megumi e Hayama vence Hisako",
+   "ordem": 21,
+   "era": "era-totsuki",
+   "participantes": [
+    "soma",
+    "alice",
+    "ryo",
+    "megumi",
+    "hayama",
+    "hisako"
+   ],
+   "causas": [
+    "ev-preliminar"
+   ],
+   "gatilhos": [
+    "torneio",
+    "duelo-decisivo"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-food-wars-capitulos"
+   ],
+   "arco": "arco-outono",
+   "lugar": "totsuki"
+  },
+  {
+   "id": "ev-subaru",
+   "titulo": "Subaru vence Takumi; Soma vence Subaru na semifinal",
+   "ordem": 22,
+   "era": "era-totsuki",
+   "participantes": [
+    "subaru",
+    "takumi",
+    "soma"
+   ],
+   "causas": [
+    "ev-quartas"
+   ],
+   "gatilhos": [
+    "rival-mais-forte",
+    "duelo-decisivo"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-food-wars-capitulos"
+   ],
+   "arco": "arco-outono",
+   "lugar": "totsuki"
+  },
+  {
+   "id": "ev-final-outono",
+   "titulo": "Hayama vence a final a três, com Soma e Ryo em segundo",
+   "ordem": 23,
+   "era": "era-totsuki",
+   "participantes": [
+    "hayama",
+    "soma",
+    "ryo",
+    "senzaemon",
+    "gin",
+    "leonora"
+   ],
+   "causas": [
+    "ev-subaru"
+   ],
+   "gatilhos": [
+    "derrota-esmagadora",
+    "torneio"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-food-wars-capitulos"
+   ],
+   "arco": "arco-outono",
+   "lugar": "totsuki"
+  },
+  {
+   "id": "ev-estagio",
+   "titulo": "os calouros fazem estágio em restaurantes; Soma passa sob Shinomiya",
+   "ordem": 24,
+   "era": "era-totsuki",
+   "participantes": [
+    "soma",
+    "shinomiya",
+    "hisako"
+   ],
+   "causas": [
+    "ev-final-outono"
+   ],
+   "gatilhos": [
+    "estagio-com-profissional"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-food-wars",
+    "wp-food-wars-capitulos"
+   ],
+   "arco": "arco-outono",
+   "lugar": "totsuki"
+  },
+  {
+   "id": "ev-festival",
+   "titulo": "no Festival da Lua, a barraca de Soma perde dinheiro ao lado da de Kuga e depois sobe no ranking",
+   "ordem": 30,
+   "era": "era-totsuki",
+   "participantes": [
+    "soma",
+    "kuga"
+   ],
+   "causas": [
+    "ev-estagio"
+   ],
+   "gatilhos": [
+    "desafio-de-rival",
+    "primeira-vitoria"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-food-wars-capitulos"
+   ],
+   "arco": "arco-central",
+   "lugar": "festival-lua"
+  },
+  {
+   "id": "ev-azami",
+   "titulo": "Azami Nakiri assume a academia, cria a Central e demite Hisako",
+   "ordem": 31,
+   "era": "era-totsuki",
+   "participantes": [
+    "azami",
+    "hisako",
+    "senzaemon"
+   ],
+   "causas": [
+    "ev-festival"
+   ],
+   "gatilhos": [
+    "golpe-de-estado",
+    "lei-injusta"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-food-wars",
+    "wp-food-wars-capitulos"
+   ],
+   "arco": "arco-central",
+   "lugar": "totsuki"
+  },
+  {
+   "id": "ev-eizan",
+   "titulo": "o Polaris enfrenta despejo; Soma vence Eizan num shokugeki e o despejo é cancelado",
+   "ordem": 32,
+   "era": "era-totsuki",
+   "participantes": [
+    "soma",
+    "eizan"
+   ],
+   "causas": [
+    "ev-azami"
+   ],
+   "gatilhos": [
+    "destruicao-do-lar",
+    "duelo-decisivo"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-food-wars-capitulos"
+   ],
+   "arco": "arco-central",
+   "lugar": "polaris"
+  },
+  {
+   "id": "ev-rebeldes",
+   "titulo": "Soma e Erina lideram os rebeldes, que com Joichiro e Gin vencem a Central num Regiment de Cuisine",
+   "ordem": 33,
+   "era": "era-totsuki",
+   "participantes": [
+    "soma",
+    "erina",
+    "joichiro",
+    "gin",
+    "azami",
+    "tsukasa",
+    "rindo"
+   ],
+   "causas": [
+    "ev-eizan"
+   ],
+   "gatilhos": [
+    "grande-guerra-final",
+    "grupo-formado"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-food-wars"
+   ],
+   "arco": "arco-central",
+   "lugar": "totsuki"
+  },
+  {
+   "id": "ev-erina-diretora",
+   "titulo": "Erina vira diretora da academia",
+   "ordem": 34,
+   "era": "era-totsuki",
+   "participantes": [
+    "erina"
+   ],
+   "causas": [
+    "ev-rebeldes"
+   ],
+   "gatilhos": [
+    "ascensao-ao-poder",
+    "era-mudou"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-food-wars"
+   ],
+   "arco": "arco-central",
+   "lugar": "totsuki"
+  },
+  {
+   "id": "ev-renascida",
+   "titulo": "Tōtsuki renasce, e Soma e Megumi investigam casos em fontes termais",
+   "ordem": 40,
+   "era": "era-segundo-ano",
+   "participantes": [
+    "soma",
+    "megumi"
+   ],
+   "causas": [
+    "ev-erina-diretora"
+   ],
+   "gatilhos": [
+    "era-mudou"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-food-wars-capitulos"
+   ],
+   "arco": "arco-blue",
+   "lugar": "totsuki"
+  },
+  {
+   "id": "ev-noir",
+   "titulo": "o conselho investiga os cozinheiros das sombras; Asahi Saiba, líder dos Cuisiniers Noirs, sequestra Erina",
+   "ordem": 41,
+   "era": "era-segundo-ano",
+   "participantes": [
+    "asahi",
+    "erina"
+   ],
+   "causas": [
+    "ev-renascida"
+   ],
+   "gatilhos": [
+    "sequestro",
+    "estrangeiro-chega"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-food-wars"
+   ],
+   "arco": "arco-blue",
+   "lugar": "totsuki"
+  },
+  {
+   "id": "ev-blue",
+   "titulo": "Soma, Megumi e Takumi entram no BLUE, competição da Organização Mundial de Gastronomia de Mana Nakiri",
+   "ordem": 42,
+   "era": "era-segundo-ano",
+   "participantes": [
+    "soma",
+    "megumi",
+    "takumi",
+    "mana"
+   ],
+   "causas": [
+    "ev-noir"
+   ],
+   "gatilhos": [
+    "torneio",
+    "missao-recebida"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-food-wars"
+   ],
+   "arco": "arco-blue",
+   "lugar": "totsuki"
+  },
+  {
+   "id": "ev-asahi",
+   "titulo": "Soma vence Asahi",
+   "ordem": 43,
+   "era": "era-segundo-ano",
+   "participantes": [
+    "soma",
+    "asahi"
+   ],
+   "causas": [
+    "ev-blue"
+   ],
+   "gatilhos": [
+    "duelo-decisivo",
+    "rival-mais-forte"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-food-wars"
+   ],
+   "arco": "arco-blue",
+   "lugar": "totsuki"
+  },
+  {
+   "id": "ev-final-erina",
+   "titulo": "na final, Soma enfrenta Erina, que chama a comida dele de \"nojenta\" mas a reconhece",
+   "ordem": 44,
+   "era": "era-segundo-ano",
+   "participantes": [
+    "soma",
+    "erina"
+   ],
+   "causas": [
+    "ev-asahi"
+   ],
+   "gatilhos": [
+    "duelo-decisivo",
+    "reconciliacao"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-food-wars"
+   ],
+   "arco": "arco-blue",
+   "lugar": "totsuki"
+  },
+  {
+   "id": "ev-dessert",
+   "titulo": "no epílogo, revela-se a ligação de Azami com Asahi; anos depois Soma volta e desafia Erina de novo",
+   "ordem": 45,
+   "era": "era-segundo-ano",
+   "participantes": [
+    "soma",
+    "erina",
+    "azami",
+    "asahi"
+   ],
+   "causas": [
+    "ev-final-erina"
+   ],
+   "gatilhos": [
+    "segredo-de-familia",
+    "reencontro"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-food-wars"
+   ],
+   "arco": "arco-blue",
+   "lugar": "totsuki"
+  }
+ ]
+}

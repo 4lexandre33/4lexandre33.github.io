@@ -1,0 +1,44 @@
+{
+ "lugares": [
+  {
+   "id": "castelo-manyuu",
+   "nome": "o castelo do clã Manyuu",
+   "fontes": [
+    "wp-manyuu-hikenchou",
+    "fandom-manyuu-hikenchou"
+   ]
+  },
+  {
+   "id": "estrada",
+   "nome": "as estradas de Edo",
+   "fontes": [
+    "wp-manyuu-hikenchou",
+    "fandom-manyuu-hikenchou"
+   ]
+  },
+  {
+   "id": "vila",
+   "nome": "as vilas por onde passam",
+   "fontes": [
+    "wp-manyuu-hikenchou",
+    "fandom-manyuu-hikenchou"
+   ]
+  },
+  {
+   "id": "atelie",
+   "nome": "o ateliê de Sakuji",
+   "fontes": [
+    "wp-manyuu-hikenchou",
+    "fandom-manyuu-hikenchou"
+   ]
+  },
+  {
+   "id": "esconderijo",
+   "nome": "o esconderijo de Kagefusa e da avó",
+   "fontes": [
+    "wp-manyuu-hikenchou",
+    "fandom-manyuu-hikenchou"
+   ]
+  }
+ ]
+}

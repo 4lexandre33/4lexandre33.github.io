@@ -1,0 +1,274 @@
+{
+ "termos": [
+  {
+   "id": "todai-t",
+   "termo": "Todai",
+   "original": "Todai",
+   "def": "a Universidade de Tóquio",
+   "fontes": [
+    "wp-love-hina-personagens"
+   ]
+  },
+  {
+   "id": "ronin",
+   "termo": "ronin",
+   "original": "ronin",
+   "def": "quem estuda de novo para o vestibular",
+   "fontes": [
+    "wp-love-hina-capitulos"
+   ]
+  },
+  {
+   "id": "hinata-t",
+   "termo": "Hinata",
+   "original": "Hinata House",
+   "def": "o pensionato",
+   "fontes": [
+    "wp-love-hina"
+   ]
+  },
+  {
+   "id": "simulado",
+   "termo": "simulado",
+   "original": "mock exam",
+   "def": "o teste que dá a chance de passar",
+   "fontes": [
+    "wp-love-hina-capitulos"
+   ]
+  },
+  {
+   "id": "gerente-t",
+   "termo": "gerente",
+   "original": "landlord",
+   "def": "o cargo de Keitaro",
+   "fontes": [
+    "fandom-love-hina"
+   ]
+  },
+  {
+   "id": "promessa-t",
+   "termo": "promessa",
+   "original": "promise",
+   "def": "o motor da história",
+   "fontes": [
+    "wp-love-hina"
+   ]
+  },
+  {
+   "id": "molmol-t",
+   "termo": "Molmol",
+   "original": "Kingdom of Molmol",
+   "def": "o país de Su",
+   "fontes": [
+    "fandom-love-hina"
+   ]
+  },
+  {
+   "id": "kitsune",
+   "termo": "Kitsune",
+   "original": "Kitsune",
+   "def": "o apelido de Mitsune",
+   "fontes": [
+    "wp-love-hina"
+   ]
+  },
+  {
+   "id": "liddo-kun",
+   "termo": "Liddo-kun",
+   "original": "Liddo-kun",
+   "def": "o boneco de Naru",
+   "fontes": [
+    "fandom-love-hina"
+   ]
+  },
+  {
+   "id": "cafe-t",
+   "termo": "Café Hinata",
+   "original": "Hinata Café",
+   "def": "o negócio de Haruka",
+   "fontes": [
+    "fandom-love-hina"
+   ]
+  },
+  {
+   "id": "kanagawa",
+   "termo": "Kanagawa",
+   "original": "Kanagawa",
+   "def": "onde fica Hinata",
+   "fontes": [
+    "fandom-love-hina"
+   ]
+  },
+  {
+   "id": "okinawa-t",
+   "termo": "Okinawa",
+   "original": "Okinawa",
+   "def": "a terra de Mutsumi",
+   "fontes": [
+    "wp-love-hina"
+   ]
+  },
+  {
+   "id": "kyoto-t",
+   "termo": "Kyoto",
+   "original": "Kyoto",
+   "def": "a viagem",
+   "fontes": [
+    "wp-love-hina-capitulos"
+   ]
+  },
+  {
+   "id": "fax",
+   "termo": "fax",
+   "original": "fax",
+   "def": "como a avó nomeia Keitaro",
+   "fontes": [
+    "fandom-love-hina"
+   ]
+  },
+  {
+   "id": "golpe-t",
+   "termo": "golpe",
+   "original": "coup",
+   "def": "contra Kanako",
+   "fontes": [
+    "fandom-love-hina"
+   ]
+  },
+  {
+   "id": "again",
+   "termo": "Love Hina Again",
+   "original": "Love Hina Again",
+   "def": "a OVA",
+   "fontes": [
+    "wp-love-hina-personagens"
+   ]
+  },
+  {
+   "id": "natal",
+   "termo": "especial de Natal",
+   "original": "Christmas special",
+   "def": "um especial do anime",
+   "fontes": [
+    "wp-love-hina-personagens"
+   ]
+  },
+  {
+   "id": "primavera",
+   "termo": "especial de Primavera",
+   "original": "Spring special",
+   "def": "outro especial",
+   "fontes": [
+    "wp-love-hina-personagens"
+   ]
+  },
+  {
+   "id": "akamatsu",
+   "termo": "Ken Akamatsu",
+   "original": "Ken Akamatsu",
+   "def": "o autor",
+   "fontes": [
+    "wp-love-hina"
+   ]
+  },
+  {
+   "id": "magazine",
+   "termo": "Weekly Shōnen Magazine",
+   "original": "Weekly Shōnen Magazine",
+   "def": "a revista",
+   "fontes": [
+    "wp-love-hina"
+   ]
+  },
+  {
+   "id": "xebec",
+   "termo": "Xebec",
+   "original": "Xebec",
+   "def": "o estúdio do anime",
+   "fontes": [
+    "wp-love-hina-personagens"
+   ]
+  },
+  {
+   "id": "arqueologo",
+   "termo": "arqueólogo",
+   "original": "archaeologist",
+   "def": "a profissão de Seta",
+   "fontes": [
+    "wp-love-hina"
+   ]
+  },
+  {
+   "id": "artefato",
+   "termo": "artefato de Molmol",
+   "original": "artifact",
+   "def": "o que Seta devolve",
+   "fontes": [
+    "fandom-love-hina"
+   ]
+  },
+  {
+   "id": "contrato",
+   "termo": "contrato da avó",
+   "original": "contract",
+   "def": "o que as moradoras usam",
+   "fontes": [
+    "fandom-love-hina"
+   ]
+  },
+  {
+   "id": "casamento-t",
+   "termo": "casamento",
+   "original": "wedding",
+   "def": "o fim da história",
+   "fontes": [
+    "wp-love-hina"
+   ]
+  },
+  {
+   "id": "fontes-termais",
+   "termo": "fontes termais",
+   "original": "hot springs",
+   "def": "o que o Hinata já foi",
+   "fontes": [
+    "wp-love-hina-personagens"
+   ]
+  },
+  {
+   "id": "dormitorio",
+   "termo": "dormitório feminino",
+   "original": "all-girls dormitory",
+   "def": "o que o Hinata virou",
+   "fontes": [
+    "wp-love-hina-personagens"
+   ]
+  },
+  {
+   "id": "19-anos",
+   "termo": "19 ou 20 anos",
+   "original": "19/20",
+   "def": "a idade de Keitaro",
+   "fontes": [
+    "wp-love-hina-personagens"
+   ]
+  },
+  {
+   "id": "quinze-anos",
+   "termo": "quinze anos",
+   "original": "fifteen years",
+   "def": "desde a promessa",
+   "fontes": [
+    "wp-love-hina"
+   ]
+  },
+  {
+   "id": "tutor",
+   "termo": "tutor",
+   "original": "tutor",
+   "def": "o papel de Seta com Naru",
+   "fontes": [
+    "wp-love-hina"
+   ]
+  }
+ ]
+}

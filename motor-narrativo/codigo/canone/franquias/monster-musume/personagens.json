@@ -1,0 +1,324 @@
+{
+ "personagens": [
+  {
+   "id": "kimihito",
+   "nome": "Kimihito Kurusu",
+   "papel": "protagonista",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-monster-musume",
+    "wp-monster-musume-personagens"
+   ],
+   "tracos": [
+    "estudante comum que vira anfitrião por engano",
+    "paciente e aceita as imposições de Smith"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "miia",
+   "nome": "Miia",
+   "papel": "protagonista",
+   "especie": "lamia",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-monster-musume",
+    "wp-monster-musume-personagens"
+   ],
+   "tracos": [
+    "a primeira intercambista da casa, ciumenta"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "papi",
+   "nome": "Papi",
+   "papel": "aliada",
+   "especie": "harpia",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-monster-musume",
+    "wp-monster-musume-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "centorea",
+   "nome": "Centorea Shianus",
+   "papel": "aliada",
+   "especie": "centauro",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "espada",
+     "sistema": "lei-intercambio"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-monster-musume",
+    "wp-monster-musume-personagens"
+   ],
+   "tracos": [
+    "cavaleira leal"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "suu",
+   "nome": "Suu",
+   "papel": "aliada",
+   "especie": "slime",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-monster-musume",
+    "wp-monster-musume-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "mero",
+   "nome": "Meroune Lorelei",
+   "papel": "aliada",
+   "especie": "sereia",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-monster-musume",
+    "wp-monster-musume-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "rachnera",
+   "nome": "Rachnera Arachnera",
+   "papel": "aliada",
+   "especie": "aracne",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "teia",
+     "sistema": "lei-intercambio"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-monster-musume",
+    "wp-monster-musume-personagens",
+    "fandom-monster-musume"
+   ],
+   "tracos": [
+    "transferida para a casa de Kimihito depois de um caso com a MON"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "lala",
+   "nome": "Lala",
+   "papel": "aliada",
+   "especie": "dullahan",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-monster-musume",
+    "tvtropes-monster-musume"
+   ],
+   "tracos": [
+    "dullahan obcecada pela morte e pelo oculto"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "smith",
+   "nome": "Kuroko Smith",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "agencia"
+    },
+    {
+     "org": "mon"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-monster-musume",
+    "wp-monster-musume-personagens"
+   ],
+   "tracos": [
+    "coordenadora incompetente que deixa Miia na porta errada"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "zombina",
+   "nome": "Zombina",
+   "papel": "neutra",
+   "especie": "zumbi",
+   "afiliacoes": [
+    {
+     "org": "mon"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-monster-musume",
+    "wp-monster-musume-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "tionishia",
+   "nome": "Tionishia",
+   "papel": "neutra",
+   "especie": "ogra",
+   "afiliacoes": [
+    {
+     "org": "mon"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "força",
+     "sistema": "lei-intercambio"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-monster-musume",
+    "wp-monster-musume-personagens"
+   ],
+   "tracos": [
+    "escolta e guarda da MON"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "manako",
+   "nome": "Manako",
+   "papel": "neutra",
+   "especie": "ciclope",
+   "afiliacoes": [
+    {
+     "org": "mon"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "tiro",
+     "sistema": "lei-intercambio"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-monster-musume",
+    "wp-monster-musume-personagens"
+   ],
+   "tracos": [
+    "atiradora da MON"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "doppel",
+   "nome": "Doppel",
+   "papel": "neutra",
+   "especie": "doppelganger",
+   "afiliacoes": [
+    {
+     "org": "mon"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "mudar de forma",
+     "sistema": "lei-intercambio"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-monster-musume",
+    "wp-monster-musume-personagens",
+    "tvtropes-monster-musume"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "kii",
+   "nome": "Kii",
+   "papel": "neutra",
+   "especie": "driade",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "fandom-monster-musume",
+    "tvtropes-monster-musume"
+   ],
+   "tracos": [
+    "dríade de uma floresta poluída"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "polt",
+   "nome": "Polt",
+   "papel": "neutra",
+   "especie": "kobold",
+   "afiliacoes": [
+    {
+     "org": "kobold-ind"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "tvtropes-monster-musume"
+   ],
+   "tracos": [
+    "dirige a Kobold Industries"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "draco",
+   "nome": "Draco",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "tvtropes-monster-musume"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "lilith",
+   "nome": "Lilith",
+   "papel": "vilã",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "tvtropes-monster-musume"
+   ],
+   "genero": "f"
+  }
+ ]
+}

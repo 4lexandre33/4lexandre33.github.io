@@ -1,0 +1,39 @@
+{
+ "arcos": [
+  {
+   "id": "arco-as",
+   "nome": "O Ás lendário",
+   "ordem": 1,
+   "obra": "manga",
+   "eventos": [
+    "ev-tsukina",
+    "ev-irinis",
+    "ev-impostor",
+    "ev-lynn",
+    "ev-jail",
+    "ev-linden"
+   ],
+   "fontes": [
+    "wp-plunderer-episodios",
+    "anibase-plunderer"
+   ]
+  },
+  {
+   "id": "arco-passado",
+   "nome": "A viagem ao passado e o Althing",
+   "ordem": 2,
+   "obra": "manga",
+   "eventos": [
+    "ev-passado",
+    "ev-promessa",
+    "ev-tokikaze",
+    "ev-althing",
+    "ev-escolha"
+   ],
+   "fontes": [
+    "wp-plunderer-episodios",
+    "anibase-plunderer"
+   ]
+  }
+ ]
+}

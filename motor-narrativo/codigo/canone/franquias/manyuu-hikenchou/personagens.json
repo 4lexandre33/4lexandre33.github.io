@@ -1,0 +1,249 @@
+{
+ "personagens": [
+  {
+   "id": "chifusa",
+   "nome": "Chifusa Manyuu",
+   "papel": "protagonista",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "fugitivas"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "técnica Manyuu",
+     "sistema": "tecnica-manyuu"
+    },
+    {
+     "nome": "espada",
+     "sistema": "tecnica-manyuu"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "irmã",
+     "id": "kagefusa"
+    }
+   ],
+   "fontes": [
+    "wp-manyuu-hikenchou",
+    "tvtropes-manyuu-hikenchou"
+   ],
+   "tracos": [
+    "herdeira do clã que foge com o pergaminho para lutar contra o mundo que o clã criou"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "kaede",
+   "nome": "Kaede",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "fugitivas"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-manyuu-hikenchou"
+   ],
+   "tracos": [
+    "amiga de toda a vida e criada de Chifusa, que deixa o clã com ela"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "kagefusa",
+   "nome": "Kagefusa Manyuu",
+   "papel": "rival",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "manyuu"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "espingarda",
+     "sistema": "tecnica-manyuu"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-manyuu-hikenchou",
+    "tvtropes-manyuu-hikenchou"
+   ],
+   "tracos": [
+    "irmã mais velha e sádica de Chifusa; depois se reconcilia"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "ouka",
+   "nome": "Ouka Sayama",
+   "papel": "rival",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "manyuu"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "katana grande",
+     "sistema": "tecnica-manyuu"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-manyuu-hikenchou",
+    "tvtropes-manyuu-hikenchou"
+   ],
+   "tracos": [
+    "assassina e guarda-costas de Muneyuki"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "muneyuki",
+   "nome": "Muneyuki Manyuu",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "manyuu"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-manyuu-hikenchou"
+   ],
+   "tracos": [
+    "inspetor-chefe do clã"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "munenori",
+   "nome": "Munenori Manyuu",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "manyuu"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-manyuu-hikenchou",
+    "tvtropes-manyuu-hikenchou"
+   ],
+   "tracos": [
+    "senhor do clã"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "kyouka",
+   "nome": "Kyouka Manyuu",
+   "papel": "rival",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "manyuu"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-manyuu-hikenchou"
+   ],
+   "tracos": [
+    "filha mais velha de Munenori"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "sakuji",
+   "nome": "Sakuji",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "pintura",
+     "sistema": "tecnica-manyuu"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "tvtropes-manyuu-hikenchou"
+   ],
+   "tracos": [
+    "jovem pintor que se apaixona por Kaede no anime"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "kokage",
+   "nome": "Kokage",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "fandom-manyuu-hikenchou"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "tsuyuha",
+   "nome": "Tsuyuha",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "fandom-manyuu-hikenchou"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "hazuki",
+   "nome": "Hazuki",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "fandom-manyuu-hikenchou"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "avo",
+   "nome": "a avó de Chifusa",
+   "papel": "família",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "manyuu"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "fandom-manyuu-hikenchou"
+   ],
+   "genero": "f"
+  }
+ ]
+}

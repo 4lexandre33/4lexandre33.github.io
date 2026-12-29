@@ -1,0 +1,38 @@
+{
+ "arcos": [
+  {
+   "id": "arco-chegada",
+   "nome": "A chegada à Toudou",
+   "ordem": 1,
+   "obra": "manga",
+   "eventos": [
+    "ev-chegada",
+    "ev-noivado",
+    "ev-ryuuzaki",
+    "ev-entram",
+    "ev-treino"
+   ],
+   "fontes": [
+    "wp-tenjou-tenge-episodios",
+    "ann-tenjou-tenge"
+   ]
+  },
+  {
+   "id": "arco-conselho",
+   "nome": "Contra o Conselho",
+   "ordem": 2,
+   "obra": "manga",
+   "eventos": [
+    "ev-divididos",
+    "ev-mitsuomi",
+    "ev-passado",
+    "ev-maya-sai",
+    "ev-aya-maya"
+   ],
+   "fontes": [
+    "wp-tenjou-tenge-episodios",
+    "ann-tenjou-tenge"
+   ]
+  }
+ ]
+}

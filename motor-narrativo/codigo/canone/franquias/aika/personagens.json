@@ -1,0 +1,220 @@
+{
+ "personagens": [
+  {
+   "id": "aika",
+   "nome": "Aika Sumeragi",
+   "papel": "protagonista",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "aida"
+    },
+    {
+     "org": "trio"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "artes marciais",
+     "sistema": "salvagem"
+    },
+    {
+     "nome": "pilotagem",
+     "sistema": "salvagem"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-agent-aika",
+    "wp-aika-r16",
+    "ann-aika-r16"
+   ],
+   "tracos": [
+    "salvadora de aluguel",
+    "em R-16, aos 16 anos, acaba de tirar a licença C"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "rion",
+   "nome": "Rion Aida",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "aida"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-agent-aika",
+    "fandom-agent-aika"
+   ],
+   "tracos": [
+    "assistente de Aika"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "gozo",
+   "nome": "Gozo Aida",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "aida"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "fandom-agent-aika",
+    "ann-aika-r16"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "rudolf",
+   "nome": "Rudolf Hagen",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "hagen"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-agent-aika",
+    "fandom-agent-aika"
+   ],
+   "tracos": [
+    "quer usar a Lagu para refazer o mundo e trocar a população por um exército dele"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "neena",
+   "nome": "Neena Hagen",
+   "papel": "vilã",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "hagen"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-agent-aika",
+    "fandom-agent-aika"
+   ],
+   "tracos": [
+    "irmã de Rudolf, com ciúme de Aika"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "gust",
+   "nome": "Gust Turbulence",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "fandom-agent-aika",
+    "ann-aika-r16"
+   ],
+   "tracos": [
+    "outro salvador atrás da Lagu"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "bandora",
+   "nome": "B.A. Bandora",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "fandom-agent-aika"
+   ],
+   "tracos": [
+    "parceira veterana de Gust"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "bianca",
+   "nome": "Bianca",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "fandom-agent-aika"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "eri",
+   "nome": "Eri Shinkai",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "trio"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-aika-r16",
+    "ann-aika-r16"
+   ],
+   "tracos": [
+    "presidente de classe que contrata Aika em R-16"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "karen",
+   "nome": "Karen Minamino",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "trio"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-aika-r16"
+   ],
+   "tracos": [
+    "age como se lembrasse do destino da viagem"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "risako",
+   "nome": "Risako Nagisa",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "ann-aika-r16"
+   ],
+   "genero": "f"
+  }
+ ]
+}

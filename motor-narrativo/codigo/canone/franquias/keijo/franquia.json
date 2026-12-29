@@ -1,0 +1,80 @@
+{
+ "formato": 1,
+ "fontes": [
+  {
+   "id": "wp-keijo",
+   "titulo": "Keijo (manga) — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Keijo_(manga)"
+  },
+  {
+   "id": "tvtropes-keijo",
+   "titulo": "Keijo — TV Tropes",
+   "url": "https://tvtropes.org/pmwiki/pmwiki.php/Anime/Keijo"
+  },
+  {
+   "id": "fandom-keijo",
+   "titulo": "Keijo Wiki (Mio Kusakai)",
+   "url": "https://keijo.fandom.com/wiki/Mio_Kusakai?oldid=8387"
+  },
+  {
+   "id": "ann-keijo",
+   "titulo": "Keijo!!!!!!!! (manga) — Anime News Network",
+   "url": "https://www.animenewsnetwork.com/encyclopedia/manga.php?id=18056"
+  }
+ ],
+ "obras": [
+  {
+   "id": "manga",
+   "titulo": "Keijo!!!!!!!! (mangá)",
+   "tipo": "manga",
+   "anos": "2013–2019",
+   "cont": "manga"
+  },
+  {
+   "id": "anime",
+   "titulo": "Keijo!!!!!!!! (anime, 12 episódios)",
+   "tipo": "anime",
+   "anos": "2016",
+   "cont": "anime"
+  }
+ ],
+ "continuidades": [
+  {
+   "id": "manga",
+   "nome": "mangá",
+   "canonicidade": "principal"
+  },
+  {
+   "id": "anime",
+   "nome": "anime",
+   "canonicidade": "secundaria",
+   "semDivergenciaRegistrada": {
+    "fonte": "tvtropes-keijo",
+    "nota": "termina na final da Guerra Leste-Oeste"
+   }
+  }
+ ],
+ "generos": [
+  "comedia",
+  "esporte"
+ ],
+ "tags": [
+  "esporte-ficticio",
+  "torneio",
+  "ecchi"
+ ],
+ "id": "keijo",
+ "nome": "Keijo!!!!!!!!",
+ "criadores": [
+  "Daichi Sorayomi"
+ ],
+ "referencias": {
+  "arcos": [
+   "A escola de Setouchi",
+   "A Guerra Leste-Oeste"
+  ],
+  "fonte": "wp-keijo",
+  "personagensNomeados": 14,
+  "personagensNomeadosNota": "Wikipedia, TV Tropes e Fandom"
+ }
+}

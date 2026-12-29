@@ -1,0 +1,92 @@
+{
+ "formato": 1,
+ "fontes": [
+  {
+   "id": "wp-tenjou-tenge",
+   "titulo": "Tenjho Tenge — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Tenjho_Tenge"
+  },
+  {
+   "id": "wp-tenjou-tenge-personagens",
+   "titulo": "List of Tenjho Tenge characters — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/List_of_Tenjho_Tenge_characters"
+  },
+  {
+   "id": "wp-tenjou-tenge-episodios",
+   "titulo": "List of Tenjho Tenge episodes — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/List_of_Tenjho_Tenge_episodes"
+  },
+  {
+   "id": "tvtropes-tenjou-tenge",
+   "titulo": "Tenjho Tenge — TV Tropes",
+   "url": "https://tvtropes.org/pmwiki/pmwiki.php/Manga/TenjhoTenge"
+  },
+  {
+   "id": "ann-tenjou-tenge",
+   "titulo": "Tenjo Tenge Full Contact Edition GN 4 — Anime News Network",
+   "url": "https://www.animenewsnetwork.com/review/tenjo-tenge-full-contact-edition/gn-4"
+  }
+ ],
+ "obras": [
+  {
+   "id": "manga",
+   "titulo": "Tenjou Tenge (mangá)",
+   "tipo": "manga",
+   "anos": "1997–2016",
+   "cont": "manga"
+  },
+  {
+   "id": "anime",
+   "titulo": "Tenjou Tenge (anime, 24 episódios)",
+   "tipo": "anime",
+   "anos": "2004",
+   "cont": "anime"
+  },
+  {
+   "id": "ultimate",
+   "titulo": "Tenjou Tenge: The Ultimate Fight",
+   "tipo": "especial",
+   "anos": "2005",
+   "cont": "anime"
+  }
+ ],
+ "continuidades": [
+  {
+   "id": "manga",
+   "nome": "mangá",
+   "canonicidade": "principal"
+  },
+  {
+   "id": "anime",
+   "nome": "anime e especial",
+   "canonicidade": "secundaria",
+   "semDivergenciaRegistrada": {
+    "fonte": "wp-tenjou-tenge-episodios",
+    "nota": "adapta o começo do mangá"
+   }
+  }
+ ],
+ "generos": [
+  "acao",
+  "artes-marciais"
+ ],
+ "tags": [
+  "escola",
+  "conselho",
+  "ecchi"
+ ],
+ "id": "tenjou-tenge",
+ "nome": "Tenjou Tenge",
+ "criadores": [
+  "Oh! Great"
+ ],
+ "referencias": {
+  "arcos": [
+   "A chegada à Toudou",
+   "Contra o Conselho"
+  ],
+  "fonte": "wp-tenjou-tenge-personagens",
+  "personagensNomeados": 14,
+  "personagensNomeadosNota": "Wikipedia e TV Tropes"
+ }
+}

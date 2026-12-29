@@ -1,0 +1,40 @@
+{
+ "organizacoes": [
+  {
+   "id": "aida",
+   "nome": "Aida Salvage",
+   "lideres": [
+    "gozo"
+   ],
+   "fontes": [
+    "wp-agent-aika",
+    "fandom-agent-aika",
+    "wp-aika-r16"
+   ]
+  },
+  {
+   "id": "hagen",
+   "nome": "os Hagen e as Delmo",
+   "lideres": [
+    "rudolf"
+   ],
+   "fontes": [
+    "wp-agent-aika",
+    "fandom-agent-aika",
+    "wp-aika-r16"
+   ]
+  },
+  {
+   "id": "trio",
+   "nome": "Aika, Eri e Karen",
+   "lideres": [
+    "aika"
+   ],
+   "fontes": [
+    "wp-agent-aika",
+    "fandom-agent-aika",
+    "wp-aika-r16"
+   ]
+  }
+ ]
+}

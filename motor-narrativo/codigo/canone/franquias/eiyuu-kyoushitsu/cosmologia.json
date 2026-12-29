@@ -1,0 +1,45 @@
+{
+ "eras": [
+  {
+   "id": "era-lorde",
+   "nome": "O herói e o Lorde Demônio",
+   "ancora": "antes-da-obra",
+   "ordem": 1,
+   "descricao": "há muito tempo, um herói venceu o Lorde Demônio, e a Academia Rosewood foi criada para formar heróis",
+   "fontes": [
+    "wp-eiyuu-kyoushitsu"
+   ]
+  },
+  {
+   "id": "era-rosewood",
+   "nome": "A Academia Rosewood",
+   "ancora": "obra",
+   "ordem": 2,
+   "descricao": "Blade, o antigo herói, entra na academia querendo uma vida comum e amigos",
+   "fontes": [
+    "wp-eiyuu-kyoushitsu",
+    "ann-eiyuu-kyoushitsu"
+   ]
+  }
+ ],
+ "planos": [
+  {
+   "id": "reino",
+   "nome": "o reino",
+   "descricao": "um mundo de fantasia com heróis, demônios e magia",
+   "fontes": [
+    "wp-eiyuu-kyoushitsu"
+   ]
+  }
+ ],
+ "leis": [
+  {
+   "id": "lei-herois",
+   "nome": "os heróis",
+   "descricao": "a Academia Rosewood só aceita quem tem mais potencial para ser herói",
+   "fontes": [
+    "ann-eiyuu-kyoushitsu"
+   ]
+  }
+ ]
+}

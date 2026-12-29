@@ -1,0 +1,44 @@
+{
+ "lugares": [
+  {
+   "id": "little-garden",
+   "nome": "o navio-academia Little Garden",
+   "fontes": [
+    "anibase-hundred",
+    "tvtropes-hundred"
+   ]
+  },
+  {
+   "id": "yamato",
+   "nome": "o Império de Yamato",
+   "fontes": [
+    "anibase-hundred",
+    "tvtropes-hundred"
+   ]
+  },
+  {
+   "id": "orfanato",
+   "nome": "o orfanato de Hayato e Karen",
+   "fontes": [
+    "anibase-hundred",
+    "tvtropes-hundred"
+   ]
+  },
+  {
+   "id": "dormitorio",
+   "nome": "o quarto de Hayato e Emilia",
+   "fontes": [
+    "anibase-hundred",
+    "tvtropes-hundred"
+   ]
+  },
+  {
+   "id": "campo-batalha",
+   "nome": "o campo de batalha contra os Savages",
+   "fontes": [
+    "anibase-hundred",
+    "tvtropes-hundred"
+   ]
+  }
+ ]
+}

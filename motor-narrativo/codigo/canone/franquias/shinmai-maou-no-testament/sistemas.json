@@ -1,0 +1,28 @@
+{
+ "sistemas": [
+  {
+   "id": "contrato-mestre-servo",
+   "nome": "contrato e poderes",
+   "recurso": "contrato",
+   "regras": [
+    "o contrato de mestre e servo fortalece mestre e servos",
+    "Basara tem o Banishing Shift, que apaga o que toca",
+    "Mio herdou o poder do antigo Lorde Demônio"
+   ],
+   "limites": [
+    "deslealdade do servo traz punição"
+   ],
+   "niveis": [
+    "mestre",
+    "servo",
+    "herói",
+    "Lorde Demônio"
+   ],
+   "fontes": [
+    "wp-shinmai-maou",
+    "tvtropes-shinmai-maou",
+    "wp-shinmai-episodios"
+   ]
+  }
+ ]
+}

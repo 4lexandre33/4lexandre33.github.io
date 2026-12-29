@@ -1,0 +1,26 @@
+{
+ "organizacoes": [
+  {
+   "id": "time-masc",
+   "nome": "time masculino de polo aquático",
+   "lideres": [
+    "hamaji"
+   ],
+   "fontes": [
+    "wp-hantsu-x-trash",
+    "ann-hantsu-x-trash"
+   ]
+  },
+  {
+   "id": "time-fem",
+   "nome": "time feminino de polo aquático",
+   "lideres": [
+    "chisato"
+   ],
+   "fontes": [
+    "wp-hantsu-x-trash",
+    "ann-hantsu-x-trash"
+   ]
+  }
+ ]
+}

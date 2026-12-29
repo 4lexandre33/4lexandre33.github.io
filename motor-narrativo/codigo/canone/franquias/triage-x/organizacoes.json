@@ -1,0 +1,37 @@
+{
+ "organizacoes": [
+  {
+   "id": "black-label-o",
+   "nome": "Black Label",
+   "lideres": [
+    "masamune"
+   ],
+   "fontes": [
+    "wp-triage-x",
+    "fandom-triage-x"
+   ]
+  },
+  {
+   "id": "ampola-um",
+   "nome": "Equipe Ampola Um",
+   "lideres": [
+    "arashi"
+   ],
+   "fontes": [
+    "wp-triage-x",
+    "fandom-triage-x"
+   ]
+  },
+  {
+   "id": "syringe",
+   "nome": "Syringe",
+   "lideres": [
+    "reika"
+   ],
+   "fontes": [
+    "wp-triage-x",
+    "fandom-triage-x"
+   ]
+  }
+ ]
+}

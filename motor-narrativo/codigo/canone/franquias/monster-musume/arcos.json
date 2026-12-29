@@ -1,0 +1,38 @@
+{
+ "arcos": [
+  {
+   "id": "arco-chegadas",
+   "nome": "As novas moradoras",
+   "ordem": 1,
+   "obra": "manga",
+   "eventos": [
+    "ev-miia",
+    "ev-papi-cerea",
+    "ev-casamento",
+    "ev-suu",
+    "ev-mero"
+   ],
+   "fontes": [
+    "wp-monster-musume",
+    "fandom-monster-musume"
+   ]
+  },
+  {
+   "id": "arco-mon",
+   "nome": "A MON e os casos",
+   "ordem": 2,
+   "obra": "manga",
+   "eventos": [
+    "ev-rachnera",
+    "ev-d",
+    "ev-casa",
+    "ev-kii",
+    "ev-polt"
+   ],
+   "fontes": [
+    "wp-monster-musume",
+    "fandom-monster-musume"
+   ]
+  }
+ ]
+}

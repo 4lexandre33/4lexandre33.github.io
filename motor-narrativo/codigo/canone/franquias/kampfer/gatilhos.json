@@ -1,0 +1,91 @@
+{
+ "gatilhos": [
+  {
+   "id": "kampfer:acordar-garota",
+   "nivel": 3,
+   "universo": "kampfer",
+   "nome": "acordar garota",
+   "def": "o rapaz acorda no corpo de uma garota e é chamado para uma guerra",
+   "pais": [
+    "mudanca-de-corpo",
+    "chamado"
+   ],
+   "exemplos": [
+    "ev-acorda"
+   ],
+   "fontes": [
+    "wp-kampfer"
+   ]
+  },
+  {
+   "id": "kampfer:amada-ama-a-outra",
+   "nivel": 3,
+   "universo": "kampfer",
+   "nome": "a amada ama a outra forma",
+   "def": "a garota que ele ama se apaixona pela forma transformada dele",
+   "pais": [
+    "identidade-dupla",
+    "primeiro-encontro-com-amor"
+   ],
+   "exemplos": [
+    "ev-salva-kaede"
+   ],
+   "fontes": [
+    "wp-kampfer"
+   ]
+  },
+  {
+   "id": "kampfer:guerra-de-cores",
+   "nivel": 3,
+   "universo": "kampfer",
+   "nome": "a guerra de cores",
+   "def": "meninas escolhidas lutam até a morte conforme a cor do bracelete",
+   "pais": [
+    "jogo-mortal-anunciado",
+    "ordem-imoral"
+   ],
+   "exemplos": [
+    "ev-moderador"
+   ],
+   "fontes": [
+    "wp-kampfer"
+   ]
+  },
+  {
+   "id": "kampfer:tregua-contra-mestre",
+   "nivel": 3,
+   "universo": "kampfer",
+   "nome": "a trégua contra o mestre",
+   "def": "facções inimigas se unem para descobrir quem as obriga a lutar",
+   "pais": [
+    "proposta-de-alianca",
+    "identidade-do-vilao"
+   ],
+   "exemplos": [
+    "ev-tregua",
+    "ev-kaede-moderador"
+   ],
+   "fontes": [
+    "wp-kampfer"
+   ]
+  },
+  {
+   "id": "kampfer:tres-finais",
+   "nivel": 3,
+   "universo": "kampfer",
+   "nome": "três finais",
+   "def": "cada versão termina com uma escolha diferente",
+   "pais": [
+    "escolha-entre-dois-amados",
+    "o-enredo-diverge"
+   ],
+   "exemplos": [
+    "ev-final-ln",
+    "ev-final-manga"
+   ],
+   "fontes": [
+    "wp-kampfer"
+   ]
+  }
+ ]
+}

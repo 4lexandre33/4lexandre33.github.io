@@ -1,0 +1,30 @@
+{
+ "especies": [
+  {
+   "id": "humano",
+   "nome": "humano",
+   "fontes": [
+    "anibase-hundred",
+    "wp-hundred"
+   ]
+  },
+  {
+   "id": "variante",
+   "nome": "Variante",
+   "descricao": "humano infectado pelo vírus Savage",
+   "fontes": [
+    "anibase-hundred",
+    "wp-hundred"
+   ]
+  },
+  {
+   "id": "savage",
+   "nome": "Savage",
+   "descricao": "ser misterioso que invade a Terra",
+   "fontes": [
+    "anibase-hundred",
+    "wp-hundred"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,274 @@
+{
+ "termos": [
+  {
+   "id": "angeloide-t",
+   "termo": "angeloide",
+   "original": "Angeloid",
+   "def": "androide alado de Synapse",
+   "fontes": [
+    "wp-sora-no-otoshimono"
+   ]
+  },
+  {
+   "id": "synapse-t",
+   "termo": "Synapse",
+   "original": "Synapse",
+   "def": "o continente dos anjos",
+   "fontes": [
+    "wp-sora-no-otoshimono"
+   ]
+  },
+  {
+   "id": "urano",
+   "termo": "Rainha de Urano",
+   "original": "Uranus Queen",
+   "def": "o modo de combate de Ikaros",
+   "fontes": [
+    "wp-sora-no-otoshimono"
+   ]
+  },
+  {
+   "id": "sistema-urano",
+   "termo": "Sistema Urano",
+   "original": "Uranus System",
+   "def": "a plataforma de armas",
+   "fontes": [
+    "wp-sora-no-otoshimono"
+   ]
+  },
+  {
+   "id": "hefesto",
+   "termo": "Sistema Hefesto",
+   "original": "Hephaestus System",
+   "def": "o nome na dublagem",
+   "fontes": [
+    "wp-sora-no-otoshimono"
+   ]
+  },
+  {
+   "id": "babel",
+   "termo": "Torre de Babel",
+   "original": "Tower of Babel",
+   "def": "destruída por Ikaros",
+   "fontes": [
+    "wp-sora-no-otoshimono"
+   ]
+  },
+  {
+   "id": "mestre-t",
+   "termo": "mestre",
+   "original": "master",
+   "def": "quem a angeloide serve",
+   "fontes": [
+    "fandom-sora-no-otoshimono"
+   ]
+  },
+  {
+   "id": "clube-t",
+   "termo": "Clube de Descoberta do Novo Mundo",
+   "original": "New World Discovery Club",
+   "def": "o clube de Sugata",
+   "fontes": [
+    "wp-sora-filmes"
+   ]
+  },
+  {
+   "id": "sorami",
+   "termo": "Sorami",
+   "original": "Sorami City",
+   "def": "a cidade",
+   "fontes": [
+    "wp-sora-filmes"
+   ]
+  },
+  {
+   "id": "zeus",
+   "termo": "Zeus",
+   "original": "Zeus",
+   "def": "destruído no filme final",
+   "fontes": [
+    "wp-sora-filmes"
+   ]
+  },
+  {
+   "id": "alfa",
+   "termo": "tipo α",
+   "original": "Type α",
+   "def": "Ikaros",
+   "fontes": [
+    "fandom-sora-no-otoshimono"
+   ]
+  },
+  {
+   "id": "epsilon",
+   "termo": "tipo ε",
+   "original": "Type ε",
+   "def": "Chaos",
+   "fontes": [
+    "fandom-sora-no-otoshimono"
+   ]
+  },
+  {
+   "id": "segunda-geracao",
+   "termo": "segunda geração",
+   "original": "second generation",
+   "def": "Chaos é dessa geração",
+   "fontes": [
+    "fandom-sora-no-otoshimono"
+   ]
+  },
+  {
+   "id": "harpias-t",
+   "termo": "Harpias",
+   "original": "Harpies",
+   "def": "angeloides de Minos",
+   "fontes": [
+    "tvtropes-sora-no-otoshimono"
+   ]
+  },
+  {
+   "id": "tomoko",
+   "termo": "Tomoko",
+   "original": "Tomoko",
+   "def": "a forma feminina de Tomoki por um aparelho",
+   "fontes": [
+    "wp-sora-no-otoshimono"
+   ]
+  },
+  {
+   "id": "forte",
+   "termo": "Forte",
+   "original": "Sora no Otoshimono: Forte",
+   "def": "a segunda temporada",
+   "fontes": [
+    "wp-sora-episodios"
+   ]
+  },
+  {
+   "id": "clockwork",
+   "termo": "The Angeloid of Clockwork",
+   "original": "The Angeloid of Clockwork",
+   "def": "o filme de 2011",
+   "fontes": [
+    "wp-sora-filmes"
+   ]
+  },
+  {
+   "id": "eternally",
+   "termo": "Eternally My Master",
+   "original": "Eternally My Master",
+   "def": "o filme de 2014",
+   "fontes": [
+    "wp-sora-filmes"
+   ]
+  },
+  {
+   "id": "pico",
+   "termo": "Sora no Otoshimono Pico",
+   "original": "Pico",
+   "def": "o mangá de quatro quadros",
+   "fontes": [
+    "wp-sora-no-otoshimono"
+   ]
+  },
+  {
+   "id": "aic",
+   "termo": "AIC",
+   "original": "A.I.C.",
+   "def": "o estúdio do anime",
+   "fontes": [
+    "wp-sora-episodios"
+   ]
+  },
+  {
+   "id": "shonen-ace",
+   "termo": "Monthly Shōnen Ace",
+   "original": "Monthly Shōnen Ace",
+   "def": "a revista",
+   "fontes": [
+    "wp-sora-no-otoshimono"
+   ]
+  },
+  {
+   "id": "kadokawa",
+   "termo": "Kadokawa Shoten",
+   "original": "Kadokawa Shoten",
+   "def": "a editora",
+   "fontes": [
+    "wp-sora-no-otoshimono"
+   ]
+  },
+  {
+   "id": "minazuki",
+   "termo": "Suu Minazuki",
+   "original": "Suu Minazuki",
+   "def": "o autor",
+   "fontes": [
+    "wp-sora-no-otoshimono"
+   ]
+  },
+  {
+   "id": "melancia",
+   "termo": "melancias",
+   "original": "watermelons",
+   "def": "o que Ikaros cultiva",
+   "fontes": [
+    "wp-sora-filmes"
+   ]
+  },
+  {
+   "id": "dreamy",
+   "termo": "Dreamy Season",
+   "original": "Forte: Dreamy Season",
+   "def": "o jogo",
+   "fontes": [
+    "wp-sora-no-otoshimono"
+   ]
+  },
+  {
+   "id": "funimation",
+   "termo": "Funimation",
+   "original": "Funimation",
+   "def": "a licenciadora",
+   "fontes": [
+    "wp-sora-episodios"
+   ]
+  },
+  {
+   "id": "chaves-mestre",
+   "termo": "Mestre de Synapse",
+   "original": "Master of Synapse",
+   "def": "o título de Minos",
+   "fontes": [
+    "fandom-sora-no-otoshimono"
+   ]
+  },
+  {
+   "id": "correntes",
+   "termo": "correntes",
+   "original": "chains",
+   "def": "as correntes que prendem Astraea",
+   "fontes": [
+    "tvtropes-sora-no-otoshimono"
+   ]
+  },
+  {
+   "id": "anjo-t",
+   "termo": "anjo",
+   "original": "Angel",
+   "def": "os moradores de Synapse",
+   "fontes": [
+    "fandom-sora-no-otoshimono"
+   ]
+  },
+  {
+   "id": "ova-t",
+   "termo": "OVA",
+   "original": "OVA",
+   "def": "episódio extra",
+   "fontes": [
+    "wp-sora-no-otoshimono"
+   ]
+  }
+ ]
+}

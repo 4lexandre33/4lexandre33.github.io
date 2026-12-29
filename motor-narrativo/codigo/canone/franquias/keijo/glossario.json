@@ -1,0 +1,274 @@
+{
+ "termos": [
+  {
+   "id": "keijo-t",
+   "termo": "keijo",
+   "original": "keijo",
+   "def": "o esporte da história",
+   "fontes": [
+    "wp-keijo"
+   ]
+  },
+  {
+   "id": "plataforma",
+   "termo": "plataforma flutuante",
+   "original": "Land",
+   "def": "onde se luta",
+   "fontes": [
+    "wp-keijo"
+   ]
+  },
+  {
+   "id": "guerra-lo",
+   "termo": "Guerra Leste-Oeste",
+   "original": "East-West War",
+   "def": "o torneio anual entre as escolas",
+   "fontes": [
+    "fandom-keijo"
+   ]
+  },
+  {
+   "id": "setouchi-t",
+   "termo": "Setouchi",
+   "original": "Setouchi",
+   "def": "a escola do Oeste",
+   "fontes": [
+    "wp-keijo"
+   ]
+  },
+  {
+   "id": "suruga-t",
+   "termo": "Suruga",
+   "original": "Suruga",
+   "def": "a escola do Leste",
+   "fontes": [
+    "fandom-keijo"
+   ]
+  },
+  {
+   "id": "elite-t",
+   "termo": "turma de elite",
+   "original": "Elite Class",
+   "def": "as melhores alunas",
+   "fontes": [
+    "fandom-keijo"
+   ]
+  },
+  {
+   "id": "regular",
+   "termo": "turma regular",
+   "original": "regular class",
+   "def": "as outras alunas",
+   "fontes": [
+    "fandom-keijo"
+   ]
+  },
+  {
+   "id": "canhao",
+   "termo": "Canhão de Vácuo",
+   "original": "Vacuum Butt Cannon",
+   "def": "o golpe de Nozomi",
+   "fontes": [
+    "tvtropes-keijo"
+   ]
+  },
+  {
+   "id": "utm",
+   "termo": "UTM",
+   "original": "UTM",
+   "def": "trajes avançados de Miku",
+   "fontes": [
+    "wp-keijo"
+   ]
+  },
+  {
+   "id": "exposicao",
+   "termo": "falta por exposição",
+   "original": "over exposure",
+   "def": "punição por dano ao traje",
+   "fontes": [
+    "tvtropes-keijo"
+   ]
+  },
+  {
+   "id": "voo",
+   "termo": "Terra de Voo",
+   "original": "Flight-Type Land",
+   "def": "plataforma de dois aviões",
+   "fontes": [
+    "wp-keijo"
+   ]
+  },
+  {
+   "id": "castelo",
+   "termo": "castelo da partida final",
+   "original": "Castle of the Final Match",
+   "def": "o palco da final do anime",
+   "fontes": [
+    "wp-keijo"
+   ]
+  },
+  {
+   "id": "shimizu-t",
+   "termo": "Estádio de Shimizu",
+   "original": "Shimizu Keijo Stadium",
+   "def": "onde acontece a guerra",
+   "fontes": [
+    "fandom-keijo"
+   ]
+  },
+  {
+   "id": "aposta",
+   "termo": "aposta",
+   "original": "gambling",
+   "def": "o keijo movimenta apostas",
+   "fontes": [
+    "wp-keijo"
+   ]
+  },
+  {
+   "id": "judo",
+   "termo": "judô",
+   "original": "judo",
+   "def": "o esporte anterior de Sayaka",
+   "fontes": [
+    "wp-keijo"
+   ]
+  },
+  {
+   "id": "ginastica",
+   "termo": "ginástica",
+   "original": "gymnastics",
+   "def": "o passado de Nozomi",
+   "fontes": [
+    "ann-keijo"
+   ]
+  },
+  {
+   "id": "sotaque",
+   "termo": "sotaque de Hiroshima",
+   "original": "Hiroshima dialect",
+   "def": "o que envergonha Kazane",
+   "fontes": [
+    "wp-keijo"
+   ]
+  },
+  {
+   "id": "vilarejo-t",
+   "termo": "vilarejo",
+   "original": "village",
+   "def": "a terra de Non",
+   "fontes": [
+    "wp-keijo"
+   ]
+  },
+  {
+   "id": "profissional",
+   "termo": "profissional",
+   "original": "pro",
+   "def": "a carreira depois da escola",
+   "fontes": [
+    "tvtropes-keijo"
+   ]
+  },
+  {
+   "id": "sorayomi",
+   "termo": "Daichi Sorayomi",
+   "original": "Daichi Sorayomi",
+   "def": "o autor",
+   "fontes": [
+    "wp-keijo"
+   ]
+  },
+  {
+   "id": "sunday",
+   "termo": "Weekly Shōnen Sunday",
+   "original": "Weekly Shōnen Sunday",
+   "def": "a revista",
+   "fontes": [
+    "wp-keijo"
+   ]
+  },
+  {
+   "id": "xebec",
+   "termo": "Xebec",
+   "original": "Xebec",
+   "def": "o estúdio do anime",
+   "fontes": [
+    "wp-keijo"
+   ]
+  },
+  {
+   "id": "momi",
+   "termo": "Momi-Baraishi",
+   "original": "Momi-Baraishi",
+   "def": "outro mangá do autor",
+   "fontes": [
+    "tvtropes-keijo"
+   ]
+  },
+  {
+   "id": "oeste",
+   "termo": "Oeste",
+   "original": "West",
+   "def": "o lado de Setouchi",
+   "fontes": [
+    "wp-keijo"
+   ]
+  },
+  {
+   "id": "leste",
+   "termo": "Leste",
+   "original": "East",
+   "def": "o lado de Suruga",
+   "fontes": [
+    "wp-keijo"
+   ]
+  },
+  {
+   "id": "acampamento",
+   "termo": "acampamento de treino",
+   "original": "training camp",
+   "def": "antes da guerra",
+   "fontes": [
+    "fandom-keijo"
+   ]
+  },
+  {
+   "id": "estreia",
+   "termo": "estreia",
+   "original": "debut",
+   "def": "a primeira corrida profissional",
+   "fontes": [
+    "tvtropes-keijo"
+   ]
+  },
+  {
+   "id": "dez-vitorias",
+   "termo": "dez vitórias",
+   "original": "ten wins",
+   "def": "o histórico do Leste",
+   "fontes": [
+    "fandom-keijo"
+   ]
+  },
+  {
+   "id": "contra",
+   "termo": "Contra",
+   "original": "Counter",
+   "def": "o estilo de Kazane",
+   "fontes": [
+    "wp-keijo"
+   ]
+  },
+  {
+   "id": "exame",
+   "termo": "exame de admissão",
+   "original": "entrance exam",
+   "def": "a prova de entrada",
+   "fontes": [
+    "fandom-keijo"
+   ]
+  }
+ ]
+}

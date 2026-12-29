@@ -1,0 +1,274 @@
+{
+ "termos": [
+  {
+   "id": "shokugeki-t",
+   "termo": "shokugeki",
+   "original": "shokugeki",
+   "def": "duelo de culinária com aposta",
+   "fontes": [
+    "wp-food-wars"
+   ]
+  },
+  {
+   "id": "totsuki-t",
+   "termo": "Tōtsuki",
+   "original": "Tōtsuki Culinary Academy",
+   "def": "a academia",
+   "fontes": [
+    "wp-food-wars"
+   ]
+  },
+  {
+   "id": "polaris-t",
+   "termo": "Polaris",
+   "original": "Polaris Dormitory",
+   "def": "o dormitório de Soma",
+   "fontes": [
+    "wp-food-wars"
+   ]
+  },
+  {
+   "id": "conselho-t",
+   "termo": "Conselho dos Dez Mestres",
+   "original": "Council of Ten Masters",
+   "def": "os dez melhores alunos",
+   "fontes": [
+    "wp-food-wars"
+   ]
+  },
+  {
+   "id": "central-t",
+   "termo": "Central",
+   "original": "Central Gourmet Institute",
+   "def": "o grupo de Azami",
+   "fontes": [
+    "wp-food-wars-personagens"
+   ]
+  },
+  {
+   "id": "regiment",
+   "termo": "Regiment de Cuisine",
+   "original": "Regiment De Cuisine",
+   "def": "o confronto entre rebeldes e Central",
+   "fontes": [
+    "wp-food-wars"
+   ]
+  },
+  {
+   "id": "blue-t",
+   "termo": "BLUE",
+   "original": "BLUE",
+   "def": "a competição da Organização Mundial de Gastronomia",
+   "fontes": [
+    "wp-food-wars"
+   ]
+  },
+  {
+   "id": "noir-t",
+   "termo": "Cuisiniers Noirs",
+   "original": "Les Cuisiniers Noirs",
+   "def": "os cozinheiros das sombras",
+   "fontes": [
+    "wp-food-wars"
+   ]
+  },
+  {
+   "id": "cross-knives",
+   "termo": "Cross-Knives",
+   "original": "Cross-Knives",
+   "def": "a técnica de Asahi",
+   "fontes": [
+    "wp-food-wars-personagens"
+   ]
+  },
+  {
+   "id": "lingua-divina",
+   "termo": "Língua Divina",
+   "original": "Divine Tongue",
+   "def": "o paladar de Erina",
+   "fontes": [
+    "wp-food-wars-personagens"
+   ]
+  },
+  {
+   "id": "acampamento-t",
+   "termo": "acampamento de treino",
+   "original": "training camp",
+   "def": "a prova que expulsa calouros",
+   "fontes": [
+    "wp-food-wars"
+   ]
+  },
+  {
+   "id": "classica",
+   "termo": "Clássica de Outono",
+   "original": "Fall Classic",
+   "def": "o torneio dos calouros",
+   "fontes": [
+    "wp-food-wars-capitulos"
+   ]
+  },
+  {
+   "id": "eleicoes",
+   "termo": "Eleições de Outono",
+   "original": "Autumn Elections",
+   "def": "o mesmo torneio",
+   "fontes": [
+    "wp-food-wars"
+   ]
+  },
+  {
+   "id": "estagio-t",
+   "termo": "estágio",
+   "original": "stagiaire",
+   "def": "o estágio em restaurantes",
+   "fontes": [
+    "wp-food-wars"
+   ]
+  },
+  {
+   "id": "festival-t",
+   "termo": "Festival da Lua",
+   "original": "Moon Festival",
+   "def": "a feira de barracas da academia",
+   "fontes": [
+    "wp-food-wars"
+   ]
+  },
+  {
+   "id": "curry",
+   "termo": "preliminar de curry",
+   "original": "curry preliminaries",
+   "def": "a primeira fase da Clássica",
+   "fontes": [
+    "wp-food-wars-capitulos"
+   ]
+  },
+  {
+   "id": "bento",
+   "termo": "quartas de bento",
+   "original": "bento quarterfinal",
+   "def": "a disputa Soma contra Alice",
+   "fontes": [
+    "wp-food-wars-capitulos"
+   ]
+  },
+  {
+   "id": "peixe",
+   "termo": "sanma",
+   "original": "pike",
+   "def": "o tema da final",
+   "fontes": [
+    "wp-food-wars-capitulos"
+   ]
+  },
+  {
+   "id": "jidori",
+   "termo": "guioza de asa de frango jidori",
+   "original": "jidori chicken-wing pot stickers",
+   "def": "o prato com que Soma vence Eizan",
+   "fontes": [
+    "wp-food-wars-capitulos"
+   ]
+  },
+  {
+   "id": "chaliapin",
+   "termo": "bowl de bife Chaliapin",
+   "original": "Chaliapin steak bowl",
+   "def": "o prato do primeiro shokugeki de Soma",
+   "fontes": [
+    "wp-food-wars-capitulos"
+   ]
+  },
+  {
+   "id": "wgo-t",
+   "termo": "Organização Mundial de Gastronomia",
+   "original": "World Gourmet Organization",
+   "def": "a entidade de Mana",
+   "fontes": [
+    "wp-food-wars"
+   ]
+  },
+  {
+   "id": "bookmaster",
+   "termo": "Bookmaster",
+   "original": "Bookmaster",
+   "def": "o título de Mana",
+   "fontes": [
+    "wp-food-wars-personagens"
+   ]
+  },
+  {
+   "id": "alquimista",
+   "termo": "Alquimista",
+   "original": "The Alchemist",
+   "def": "o apelido de Eizan",
+   "fontes": [
+    "wp-food-wars-personagens"
+   ]
+  },
+  {
+   "id": "molecular",
+   "termo": "gastronomia molecular",
+   "original": "molecular gastronomy",
+   "def": "a cozinha de Alice",
+   "fontes": [
+    "wp-food-wars-personagens"
+   ]
+  },
+  {
+   "id": "dessert",
+   "termo": "Le dessert",
+   "original": "~Le dessert~",
+   "def": "o epílogo",
+   "fontes": [
+    "wp-food-wars"
+   ]
+  },
+  {
+   "id": "jump",
+   "termo": "Weekly Shōnen Jump",
+   "original": "Weekly Shōnen Jump",
+   "def": "a revista do mangá",
+   "fontes": [
+    "wp-food-wars"
+   ]
+  },
+  {
+   "id": "jcstaff",
+   "termo": "J.C.Staff",
+   "original": "J.C.Staff",
+   "def": "o estúdio do anime",
+   "fontes": [
+    "wp-food-wars"
+   ]
+  },
+  {
+   "id": "etoile",
+   "termo": "L'étoile",
+   "original": "L'étoile",
+   "def": "o mangá derivado sobre Shinomiya",
+   "fontes": [
+    "wp-food-wars"
+   ]
+  },
+  {
+   "id": "sanji",
+   "termo": "Shokugeki no Sanji",
+   "original": "Shokugeki no Sanji",
+   "def": "o cruzamento com One Piece",
+   "fontes": [
+    "wp-food-wars"
+   ]
+  },
+  {
+   "id": "totsuki-resorts-t",
+   "termo": "Totsuki Resorts",
+   "original": "Totsuki Resorts",
+   "def": "a rede de hotéis de Gin",
+   "fontes": [
+    "wp-food-wars-personagens"
+   ]
+  }
+ ]
+}

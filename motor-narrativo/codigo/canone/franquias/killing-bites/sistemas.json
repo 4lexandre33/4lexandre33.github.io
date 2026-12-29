@@ -1,0 +1,27 @@
+{
+ "sistemas": [
+  {
+   "id": "brutes",
+   "nome": "Brutes e Killing Bites",
+   "recurso": "biologia",
+   "regras": [
+    "cada Brute herda o instinto de um animal",
+    "os zaibatsu bancam lutadores e torneios",
+    "um investidor banca cada Brute"
+   ],
+   "limites": [
+    "luta até a morte"
+   ],
+   "niveis": [
+    "Brute",
+    "investidor",
+    "zaibatsu"
+   ],
+   "fontes": [
+    "wp-killing-bites",
+    "thetvdb-killing-bites",
+    "tvtropes-killing-bites"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,48 @@
+{
+ "organizacoes": [
+  {
+   "id": "azuis",
+   "nome": "Kämpfer Azuis",
+   "lideres": [
+    "natsuru"
+   ],
+   "fontes": [
+    "wp-kampfer",
+    "tvtropes-kampfer"
+   ]
+  },
+  {
+   "id": "vermelhas",
+   "nome": "Kämpfer Vermelhas",
+   "lideres": [
+    "shizuku"
+   ],
+   "fontes": [
+    "wp-kampfer",
+    "tvtropes-kampfer"
+   ]
+  },
+  {
+   "id": "brancas",
+   "nome": "Kämpfer Brancas",
+   "lideres": [
+    "kaede"
+   ],
+   "fontes": [
+    "wp-kampfer",
+    "tvtropes-kampfer"
+   ]
+  },
+  {
+   "id": "conselho",
+   "nome": "conselho estudantil",
+   "lideres": [
+    "shizuku"
+   ],
+   "fontes": [
+    "wp-kampfer",
+    "tvtropes-kampfer"
+   ]
+  }
+ ]
+}

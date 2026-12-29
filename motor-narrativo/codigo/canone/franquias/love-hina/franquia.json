@@ -1,0 +1,103 @@
+{
+ "formato": 1,
+ "fontes": [
+  {
+   "id": "wp-love-hina",
+   "titulo": "Love Hina — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Love_Hina"
+  },
+  {
+   "id": "wp-love-hina-personagens",
+   "titulo": "List of Love Hina characters — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/List_of_Love_Hina_characters"
+  },
+  {
+   "id": "wp-love-hina-capitulos",
+   "titulo": "List of Love Hina chapters — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/List_of_Love_Hina_chapters"
+  },
+  {
+   "id": "fandom-love-hina",
+   "titulo": "Love Hina Wiki (obra, Keitaro, Haruka, Mutsumi)",
+   "url": "https://lovehina.fandom.com/wiki/Love_Hina"
+  },
+  {
+   "id": "fandom-love-hina-keitaro",
+   "titulo": "Keitaro Urashima — Love Hina Wiki",
+   "url": "https://lovehina.fandom.com/wiki/Keitaro_Urashima"
+  },
+  {
+   "id": "fandom-love-hina-haruka",
+   "titulo": "Haruka Urashima — Love Hina Wiki",
+   "url": "https://lovehina.fandom.com/wiki/Haruka_Urashima"
+  },
+  {
+   "id": "tvtropes-love-hina",
+   "titulo": "Love Hina — TV Tropes",
+   "url": "https://tvtropes.org/pmwiki/pmwiki.php/Manga/LoveHIna"
+  }
+ ],
+ "obras": [
+  {
+   "id": "manga",
+   "titulo": "Love Hina (mangá)",
+   "tipo": "manga",
+   "anos": "1998–2001",
+   "cont": "manga"
+  },
+  {
+   "id": "anime",
+   "titulo": "Love Hina (anime, 24 episódios e especiais)",
+   "tipo": "anime",
+   "anos": "2000–2001",
+   "cont": "anime"
+  },
+  {
+   "id": "again",
+   "titulo": "Love Hina Again (OVA)",
+   "tipo": "ova",
+   "anos": "2002",
+   "cont": "anime"
+  }
+ ],
+ "continuidades": [
+  {
+   "id": "manga",
+   "nome": "mangá",
+   "canonicidade": "principal"
+  },
+  {
+   "id": "anime",
+   "nome": "anime, especiais e OVA",
+   "canonicidade": "secundaria",
+   "semDivergenciaRegistrada": {
+    "fonte": "tvtropes-love-hina",
+    "nota": "o anime suaviza ou muda cenas; a fonte não detalha um final próprio"
+   }
+  }
+ ],
+ "generos": [
+  "comedia",
+  "romance"
+ ],
+ "tags": [
+  "harem",
+  "pensionato",
+  "ecchi"
+ ],
+ "id": "love-hina",
+ "nome": "Love Hina",
+ "criadores": [
+  "Ken Akamatsu"
+ ],
+ "referencias": {
+  "arcos": [
+   "A chegada ao Hinata",
+   "A garota da promessa",
+   "Molmol e o casamento"
+  ],
+  "fonte": "wp-love-hina-personagens",
+  "personagensNomeados": 15,
+  "personagensNomeadosNota": "Wikipedia e Fandom"
+ }
+}

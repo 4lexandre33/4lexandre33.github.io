@@ -1,0 +1,385 @@
+{
+ "eventos": [
+  {
+   "id": "ev-reinos",
+   "titulo": "os guerreiros dos Três Reinos lutam, e seus espíritos passam às magatamas",
+   "ordem": 1,
+   "era": "era-reinos",
+   "participantes": [
+    "goei"
+   ],
+   "causas": [],
+   "gatilhos": [
+    "profecia",
+    "espirito-antigo-no-artefato"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-ikkitousen",
+    "wp-ikkitousen-capitulos"
+   ],
+   "lugar": "kanto-l"
+  },
+  {
+   "id": "ev-chegada",
+   "titulo": "Hakufu chega a Nanyo e vence uns vinte e sete alunos no portão para causar boa impressão",
+   "ordem": 10,
+   "era": "era-kanto",
+   "participantes": [
+    "hakufu",
+    "koukin",
+    "goei"
+   ],
+   "causas": [
+    "ev-reinos"
+   ],
+   "gatilhos": [
+    "convite-para-escola",
+    "primeira-vitoria"
+   ],
+   "muda": [],
+   "fontes": [
+    "fandom-ikkitousen"
+   ],
+   "arco": "arco-nanyo",
+   "lugar": "nanyo"
+  },
+  {
+   "id": "ev-rakuyo",
+   "titulo": "lutadores do Rakuyo de Totaku rondam Nanyo, e outras escolas se unem contra ele",
+   "ordem": 11,
+   "era": "era-kanto",
+   "participantes": [
+    "totaku",
+    "hakufu"
+   ],
+   "causas": [
+    "ev-chegada"
+   ],
+   "gatilhos": [
+    "invasao",
+    "proposta-de-alianca"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-ikkitousen"
+   ],
+   "arco": "arco-nanyo",
+   "lugar": "nanyo"
+  },
+  {
+   "id": "ev-saji",
+   "titulo": "para tomar Nanyo, Saji manda Kannei matar Enjutsu; Hakufu enfrenta Ryomou",
+   "ordem": 12,
+   "era": "era-kanto",
+   "participantes": [
+    "saji",
+    "hakufu",
+    "kannei",
+    "ryomou",
+    "koukin"
+   ],
+   "causas": [
+    "ev-rakuyo"
+   ],
+   "gatilhos": [
+    "traicao-da-organizacao",
+    "duelo-decisivo"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-ikkitousen-personagens"
+   ],
+   "arco": "arco-nanyo",
+   "lugar": "nanyo"
+  },
+  {
+   "id": "ev-kanu",
+   "titulo": "Ryomou enfrenta Kan'u nos telhados e quebra o braço dela",
+   "ordem": 13,
+   "era": "era-kanto",
+   "participantes": [
+    "ryomou",
+    "kanu",
+    "hakufu"
+   ],
+   "causas": [
+    "ev-saji"
+   ],
+   "gatilhos": [
+    "primeiro-encontro-com-rival",
+    "desafio-de-rival"
+   ],
+   "muda": [],
+   "fontes": [
+    "fandom-ikkitousen"
+   ],
+   "arco": "arco-nanyo",
+   "lugar": "telhado"
+  },
+  {
+   "id": "ev-dragao",
+   "titulo": "Hakufu desperta o dragão de Sun Ce",
+   "ordem": 14,
+   "era": "era-kanto",
+   "participantes": [
+    "hakufu"
+   ],
+   "causas": [
+    "ev-kanu"
+   ],
+   "gatilhos": [
+    "despertar-de-poder",
+    "virar-monstro"
+   ],
+   "muda": [],
+   "fontes": [
+    "fandom-ikkitousen",
+    "wp-ikkitousen-personagens"
+   ],
+   "arco": "arco-nanyo",
+   "lugar": "nanyo"
+  },
+  {
+   "id": "ev-selo",
+   "titulo": "o Selo Imperial roubado da Seito passa de Ryofu a Ryomou, a Saji e volta à Seito",
+   "ordem": 20,
+   "era": "era-kanto",
+   "participantes": [
+    "ryofu",
+    "ryomou",
+    "saji",
+    "ryuubi"
+   ],
+   "causas": [
+    "ev-dragao"
+   ],
+   "gatilhos": [
+    "reliquia-roubada",
+    "artefato-encontrado"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-ikkitousen"
+   ],
+   "arco": "arco-chibi",
+   "lugar": "seito"
+  },
+  {
+   "id": "ev-heroica",
+   "titulo": "o destino de Sun Ce, uma morte heroica, ameaça Hakufu",
+   "ordem": 21,
+   "era": "era-kanto",
+   "participantes": [
+    "hakufu"
+   ],
+   "causas": [
+    "ev-selo"
+   ],
+   "gatilhos": [
+    "morte-anunciada",
+    "profecia"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-ikkitousen",
+    "tvtropes-ikkitousen"
+   ],
+   "arco": "arco-chibi",
+   "lugar": "nanyo"
+  },
+  {
+   "id": "ev-saji-morte",
+   "titulo": "Saji morre no volume 13",
+   "ordem": 22,
+   "era": "era-kanto",
+   "participantes": [
+    "saji"
+   ],
+   "causas": [
+    "ev-heroica"
+   ],
+   "gatilhos": [
+    "morte-de-amigo"
+   ],
+   "muda": [
+    {
+     "personagem": "saji",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "fandom-ikkitousen"
+   ],
+   "arco": "arco-chibi",
+   "lugar": "nanyo"
+  },
+  {
+   "id": "ev-furia",
+   "titulo": "Sousou e Ryuubi liberam o lado mais violento ao ver os amigos feridos",
+   "ordem": 23,
+   "era": "era-kanto",
+   "participantes": [
+    "sousou",
+    "ryuubi"
+   ],
+   "causas": [
+    "ev-saji-morte"
+   ],
+   "gatilhos": [
+    "power-up-pela-raiva"
+   ],
+   "muda": [],
+   "fontes": [
+    "tvtropes-ikkitousen"
+   ],
+   "arco": "arco-chibi",
+   "lugar": "kyosho"
+  },
+  {
+   "id": "ev-chibi",
+   "titulo": "Hakufu, curada e senhora do dragão, une-se a Ryuubi na Batalha de Chibi e vence Sousou",
+   "ordem": 24,
+   "era": "era-kanto",
+   "participantes": [
+    "hakufu",
+    "ryuubi",
+    "sousou",
+    "kanu",
+    "chouun"
+   ],
+   "causas": [
+    "ev-furia"
+   ],
+   "gatilhos": [
+    "proposta-de-alianca",
+    "grande-guerra-final"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-ikkitousen-personagens",
+    "tvtropes-ikkitousen"
+   ],
+   "arco": "arco-chibi",
+   "lugar": "chibi"
+  },
+  {
+   "id": "ev-bachou",
+   "titulo": "depois de Chibi, Bachou Mouki desafia Sousou pela rádio da escola",
+   "ordem": 30,
+   "era": "era-kanto",
+   "participantes": [
+    "bachou",
+    "sousou"
+   ],
+   "causas": [
+    "ev-chibi"
+   ],
+   "gatilhos": [
+    "juramento-de-vinganca",
+    "desafio-de-rival"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-ikkitousen"
+   ],
+   "arco": "arco-kansai",
+   "lugar": "kyosho"
+  },
+  {
+   "id": "ev-kansai",
+   "titulo": "Goei viaja com o grupo a Kansai para recuperar as magatamas roubadas dos lutadores de Kanto",
+   "ordem": 31,
+   "era": "era-kanto",
+   "participantes": [
+    "goei",
+    "hakufu",
+    "sousou"
+   ],
+   "causas": [
+    "ev-bachou"
+   ],
+   "gatilhos": [
+    "reliquia-roubada",
+    "viagem-obrigatoria"
+   ],
+   "muda": [],
+   "fontes": [
+    "fandom-ikkitousen"
+   ],
+   "arco": "arco-kansai",
+   "lugar": "kansai"
+  },
+  {
+   "id": "ev-sonken",
+   "titulo": "em Shin Ikkitousen, Sonken entra em Nanyo, é alvo de valentões e fica sob a proteção de Roshuku",
+   "ordem": 32,
+   "era": "era-shin",
+   "participantes": [
+    "sonken",
+    "roshuku"
+   ],
+   "causas": [
+    "ev-kansai"
+   ],
+   "gatilhos": [
+    "convite-para-escola",
+    "crianca-sob-cuidado"
+   ],
+   "muda": [],
+   "fontes": [
+    "fandom-ikkitousen"
+   ],
+   "arco": "arco-kansai",
+   "lugar": "nanyo"
+  },
+  {
+   "id": "ev-guardians",
+   "titulo": "em Great Guardians, o anime cria Shokyo e \"outro\" Saji como vilão",
+   "ordem": 33,
+   "era": "era-kanto",
+   "participantes": [
+    "shokyo",
+    "hakufu"
+   ],
+   "causas": [
+    "ev-chibi"
+   ],
+   "gatilhos": [
+    "o-enredo-diverge"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-ikkitousen"
+   ],
+   "arco": "arco-kansai",
+   "lugar": "nanyo",
+   "cont": "anime-original"
+  },
+  {
+   "id": "ev-totaku-posse",
+   "titulo": "no anime, Totaku chega a possuir Hakufu e a magatama dela fica vermelha, segundo uma versão antiga da Wikipedia; a atual só cita um arco de Toutaku",
+   "ordem": 34,
+   "era": "era-kanto",
+   "participantes": [
+    "totaku",
+    "hakufu"
+   ],
+   "causas": [
+    "ev-guardians"
+   ],
+   "gatilhos": [
+    "mudanca-de-corpo"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-ikkitousen"
+   ],
+   "arco": "arco-kansai",
+   "lugar": "rakuyo",
+   "cont": "anime-original",
+   "incerto": true
+  }
+ ]
+}

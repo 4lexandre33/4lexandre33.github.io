@@ -1,0 +1,96 @@
+{
+ "regras": [
+  {
+   "id": "sobrenatural",
+   "resposta": "em parte: os Counts e o Abismo parecem sobrenaturais, mas a história revela uma origem tecnológica de 300 anos atrás",
+   "fontes": [
+    "wp-plunderer",
+    "anibase-plunderer"
+   ]
+  },
+  {
+   "id": "fonte-do-poder",
+   "resposta": "o Count de cada pessoa e, nos Ases, a cirurgia genética que dá uma habilidade",
+   "fontes": [
+    "wp-plunderer",
+    "anibase-plunderer"
+   ],
+   "sistemas": [
+    "count"
+   ]
+  },
+  {
+   "id": "aquisicao",
+   "resposta": "cada Count registra um aspecto da vida e sobe ou desce conforme o que mede, como quilômetros andados",
+   "fontes": [
+    "wp-plunderer"
+   ]
+  },
+  {
+   "id": "custo",
+   "resposta": "perder o Count inteiro leva ao Abismo",
+   "fontes": [
+    "wp-plunderer"
+   ]
+  },
+  {
+   "id": "limites",
+   "resposta": "Count zero leva ao Abismo; cada Count mede uma só coisa",
+   "fontes": [
+    "wp-plunderer",
+    "wp-plunderer-episodios"
+   ]
+  },
+  {
+   "id": "quem-pode",
+   "resposta": "todos têm Count; só os Ases têm habilidades",
+   "fontes": [
+    "wp-plunderer"
+   ]
+  },
+  {
+   "id": "heranca",
+   "resposta": "não há herança de Count registrada",
+   "fontes": [
+    "wp-plunderer"
+   ]
+  },
+  {
+   "id": "tecnologia",
+   "resposta": "baixa em Alcia; muito alta no Japão de 300 anos atrás",
+   "fontes": [
+    "wp-plunderer-episodios",
+    "anibase-plunderer"
+   ]
+  },
+  {
+   "id": "morte",
+   "resposta": "quem é puxado para o Abismo é tido como morto para sempre; a história revela mais sobre o Abismo",
+   "fontes": [
+    "wp-plunderer",
+    "ann-plunderer"
+   ]
+  },
+  {
+   "id": "tempo-e-dimensoes",
+   "resposta": "Nana manda pessoas ao passado com sua habilidade",
+   "fontes": [
+    "wp-plunderer"
+   ]
+  },
+  {
+   "id": "divindades",
+   "resposta": "não há deuses",
+   "fontes": [
+    "wp-plunderer"
+   ]
+  },
+  {
+   "id": "especies",
+   "resposta": "humanos e Ases modificados",
+   "fontes": [
+    "wp-plunderer"
+   ]
+  }
+ ]
+}

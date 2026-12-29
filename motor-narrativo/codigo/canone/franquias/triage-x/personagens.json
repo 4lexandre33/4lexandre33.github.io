@@ -1,0 +1,324 @@
+{
+ "personagens": [
+  {
+   "id": "arashi",
+   "nome": "Arashi Mikami",
+   "papel": "protagonista",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "black-label-o"
+    },
+    {
+     "org": "ampola-um"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "moto",
+     "sistema": "black-label"
+    },
+    {
+     "nome": "armas",
+     "sistema": "black-label"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "amigo",
+     "id": "ryuu"
+    }
+   ],
+   "fontes": [
+    "wp-triage-x",
+    "tvtropes-triage-x"
+   ],
+   "tracos": [
+    "adolescente justiceiro que recebeu um transplante",
+    "o mais novo da Ampola Um"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "mikoto",
+   "nome": "Mikoto Kiba",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "black-label-o"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "katana",
+     "sistema": "black-label"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-triage-x",
+    "fandom-triage-x"
+   ],
+   "tracos": [
+    "salva pelo hospital, entra na Black Label e gosta de Arashi"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "oriha",
+   "nome": "Oriha Nashida",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "black-label-o"
+    },
+    {
+     "org": "ampola-um"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "explosivos",
+     "sistema": "black-label"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-triage-x"
+   ],
+   "tracos": [
+    "ídolo e especialista em demolição"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "sayo",
+   "nome": "Sayo Hitsugi",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "black-label-o"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "metralhadoras",
+     "sistema": "black-label"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-triage-x",
+    "fandom-triage-x"
+   ],
+   "tracos": [
+    "enfermeira-chefe, especialista em combate de perto"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "yuuko",
+   "nome": "Yuuko Sagiri",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "black-label-o"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-triage-x",
+    "fandom-triage-x"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "miki",
+   "nome": "Miki Tsurugi",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "black-label-o"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-triage-x"
+   ],
+   "tracos": [
+    "anestesista, mentora de Mikoto"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "masamune",
+   "nome": "Masamune Mochizuki",
+   "papel": "mentor",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "black-label-o"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-triage-x"
+   ],
+   "tracos": [
+    "presidente do hospital e fundador da Black Label, preso ao leito"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "fiona",
+   "nome": "Fiona Ran Winchester",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "black-label-o"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "informação",
+     "sistema": "black-label"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-triage-x",
+    "fandom-triage-x"
+   ],
+   "tracos": [
+    "diretora do hospital, junta informações para as missões"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "ryuu",
+   "nome": "Ryuu Mochizuki",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "fandom-triage-x"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "hideo",
+   "nome": "Hideo Aranami",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "fandom-triage-x"
+   ],
+   "tracos": [
+    "empresário corrupto, primeiro alvo"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "taisei",
+   "nome": "Taisei Aranami",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "fandom-triage-x"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "hinako",
+   "nome": "Hinako Kominato",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "fandom-triage-x"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "reika",
+   "nome": "Reika Togo",
+   "papel": "vilã",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "syringe"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "hachette-triage-x"
+   ],
+   "tracos": [
+    "a chefona final"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "d",
+   "nome": "D",
+   "papel": "rival",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-triage-x"
+   ],
+   "tracos": [
+    "tem uma rixa pessoal com Arashi"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "tatara",
+   "nome": "Isoruko Tatara",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "fandom-triage-x"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "konomi",
+   "nome": "Konomi Suzue",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "fandom-triage-x"
+   ],
+   "genero": "f"
+  }
+ ]
+}

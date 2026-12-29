@@ -1,0 +1,274 @@
+{
+ "termos": [
+  {
+   "id": "qb",
+   "termo": "Queen's Blade",
+   "original": "Queen's Blade",
+   "def": "o torneio que escolhe a rainha",
+   "fontes": [
+    "wp-queens-blade"
+   ]
+  },
+  {
+   "id": "gainos-t",
+   "termo": "Gainos",
+   "original": "Gainos",
+   "def": "a capital da rainha",
+   "fontes": [
+    "wp-queens-blade-personagens"
+   ]
+  },
+  {
+   "id": "continente-t",
+   "termo": "Continente",
+   "original": "Continent",
+   "def": "o mundo da história",
+   "fontes": [
+    "wp-queens-blade-rebellion"
+   ]
+  },
+  {
+   "id": "bruxa-t",
+   "termo": "Bruxa do Pântano",
+   "original": "Swamp Witch",
+   "def": "a vilã",
+   "fontes": [
+    "tvtropes-queens-blade"
+   ]
+  },
+  {
+   "id": "nuvem-trovao",
+   "termo": "Rainha da Nuvem de Trovão",
+   "original": "Thundercloud Queen",
+   "def": "Claudette em Rebellion",
+   "fontes": [
+    "wp-queens-blade-rebellion"
+   ]
+  },
+  {
+   "id": "maria",
+   "termo": "Maria",
+   "original": "Maria",
+   "def": "o nome de Leina em Rebellion",
+   "fontes": [
+    "wp-queens-blade-personagens"
+   ]
+  },
+  {
+   "id": "guerreira-fantasma",
+   "termo": "Guerreira Fantasma",
+   "original": "Phantom Warrior",
+   "def": "o título de Maria",
+   "fontes": [
+    "wp-queens-blade-personagens"
+   ]
+  },
+  {
+   "id": "kuchinawa",
+   "termo": "Kuchinawa",
+   "original": "Kuchinawa",
+   "def": "a katana de Tomoe",
+   "fontes": [
+    "wp-queens-blade-personagens"
+   ]
+  },
+  {
+   "id": "kouma",
+   "termo": "ninjas Kouma",
+   "original": "Kouma Ninja",
+   "def": "os assassinos das sacerdotisas",
+   "fontes": [
+    "wp-queens-blade-personagens"
+   ]
+  },
+  {
+   "id": "hinomoto-t",
+   "termo": "Hinomoto",
+   "original": "Hinomoto",
+   "def": "a terra de Tomoe",
+   "fontes": [
+    "wp-queens-blade-personagens"
+   ]
+  },
+  {
+   "id": "kelta",
+   "termo": "Kelta",
+   "original": "Kelta",
+   "def": "a cobra de Echidna",
+   "fontes": [
+    "wp-queens-blade-episodios"
+   ]
+  },
+  {
+   "id": "conselho-t",
+   "termo": "Conselho Élfico",
+   "original": "Elf Council",
+   "def": "quem exila Nowa",
+   "fontes": [
+    "wp-queens-blade-personagens"
+   ]
+  },
+  {
+   "id": "arcanjo",
+   "termo": "Arcanjo",
+   "original": "Archangel",
+   "def": "quem manda Nanael",
+   "fontes": [
+    "tvtropes-queens-blade"
+   ]
+  },
+  {
+   "id": "werbellia",
+   "termo": "Werbellia",
+   "original": "Werbellia",
+   "def": "dominada pela Bruxa",
+   "fontes": [
+    "tvtropes-queens-blade"
+   ]
+  },
+  {
+   "id": "dupla",
+   "termo": "luta em dupla",
+   "original": "team battle",
+   "def": "a mudança de regra de Aldra",
+   "fontes": [
+    "tvtropes-queens-blade"
+   ]
+  },
+  {
+   "id": "quatro-anos",
+   "termo": "quatro anos",
+   "original": "every four years",
+   "def": "o intervalo do torneio",
+   "fontes": [
+    "wp-queens-blade"
+   ]
+  },
+  {
+   "id": "livro-jogo",
+   "termo": "livro-jogo",
+   "original": "gamebook",
+   "def": "o formato original",
+   "fontes": [
+    "wp-queens-blade"
+   ]
+  },
+  {
+   "id": "hobby-japan",
+   "termo": "Hobby Japan",
+   "original": "Hobby Japan",
+   "def": "a editora",
+   "fontes": [
+    "wp-queens-blade"
+   ]
+  },
+  {
+   "id": "lost-worlds",
+   "termo": "Lost Worlds",
+   "original": "Lost Worlds",
+   "def": "o sistema de livros-jogo",
+   "fontes": [
+    "wp-queens-blade"
+   ]
+  },
+  {
+   "id": "arms",
+   "termo": "Arms",
+   "original": "Arms",
+   "def": "o estúdio do anime",
+   "fontes": [
+    "wp-queens-blade"
+   ]
+  },
+  {
+   "id": "rebellion-t",
+   "termo": "Rebellion",
+   "original": "Queen's Blade Rebellion",
+   "def": "a continuação",
+   "fontes": [
+    "wp-queens-blade-rebellion"
+   ]
+  },
+  {
+   "id": "beautiful",
+   "termo": "Beautiful Warriors",
+   "original": "Queen's Blade: Beautiful Warriors",
+   "def": "as OVAs",
+   "fontes": [
+    "tvtropes-queens-blade"
+   ]
+  },
+  {
+   "id": "vance-t",
+   "termo": "Vance",
+   "original": "House Vance",
+   "def": "a família de Leina",
+   "fontes": [
+    "wp-queens-blade-personagens"
+   ]
+  },
+  {
+   "id": "armadura",
+   "termo": "armadura de família",
+   "original": "heirloom breastplate",
+   "def": "o que Risty rouba",
+   "fontes": [
+    "wp-queens-blade-episodios"
+   ]
+  },
+  {
+   "id": "orfaos",
+   "termo": "órfãos",
+   "original": "orphans",
+   "def": "quem Risty quer ajudar",
+   "fontes": [
+    "wp-queens-blade-personagens"
+   ]
+  },
+  {
+   "id": "maldicao-sono",
+   "termo": "Maldição do Sono",
+   "original": "Sleep Curse",
+   "def": "a maldição de Maria",
+   "fontes": [
+    "wp-queens-blade-rebellion"
+   ]
+  },
+  {
+   "id": "piramide-t",
+   "termo": "pirâmide",
+   "original": "pyramid",
+   "def": "a armadilha de Tomoe e Nanael",
+   "fontes": [
+    "tvtropes-queens-blade"
+   ]
+  },
+  {
+   "id": "pantano-t",
+   "termo": "pântano",
+   "original": "swamp",
+   "def": "o domínio da Bruxa",
+   "fontes": [
+    "tvtropes-queens-blade"
+   ]
+  },
+  {
+   "id": "antidoto",
+   "termo": "antídoto",
+   "original": "anti-venom",
+   "def": "o que Echidna dá a Leina",
+   "fontes": [
+    "wp-queens-blade-episodios"
+   ]
+  },
+  {
+   "id": "condessa",
+   "termo": "condessa",
+   "original": "countess",
+   "def": "o título que Leina herdaria",
+   "fontes": [
+    "wp-queens-blade-personagens"
+   ]
+  }
+ ]
+}

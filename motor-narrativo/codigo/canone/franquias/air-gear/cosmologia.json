@@ -1,0 +1,53 @@
+{
+ "eras": [
+  {
+   "id": "era-incidente",
+   "nome": "O Incidente Kilik",
+   "ancora": "antes-da-obra",
+   "ordem": 1,
+   "descricao": "o Sleeping Forest original se desfaz quando Kilik e Sora brigam pela Regalia do Céu",
+   "fontes": [
+    "tvtropes-air-gear"
+   ]
+  },
+  {
+   "id": "era-at",
+   "nome": "A febre dos Air Treks",
+   "ancora": "obra",
+   "ordem": 2,
+   "descricao": "gangues de patins motorizados disputam territórios e sobem rumo à Torre Trophaeum",
+   "fontes": [
+    "wp-air-gear",
+    "tvtropes-air-gear"
+   ]
+  }
+ ],
+ "planos": [
+  {
+   "id": "cidade",
+   "nome": "Higashi",
+   "descricao": "cidades do Japão de hoje com gangues de Air Treks",
+   "fontes": [
+    "wp-air-gear"
+   ]
+  },
+  {
+   "id": "espaco-cerebral",
+   "nome": "o Espaço Cerebral Elétrico",
+   "descricao": "onde Spitfire, Aeon Clock e o Dr. Minami aconselham Kogarasumaru",
+   "fontes": [
+    "tvtropes-air-gear"
+   ]
+  }
+ ],
+ "leis": [
+  {
+   "id": "lei-estradas",
+   "nome": "estradas e reis",
+   "descricao": "cada estilo de Air Trek é uma estrada com um rei; a Regalia de cada estrada dá ao corredor habilidades especiais, e o Rei do Céu é o melhor de todos",
+   "fontes": [
+    "tvtropes-air-gear"
+   ]
+  }
+ ]
+}

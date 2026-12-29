@@ -1,0 +1,41 @@
+{
+ "entradas": [
+  {
+   "id": "viajante-de-edo",
+   "nome": "ser um viajante nas estradas de Edo",
+   "modos": [
+    "insercao",
+    "reencarnacao"
+   ],
+   "quando": "ev-deserta",
+   "fontes": [
+    "wp-manyuu-hikenchou"
+   ]
+  },
+  {
+   "id": "corpo-de-chifusa",
+   "nome": "ser Chifusa na noite da fuga",
+   "modos": [
+    "transmigracao"
+   ],
+   "quando": "ev-deserta",
+   "corpo": "chifusa",
+   "fontes": [
+    "wp-manyuu-hikenchou"
+   ]
+  },
+  {
+   "id": "membro-do-cla",
+   "nome": "ser membro do clã Manyuu",
+   "modos": [
+    "insercao",
+    "transmigracao"
+   ],
+   "quando": "ev-perseguicao",
+   "corpo": "muneyuki",
+   "fontes": [
+    "wp-manyuu-hikenchou"
+   ]
+  }
+ ]
+}

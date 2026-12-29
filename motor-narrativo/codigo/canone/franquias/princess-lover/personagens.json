@@ -1,0 +1,204 @@
+{
+ "personagens": [
+  {
+   "id": "teppei",
+   "nome": "Teppei Arima",
+   "papel": "protagonista",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "arima"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "esgrima",
+     "sistema": "alta-sociedade"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "avô",
+     "id": "isshin"
+    }
+   ],
+   "fontes": [
+    "wp-princess-lover",
+    "tvtropes-princess-lover",
+    "tvmaze-princess-lover"
+   ],
+   "tracos": [
+    "órfão no segundo ano do colegial, herdeiro forçado do Grupo Arima"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "charlotte",
+   "nome": "Charlotte Hazelrink",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-princess-lover",
+    "tvtropes-princess-lover"
+   ],
+   "tracos": [
+    "princesa de Hazelrink que Teppei salva de bandidos; alegre e provocadora"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "sylvia",
+   "nome": "Sylvia van Hossen",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "cavaleiros"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "esgrima",
+     "sistema": "alta-sociedade"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "pai",
+     "id": "vincent"
+    }
+   ],
+   "fontes": [
+    "wp-princess-lover",
+    "tvtropes-princess-lover"
+   ],
+   "tracos": [
+    "melhor amiga de Charlotte, capitã dos Cavaleiros flamengos"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "seika",
+   "nome": "Seika Houjouin",
+   "papel": "rival",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "houjouin"
+    },
+    {
+     "org": "clube-social"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "tvtropes-princess-lover",
+    "wp-princess-lover"
+   ],
+   "tracos": [
+    "presidente do Clube Social, modelo e estilista"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "yuu",
+   "nome": "Yuu Fujikura",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "arima"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "tvtropes-princess-lover"
+   ],
+   "tracos": [
+    "criada mandada por Isshin; grata ao avô de Teppei"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "isshin",
+   "nome": "Isshin Arima",
+   "papel": "mentor",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "arima"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-princess-lover",
+    "tvmaze-princess-lover"
+   ],
+   "tracos": [
+    "dono do Grupo Arima, o homem mais poderoso da economia japonesa"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "vincent",
+   "nome": "Vincent van Hossen",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "tvtropes-princess-lover"
+   ],
+   "tracos": [
+    "nobre do principado flamengo"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "maria",
+   "nome": "Maria van Hossen",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "tvmaze-princess-lover"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "ayano",
+   "nome": "Ayano Kaneko",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-princess-lover"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "erika",
+   "nome": "Erika Takezono",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-princess-lover"
+   ],
+   "genero": "f"
+  }
+ ]
+}

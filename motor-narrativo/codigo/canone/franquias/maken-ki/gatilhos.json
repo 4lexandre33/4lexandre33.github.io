@@ -1,0 +1,92 @@
+{
+ "gatilhos": [
+  {
+   "id": "maken-ki:escola-que-virou-mista",
+   "nivel": 3,
+   "universo": "maken-ki",
+   "nome": "a escola que virou mista",
+   "def": "o rapaz entra numa escola feminina recém-aberta a rapazes e vira centro de disputa",
+   "pais": [
+    "convite-para-escola",
+    "competicao-de-amor"
+   ],
+   "exemplos": [
+    "ev-entrada",
+    "ev-encontro"
+   ],
+   "fontes": [
+    "wp-maken-ki"
+   ]
+  },
+  {
+   "id": "maken-ki:noiva-surpresa",
+   "nivel": 3,
+   "universo": "maken-ki",
+   "nome": "a noiva surpresa",
+   "def": "uma desconhecida interrompe o duelo dizendo ser noiva do herói",
+   "pais": [
+    "casamento-arranjado",
+    "desafio-de-rival"
+   ],
+   "exemplos": [
+    "ev-duelo"
+   ],
+   "fontes": [
+    "wp-maken-ki"
+   ]
+  },
+  {
+   "id": "maken-ki:maldicao-do-sangue",
+   "nivel": 3,
+   "universo": "maken-ki",
+   "nome": "a maldição do sangue",
+   "def": "o herói herdou de um ancestral a maldição que matou um deus",
+   "pais": [
+    "maldicao",
+    "heranca"
+   ],
+   "exemplos": [
+    "ev-selo",
+    "ev-himegami"
+   ],
+   "fontes": [
+    "wp-maken-ki"
+   ]
+  },
+  {
+   "id": "maken-ki:unidade-infiltrada",
+   "nivel": 3,
+   "universo": "maken-ki",
+   "nome": "a unidade infiltrada",
+   "def": "mercenários entram na escola para investigar quem quer reviver um monstro antigo",
+   "pais": [
+    "missao-de-infiltracao",
+    "sequestro"
+   ],
+   "exemplos": [
+    "ev-venus",
+    "ev-refem"
+   ],
+   "fontes": [
+    "wp-maken-ki"
+   ]
+  },
+  {
+   "id": "maken-ki:ataque-durante-festival",
+   "nivel": 3,
+   "universo": "maken-ki",
+   "nome": "o ataque durante o festival",
+   "def": "o inimigo segura os heróis num torneio enquanto ataca a escola",
+   "pais": [
+    "ataque-a-escola",
+    "armadilha"
+   ],
+   "exemplos": [
+    "ev-ataque"
+   ],
+   "fontes": [
+    "wp-maken-ki"
+   ]
+  }
+ ]
+}

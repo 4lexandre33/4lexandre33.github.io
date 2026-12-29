@@ -1,0 +1,274 @@
+{
+ "termos": [
+  {
+   "id": "guerreira-t",
+   "termo": "Guerreira",
+   "original": "Fighter",
+   "def": "classe da líder",
+   "fontes": [
+    "ann-bikini-warriors"
+   ]
+  },
+  {
+   "id": "paladina-t",
+   "termo": "Paladina",
+   "original": "Paladin",
+   "def": "classe de cavaleira sagrada",
+   "fontes": [
+    "ann-bikini-warriors"
+   ]
+  },
+  {
+   "id": "maga-t",
+   "termo": "Maga",
+   "original": "Mage",
+   "def": "classe de magia",
+   "fontes": [
+    "ann-bikini-warriors"
+   ]
+  },
+  {
+   "id": "elfa-t",
+   "termo": "Elfa Negra",
+   "original": "Dark Elf",
+   "def": "classe e povo",
+   "fontes": [
+    "ann-bikini-warriors"
+   ]
+  },
+  {
+   "id": "valquiria-t",
+   "termo": "Valquíria",
+   "original": "Valkyrie",
+   "def": "outra classe",
+   "fontes": [
+    "anibase-bikini-warriors"
+   ]
+  },
+  {
+   "id": "cacadora-t",
+   "termo": "Caçadora",
+   "original": "Hunter",
+   "def": "outra classe",
+   "fontes": [
+    "anibase-bikini-warriors"
+   ]
+  },
+  {
+   "id": "cleriga-t",
+   "termo": "Clériga",
+   "original": "Cleric",
+   "def": "outra classe",
+   "fontes": [
+    "anibase-bikini-warriors"
+   ]
+  },
+  {
+   "id": "kunoichi-t",
+   "termo": "Kunoichi",
+   "original": "Kunoichi",
+   "def": "ninja mulher",
+   "fontes": [
+    "anibase-bikini-warriors"
+   ]
+  },
+  {
+   "id": "cavaleira-t",
+   "termo": "Cavaleira Negra",
+   "original": "Black Knight",
+   "def": "outra classe",
+   "fontes": [
+    "anibase-bikini-warriors"
+   ]
+  },
+  {
+   "id": "rei-demonio-t",
+   "termo": "Rei Demônio",
+   "original": "Demon King",
+   "def": "o vilão",
+   "fontes": [
+    "ann-bikini-warriors"
+   ]
+  },
+  {
+   "id": "rpg",
+   "termo": "RPG",
+   "original": "RPG",
+   "def": "o gênero parodiado",
+   "fontes": [
+    "anibase-bikini-warriors"
+   ]
+  },
+  {
+   "id": "masmorra-t",
+   "termo": "masmorra",
+   "original": "dungeon",
+   "def": "onde o grupo luta",
+   "fontes": [
+    "anibase-bikini-warriors"
+   ]
+  },
+  {
+   "id": "grupo-t",
+   "termo": "grupo",
+   "original": "party",
+   "def": "a equipe de aventureiras",
+   "fontes": [
+    "wp-bikini-warriors"
+   ]
+  },
+  {
+   "id": "missao-t",
+   "termo": "missão",
+   "original": "quest",
+   "def": "salvar o mundo",
+   "fontes": [
+    "ann-bikini-warriors"
+   ]
+  },
+  {
+   "id": "loja-t",
+   "termo": "loja de itens",
+   "original": "item shop",
+   "def": "o primeiro episódio",
+   "fontes": [
+    "ann-bikini-warriors"
+   ]
+  },
+  {
+   "id": "itens-t",
+   "termo": "itens",
+   "original": "items",
+   "def": "o que é difícil de conseguir",
+   "fontes": [
+    "wp-bikini-warriors"
+   ]
+  },
+  {
+   "id": "status",
+   "termo": "atributos",
+   "original": "stats",
+   "def": "números de RPG",
+   "fontes": [
+    "anibase-bikini-warriors"
+   ]
+  },
+  {
+   "id": "hobby-japan",
+   "termo": "Hobby Japan",
+   "original": "Hobby Japan",
+   "def": "a produtora",
+   "fontes": [
+    "wp-bikini-warriors"
+   ]
+  },
+  {
+   "id": "megahouse",
+   "termo": "Megahouse",
+   "original": "Megahouse",
+   "def": "a fabricante de figuras",
+   "fontes": [
+    "wp-bikini-warriors"
+   ]
+  },
+  {
+   "id": "feel",
+   "termo": "feel.",
+   "original": "feel.",
+   "def": "o estúdio",
+   "fontes": [
+    "anibase-bikini-warriors"
+   ]
+  },
+  {
+   "id": "figuras",
+   "termo": "figuras",
+   "original": "figures",
+   "def": "a origem da franquia",
+   "fontes": [
+    "wp-bikini-warriors"
+   ]
+  },
+  {
+   "id": "hisasi",
+   "termo": "Hisasi",
+   "original": "Hisasi",
+   "def": "desenhista da Guerreira",
+   "fontes": [
+    "ann-bikini-warriors"
+   ]
+  },
+  {
+   "id": "non-oda",
+   "termo": "Non Oda",
+   "original": "Non Oda",
+   "def": "desenhista da Elfa Negra",
+   "fontes": [
+    "ann-bikini-warriors"
+   ]
+  },
+  {
+   "id": "saitom",
+   "termo": "Saitom",
+   "original": "Saitom",
+   "def": "desenhista da Maga",
+   "fontes": [
+    "wp-bikini-warriors"
+   ]
+  },
+  {
+   "id": "rei-hiroe",
+   "termo": "Rei Hiroe",
+   "original": "Rei Hiroe",
+   "def": "um dos desenhistas",
+   "fontes": [
+    "wp-bikini-warriors"
+   ]
+  },
+  {
+   "id": "curta",
+   "termo": "episódio curto",
+   "original": "short episode",
+   "def": "cerca de quatro minutos",
+   "fontes": [
+    "anibase-bikini-warriors"
+   ]
+  },
+  {
+   "id": "especial",
+   "termo": "Genkai Toppa, Okite-Yaburi",
+   "original": "Genkai Toppa, Okite-Yaburi",
+   "def": "o especial de 2015",
+   "fontes": [
+    "anibase-bikini-warriors"
+   ]
+  },
+  {
+   "id": "ova-t",
+   "termo": "OVA",
+   "original": "OVA",
+   "def": "episódios de 2016",
+   "fontes": [
+    "anibase-bikini-warriors"
+   ]
+  },
+  {
+   "id": "funimation",
+   "termo": "Funimation",
+   "original": "Funimation",
+   "def": "a licenciadora",
+   "fontes": [
+    "wp-bikini-warriors"
+   ]
+  },
+  {
+   "id": "parodia",
+   "termo": "paródia",
+   "original": "parody",
+   "def": "o tom da obra",
+   "fontes": [
+    "anibase-bikini-warriors"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,260 @@
+{
+ "eventos": [
+  {
+   "id": "ev-transplante",
+   "titulo": "menino, Arashi se sacrifica para salvar Ryuu e recebe um transplante",
+   "ordem": 1,
+   "era": "era-transplante",
+   "participantes": [
+    "arashi",
+    "ryuu"
+   ],
+   "causas": [],
+   "gatilhos": [
+    "sacrificio-por-ele",
+    "mudanca-de-corpo"
+   ],
+   "muda": [],
+   "fontes": [
+    "tvtropes-triage-x",
+    "wp-triage-x"
+   ],
+   "lugar": "hospital"
+  },
+  {
+   "id": "ev-aranami",
+   "titulo": "a Black Label é mandada matar o empresário corrupto Hideo Aranami, com Arashi como executor",
+   "ordem": 10,
+   "era": "era-black-label",
+   "participantes": [
+    "arashi",
+    "hideo",
+    "mikoto"
+   ],
+   "causas": [
+    "ev-transplante"
+   ],
+   "gatilhos": [
+    "missao-recebida",
+    "alvo-com-recompensa"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-triage-x"
+   ],
+   "arco": "arco-operacoes",
+   "lugar": "esconderijo"
+  },
+  {
+   "id": "ev-cicatrizes",
+   "titulo": "Mikoto questiona as ações de Arashi e descobre as cicatrizes dele",
+   "ordem": 11,
+   "era": "era-black-label",
+   "participantes": [
+    "mikoto",
+    "arashi"
+   ],
+   "causas": [
+    "ev-aranami"
+   ],
+   "gatilhos": [
+    "verdadeira-origem",
+    "revelacao"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-triage-x"
+   ],
+   "arco": "arco-operacoes",
+   "lugar": "esconderijo"
+  },
+  {
+   "id": "ev-dragao",
+   "titulo": "na segunda operação aparecem Ryuu, Hinako e Miki",
+   "ordem": 12,
+   "era": "era-black-label",
+   "participantes": [
+    "ryuu",
+    "arashi",
+    "hinako",
+    "miki"
+   ],
+   "causas": [
+    "ev-cicatrizes"
+   ],
+   "gatilhos": [
+    "reencontro"
+   ],
+   "muda": [],
+   "fontes": [
+    "fandom-triage-x"
+   ],
+   "arco": "arco-operacoes",
+   "lugar": "hospital"
+  },
+  {
+   "id": "ev-chumbo",
+   "titulo": "a terceira operação envolve Taisei Aranami e Jin Misaka",
+   "ordem": 13,
+   "era": "era-black-label",
+   "participantes": [
+    "taisei",
+    "arashi",
+    "mikoto"
+   ],
+   "causas": [
+    "ev-dragao"
+   ],
+   "gatilhos": [
+    "juramento-de-vinganca"
+   ],
+   "muda": [],
+   "fontes": [
+    "fandom-triage-x"
+   ],
+   "arco": "arco-operacoes",
+   "lugar": "escola"
+  },
+  {
+   "id": "ev-sagiri",
+   "titulo": "Sagiri se prepara para deter uma companheira a qualquer custo",
+   "ordem": 14,
+   "era": "era-black-label",
+   "participantes": [
+    "yuuko",
+    "arashi"
+   ],
+   "causas": [
+    "ev-chumbo"
+   ],
+   "gatilhos": [
+    "lealdade-dividida",
+    "amigo-feito-inimigo"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-triage-x"
+   ],
+   "arco": "arco-operacoes",
+   "lugar": "hospital"
+  },
+  {
+   "id": "ev-tuneis",
+   "titulo": "pressionada, a Black Label leva sobreviventes por túneis até o Hospital Mochizuki",
+   "ordem": 20,
+   "era": "era-black-label",
+   "participantes": [
+    "arashi",
+    "mikoto",
+    "sayo"
+   ],
+   "causas": [
+    "ev-sagiri"
+   ],
+   "gatilhos": [
+    "refugio-cai",
+    "quarentena-ou-cerco"
+   ],
+   "muda": [],
+   "fontes": [
+    "hachette-triage-x"
+   ],
+   "arco": "arco-syringe",
+   "lugar": "tuneis"
+  },
+  {
+   "id": "ev-d",
+   "titulo": "D sai da linha para enfrentar Arashi enquanto a Black Label e a Syringe estão em impasse",
+   "ordem": 21,
+   "era": "era-black-label",
+   "participantes": [
+    "d",
+    "arashi"
+   ],
+   "causas": [
+    "ev-tuneis"
+   ],
+   "gatilhos": [
+    "duelo-decisivo",
+    "juramento-de-vinganca"
+   ],
+   "muda": [],
+   "fontes": [
+    "hachette-triage-x"
+   ],
+   "arco": "arco-syringe",
+   "lugar": "tuneis"
+  },
+  {
+   "id": "ev-reika",
+   "titulo": "Reika, a chefona final, aparece; Oriha cai numa armadilha da Syringe",
+   "ordem": 22,
+   "era": "era-black-label",
+   "participantes": [
+    "reika",
+    "oriha"
+   ],
+   "causas": [
+    "ev-d"
+   ],
+   "gatilhos": [
+    "identidade-do-vilao",
+    "armadilha"
+   ],
+   "muda": [],
+   "fontes": [
+    "hachette-triage-x"
+   ],
+   "arco": "arco-syringe",
+   "lugar": "hospital"
+  },
+  {
+   "id": "ev-fiona",
+   "titulo": "Reika liga o destino dela ao de Fiona com um aparelho médico e põe Arashi e Mikoto diante de uma escolha impossível",
+   "ordem": 23,
+   "era": "era-black-label",
+   "participantes": [
+    "reika",
+    "fiona",
+    "arashi",
+    "mikoto"
+   ],
+   "causas": [
+    "ev-reika"
+   ],
+   "gatilhos": [
+    "salvar-um-ou-muitos",
+    "dilema"
+   ],
+   "muda": [],
+   "fontes": [
+    "hachette-triage-x"
+   ],
+   "arco": "arco-syringe",
+   "lugar": "hospital"
+  },
+  {
+   "id": "ev-eua",
+   "titulo": "Arashi deixa Tobioka como isca, e a Black Label o procura até os Estados Unidos",
+   "ordem": 24,
+   "era": "era-black-label",
+   "participantes": [
+    "arashi",
+    "mikoto"
+   ],
+   "causas": [
+    "ev-fiona"
+   ],
+   "gatilhos": [
+    "partida-de-alguem",
+    "viagem-obrigatoria"
+   ],
+   "muda": [],
+   "fontes": [
+    "hachette-triage-x"
+   ],
+   "arco": "arco-syringe",
+   "lugar": "eua"
+  }
+ ]
+}

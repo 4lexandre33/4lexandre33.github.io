@@ -1,0 +1,274 @@
+{
+ "termos": [
+  {
+   "id": "rosewood-t",
+   "termo": "Academia Rosewood",
+   "original": "Rosewood Academy",
+   "def": "a escola de heróis",
+   "fontes": [
+    "wp-eiyuu-kyoushitsu"
+   ]
+  },
+  {
+   "id": "lorde-t",
+   "termo": "Lorde Demônio",
+   "original": "Demon Lord",
+   "def": "o vilão vencido",
+   "fontes": [
+    "wp-eiyuu-kyoushitsu"
+   ]
+  },
+  {
+   "id": "imperatriz",
+   "termo": "Imperatriz das Chamas",
+   "original": "Empress of Flames",
+   "def": "o apelido de Arnest",
+   "fontes": [
+    "wp-eiyuu-kyoushitsu"
+   ]
+  },
+  {
+   "id": "heroi-t",
+   "termo": "herói",
+   "original": "hero",
+   "def": "o que os alunos querem ser",
+   "fontes": [
+    "wp-eiyuu-kyoushitsu"
+   ]
+  },
+  {
+   "id": "rei-t",
+   "termo": "rei",
+   "original": "king",
+   "def": "quem governa e cuida da academia",
+   "fontes": [
+    "ann-eiyuu-kyoushitsu"
+   ]
+  },
+  {
+   "id": "flaming-t",
+   "termo": "casa Flaming",
+   "original": "House of Flaming",
+   "def": "a família de Arnest",
+   "fontes": [
+    "fandom-eiyuu-kyoushitsu"
+   ]
+  },
+  {
+   "id": "espada-t",
+   "termo": "espada amaldiçoada",
+   "original": "cursed sword",
+   "def": "a herança de Arnest",
+   "fontes": [
+    "fandom-eiyuu-kyoushitsu"
+   ]
+  },
+  {
+   "id": "vr",
+   "termo": "realidade virtual",
+   "original": "virtual reality",
+   "def": "o treino novo",
+   "fontes": [
+    "wp-eiyuu-kyoushitsu"
+   ]
+  },
+  {
+   "id": "asmodeus-t",
+   "termo": "Asmodeus",
+   "original": "Asmodeus",
+   "def": "o demônio vencido",
+   "fontes": [
+    "fandom-eiyuu-kyoushitsu"
+   ]
+  },
+  {
+   "id": "mao",
+   "termo": "Mao",
+   "original": "Mao",
+   "def": "outro nome de Maria",
+   "fontes": [
+    "wp-eiyuu-kyoushitsu"
+   ]
+  },
+  {
+   "id": "araki",
+   "termo": "Shin Araki",
+   "original": "Shin Araki",
+   "def": "o autor",
+   "fontes": [
+    "wp-eiyuu-kyoushitsu"
+   ]
+  },
+  {
+   "id": "morisawa",
+   "termo": "Haruyuki Morisawa",
+   "original": "Haruyuki Morisawa",
+   "def": "o ilustrador",
+   "fontes": [
+    "wp-eiyuu-kyoushitsu"
+   ]
+  },
+  {
+   "id": "actas",
+   "termo": "Actas",
+   "original": "Actas",
+   "def": "o estúdio do anime",
+   "fontes": [
+    "wp-eiyuu-kyoushitsu"
+   ]
+  },
+  {
+   "id": "yen",
+   "termo": "Yen Press",
+   "original": "Yen Press",
+   "def": "a editora em inglês",
+   "fontes": [
+    "wp-eiyuu-kyoushitsu"
+   ]
+  },
+  {
+   "id": "comikey",
+   "termo": "Comikey",
+   "original": "Comikey",
+   "def": "o mangá em inglês",
+   "fontes": [
+    "wp-eiyuu-kyoushitsu"
+   ]
+  },
+  {
+   "id": "hero-classroom",
+   "termo": "Hero Classroom",
+   "original": "Hero Classroom",
+   "def": "o título do mangá em inglês",
+   "fontes": [
+    "wp-eiyuu-kyoushitsu"
+   ]
+  },
+  {
+   "id": "drama-cd",
+   "termo": "drama CD",
+   "original": "drama CD",
+   "def": "a adaptação em áudio",
+   "fontes": [
+    "wp-eiyuu-kyoushitsu"
+   ]
+  },
+  {
+   "id": "dash-x",
+   "termo": "Dash X Bunko",
+   "original": "Dash X Bunko",
+   "def": "o selo das novels",
+   "fontes": [
+    "wp-eiyuu-kyoushitsu"
+   ]
+  },
+  {
+   "id": "shueisha",
+   "termo": "Shueisha",
+   "original": "Shueisha",
+   "def": "a editora",
+   "fontes": [
+    "wp-eiyuu-kyoushitsu"
+   ]
+  },
+  {
+   "id": "expulsao",
+   "termo": "expulsão",
+   "original": "expulsion",
+   "def": "o que Arnest quer para Blade",
+   "fontes": [
+    "wp-eiyuu-kyoushitsu"
+   ]
+  },
+  {
+   "id": "penteado",
+   "termo": "penteado",
+   "original": "hairdo",
+   "def": "a mudança de Arnest",
+   "fontes": [
+    "fandom-eiyuu-kyoushitsu"
+   ]
+  },
+  {
+   "id": "cabelo-vermelho",
+   "termo": "cabelo vermelho",
+   "original": "red hair",
+   "def": "efeito da espada",
+   "fontes": [
+    "fandom-eiyuu-kyoushitsu"
+   ]
+  },
+  {
+   "id": "transferido",
+   "termo": "aluno transferido",
+   "original": "transfer student",
+   "def": "Blade",
+   "fontes": [
+    "ann-eiyuu-kyoushitsu"
+   ]
+  },
+  {
+   "id": "potencial",
+   "termo": "potencial",
+   "original": "potential",
+   "def": "o critério de entrada",
+   "fontes": [
+    "ann-eiyuu-kyoushitsu"
+   ]
+  },
+  {
+   "id": "amizade",
+   "termo": "amizade",
+   "original": "friendship",
+   "def": "o que Blade busca",
+   "fontes": [
+    "wp-eiyuu-kyoushitsu"
+   ]
+  },
+  {
+   "id": "vida-comum",
+   "termo": "vida comum",
+   "original": "ordinary life",
+   "def": "o sonho de Blade",
+   "fontes": [
+    "wp-eiyuu-kyoushitsu"
+   ]
+  },
+  {
+   "id": "sophie-t",
+   "termo": "série de Sophie",
+   "original": "The Sophie Series",
+   "def": "episódios do anime",
+   "fontes": [
+    "wp-eiyuu-kyoushitsu"
+   ]
+  },
+  {
+   "id": "passaro-sagrado",
+   "termo": "pássaro sagrado",
+   "original": "sacred bird",
+   "def": "tema de um episódio",
+   "fontes": [
+    "wp-eiyuu-kyoushitsu"
+   ]
+  },
+  {
+   "id": "general",
+   "termo": "general",
+   "original": "general",
+   "def": "tema de um episódio",
+   "fontes": [
+    "wp-eiyuu-kyoushitsu"
+   ]
+  },
+  {
+   "id": "2023",
+   "termo": "2023",
+   "original": "2023",
+   "def": "o ano do anime",
+   "fontes": [
+    "wp-eiyuu-kyoushitsu"
+   ]
+  }
+ ]
+}

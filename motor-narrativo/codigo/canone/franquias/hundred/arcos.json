@@ -1,0 +1,38 @@
+{
+ "arcos": [
+  {
+   "id": "arco-chegada",
+   "nome": "A chegada a Little Garden",
+   "ordem": 1,
+   "obra": "ln",
+   "eventos": [
+    "ev-teste",
+    "ev-emile",
+    "ev-duelo-claire",
+    "ev-savage",
+    "ev-variante"
+   ],
+   "fontes": [
+    "anibase-hundred",
+    "tvtropes-hundred"
+   ]
+  },
+  {
+   "id": "arco-variantes",
+   "nome": "Sakura e os Variantes",
+   "ordem": 2,
+   "obra": "ln",
+   "eventos": [
+    "ev-guarda-costas",
+    "ev-cabo",
+    "ev-karen-amiga",
+    "ev-vice",
+    "ev-yamato"
+   ],
+   "fontes": [
+    "anibase-hundred",
+    "tvtropes-hundred"
+   ]
+  }
+ ]
+}

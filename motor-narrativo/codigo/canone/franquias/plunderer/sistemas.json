@@ -1,0 +1,27 @@
+{
+ "sistemas": [
+  {
+   "id": "count",
+   "nome": "Counts, Ballots e Ases",
+   "recurso": "numero",
+   "regras": [
+    "cada Count mede uma coisa diferente, como quilômetros andados ou dúvidas",
+    "num duelo, o vencedor toma o Count do perdedor",
+    "os Ases têm um segundo Count, de estrela branca, e uma habilidade"
+   ],
+   "limites": [
+    "Count zero leva ao Abismo"
+   ],
+   "niveis": [
+    "Ás",
+    "Ballot original",
+    "Count negativo"
+   ],
+   "fontes": [
+    "wp-plunderer",
+    "anibase-plunderer",
+    "wp-plunderer-episodios"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,90 @@
+{
+ "gatilhos": [
+  {
+   "id": "shinmai-maou-no-testament:irmas-demonias",
+   "nivel": 3,
+   "universo": "shinmai-maou-no-testament",
+   "nome": "as irmãs demônias",
+   "def": "o rapaz ganha meias-irmãs que são demônias perseguidas",
+   "pais": [
+    "familia-adotiva",
+    "estrangeiro-chega"
+   ],
+   "exemplos": [
+    "ev-irmas"
+   ],
+   "fontes": [
+    "wp-shinmai-maou"
+   ]
+  },
+  {
+   "id": "shinmai-maou-no-testament:contrato-invertido",
+   "nivel": 3,
+   "universo": "shinmai-maou-no-testament",
+   "nome": "o contrato invertido",
+   "def": "a demônia tenta prender o rapaz num contrato e acaba presa a ele",
+   "pais": [
+    "pacto-de-vinculo",
+    "plano-falha"
+   ],
+   "exemplos": [
+    "ev-contrato"
+   ],
+   "fontes": [
+    "wp-shinmai-maou"
+   ]
+  },
+  {
+   "id": "shinmai-maou-no-testament:heroi-exilado",
+   "nivel": 3,
+   "universo": "shinmai-maou-no-testament",
+   "nome": "o herói exilado",
+   "def": "o herói que perdeu o controle do poder deixa o clã e é caçado por ele",
+   "pais": [
+    "culpa-por-morte",
+    "exilio"
+   ],
+   "exemplos": [
+    "ev-cratera"
+   ],
+   "fontes": [
+    "wp-shinmai-maou"
+   ]
+  },
+  {
+   "id": "shinmai-maou-no-testament:amiga-de-infancia-cacadora",
+   "nivel": 3,
+   "universo": "shinmai-maou-no-testament",
+   "nome": "a amiga de infância caçadora",
+   "def": "a amiga de infância recebe ordem de matar a protegida do herói",
+   "pais": [
+    "ordem-imoral",
+    "amigo-feito-inimigo"
+   ],
+   "exemplos": [
+    "ev-yuki"
+   ],
+   "fontes": [
+    "wp-shinmai-maou"
+   ]
+  },
+  {
+   "id": "shinmai-maou-no-testament:torneio-no-inferno",
+   "nivel": 3,
+   "universo": "shinmai-maou-no-testament",
+   "nome": "o torneio no reino dos demônios",
+   "def": "o herói e as aliadas lutam num torneio do reino inimigo para proteger a irmã",
+   "pais": [
+    "torneio",
+    "clas-inimigos"
+   ],
+   "exemplos": [
+    "ev-torneio",
+    "ev-faccoes"
+   ],
+   "fontes": [
+    "wp-shinmai-maou"
+   ]
+  }
+ ]
+}

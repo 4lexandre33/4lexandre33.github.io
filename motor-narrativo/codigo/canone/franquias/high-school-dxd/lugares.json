@@ -1,0 +1,67 @@
+{
+ "lugares": [
+  {
+   "id": "kuoh",
+   "nome": "Academia Kuoh",
+   "fontes": [
+    "wp-dxd",
+    "wp-dxd-personagens",
+    "wp-dxd-light-novels"
+   ]
+  },
+  {
+   "id": "sala-clube",
+   "nome": "a sede do Clube de Pesquisa do Oculto",
+   "fontes": [
+    "wp-dxd",
+    "wp-dxd-personagens",
+    "wp-dxd-light-novels"
+   ]
+  },
+  {
+   "id": "submundo-l",
+   "nome": "o Submundo",
+   "fontes": [
+    "wp-dxd",
+    "wp-dxd-personagens",
+    "wp-dxd-light-novels"
+   ]
+  },
+  {
+   "id": "igreja",
+   "nome": "a igreja abandonada",
+   "fontes": [
+    "wp-dxd",
+    "wp-dxd-personagens",
+    "wp-dxd-light-novels"
+   ]
+  },
+  {
+   "id": "kyoto",
+   "nome": "Kyoto",
+   "fontes": [
+    "wp-dxd",
+    "wp-dxd-personagens",
+    "wp-dxd-light-novels"
+   ]
+  },
+  {
+   "id": "fenda-l",
+   "nome": "a Fenda Dimensional",
+   "fontes": [
+    "wp-dxd",
+    "wp-dxd-personagens",
+    "wp-dxd-light-novels"
+   ]
+  },
+  {
+   "id": "cocytus",
+   "nome": "Cocytus",
+   "fontes": [
+    "wp-dxd",
+    "wp-dxd-personagens",
+    "wp-dxd-light-novels"
+   ]
+  }
+ ]
+}

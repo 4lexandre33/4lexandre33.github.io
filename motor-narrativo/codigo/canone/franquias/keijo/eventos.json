@@ -1,0 +1,255 @@
+{
+ "eventos": [
+  {
+   "id": "ev-pobreza",
+   "titulo": "Nozomi cresce pobre e treina ginástica",
+   "ordem": 1,
+   "era": "era-infancia",
+   "participantes": [
+    "nozomi"
+   ],
+   "causas": [],
+   "gatilhos": [
+    "pobreza",
+    "sonho-de-ser-o-maior"
+   ],
+   "muda": [],
+   "fontes": [
+    "ann-keijo",
+    "wp-keijo"
+   ],
+   "lugar": "setouchi"
+  },
+  {
+   "id": "ev-entrada",
+   "titulo": "depois do colegial, Nozomi é aceita na escola de Setouchi e reencontra Sayaka, que conheceu nos testes",
+   "ordem": 10,
+   "era": "era-escola",
+   "participantes": [
+    "nozomi",
+    "sayaka"
+   ],
+   "causas": [
+    "ev-pobreza"
+   ],
+   "gatilhos": [
+    "exame-ou-prova",
+    "reencontro"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-keijo",
+    "fandom-keijo"
+   ],
+   "arco": "arco-escola",
+   "lugar": "setouchi"
+  },
+  {
+   "id": "ev-amigas",
+   "titulo": "Nozomi faz amizade com Kazane e Non",
+   "ordem": 11,
+   "era": "era-escola",
+   "participantes": [
+    "nozomi",
+    "kazane",
+    "non"
+   ],
+   "causas": [
+    "ev-entrada"
+   ],
+   "gatilhos": [
+    "grupo-formado"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-keijo"
+   ],
+   "arco": "arco-escola",
+   "lugar": "setouchi"
+  },
+  {
+   "id": "ev-canhao",
+   "titulo": "Nozomi cria o Canhão de Vácuo, golpe perigoso que uma veterana já usou",
+   "ordem": 12,
+   "era": "era-escola",
+   "participantes": [
+    "nozomi"
+   ],
+   "causas": [
+    "ev-amigas"
+   ],
+   "gatilhos": [
+    "despertar-de-poder",
+    "tecnica-proibida"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-keijo"
+   ],
+   "arco": "arco-escola",
+   "lugar": "setouchi"
+  },
+  {
+   "id": "ev-exames-mio",
+   "titulo": "Mio passa nos exames e enfrenta alunas regulares, entre elas Kazane, Ai e Momo",
+   "ordem": 13,
+   "era": "era-escola",
+   "participantes": [
+    "mio",
+    "kazane",
+    "ai",
+    "momo"
+   ],
+   "causas": [
+    "ev-canhao"
+   ],
+   "gatilhos": [
+    "exame-de-promocao",
+    "desafio-de-rival"
+   ],
+   "muda": [],
+   "fontes": [
+    "fandom-keijo"
+   ],
+   "arco": "arco-escola",
+   "lugar": "setouchi"
+  },
+  {
+   "id": "ev-elite",
+   "titulo": "Nozomi entra na turma de elite para a Guerra Leste-Oeste",
+   "ordem": 14,
+   "era": "era-escola",
+   "participantes": [
+    "nozomi",
+    "mio"
+   ],
+   "causas": [
+    "ev-exames-mio"
+   ],
+   "gatilhos": [
+    "promocao"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-keijo"
+   ],
+   "arco": "arco-escola",
+   "lugar": "setouchi"
+  },
+  {
+   "id": "ev-guerra",
+   "titulo": "no Estádio de Shimizu, Setouchi e Suruga se enfrentam na Guerra Leste-Oeste; o Leste venceu as dez edições anteriores",
+   "ordem": 20,
+   "era": "era-escola",
+   "participantes": [
+    "nozomi",
+    "sayaka",
+    "maya"
+   ],
+   "causas": [
+    "ev-elite"
+   ],
+   "gatilhos": [
+    "torneio",
+    "rival-mais-forte"
+   ],
+   "muda": [],
+   "fontes": [
+    "fandom-keijo",
+    "wp-keijo"
+   ],
+   "arco": "arco-guerra",
+   "lugar": "shimizu"
+  },
+  {
+   "id": "ev-sayaka-pai",
+   "titulo": "Sayaka vence com um golpe de judô, e o pai aceita a troca de esporte",
+   "ordem": 21,
+   "era": "era-escola",
+   "participantes": [
+    "sayaka"
+   ],
+   "causas": [
+    "ev-guerra"
+   ],
+   "gatilhos": [
+    "reconciliacao",
+    "primeira-vitoria"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-keijo"
+   ],
+   "arco": "arco-guerra",
+   "lugar": "shimizu"
+  },
+  {
+   "id": "ev-segunda",
+   "titulo": "na segunda corrida, Kazane copia os golpes de quem toca, mas o Leste vence com Sanae quase caindo na água",
+   "ordem": 22,
+   "era": "era-escola",
+   "participantes": [
+    "kazane",
+    "sanae"
+   ],
+   "causas": [
+    "ev-sayaka-pai"
+   ],
+   "gatilhos": [
+    "derrota-esmagadora"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-keijo"
+   ],
+   "arco": "arco-guerra",
+   "lugar": "shimizu"
+  },
+  {
+   "id": "ev-final",
+   "titulo": "Nozomi vence Maya na partida final da Guerra Leste-Oeste",
+   "ordem": 23,
+   "era": "era-escola",
+   "participantes": [
+    "nozomi",
+    "maya",
+    "yuko"
+   ],
+   "causas": [
+    "ev-segunda"
+   ],
+   "gatilhos": [
+    "duelo-decisivo",
+    "primeira-vitoria"
+   ],
+   "muda": [],
+   "fontes": [
+    "tvtropes-keijo"
+   ],
+   "arco": "arco-guerra",
+   "lugar": "shimizu"
+  },
+  {
+   "id": "ev-pro",
+   "titulo": "na primeira corrida como profissional, Nozomi cai nos primeiros segundos",
+   "ordem": 24,
+   "era": "era-escola",
+   "participantes": [
+    "nozomi"
+   ],
+   "causas": [
+    "ev-final"
+   ],
+   "gatilhos": [
+    "humilhacao-publica",
+    "era-mudou"
+   ],
+   "muda": [],
+   "fontes": [
+    "tvtropes-keijo"
+   ],
+   "arco": "arco-guerra",
+   "lugar": "nishinomiya"
+  }
+ ]
+}

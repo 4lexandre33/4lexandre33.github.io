@@ -1,0 +1,49 @@
+{
+ "lugares": [
+  {
+   "id": "hospital",
+   "nome": "o Hospital Geral Mochizuki",
+   "fontes": [
+    "wp-triage-x",
+    "tvtropes-triage-x",
+    "fandom-triage-x"
+   ]
+  },
+  {
+   "id": "esconderijo",
+   "nome": "o esconderijo da Black Label",
+   "fontes": [
+    "wp-triage-x",
+    "tvtropes-triage-x",
+    "fandom-triage-x"
+   ]
+  },
+  {
+   "id": "tuneis",
+   "nome": "os túneis sob a cidade",
+   "fontes": [
+    "wp-triage-x",
+    "tvtropes-triage-x",
+    "fandom-triage-x"
+   ]
+  },
+  {
+   "id": "escola",
+   "nome": "a escola de Arashi e Mikoto",
+   "fontes": [
+    "wp-triage-x",
+    "tvtropes-triage-x",
+    "fandom-triage-x"
+   ]
+  },
+  {
+   "id": "eua",
+   "nome": "os Estados Unidos",
+   "fontes": [
+    "wp-triage-x",
+    "tvtropes-triage-x",
+    "fandom-triage-x"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,41 @@
+{
+ "entradas": [
+  {
+   "id": "salvador-novo",
+   "nome": "ser um salvador de aluguel",
+   "modos": [
+    "insercao",
+    "reencarnacao"
+   ],
+   "quando": "ev-missao",
+   "fontes": [
+    "wp-agent-aika"
+   ]
+  },
+  {
+   "id": "corpo-de-aika",
+   "nome": "ser Aika no início da missão da Lagu",
+   "modos": [
+    "transmigracao"
+   ],
+   "quando": "ev-missao",
+   "corpo": "aika",
+   "fontes": [
+    "wp-agent-aika"
+   ]
+  },
+  {
+   "id": "tripulante",
+   "nome": "ser tripulante do navio de Eri",
+   "modos": [
+    "insercao",
+    "transmigracao"
+   ],
+   "quando": "ev-eri",
+   "corpo": "gozo",
+   "fontes": [
+    "wp-agent-aika"
+   ]
+  }
+ ]
+}

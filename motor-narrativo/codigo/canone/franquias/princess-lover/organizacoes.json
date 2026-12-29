@@ -1,0 +1,48 @@
+{
+ "organizacoes": [
+  {
+   "id": "arima",
+   "nome": "Grupo Arima",
+   "lideres": [
+    "isshin"
+   ],
+   "fontes": [
+    "wp-princess-lover",
+    "tvtropes-princess-lover"
+   ]
+  },
+  {
+   "id": "houjouin",
+   "nome": "Corporação Houjouin",
+   "lideres": [
+    "seika"
+   ],
+   "fontes": [
+    "wp-princess-lover",
+    "tvtropes-princess-lover"
+   ]
+  },
+  {
+   "id": "clube-social",
+   "nome": "Clube Social",
+   "lideres": [
+    "seika"
+   ],
+   "fontes": [
+    "wp-princess-lover",
+    "tvtropes-princess-lover"
+   ]
+  },
+  {
+   "id": "cavaleiros",
+   "nome": "Cavaleiros (Horse Riders)",
+   "lideres": [
+    "sylvia"
+   ],
+   "fontes": [
+    "wp-princess-lover",
+    "tvtropes-princess-lover"
+   ]
+  }
+ ]
+}

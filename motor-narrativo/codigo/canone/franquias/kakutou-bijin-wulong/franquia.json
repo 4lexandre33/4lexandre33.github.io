@@ -1,0 +1,80 @@
+{
+ "formato": 1,
+ "fontes": [
+  {
+   "id": "wp-wulong",
+   "titulo": "Fighting Beauty Wulong — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Fighting_Beauty_Wulong"
+  },
+  {
+   "id": "ann-wulong",
+   "titulo": "Fighting Beauty Wulong (TV) — Anime News Network",
+   "url": "https://www.animenewsnetwork.com/encyclopedia/anime.php?id=6347"
+  },
+  {
+   "id": "psx-wulong",
+   "titulo": "Kakutou Bijin Wulong (PS2) — PSX Data Center",
+   "url": "https://psxdatacenter.com/psx2/games2/SLPS-25657.html"
+  }
+ ],
+ "obras": [
+  {
+   "id": "manga",
+   "titulo": "Kakutou Bijin Wulong (mangá, 19 volumes)",
+   "tipo": "manga",
+   "anos": "2002–",
+   "cont": "manga"
+  },
+  {
+   "id": "anime",
+   "titulo": "Fighting Beauty Wulong e Rebirth (anime)",
+   "tipo": "anime",
+   "anos": "2005–2006",
+   "cont": "anime"
+  },
+  {
+   "id": "jogo",
+   "titulo": "Kakutou Bijin Wulong (jogo de PS2)",
+   "tipo": "jogo",
+   "anos": "2006",
+   "cont": "anime"
+  }
+ ],
+ "continuidades": [
+  {
+   "id": "manga",
+   "nome": "mangá",
+   "canonicidade": "principal"
+  },
+  {
+   "id": "anime",
+   "nome": "anime e jogo",
+   "canonicidade": "secundaria",
+   "nota": "o jogo segue a trama do anime",
+   "fonteNota": "psx-wulong"
+  }
+ ],
+ "generos": [
+  "acao",
+  "artes-marciais"
+ ],
+ "tags": [
+  "familia",
+  "rivais",
+  "ecchi"
+ ],
+ "id": "kakutou-bijin-wulong",
+ "nome": "Kakutou Bijin Wulong",
+ "criadores": [
+  "Yūgo Ishikawa"
+ ],
+ "referencias": {
+  "arcos": [
+   "As lutas de Lan",
+   "Rebirth"
+  ],
+  "fonte": "wp-wulong",
+  "personagensNomeados": 7,
+  "personagensNomeadosNota": "Wikipedia e ANN"
+ }
+}

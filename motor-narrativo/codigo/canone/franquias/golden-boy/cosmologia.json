@@ -1,0 +1,45 @@
+{
+ "eras": [
+  {
+   "id": "era-todai",
+   "nome": "A Universidade de Tóquio",
+   "ancora": "antes-da-obra",
+   "ordem": 1,
+   "descricao": "Kintaro cumpre todo o curso de Direito da Universidade de Tóquio e sai antes de se formar",
+   "fontes": [
+    "ann-golden-boy",
+    "wp-golden-boy"
+   ]
+  },
+  {
+   "id": "era-estrada",
+   "nome": "O estudante andarilho",
+   "ancora": "obra",
+   "ordem": 2,
+   "descricao": "aos 25 anos, Kintaro roda o Japão de bicicleta fazendo bicos para aprender",
+   "fontes": [
+    "wp-golden-boy"
+   ]
+  }
+ ],
+ "planos": [
+  {
+   "id": "japao",
+   "nome": "Japão dos anos 1990",
+   "descricao": "cidades e empregos por onde Kintaro passa",
+   "fontes": [
+    "wp-golden-boy"
+   ]
+  }
+ ],
+ "leis": [
+  {
+   "id": "lei-comum",
+   "nome": "mundo comum",
+   "descricao": "não há nada sobrenatural; Kintaro aprende tudo pela prática",
+   "fontes": [
+    "wp-golden-boy"
+   ]
+  }
+ ]
+}

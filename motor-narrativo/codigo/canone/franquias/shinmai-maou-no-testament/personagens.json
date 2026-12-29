@@ -1,0 +1,358 @@
+{
+ "personagens": [
+  {
+   "id": "basara",
+   "nome": "Basara Toujou",
+   "papel": "protagonista",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "toujou"
+    },
+    {
+     "org": "herois"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Banishing Shift",
+     "sistema": "contrato-mestre-servo"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "meia-irmã",
+     "id": "mio"
+    },
+    {
+     "rel": "amiga de infância",
+     "id": "yuki"
+    }
+   ],
+   "fontes": [
+    "wp-shinmai-maou",
+    "wp-shinmai-episodios"
+   ],
+   "tracos": [
+    "ex-membro do clã dos heróis",
+    "decide proteger as meias-irmãs em vez de abandoná-las"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "mio",
+   "nome": "Mio Naruse",
+   "papel": "protagonista",
+   "especie": "demonio",
+   "afiliacoes": [
+    {
+     "org": "toujou"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "magia de fogo",
+     "sistema": "contrato-mestre-servo"
+    },
+    {
+     "nome": "poder do antigo Lorde Demônio",
+     "sistema": "contrato-mestre-servo"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-shinmai-maou",
+    "tvtropes-shinmai-maou"
+   ],
+   "tracos": [
+    "princesa demônia, herdeira do antigo Lorde Demônio"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "maria",
+   "nome": "Maria Naruse",
+   "papel": "aliada",
+   "especie": "sucubo",
+   "afiliacoes": [
+    {
+     "org": "toujou"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "magia de súcubo",
+     "sistema": "contrato-mestre-servo"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-shinmai-maou",
+    "tvtropes-shinmai-maou"
+   ],
+   "tracos": [
+    "guarda de Mio; firma o contrato ao contrário, com Basara de mestre",
+    "depois é forçada a trair Mio para Zolgia"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "yuki",
+   "nome": "Yuki Nonaka",
+   "papel": "aliada",
+   "especie": "heroi",
+   "afiliacoes": [
+    {
+     "org": "toujou"
+    },
+    {
+     "org": "herois"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "espada espiritual Sakuya",
+     "sistema": "contrato-mestre-servo"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "irmã",
+     "id": "kurumi"
+    }
+   ],
+   "fontes": [
+    "wp-shinmai-maou"
+   ],
+   "tracos": [
+    "amiga de infância de Basara, a segunda a firmar contrato com ele"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "kurumi",
+   "nome": "Kurumi Nonaka",
+   "papel": "aliada",
+   "especie": "heroi",
+   "afiliacoes": [
+    {
+     "org": "herois"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "magia de água",
+     "sistema": "contrato-mestre-servo"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-shinmai-maou",
+    "tvtropes-shinmai-maou"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "zest",
+   "nome": "Zest",
+   "papel": "aliada",
+   "especie": "demonio",
+   "afiliacoes": [
+    {
+     "org": "toujou"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "tvtropes-shinmai-maou",
+    "wp-shinmai-episodios"
+   ],
+   "tracos": [
+    "criada para combate; serve Zolgia antes de mudar de lado"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "jin",
+   "nome": "Jin Toujou",
+   "papel": "família",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "herois"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "ann-shinmai-maou",
+    "wp-shinmai-episodios"
+   ],
+   "tracos": [
+    "pai de Basara"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "chisato",
+   "nome": "Chisato Hasegawa",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-shinmai-episodios",
+    "ann-shinmai-maou"
+   ],
+   "tracos": [
+    "enfermeira da escola que aconselha Basara"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "takigawa",
+   "nome": "Yahiro Takigawa",
+   "papel": "neutro",
+   "especie": "demonio",
+   "afiliacoes": [
+    {
+     "org": "faccao-leohart"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "ann-shinmai-maou"
+   ],
+   "tracos": [
+    "colega de Basara"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "zolgia",
+   "nome": "Zolgia",
+   "papel": "vilão",
+   "especie": "demonio",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "tvtropes-shinmai-maou",
+    "ann-shinmai-maou"
+   ],
+   "tracos": [
+    "demônio que sente os pensamentos dos servos mais fortes"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "leohart",
+   "nome": "Leohart",
+   "papel": "antagonista",
+   "especie": "demonio",
+   "afiliacoes": [
+    {
+     "org": "faccao-leohart"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-shinmai-episodios"
+   ],
+   "tracos": [
+    "o atual Lorde Demônio"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "ramsus",
+   "nome": "Ramsus",
+   "papel": "neutro",
+   "especie": "demonio",
+   "afiliacoes": [
+    {
+     "org": "faccao-ramsus"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "ann-shinmai-maou"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "lukia",
+   "nome": "Lukia",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "ann-shinmai-maou"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "liala",
+   "nome": "Liala",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "ann-shinmai-maou"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "sakazaki",
+   "nome": "Mamoru Sakazaki",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "ann-shinmai-maou"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "takashi",
+   "nome": "Takashi Hayase",
+   "papel": "rival",
+   "especie": "heroi",
+   "afiliacoes": [
+    {
+     "org": "herois"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "ann-shinmai-maou"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "shella",
+   "nome": "Shella",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "tvtropes-shinmai-maou"
+   ],
+   "genero": "f"
+  }
+ ]
+}

@@ -1,0 +1,40 @@
+{
+ "organizacoes": [
+  {
+   "id": "clube",
+   "nome": "Clube de Descoberta do Novo Mundo",
+   "lideres": [
+    "sugata"
+   ],
+   "fontes": [
+    "wp-sora-no-otoshimono",
+    "wp-sora-filmes",
+    "tvtropes-sora-no-otoshimono"
+   ]
+  },
+  {
+   "id": "synapse-o",
+   "nome": "Synapse",
+   "lideres": [
+    "minos"
+   ],
+   "fontes": [
+    "wp-sora-no-otoshimono",
+    "wp-sora-filmes",
+    "tvtropes-sora-no-otoshimono"
+   ]
+  },
+  {
+   "id": "harpias",
+   "nome": "as Harpias",
+   "lideres": [
+    "minos"
+   ],
+   "fontes": [
+    "wp-sora-no-otoshimono",
+    "wp-sora-filmes",
+    "tvtropes-sora-no-otoshimono"
+   ]
+  }
+ ]
+}

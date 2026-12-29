@@ -1,0 +1,48 @@
+{
+ "especies": [
+  {
+   "id": "humano",
+   "nome": "humano",
+   "fontes": [
+    "wp-nanoha",
+    "fandom-nanoha"
+   ]
+  },
+  {
+   "id": "familiar",
+   "nome": "familiar",
+   "descricao": "criatura ligada a um mago",
+   "fontes": [
+    "wp-nanoha",
+    "fandom-nanoha"
+   ]
+  },
+  {
+   "id": "programa",
+   "nome": "programa do Livro",
+   "descricao": "como os Wolkenritter",
+   "fontes": [
+    "wp-nanoha",
+    "fandom-nanoha"
+   ]
+  },
+  {
+   "id": "ciborgue",
+   "nome": "ciborgue de combate",
+   "descricao": "como as Numbers",
+   "fontes": [
+    "wp-nanoha",
+    "fandom-nanoha"
+   ]
+  },
+  {
+   "id": "clone",
+   "nome": "clone",
+   "descricao": "como Fate e Vivio",
+   "fontes": [
+    "wp-nanoha",
+    "fandom-nanoha"
+   ]
+  }
+ ]
+}

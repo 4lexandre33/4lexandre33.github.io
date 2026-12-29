@@ -1,0 +1,67 @@
+{
+ "lugares": [
+  {
+   "id": "hinata-house",
+   "nome": "o pensionato Hinata",
+   "fontes": [
+    "wp-love-hina",
+    "wp-love-hina-capitulos",
+    "fandom-love-hina"
+   ]
+  },
+  {
+   "id": "cafe",
+   "nome": "o Café Hinata de Haruka",
+   "fontes": [
+    "wp-love-hina",
+    "wp-love-hina-capitulos",
+    "fandom-love-hina"
+   ]
+  },
+  {
+   "id": "kyoto",
+   "nome": "Kyoto",
+   "fontes": [
+    "wp-love-hina",
+    "wp-love-hina-capitulos",
+    "fandom-love-hina"
+   ]
+  },
+  {
+   "id": "okinawa",
+   "nome": "Okinawa",
+   "fontes": [
+    "wp-love-hina",
+    "wp-love-hina-capitulos",
+    "fandom-love-hina"
+   ]
+  },
+  {
+   "id": "parque",
+   "nome": "o parque da infância",
+   "fontes": [
+    "wp-love-hina",
+    "wp-love-hina-capitulos",
+    "fandom-love-hina"
+   ]
+  },
+  {
+   "id": "aeroporto",
+   "nome": "o aeroporto",
+   "fontes": [
+    "wp-love-hina",
+    "wp-love-hina-capitulos",
+    "fandom-love-hina"
+   ]
+  },
+  {
+   "id": "molmol-l",
+   "nome": "o Reino de Molmol",
+   "fontes": [
+    "wp-love-hina",
+    "wp-love-hina-capitulos",
+    "fandom-love-hina"
+   ]
+  }
+ ]
+}

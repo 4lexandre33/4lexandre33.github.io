@@ -1,0 +1,260 @@
+{
+ "eventos": [
+  {
+   "id": "ev-acidente",
+   "titulo": "os pais de Teppei morrem num acidente",
+   "ordem": 1,
+   "era": "era-acidente",
+   "participantes": [
+    "teppei"
+   ],
+   "causas": [],
+   "gatilhos": [
+    "morte-de-quem-cuidava",
+    "acidente"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-princess-lover"
+   ],
+   "lugar": "mansao"
+  },
+  {
+   "id": "ev-adocao",
+   "titulo": "o avô Isshin adota Teppei e manda que ele suceda o chefe do Grupo Arima",
+   "ordem": 10,
+   "era": "era-shuuhou",
+   "participantes": [
+    "isshin",
+    "teppei"
+   ],
+   "causas": [
+    "ev-acidente"
+   ],
+   "gatilhos": [
+    "papel-herdado",
+    "familia-adotiva"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-princess-lover",
+    "tvmaze-princess-lover"
+   ],
+   "arco": "arco-academia",
+   "lugar": "mansao"
+  },
+  {
+   "id": "ev-charlotte",
+   "titulo": "Teppei salva Charlotte de bandidos e a reencontra na academia",
+   "ordem": 11,
+   "era": "era-shuuhou",
+   "participantes": [
+    "teppei",
+    "charlotte"
+   ],
+   "causas": [
+    "ev-adocao"
+   ],
+   "gatilhos": [
+    "primeiro-encontro-com-amor",
+    "reencontro"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-princess-lover",
+    "tvtropes-princess-lover"
+   ],
+   "arco": "arco-academia",
+   "lugar": "shuuhou"
+  },
+  {
+   "id": "ev-esgrima",
+   "titulo": "Teppei duela com Sylvia na esgrima",
+   "ordem": 12,
+   "era": "era-shuuhou",
+   "participantes": [
+    "teppei",
+    "sylvia"
+   ],
+   "causas": [
+    "ev-charlotte"
+   ],
+   "gatilhos": [
+    "desafio-de-rival",
+    "duelo-decisivo"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-princess-lover"
+   ],
+   "arco": "arco-academia",
+   "lugar": "shuuhou"
+  },
+  {
+   "id": "ev-seika",
+   "titulo": "Teppei causa má impressão em Seika, presidente do Clube Social",
+   "ordem": 13,
+   "era": "era-shuuhou",
+   "participantes": [
+    "teppei",
+    "seika"
+   ],
+   "causas": [
+    "ev-esgrima"
+   ],
+   "gatilhos": [
+    "primeiro-encontro-com-rival"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-princess-lover"
+   ],
+   "arco": "arco-academia",
+   "lugar": "shuuhou"
+  },
+  {
+   "id": "ev-clube",
+   "titulo": "Teppei entra no Clube Social, e se aproxima o baile em que escolherá uma parceira",
+   "ordem": 14,
+   "era": "era-shuuhou",
+   "participantes": [
+    "teppei",
+    "seika",
+    "yuu",
+    "charlotte",
+    "sylvia"
+   ],
+   "causas": [
+    "ev-seika"
+   ],
+   "gatilhos": [
+    "varios-pretendentes",
+    "festa-ou-celebracao"
+   ],
+   "muda": [],
+   "fontes": [
+    "tvtropes-princess-lover"
+   ],
+   "arco": "arco-academia",
+   "lugar": "baile"
+  },
+  {
+   "id": "ev-hills",
+   "titulo": "um grupo armado toma Arima Hills; Teppei e Sylvia vão salvar Charlotte, Isshin e os outros",
+   "ordem": 20,
+   "era": "era-shuuhou",
+   "participantes": [
+    "teppei",
+    "sylvia",
+    "charlotte",
+    "isshin"
+   ],
+   "causas": [
+    "ev-clube"
+   ],
+   "gatilhos": [
+    "sequestro",
+    "invasao"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-princess-lover"
+   ],
+   "arco": "arco-crise",
+   "lugar": "arima-hills"
+  },
+  {
+   "id": "ev-perda",
+   "titulo": "\"Perda e Renascimento\": Teppei passa por uma perda e recomeça",
+   "ordem": 21,
+   "era": "era-shuuhou",
+   "participantes": [
+    "teppei"
+   ],
+   "causas": [
+    "ev-hills"
+   ],
+   "gatilhos": [
+    "perda",
+    "amadurecimento"
+   ],
+   "muda": [],
+   "fontes": [
+    "tvmaze-princess-lover"
+   ],
+   "arco": "arco-crise",
+   "lugar": "mansao",
+   "incerto": true
+  },
+  {
+   "id": "ev-cavalaria",
+   "titulo": "o episódio 11 se chama \"Cavalaria e Trem\"; a fonte não traz a sinopse",
+   "ordem": 22,
+   "era": "era-shuuhou",
+   "participantes": [
+    "sylvia",
+    "teppei"
+   ],
+   "causas": [
+    "ev-perda"
+   ],
+   "gatilhos": [
+    "grupo-formado",
+    "tempo-se-esgotando"
+   ],
+   "muda": [],
+   "fontes": [
+    "tvmaze-princess-lover"
+   ],
+   "arco": "arco-crise",
+   "lugar": "trem",
+   "incerto": true
+  },
+  {
+   "id": "ev-noivo",
+   "titulo": "no anime, Charlotte tem um noivo, mas não desiste de Teppei",
+   "ordem": 23,
+   "era": "era-shuuhou",
+   "participantes": [
+    "charlotte",
+    "teppei"
+   ],
+   "causas": [
+    "ev-cavalaria"
+   ],
+   "gatilhos": [
+    "casamento-arranjado",
+    "escolha-entre-dois-amados"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-princess-lover"
+   ],
+   "arco": "arco-crise",
+   "lugar": "shuuhou"
+  },
+  {
+   "id": "ev-princess-lover",
+   "titulo": "no último episódio, Teppei faz sua escolha",
+   "ordem": 24,
+   "era": "era-shuuhou",
+   "participantes": [
+    "teppei",
+    "sylvia"
+   ],
+   "causas": [
+    "ev-noivo"
+   ],
+   "gatilhos": [
+    "declaracao"
+   ],
+   "muda": [],
+   "fontes": [
+    "tvmaze-princess-lover"
+   ],
+   "arco": "arco-crise",
+   "lugar": "baile",
+   "incerto": true
+  }
+ ]
+}

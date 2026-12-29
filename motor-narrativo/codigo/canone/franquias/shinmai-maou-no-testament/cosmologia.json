@@ -1,0 +1,54 @@
+{
+ "eras": [
+  {
+   "id": "era-vila",
+   "nome": "A Vila dos Heróis",
+   "ancora": "antes-da-obra",
+   "ordem": 1,
+   "descricao": "Basara cresce no clã dos heróis; quando um espírito maligno ameaça Yuki, o Banishing Shift dele sai de controle e abre uma cratera",
+   "fontes": [
+    "wp-shinmai-maou"
+   ]
+  },
+  {
+   "id": "era-irmas",
+   "nome": "As irmãs demônias",
+   "ancora": "obra",
+   "ordem": 2,
+   "descricao": "o pai de Basara se casa de novo e ele ganha duas meias-irmãs, Mio e Maria, perseguidas por demônios e heróis",
+   "fontes": [
+    "wp-shinmai-episodios",
+    "ann-shinmai-maou"
+   ]
+  }
+ ],
+ "planos": [
+  {
+   "id": "terra",
+   "nome": "Japão de hoje",
+   "descricao": "onde Basara mora",
+   "fontes": [
+    "wp-shinmai-maou"
+   ]
+  },
+  {
+   "id": "reino-demonio",
+   "nome": "o Reino Demoníaco",
+   "descricao": "onde acontece o torneio para proteger Mio",
+   "fontes": [
+    "wp-shinmai-episodios"
+   ]
+  }
+ ],
+ "leis": [
+  {
+   "id": "lei-contrato",
+   "nome": "o contrato de mestre e servo",
+   "descricao": "um contrato mágico liga mestre e servo, permite saber onde o outro está e pune a deslealdade do servo; quanto maior o nível, mais forte o grupo",
+   "fontes": [
+    "wp-shinmai-maou",
+    "tvtropes-shinmai-maou"
+   ]
+  }
+ ]
+}

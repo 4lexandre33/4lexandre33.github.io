@@ -1,0 +1,41 @@
+{
+ "entradas": [
+  {
+   "id": "colega-de-yusuke",
+   "nome": "ser colega de Yusuke",
+   "modos": [
+    "insercao",
+    "reencarnacao"
+   ],
+   "quando": "ev-casa",
+   "fontes": [
+    "wp-1-2-paradise"
+   ]
+  },
+  {
+   "id": "corpo-de-yusuke",
+   "nome": "ser Yusuke quando as gêmeas chegam",
+   "modos": [
+    "transmigracao"
+   ],
+   "quando": "ev-casa",
+   "corpo": "yusuke",
+   "fontes": [
+    "wp-1-2-paradise"
+   ]
+  },
+  {
+   "id": "vizinho",
+   "nome": "ser vizinho dos Yamamoto",
+   "modos": [
+    "insercao",
+    "transmigracao"
+   ],
+   "quando": "ev-cachorro",
+   "corpo": "pai-yamamoto",
+   "fontes": [
+    "wp-1-2-paradise"
+   ]
+  }
+ ]
+}

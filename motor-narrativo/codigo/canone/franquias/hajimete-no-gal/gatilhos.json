@@ -1,0 +1,90 @@
+{
+ "gatilhos": [
+  {
+   "id": "hajimete-no-gal:declaracao-por-castigo",
+   "nivel": 3,
+   "universo": "hajimete-no-gal",
+   "nome": "a declaração por castigo",
+   "def": "o rapaz sem graça se declara por aposta e a garota popular aceita",
+   "pais": [
+    "declaracao",
+    "primeiro-encontro-com-amor"
+   ],
+   "exemplos": [
+    "ev-castigo",
+    "ev-aceita"
+   ],
+   "fontes": [
+    "wp-hajimete-no-gal"
+   ]
+  },
+  {
+   "id": "hajimete-no-gal:amiga-possessiva",
+   "nivel": 3,
+   "universo": "hajimete-no-gal",
+   "nome": "a amiga possessiva",
+   "def": "a melhor amiga da namorada não aceita o rapaz",
+   "pais": [
+    "competicao-de-amor",
+    "ciume"
+   ],
+   "exemplos": [
+    "ev-ranko"
+   ],
+   "fontes": [
+    "wp-hajimete-no-gal"
+   ]
+  },
+  {
+   "id": "hajimete-no-gal:amiga-de-infancia",
+   "nivel": 3,
+   "universo": "hajimete-no-gal",
+   "nome": "a amiga de infância",
+   "def": "a vizinha que sempre gostou dele entra na disputa tarde demais",
+   "pais": [
+    "rival-de-infancia",
+    "triangulo-amoroso"
+   ],
+   "exemplos": [
+    "ev-nene"
+   ],
+   "fontes": [
+    "wp-hajimete-no-gal"
+   ]
+  },
+  {
+   "id": "hajimete-no-gal:harem-acidental",
+   "nivel": 3,
+   "universo": "hajimete-no-gal",
+   "nome": "o harém acidental",
+   "def": "o rapaz que só queria uma namorada passa a atrair várias",
+   "pais": [
+    "varios-pretendentes",
+    "ciume"
+   ],
+   "exemplos": [
+    "ev-varias"
+   ],
+   "fontes": [
+    "wp-hajimete-no-gal"
+   ]
+  },
+  {
+   "id": "hajimete-no-gal:festival-escolar",
+   "nivel": 3,
+   "universo": "hajimete-no-gal",
+   "nome": "o festival escolar",
+   "def": "a turma monta um café no festival cultural",
+   "pais": [
+    "festa-ou-celebracao",
+    "grupo-formado"
+   ],
+   "exemplos": [
+    "ev-festival"
+   ],
+   "fontes": [
+    "wp-hajimete-no-gal"
+   ]
+  }
+ ]
+}

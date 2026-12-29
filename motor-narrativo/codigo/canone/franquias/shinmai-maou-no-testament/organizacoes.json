@@ -1,0 +1,52 @@
+{
+ "organizacoes": [
+  {
+   "id": "toujou",
+   "nome": "casa Toujou",
+   "lideres": [
+    "basara"
+   ],
+   "fontes": [
+    "wp-shinmai-maou",
+    "wp-shinmai-episodios",
+    "tvtropes-shinmai-maou"
+   ]
+  },
+  {
+   "id": "herois",
+   "nome": "clã dos heróis",
+   "lideres": [
+    "jin"
+   ],
+   "fontes": [
+    "wp-shinmai-maou",
+    "wp-shinmai-episodios",
+    "tvtropes-shinmai-maou"
+   ]
+  },
+  {
+   "id": "faccao-leohart",
+   "nome": "facção do atual Lorde Demônio",
+   "lideres": [
+    "leohart"
+   ],
+   "fontes": [
+    "wp-shinmai-maou",
+    "wp-shinmai-episodios",
+    "tvtropes-shinmai-maou"
+   ]
+  },
+  {
+   "id": "faccao-ramsus",
+   "nome": "facção moderada",
+   "lideres": [
+    "ramsus"
+   ],
+   "fontes": [
+    "wp-shinmai-maou",
+    "wp-shinmai-episodios",
+    "tvtropes-shinmai-maou"
+   ]
+  }
+ ]
+}

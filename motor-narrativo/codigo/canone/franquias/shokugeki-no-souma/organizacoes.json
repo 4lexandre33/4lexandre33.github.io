@@ -1,0 +1,70 @@
+{
+ "organizacoes": [
+  {
+   "id": "polaris-o",
+   "nome": "Dormitório Polaris",
+   "lideres": [
+    "fumio"
+   ],
+   "fontes": [
+    "wp-food-wars",
+    "wp-food-wars-personagens"
+   ]
+  },
+  {
+   "id": "conselho",
+   "nome": "Conselho dos Dez Mestres",
+   "lideres": [
+    "tsukasa"
+   ],
+   "fontes": [
+    "wp-food-wars",
+    "wp-food-wars-personagens"
+   ]
+  },
+  {
+   "id": "central",
+   "nome": "Central (Instituto Central de Gastronomia)",
+   "lideres": [
+    "azami"
+   ],
+   "fontes": [
+    "wp-food-wars",
+    "wp-food-wars-personagens"
+   ]
+  },
+  {
+   "id": "nakiri",
+   "nome": "família Nakiri",
+   "lideres": [
+    "senzaemon"
+   ],
+   "fontes": [
+    "wp-food-wars",
+    "wp-food-wars-personagens"
+   ]
+  },
+  {
+   "id": "noir",
+   "nome": "Les Cuisiniers Noirs",
+   "lideres": [
+    "asahi"
+   ],
+   "fontes": [
+    "wp-food-wars",
+    "wp-food-wars-personagens"
+   ]
+  },
+  {
+   "id": "wgo",
+   "nome": "Organização Mundial de Gastronomia",
+   "lideres": [
+    "mana"
+   ],
+   "fontes": [
+    "wp-food-wars",
+    "wp-food-wars-personagens"
+   ]
+  }
+ ]
+}

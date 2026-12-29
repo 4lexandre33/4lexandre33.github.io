@@ -1,0 +1,52 @@
+{
+ "lugares": [
+  {
+   "id": "casa-toujou",
+   "nome": "a casa dos Toujou",
+   "fontes": [
+    "wp-shinmai-maou",
+    "wp-shinmai-episodios"
+   ]
+  },
+  {
+   "id": "escola",
+   "nome": "a escola de Basara",
+   "fontes": [
+    "wp-shinmai-maou",
+    "wp-shinmai-episodios"
+   ]
+  },
+  {
+   "id": "enfermaria",
+   "nome": "a enfermaria",
+   "fontes": [
+    "wp-shinmai-maou",
+    "wp-shinmai-episodios"
+   ]
+  },
+  {
+   "id": "vila-herois",
+   "nome": "a Vila dos Heróis",
+   "fontes": [
+    "wp-shinmai-maou",
+    "wp-shinmai-episodios"
+   ]
+  },
+  {
+   "id": "reino-l",
+   "nome": "o Reino Demoníaco",
+   "fontes": [
+    "wp-shinmai-maou",
+    "wp-shinmai-episodios"
+   ]
+  },
+  {
+   "id": "cratera",
+   "nome": "a cratera",
+   "fontes": [
+    "wp-shinmai-maou",
+    "wp-shinmai-episodios"
+   ]
+  }
+ ]
+}

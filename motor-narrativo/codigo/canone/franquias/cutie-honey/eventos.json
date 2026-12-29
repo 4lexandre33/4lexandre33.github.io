@@ -1,0 +1,273 @@
+{
+ "eventos": [
+  {
+   "id": "ev-criacao",
+   "titulo": "o Dr. Kisaragi cria Honey e o Fixador de Elementos do Ar",
+   "ordem": 1,
+   "era": "era-kisaragi",
+   "participantes": [
+    "kisaragi",
+    "honey"
+   ],
+   "causas": [],
+   "gatilhos": [
+    "descoberta-cientifica",
+    "verdadeira-origem"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-cutie-honey-universe",
+    "fandom-go-nagai-cutie-honey"
+   ],
+   "lugar": "laboratorio"
+  },
+  {
+   "id": "ev-morte-pai",
+   "titulo": "a Panther Claw mata o Dr. Kisaragi para roubar o invento",
+   "ordem": 10,
+   "era": "era-panther",
+   "participantes": [
+    "kisaragi",
+    "jill",
+    "honey"
+   ],
+   "causas": [
+    "ev-criacao"
+   ],
+   "gatilhos": [
+    "morte-de-quem-cuidava",
+    "juramento-de-vinganca"
+   ],
+   "muda": [
+    {
+     "personagem": "kisaragi",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-cutie-honey-filme",
+    "fandom-go-nagai-cutie-honey"
+   ],
+   "arco": "arco-vinganca",
+   "lugar": "laboratorio"
+  },
+  {
+   "id": "ev-hayami",
+   "titulo": "Honey é ajudada por Danbei e os filhos, o jornalista Seiji e o pequeno Junpei; Seiji descobre o segredo dela",
+   "ordem": 11,
+   "era": "era-panther",
+   "participantes": [
+    "honey",
+    "danbei",
+    "seiji",
+    "junpei"
+   ],
+   "causas": [
+    "ev-morte-pai"
+   ],
+   "gatilhos": [
+    "familia-adotiva",
+    "mascara-caida"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-cutie-honey",
+    "fandom-go-nagai-cutie-honey"
+   ],
+   "arco": "arco-vinganca",
+   "lugar": "casa-hayami"
+  },
+  {
+   "id": "ev-androides",
+   "titulo": "Jill manda vários androides atacar Honey e tentar roubar o invento",
+   "ordem": 12,
+   "era": "era-panther",
+   "participantes": [
+    "jill",
+    "honey"
+   ],
+   "causas": [
+    "ev-hayami"
+   ],
+   "gatilhos": [
+    "monstro-solto",
+    "reliquia-roubada"
+   ],
+   "muda": [],
+   "fontes": [
+    "fandom-go-nagai-cutie-honey"
+   ],
+   "arco": "arco-vinganca",
+   "lugar": "covil"
+  },
+  {
+   "id": "ev-saint-chapel",
+   "titulo": "em Cutie Honey Universe, a Panther Claw ataca a escola Saint Chapel para levar Honey ao desespero",
+   "ordem": 13,
+   "era": "era-panther",
+   "participantes": [
+    "jill",
+    "honey"
+   ],
+   "causas": [
+    "ev-androides"
+   ],
+   "gatilhos": [
+    "ataque-a-escola",
+    "juramento-de-vinganca"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-cutie-honey-universe"
+   ],
+   "arco": "arco-vinganca",
+   "lugar": "saint-chapel"
+  },
+  {
+   "id": "ev-covil",
+   "titulo": "Honey invade o covil da Panther Claw para deter Sister Jill",
+   "ordem": 14,
+   "era": "era-panther",
+   "participantes": [
+    "honey",
+    "jill",
+    "zora"
+   ],
+   "causas": [
+    "ev-saint-chapel"
+   ],
+   "gatilhos": [
+    "invasao",
+    "duelo-decisivo"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-cutie-honey-universe",
+    "fandom-go-nagai-cutie-honey"
+   ],
+   "arco": "arco-vinganca",
+   "lugar": "covil"
+  },
+  {
+   "id": "ev-dolmeck",
+   "titulo": "em New Cutie Honey, Dolmeck para os atacantes e propõe ao prefeito Light governar a cidade sob ele",
+   "ordem": 20,
+   "era": "era-nova",
+   "participantes": [
+    "dolmeck",
+    "light"
+   ],
+   "causas": [
+    "ev-criacao"
+   ],
+   "gatilhos": [
+    "vilao-revela-plano",
+    "proposta-de-alianca"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-new-cutie-honey"
+   ],
+   "arco": "arco-nova",
+   "lugar": "prefeitura",
+   "cont": "nova"
+  },
+  {
+   "id": "ev-secretaria",
+   "titulo": "sem que ninguém saiba, a secretária de Light é Honey Kisaragi",
+   "ordem": 21,
+   "era": "era-nova",
+   "participantes": [
+    "honey",
+    "light"
+   ],
+   "causas": [
+    "ev-dolmeck"
+   ],
+   "gatilhos": [
+    "identidade-dupla"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-new-cutie-honey"
+   ],
+   "arco": "arco-nova",
+   "lugar": "prefeitura",
+   "cont": "nova"
+  },
+  {
+   "id": "ev-memoria",
+   "titulo": "Honey enfrenta uma gangue e Deathstar, recupera poderes e memórias perdidos e vence o grupo",
+   "ordem": 22,
+   "era": "era-nova",
+   "participantes": [
+    "honey",
+    "deathstar"
+   ],
+   "causas": [
+    "ev-secretaria"
+   ],
+   "gatilhos": [
+    "perda-de-memoria",
+    "despertar-na-crise"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-new-cutie-honey"
+   ],
+   "arco": "arco-nova",
+   "lugar": "cidade-light",
+   "cont": "nova"
+  },
+  {
+   "id": "ev-light-acordo",
+   "titulo": "Light aceita combater o crime com a ajuda de Honey",
+   "ordem": 23,
+   "era": "era-nova",
+   "participantes": [
+    "light",
+    "honey"
+   ],
+   "causas": [
+    "ev-memoria"
+   ],
+   "gatilhos": [
+    "proposta-de-alianca",
+    "grupo-formado"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-new-cutie-honey"
+   ],
+   "arco": "arco-nova",
+   "lugar": "prefeitura",
+   "cont": "nova"
+  },
+  {
+   "id": "ev-mudanca",
+   "titulo": "Honey vai morar na casa de Danbei Hayami, personagem que volta da série de 1973",
+   "ordem": 24,
+   "era": "era-nova",
+   "participantes": [
+    "honey",
+    "danbei",
+    "chokkei"
+   ],
+   "causas": [
+    "ev-light-acordo"
+   ],
+   "gatilhos": [
+    "familia-adotiva",
+    "reencontro"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-new-cutie-honey"
+   ],
+   "arco": "arco-nova",
+   "lugar": "casa-hayami",
+   "cont": "nova"
+  }
+ ]
+}

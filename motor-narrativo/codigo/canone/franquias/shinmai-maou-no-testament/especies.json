@@ -1,0 +1,36 @@
+{
+ "especies": [
+  {
+   "id": "humano",
+   "nome": "humano",
+   "fontes": [
+    "wp-shinmai-maou",
+    "tvtropes-shinmai-maou"
+   ]
+  },
+  {
+   "id": "demonio",
+   "nome": "demônio",
+   "fontes": [
+    "wp-shinmai-maou",
+    "tvtropes-shinmai-maou"
+   ]
+  },
+  {
+   "id": "sucubo",
+   "nome": "súcubo",
+   "fontes": [
+    "wp-shinmai-maou",
+    "tvtropes-shinmai-maou"
+   ]
+  },
+  {
+   "id": "heroi",
+   "nome": "herói",
+   "fontes": [
+    "wp-shinmai-maou",
+    "tvtropes-shinmai-maou"
+   ]
+  }
+ ]
+}

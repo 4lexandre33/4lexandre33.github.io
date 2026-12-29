@@ -1,0 +1,41 @@
+{
+ "entradas": [
+  {
+   "id": "colega-de-tomoki",
+   "nome": "ser colega de Tomoki em Sorami",
+   "modos": [
+    "insercao",
+    "reencarnacao"
+   ],
+   "quando": "ev-queda",
+   "fontes": [
+    "wp-sora-no-otoshimono"
+   ]
+  },
+  {
+   "id": "corpo-de-tomoki",
+   "nome": "ser Tomoki na noite em que Ikaros cai",
+   "modos": [
+    "transmigracao"
+   ],
+   "quando": "ev-queda",
+   "corpo": "tomoki",
+   "fontes": [
+    "wp-sora-no-otoshimono"
+   ]
+  },
+  {
+   "id": "membro-do-clube",
+   "nome": "entrar no Clube de Descoberta do Novo Mundo",
+   "modos": [
+    "insercao",
+    "transmigracao"
+   ],
+   "quando": "ev-clube",
+   "corpo": "sugata",
+   "fontes": [
+    "wp-sora-no-otoshimono"
+   ]
+  }
+ ]
+}

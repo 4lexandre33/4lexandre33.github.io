@@ -1,0 +1,30 @@
+{
+ "especies": [
+  {
+   "id": "humano",
+   "nome": "humano",
+   "fontes": [
+    "wp-witchblade-2006",
+    "tvtropes-witchblade-anime"
+   ]
+  },
+  {
+   "id": "neogene",
+   "nome": "Neogene",
+   "descricao": "usuária de Cloneblade",
+   "fontes": [
+    "wp-witchblade-2006",
+    "tvtropes-witchblade-anime"
+   ]
+  },
+  {
+   "id": "i-weapon",
+   "nome": "I-Weapon",
+   "descricao": "arma autônoma feita de cadáver",
+   "fontes": [
+    "wp-witchblade-2006",
+    "tvtropes-witchblade-anime"
+   ]
+  }
+ ]
+}

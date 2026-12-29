@@ -1,0 +1,26 @@
+{
+ "organizacoes": [
+  {
+   "id": "manyuu",
+   "nome": "clã Manyuu",
+   "lideres": [
+    "munenori"
+   ],
+   "fontes": [
+    "wp-manyuu-hikenchou",
+    "tvtropes-manyuu-hikenchou"
+   ]
+  },
+  {
+   "id": "fugitivas",
+   "nome": "Chifusa e Kaede",
+   "lideres": [
+    "chifusa"
+   ],
+   "fontes": [
+    "wp-manyuu-hikenchou",
+    "tvtropes-manyuu-hikenchou"
+   ]
+  }
+ ]
+}

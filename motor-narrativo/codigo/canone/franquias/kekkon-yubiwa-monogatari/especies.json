@@ -1,0 +1,44 @@
+{
+ "especies": [
+  {
+   "id": "humano",
+   "nome": "humano",
+   "fontes": [
+    "wp-kekkon-yubiwa",
+    "tvtropes-kekkon-yubiwa"
+   ]
+  },
+  {
+   "id": "elfo",
+   "nome": "elfa",
+   "fontes": [
+    "wp-kekkon-yubiwa",
+    "tvtropes-kekkon-yubiwa"
+   ]
+  },
+  {
+   "id": "anao",
+   "nome": "anã",
+   "fontes": [
+    "wp-kekkon-yubiwa",
+    "tvtropes-kekkon-yubiwa"
+   ]
+  },
+  {
+   "id": "dragao",
+   "nome": "povo-dragão",
+   "fontes": [
+    "wp-kekkon-yubiwa",
+    "tvtropes-kekkon-yubiwa"
+   ]
+  },
+  {
+   "id": "abismo",
+   "nome": "criatura do Abismo",
+   "fontes": [
+    "wp-kekkon-yubiwa",
+    "tvtropes-kekkon-yubiwa"
+   ]
+  }
+ ]
+}

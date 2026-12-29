@@ -1,0 +1,26 @@
+{
+ "organizacoes": [
+  {
+   "id": "hinata-o",
+   "nome": "moradoras do Hinata",
+   "lideres": [
+    "keitaro"
+   ],
+   "fontes": [
+    "wp-love-hina-personagens",
+    "fandom-love-hina"
+   ]
+  },
+  {
+   "id": "urashima",
+   "nome": "família Urashima",
+   "lideres": [
+    "hina"
+   ],
+   "fontes": [
+    "wp-love-hina-personagens",
+    "fandom-love-hina"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,41 @@
+{
+ "entradas": [
+  {
+   "id": "aluno-do-dojo",
+   "nome": "treinar no dojô da família Mao",
+   "modos": [
+    "insercao",
+    "reencarnacao"
+   ],
+   "quando": "ev-rin-foge",
+   "fontes": [
+    "wp-wulong"
+   ]
+  },
+  {
+   "id": "corpo-de-lan",
+   "nome": "ser Mao Lan",
+   "modos": [
+    "transmigracao"
+   ],
+   "quando": "ev-lan",
+   "corpo": "lan",
+   "fontes": [
+    "wp-wulong"
+   ]
+  },
+  {
+   "id": "monge-xao",
+   "nome": "ser do templo Xao",
+   "modos": [
+    "insercao",
+    "transmigracao"
+   ],
+   "quando": "ev-saco",
+   "corpo": "rin-shen",
+   "fontes": [
+    "wp-wulong"
+   ]
+  }
+ ]
+}

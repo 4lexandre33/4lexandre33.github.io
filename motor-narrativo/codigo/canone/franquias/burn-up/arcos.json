@@ -1,0 +1,39 @@
+{
+ "arcos": [
+  {
+   "id": "arco-w",
+   "nome": "Burn-Up W",
+   "ordem": 1,
+   "obra": "w",
+   "eventos": [
+    "ev-warrior",
+    "ev-mergulho",
+    "ev-idolo",
+    "ev-assalto",
+    "ev-verba"
+   ],
+   "fontes": [
+    "ann-burn-up",
+    "wp-burn-up-excess"
+   ]
+  },
+  {
+   "id": "arco-excess",
+   "nome": "Burn-Up Excess",
+   "ordem": 2,
+   "obra": "w",
+   "eventos": [
+    "ev-excess",
+    "ev-dinheiro",
+    "ev-ruby",
+    "ev-yuji",
+    "ev-custo",
+    "ev-scramble"
+   ],
+   "fontes": [
+    "ann-burn-up",
+    "wp-burn-up-excess"
+   ]
+  }
+ ]
+}

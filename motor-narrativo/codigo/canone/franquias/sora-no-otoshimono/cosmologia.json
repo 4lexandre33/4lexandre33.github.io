@@ -1,0 +1,54 @@
+{
+ "eras": [
+  {
+   "id": "era-babel",
+   "nome": "A Torre de Babel",
+   "ancora": "antes-da-obra",
+   "ordem": 1,
+   "descricao": "numa visita anterior à Terra, Ikaros, como Rainha de Urano, destruiu a Torre de Babel",
+   "fontes": [
+    "wp-sora-no-otoshimono"
+   ]
+  },
+  {
+   "id": "era-sorami",
+   "nome": "Os anjos caídos em Sorami",
+   "ancora": "obra",
+   "ordem": 2,
+   "descricao": "angeloides de Synapse caem na cidade de Tomoki",
+   "fontes": [
+    "wp-sora-no-otoshimono",
+    "tvtropes-sora-no-otoshimono"
+   ]
+  }
+ ],
+ "planos": [
+  {
+   "id": "terra",
+   "nome": "Sorami",
+   "descricao": "a cidade de Tomoki",
+   "fontes": [
+    "wp-sora-no-otoshimono"
+   ]
+  },
+  {
+   "id": "synapse",
+   "nome": "Synapse",
+   "descricao": "o continente flutuante dos anjos",
+   "fontes": [
+    "wp-sora-no-otoshimono",
+    "wp-sora-filmes"
+   ]
+  }
+ ],
+ "leis": [
+  {
+   "id": "lei-mestre",
+   "nome": "o mestre",
+   "descricao": "angeloides obedecem ao mestre e não desobedecem às ordens dele",
+   "fontes": [
+    "fandom-sora-no-otoshimono"
+   ]
+  }
+ ]
+}

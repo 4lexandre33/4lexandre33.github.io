@@ -1,0 +1,124 @@
+{
+ "organizacoes": [
+  {
+   "id": "kogarasumaru",
+   "nome": "Kogarasumaru",
+   "lideres": [
+    "ikki"
+   ],
+   "fontes": [
+    "tvtropes-air-gear",
+    "fandom-air-gear-ikki",
+    "wp-air-gear"
+   ]
+  },
+  {
+   "id": "sleeping-forest",
+   "nome": "Sleeping Forest",
+   "lideres": [
+    "ringo"
+   ],
+   "fontes": [
+    "tvtropes-air-gear",
+    "fandom-air-gear-ikki",
+    "wp-air-gear"
+   ]
+  },
+  {
+   "id": "genesis",
+   "nome": "Genesis",
+   "lideres": [
+    "nike"
+   ],
+   "fontes": [
+    "tvtropes-air-gear",
+    "fandom-air-gear-ikki",
+    "wp-air-gear"
+   ]
+  },
+  {
+   "id": "skull-saders",
+   "nome": "Skull Saders",
+   "lideres": [
+    "magaki"
+   ],
+   "fontes": [
+    "tvtropes-air-gear",
+    "fandom-air-gear-ikki",
+    "wp-air-gear"
+   ]
+  },
+  {
+   "id": "behemoth",
+   "nome": "Behemoth",
+   "lideres": [
+    "udou"
+   ],
+   "fontes": [
+    "tvtropes-air-gear",
+    "fandom-air-gear-ikki",
+    "wp-air-gear"
+   ]
+  },
+  {
+   "id": "sleipnir",
+   "nome": "Sleipnir",
+   "lideres": [
+    "utgarda"
+   ],
+   "fontes": [
+    "tvtropes-air-gear",
+    "fandom-air-gear-ikki",
+    "wp-air-gear"
+   ]
+  },
+  {
+   "id": "tool-toul-to",
+   "nome": "Tool Toul To",
+   "lideres": [
+    "hako"
+   ],
+   "fontes": [
+    "tvtropes-air-gear",
+    "fandom-air-gear-ikki",
+    "wp-air-gear"
+   ]
+  },
+  {
+   "id": "rez-boa",
+   "nome": "Rez Boa Dogs",
+   "lideres": [
+    "inuyama"
+   ],
+   "fontes": [
+    "tvtropes-air-gear",
+    "fandom-air-gear-ikki",
+    "wp-air-gear"
+   ]
+  },
+  {
+   "id": "black-crow",
+   "nome": "Black Crow",
+   "lideres": [
+    "nue"
+   ],
+   "fontes": [
+    "tvtropes-air-gear",
+    "fandom-air-gear-ikki",
+    "wp-air-gear"
+   ]
+  },
+  {
+   "id": "east-side",
+   "nome": "East-Side Gunz",
+   "lideres": [
+    "ikki"
+   ],
+   "fontes": [
+    "tvtropes-air-gear",
+    "fandom-air-gear-ikki",
+    "wp-air-gear"
+   ]
+  }
+ ]
+}

@@ -2,10 +2,10 @@
 
 Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/desenvolvimento/gerar-grafo-markdown.mjs`. Não edite à mão: mude o grafo com as ferramentas abaixo e gere de novo.
 
-- **Versão do motor:** 5.96.0
+- **Versão do motor:** 5.97.0
 - **Versão do grafo:** 1
-- **Grafo gerado em:** 2026-12-28T20:01:07.164Z
-- **Tarefas:** 934 (638 macrotarefas, 259 subtarefas, 37 correções de defeito)
+- **Grafo gerado em:** 2026-12-29T01:37:12.216Z
+- **Tarefas:** 1019 (723 macrotarefas, 259 subtarefas, 37 correções de defeito)
 - **Concluídas:** 930 de 934
 - **Requisitos:** 279, satisfeitos 277 (99,3%)
 - **Por estado:** concluida 930 · dispensada 1 · falhou 3
@@ -53,6 +53,13 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 | [x] | [CD-G](#fase-cd-g) | — | 3 | 3 |
 | [x] | [CD-H](#fase-cd-h) | — | 5 | 5 |
 | [x] | [CD-M](#fase-cd-m) | — | 24 | 24 |
+| [x] | [CE-A](#fase-ce-a) | — | 1 | 1 |
+| [x] | [CE-D](#fase-ce-d) | — | 36 | 36 |
+| [x] | [CE-E](#fase-ce-e) | — | 36 | 36 |
+| [x] | [CE-F](#fase-ce-f) | — | 2 | 2 |
+| [x] | [CE-G](#fase-ce-g) | — | 3 | 3 |
+| [x] | [CE-H](#fase-ce-h) | — | 5 | 5 |
+| [x] | [CE-M](#fase-ce-m) | — | 2 | 2 |
 | [x] | [KB](#fase-kb) | — | 10 | 10 |
 | [x] | [MN-A](#fase-mn-a) | PROGRAMA MN · LINHA DE BASE E INTEGRAÇÃO (P0) | 7 | 7 |
 | [x] | [MN-B](#fase-mn-b) | PROGRAMA MN · PERSISTÊNCIA RECUPERÁVEL (P0) | 10 | 10 |
@@ -13482,6 +13489,3101 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
   - dragon-ball revisada: obras com continuidade, três ou mais fontes e nível R
 - **programa:** CD
 - **refPrompt:** M24
+- **origem:** pedido
+- **onda:** 2
+- **legado:** []
+
+
+## Fase CE-A
+
+**CE-A** — 1 de 1 tarefas concluídas.
+
+### [x] CE-A01 · Triagem da lista de 46: o que já está na base, o que é a mesma franquia, o que fica fora e por quê, e o que falta
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `CE-A01`
+- **Tipo:** macrotarefa
+- **Fase:** CE-A
+- **Tarefa-mãe:** —
+- **Categoria:** Triagem da lista
+- **Prioridade:** P0
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 3
+- **Descrição:** Triagem da lista: Triagem da lista de 46: o que já está na base, o que é a mesma franquia, o que fica fora e por quê, e o que falta. Aceite mínimo: relatório de triagem gerado pelos dados, cobrindo as 46 entradas sem faltar nenhuma.
+- **Dependências:** —
+- **Subtarefas:** —
+- **Requisitos:** `REQ-CE-A`, `REQ-CE-CR-02`
+- **Arquivos afetados:** `tools/canone`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] relatório de triagem gerado pelos dados, cobrindo as 46 entradas sem faltar nenhuma
+  - [x] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+- **Testes obrigatórios:**
+  - [x] `tests/ce/fase-a.test.js › CE-A01 relatório de triagem gerado pelos dados, cobrindo as 46 entradas sem faltar nenhuma`
+- **Riscos:**
+  - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
+- **Migração:** —
+- **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
+- **Evidências:**
+  - [x] teste: `tests/ce/fase-a.test.js › CE-A01 relatório de triagem gerado pelos dados, cobrindo as 46 entradas sem faltar nenhuma` (2026-12-29)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - triagem gerada por tools/canone/triagem-ce.mjs a partir de canone/catalogos-ce/lista-46.json: 46 títulos, 38 franquias distintas, 2 já na base, 5 excluídos com motivo, títulos repetidos da mesma franquia marcados
+- **programa:** CE
+- **refPrompt:** A01
+- **origem:** pedido
+- **onda:** 1
+- **legado:** []
+
+
+## Fase CE-D
+
+**CE-D** — 36 de 36 tarefas concluídas.
+
+### [x] CE-D01 · Núcleo canônico de Ichigo 100% (mangá de Mizuki Kawashita (principal) e anime)
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `CE-D01`
+- **Tipo:** macrotarefa
+- **Fase:** CE-D
+- **Tarefa-mãe:** —
+- **Categoria:** Franquias novas: núcleo canônico
+- **Prioridade:** P1
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 4
+- **Descrição:** Franquias novas: núcleo canônico: Núcleo canônico de Ichigo 100% (mangá de Mizuki Kawashita (principal) e anime). Aceite mínimo: cosmologia e origem; linha do tempo com todos os arcos; o elenco mínimo da fonte do grafo com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo.
+- **Dependências:** `CE-A01` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-CE-D`, `REQ-CE-CR-01`
+- **Arquivos afetados:** `canone/`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] cosmologia e origem; linha do tempo com todos os arcos; o elenco mínimo da fonte do grafo com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo
+  - [x] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+- **Testes obrigatórios:**
+  - [x] `tests/ce/franquias-nucleo.test.js › CE-D01 cosmologia e origem; linha do tempo com todos os arcos; o elenco mínimo da fonte do grafo com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo`
+- **Riscos:**
+  - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
+- **Migração:** —
+- **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
+- **Evidências:**
+  - [x] teste: `tests/ce/franquias-nucleo.test.js › CE-D01 cosmologia e origem; linha do tempo com todos os arcos; o elenco mínimo da fonte do grafo com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo` (2026-12-29)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - lote canone/lotes/ichigo-100.py escrito com três ou mais fontes da web e ingerido; níveis A, B e R completos; obra ecchi tratada só com fatos de enredo
+- **programa:** CE
+- **refPrompt:** D01
+- **origem:** pedido
+- **onda:** 2
+- **legado:** []
+
+### [x] CE-D02 · Núcleo canônico de Air Gear (mangá de Oh! Great (principal), anime e OVAs)
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `CE-D02`
+- **Tipo:** macrotarefa
+- **Fase:** CE-D
+- **Tarefa-mãe:** —
+- **Categoria:** Franquias novas: núcleo canônico
+- **Prioridade:** P1
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 4
+- **Descrição:** Franquias novas: núcleo canônico: Núcleo canônico de Air Gear (mangá de Oh! Great (principal), anime e OVAs). Aceite mínimo: cosmologia e origem; linha do tempo com todos os arcos; o elenco mínimo da fonte do grafo com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo.
+- **Dependências:** `CE-A01` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-CE-D`, `REQ-CE-CR-01`
+- **Arquivos afetados:** `canone/`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] cosmologia e origem; linha do tempo com todos os arcos; o elenco mínimo da fonte do grafo com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo
+  - [x] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+- **Testes obrigatórios:**
+  - [x] `tests/ce/franquias-nucleo.test.js › CE-D02 cosmologia e origem; linha do tempo com todos os arcos; o elenco mínimo da fonte do grafo com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo`
+- **Riscos:**
+  - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
+- **Migração:** —
+- **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
+- **Evidências:**
+  - [x] teste: `tests/ce/franquias-nucleo.test.js › CE-D02 cosmologia e origem; linha do tempo com todos os arcos; o elenco mínimo da fonte do grafo com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo` (2026-12-29)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - lote canone/lotes/air-gear.py escrito com três ou mais fontes da web e ingerido; níveis A, B e R completos; obra ecchi tratada só com fatos de enredo
+- **programa:** CE
+- **refPrompt:** D02
+- **origem:** pedido
+- **onda:** 2
+- **legado:** []
+
+### [x] CE-D03 · Núcleo canônico de Mahou Shoujo Lyrical Nanoha (séries de anime (principal), filmes e mangás)
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `CE-D03`
+- **Tipo:** macrotarefa
+- **Fase:** CE-D
+- **Tarefa-mãe:** —
+- **Categoria:** Franquias novas: núcleo canônico
+- **Prioridade:** P1
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 4
+- **Descrição:** Franquias novas: núcleo canônico: Núcleo canônico de Mahou Shoujo Lyrical Nanoha (séries de anime (principal), filmes e mangás). Aceite mínimo: cosmologia e origem; linha do tempo com todos os arcos; o elenco mínimo da fonte do grafo com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo.
+- **Dependências:** `CE-A01` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-CE-D`, `REQ-CE-CR-01`
+- **Arquivos afetados:** `canone/`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] cosmologia e origem; linha do tempo com todos os arcos; o elenco mínimo da fonte do grafo com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo
+  - [x] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+- **Testes obrigatórios:**
+  - [x] `tests/ce/franquias-nucleo.test.js › CE-D03 cosmologia e origem; linha do tempo com todos os arcos; o elenco mínimo da fonte do grafo com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo`
+- **Riscos:**
+  - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
+- **Migração:** —
+- **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
+- **Evidências:**
+  - [x] teste: `tests/ce/franquias-nucleo.test.js › CE-D03 cosmologia e origem; linha do tempo com todos os arcos; o elenco mínimo da fonte do grafo com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo` (2026-12-29)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - lote canone/lotes/nanoha.py escrito com três ou mais fontes da web e ingerido; níveis A, B e R completos; obra ecchi tratada só com fatos de enredo
+- **programa:** CE
+- **refPrompt:** D03
+- **origem:** pedido
+- **onda:** 2
+- **legado:** []
+
+### [x] CE-D04 · Núcleo canônico de Witchblade (anime da Gonzo de 2006 (principal), quadrinhos da Top Cow e mangá)
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `CE-D04`
+- **Tipo:** macrotarefa
+- **Fase:** CE-D
+- **Tarefa-mãe:** —
+- **Categoria:** Franquias novas: núcleo canônico
+- **Prioridade:** P1
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 4
+- **Descrição:** Franquias novas: núcleo canônico: Núcleo canônico de Witchblade (anime da Gonzo de 2006 (principal), quadrinhos da Top Cow e mangá). Aceite mínimo: cosmologia e origem; linha do tempo com todos os arcos; o elenco mínimo da fonte do grafo com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo.
+- **Dependências:** `CE-A01` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-CE-D`, `REQ-CE-CR-01`
+- **Arquivos afetados:** `canone/`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] cosmologia e origem; linha do tempo com todos os arcos; o elenco mínimo da fonte do grafo com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo
+  - [x] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+- **Testes obrigatórios:**
+  - [x] `tests/ce/franquias-nucleo.test.js › CE-D04 cosmologia e origem; linha do tempo com todos os arcos; o elenco mínimo da fonte do grafo com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo`
+- **Riscos:**
+  - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
+- **Migração:** —
+- **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
+- **Evidências:**
+  - [x] teste: `tests/ce/franquias-nucleo.test.js › CE-D04 cosmologia e origem; linha do tempo com todos os arcos; o elenco mínimo da fonte do grafo com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo` (2026-12-29)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - lote canone/lotes/witchblade.py escrito com três ou mais fontes da web e ingerido; níveis A, B e R completos; obra ecchi tratada só com fatos de enredo
+- **programa:** CE
+- **refPrompt:** D04
+- **origem:** pedido
+- **onda:** 2
+- **legado:** []
+
+### [x] CE-D05 · Núcleo canônico de Shokugeki no Souma (Food Wars!) (mangá de Yūto Tsukuda e Shun Saeki (principal) e anime)
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `CE-D05`
+- **Tipo:** macrotarefa
+- **Fase:** CE-D
+- **Tarefa-mãe:** —
+- **Categoria:** Franquias novas: núcleo canônico
+- **Prioridade:** P1
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 4
+- **Descrição:** Franquias novas: núcleo canônico: Núcleo canônico de Shokugeki no Souma (Food Wars!) (mangá de Yūto Tsukuda e Shun Saeki (principal) e anime). Aceite mínimo: cosmologia e origem; linha do tempo com todos os arcos; o elenco mínimo da fonte do grafo com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo.
+- **Dependências:** `CE-A01` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-CE-D`, `REQ-CE-CR-01`
+- **Arquivos afetados:** `canone/`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] cosmologia e origem; linha do tempo com todos os arcos; o elenco mínimo da fonte do grafo com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo
+  - [x] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+- **Testes obrigatórios:**
+  - [x] `tests/ce/franquias-nucleo.test.js › CE-D05 cosmologia e origem; linha do tempo com todos os arcos; o elenco mínimo da fonte do grafo com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo`
+- **Riscos:**
+  - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
+- **Migração:** —
+- **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
+- **Evidências:**
+  - [x] teste: `tests/ce/franquias-nucleo.test.js › CE-D05 cosmologia e origem; linha do tempo com todos os arcos; o elenco mínimo da fonte do grafo com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo` (2026-12-29)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - lote canone/lotes/shokugeki-no-souma.py escrito com três ou mais fontes da web e ingerido; níveis A, B e R completos; obra ecchi tratada só com fatos de enredo
+- **programa:** CE
+- **refPrompt:** D05
+- **origem:** pedido
+- **onda:** 2
+- **legado:** []
+
+### [x] CE-D06 · Núcleo canônico de High School DxD (light novels de Ichiei Ishibumi (principal), anime e mangá)
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `CE-D06`
+- **Tipo:** macrotarefa
+- **Fase:** CE-D
+- **Tarefa-mãe:** —
+- **Categoria:** Franquias novas: núcleo canônico
+- **Prioridade:** P1
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 4
+- **Descrição:** Franquias novas: núcleo canônico: Núcleo canônico de High School DxD (light novels de Ichiei Ishibumi (principal), anime e mangá). Aceite mínimo: cosmologia e origem; linha do tempo com todos os arcos; o elenco mínimo da fonte do grafo com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo.
+- **Dependências:** `CE-A01` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-CE-D`, `REQ-CE-CR-01`
+- **Arquivos afetados:** `canone/`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] cosmologia e origem; linha do tempo com todos os arcos; o elenco mínimo da fonte do grafo com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo
+  - [x] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+- **Testes obrigatórios:**
+  - [x] `tests/ce/franquias-nucleo.test.js › CE-D06 cosmologia e origem; linha do tempo com todos os arcos; o elenco mínimo da fonte do grafo com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo`
+- **Riscos:**
+  - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
+- **Migração:** —
+- **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
+- **Evidências:**
+  - [x] teste: `tests/ce/franquias-nucleo.test.js › CE-D06 cosmologia e origem; linha do tempo com todos os arcos; o elenco mínimo da fonte do grafo com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo` (2026-12-29)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - lote canone/lotes/high-school-dxd.py escrito com três ou mais fontes da web e ingerido; níveis A, B e R completos; obra ecchi tratada só com fatos de enredo
+- **programa:** CE
+- **refPrompt:** D06
+- **origem:** pedido
+- **onda:** 2
+- **legado:** []
+
+### [x] CE-D07 · Núcleo canônico de Monster Musume no Iru Nichijou (mangá de Okayado (principal) e anime)
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `CE-D07`
+- **Tipo:** macrotarefa
+- **Fase:** CE-D
+- **Tarefa-mãe:** —
+- **Categoria:** Franquias novas: núcleo canônico
+- **Prioridade:** P1
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 4
+- **Descrição:** Franquias novas: núcleo canônico: Núcleo canônico de Monster Musume no Iru Nichijou (mangá de Okayado (principal) e anime). Aceite mínimo: cosmologia e origem; linha do tempo com todos os arcos; o elenco mínimo da fonte do grafo com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo.
+- **Dependências:** `CE-A01` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-CE-D`, `REQ-CE-CR-01`
+- **Arquivos afetados:** `canone/`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] cosmologia e origem; linha do tempo com todos os arcos; o elenco mínimo da fonte do grafo com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo
+  - [x] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+- **Testes obrigatórios:**
+  - [x] `tests/ce/franquias-nucleo.test.js › CE-D07 cosmologia e origem; linha do tempo com todos os arcos; o elenco mínimo da fonte do grafo com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo`
+- **Riscos:**
+  - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
+- **Migração:** —
+- **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
+- **Evidências:**
+  - [x] teste: `tests/ce/franquias-nucleo.test.js › CE-D07 cosmologia e origem; linha do tempo com todos os arcos; o elenco mínimo da fonte do grafo com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo` (2026-12-29)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - lote canone/lotes/monster-musume.py escrito com três ou mais fontes da web e ingerido; níveis A, B e R completos; obra ecchi tratada só com fatos de enredo
+- **programa:** CE
+- **refPrompt:** D07
+- **origem:** pedido
+- **onda:** 2
+- **legado:** []
+
+### [x] CE-D08 · Núcleo canônico de Monogatari (Nekomonogatari: Kuro) (romances de Nisio Isin (principal) e animes da Shaft)
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `CE-D08`
+- **Tipo:** macrotarefa
+- **Fase:** CE-D
+- **Tarefa-mãe:** —
+- **Categoria:** Franquias novas: núcleo canônico
+- **Prioridade:** P1
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 4
+- **Descrição:** Franquias novas: núcleo canônico: Núcleo canônico de Monogatari (Nekomonogatari: Kuro) (romances de Nisio Isin (principal) e animes da Shaft). Aceite mínimo: cosmologia e origem; linha do tempo com todos os arcos; o elenco mínimo da fonte do grafo com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo.
+- **Dependências:** `CE-A01` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-CE-D`, `REQ-CE-CR-01`
+- **Arquivos afetados:** `canone/`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] cosmologia e origem; linha do tempo com todos os arcos; o elenco mínimo da fonte do grafo com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo
+  - [x] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+- **Testes obrigatórios:**
+  - [x] `tests/ce/franquias-nucleo.test.js › CE-D08 cosmologia e origem; linha do tempo com todos os arcos; o elenco mínimo da fonte do grafo com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo`
+- **Riscos:**
+  - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
+- **Migração:** —
+- **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
+- **Evidências:**
+  - [x] teste: `tests/ce/franquias-nucleo.test.js › CE-D08 cosmologia e origem; linha do tempo com todos os arcos; o elenco mínimo da fonte do grafo com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo` (2026-12-29)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - lote canone/lotes/monogatari.py escrito com três ou mais fontes da web e ingerido; níveis A, B e R completos; obra ecchi tratada só com fatos de enredo
+- **programa:** CE
+- **refPrompt:** D08
+- **origem:** pedido
+- **onda:** 2
+- **legado:** []
+
+### [x] CE-D09 · Núcleo canônico de Hajimete no Gal (mangá de Meguru Ueno (principal) e anime)
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `CE-D09`
+- **Tipo:** macrotarefa
+- **Fase:** CE-D
+- **Tarefa-mãe:** —
+- **Categoria:** Franquias novas: núcleo canônico
+- **Prioridade:** P1
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 4
+- **Descrição:** Franquias novas: núcleo canônico: Núcleo canônico de Hajimete no Gal (mangá de Meguru Ueno (principal) e anime). Aceite mínimo: cosmologia e origem; linha do tempo com todos os arcos; o elenco mínimo da fonte do grafo com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo.
+- **Dependências:** `CE-A01` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-CE-D`, `REQ-CE-CR-01`
+- **Arquivos afetados:** `canone/`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] cosmologia e origem; linha do tempo com todos os arcos; o elenco mínimo da fonte do grafo com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo
+  - [x] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+- **Testes obrigatórios:**
+  - [x] `tests/ce/franquias-nucleo.test.js › CE-D09 cosmologia e origem; linha do tempo com todos os arcos; o elenco mínimo da fonte do grafo com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo`
+- **Riscos:**
+  - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
+- **Migração:** —
+- **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
+- **Evidências:**
+  - [x] teste: `tests/ce/franquias-nucleo.test.js › CE-D09 cosmologia e origem; linha do tempo com todos os arcos; o elenco mínimo da fonte do grafo com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo` (2026-12-29)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - lote canone/lotes/hajimete-no-gal.py escrito com três ou mais fontes da web e ingerido; níveis A, B e R completos; obra ecchi tratada só com fatos de enredo
+- **programa:** CE
+- **refPrompt:** D09
+- **origem:** pedido
+- **onda:** 2
+- **legado:** []
+
+### [x] CE-D10 · Núcleo canônico de Sora no Otoshimono (mangá de Suu Minazuki (principal), anime e filmes)
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `CE-D10`
+- **Tipo:** macrotarefa
+- **Fase:** CE-D
+- **Tarefa-mãe:** —
+- **Categoria:** Franquias novas: núcleo canônico
+- **Prioridade:** P1
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 4
+- **Descrição:** Franquias novas: núcleo canônico: Núcleo canônico de Sora no Otoshimono (mangá de Suu Minazuki (principal), anime e filmes). Aceite mínimo: cosmologia e origem; linha do tempo com todos os arcos; o elenco mínimo da fonte do grafo com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo.
+- **Dependências:** `CE-A01` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-CE-D`, `REQ-CE-CR-01`
+- **Arquivos afetados:** `canone/`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] cosmologia e origem; linha do tempo com todos os arcos; o elenco mínimo da fonte do grafo com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo
+  - [x] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+- **Testes obrigatórios:**
+  - [x] `tests/ce/franquias-nucleo.test.js › CE-D10 cosmologia e origem; linha do tempo com todos os arcos; o elenco mínimo da fonte do grafo com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo`
+- **Riscos:**
+  - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
+- **Migração:** —
+- **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
+- **Evidências:**
+  - [x] teste: `tests/ce/franquias-nucleo.test.js › CE-D10 cosmologia e origem; linha do tempo com todos os arcos; o elenco mínimo da fonte do grafo com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo` (2026-12-29)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - lote canone/lotes/sora-no-otoshimono.py escrito com três ou mais fontes da web e ingerido; níveis A, B e R completos; obra ecchi tratada só com fatos de enredo
+- **programa:** CE
+- **refPrompt:** D10
+- **origem:** pedido
+- **onda:** 2
+- **legado:** []
+
+### [x] CE-D11 · Núcleo canônico de Plunderer (mangá de Suu Minazuki (principal) e anime)
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `CE-D11`
+- **Tipo:** macrotarefa
+- **Fase:** CE-D
+- **Tarefa-mãe:** —
+- **Categoria:** Franquias novas: núcleo canônico
+- **Prioridade:** P1
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 4
+- **Descrição:** Franquias novas: núcleo canônico: Núcleo canônico de Plunderer (mangá de Suu Minazuki (principal) e anime). Aceite mínimo: cosmologia e origem; linha do tempo com todos os arcos; o elenco mínimo da fonte do grafo com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo.
+- **Dependências:** `CE-A01` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-CE-D`, `REQ-CE-CR-01`
+- **Arquivos afetados:** `canone/`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] cosmologia e origem; linha do tempo com todos os arcos; o elenco mínimo da fonte do grafo com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo
+  - [x] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+- **Testes obrigatórios:**
+  - [x] `tests/ce/franquias-nucleo.test.js › CE-D11 cosmologia e origem; linha do tempo com todos os arcos; o elenco mínimo da fonte do grafo com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo`
+- **Riscos:**
+  - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
+- **Migração:** —
+- **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
+- **Evidências:**
+  - [x] teste: `tests/ce/franquias-nucleo.test.js › CE-D11 cosmologia e origem; linha do tempo com todos os arcos; o elenco mínimo da fonte do grafo com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo` (2026-12-29)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - lote canone/lotes/plunderer.py escrito com três ou mais fontes da web e ingerido; níveis A, B e R completos; obra ecchi tratada só com fatos de enredo
+- **programa:** CE
+- **refPrompt:** D11
+- **origem:** pedido
+- **onda:** 2
+- **legado:** []
+
+### [x] CE-D12 · Núcleo canônico de Golden Boy (mangá de Tatsuya Egawa (principal) e OVA)
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `CE-D12`
+- **Tipo:** macrotarefa
+- **Fase:** CE-D
+- **Tarefa-mãe:** —
+- **Categoria:** Franquias novas: núcleo canônico
+- **Prioridade:** P1
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 4
+- **Descrição:** Franquias novas: núcleo canônico: Núcleo canônico de Golden Boy (mangá de Tatsuya Egawa (principal) e OVA). Aceite mínimo: cosmologia e origem; linha do tempo com todos os arcos; o elenco mínimo da fonte do grafo com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo.
+- **Dependências:** `CE-A01` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-CE-D`, `REQ-CE-CR-01`
+- **Arquivos afetados:** `canone/`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] cosmologia e origem; linha do tempo com todos os arcos; o elenco mínimo da fonte do grafo com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo
+  - [x] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+- **Testes obrigatórios:**
+  - [x] `tests/ce/franquias-nucleo.test.js › CE-D12 cosmologia e origem; linha do tempo com todos os arcos; o elenco mínimo da fonte do grafo com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo`
+- **Riscos:**
+  - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
+- **Migração:** —
+- **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
+- **Evidências:**
+  - [x] teste: `tests/ce/franquias-nucleo.test.js › CE-D12 cosmologia e origem; linha do tempo com todos os arcos; o elenco mínimo da fonte do grafo com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo` (2026-12-29)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - lote canone/lotes/golden-boy.py escrito com três ou mais fontes da web e ingerido; níveis A, B e R completos; obra ecchi tratada só com fatos de enredo
+- **programa:** CE
+- **refPrompt:** D12
+- **origem:** pedido
+- **onda:** 2
+- **legado:** []
+
+### [x] CE-D13 · Núcleo canônico de Keijo!!!!!!!! (mangá de Daichi Sorayomi (principal) e anime)
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `CE-D13`
+- **Tipo:** macrotarefa
+- **Fase:** CE-D
+- **Tarefa-mãe:** —
+- **Categoria:** Franquias novas: núcleo canônico
+- **Prioridade:** P1
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 4
+- **Descrição:** Franquias novas: núcleo canônico: Núcleo canônico de Keijo!!!!!!!! (mangá de Daichi Sorayomi (principal) e anime). Aceite mínimo: cosmologia e origem; linha do tempo com todos os arcos; o elenco mínimo da fonte do grafo com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo.
+- **Dependências:** `CE-A01` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-CE-D`, `REQ-CE-CR-01`
+- **Arquivos afetados:** `canone/`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] cosmologia e origem; linha do tempo com todos os arcos; o elenco mínimo da fonte do grafo com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo
+  - [x] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+- **Testes obrigatórios:**
+  - [x] `tests/ce/franquias-nucleo.test.js › CE-D13 cosmologia e origem; linha do tempo com todos os arcos; o elenco mínimo da fonte do grafo com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo`
+- **Riscos:**
+  - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
+- **Migração:** —
+- **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
+- **Evidências:**
+  - [x] teste: `tests/ce/franquias-nucleo.test.js › CE-D13 cosmologia e origem; linha do tempo com todos os arcos; o elenco mínimo da fonte do grafo com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo` (2026-12-29)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - lote canone/lotes/keijo.py escrito com três ou mais fontes da web e ingerido; níveis A, B e R completos; obra ecchi tratada só com fatos de enredo
+- **programa:** CE
+- **refPrompt:** D13
+- **origem:** pedido
+- **onda:** 2
+- **legado:** []
+
+### [x] CE-D14 · Núcleo canônico de Hundred (light novels de Jun Misaki (principal) e anime)
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `CE-D14`
+- **Tipo:** macrotarefa
+- **Fase:** CE-D
+- **Tarefa-mãe:** —
+- **Categoria:** Franquias novas: núcleo canônico
+- **Prioridade:** P1
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 4
+- **Descrição:** Franquias novas: núcleo canônico: Núcleo canônico de Hundred (light novels de Jun Misaki (principal) e anime). Aceite mínimo: cosmologia e origem; linha do tempo com todos os arcos; o elenco mínimo da fonte do grafo com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo.
+- **Dependências:** `CE-A01` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-CE-D`, `REQ-CE-CR-01`
+- **Arquivos afetados:** `canone/`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] cosmologia e origem; linha do tempo com todos os arcos; o elenco mínimo da fonte do grafo com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo
+  - [x] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+- **Testes obrigatórios:**
+  - [x] `tests/ce/franquias-nucleo.test.js › CE-D14 cosmologia e origem; linha do tempo com todos os arcos; o elenco mínimo da fonte do grafo com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo`
+- **Riscos:**
+  - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
+- **Migração:** —
+- **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
+- **Evidências:**
+  - [x] teste: `tests/ce/franquias-nucleo.test.js › CE-D14 cosmologia e origem; linha do tempo com todos os arcos; o elenco mínimo da fonte do grafo com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo` (2026-12-29)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - lote canone/lotes/hundred.py escrito com três ou mais fontes da web e ingerido; níveis A, B e R completos; obra ecchi tratada só com fatos de enredo
+- **programa:** CE
+- **refPrompt:** D14
+- **origem:** pedido
+- **onda:** 2
+- **legado:** []
+
+### [x] CE-D15 · Núcleo canônico de Maken-Ki! (mangá de Hiromitsu Takeda (principal) e anime)
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `CE-D15`
+- **Tipo:** macrotarefa
+- **Fase:** CE-D
+- **Tarefa-mãe:** —
+- **Categoria:** Franquias novas: núcleo canônico
+- **Prioridade:** P1
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 4
+- **Descrição:** Franquias novas: núcleo canônico: Núcleo canônico de Maken-Ki! (mangá de Hiromitsu Takeda (principal) e anime). Aceite mínimo: cosmologia e origem; linha do tempo com todos os arcos; o elenco mínimo da fonte do grafo com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo.
+- **Dependências:** `CE-A01` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-CE-D`, `REQ-CE-CR-01`
+- **Arquivos afetados:** `canone/`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] cosmologia e origem; linha do tempo com todos os arcos; o elenco mínimo da fonte do grafo com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo
+  - [x] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+- **Testes obrigatórios:**
+  - [x] `tests/ce/franquias-nucleo.test.js › CE-D15 cosmologia e origem; linha do tempo com todos os arcos; o elenco mínimo da fonte do grafo com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo`
+- **Riscos:**
+  - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
+- **Migração:** —
+- **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
+- **Evidências:**
+  - [x] teste: `tests/ce/franquias-nucleo.test.js › CE-D15 cosmologia e origem; linha do tempo com todos os arcos; o elenco mínimo da fonte do grafo com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo` (2026-12-29)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - lote canone/lotes/maken-ki.py escrito com três ou mais fontes da web e ingerido; níveis A, B e R completos; obra ecchi tratada só com fatos de enredo
+- **programa:** CE
+- **refPrompt:** D15
+- **origem:** pedido
+- **onda:** 2
+- **legado:** []
+
+### [x] CE-D16 · Núcleo canônico de Love Hina (mangá de Ken Akamatsu (principal), anime e especiais)
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `CE-D16`
+- **Tipo:** macrotarefa
+- **Fase:** CE-D
+- **Tarefa-mãe:** —
+- **Categoria:** Franquias novas: núcleo canônico
+- **Prioridade:** P1
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 4
+- **Descrição:** Franquias novas: núcleo canônico: Núcleo canônico de Love Hina (mangá de Ken Akamatsu (principal), anime e especiais). Aceite mínimo: cosmologia e origem; linha do tempo com todos os arcos; o elenco mínimo da fonte do grafo com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo.
+- **Dependências:** `CE-A01` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-CE-D`, `REQ-CE-CR-01`
+- **Arquivos afetados:** `canone/`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] cosmologia e origem; linha do tempo com todos os arcos; o elenco mínimo da fonte do grafo com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo
+  - [x] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+- **Testes obrigatórios:**
+  - [x] `tests/ce/franquias-nucleo.test.js › CE-D16 cosmologia e origem; linha do tempo com todos os arcos; o elenco mínimo da fonte do grafo com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo`
+- **Riscos:**
+  - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
+- **Migração:** —
+- **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
+- **Evidências:**
+  - [x] teste: `tests/ce/franquias-nucleo.test.js › CE-D16 cosmologia e origem; linha do tempo com todos os arcos; o elenco mínimo da fonte do grafo com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo` (2026-12-29)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - lote canone/lotes/love-hina.py escrito com três ou mais fontes da web e ingerido; níveis A, B e R completos; obra ecchi tratada só com fatos de enredo
+- **programa:** CE
+- **refPrompt:** D16
+- **origem:** pedido
+- **onda:** 2
+- **legado:** []
+
+### [x] CE-D17 · Núcleo canônico de Kämpfer (light novels de Toshihiko Tsukiji (principal) e anime)
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `CE-D17`
+- **Tipo:** macrotarefa
+- **Fase:** CE-D
+- **Tarefa-mãe:** —
+- **Categoria:** Franquias novas: núcleo canônico
+- **Prioridade:** P1
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 4
+- **Descrição:** Franquias novas: núcleo canônico: Núcleo canônico de Kämpfer (light novels de Toshihiko Tsukiji (principal) e anime). Aceite mínimo: cosmologia e origem; linha do tempo com todos os arcos; o elenco mínimo da fonte do grafo com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo.
+- **Dependências:** `CE-A01` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-CE-D`, `REQ-CE-CR-01`
+- **Arquivos afetados:** `canone/`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] cosmologia e origem; linha do tempo com todos os arcos; o elenco mínimo da fonte do grafo com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo
+  - [x] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+- **Testes obrigatórios:**
+  - [x] `tests/ce/franquias-nucleo.test.js › CE-D17 cosmologia e origem; linha do tempo com todos os arcos; o elenco mínimo da fonte do grafo com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo`
+- **Riscos:**
+  - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
+- **Migração:** —
+- **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
+- **Evidências:**
+  - [x] teste: `tests/ce/franquias-nucleo.test.js › CE-D17 cosmologia e origem; linha do tempo com todos os arcos; o elenco mínimo da fonte do grafo com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo` (2026-12-29)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - lote canone/lotes/kampfer.py escrito com três ou mais fontes da web e ingerido; níveis A, B e R completos; obra ecchi tratada só com fatos de enredo
+- **programa:** CE
+- **refPrompt:** D17
+- **origem:** pedido
+- **onda:** 2
+- **legado:** []
+
+### [x] CE-D18 · Núcleo canônico de Killing Bites (mangá de Shinya Murata e Kazuasa Sumita (principal) e anime)
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `CE-D18`
+- **Tipo:** macrotarefa
+- **Fase:** CE-D
+- **Tarefa-mãe:** —
+- **Categoria:** Franquias novas: núcleo canônico
+- **Prioridade:** P1
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 4
+- **Descrição:** Franquias novas: núcleo canônico: Núcleo canônico de Killing Bites (mangá de Shinya Murata e Kazuasa Sumita (principal) e anime). Aceite mínimo: cosmologia e origem; linha do tempo com todos os arcos; o elenco mínimo da fonte do grafo com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo.
+- **Dependências:** `CE-A01` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-CE-D`, `REQ-CE-CR-01`
+- **Arquivos afetados:** `canone/`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] cosmologia e origem; linha do tempo com todos os arcos; o elenco mínimo da fonte do grafo com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo
+  - [x] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+- **Testes obrigatórios:**
+  - [x] `tests/ce/franquias-nucleo.test.js › CE-D18 cosmologia e origem; linha do tempo com todos os arcos; o elenco mínimo da fonte do grafo com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo`
+- **Riscos:**
+  - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
+- **Migração:** —
+- **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
+- **Evidências:**
+  - [x] teste: `tests/ce/franquias-nucleo.test.js › CE-D18 cosmologia e origem; linha do tempo com todos os arcos; o elenco mínimo da fonte do grafo com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo` (2026-12-29)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - lote canone/lotes/killing-bites.py escrito com três ou mais fontes da web e ingerido; níveis A, B e R completos; obra ecchi tratada só com fatos de enredo
+- **programa:** CE
+- **refPrompt:** D18
+- **origem:** pedido
+- **onda:** 2
+- **legado:** []
+
+### [x] CE-D19 · Núcleo canônico de Tenjou Tenge (mangá de Oh! Great (principal) e anime)
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `CE-D19`
+- **Tipo:** macrotarefa
+- **Fase:** CE-D
+- **Tarefa-mãe:** —
+- **Categoria:** Franquias novas: núcleo canônico
+- **Prioridade:** P1
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 4
+- **Descrição:** Franquias novas: núcleo canônico: Núcleo canônico de Tenjou Tenge (mangá de Oh! Great (principal) e anime). Aceite mínimo: cosmologia e origem; linha do tempo com todos os arcos; o elenco mínimo da fonte do grafo com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo.
+- **Dependências:** `CE-A01` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-CE-D`, `REQ-CE-CR-01`
+- **Arquivos afetados:** `canone/`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] cosmologia e origem; linha do tempo com todos os arcos; o elenco mínimo da fonte do grafo com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo
+  - [x] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+- **Testes obrigatórios:**
+  - [x] `tests/ce/franquias-nucleo.test.js › CE-D19 cosmologia e origem; linha do tempo com todos os arcos; o elenco mínimo da fonte do grafo com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo`
+- **Riscos:**
+  - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
+- **Migração:** —
+- **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
+- **Evidências:**
+  - [x] teste: `tests/ce/franquias-nucleo.test.js › CE-D19 cosmologia e origem; linha do tempo com todos os arcos; o elenco mínimo da fonte do grafo com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo` (2026-12-29)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - lote canone/lotes/tenjou-tenge.py escrito com três ou mais fontes da web e ingerido; níveis A, B e R completos; obra ecchi tratada só com fatos de enredo
+- **programa:** CE
+- **refPrompt:** D19
+- **origem:** pedido
+- **onda:** 2
+- **legado:** []
+
+### [x] CE-D20 · Núcleo canônico de Hyakka Ryouran (Samurai Girls e Samurai After) (light novels de Akira Suzuki (principal) e animes)
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `CE-D20`
+- **Tipo:** macrotarefa
+- **Fase:** CE-D
+- **Tarefa-mãe:** —
+- **Categoria:** Franquias novas: núcleo canônico
+- **Prioridade:** P1
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 4
+- **Descrição:** Franquias novas: núcleo canônico: Núcleo canônico de Hyakka Ryouran (Samurai Girls e Samurai After) (light novels de Akira Suzuki (principal) e animes). Aceite mínimo: cosmologia e origem; linha do tempo com todos os arcos; o elenco mínimo da fonte do grafo com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo.
+- **Dependências:** `CE-A01` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-CE-D`, `REQ-CE-CR-01`
+- **Arquivos afetados:** `canone/`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] cosmologia e origem; linha do tempo com todos os arcos; o elenco mínimo da fonte do grafo com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo
+  - [x] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+- **Testes obrigatórios:**
+  - [x] `tests/ce/franquias-nucleo.test.js › CE-D20 cosmologia e origem; linha do tempo com todos os arcos; o elenco mínimo da fonte do grafo com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo`
+- **Riscos:**
+  - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
+- **Migração:** —
+- **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
+- **Evidências:**
+  - [x] teste: `tests/ce/franquias-nucleo.test.js › CE-D20 cosmologia e origem; linha do tempo com todos os arcos; o elenco mínimo da fonte do grafo com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo` (2026-12-29)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - lote canone/lotes/hyakka-ryouran.py escrito com três ou mais fontes da web e ingerido; níveis A, B e R completos; obra ecchi tratada só com fatos de enredo
+- **programa:** CE
+- **refPrompt:** D20
+- **origem:** pedido
+- **onda:** 2
+- **legado:** []
+
+### [x] CE-D21 · Núcleo canônico de Ikkitousen (mangá de Yuji Shiozaki (principal) e animes)
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `CE-D21`
+- **Tipo:** macrotarefa
+- **Fase:** CE-D
+- **Tarefa-mãe:** —
+- **Categoria:** Franquias novas: núcleo canônico
+- **Prioridade:** P1
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 4
+- **Descrição:** Franquias novas: núcleo canônico: Núcleo canônico de Ikkitousen (mangá de Yuji Shiozaki (principal) e animes). Aceite mínimo: cosmologia e origem; linha do tempo com todos os arcos; o elenco mínimo da fonte do grafo com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo.
+- **Dependências:** `CE-A01` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-CE-D`, `REQ-CE-CR-01`
+- **Arquivos afetados:** `canone/`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] cosmologia e origem; linha do tempo com todos os arcos; o elenco mínimo da fonte do grafo com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo
+  - [x] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+- **Testes obrigatórios:**
+  - [x] `tests/ce/franquias-nucleo.test.js › CE-D21 cosmologia e origem; linha do tempo com todos os arcos; o elenco mínimo da fonte do grafo com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo`
+- **Riscos:**
+  - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
+- **Migração:** —
+- **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
+- **Evidências:**
+  - [x] teste: `tests/ce/franquias-nucleo.test.js › CE-D21 cosmologia e origem; linha do tempo com todos os arcos; o elenco mínimo da fonte do grafo com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo` (2026-12-29)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - lote canone/lotes/ikkitousen.py escrito com três ou mais fontes da web e ingerido; níveis A, B e R completos; obra ecchi tratada só com fatos de enredo
+- **programa:** CE
+- **refPrompt:** D21
+- **origem:** pedido
+- **onda:** 2
+- **legado:** []
+
+### [x] CE-D22 · Núcleo canônico de Eiyuu Kyoushitsu (Classroom for Heroes) (light novels de Shin Araki (principal) e anime)
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `CE-D22`
+- **Tipo:** macrotarefa
+- **Fase:** CE-D
+- **Tarefa-mãe:** —
+- **Categoria:** Franquias novas: núcleo canônico
+- **Prioridade:** P1
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 4
+- **Descrição:** Franquias novas: núcleo canônico: Núcleo canônico de Eiyuu Kyoushitsu (Classroom for Heroes) (light novels de Shin Araki (principal) e anime). Aceite mínimo: cosmologia e origem; linha do tempo com todos os arcos; o elenco mínimo da fonte do grafo com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo.
+- **Dependências:** `CE-A01` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-CE-D`, `REQ-CE-CR-01`
+- **Arquivos afetados:** `canone/`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] cosmologia e origem; linha do tempo com todos os arcos; o elenco mínimo da fonte do grafo com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo
+  - [x] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+- **Testes obrigatórios:**
+  - [x] `tests/ce/franquias-nucleo.test.js › CE-D22 cosmologia e origem; linha do tempo com todos os arcos; o elenco mínimo da fonte do grafo com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo`
+- **Riscos:**
+  - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
+- **Migração:** —
+- **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
+- **Evidências:**
+  - [x] teste: `tests/ce/franquias-nucleo.test.js › CE-D22 cosmologia e origem; linha do tempo com todos os arcos; o elenco mínimo da fonte do grafo com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo` (2026-12-29)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - lote canone/lotes/eiyuu-kyoushitsu.py escrito com três ou mais fontes da web e ingerido; níveis A, B e R completos; obra ecchi tratada só com fatos de enredo
+- **programa:** CE
+- **refPrompt:** D22
+- **origem:** pedido
+- **onda:** 2
+- **legado:** []
+
+### [x] CE-D23 · Núcleo canônico de Kekkon Yubiwa Monogatari (Tales of Wedding Rings) (mangá de Maybe (principal) e anime)
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `CE-D23`
+- **Tipo:** macrotarefa
+- **Fase:** CE-D
+- **Tarefa-mãe:** —
+- **Categoria:** Franquias novas: núcleo canônico
+- **Prioridade:** P1
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 4
+- **Descrição:** Franquias novas: núcleo canônico: Núcleo canônico de Kekkon Yubiwa Monogatari (Tales of Wedding Rings) (mangá de Maybe (principal) e anime). Aceite mínimo: cosmologia e origem; linha do tempo com todos os arcos; o elenco mínimo da fonte do grafo com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo.
+- **Dependências:** `CE-A01` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-CE-D`, `REQ-CE-CR-01`
+- **Arquivos afetados:** `canone/`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] cosmologia e origem; linha do tempo com todos os arcos; o elenco mínimo da fonte do grafo com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo
+  - [x] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+- **Testes obrigatórios:**
+  - [x] `tests/ce/franquias-nucleo.test.js › CE-D23 cosmologia e origem; linha do tempo com todos os arcos; o elenco mínimo da fonte do grafo com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo`
+- **Riscos:**
+  - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
+- **Migração:** —
+- **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
+- **Evidências:**
+  - [x] teste: `tests/ce/franquias-nucleo.test.js › CE-D23 cosmologia e origem; linha do tempo com todos os arcos; o elenco mínimo da fonte do grafo com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo` (2026-12-29)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - lote canone/lotes/kekkon-yubiwa-monogatari.py escrito com três ou mais fontes da web e ingerido; níveis A, B e R completos; obra ecchi tratada só com fatos de enredo
+- **programa:** CE
+- **refPrompt:** D23
+- **origem:** pedido
+- **onda:** 2
+- **legado:** []
+
+### [x] CE-D24 · Núcleo canônico de Queen's Blade (anime de 2009 e Rebellion (principal) e livros-jogo da Hobby Japan)
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `CE-D24`
+- **Tipo:** macrotarefa
+- **Fase:** CE-D
+- **Tarefa-mãe:** —
+- **Categoria:** Franquias novas: núcleo canônico
+- **Prioridade:** P1
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 4
+- **Descrição:** Franquias novas: núcleo canônico: Núcleo canônico de Queen's Blade (anime de 2009 e Rebellion (principal) e livros-jogo da Hobby Japan). Aceite mínimo: cosmologia e origem; linha do tempo com todos os arcos; o elenco mínimo da fonte do grafo com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo.
+- **Dependências:** `CE-A01` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-CE-D`, `REQ-CE-CR-01`
+- **Arquivos afetados:** `canone/`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] cosmologia e origem; linha do tempo com todos os arcos; o elenco mínimo da fonte do grafo com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo
+  - [x] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+- **Testes obrigatórios:**
+  - [x] `tests/ce/franquias-nucleo.test.js › CE-D24 cosmologia e origem; linha do tempo com todos os arcos; o elenco mínimo da fonte do grafo com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo`
+- **Riscos:**
+  - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
+- **Migração:** —
+- **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
+- **Evidências:**
+  - [x] teste: `tests/ce/franquias-nucleo.test.js › CE-D24 cosmologia e origem; linha do tempo com todos os arcos; o elenco mínimo da fonte do grafo com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo` (2026-12-29)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - lote canone/lotes/queens-blade.py escrito com três ou mais fontes da web e ingerido; níveis A, B e R completos; obra ecchi tratada só com fatos de enredo
+- **programa:** CE
+- **refPrompt:** D24
+- **origem:** pedido
+- **onda:** 2
+- **legado:** []
+
+### [x] CE-D25 · Núcleo canônico de Bikini Warriors (figuras da Hobby Japan e anime curto)
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `CE-D25`
+- **Tipo:** macrotarefa
+- **Fase:** CE-D
+- **Tarefa-mãe:** —
+- **Categoria:** Franquias novas: núcleo canônico
+- **Prioridade:** P1
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 4
+- **Descrição:** Franquias novas: núcleo canônico: Núcleo canônico de Bikini Warriors (figuras da Hobby Japan e anime curto). Aceite mínimo: cosmologia e origem; linha do tempo com todos os arcos; o elenco mínimo da fonte do grafo com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo.
+- **Dependências:** `CE-A01` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-CE-D`, `REQ-CE-CR-01`
+- **Arquivos afetados:** `canone/`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] cosmologia e origem; linha do tempo com todos os arcos; o elenco mínimo da fonte do grafo com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo
+  - [x] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+- **Testes obrigatórios:**
+  - [x] `tests/ce/franquias-nucleo.test.js › CE-D25 cosmologia e origem; linha do tempo com todos os arcos; o elenco mínimo da fonte do grafo com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo`
+- **Riscos:**
+  - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
+- **Migração:** —
+- **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
+- **Evidências:**
+  - [x] teste: `tests/ce/franquias-nucleo.test.js › CE-D25 cosmologia e origem; linha do tempo com todos os arcos; o elenco mínimo da fonte do grafo com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo` (2026-12-29)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - lote canone/lotes/bikini-warriors.py escrito com três ou mais fontes da web e ingerido; níveis A, B e R completos; obra ecchi tratada só com fatos de enredo
+- **programa:** CE
+- **refPrompt:** D25
+- **origem:** pedido
+- **onda:** 2
+- **legado:** []
+
+### [x] CE-D26 · Núcleo canônico de Manyuu Hikenchou (mangá de Hideki Yamada (principal), anime e especiais)
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `CE-D26`
+- **Tipo:** macrotarefa
+- **Fase:** CE-D
+- **Tarefa-mãe:** —
+- **Categoria:** Franquias novas: núcleo canônico
+- **Prioridade:** P1
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 4
+- **Descrição:** Franquias novas: núcleo canônico: Núcleo canônico de Manyuu Hikenchou (mangá de Hideki Yamada (principal), anime e especiais). Aceite mínimo: cosmologia e origem; linha do tempo com todos os arcos; o elenco mínimo da fonte do grafo com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo.
+- **Dependências:** `CE-A01` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-CE-D`, `REQ-CE-CR-01`
+- **Arquivos afetados:** `canone/`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] cosmologia e origem; linha do tempo com todos os arcos; o elenco mínimo da fonte do grafo com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo
+  - [x] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+- **Testes obrigatórios:**
+  - [x] `tests/ce/franquias-nucleo.test.js › CE-D26 cosmologia e origem; linha do tempo com todos os arcos; o elenco mínimo da fonte do grafo com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo`
+- **Riscos:**
+  - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
+- **Migração:** —
+- **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
+- **Evidências:**
+  - [x] teste: `tests/ce/franquias-nucleo.test.js › CE-D26 cosmologia e origem; linha do tempo com todos os arcos; o elenco mínimo da fonte do grafo com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo` (2026-12-29)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - lote canone/lotes/manyuu-hikenchou.py escrito com três ou mais fontes da web e ingerido; níveis A, B e R completos; obra ecchi tratada só com fatos de enredo
+- **programa:** CE
+- **refPrompt:** D26
+- **origem:** pedido
+- **onda:** 2
+- **legado:** []
+
+### [x] CE-D27 · Núcleo canônico de AIKa (e AIKa R-16) (OVAs de 1997 (principal), AIKa R-16 e AIKa Zero)
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `CE-D27`
+- **Tipo:** macrotarefa
+- **Fase:** CE-D
+- **Tarefa-mãe:** —
+- **Categoria:** Franquias novas: núcleo canônico
+- **Prioridade:** P1
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 4
+- **Descrição:** Franquias novas: núcleo canônico: Núcleo canônico de AIKa (e AIKa R-16) (OVAs de 1997 (principal), AIKa R-16 e AIKa Zero). Aceite mínimo: cosmologia e origem; linha do tempo com todos os arcos; o elenco mínimo da fonte do grafo com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo.
+- **Dependências:** `CE-A01` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-CE-D`, `REQ-CE-CR-01`
+- **Arquivos afetados:** `canone/`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] cosmologia e origem; linha do tempo com todos os arcos; o elenco mínimo da fonte do grafo com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo
+  - [x] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+- **Testes obrigatórios:**
+  - [x] `tests/ce/franquias-nucleo.test.js › CE-D27 cosmologia e origem; linha do tempo com todos os arcos; o elenco mínimo da fonte do grafo com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo`
+- **Riscos:**
+  - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
+- **Migração:** —
+- **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
+- **Evidências:**
+  - [x] teste: `tests/ce/franquias-nucleo.test.js › CE-D27 cosmologia e origem; linha do tempo com todos os arcos; o elenco mínimo da fonte do grafo com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo` (2026-12-29)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - lote canone/lotes/aika.py escrito com três ou mais fontes da web e ingerido; níveis A, B e R completos; obra ecchi tratada só com fatos de enredo
+- **programa:** CE
+- **refPrompt:** D27
+- **origem:** pedido
+- **onda:** 2
+- **legado:** []
+
+### [x] CE-D28 · Núcleo canônico de Shinmai Maou no Testament (light novels de Tetsuto Uesu (principal), anime, Burst e especiais)
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `CE-D28`
+- **Tipo:** macrotarefa
+- **Fase:** CE-D
+- **Tarefa-mãe:** —
+- **Categoria:** Franquias novas: núcleo canônico
+- **Prioridade:** P1
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 4
+- **Descrição:** Franquias novas: núcleo canônico: Núcleo canônico de Shinmai Maou no Testament (light novels de Tetsuto Uesu (principal), anime, Burst e especiais). Aceite mínimo: cosmologia e origem; linha do tempo com todos os arcos; o elenco mínimo da fonte do grafo com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo.
+- **Dependências:** `CE-A01` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-CE-D`, `REQ-CE-CR-01`
+- **Arquivos afetados:** `canone/`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] cosmologia e origem; linha do tempo com todos os arcos; o elenco mínimo da fonte do grafo com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo
+  - [x] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+- **Testes obrigatórios:**
+  - [x] `tests/ce/franquias-nucleo.test.js › CE-D28 cosmologia e origem; linha do tempo com todos os arcos; o elenco mínimo da fonte do grafo com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo`
+- **Riscos:**
+  - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
+- **Migração:** —
+- **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
+- **Evidências:**
+  - [x] teste: `tests/ce/franquias-nucleo.test.js › CE-D28 cosmologia e origem; linha do tempo com todos os arcos; o elenco mínimo da fonte do grafo com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo` (2026-12-29)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - lote canone/lotes/shinmai-maou-no-testament.py escrito com três ou mais fontes da web e ingerido; níveis A, B e R completos; obra ecchi tratada só com fatos de enredo
+- **programa:** CE
+- **refPrompt:** D28
+- **origem:** pedido
+- **onda:** 2
+- **legado:** []
+
+### [x] CE-D29 · Núcleo canônico de Triage X (mangá de Shouji Sato (principal) e anime)
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `CE-D29`
+- **Tipo:** macrotarefa
+- **Fase:** CE-D
+- **Tarefa-mãe:** —
+- **Categoria:** Franquias novas: núcleo canônico
+- **Prioridade:** P1
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 4
+- **Descrição:** Franquias novas: núcleo canônico: Núcleo canônico de Triage X (mangá de Shouji Sato (principal) e anime). Aceite mínimo: cosmologia e origem; linha do tempo com todos os arcos; o elenco mínimo da fonte do grafo com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo.
+- **Dependências:** `CE-A01` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-CE-D`, `REQ-CE-CR-01`
+- **Arquivos afetados:** `canone/`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] cosmologia e origem; linha do tempo com todos os arcos; o elenco mínimo da fonte do grafo com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo
+  - [x] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+- **Testes obrigatórios:**
+  - [x] `tests/ce/franquias-nucleo.test.js › CE-D29 cosmologia e origem; linha do tempo com todos os arcos; o elenco mínimo da fonte do grafo com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo`
+- **Riscos:**
+  - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
+- **Migração:** —
+- **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
+- **Evidências:**
+  - [x] teste: `tests/ce/franquias-nucleo.test.js › CE-D29 cosmologia e origem; linha do tempo com todos os arcos; o elenco mínimo da fonte do grafo com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo` (2026-12-29)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - lote canone/lotes/triage-x.py escrito com três ou mais fontes da web e ingerido; níveis A, B e R completos; obra ecchi tratada só com fatos de enredo
+- **programa:** CE
+- **refPrompt:** D29
+- **origem:** pedido
+- **onda:** 2
+- **legado:** []
+
+### [x] CE-D30 · Núcleo canônico de Hantsu x Trash (mangá de Hiyoko Kobayashi (principal) e OADs)
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `CE-D30`
+- **Tipo:** macrotarefa
+- **Fase:** CE-D
+- **Tarefa-mãe:** —
+- **Categoria:** Franquias novas: núcleo canônico
+- **Prioridade:** P1
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 4
+- **Descrição:** Franquias novas: núcleo canônico: Núcleo canônico de Hantsu x Trash (mangá de Hiyoko Kobayashi (principal) e OADs). Aceite mínimo: cosmologia e origem; linha do tempo com todos os arcos; o elenco mínimo da fonte do grafo com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo.
+- **Dependências:** `CE-A01` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-CE-D`, `REQ-CE-CR-01`
+- **Arquivos afetados:** `canone/`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] cosmologia e origem; linha do tempo com todos os arcos; o elenco mínimo da fonte do grafo com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo
+  - [x] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+- **Testes obrigatórios:**
+  - [x] `tests/ce/franquias-nucleo.test.js › CE-D30 cosmologia e origem; linha do tempo com todos os arcos; o elenco mínimo da fonte do grafo com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo`
+- **Riscos:**
+  - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
+- **Migração:** —
+- **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
+- **Evidências:**
+  - [x] teste: `tests/ce/franquias-nucleo.test.js › CE-D30 cosmologia e origem; linha do tempo com todos os arcos; o elenco mínimo da fonte do grafo com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo` (2026-12-29)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - lote canone/lotes/hantsu-x-trash.py escrito com três ou mais fontes da web e ingerido; níveis A, B e R completos; obra ecchi tratada só com fatos de enredo
+- **programa:** CE
+- **refPrompt:** D30
+- **origem:** pedido
+- **onda:** 2
+- **legado:** []
+
+### [x] CE-D31 · Núcleo canônico de Mouse (mangá de Satoru Akahori e Hiroshi Itaba (principal) e anime)
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `CE-D31`
+- **Tipo:** macrotarefa
+- **Fase:** CE-D
+- **Tarefa-mãe:** —
+- **Categoria:** Franquias novas: núcleo canônico
+- **Prioridade:** P1
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 4
+- **Descrição:** Franquias novas: núcleo canônico: Núcleo canônico de Mouse (mangá de Satoru Akahori e Hiroshi Itaba (principal) e anime). Aceite mínimo: cosmologia e origem; linha do tempo com todos os arcos; o elenco mínimo da fonte do grafo com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo.
+- **Dependências:** `CE-A01` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-CE-D`, `REQ-CE-CR-01`
+- **Arquivos afetados:** `canone/`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] cosmologia e origem; linha do tempo com todos os arcos; o elenco mínimo da fonte do grafo com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo
+  - [x] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+- **Testes obrigatórios:**
+  - [x] `tests/ce/franquias-nucleo.test.js › CE-D31 cosmologia e origem; linha do tempo com todos os arcos; o elenco mínimo da fonte do grafo com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo`
+- **Riscos:**
+  - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
+- **Migração:** —
+- **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
+- **Evidências:**
+  - [x] teste: `tests/ce/franquias-nucleo.test.js › CE-D31 cosmologia e origem; linha do tempo com todos os arcos; o elenco mínimo da fonte do grafo com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo` (2026-12-29)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - lote canone/lotes/mouse.py escrito com três ou mais fontes da web e ingerido; níveis A, B e R completos; obra ecchi tratada só com fatos de enredo
+- **programa:** CE
+- **refPrompt:** D31
+- **origem:** pedido
+- **onda:** 2
+- **legado:** []
+
+### [x] CE-D32 · Núcleo canônico de Princess Lover! (anime de TV de 2009 (principal) e jogo da Ricotta)
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `CE-D32`
+- **Tipo:** macrotarefa
+- **Fase:** CE-D
+- **Tarefa-mãe:** —
+- **Categoria:** Franquias novas: núcleo canônico
+- **Prioridade:** P1
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 4
+- **Descrição:** Franquias novas: núcleo canônico: Núcleo canônico de Princess Lover! (anime de TV de 2009 (principal) e jogo da Ricotta). Aceite mínimo: cosmologia e origem; linha do tempo com todos os arcos; o elenco mínimo da fonte do grafo com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo.
+- **Dependências:** `CE-A01` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-CE-D`, `REQ-CE-CR-01`
+- **Arquivos afetados:** `canone/`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] cosmologia e origem; linha do tempo com todos os arcos; o elenco mínimo da fonte do grafo com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo
+  - [x] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+- **Testes obrigatórios:**
+  - [x] `tests/ce/franquias-nucleo.test.js › CE-D32 cosmologia e origem; linha do tempo com todos os arcos; o elenco mínimo da fonte do grafo com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo`
+- **Riscos:**
+  - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
+- **Migração:** —
+- **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
+- **Evidências:**
+  - [x] teste: `tests/ce/franquias-nucleo.test.js › CE-D32 cosmologia e origem; linha do tempo com todos os arcos; o elenco mínimo da fonte do grafo com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo` (2026-12-29)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - lote canone/lotes/princess-lover.py escrito com três ou mais fontes da web e ingerido; níveis A, B e R completos; obra ecchi tratada só com fatos de enredo
+- **programa:** CE
+- **refPrompt:** D32
+- **origem:** pedido
+- **onda:** 2
+- **legado:** []
+
+### [x] CE-D33 · Núcleo canônico de Cutie Honey (Shin Cutie Honey) (mangá de Go Nagai (principal), animes, Shin Cutie Honey e filmes)
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `CE-D33`
+- **Tipo:** macrotarefa
+- **Fase:** CE-D
+- **Tarefa-mãe:** —
+- **Categoria:** Franquias novas: núcleo canônico
+- **Prioridade:** P1
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 4
+- **Descrição:** Franquias novas: núcleo canônico: Núcleo canônico de Cutie Honey (Shin Cutie Honey) (mangá de Go Nagai (principal), animes, Shin Cutie Honey e filmes). Aceite mínimo: cosmologia e origem; linha do tempo com todos os arcos; o elenco mínimo da fonte do grafo com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo.
+- **Dependências:** `CE-A01` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-CE-D`, `REQ-CE-CR-01`
+- **Arquivos afetados:** `canone/`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] cosmologia e origem; linha do tempo com todos os arcos; o elenco mínimo da fonte do grafo com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo
+  - [x] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+- **Testes obrigatórios:**
+  - [x] `tests/ce/franquias-nucleo.test.js › CE-D33 cosmologia e origem; linha do tempo com todos os arcos; o elenco mínimo da fonte do grafo com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo`
+- **Riscos:**
+  - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
+- **Migração:** —
+- **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
+- **Evidências:**
+  - [x] teste: `tests/ce/franquias-nucleo.test.js › CE-D33 cosmologia e origem; linha do tempo com todos os arcos; o elenco mínimo da fonte do grafo com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo` (2026-12-29)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - lote canone/lotes/cutie-honey.py escrito com três ou mais fontes da web e ingerido; níveis A, B e R completos; obra ecchi tratada só com fatos de enredo
+- **programa:** CE
+- **refPrompt:** D33
+- **origem:** pedido
+- **onda:** 2
+- **legado:** []
+
+### [x] CE-D34 · Núcleo canônico de Burn Up! (OVA de 1991, Burn-Up W e Excess (principal) e Scramble)
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `CE-D34`
+- **Tipo:** macrotarefa
+- **Fase:** CE-D
+- **Tarefa-mãe:** —
+- **Categoria:** Franquias novas: núcleo canônico
+- **Prioridade:** P1
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 4
+- **Descrição:** Franquias novas: núcleo canônico: Núcleo canônico de Burn Up! (OVA de 1991, Burn-Up W e Excess (principal) e Scramble). Aceite mínimo: cosmologia e origem; linha do tempo com todos os arcos; o elenco mínimo da fonte do grafo com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo.
+- **Dependências:** `CE-A01` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-CE-D`, `REQ-CE-CR-01`
+- **Arquivos afetados:** `canone/`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] cosmologia e origem; linha do tempo com todos os arcos; o elenco mínimo da fonte do grafo com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo
+  - [x] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+- **Testes obrigatórios:**
+  - [x] `tests/ce/franquias-nucleo.test.js › CE-D34 cosmologia e origem; linha do tempo com todos os arcos; o elenco mínimo da fonte do grafo com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo`
+- **Riscos:**
+  - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
+- **Migração:** —
+- **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
+- **Evidências:**
+  - [x] teste: `tests/ce/franquias-nucleo.test.js › CE-D34 cosmologia e origem; linha do tempo com todos os arcos; o elenco mínimo da fonte do grafo com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo` (2026-12-29)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - lote canone/lotes/burn-up.py escrito com três ou mais fontes da web e ingerido; níveis A, B e R completos; obra ecchi tratada só com fatos de enredo
+- **programa:** CE
+- **refPrompt:** D34
+- **origem:** pedido
+- **onda:** 2
+- **legado:** []
+
+### [x] CE-D35 · Núcleo canônico de 1+2=Paradise (mangá de Sumiko Kamimura (principal) e OVA)
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `CE-D35`
+- **Tipo:** macrotarefa
+- **Fase:** CE-D
+- **Tarefa-mãe:** —
+- **Categoria:** Franquias novas: núcleo canônico
+- **Prioridade:** P1
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 4
+- **Descrição:** Franquias novas: núcleo canônico: Núcleo canônico de 1+2=Paradise (mangá de Sumiko Kamimura (principal) e OVA). Aceite mínimo: cosmologia e origem; linha do tempo com todos os arcos; o elenco mínimo da fonte do grafo com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo.
+- **Dependências:** `CE-A01` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-CE-D`, `REQ-CE-CR-01`
+- **Arquivos afetados:** `canone/`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] cosmologia e origem; linha do tempo com todos os arcos; o elenco mínimo da fonte do grafo com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo
+  - [x] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+- **Testes obrigatórios:**
+  - [x] `tests/ce/franquias-nucleo.test.js › CE-D35 cosmologia e origem; linha do tempo com todos os arcos; o elenco mínimo da fonte do grafo com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo`
+- **Riscos:**
+  - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
+- **Migração:** —
+- **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
+- **Evidências:**
+  - [x] teste: `tests/ce/franquias-nucleo.test.js › CE-D35 cosmologia e origem; linha do tempo com todos os arcos; o elenco mínimo da fonte do grafo com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo` (2026-12-29)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - lote canone/lotes/1-2-paradise.py escrito com três ou mais fontes da web e ingerido; níveis A, B e R completos; obra ecchi tratada só com fatos de enredo
+- **programa:** CE
+- **refPrompt:** D35
+- **origem:** pedido
+- **onda:** 2
+- **legado:** []
+
+### [x] CE-D36 · Núcleo canônico de Kakutou Bijin Wulong (mangá de Yūgo Ishikawa (principal), anime e jogo)
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `CE-D36`
+- **Tipo:** macrotarefa
+- **Fase:** CE-D
+- **Tarefa-mãe:** —
+- **Categoria:** Franquias novas: núcleo canônico
+- **Prioridade:** P1
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 4
+- **Descrição:** Franquias novas: núcleo canônico: Núcleo canônico de Kakutou Bijin Wulong (mangá de Yūgo Ishikawa (principal), anime e jogo). Aceite mínimo: cosmologia e origem; linha do tempo com todos os arcos; o elenco mínimo da fonte do grafo com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo.
+- **Dependências:** `CE-A01` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-CE-D`, `REQ-CE-CR-01`
+- **Arquivos afetados:** `canone/`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] cosmologia e origem; linha do tempo com todos os arcos; o elenco mínimo da fonte do grafo com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo
+  - [x] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+- **Testes obrigatórios:**
+  - [x] `tests/ce/franquias-nucleo.test.js › CE-D36 cosmologia e origem; linha do tempo com todos os arcos; o elenco mínimo da fonte do grafo com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo`
+- **Riscos:**
+  - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
+- **Migração:** —
+- **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
+- **Evidências:**
+  - [x] teste: `tests/ce/franquias-nucleo.test.js › CE-D36 cosmologia e origem; linha do tempo com todos os arcos; o elenco mínimo da fonte do grafo com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo` (2026-12-29)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - lote canone/lotes/kakutou-bijin-wulong.py escrito com três ou mais fontes da web e ingerido; níveis A, B e R completos; obra ecchi tratada só com fatos de enredo
+- **programa:** CE
+- **refPrompt:** D36
+- **origem:** pedido
+- **onda:** 2
+- **legado:** []
+
+
+## Fase CE-E
+
+**CE-E** — 36 de 36 tarefas concluídas.
+
+### [x] CE-E01 · Aprofundar Ichigo 100%: personagens nomeados, eventos por arco, continuidades secundárias e glossário
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `CE-E01`
+- **Tipo:** macrotarefa
+- **Fase:** CE-E
+- **Tarefa-mãe:** —
+- **Categoria:** Franquias novas: aprofundamento
+- **Prioridade:** P2
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 4
+- **Descrição:** Franquias novas: aprofundamento: Aprofundar Ichigo 100%: personagens nomeados, eventos por arco, continuidades secundárias e glossário. Aceite mínimo: cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e gatilhos, continuidades e glossário.
+- **Dependências:** `CE-D01` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-CE-E`
+- **Arquivos afetados:** `canone/`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e gatilhos, continuidades e glossário
+  - [x] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+- **Testes obrigatórios:**
+  - [x] `tests/ce/franquias-aprofundamento.test.js › CE-E01 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e gatilhos, continuidades e glossário`
+- **Riscos:**
+  - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
+- **Migração:** —
+- **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
+- **Evidências:**
+  - [x] teste: `tests/ce/franquias-aprofundamento.test.js › CE-E01 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e gatilhos, continuidades e glossário` (2026-12-29)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - aprofundamento de ichigo-100: todas as obras como continuidades, nível B completo; elenco mínimo ajustado ao que as fontes nomeiam
+- **programa:** CE
+- **refPrompt:** E01
+- **origem:** pedido
+- **onda:** 3
+- **legado:** []
+
+### [x] CE-E02 · Aprofundar Air Gear: personagens nomeados, eventos por arco, continuidades secundárias e glossário
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `CE-E02`
+- **Tipo:** macrotarefa
+- **Fase:** CE-E
+- **Tarefa-mãe:** —
+- **Categoria:** Franquias novas: aprofundamento
+- **Prioridade:** P2
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 4
+- **Descrição:** Franquias novas: aprofundamento: Aprofundar Air Gear: personagens nomeados, eventos por arco, continuidades secundárias e glossário. Aceite mínimo: cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e gatilhos, continuidades e glossário.
+- **Dependências:** `CE-D02` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-CE-E`
+- **Arquivos afetados:** `canone/`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e gatilhos, continuidades e glossário
+  - [x] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+- **Testes obrigatórios:**
+  - [x] `tests/ce/franquias-aprofundamento.test.js › CE-E02 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e gatilhos, continuidades e glossário`
+- **Riscos:**
+  - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
+- **Migração:** —
+- **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
+- **Evidências:**
+  - [x] teste: `tests/ce/franquias-aprofundamento.test.js › CE-E02 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e gatilhos, continuidades e glossário` (2026-12-29)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - aprofundamento de air-gear: todas as obras como continuidades, nível B completo; elenco mínimo ajustado ao que as fontes nomeiam
+- **programa:** CE
+- **refPrompt:** E02
+- **origem:** pedido
+- **onda:** 3
+- **legado:** []
+
+### [x] CE-E03 · Aprofundar Mahou Shoujo Lyrical Nanoha: personagens nomeados, eventos por arco, continuidades secundárias e glossário
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `CE-E03`
+- **Tipo:** macrotarefa
+- **Fase:** CE-E
+- **Tarefa-mãe:** —
+- **Categoria:** Franquias novas: aprofundamento
+- **Prioridade:** P2
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 4
+- **Descrição:** Franquias novas: aprofundamento: Aprofundar Mahou Shoujo Lyrical Nanoha: personagens nomeados, eventos por arco, continuidades secundárias e glossário. Aceite mínimo: cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e gatilhos, continuidades e glossário.
+- **Dependências:** `CE-D03` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-CE-E`
+- **Arquivos afetados:** `canone/`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e gatilhos, continuidades e glossário
+  - [x] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+- **Testes obrigatórios:**
+  - [x] `tests/ce/franquias-aprofundamento.test.js › CE-E03 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e gatilhos, continuidades e glossário`
+- **Riscos:**
+  - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
+- **Migração:** —
+- **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
+- **Evidências:**
+  - [x] teste: `tests/ce/franquias-aprofundamento.test.js › CE-E03 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e gatilhos, continuidades e glossário` (2026-12-29)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - aprofundamento de nanoha: todas as obras como continuidades, nível B completo; elenco mínimo ajustado ao que as fontes nomeiam
+- **programa:** CE
+- **refPrompt:** E03
+- **origem:** pedido
+- **onda:** 3
+- **legado:** []
+
+### [x] CE-E04 · Aprofundar Witchblade: personagens nomeados, eventos por arco, continuidades secundárias e glossário
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `CE-E04`
+- **Tipo:** macrotarefa
+- **Fase:** CE-E
+- **Tarefa-mãe:** —
+- **Categoria:** Franquias novas: aprofundamento
+- **Prioridade:** P2
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 4
+- **Descrição:** Franquias novas: aprofundamento: Aprofundar Witchblade: personagens nomeados, eventos por arco, continuidades secundárias e glossário. Aceite mínimo: cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e gatilhos, continuidades e glossário.
+- **Dependências:** `CE-D04` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-CE-E`
+- **Arquivos afetados:** `canone/`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e gatilhos, continuidades e glossário
+  - [x] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+- **Testes obrigatórios:**
+  - [x] `tests/ce/franquias-aprofundamento.test.js › CE-E04 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e gatilhos, continuidades e glossário`
+- **Riscos:**
+  - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
+- **Migração:** —
+- **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
+- **Evidências:**
+  - [x] teste: `tests/ce/franquias-aprofundamento.test.js › CE-E04 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e gatilhos, continuidades e glossário` (2026-12-29)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - aprofundamento de witchblade: todas as obras como continuidades, nível B completo; elenco mínimo ajustado ao que as fontes nomeiam
+- **programa:** CE
+- **refPrompt:** E04
+- **origem:** pedido
+- **onda:** 3
+- **legado:** []
+
+### [x] CE-E05 · Aprofundar Shokugeki no Souma (Food Wars!): personagens nomeados, eventos por arco, continuidades secundárias e glossário
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `CE-E05`
+- **Tipo:** macrotarefa
+- **Fase:** CE-E
+- **Tarefa-mãe:** —
+- **Categoria:** Franquias novas: aprofundamento
+- **Prioridade:** P2
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 4
+- **Descrição:** Franquias novas: aprofundamento: Aprofundar Shokugeki no Souma (Food Wars!): personagens nomeados, eventos por arco, continuidades secundárias e glossário. Aceite mínimo: cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e gatilhos, continuidades e glossário.
+- **Dependências:** `CE-D05` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-CE-E`
+- **Arquivos afetados:** `canone/`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e gatilhos, continuidades e glossário
+  - [x] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+- **Testes obrigatórios:**
+  - [x] `tests/ce/franquias-aprofundamento.test.js › CE-E05 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e gatilhos, continuidades e glossário`
+- **Riscos:**
+  - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
+- **Migração:** —
+- **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
+- **Evidências:**
+  - [x] teste: `tests/ce/franquias-aprofundamento.test.js › CE-E05 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e gatilhos, continuidades e glossário` (2026-12-29)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - aprofundamento de shokugeki-no-souma: todas as obras como continuidades, nível B completo; elenco mínimo ajustado ao que as fontes nomeiam
+- **programa:** CE
+- **refPrompt:** E05
+- **origem:** pedido
+- **onda:** 3
+- **legado:** []
+
+### [x] CE-E06 · Aprofundar High School DxD: personagens nomeados, eventos por arco, continuidades secundárias e glossário
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `CE-E06`
+- **Tipo:** macrotarefa
+- **Fase:** CE-E
+- **Tarefa-mãe:** —
+- **Categoria:** Franquias novas: aprofundamento
+- **Prioridade:** P2
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 4
+- **Descrição:** Franquias novas: aprofundamento: Aprofundar High School DxD: personagens nomeados, eventos por arco, continuidades secundárias e glossário. Aceite mínimo: cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e gatilhos, continuidades e glossário.
+- **Dependências:** `CE-D06` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-CE-E`
+- **Arquivos afetados:** `canone/`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e gatilhos, continuidades e glossário
+  - [x] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+- **Testes obrigatórios:**
+  - [x] `tests/ce/franquias-aprofundamento.test.js › CE-E06 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e gatilhos, continuidades e glossário`
+- **Riscos:**
+  - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
+- **Migração:** —
+- **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
+- **Evidências:**
+  - [x] teste: `tests/ce/franquias-aprofundamento.test.js › CE-E06 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e gatilhos, continuidades e glossário` (2026-12-29)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - aprofundamento de high-school-dxd: todas as obras como continuidades, nível B completo; elenco mínimo ajustado ao que as fontes nomeiam
+- **programa:** CE
+- **refPrompt:** E06
+- **origem:** pedido
+- **onda:** 3
+- **legado:** []
+
+### [x] CE-E07 · Aprofundar Monster Musume no Iru Nichijou: personagens nomeados, eventos por arco, continuidades secundárias e glossário
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `CE-E07`
+- **Tipo:** macrotarefa
+- **Fase:** CE-E
+- **Tarefa-mãe:** —
+- **Categoria:** Franquias novas: aprofundamento
+- **Prioridade:** P2
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 4
+- **Descrição:** Franquias novas: aprofundamento: Aprofundar Monster Musume no Iru Nichijou: personagens nomeados, eventos por arco, continuidades secundárias e glossário. Aceite mínimo: cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e gatilhos, continuidades e glossário.
+- **Dependências:** `CE-D07` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-CE-E`
+- **Arquivos afetados:** `canone/`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e gatilhos, continuidades e glossário
+  - [x] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+- **Testes obrigatórios:**
+  - [x] `tests/ce/franquias-aprofundamento.test.js › CE-E07 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e gatilhos, continuidades e glossário`
+- **Riscos:**
+  - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
+- **Migração:** —
+- **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
+- **Evidências:**
+  - [x] teste: `tests/ce/franquias-aprofundamento.test.js › CE-E07 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e gatilhos, continuidades e glossário` (2026-12-29)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - aprofundamento de monster-musume: todas as obras como continuidades, nível B completo; elenco mínimo ajustado ao que as fontes nomeiam
+- **programa:** CE
+- **refPrompt:** E07
+- **origem:** pedido
+- **onda:** 3
+- **legado:** []
+
+### [x] CE-E08 · Aprofundar Monogatari (Nekomonogatari: Kuro): personagens nomeados, eventos por arco, continuidades secundárias e glossário
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `CE-E08`
+- **Tipo:** macrotarefa
+- **Fase:** CE-E
+- **Tarefa-mãe:** —
+- **Categoria:** Franquias novas: aprofundamento
+- **Prioridade:** P2
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 4
+- **Descrição:** Franquias novas: aprofundamento: Aprofundar Monogatari (Nekomonogatari: Kuro): personagens nomeados, eventos por arco, continuidades secundárias e glossário. Aceite mínimo: cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e gatilhos, continuidades e glossário.
+- **Dependências:** `CE-D08` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-CE-E`
+- **Arquivos afetados:** `canone/`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e gatilhos, continuidades e glossário
+  - [x] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+- **Testes obrigatórios:**
+  - [x] `tests/ce/franquias-aprofundamento.test.js › CE-E08 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e gatilhos, continuidades e glossário`
+- **Riscos:**
+  - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
+- **Migração:** —
+- **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
+- **Evidências:**
+  - [x] teste: `tests/ce/franquias-aprofundamento.test.js › CE-E08 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e gatilhos, continuidades e glossário` (2026-12-29)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - aprofundamento de monogatari: todas as obras como continuidades, nível B completo; elenco mínimo ajustado ao que as fontes nomeiam
+- **programa:** CE
+- **refPrompt:** E08
+- **origem:** pedido
+- **onda:** 3
+- **legado:** []
+
+### [x] CE-E09 · Aprofundar Hajimete no Gal: personagens nomeados, eventos por arco, continuidades secundárias e glossário
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `CE-E09`
+- **Tipo:** macrotarefa
+- **Fase:** CE-E
+- **Tarefa-mãe:** —
+- **Categoria:** Franquias novas: aprofundamento
+- **Prioridade:** P2
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 4
+- **Descrição:** Franquias novas: aprofundamento: Aprofundar Hajimete no Gal: personagens nomeados, eventos por arco, continuidades secundárias e glossário. Aceite mínimo: cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e gatilhos, continuidades e glossário.
+- **Dependências:** `CE-D09` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-CE-E`
+- **Arquivos afetados:** `canone/`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e gatilhos, continuidades e glossário
+  - [x] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+- **Testes obrigatórios:**
+  - [x] `tests/ce/franquias-aprofundamento.test.js › CE-E09 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e gatilhos, continuidades e glossário`
+- **Riscos:**
+  - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
+- **Migração:** —
+- **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
+- **Evidências:**
+  - [x] teste: `tests/ce/franquias-aprofundamento.test.js › CE-E09 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e gatilhos, continuidades e glossário` (2026-12-29)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - aprofundamento de hajimete-no-gal: todas as obras como continuidades, nível B completo; elenco mínimo ajustado ao que as fontes nomeiam
+- **programa:** CE
+- **refPrompt:** E09
+- **origem:** pedido
+- **onda:** 3
+- **legado:** []
+
+### [x] CE-E10 · Aprofundar Sora no Otoshimono: personagens nomeados, eventos por arco, continuidades secundárias e glossário
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `CE-E10`
+- **Tipo:** macrotarefa
+- **Fase:** CE-E
+- **Tarefa-mãe:** —
+- **Categoria:** Franquias novas: aprofundamento
+- **Prioridade:** P2
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 4
+- **Descrição:** Franquias novas: aprofundamento: Aprofundar Sora no Otoshimono: personagens nomeados, eventos por arco, continuidades secundárias e glossário. Aceite mínimo: cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e gatilhos, continuidades e glossário.
+- **Dependências:** `CE-D10` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-CE-E`
+- **Arquivos afetados:** `canone/`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e gatilhos, continuidades e glossário
+  - [x] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+- **Testes obrigatórios:**
+  - [x] `tests/ce/franquias-aprofundamento.test.js › CE-E10 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e gatilhos, continuidades e glossário`
+- **Riscos:**
+  - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
+- **Migração:** —
+- **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
+- **Evidências:**
+  - [x] teste: `tests/ce/franquias-aprofundamento.test.js › CE-E10 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e gatilhos, continuidades e glossário` (2026-12-29)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - aprofundamento de sora-no-otoshimono: todas as obras como continuidades, nível B completo; elenco mínimo ajustado ao que as fontes nomeiam
+- **programa:** CE
+- **refPrompt:** E10
+- **origem:** pedido
+- **onda:** 3
+- **legado:** []
+
+### [x] CE-E11 · Aprofundar Plunderer: personagens nomeados, eventos por arco, continuidades secundárias e glossário
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `CE-E11`
+- **Tipo:** macrotarefa
+- **Fase:** CE-E
+- **Tarefa-mãe:** —
+- **Categoria:** Franquias novas: aprofundamento
+- **Prioridade:** P2
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 4
+- **Descrição:** Franquias novas: aprofundamento: Aprofundar Plunderer: personagens nomeados, eventos por arco, continuidades secundárias e glossário. Aceite mínimo: cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e gatilhos, continuidades e glossário.
+- **Dependências:** `CE-D11` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-CE-E`
+- **Arquivos afetados:** `canone/`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e gatilhos, continuidades e glossário
+  - [x] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+- **Testes obrigatórios:**
+  - [x] `tests/ce/franquias-aprofundamento.test.js › CE-E11 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e gatilhos, continuidades e glossário`
+- **Riscos:**
+  - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
+- **Migração:** —
+- **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
+- **Evidências:**
+  - [x] teste: `tests/ce/franquias-aprofundamento.test.js › CE-E11 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e gatilhos, continuidades e glossário` (2026-12-29)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - aprofundamento de plunderer: todas as obras como continuidades, nível B completo; elenco mínimo ajustado ao que as fontes nomeiam
+- **programa:** CE
+- **refPrompt:** E11
+- **origem:** pedido
+- **onda:** 3
+- **legado:** []
+
+### [x] CE-E12 · Aprofundar Golden Boy: personagens nomeados, eventos por arco, continuidades secundárias e glossário
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `CE-E12`
+- **Tipo:** macrotarefa
+- **Fase:** CE-E
+- **Tarefa-mãe:** —
+- **Categoria:** Franquias novas: aprofundamento
+- **Prioridade:** P2
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 4
+- **Descrição:** Franquias novas: aprofundamento: Aprofundar Golden Boy: personagens nomeados, eventos por arco, continuidades secundárias e glossário. Aceite mínimo: cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e gatilhos, continuidades e glossário.
+- **Dependências:** `CE-D12` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-CE-E`
+- **Arquivos afetados:** `canone/`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e gatilhos, continuidades e glossário
+  - [x] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+- **Testes obrigatórios:**
+  - [x] `tests/ce/franquias-aprofundamento.test.js › CE-E12 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e gatilhos, continuidades e glossário`
+- **Riscos:**
+  - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
+- **Migração:** —
+- **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
+- **Evidências:**
+  - [x] teste: `tests/ce/franquias-aprofundamento.test.js › CE-E12 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e gatilhos, continuidades e glossário` (2026-12-29)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - aprofundamento de golden-boy: todas as obras como continuidades, nível B completo; elenco mínimo ajustado ao que as fontes nomeiam
+- **programa:** CE
+- **refPrompt:** E12
+- **origem:** pedido
+- **onda:** 3
+- **legado:** []
+
+### [x] CE-E13 · Aprofundar Keijo!!!!!!!!: personagens nomeados, eventos por arco, continuidades secundárias e glossário
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `CE-E13`
+- **Tipo:** macrotarefa
+- **Fase:** CE-E
+- **Tarefa-mãe:** —
+- **Categoria:** Franquias novas: aprofundamento
+- **Prioridade:** P2
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 4
+- **Descrição:** Franquias novas: aprofundamento: Aprofundar Keijo!!!!!!!!: personagens nomeados, eventos por arco, continuidades secundárias e glossário. Aceite mínimo: cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e gatilhos, continuidades e glossário.
+- **Dependências:** `CE-D13` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-CE-E`
+- **Arquivos afetados:** `canone/`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e gatilhos, continuidades e glossário
+  - [x] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+- **Testes obrigatórios:**
+  - [x] `tests/ce/franquias-aprofundamento.test.js › CE-E13 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e gatilhos, continuidades e glossário`
+- **Riscos:**
+  - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
+- **Migração:** —
+- **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
+- **Evidências:**
+  - [x] teste: `tests/ce/franquias-aprofundamento.test.js › CE-E13 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e gatilhos, continuidades e glossário` (2026-12-29)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - aprofundamento de keijo: todas as obras como continuidades, nível B completo; elenco mínimo ajustado ao que as fontes nomeiam
+- **programa:** CE
+- **refPrompt:** E13
+- **origem:** pedido
+- **onda:** 3
+- **legado:** []
+
+### [x] CE-E14 · Aprofundar Hundred: personagens nomeados, eventos por arco, continuidades secundárias e glossário
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `CE-E14`
+- **Tipo:** macrotarefa
+- **Fase:** CE-E
+- **Tarefa-mãe:** —
+- **Categoria:** Franquias novas: aprofundamento
+- **Prioridade:** P2
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 4
+- **Descrição:** Franquias novas: aprofundamento: Aprofundar Hundred: personagens nomeados, eventos por arco, continuidades secundárias e glossário. Aceite mínimo: cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e gatilhos, continuidades e glossário.
+- **Dependências:** `CE-D14` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-CE-E`
+- **Arquivos afetados:** `canone/`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e gatilhos, continuidades e glossário
+  - [x] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+- **Testes obrigatórios:**
+  - [x] `tests/ce/franquias-aprofundamento.test.js › CE-E14 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e gatilhos, continuidades e glossário`
+- **Riscos:**
+  - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
+- **Migração:** —
+- **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
+- **Evidências:**
+  - [x] teste: `tests/ce/franquias-aprofundamento.test.js › CE-E14 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e gatilhos, continuidades e glossário` (2026-12-29)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - aprofundamento de hundred: todas as obras como continuidades, nível B completo; elenco mínimo ajustado ao que as fontes nomeiam
+- **programa:** CE
+- **refPrompt:** E14
+- **origem:** pedido
+- **onda:** 3
+- **legado:** []
+
+### [x] CE-E15 · Aprofundar Maken-Ki!: personagens nomeados, eventos por arco, continuidades secundárias e glossário
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `CE-E15`
+- **Tipo:** macrotarefa
+- **Fase:** CE-E
+- **Tarefa-mãe:** —
+- **Categoria:** Franquias novas: aprofundamento
+- **Prioridade:** P2
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 4
+- **Descrição:** Franquias novas: aprofundamento: Aprofundar Maken-Ki!: personagens nomeados, eventos por arco, continuidades secundárias e glossário. Aceite mínimo: cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e gatilhos, continuidades e glossário.
+- **Dependências:** `CE-D15` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-CE-E`
+- **Arquivos afetados:** `canone/`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e gatilhos, continuidades e glossário
+  - [x] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+- **Testes obrigatórios:**
+  - [x] `tests/ce/franquias-aprofundamento.test.js › CE-E15 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e gatilhos, continuidades e glossário`
+- **Riscos:**
+  - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
+- **Migração:** —
+- **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
+- **Evidências:**
+  - [x] teste: `tests/ce/franquias-aprofundamento.test.js › CE-E15 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e gatilhos, continuidades e glossário` (2026-12-29)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - aprofundamento de maken-ki: todas as obras como continuidades, nível B completo; elenco mínimo ajustado ao que as fontes nomeiam
+- **programa:** CE
+- **refPrompt:** E15
+- **origem:** pedido
+- **onda:** 3
+- **legado:** []
+
+### [x] CE-E16 · Aprofundar Love Hina: personagens nomeados, eventos por arco, continuidades secundárias e glossário
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `CE-E16`
+- **Tipo:** macrotarefa
+- **Fase:** CE-E
+- **Tarefa-mãe:** —
+- **Categoria:** Franquias novas: aprofundamento
+- **Prioridade:** P2
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 4
+- **Descrição:** Franquias novas: aprofundamento: Aprofundar Love Hina: personagens nomeados, eventos por arco, continuidades secundárias e glossário. Aceite mínimo: cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e gatilhos, continuidades e glossário.
+- **Dependências:** `CE-D16` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-CE-E`
+- **Arquivos afetados:** `canone/`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e gatilhos, continuidades e glossário
+  - [x] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+- **Testes obrigatórios:**
+  - [x] `tests/ce/franquias-aprofundamento.test.js › CE-E16 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e gatilhos, continuidades e glossário`
+- **Riscos:**
+  - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
+- **Migração:** —
+- **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
+- **Evidências:**
+  - [x] teste: `tests/ce/franquias-aprofundamento.test.js › CE-E16 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e gatilhos, continuidades e glossário` (2026-12-29)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - aprofundamento de love-hina: todas as obras como continuidades, nível B completo; elenco mínimo ajustado ao que as fontes nomeiam
+- **programa:** CE
+- **refPrompt:** E16
+- **origem:** pedido
+- **onda:** 3
+- **legado:** []
+
+### [x] CE-E17 · Aprofundar Kämpfer: personagens nomeados, eventos por arco, continuidades secundárias e glossário
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `CE-E17`
+- **Tipo:** macrotarefa
+- **Fase:** CE-E
+- **Tarefa-mãe:** —
+- **Categoria:** Franquias novas: aprofundamento
+- **Prioridade:** P2
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 4
+- **Descrição:** Franquias novas: aprofundamento: Aprofundar Kämpfer: personagens nomeados, eventos por arco, continuidades secundárias e glossário. Aceite mínimo: cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e gatilhos, continuidades e glossário.
+- **Dependências:** `CE-D17` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-CE-E`
+- **Arquivos afetados:** `canone/`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e gatilhos, continuidades e glossário
+  - [x] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+- **Testes obrigatórios:**
+  - [x] `tests/ce/franquias-aprofundamento.test.js › CE-E17 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e gatilhos, continuidades e glossário`
+- **Riscos:**
+  - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
+- **Migração:** —
+- **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
+- **Evidências:**
+  - [x] teste: `tests/ce/franquias-aprofundamento.test.js › CE-E17 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e gatilhos, continuidades e glossário` (2026-12-29)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - aprofundamento de kampfer: todas as obras como continuidades, nível B completo; elenco mínimo ajustado ao que as fontes nomeiam
+- **programa:** CE
+- **refPrompt:** E17
+- **origem:** pedido
+- **onda:** 3
+- **legado:** []
+
+### [x] CE-E18 · Aprofundar Killing Bites: personagens nomeados, eventos por arco, continuidades secundárias e glossário
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `CE-E18`
+- **Tipo:** macrotarefa
+- **Fase:** CE-E
+- **Tarefa-mãe:** —
+- **Categoria:** Franquias novas: aprofundamento
+- **Prioridade:** P2
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 4
+- **Descrição:** Franquias novas: aprofundamento: Aprofundar Killing Bites: personagens nomeados, eventos por arco, continuidades secundárias e glossário. Aceite mínimo: cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e gatilhos, continuidades e glossário.
+- **Dependências:** `CE-D18` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-CE-E`
+- **Arquivos afetados:** `canone/`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e gatilhos, continuidades e glossário
+  - [x] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+- **Testes obrigatórios:**
+  - [x] `tests/ce/franquias-aprofundamento.test.js › CE-E18 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e gatilhos, continuidades e glossário`
+- **Riscos:**
+  - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
+- **Migração:** —
+- **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
+- **Evidências:**
+  - [x] teste: `tests/ce/franquias-aprofundamento.test.js › CE-E18 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e gatilhos, continuidades e glossário` (2026-12-29)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - aprofundamento de killing-bites: todas as obras como continuidades, nível B completo; elenco mínimo ajustado ao que as fontes nomeiam
+- **programa:** CE
+- **refPrompt:** E18
+- **origem:** pedido
+- **onda:** 3
+- **legado:** []
+
+### [x] CE-E19 · Aprofundar Tenjou Tenge: personagens nomeados, eventos por arco, continuidades secundárias e glossário
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `CE-E19`
+- **Tipo:** macrotarefa
+- **Fase:** CE-E
+- **Tarefa-mãe:** —
+- **Categoria:** Franquias novas: aprofundamento
+- **Prioridade:** P2
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 4
+- **Descrição:** Franquias novas: aprofundamento: Aprofundar Tenjou Tenge: personagens nomeados, eventos por arco, continuidades secundárias e glossário. Aceite mínimo: cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e gatilhos, continuidades e glossário.
+- **Dependências:** `CE-D19` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-CE-E`
+- **Arquivos afetados:** `canone/`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e gatilhos, continuidades e glossário
+  - [x] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+- **Testes obrigatórios:**
+  - [x] `tests/ce/franquias-aprofundamento.test.js › CE-E19 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e gatilhos, continuidades e glossário`
+- **Riscos:**
+  - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
+- **Migração:** —
+- **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
+- **Evidências:**
+  - [x] teste: `tests/ce/franquias-aprofundamento.test.js › CE-E19 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e gatilhos, continuidades e glossário` (2026-12-29)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - aprofundamento de tenjou-tenge: todas as obras como continuidades, nível B completo; elenco mínimo ajustado ao que as fontes nomeiam
+- **programa:** CE
+- **refPrompt:** E19
+- **origem:** pedido
+- **onda:** 3
+- **legado:** []
+
+### [x] CE-E20 · Aprofundar Hyakka Ryouran (Samurai Girls e Samurai After): personagens nomeados, eventos por arco, continuidades secundárias e glossário
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `CE-E20`
+- **Tipo:** macrotarefa
+- **Fase:** CE-E
+- **Tarefa-mãe:** —
+- **Categoria:** Franquias novas: aprofundamento
+- **Prioridade:** P2
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 4
+- **Descrição:** Franquias novas: aprofundamento: Aprofundar Hyakka Ryouran (Samurai Girls e Samurai After): personagens nomeados, eventos por arco, continuidades secundárias e glossário. Aceite mínimo: cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e gatilhos, continuidades e glossário.
+- **Dependências:** `CE-D20` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-CE-E`
+- **Arquivos afetados:** `canone/`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e gatilhos, continuidades e glossário
+  - [x] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+- **Testes obrigatórios:**
+  - [x] `tests/ce/franquias-aprofundamento.test.js › CE-E20 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e gatilhos, continuidades e glossário`
+- **Riscos:**
+  - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
+- **Migração:** —
+- **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
+- **Evidências:**
+  - [x] teste: `tests/ce/franquias-aprofundamento.test.js › CE-E20 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e gatilhos, continuidades e glossário` (2026-12-29)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - aprofundamento de hyakka-ryouran: todas as obras como continuidades, nível B completo; elenco mínimo ajustado ao que as fontes nomeiam
+- **programa:** CE
+- **refPrompt:** E20
+- **origem:** pedido
+- **onda:** 3
+- **legado:** []
+
+### [x] CE-E21 · Aprofundar Ikkitousen: personagens nomeados, eventos por arco, continuidades secundárias e glossário
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `CE-E21`
+- **Tipo:** macrotarefa
+- **Fase:** CE-E
+- **Tarefa-mãe:** —
+- **Categoria:** Franquias novas: aprofundamento
+- **Prioridade:** P2
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 4
+- **Descrição:** Franquias novas: aprofundamento: Aprofundar Ikkitousen: personagens nomeados, eventos por arco, continuidades secundárias e glossário. Aceite mínimo: cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e gatilhos, continuidades e glossário.
+- **Dependências:** `CE-D21` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-CE-E`
+- **Arquivos afetados:** `canone/`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e gatilhos, continuidades e glossário
+  - [x] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+- **Testes obrigatórios:**
+  - [x] `tests/ce/franquias-aprofundamento.test.js › CE-E21 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e gatilhos, continuidades e glossário`
+- **Riscos:**
+  - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
+- **Migração:** —
+- **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
+- **Evidências:**
+  - [x] teste: `tests/ce/franquias-aprofundamento.test.js › CE-E21 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e gatilhos, continuidades e glossário` (2026-12-29)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - aprofundamento de ikkitousen: todas as obras como continuidades, nível B completo; elenco mínimo ajustado ao que as fontes nomeiam
+- **programa:** CE
+- **refPrompt:** E21
+- **origem:** pedido
+- **onda:** 3
+- **legado:** []
+
+### [x] CE-E22 · Aprofundar Eiyuu Kyoushitsu (Classroom for Heroes): personagens nomeados, eventos por arco, continuidades secundárias e glossário
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `CE-E22`
+- **Tipo:** macrotarefa
+- **Fase:** CE-E
+- **Tarefa-mãe:** —
+- **Categoria:** Franquias novas: aprofundamento
+- **Prioridade:** P2
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 4
+- **Descrição:** Franquias novas: aprofundamento: Aprofundar Eiyuu Kyoushitsu (Classroom for Heroes): personagens nomeados, eventos por arco, continuidades secundárias e glossário. Aceite mínimo: cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e gatilhos, continuidades e glossário.
+- **Dependências:** `CE-D22` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-CE-E`
+- **Arquivos afetados:** `canone/`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e gatilhos, continuidades e glossário
+  - [x] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+- **Testes obrigatórios:**
+  - [x] `tests/ce/franquias-aprofundamento.test.js › CE-E22 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e gatilhos, continuidades e glossário`
+- **Riscos:**
+  - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
+- **Migração:** —
+- **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
+- **Evidências:**
+  - [x] teste: `tests/ce/franquias-aprofundamento.test.js › CE-E22 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e gatilhos, continuidades e glossário` (2026-12-29)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - aprofundamento de eiyuu-kyoushitsu: todas as obras como continuidades, nível B completo; elenco mínimo ajustado ao que as fontes nomeiam
+- **programa:** CE
+- **refPrompt:** E22
+- **origem:** pedido
+- **onda:** 3
+- **legado:** []
+
+### [x] CE-E23 · Aprofundar Kekkon Yubiwa Monogatari (Tales of Wedding Rings): personagens nomeados, eventos por arco, continuidades secundárias e glossário
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `CE-E23`
+- **Tipo:** macrotarefa
+- **Fase:** CE-E
+- **Tarefa-mãe:** —
+- **Categoria:** Franquias novas: aprofundamento
+- **Prioridade:** P2
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 4
+- **Descrição:** Franquias novas: aprofundamento: Aprofundar Kekkon Yubiwa Monogatari (Tales of Wedding Rings): personagens nomeados, eventos por arco, continuidades secundárias e glossário. Aceite mínimo: cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e gatilhos, continuidades e glossário.
+- **Dependências:** `CE-D23` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-CE-E`
+- **Arquivos afetados:** `canone/`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e gatilhos, continuidades e glossário
+  - [x] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+- **Testes obrigatórios:**
+  - [x] `tests/ce/franquias-aprofundamento.test.js › CE-E23 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e gatilhos, continuidades e glossário`
+- **Riscos:**
+  - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
+- **Migração:** —
+- **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
+- **Evidências:**
+  - [x] teste: `tests/ce/franquias-aprofundamento.test.js › CE-E23 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e gatilhos, continuidades e glossário` (2026-12-29)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - aprofundamento de kekkon-yubiwa-monogatari: todas as obras como continuidades, nível B completo; elenco mínimo ajustado ao que as fontes nomeiam
+- **programa:** CE
+- **refPrompt:** E23
+- **origem:** pedido
+- **onda:** 3
+- **legado:** []
+
+### [x] CE-E24 · Aprofundar Queen's Blade: personagens nomeados, eventos por arco, continuidades secundárias e glossário
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `CE-E24`
+- **Tipo:** macrotarefa
+- **Fase:** CE-E
+- **Tarefa-mãe:** —
+- **Categoria:** Franquias novas: aprofundamento
+- **Prioridade:** P2
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 4
+- **Descrição:** Franquias novas: aprofundamento: Aprofundar Queen's Blade: personagens nomeados, eventos por arco, continuidades secundárias e glossário. Aceite mínimo: cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e gatilhos, continuidades e glossário.
+- **Dependências:** `CE-D24` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-CE-E`
+- **Arquivos afetados:** `canone/`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e gatilhos, continuidades e glossário
+  - [x] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+- **Testes obrigatórios:**
+  - [x] `tests/ce/franquias-aprofundamento.test.js › CE-E24 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e gatilhos, continuidades e glossário`
+- **Riscos:**
+  - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
+- **Migração:** —
+- **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
+- **Evidências:**
+  - [x] teste: `tests/ce/franquias-aprofundamento.test.js › CE-E24 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e gatilhos, continuidades e glossário` (2026-12-29)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - aprofundamento de queens-blade: todas as obras como continuidades, nível B completo; elenco mínimo ajustado ao que as fontes nomeiam
+- **programa:** CE
+- **refPrompt:** E24
+- **origem:** pedido
+- **onda:** 3
+- **legado:** []
+
+### [x] CE-E25 · Aprofundar Bikini Warriors: personagens nomeados, eventos por arco, continuidades secundárias e glossário
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `CE-E25`
+- **Tipo:** macrotarefa
+- **Fase:** CE-E
+- **Tarefa-mãe:** —
+- **Categoria:** Franquias novas: aprofundamento
+- **Prioridade:** P2
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 4
+- **Descrição:** Franquias novas: aprofundamento: Aprofundar Bikini Warriors: personagens nomeados, eventos por arco, continuidades secundárias e glossário. Aceite mínimo: cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e gatilhos, continuidades e glossário.
+- **Dependências:** `CE-D25` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-CE-E`
+- **Arquivos afetados:** `canone/`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e gatilhos, continuidades e glossário
+  - [x] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+- **Testes obrigatórios:**
+  - [x] `tests/ce/franquias-aprofundamento.test.js › CE-E25 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e gatilhos, continuidades e glossário`
+- **Riscos:**
+  - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
+- **Migração:** —
+- **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
+- **Evidências:**
+  - [x] teste: `tests/ce/franquias-aprofundamento.test.js › CE-E25 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e gatilhos, continuidades e glossário` (2026-12-29)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - aprofundamento de bikini-warriors: todas as obras como continuidades, nível B completo; elenco mínimo ajustado ao que as fontes nomeiam
+- **programa:** CE
+- **refPrompt:** E25
+- **origem:** pedido
+- **onda:** 3
+- **legado:** []
+
+### [x] CE-E26 · Aprofundar Manyuu Hikenchou: personagens nomeados, eventos por arco, continuidades secundárias e glossário
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `CE-E26`
+- **Tipo:** macrotarefa
+- **Fase:** CE-E
+- **Tarefa-mãe:** —
+- **Categoria:** Franquias novas: aprofundamento
+- **Prioridade:** P2
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 4
+- **Descrição:** Franquias novas: aprofundamento: Aprofundar Manyuu Hikenchou: personagens nomeados, eventos por arco, continuidades secundárias e glossário. Aceite mínimo: cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e gatilhos, continuidades e glossário.
+- **Dependências:** `CE-D26` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-CE-E`
+- **Arquivos afetados:** `canone/`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e gatilhos, continuidades e glossário
+  - [x] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+- **Testes obrigatórios:**
+  - [x] `tests/ce/franquias-aprofundamento.test.js › CE-E26 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e gatilhos, continuidades e glossário`
+- **Riscos:**
+  - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
+- **Migração:** —
+- **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
+- **Evidências:**
+  - [x] teste: `tests/ce/franquias-aprofundamento.test.js › CE-E26 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e gatilhos, continuidades e glossário` (2026-12-29)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - aprofundamento de manyuu-hikenchou: todas as obras como continuidades, nível B completo; elenco mínimo ajustado ao que as fontes nomeiam
+- **programa:** CE
+- **refPrompt:** E26
+- **origem:** pedido
+- **onda:** 3
+- **legado:** []
+
+### [x] CE-E27 · Aprofundar AIKa (e AIKa R-16): personagens nomeados, eventos por arco, continuidades secundárias e glossário
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `CE-E27`
+- **Tipo:** macrotarefa
+- **Fase:** CE-E
+- **Tarefa-mãe:** —
+- **Categoria:** Franquias novas: aprofundamento
+- **Prioridade:** P2
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 4
+- **Descrição:** Franquias novas: aprofundamento: Aprofundar AIKa (e AIKa R-16): personagens nomeados, eventos por arco, continuidades secundárias e glossário. Aceite mínimo: cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e gatilhos, continuidades e glossário.
+- **Dependências:** `CE-D27` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-CE-E`
+- **Arquivos afetados:** `canone/`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e gatilhos, continuidades e glossário
+  - [x] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+- **Testes obrigatórios:**
+  - [x] `tests/ce/franquias-aprofundamento.test.js › CE-E27 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e gatilhos, continuidades e glossário`
+- **Riscos:**
+  - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
+- **Migração:** —
+- **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
+- **Evidências:**
+  - [x] teste: `tests/ce/franquias-aprofundamento.test.js › CE-E27 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e gatilhos, continuidades e glossário` (2026-12-29)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - aprofundamento de aika: todas as obras como continuidades, nível B completo; elenco mínimo ajustado ao que as fontes nomeiam
+- **programa:** CE
+- **refPrompt:** E27
+- **origem:** pedido
+- **onda:** 3
+- **legado:** []
+
+### [x] CE-E28 · Aprofundar Shinmai Maou no Testament: personagens nomeados, eventos por arco, continuidades secundárias e glossário
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `CE-E28`
+- **Tipo:** macrotarefa
+- **Fase:** CE-E
+- **Tarefa-mãe:** —
+- **Categoria:** Franquias novas: aprofundamento
+- **Prioridade:** P2
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 4
+- **Descrição:** Franquias novas: aprofundamento: Aprofundar Shinmai Maou no Testament: personagens nomeados, eventos por arco, continuidades secundárias e glossário. Aceite mínimo: cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e gatilhos, continuidades e glossário.
+- **Dependências:** `CE-D28` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-CE-E`
+- **Arquivos afetados:** `canone/`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e gatilhos, continuidades e glossário
+  - [x] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+- **Testes obrigatórios:**
+  - [x] `tests/ce/franquias-aprofundamento.test.js › CE-E28 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e gatilhos, continuidades e glossário`
+- **Riscos:**
+  - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
+- **Migração:** —
+- **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
+- **Evidências:**
+  - [x] teste: `tests/ce/franquias-aprofundamento.test.js › CE-E28 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e gatilhos, continuidades e glossário` (2026-12-29)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - aprofundamento de shinmai-maou-no-testament: todas as obras como continuidades, nível B completo; elenco mínimo ajustado ao que as fontes nomeiam
+- **programa:** CE
+- **refPrompt:** E28
+- **origem:** pedido
+- **onda:** 3
+- **legado:** []
+
+### [x] CE-E29 · Aprofundar Triage X: personagens nomeados, eventos por arco, continuidades secundárias e glossário
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `CE-E29`
+- **Tipo:** macrotarefa
+- **Fase:** CE-E
+- **Tarefa-mãe:** —
+- **Categoria:** Franquias novas: aprofundamento
+- **Prioridade:** P2
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 4
+- **Descrição:** Franquias novas: aprofundamento: Aprofundar Triage X: personagens nomeados, eventos por arco, continuidades secundárias e glossário. Aceite mínimo: cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e gatilhos, continuidades e glossário.
+- **Dependências:** `CE-D29` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-CE-E`
+- **Arquivos afetados:** `canone/`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e gatilhos, continuidades e glossário
+  - [x] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+- **Testes obrigatórios:**
+  - [x] `tests/ce/franquias-aprofundamento.test.js › CE-E29 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e gatilhos, continuidades e glossário`
+- **Riscos:**
+  - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
+- **Migração:** —
+- **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
+- **Evidências:**
+  - [x] teste: `tests/ce/franquias-aprofundamento.test.js › CE-E29 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e gatilhos, continuidades e glossário` (2026-12-29)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - aprofundamento de triage-x: todas as obras como continuidades, nível B completo; elenco mínimo ajustado ao que as fontes nomeiam
+- **programa:** CE
+- **refPrompt:** E29
+- **origem:** pedido
+- **onda:** 3
+- **legado:** []
+
+### [x] CE-E30 · Aprofundar Hantsu x Trash: personagens nomeados, eventos por arco, continuidades secundárias e glossário
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `CE-E30`
+- **Tipo:** macrotarefa
+- **Fase:** CE-E
+- **Tarefa-mãe:** —
+- **Categoria:** Franquias novas: aprofundamento
+- **Prioridade:** P2
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 4
+- **Descrição:** Franquias novas: aprofundamento: Aprofundar Hantsu x Trash: personagens nomeados, eventos por arco, continuidades secundárias e glossário. Aceite mínimo: cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e gatilhos, continuidades e glossário.
+- **Dependências:** `CE-D30` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-CE-E`
+- **Arquivos afetados:** `canone/`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e gatilhos, continuidades e glossário
+  - [x] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+- **Testes obrigatórios:**
+  - [x] `tests/ce/franquias-aprofundamento.test.js › CE-E30 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e gatilhos, continuidades e glossário`
+- **Riscos:**
+  - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
+- **Migração:** —
+- **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
+- **Evidências:**
+  - [x] teste: `tests/ce/franquias-aprofundamento.test.js › CE-E30 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e gatilhos, continuidades e glossário` (2026-12-29)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - aprofundamento de hantsu-x-trash: todas as obras como continuidades, nível B completo; elenco mínimo ajustado ao que as fontes nomeiam
+- **programa:** CE
+- **refPrompt:** E30
+- **origem:** pedido
+- **onda:** 3
+- **legado:** []
+
+### [x] CE-E31 · Aprofundar Mouse: personagens nomeados, eventos por arco, continuidades secundárias e glossário
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `CE-E31`
+- **Tipo:** macrotarefa
+- **Fase:** CE-E
+- **Tarefa-mãe:** —
+- **Categoria:** Franquias novas: aprofundamento
+- **Prioridade:** P2
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 4
+- **Descrição:** Franquias novas: aprofundamento: Aprofundar Mouse: personagens nomeados, eventos por arco, continuidades secundárias e glossário. Aceite mínimo: cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e gatilhos, continuidades e glossário.
+- **Dependências:** `CE-D31` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-CE-E`
+- **Arquivos afetados:** `canone/`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e gatilhos, continuidades e glossário
+  - [x] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+- **Testes obrigatórios:**
+  - [x] `tests/ce/franquias-aprofundamento.test.js › CE-E31 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e gatilhos, continuidades e glossário`
+- **Riscos:**
+  - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
+- **Migração:** —
+- **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
+- **Evidências:**
+  - [x] teste: `tests/ce/franquias-aprofundamento.test.js › CE-E31 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e gatilhos, continuidades e glossário` (2026-12-29)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - aprofundamento de mouse: todas as obras como continuidades, nível B completo; elenco mínimo ajustado ao que as fontes nomeiam
+- **programa:** CE
+- **refPrompt:** E31
+- **origem:** pedido
+- **onda:** 3
+- **legado:** []
+
+### [x] CE-E32 · Aprofundar Princess Lover!: personagens nomeados, eventos por arco, continuidades secundárias e glossário
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `CE-E32`
+- **Tipo:** macrotarefa
+- **Fase:** CE-E
+- **Tarefa-mãe:** —
+- **Categoria:** Franquias novas: aprofundamento
+- **Prioridade:** P2
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 4
+- **Descrição:** Franquias novas: aprofundamento: Aprofundar Princess Lover!: personagens nomeados, eventos por arco, continuidades secundárias e glossário. Aceite mínimo: cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e gatilhos, continuidades e glossário.
+- **Dependências:** `CE-D32` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-CE-E`
+- **Arquivos afetados:** `canone/`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e gatilhos, continuidades e glossário
+  - [x] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+- **Testes obrigatórios:**
+  - [x] `tests/ce/franquias-aprofundamento.test.js › CE-E32 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e gatilhos, continuidades e glossário`
+- **Riscos:**
+  - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
+- **Migração:** —
+- **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
+- **Evidências:**
+  - [x] teste: `tests/ce/franquias-aprofundamento.test.js › CE-E32 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e gatilhos, continuidades e glossário` (2026-12-29)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - aprofundamento de princess-lover: todas as obras como continuidades, nível B completo; elenco mínimo ajustado ao que as fontes nomeiam
+- **programa:** CE
+- **refPrompt:** E32
+- **origem:** pedido
+- **onda:** 3
+- **legado:** []
+
+### [x] CE-E33 · Aprofundar Cutie Honey (Shin Cutie Honey): personagens nomeados, eventos por arco, continuidades secundárias e glossário
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `CE-E33`
+- **Tipo:** macrotarefa
+- **Fase:** CE-E
+- **Tarefa-mãe:** —
+- **Categoria:** Franquias novas: aprofundamento
+- **Prioridade:** P2
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 4
+- **Descrição:** Franquias novas: aprofundamento: Aprofundar Cutie Honey (Shin Cutie Honey): personagens nomeados, eventos por arco, continuidades secundárias e glossário. Aceite mínimo: cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e gatilhos, continuidades e glossário.
+- **Dependências:** `CE-D33` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-CE-E`
+- **Arquivos afetados:** `canone/`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e gatilhos, continuidades e glossário
+  - [x] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+- **Testes obrigatórios:**
+  - [x] `tests/ce/franquias-aprofundamento.test.js › CE-E33 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e gatilhos, continuidades e glossário`
+- **Riscos:**
+  - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
+- **Migração:** —
+- **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
+- **Evidências:**
+  - [x] teste: `tests/ce/franquias-aprofundamento.test.js › CE-E33 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e gatilhos, continuidades e glossário` (2026-12-29)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - aprofundamento de cutie-honey: todas as obras como continuidades, nível B completo; elenco mínimo ajustado ao que as fontes nomeiam
+- **programa:** CE
+- **refPrompt:** E33
+- **origem:** pedido
+- **onda:** 3
+- **legado:** []
+
+### [x] CE-E34 · Aprofundar Burn Up!: personagens nomeados, eventos por arco, continuidades secundárias e glossário
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `CE-E34`
+- **Tipo:** macrotarefa
+- **Fase:** CE-E
+- **Tarefa-mãe:** —
+- **Categoria:** Franquias novas: aprofundamento
+- **Prioridade:** P2
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 4
+- **Descrição:** Franquias novas: aprofundamento: Aprofundar Burn Up!: personagens nomeados, eventos por arco, continuidades secundárias e glossário. Aceite mínimo: cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e gatilhos, continuidades e glossário.
+- **Dependências:** `CE-D34` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-CE-E`
+- **Arquivos afetados:** `canone/`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e gatilhos, continuidades e glossário
+  - [x] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+- **Testes obrigatórios:**
+  - [x] `tests/ce/franquias-aprofundamento.test.js › CE-E34 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e gatilhos, continuidades e glossário`
+- **Riscos:**
+  - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
+- **Migração:** —
+- **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
+- **Evidências:**
+  - [x] teste: `tests/ce/franquias-aprofundamento.test.js › CE-E34 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e gatilhos, continuidades e glossário` (2026-12-29)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - aprofundamento de burn-up: todas as obras como continuidades, nível B completo; elenco mínimo ajustado ao que as fontes nomeiam
+- **programa:** CE
+- **refPrompt:** E34
+- **origem:** pedido
+- **onda:** 3
+- **legado:** []
+
+### [x] CE-E35 · Aprofundar 1+2=Paradise: personagens nomeados, eventos por arco, continuidades secundárias e glossário
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `CE-E35`
+- **Tipo:** macrotarefa
+- **Fase:** CE-E
+- **Tarefa-mãe:** —
+- **Categoria:** Franquias novas: aprofundamento
+- **Prioridade:** P2
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 4
+- **Descrição:** Franquias novas: aprofundamento: Aprofundar 1+2=Paradise: personagens nomeados, eventos por arco, continuidades secundárias e glossário. Aceite mínimo: cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e gatilhos, continuidades e glossário.
+- **Dependências:** `CE-D35` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-CE-E`
+- **Arquivos afetados:** `canone/`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e gatilhos, continuidades e glossário
+  - [x] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+- **Testes obrigatórios:**
+  - [x] `tests/ce/franquias-aprofundamento.test.js › CE-E35 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e gatilhos, continuidades e glossário`
+- **Riscos:**
+  - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
+- **Migração:** —
+- **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
+- **Evidências:**
+  - [x] teste: `tests/ce/franquias-aprofundamento.test.js › CE-E35 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e gatilhos, continuidades e glossário` (2026-12-29)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - aprofundamento de 1-2-paradise: todas as obras como continuidades, nível B completo; elenco mínimo ajustado ao que as fontes nomeiam
+- **programa:** CE
+- **refPrompt:** E35
+- **origem:** pedido
+- **onda:** 3
+- **legado:** []
+
+### [x] CE-E36 · Aprofundar Kakutou Bijin Wulong: personagens nomeados, eventos por arco, continuidades secundárias e glossário
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `CE-E36`
+- **Tipo:** macrotarefa
+- **Fase:** CE-E
+- **Tarefa-mãe:** —
+- **Categoria:** Franquias novas: aprofundamento
+- **Prioridade:** P2
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 4
+- **Descrição:** Franquias novas: aprofundamento: Aprofundar Kakutou Bijin Wulong: personagens nomeados, eventos por arco, continuidades secundárias e glossário. Aceite mínimo: cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e gatilhos, continuidades e glossário.
+- **Dependências:** `CE-D36` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-CE-E`
+- **Arquivos afetados:** `canone/`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e gatilhos, continuidades e glossário
+  - [x] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+- **Testes obrigatórios:**
+  - [x] `tests/ce/franquias-aprofundamento.test.js › CE-E36 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e gatilhos, continuidades e glossário`
+- **Riscos:**
+  - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
+- **Migração:** —
+- **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
+- **Evidências:**
+  - [x] teste: `tests/ce/franquias-aprofundamento.test.js › CE-E36 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e gatilhos, continuidades e glossário` (2026-12-29)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - aprofundamento de kakutou-bijin-wulong: todas as obras como continuidades, nível B completo; elenco mínimo ajustado ao que as fontes nomeiam
+- **programa:** CE
+- **refPrompt:** E36
+- **origem:** pedido
+- **onda:** 3
+- **legado:** []
+
+
+## Fase CE-F
+
+**CE-F** — 2 de 2 tarefas concluídas.
+
+### [x] CE-F01 · Catálogo de mídias das 46 entradas: cada obra com tipo, anos e continuidade, e as entradas excluídas com o motivo
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `CE-F01`
+- **Tipo:** macrotarefa
+- **Fase:** CE-F
+- **Tarefa-mãe:** —
+- **Categoria:** Catálogos pedidos
+- **Prioridade:** P1
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 3
+- **Descrição:** Catálogos pedidos: Catálogo de mídias das 46 entradas: cada obra com tipo, anos e continuidade, e as entradas excluídas com o motivo. Aceite mínimo: catálogo cobre as 46 entradas; nenhuma obra sem continuidade; cada exclusão com motivo.
+- **Dependências:** `CE-D01` (concluída), `CE-D02` (concluída), `CE-D03` (concluída), `CE-D04` (concluída), `CE-D05` (concluída), `CE-D06` (concluída), `CE-D07` (concluída), `CE-D08` (concluída), `CE-D09` (concluída), `CE-D10` (concluída), `CE-D11` (concluída), `CE-D12` (concluída), `CE-D13` (concluída), `CE-D14` (concluída), `CE-D15` (concluída), `CE-D16` (concluída), `CE-D17` (concluída), `CE-D18` (concluída), `CE-D19` (concluída), `CE-D20` (concluída), `CE-D21` (concluída), `CE-D22` (concluída), `CE-D23` (concluída), `CE-D24` (concluída), `CE-D25` (concluída), `CE-D26` (concluída), `CE-D27` (concluída), `CE-D28` (concluída), `CE-D29` (concluída), `CE-D30` (concluída), `CE-D31` (concluída), `CE-D32` (concluída), `CE-D33` (concluída), `CE-D34` (concluída), `CE-D35` (concluída), `CE-D36` (concluída), `CE-M01` (concluída), `CE-M02` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-CE-F`, `REQ-CE-CR-03`
+- **Arquivos afetados:** `canone/`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] catálogo cobre as 46 entradas; nenhuma obra sem continuidade; cada exclusão com motivo
+  - [x] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+- **Testes obrigatórios:**
+  - [x] `tests/ce/catalogos.test.js › CE-F01 catálogo cobre as 46 entradas; nenhuma obra sem continuidade; cada exclusão com motivo`
+- **Riscos:**
+  - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
+- **Migração:** —
+- **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
+- **Evidências:**
+  - [x] teste: `tests/ce/catalogos.test.js › CE-F01 catálogo cobre as 46 entradas; nenhuma obra sem continuidade; cada exclusão com motivo` (2026-12-29)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - tools/canone/gerar-catalogos-ce.mjs gera canone/catalogos-ce/midias.json com as 46 entradas: obras com continuidade e as cinco exclusões com o motivo
+- **programa:** CE
+- **refPrompt:** F01
+- **origem:** pedido
+- **onda:** 3
+- **legado:** []
+
+### [x] CE-F02 · Catálogo dos sistemas de poder das franquias novas, ligado às regras do mundo
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `CE-F02`
+- **Tipo:** macrotarefa
+- **Fase:** CE-F
+- **Tarefa-mãe:** —
+- **Categoria:** Catálogos pedidos
+- **Prioridade:** P2
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 3
+- **Descrição:** Catálogos pedidos: Catálogo dos sistemas de poder das franquias novas, ligado às regras do mundo. Aceite mínimo: cada sistema com níveis ou tipos e fonte, ligado à regra fonte-do-poder.
+- **Dependências:** `CE-D01` (concluída), `CE-D02` (concluída), `CE-D03` (concluída), `CE-D04` (concluída), `CE-D05` (concluída), `CE-D06` (concluída), `CE-D07` (concluída), `CE-D08` (concluída), `CE-D09` (concluída), `CE-D10` (concluída), `CE-D11` (concluída), `CE-D12` (concluída), `CE-D13` (concluída), `CE-D14` (concluída), `CE-D15` (concluída), `CE-D16` (concluída), `CE-D17` (concluída), `CE-D18` (concluída), `CE-D19` (concluída), `CE-D20` (concluída), `CE-D21` (concluída), `CE-D22` (concluída), `CE-D23` (concluída), `CE-D24` (concluída), `CE-D25` (concluída), `CE-D26` (concluída), `CE-D27` (concluída), `CE-D28` (concluída), `CE-D29` (concluída), `CE-D30` (concluída), `CE-D31` (concluída), `CE-D32` (concluída), `CE-D33` (concluída), `CE-D34` (concluída), `CE-D35` (concluída), `CE-D36` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-CE-F`
+- **Arquivos afetados:** `canone/`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] cada sistema com níveis ou tipos e fonte, ligado à regra fonte-do-poder
+  - [x] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+- **Testes obrigatórios:**
+  - [x] `tests/ce/catalogos.test.js › CE-F02 cada sistema com níveis ou tipos e fonte, ligado à regra fonte-do-poder`
+- **Riscos:**
+  - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
+- **Migração:** —
+- **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
+- **Evidências:**
+  - [x] teste: `tests/ce/catalogos.test.js › CE-F02 cada sistema com níveis ou tipos e fonte, ligado à regra fonte-do-poder` (2026-12-29)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - canone/catalogos-ce/sistemas.json com os sistemas das 36 franquias novas, tipos e fontes, ligados à regra fonte-do-poder
+- **programa:** CE
+- **refPrompt:** F02
+- **origem:** pedido
+- **onda:** 3
+- **legado:** []
+
+
+## Fase CE-G
+
+**CE-G** — 3 de 3 tarefas concluídas.
+
+### [x] CE-G01 · Matriz de compatibilidade ampliada às franquias novas, a partir das regras do mundo
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `CE-G01`
+- **Tipo:** macrotarefa
+- **Fase:** CE-G
+- **Tarefa-mãe:** —
+- **Categoria:** Crossover e geração com as franquias novas
+- **Prioridade:** P1
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 3
+- **Descrição:** Crossover e geração com as franquias novas: Matriz de compatibilidade ampliada às franquias novas, a partir das regras do mundo. Aceite mínimo: todo par de franquias tem regra (converter, enfraquecer ou proibir) com motivo tirado das regras do mundo.
+- **Dependências:** `CE-D01` (concluída), `CE-D02` (concluída), `CE-D03` (concluída), `CE-D04` (concluída), `CE-D05` (concluída), `CE-D06` (concluída), `CE-D07` (concluída), `CE-D08` (concluída), `CE-D09` (concluída), `CE-D10` (concluída), `CE-D11` (concluída), `CE-D12` (concluída), `CE-D13` (concluída), `CE-D14` (concluída), `CE-D15` (concluída), `CE-D16` (concluída), `CE-D17` (concluída), `CE-D18` (concluída), `CE-D19` (concluída), `CE-D20` (concluída), `CE-D21` (concluída), `CE-D22` (concluída), `CE-D23` (concluída), `CE-D24` (concluída), `CE-D25` (concluída), `CE-D26` (concluída), `CE-D27` (concluída), `CE-D28` (concluída), `CE-D29` (concluída), `CE-D30` (concluída), `CE-D31` (concluída), `CE-D32` (concluída), `CE-D33` (concluída), `CE-D34` (concluída), `CE-D35` (concluída), `CE-D36` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-CE-G`
+- **Arquivos afetados:** `engine/src/canone-compilar.js`, `engine/src/canone-crossover.js`, `canone/crossover`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] todo par de franquias tem regra (converter, enfraquecer ou proibir) com motivo tirado das regras do mundo
+  - [x] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+- **Testes obrigatórios:**
+  - [x] `tests/ce/crossover.test.js › CE-G01 todo par de franquias tem regra (converter, enfraquecer ou proibir) com motivo tirado das regras do mundo`
+- **Riscos:**
+  - pode mudar o texto gerado: atrás de opção até o A/B aprovar; textos de controle conferidos
+- **Migração:** —
+- **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
+- **Evidências:**
+  - [x] teste: `tests/ce/crossover.test.js › CE-G01 todo par de franquias tem regra (converter, enfraquecer ou proibir) com motivo tirado das regras do mundo` (2026-12-29)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - tools/canone/gerar-familias-ce.mjs: famílias das 36 franquias novas somadas às 111 do CD (familias-cd.json intacto) e matriz 147×146 com o motivo tirado das regras do mundo
+- **programa:** CE
+- **refPrompt:** G01
+- **origem:** pedido
+- **onda:** 3
+- **legado:** []
+
+### [x] CE-G02 · Gerar um capítulo de transmigração ou reencarnação em cada franquia nova
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `CE-G02`
+- **Tipo:** macrotarefa
+- **Fase:** CE-G
+- **Tarefa-mãe:** —
+- **Categoria:** Crossover e geração com as franquias novas
+- **Prioridade:** P1
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 3
+- **Descrição:** Crossover e geração com as franquias novas: Gerar um capítulo de transmigração ou reencarnação em cada franquia nova. Aceite mínimo: todas as franquias novas geram sem erro, respeitando os marcos do ponto de corte.
+- **Dependências:** `CE-D01` (concluída), `CE-D02` (concluída), `CE-D03` (concluída), `CE-D04` (concluída), `CE-D05` (concluída), `CE-D06` (concluída), `CE-D07` (concluída), `CE-D08` (concluída), `CE-D09` (concluída), `CE-D10` (concluída), `CE-D11` (concluída), `CE-D12` (concluída), `CE-D13` (concluída), `CE-D14` (concluída), `CE-D15` (concluída), `CE-D16` (concluída), `CE-D17` (concluída), `CE-D18` (concluída), `CE-D19` (concluída), `CE-D20` (concluída), `CE-D21` (concluída), `CE-D22` (concluída), `CE-D23` (concluída), `CE-D24` (concluída), `CE-D25` (concluída), `CE-D26` (concluída), `CE-D27` (concluída), `CE-D28` (concluída), `CE-D29` (concluída), `CE-D30` (concluída), `CE-D31` (concluída), `CE-D32` (concluída), `CE-D33` (concluída), `CE-D34` (concluída), `CE-D35` (concluída), `CE-D36` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-CE-G`
+- **Arquivos afetados:** `engine/src/canone-compilar.js`, `engine/src/canone-crossover.js`, `canone/crossover`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] todas as franquias novas geram sem erro, respeitando os marcos do ponto de corte
+  - [x] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+- **Testes obrigatórios:**
+  - [x] `tests/ce/crossover.test.js › CE-G02 todas as franquias novas geram sem erro, respeitando os marcos do ponto de corte`
+- **Riscos:**
+  - pode mudar o texto gerado: atrás de opção até o A/B aprovar; textos de controle conferidos
+- **Migração:** —
+- **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
+- **Evidências:**
+  - [x] teste: `tests/ce/crossover.test.js › CE-G02 todas as franquias novas geram sem erro, respeitando os marcos do ponto de corte` (2026-12-29)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - as 36 franquias novas geram um capítulo de transmigração ou reencarnação sem erro, com marcos depois do corte; a entrada de corpo de DxD passou para depois da volta de Issei
+- **programa:** CE
+- **refPrompt:** G02
+- **origem:** pedido
+- **onda:** 3
+- **legado:** []
+
+### [x] CE-G03 · Demonstração: um viajante atravessa Mahou Shoujo Lyrical Nanoha, Air Gear e Ikkitousen, com memória, inventário e poderes convertidos
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `CE-G03`
+- **Tipo:** macrotarefa
+- **Fase:** CE-G
+- **Tarefa-mãe:** —
+- **Categoria:** Crossover e geração com as franquias novas
+- **Prioridade:** P1
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 3
+- **Descrição:** Crossover e geração com as franquias novas: Demonstração: um viajante atravessa Mahou Shoujo Lyrical Nanoha, Air Gear e Ikkitousen, com memória, inventário e poderes convertidos. Aceite mínimo: obra de demonstração gerada com as conversões explicadas.
+- **Dependências:** `CE-G01` (concluída), `CE-G02` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-CE-G`
+- **Arquivos afetados:** `engine/src/canone-compilar.js`, `engine/src/canone-crossover.js`, `canone/crossover`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] obra de demonstração gerada com as conversões explicadas
+  - [x] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+- **Testes obrigatórios:**
+  - [x] `tests/ce/crossover.test.js › CE-G03 obra de demonstração gerada com as conversões explicadas`
+- **Riscos:**
+  - pode mudar o texto gerado: atrás de opção até o A/B aprovar; textos de controle conferidos
+- **Migração:** —
+- **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
+- **Evidências:**
+  - [x] teste: `tests/ce/crossover.test.js › CE-G03 obra de demonstração gerada com as conversões explicadas` (2026-12-29)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - tools/canone/demo-ce.mjs: Ren atravessa Nanoha, Air Gear e Ikkitousen; magia enfraquece em Air Gear e converte em Ikkitousen, com memória e inventário acumulados
+- **programa:** CE
+- **refPrompt:** G03
+- **origem:** pedido
+- **onda:** 4
+- **legado:** []
+
+
+## Fase CE-H
+
+**CE-H** — 5 de 5 tarefas concluídas.
+
+### [x] CE-H01 · Auditoria de amostra das franquias novas contra as fontes citadas, por revisores separados
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `CE-H01`
+- **Tipo:** macrotarefa
+- **Fase:** CE-H
+- **Tarefa-mãe:** —
+- **Categoria:** Verificação e entrega
+- **Prioridade:** P0
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 3
+- **Descrição:** Verificação e entrega: Auditoria de amostra das franquias novas contra as fontes citadas, por revisores separados. Aceite mínimo: amostra de cada franquia conferida; erros corrigidos e taxa registrada.
+- **Dependências:** `CE-E01` (concluída), `CE-E02` (concluída), `CE-E03` (concluída), `CE-E04` (concluída), `CE-E05` (concluída), `CE-E06` (concluída), `CE-E07` (concluída), `CE-E08` (concluída), `CE-E09` (concluída), `CE-E10` (concluída), `CE-E11` (concluída), `CE-E12` (concluída), `CE-E13` (concluída), `CE-E14` (concluída), `CE-E15` (concluída), `CE-E16` (concluída), `CE-E17` (concluída), `CE-E18` (concluída), `CE-E19` (concluída), `CE-E20` (concluída), `CE-E21` (concluída), `CE-E22` (concluída), `CE-E23` (concluída), `CE-E24` (concluída), `CE-E25` (concluída), `CE-E26` (concluída), `CE-E27` (concluída), `CE-E28` (concluída), `CE-E29` (concluída), `CE-E30` (concluída), `CE-E31` (concluída), `CE-E32` (concluída), `CE-E33` (concluída), `CE-E34` (concluída), `CE-E35` (concluída), `CE-E36` (concluída), `CE-F01` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-CE-H`, `REQ-CE-CR-04`
+- **Arquivos afetados:** `tools/canone`, `docs`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] amostra de cada franquia conferida; erros corrigidos e taxa registrada
+  - [x] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+- **Testes obrigatórios:**
+  - [x] `tests/ce/encerramento.test.js › CE-H01 amostra de cada franquia conferida; erros corrigidos e taxa registrada`
+- **Riscos:**
+  - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
+- **Migração:** —
+- **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
+- **Evidências:**
+  - [x] teste: `tests/ce/encerramento.test.js › CE-H01 amostra de cada franquia conferida; erros corrigidos e taxa registrada` (2026-12-29)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - 216 afirmações (2 por módulo em cada uma das 36 franquias) conferidas por revisores separados que abriram a fonte; 157 confirmadas (72,7%), 59 corrigidas, removidas, com fonte trocada ou reconferidas; Krystal saiu (é o nome verdadeiro de Hime) e fica registrada fora da amostra atual
+- **programa:** CE
+- **refPrompt:** H01
+- **origem:** pedido
+- **onda:** 4
+- **legado:** []
+
+### [x] CE-H02 · Consistência temporal e de estado em todas as franquias
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `CE-H02`
+- **Tipo:** macrotarefa
+- **Fase:** CE-H
+- **Tarefa-mãe:** —
+- **Categoria:** Verificação e entrega
+- **Prioridade:** P0
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 3
+- **Descrição:** Verificação e entrega: Consistência temporal e de estado em todas as franquias. Aceite mínimo: verificador sem contradição em todas as franquias.
+- **Dependências:** `CE-E01` (concluída), `CE-E02` (concluída), `CE-E03` (concluída), `CE-E04` (concluída), `CE-E05` (concluída), `CE-E06` (concluída), `CE-E07` (concluída), `CE-E08` (concluída), `CE-E09` (concluída), `CE-E10` (concluída), `CE-E11` (concluída), `CE-E12` (concluída), `CE-E13` (concluída), `CE-E14` (concluída), `CE-E15` (concluída), `CE-E16` (concluída), `CE-E17` (concluída), `CE-E18` (concluída), `CE-E19` (concluída), `CE-E20` (concluída), `CE-E21` (concluída), `CE-E22` (concluída), `CE-E23` (concluída), `CE-E24` (concluída), `CE-E25` (concluída), `CE-E26` (concluída), `CE-E27` (concluída), `CE-E28` (concluída), `CE-E29` (concluída), `CE-E30` (concluída), `CE-E31` (concluída), `CE-E32` (concluída), `CE-E33` (concluída), `CE-E34` (concluída), `CE-E35` (concluída), `CE-E36` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-CE-H`
+- **Arquivos afetados:** `tools/canone`, `docs`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] verificador sem contradição em todas as franquias
+  - [x] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+- **Testes obrigatórios:**
+  - [x] `tests/ce/encerramento.test.js › CE-H02 verificador sem contradição em todas as franquias`
+- **Riscos:**
+  - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
+- **Migração:** —
+- **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
+- **Evidências:**
+  - [x] teste: `tests/ce/encerramento.test.js › CE-H02 verificador sem contradição em todas as franquias` (2026-12-29)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - verificador de consistência sem contradição nas 147 franquias; a idade de 400 anos lida no traço de Sorata (Mouse) foi reescrita
+- **programa:** CE
+- **refPrompt:** H02
+- **origem:** pedido
+- **onda:** 4
+- **legado:** []
+
+### [x] CE-H03 · Relatório final de cobertura das franquias novas e revisadas, com as lacunas
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `CE-H03`
+- **Tipo:** macrotarefa
+- **Fase:** CE-H
+- **Tarefa-mãe:** —
+- **Categoria:** Verificação e entrega
+- **Prioridade:** P0
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 3
+- **Descrição:** Verificação e entrega: Relatório final de cobertura das franquias novas e revisadas, com as lacunas. Aceite mínimo: relatório gerado pelos dados, sem número escrito à mão.
+- **Dependências:** `CE-E01` (concluída), `CE-E02` (concluída), `CE-E03` (concluída), `CE-E04` (concluída), `CE-E05` (concluída), `CE-E06` (concluída), `CE-E07` (concluída), `CE-E08` (concluída), `CE-E09` (concluída), `CE-E10` (concluída), `CE-E11` (concluída), `CE-E12` (concluída), `CE-E13` (concluída), `CE-E14` (concluída), `CE-E15` (concluída), `CE-E16` (concluída), `CE-E17` (concluída), `CE-E18` (concluída), `CE-E19` (concluída), `CE-E20` (concluída), `CE-E21` (concluída), `CE-E22` (concluída), `CE-E23` (concluída), `CE-E24` (concluída), `CE-E25` (concluída), `CE-E26` (concluída), `CE-E27` (concluída), `CE-E28` (concluída), `CE-E29` (concluída), `CE-E30` (concluída), `CE-E31` (concluída), `CE-E32` (concluída), `CE-E33` (concluída), `CE-E34` (concluída), `CE-E35` (concluída), `CE-E36` (concluída), `CE-F01` (concluída), `CE-F02` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-CE-H`
+- **Arquivos afetados:** `tools/canone`, `docs`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] relatório gerado pelos dados, sem número escrito à mão
+  - [x] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+- **Testes obrigatórios:**
+  - [x] `tests/ce/encerramento.test.js › CE-H03 relatório gerado pelos dados, sem número escrito à mão`
+- **Riscos:**
+  - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
+- **Migração:** —
+- **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
+- **Evidências:**
+  - [x] teste: `tests/ce/encerramento.test.js › CE-H03 relatório gerado pelos dados, sem número escrito à mão` (2026-12-29)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - relatório final do programa com triagem dos 46 títulos (38 franquias distintas, 36 novas, 2 já trabalhadas, 5 exclusões), taxa de auditoria e três fontes por franquia
+- **programa:** CE
+- **refPrompt:** H03
+- **origem:** pedido
+- **onda:** 4
+- **legado:** []
+
+### [x] CE-H04 · Manual do autor atualizado: obras ecchi, exclusões e franquias de mídia curta
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `CE-H04`
+- **Tipo:** macrotarefa
+- **Fase:** CE-H
+- **Tarefa-mãe:** —
+- **Categoria:** Verificação e entrega
+- **Prioridade:** P1
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 3
+- **Descrição:** Verificação e entrega: Manual do autor atualizado: obras ecchi, exclusões e franquias de mídia curta. Aceite mínimo: manual com exemplo que roda em uma franquia nova.
+- **Dependências:** `CE-G03` (concluída), `CE-H03` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-CE-H`
+- **Arquivos afetados:** `tools/canone`, `docs`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] manual com exemplo que roda em uma franquia nova
+  - [x] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+- **Testes obrigatórios:**
+  - [x] `tests/ce/encerramento.test.js › CE-H04 manual com exemplo que roda em uma franquia nova`
+- **Riscos:**
+  - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
+- **Migração:** —
+- **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
+- **Evidências:**
+  - [x] teste: `tests/ce/encerramento.test.js › CE-H04 manual com exemplo que roda em uma franquia nova` (2026-12-29)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - seção 15 do manual (obras ecchi, exclusões e mídia curta) e exemplos/canone/manual-autor-ce.mjs, que roda em Nanoha e leva a viajante a Love Hina
+- **programa:** CE
+- **refPrompt:** H04
+- **origem:** pedido
+- **onda:** 5
+- **legado:** []
+
+### [x] CE-H05 · Encerrar o programa CE: IDs, dependências e evidências reconciliados, nenhuma afirmação sem fonte
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `CE-H05`
+- **Tipo:** macrotarefa
+- **Fase:** CE-H
+- **Tarefa-mãe:** —
+- **Categoria:** Verificação e entrega
+- **Prioridade:** P0
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 3
+- **Descrição:** Verificação e entrega: Encerrar o programa CE: IDs, dependências e evidências reconciliados, nenhuma afirmação sem fonte. Aceite mínimo: teste de encerramento passa.
+- **Dependências:** `CE-H01` (concluída), `CE-H02` (concluída), `CE-H03` (concluída), `CE-H04` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-CE-H`, `REQ-CE-CR-04`
+- **Arquivos afetados:** `tools/canone`, `docs`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] teste de encerramento passa
+  - [x] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+- **Testes obrigatórios:**
+  - [x] `tests/ce/encerramento.test.js › CE-H05 teste de encerramento passa`
+- **Riscos:**
+  - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
+- **Migração:** —
+- **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
+- **Evidências:**
+  - [x] teste: `tests/ce/encerramento.test.js › CE-H05 teste de encerramento passa` (2026-12-29)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - teste de encerramento confere as 85 tarefas do programa concluídas
+- **programa:** CE
+- **refPrompt:** H05
+- **origem:** pedido
+- **onda:** 6
+- **legado:** []
+
+
+## Fase CE-M
+
+**CE-M** — 2 de 2 tarefas concluídas.
+
+### [x] CE-M01 · Revisar highschool-of-the-dead: todas as mídias como continuidades, pelo menos três fontes e as 12 regras do mundo
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `CE-M01`
+- **Tipo:** macrotarefa
+- **Fase:** CE-M
+- **Tarefa-mãe:** —
+- **Categoria:** Revisão das franquias existentes
+- **Prioridade:** P2
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 3
+- **Descrição:** Revisão das franquias existentes: Revisar highschool-of-the-dead: todas as mídias como continuidades, pelo menos três fontes e as 12 regras do mundo. Aceite mínimo: toda obra conhecida registrada como continuidade com eventos ou sem divergência registrada; três ou mais fontes; nível R.
+- **Dependências:** `CE-A01` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-CE-M`, `REQ-CE-CR-03`
+- **Arquivos afetados:** `canone/`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] toda obra conhecida registrada como continuidade com eventos ou sem divergência registrada; três ou mais fontes; nível R
+  - [x] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+- **Testes obrigatórios:**
+  - [x] `tests/ce/revisao.test.js › CE-M01 toda obra conhecida registrada como continuidade com eventos ou sem divergência registrada; três ou mais fontes; nível R`
+- **Riscos:**
+  - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
+- **Migração:** —
+- **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
+- **Evidências:**
+  - [x] teste: `tests/ce/revisao.test.js › CE-M01 toda obra conhecida registrada como continuidade com eventos ou sem divergência registrada; três ou mais fontes; nível R` (2026-12-29)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - highschool-of-the-dead revisada: seis fontes, todas as obras com continuidade e nível R completo
+- **programa:** CE
+- **refPrompt:** M01
+- **origem:** pedido
+- **onda:** 2
+- **legado:** []
+
+### [x] CE-M02 · Revisar fairy-tail: todas as mídias como continuidades, pelo menos três fontes e as 12 regras do mundo
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `CE-M02`
+- **Tipo:** macrotarefa
+- **Fase:** CE-M
+- **Tarefa-mãe:** —
+- **Categoria:** Revisão das franquias existentes
+- **Prioridade:** P2
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 3
+- **Descrição:** Revisão das franquias existentes: Revisar fairy-tail: todas as mídias como continuidades, pelo menos três fontes e as 12 regras do mundo. Aceite mínimo: toda obra conhecida registrada como continuidade com eventos ou sem divergência registrada; três ou mais fontes; nível R.
+- **Dependências:** `CE-A01` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-CE-M`, `REQ-CE-CR-03`
+- **Arquivos afetados:** `canone/`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] toda obra conhecida registrada como continuidade com eventos ou sem divergência registrada; três ou mais fontes; nível R
+  - [x] Definição de concluído: teste positivo e negativo, dados com fonte por afirmação, validador sem erro, textos de controle do piloto inalterados quando o gerador não muda
+- **Testes obrigatórios:**
+  - [x] `tests/ce/revisao.test.js › CE-M02 toda obra conhecida registrada como continuidade com eventos ou sem divergência registrada; três ou mais fontes; nível R`
+- **Riscos:**
+  - dado errado ou sem fonte: validador, fonte por afirmação e auditoria de amostra
+- **Migração:** —
+- **Rollback:** reverter o commit; a base canônica é dado versionado e o gerador padrão não depende dela
+- **Evidências:**
+  - [x] teste: `tests/ce/revisao.test.js › CE-M02 toda obra conhecida registrada como continuidade com eventos ou sem divergência registrada; três ou mais fontes; nível R` (2026-12-29)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - fairy-tail revisada: três fontes (a terceira veio na v5.96), todas as obras com continuidade e nível R completo
+- **programa:** CE
+- **refPrompt:** M02
 - **origem:** pedido
 - **onda:** 2
 - **legado:** []
@@ -33851,7 +36953,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **programa:** V6
 
 
-# Requisitos (279)
+# Requisitos (290)
 
 Um requisito está satisfeito quando todas as tarefas que o cobrem estão concluídas.
 
@@ -34413,6 +37515,28 @@ Um requisito está satisfeito quando todas as tarefas que o cobrem estão conclu
   - tarefas: `CD-M01` ✓, `CD-M02` ✓, `CD-M03` ✓, `CD-M04` ✓, `CD-M05` ✓, `CD-M06` ✓, `CD-M07` ✓, `CD-M08` ✓, `CD-M09` ✓, `CD-M10` ✓, `CD-M11` ✓, `CD-M12` ✓, `CD-M13` ✓, `CD-M14` ✓, `CD-M15` ✓, `CD-M16` ✓, `CD-M17` ✓, `CD-M18` ✓, `CD-M19` ✓, `CD-M20` ✓, `CD-M21` ✓, `CD-M22` ✓, `CD-M23` ✓, `CD-M24` ✓, `CD-F01` ✓
 - [x] **REQ-CD-CR-04** (pedido do dono 2026-12-28 · critérios) Toda afirmação com fonte, auditada por revisores separados — obrigatório
   - tarefas: `CD-H01` ✓, `CD-H05` ✓
+- [x] **REQ-CE-A** (pedido do dono 2026-12-28 21:33 · A) Triagem da lista (P0) — obrigatório
+  - tarefas: `CE-A01` ✓
+- [x] **REQ-CE-M** (pedido do dono 2026-12-28 21:33 · M) Revisão das franquias existentes (P2)
+  - tarefas: `CE-M01` ✓, `CE-M02` ✓
+- [x] **REQ-CE-D** (pedido do dono 2026-12-28 21:33 · D) Franquias novas: núcleo canônico (P1) — obrigatório
+  - tarefas: `CE-D01` ✓, `CE-D02` ✓, `CE-D03` ✓, `CE-D04` ✓, `CE-D05` ✓, `CE-D06` ✓, `CE-D07` ✓, `CE-D08` ✓, `CE-D09` ✓, `CE-D10` ✓, `CE-D11` ✓, `CE-D12` ✓, `CE-D13` ✓, `CE-D14` ✓, `CE-D15` ✓, `CE-D16` ✓, `CE-D17` ✓, `CE-D18` ✓, `CE-D19` ✓, `CE-D20` ✓, `CE-D21` ✓, `CE-D22` ✓, `CE-D23` ✓, `CE-D24` ✓, `CE-D25` ✓, `CE-D26` ✓, `CE-D27` ✓, `CE-D28` ✓, `CE-D29` ✓, `CE-D30` ✓, `CE-D31` ✓, `CE-D32` ✓, `CE-D33` ✓, `CE-D34` ✓, `CE-D35` ✓, `CE-D36` ✓
+- [x] **REQ-CE-E** (pedido do dono 2026-12-28 21:33 · E) Franquias novas: aprofundamento (P2)
+  - tarefas: `CE-E01` ✓, `CE-E02` ✓, `CE-E03` ✓, `CE-E04` ✓, `CE-E05` ✓, `CE-E06` ✓, `CE-E07` ✓, `CE-E08` ✓, `CE-E09` ✓, `CE-E10` ✓, `CE-E11` ✓, `CE-E12` ✓, `CE-E13` ✓, `CE-E14` ✓, `CE-E15` ✓, `CE-E16` ✓, `CE-E17` ✓, `CE-E18` ✓, `CE-E19` ✓, `CE-E20` ✓, `CE-E21` ✓, `CE-E22` ✓, `CE-E23` ✓, `CE-E24` ✓, `CE-E25` ✓, `CE-E26` ✓, `CE-E27` ✓, `CE-E28` ✓, `CE-E29` ✓, `CE-E30` ✓, `CE-E31` ✓, `CE-E32` ✓, `CE-E33` ✓, `CE-E34` ✓, `CE-E35` ✓, `CE-E36` ✓
+- [x] **REQ-CE-F** (pedido do dono 2026-12-28 21:33 · F) Catálogos pedidos (P1) — obrigatório
+  - tarefas: `CE-F01` ✓, `CE-F02` ✓
+- [x] **REQ-CE-G** (pedido do dono 2026-12-28 21:33 · G) Crossover e geração com as franquias novas (P1) — obrigatório
+  - tarefas: `CE-G01` ✓, `CE-G02` ✓, `CE-G03` ✓
+- [x] **REQ-CE-H** (pedido do dono 2026-12-28 21:33 · H) Verificação e entrega (P0) — obrigatório
+  - tarefas: `CE-H01` ✓, `CE-H02` ✓, `CE-H03` ✓, `CE-H04` ✓, `CE-H05` ✓
+- [x] **REQ-CE-CR-01** (pedido do dono 2026-12-28 21:33 · critérios) As franquias novas da segunda lista, com todas as mídias e as regras do mundo — obrigatório
+  - tarefas: `CE-D01` ✓, `CE-D02` ✓, `CE-D03` ✓, `CE-D04` ✓, `CE-D05` ✓, `CE-D06` ✓, `CE-D07` ✓, `CE-D08` ✓, `CE-D09` ✓, `CE-D10` ✓, `CE-D11` ✓, `CE-D12` ✓, `CE-D13` ✓, `CE-D14` ✓, `CE-D15` ✓, `CE-D16` ✓, `CE-D17` ✓, `CE-D18` ✓, `CE-D19` ✓, `CE-D20` ✓, `CE-D21` ✓, `CE-D22` ✓, `CE-D23` ✓, `CE-D24` ✓, `CE-D25` ✓, `CE-D26` ✓, `CE-D27` ✓, `CE-D28` ✓, `CE-D29` ✓, `CE-D30` ✓, `CE-D31` ✓, `CE-D32` ✓, `CE-D33` ✓, `CE-D34` ✓, `CE-D35` ✓, `CE-D36` ✓
+- [x] **REQ-CE-CR-02** (pedido do dono 2026-12-28 21:33 · critérios) Triagem das 46 entradas: o que já estava na base, o que é a mesma franquia e o que fica fora, com motivo — obrigatório
+  - tarefas: `CE-A01` ✓
+- [x] **REQ-CE-CR-03** (pedido do dono 2026-12-28 21:33 · critérios) As franquias que já estavam na base revisadas: mídias, fontes e regras do mundo — obrigatório
+  - tarefas: `CE-M01` ✓, `CE-M02` ✓, `CE-F01` ✓
+- [x] **REQ-CE-CR-04** (pedido do dono 2026-12-28 21:33 · critérios) Toda afirmação com fonte, auditada por revisores separados; nada sexualizado nas obras ecchi — obrigatório
+  - tarefas: `CE-H01` ✓, `CE-H05` ✓
 
 # Invariantes do sistema
 
@@ -37114,6 +40238,176 @@ Um requisito está satisfeito quando todas as tarefas que o cobrem estão conclu
   - seção 14 do manual e exemplos/canone/manual-autor-cd.mjs em Frieren
 - [x] `CD-H05` Encerrar o programa CD: IDs, dependências e evidências reconciliados, nenhuma afirmação sem fonte
   - teste de encerramento passa: 62 tarefas concluídas com evidência, as 14 franquias novas validadas e todo registro com fonte
+- [x] `CE-A01` Triagem da lista de 46: o que já está na base, o que é a mesma franquia, o que fica fora e por quê, e o que falta
+  - triagem gerada por tools/canone/triagem-ce.mjs a partir de canone/catalogos-ce/lista-46.json: 46 títulos, 38 franquias distintas, 2 já na base, 5 excluídos com motivo, títulos repetidos da mesma franquia marcados
+- [x] `CE-D01` Núcleo canônico de Ichigo 100% (mangá de Mizuki Kawashita (principal) e anime)
+  - lote canone/lotes/ichigo-100.py escrito com três ou mais fontes da web e ingerido; níveis A, B e R completos; obra ecchi tratada só com fatos de enredo
+- [x] `CE-D02` Núcleo canônico de Air Gear (mangá de Oh! Great (principal), anime e OVAs)
+  - lote canone/lotes/air-gear.py escrito com três ou mais fontes da web e ingerido; níveis A, B e R completos; obra ecchi tratada só com fatos de enredo
+- [x] `CE-D03` Núcleo canônico de Mahou Shoujo Lyrical Nanoha (séries de anime (principal), filmes e mangás)
+  - lote canone/lotes/nanoha.py escrito com três ou mais fontes da web e ingerido; níveis A, B e R completos; obra ecchi tratada só com fatos de enredo
+- [x] `CE-D04` Núcleo canônico de Witchblade (anime da Gonzo de 2006 (principal), quadrinhos da Top Cow e mangá)
+  - lote canone/lotes/witchblade.py escrito com três ou mais fontes da web e ingerido; níveis A, B e R completos; obra ecchi tratada só com fatos de enredo
+- [x] `CE-D05` Núcleo canônico de Shokugeki no Souma (Food Wars!) (mangá de Yūto Tsukuda e Shun Saeki (principal) e anime)
+  - lote canone/lotes/shokugeki-no-souma.py escrito com três ou mais fontes da web e ingerido; níveis A, B e R completos; obra ecchi tratada só com fatos de enredo
+- [x] `CE-D06` Núcleo canônico de High School DxD (light novels de Ichiei Ishibumi (principal), anime e mangá)
+  - lote canone/lotes/high-school-dxd.py escrito com três ou mais fontes da web e ingerido; níveis A, B e R completos; obra ecchi tratada só com fatos de enredo
+- [x] `CE-D07` Núcleo canônico de Monster Musume no Iru Nichijou (mangá de Okayado (principal) e anime)
+  - lote canone/lotes/monster-musume.py escrito com três ou mais fontes da web e ingerido; níveis A, B e R completos; obra ecchi tratada só com fatos de enredo
+- [x] `CE-D08` Núcleo canônico de Monogatari (Nekomonogatari: Kuro) (romances de Nisio Isin (principal) e animes da Shaft)
+  - lote canone/lotes/monogatari.py escrito com três ou mais fontes da web e ingerido; níveis A, B e R completos; obra ecchi tratada só com fatos de enredo
+- [x] `CE-D09` Núcleo canônico de Hajimete no Gal (mangá de Meguru Ueno (principal) e anime)
+  - lote canone/lotes/hajimete-no-gal.py escrito com três ou mais fontes da web e ingerido; níveis A, B e R completos; obra ecchi tratada só com fatos de enredo
+- [x] `CE-D10` Núcleo canônico de Sora no Otoshimono (mangá de Suu Minazuki (principal), anime e filmes)
+  - lote canone/lotes/sora-no-otoshimono.py escrito com três ou mais fontes da web e ingerido; níveis A, B e R completos; obra ecchi tratada só com fatos de enredo
+- [x] `CE-D11` Núcleo canônico de Plunderer (mangá de Suu Minazuki (principal) e anime)
+  - lote canone/lotes/plunderer.py escrito com três ou mais fontes da web e ingerido; níveis A, B e R completos; obra ecchi tratada só com fatos de enredo
+- [x] `CE-D12` Núcleo canônico de Golden Boy (mangá de Tatsuya Egawa (principal) e OVA)
+  - lote canone/lotes/golden-boy.py escrito com três ou mais fontes da web e ingerido; níveis A, B e R completos; obra ecchi tratada só com fatos de enredo
+- [x] `CE-D13` Núcleo canônico de Keijo!!!!!!!! (mangá de Daichi Sorayomi (principal) e anime)
+  - lote canone/lotes/keijo.py escrito com três ou mais fontes da web e ingerido; níveis A, B e R completos; obra ecchi tratada só com fatos de enredo
+- [x] `CE-D14` Núcleo canônico de Hundred (light novels de Jun Misaki (principal) e anime)
+  - lote canone/lotes/hundred.py escrito com três ou mais fontes da web e ingerido; níveis A, B e R completos; obra ecchi tratada só com fatos de enredo
+- [x] `CE-D15` Núcleo canônico de Maken-Ki! (mangá de Hiromitsu Takeda (principal) e anime)
+  - lote canone/lotes/maken-ki.py escrito com três ou mais fontes da web e ingerido; níveis A, B e R completos; obra ecchi tratada só com fatos de enredo
+- [x] `CE-D16` Núcleo canônico de Love Hina (mangá de Ken Akamatsu (principal), anime e especiais)
+  - lote canone/lotes/love-hina.py escrito com três ou mais fontes da web e ingerido; níveis A, B e R completos; obra ecchi tratada só com fatos de enredo
+- [x] `CE-D17` Núcleo canônico de Kämpfer (light novels de Toshihiko Tsukiji (principal) e anime)
+  - lote canone/lotes/kampfer.py escrito com três ou mais fontes da web e ingerido; níveis A, B e R completos; obra ecchi tratada só com fatos de enredo
+- [x] `CE-D18` Núcleo canônico de Killing Bites (mangá de Shinya Murata e Kazuasa Sumita (principal) e anime)
+  - lote canone/lotes/killing-bites.py escrito com três ou mais fontes da web e ingerido; níveis A, B e R completos; obra ecchi tratada só com fatos de enredo
+- [x] `CE-D19` Núcleo canônico de Tenjou Tenge (mangá de Oh! Great (principal) e anime)
+  - lote canone/lotes/tenjou-tenge.py escrito com três ou mais fontes da web e ingerido; níveis A, B e R completos; obra ecchi tratada só com fatos de enredo
+- [x] `CE-D20` Núcleo canônico de Hyakka Ryouran (Samurai Girls e Samurai After) (light novels de Akira Suzuki (principal) e animes)
+  - lote canone/lotes/hyakka-ryouran.py escrito com três ou mais fontes da web e ingerido; níveis A, B e R completos; obra ecchi tratada só com fatos de enredo
+- [x] `CE-D21` Núcleo canônico de Ikkitousen (mangá de Yuji Shiozaki (principal) e animes)
+  - lote canone/lotes/ikkitousen.py escrito com três ou mais fontes da web e ingerido; níveis A, B e R completos; obra ecchi tratada só com fatos de enredo
+- [x] `CE-D22` Núcleo canônico de Eiyuu Kyoushitsu (Classroom for Heroes) (light novels de Shin Araki (principal) e anime)
+  - lote canone/lotes/eiyuu-kyoushitsu.py escrito com três ou mais fontes da web e ingerido; níveis A, B e R completos; obra ecchi tratada só com fatos de enredo
+- [x] `CE-D23` Núcleo canônico de Kekkon Yubiwa Monogatari (Tales of Wedding Rings) (mangá de Maybe (principal) e anime)
+  - lote canone/lotes/kekkon-yubiwa-monogatari.py escrito com três ou mais fontes da web e ingerido; níveis A, B e R completos; obra ecchi tratada só com fatos de enredo
+- [x] `CE-D24` Núcleo canônico de Queen's Blade (anime de 2009 e Rebellion (principal) e livros-jogo da Hobby Japan)
+  - lote canone/lotes/queens-blade.py escrito com três ou mais fontes da web e ingerido; níveis A, B e R completos; obra ecchi tratada só com fatos de enredo
+- [x] `CE-D25` Núcleo canônico de Bikini Warriors (figuras da Hobby Japan e anime curto)
+  - lote canone/lotes/bikini-warriors.py escrito com três ou mais fontes da web e ingerido; níveis A, B e R completos; obra ecchi tratada só com fatos de enredo
+- [x] `CE-D26` Núcleo canônico de Manyuu Hikenchou (mangá de Hideki Yamada (principal), anime e especiais)
+  - lote canone/lotes/manyuu-hikenchou.py escrito com três ou mais fontes da web e ingerido; níveis A, B e R completos; obra ecchi tratada só com fatos de enredo
+- [x] `CE-D27` Núcleo canônico de AIKa (e AIKa R-16) (OVAs de 1997 (principal), AIKa R-16 e AIKa Zero)
+  - lote canone/lotes/aika.py escrito com três ou mais fontes da web e ingerido; níveis A, B e R completos; obra ecchi tratada só com fatos de enredo
+- [x] `CE-D28` Núcleo canônico de Shinmai Maou no Testament (light novels de Tetsuto Uesu (principal), anime, Burst e especiais)
+  - lote canone/lotes/shinmai-maou-no-testament.py escrito com três ou mais fontes da web e ingerido; níveis A, B e R completos; obra ecchi tratada só com fatos de enredo
+- [x] `CE-D29` Núcleo canônico de Triage X (mangá de Shouji Sato (principal) e anime)
+  - lote canone/lotes/triage-x.py escrito com três ou mais fontes da web e ingerido; níveis A, B e R completos; obra ecchi tratada só com fatos de enredo
+- [x] `CE-D30` Núcleo canônico de Hantsu x Trash (mangá de Hiyoko Kobayashi (principal) e OADs)
+  - lote canone/lotes/hantsu-x-trash.py escrito com três ou mais fontes da web e ingerido; níveis A, B e R completos; obra ecchi tratada só com fatos de enredo
+- [x] `CE-D31` Núcleo canônico de Mouse (mangá de Satoru Akahori e Hiroshi Itaba (principal) e anime)
+  - lote canone/lotes/mouse.py escrito com três ou mais fontes da web e ingerido; níveis A, B e R completos; obra ecchi tratada só com fatos de enredo
+- [x] `CE-D32` Núcleo canônico de Princess Lover! (anime de TV de 2009 (principal) e jogo da Ricotta)
+  - lote canone/lotes/princess-lover.py escrito com três ou mais fontes da web e ingerido; níveis A, B e R completos; obra ecchi tratada só com fatos de enredo
+- [x] `CE-D33` Núcleo canônico de Cutie Honey (Shin Cutie Honey) (mangá de Go Nagai (principal), animes, Shin Cutie Honey e filmes)
+  - lote canone/lotes/cutie-honey.py escrito com três ou mais fontes da web e ingerido; níveis A, B e R completos; obra ecchi tratada só com fatos de enredo
+- [x] `CE-D34` Núcleo canônico de Burn Up! (OVA de 1991, Burn-Up W e Excess (principal) e Scramble)
+  - lote canone/lotes/burn-up.py escrito com três ou mais fontes da web e ingerido; níveis A, B e R completos; obra ecchi tratada só com fatos de enredo
+- [x] `CE-D35` Núcleo canônico de 1+2=Paradise (mangá de Sumiko Kamimura (principal) e OVA)
+  - lote canone/lotes/1-2-paradise.py escrito com três ou mais fontes da web e ingerido; níveis A, B e R completos; obra ecchi tratada só com fatos de enredo
+- [x] `CE-D36` Núcleo canônico de Kakutou Bijin Wulong (mangá de Yūgo Ishikawa (principal), anime e jogo)
+  - lote canone/lotes/kakutou-bijin-wulong.py escrito com três ou mais fontes da web e ingerido; níveis A, B e R completos; obra ecchi tratada só com fatos de enredo
+- [x] `CE-E01` Aprofundar Ichigo 100%: personagens nomeados, eventos por arco, continuidades secundárias e glossário
+  - aprofundamento de ichigo-100: todas as obras como continuidades, nível B completo; elenco mínimo ajustado ao que as fontes nomeiam
+- [x] `CE-E02` Aprofundar Air Gear: personagens nomeados, eventos por arco, continuidades secundárias e glossário
+  - aprofundamento de air-gear: todas as obras como continuidades, nível B completo; elenco mínimo ajustado ao que as fontes nomeiam
+- [x] `CE-E03` Aprofundar Mahou Shoujo Lyrical Nanoha: personagens nomeados, eventos por arco, continuidades secundárias e glossário
+  - aprofundamento de nanoha: todas as obras como continuidades, nível B completo; elenco mínimo ajustado ao que as fontes nomeiam
+- [x] `CE-E04` Aprofundar Witchblade: personagens nomeados, eventos por arco, continuidades secundárias e glossário
+  - aprofundamento de witchblade: todas as obras como continuidades, nível B completo; elenco mínimo ajustado ao que as fontes nomeiam
+- [x] `CE-E05` Aprofundar Shokugeki no Souma (Food Wars!): personagens nomeados, eventos por arco, continuidades secundárias e glossário
+  - aprofundamento de shokugeki-no-souma: todas as obras como continuidades, nível B completo; elenco mínimo ajustado ao que as fontes nomeiam
+- [x] `CE-E06` Aprofundar High School DxD: personagens nomeados, eventos por arco, continuidades secundárias e glossário
+  - aprofundamento de high-school-dxd: todas as obras como continuidades, nível B completo; elenco mínimo ajustado ao que as fontes nomeiam
+- [x] `CE-E07` Aprofundar Monster Musume no Iru Nichijou: personagens nomeados, eventos por arco, continuidades secundárias e glossário
+  - aprofundamento de monster-musume: todas as obras como continuidades, nível B completo; elenco mínimo ajustado ao que as fontes nomeiam
+- [x] `CE-E08` Aprofundar Monogatari (Nekomonogatari: Kuro): personagens nomeados, eventos por arco, continuidades secundárias e glossário
+  - aprofundamento de monogatari: todas as obras como continuidades, nível B completo; elenco mínimo ajustado ao que as fontes nomeiam
+- [x] `CE-E09` Aprofundar Hajimete no Gal: personagens nomeados, eventos por arco, continuidades secundárias e glossário
+  - aprofundamento de hajimete-no-gal: todas as obras como continuidades, nível B completo; elenco mínimo ajustado ao que as fontes nomeiam
+- [x] `CE-E10` Aprofundar Sora no Otoshimono: personagens nomeados, eventos por arco, continuidades secundárias e glossário
+  - aprofundamento de sora-no-otoshimono: todas as obras como continuidades, nível B completo; elenco mínimo ajustado ao que as fontes nomeiam
+- [x] `CE-E11` Aprofundar Plunderer: personagens nomeados, eventos por arco, continuidades secundárias e glossário
+  - aprofundamento de plunderer: todas as obras como continuidades, nível B completo; elenco mínimo ajustado ao que as fontes nomeiam
+- [x] `CE-E12` Aprofundar Golden Boy: personagens nomeados, eventos por arco, continuidades secundárias e glossário
+  - aprofundamento de golden-boy: todas as obras como continuidades, nível B completo; elenco mínimo ajustado ao que as fontes nomeiam
+- [x] `CE-E13` Aprofundar Keijo!!!!!!!!: personagens nomeados, eventos por arco, continuidades secundárias e glossário
+  - aprofundamento de keijo: todas as obras como continuidades, nível B completo; elenco mínimo ajustado ao que as fontes nomeiam
+- [x] `CE-E14` Aprofundar Hundred: personagens nomeados, eventos por arco, continuidades secundárias e glossário
+  - aprofundamento de hundred: todas as obras como continuidades, nível B completo; elenco mínimo ajustado ao que as fontes nomeiam
+- [x] `CE-E15` Aprofundar Maken-Ki!: personagens nomeados, eventos por arco, continuidades secundárias e glossário
+  - aprofundamento de maken-ki: todas as obras como continuidades, nível B completo; elenco mínimo ajustado ao que as fontes nomeiam
+- [x] `CE-E16` Aprofundar Love Hina: personagens nomeados, eventos por arco, continuidades secundárias e glossário
+  - aprofundamento de love-hina: todas as obras como continuidades, nível B completo; elenco mínimo ajustado ao que as fontes nomeiam
+- [x] `CE-E17` Aprofundar Kämpfer: personagens nomeados, eventos por arco, continuidades secundárias e glossário
+  - aprofundamento de kampfer: todas as obras como continuidades, nível B completo; elenco mínimo ajustado ao que as fontes nomeiam
+- [x] `CE-E18` Aprofundar Killing Bites: personagens nomeados, eventos por arco, continuidades secundárias e glossário
+  - aprofundamento de killing-bites: todas as obras como continuidades, nível B completo; elenco mínimo ajustado ao que as fontes nomeiam
+- [x] `CE-E19` Aprofundar Tenjou Tenge: personagens nomeados, eventos por arco, continuidades secundárias e glossário
+  - aprofundamento de tenjou-tenge: todas as obras como continuidades, nível B completo; elenco mínimo ajustado ao que as fontes nomeiam
+- [x] `CE-E20` Aprofundar Hyakka Ryouran (Samurai Girls e Samurai After): personagens nomeados, eventos por arco, continuidades secundárias e glossário
+  - aprofundamento de hyakka-ryouran: todas as obras como continuidades, nível B completo; elenco mínimo ajustado ao que as fontes nomeiam
+- [x] `CE-E21` Aprofundar Ikkitousen: personagens nomeados, eventos por arco, continuidades secundárias e glossário
+  - aprofundamento de ikkitousen: todas as obras como continuidades, nível B completo; elenco mínimo ajustado ao que as fontes nomeiam
+- [x] `CE-E22` Aprofundar Eiyuu Kyoushitsu (Classroom for Heroes): personagens nomeados, eventos por arco, continuidades secundárias e glossário
+  - aprofundamento de eiyuu-kyoushitsu: todas as obras como continuidades, nível B completo; elenco mínimo ajustado ao que as fontes nomeiam
+- [x] `CE-E23` Aprofundar Kekkon Yubiwa Monogatari (Tales of Wedding Rings): personagens nomeados, eventos por arco, continuidades secundárias e glossário
+  - aprofundamento de kekkon-yubiwa-monogatari: todas as obras como continuidades, nível B completo; elenco mínimo ajustado ao que as fontes nomeiam
+- [x] `CE-E24` Aprofundar Queen's Blade: personagens nomeados, eventos por arco, continuidades secundárias e glossário
+  - aprofundamento de queens-blade: todas as obras como continuidades, nível B completo; elenco mínimo ajustado ao que as fontes nomeiam
+- [x] `CE-E25` Aprofundar Bikini Warriors: personagens nomeados, eventos por arco, continuidades secundárias e glossário
+  - aprofundamento de bikini-warriors: todas as obras como continuidades, nível B completo; elenco mínimo ajustado ao que as fontes nomeiam
+- [x] `CE-E26` Aprofundar Manyuu Hikenchou: personagens nomeados, eventos por arco, continuidades secundárias e glossário
+  - aprofundamento de manyuu-hikenchou: todas as obras como continuidades, nível B completo; elenco mínimo ajustado ao que as fontes nomeiam
+- [x] `CE-E27` Aprofundar AIKa (e AIKa R-16): personagens nomeados, eventos por arco, continuidades secundárias e glossário
+  - aprofundamento de aika: todas as obras como continuidades, nível B completo; elenco mínimo ajustado ao que as fontes nomeiam
+- [x] `CE-E28` Aprofundar Shinmai Maou no Testament: personagens nomeados, eventos por arco, continuidades secundárias e glossário
+  - aprofundamento de shinmai-maou-no-testament: todas as obras como continuidades, nível B completo; elenco mínimo ajustado ao que as fontes nomeiam
+- [x] `CE-E29` Aprofundar Triage X: personagens nomeados, eventos por arco, continuidades secundárias e glossário
+  - aprofundamento de triage-x: todas as obras como continuidades, nível B completo; elenco mínimo ajustado ao que as fontes nomeiam
+- [x] `CE-E30` Aprofundar Hantsu x Trash: personagens nomeados, eventos por arco, continuidades secundárias e glossário
+  - aprofundamento de hantsu-x-trash: todas as obras como continuidades, nível B completo; elenco mínimo ajustado ao que as fontes nomeiam
+- [x] `CE-E31` Aprofundar Mouse: personagens nomeados, eventos por arco, continuidades secundárias e glossário
+  - aprofundamento de mouse: todas as obras como continuidades, nível B completo; elenco mínimo ajustado ao que as fontes nomeiam
+- [x] `CE-E32` Aprofundar Princess Lover!: personagens nomeados, eventos por arco, continuidades secundárias e glossário
+  - aprofundamento de princess-lover: todas as obras como continuidades, nível B completo; elenco mínimo ajustado ao que as fontes nomeiam
+- [x] `CE-E33` Aprofundar Cutie Honey (Shin Cutie Honey): personagens nomeados, eventos por arco, continuidades secundárias e glossário
+  - aprofundamento de cutie-honey: todas as obras como continuidades, nível B completo; elenco mínimo ajustado ao que as fontes nomeiam
+- [x] `CE-E34` Aprofundar Burn Up!: personagens nomeados, eventos por arco, continuidades secundárias e glossário
+  - aprofundamento de burn-up: todas as obras como continuidades, nível B completo; elenco mínimo ajustado ao que as fontes nomeiam
+- [x] `CE-E35` Aprofundar 1+2=Paradise: personagens nomeados, eventos por arco, continuidades secundárias e glossário
+  - aprofundamento de 1-2-paradise: todas as obras como continuidades, nível B completo; elenco mínimo ajustado ao que as fontes nomeiam
+- [x] `CE-E36` Aprofundar Kakutou Bijin Wulong: personagens nomeados, eventos por arco, continuidades secundárias e glossário
+  - aprofundamento de kakutou-bijin-wulong: todas as obras como continuidades, nível B completo; elenco mínimo ajustado ao que as fontes nomeiam
+- [x] `CE-M01` Revisar highschool-of-the-dead: todas as mídias como continuidades, pelo menos três fontes e as 12 regras do mundo
+  - highschool-of-the-dead revisada: seis fontes, todas as obras com continuidade e nível R completo
+- [x] `CE-M02` Revisar fairy-tail: todas as mídias como continuidades, pelo menos três fontes e as 12 regras do mundo
+  - fairy-tail revisada: três fontes (a terceira veio na v5.96), todas as obras com continuidade e nível R completo
+- [x] `CE-F01` Catálogo de mídias das 46 entradas: cada obra com tipo, anos e continuidade, e as entradas excluídas com o motivo
+  - tools/canone/gerar-catalogos-ce.mjs gera canone/catalogos-ce/midias.json com as 46 entradas: obras com continuidade e as cinco exclusões com o motivo
+- [x] `CE-F02` Catálogo dos sistemas de poder das franquias novas, ligado às regras do mundo
+  - canone/catalogos-ce/sistemas.json com os sistemas das 36 franquias novas, tipos e fontes, ligados à regra fonte-do-poder
+- [x] `CE-G01` Matriz de compatibilidade ampliada às franquias novas, a partir das regras do mundo
+  - tools/canone/gerar-familias-ce.mjs: famílias das 36 franquias novas somadas às 111 do CD (familias-cd.json intacto) e matriz 147×146 com o motivo tirado das regras do mundo
+- [x] `CE-G02` Gerar um capítulo de transmigração ou reencarnação em cada franquia nova
+  - as 36 franquias novas geram um capítulo de transmigração ou reencarnação sem erro, com marcos depois do corte; a entrada de corpo de DxD passou para depois da volta de Issei
+- [x] `CE-G03` Demonstração: um viajante atravessa Mahou Shoujo Lyrical Nanoha, Air Gear e Ikkitousen, com memória, inventário e poderes convertidos
+  - tools/canone/demo-ce.mjs: Ren atravessa Nanoha, Air Gear e Ikkitousen; magia enfraquece em Air Gear e converte em Ikkitousen, com memória e inventário acumulados
+- [x] `CE-H01` Auditoria de amostra das franquias novas contra as fontes citadas, por revisores separados
+  - 216 afirmações (2 por módulo em cada uma das 36 franquias) conferidas por revisores separados que abriram a fonte; 157 confirmadas (72,7%), 59 corrigidas, removidas, com fonte trocada ou reconferidas; Krystal saiu (é o nome verdadeiro de Hime) e fica registrada fora da amostra atual
+- [x] `CE-H02` Consistência temporal e de estado em todas as franquias
+  - verificador de consistência sem contradição nas 147 franquias; a idade de 400 anos lida no traço de Sorata (Mouse) foi reescrita
+- [x] `CE-H03` Relatório final de cobertura das franquias novas e revisadas, com as lacunas
+  - relatório final do programa com triagem dos 46 títulos (38 franquias distintas, 36 novas, 2 já trabalhadas, 5 exclusões), taxa de auditoria e três fontes por franquia
+- [x] `CE-H04` Manual do autor atualizado: obras ecchi, exclusões e franquias de mídia curta
+  - seção 15 do manual (obras ecchi, exclusões e mídia curta) e exemplos/canone/manual-autor-ce.mjs, que roda em Nanoha e leva a viajante a Love Hina
+- [x] `CE-H05` Encerrar o programa CE: IDs, dependências e evidências reconciliados, nenhuma afirmação sem fonte
+  - teste de encerramento confere as 85 tarefas do programa concluídas
 
 ## Conclusões com evidência, por data
 
@@ -38299,6 +41593,94 @@ Um requisito está satisfeito quando todas as tarefas que o cobrem estão conclu
 - [x] `CD-M22` — teste: `tests/cd/revisao.test.js › CD-M22 toda obra conhecida registrada como continuidade com eventos ou sem divergência registrada; três ou mais fontes; nível R`
 - [x] `CD-M23` — teste: `tests/cd/revisao.test.js › CD-M23 toda obra conhecida registrada como continuidade com eventos ou sem divergência registrada; três ou mais fontes; nível R`
 - [x] `CD-M24` — teste: `tests/cd/revisao.test.js › CD-M24 toda obra conhecida registrada como continuidade com eventos ou sem divergência registrada; três ou mais fontes; nível R`
+
+### 2026-12-29
+
+- [x] `CE-A01` — teste: `tests/ce/fase-a.test.js › CE-A01 relatório de triagem gerado pelos dados, cobrindo as 46 entradas sem faltar nenhuma`
+- [x] `CE-D01` — teste: `tests/ce/franquias-nucleo.test.js › CE-D01 cosmologia e origem; linha do tempo com todos os arcos; o elenco mínimo da fonte do grafo com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo`
+- [x] `CE-D02` — teste: `tests/ce/franquias-nucleo.test.js › CE-D02 cosmologia e origem; linha do tempo com todos os arcos; o elenco mínimo da fonte do grafo com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo`
+- [x] `CE-D03` — teste: `tests/ce/franquias-nucleo.test.js › CE-D03 cosmologia e origem; linha do tempo com todos os arcos; o elenco mínimo da fonte do grafo com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo`
+- [x] `CE-D04` — teste: `tests/ce/franquias-nucleo.test.js › CE-D04 cosmologia e origem; linha do tempo com todos os arcos; o elenco mínimo da fonte do grafo com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo`
+- [x] `CE-D05` — teste: `tests/ce/franquias-nucleo.test.js › CE-D05 cosmologia e origem; linha do tempo com todos os arcos; o elenco mínimo da fonte do grafo com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo`
+- [x] `CE-D06` — teste: `tests/ce/franquias-nucleo.test.js › CE-D06 cosmologia e origem; linha do tempo com todos os arcos; o elenco mínimo da fonte do grafo com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo`
+- [x] `CE-D07` — teste: `tests/ce/franquias-nucleo.test.js › CE-D07 cosmologia e origem; linha do tempo com todos os arcos; o elenco mínimo da fonte do grafo com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo`
+- [x] `CE-D08` — teste: `tests/ce/franquias-nucleo.test.js › CE-D08 cosmologia e origem; linha do tempo com todos os arcos; o elenco mínimo da fonte do grafo com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo`
+- [x] `CE-D09` — teste: `tests/ce/franquias-nucleo.test.js › CE-D09 cosmologia e origem; linha do tempo com todos os arcos; o elenco mínimo da fonte do grafo com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo`
+- [x] `CE-D10` — teste: `tests/ce/franquias-nucleo.test.js › CE-D10 cosmologia e origem; linha do tempo com todos os arcos; o elenco mínimo da fonte do grafo com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo`
+- [x] `CE-D11` — teste: `tests/ce/franquias-nucleo.test.js › CE-D11 cosmologia e origem; linha do tempo com todos os arcos; o elenco mínimo da fonte do grafo com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo`
+- [x] `CE-D12` — teste: `tests/ce/franquias-nucleo.test.js › CE-D12 cosmologia e origem; linha do tempo com todos os arcos; o elenco mínimo da fonte do grafo com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo`
+- [x] `CE-D13` — teste: `tests/ce/franquias-nucleo.test.js › CE-D13 cosmologia e origem; linha do tempo com todos os arcos; o elenco mínimo da fonte do grafo com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo`
+- [x] `CE-D14` — teste: `tests/ce/franquias-nucleo.test.js › CE-D14 cosmologia e origem; linha do tempo com todos os arcos; o elenco mínimo da fonte do grafo com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo`
+- [x] `CE-D15` — teste: `tests/ce/franquias-nucleo.test.js › CE-D15 cosmologia e origem; linha do tempo com todos os arcos; o elenco mínimo da fonte do grafo com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo`
+- [x] `CE-D16` — teste: `tests/ce/franquias-nucleo.test.js › CE-D16 cosmologia e origem; linha do tempo com todos os arcos; o elenco mínimo da fonte do grafo com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo`
+- [x] `CE-D17` — teste: `tests/ce/franquias-nucleo.test.js › CE-D17 cosmologia e origem; linha do tempo com todos os arcos; o elenco mínimo da fonte do grafo com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo`
+- [x] `CE-D18` — teste: `tests/ce/franquias-nucleo.test.js › CE-D18 cosmologia e origem; linha do tempo com todos os arcos; o elenco mínimo da fonte do grafo com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo`
+- [x] `CE-D19` — teste: `tests/ce/franquias-nucleo.test.js › CE-D19 cosmologia e origem; linha do tempo com todos os arcos; o elenco mínimo da fonte do grafo com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo`
+- [x] `CE-D20` — teste: `tests/ce/franquias-nucleo.test.js › CE-D20 cosmologia e origem; linha do tempo com todos os arcos; o elenco mínimo da fonte do grafo com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo`
+- [x] `CE-D21` — teste: `tests/ce/franquias-nucleo.test.js › CE-D21 cosmologia e origem; linha do tempo com todos os arcos; o elenco mínimo da fonte do grafo com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo`
+- [x] `CE-D22` — teste: `tests/ce/franquias-nucleo.test.js › CE-D22 cosmologia e origem; linha do tempo com todos os arcos; o elenco mínimo da fonte do grafo com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo`
+- [x] `CE-D23` — teste: `tests/ce/franquias-nucleo.test.js › CE-D23 cosmologia e origem; linha do tempo com todos os arcos; o elenco mínimo da fonte do grafo com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo`
+- [x] `CE-D24` — teste: `tests/ce/franquias-nucleo.test.js › CE-D24 cosmologia e origem; linha do tempo com todos os arcos; o elenco mínimo da fonte do grafo com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo`
+- [x] `CE-D25` — teste: `tests/ce/franquias-nucleo.test.js › CE-D25 cosmologia e origem; linha do tempo com todos os arcos; o elenco mínimo da fonte do grafo com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo`
+- [x] `CE-D26` — teste: `tests/ce/franquias-nucleo.test.js › CE-D26 cosmologia e origem; linha do tempo com todos os arcos; o elenco mínimo da fonte do grafo com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo`
+- [x] `CE-D27` — teste: `tests/ce/franquias-nucleo.test.js › CE-D27 cosmologia e origem; linha do tempo com todos os arcos; o elenco mínimo da fonte do grafo com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo`
+- [x] `CE-D28` — teste: `tests/ce/franquias-nucleo.test.js › CE-D28 cosmologia e origem; linha do tempo com todos os arcos; o elenco mínimo da fonte do grafo com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo`
+- [x] `CE-D29` — teste: `tests/ce/franquias-nucleo.test.js › CE-D29 cosmologia e origem; linha do tempo com todos os arcos; o elenco mínimo da fonte do grafo com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo`
+- [x] `CE-D30` — teste: `tests/ce/franquias-nucleo.test.js › CE-D30 cosmologia e origem; linha do tempo com todos os arcos; o elenco mínimo da fonte do grafo com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo`
+- [x] `CE-D31` — teste: `tests/ce/franquias-nucleo.test.js › CE-D31 cosmologia e origem; linha do tempo com todos os arcos; o elenco mínimo da fonte do grafo com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo`
+- [x] `CE-D32` — teste: `tests/ce/franquias-nucleo.test.js › CE-D32 cosmologia e origem; linha do tempo com todos os arcos; o elenco mínimo da fonte do grafo com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo`
+- [x] `CE-D33` — teste: `tests/ce/franquias-nucleo.test.js › CE-D33 cosmologia e origem; linha do tempo com todos os arcos; o elenco mínimo da fonte do grafo com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo`
+- [x] `CE-D34` — teste: `tests/ce/franquias-nucleo.test.js › CE-D34 cosmologia e origem; linha do tempo com todos os arcos; o elenco mínimo da fonte do grafo com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo`
+- [x] `CE-D35` — teste: `tests/ce/franquias-nucleo.test.js › CE-D35 cosmologia e origem; linha do tempo com todos os arcos; o elenco mínimo da fonte do grafo com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo`
+- [x] `CE-D36` — teste: `tests/ce/franquias-nucleo.test.js › CE-D36 cosmologia e origem; linha do tempo com todos os arcos; o elenco mínimo da fonte do grafo com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo`
+- [x] `CE-E01` — teste: `tests/ce/franquias-aprofundamento.test.js › CE-E01 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e gatilhos, continuidades e glossário`
+- [x] `CE-E02` — teste: `tests/ce/franquias-aprofundamento.test.js › CE-E02 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e gatilhos, continuidades e glossário`
+- [x] `CE-E03` — teste: `tests/ce/franquias-aprofundamento.test.js › CE-E03 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e gatilhos, continuidades e glossário`
+- [x] `CE-E04` — teste: `tests/ce/franquias-aprofundamento.test.js › CE-E04 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e gatilhos, continuidades e glossário`
+- [x] `CE-E05` — teste: `tests/ce/franquias-aprofundamento.test.js › CE-E05 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e gatilhos, continuidades e glossário`
+- [x] `CE-E06` — teste: `tests/ce/franquias-aprofundamento.test.js › CE-E06 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e gatilhos, continuidades e glossário`
+- [x] `CE-E07` — teste: `tests/ce/franquias-aprofundamento.test.js › CE-E07 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e gatilhos, continuidades e glossário`
+- [x] `CE-E08` — teste: `tests/ce/franquias-aprofundamento.test.js › CE-E08 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e gatilhos, continuidades e glossário`
+- [x] `CE-E09` — teste: `tests/ce/franquias-aprofundamento.test.js › CE-E09 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e gatilhos, continuidades e glossário`
+- [x] `CE-E10` — teste: `tests/ce/franquias-aprofundamento.test.js › CE-E10 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e gatilhos, continuidades e glossário`
+- [x] `CE-E11` — teste: `tests/ce/franquias-aprofundamento.test.js › CE-E11 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e gatilhos, continuidades e glossário`
+- [x] `CE-E12` — teste: `tests/ce/franquias-aprofundamento.test.js › CE-E12 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e gatilhos, continuidades e glossário`
+- [x] `CE-E13` — teste: `tests/ce/franquias-aprofundamento.test.js › CE-E13 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e gatilhos, continuidades e glossário`
+- [x] `CE-E14` — teste: `tests/ce/franquias-aprofundamento.test.js › CE-E14 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e gatilhos, continuidades e glossário`
+- [x] `CE-E15` — teste: `tests/ce/franquias-aprofundamento.test.js › CE-E15 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e gatilhos, continuidades e glossário`
+- [x] `CE-E16` — teste: `tests/ce/franquias-aprofundamento.test.js › CE-E16 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e gatilhos, continuidades e glossário`
+- [x] `CE-E17` — teste: `tests/ce/franquias-aprofundamento.test.js › CE-E17 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e gatilhos, continuidades e glossário`
+- [x] `CE-E18` — teste: `tests/ce/franquias-aprofundamento.test.js › CE-E18 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e gatilhos, continuidades e glossário`
+- [x] `CE-E19` — teste: `tests/ce/franquias-aprofundamento.test.js › CE-E19 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e gatilhos, continuidades e glossário`
+- [x] `CE-E20` — teste: `tests/ce/franquias-aprofundamento.test.js › CE-E20 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e gatilhos, continuidades e glossário`
+- [x] `CE-E21` — teste: `tests/ce/franquias-aprofundamento.test.js › CE-E21 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e gatilhos, continuidades e glossário`
+- [x] `CE-E22` — teste: `tests/ce/franquias-aprofundamento.test.js › CE-E22 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e gatilhos, continuidades e glossário`
+- [x] `CE-E23` — teste: `tests/ce/franquias-aprofundamento.test.js › CE-E23 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e gatilhos, continuidades e glossário`
+- [x] `CE-E24` — teste: `tests/ce/franquias-aprofundamento.test.js › CE-E24 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e gatilhos, continuidades e glossário`
+- [x] `CE-E25` — teste: `tests/ce/franquias-aprofundamento.test.js › CE-E25 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e gatilhos, continuidades e glossário`
+- [x] `CE-E26` — teste: `tests/ce/franquias-aprofundamento.test.js › CE-E26 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e gatilhos, continuidades e glossário`
+- [x] `CE-E27` — teste: `tests/ce/franquias-aprofundamento.test.js › CE-E27 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e gatilhos, continuidades e glossário`
+- [x] `CE-E28` — teste: `tests/ce/franquias-aprofundamento.test.js › CE-E28 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e gatilhos, continuidades e glossário`
+- [x] `CE-E29` — teste: `tests/ce/franquias-aprofundamento.test.js › CE-E29 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e gatilhos, continuidades e glossário`
+- [x] `CE-E30` — teste: `tests/ce/franquias-aprofundamento.test.js › CE-E30 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e gatilhos, continuidades e glossário`
+- [x] `CE-E31` — teste: `tests/ce/franquias-aprofundamento.test.js › CE-E31 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e gatilhos, continuidades e glossário`
+- [x] `CE-E32` — teste: `tests/ce/franquias-aprofundamento.test.js › CE-E32 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e gatilhos, continuidades e glossário`
+- [x] `CE-E33` — teste: `tests/ce/franquias-aprofundamento.test.js › CE-E33 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e gatilhos, continuidades e glossário`
+- [x] `CE-E34` — teste: `tests/ce/franquias-aprofundamento.test.js › CE-E34 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e gatilhos, continuidades e glossário`
+- [x] `CE-E35` — teste: `tests/ce/franquias-aprofundamento.test.js › CE-E35 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e gatilhos, continuidades e glossário`
+- [x] `CE-E36` — teste: `tests/ce/franquias-aprofundamento.test.js › CE-E36 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e gatilhos, continuidades e glossário`
+- [x] `CE-F01` — teste: `tests/ce/catalogos.test.js › CE-F01 catálogo cobre as 46 entradas; nenhuma obra sem continuidade; cada exclusão com motivo`
+- [x] `CE-F02` — teste: `tests/ce/catalogos.test.js › CE-F02 cada sistema com níveis ou tipos e fonte, ligado à regra fonte-do-poder`
+- [x] `CE-G01` — teste: `tests/ce/crossover.test.js › CE-G01 todo par de franquias tem regra (converter, enfraquecer ou proibir) com motivo tirado das regras do mundo`
+- [x] `CE-G02` — teste: `tests/ce/crossover.test.js › CE-G02 todas as franquias novas geram sem erro, respeitando os marcos do ponto de corte`
+- [x] `CE-G03` — teste: `tests/ce/crossover.test.js › CE-G03 obra de demonstração gerada com as conversões explicadas`
+- [x] `CE-H01` — teste: `tests/ce/encerramento.test.js › CE-H01 amostra de cada franquia conferida; erros corrigidos e taxa registrada`
+- [x] `CE-H02` — teste: `tests/ce/encerramento.test.js › CE-H02 verificador sem contradição em todas as franquias`
+- [x] `CE-H03` — teste: `tests/ce/encerramento.test.js › CE-H03 relatório gerado pelos dados, sem número escrito à mão`
+- [x] `CE-H04` — teste: `tests/ce/encerramento.test.js › CE-H04 manual com exemplo que roda em uma franquia nova`
+- [x] `CE-H05` — teste: `tests/ce/encerramento.test.js › CE-H05 teste de encerramento passa`
+- [x] `CE-M01` — teste: `tests/ce/revisao.test.js › CE-M01 toda obra conhecida registrada como continuidade com eventos ou sem divergência registrada; três ou mais fontes; nível R`
+- [x] `CE-M02` — teste: `tests/ce/revisao.test.js › CE-M02 toda obra conhecida registrada como continuidade com eventos ou sem divergência registrada; três ou mais fontes; nível R`
 
 ## Reavaliações do grafo (texto integral de PROGRESSO.md)
 

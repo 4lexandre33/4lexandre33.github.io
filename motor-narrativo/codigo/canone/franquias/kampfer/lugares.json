@@ -1,0 +1,60 @@
+{
+ "lugares": [
+  {
+   "id": "seitetsu",
+   "nome": "a escola Seitetsu",
+   "fontes": [
+    "wp-kampfer",
+    "wp-kampfer-episodios"
+   ]
+  },
+  {
+   "id": "casa-natsuru",
+   "nome": "a casa de Natsuru",
+   "fontes": [
+    "wp-kampfer",
+    "wp-kampfer-episodios"
+   ]
+  },
+  {
+   "id": "biblioteca",
+   "nome": "a biblioteca",
+   "fontes": [
+    "wp-kampfer",
+    "wp-kampfer-episodios"
+   ]
+  },
+  {
+   "id": "karaoke",
+   "nome": "o karaokê",
+   "fontes": [
+    "wp-kampfer",
+    "wp-kampfer-episodios"
+   ]
+  },
+  {
+   "id": "festival",
+   "nome": "o festival da escola",
+   "fontes": [
+    "wp-kampfer",
+    "wp-kampfer-episodios"
+   ]
+  },
+  {
+   "id": "piscina",
+   "nome": "a piscina",
+   "fontes": [
+    "wp-kampfer",
+    "wp-kampfer-episodios"
+   ]
+  },
+  {
+   "id": "casa-shizuku",
+   "nome": "a casa de Shizuku",
+   "fontes": [
+    "wp-kampfer",
+    "wp-kampfer-episodios"
+   ]
+  }
+ ]
+}

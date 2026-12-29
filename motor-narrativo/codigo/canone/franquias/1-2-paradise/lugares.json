@@ -1,0 +1,44 @@
+{
+ "lugares": [
+  {
+   "id": "casa-yamamoto",
+   "nome": "a casa dos Yamamoto",
+   "fontes": [
+    "wp-1-2-paradise",
+    "ann-1-2-paradise-ova"
+   ]
+  },
+  {
+   "id": "casa-nakamura",
+   "nome": "a casa das gêmeas Nakamura",
+   "fontes": [
+    "wp-1-2-paradise",
+    "ann-1-2-paradise-ova"
+   ]
+  },
+  {
+   "id": "escola",
+   "nome": "a escola de Yusuke",
+   "fontes": [
+    "wp-1-2-paradise",
+    "ann-1-2-paradise-ova"
+   ]
+  },
+  {
+   "id": "rua",
+   "nome": "a rua do cachorro bravo",
+   "fontes": [
+    "wp-1-2-paradise",
+    "ann-1-2-paradise-ova"
+   ]
+  },
+  {
+   "id": "faculdade",
+   "nome": "a faculdade das gêmeas",
+   "fontes": [
+    "wp-1-2-paradise",
+    "ann-1-2-paradise-ova"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,91 @@
+{
+ "gatilhos": [
+  {
+   "id": "queens-blade:herdeira-foge",
+   "nivel": 3,
+   "universo": "queens-blade",
+   "nome": "a herdeira que foge",
+   "def": "a herdeira deixa a casa nobre para lutar por conta própria",
+   "pais": [
+    "fuga-de-casa",
+    "torneio"
+   ],
+   "exemplos": [
+    "ev-partida"
+   ],
+   "fontes": [
+    "wp-queens-blade-personagens"
+   ]
+  },
+  {
+   "id": "queens-blade:ladra-generosa",
+   "nivel": 3,
+   "universo": "queens-blade",
+   "nome": "a ladra generosa",
+   "def": "uma ladra rouba as armas da família da heroína e as entrega a ela",
+   "pais": [
+    "roubo",
+    "aliado-improvavel"
+   ],
+   "exemplos": [
+    "ev-masmorra"
+   ],
+   "fontes": [
+    "wp-queens-blade-personagens"
+   ]
+  },
+  {
+   "id": "queens-blade:torneio-da-coroa",
+   "nivel": 3,
+   "universo": "queens-blade",
+   "nome": "o torneio da coroa",
+   "def": "um torneio a cada quatro anos decide quem governa",
+   "pais": [
+    "torneio",
+    "eleicao-ou-sucessao"
+   ],
+   "exemplos": [
+    "ev-torneio",
+    "ev-final"
+   ],
+   "fontes": [
+    "wp-queens-blade-personagens"
+   ]
+  },
+  {
+   "id": "queens-blade:bruxa-sabotadora",
+   "nivel": 3,
+   "universo": "queens-blade",
+   "nome": "a bruxa sabotadora",
+   "def": "uma bruxa manda servas sabotar o torneio para arrasar o mundo",
+   "pais": [
+    "vilao-revela-plano",
+    "fim-do-mundo-iminente"
+   ],
+   "exemplos": [
+    "ev-bruxa"
+   ],
+   "fontes": [
+    "wp-queens-blade-personagens"
+   ]
+  },
+  {
+   "id": "queens-blade:irma-tirana",
+   "nivel": 3,
+   "universo": "queens-blade",
+   "nome": "a irmã tirana",
+   "def": "a vencedora renuncia e a irmã vira uma rainha tirana",
+   "pais": [
+    "eleicao-ou-sucessao",
+    "lei-injusta"
+   ],
+   "exemplos": [
+    "ev-renuncia",
+    "ev-tirania"
+   ],
+   "fontes": [
+    "wp-queens-blade-personagens"
+   ]
+  }
+ ]
+}

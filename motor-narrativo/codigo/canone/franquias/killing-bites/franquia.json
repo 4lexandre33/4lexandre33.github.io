@@ -1,0 +1,81 @@
+{
+ "formato": 1,
+ "fontes": [
+  {
+   "id": "wp-killing-bites",
+   "titulo": "Killing Bites — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Killing_Bites"
+  },
+  {
+   "id": "tvtropes-killing-bites",
+   "titulo": "Killing Bites — TV Tropes",
+   "url": "https://tvtropes.org/pmwiki/pmwiki.php/Manga/KillingBites"
+  },
+  {
+   "id": "thetvdb-killing-bites-ep9",
+   "titulo": "Killing Bites episódio 9 — TheTVDB",
+   "url": "https://thetvdb.com/series/killing-bites/episodes/6516627"
+  },
+  {
+   "id": "thetvdb-killing-bites",
+   "titulo": "Killing Bites — TheTVDB",
+   "url": "https://thetvdb.com/series/killing-bites"
+  }
+ ],
+ "obras": [
+  {
+   "id": "manga",
+   "titulo": "Killing Bites (mangá, inclui Bye)",
+   "tipo": "manga",
+   "anos": "2013–",
+   "cont": "manga"
+  },
+  {
+   "id": "anime",
+   "titulo": "Killing Bites (anime, 12 episódios)",
+   "tipo": "anime",
+   "anos": "2018",
+   "cont": "anime"
+  }
+ ],
+ "continuidades": [
+  {
+   "id": "manga",
+   "nome": "mangá",
+   "canonicidade": "principal"
+  },
+  {
+   "id": "anime",
+   "nome": "anime",
+   "canonicidade": "secundaria",
+   "semDivergenciaRegistrada": {
+    "fonte": "tvtropes-killing-bites",
+    "nota": "muda detalhes, como o recrutamento de Ui"
+   }
+  }
+ ],
+ "generos": [
+  "acao",
+  "ficcao-cientifica"
+ ],
+ "tags": [
+  "hibridos",
+  "torneio",
+  "ecchi"
+ ],
+ "id": "killing-bites",
+ "nome": "Killing Bites",
+ "criadores": [
+  "Shinya Murata",
+  "Kazuasa Sumita"
+ ],
+ "referencias": {
+  "arcos": [
+   "O encontro",
+   "O torneio Killing Bites"
+  ],
+  "fonte": "wp-killing-bites",
+  "personagensNomeados": 14,
+  "personagensNomeadosNota": "Wikipedia, TV Tropes e TheTVDB"
+ }
+}

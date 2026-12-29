@@ -1,0 +1,47 @@
+{
+ "eras": [
+  {
+   "id": "era-xogunato",
+   "nome": "O Xogunato que não caiu",
+   "ancora": "antes-da-obra",
+   "ordem": 1,
+   "descricao": "num Japão onde o Xogunato Tokugawa continua, nomes de samurais históricos voltam como garotas",
+   "fontes": [
+    "wp-hyakka-ryouran",
+    "tvtropes-samurai-girls"
+   ]
+  },
+  {
+   "id": "era-academia",
+   "nome": "A Grande Academia Samurai",
+   "ancora": "obra",
+   "ordem": 2,
+   "descricao": "a academia vive uma luta entre a facção Toyotomi e o conselho estudantil dos Tokugawa",
+   "fontes": [
+    "wp-hyakka-ryouran",
+    "wp-hyakka-episodios"
+   ]
+  }
+ ],
+ "planos": [
+  {
+   "id": "japao",
+   "nome": "Japão alternativo",
+   "descricao": "o Xogunato Tokugawa ainda governa",
+   "fontes": [
+    "wp-hyakka-ryouran"
+   ]
+  }
+ ],
+ "leis": [
+  {
+   "id": "lei-mestre",
+   "nome": "o contrato do Mestre Samurai",
+   "descricao": "um beijo com Muneakira cria um contrato e transforma a garota em Mestre Samurai",
+   "fontes": [
+    "wp-hyakka-episodios",
+    "tvtropes-samurai-girls"
+   ]
+  }
+ ]
+}

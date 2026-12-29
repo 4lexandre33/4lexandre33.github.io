@@ -1,0 +1,69 @@
+{
+ "eras": [
+  {
+   "id": "era-grande-guerra",
+   "nome": "A grande guerra",
+   "ancora": "antes-da-obra",
+   "ordem": 1,
+   "descricao": "anjos, anjos caídos e demônios travaram uma guerra; os Satãs originais morreram, e a guerra acabou",
+   "fontes": [
+    "wp-dxd",
+    "wp-dxd-personagens"
+   ]
+  },
+  {
+   "id": "era-kuoh",
+   "nome": "A Academia Kuoh",
+   "ancora": "obra",
+   "ordem": 2,
+   "descricao": "Issei é morto e revivido como demônio servo de Rias Gremory",
+   "fontes": [
+    "wp-dxd"
+   ]
+  }
+ ],
+ "planos": [
+  {
+   "id": "humano",
+   "nome": "o mundo humano",
+   "descricao": "Kuoh e o Japão de hoje",
+   "fontes": [
+    "wp-dxd"
+   ]
+  },
+  {
+   "id": "submundo",
+   "nome": "o Submundo",
+   "descricao": "o mundo dos demônios e dos anjos caídos",
+   "fontes": [
+    "wp-dxd-personagens"
+   ]
+  },
+  {
+   "id": "ceu",
+   "nome": "o Céu",
+   "descricao": "o reino dos anjos",
+   "fontes": [
+    "wp-dxd-personagens"
+   ]
+  },
+  {
+   "id": "fenda",
+   "nome": "a Fenda Dimensional",
+   "descricao": "o vazio entre as dimensões",
+   "fontes": [
+    "wp-dxd-light-novels"
+   ]
+  }
+ ],
+ "leis": [
+  {
+   "id": "lei-pecas",
+   "nome": "as Peças do Mal",
+   "descricao": "um demônio nobre pode ter até 15 servos organizados como peças de xadrez: Rei, Rainha, Torres, Bispos, Cavaleiros e Peões",
+   "fontes": [
+    "wp-dxd-personagens"
+   ]
+  }
+ ]
+}

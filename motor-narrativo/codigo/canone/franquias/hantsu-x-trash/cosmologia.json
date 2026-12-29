@@ -1,0 +1,46 @@
+{
+ "eras": [
+  {
+   "id": "era-ginasio",
+   "nome": "Antes do colegial",
+   "ancora": "antes-da-obra",
+   "ordem": 1,
+   "descricao": "Hamaji é visto como \"lixo\" por não agradar às garotas e nunca se fixar em nada",
+   "fontes": [
+    "wp-hantsu-x-trash",
+    "mangaupdates-hantsu-x-trash"
+   ]
+  },
+  {
+   "id": "era-polo",
+   "nome": "O clube de polo aquático",
+   "ancora": "obra",
+   "ordem": 2,
+   "descricao": "Hamaji entra no clube de polo aquático do colegial",
+   "fontes": [
+    "wp-hantsu-x-trash",
+    "ann-hantsu-x-trash"
+   ]
+  }
+ ],
+ "planos": [
+  {
+   "id": "japao",
+   "nome": "Japão de hoje",
+   "descricao": "um colegial com times masculino e feminino de polo aquático",
+   "fontes": [
+    "wp-hantsu-x-trash"
+   ]
+  }
+ ],
+ "leis": [
+  {
+   "id": "lei-comum",
+   "nome": "mundo comum",
+   "descricao": "não há nada sobrenatural; é uma comédia esportiva",
+   "fontes": [
+    "wp-hantsu-x-trash"
+   ]
+  }
+ ]
+}

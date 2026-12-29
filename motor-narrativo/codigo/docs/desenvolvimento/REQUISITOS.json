@@ -3133,6 +3133,221 @@
     "CD-H05"
    ],
    "obrigatorio": true
+  },
+  {
+   "id": "REQ-CE-A",
+   "origem": "pedido do dono 2026-12-28 21:33 · A",
+   "titulo": "Triagem da lista (P0)",
+   "tarefas": [
+    "CE-A01"
+   ],
+   "obrigatorio": true
+  },
+  {
+   "id": "REQ-CE-M",
+   "origem": "pedido do dono 2026-12-28 21:33 · M",
+   "titulo": "Revisão das franquias existentes (P2)",
+   "tarefas": [
+    "CE-M01",
+    "CE-M02"
+   ],
+   "obrigatorio": false
+  },
+  {
+   "id": "REQ-CE-D",
+   "origem": "pedido do dono 2026-12-28 21:33 · D",
+   "titulo": "Franquias novas: núcleo canônico (P1)",
+   "tarefas": [
+    "CE-D01",
+    "CE-D02",
+    "CE-D03",
+    "CE-D04",
+    "CE-D05",
+    "CE-D06",
+    "CE-D07",
+    "CE-D08",
+    "CE-D09",
+    "CE-D10",
+    "CE-D11",
+    "CE-D12",
+    "CE-D13",
+    "CE-D14",
+    "CE-D15",
+    "CE-D16",
+    "CE-D17",
+    "CE-D18",
+    "CE-D19",
+    "CE-D20",
+    "CE-D21",
+    "CE-D22",
+    "CE-D23",
+    "CE-D24",
+    "CE-D25",
+    "CE-D26",
+    "CE-D27",
+    "CE-D28",
+    "CE-D29",
+    "CE-D30",
+    "CE-D31",
+    "CE-D32",
+    "CE-D33",
+    "CE-D34",
+    "CE-D35",
+    "CE-D36"
+   ],
+   "obrigatorio": true
+  },
+  {
+   "id": "REQ-CE-E",
+   "origem": "pedido do dono 2026-12-28 21:33 · E",
+   "titulo": "Franquias novas: aprofundamento (P2)",
+   "tarefas": [
+    "CE-E01",
+    "CE-E02",
+    "CE-E03",
+    "CE-E04",
+    "CE-E05",
+    "CE-E06",
+    "CE-E07",
+    "CE-E08",
+    "CE-E09",
+    "CE-E10",
+    "CE-E11",
+    "CE-E12",
+    "CE-E13",
+    "CE-E14",
+    "CE-E15",
+    "CE-E16",
+    "CE-E17",
+    "CE-E18",
+    "CE-E19",
+    "CE-E20",
+    "CE-E21",
+    "CE-E22",
+    "CE-E23",
+    "CE-E24",
+    "CE-E25",
+    "CE-E26",
+    "CE-E27",
+    "CE-E28",
+    "CE-E29",
+    "CE-E30",
+    "CE-E31",
+    "CE-E32",
+    "CE-E33",
+    "CE-E34",
+    "CE-E35",
+    "CE-E36"
+   ],
+   "obrigatorio": false
+  },
+  {
+   "id": "REQ-CE-F",
+   "origem": "pedido do dono 2026-12-28 21:33 · F",
+   "titulo": "Catálogos pedidos (P1)",
+   "tarefas": [
+    "CE-F01",
+    "CE-F02"
+   ],
+   "obrigatorio": true
+  },
+  {
+   "id": "REQ-CE-G",
+   "origem": "pedido do dono 2026-12-28 21:33 · G",
+   "titulo": "Crossover e geração com as franquias novas (P1)",
+   "tarefas": [
+    "CE-G01",
+    "CE-G02",
+    "CE-G03"
+   ],
+   "obrigatorio": true
+  },
+  {
+   "id": "REQ-CE-H",
+   "origem": "pedido do dono 2026-12-28 21:33 · H",
+   "titulo": "Verificação e entrega (P0)",
+   "tarefas": [
+    "CE-H01",
+    "CE-H02",
+    "CE-H03",
+    "CE-H04",
+    "CE-H05"
+   ],
+   "obrigatorio": true
+  },
+  {
+   "id": "REQ-CE-CR-01",
+   "origem": "pedido do dono 2026-12-28 21:33 · critérios",
+   "titulo": "As franquias novas da segunda lista, com todas as mídias e as regras do mundo",
+   "tarefas": [
+    "CE-D01",
+    "CE-D02",
+    "CE-D03",
+    "CE-D04",
+    "CE-D05",
+    "CE-D06",
+    "CE-D07",
+    "CE-D08",
+    "CE-D09",
+    "CE-D10",
+    "CE-D11",
+    "CE-D12",
+    "CE-D13",
+    "CE-D14",
+    "CE-D15",
+    "CE-D16",
+    "CE-D17",
+    "CE-D18",
+    "CE-D19",
+    "CE-D20",
+    "CE-D21",
+    "CE-D22",
+    "CE-D23",
+    "CE-D24",
+    "CE-D25",
+    "CE-D26",
+    "CE-D27",
+    "CE-D28",
+    "CE-D29",
+    "CE-D30",
+    "CE-D31",
+    "CE-D32",
+    "CE-D33",
+    "CE-D34",
+    "CE-D35",
+    "CE-D36"
+   ],
+   "obrigatorio": true
+  },
+  {
+   "id": "REQ-CE-CR-02",
+   "origem": "pedido do dono 2026-12-28 21:33 · critérios",
+   "titulo": "Triagem das 46 entradas: o que já estava na base, o que é a mesma franquia e o que fica fora, com motivo",
+   "tarefas": [
+    "CE-A01"
+   ],
+   "obrigatorio": true
+  },
+  {
+   "id": "REQ-CE-CR-03",
+   "origem": "pedido do dono 2026-12-28 21:33 · critérios",
+   "titulo": "As franquias que já estavam na base revisadas: mídias, fontes e regras do mundo",
+   "tarefas": [
+    "CE-M01",
+    "CE-M02",
+    "CE-F01"
+   ],
+   "obrigatorio": true
+  },
+  {
+   "id": "REQ-CE-CR-04",
+   "origem": "pedido do dono 2026-12-28 21:33 · critérios",
+   "titulo": "Toda afirmação com fonte, auditada por revisores separados; nada sexualizado nas obras ecchi",
+   "tarefas": [
+    "CE-H01",
+    "CE-H05"
+   ],
+   "obrigatorio": true
   }
  ]
 }

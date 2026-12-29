@@ -1,0 +1,118 @@
+{
+ "formato": 1,
+ "fontes": [
+  {
+   "id": "wp-sora-no-otoshimono",
+   "titulo": "Heaven's Lost Property — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Heaven%27s_Lost_Property"
+  },
+  {
+   "id": "wp-sora-episodios",
+   "titulo": "List of Heaven's Lost Property episodes — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/List_of_Heaven%27s_Lost_Property_episodes"
+  },
+  {
+   "id": "wp-sora-filmes",
+   "titulo": "Heaven's Lost Property (filmes de 2011 e 2014) — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Heaven%27s_Lost_Property_Final_%E2%80%93_The_Movie:_Eternally_My_Master"
+  },
+  {
+   "id": "tvtropes-sora-no-otoshimono",
+   "titulo": "Sora no Otoshimono — TV Tropes",
+   "url": "https://tvtropes.org/pmwiki/pmwiki.php/Manga/SoraNoOtoshimono"
+  },
+  {
+   "id": "fandom-sora-no-otoshimono",
+   "titulo": "Sora No Otoshimono Wiki (Chaos, Minos)",
+   "url": "https://soranootoshimono.fandom.com/wiki/Chaos"
+  }
+ ],
+ "obras": [
+  {
+   "id": "manga",
+   "titulo": "Sora no Otoshimono (mangá, 20 volumes)",
+   "tipo": "manga",
+   "anos": "2007–2014",
+   "cont": "manga"
+  },
+  {
+   "id": "anime",
+   "titulo": "Heaven's Lost Property (13 episódios) e OVA",
+   "tipo": "anime",
+   "anos": "2009–2010",
+   "cont": "anime"
+  },
+  {
+   "id": "forte",
+   "titulo": "Heaven's Lost Property: Forte",
+   "tipo": "anime",
+   "anos": "2010",
+   "cont": "anime"
+  },
+  {
+   "id": "filme-1",
+   "titulo": "The Angeloid of Clockwork",
+   "tipo": "filme",
+   "anos": "2011",
+   "cont": "filmes"
+  },
+  {
+   "id": "filme-2",
+   "titulo": "Final – Eternally My Master",
+   "tipo": "filme",
+   "anos": "2014",
+   "cont": "filmes"
+  }
+ ],
+ "continuidades": [
+  {
+   "id": "manga",
+   "nome": "mangá",
+   "canonicidade": "principal"
+  },
+  {
+   "id": "anime",
+   "nome": "anime",
+   "canonicidade": "secundaria",
+   "semDivergenciaRegistrada": {
+    "fonte": "wp-sora-episodios",
+    "nota": "cobre até o arco de Chaos"
+   }
+  },
+  {
+   "id": "filmes",
+   "nome": "filmes",
+   "canonicidade": "divergente",
+   "divergeDe": "manga",
+   "eventos": [
+    "ev-hiyori",
+    "ev-final"
+   ],
+   "nota": "no filme de 2011 Hiyori morre, ao contrário do mangá"
+  }
+ ],
+ "generos": [
+  "comedia",
+  "fantasia",
+  "romance"
+ ],
+ "tags": [
+  "harem",
+  "angeloides",
+  "ecchi"
+ ],
+ "id": "sora-no-otoshimono",
+ "nome": "Sora no Otoshimono",
+ "criadores": [
+  "Suu Minazuki"
+ ],
+ "referencias": {
+  "arcos": [
+   "Ikaros e Nymph",
+   "De Astraea a Chaos"
+  ],
+  "fonte": "wp-sora-no-otoshimono",
+  "personagensNomeados": 13,
+  "personagensNomeadosNota": "Wikipedia, TV Tropes e Fandom"
+ }
+}

@@ -1,0 +1,274 @@
+{
+ "termos": [
+  {
+   "id": "mouse-t",
+   "termo": "Mouse",
+   "original": "Mouse",
+   "def": "o título do ladrão",
+   "fontes": [
+    "wp-mouse"
+   ]
+  },
+  {
+   "id": "kaito",
+   "termo": "ladrão fantasma",
+   "original": "phantom thief",
+   "def": "o tipo de ladrão",
+   "fontes": [
+    "tvtropes-mouse"
+   ]
+  },
+  {
+   "id": "400-anos",
+   "termo": "400 anos",
+   "original": "400 years",
+   "def": "a idade da linhagem",
+   "fontes": [
+    "wp-mouse"
+   ]
+  },
+  {
+   "id": "cranio",
+   "termo": "crânio de ouro",
+   "original": "Golden Skull",
+   "def": "o alvo do piloto",
+   "fontes": [
+    "wp-mouse"
+   ]
+  },
+  {
+   "id": "museu-t",
+   "termo": "museu",
+   "original": "museum",
+   "def": "o que Mouse rouba inteiro",
+   "fontes": [
+    "wp-mouse"
+   ]
+  },
+  {
+   "id": "yamanoue",
+   "termo": "Escola Yamanoue",
+   "original": "Yamanoue School",
+   "def": "onde Sorata ensina",
+   "fontes": [
+    "wp-mouse"
+   ]
+  },
+  {
+   "id": "arte",
+   "termo": "professor de arte",
+   "original": "art teacher",
+   "def": "a fachada de Sorata",
+   "fontes": [
+    "wp-mouse"
+   ]
+  },
+  {
+   "id": "assistentes-t",
+   "termo": "assistentes",
+   "original": "assistants",
+   "def": "Mei, Yayoi e Hazuki",
+   "fontes": [
+    "tvtropes-mouse"
+   ]
+  },
+  {
+   "id": "casa-muon-t",
+   "termo": "casa Muon",
+   "original": "house Muon",
+   "def": "a família de Sorata",
+   "fontes": [
+    "wp-mouse"
+   ]
+  },
+  {
+   "id": "fuga-t",
+   "termo": "fuga",
+   "original": "escape",
+   "def": "Mouse sempre escapa",
+   "fontes": [
+    "wp-mouse"
+   ]
+  },
+  {
+   "id": "akahori",
+   "termo": "Satoru Akahori",
+   "original": "Satoru Akahori",
+   "def": "o roteirista",
+   "fontes": [
+    "wp-mouse"
+   ]
+  },
+  {
+   "id": "itaba",
+   "termo": "Hiroshi Itaba",
+   "original": "Hiroshi Itaba",
+   "def": "o desenhista",
+   "fontes": [
+    "wp-mouse"
+   ]
+  },
+  {
+   "id": "young-animal",
+   "termo": "Young Animal",
+   "original": "Young Animal",
+   "def": "a revista",
+   "fontes": [
+    "wp-mouse"
+   ]
+  },
+  {
+   "id": "hakusensha",
+   "termo": "Hakusensha",
+   "original": "Hakusensha",
+   "def": "a editora",
+   "fontes": [
+    "wp-mouse"
+   ]
+  },
+  {
+   "id": "deen",
+   "termo": "Studio Deen",
+   "original": "Studio Deen",
+   "def": "o estúdio do anime",
+   "fontes": [
+    "wp-mouse"
+   ]
+  },
+  {
+   "id": "media-blasters",
+   "termo": "Media Blasters",
+   "original": "Media Blasters",
+   "def": "a licenciadora",
+   "fontes": [
+    "wp-mouse"
+   ]
+  },
+  {
+   "id": "bakumatsu",
+   "termo": "Mouse Bakumatsu-den",
+   "original": "Mouse Bakumatsu-den",
+   "def": "o prelúdio de 2005",
+   "fontes": [
+    "wp-mouse"
+   ]
+  },
+  {
+   "id": "romance",
+   "termo": "romance de Gō Zappa",
+   "original": "novel",
+   "def": "o livro de 2003",
+   "fontes": [
+    "wp-mouse"
+   ]
+  },
+  {
+   "id": "14-volumes",
+   "termo": "14 volumes",
+   "original": "14 volumes",
+   "def": "o tamanho do mangá",
+   "fontes": [
+    "tvtropes-mouse"
+   ]
+  },
+  {
+   "id": "steal",
+   "termo": "Steal",
+   "original": "Steal",
+   "def": "o nome dos episódios",
+   "fontes": [
+    "wp-mouse"
+   ]
+  },
+  {
+   "id": "biologia-t",
+   "termo": "biologia",
+   "original": "biology",
+   "def": "a especialidade de Yayoi",
+   "fontes": [
+    "wp-mouse"
+   ]
+  },
+  {
+   "id": "fisica",
+   "termo": "computação e física",
+   "original": "computer and physics",
+   "def": "a especialidade de Mei",
+   "fontes": [
+    "wp-mouse"
+   ]
+  },
+  {
+   "id": "luta",
+   "termo": "luta e esportes",
+   "original": "combat and sports",
+   "def": "a especialidade de Hazuki",
+   "fontes": [
+    "wp-mouse"
+   ]
+  },
+  {
+   "id": "besouro",
+   "termo": "besouro-veado",
+   "original": "stag beetle",
+   "def": "o medo de Sorata",
+   "fontes": [
+    "wp-mouse"
+   ]
+  },
+  {
+   "id": "imortal",
+   "termo": "homem imortal",
+   "original": "Undying Man",
+   "def": "tema de um episódio",
+   "fontes": [
+    "wp-mouse"
+   ]
+  },
+  {
+   "id": "companheiro",
+   "termo": "companheiro",
+   "original": "comrade",
+   "def": "\"Mouse não abandona um companheiro\"",
+   "fontes": [
+    "wp-mouse"
+   ]
+  },
+  {
+   "id": "policia-t",
+   "termo": "polícia",
+   "original": "authorities",
+   "def": "quem persegue Mouse",
+   "fontes": [
+    "wp-mouse"
+   ]
+  },
+  {
+   "id": "cavalheiro",
+   "termo": "ladrão cavalheiro",
+   "original": "gentleman thief",
+   "def": "o estilo de Mouse",
+   "fontes": [
+    "tvtropes-mouse"
+   ]
+  },
+  {
+   "id": "seinen",
+   "termo": "seinen",
+   "original": "seinen",
+   "def": "a demografia",
+   "fontes": [
+    "wp-mouse"
+   ]
+  },
+  {
+   "id": "15-minutos",
+   "termo": "15 minutos",
+   "original": "15-minute",
+   "def": "a duração dos episódios",
+   "fontes": [
+    "tvtropes-mouse"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,520 @@
+{
+ "personagens": [
+  {
+   "id": "koyomi",
+   "nome": "Koyomi Araragi",
+   "papel": "protagonista",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "familia-araragi"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "traços de vampiro",
+     "sistema": "aberracoes"
+    },
+    {
+     "nome": "cura rápida",
+     "sistema": "aberracoes"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "namorada",
+     "id": "hitagi"
+    },
+    {
+     "rel": "vampira ligada",
+     "id": "shinobu"
+    }
+   ],
+   "fontes": [
+    "wp-monogatari-personagens",
+    "fandom-monogatari"
+   ],
+   "tracos": [
+    "aluno do terceiro ano que só passa em matemática",
+    "sobrevive ao ataque de uma vampira e passa a ajudar quem está com aberrações"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "kissshot",
+   "nome": "Kiss-shot Acerola-orion Heart-under-blade",
+   "papel": "neutra",
+   "especie": "vampiro",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "vampirismo",
+     "sistema": "aberracoes"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-monogatari-personagens",
+    "tvtropes-monogatari",
+    "fandom-monogatari"
+   ],
+   "tracos": [
+    "a Rainha das Aberrações, achada quase morta por Koyomi"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "shinobu",
+   "nome": "Shinobu Oshino",
+   "papel": "aliada",
+   "especie": "vampiro",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "vampirismo enfraquecido",
+     "sistema": "aberracoes"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-monogatari-personagens",
+    "tvtropes-monogatari"
+   ],
+   "tracos": [
+    "a forma enfraquecida de Kiss-shot, batizada por Meme"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "meme",
+   "nome": "Meme Oshino",
+   "papel": "mentor",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "especialistas"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "conhecimento de aberrações",
+     "sistema": "aberracoes"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-monogatari-personagens"
+   ],
+   "tracos": [
+    "especialista excêntrico que ajuda Koyomi no começo"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "hitagi",
+   "nome": "Hitagi Senjougahara",
+   "papel": "protagonista",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "namorado",
+     "id": "koyomi"
+    }
+   ],
+   "fontes": [
+    "wp-monogatari",
+    "wp-monogatari-personagens"
+   ],
+   "tracos": [
+    "colega de Koyomi que perdeu o peso para um deus-caranguejo",
+    "se declara a Koyomi e os dois começam a namorar"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "tsubasa",
+   "nome": "Tsubasa Hanekawa",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-monogatari-personagens",
+    "tvtropes-monogatari"
+   ],
+   "tracos": [
+    "representante de classe que sabe tudo",
+    "possuída por um gato na Golden Week por estresse familiar"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "black-hanekawa",
+   "nome": "Black Hanekawa",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "energy drain",
+     "sistema": "aberracoes"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "tvtropes-monogatari"
+   ],
+   "tracos": [
+    "a outra personalidade de Tsubasa, nascida do gato"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "mayoi",
+   "nome": "Mayoi Hachikuji",
+   "papel": "aliada",
+   "especie": "fantasma",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-monogatari",
+    "wp-monogatari-personagens"
+   ],
+   "tracos": [
+    "criança perdida que é uma aberração-caracol"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "suruga",
+   "nome": "Suruga Kanbaru",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "braço de macaco",
+     "sistema": "aberracoes"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-monogatari",
+    "wp-monogatari-personagens"
+   ],
+   "tracos": [
+    "caloura de Koyomi, afetada por um macaco"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "nadeko",
+   "nome": "Nadeko Sengoku",
+   "papel": "neutra",
+   "especie": "deus",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-monogatari",
+    "wp-monogatari-romances"
+   ],
+   "tracos": [
+    "amiga das irmãs de Koyomi, afetada por uma cobra",
+    "depois vira deusa da cobra"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "karen",
+   "nome": "Karen Araragi",
+   "papel": "família",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "familia-araragi"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-monogatari-personagens",
+    "wp-monogatari-romances"
+   ],
+   "tracos": [
+    "irmã de Koyomi"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "tsukihi",
+   "nome": "Tsukihi Araragi",
+   "papel": "família",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "familia-araragi"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-monogatari-personagens",
+    "tvtropes-monogatari"
+   ],
+   "tracos": [
+    "irmã de Koyomi, alvo de Yozuru"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "kaiki",
+   "nome": "Deishuu Kaiki",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "especialistas"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "golpes",
+     "sistema": "aberracoes"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "tvtropes-monogatari",
+    "wp-monogatari-romances"
+   ],
+   "tracos": [
+    "vigarista por trás dos problemas de Hitagi",
+    "em Koimonogatari ajuda Hitagi"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "gaen",
+   "nome": "Izuko Gaen",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "especialistas"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-monogatari-romances",
+    "tvtropes-monogatari"
+   ],
+   "tracos": [
+    "a mediadora que sabe tudo, tia de Ougi"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "yozuru",
+   "nome": "Yozuru Kagenui",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "especialistas"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "tvtropes-monogatari"
+   ],
+   "tracos": [
+    "especialista radical contra aberrações"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "yotsugi",
+   "nome": "Yotsugi Ononoki",
+   "papel": "neutra",
+   "especie": "shikigami",
+   "afiliacoes": [
+    {
+     "org": "especialistas"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-monogatari-romances",
+    "tvtropes-monogatari"
+   ],
+   "tracos": [
+    "boneca-shikigami de Yozuru"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "ougi",
+   "nome": "Ougi Oshino",
+   "papel": "antagonista",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-monogatari",
+    "tvtropes-monogatari"
+   ],
+   "tracos": [
+    "suposta parente de Meme, centro da temporada final"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "sodachi",
+   "nome": "Sodachi Oikura",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-monogatari-romances",
+    "tvtropes-monogatari"
+   ],
+   "tracos": [
+    "antiga colega de Koyomi"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "dramaturgy",
+   "nome": "Dramaturgy",
+   "papel": "vilão",
+   "especie": "vampiro",
+   "afiliacoes": [
+    {
+     "org": "cacadores"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "tvtropes-monogatari"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "episode",
+   "nome": "Episode",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "cacadores"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "tvtropes-monogatari"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "guillotinecutter",
+   "nome": "Guillotinecutter",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "cacadores"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "tvtropes-monogatari"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "teori",
+   "nome": "Tadatsuru Teori",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "especialistas"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "fandom-monogatari"
+   ],
+   "tracos": [
+    "especialista que chama Koyomi de Araragi-kun"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "shishirui",
+   "nome": "Seishirou Shishirui",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "cacadores"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "fandom-monogatari"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "tooe",
+   "nome": "Tooe Gaen",
+   "papel": "família",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "filha",
+     "id": "suruga"
+    }
+   ],
+   "fontes": [
+    "wp-monogatari-personagens"
+   ],
+   "tracos": [
+    "mãe de Suruga e irmã de Izuko Gaen"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "pais-hanekawa",
+   "nome": "os pais de Tsubasa",
+   "papel": "família",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "tvtropes-monogatari"
+   ],
+   "genero": "m"
+  }
+ ]
+}

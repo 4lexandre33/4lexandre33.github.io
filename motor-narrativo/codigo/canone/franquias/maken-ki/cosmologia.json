@@ -1,0 +1,45 @@
+{
+ "eras": [
+  {
+   "id": "era-yamato",
+   "nome": "Yamato Takeru e o selo",
+   "ancora": "antes-da-obra",
+   "ordem": 1,
+   "descricao": "2.000 anos antes, Yabiko mata Yamato Takeru com a maldição Blood Pointer e sela Himegami atrás de uma barreira",
+   "fontes": [
+    "tvtropes-maken-ki"
+   ]
+  },
+  {
+   "id": "era-tenbi",
+   "nome": "A Academia Tenbi",
+   "ancora": "obra",
+   "ordem": 2,
+   "descricao": "Takeru entra na Academia Tenbi, que passou a aceitar rapazes",
+   "fontes": [
+    "wp-maken-ki"
+   ]
+  }
+ ],
+ "planos": [
+  {
+   "id": "japao",
+   "nome": "Japão com Maken",
+   "descricao": "um Japão onde armas mágicas chamadas Maken existem",
+   "fontes": [
+    "wp-maken-ki"
+   ]
+  }
+ ],
+ "leis": [
+  {
+   "id": "lei-element",
+   "nome": "Maken e Element",
+   "descricao": "cada lutador usa um Maken, arma que canaliza o Element, a energia própria",
+   "fontes": [
+    "wp-maken-ki",
+    "anibase-maken-ki"
+   ]
+  }
+ ]
+}

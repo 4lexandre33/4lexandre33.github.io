@@ -1,0 +1,1426 @@
+{
+ "formato": "plano-canone@1",
+ "base": "5.96.0",
+ "namespace": "CE-",
+ "pedido": "mensagem do dono, 2026-12-28 21:33 (America/Sao_Paulo)",
+ "fases": {
+  "A": {
+   "titulo": "Triagem da lista",
+   "prioridade": "P0",
+   "areas": "tools/canone"
+  },
+  "M": {
+   "titulo": "Revisão das franquias existentes",
+   "prioridade": "P2",
+   "areas": "canone/"
+  },
+  "D": {
+   "titulo": "Franquias novas: núcleo canônico",
+   "prioridade": "P1",
+   "areas": "canone/"
+  },
+  "E": {
+   "titulo": "Franquias novas: aprofundamento",
+   "prioridade": "P2",
+   "areas": "canone/"
+  },
+  "F": {
+   "titulo": "Catálogos pedidos",
+   "prioridade": "P1",
+   "areas": "canone/"
+  },
+  "G": {
+   "titulo": "Crossover e geração com as franquias novas",
+   "prioridade": "P1",
+   "areas": "canone-compilar.js, canone-crossover.js, canone/crossover"
+  },
+  "H": {
+   "titulo": "Verificação e entrega",
+   "prioridade": "P0",
+   "areas": "tools/canone, docs"
+  }
+ },
+ "existentes": [
+  "highschool-of-the-dead",
+  "fairy-tail"
+ ],
+ "excluidas": [
+  {
+   "titulo": "Seikon no Qwaser II",
+   "motivo": "o sistema de poder é tirar uma substância do corpo de garotas, muitas menores de idade; não há como registrar as regras do mundo sem isso"
+  },
+  {
+   "titulo": "Miru Tights",
+   "motivo": "curtas de fetiche sem enredo"
+  },
+  {
+   "titulo": "Zettai Junpaku♡Mahou Shoujo",
+   "motivo": "promoção de cinco minutos de um doujin ecchi, sem enredo"
+  },
+  {
+   "titulo": "Iya na Kao sare nagara Opantsu Misete Moraitai Returns",
+   "motivo": "curtas de fetiche sem enredo"
+  },
+  {
+   "titulo": "Jungle de Ikou!",
+   "motivo": "a protagonista é uma menina de 10 anos cuja transformação é sexualizada; é o centro da obra"
+  }
+ ],
+ "franquias": [
+  {
+   "id": "ichigo-100",
+   "nome": "Ichigo 100%",
+   "obras": "mangá de Mizuki Kawashita (principal) e anime",
+   "personagensMinimos": 15,
+   "observacao": "só fatos de enredo, nada sexualizado; menores de idade sem descrição física nem situação sexual"
+  },
+  {
+   "id": "air-gear",
+   "nome": "Air Gear",
+   "obras": "mangá de Oh! Great (principal), anime e OVAs",
+   "personagensMinimos": 20,
+   "observacao": "só fatos de enredo, nada sexualizado; menores de idade sem descrição física nem situação sexual"
+  },
+  {
+   "id": "nanoha",
+   "nome": "Mahou Shoujo Lyrical Nanoha",
+   "obras": "séries de anime (principal), filmes e mangás",
+   "personagensMinimos": 25
+  },
+  {
+   "id": "witchblade",
+   "nome": "Witchblade",
+   "obras": "anime da Gonzo de 2006 (principal), quadrinhos da Top Cow e mangá",
+   "personagensMinimos": 15,
+   "observacao": "só fatos de enredo, nada sexualizado; menores de idade sem descrição física nem situação sexual"
+  },
+  {
+   "id": "shokugeki-no-souma",
+   "nome": "Shokugeki no Souma (Food Wars!)",
+   "obras": "mangá de Yūto Tsukuda e Shun Saeki (principal) e anime",
+   "personagensMinimos": 30,
+   "observacao": "só fatos de enredo, nada sexualizado; menores de idade sem descrição física nem situação sexual"
+  },
+  {
+   "id": "high-school-dxd",
+   "nome": "High School DxD",
+   "obras": "light novels de Ichiei Ishibumi (principal), anime e mangá",
+   "personagensMinimos": 30,
+   "observacao": "só fatos de enredo, nada sexualizado; menores de idade sem descrição física nem situação sexual"
+  },
+  {
+   "id": "monster-musume",
+   "nome": "Monster Musume no Iru Nichijou",
+   "obras": "mangá de Okayado (principal) e anime",
+   "personagensMinimos": 15,
+   "observacao": "só fatos de enredo, nada sexualizado; menores de idade sem descrição física nem situação sexual"
+  },
+  {
+   "id": "monogatari",
+   "nome": "Monogatari (Nekomonogatari: Kuro)",
+   "obras": "romances de Nisio Isin (principal) e animes da Shaft",
+   "personagensMinimos": 25,
+   "observacao": "só fatos de enredo, nada sexualizado; menores de idade sem descrição física nem situação sexual"
+  },
+  {
+   "id": "hajimete-no-gal",
+   "nome": "Hajimete no Gal",
+   "obras": "mangá de Meguru Ueno (principal) e anime",
+   "personagensMinimos": 6,
+   "observacao": "só fatos de enredo, nada sexualizado; menores de idade sem descrição física nem situação sexual"
+  },
+  {
+   "id": "sora-no-otoshimono",
+   "nome": "Sora no Otoshimono",
+   "obras": "mangá de Suu Minazuki (principal), anime e filmes",
+   "personagensMinimos": 13,
+   "observacao": "só fatos de enredo, nada sexualizado; menores de idade sem descrição física nem situação sexual"
+  },
+  {
+   "id": "plunderer",
+   "nome": "Plunderer",
+   "obras": "mangá de Suu Minazuki (principal) e anime",
+   "personagensMinimos": 14,
+   "observacao": "só fatos de enredo, nada sexualizado; menores de idade sem descrição física nem situação sexual"
+  },
+  {
+   "id": "golden-boy",
+   "nome": "Golden Boy",
+   "obras": "mangá de Tatsuya Egawa (principal) e OVA",
+   "personagensMinimos": 8,
+   "observacao": "só fatos de enredo, nada sexualizado; menores de idade sem descrição física nem situação sexual"
+  },
+  {
+   "id": "keijo",
+   "nome": "Keijo!!!!!!!!",
+   "obras": "mangá de Daichi Sorayomi (principal) e anime",
+   "personagensMinimos": 14,
+   "observacao": "só fatos de enredo, nada sexualizado; menores de idade sem descrição física nem situação sexual"
+  },
+  {
+   "id": "hundred",
+   "nome": "Hundred",
+   "obras": "light novels de Jun Misaki (principal) e anime",
+   "personagensMinimos": 12,
+   "observacao": "só fatos de enredo, nada sexualizado; menores de idade sem descrição física nem situação sexual"
+  },
+  {
+   "id": "maken-ki",
+   "nome": "Maken-Ki!",
+   "obras": "mangá de Hiromitsu Takeda (principal) e anime",
+   "personagensMinimos": 14,
+   "observacao": "só fatos de enredo, nada sexualizado; menores de idade sem descrição física nem situação sexual"
+  },
+  {
+   "id": "love-hina",
+   "nome": "Love Hina",
+   "obras": "mangá de Ken Akamatsu (principal), anime e especiais",
+   "personagensMinimos": 15,
+   "observacao": "só fatos de enredo, nada sexualizado; menores de idade sem descrição física nem situação sexual"
+  },
+  {
+   "id": "kampfer",
+   "nome": "Kämpfer",
+   "obras": "light novels de Toshihiko Tsukiji (principal) e anime",
+   "personagensMinimos": 12,
+   "observacao": "só fatos de enredo, nada sexualizado; menores de idade sem descrição física nem situação sexual"
+  },
+  {
+   "id": "killing-bites",
+   "nome": "Killing Bites",
+   "obras": "mangá de Shinya Murata e Kazuasa Sumita (principal) e anime",
+   "personagensMinimos": 14,
+   "observacao": "só fatos de enredo, nada sexualizado; menores de idade sem descrição física nem situação sexual"
+  },
+  {
+   "id": "tenjou-tenge",
+   "nome": "Tenjou Tenge",
+   "obras": "mangá de Oh! Great (principal) e anime",
+   "personagensMinimos": 14,
+   "observacao": "só fatos de enredo, nada sexualizado; menores de idade sem descrição física nem situação sexual"
+  },
+  {
+   "id": "hyakka-ryouran",
+   "nome": "Hyakka Ryouran (Samurai Girls e Samurai After)",
+   "obras": "light novels de Akira Suzuki (principal) e animes",
+   "personagensMinimos": 15,
+   "observacao": "só fatos de enredo, nada sexualizado; menores de idade sem descrição física nem situação sexual"
+  },
+  {
+   "id": "ikkitousen",
+   "nome": "Ikkitousen",
+   "obras": "mangá de Yuji Shiozaki (principal) e animes",
+   "personagensMinimos": 25,
+   "observacao": "só fatos de enredo, nada sexualizado; menores de idade sem descrição física nem situação sexual"
+  },
+  {
+   "id": "eiyuu-kyoushitsu",
+   "nome": "Eiyuu Kyoushitsu (Classroom for Heroes)",
+   "obras": "light novels de Shin Araki (principal) e anime",
+   "personagensMinimos": 12
+  },
+  {
+   "id": "kekkon-yubiwa-monogatari",
+   "nome": "Kekkon Yubiwa Monogatari (Tales of Wedding Rings)",
+   "obras": "mangá de Maybe (principal) e anime",
+   "personagensMinimos": 11,
+   "observacao": "só fatos de enredo, nada sexualizado; menores de idade sem descrição física nem situação sexual"
+  },
+  {
+   "id": "queens-blade",
+   "nome": "Queen's Blade",
+   "obras": "anime de 2009 e Rebellion (principal) e livros-jogo da Hobby Japan",
+   "personagensMinimos": 20,
+   "observacao": "só fatos de enredo, nada sexualizado; menores de idade sem descrição física nem situação sexual"
+  },
+  {
+   "id": "bikini-warriors",
+   "nome": "Bikini Warriors",
+   "obras": "figuras da Hobby Japan e anime curto",
+   "personagensMinimos": 4,
+   "observacao": "só fatos de enredo, nada sexualizado; menores de idade sem descrição física nem situação sexual"
+  },
+  {
+   "id": "manyuu-hikenchou",
+   "nome": "Manyuu Hikenchou",
+   "obras": "mangá de Hideki Yamada (principal), anime e especiais",
+   "personagensMinimos": 6,
+   "observacao": "só fatos de enredo, nada sexualizado; menores de idade sem descrição física nem situação sexual"
+  },
+  {
+   "id": "aika",
+   "nome": "AIKa (e AIKa R-16)",
+   "obras": "OVAs de 1997 (principal), AIKa R-16 e AIKa Zero",
+   "personagensMinimos": 8,
+   "observacao": "só fatos de enredo, nada sexualizado; menores de idade sem descrição física nem situação sexual"
+  },
+  {
+   "id": "shinmai-maou-no-testament",
+   "nome": "Shinmai Maou no Testament",
+   "obras": "light novels de Tetsuto Uesu (principal), anime, Burst e especiais",
+   "personagensMinimos": 15,
+   "observacao": "só fatos de enredo, nada sexualizado; menores de idade sem descrição física nem situação sexual"
+  },
+  {
+   "id": "triage-x",
+   "nome": "Triage X",
+   "obras": "mangá de Shouji Sato (principal) e anime",
+   "personagensMinimos": 15,
+   "observacao": "só fatos de enredo, nada sexualizado; menores de idade sem descrição física nem situação sexual"
+  },
+  {
+   "id": "hantsu-x-trash",
+   "nome": "Hantsu x Trash",
+   "obras": "mangá de Hiyoko Kobayashi (principal) e OADs",
+   "personagensMinimos": 4,
+   "observacao": "só fatos de enredo, nada sexualizado; menores de idade sem descrição física nem situação sexual"
+  },
+  {
+   "id": "mouse",
+   "nome": "Mouse",
+   "obras": "mangá de Satoru Akahori e Hiroshi Itaba (principal) e anime",
+   "personagensMinimos": 6,
+   "observacao": "só fatos de enredo, nada sexualizado; menores de idade sem descrição física nem situação sexual"
+  },
+  {
+   "id": "princess-lover",
+   "nome": "Princess Lover!",
+   "obras": "anime de TV de 2009 (principal) e jogo da Ricotta",
+   "personagensMinimos": 8,
+   "observacao": "só fatos de enredo, nada sexualizado; menores de idade sem descrição física nem situação sexual"
+  },
+  {
+   "id": "cutie-honey",
+   "nome": "Cutie Honey (Shin Cutie Honey)",
+   "obras": "mangá de Go Nagai (principal), animes, Shin Cutie Honey e filmes",
+   "personagensMinimos": 12,
+   "observacao": "só fatos de enredo, nada sexualizado; menores de idade sem descrição física nem situação sexual"
+  },
+  {
+   "id": "burn-up",
+   "nome": "Burn Up!",
+   "obras": "OVA de 1991, Burn-Up W e Excess (principal) e Scramble",
+   "personagensMinimos": 6,
+   "observacao": "só fatos de enredo, nada sexualizado; menores de idade sem descrição física nem situação sexual"
+  },
+  {
+   "id": "1-2-paradise",
+   "nome": "1+2=Paradise",
+   "obras": "mangá de Sumiko Kamimura (principal) e OVA",
+   "personagensMinimos": 4,
+   "observacao": "só fatos de enredo, nada sexualizado; menores de idade sem descrição física nem situação sexual"
+  },
+  {
+   "id": "kakutou-bijin-wulong",
+   "nome": "Kakutou Bijin Wulong",
+   "obras": "mangá de Yūgo Ishikawa (principal), anime e jogo",
+   "personagensMinimos": 6,
+   "observacao": "só fatos de enredo, nada sexualizado; menores de idade sem descrição física nem situação sexual"
+  }
+ ],
+ "tarefas": [
+  {
+   "id": "A01",
+   "fase": "A",
+   "prioridade": "P0",
+   "dependencias": [],
+   "tarefa": "Triagem da lista de 46: o que já está na base, o que é a mesma franquia, o que fica fora e por quê, e o que falta",
+   "aceite": "relatório de triagem gerado pelos dados, cobrindo as 46 entradas sem faltar nenhuma"
+  },
+  {
+   "id": "D01",
+   "fase": "D",
+   "prioridade": "P1",
+   "dependencias": [
+    "A01"
+   ],
+   "tarefa": "Núcleo canônico de Ichigo 100% (mangá de Mizuki Kawashita (principal) e anime)",
+   "aceite": "cosmologia e origem; linha do tempo com todos os arcos; o elenco mínimo da fonte do grafo com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo"
+  },
+  {
+   "id": "D02",
+   "fase": "D",
+   "prioridade": "P1",
+   "dependencias": [
+    "A01"
+   ],
+   "tarefa": "Núcleo canônico de Air Gear (mangá de Oh! Great (principal), anime e OVAs)",
+   "aceite": "cosmologia e origem; linha do tempo com todos os arcos; o elenco mínimo da fonte do grafo com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo"
+  },
+  {
+   "id": "D03",
+   "fase": "D",
+   "prioridade": "P1",
+   "dependencias": [
+    "A01"
+   ],
+   "tarefa": "Núcleo canônico de Mahou Shoujo Lyrical Nanoha (séries de anime (principal), filmes e mangás)",
+   "aceite": "cosmologia e origem; linha do tempo com todos os arcos; o elenco mínimo da fonte do grafo com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo"
+  },
+  {
+   "id": "D04",
+   "fase": "D",
+   "prioridade": "P1",
+   "dependencias": [
+    "A01"
+   ],
+   "tarefa": "Núcleo canônico de Witchblade (anime da Gonzo de 2006 (principal), quadrinhos da Top Cow e mangá)",
+   "aceite": "cosmologia e origem; linha do tempo com todos os arcos; o elenco mínimo da fonte do grafo com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo"
+  },
+  {
+   "id": "D05",
+   "fase": "D",
+   "prioridade": "P1",
+   "dependencias": [
+    "A01"
+   ],
+   "tarefa": "Núcleo canônico de Shokugeki no Souma (Food Wars!) (mangá de Yūto Tsukuda e Shun Saeki (principal) e anime)",
+   "aceite": "cosmologia e origem; linha do tempo com todos os arcos; o elenco mínimo da fonte do grafo com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo"
+  },
+  {
+   "id": "D06",
+   "fase": "D",
+   "prioridade": "P1",
+   "dependencias": [
+    "A01"
+   ],
+   "tarefa": "Núcleo canônico de High School DxD (light novels de Ichiei Ishibumi (principal), anime e mangá)",
+   "aceite": "cosmologia e origem; linha do tempo com todos os arcos; o elenco mínimo da fonte do grafo com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo"
+  },
+  {
+   "id": "D07",
+   "fase": "D",
+   "prioridade": "P1",
+   "dependencias": [
+    "A01"
+   ],
+   "tarefa": "Núcleo canônico de Monster Musume no Iru Nichijou (mangá de Okayado (principal) e anime)",
+   "aceite": "cosmologia e origem; linha do tempo com todos os arcos; o elenco mínimo da fonte do grafo com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo"
+  },
+  {
+   "id": "D08",
+   "fase": "D",
+   "prioridade": "P1",
+   "dependencias": [
+    "A01"
+   ],
+   "tarefa": "Núcleo canônico de Monogatari (Nekomonogatari: Kuro) (romances de Nisio Isin (principal) e animes da Shaft)",
+   "aceite": "cosmologia e origem; linha do tempo com todos os arcos; o elenco mínimo da fonte do grafo com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo"
+  },
+  {
+   "id": "D09",
+   "fase": "D",
+   "prioridade": "P1",
+   "dependencias": [
+    "A01"
+   ],
+   "tarefa": "Núcleo canônico de Hajimete no Gal (mangá de Meguru Ueno (principal) e anime)",
+   "aceite": "cosmologia e origem; linha do tempo com todos os arcos; o elenco mínimo da fonte do grafo com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo"
+  },
+  {
+   "id": "D10",
+   "fase": "D",
+   "prioridade": "P1",
+   "dependencias": [
+    "A01"
+   ],
+   "tarefa": "Núcleo canônico de Sora no Otoshimono (mangá de Suu Minazuki (principal), anime e filmes)",
+   "aceite": "cosmologia e origem; linha do tempo com todos os arcos; o elenco mínimo da fonte do grafo com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo"
+  },
+  {
+   "id": "D11",
+   "fase": "D",
+   "prioridade": "P1",
+   "dependencias": [
+    "A01"
+   ],
+   "tarefa": "Núcleo canônico de Plunderer (mangá de Suu Minazuki (principal) e anime)",
+   "aceite": "cosmologia e origem; linha do tempo com todos os arcos; o elenco mínimo da fonte do grafo com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo"
+  },
+  {
+   "id": "D12",
+   "fase": "D",
+   "prioridade": "P1",
+   "dependencias": [
+    "A01"
+   ],
+   "tarefa": "Núcleo canônico de Golden Boy (mangá de Tatsuya Egawa (principal) e OVA)",
+   "aceite": "cosmologia e origem; linha do tempo com todos os arcos; o elenco mínimo da fonte do grafo com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo"
+  },
+  {
+   "id": "D13",
+   "fase": "D",
+   "prioridade": "P1",
+   "dependencias": [
+    "A01"
+   ],
+   "tarefa": "Núcleo canônico de Keijo!!!!!!!! (mangá de Daichi Sorayomi (principal) e anime)",
+   "aceite": "cosmologia e origem; linha do tempo com todos os arcos; o elenco mínimo da fonte do grafo com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo"
+  },
+  {
+   "id": "D14",
+   "fase": "D",
+   "prioridade": "P1",
+   "dependencias": [
+    "A01"
+   ],
+   "tarefa": "Núcleo canônico de Hundred (light novels de Jun Misaki (principal) e anime)",
+   "aceite": "cosmologia e origem; linha do tempo com todos os arcos; o elenco mínimo da fonte do grafo com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo"
+  },
+  {
+   "id": "D15",
+   "fase": "D",
+   "prioridade": "P1",
+   "dependencias": [
+    "A01"
+   ],
+   "tarefa": "Núcleo canônico de Maken-Ki! (mangá de Hiromitsu Takeda (principal) e anime)",
+   "aceite": "cosmologia e origem; linha do tempo com todos os arcos; o elenco mínimo da fonte do grafo com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo"
+  },
+  {
+   "id": "D16",
+   "fase": "D",
+   "prioridade": "P1",
+   "dependencias": [
+    "A01"
+   ],
+   "tarefa": "Núcleo canônico de Love Hina (mangá de Ken Akamatsu (principal), anime e especiais)",
+   "aceite": "cosmologia e origem; linha do tempo com todos os arcos; o elenco mínimo da fonte do grafo com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo"
+  },
+  {
+   "id": "D17",
+   "fase": "D",
+   "prioridade": "P1",
+   "dependencias": [
+    "A01"
+   ],
+   "tarefa": "Núcleo canônico de Kämpfer (light novels de Toshihiko Tsukiji (principal) e anime)",
+   "aceite": "cosmologia e origem; linha do tempo com todos os arcos; o elenco mínimo da fonte do grafo com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo"
+  },
+  {
+   "id": "D18",
+   "fase": "D",
+   "prioridade": "P1",
+   "dependencias": [
+    "A01"
+   ],
+   "tarefa": "Núcleo canônico de Killing Bites (mangá de Shinya Murata e Kazuasa Sumita (principal) e anime)",
+   "aceite": "cosmologia e origem; linha do tempo com todos os arcos; o elenco mínimo da fonte do grafo com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo"
+  },
+  {
+   "id": "D19",
+   "fase": "D",
+   "prioridade": "P1",
+   "dependencias": [
+    "A01"
+   ],
+   "tarefa": "Núcleo canônico de Tenjou Tenge (mangá de Oh! Great (principal) e anime)",
+   "aceite": "cosmologia e origem; linha do tempo com todos os arcos; o elenco mínimo da fonte do grafo com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo"
+  },
+  {
+   "id": "D20",
+   "fase": "D",
+   "prioridade": "P1",
+   "dependencias": [
+    "A01"
+   ],
+   "tarefa": "Núcleo canônico de Hyakka Ryouran (Samurai Girls e Samurai After) (light novels de Akira Suzuki (principal) e animes)",
+   "aceite": "cosmologia e origem; linha do tempo com todos os arcos; o elenco mínimo da fonte do grafo com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo"
+  },
+  {
+   "id": "D21",
+   "fase": "D",
+   "prioridade": "P1",
+   "dependencias": [
+    "A01"
+   ],
+   "tarefa": "Núcleo canônico de Ikkitousen (mangá de Yuji Shiozaki (principal) e animes)",
+   "aceite": "cosmologia e origem; linha do tempo com todos os arcos; o elenco mínimo da fonte do grafo com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo"
+  },
+  {
+   "id": "D22",
+   "fase": "D",
+   "prioridade": "P1",
+   "dependencias": [
+    "A01"
+   ],
+   "tarefa": "Núcleo canônico de Eiyuu Kyoushitsu (Classroom for Heroes) (light novels de Shin Araki (principal) e anime)",
+   "aceite": "cosmologia e origem; linha do tempo com todos os arcos; o elenco mínimo da fonte do grafo com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo"
+  },
+  {
+   "id": "D23",
+   "fase": "D",
+   "prioridade": "P1",
+   "dependencias": [
+    "A01"
+   ],
+   "tarefa": "Núcleo canônico de Kekkon Yubiwa Monogatari (Tales of Wedding Rings) (mangá de Maybe (principal) e anime)",
+   "aceite": "cosmologia e origem; linha do tempo com todos os arcos; o elenco mínimo da fonte do grafo com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo"
+  },
+  {
+   "id": "D24",
+   "fase": "D",
+   "prioridade": "P1",
+   "dependencias": [
+    "A01"
+   ],
+   "tarefa": "Núcleo canônico de Queen's Blade (anime de 2009 e Rebellion (principal) e livros-jogo da Hobby Japan)",
+   "aceite": "cosmologia e origem; linha do tempo com todos os arcos; o elenco mínimo da fonte do grafo com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo"
+  },
+  {
+   "id": "D25",
+   "fase": "D",
+   "prioridade": "P1",
+   "dependencias": [
+    "A01"
+   ],
+   "tarefa": "Núcleo canônico de Bikini Warriors (figuras da Hobby Japan e anime curto)",
+   "aceite": "cosmologia e origem; linha do tempo com todos os arcos; o elenco mínimo da fonte do grafo com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo"
+  },
+  {
+   "id": "D26",
+   "fase": "D",
+   "prioridade": "P1",
+   "dependencias": [
+    "A01"
+   ],
+   "tarefa": "Núcleo canônico de Manyuu Hikenchou (mangá de Hideki Yamada (principal), anime e especiais)",
+   "aceite": "cosmologia e origem; linha do tempo com todos os arcos; o elenco mínimo da fonte do grafo com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo"
+  },
+  {
+   "id": "D27",
+   "fase": "D",
+   "prioridade": "P1",
+   "dependencias": [
+    "A01"
+   ],
+   "tarefa": "Núcleo canônico de AIKa (e AIKa R-16) (OVAs de 1997 (principal), AIKa R-16 e AIKa Zero)",
+   "aceite": "cosmologia e origem; linha do tempo com todos os arcos; o elenco mínimo da fonte do grafo com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo"
+  },
+  {
+   "id": "D28",
+   "fase": "D",
+   "prioridade": "P1",
+   "dependencias": [
+    "A01"
+   ],
+   "tarefa": "Núcleo canônico de Shinmai Maou no Testament (light novels de Tetsuto Uesu (principal), anime, Burst e especiais)",
+   "aceite": "cosmologia e origem; linha do tempo com todos os arcos; o elenco mínimo da fonte do grafo com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo"
+  },
+  {
+   "id": "D29",
+   "fase": "D",
+   "prioridade": "P1",
+   "dependencias": [
+    "A01"
+   ],
+   "tarefa": "Núcleo canônico de Triage X (mangá de Shouji Sato (principal) e anime)",
+   "aceite": "cosmologia e origem; linha do tempo com todos os arcos; o elenco mínimo da fonte do grafo com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo"
+  },
+  {
+   "id": "D30",
+   "fase": "D",
+   "prioridade": "P1",
+   "dependencias": [
+    "A01"
+   ],
+   "tarefa": "Núcleo canônico de Hantsu x Trash (mangá de Hiyoko Kobayashi (principal) e OADs)",
+   "aceite": "cosmologia e origem; linha do tempo com todos os arcos; o elenco mínimo da fonte do grafo com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo"
+  },
+  {
+   "id": "D31",
+   "fase": "D",
+   "prioridade": "P1",
+   "dependencias": [
+    "A01"
+   ],
+   "tarefa": "Núcleo canônico de Mouse (mangá de Satoru Akahori e Hiroshi Itaba (principal) e anime)",
+   "aceite": "cosmologia e origem; linha do tempo com todos os arcos; o elenco mínimo da fonte do grafo com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo"
+  },
+  {
+   "id": "D32",
+   "fase": "D",
+   "prioridade": "P1",
+   "dependencias": [
+    "A01"
+   ],
+   "tarefa": "Núcleo canônico de Princess Lover! (anime de TV de 2009 (principal) e jogo da Ricotta)",
+   "aceite": "cosmologia e origem; linha do tempo com todos os arcos; o elenco mínimo da fonte do grafo com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo"
+  },
+  {
+   "id": "D33",
+   "fase": "D",
+   "prioridade": "P1",
+   "dependencias": [
+    "A01"
+   ],
+   "tarefa": "Núcleo canônico de Cutie Honey (Shin Cutie Honey) (mangá de Go Nagai (principal), animes, Shin Cutie Honey e filmes)",
+   "aceite": "cosmologia e origem; linha do tempo com todos os arcos; o elenco mínimo da fonte do grafo com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo"
+  },
+  {
+   "id": "D34",
+   "fase": "D",
+   "prioridade": "P1",
+   "dependencias": [
+    "A01"
+   ],
+   "tarefa": "Núcleo canônico de Burn Up! (OVA de 1991, Burn-Up W e Excess (principal) e Scramble)",
+   "aceite": "cosmologia e origem; linha do tempo com todos os arcos; o elenco mínimo da fonte do grafo com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo"
+  },
+  {
+   "id": "D35",
+   "fase": "D",
+   "prioridade": "P1",
+   "dependencias": [
+    "A01"
+   ],
+   "tarefa": "Núcleo canônico de 1+2=Paradise (mangá de Sumiko Kamimura (principal) e OVA)",
+   "aceite": "cosmologia e origem; linha do tempo com todos os arcos; o elenco mínimo da fonte do grafo com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo"
+  },
+  {
+   "id": "D36",
+   "fase": "D",
+   "prioridade": "P1",
+   "dependencias": [
+    "A01"
+   ],
+   "tarefa": "Núcleo canônico de Kakutou Bijin Wulong (mangá de Yūgo Ishikawa (principal), anime e jogo)",
+   "aceite": "cosmologia e origem; linha do tempo com todos os arcos; o elenco mínimo da fonte do grafo com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo"
+  },
+  {
+   "id": "E01",
+   "fase": "E",
+   "prioridade": "P2",
+   "dependencias": [
+    "D01"
+   ],
+   "tarefa": "Aprofundar Ichigo 100%: personagens nomeados, eventos por arco, continuidades secundárias e glossário",
+   "aceite": "cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e gatilhos, continuidades e glossário"
+  },
+  {
+   "id": "E02",
+   "fase": "E",
+   "prioridade": "P2",
+   "dependencias": [
+    "D02"
+   ],
+   "tarefa": "Aprofundar Air Gear: personagens nomeados, eventos por arco, continuidades secundárias e glossário",
+   "aceite": "cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e gatilhos, continuidades e glossário"
+  },
+  {
+   "id": "E03",
+   "fase": "E",
+   "prioridade": "P2",
+   "dependencias": [
+    "D03"
+   ],
+   "tarefa": "Aprofundar Mahou Shoujo Lyrical Nanoha: personagens nomeados, eventos por arco, continuidades secundárias e glossário",
+   "aceite": "cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e gatilhos, continuidades e glossário"
+  },
+  {
+   "id": "E04",
+   "fase": "E",
+   "prioridade": "P2",
+   "dependencias": [
+    "D04"
+   ],
+   "tarefa": "Aprofundar Witchblade: personagens nomeados, eventos por arco, continuidades secundárias e glossário",
+   "aceite": "cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e gatilhos, continuidades e glossário"
+  },
+  {
+   "id": "E05",
+   "fase": "E",
+   "prioridade": "P2",
+   "dependencias": [
+    "D05"
+   ],
+   "tarefa": "Aprofundar Shokugeki no Souma (Food Wars!): personagens nomeados, eventos por arco, continuidades secundárias e glossário",
+   "aceite": "cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e gatilhos, continuidades e glossário"
+  },
+  {
+   "id": "E06",
+   "fase": "E",
+   "prioridade": "P2",
+   "dependencias": [
+    "D06"
+   ],
+   "tarefa": "Aprofundar High School DxD: personagens nomeados, eventos por arco, continuidades secundárias e glossário",
+   "aceite": "cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e gatilhos, continuidades e glossário"
+  },
+  {
+   "id": "E07",
+   "fase": "E",
+   "prioridade": "P2",
+   "dependencias": [
+    "D07"
+   ],
+   "tarefa": "Aprofundar Monster Musume no Iru Nichijou: personagens nomeados, eventos por arco, continuidades secundárias e glossário",
+   "aceite": "cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e gatilhos, continuidades e glossário"
+  },
+  {
+   "id": "E08",
+   "fase": "E",
+   "prioridade": "P2",
+   "dependencias": [
+    "D08"
+   ],
+   "tarefa": "Aprofundar Monogatari (Nekomonogatari: Kuro): personagens nomeados, eventos por arco, continuidades secundárias e glossário",
+   "aceite": "cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e gatilhos, continuidades e glossário"
+  },
+  {
+   "id": "E09",
+   "fase": "E",
+   "prioridade": "P2",
+   "dependencias": [
+    "D09"
+   ],
+   "tarefa": "Aprofundar Hajimete no Gal: personagens nomeados, eventos por arco, continuidades secundárias e glossário",
+   "aceite": "cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e gatilhos, continuidades e glossário"
+  },
+  {
+   "id": "E10",
+   "fase": "E",
+   "prioridade": "P2",
+   "dependencias": [
+    "D10"
+   ],
+   "tarefa": "Aprofundar Sora no Otoshimono: personagens nomeados, eventos por arco, continuidades secundárias e glossário",
+   "aceite": "cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e gatilhos, continuidades e glossário"
+  },
+  {
+   "id": "E11",
+   "fase": "E",
+   "prioridade": "P2",
+   "dependencias": [
+    "D11"
+   ],
+   "tarefa": "Aprofundar Plunderer: personagens nomeados, eventos por arco, continuidades secundárias e glossário",
+   "aceite": "cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e gatilhos, continuidades e glossário"
+  },
+  {
+   "id": "E12",
+   "fase": "E",
+   "prioridade": "P2",
+   "dependencias": [
+    "D12"
+   ],
+   "tarefa": "Aprofundar Golden Boy: personagens nomeados, eventos por arco, continuidades secundárias e glossário",
+   "aceite": "cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e gatilhos, continuidades e glossário"
+  },
+  {
+   "id": "E13",
+   "fase": "E",
+   "prioridade": "P2",
+   "dependencias": [
+    "D13"
+   ],
+   "tarefa": "Aprofundar Keijo!!!!!!!!: personagens nomeados, eventos por arco, continuidades secundárias e glossário",
+   "aceite": "cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e gatilhos, continuidades e glossário"
+  },
+  {
+   "id": "E14",
+   "fase": "E",
+   "prioridade": "P2",
+   "dependencias": [
+    "D14"
+   ],
+   "tarefa": "Aprofundar Hundred: personagens nomeados, eventos por arco, continuidades secundárias e glossário",
+   "aceite": "cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e gatilhos, continuidades e glossário"
+  },
+  {
+   "id": "E15",
+   "fase": "E",
+   "prioridade": "P2",
+   "dependencias": [
+    "D15"
+   ],
+   "tarefa": "Aprofundar Maken-Ki!: personagens nomeados, eventos por arco, continuidades secundárias e glossário",
+   "aceite": "cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e gatilhos, continuidades e glossário"
+  },
+  {
+   "id": "E16",
+   "fase": "E",
+   "prioridade": "P2",
+   "dependencias": [
+    "D16"
+   ],
+   "tarefa": "Aprofundar Love Hina: personagens nomeados, eventos por arco, continuidades secundárias e glossário",
+   "aceite": "cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e gatilhos, continuidades e glossário"
+  },
+  {
+   "id": "E17",
+   "fase": "E",
+   "prioridade": "P2",
+   "dependencias": [
+    "D17"
+   ],
+   "tarefa": "Aprofundar Kämpfer: personagens nomeados, eventos por arco, continuidades secundárias e glossário",
+   "aceite": "cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e gatilhos, continuidades e glossário"
+  },
+  {
+   "id": "E18",
+   "fase": "E",
+   "prioridade": "P2",
+   "dependencias": [
+    "D18"
+   ],
+   "tarefa": "Aprofundar Killing Bites: personagens nomeados, eventos por arco, continuidades secundárias e glossário",
+   "aceite": "cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e gatilhos, continuidades e glossário"
+  },
+  {
+   "id": "E19",
+   "fase": "E",
+   "prioridade": "P2",
+   "dependencias": [
+    "D19"
+   ],
+   "tarefa": "Aprofundar Tenjou Tenge: personagens nomeados, eventos por arco, continuidades secundárias e glossário",
+   "aceite": "cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e gatilhos, continuidades e glossário"
+  },
+  {
+   "id": "E20",
+   "fase": "E",
+   "prioridade": "P2",
+   "dependencias": [
+    "D20"
+   ],
+   "tarefa": "Aprofundar Hyakka Ryouran (Samurai Girls e Samurai After): personagens nomeados, eventos por arco, continuidades secundárias e glossário",
+   "aceite": "cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e gatilhos, continuidades e glossário"
+  },
+  {
+   "id": "E21",
+   "fase": "E",
+   "prioridade": "P2",
+   "dependencias": [
+    "D21"
+   ],
+   "tarefa": "Aprofundar Ikkitousen: personagens nomeados, eventos por arco, continuidades secundárias e glossário",
+   "aceite": "cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e gatilhos, continuidades e glossário"
+  },
+  {
+   "id": "E22",
+   "fase": "E",
+   "prioridade": "P2",
+   "dependencias": [
+    "D22"
+   ],
+   "tarefa": "Aprofundar Eiyuu Kyoushitsu (Classroom for Heroes): personagens nomeados, eventos por arco, continuidades secundárias e glossário",
+   "aceite": "cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e gatilhos, continuidades e glossário"
+  },
+  {
+   "id": "E23",
+   "fase": "E",
+   "prioridade": "P2",
+   "dependencias": [
+    "D23"
+   ],
+   "tarefa": "Aprofundar Kekkon Yubiwa Monogatari (Tales of Wedding Rings): personagens nomeados, eventos por arco, continuidades secundárias e glossário",
+   "aceite": "cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e gatilhos, continuidades e glossário"
+  },
+  {
+   "id": "E24",
+   "fase": "E",
+   "prioridade": "P2",
+   "dependencias": [
+    "D24"
+   ],
+   "tarefa": "Aprofundar Queen's Blade: personagens nomeados, eventos por arco, continuidades secundárias e glossário",
+   "aceite": "cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e gatilhos, continuidades e glossário"
+  },
+  {
+   "id": "E25",
+   "fase": "E",
+   "prioridade": "P2",
+   "dependencias": [
+    "D25"
+   ],
+   "tarefa": "Aprofundar Bikini Warriors: personagens nomeados, eventos por arco, continuidades secundárias e glossário",
+   "aceite": "cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e gatilhos, continuidades e glossário"
+  },
+  {
+   "id": "E26",
+   "fase": "E",
+   "prioridade": "P2",
+   "dependencias": [
+    "D26"
+   ],
+   "tarefa": "Aprofundar Manyuu Hikenchou: personagens nomeados, eventos por arco, continuidades secundárias e glossário",
+   "aceite": "cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e gatilhos, continuidades e glossário"
+  },
+  {
+   "id": "E27",
+   "fase": "E",
+   "prioridade": "P2",
+   "dependencias": [
+    "D27"
+   ],
+   "tarefa": "Aprofundar AIKa (e AIKa R-16): personagens nomeados, eventos por arco, continuidades secundárias e glossário",
+   "aceite": "cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e gatilhos, continuidades e glossário"
+  },
+  {
+   "id": "E28",
+   "fase": "E",
+   "prioridade": "P2",
+   "dependencias": [
+    "D28"
+   ],
+   "tarefa": "Aprofundar Shinmai Maou no Testament: personagens nomeados, eventos por arco, continuidades secundárias e glossário",
+   "aceite": "cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e gatilhos, continuidades e glossário"
+  },
+  {
+   "id": "E29",
+   "fase": "E",
+   "prioridade": "P2",
+   "dependencias": [
+    "D29"
+   ],
+   "tarefa": "Aprofundar Triage X: personagens nomeados, eventos por arco, continuidades secundárias e glossário",
+   "aceite": "cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e gatilhos, continuidades e glossário"
+  },
+  {
+   "id": "E30",
+   "fase": "E",
+   "prioridade": "P2",
+   "dependencias": [
+    "D30"
+   ],
+   "tarefa": "Aprofundar Hantsu x Trash: personagens nomeados, eventos por arco, continuidades secundárias e glossário",
+   "aceite": "cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e gatilhos, continuidades e glossário"
+  },
+  {
+   "id": "E31",
+   "fase": "E",
+   "prioridade": "P2",
+   "dependencias": [
+    "D31"
+   ],
+   "tarefa": "Aprofundar Mouse: personagens nomeados, eventos por arco, continuidades secundárias e glossário",
+   "aceite": "cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e gatilhos, continuidades e glossário"
+  },
+  {
+   "id": "E32",
+   "fase": "E",
+   "prioridade": "P2",
+   "dependencias": [
+    "D32"
+   ],
+   "tarefa": "Aprofundar Princess Lover!: personagens nomeados, eventos por arco, continuidades secundárias e glossário",
+   "aceite": "cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e gatilhos, continuidades e glossário"
+  },
+  {
+   "id": "E33",
+   "fase": "E",
+   "prioridade": "P2",
+   "dependencias": [
+    "D33"
+   ],
+   "tarefa": "Aprofundar Cutie Honey (Shin Cutie Honey): personagens nomeados, eventos por arco, continuidades secundárias e glossário",
+   "aceite": "cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e gatilhos, continuidades e glossário"
+  },
+  {
+   "id": "E34",
+   "fase": "E",
+   "prioridade": "P2",
+   "dependencias": [
+    "D34"
+   ],
+   "tarefa": "Aprofundar Burn Up!: personagens nomeados, eventos por arco, continuidades secundárias e glossário",
+   "aceite": "cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e gatilhos, continuidades e glossário"
+  },
+  {
+   "id": "E35",
+   "fase": "E",
+   "prioridade": "P2",
+   "dependencias": [
+    "D35"
+   ],
+   "tarefa": "Aprofundar 1+2=Paradise: personagens nomeados, eventos por arco, continuidades secundárias e glossário",
+   "aceite": "cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e gatilhos, continuidades e glossário"
+  },
+  {
+   "id": "E36",
+   "fase": "E",
+   "prioridade": "P2",
+   "dependencias": [
+    "D36"
+   ],
+   "tarefa": "Aprofundar Kakutou Bijin Wulong: personagens nomeados, eventos por arco, continuidades secundárias e glossário",
+   "aceite": "cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e gatilhos, continuidades e glossário"
+  },
+  {
+   "id": "M01",
+   "fase": "M",
+   "prioridade": "P2",
+   "dependencias": [
+    "A01"
+   ],
+   "tarefa": "Revisar highschool-of-the-dead: todas as mídias como continuidades, pelo menos três fontes e as 12 regras do mundo",
+   "aceite": "toda obra conhecida registrada como continuidade com eventos ou sem divergência registrada; três ou mais fontes; nível R"
+  },
+  {
+   "id": "M02",
+   "fase": "M",
+   "prioridade": "P2",
+   "dependencias": [
+    "A01"
+   ],
+   "tarefa": "Revisar fairy-tail: todas as mídias como continuidades, pelo menos três fontes e as 12 regras do mundo",
+   "aceite": "toda obra conhecida registrada como continuidade com eventos ou sem divergência registrada; três ou mais fontes; nível R"
+  },
+  {
+   "id": "F01",
+   "fase": "F",
+   "prioridade": "P1",
+   "dependencias": [
+    "D01",
+    "D02",
+    "D03",
+    "D04",
+    "D05",
+    "D06",
+    "D07",
+    "D08",
+    "D09",
+    "D10",
+    "D11",
+    "D12",
+    "D13",
+    "D14",
+    "D15",
+    "D16",
+    "D17",
+    "D18",
+    "D19",
+    "D20",
+    "D21",
+    "D22",
+    "D23",
+    "D24",
+    "D25",
+    "D26",
+    "D27",
+    "D28",
+    "D29",
+    "D30",
+    "D31",
+    "D32",
+    "D33",
+    "D34",
+    "D35",
+    "D36",
+    "M01",
+    "M02"
+   ],
+   "tarefa": "Catálogo de mídias das 46 entradas: cada obra com tipo, anos e continuidade, e as entradas excluídas com o motivo",
+   "aceite": "catálogo cobre as 46 entradas; nenhuma obra sem continuidade; cada exclusão com motivo"
+  },
+  {
+   "id": "F02",
+   "fase": "F",
+   "prioridade": "P2",
+   "dependencias": [
+    "D01",
+    "D02",
+    "D03",
+    "D04",
+    "D05",
+    "D06",
+    "D07",
+    "D08",
+    "D09",
+    "D10",
+    "D11",
+    "D12",
+    "D13",
+    "D14",
+    "D15",
+    "D16",
+    "D17",
+    "D18",
+    "D19",
+    "D20",
+    "D21",
+    "D22",
+    "D23",
+    "D24",
+    "D25",
+    "D26",
+    "D27",
+    "D28",
+    "D29",
+    "D30",
+    "D31",
+    "D32",
+    "D33",
+    "D34",
+    "D35",
+    "D36"
+   ],
+   "tarefa": "Catálogo dos sistemas de poder das franquias novas, ligado às regras do mundo",
+   "aceite": "cada sistema com níveis ou tipos e fonte, ligado à regra fonte-do-poder"
+  },
+  {
+   "id": "G01",
+   "fase": "G",
+   "prioridade": "P1",
+   "dependencias": [
+    "D01",
+    "D02",
+    "D03",
+    "D04",
+    "D05",
+    "D06",
+    "D07",
+    "D08",
+    "D09",
+    "D10",
+    "D11",
+    "D12",
+    "D13",
+    "D14",
+    "D15",
+    "D16",
+    "D17",
+    "D18",
+    "D19",
+    "D20",
+    "D21",
+    "D22",
+    "D23",
+    "D24",
+    "D25",
+    "D26",
+    "D27",
+    "D28",
+    "D29",
+    "D30",
+    "D31",
+    "D32",
+    "D33",
+    "D34",
+    "D35",
+    "D36"
+   ],
+   "tarefa": "Matriz de compatibilidade ampliada às franquias novas, a partir das regras do mundo",
+   "aceite": "todo par de franquias tem regra (converter, enfraquecer ou proibir) com motivo tirado das regras do mundo"
+  },
+  {
+   "id": "G02",
+   "fase": "G",
+   "prioridade": "P1",
+   "dependencias": [
+    "D01",
+    "D02",
+    "D03",
+    "D04",
+    "D05",
+    "D06",
+    "D07",
+    "D08",
+    "D09",
+    "D10",
+    "D11",
+    "D12",
+    "D13",
+    "D14",
+    "D15",
+    "D16",
+    "D17",
+    "D18",
+    "D19",
+    "D20",
+    "D21",
+    "D22",
+    "D23",
+    "D24",
+    "D25",
+    "D26",
+    "D27",
+    "D28",
+    "D29",
+    "D30",
+    "D31",
+    "D32",
+    "D33",
+    "D34",
+    "D35",
+    "D36"
+   ],
+   "tarefa": "Gerar um capítulo de transmigração ou reencarnação em cada franquia nova",
+   "aceite": "todas as franquias novas geram sem erro, respeitando os marcos do ponto de corte"
+  },
+  {
+   "id": "G03",
+   "fase": "G",
+   "prioridade": "P1",
+   "dependencias": [
+    "G01",
+    "G02"
+   ],
+   "tarefa": "Demonstração: um viajante atravessa Mahou Shoujo Lyrical Nanoha, Air Gear e Ikkitousen, com memória, inventário e poderes convertidos",
+   "aceite": "obra de demonstração gerada com as conversões explicadas"
+  },
+  {
+   "id": "H01",
+   "fase": "H",
+   "prioridade": "P0",
+   "dependencias": [
+    "E01",
+    "E02",
+    "E03",
+    "E04",
+    "E05",
+    "E06",
+    "E07",
+    "E08",
+    "E09",
+    "E10",
+    "E11",
+    "E12",
+    "E13",
+    "E14",
+    "E15",
+    "E16",
+    "E17",
+    "E18",
+    "E19",
+    "E20",
+    "E21",
+    "E22",
+    "E23",
+    "E24",
+    "E25",
+    "E26",
+    "E27",
+    "E28",
+    "E29",
+    "E30",
+    "E31",
+    "E32",
+    "E33",
+    "E34",
+    "E35",
+    "E36",
+    "F01"
+   ],
+   "tarefa": "Auditoria de amostra das franquias novas contra as fontes citadas, por revisores separados",
+   "aceite": "amostra de cada franquia conferida; erros corrigidos e taxa registrada"
+  },
+  {
+   "id": "H02",
+   "fase": "H",
+   "prioridade": "P0",
+   "dependencias": [
+    "E01",
+    "E02",
+    "E03",
+    "E04",
+    "E05",
+    "E06",
+    "E07",
+    "E08",
+    "E09",
+    "E10",
+    "E11",
+    "E12",
+    "E13",
+    "E14",
+    "E15",
+    "E16",
+    "E17",
+    "E18",
+    "E19",
+    "E20",
+    "E21",
+    "E22",
+    "E23",
+    "E24",
+    "E25",
+    "E26",
+    "E27",
+    "E28",
+    "E29",
+    "E30",
+    "E31",
+    "E32",
+    "E33",
+    "E34",
+    "E35",
+    "E36"
+   ],
+   "tarefa": "Consistência temporal e de estado em todas as franquias",
+   "aceite": "verificador sem contradição em todas as franquias"
+  },
+  {
+   "id": "H03",
+   "fase": "H",
+   "prioridade": "P0",
+   "dependencias": [
+    "E01",
+    "E02",
+    "E03",
+    "E04",
+    "E05",
+    "E06",
+    "E07",
+    "E08",
+    "E09",
+    "E10",
+    "E11",
+    "E12",
+    "E13",
+    "E14",
+    "E15",
+    "E16",
+    "E17",
+    "E18",
+    "E19",
+    "E20",
+    "E21",
+    "E22",
+    "E23",
+    "E24",
+    "E25",
+    "E26",
+    "E27",
+    "E28",
+    "E29",
+    "E30",
+    "E31",
+    "E32",
+    "E33",
+    "E34",
+    "E35",
+    "E36",
+    "F01",
+    "F02"
+   ],
+   "tarefa": "Relatório final de cobertura das franquias novas e revisadas, com as lacunas",
+   "aceite": "relatório gerado pelos dados, sem número escrito à mão"
+  },
+  {
+   "id": "H04",
+   "fase": "H",
+   "prioridade": "P1",
+   "dependencias": [
+    "G03",
+    "H03"
+   ],
+   "tarefa": "Manual do autor atualizado: obras ecchi, exclusões e franquias de mídia curta",
+   "aceite": "manual com exemplo que roda em uma franquia nova"
+  },
+  {
+   "id": "H05",
+   "fase": "H",
+   "prioridade": "P0",
+   "dependencias": [
+    "H01",
+    "H02",
+    "H03",
+    "H04"
+   ],
+   "tarefa": "Encerrar o programa CE: IDs, dependências e evidências reconciliados, nenhuma afirmação sem fonte",
+   "aceite": "teste de encerramento passa"
+  }
+ ]
+}

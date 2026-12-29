@@ -1,0 +1,274 @@
+{
+ "termos": [
+  {
+   "id": "witchblade-t",
+   "termo": "Witchblade",
+   "original": "Witchblade",
+   "def": "a manopla senciente",
+   "fontes": [
+    "wp-witchblade-quadrinho"
+   ]
+  },
+  {
+   "id": "cloneblade",
+   "termo": "Cloneblade",
+   "original": "Cloneblade",
+   "def": "cópia artificial da Witchblade",
+   "fontes": [
+    "wp-witchblade-2006"
+   ]
+  },
+  {
+   "id": "neogene-t",
+   "termo": "Neogene",
+   "original": "Neogene",
+   "def": "quem usa uma Cloneblade",
+   "fontes": [
+    "wp-witchblade-2006"
+   ]
+  },
+  {
+   "id": "i-weapon-t",
+   "termo": "I-Weapon",
+   "original": "I-Weapon",
+   "def": "arma autônoma da Douji",
+   "fontes": [
+    "wp-witchblade-2006"
+   ]
+  },
+  {
+   "id": "ultimateblade",
+   "termo": "Ultimateblade",
+   "original": "Ultimateblade",
+   "def": "a arma forçada em Yagi",
+   "fontes": [
+    "wp-witchblade-2006"
+   ]
+  },
+  {
+   "id": "excon",
+   "termo": "Ex-Con",
+   "original": "Ex-Con",
+   "def": "criatura feita de humanos",
+   "fontes": [
+    "wp-witchblade-2006"
+   ]
+  },
+  {
+   "id": "douji-t",
+   "termo": "Douji",
+   "original": "Douji Group",
+   "def": "a corporação",
+   "fontes": [
+    "wp-witchblade-2006"
+   ]
+  },
+  {
+   "id": "nswf-t",
+   "termo": "NSWF",
+   "original": "NSWF",
+   "def": "a agência ligada ao governo",
+   "fontes": [
+    "wp-witchblade-2006"
+   ]
+  },
+  {
+   "id": "terremoto",
+   "termo": "Grande Terremoto",
+   "original": "Great Quake",
+   "def": "a catástrofe que destruiu Tóquio",
+   "fontes": [
+    "wp-witchblade-2006"
+   ]
+  },
+  {
+   "id": "marco-zero-t",
+   "termo": "marco zero",
+   "original": "ground zero",
+   "def": "onde Masane foi achada",
+   "fontes": [
+    "tvtropes-witchblade-anime"
+   ]
+  },
+  {
+   "id": "escuridao",
+   "termo": "Escuridão",
+   "original": "the Darkness",
+   "def": "uma das forças de que nasce a Witchblade",
+   "fontes": [
+    "wp-witchblade-quadrinho"
+   ]
+  },
+  {
+   "id": "angelus",
+   "termo": "Angelus",
+   "original": "the Angelus",
+   "def": "a outra força",
+   "fontes": [
+    "wp-witchblade-quadrinho"
+   ]
+  },
+  {
+   "id": "portadora",
+   "termo": "portadora",
+   "original": "host",
+   "def": "quem carrega a Witchblade",
+   "fontes": [
+    "wp-witchblade-quadrinho"
+   ]
+  },
+  {
+   "id": "pai",
+   "termo": "Pai",
+   "original": "Father",
+   "def": "como as Neogenes chamam Furumizu",
+   "fontes": [
+    "tvtropes-witchblade-anime"
+   ]
+  },
+  {
+   "id": "cristal",
+   "termo": "pó de cristal",
+   "original": "crystal dust",
+   "def": "como Maria e Shiori acabam",
+   "fontes": [
+    "wp-witchblade-2006"
+   ]
+  },
+  {
+   "id": "segunda-geracao",
+   "termo": "segunda geração",
+   "original": "Second-Generation",
+   "def": "o tipo de Cloneblade de Maria",
+   "fontes": [
+    "wp-witchblade-2006"
+   ]
+  },
+  {
+   "id": "divisao-bio",
+   "termo": "divisão biológica",
+   "original": "Bio Division",
+   "def": "a área de Wado",
+   "fontes": [
+    "wp-witchblade-2006"
+   ]
+  },
+  {
+   "id": "bem-estar-t",
+   "termo": "Serviços de Bem-Estar",
+   "original": "Department of Welfare Services",
+   "def": "órgão criado pela NSWF",
+   "fontes": [
+    "tvtropes-witchblade-anime"
+   ]
+  },
+  {
+   "id": "top-cow",
+   "termo": "Top Cow",
+   "original": "Top Cow Productions",
+   "def": "a editora dos quadrinhos",
+   "fontes": [
+    "wp-witchblade-quadrinho"
+   ]
+  },
+  {
+   "id": "image",
+   "termo": "Image Comics",
+   "original": "Image Comics",
+   "def": "o selo da Top Cow",
+   "fontes": [
+    "wp-witchblade-quadrinho"
+   ]
+  },
+  {
+   "id": "gonzo",
+   "termo": "Gonzo",
+   "original": "Gonzo",
+   "def": "o estúdio do anime",
+   "fontes": [
+    "wp-witchblade-2006"
+   ]
+  },
+  {
+   "id": "tnt",
+   "termo": "TNT",
+   "original": "TNT",
+   "def": "o canal da série com atores",
+   "fontes": [
+    "wp-witchblade-quadrinho"
+   ]
+  },
+  {
+   "id": "takeru",
+   "termo": "Witchblade Takeru",
+   "original": "Witchblade Takeru",
+   "def": "o mangá de 2006",
+   "fontes": [
+    "wp-witchblade-quadrinho"
+   ]
+  },
+  {
+   "id": "sara",
+   "termo": "Sara Pezzini",
+   "original": "Sara Pezzini",
+   "def": "a portadora dos quadrinhos",
+   "fontes": [
+    "wp-witchblade-quadrinho"
+   ]
+  },
+  {
+   "id": "dani",
+   "termo": "Danielle Baptiste",
+   "original": "Danielle Baptiste",
+   "def": "portadora seguinte nos quadrinhos",
+   "fontes": [
+    "wp-witchblade-quadrinho"
+   ]
+  },
+  {
+   "id": "ifc",
+   "termo": "IFC",
+   "original": "IFC",
+   "def": "o canal americano do anime",
+   "fontes": [
+    "wp-witchblade-2006"
+   ]
+  },
+  {
+   "id": "funimation",
+   "termo": "Funimation",
+   "original": "Funimation",
+   "def": "a distribuidora americana",
+   "fontes": [
+    "wp-witchblade-2006"
+   ]
+  },
+  {
+   "id": "joia",
+   "termo": "joia no pulso",
+   "original": "jewel on her wrist",
+   "def": "a forma da Witchblade em repouso",
+   "fontes": [
+    "tvtropes-witchblade-anime"
+   ]
+  },
+  {
+   "id": "bracelete",
+   "termo": "bracelete",
+   "original": "bracelet",
+   "def": "como a Witchblade aparece no pulso",
+   "fontes": [
+    "wp-witchblade-2006"
+   ]
+  },
+  {
+   "id": "fotografo",
+   "termo": "fotógrafo",
+   "original": "photographer",
+   "def": "o ofício de Tozawa",
+   "fontes": [
+    "wp-witchblade-2006"
+   ]
+  }
+ ]
+}

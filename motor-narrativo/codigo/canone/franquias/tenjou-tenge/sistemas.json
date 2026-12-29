@@ -1,0 +1,26 @@
+{
+ "sistemas": [
+  {
+   "id": "ki-artes",
+   "nome": "ki e artes marciais",
+   "recurso": "ki",
+   "regras": [
+    "os lutadores usam ki e técnicas de artes marciais",
+    "os Olhos de Dragão dão poder a alguns da família Natsume",
+    "Maya assume uma forma infantil para poupar ki"
+   ],
+   "limites": [
+    "os Olhos de Dragão levaram Shin à loucura"
+   ],
+   "niveis": [
+    "Olhos de Dragão",
+    "Reiki",
+    "Juken Club"
+   ],
+   "fontes": [
+    "wp-tenjou-tenge-personagens",
+    "tvtropes-tenjou-tenge"
+   ]
+  }
+ ]
+}

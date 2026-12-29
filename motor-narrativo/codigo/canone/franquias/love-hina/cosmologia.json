@@ -1,0 +1,64 @@
+{
+ "eras": [
+  {
+   "id": "era-promessa",
+   "nome": "A promessa de infância",
+   "ancora": "antes-da-obra",
+   "ordem": 1,
+   "descricao": "na Hinata, Keitaro, Mutsumi e Naru, crianças, prometem entrar juntos na Todai",
+   "fontes": [
+    "wp-love-hina-personagens",
+    "fandom-love-hina"
+   ]
+  },
+  {
+   "id": "era-hinata",
+   "nome": "O pensionato Hinata",
+   "ancora": "obra",
+   "ordem": 2,
+   "descricao": "Keitaro vira gerente do pensionato feminino da avó enquanto estuda para a Todai",
+   "fontes": [
+    "wp-love-hina",
+    "wp-love-hina-capitulos"
+   ]
+  },
+  {
+   "id": "era-casamento",
+   "nome": "Três anos depois",
+   "ancora": "obra",
+   "ordem": 3,
+   "descricao": "o casamento de Keitaro e Naru na Hinata",
+   "fontes": [
+    "wp-love-hina"
+   ]
+  }
+ ],
+ "planos": [
+  {
+   "id": "japao",
+   "nome": "Japão de hoje",
+   "descricao": "a cidade de Hinata, em Kanagawa",
+   "fontes": [
+    "fandom-love-hina"
+   ]
+  },
+  {
+   "id": "molmol",
+   "nome": "Reino de Molmol",
+   "descricao": "o país de Su",
+   "fontes": [
+    "fandom-love-hina"
+   ]
+  }
+ ],
+ "leis": [
+  {
+   "id": "lei-todai",
+   "nome": "a promessa da Todai",
+   "descricao": "uma história ouvida na infância diz que quem se ama vive feliz para sempre se entrar na Todai",
+   "fontes": [
+    "wp-love-hina-personagens"
+   ]
+  }
+ ]
+}

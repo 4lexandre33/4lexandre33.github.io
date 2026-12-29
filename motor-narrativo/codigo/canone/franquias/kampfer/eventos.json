@@ -1,0 +1,309 @@
+{
+ "eventos": [
+  {
+   "id": "ev-moderador",
+   "titulo": "o Moderador escolhe candidatas e manda mensageiros dizer que elas devem lutar até a morte",
+   "ordem": 1,
+   "era": "era-moderador",
+   "participantes": [
+    "moderador"
+   ],
+   "causas": [],
+   "gatilhos": [
+    "jogo-mortal-anunciado",
+    "ordem-imoral"
+   ],
+   "muda": [],
+   "fontes": [
+    "tvtropes-kampfer"
+   ],
+   "lugar": "seitetsu"
+  },
+  {
+   "id": "ev-acorda",
+   "titulo": "Natsuru acorda como garota; o tigre de pelúcia Harakiri Tora diz que ele é Kämpfer",
+   "ordem": 10,
+   "era": "era-seitetsu",
+   "participantes": [
+    "natsuru",
+    "tora"
+   ],
+   "causas": [
+    "ev-moderador"
+   ],
+   "gatilhos": [
+    "mudanca-de-corpo",
+    "chamado"
+   ],
+   "muda": [],
+   "fontes": [
+    "mangaupdates-kampfer",
+    "wp-kampfer"
+   ],
+   "arco": "arco-azuis",
+   "lugar": "casa-natsuru"
+  },
+  {
+   "id": "ev-salva-kaede",
+   "titulo": "como Kämpfer, Natsuru salva Kaede do ataque de Akane, e Kaede se apaixona pela forma dele",
+   "ordem": 11,
+   "era": "era-seitetsu",
+   "participantes": [
+    "natsuru",
+    "kaede",
+    "akane"
+   ],
+   "causas": [
+    "ev-acorda"
+   ],
+   "gatilhos": [
+    "identidade-dupla",
+    "primeiro-encontro-com-amor"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-kampfer"
+   ],
+   "arco": "arco-azuis",
+   "lugar": "seitetsu"
+  },
+  {
+   "id": "ev-aliadas",
+   "titulo": "Natsuru e Akane descobrem que são aliadas por terem braceletes azuis",
+   "ordem": 12,
+   "era": "era-seitetsu",
+   "participantes": [
+    "natsuru",
+    "akane"
+   ],
+   "causas": [
+    "ev-salva-kaede"
+   ],
+   "gatilhos": [
+    "aliado-improvavel",
+    "grupo-formado"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-kampfer-episodios"
+   ],
+   "arco": "arco-azuis",
+   "lugar": "biblioteca"
+  },
+  {
+   "id": "ev-shizuku",
+   "titulo": "Natsuru descobre que Shizuku é a Kämpfer inimiga; ele e Akane a detêm e fazem um acordo: ela vive se deixar Kaede em paz",
+   "ordem": 13,
+   "era": "era-seitetsu",
+   "participantes": [
+    "natsuru",
+    "akane",
+    "shizuku"
+   ],
+   "causas": [
+    "ev-aliadas"
+   ],
+   "gatilhos": [
+    "negociacao",
+    "mascara-caida"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-kampfer-episodios"
+   ],
+   "arco": "arco-azuis",
+   "lugar": "seitetsu"
+  },
+  {
+   "id": "ev-karaoke",
+   "titulo": "Kaede, Akane e Shizuku disputam um dueto com Natsuru no karaokê",
+   "ordem": 14,
+   "era": "era-seitetsu",
+   "participantes": [
+    "kaede",
+    "akane",
+    "shizuku",
+    "natsuru"
+   ],
+   "causas": [
+    "ev-shizuku"
+   ],
+   "gatilhos": [
+    "competicao-de-amor",
+    "varios-pretendentes"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-kampfer-episodios"
+   ],
+   "arco": "arco-azuis",
+   "lugar": "karaoke"
+  },
+  {
+   "id": "ev-mikoto",
+   "titulo": "no festival, uma nova Kämpfer Vermelha ataca Natsuru, e ele reconhece Mikoto",
+   "ordem": 20,
+   "era": "era-seitetsu",
+   "participantes": [
+    "mikoto",
+    "natsuru",
+    "kaede"
+   ],
+   "causas": [
+    "ev-karaoke"
+   ],
+   "gatilhos": [
+    "rival-de-infancia",
+    "amigo-feito-inimigo"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-kampfer-episodios"
+   ],
+   "arco": "arco-moderador",
+   "lugar": "festival"
+  },
+  {
+   "id": "ev-tregua",
+   "titulo": "parte das Vermelhas e das Azuis faz uma trégua para revelar quem puxa os fios, e surgem as Brancas",
+   "ordem": 21,
+   "era": "era-seitetsu",
+   "participantes": [
+    "shizuku",
+    "natsuru",
+    "akane"
+   ],
+   "causas": [
+    "ev-mikoto"
+   ],
+   "gatilhos": [
+    "proposta-de-alianca",
+    "grupo-formado"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-kampfer",
+    "tvtropes-kampfer"
+   ],
+   "arco": "arco-moderador",
+   "lugar": "seitetsu"
+  },
+  {
+   "id": "ev-leao",
+   "titulo": "Shizuku faz o Leão Queimado de Kaede contar sobre o sistema Kämpfer",
+   "ordem": 22,
+   "era": "era-seitetsu",
+   "participantes": [
+    "shizuku",
+    "leao",
+    "natsuru"
+   ],
+   "causas": [
+    "ev-tregua"
+   ],
+   "gatilhos": [
+    "revelacao",
+    "segredo-guardado"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-kampfer-episodios"
+   ],
+   "arco": "arco-moderador",
+   "lugar": "casa-shizuku"
+  },
+  {
+   "id": "ev-kaede-moderador",
+   "titulo": "Kaede empunha katana e pistola contra a coalizão de Vermelhas e Azuis; as Brancas seguem as ordens dela",
+   "ordem": 23,
+   "era": "era-seitetsu",
+   "participantes": [
+    "kaede",
+    "natsuru",
+    "shizuku"
+   ],
+   "causas": [
+    "ev-leao"
+   ],
+   "gatilhos": [
+    "identidade-do-vilao",
+    "participante-revela-se"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-kampfer"
+   ],
+   "arco": "arco-moderador",
+   "lugar": "seitetsu"
+  },
+  {
+   "id": "ev-final-ln",
+   "titulo": "no último volume das novels, Natsuru fica com Akane, segundo uma versão antiga da Wikipedia; a atual só diz que Akane passa a gostar dele",
+   "ordem": 24,
+   "era": "era-seitetsu",
+   "participantes": [
+    "natsuru",
+    "akane"
+   ],
+   "causas": [
+    "ev-kaede-moderador"
+   ],
+   "gatilhos": [
+    "declaracao",
+    "escolha-entre-dois-amados"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-kampfer"
+   ],
+   "arco": "arco-moderador",
+   "lugar": "seitetsu",
+   "incerto": true
+  },
+  {
+   "id": "ev-final-manga",
+   "titulo": "no mangá, Natsuru se apaixona por Shizuku",
+   "ordem": 30,
+   "era": "era-seitetsu",
+   "participantes": [
+    "natsuru",
+    "shizuku"
+   ],
+   "causas": [
+    "ev-kaede-moderador"
+   ],
+   "gatilhos": [
+    "o-enredo-diverge"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-kampfer"
+   ],
+   "arco": "arco-moderador",
+   "lugar": "seitetsu",
+   "cont": "manga"
+  },
+  {
+   "id": "ev-final-anime",
+   "titulo": "no anime, a escolha fica em aberto",
+   "ordem": 31,
+   "era": "era-seitetsu",
+   "participantes": [
+    "natsuru"
+   ],
+   "causas": [
+    "ev-kaede-moderador"
+   ],
+   "gatilhos": [
+    "o-enredo-diverge"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-kampfer"
+   ],
+   "arco": "arco-moderador",
+   "lugar": "seitetsu",
+   "cont": "anime"
+  }
+ ]
+}

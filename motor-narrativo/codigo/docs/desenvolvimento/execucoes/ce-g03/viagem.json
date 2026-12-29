@@ -1,0 +1,183 @@
+[
+ {
+  "mundo": "nanoha",
+  "nome": "Mahou Shoujo Lyrical Nanoha",
+  "viagem": {
+   "indice": 0,
+   "mundos": [
+    "nanoha",
+    "air-gear",
+    "ikkitousen"
+   ],
+   "memoria": [],
+   "inventario": [
+    {
+     "nome": "um Device de treino",
+     "origem": "nanoha"
+    }
+   ],
+   "poderes": {
+    "origem": "nanoha",
+    "regra": "converter",
+    "fator": 1,
+    "motivo": "mundo de origem",
+    "ativos": [
+     "Divine Buster"
+    ],
+    "selados": []
+   }
+  },
+  "conversao": null,
+  "marcos": [],
+  "capitulos": [
+   {
+    "titulo": "Capítulo 1 — O começo",
+    "palavras": 718
+   }
+  ]
+ },
+ {
+  "mundo": "air-gear",
+  "nome": "Air Gear",
+  "viagem": {
+   "indice": 1,
+   "mundos": [
+    "nanoha",
+    "air-gear",
+    "ikkitousen"
+   ],
+   "memoria": [
+    {
+     "mundo": "nanoha",
+     "oque": "o que viu em Mahou Shoujo Lyrical Nanoha"
+    }
+   ],
+   "inventario": [
+    {
+     "nome": "um Device de treino",
+     "origem": "nanoha"
+    },
+    {
+     "nome": "uma lembrança de Uminari",
+     "origem": "nanoha"
+    }
+   ],
+   "poderes": {
+    "origem": "nanoha",
+    "regra": "enfraquecer",
+    "fator": 0.6,
+    "motivo": "o objeto viaja junto, mas o destino não tem nada parecido",
+    "ativos": [
+     "Divine Buster"
+    ],
+    "selados": []
+   }
+  },
+  "conversao": {
+   "regra": "enfraquecer",
+   "fator": 0.6,
+   "motivo": "o objeto viaja junto, mas o destino não tem nada parecido. Na origem, a magia dos magos, lançada por Devices, a magia belkana antiga e artefatos como as Jewel Seeds e o Livro das Trevas; no destino, não: tudo é tecnologia de Air Trek e engenharia genética, sem magia",
+   "regrasDoMundo": {
+    "origem": {
+     "pergunta": "fonte-do-poder",
+     "resposta": "a magia dos magos, lançada por Devices, a magia belkana antiga e artefatos como as Jewel Seeds e o Livro das Trevas",
+     "fontes": [
+      "wp-nanoha",
+      "wp-nanoha-franquia"
+     ]
+    },
+    "destino": {
+     "pergunta": "sobrenatural",
+     "resposta": "não: tudo é tecnologia de Air Trek e engenharia genética, sem magia",
+     "fontes": [
+      "wp-air-gear",
+      "tvtropes-air-gear"
+     ]
+    }
+   }
+  },
+  "marcos": [],
+  "capitulos": [
+   {
+    "titulo": "Capítulo 1 — O começo",
+    "palavras": 764
+   }
+  ]
+ },
+ {
+  "mundo": "ikkitousen",
+  "nome": "Ikkitousen",
+  "viagem": {
+   "indice": 2,
+   "mundos": [
+    "nanoha",
+    "air-gear",
+    "ikkitousen"
+   ],
+   "memoria": [
+    {
+     "mundo": "nanoha",
+     "oque": "o que viu em Mahou Shoujo Lyrical Nanoha"
+    },
+    {
+     "mundo": "air-gear",
+     "oque": "o que viu em Air Gear"
+    }
+   ],
+   "inventario": [
+    {
+     "nome": "um Device de treino",
+     "origem": "nanoha"
+    },
+    {
+     "nome": "uma lembrança de Uminari",
+     "origem": "nanoha"
+    },
+    {
+     "nome": "uma lembrança de a escola de Ikki",
+     "origem": "air-gear"
+    }
+   ],
+   "poderes": {
+    "origem": "nanoha",
+    "regra": "converter",
+    "fator": 0.9,
+    "motivo": "o poder mora num objeto que viaja junto, e o destino tem um sistema vizinho",
+    "ativos": [
+     "Divine Buster"
+    ],
+    "selados": []
+   }
+  },
+  "conversao": {
+   "regra": "converter",
+   "fator": 0.9,
+   "motivo": "o poder mora num objeto que viaja junto, e o destino tem um sistema vizinho. Na origem, a magia dos magos, lançada por Devices, a magia belkana antiga e artefatos como as Jewel Seeds e o Livro das Trevas; no destino, sim: as magatamas guardam espíritos e alguns lutadores têm dragões interiores",
+   "regrasDoMundo": {
+    "origem": {
+     "pergunta": "fonte-do-poder",
+     "resposta": "a magia dos magos, lançada por Devices, a magia belkana antiga e artefatos como as Jewel Seeds e o Livro das Trevas",
+     "fontes": [
+      "wp-nanoha",
+      "wp-nanoha-franquia"
+     ]
+    },
+    "destino": {
+     "pergunta": "sobrenatural",
+     "resposta": "sim: as magatamas guardam espíritos e alguns lutadores têm dragões interiores",
+     "fontes": [
+      "wp-ikkitousen",
+      "tvtropes-ikkitousen"
+     ]
+    }
+   }
+  },
+  "marcos": [],
+  "capitulos": [
+   {
+    "titulo": "Capítulo 1 — O começo",
+    "palavras": 811
+   }
+  ]
+ }
+]

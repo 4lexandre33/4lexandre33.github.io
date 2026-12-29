@@ -1,0 +1,91 @@
+{
+ "gatilhos": [
+  {
+   "id": "monogatari:aberracao-da-heroina",
+   "nivel": 3,
+   "universo": "monogatari",
+   "nome": "a aberração da heroína",
+   "def": "cada garota tem um problema sobrenatural ligado a um bicho que espelha o que ela sente",
+   "pais": [
+    "maldicao",
+    "pedido-de-ajuda"
+   ],
+   "exemplos": [
+    "ev-hitagi",
+    "ev-nadeko-cobra"
+   ],
+   "fontes": [
+    "wp-monogatari-personagens"
+   ]
+  },
+  {
+   "id": "monogatari:vampira-moribunda",
+   "nivel": 3,
+   "universo": "monogatari",
+   "nome": "a vampira moribunda",
+   "def": "o rapaz salva uma vampira quase morta e vira vampiro por isso",
+   "pais": [
+    "despertar-de-poder",
+    "pacto-de-vinculo"
+   ],
+   "exemplos": [
+    "ev-vampira"
+   ],
+   "fontes": [
+    "wp-monogatari-personagens"
+   ]
+  },
+  {
+   "id": "monogatari:gato-do-estresse",
+   "nivel": 3,
+   "universo": "monogatari",
+   "nome": "o gato do estresse",
+   "def": "o estresse em casa faz a moça perfeita ser possuída por um gato",
+   "pais": [
+    "segredo-de-familia",
+    "virar-monstro"
+   ],
+   "exemplos": [
+    "ev-gato"
+   ],
+   "fontes": [
+    "wp-monogatari-personagens"
+   ]
+  },
+  {
+   "id": "monogatari:vigarista",
+   "nivel": 3,
+   "universo": "monogatari",
+   "nome": "o vigarista",
+   "def": "um vigarista está por trás das desgraças que pareciam sobrenaturais",
+   "pais": [
+    "identidade-do-vilao",
+    "aliado-improvavel"
+   ],
+   "exemplos": [
+    "ev-kaiki",
+    "ev-hitagi-end"
+   ],
+   "fontes": [
+    "wp-monogatari-personagens"
+   ]
+  },
+  {
+   "id": "monogatari:menina-que-vira-deusa",
+   "nivel": 3,
+   "universo": "monogatari",
+   "nome": "a menina que vira deusa",
+   "def": "uma garota afetada por uma cobra vira deusa e ameaça quem a ajudou",
+   "pais": [
+    "deus-ou-ser-superior-intervem",
+    "amigo-feito-inimigo"
+   ],
+   "exemplos": [
+    "ev-medusa"
+   ],
+   "fontes": [
+    "wp-monogatari-personagens"
+   ]
+  }
+ ]
+}

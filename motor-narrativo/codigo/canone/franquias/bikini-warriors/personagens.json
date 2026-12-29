@@ -1,0 +1,207 @@
+{
+ "personagens": [
+  {
+   "id": "guerreira",
+   "nome": "a Guerreira",
+   "papel": "protagonista",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "grupo"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "ann-bikini-warriors",
+    "wp-bikini-warriors"
+   ],
+   "tracos": [
+    "filha de um guerreiro lendário que salvou o país",
+    "corajosa"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "paladina",
+   "nome": "a Paladina",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "grupo"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "ann-bikini-warriors"
+   ],
+   "tracos": [
+    "distraída"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "maga",
+   "nome": "a Maga",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "grupo"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "magia",
+     "sistema": "classes-rpg"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "ann-bikini-warriors",
+    "wp-bikini-warriors"
+   ],
+   "tracos": [
+    "a mais nova e tímida do grupo"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "elfa",
+   "nome": "a Elfa Negra",
+   "papel": "aliada",
+   "especie": "elfa-negra",
+   "afiliacoes": [
+    {
+     "org": "grupo"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-bikini-warriors",
+    "ann-bikini-warriors"
+   ],
+   "tracos": [
+    "arrogante quando entra no grupo"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "valquiria",
+   "nome": "a Valquíria",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "anibase-bikini-warriors"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "cacadora",
+   "nome": "a Caçadora",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "anibase-bikini-warriors"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "cleriga",
+   "nome": "a Clériga",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "anibase-bikini-warriors"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "kunoichi",
+   "nome": "a Kunoichi",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "anibase-bikini-warriors"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "cavaleira",
+   "nome": "a Cavaleira Negra",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "anibase-bikini-warriors"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "rei-demonio",
+   "nome": "o Rei Demônio",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "forcas-demonio"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "ann-bikini-warriors",
+    "anibase-bikini-warriors"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "lojista",
+   "nome": "o lojista",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "ann-bikini-warriors"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "pai-lendario",
+   "nome": "o guerreiro lendário",
+   "papel": "família",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "filha",
+     "id": "guerreira"
+    }
+   ],
+   "fontes": [
+    "ann-bikini-warriors"
+   ],
+   "genero": "m"
+  }
+ ]
+}

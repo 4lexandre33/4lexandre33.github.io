@@ -1,0 +1,863 @@
+{
+ "personagens": [
+  {
+   "id": "nanoha",
+   "nome": "Nanoha Takamachi",
+   "papel": "protagonista",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "tsab"
+    },
+    {
+     "org": "rf6"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Raising Heart",
+     "sistema": "magia-midchilda"
+    },
+    {
+     "nome": "Divine Buster",
+     "sistema": "magia-midchilda"
+    },
+    {
+     "nome": "Excelion Buster",
+     "sistema": "magia-midchilda"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "amiga",
+     "id": "fate"
+    },
+    {
+     "rel": "filha adotiva",
+     "id": "vivio"
+    }
+   ],
+   "fontes": [
+    "wp-nanoha",
+    "wp-nanoha-personagens",
+    "fandom-nanoha"
+   ],
+   "tracos": [
+    "menina de nove anos que atende ao pedido de socorro de um furão",
+    "depois capitã da Riot Force 6"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "fate",
+   "nome": "Fate Testarossa",
+   "papel": "protagonista",
+   "especie": "clone",
+   "afiliacoes": [
+    {
+     "org": "testarossa"
+    },
+    {
+     "org": "tsab"
+    },
+    {
+     "org": "rf6"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "magia",
+     "sistema": "magia-midchilda"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "criadora",
+     "id": "precia"
+    },
+    {
+     "rel": "amiga",
+     "id": "nanoha"
+    }
+   ],
+   "fontes": [
+    "wp-nanoha",
+    "wp-nanoha-personagens"
+   ],
+   "tracos": [
+    "clone de Alicia, criada por Precia",
+    "enfrenta Nanoha e depois entra no Bureau"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "yuno",
+   "nome": "Yūno Scrya",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "transformação em furão",
+     "sistema": "magia-midchilda"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-nanoha"
+   ],
+   "tracos": [
+    "arqueólogo de Midchilda que achou as Jewel Seeds"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "arf",
+   "nome": "Arf",
+   "papel": "aliada",
+   "especie": "familiar",
+   "afiliacoes": [
+    {
+     "org": "testarossa"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-nanoha"
+   ],
+   "tracos": [
+    "familiar de Fate"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "precia",
+   "nome": "Precia Testarossa",
+   "papel": "antagonista",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "testarossa"
+    }
+   ],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "filha",
+     "id": "alicia"
+    }
+   ],
+   "fontes": [
+    "wp-nanoha"
+   ],
+   "tracos": [
+    "criadora de Fate, busca Al Hazard com as Jewel Seeds; foge e some"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "alicia",
+   "nome": "Alicia Testarossa",
+   "papel": "família",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "testarossa"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-nanoha"
+   ],
+   "tracos": [
+    "filha falecida de Precia, cujas memórias foram postas em Fate"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "hayate",
+   "nome": "Hayate Yagami",
+   "papel": "protagonista",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "wolken"
+    },
+    {
+     "org": "rf6"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Livro das Trevas",
+     "sistema": "magia-midchilda"
+    },
+    {
+     "nome": "magia belkana",
+     "sistema": "magia-midchilda"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-nanoha-personagens",
+    "wp-nanoha-franquia"
+   ],
+   "tracos": [
+    "órfã cadeirante, mestra dos Wolkenritter",
+    "depois tenente-coronel e comandante da Riot Force 6"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "signum",
+   "nome": "Signum",
+   "papel": "aliada",
+   "especie": "programa",
+   "afiliacoes": [
+    {
+     "org": "wolken"
+    },
+    {
+     "org": "rf6"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "espada",
+     "sistema": "magia-midchilda"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-nanoha",
+    "fandom-nanoha"
+   ],
+   "tracos": [
+    "cavaleira belkana"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "vita",
+   "nome": "Vita",
+   "papel": "aliada",
+   "especie": "programa",
+   "afiliacoes": [
+    {
+     "org": "wolken"
+    },
+    {
+     "org": "rf6"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "martelo",
+     "sistema": "magia-midchilda"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-nanoha",
+    "fandom-nanoha"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "shamal",
+   "nome": "Shamal",
+   "papel": "aliada",
+   "especie": "programa",
+   "afiliacoes": [
+    {
+     "org": "wolken"
+    },
+    {
+     "org": "rf6"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "cura",
+     "sistema": "magia-midchilda"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-nanoha",
+    "fandom-nanoha"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "zafira",
+   "nome": "Zafira",
+   "papel": "aliado",
+   "especie": "programa",
+   "afiliacoes": [
+    {
+     "org": "wolken"
+    },
+    {
+     "org": "rf6"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-nanoha",
+    "fandom-nanoha"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "reinforce",
+   "nome": "Reinforce",
+   "papel": "aliada",
+   "especie": "programa",
+   "afiliacoes": [
+    {
+     "org": "wolken"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Unison",
+     "sistema": "magia-midchilda"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "fandom-nanoha",
+    "tvtropes-nanoha"
+   ],
+   "tracos": [
+    "a vontade do Livro das Trevas, renomeada por Hayate",
+    "se sacrifica no fim de A's"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "nachtwal",
+   "nome": "NachtWal (Programa de Defesa)",
+   "papel": "antagonista",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "fandom-nanoha"
+   ],
+   "tracos": [
+    "o programa de defesa corrompido do Livro das Trevas"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "graham",
+   "nome": "Gil Graham",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "tsab"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "tvtropes-nanoha",
+    "fandom-nanoha"
+   ],
+   "tracos": [
+    "almirante que planejava selar o Livro com Hayate dentro"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "aria",
+   "nome": "Aria Liese",
+   "papel": "neutra",
+   "especie": "familiar",
+   "afiliacoes": [
+    {
+     "org": "tsab"
+    }
+   ],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "irmã",
+     "id": "lotte"
+    }
+   ],
+   "fontes": [
+    "fandom-nanoha"
+   ],
+   "tracos": [
+    "familiar de Graham"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "lotte",
+   "nome": "Lotte Liese",
+   "papel": "neutra",
+   "especie": "familiar",
+   "afiliacoes": [
+    {
+     "org": "tsab"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "fandom-nanoha"
+   ],
+   "tracos": [
+    "familiar de Graham"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "chrono",
+   "nome": "Chrono Harlaown",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "tsab"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "tvtropes-nanoha",
+    "fandom-nanoha"
+   ],
+   "tracos": [
+    "descobre o plano de Graham"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "lindy",
+   "nome": "Lindy Harlaown",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "tsab"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "tvtropes-nanoha"
+   ],
+   "tracos": [
+    "patrocinadora da Riot Force 6"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "subaru",
+   "nome": "Subaru Nakajima",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "rf6"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "magia de contato total",
+     "sistema": "magia-midchilda"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-nanoha-personagens",
+    "tvtropes-nanoha"
+   ],
+   "tracos": [
+    "recruta da Riot Force 6"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "teana",
+   "nome": "Teana Lanster",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "rf6"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "ilusões",
+     "sistema": "magia-midchilda"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-nanoha-personagens",
+    "tvtropes-nanoha"
+   ],
+   "tracos": [
+    "recruta"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "erio",
+   "nome": "Erio Mondial",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "rf6"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-nanoha-personagens",
+    "tvtropes-nanoha"
+   ],
+   "tracos": [
+    "recruta"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "caro",
+   "nome": "Caro Ru Lushe",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "rf6"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-nanoha-personagens",
+    "tvtropes-nanoha"
+   ],
+   "tracos": [
+    "recruta"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "scaglietti",
+   "nome": "Jail Scaglietti",
+   "papel": "antagonista",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "numbers"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "ciência",
+     "sistema": "magia-midchilda"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-nanoha-personagens",
+    "tvtropes-nanoha",
+    "fandom-nanoha"
+   ],
+   "tracos": [
+    "criminoso atrás das Lost Logia, criador das Numbers e de Vivio"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "vivio",
+   "nome": "Vivio Takamachi",
+   "papel": "aliada",
+   "especie": "clone",
+   "afiliacoes": [
+    {
+     "org": "rf6"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Armadura Santa",
+     "sistema": "magia-midchilda"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "mãe adotiva",
+     "id": "nanoha"
+    }
+   ],
+   "fontes": [
+    "wp-nanoha-personagens",
+    "fandom-nanoha"
+   ],
+   "tracos": [
+    "clone da Rainha Santa Olivie criado por Scaglietti como chave da Saint's Cradle",
+    "adotada por Nanoha; protagonista de ViVid"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "quattro",
+   "nome": "Quattro",
+   "papel": "vilã",
+   "especie": "ciborgue",
+   "afiliacoes": [
+    {
+     "org": "numbers"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Silver Curtain",
+     "sistema": "magia-midchilda"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "fandom-nanoha"
+   ],
+   "tracos": [
+    "Number que controla Vivio na Cradle; vencida pelo Divine Buster de Nanoha"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "uno",
+   "nome": "Uno",
+   "papel": "vilã",
+   "especie": "ciborgue",
+   "afiliacoes": [
+    {
+     "org": "numbers"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "tvtropes-nanoha"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "dieci",
+   "nome": "Dieci",
+   "papel": "vilã",
+   "especie": "ciborgue",
+   "afiliacoes": [
+    {
+     "org": "numbers"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "fandom-nanoha"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "lutecia",
+   "nome": "Lutecia",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "tvtropes-nanoha"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "zest",
+   "nome": "Zest",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "fandom-nanoha",
+    "tvtropes-nanoha"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "agito",
+   "nome": "Agito",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "Unison",
+     "sistema": "magia-midchilda"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "tvtropes-nanoha"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "ginga",
+   "nome": "Ginga Nakajima",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "fandom-nanoha",
+    "tvtropes-nanoha"
+   ],
+   "tracos": [
+    "capturada no ataque"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "carim",
+   "nome": "Carim",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "igreja"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "tvtropes-nanoha"
+   ],
+   "tracos": [
+    "líder da Igreja Santa de Belka e patrocinadora da Riot Force 6"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "olivie",
+   "nome": "Olivie Sägebrecht",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "igreja"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "fandom-nanoha"
+   ],
+   "tracos": [
+    "a última Rainha Santa da Antiga Belka"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "einhart",
+   "nome": "Einhart Stratos",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "Kaiser Arts",
+     "sistema": "magia-midchilda"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-nanoha-personagens"
+   ],
+   "tracos": [
+    "protagonista de ViVid"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "fuuka",
+   "nome": "Fuuka Reventon",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-nanoha-personagens"
+   ],
+   "tracos": [
+    "protagonista de ViVid Strike!"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "rinne",
+   "nome": "Rinne Berlinetta",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-nanoha-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "thoma",
+   "nome": "Thoma Avenir",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-nanoha-personagens",
+    "wp-nanoha-franquia"
+   ],
+   "tracos": [
+    "protagonista de Force"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "lily",
+   "nome": "Lily-Strosek",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-nanoha-personagens"
+   ],
+   "tracos": [
+    "protagonista de Force"
+   ],
+   "genero": "f"
+  }
+ ]
+}

@@ -1,0 +1,302 @@
+{
+ "eventos": [
+  {
+   "id": "ev-selo",
+   "titulo": "o primeiro Rei dos Anéis forja cinco anéis e sela o Rei do Abismo; cada esposa funda um reino",
+   "ordem": 1,
+   "era": "era-primeiro-rei",
+   "participantes": [
+    "rei-primeiro"
+   ],
+   "causas": [],
+   "gatilhos": [
+    "poder-selado-dentro",
+    "heranca"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-kekkon-yubiwa"
+   ],
+   "lugar": "abismo-l"
+  },
+  {
+   "id": "ev-partida",
+   "titulo": "Hime volta ao seu mundo para se casar, e Satou invade o casamento",
+   "ordem": 10,
+   "era": "era-aneis",
+   "participantes": [
+    "hime",
+    "satou"
+   ],
+   "causas": [
+    "ev-selo"
+   ],
+   "gatilhos": [
+    "casamento-arranjado",
+    "portal-para-outro-reino"
+   ],
+   "muda": [],
+   "fontes": [
+    "anibase-kekkon-yubiwa",
+    "wp-kekkon-yubiwa"
+   ],
+   "arco": "arco-casamento",
+   "lugar": "reino-luz"
+  },
+  {
+   "id": "ev-beijo",
+   "titulo": "Hime beija Satou em vez do príncipe; o anel dá a ele poder para vencer um monstro",
+   "ordem": 11,
+   "era": "era-aneis",
+   "participantes": [
+    "hime",
+    "satou"
+   ],
+   "causas": [
+    "ev-partida"
+   ],
+   "gatilhos": [
+    "declaracao",
+    "despertar-de-poder"
+   ],
+   "muda": [],
+   "fontes": [
+    "tvtropes-kekkon-yubiwa"
+   ],
+   "arco": "arco-casamento",
+   "lugar": "reino-luz"
+  },
+  {
+   "id": "ev-cavaleiro",
+   "titulo": "um cavaleiro do Rei do Abismo fere Satou; o casamento recente quase não lhe dá poder",
+   "ordem": 12,
+   "era": "era-aneis",
+   "participantes": [
+    "satou",
+    "alabaster"
+   ],
+   "causas": [
+    "ev-beijo"
+   ],
+   "gatilhos": [
+    "derrota-esmagadora",
+    "limite-atingido"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-kekkon-yubiwa"
+   ],
+   "arco": "arco-casamento",
+   "lugar": "reino-luz"
+  },
+  {
+   "id": "ev-fuga",
+   "titulo": "Satou foge com Alabaster, Hime e Marse; Alabaster revela que ele precisa casar com mais quatro princesas",
+   "ordem": 13,
+   "era": "era-aneis",
+   "participantes": [
+    "satou",
+    "alabaster",
+    "hime",
+    "marse"
+   ],
+   "causas": [
+    "ev-cavaleiro"
+   ],
+   "gatilhos": [
+    "missao-recebida",
+    "fuga-de-casa"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-kekkon-yubiwa"
+   ],
+   "arco": "arco-casamento",
+   "lugar": "reino-luz"
+  },
+  {
+   "id": "ev-ciume",
+   "titulo": "Hime não gosta da ideia das outras esposas",
+   "ordem": 14,
+   "era": "era-aneis",
+   "participantes": [
+    "hime",
+    "satou"
+   ],
+   "causas": [
+    "ev-fuga"
+   ],
+   "gatilhos": [
+    "ciume",
+    "varios-pretendentes"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-kekkon-yubiwa"
+   ],
+   "arco": "arco-casamento",
+   "lugar": "reino-luz"
+  },
+  {
+   "id": "ev-smaragdi",
+   "titulo": "com dois anéis, Satou vence o cavaleiro, que é Smaragdi, tia de Nefritis, escravizada pelo Rei do Abismo",
+   "ordem": 20,
+   "era": "era-aneis",
+   "participantes": [
+    "satou",
+    "smaragdi",
+    "nefritis"
+   ],
+   "causas": [
+    "ev-ciume"
+   ],
+   "gatilhos": [
+    "mascara-caida",
+    "escravidao"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-kekkon-yubiwa"
+   ],
+   "arco": "arco-abismo",
+   "lugar": "reino-floresta"
+  },
+  {
+   "id": "ev-cinco",
+   "titulo": "Satou reúne os cinco anéis com Nefritis, Granart, Saphir e Amber",
+   "ordem": 21,
+   "era": "era-aneis",
+   "participantes": [
+    "satou",
+    "nefritis",
+    "granart",
+    "saphir",
+    "amber"
+   ],
+   "causas": [
+    "ev-smaragdi"
+   ],
+   "gatilhos": [
+    "recrutar-companheiro",
+    "grupo-formado"
+   ],
+   "muda": [],
+   "fontes": [
+    "tvtropes-kekkon-yubiwa",
+    "wp-kekkon-yubiwa"
+   ],
+   "arco": "arco-abismo",
+   "lugar": "reino-agua"
+  },
+  {
+   "id": "ev-explosao",
+   "titulo": "no primeiro confronto, Satou usa o poder dos cinco anéis numa explosão contra o Rei do Abismo",
+   "ordem": 22,
+   "era": "era-aneis",
+   "participantes": [
+    "satou",
+    "rei-abismo"
+   ],
+   "causas": [
+    "ev-cinco"
+   ],
+   "gatilhos": [
+    "duelo-decisivo",
+    "limite-atingido"
+   ],
+   "muda": [],
+   "fontes": [
+    "tvtropes-kekkon-yubiwa"
+   ],
+   "arco": "arco-abismo",
+   "lugar": "abismo-l"
+  },
+  {
+   "id": "ev-portal",
+   "titulo": "o Rei do Abismo revive por inteiro; Alabaster e Marse se sacrificam para abrir um portal e mandar todos ao Japão",
+   "ordem": 23,
+   "era": "era-aneis",
+   "participantes": [
+    "alabaster",
+    "marse",
+    "satou",
+    "rei-abismo"
+   ],
+   "causas": [
+    "ev-explosao"
+   ],
+   "gatilhos": [
+    "mestre-se-sacrifica",
+    "volta-para-casa"
+   ],
+   "muda": [
+    {
+     "personagem": "alabaster",
+     "campo": "vivo",
+     "valor": false
+    },
+    {
+     "personagem": "marse",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "anibase-kekkon-yubiwa"
+   ],
+   "arco": "arco-abismo",
+   "lugar": "abismo-l"
+  },
+  {
+   "id": "ev-escola",
+   "titulo": "os professores não sabem apresentar as quatro princesas à turma de Satou e Hime",
+   "ordem": 24,
+   "era": "era-aneis",
+   "participantes": [
+    "nefritis",
+    "granart",
+    "saphir",
+    "amber",
+    "hime"
+   ],
+   "causas": [
+    "ev-portal"
+   ],
+   "gatilhos": [
+    "estrangeiro-chega",
+    "mundo-novo"
+   ],
+   "muda": [],
+   "fontes": [
+    "tvtropes-kekkon-yubiwa"
+   ],
+   "arco": "arco-abismo",
+   "lugar": "escola"
+  },
+  {
+   "id": "ev-final-anime",
+   "titulo": "na segunda temporada do anime, depois de reunir os anéis e quase vencer, Satou desaba; a luta final contra o Abismo se resolve",
+   "ordem": 30,
+   "era": "era-aneis",
+   "participantes": [
+    "satou",
+    "rei-abismo",
+    "hime"
+   ],
+   "causas": [
+    "ev-escola"
+   ],
+   "gatilhos": [
+    "grande-guerra-final"
+   ],
+   "muda": [],
+   "fontes": [
+    "anibase-kekkon-yubiwa"
+   ],
+   "arco": "arco-abismo",
+   "lugar": "abismo-l",
+   "cont": "anime",
+   "incerto": true
+  }
+ ]
+}

@@ -1,0 +1,236 @@
+{
+ "personagens": [
+  {
+   "id": "satou",
+   "nome": "Satou",
+   "papel": "protagonista",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "luz"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "anel da luz",
+     "sistema": "aneis"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "esposa",
+     "id": "hime"
+    }
+   ],
+   "fontes": [
+    "wp-kekkon-yubiwa",
+    "tvtropes-kekkon-yubiwa",
+    "anibase-kekkon-yubiwa"
+   ],
+   "tracos": [
+    "colegial apaixonado pela amiga de infância Hime",
+    "vira o Rei dos Anéis"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "hime",
+   "nome": "Hime",
+   "papel": "protagonista",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "luz"
+    },
+    {
+     "org": "esposas"
+    }
+   ],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "marido",
+     "id": "satou"
+    }
+   ],
+   "fontes": [
+    "wp-kekkon-yubiwa",
+    "anibase-kekkon-yubiwa"
+   ],
+   "tracos": [
+    "amiga de infância, princesa de outro mundo; o nome verdadeiro dela é Krystal"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "nefritis",
+   "nome": "Nefritis",
+   "papel": "aliada",
+   "especie": "elfo",
+   "afiliacoes": [
+    {
+     "org": "esposas"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kekkon-yubiwa",
+    "tvtropes-kekkon-yubiwa"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "granart",
+   "nome": "Granart",
+   "papel": "aliada",
+   "especie": "dragao",
+   "afiliacoes": [
+    {
+     "org": "esposas"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kekkon-yubiwa",
+    "tvtropes-kekkon-yubiwa"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "saphir",
+   "nome": "Saphir",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "esposas"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kekkon-yubiwa",
+    "tvtropes-kekkon-yubiwa"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "amber",
+   "nome": "Amber",
+   "papel": "aliada",
+   "especie": "anao",
+   "afiliacoes": [
+    {
+     "org": "esposas"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kekkon-yubiwa",
+    "tvtropes-kekkon-yubiwa"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "alabaster",
+   "nome": "Alabaster",
+   "papel": "mentor",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "luz"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "magia",
+     "sistema": "aneis"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-kekkon-yubiwa",
+    "anibase-kekkon-yubiwa"
+   ],
+   "tracos": [
+    "Grande Sábio do Reino da Luz"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "marse",
+   "nome": "Marse",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "luz"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kekkon-yubiwa",
+    "anibase-kekkon-yubiwa"
+   ],
+   "tracos": [
+    "cavaleiro"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "rei-abismo",
+   "nome": "o Rei do Abismo",
+   "papel": "vilão",
+   "especie": "abismo",
+   "afiliacoes": [
+    {
+     "org": "abismo-o"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kekkon-yubiwa",
+    "anibase-kekkon-yubiwa"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "smaragdi",
+   "nome": "Smaragdi",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "abismo-o"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kekkon-yubiwa"
+   ],
+   "tracos": [
+    "tia de Nefritis que amaldiçoou o reino, escrava do Rei do Abismo"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "rei-primeiro",
+   "nome": "o primeiro Rei dos Anéis",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kekkon-yubiwa"
+   ],
+   "genero": "m"
+  }
+ ]
+}

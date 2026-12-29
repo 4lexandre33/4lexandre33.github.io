@@ -1,0 +1,116 @@
+{
+ "formato": 1,
+ "fontes": [
+  {
+   "id": "wp-food-wars",
+   "titulo": "Food Wars!: Shokugeki no Soma — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Food_Wars!:_Shokugeki_no_Soma"
+  },
+  {
+   "id": "wp-food-wars-personagens",
+   "titulo": "List of Food Wars!: Shokugeki no Soma characters — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/List_of_Food_Wars!:_Shokugeki_no_Soma_characters"
+  },
+  {
+   "id": "wp-food-wars-capitulos",
+   "titulo": "List of Food Wars!: Shokugeki no Soma chapters — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/List_of_Food_Wars!:_Shokugeki_no_Soma_chapters"
+  }
+ ],
+ "obras": [
+  {
+   "id": "manga",
+   "titulo": "Food Wars!: Shokugeki no Soma (mangá, 36 volumes)",
+   "tipo": "manga",
+   "anos": "2012–2019",
+   "cont": "manga"
+  },
+  {
+   "id": "anime",
+   "titulo": "Food Wars! (anime da J.C.Staff, cinco temporadas)",
+   "tipo": "anime",
+   "anos": "2015–2020",
+   "cont": "anime"
+  },
+  {
+   "id": "etoile",
+   "titulo": "Food Wars! L'étoile (mangá)",
+   "tipo": "manga",
+   "anos": "2015–2019",
+   "cont": "spinoffs"
+  },
+  {
+   "id": "novels",
+   "titulo": "À la carte e Fratelli Aldini (light novels)",
+   "tipo": "light-novel",
+   "anos": "2014–2015",
+   "cont": "spinoffs"
+  },
+  {
+   "id": "jogos",
+   "titulo": "The Ultimate Recipe e The Dish of Friendship and Bonds (jogos)",
+   "tipo": "jogo",
+   "anos": "2015",
+   "cont": "spinoffs"
+  },
+  {
+   "id": "sanji",
+   "titulo": "Shokugeki no Sanji (cruzamento com One Piece)",
+   "tipo": "manga",
+   "anos": "2018",
+   "cont": "spinoffs"
+  }
+ ],
+ "continuidades": [
+  {
+   "id": "manga",
+   "nome": "mangá",
+   "canonicidade": "principal"
+  },
+  {
+   "id": "anime",
+   "nome": "anime",
+   "canonicidade": "secundaria",
+   "semDivergenciaRegistrada": {
+    "fonte": "wp-food-wars",
+    "nota": "o anime adapta o mangá"
+   }
+  },
+  {
+   "id": "spinoffs",
+   "nome": "spin-offs, livros e jogos",
+   "canonicidade": "secundaria",
+   "semDivergenciaRegistrada": {
+    "fonte": "wp-food-wars",
+    "nota": "a fonte só os lista"
+   }
+  }
+ ],
+ "generos": [
+  "comedia",
+  "esporte"
+ ],
+ "tags": [
+  "culinaria",
+  "escola",
+  "torneio"
+ ],
+ "id": "shokugeki-no-souma",
+ "nome": "Shokugeki no Souma",
+ "criadores": [
+  "Yūto Tsukuda",
+  "Shun Saeki",
+  "Yuki Morisaki"
+ ],
+ "referencias": {
+  "arcos": [
+   "A entrada e o acampamento",
+   "A Clássica de Outono",
+   "O Festival da Lua e a Central",
+   "O segundo ano e o BLUE"
+  ],
+  "fonte": "wp-food-wars",
+  "personagensNomeados": 50,
+  "personagensNomeadosNota": "o elenco principal da lista de personagens da Wikipedia"
+ }
+}

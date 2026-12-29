@@ -1,0 +1,93 @@
+{
+ "regras": [
+  {
+   "id": "sobrenatural",
+   "resposta": "em parte: o ki e os Olhos de Dragão vão além do humano",
+   "fontes": [
+    "wp-tenjou-tenge-personagens",
+    "tvtropes-tenjou-tenge"
+   ]
+  },
+  {
+   "id": "fonte-do-poder",
+   "resposta": "o ki, as artes marciais e, para alguns Natsume, os Olhos de Dragão",
+   "fontes": [
+    "wp-tenjou-tenge-personagens",
+    "tvtropes-tenjou-tenge"
+   ],
+   "sistemas": [
+    "ki-artes"
+   ]
+  },
+  {
+   "id": "aquisicao",
+   "resposta": "pelo treino; os Olhos de Dragão vêm de família",
+   "fontes": [
+    "wp-tenjou-tenge-personagens"
+   ]
+  },
+  {
+   "id": "custo",
+   "resposta": "os Olhos de Dragão levaram Shin à loucura",
+   "fontes": [
+    "wp-tenjou-tenge-personagens"
+   ]
+  },
+  {
+   "id": "limites",
+   "resposta": "Maya precisa poupar ki numa forma infantil",
+   "fontes": [
+    "tvtropes-tenjou-tenge"
+   ]
+  },
+  {
+   "id": "quem-pode",
+   "resposta": "lutadores treinados; Olhos de Dragão só em alguns Natsume",
+   "fontes": [
+    "wp-tenjou-tenge-personagens"
+   ]
+  },
+  {
+   "id": "heranca",
+   "resposta": "os Olhos de Dragão passam na família Natsume",
+   "fontes": [
+    "wp-tenjou-tenge-personagens"
+   ]
+  },
+  {
+   "id": "tecnologia",
+   "resposta": "a do Japão de hoje",
+   "fontes": [
+    "wp-tenjou-tenge"
+   ]
+  },
+  {
+   "id": "morte",
+   "resposta": "definitiva; a morte de Shin move a trama",
+   "fontes": [
+    "wp-tenjou-tenge-personagens"
+   ]
+  },
+  {
+   "id": "tempo-e-dimensoes",
+   "resposta": "não há viagem no tempo; há longas lembranças do passado",
+   "fontes": [
+    "ann-tenjou-tenge"
+   ]
+  },
+  {
+   "id": "divindades",
+   "resposta": "não há deuses registrados",
+   "fontes": [
+    "wp-tenjou-tenge"
+   ]
+  },
+  {
+   "id": "especies",
+   "resposta": "só humanos, sem outras espécies",
+   "fontes": [
+    "wp-tenjou-tenge"
+   ]
+  }
+ ]
+}

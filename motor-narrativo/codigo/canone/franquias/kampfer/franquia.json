@@ -1,0 +1,98 @@
+{
+ "formato": 1,
+ "fontes": [
+  {
+   "id": "wp-kampfer",
+   "titulo": "Kämpfer — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/K%C3%A4mpfer"
+  },
+  {
+   "id": "wp-kampfer-episodios",
+   "titulo": "List of Kämpfer episodes — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/List_of_K%C3%A4mpfer_episodes"
+  },
+  {
+   "id": "tvtropes-kampfer",
+   "titulo": "Kämpfer — TV Tropes (obra e YMMV)",
+   "url": "https://www.tvtropes.org/pmwiki/pmwiki.php/Literature/Kampfer"
+  },
+  {
+   "id": "mangaupdates-kampfer",
+   "titulo": "Kämpfer (Novel) — MangaUpdates",
+   "url": "https://www.mangaupdates.com/series/wbkb7sy/kaempfer-novel"
+  }
+ ],
+ "obras": [
+  {
+   "id": "ln",
+   "titulo": "Kämpfer (light novels)",
+   "tipo": "light-novel",
+   "anos": "2006–2011",
+   "cont": "ln"
+  },
+  {
+   "id": "manga",
+   "titulo": "Kämpfer (mangá)",
+   "tipo": "manga",
+   "anos": "2008–2014",
+   "cont": "manga"
+  },
+  {
+   "id": "anime",
+   "titulo": "Kämpfer (anime) e Für die Liebe",
+   "tipo": "anime",
+   "anos": "2009–2011",
+   "cont": "anime"
+  }
+ ],
+ "continuidades": [
+  {
+   "id": "ln",
+   "nome": "light novels",
+   "canonicidade": "principal"
+  },
+  {
+   "id": "manga",
+   "nome": "mangá",
+   "canonicidade": "divergente",
+   "divergeDe": "ln",
+   "eventos": [
+    "ev-final-manga"
+   ],
+   "nota": "no mangá Natsuru fica com Shizuku"
+  },
+  {
+   "id": "anime",
+   "nome": "anime",
+   "canonicidade": "divergente",
+   "divergeDe": "ln",
+   "eventos": [
+    "ev-final-anime"
+   ],
+   "nota": "no anime o final fica em aberto"
+  }
+ ],
+ "generos": [
+  "acao",
+  "comedia"
+ ],
+ "tags": [
+  "troca-de-corpo",
+  "harem",
+  "ecchi"
+ ],
+ "id": "kampfer",
+ "nome": "Kämpfer",
+ "criadores": [
+  "Toshihiko Tsukiji"
+ ],
+ "referencias": {
+  "arcos": [
+   "As Azuis e as Vermelhas",
+   "As Brancas e o Moderador"
+  ],
+  "fonte": "wp-kampfer",
+  "personagensNomeados": 12,
+  "personagensNomeadosNota": "Wikipedia e MangaUpdates"
+ }
+}

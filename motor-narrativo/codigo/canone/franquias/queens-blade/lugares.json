@@ -1,0 +1,60 @@
+{
+ "lugares": [
+  {
+   "id": "castelo-vance",
+   "nome": "o Castelo Vance",
+   "fontes": [
+    "wp-queens-blade-episodios",
+    "wp-queens-blade-personagens"
+   ]
+  },
+  {
+   "id": "gainos",
+   "nome": "Gainos, a capital da rainha",
+   "fontes": [
+    "wp-queens-blade-episodios",
+    "wp-queens-blade-personagens"
+   ]
+  },
+  {
+   "id": "vila-elfos",
+   "nome": "a cidade dos elfos",
+   "fontes": [
+    "wp-queens-blade-episodios",
+    "wp-queens-blade-personagens"
+   ]
+  },
+  {
+   "id": "piramide",
+   "nome": "a pirâmide",
+   "fontes": [
+    "wp-queens-blade-episodios",
+    "wp-queens-blade-personagens"
+   ]
+  },
+  {
+   "id": "pantano-l",
+   "nome": "o Pântano da Bruxa",
+   "fontes": [
+    "wp-queens-blade-episodios",
+    "wp-queens-blade-personagens"
+   ]
+  },
+  {
+   "id": "hinomoto",
+   "nome": "Hinomoto",
+   "fontes": [
+    "wp-queens-blade-episodios",
+    "wp-queens-blade-personagens"
+   ]
+  },
+  {
+   "id": "masmorra",
+   "nome": "a masmorra do castelo",
+   "fontes": [
+    "wp-queens-blade-episodios",
+    "wp-queens-blade-personagens"
+   ]
+  }
+ ]
+}

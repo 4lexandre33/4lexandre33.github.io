@@ -1,0 +1,91 @@
+{
+ "regras": [
+  {
+   "id": "sobrenatural",
+   "resposta": "não: é uma comédia romântica sem nada sobrenatural",
+   "fontes": [
+    "wp-1-2-paradise"
+   ]
+  },
+  {
+   "id": "fonte-do-poder",
+   "resposta": "não há poderes",
+   "fontes": [
+    "wp-1-2-paradise"
+   ],
+   "sistemas": [
+    "vida-comum"
+   ]
+  },
+  {
+   "id": "aquisicao",
+   "resposta": "não há poderes a adquirir",
+   "fontes": [
+    "wp-1-2-paradise"
+   ]
+  },
+  {
+   "id": "custo",
+   "resposta": "não há poderes, logo não há custo",
+   "fontes": [
+    "wp-1-2-paradise"
+   ]
+  },
+  {
+   "id": "limites",
+   "resposta": "não se aplica",
+   "fontes": [
+    "wp-1-2-paradise"
+   ]
+  },
+  {
+   "id": "quem-pode",
+   "resposta": "ninguém tem poderes",
+   "fontes": [
+    "wp-1-2-paradise"
+   ]
+  },
+  {
+   "id": "heranca",
+   "resposta": "não há herança",
+   "fontes": [
+    "wp-1-2-paradise"
+   ]
+  },
+  {
+   "id": "tecnologia",
+   "resposta": "a do Japão do fim dos anos 1980",
+   "fontes": [
+    "wp-1-2-paradise"
+   ]
+  },
+  {
+   "id": "morte",
+   "resposta": "definitiva, como no mundo real",
+   "fontes": [
+    "wp-1-2-paradise"
+   ]
+  },
+  {
+   "id": "tempo-e-dimensoes",
+   "resposta": "não há viagem no tempo",
+   "fontes": [
+    "wp-1-2-paradise"
+   ]
+  },
+  {
+   "id": "divindades",
+   "resposta": "não há deuses",
+   "fontes": [
+    "wp-1-2-paradise"
+   ]
+  },
+  {
+   "id": "especies",
+   "resposta": "só humanos, sem outras espécies",
+   "fontes": [
+    "wp-1-2-paradise"
+   ]
+  }
+ ]
+}

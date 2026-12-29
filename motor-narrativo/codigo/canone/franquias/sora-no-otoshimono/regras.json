@@ -1,0 +1,94 @@
+{
+ "regras": [
+  {
+   "id": "sobrenatural",
+   "resposta": "em parte: os anjos de Synapse e seus angeloides usam tecnologia avançada",
+   "fontes": [
+    "wp-sora-no-otoshimono"
+   ]
+  },
+  {
+   "id": "fonte-do-poder",
+   "resposta": "a tecnologia de Synapse que constrói os angeloides; Ikaros tem o modo Rainha de Urano",
+   "fontes": [
+    "wp-sora-no-otoshimono",
+    "fandom-sora-no-otoshimono"
+   ],
+   "sistemas": [
+    "angeloides"
+   ]
+  },
+  {
+   "id": "aquisicao",
+   "resposta": "angeloides são construídos em Synapse; humanos não ganham poderes",
+   "fontes": [
+    "wp-sora-no-otoshimono",
+    "fandom-sora-no-otoshimono"
+   ]
+  },
+  {
+   "id": "custo",
+   "resposta": "a fonte não registra custo formal; Nymph fica mais fraca que Ikaros",
+   "fontes": [
+    "wp-sora-no-otoshimono"
+   ]
+  },
+  {
+   "id": "limites",
+   "resposta": "angeloides não desobedecem ao mestre, segundo o Mestre de Synapse",
+   "fontes": [
+    "fandom-sora-no-otoshimono"
+   ]
+  },
+  {
+   "id": "quem-pode",
+   "resposta": "só angeloides e anjos",
+   "fontes": [
+    "wp-sora-no-otoshimono"
+   ]
+  },
+  {
+   "id": "heranca",
+   "resposta": "não se aplica",
+   "fontes": [
+    "wp-sora-no-otoshimono"
+   ]
+  },
+  {
+   "id": "tecnologia",
+   "resposta": "muito alta em Synapse, comum em Sorami",
+   "fontes": [
+    "wp-sora-no-otoshimono"
+   ]
+  },
+  {
+   "id": "morte",
+   "resposta": "definitiva; no filme de 2011 Hiyori morre e reaparece no filme de 2014",
+   "fontes": [
+    "tvtropes-sora-no-otoshimono"
+   ]
+  },
+  {
+   "id": "tempo-e-dimensoes",
+   "resposta": "Synapse é um continente no céu; a fonte não registra viagem no tempo",
+   "fontes": [
+    "wp-sora-no-otoshimono"
+   ]
+  },
+  {
+   "id": "divindades",
+   "resposta": "a fonte não fala de deuses; Minos, o Homem de Synapse, cria e comanda angeloides",
+   "fontes": [
+    "fandom-sora-no-otoshimono"
+   ]
+  },
+  {
+   "id": "especies",
+   "resposta": "humanos, anjos de Synapse e angeloides",
+   "fontes": [
+    "wp-sora-no-otoshimono",
+    "fandom-sora-no-otoshimono"
+   ]
+  }
+ ]
+}

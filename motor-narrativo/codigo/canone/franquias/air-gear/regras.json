@@ -1,0 +1,97 @@
+{
+ "regras": [
+  {
+   "id": "sobrenatural",
+   "resposta": "não: tudo é tecnologia de Air Trek e engenharia genética, sem magia",
+   "fontes": [
+    "wp-air-gear",
+    "tvtropes-air-gear"
+   ]
+  },
+  {
+   "id": "fonte-do-poder",
+   "resposta": "os Air Treks, as Regalias de cada estrada e a habilidade do corredor",
+   "fontes": [
+    "wp-air-gear",
+    "tvtropes-air-gear"
+   ],
+   "sistemas": [
+    "regalia"
+   ]
+  },
+  {
+   "id": "aquisicao",
+   "resposta": "pela prática e pelo título: o rei de uma estrada usa a Regalia dela; os Gravity Children foram criados em laboratório",
+   "fontes": [
+    "tvtropes-air-gear"
+   ],
+   "sistemas": [
+    "regalia"
+   ]
+  },
+  {
+   "id": "custo",
+   "resposta": "Ikki abandona os A-T depois das mortes de Sano e Spitfire; a Fandom e o TV Tropes não descrevem um custo físico formal",
+   "fontes": [
+    "fandom-air-gear-ikki"
+   ]
+  },
+  {
+   "id": "limites",
+   "resposta": "a Regalia do Céu só abre com os códigos das outras Regalias",
+   "fontes": [
+    "tvtropes-air-gear"
+   ]
+  },
+  {
+   "id": "quem-pode",
+   "resposta": "qualquer corredor de A-T; as Regalias ficam com os reis das estradas",
+   "fontes": [
+    "tvtropes-air-gear"
+   ]
+  },
+  {
+   "id": "heranca",
+   "resposta": "a Estrada da Chama passa de Spitfire para Kazu",
+   "fontes": [
+    "fandom-air-gear-ikki"
+   ]
+  },
+  {
+   "id": "tecnologia",
+   "resposta": "alta: patins motorizados, Regalias e uma Regalia capaz de controlar máquinas",
+   "fontes": [
+    "tvtropes-air-gear"
+   ]
+  },
+  {
+   "id": "morte",
+   "resposta": "definitiva; Spitfire, Sano e Aeon Clock morrem e só reaparecem no Espaço Cerebral Elétrico",
+   "fontes": [
+    "fandom-air-gear-ikki",
+    "tvtropes-air-gear"
+   ]
+  },
+  {
+   "id": "tempo-e-dimensoes",
+   "resposta": "não há viagem no tempo; o Espaço Cerebral Elétrico é um espaço virtual",
+   "fontes": [
+    "tvtropes-air-gear"
+   ]
+  },
+  {
+   "id": "divindades",
+   "resposta": "não há deuses",
+   "fontes": [
+    "tvtropes-air-gear"
+   ]
+  },
+  {
+   "id": "especies",
+   "resposta": "humanos, Gravity Children criados em proveta e Brain Chargers modificados",
+   "fontes": [
+    "tvtropes-air-gear"
+   ]
+  }
+ ]
+}

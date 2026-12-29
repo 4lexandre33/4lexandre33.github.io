@@ -1,0 +1,285 @@
+{
+ "eventos": [
+  {
+   "id": "ev-1991",
+   "titulo": "na OVA de 1991, Maki, Reimi e Yuka, entediadas no trânsito, entram numa perseguição por conta própria",
+   "ordem": 1,
+   "era": "era-1991",
+   "participantes": [
+    "maki",
+    "reimi",
+    "yuka"
+   ],
+   "causas": [],
+   "gatilhos": [
+    "missao-recebida",
+    "grupo-formado"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-burn-up"
+   ],
+   "lugar": "ruas"
+  },
+  {
+   "id": "ev-warrior",
+   "titulo": "com crime e terrorismo fora de controle, a polícia solta a Team Warrior",
+   "ordem": 10,
+   "era": "era-neo-tokyo",
+   "participantes": [
+    "rio",
+    "maya",
+    "lilica",
+    "maki"
+   ],
+   "causas": [
+    "ev-1991"
+   ],
+   "gatilhos": [
+    "grupo-formado",
+    "missao-recebida"
+   ],
+   "muda": [],
+   "fontes": [
+    "ann-burn-up",
+    "wp-burn-up-w"
+   ],
+   "arco": "arco-w",
+   "lugar": "policetown"
+  },
+  {
+   "id": "ev-mergulho",
+   "titulo": "\"Skin Dive\": a equipe encara uma missão no mar",
+   "ordem": 11,
+   "era": "era-neo-tokyo",
+   "participantes": [
+    "rio",
+    "maya"
+   ],
+   "causas": [
+    "ev-warrior"
+   ],
+   "gatilhos": [
+    "missao-de-infiltracao"
+   ],
+   "muda": [],
+   "fontes": [
+    "ann-burn-up"
+   ],
+   "arco": "arco-w",
+   "lugar": "mar",
+   "incerto": true
+  },
+  {
+   "id": "ev-idolo",
+   "titulo": "a equipe busca uma ídolo virtual",
+   "ordem": 12,
+   "era": "era-neo-tokyo",
+   "participantes": [
+    "lilica",
+    "rio"
+   ],
+   "causas": [
+    "ev-mergulho"
+   ],
+   "gatilhos": [
+    "desaparecimento"
+   ],
+   "muda": [],
+   "fontes": [
+    "ann-burn-up"
+   ],
+   "arco": "arco-w",
+   "lugar": "virtual",
+   "incerto": true
+  },
+  {
+   "id": "ev-assalto",
+   "titulo": "Policetown é atacada em dois atos",
+   "ordem": 13,
+   "era": "era-neo-tokyo",
+   "participantes": [
+    "rio",
+    "maki",
+    "maya"
+   ],
+   "causas": [
+    "ev-idolo"
+   ],
+   "gatilhos": [
+    "ataque-surpresa",
+    "invasao"
+   ],
+   "muda": [],
+   "fontes": [
+    "ann-burn-up"
+   ],
+   "arco": "arco-w",
+   "lugar": "policetown"
+  },
+  {
+   "id": "ev-verba",
+   "titulo": "pelos contatos de Maki, o departamento de Nanvel ganha mais verba",
+   "ordem": 14,
+   "era": "era-neo-tokyo",
+   "participantes": [
+    "maki",
+    "nanvel"
+   ],
+   "causas": [
+    "ev-assalto"
+   ],
+   "gatilhos": [
+    "promocao"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-burn-up-w"
+   ],
+   "arco": "arco-w",
+   "lugar": "oficina"
+  },
+  {
+   "id": "ev-excess",
+   "titulo": "em Excess, a Team Warrior segue nas missões: proteção, investigações e terroristas",
+   "ordem": 20,
+   "era": "era-neo-tokyo",
+   "participantes": [
+    "rio",
+    "maya",
+    "lilica",
+    "nanvel",
+    "yuji",
+    "maki"
+   ],
+   "causas": [
+    "ev-verba"
+   ],
+   "gatilhos": [
+    "missao-recebida",
+    "grupo-formado"
+   ],
+   "muda": [],
+   "fontes": [
+    "ann-burn-up",
+    "wp-burn-up-excess"
+   ],
+   "arco": "arco-excess",
+   "lugar": "ruas"
+  },
+  {
+   "id": "ev-dinheiro",
+   "titulo": "Rio gasta o salário e vive sem dinheiro",
+   "ordem": 21,
+   "era": "era-neo-tokyo",
+   "participantes": [
+    "rio"
+   ],
+   "causas": [
+    "ev-excess"
+   ],
+   "gatilhos": [
+    "pobreza"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-burn-up-excess"
+   ],
+   "arco": "arco-excess",
+   "lugar": "policetown"
+  },
+  {
+   "id": "ev-ruby",
+   "titulo": "Ruby reaparece em Excess como outra pessoa",
+   "ordem": 22,
+   "era": "era-neo-tokyo",
+   "participantes": [
+    "ruby",
+    "rio"
+   ],
+   "causas": [
+    "ev-dinheiro"
+   ],
+   "gatilhos": [
+    "inimigo-volta"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-burn-up-excess"
+   ],
+   "arco": "arco-excess",
+   "lugar": "ruas"
+  },
+  {
+   "id": "ev-yuji",
+   "titulo": "Rio parece gostar do parceiro Yuji, mas a OVA curta não desenvolve isso",
+   "ordem": 23,
+   "era": "era-neo-tokyo",
+   "participantes": [
+    "rio",
+    "yuji"
+   ],
+   "causas": [
+    "ev-ruby"
+   ],
+   "gatilhos": [
+    "amor-nao-correspondido"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-burn-up-w"
+   ],
+   "arco": "arco-excess",
+   "lugar": "policetown"
+  },
+  {
+   "id": "ev-custo",
+   "titulo": "a equipe cumpre as missões, custe o que custar à polícia e à cidade",
+   "ordem": 24,
+   "era": "era-neo-tokyo",
+   "participantes": [
+    "rio",
+    "maya",
+    "lilica"
+   ],
+   "causas": [
+    "ev-yuji"
+   ],
+   "gatilhos": [
+    "primeira-vitoria"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-burn-up-w"
+   ],
+   "arco": "arco-excess",
+   "lugar": "ruas"
+  },
+  {
+   "id": "ev-scramble",
+   "titulo": "em Scramble, uma Comandante sem nome cria a Warriors com Rio, Maya e Lilica; Yuji é chefe",
+   "ordem": 30,
+   "era": "era-neo-tokyo",
+   "participantes": [
+    "comandante",
+    "rio",
+    "maya",
+    "lilica",
+    "yuji"
+   ],
+   "causas": [
+    "ev-excess"
+   ],
+   "gatilhos": [
+    "o-enredo-diverge"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-burn-up-scramble"
+   ],
+   "arco": "arco-excess",
+   "lugar": "policetown",
+   "cont": "scramble"
+  }
+ ]
+}

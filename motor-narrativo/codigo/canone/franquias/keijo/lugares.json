@@ -1,0 +1,52 @@
+{
+ "lugares": [
+  {
+   "id": "setouchi",
+   "nome": "a Escola de Keijo de Setouchi",
+   "fontes": [
+    "wp-keijo",
+    "fandom-keijo"
+   ]
+  },
+  {
+   "id": "suruga",
+   "nome": "a Escola de Keijo de Suruga",
+   "fontes": [
+    "wp-keijo",
+    "fandom-keijo"
+   ]
+  },
+  {
+   "id": "shimizu",
+   "nome": "o Estádio de Keijo de Shimizu",
+   "fontes": [
+    "wp-keijo",
+    "fandom-keijo"
+   ]
+  },
+  {
+   "id": "nishinomiya",
+   "nome": "Nishinomiya",
+   "fontes": [
+    "wp-keijo",
+    "fandom-keijo"
+   ]
+  },
+  {
+   "id": "hiroshima",
+   "nome": "Hiroshima",
+   "fontes": [
+    "wp-keijo",
+    "fandom-keijo"
+   ]
+  },
+  {
+   "id": "vilarejo",
+   "nome": "o vilarejo de Non",
+   "fontes": [
+    "wp-keijo",
+    "fandom-keijo"
+   ]
+  }
+ ]
+}

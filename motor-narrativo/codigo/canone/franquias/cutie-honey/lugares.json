@@ -1,0 +1,58 @@
+{
+ "lugares": [
+  {
+   "id": "laboratorio",
+   "nome": "o laboratório do Dr. Kisaragi",
+   "fontes": [
+    "wp-cutie-honey-universe",
+    "wp-new-cutie-honey",
+    "fandom-go-nagai-cutie-honey"
+   ]
+  },
+  {
+   "id": "casa-hayami",
+   "nome": "a casa dos Hayami",
+   "fontes": [
+    "wp-cutie-honey-universe",
+    "wp-new-cutie-honey",
+    "fandom-go-nagai-cutie-honey"
+   ]
+  },
+  {
+   "id": "saint-chapel",
+   "nome": "a escola Saint Chapel",
+   "fontes": [
+    "wp-cutie-honey-universe",
+    "wp-new-cutie-honey",
+    "fandom-go-nagai-cutie-honey"
+   ]
+  },
+  {
+   "id": "covil",
+   "nome": "o covil da Panther Claw",
+   "fontes": [
+    "wp-cutie-honey-universe",
+    "wp-new-cutie-honey",
+    "fandom-go-nagai-cutie-honey"
+   ]
+  },
+  {
+   "id": "cidade-light",
+   "nome": "a cidade do prefeito Light",
+   "fontes": [
+    "wp-cutie-honey-universe",
+    "wp-new-cutie-honey",
+    "fandom-go-nagai-cutie-honey"
+   ]
+  },
+  {
+   "id": "prefeitura",
+   "nome": "a prefeitura",
+   "fontes": [
+    "wp-cutie-honey-universe",
+    "wp-new-cutie-honey",
+    "fandom-go-nagai-cutie-honey"
+   ]
+  }
+ ]
+}

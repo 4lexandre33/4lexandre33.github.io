@@ -1,0 +1,41 @@
+{
+ "entradas": [
+  {
+   "id": "policial-novo",
+   "nome": "ser um policial novo em Policetown",
+   "modos": [
+    "insercao",
+    "reencarnacao"
+   ],
+   "quando": "ev-warrior",
+   "fontes": [
+    "wp-burn-up-excess"
+   ]
+  },
+  {
+   "id": "corpo-de-rio",
+   "nome": "ser Rio quando a Team Warrior é solta",
+   "modos": [
+    "transmigracao"
+   ],
+   "quando": "ev-warrior",
+   "corpo": "rio",
+   "fontes": [
+    "wp-burn-up-excess"
+   ]
+  },
+  {
+   "id": "tecnico",
+   "nome": "ser técnico do departamento de Nanvel",
+   "modos": [
+    "insercao",
+    "transmigracao"
+   ],
+   "quando": "ev-verba",
+   "corpo": "yuji",
+   "fontes": [
+    "wp-burn-up-excess"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,96 @@
+{
+ "regras": [
+  {
+   "id": "sobrenatural",
+   "resposta": "sim: magia, anjos, elfos, mortos-vivos e maldições",
+   "fontes": [
+    "wp-queens-blade-personagens",
+    "tvtropes-queens-blade"
+   ]
+  },
+  {
+   "id": "fonte-do-poder",
+   "resposta": "o treino com armas e, para algumas, magia, bênçãos do céu ou artes de bruxa",
+   "fontes": [
+    "wp-queens-blade-personagens",
+    "tvtropes-queens-blade"
+   ],
+   "sistemas": [
+    "torneio-rainha"
+   ]
+  },
+  {
+   "id": "aquisicao",
+   "resposta": "pelo treino e pela espécie; Menace deve o poder à Bruxa do Pântano",
+   "fontes": [
+    "wp-queens-blade-personagens",
+    "tvtropes-queens-blade"
+   ]
+  },
+  {
+   "id": "custo",
+   "resposta": "as maldições da Bruxa, como a Maldição do Sono de Maria; Shizuka morre para vencer Aldra",
+   "fontes": [
+    "wp-queens-blade-rebellion",
+    "tvtropes-queens-blade"
+   ]
+  },
+  {
+   "id": "limites",
+   "resposta": "as regras do torneio mudam conforme a rainha; Aldra permite duplas",
+   "fontes": [
+    "tvtropes-queens-blade"
+   ]
+  },
+  {
+   "id": "quem-pode",
+   "resposta": "qualquer lutadora que entre no torneio",
+   "fontes": [
+    "wp-queens-blade"
+   ]
+  },
+  {
+   "id": "heranca",
+   "resposta": "o título de condessa passa nos Vance; Leina herdaria",
+   "fontes": [
+    "wp-queens-blade-personagens"
+   ]
+  },
+  {
+   "id": "tecnologia",
+   "resposta": "fantasia medieval",
+   "fontes": [
+    "wp-queens-blade"
+   ]
+  },
+  {
+   "id": "morte",
+   "resposta": "definitiva; Shizuka se sacrifica",
+   "fontes": [
+    "tvtropes-queens-blade"
+   ]
+  },
+  {
+   "id": "tempo-e-dimensoes",
+   "resposta": "não há viagem no tempo; há o céu e o Pântano",
+   "fontes": [
+    "tvtropes-queens-blade"
+   ]
+  },
+  {
+   "id": "divindades",
+   "resposta": "há anjos e um Arcanjo no céu",
+   "fontes": [
+    "tvtropes-queens-blade"
+   ]
+  },
+  {
+   "id": "especies",
+   "resposta": "humanos, elfos, anjos, mortos-vivos e demônios",
+   "fontes": [
+    "wp-queens-blade-personagens",
+    "tvtropes-queens-blade"
+   ]
+  }
+ ]
+}

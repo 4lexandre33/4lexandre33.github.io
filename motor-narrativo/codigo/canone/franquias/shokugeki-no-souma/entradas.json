@@ -1,0 +1,41 @@
+{
+ "entradas": [
+  {
+   "id": "calouro-de-totsuki",
+   "nome": "entrar em Tōtsuki no mesmo ano que Soma",
+   "modos": [
+    "insercao",
+    "reencarnacao"
+   ],
+   "quando": "ev-entrada",
+   "fontes": [
+    "wp-food-wars-personagens"
+   ]
+  },
+  {
+   "id": "corpo-de-soma",
+   "nome": "ser Soma no dia do exame de entrada",
+   "modos": [
+    "transmigracao"
+   ],
+   "quando": "ev-entrada",
+   "corpo": "soma",
+   "fontes": [
+    "wp-food-wars-personagens"
+   ]
+  },
+  {
+   "id": "morador-do-polaris",
+   "nome": "morar no Polaris quando Azami assume",
+   "modos": [
+    "insercao",
+    "transmigracao"
+   ],
+   "quando": "ev-azami",
+   "corpo": "marui",
+   "fontes": [
+    "wp-food-wars-personagens"
+   ]
+  }
+ ]
+}

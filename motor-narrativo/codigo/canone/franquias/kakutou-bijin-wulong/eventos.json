@@ -1,0 +1,254 @@
+{
+ "eventos": [
+  {
+   "id": "ev-mao-hun",
+   "titulo": "Gangli aprende o estilo Mao com Mao Hun",
+   "ordem": 1,
+   "era": "era-mao",
+   "participantes": [
+    "gangli",
+    "mao-hun"
+   ],
+   "causas": [],
+   "gatilhos": [
+    "treino-com-mestre",
+    "traicao-do-mestre"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-wulong"
+   ],
+   "lugar": "dojo-mao"
+  },
+  {
+   "id": "ev-lan",
+   "titulo": "Mao Lan domina o estilo da família",
+   "ordem": 10,
+   "era": "era-lan",
+   "participantes": [
+    "lan"
+   ],
+   "causas": [
+    "ev-mao-hun"
+   ],
+   "gatilhos": [
+    "papel-herdado",
+    "despertar-de-poder"
+   ],
+   "muda": [],
+   "fontes": [
+    "ann-wulong"
+   ],
+   "arco": "arco-lan",
+   "lugar": "dojo-mao"
+  },
+  {
+   "id": "ev-rin-foge",
+   "titulo": "Rin Shen foge do templo Xao para aprender o estilo com Lan",
+   "ordem": 11,
+   "era": "era-lan",
+   "participantes": [
+    "rin-shen",
+    "lan"
+   ],
+   "causas": [
+    "ev-lan"
+   ],
+   "gatilhos": [
+    "fuga-de-casa",
+    "encontro-com-mentor"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-wulong"
+   ],
+   "arco": "arco-lan",
+   "lugar": "templo-xao"
+  },
+  {
+   "id": "ev-saco",
+   "titulo": "Chun Yan usava Rin Shen como saco de pancadas",
+   "ordem": 12,
+   "era": "era-lan",
+   "participantes": [
+    "chun-yan",
+    "rin-shen"
+   ],
+   "causas": [
+    "ev-rin-foge"
+   ],
+   "gatilhos": [
+    "rivalidade-de-irmaos",
+    "juramento-de-vinganca"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-wulong"
+   ],
+   "arco": "arco-lan",
+   "lugar": "templo-xao"
+  },
+  {
+   "id": "ev-gangli",
+   "titulo": "Gangli treina Chun Yan em segredo para contra-atacar o Fajing de Lan",
+   "ordem": 13,
+   "era": "era-lan",
+   "participantes": [
+    "gangli",
+    "chun-yan",
+    "lan"
+   ],
+   "causas": [
+    "ev-saco"
+   ],
+   "gatilhos": [
+    "projeto-secreto",
+    "rival-mais-forte"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-wulong"
+   ],
+   "arco": "arco-lan",
+   "lugar": "campo-treino"
+  },
+  {
+   "id": "ev-duelo",
+   "titulo": "Lan enfrenta Chun Yan",
+   "ordem": 14,
+   "era": "era-lan",
+   "participantes": [
+    "lan",
+    "chun-yan",
+    "rin-shen"
+   ],
+   "causas": [
+    "ev-gangli"
+   ],
+   "gatilhos": [
+    "duelo-decisivo"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-wulong"
+   ],
+   "arco": "arco-lan",
+   "lugar": "arena",
+   "incerto": true
+  },
+  {
+   "id": "ev-rebirth",
+   "titulo": "o anime ganha uma segunda temporada, Rebirth",
+   "ordem": 20,
+   "era": "era-lan",
+   "participantes": [
+    "lan"
+   ],
+   "causas": [
+    "ev-duelo"
+   ],
+   "gatilhos": [
+    "era-mudou"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-wulong",
+    "ann-wulong"
+   ],
+   "arco": "arco-rebirth",
+   "lugar": "cidade",
+   "cont": "anime"
+  },
+  {
+   "id": "ev-jogo",
+   "titulo": "o jogo de PS2 segue a trama do anime sem mudanças",
+   "ordem": 21,
+   "era": "era-lan",
+   "participantes": [
+    "lan"
+   ],
+   "causas": [
+    "ev-rebirth"
+   ],
+   "gatilhos": [
+    "torneio"
+   ],
+   "muda": [],
+   "fontes": [
+    "psx-wulong"
+   ],
+   "arco": "arco-rebirth",
+   "lugar": "arena",
+   "cont": "anime"
+  },
+  {
+   "id": "ev-li-zang",
+   "titulo": "Li Zang aparece em toda a primeira temporada do anime",
+   "ordem": 22,
+   "era": "era-lan",
+   "participantes": [
+    "li-zang",
+    "lan"
+   ],
+   "causas": [
+    "ev-jogo"
+   ],
+   "gatilhos": [
+    "estrangeiro-chega"
+   ],
+   "muda": [],
+   "fontes": [
+    "ann-wulong"
+   ],
+   "arco": "arco-rebirth",
+   "lugar": "cidade",
+   "cont": "anime",
+   "incerto": true
+  },
+  {
+   "id": "ev-sachi",
+   "titulo": "Sachi aparece em episódios do anime",
+   "ordem": 23,
+   "era": "era-lan",
+   "participantes": [
+    "sachi",
+    "lan"
+   ],
+   "causas": [
+    "ev-li-zang"
+   ],
+   "gatilhos": [
+    "encontro"
+   ],
+   "muda": [],
+   "fontes": [
+    "ann-wulong"
+   ],
+   "arco": "arco-rebirth",
+   "lugar": "cidade",
+   "cont": "anime",
+   "incerto": true
+  },
+  {
+   "id": "ev-19",
+   "titulo": "o mangá chega a 19 volumes",
+   "ordem": 24,
+   "era": "era-lan",
+   "participantes": [
+    "lan"
+   ],
+   "causas": [
+    "ev-sachi"
+   ],
+   "gatilhos": [
+    "era-mudou"
+   ],
+   "muda": [],
+   "fontes": [
+    "psx-wulong"
+   ],
+   "arco": "arco-rebirth",
+   "lugar": "cidade"
+  }
+ ]
+}

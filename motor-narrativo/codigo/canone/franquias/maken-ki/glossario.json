@@ -1,0 +1,274 @@
+{
+ "termos": [
+  {
+   "id": "maken-t",
+   "termo": "Maken",
+   "original": "Maken",
+   "def": "arma que canaliza o Element",
+   "fontes": [
+    "wp-maken-ki"
+   ]
+  },
+  {
+   "id": "element-t",
+   "termo": "Element",
+   "original": "Element",
+   "def": "a energia de cada lutador",
+   "fontes": [
+    "wp-maken-ki"
+   ]
+  },
+  {
+   "id": "blood-pointer",
+   "termo": "Blood Pointer",
+   "original": "Blood Pointer",
+   "def": "o poder herdado de Takeru",
+   "fontes": [
+    "anibase-maken-ki"
+   ]
+  },
+  {
+   "id": "murakumo",
+   "termo": "Murakumo",
+   "original": "Murakumo",
+   "def": "o Maken de Haruko",
+   "fontes": [
+    "wp-maken-ki"
+   ]
+  },
+  {
+   "id": "oito-maken",
+   "termo": "Oito Maken Lendários",
+   "original": "Eight Legendary Maken",
+   "def": "as armas originais",
+   "fontes": [
+    "wp-maken-ki"
+   ]
+  },
+  {
+   "id": "tenbi-t",
+   "termo": "Academia Tenbi",
+   "original": "Tenbi Academy",
+   "def": "a escola",
+   "fontes": [
+    "wp-maken-ki"
+   ]
+  },
+  {
+   "id": "venus-t",
+   "termo": "Venus",
+   "original": "Venus",
+   "def": "a unidade mercenária",
+   "fontes": [
+    "wp-maken-ki"
+   ]
+  },
+  {
+   "id": "kamigari-t",
+   "termo": "Kamigari",
+   "original": "Kamigari",
+   "def": "o grupo de Yamato",
+   "fontes": [
+    "tvtropes-maken-ki"
+   ]
+  },
+  {
+   "id": "shishigami",
+   "termo": "Shishigami",
+   "original": "Shishigami",
+   "def": "aliados de Yamato",
+   "fontes": [
+    "tvtropes-maken-ki"
+   ]
+  },
+  {
+   "id": "pilares",
+   "termo": "Pilares",
+   "original": "Pillars",
+   "def": "os quatro que seguram o clube",
+   "fontes": [
+    "tvtropes-maken-ki"
+   ]
+  },
+  {
+   "id": "himekagura",
+   "termo": "Himekagura",
+   "original": "Himekagura",
+   "def": "o torneio",
+   "fontes": [
+    "tvtropes-maken-ki"
+   ]
+  },
+  {
+   "id": "orochi-t",
+   "termo": "Yamata no Orochi",
+   "original": "Yamata no Orochi",
+   "def": "o monstro que querem reviver",
+   "fontes": [
+    "wp-maken-ki"
+   ]
+  },
+  {
+   "id": "amonhara-t",
+   "termo": "Amonhara",
+   "original": "Amonhara",
+   "def": "o lugar da barreira",
+   "fontes": [
+    "tvtropes-maken-ki"
+   ]
+  },
+  {
+   "id": "aman-iwata",
+   "termo": "selo Aman no Iwata",
+   "original": "Aman no Iwata",
+   "def": "o selo de Himegami",
+   "fontes": [
+    "tvtropes-maken-ki"
+   ]
+  },
+  {
+   "id": "element-negro",
+   "termo": "Element negro",
+   "original": "black Element",
+   "def": "o de Yamato",
+   "fontes": [
+    "tvtropes-maken-ki"
+   ]
+  },
+  {
+   "id": "noiva",
+   "termo": "noiva",
+   "original": "fiancée",
+   "def": "como Inaho se apresenta",
+   "fontes": [
+    "wp-maken-ki"
+   ]
+  },
+  {
+   "id": "dojo-t",
+   "termo": "dojô Ooyama",
+   "original": "Ooyama Dojo",
+   "def": "a família de Takeru",
+   "fontes": [
+    "tvtropes-maken-ki"
+   ]
+  },
+  {
+   "id": "takeda",
+   "termo": "Hiromitsu Takeda",
+   "original": "Hiromitsu Takeda",
+   "def": "o autor",
+   "fontes": [
+    "wp-maken-ki"
+   ]
+  },
+  {
+   "id": "fujimi",
+   "termo": "Fujimi Shobo",
+   "original": "Fujimi Shobo",
+   "def": "a editora",
+   "fontes": [
+    "wp-maken-ki"
+   ]
+  },
+  {
+   "id": "dragon-age",
+   "termo": "Monthly Dragon Age",
+   "original": "Monthly Dragon Age",
+   "def": "a revista",
+   "fontes": [
+    "wp-maken-ki"
+   ]
+  },
+  {
+   "id": "xebec",
+   "termo": "Xebec",
+   "original": "Xebec",
+   "def": "o estúdio do anime",
+   "fontes": [
+    "wp-maken-ki"
+   ]
+  },
+  {
+   "id": "maken-ki-two",
+   "termo": "Maken-Ki! Two",
+   "original": "Maken-Ki! Two",
+   "def": "a segunda temporada de 2014",
+   "fontes": [
+    "wp-maken-ki"
+   ]
+  },
+  {
+   "id": "battling-venus",
+   "termo": "Battling Venus",
+   "original": "Maken-Ki! Battling Venus",
+   "def": "o título em inglês",
+   "fontes": [
+    "anibase-maken-ki"
+   ]
+  },
+  {
+   "id": "24-volumes",
+   "termo": "24 volumes",
+   "original": "24 volumes",
+   "def": "o tamanho do mangá",
+   "fontes": [
+    "wp-maken-ki"
+   ]
+  },
+  {
+   "id": "2000-anos",
+   "termo": "2.000 anos",
+   "original": "2,000 years",
+   "def": "quando Yamato morreu",
+   "fontes": [
+    "tvtropes-maken-ki"
+   ]
+  },
+  {
+   "id": "clube-t",
+   "termo": "clube Maken-ki",
+   "original": "Maken-ki",
+   "def": "o clube que dá nome à obra",
+   "fontes": [
+    "wp-maken-ki"
+   ]
+  },
+  {
+   "id": "vice-t",
+   "termo": "vice-presidente",
+   "original": "vice-president",
+   "def": "o cargo de Haruko",
+   "fontes": [
+    "wp-maken-ki"
+   ]
+  },
+  {
+   "id": "chefe-dorm",
+   "termo": "chefe de dormitório",
+   "original": "dorm head",
+   "def": "outro cargo de Haruko",
+   "fontes": [
+    "wp-maken-ki"
+   ]
+  },
+  {
+   "id": "treino-verao",
+   "termo": "treino de verão",
+   "original": "summer training",
+   "def": "onde a Venus ataca",
+   "fontes": [
+    "wp-maken-ki"
+   ]
+  },
+  {
+   "id": "takeko",
+   "termo": "Takeko",
+   "original": "Takeko",
+   "def": "a forma feminina de Takeru",
+   "fontes": [
+    "anibase-maken-ki"
+   ]
+  }
+ ]
+}

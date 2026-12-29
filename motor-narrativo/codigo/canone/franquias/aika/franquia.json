@@ -1,0 +1,85 @@
+{
+ "formato": 1,
+ "fontes": [
+  {
+   "id": "wp-agent-aika",
+   "titulo": "Agent Aika — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Agent_Aika"
+  },
+  {
+   "id": "wp-aika-r16",
+   "titulo": "Aika R-16: Virgin Mission — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Aika_R-16:_Virgin_Mission"
+  },
+  {
+   "id": "ann-aika-r16",
+   "titulo": "AIKa R-16: Virgin Mission (OAV) — Anime News Network",
+   "url": "https://www.animenewsnetwork.com/encyclopedia/anime.php?id=7170"
+  },
+  {
+   "id": "fandom-agent-aika",
+   "titulo": "Agent Aika — Manga Wiki (Fandom)",
+   "url": "https://manga.fandom.com/wiki/Agent_Aika"
+  }
+ ],
+ "obras": [
+  {
+   "id": "ova",
+   "titulo": "AIKa (OVA, 7 episódios)",
+   "tipo": "ova",
+   "anos": "1997–1999",
+   "cont": "ova"
+  },
+  {
+   "id": "r16",
+   "titulo": "AIKa R-16: Virgin Mission (OVA, 3 episódios)",
+   "tipo": "ova",
+   "anos": "2007",
+   "cont": "r16"
+  },
+  {
+   "id": "zero",
+   "titulo": "AIKa ZERO (OVA)",
+   "tipo": "ova",
+   "anos": "2009",
+   "cont": "r16"
+  }
+ ],
+ "continuidades": [
+  {
+   "id": "ova",
+   "nome": "OVA original",
+   "canonicidade": "principal"
+  },
+  {
+   "id": "r16",
+   "nome": "R-16 e ZERO",
+   "canonicidade": "secundaria",
+   "nota": "prelúdio e continuação com Aika aos 16 e aos 19 anos",
+   "fonteNota": "wp-aika-r16"
+  }
+ ],
+ "generos": [
+  "acao",
+  "aventura"
+ ],
+ "tags": [
+  "salvagem",
+  "cidades-afundadas",
+  "ecchi"
+ ],
+ "id": "aika",
+ "nome": "AIKa",
+ "criadores": [
+  "Katsuhiko Nishijima"
+ ],
+ "referencias": {
+  "arcos": [
+   "A Lagu e os Hagen",
+   "R-16: a primeira missão"
+  ],
+  "fonte": "wp-agent-aika",
+  "personagensNomeados": 11,
+  "personagensNomeadosNota": "Wikipedia, ANN e Fandom"
+ }
+}

@@ -1,0 +1,22 @@
+{
+ "arcos": [
+  {
+   "id": "arco-clube",
+   "nome": "O clube de polo aquático",
+   "ordem": 1,
+   "obra": "manga",
+   "eventos": [
+    "ev-convite",
+    "ev-chisato",
+    "ev-serio",
+    "ev-lesao",
+    "ev-maki",
+    "ev-shioda"
+   ],
+   "fontes": [
+    "wp-hantsu-x-trash",
+    "ann-hantsu-x-trash"
+   ]
+  }
+ ]
+}

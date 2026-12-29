@@ -1,0 +1,73 @@
+{
+ "eras": [
+  {
+   "id": "era-aldra",
+   "nome": "O reinado de Aldra",
+   "ancora": "antes-da-obra",
+   "ordem": 1,
+   "descricao": "a rainha Aldra venceu dois torneios seguidos e governa o Continente",
+   "fontes": [
+    "tvtropes-queens-blade"
+   ]
+  },
+  {
+   "id": "era-torneio",
+   "nome": "O torneio Queen's Blade",
+   "ancora": "obra",
+   "ordem": 2,
+   "descricao": "Leina viaja a Gainos para lutar no torneio que escolhe a rainha a cada quatro anos",
+   "fontes": [
+    "wp-queens-blade-episodios",
+    "wp-queens-blade-personagens"
+   ]
+  },
+  {
+   "id": "era-rebellion",
+   "nome": "Rebellion",
+   "ancora": "obra",
+   "ordem": 3,
+   "descricao": "um ano depois, Claudette, a Rainha da Nuvem de Trovão, governa como tirana",
+   "fontes": [
+    "wp-queens-blade-rebellion",
+    "tvtropes-queens-blade"
+   ]
+  }
+ ],
+ "planos": [
+  {
+   "id": "continente",
+   "nome": "o Continente",
+   "descricao": "reinos de fantasia com Gainos como capital",
+   "fontes": [
+    "wp-queens-blade-personagens"
+   ]
+  },
+  {
+   "id": "ceu",
+   "nome": "o céu",
+   "descricao": "de onde vêm os anjos como Nanael",
+   "fontes": [
+    "tvtropes-queens-blade"
+   ]
+  },
+  {
+   "id": "pantano",
+   "nome": "o Pântano",
+   "descricao": "o domínio da Bruxa do Pântano",
+   "fontes": [
+    "tvtropes-queens-blade"
+   ]
+  }
+ ],
+ "leis": [
+  {
+   "id": "lei-torneio",
+   "nome": "o Queen's Blade",
+   "descricao": "a cada quatro anos um torneio de força e beleza decide a rainha do Continente",
+   "fontes": [
+    "wp-queens-blade",
+    "wp-queens-blade-episodios"
+   ]
+  }
+ ]
+}

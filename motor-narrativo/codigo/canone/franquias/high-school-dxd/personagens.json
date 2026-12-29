@@ -1,0 +1,1192 @@
+{
+ "personagens": [
+  {
+   "id": "issei",
+   "nome": "Issei Hyoudou",
+   "papel": "protagonista",
+   "especie": "demonio",
+   "afiliacoes": [
+    {
+     "org": "gremory"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Boosted Gear",
+     "sistema": "pecas"
+    },
+    {
+     "nome": "Balance Breaker: Scale Mail",
+     "sistema": "pecas"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "senhora",
+     "id": "rias"
+    }
+   ],
+   "fontes": [
+    "wp-dxd",
+    "wp-dxd-personagens"
+   ],
+   "tracos": [
+    "estudante de segundo ano em Kuoh, morto por Raynare e revivido como demônio",
+    "o Imperador Dragão Vermelho, com Ddraig na Boosted Gear"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "rias",
+   "nome": "Rias Gremory",
+   "papel": "protagonista",
+   "especie": "demonio",
+   "afiliacoes": [
+    {
+     "org": "gremory"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Poder da Destruição",
+     "sistema": "pecas"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-dxd",
+    "wp-dxd-personagens"
+   ],
+   "tracos": [
+    "Rei do grupo, princesa demônio da família Gremory, terceiro ano em Kuoh"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "akeno",
+   "nome": "Akeno Himejima",
+   "papel": "aliada",
+   "especie": "demonio",
+   "afiliacoes": [
+    {
+     "org": "gremory"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "magia do raio",
+     "sistema": "pecas"
+    },
+    {
+     "nome": "Raio Sagrado",
+     "sistema": "pecas"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "pai",
+     "id": "baraqiel"
+    }
+   ],
+   "fontes": [
+    "wp-dxd-personagens"
+   ],
+   "tracos": [
+    "Rainha do grupo"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "asia",
+   "nome": "Asia Argento",
+   "papel": "aliada",
+   "especie": "demonio",
+   "afiliacoes": [
+    {
+     "org": "gremory"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Twilight Healing",
+     "sistema": "pecas"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-dxd",
+    "wp-dxd-personagens",
+    "wp-dxd-light-novels"
+   ],
+   "tracos": [
+    "Bispo; morre no primeiro volume e é revivida como demônio por Rias"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "koneko",
+   "nome": "Koneko Toujou",
+   "papel": "aliada",
+   "especie": "nekomata",
+   "afiliacoes": [
+    {
+     "org": "gremory"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "força",
+     "sistema": "pecas"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "irmã",
+     "id": "kuroka"
+    }
+   ],
+   "fontes": [
+    "wp-dxd-personagens",
+    "wp-dxd-light-novels"
+   ],
+   "tracos": [
+    "Torre do grupo"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "kiba",
+   "nome": "Yuto Kiba",
+   "papel": "aliado",
+   "especie": "demonio",
+   "afiliacoes": [
+    {
+     "org": "gremory"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Sword Birth",
+     "sistema": "pecas"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-dxd-personagens"
+   ],
+   "tracos": [
+    "Cavaleiro"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "xenovia",
+   "nome": "Xenovia Quarta",
+   "papel": "aliada",
+   "especie": "demonio",
+   "afiliacoes": [
+    {
+     "org": "gremory"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Excalibur Destruction",
+     "sistema": "pecas"
+    },
+    {
+     "nome": "Durandal",
+     "sistema": "pecas"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-dxd-personagens"
+   ],
+   "tracos": [
+    "Cavaleiro"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "gasper",
+   "nome": "Gasper Bloody",
+   "papel": "aliado",
+   "especie": "vampiro",
+   "afiliacoes": [
+    {
+     "org": "gremory"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Forbidden Balor View",
+     "sistema": "pecas"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-dxd-personagens",
+    "wp-dxd-light-novels"
+   ],
+   "tracos": [
+    "Bispo"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "rossweisse",
+   "nome": "Rossweisse",
+   "papel": "aliada",
+   "especie": "valquiria",
+   "afiliacoes": [
+    {
+     "org": "gremory"
+    },
+    {
+     "org": "nordicos"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "magia nórdica",
+     "sistema": "pecas"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-dxd-personagens"
+   ],
+   "tracos": [
+    "Torre, ex-valquíria"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "ravel",
+   "nome": "Ravel Phenex",
+   "papel": "aliada",
+   "especie": "demonio",
+   "afiliacoes": [
+    {
+     "org": "phenex"
+    },
+    {
+     "org": "gremory"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-dxd-personagens"
+   ],
+   "tracos": [
+    "depois Bispo de Issei"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "azazel",
+   "nome": "Azazel",
+   "papel": "aliado",
+   "especie": "anjo-caido",
+   "afiliacoes": [
+    {
+     "org": "grigori"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-dxd-personagens",
+    "wp-dxd-light-novels"
+   ],
+   "tracos": [
+    "líder dos anjos caídos e orientador do clube"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "sona",
+   "nome": "Sona Sitri",
+   "papel": "neutra",
+   "especie": "demonio",
+   "afiliacoes": [
+    {
+     "org": "sitri"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "magia de água e gelo",
+     "sistema": "pecas"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-dxd-personagens",
+    "wp-dxd-light-novels"
+   ],
+   "tracos": [
+    "Rei do outro grupo de Kuoh"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "tsubaki",
+   "nome": "Tsubaki Shinra",
+   "papel": "neutra",
+   "especie": "demonio",
+   "afiliacoes": [
+    {
+     "org": "sitri"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Mirror Alice",
+     "sistema": "pecas"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-dxd-personagens"
+   ],
+   "tracos": [
+    "Rainha de Sona"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "saji",
+   "nome": "Genshiro Saji",
+   "papel": "rival",
+   "especie": "demonio",
+   "afiliacoes": [
+    {
+     "org": "sitri"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Absorption Line",
+     "sistema": "pecas"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-dxd-personagens",
+    "wp-dxd-light-novels"
+   ],
+   "tracos": [
+    "Peão de Sona, com Vritra; MVP do jogo contra o grupo de Rias"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "yura",
+   "nome": "Tsubasa Yura",
+   "papel": "neutra",
+   "especie": "demonio",
+   "afiliacoes": [
+    {
+     "org": "sitri"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-dxd-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "meguri",
+   "nome": "Tomoe Meguri",
+   "papel": "neutra",
+   "especie": "demonio",
+   "afiliacoes": [
+    {
+     "org": "sitri"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-dxd-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "hanakai",
+   "nome": "Momo Hanakai",
+   "papel": "neutra",
+   "especie": "demonio",
+   "afiliacoes": [
+    {
+     "org": "sitri"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-dxd-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "kusaka",
+   "nome": "Reya Kusaka",
+   "papel": "neutra",
+   "especie": "demonio",
+   "afiliacoes": [
+    {
+     "org": "sitri"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-dxd-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "nimura",
+   "nome": "Ruruko Nimura",
+   "papel": "neutra",
+   "especie": "demonio",
+   "afiliacoes": [
+    {
+     "org": "sitri"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-dxd-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "loup-garou",
+   "nome": "Loup Garou",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "sitri"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-dxd-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "bennia",
+   "nome": "Bennia",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "sitri"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-dxd-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "riser",
+   "nome": "Riser Phenex",
+   "papel": "rival",
+   "especie": "demonio",
+   "afiliacoes": [
+    {
+     "org": "phenex"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "regeneração",
+     "sistema": "pecas"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-dxd-personagens",
+    "wp-dxd-light-novels"
+   ],
+   "tracos": [
+    "noivo arranjado de Rias, vencido por Issei"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "yubelluna",
+   "nome": "Yubelluna",
+   "papel": "rival",
+   "especie": "demonio",
+   "afiliacoes": [
+    {
+     "org": "phenex"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-dxd-personagens"
+   ],
+   "tracos": [
+    "Rainha de Riser"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "kokabiel",
+   "nome": "Kokabiel",
+   "papel": "antagonista",
+   "especie": "anjo-caido",
+   "afiliacoes": [
+    {
+     "org": "grigori"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-dxd-personagens",
+    "wp-dxd-light-novels"
+   ],
+   "tracos": [
+    "líder da Grigori vencido por Vali e selado em Cocytus"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "raynare",
+   "nome": "Raynare (Yuma Amano)",
+   "papel": "antagonista",
+   "especie": "anjo-caido",
+   "afiliacoes": [
+    {
+     "org": "grigori"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-dxd",
+    "wp-dxd-personagens",
+    "wp-dxd-light-novels"
+   ],
+   "tracos": [
+    "mata Issei disfarçada de Yuma; vencida por Issei e morta por Rias"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "baraqiel",
+   "nome": "Baraqiel",
+   "papel": "neutro",
+   "especie": "anjo-caido",
+   "afiliacoes": [
+    {
+     "org": "grigori"
+    }
+   ],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "filha",
+     "id": "akeno"
+    }
+   ],
+   "fontes": [
+    "wp-dxd-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "shemhazai",
+   "nome": "Shemhazai",
+   "papel": "neutro",
+   "especie": "anjo-caido",
+   "afiliacoes": [
+    {
+     "org": "grigori"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-dxd-personagens"
+   ],
+   "tracos": [
+    "governador-geral a partir do volume 12"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "dohnaseek",
+   "nome": "Dohnaseek",
+   "papel": "vilão",
+   "especie": "anjo-caido",
+   "afiliacoes": [
+    {
+     "org": "grigori"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-dxd-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "kalawarner",
+   "nome": "Kalawarner",
+   "papel": "vilã",
+   "especie": "anjo-caido",
+   "afiliacoes": [
+    {
+     "org": "grigori"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-dxd-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "mittelt",
+   "nome": "Mittelt",
+   "papel": "vilã",
+   "especie": "anjo-caido",
+   "afiliacoes": [
+    {
+     "org": "grigori"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-dxd-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "freed",
+   "nome": "Freed",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-dxd-light-novels"
+   ],
+   "tracos": [
+    "padre renegado que ataca com Raynare e depois rouba espadas sagradas"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "valper",
+   "nome": "Valper Galilei",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-dxd-light-novels"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "michael",
+   "nome": "Michael",
+   "papel": "neutro",
+   "especie": "anjo",
+   "afiliacoes": [
+    {
+     "org": "ceu-o"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-dxd-personagens"
+   ],
+   "tracos": [
+    "arcanjo líder dos anjos"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "gabriel",
+   "nome": "Gabriel",
+   "papel": "neutra",
+   "especie": "anjo",
+   "afiliacoes": [
+    {
+     "org": "ceu-o"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-dxd-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "dulio",
+   "nome": "Dulio Gesualdo",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "ceu-o"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Zenith Tempest",
+     "sistema": "pecas"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-dxd-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "griselda",
+   "nome": "Griselda Quarta",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "ceu-o"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-dxd-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "irina",
+   "nome": "Irina Shido",
+   "papel": "aliada",
+   "especie": "anjo",
+   "afiliacoes": [
+    {
+     "org": "ceu-o"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Excalibur Mimic",
+     "sistema": "pecas"
+    },
+    {
+     "nome": "Hauteclere",
+     "sistema": "pecas"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-dxd-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "ophis",
+   "nome": "Ophis",
+   "papel": "neutra",
+   "especie": "dragao",
+   "afiliacoes": [
+    {
+     "org": "khaos"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-dxd-personagens"
+   ],
+   "tracos": [
+    "o Dragão Ouroboros, líder nominal da Brigada do Caos, traída por Cao Cao"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "vali",
+   "nome": "Vali Lucifer",
+   "papel": "rival",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "vali-time"
+    },
+    {
+     "org": "khaos"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Divine Dividing",
+     "sistema": "pecas"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-dxd-personagens",
+    "wp-dxd-light-novels"
+   ],
+   "tracos": [
+    "o Imperador Dragão Branco, com Albion; trai as facções no encontro de paz"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "arthur",
+   "nome": "Arthur Pendragon",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "vali-time"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Excalibur Ruler",
+     "sistema": "pecas"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-dxd-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "le-fay",
+   "nome": "Le Fay Pendragon",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "vali-time"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-dxd-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "bikou",
+   "nome": "Bikou",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "vali-time"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-dxd-personagens"
+   ],
+   "tracos": [
+    "descendente do Rei Macaco"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "kuroka",
+   "nome": "Kuroka",
+   "papel": "neutra",
+   "especie": "nekomata",
+   "afiliacoes": [
+    {
+     "org": "vali-time"
+    }
+   ],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "irmã",
+     "id": "koneko"
+    }
+   ],
+   "fontes": [
+    "wp-dxd-light-novels"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "cao-cao",
+   "nome": "Cao Cao",
+   "papel": "antagonista",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "herois"
+    },
+    {
+     "org": "khaos"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-dxd-personagens"
+   ],
+   "tracos": [
+    "trai Ophis"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "odin",
+   "nome": "Odin",
+   "papel": "neutro",
+   "especie": "deus",
+   "afiliacoes": [
+    {
+     "org": "nordicos"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-dxd-personagens",
+    "wp-dxd-light-novels"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "loki",
+   "nome": "Loki",
+   "papel": "vilão",
+   "especie": "deus",
+   "afiliacoes": [
+    {
+     "org": "nordicos"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-dxd-personagens"
+   ],
+   "tracos": [
+    "vencido pelos grupos de Rias e Vali e selado"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "fenrir",
+   "nome": "Fenrir",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "nordicos"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-dxd-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "ddraig",
+   "nome": "Ddraig",
+   "papel": "aliado",
+   "especie": "dragao",
+   "afiliacoes": [
+    {
+     "org": "gremory"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-dxd-personagens"
+   ],
+   "tracos": [
+    "o Dragão Vermelho dentro da Boosted Gear"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "albion",
+   "nome": "Albion",
+   "papel": "rival",
+   "especie": "dragao",
+   "afiliacoes": [
+    {
+     "org": "vali-time"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-dxd-personagens"
+   ],
+   "tracos": [
+    "o Dragão Branco de Vali"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "great-red",
+   "nome": "Great Red",
+   "papel": "neutro",
+   "especie": "dragao",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-dxd-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "sirzechs",
+   "nome": "Sirzechs Lucifer",
+   "papel": "neutro",
+   "especie": "demonio",
+   "afiliacoes": [
+    {
+     "org": "satas"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-dxd-personagens"
+   ],
+   "tracos": [
+    "um dos Quatro Grandes Satãs"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "ajuka",
+   "nome": "Ajuka Beelzebub",
+   "papel": "neutro",
+   "especie": "demonio",
+   "afiliacoes": [
+    {
+     "org": "satas"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-dxd-personagens"
+   ],
+   "tracos": [
+    "criou o sistema das Peças do Mal"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "serafall",
+   "nome": "Serafall Leviathan",
+   "papel": "neutra",
+   "especie": "demonio",
+   "afiliacoes": [
+    {
+     "org": "satas"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-dxd-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "diodora",
+   "nome": "Diodora Astaroth",
+   "papel": "vilão",
+   "especie": "demonio",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-dxd-personagens",
+    "wp-dxd-light-novels"
+   ],
+   "tracos": [
+    "vencido por Issei e morto por Shalba"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "shalba",
+   "nome": "Shalba Beelzebub",
+   "papel": "vilão",
+   "especie": "demonio",
+   "afiliacoes": [
+    {
+     "org": "khaos"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-dxd-light-novels"
+   ],
+   "tracos": [
+    "morto por Issei"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "rizevim",
+   "nome": "Rizevim Livan Lucifer",
+   "papel": "antagonista",
+   "especie": "demonio",
+   "afiliacoes": [
+    {
+     "org": "khaos"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-dxd-personagens",
+    "wp-dxd-light-novels"
+   ],
+   "genero": "m"
+  }
+ ]
+}

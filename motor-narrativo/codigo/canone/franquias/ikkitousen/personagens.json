@@ -1,0 +1,526 @@
+{
+ "personagens": [
+  {
+   "id": "hakufu",
+   "nome": "Hakufu Sonsaku",
+   "papel": "protagonista",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "nanyo-o"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "dragão de Sun Ce",
+     "sistema": "magatama"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "primo",
+     "id": "koukin"
+    },
+    {
+     "rel": "irmã",
+     "id": "sonken"
+    }
+   ],
+   "fontes": [
+    "wp-ikkitousen",
+    "wp-ikkitousen-personagens",
+    "fandom-ikkitousen"
+   ],
+   "tracos": [
+    "lutadora alegre e distraída, descendente de Sun Ce",
+    "transferida para Nanyo a pedido da mãe"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "koukin",
+   "nome": "Koukin Shuuyu",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "nanyo-o"
+    },
+    {
+     "org": "quatro"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-ikkitousen-personagens",
+    "wp-ikkitousen"
+   ],
+   "tracos": [
+    "primo de Hakufu; entra nos Quatro Grandes no lugar de Kannei"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "ryomou",
+   "nome": "Shimei Ryomou",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "nanyo-o"
+    },
+    {
+     "org": "quatro"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-ikkitousen-personagens",
+    "fandom-ikkitousen"
+   ],
+   "tracos": [
+    "uma dos Quatro Grandes; quebra o braço de Kan'u"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "gakushuu",
+   "nome": "Gakushuu",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "nanyo-o"
+    },
+    {
+     "org": "quatro"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-ikkitousen-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "kannei",
+   "nome": "Kouha Kannei",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "nanyo-o"
+    },
+    {
+     "org": "quatro"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-ikkitousen-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "saji",
+   "nome": "Genpou Saji",
+   "papel": "antagonista",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "nanyo-o"
+    },
+    {
+     "org": "quatro"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "genjutsu",
+     "sistema": "magatama"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-ikkitousen-personagens",
+    "fandom-ikkitousen"
+   ],
+   "tracos": [
+    "um dos Quatro Grandes; morto no volume 13"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "ryuubi",
+   "nome": "Ryuubi Gentoku",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "seito-o"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "dragão",
+     "sistema": "magatama"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-ikkitousen",
+    "tvtropes-ikkitousen"
+   ],
+   "tracos": [
+    "líder da Seito"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "kanu",
+   "nome": "Unchou Kan'u",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "seito-o"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "tvtropes-ikkitousen",
+    "fandom-ikkitousen"
+   ],
+   "tracos": [
+    "lutadora da Seito"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "chouun",
+   "nome": "Chou'un Shiryuu",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "seito-o"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "tvtropes-ikkitousen"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "chouhi",
+   "nome": "Chouhi Ekitoku",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "seito-o"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-ikkitousen-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "koumei",
+   "nome": "Koumei Shokatsuryou",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "seito-o"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-ikkitousen-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "sousou",
+   "nome": "Sousou Moutoku",
+   "papel": "antagonista",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "kyosho-o"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "dragão",
+     "sistema": "magatama"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-ikkitousen",
+    "wp-ikkitousen-personagens"
+   ],
+   "tracos": [
+    "líder da Kyosho, o inimigo mais perigoso de Hakufu"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "kakouton",
+   "nome": "Genjou Kakouton",
+   "papel": "rival",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "kyosho-o"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-ikkitousen-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "kakuka",
+   "nome": "Houkou Kakuka",
+   "papel": "rival",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "kyosho-o"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-ikkitousen-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "gakushin",
+   "nome": "Gakushin",
+   "papel": "rival",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "kyosho-o"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "tvtropes-ikkitousen"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "chuukou",
+   "nome": "Chuukou (Kyocho)",
+   "papel": "rival",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "kyosho-o"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "tvtropes-ikkitousen"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "ryofu",
+   "nome": "Ryofu Housen",
+   "papel": "rival",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "rakuyo-o"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "tvtropes-ikkitousen",
+    "wp-ikkitousen"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "chinkyu",
+   "nome": "Koudai Chinkyu",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "rakuyo-o"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-ikkitousen-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "totaku",
+   "nome": "Totaku",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "rakuyo-o"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-ikkitousen",
+    "tvtropes-ikkitousen"
+   ],
+   "tracos": [
+    "líder do Rakuyo; chega a possuir Hakufu no anime"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "teni",
+   "nome": "Ten'i",
+   "papel": "rival",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "tvtropes-ikkitousen"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "enjutsu",
+   "nome": "Enjutsu",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "nanyo-o"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-ikkitousen-personagens"
+   ],
+   "tracos": [
+    "líder sumido de Nanyo"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "shokyo",
+   "nome": "Shokyo",
+   "papel": "família",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-ikkitousen"
+   ],
+   "tracos": [
+    "irmã de Hakufu criada em Great Guardians"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "sonken",
+   "nome": "Sonken Chuubou",
+   "papel": "protagonista",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "nanyo-o"
+    }
+   ],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "irmã",
+     "id": "hakufu"
+    }
+   ],
+   "fontes": [
+    "fandom-ikkitousen"
+   ],
+   "tracos": [
+    "protagonista de Shin Ikkitousen"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "roshuku",
+   "nome": "Roshuku Shikei",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "nanyo-o"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "fandom-ikkitousen"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "goei",
+   "nome": "Goei",
+   "papel": "família",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "fandom-ikkitousen"
+   ],
+   "tracos": [
+    "mãe de Hakufu"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "bachou",
+   "nome": "Bachou Mouki",
+   "papel": "rival",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-ikkitousen"
+   ],
+   "genero": "f"
+  }
+ ]
+}

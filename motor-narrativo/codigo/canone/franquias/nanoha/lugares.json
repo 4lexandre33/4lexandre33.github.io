@@ -1,0 +1,67 @@
+{
+ "lugares": [
+  {
+   "id": "uminari",
+   "nome": "Uminari",
+   "fontes": [
+    "wp-nanoha",
+    "fandom-nanoha",
+    "tvtropes-nanoha"
+   ]
+  },
+  {
+   "id": "casa-hayate",
+   "nome": "a casa de Hayate",
+   "fontes": [
+    "wp-nanoha",
+    "fandom-nanoha",
+    "tvtropes-nanoha"
+   ]
+  },
+  {
+   "id": "arthra",
+   "nome": "a nave do Bureau",
+   "fontes": [
+    "wp-nanoha",
+    "fandom-nanoha",
+    "tvtropes-nanoha"
+   ]
+  },
+  {
+   "id": "long-arch",
+   "nome": "Long Arch, a base da Riot Force 6",
+   "fontes": [
+    "wp-nanoha",
+    "fandom-nanoha",
+    "tvtropes-nanoha"
+   ]
+  },
+  {
+   "id": "cradle",
+   "nome": "a Saint's Cradle",
+   "fontes": [
+    "wp-nanoha",
+    "fandom-nanoha",
+    "tvtropes-nanoha"
+   ]
+  },
+  {
+   "id": "bunker",
+   "nome": "o bunker de Scaglietti",
+   "fontes": [
+    "wp-nanoha",
+    "fandom-nanoha",
+    "tvtropes-nanoha"
+   ]
+  },
+  {
+   "id": "igreja-santa",
+   "nome": "a Igreja Santa",
+   "fontes": [
+    "wp-nanoha",
+    "fandom-nanoha",
+    "tvtropes-nanoha"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,95 @@
+{
+ "regras": [
+  {
+   "id": "sobrenatural",
+   "resposta": "em parte: Honey é uma androide; a Panther Claw tem monstros e seres antigos",
+   "fontes": [
+    "wp-cutie-honey",
+    "fandom-go-nagai-cutie-honey"
+   ]
+  },
+  {
+   "id": "fonte-do-poder",
+   "resposta": "o Fixador de Elementos do Ar dentro do corpo de Honey",
+   "fontes": [
+    "wp-cutie-honey-universe",
+    "wp-cutie-honey"
+   ],
+   "sistemas": [
+    "fixador-elementos"
+   ]
+  },
+  {
+   "id": "aquisicao",
+   "resposta": "Honey foi construída com o aparelho pelo Dr. Kisaragi",
+   "fontes": [
+    "wp-cutie-honey-universe",
+    "fandom-go-nagai-cutie-honey"
+   ]
+  },
+  {
+   "id": "custo",
+   "resposta": "o aparelho faz de Honey alvo constante da Panther Claw; o pai dela morreu por ele",
+   "fontes": [
+    "fandom-go-nagai-cutie-honey"
+   ]
+  },
+  {
+   "id": "limites",
+   "resposta": "a fonte não registra limites gerais do aparelho",
+   "fontes": [
+    "wp-cutie-honey"
+   ]
+  },
+  {
+   "id": "quem-pode",
+   "resposta": "só Honey tem o aparelho",
+   "fontes": [
+    "wp-cutie-honey-universe"
+   ]
+  },
+  {
+   "id": "heranca",
+   "resposta": "o invento vem do pai de Honey",
+   "fontes": [
+    "wp-cutie-honey-universe"
+   ]
+  },
+  {
+   "id": "tecnologia",
+   "resposta": "alta: androides e aparelhos que fixam elementos",
+   "fontes": [
+    "wp-cutie-honey"
+   ]
+  },
+  {
+   "id": "morte",
+   "resposta": "definitiva; o Dr. Kisaragi morre",
+   "fontes": [
+    "wp-cutie-honey-filme"
+   ]
+  },
+  {
+   "id": "tempo-e-dimensoes",
+   "resposta": "cada série é uma continuidade própria; o one-shot Oedo Honey tem viagem no tempo",
+   "fontes": [
+    "wp-cutie-honey"
+   ]
+  },
+  {
+   "id": "divindades",
+   "resposta": "não há deuses registrados; algumas versões têm elementos angelicais",
+   "fontes": [
+    "wp-cutie-honey"
+   ]
+  },
+  {
+   "id": "especies",
+   "resposta": "humanos, androides e monstros da Panther Claw",
+   "fontes": [
+    "wp-cutie-honey",
+    "fandom-go-nagai-cutie-honey"
+   ]
+  }
+ ]
+}

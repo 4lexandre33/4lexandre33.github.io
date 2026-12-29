@@ -1,0 +1,1049 @@
+{
+ "personagens": [
+  {
+   "id": "soma",
+   "nome": "Soma Yukihira",
+   "papel": "protagonista",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "polaris-o"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "culinária de restaurante popular",
+     "sistema": "culinaria"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "pai",
+     "id": "joichiro"
+    },
+    {
+     "rel": "mãe",
+     "id": "tamako"
+    },
+    {
+     "rel": "rival",
+     "id": "erina"
+    }
+   ],
+   "fontes": [
+    "wp-food-wars",
+    "wp-food-wars-personagens"
+   ],
+   "tracos": [
+    "aspirante a chef, aluno transferido"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "erina",
+   "nome": "Erina Nakiri",
+   "papel": "rival",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "nakiri"
+    },
+    {
+     "org": "conselho"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Língua Divina",
+     "sistema": "culinaria"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "pai",
+     "id": "azami"
+    },
+    {
+     "rel": "mãe",
+     "id": "mana"
+    },
+    {
+     "rel": "avô",
+     "id": "senzaemon"
+    }
+   ],
+   "fontes": [
+    "wp-food-wars",
+    "wp-food-wars-personagens"
+   ],
+   "tracos": [
+    "neta do diretor, melhor aluna do ano",
+    "depois diretora da academia"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "megumi",
+   "nome": "Megumi Tadokoro",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "polaris-o"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-food-wars",
+    "wp-food-wars-personagens"
+   ],
+   "tracos": [
+    "melhor amiga e vizinha de quarto de Soma, tímida"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "joichiro",
+   "nome": "Joichiro Yukihira",
+   "papel": "família",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "culinária",
+     "sistema": "culinaria"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-food-wars",
+    "wp-food-wars-personagens"
+   ],
+   "tracos": [
+    "pai de Soma, dono do restaurante Yukihira"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "tamako",
+   "nome": "Tamako Yukihira",
+   "papel": "família",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "arroz frito",
+     "sistema": "culinaria"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-food-wars-personagens"
+   ],
+   "tracos": [
+    "mãe de Soma"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "azami",
+   "nome": "Azami Nakiri",
+   "papel": "antagonista",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "nakiri"
+    },
+    {
+     "org": "central"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-food-wars",
+    "wp-food-wars-personagens"
+   ],
+   "tracos": [
+    "pai de Erina, toma a academia e funda a Central"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "mana",
+   "nome": "Mana Nakiri",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "nakiri"
+    },
+    {
+     "org": "wgo"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-food-wars",
+    "wp-food-wars-personagens"
+   ],
+   "tracos": [
+    "mãe de Erina, chefe da Organização Mundial de Gastronomia"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "senzaemon",
+   "nome": "Senzaemon Nakiri",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "nakiri"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-food-wars-personagens"
+   ],
+   "tracos": [
+    "diretor da academia e avô de Erina"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "asahi",
+   "nome": "Asahi Saiba",
+   "papel": "antagonista",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "noir"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Cross-Knives",
+     "sistema": "culinaria"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "pai",
+     "id": "azami"
+    }
+   ],
+   "fontes": [
+    "wp-food-wars",
+    "wp-food-wars-personagens"
+   ],
+   "tracos": [
+    "líder dos cozinheiros das sombras, filho biológico de Azami",
+    "sequestra Erina"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "gin",
+   "nome": "Gin Dōjima",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-food-wars",
+    "wp-food-wars-personagens"
+   ],
+   "tracos": [
+    "chefe da Totsuki Resorts, apoia os rebeldes"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "fumio",
+   "nome": "Fumio Daimidō",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "polaris-o"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-food-wars-personagens"
+   ],
+   "tracos": [
+    "zeladora do dormitório"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "yuki",
+   "nome": "Yūki Yoshino",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "polaris-o"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "caça",
+     "sistema": "culinaria"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-food-wars-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "shun",
+   "nome": "Shun Ibusaki",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "polaris-o"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "defumados",
+     "sistema": "culinaria"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-food-wars-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "marui",
+   "nome": "Zenji Marui",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "polaris-o"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-food-wars-personagens"
+   ],
+   "tracos": [
+    "\"Professor do Sabor\""
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "ryoko",
+   "nome": "Ryoko Sakaki",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "polaris-o"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "fermentação",
+     "sistema": "culinaria"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-food-wars-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "aoki",
+   "nome": "Daigo Aoki",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "polaris-o"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-food-wars-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "sato",
+   "nome": "Shōji Satō",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "polaris-o"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-food-wars-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "tsukasa",
+   "nome": "Eishi Tsukasa",
+   "papel": "rival",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "conselho"
+    },
+    {
+     "org": "central"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "cozinha gourmet europeia",
+     "sistema": "culinaria"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-food-wars-personagens"
+   ],
+   "tracos": [
+    "primeiro lugar do conselho"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "rindo",
+   "nome": "Rindo Kobayashi",
+   "papel": "rival",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "conselho"
+    },
+    {
+     "org": "central"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "ingredientes raros",
+     "sistema": "culinaria"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-food-wars-personagens"
+   ],
+   "tracos": [
+    "segundo lugar do conselho"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "megishima",
+   "nome": "Tōsuke Megishima",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "conselho"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "lámen",
+     "sistema": "culinaria"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-food-wars-personagens"
+   ],
+   "tracos": [
+    "terceiro lugar, que odeia shokugeki"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "momo",
+   "nome": "Momo Akanegakubo",
+   "papel": "rival",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "conselho"
+    },
+    {
+     "org": "central"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "doces",
+     "sistema": "culinaria"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-food-wars-personagens"
+   ],
+   "tracos": [
+    "quarto lugar"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "saito",
+   "nome": "Somei Saito",
+   "papel": "rival",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "conselho"
+    },
+    {
+     "org": "central"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "sushi",
+     "sistema": "culinaria"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-food-wars-personagens"
+   ],
+   "tracos": [
+    "quinto lugar"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "nene",
+   "nome": "Nene Kinokuni",
+   "papel": "rival",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "conselho"
+    },
+    {
+     "org": "central"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "soba",
+     "sistema": "culinaria"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-food-wars-personagens"
+   ],
+   "tracos": [
+    "sexto lugar"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "isshiki",
+   "nome": "Satoshi Isshiki",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "conselho"
+    },
+    {
+     "org": "polaris-o"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-food-wars-personagens"
+   ],
+   "tracos": [
+    "sétimo lugar"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "kuga",
+   "nome": "Terunori Kuga",
+   "papel": "rival",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "conselho"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "cozinha de Sichuan",
+     "sistema": "culinaria"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-food-wars-personagens",
+    "wp-food-wars-capitulos"
+   ],
+   "tracos": [
+    "oitavo lugar, dono de barraca lucrativa no Festival da Lua"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "eizan",
+   "nome": "Etsuya Eizan",
+   "papel": "rival",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "conselho"
+    },
+    {
+     "org": "central"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-food-wars-personagens",
+    "wp-food-wars-capitulos"
+   ],
+   "tracos": [
+    "nono lugar, \"o Alquimista\"",
+    "perde para Soma"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "kusunoki",
+   "nome": "Rentarō Kusunoki",
+   "papel": "rival",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "central"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "baixa temperatura",
+     "sistema": "culinaria"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-food-wars-personagens",
+    "wp-food-wars-capitulos"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "mea",
+   "nome": "Mea Yanai",
+   "papel": "rival",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "central"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-food-wars-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "shige",
+   "nome": "Shigemichi Kumai",
+   "papel": "rival",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "central"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-food-wars-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "rui",
+   "nome": "Rui Kofuru",
+   "papel": "rival",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "central"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-food-wars-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "alice",
+   "nome": "Alice Nakiri",
+   "papel": "rival",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "nakiri"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "gastronomia molecular",
+     "sistema": "culinaria"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-food-wars-personagens",
+    "wp-food-wars-capitulos"
+   ],
+   "tracos": [
+    "prima de Erina"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "soe",
+   "nome": "Sōe Nakiri",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "nakiri"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-food-wars-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "leonora",
+   "nome": "Leonora Nakiri",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "nakiri"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "gastronomia molecular",
+     "sistema": "culinaria"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-food-wars-personagens",
+    "wp-food-wars-capitulos"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "shinomiya",
+   "nome": "Kojiro Shinomiya",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "cozinha francesa",
+     "sistema": "culinaria"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-food-wars-personagens",
+    "wp-food-wars-capitulos"
+   ],
+   "tracos": [
+    "ex-aluno, perde para Soma no acampamento"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "jun",
+   "nome": "Jun Shiomi",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "especiarias",
+     "sistema": "culinaria"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-food-wars-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "fuyumi",
+   "nome": "Fuyumi Mizuhara",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "cozinha italiana",
+     "sistema": "culinaria"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-food-wars-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "hinako",
+   "nome": "Hinako Inui",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "cozinha japonesa",
+     "sistema": "culinaria"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-food-wars-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "hayama",
+   "nome": "Akira Hayama",
+   "papel": "rival",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "curry e especiarias",
+     "sistema": "culinaria"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-food-wars-personagens",
+    "wp-food-wars-capitulos"
+   ],
+   "tracos": [
+    "vence a final da Clássica de Outono"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "ikumi",
+   "nome": "Ikumi Mito",
+   "papel": "rival",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "carne",
+     "sistema": "culinaria"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-food-wars-personagens",
+    "wp-food-wars-capitulos"
+   ],
+   "tracos": [
+    "perde para Soma no primeiro shokugeki"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "takumi",
+   "nome": "Takumi Aldini",
+   "papel": "rival",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "cozinha italiana",
+     "sistema": "culinaria"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "irmão",
+     "id": "isami"
+    }
+   ],
+   "fontes": [
+    "wp-food-wars-personagens",
+    "wp-food-wars-capitulos"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "isami",
+   "nome": "Isami Aldini",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "irmão",
+     "id": "takumi"
+    }
+   ],
+   "fontes": [
+    "wp-food-wars-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "hisako",
+   "nome": "Hisako Arato",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "cozinha medicinal",
+     "sistema": "culinaria"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-food-wars",
+    "wp-food-wars-personagens",
+    "wp-food-wars-capitulos"
+   ],
+   "tracos": [
+    "assistente de Erina"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "ryo",
+   "nome": "Ryo Kurokiba",
+   "papel": "rival",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "frutos do mar",
+     "sistema": "culinaria"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-food-wars-personagens",
+    "wp-food-wars-capitulos"
+   ],
+   "tracos": [
+    "assistente de Alice"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "subaru",
+   "nome": "Subaru Mimasaka",
+   "papel": "rival",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "copiar pratos",
+     "sistema": "culinaria"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-food-wars-personagens",
+    "wp-food-wars-capitulos"
+   ],
+   "tracos": [
+    "perde para Soma na semifinal"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "miyoko",
+   "nome": "Miyoko Hojo",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "wok",
+     "sistema": "culinaria"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-food-wars-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "chapelle",
+   "nome": "Roland Chapelle",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-food-wars-personagens"
+   ],
+   "tracos": [
+    "chefe da divisão de cozinha francesa"
+   ],
+   "genero": "m"
+  }
+ ]
+}

@@ -1,0 +1,45 @@
+{
+ "eras": [
+  {
+   "id": "era-infancia",
+   "nome": "A infância de Yusuke",
+   "ancora": "antes-da-obra",
+   "ordem": 1,
+   "descricao": "criança, Yusuke leva um grande susto das vizinhas gêmeas Yuka e Rika e passa a ter medo de mulheres",
+   "fontes": [
+    "wp-1-2-paradise"
+   ]
+  },
+  {
+   "id": "era-gemeas",
+   "nome": "As gêmeas em casa",
+   "ancora": "obra",
+   "ordem": 2,
+   "descricao": "o pai de Yusuke recebe as gêmeas em casa para curar o medo do filho",
+   "fontes": [
+    "wp-1-2-paradise",
+    "ann-1-2-paradise"
+   ]
+  }
+ ],
+ "planos": [
+  {
+   "id": "japao",
+   "nome": "Japão de hoje",
+   "descricao": "a casa da família Yamamoto",
+   "fontes": [
+    "wp-1-2-paradise"
+   ]
+  }
+ ],
+ "leis": [
+  {
+   "id": "lei-comum",
+   "nome": "mundo comum",
+   "descricao": "não há nada sobrenatural; é uma comédia romântica",
+   "fontes": [
+    "wp-1-2-paradise"
+   ]
+  }
+ ]
+}

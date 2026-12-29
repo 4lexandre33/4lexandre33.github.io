@@ -1,0 +1,53 @@
+{
+ "arcos": [
+  {
+   "id": "arco-despertar",
+   "nome": "O despertar da Witchblade",
+   "ordem": 1,
+   "obra": "anime",
+   "eventos": [
+    "ev-volta",
+    "ev-presa",
+    "ev-cobaia",
+    "ev-takayama",
+    "ev-excons"
+   ],
+   "fontes": [
+    "wp-witchblade-2006"
+   ]
+  },
+  {
+   "id": "arco-neogenes",
+   "nome": "As Neogenes",
+   "ordem": 2,
+   "obra": "anime",
+   "eventos": [
+    "ev-cadaveres",
+    "ev-nora",
+    "ev-reina",
+    "ev-reina-morre",
+    "ev-furumizu",
+    "ev-rie"
+   ],
+   "fontes": [
+    "wp-witchblade-2006"
+   ]
+  },
+  {
+   "id": "arco-fim",
+   "nome": "O fim de Masane",
+   "ordem": 3,
+   "obra": "anime",
+   "eventos": [
+    "ev-corpo",
+    "ev-wado",
+    "ev-yagi",
+    "ev-fim",
+    "ev-takayama-fica"
+   ],
+   "fontes": [
+    "wp-witchblade-2006"
+   ]
+  }
+ ]
+}

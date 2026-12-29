@@ -10385,5 +10385,973 @@
     "data": "2026-12-28"
    }
   ]
+ },
+ {
+  "requisito": "REQ-CE-A",
+  "titulo": "Triagem da lista (P0)",
+  "tarefas": [
+   "CE-A01"
+  ],
+  "estados": [
+   "concluida"
+  ],
+  "evidencias": [
+   {
+    "tipo": "teste",
+    "ref": "tests/ce/fase-a.test.js › CE-A01 relatório de triagem gerado pelos dados, cobrindo as 46 entradas sem faltar nenhuma",
+    "data": "2026-12-29"
+   }
+  ]
+ },
+ {
+  "requisito": "REQ-CE-M",
+  "titulo": "Revisão das franquias existentes (P2)",
+  "tarefas": [
+   "CE-M01",
+   "CE-M02"
+  ],
+  "estados": [
+   "concluida",
+   "concluida"
+  ],
+  "evidencias": [
+   {
+    "tipo": "teste",
+    "ref": "tests/ce/revisao.test.js › CE-M01 toda obra conhecida registrada como continuidade com eventos ou sem divergência registrada; três ou mais fontes; nível R",
+    "data": "2026-12-29"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/ce/revisao.test.js › CE-M02 toda obra conhecida registrada como continuidade com eventos ou sem divergência registrada; três ou mais fontes; nível R",
+    "data": "2026-12-29"
+   }
+  ]
+ },
+ {
+  "requisito": "REQ-CE-D",
+  "titulo": "Franquias novas: núcleo canônico (P1)",
+  "tarefas": [
+   "CE-D01",
+   "CE-D02",
+   "CE-D03",
+   "CE-D04",
+   "CE-D05",
+   "CE-D06",
+   "CE-D07",
+   "CE-D08",
+   "CE-D09",
+   "CE-D10",
+   "CE-D11",
+   "CE-D12",
+   "CE-D13",
+   "CE-D14",
+   "CE-D15",
+   "CE-D16",
+   "CE-D17",
+   "CE-D18",
+   "CE-D19",
+   "CE-D20",
+   "CE-D21",
+   "CE-D22",
+   "CE-D23",
+   "CE-D24",
+   "CE-D25",
+   "CE-D26",
+   "CE-D27",
+   "CE-D28",
+   "CE-D29",
+   "CE-D30",
+   "CE-D31",
+   "CE-D32",
+   "CE-D33",
+   "CE-D34",
+   "CE-D35",
+   "CE-D36"
+  ],
+  "estados": [
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida"
+  ],
+  "evidencias": [
+   {
+    "tipo": "teste",
+    "ref": "tests/ce/franquias-nucleo.test.js › CE-D01 cosmologia e origem; linha do tempo com todos os arcos; o elenco mínimo da fonte do grafo com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo",
+    "data": "2026-12-29"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/ce/franquias-nucleo.test.js › CE-D02 cosmologia e origem; linha do tempo com todos os arcos; o elenco mínimo da fonte do grafo com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo",
+    "data": "2026-12-29"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/ce/franquias-nucleo.test.js › CE-D03 cosmologia e origem; linha do tempo com todos os arcos; o elenco mínimo da fonte do grafo com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo",
+    "data": "2026-12-29"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/ce/franquias-nucleo.test.js › CE-D04 cosmologia e origem; linha do tempo com todos os arcos; o elenco mínimo da fonte do grafo com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo",
+    "data": "2026-12-29"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/ce/franquias-nucleo.test.js › CE-D05 cosmologia e origem; linha do tempo com todos os arcos; o elenco mínimo da fonte do grafo com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo",
+    "data": "2026-12-29"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/ce/franquias-nucleo.test.js › CE-D06 cosmologia e origem; linha do tempo com todos os arcos; o elenco mínimo da fonte do grafo com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo",
+    "data": "2026-12-29"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/ce/franquias-nucleo.test.js › CE-D07 cosmologia e origem; linha do tempo com todos os arcos; o elenco mínimo da fonte do grafo com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo",
+    "data": "2026-12-29"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/ce/franquias-nucleo.test.js › CE-D08 cosmologia e origem; linha do tempo com todos os arcos; o elenco mínimo da fonte do grafo com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo",
+    "data": "2026-12-29"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/ce/franquias-nucleo.test.js › CE-D09 cosmologia e origem; linha do tempo com todos os arcos; o elenco mínimo da fonte do grafo com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo",
+    "data": "2026-12-29"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/ce/franquias-nucleo.test.js › CE-D10 cosmologia e origem; linha do tempo com todos os arcos; o elenco mínimo da fonte do grafo com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo",
+    "data": "2026-12-29"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/ce/franquias-nucleo.test.js › CE-D11 cosmologia e origem; linha do tempo com todos os arcos; o elenco mínimo da fonte do grafo com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo",
+    "data": "2026-12-29"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/ce/franquias-nucleo.test.js › CE-D12 cosmologia e origem; linha do tempo com todos os arcos; o elenco mínimo da fonte do grafo com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo",
+    "data": "2026-12-29"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/ce/franquias-nucleo.test.js › CE-D13 cosmologia e origem; linha do tempo com todos os arcos; o elenco mínimo da fonte do grafo com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo",
+    "data": "2026-12-29"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/ce/franquias-nucleo.test.js › CE-D14 cosmologia e origem; linha do tempo com todos os arcos; o elenco mínimo da fonte do grafo com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo",
+    "data": "2026-12-29"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/ce/franquias-nucleo.test.js › CE-D15 cosmologia e origem; linha do tempo com todos os arcos; o elenco mínimo da fonte do grafo com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo",
+    "data": "2026-12-29"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/ce/franquias-nucleo.test.js › CE-D16 cosmologia e origem; linha do tempo com todos os arcos; o elenco mínimo da fonte do grafo com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo",
+    "data": "2026-12-29"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/ce/franquias-nucleo.test.js › CE-D17 cosmologia e origem; linha do tempo com todos os arcos; o elenco mínimo da fonte do grafo com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo",
+    "data": "2026-12-29"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/ce/franquias-nucleo.test.js › CE-D18 cosmologia e origem; linha do tempo com todos os arcos; o elenco mínimo da fonte do grafo com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo",
+    "data": "2026-12-29"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/ce/franquias-nucleo.test.js › CE-D19 cosmologia e origem; linha do tempo com todos os arcos; o elenco mínimo da fonte do grafo com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo",
+    "data": "2026-12-29"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/ce/franquias-nucleo.test.js › CE-D20 cosmologia e origem; linha do tempo com todos os arcos; o elenco mínimo da fonte do grafo com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo",
+    "data": "2026-12-29"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/ce/franquias-nucleo.test.js › CE-D21 cosmologia e origem; linha do tempo com todos os arcos; o elenco mínimo da fonte do grafo com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo",
+    "data": "2026-12-29"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/ce/franquias-nucleo.test.js › CE-D22 cosmologia e origem; linha do tempo com todos os arcos; o elenco mínimo da fonte do grafo com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo",
+    "data": "2026-12-29"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/ce/franquias-nucleo.test.js › CE-D23 cosmologia e origem; linha do tempo com todos os arcos; o elenco mínimo da fonte do grafo com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo",
+    "data": "2026-12-29"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/ce/franquias-nucleo.test.js › CE-D24 cosmologia e origem; linha do tempo com todos os arcos; o elenco mínimo da fonte do grafo com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo",
+    "data": "2026-12-29"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/ce/franquias-nucleo.test.js › CE-D25 cosmologia e origem; linha do tempo com todos os arcos; o elenco mínimo da fonte do grafo com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo",
+    "data": "2026-12-29"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/ce/franquias-nucleo.test.js › CE-D26 cosmologia e origem; linha do tempo com todos os arcos; o elenco mínimo da fonte do grafo com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo",
+    "data": "2026-12-29"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/ce/franquias-nucleo.test.js › CE-D27 cosmologia e origem; linha do tempo com todos os arcos; o elenco mínimo da fonte do grafo com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo",
+    "data": "2026-12-29"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/ce/franquias-nucleo.test.js › CE-D28 cosmologia e origem; linha do tempo com todos os arcos; o elenco mínimo da fonte do grafo com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo",
+    "data": "2026-12-29"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/ce/franquias-nucleo.test.js › CE-D29 cosmologia e origem; linha do tempo com todos os arcos; o elenco mínimo da fonte do grafo com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo",
+    "data": "2026-12-29"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/ce/franquias-nucleo.test.js › CE-D30 cosmologia e origem; linha do tempo com todos os arcos; o elenco mínimo da fonte do grafo com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo",
+    "data": "2026-12-29"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/ce/franquias-nucleo.test.js › CE-D31 cosmologia e origem; linha do tempo com todos os arcos; o elenco mínimo da fonte do grafo com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo",
+    "data": "2026-12-29"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/ce/franquias-nucleo.test.js › CE-D32 cosmologia e origem; linha do tempo com todos os arcos; o elenco mínimo da fonte do grafo com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo",
+    "data": "2026-12-29"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/ce/franquias-nucleo.test.js › CE-D33 cosmologia e origem; linha do tempo com todos os arcos; o elenco mínimo da fonte do grafo com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo",
+    "data": "2026-12-29"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/ce/franquias-nucleo.test.js › CE-D34 cosmologia e origem; linha do tempo com todos os arcos; o elenco mínimo da fonte do grafo com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo",
+    "data": "2026-12-29"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/ce/franquias-nucleo.test.js › CE-D35 cosmologia e origem; linha do tempo com todos os arcos; o elenco mínimo da fonte do grafo com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo",
+    "data": "2026-12-29"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/ce/franquias-nucleo.test.js › CE-D36 cosmologia e origem; linha do tempo com todos os arcos; o elenco mínimo da fonte do grafo com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo",
+    "data": "2026-12-29"
+   }
+  ]
+ },
+ {
+  "requisito": "REQ-CE-E",
+  "titulo": "Franquias novas: aprofundamento (P2)",
+  "tarefas": [
+   "CE-E01",
+   "CE-E02",
+   "CE-E03",
+   "CE-E04",
+   "CE-E05",
+   "CE-E06",
+   "CE-E07",
+   "CE-E08",
+   "CE-E09",
+   "CE-E10",
+   "CE-E11",
+   "CE-E12",
+   "CE-E13",
+   "CE-E14",
+   "CE-E15",
+   "CE-E16",
+   "CE-E17",
+   "CE-E18",
+   "CE-E19",
+   "CE-E20",
+   "CE-E21",
+   "CE-E22",
+   "CE-E23",
+   "CE-E24",
+   "CE-E25",
+   "CE-E26",
+   "CE-E27",
+   "CE-E28",
+   "CE-E29",
+   "CE-E30",
+   "CE-E31",
+   "CE-E32",
+   "CE-E33",
+   "CE-E34",
+   "CE-E35",
+   "CE-E36"
+  ],
+  "estados": [
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida"
+  ],
+  "evidencias": [
+   {
+    "tipo": "teste",
+    "ref": "tests/ce/franquias-aprofundamento.test.js › CE-E01 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e gatilhos, continuidades e glossário",
+    "data": "2026-12-29"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/ce/franquias-aprofundamento.test.js › CE-E02 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e gatilhos, continuidades e glossário",
+    "data": "2026-12-29"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/ce/franquias-aprofundamento.test.js › CE-E03 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e gatilhos, continuidades e glossário",
+    "data": "2026-12-29"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/ce/franquias-aprofundamento.test.js › CE-E04 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e gatilhos, continuidades e glossário",
+    "data": "2026-12-29"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/ce/franquias-aprofundamento.test.js › CE-E05 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e gatilhos, continuidades e glossário",
+    "data": "2026-12-29"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/ce/franquias-aprofundamento.test.js › CE-E06 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e gatilhos, continuidades e glossário",
+    "data": "2026-12-29"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/ce/franquias-aprofundamento.test.js › CE-E07 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e gatilhos, continuidades e glossário",
+    "data": "2026-12-29"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/ce/franquias-aprofundamento.test.js › CE-E08 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e gatilhos, continuidades e glossário",
+    "data": "2026-12-29"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/ce/franquias-aprofundamento.test.js › CE-E09 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e gatilhos, continuidades e glossário",
+    "data": "2026-12-29"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/ce/franquias-aprofundamento.test.js › CE-E10 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e gatilhos, continuidades e glossário",
+    "data": "2026-12-29"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/ce/franquias-aprofundamento.test.js › CE-E11 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e gatilhos, continuidades e glossário",
+    "data": "2026-12-29"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/ce/franquias-aprofundamento.test.js › CE-E12 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e gatilhos, continuidades e glossário",
+    "data": "2026-12-29"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/ce/franquias-aprofundamento.test.js › CE-E13 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e gatilhos, continuidades e glossário",
+    "data": "2026-12-29"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/ce/franquias-aprofundamento.test.js › CE-E14 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e gatilhos, continuidades e glossário",
+    "data": "2026-12-29"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/ce/franquias-aprofundamento.test.js › CE-E15 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e gatilhos, continuidades e glossário",
+    "data": "2026-12-29"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/ce/franquias-aprofundamento.test.js › CE-E16 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e gatilhos, continuidades e glossário",
+    "data": "2026-12-29"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/ce/franquias-aprofundamento.test.js › CE-E17 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e gatilhos, continuidades e glossário",
+    "data": "2026-12-29"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/ce/franquias-aprofundamento.test.js › CE-E18 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e gatilhos, continuidades e glossário",
+    "data": "2026-12-29"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/ce/franquias-aprofundamento.test.js › CE-E19 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e gatilhos, continuidades e glossário",
+    "data": "2026-12-29"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/ce/franquias-aprofundamento.test.js › CE-E20 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e gatilhos, continuidades e glossário",
+    "data": "2026-12-29"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/ce/franquias-aprofundamento.test.js › CE-E21 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e gatilhos, continuidades e glossário",
+    "data": "2026-12-29"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/ce/franquias-aprofundamento.test.js › CE-E22 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e gatilhos, continuidades e glossário",
+    "data": "2026-12-29"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/ce/franquias-aprofundamento.test.js › CE-E23 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e gatilhos, continuidades e glossário",
+    "data": "2026-12-29"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/ce/franquias-aprofundamento.test.js › CE-E24 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e gatilhos, continuidades e glossário",
+    "data": "2026-12-29"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/ce/franquias-aprofundamento.test.js › CE-E25 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e gatilhos, continuidades e glossário",
+    "data": "2026-12-29"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/ce/franquias-aprofundamento.test.js › CE-E26 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e gatilhos, continuidades e glossário",
+    "data": "2026-12-29"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/ce/franquias-aprofundamento.test.js › CE-E27 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e gatilhos, continuidades e glossário",
+    "data": "2026-12-29"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/ce/franquias-aprofundamento.test.js › CE-E28 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e gatilhos, continuidades e glossário",
+    "data": "2026-12-29"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/ce/franquias-aprofundamento.test.js › CE-E29 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e gatilhos, continuidades e glossário",
+    "data": "2026-12-29"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/ce/franquias-aprofundamento.test.js › CE-E30 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e gatilhos, continuidades e glossário",
+    "data": "2026-12-29"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/ce/franquias-aprofundamento.test.js › CE-E31 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e gatilhos, continuidades e glossário",
+    "data": "2026-12-29"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/ce/franquias-aprofundamento.test.js › CE-E32 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e gatilhos, continuidades e glossário",
+    "data": "2026-12-29"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/ce/franquias-aprofundamento.test.js › CE-E33 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e gatilhos, continuidades e glossário",
+    "data": "2026-12-29"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/ce/franquias-aprofundamento.test.js › CE-E34 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e gatilhos, continuidades e glossário",
+    "data": "2026-12-29"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/ce/franquias-aprofundamento.test.js › CE-E35 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e gatilhos, continuidades e glossário",
+    "data": "2026-12-29"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/ce/franquias-aprofundamento.test.js › CE-E36 cobertura de nível B: elenco nomeado das fontes, eventos por arco com causas e gatilhos, continuidades e glossário",
+    "data": "2026-12-29"
+   }
+  ]
+ },
+ {
+  "requisito": "REQ-CE-F",
+  "titulo": "Catálogos pedidos (P1)",
+  "tarefas": [
+   "CE-F01",
+   "CE-F02"
+  ],
+  "estados": [
+   "concluida",
+   "concluida"
+  ],
+  "evidencias": [
+   {
+    "tipo": "teste",
+    "ref": "tests/ce/catalogos.test.js › CE-F01 catálogo cobre as 46 entradas; nenhuma obra sem continuidade; cada exclusão com motivo",
+    "data": "2026-12-29"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/ce/catalogos.test.js › CE-F02 cada sistema com níveis ou tipos e fonte, ligado à regra fonte-do-poder",
+    "data": "2026-12-29"
+   }
+  ]
+ },
+ {
+  "requisito": "REQ-CE-G",
+  "titulo": "Crossover e geração com as franquias novas (P1)",
+  "tarefas": [
+   "CE-G01",
+   "CE-G02",
+   "CE-G03"
+  ],
+  "estados": [
+   "concluida",
+   "concluida",
+   "concluida"
+  ],
+  "evidencias": [
+   {
+    "tipo": "teste",
+    "ref": "tests/ce/crossover.test.js › CE-G01 todo par de franquias tem regra (converter, enfraquecer ou proibir) com motivo tirado das regras do mundo",
+    "data": "2026-12-29"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/ce/crossover.test.js › CE-G02 todas as franquias novas geram sem erro, respeitando os marcos do ponto de corte",
+    "data": "2026-12-29"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/ce/crossover.test.js › CE-G03 obra de demonstração gerada com as conversões explicadas",
+    "data": "2026-12-29"
+   }
+  ]
+ },
+ {
+  "requisito": "REQ-CE-H",
+  "titulo": "Verificação e entrega (P0)",
+  "tarefas": [
+   "CE-H01",
+   "CE-H02",
+   "CE-H03",
+   "CE-H04",
+   "CE-H05"
+  ],
+  "estados": [
+   "pendente",
+   "concluida",
+   "pendente",
+   "pendente",
+   "pendente"
+  ],
+  "evidencias": [
+   {
+    "tipo": "teste",
+    "ref": "tests/ce/encerramento.test.js › CE-H02 verificador sem contradição em todas as franquias",
+    "data": "2026-12-29"
+   }
+  ]
+ },
+ {
+  "requisito": "REQ-CE-CR-01",
+  "titulo": "As franquias novas da segunda lista, com todas as mídias e as regras do mundo",
+  "tarefas": [
+   "CE-D01",
+   "CE-D02",
+   "CE-D03",
+   "CE-D04",
+   "CE-D05",
+   "CE-D06",
+   "CE-D07",
+   "CE-D08",
+   "CE-D09",
+   "CE-D10",
+   "CE-D11",
+   "CE-D12",
+   "CE-D13",
+   "CE-D14",
+   "CE-D15",
+   "CE-D16",
+   "CE-D17",
+   "CE-D18",
+   "CE-D19",
+   "CE-D20",
+   "CE-D21",
+   "CE-D22",
+   "CE-D23",
+   "CE-D24",
+   "CE-D25",
+   "CE-D26",
+   "CE-D27",
+   "CE-D28",
+   "CE-D29",
+   "CE-D30",
+   "CE-D31",
+   "CE-D32",
+   "CE-D33",
+   "CE-D34",
+   "CE-D35",
+   "CE-D36"
+  ],
+  "estados": [
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida"
+  ],
+  "evidencias": [
+   {
+    "tipo": "teste",
+    "ref": "tests/ce/franquias-nucleo.test.js › CE-D01 cosmologia e origem; linha do tempo com todos os arcos; o elenco mínimo da fonte do grafo com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo",
+    "data": "2026-12-29"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/ce/franquias-nucleo.test.js › CE-D02 cosmologia e origem; linha do tempo com todos os arcos; o elenco mínimo da fonte do grafo com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo",
+    "data": "2026-12-29"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/ce/franquias-nucleo.test.js › CE-D03 cosmologia e origem; linha do tempo com todos os arcos; o elenco mínimo da fonte do grafo com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo",
+    "data": "2026-12-29"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/ce/franquias-nucleo.test.js › CE-D04 cosmologia e origem; linha do tempo com todos os arcos; o elenco mínimo da fonte do grafo com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo",
+    "data": "2026-12-29"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/ce/franquias-nucleo.test.js › CE-D05 cosmologia e origem; linha do tempo com todos os arcos; o elenco mínimo da fonte do grafo com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo",
+    "data": "2026-12-29"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/ce/franquias-nucleo.test.js › CE-D06 cosmologia e origem; linha do tempo com todos os arcos; o elenco mínimo da fonte do grafo com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo",
+    "data": "2026-12-29"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/ce/franquias-nucleo.test.js › CE-D07 cosmologia e origem; linha do tempo com todos os arcos; o elenco mínimo da fonte do grafo com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo",
+    "data": "2026-12-29"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/ce/franquias-nucleo.test.js › CE-D08 cosmologia e origem; linha do tempo com todos os arcos; o elenco mínimo da fonte do grafo com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo",
+    "data": "2026-12-29"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/ce/franquias-nucleo.test.js › CE-D09 cosmologia e origem; linha do tempo com todos os arcos; o elenco mínimo da fonte do grafo com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo",
+    "data": "2026-12-29"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/ce/franquias-nucleo.test.js › CE-D10 cosmologia e origem; linha do tempo com todos os arcos; o elenco mínimo da fonte do grafo com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo",
+    "data": "2026-12-29"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/ce/franquias-nucleo.test.js › CE-D11 cosmologia e origem; linha do tempo com todos os arcos; o elenco mínimo da fonte do grafo com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo",
+    "data": "2026-12-29"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/ce/franquias-nucleo.test.js › CE-D12 cosmologia e origem; linha do tempo com todos os arcos; o elenco mínimo da fonte do grafo com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo",
+    "data": "2026-12-29"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/ce/franquias-nucleo.test.js › CE-D13 cosmologia e origem; linha do tempo com todos os arcos; o elenco mínimo da fonte do grafo com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo",
+    "data": "2026-12-29"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/ce/franquias-nucleo.test.js › CE-D14 cosmologia e origem; linha do tempo com todos os arcos; o elenco mínimo da fonte do grafo com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo",
+    "data": "2026-12-29"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/ce/franquias-nucleo.test.js › CE-D15 cosmologia e origem; linha do tempo com todos os arcos; o elenco mínimo da fonte do grafo com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo",
+    "data": "2026-12-29"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/ce/franquias-nucleo.test.js › CE-D16 cosmologia e origem; linha do tempo com todos os arcos; o elenco mínimo da fonte do grafo com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo",
+    "data": "2026-12-29"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/ce/franquias-nucleo.test.js › CE-D17 cosmologia e origem; linha do tempo com todos os arcos; o elenco mínimo da fonte do grafo com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo",
+    "data": "2026-12-29"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/ce/franquias-nucleo.test.js › CE-D18 cosmologia e origem; linha do tempo com todos os arcos; o elenco mínimo da fonte do grafo com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo",
+    "data": "2026-12-29"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/ce/franquias-nucleo.test.js › CE-D19 cosmologia e origem; linha do tempo com todos os arcos; o elenco mínimo da fonte do grafo com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo",
+    "data": "2026-12-29"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/ce/franquias-nucleo.test.js › CE-D20 cosmologia e origem; linha do tempo com todos os arcos; o elenco mínimo da fonte do grafo com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo",
+    "data": "2026-12-29"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/ce/franquias-nucleo.test.js › CE-D21 cosmologia e origem; linha do tempo com todos os arcos; o elenco mínimo da fonte do grafo com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo",
+    "data": "2026-12-29"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/ce/franquias-nucleo.test.js › CE-D22 cosmologia e origem; linha do tempo com todos os arcos; o elenco mínimo da fonte do grafo com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo",
+    "data": "2026-12-29"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/ce/franquias-nucleo.test.js › CE-D23 cosmologia e origem; linha do tempo com todos os arcos; o elenco mínimo da fonte do grafo com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo",
+    "data": "2026-12-29"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/ce/franquias-nucleo.test.js › CE-D24 cosmologia e origem; linha do tempo com todos os arcos; o elenco mínimo da fonte do grafo com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo",
+    "data": "2026-12-29"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/ce/franquias-nucleo.test.js › CE-D25 cosmologia e origem; linha do tempo com todos os arcos; o elenco mínimo da fonte do grafo com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo",
+    "data": "2026-12-29"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/ce/franquias-nucleo.test.js › CE-D26 cosmologia e origem; linha do tempo com todos os arcos; o elenco mínimo da fonte do grafo com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo",
+    "data": "2026-12-29"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/ce/franquias-nucleo.test.js › CE-D27 cosmologia e origem; linha do tempo com todos os arcos; o elenco mínimo da fonte do grafo com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo",
+    "data": "2026-12-29"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/ce/franquias-nucleo.test.js › CE-D28 cosmologia e origem; linha do tempo com todos os arcos; o elenco mínimo da fonte do grafo com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo",
+    "data": "2026-12-29"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/ce/franquias-nucleo.test.js › CE-D29 cosmologia e origem; linha do tempo com todos os arcos; o elenco mínimo da fonte do grafo com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo",
+    "data": "2026-12-29"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/ce/franquias-nucleo.test.js › CE-D30 cosmologia e origem; linha do tempo com todos os arcos; o elenco mínimo da fonte do grafo com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo",
+    "data": "2026-12-29"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/ce/franquias-nucleo.test.js › CE-D31 cosmologia e origem; linha do tempo com todos os arcos; o elenco mínimo da fonte do grafo com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo",
+    "data": "2026-12-29"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/ce/franquias-nucleo.test.js › CE-D32 cosmologia e origem; linha do tempo com todos os arcos; o elenco mínimo da fonte do grafo com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo",
+    "data": "2026-12-29"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/ce/franquias-nucleo.test.js › CE-D33 cosmologia e origem; linha do tempo com todos os arcos; o elenco mínimo da fonte do grafo com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo",
+    "data": "2026-12-29"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/ce/franquias-nucleo.test.js › CE-D34 cosmologia e origem; linha do tempo com todos os arcos; o elenco mínimo da fonte do grafo com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo",
+    "data": "2026-12-29"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/ce/franquias-nucleo.test.js › CE-D35 cosmologia e origem; linha do tempo com todos os arcos; o elenco mínimo da fonte do grafo com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo",
+    "data": "2026-12-29"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/ce/franquias-nucleo.test.js › CE-D36 cosmologia e origem; linha do tempo com todos os arcos; o elenco mínimo da fonte do grafo com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo",
+    "data": "2026-12-29"
+   }
+  ]
+ },
+ {
+  "requisito": "REQ-CE-CR-02",
+  "titulo": "Triagem das 46 entradas: o que já estava na base, o que é a mesma franquia e o que fica fora, com motivo",
+  "tarefas": [
+   "CE-A01"
+  ],
+  "estados": [
+   "concluida"
+  ],
+  "evidencias": [
+   {
+    "tipo": "teste",
+    "ref": "tests/ce/fase-a.test.js › CE-A01 relatório de triagem gerado pelos dados, cobrindo as 46 entradas sem faltar nenhuma",
+    "data": "2026-12-29"
+   }
+  ]
+ },
+ {
+  "requisito": "REQ-CE-CR-03",
+  "titulo": "As franquias que já estavam na base revisadas: mídias, fontes e regras do mundo",
+  "tarefas": [
+   "CE-M01",
+   "CE-M02",
+   "CE-F01"
+  ],
+  "estados": [
+   "concluida",
+   "concluida",
+   "concluida"
+  ],
+  "evidencias": [
+   {
+    "tipo": "teste",
+    "ref": "tests/ce/revisao.test.js › CE-M01 toda obra conhecida registrada como continuidade com eventos ou sem divergência registrada; três ou mais fontes; nível R",
+    "data": "2026-12-29"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/ce/revisao.test.js › CE-M02 toda obra conhecida registrada como continuidade com eventos ou sem divergência registrada; três ou mais fontes; nível R",
+    "data": "2026-12-29"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/ce/catalogos.test.js › CE-F01 catálogo cobre as 46 entradas; nenhuma obra sem continuidade; cada exclusão com motivo",
+    "data": "2026-12-29"
+   }
+  ]
+ },
+ {
+  "requisito": "REQ-CE-CR-04",
+  "titulo": "Toda afirmação com fonte, auditada por revisores separados; nada sexualizado nas obras ecchi",
+  "tarefas": [
+   "CE-H01",
+   "CE-H05"
+  ],
+  "estados": [
+   "pendente",
+   "pendente"
+  ],
+  "evidencias": []
  }
 ]

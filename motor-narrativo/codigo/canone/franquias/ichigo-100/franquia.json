@@ -1,0 +1,104 @@
+{
+ "formato": 1,
+ "fontes": [
+  {
+   "id": "wp-ichigo-100",
+   "titulo": "Strawberry 100% — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Ichigo_100%25"
+  },
+  {
+   "id": "wp-ichigo-100-capitulos",
+   "titulo": "List of Strawberry 100% chapters — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/List_of_Strawberry_100%25_chapters"
+  },
+  {
+   "id": "mal-ichigo-100-personagens",
+   "titulo": "Hiroshi Sotomura e Yui Minamito — MyAnimeList",
+   "url": "https://myanimelist.net/character/27446"
+  },
+  {
+   "id": "imdb-ichigo-100-elenco",
+   "titulo": "Strawberry 100% (elenco) — IMDb",
+   "url": "https://pro.imdb.com/title/tt1165082"
+  }
+ ],
+ "obras": [
+  {
+   "id": "manga",
+   "titulo": "Ichigo 100% (mangá, 167 capítulos em 19 volumes)",
+   "tipo": "manga",
+   "anos": "2002–2005",
+   "cont": "manga"
+  },
+  {
+   "id": "anime",
+   "titulo": "Ichigo 100% (anime da Madhouse, 13 episódios)",
+   "tipo": "anime",
+   "anos": "2005",
+   "cont": "anime"
+  },
+  {
+   "id": "ovas",
+   "titulo": "OVAs de 2004 e 2005",
+   "tipo": "anime",
+   "anos": "2004–2005",
+   "cont": "anime"
+  },
+  {
+   "id": "jogo",
+   "titulo": "Strawberry 100%: Strawberry Diary (PlayStation 2)",
+   "tipo": "jogo",
+   "anos": "2005",
+   "cont": "jogo"
+  }
+ ],
+ "continuidades": [
+  {
+   "id": "manga",
+   "nome": "mangá",
+   "canonicidade": "principal"
+  },
+  {
+   "id": "anime",
+   "nome": "anime e OVAs",
+   "canonicidade": "secundaria",
+   "semDivergenciaRegistrada": {
+    "fonte": "wp-ichigo-100",
+    "nota": "a fonte só lista episódios e datas"
+   }
+  },
+  {
+   "id": "jogo",
+   "nome": "jogo",
+   "canonicidade": "secundaria",
+   "semDivergenciaRegistrada": {
+    "fonte": "wp-ichigo-100",
+    "nota": "a fonte só registra o lançamento"
+   }
+  }
+ ],
+ "generos": [
+  "comedia",
+  "romance"
+ ],
+ "tags": [
+  "escola",
+  "cinema",
+  "comedia-romantica"
+ ],
+ "id": "ichigo-100",
+ "nome": "Ichigo 100%",
+ "criadores": [
+  "Mizuki Kawashita"
+ ],
+ "referencias": {
+  "arcos": [
+   "A garota do terraço",
+   "O clube de cinema",
+   "A escolha"
+  ],
+  "fonte": "wp-ichigo-100-capitulos",
+  "personagensNomeados": 16,
+  "personagensNomeadosNota": "nomes da lista de capítulos, da Wikipedia, do MyAnimeList e do elenco do IMDb"
+ }
+}

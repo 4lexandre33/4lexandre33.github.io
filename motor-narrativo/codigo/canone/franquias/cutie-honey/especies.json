@@ -1,0 +1,28 @@
+{
+ "especies": [
+  {
+   "id": "humano",
+   "nome": "humano",
+   "fontes": [
+    "wp-cutie-honey",
+    "fandom-go-nagai-cutie-honey"
+   ]
+  },
+  {
+   "id": "androide",
+   "nome": "androide",
+   "fontes": [
+    "wp-cutie-honey",
+    "fandom-go-nagai-cutie-honey"
+   ]
+  },
+  {
+   "id": "monstro",
+   "nome": "monstro da Panther Claw",
+   "fontes": [
+    "wp-cutie-honey",
+    "fandom-go-nagai-cutie-honey"
+   ]
+  }
+ ]
+}

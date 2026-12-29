@@ -1,0 +1,88 @@
+{
+ "formato": 1,
+ "fontes": [
+  {
+   "id": "wp-hajimete-no-gal",
+   "titulo": "My First Girlfriend Is a Gal — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/My_First_Girlfriend_Is_a_Gal"
+  },
+  {
+   "id": "mal-hajimete-no-gal",
+   "titulo": "Hajimete no Gal — MyAnimeList",
+   "url": "https://myanimelist.net/anime/34403"
+  },
+  {
+   "id": "ann-hajimete-no-gal",
+   "titulo": "Hajimete no Gal (manga) — Anime News Network",
+   "url": "https://www.animenewsnetwork.com/encyclopedia/manga.php?id=19016"
+  },
+  {
+   "id": "mangaupdates-hajimete-no-gal",
+   "titulo": "Hajimete no Gal — MangaUpdates",
+   "url": "https://mangaupdates.com/series/a5l2amy/hajimete-no-gal"
+  }
+ ],
+ "obras": [
+  {
+   "id": "manga",
+   "titulo": "Hajimete no Gal (mangá, inclui JD-hen)",
+   "tipo": "manga",
+   "anos": "2015–",
+   "cont": "manga"
+  },
+  {
+   "id": "anime",
+   "titulo": "My First Girlfriend Is a Gal (anime, 10 episódios)",
+   "tipo": "anime",
+   "anos": "2017",
+   "cont": "anime"
+  },
+  {
+   "id": "ova",
+   "titulo": "Hajimete no Bunkasai (OVA)",
+   "tipo": "ova",
+   "anos": "2017",
+   "cont": "anime"
+  }
+ ],
+ "continuidades": [
+  {
+   "id": "manga",
+   "nome": "mangá",
+   "canonicidade": "principal"
+  },
+  {
+   "id": "anime",
+   "nome": "anime e OVA",
+   "canonicidade": "divergente",
+   "divergeDe": "manga",
+   "eventos": [
+    "ev-confissao"
+   ],
+   "nota": "o anime tem final próprio, mais leve que o mangá"
+  }
+ ],
+ "generos": [
+  "comedia",
+  "romance"
+ ],
+ "tags": [
+  "escolar",
+  "gal",
+  "ecchi"
+ ],
+ "id": "hajimete-no-gal",
+ "nome": "Hajimete no Gal",
+ "criadores": [
+  "Meguru Ueno"
+ ],
+ "referencias": {
+  "arcos": [
+   "O primeiro namoro",
+   "As rivais"
+  ],
+  "fonte": "wp-hajimete-no-gal",
+  "personagensNomeados": 6,
+  "personagensNomeadosNota": "Wikipedia e MyAnimeList"
+ }
+}

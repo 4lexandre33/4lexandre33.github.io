@@ -1,0 +1,39 @@
+{
+ "lugares": [
+  {
+   "id": "templo-xao",
+   "nome": "o templo Xao",
+   "fontes": [
+    "wp-wulong"
+   ]
+  },
+  {
+   "id": "dojo-mao",
+   "nome": "o dojô da família Mao",
+   "fontes": [
+    "wp-wulong"
+   ]
+  },
+  {
+   "id": "arena",
+   "nome": "a arena de luta",
+   "fontes": [
+    "wp-wulong"
+   ]
+  },
+  {
+   "id": "cidade",
+   "nome": "a cidade",
+   "fontes": [
+    "wp-wulong"
+   ]
+  },
+  {
+   "id": "campo-treino",
+   "nome": "o campo de treino",
+   "fontes": [
+    "wp-wulong"
+   ]
+  }
+ ]
+}

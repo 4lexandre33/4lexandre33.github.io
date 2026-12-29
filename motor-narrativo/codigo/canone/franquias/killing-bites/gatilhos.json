@@ -1,0 +1,91 @@
+{
+ "gatilhos": [
+  {
+   "id": "killing-bites:vitima-que-e-fera",
+   "nivel": 3,
+   "universo": "killing-bites",
+   "nome": "a vítima que é a fera",
+   "def": "os sequestradores descobrem que a vítima é uma fera",
+   "pais": [
+    "sequestro",
+    "monstro-com-forma-humana"
+   ],
+   "exemplos": [
+    "ev-sequestro"
+   ],
+   "fontes": [
+    "wp-killing-bites"
+   ]
+  },
+  {
+   "id": "killing-bites:investidor-forcado",
+   "nivel": 3,
+   "universo": "killing-bites",
+   "nome": "o investidor forçado",
+   "def": "o rapaz comum vira o patrocinador de uma lutadora para salvar a pele",
+   "pais": [
+    "pacto-de-vinculo",
+    "jogo-mortal-anunciado"
+   ],
+   "exemplos": [
+    "ev-aposta",
+    "ev-protecao"
+   ],
+   "fontes": [
+    "wp-killing-bites"
+   ]
+  },
+  {
+   "id": "killing-bites:torneio-dos-conglomerados",
+   "nivel": 3,
+   "universo": "killing-bites",
+   "nome": "o torneio dos conglomerados",
+   "def": "conglomerados decidem o domínio da economia por lutas até a morte",
+   "pais": [
+    "torneio",
+    "clas-inimigos"
+   ],
+   "exemplos": [
+    "ev-zaibatsu",
+    "ev-torneio"
+   ],
+   "fontes": [
+    "wp-killing-bites"
+   ]
+  },
+  {
+   "id": "killing-bites:ordem-de-matar",
+   "nivel": 3,
+   "universo": "killing-bites",
+   "nome": "a ordem de matar",
+   "def": "a lutadora recebe ordem de matar quem passou a proteger",
+   "pais": [
+    "ordem-imoral",
+    "dever-contra-desejo"
+   ],
+   "exemplos": [
+    "ev-ordem"
+   ],
+   "fontes": [
+    "wp-killing-bites"
+   ]
+  },
+  {
+   "id": "killing-bites:estudo-do-inimigo",
+   "nivel": 3,
+   "universo": "killing-bites",
+   "nome": "o estudo do inimigo",
+   "def": "o rival estudou o bicho da heroína para vencê-la",
+   "pais": [
+    "rival-mais-forte",
+    "armadilha"
+   ],
+   "exemplos": [
+    "ev-kaede"
+   ],
+   "fontes": [
+    "wp-killing-bites"
+   ]
+  }
+ ]
+}

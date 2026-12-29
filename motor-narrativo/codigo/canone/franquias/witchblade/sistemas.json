@@ -1,0 +1,28 @@
+{
+ "sistemas": [
+  {
+   "id": "witchblade",
+   "nome": "a Witchblade e suas cópias",
+   "recurso": "artefato",
+   "regras": [
+    "a Witchblade se une a uma portadora e lhe dá uma armadura de combate",
+    "a NSWF fabrica Cloneblades, cópias artificiais usadas por Neogenes",
+    "a Douji fabrica I-Weapons, armas autônomas feitas de cadáveres"
+   ],
+   "limites": [
+    "o poder da Witchblade consome o corpo de Masane"
+   ],
+   "niveis": [
+    "Witchblade",
+    "Cloneblade",
+    "I-Weapon",
+    "Ultimateblade"
+   ],
+   "fontes": [
+    "wp-witchblade-2006",
+    "wp-witchblade-quadrinho",
+    "tvtropes-witchblade-anime"
+   ]
+  }
+ ]
+}

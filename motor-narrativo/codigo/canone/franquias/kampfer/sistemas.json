@@ -1,0 +1,27 @@
+{
+ "sistemas": [
+  {
+   "id": "kampfer-sistema",
+   "nome": "Kämpfer e braceletes",
+   "recurso": "magia",
+   "regras": [
+    "a cor do bracelete define a facção: Vermelha ou Azul",
+    "há os tipos Zauber (magia), Gewehr (arma de fogo) e Schwert (lâmina)",
+    "quem não quer lutar forma as Brancas"
+   ],
+   "limites": [
+    "as escolhidas devem lutar até a morte, segundo os mensageiros"
+   ],
+   "niveis": [
+    "Zauber",
+    "Gewehr",
+    "Schwert",
+    "Branca"
+   ],
+   "fontes": [
+    "wp-kampfer",
+    "tvtropes-kampfer"
+   ]
+  }
+ ]
+}

@@ -2,6 +2,24 @@
  "formato": 1,
  "descricao": "para cada franquia: se há mangá conhecido e onde ele está registrado; gerado por tools/canone/gerar-mangas-cb.py",
  "franquias": {
+  "1-2-paradise": {
+   "temManga": true,
+   "continuidades": [
+    "manga"
+   ],
+   "fonte": "lote da franquia"
+  },
+  "aika": {
+   "temManga": false,
+   "nota": "nenhum mangá encontrado nas fontes consultadas"
+  },
+  "air-gear": {
+   "temManga": true,
+   "continuidades": [
+    "manga"
+   ],
+   "fonte": "lote da franquia"
+  },
   "akame-ga-kill": {
    "temManga": true,
    "continuidades": [
@@ -40,6 +58,10 @@
    ],
    "fonte": "lote da franquia"
   },
+  "bikini-warriors": {
+   "temManga": false,
+   "nota": "nenhum mangá encontrado nas fontes consultadas"
+  },
   "black-cat": {
    "temManga": true,
    "continuidades": [
@@ -73,6 +95,10 @@
    ],
    "fonte": "lote da franquia"
   },
+  "burn-up": {
+   "temManga": false,
+   "nota": "nenhum mangá encontrado nas fontes consultadas"
+  },
   "cardcaptor-sakura": {
    "temManga": true,
    "continuidades": [
@@ -99,6 +125,13 @@
    "continuidades": [
     "manga-nanten",
     "manga-shooting-star"
+   ],
+   "fonte": "lote da franquia"
+  },
+  "cutie-honey": {
+   "temManga": true,
+   "continuidades": [
+    "manga"
    ],
    "fonte": "lote da franquia"
   },
@@ -166,6 +199,13 @@
    ],
    "fonte": "lote da franquia"
   },
+  "eiyuu-kyoushitsu": {
+   "temManga": true,
+   "continuidades": [
+    "ln"
+   ],
+   "fonte": "lote da franquia"
+  },
   "evangelion": {
    "temManga": true,
    "continuidades": [
@@ -212,9 +252,31 @@
    ],
    "fonte": "lote da franquia"
   },
+  "golden-boy": {
+   "temManga": true,
+   "continuidades": [
+    "manga",
+    "sequencia"
+   ],
+   "fonte": "lote da franquia"
+  },
   "guilty-gear": {
    "temManga": false,
    "nota": "nenhum mangá encontrado nas fontes consultadas"
+  },
+  "hajimete-no-gal": {
+   "temManga": true,
+   "continuidades": [
+    "manga"
+   ],
+   "fonte": "lote da franquia"
+  },
+  "hantsu-x-trash": {
+   "temManga": true,
+   "continuidades": [
+    "manga"
+   ],
+   "fonte": "lote da franquia"
   },
   "harry-potter": {
    "temManga": false,
@@ -227,6 +289,13 @@
    ],
    "fonte": "lote da franquia"
   },
+  "high-school-dxd": {
+   "temManga": true,
+   "continuidades": [
+    "anime"
+   ],
+   "fonte": "lote da franquia"
+  },
   "highschool-of-the-dead": {
    "temManga": true,
    "continuidades": [
@@ -234,7 +303,32 @@
    ],
    "fonte": "lote da franquia"
   },
+  "hundred": {
+   "temManga": true,
+   "continuidades": [
+    "ln"
+   ],
+   "fonte": "lote da franquia"
+  },
   "hunter-x-hunter": {
+   "temManga": true,
+   "continuidades": [
+    "manga"
+   ],
+   "fonte": "lote da franquia"
+  },
+  "hyakka-ryouran": {
+   "temManga": false,
+   "nota": "nenhum mangá encontrado nas fontes consultadas"
+  },
+  "ichigo-100": {
+   "temManga": true,
+   "continuidades": [
+    "manga"
+   ],
+   "fonte": "lote da franquia"
+  },
+  "ikkitousen": {
    "temManga": true,
    "continuidades": [
     "manga"
@@ -257,6 +351,13 @@
    "fonte": "lote da franquia"
   },
   "jujutsu-kaisen": {
+   "temManga": true,
+   "continuidades": [
+    "manga"
+   ],
+   "fonte": "lote da franquia"
+  },
+  "kakutou-bijin-wulong": {
    "temManga": true,
    "continuidades": [
     "manga"
@@ -451,12 +552,40 @@
    "temManga": false,
    "nota": "nenhum mangá encontrado nas fontes consultadas"
   },
+  "kampfer": {
+   "temManga": true,
+   "continuidades": [
+    "manga"
+   ],
+   "fonte": "lote da franquia"
+  },
+  "keijo": {
+   "temManga": true,
+   "continuidades": [
+    "manga"
+   ],
+   "fonte": "lote da franquia"
+  },
+  "kekkon-yubiwa-monogatari": {
+   "temManga": true,
+   "continuidades": [
+    "manga"
+   ],
+   "fonte": "lote da franquia"
+  },
   "kenichi": {
    "temManga": true,
    "continuidades": [
     "manga",
     "tatakae",
     "tatsujin"
+   ],
+   "fonte": "lote da franquia"
+  },
+  "killing-bites": {
+   "temManga": true,
+   "continuidades": [
+    "manga"
    ],
    "fonte": "lote da franquia"
   },
@@ -475,7 +604,28 @@
    "temManga": false,
    "nota": "a obra tem adaptação em quadrinhos chinesa (manhua), não mangá"
   },
+  "love-hina": {
+   "temManga": true,
+   "continuidades": [
+    "manga"
+   ],
+   "fonte": "lote da franquia"
+  },
   "magi": {
+   "temManga": true,
+   "continuidades": [
+    "manga"
+   ],
+   "fonte": "lote da franquia"
+  },
+  "maken-ki": {
+   "temManga": true,
+   "continuidades": [
+    "manga"
+   ],
+   "fonte": "lote da franquia"
+  },
+  "manyuu-hikenchou": {
    "temManga": true,
    "continuidades": [
     "manga"
@@ -517,6 +667,27 @@
    ],
    "fonte": "lote da franquia"
   },
+  "monogatari": {
+   "temManga": true,
+   "continuidades": [
+    "anime"
+   ],
+   "fonte": "lote da franquia"
+  },
+  "monster-musume": {
+   "temManga": true,
+   "continuidades": [
+    "manga"
+   ],
+   "fonte": "lote da franquia"
+  },
+  "mouse": {
+   "temManga": true,
+   "continuidades": [
+    "manga"
+   ],
+   "fonte": "lote da franquia"
+  },
   "mushoku-tensei": {
    "temManga": true,
    "continuidades": [
@@ -535,6 +706,13 @@
    "temManga": true,
    "continuidades": [
     "manga"
+   ],
+   "fonte": "lote da franquia"
+  },
+  "nanoha": {
+   "temManga": true,
+   "continuidades": [
+    "posteriores"
    ],
    "fonte": "lote da franquia"
   },
@@ -581,10 +759,24 @@
    ],
    "fonte": "wp-overlord-novel"
   },
+  "plunderer": {
+   "temManga": true,
+   "continuidades": [
+    "manga"
+   ],
+   "fonte": "lote da franquia"
+  },
   "pokemon": {
    "temManga": true,
    "continuidades": [
     "adventures"
+   ],
+   "fonte": "lote da franquia"
+  },
+  "princess-lover": {
+   "temManga": true,
+   "continuidades": [
+    "jogo"
    ],
    "fonte": "lote da franquia"
   },
@@ -594,6 +786,10 @@
     "manga"
    ],
    "fonte": "lote da franquia"
+  },
+  "queens-blade": {
+   "temManga": false,
+   "nota": "nenhum mangá encontrado nas fontes consultadas"
   },
   "rosario-vampire": {
    "temManga": true,
@@ -623,10 +819,29 @@
    ],
    "fonte": "lote da franquia"
   },
+  "shinmai-maou-no-testament": {
+   "temManga": false,
+   "nota": "nenhum mangá encontrado nas fontes consultadas"
+  },
+  "shokugeki-no-souma": {
+   "temManga": true,
+   "continuidades": [
+    "manga",
+    "spinoffs"
+   ],
+   "fonte": "lote da franquia"
+  },
   "solo-leveling": {
    "temManga": true,
    "continuidades": [
     "webtoon"
+   ],
+   "fonte": "lote da franquia"
+  },
+  "sora-no-otoshimono": {
+   "temManga": true,
+   "continuidades": [
+    "manga"
    ],
    "fonte": "lote da franquia"
   },
@@ -642,6 +857,13 @@
    "continuidades": [
     "manga-kanzaki",
     "manga-nakahira"
+   ],
+   "fonte": "lote da franquia"
+  },
+  "tenjou-tenge": {
+   "temManga": true,
+   "continuidades": [
+    "manga"
    ],
    "fonte": "lote da franquia"
   },
@@ -663,6 +885,20 @@
    "temManga": true,
    "continuidades": [
     "manga"
+   ],
+   "fonte": "lote da franquia"
+  },
+  "triage-x": {
+   "temManga": true,
+   "continuidades": [
+    "manga"
+   ],
+   "fonte": "lote da franquia"
+  },
+  "witchblade": {
+   "temManga": true,
+   "continuidades": [
+    "takeru"
    ],
    "fonte": "lote da franquia"
   },

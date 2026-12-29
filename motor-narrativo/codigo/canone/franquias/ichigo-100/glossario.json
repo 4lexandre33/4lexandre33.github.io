@@ -1,0 +1,274 @@
+{
+ "termos": [
+  {
+   "id": "clube-t",
+   "termo": "clube de cinema",
+   "original": "film club",
+   "def": "o clube de Junpei",
+   "fontes": [
+    "wp-ichigo-100-capitulos"
+   ]
+  },
+  {
+   "id": "festival",
+   "termo": "festival escolar",
+   "original": "school festival",
+   "def": "onde o clube exibe um filme por ano",
+   "fontes": [
+    "wp-ichigo-100"
+   ]
+  },
+  {
+   "id": "terraco-t",
+   "termo": "terraço",
+   "original": "rooftop",
+   "def": "onde Junpei vê a garota misteriosa",
+   "fontes": [
+    "wp-ichigo-100"
+   ]
+  },
+  {
+   "id": "izumizaka-t",
+   "termo": "Izumizaka",
+   "original": "Izumizaka High",
+   "def": "o colégio de Junpei",
+   "fontes": [
+    "wp-ichigo-100"
+   ]
+  },
+  {
+   "id": "oumi-t",
+   "termo": "Oumi",
+   "original": "Oumi Academy",
+   "def": "a escola de Tsukasa",
+   "fontes": [
+    "wp-ichigo-100"
+   ]
+  },
+  {
+   "id": "naoki",
+   "termo": "Prêmio Naoki",
+   "original": "Naoki Prize",
+   "def": "o prêmio que Aya ganha",
+   "fontes": [
+    "wp-ichigo-100"
+   ]
+  },
+  {
+   "id": "confeitaria-t",
+   "termo": "confeitaria",
+   "original": "pastry-making",
+   "def": "o que Tsukasa vai estudar",
+   "fontes": [
+    "wp-ichigo-100"
+   ]
+  },
+  {
+   "id": "paris-t",
+   "termo": "Paris",
+   "original": "Paris",
+   "def": "onde Tsukasa estuda",
+   "fontes": [
+    "wp-ichigo-100"
+   ]
+  },
+  {
+   "id": "roteiro",
+   "termo": "roteiro",
+   "original": "script",
+   "def": "o que Aya escreve para o clube",
+   "fontes": [
+    "wp-ichigo-100"
+   ]
+  },
+  {
+   "id": "camera",
+   "termo": "câmera",
+   "original": "camcorder",
+   "def": "a câmera que quebra quando Junpei conhece Satsuki",
+   "fontes": [
+    "wp-ichigo-100-capitulos"
+   ]
+  },
+  {
+   "id": "exame-t",
+   "termo": "exame de admissão",
+   "original": "entrance exam",
+   "def": "a prova para Izumizaka",
+   "fontes": [
+    "wp-ichigo-100-capitulos"
+   ]
+  },
+  {
+   "id": "cursinho-t",
+   "termo": "curso depois da escola",
+   "original": "after-school program",
+   "def": "onde Junpei conhece Kozue",
+   "fontes": [
+    "wp-ichigo-100-capitulos"
+   ]
+  },
+  {
+   "id": "noivado-t",
+   "termo": "noivado falso",
+   "original": "false engagement",
+   "def": "a história inventada sobre Tsukasa",
+   "fontes": [
+    "wp-ichigo-100-capitulos"
+   ]
+  },
+  {
+   "id": "valentine",
+   "termo": "chocolate de Valentine",
+   "original": "Valentine's chocolate",
+   "def": "a confusão que reaproxima Junpei e Satsuki",
+   "fontes": [
+    "wp-ichigo-100-capitulos"
+   ]
+  },
+  {
+   "id": "papai-noel",
+   "termo": "campanha de Papai Noel",
+   "original": "Santa fundraiser",
+   "def": "a arrecadação do clube",
+   "fontes": [
+    "wp-ichigo-100-capitulos"
+   ]
+  },
+  {
+   "id": "kyoto-t",
+   "termo": "viagem a Kyoto",
+   "original": "school trip",
+   "def": "onde Aya se perde",
+   "fontes": [
+    "wp-ichigo-100-capitulos"
+   ]
+  },
+  {
+   "id": "jump",
+   "termo": "Weekly Shōnen Jump",
+   "original": "Weekly Shōnen Jump",
+   "def": "a revista do mangá",
+   "fontes": [
+    "wp-ichigo-100"
+   ]
+  },
+  {
+   "id": "madhouse",
+   "termo": "Madhouse",
+   "original": "Madhouse",
+   "def": "o estúdio do anime",
+   "fontes": [
+    "wp-ichigo-100"
+   ]
+  },
+  {
+   "id": "ova",
+   "termo": "OVA",
+   "original": "OVA",
+   "def": "episódios lançados em vídeo",
+   "fontes": [
+    "wp-ichigo-100"
+   ]
+  },
+  {
+   "id": "diary",
+   "termo": "Strawberry Diary",
+   "original": "Strawberry 100%: Strawberry Diary",
+   "def": "o jogo de PlayStation 2",
+   "fontes": [
+    "wp-ichigo-100"
+   ]
+  },
+  {
+   "id": "viz",
+   "termo": "Viz Media",
+   "original": "Viz Media",
+   "def": "a editora americana",
+   "fontes": [
+    "wp-ichigo-100"
+   ]
+  },
+  {
+   "id": "strawberry",
+   "termo": "Strawberry 100%",
+   "original": "Strawberry 100%",
+   "def": "o título em inglês",
+   "fontes": [
+    "wp-ichigo-100"
+   ]
+  },
+  {
+   "id": "diretor",
+   "termo": "diretor de cinema",
+   "original": "film director",
+   "def": "o sonho de Junpei",
+   "fontes": [
+    "wp-ichigo-100"
+   ]
+  },
+  {
+   "id": "romancista",
+   "termo": "romancista",
+   "original": "novelist",
+   "def": "a profissão de Aya",
+   "fontes": [
+    "wp-ichigo-100"
+   ]
+  },
+  {
+   "id": "restaurante-t",
+   "termo": "restaurante",
+   "original": "restaurant",
+   "def": "o negócio de Satsuki",
+   "fontes": [
+    "wp-ichigo-100"
+   ]
+  },
+  {
+   "id": "estudio",
+   "termo": "estúdio",
+   "original": "studio job",
+   "def": "onde Junpei trabalha no fim",
+   "fontes": [
+    "wp-ichigo-100"
+   ]
+  },
+  {
+   "id": "premio",
+   "termo": "prêmio",
+   "original": "award",
+   "def": "o que Junpei ganha",
+   "fontes": [
+    "wp-ichigo-100"
+   ]
+  },
+  {
+   "id": "tempestade",
+   "termo": "tempestade",
+   "original": "storm",
+   "def": "quando Junpei e Aya ficam presos num depósito",
+   "fontes": [
+    "wp-ichigo-100-capitulos"
+   ]
+  },
+  {
+   "id": "sotomura-t",
+   "termo": "conselheiro",
+   "original": "sounding board",
+   "def": "o papel de Sotomura",
+   "fontes": [
+    "mal-ichigo-100-personagens"
+   ]
+  },
+  {
+   "id": "elenco",
+   "termo": "elenco de vozes",
+   "original": "voice cast",
+   "def": "os dubladores do anime",
+   "fontes": [
+    "imdb-ichigo-100-elenco"
+   ]
+  }
+ ]
+}

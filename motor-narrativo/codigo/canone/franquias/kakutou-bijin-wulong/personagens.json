@@ -1,0 +1,150 @@
+{
+ "personagens": [
+  {
+   "id": "lan",
+   "nome": "Mao Lan",
+   "papel": "protagonista",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "mao"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "estilo Mao Juhe",
+     "sistema": "estilo-mao"
+    },
+    {
+     "nome": "Fajing",
+     "sistema": "estilo-mao"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "ann-wulong",
+    "wp-wulong"
+   ],
+   "tracos": [
+    "garota que domina a arte da família apesar da aparência"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "rin-shen",
+   "nome": "Rin Shen",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "mao"
+    },
+    {
+     "org": "xao"
+    }
+   ],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "irmã",
+     "id": "lan"
+    },
+    {
+     "rel": "meia-irmã",
+     "id": "chun-yan"
+    }
+   ],
+   "fontes": [
+    "wp-wulong"
+   ],
+   "tracos": [
+    "irmã mais nova de Lan; foge do templo Xao para aprender com Lan e vencer Chun Yan"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "chun-yan",
+   "nome": "Chun Yan",
+   "papel": "rival",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "xao"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "estilo Mao",
+     "sistema": "estilo-mao"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-wulong"
+   ],
+   "tracos": [
+    "meia-irmã de Rin Shen, que usa como saco de pancadas; treinada em segredo no estilo Mao"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "gangli",
+   "nome": "Gangli",
+   "papel": "antagonista",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-wulong"
+   ],
+   "tracos": [
+    "antigo aluno de Mao Hun que ensina Chun Yan"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "mao-hun",
+   "nome": "Mao Hun",
+   "papel": "mentor",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "mao"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-wulong"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "li-zang",
+   "nome": "Li Zang",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "ann-wulong"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "sachi",
+   "nome": "Sachi",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "ann-wulong"
+   ],
+   "genero": "f"
+  }
+ ]
+}

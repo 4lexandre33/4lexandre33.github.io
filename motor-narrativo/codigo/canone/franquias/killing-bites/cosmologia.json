@@ -1,0 +1,56 @@
+{
+ "eras": [
+  {
+   "id": "era-zaibatsu",
+   "nome": "Os quatro zaibatsu",
+   "ancora": "antes-da-obra",
+   "ordem": 1,
+   "descricao": "quatro conglomerados que dominam a economia do Japão disputam o poder por meio de lutadores híbridos",
+   "fontes": [
+    "thetvdb-killing-bites"
+   ]
+  },
+  {
+   "id": "era-killing-bites",
+   "nome": "O torneio",
+   "ancora": "obra",
+   "ordem": 2,
+   "descricao": "Yuuya entra no mundo das lutas chamadas Killing Bites ao lado de Hitomi",
+   "fontes": [
+    "wp-killing-bites",
+    "thetvdb-killing-bites"
+   ]
+  },
+  {
+   "id": "era-bye",
+   "nome": "Killing Bites: Bye",
+   "ancora": "obra",
+   "ordem": 3,
+   "descricao": "depois que as lutas se tornam públicas, a história salta e passa a seguir Pure Inui",
+   "fontes": [
+    "tvtropes-killing-bites"
+   ]
+  }
+ ],
+ "planos": [
+  {
+   "id": "japao",
+   "nome": "Japão de hoje",
+   "descricao": "onde os zaibatsu promovem lutas secretas",
+   "fontes": [
+    "thetvdb-killing-bites"
+   ]
+  }
+ ],
+ "leis": [
+  {
+   "id": "lei-brute",
+   "nome": "os Brutes",
+   "descricao": "Brutes são híbridos com cérebro humano e presas de bicho; lutam até a morte como representantes dos zaibatsu",
+   "fontes": [
+    "thetvdb-killing-bites",
+    "wp-killing-bites"
+   ]
+  }
+ ]
+}

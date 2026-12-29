@@ -1,0 +1,28 @@
+{
+ "sistemas": [
+  {
+   "id": "aberracoes",
+   "nome": "aberrações e especialistas",
+   "recurso": "folclore",
+   "regras": [
+    "cada heroína é afetada por uma aberração ligada a um bicho ou espírito",
+    "especialistas como Meme Oshino ensinam a pessoa a se salvar sozinha",
+    "o vampirismo de Koyomi oscila conforme o sangue que Shinobu toma dele"
+   ],
+   "limites": [
+    "a fonte não traz regras gerais; cada caso tem a sua"
+   ],
+   "niveis": [
+    "especialista",
+    "vigarista",
+    "caçador de vampiros",
+    "aberração"
+   ],
+   "fontes": [
+    "wp-monogatari",
+    "wp-monogatari-personagens",
+    "tvtropes-monogatari"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,38 @@
+{
+ "arcos": [
+  {
+   "id": "arco-academia",
+   "nome": "A nova vida na academia",
+   "ordem": 1,
+   "obra": "anime",
+   "eventos": [
+    "ev-adocao",
+    "ev-charlotte",
+    "ev-esgrima",
+    "ev-seika",
+    "ev-clube"
+   ],
+   "fontes": [
+    "wp-princess-lover",
+    "tvmaze-princess-lover"
+   ]
+  },
+  {
+   "id": "arco-crise",
+   "nome": "A crise do Grupo Arima",
+   "ordem": 2,
+   "obra": "anime",
+   "eventos": [
+    "ev-hills",
+    "ev-perda",
+    "ev-cavalaria",
+    "ev-noivo",
+    "ev-princess-lover"
+   ],
+   "fontes": [
+    "wp-princess-lover",
+    "tvmaze-princess-lover"
+   ]
+  }
+ ]
+}

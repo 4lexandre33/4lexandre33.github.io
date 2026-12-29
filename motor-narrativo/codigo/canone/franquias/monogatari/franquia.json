@@ -1,0 +1,109 @@
+{
+ "formato": 1,
+ "fontes": [
+  {
+   "id": "wp-monogatari",
+   "titulo": "Monogatari (series) — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Monogatari_(series)"
+  },
+  {
+   "id": "wp-monogatari-personagens",
+   "titulo": "List of Monogatari characters — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/List_of_Monogatari_characters"
+  },
+  {
+   "id": "wp-monogatari-romances",
+   "titulo": "List of Monogatari novels — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/List_of_Monogatari_novels"
+  },
+  {
+   "id": "tvtropes-monogatari",
+   "titulo": "Monogatari Series — TV Tropes / Tropedia",
+   "url": "https://tropedia.fandom.com/wiki/Monogatari_Series"
+  },
+  {
+   "id": "fandom-monogatari",
+   "titulo": "Koyomi Araragi — Monogatari Wiki",
+   "url": "https://bakemonogatari.fandom.com/wiki/File:Hanekawa_fam.png"
+  }
+ ],
+ "obras": [
+  {
+   "id": "romances",
+   "titulo": "Monogatari (romances, de Bakemonogatari a Shinomonogatari)",
+   "tipo": "light-novel",
+   "anos": "2006–",
+   "cont": "romances"
+  },
+  {
+   "id": "neko-kuro",
+   "titulo": "Nekomonogatari (Kuro)",
+   "tipo": "light-novel",
+   "anos": "2010",
+   "cont": "romances"
+  },
+  {
+   "id": "anime",
+   "titulo": "Bakemonogatari, Nisemonogatari, Nekomonogatari: Kuro e seguintes (anime da Shaft)",
+   "tipo": "anime",
+   "anos": "2009–2024",
+   "cont": "anime"
+  },
+  {
+   "id": "kizu-filmes",
+   "titulo": "Kizumonogatari (três filmes)",
+   "tipo": "filme",
+   "anos": "2016–2017",
+   "cont": "anime"
+  },
+  {
+   "id": "manga",
+   "titulo": "Bakemonogatari (mangá)",
+   "tipo": "manga",
+   "anos": "2018–2023",
+   "cont": "anime"
+  }
+ ],
+ "continuidades": [
+  {
+   "id": "romances",
+   "nome": "romances",
+   "canonicidade": "principal"
+  },
+  {
+   "id": "anime",
+   "nome": "anime, filmes e mangá",
+   "canonicidade": "secundaria",
+   "semDivergenciaRegistrada": {
+    "fonte": "wp-monogatari",
+    "nota": "adapta os romances em outra ordem de lançamento"
+   }
+  }
+ ],
+ "generos": [
+  "sobrenatural",
+  "misterio",
+  "romance"
+ ],
+ "tags": [
+  "aberracoes",
+  "vampiros",
+  "folclore"
+ ],
+ "id": "monogatari",
+ "nome": "Monogatari",
+ "criadores": [
+  "Nisio Isin"
+ ],
+ "referencias": {
+  "arcos": [
+   "Kizumonogatari",
+   "Tsubasa Family",
+   "Bakemonogatari",
+   "Do Nadeko Medusa ao fim"
+  ],
+  "fonte": "wp-monogatari-personagens",
+  "personagensNomeados": 25,
+  "personagensNomeadosNota": "Wikipedia e TV Tropes"
+ }
+}

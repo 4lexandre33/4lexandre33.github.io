@@ -1,0 +1,268 @@
+{
+ "eventos": [
+  {
+   "id": "ev-selo",
+   "titulo": "2.000 anos antes, Yabiko mata Yamato Takeru com o Blood Pointer e cria uma barreira em Amonhara que protege Himegami",
+   "ordem": 1,
+   "era": "era-yamato",
+   "participantes": [
+    "yabiko",
+    "yamato",
+    "himegami"
+   ],
+   "causas": [],
+   "gatilhos": [
+    "maldicao",
+    "poder-selado-dentro"
+   ],
+   "muda": [],
+   "fontes": [
+    "tvtropes-maken-ki"
+   ],
+   "lugar": "amonhara"
+  },
+  {
+   "id": "ev-entrada",
+   "titulo": "Takeru entra em Tenbi e reencontra Haruko depois de três anos",
+   "ordem": 10,
+   "era": "era-tenbi",
+   "participantes": [
+    "takeru",
+    "haruko"
+   ],
+   "causas": [
+    "ev-selo"
+   ],
+   "gatilhos": [
+    "convite-para-escola",
+    "reencontro"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-maken-ki",
+    "anibase-maken-ki"
+   ],
+   "arco": "arco-tenbi",
+   "lugar": "tenbi"
+  },
+  {
+   "id": "ev-duelo",
+   "titulo": "Takeru é escolhido para duelar com Kodama, mas Inaho interrompe dizendo ser noiva dele",
+   "ordem": 11,
+   "era": "era-tenbi",
+   "participantes": [
+    "takeru",
+    "kodama",
+    "inaho"
+   ],
+   "causas": [
+    "ev-entrada"
+   ],
+   "gatilhos": [
+    "desafio-de-rival",
+    "casamento-arranjado"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-maken-ki"
+   ],
+   "arco": "arco-tenbi",
+   "lugar": "tenbi"
+  },
+  {
+   "id": "ev-dormitorio",
+   "titulo": "a diretora Minori manda Inaho, Kodama e Haruko morarem no quarto de Takeru",
+   "ordem": 12,
+   "era": "era-tenbi",
+   "participantes": [
+    "minori",
+    "inaho",
+    "kodama",
+    "haruko",
+    "takeru"
+   ],
+   "causas": [
+    "ev-duelo"
+   ],
+   "gatilhos": [
+    "casa-mudada"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-maken-ki"
+   ],
+   "arco": "arco-tenbi",
+   "lugar": "dormitorio"
+  },
+  {
+   "id": "ev-encontro",
+   "titulo": "Kodama leva Takeru a um encontro, seguida por Haruko, Inaho e Kengo",
+   "ordem": 13,
+   "era": "era-tenbi",
+   "participantes": [
+    "kodama",
+    "takeru",
+    "haruko",
+    "inaho",
+    "kengo"
+   ],
+   "causas": [
+    "ev-dormitorio"
+   ],
+   "gatilhos": [
+    "ciume",
+    "competicao-de-amor"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-maken-ki"
+   ],
+   "arco": "arco-tenbi",
+   "lugar": "tenbi"
+  },
+  {
+   "id": "ev-blood",
+   "titulo": "Takeru aprende a controlar o Blood Pointer com treino",
+   "ordem": 14,
+   "era": "era-tenbi",
+   "participantes": [
+    "takeru"
+   ],
+   "causas": [
+    "ev-encontro"
+   ],
+   "gatilhos": [
+    "treino-com-mestre",
+    "despertar-de-poder"
+   ],
+   "muda": [],
+   "fontes": [
+    "anibase-maken-ki"
+   ],
+   "arco": "arco-tenbi",
+   "lugar": "dojo",
+   "incerto": true
+  },
+  {
+   "id": "ev-venus",
+   "titulo": "a Unidade Venus entra em Tenbi para achar quem quer reviver Yamata no Orochi",
+   "ordem": 20,
+   "era": "era-tenbi",
+   "participantes": [
+    "akaya",
+    "takeru"
+   ],
+   "causas": [
+    "ev-blood"
+   ],
+   "gatilhos": [
+    "estrangeiro-chega",
+    "missao-de-infiltracao"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-maken-ki"
+   ],
+   "arco": "arco-venus",
+   "lugar": "tenbi"
+  },
+  {
+   "id": "ev-refem",
+   "titulo": "Akaya captura Himegami e a usa para forçar Haruko, Inaho, Azuki e Takeru a lutar contra a Venus",
+   "ordem": 21,
+   "era": "era-tenbi",
+   "participantes": [
+    "akaya",
+    "himegami",
+    "haruko",
+    "inaho",
+    "azuki",
+    "takeru"
+   ],
+   "causas": [
+    "ev-venus"
+   ],
+   "gatilhos": [
+    "sequestro",
+    "chantagem"
+   ],
+   "muda": [],
+   "fontes": [
+    "tvtropes-maken-ki"
+   ],
+   "arco": "arco-venus",
+   "lugar": "venus-l"
+  },
+  {
+   "id": "ev-verao",
+   "titulo": "depois que a Venus sai de Tenbi, os Kamigari possuem pessoas e criam monstros para atacar o clube no treino de verão",
+   "ordem": 22,
+   "era": "era-tenbi",
+   "participantes": [
+    "takeru",
+    "haruko"
+   ],
+   "causas": [
+    "ev-refem"
+   ],
+   "gatilhos": [
+    "monstro-solto",
+    "ataque-surpresa"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-maken-ki"
+   ],
+   "arco": "arco-venus",
+   "lugar": "campo-verao"
+  },
+  {
+   "id": "ev-himegami",
+   "titulo": "com o selo enfraquecido por Minori, Himegami se manifesta e percebe que Takeru descende do irmão dela",
+   "ordem": 23,
+   "era": "era-tenbi",
+   "participantes": [
+    "himegami",
+    "minori",
+    "takeru"
+   ],
+   "causas": [
+    "ev-verao"
+   ],
+   "gatilhos": [
+    "verdadeira-origem",
+    "heranca"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-maken-ki"
+   ],
+   "arco": "arco-venus",
+   "lugar": "amonhara"
+  },
+  {
+   "id": "ev-ataque",
+   "titulo": "na Himekagura, quatro Pilares seguram o clube enquanto Takeru Yamato e os Shishigami atacam Tenbi de surpresa",
+   "ordem": 24,
+   "era": "era-tenbi",
+   "participantes": [
+    "yamato",
+    "takeru",
+    "haruko"
+   ],
+   "causas": [
+    "ev-himegami"
+   ],
+   "gatilhos": [
+    "ataque-a-escola",
+    "inimigo-volta"
+   ],
+   "muda": [],
+   "fontes": [
+    "tvtropes-maken-ki"
+   ],
+   "arco": "arco-venus",
+   "lugar": "tenbi"
+  }
+ ]
+}

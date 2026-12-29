@@ -1,0 +1,48 @@
+{
+ "organizacoes": [
+  {
+   "id": "juken",
+   "nome": "Juken Club",
+   "lideres": [
+    "maya"
+   ],
+   "fontes": [
+    "wp-tenjou-tenge-personagens",
+    "ann-tenjou-tenge"
+   ]
+  },
+  {
+   "id": "conselho",
+   "nome": "Conselho Executivo",
+   "lideres": [
+    "mitsuomi"
+   ],
+   "fontes": [
+    "wp-tenjou-tenge-personagens",
+    "ann-tenjou-tenge"
+   ]
+  },
+  {
+   "id": "katana",
+   "nome": "Grupo Katana",
+   "lideres": [
+    "shin"
+   ],
+   "fontes": [
+    "wp-tenjou-tenge-personagens",
+    "ann-tenjou-tenge"
+   ]
+  },
+  {
+   "id": "takayanagi",
+   "nome": "família Takayanagi",
+   "lideres": [
+    "mitsuomi"
+   ],
+   "fontes": [
+    "wp-tenjou-tenge-personagens",
+    "ann-tenjou-tenge"
+   ]
+  }
+ ]
+}

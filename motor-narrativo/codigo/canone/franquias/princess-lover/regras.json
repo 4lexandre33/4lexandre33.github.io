@@ -1,0 +1,91 @@
+{
+ "regras": [
+  {
+   "id": "sobrenatural",
+   "resposta": "não: é uma comédia romântica de alta sociedade",
+   "fontes": [
+    "wp-princess-lover"
+   ]
+  },
+  {
+   "id": "fonte-do-poder",
+   "resposta": "não há poderes; há riqueza, posição e esgrima",
+   "fontes": [
+    "wp-princess-lover"
+   ],
+   "sistemas": [
+    "alta-sociedade"
+   ]
+  },
+  {
+   "id": "aquisicao",
+   "resposta": "pela herança e pelo treino",
+   "fontes": [
+    "wp-princess-lover"
+   ]
+  },
+  {
+   "id": "custo",
+   "resposta": "não há poderes, logo não há custo",
+   "fontes": [
+    "wp-princess-lover"
+   ]
+  },
+  {
+   "id": "limites",
+   "resposta": "não se aplica",
+   "fontes": [
+    "wp-princess-lover"
+   ]
+  },
+  {
+   "id": "quem-pode",
+   "resposta": "ninguém tem poderes",
+   "fontes": [
+    "wp-princess-lover"
+   ]
+  },
+  {
+   "id": "heranca",
+   "resposta": "Teppei herda a posição no Grupo Arima",
+   "fontes": [
+    "wp-princess-lover"
+   ]
+  },
+  {
+   "id": "tecnologia",
+   "resposta": "a do Japão de hoje",
+   "fontes": [
+    "wp-princess-lover"
+   ]
+  },
+  {
+   "id": "morte",
+   "resposta": "definitiva; os pais de Teppei morreram",
+   "fontes": [
+    "wp-princess-lover"
+   ]
+  },
+  {
+   "id": "tempo-e-dimensoes",
+   "resposta": "não há viagem no tempo",
+   "fontes": [
+    "wp-princess-lover"
+   ]
+  },
+  {
+   "id": "divindades",
+   "resposta": "não há deuses",
+   "fontes": [
+    "wp-princess-lover"
+   ]
+  },
+  {
+   "id": "especies",
+   "resposta": "só humanos, sem outras espécies",
+   "fontes": [
+    "wp-princess-lover"
+   ]
+  }
+ ]
+}

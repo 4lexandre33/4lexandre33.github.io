@@ -1,0 +1,44 @@
+{
+ "lugares": [
+  {
+   "id": "escola",
+   "nome": "o colegial de Hamaji",
+   "fontes": [
+    "wp-hantsu-x-trash",
+    "ann-hantsu-x-trash"
+   ]
+  },
+  {
+   "id": "piscina",
+   "nome": "a piscina do clube",
+   "fontes": [
+    "wp-hantsu-x-trash",
+    "ann-hantsu-x-trash"
+   ]
+  },
+  {
+   "id": "enfermaria",
+   "nome": "a enfermaria",
+   "fontes": [
+    "wp-hantsu-x-trash",
+    "ann-hantsu-x-trash"
+   ]
+  },
+  {
+   "id": "jogo",
+   "nome": "o jogo do clube",
+   "fontes": [
+    "wp-hantsu-x-trash",
+    "ann-hantsu-x-trash"
+   ]
+  },
+  {
+   "id": "vestiario",
+   "nome": "a entrada do clube",
+   "fontes": [
+    "wp-hantsu-x-trash",
+    "ann-hantsu-x-trash"
+   ]
+  }
+ ]
+}

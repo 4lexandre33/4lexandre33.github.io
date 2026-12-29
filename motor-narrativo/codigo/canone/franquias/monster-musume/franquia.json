@@ -1,0 +1,107 @@
+{
+ "formato": 1,
+ "fontes": [
+  {
+   "id": "wp-monster-musume",
+   "titulo": "Monster Musume — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Monster_Musume"
+  },
+  {
+   "id": "wp-monster-musume-personagens",
+   "titulo": "List of Monster Musume characters — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/List_of_Monster_Musume_characters"
+  },
+  {
+   "id": "fandom-monster-musume",
+   "titulo": "Daily Life With A Monster Girl Wiki",
+   "url": "https://dailylifewithamonstergirl.fandom.com/wiki/Species_1:_Everyday_Life_with_a_Lamia"
+  },
+  {
+   "id": "otaku-usa-monster-musume",
+   "titulo": "Monster Musume episodes — Otaku USA Magazine",
+   "url": "https://otakuusamagazine.com/?p=213976"
+  },
+  {
+   "id": "tvtropes-monster-musume",
+   "titulo": "Monster Musume — TV Tropes (YMMV, Trivia)",
+   "url": "https://www.tvtropes.org/pmwiki/pmwiki.php/YMMV/MonsterMusume"
+  }
+ ],
+ "obras": [
+  {
+   "id": "manga",
+   "titulo": "Monster Musume (mangá)",
+   "tipo": "manga",
+   "anos": "2012–",
+   "cont": "manga"
+  },
+  {
+   "id": "anime",
+   "titulo": "Monster Musume: Everyday Life with Monster Girls (anime, 12 episódios)",
+   "tipo": "anime",
+   "anos": "2015",
+   "cont": "anime"
+  },
+  {
+   "id": "oad",
+   "titulo": "OADs",
+   "tipo": "ova",
+   "anos": "2015–2017",
+   "cont": "anime"
+  },
+  {
+   "id": "antologia",
+   "titulo": "I ♥ Monster Girls (antologia)",
+   "tipo": "manga",
+   "anos": "2015–2016",
+   "cont": "manga"
+  },
+  {
+   "id": "romance",
+   "titulo": "Monster Girls on the Job (romance)",
+   "tipo": "light-novel",
+   "anos": "2020",
+   "cont": "manga"
+  }
+ ],
+ "continuidades": [
+  {
+   "id": "manga",
+   "nome": "mangá",
+   "canonicidade": "principal"
+  },
+  {
+   "id": "anime",
+   "nome": "anime e OADs",
+   "canonicidade": "secundaria",
+   "semDivergenciaRegistrada": {
+    "fonte": "tvtropes-monster-musume",
+    "nota": "o anime corta capítulos, como o de Polt"
+   }
+  }
+ ],
+ "generos": [
+  "comedia",
+  "romance",
+  "fantasia"
+ ],
+ "tags": [
+  "harem",
+  "criaturas-miticas",
+  "ecchi"
+ ],
+ "id": "monster-musume",
+ "nome": "Monster Musume no Iru Nichijou",
+ "criadores": [
+  "Okayado"
+ ],
+ "referencias": {
+  "arcos": [
+   "As novas moradoras",
+   "A MON e os casos"
+  ],
+  "fonte": "wp-monster-musume-personagens",
+  "personagensNomeados": 17,
+  "personagensNomeadosNota": "elenco principal e a MON na Wikipedia"
+ }
+}

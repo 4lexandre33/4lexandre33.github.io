@@ -1,0 +1,41 @@
+{
+ "entradas": [
+  {
+   "id": "investidor-novo",
+   "nome": "ser um investidor de Brutes",
+   "modos": [
+    "insercao",
+    "reencarnacao"
+   ],
+   "quando": "ev-torneio",
+   "fontes": [
+    "wp-killing-bites"
+   ]
+  },
+  {
+   "id": "corpo-de-yuuya",
+   "nome": "ser Yuuya na noite da van",
+   "modos": [
+    "transmigracao"
+   ],
+   "quando": "ev-sequestro",
+   "corpo": "yuuya",
+   "fontes": [
+    "wp-killing-bites"
+   ]
+  },
+  {
+   "id": "brute-novo",
+   "nome": "ser um Brute contratado por um zaibatsu",
+   "modos": [
+    "insercao",
+    "transmigracao"
+   ],
+   "quando": "ev-torneio",
+   "corpo": "taiga",
+   "fontes": [
+    "wp-killing-bites"
+   ]
+  }
+ ]
+}

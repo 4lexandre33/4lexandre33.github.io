@@ -1,0 +1,153 @@
+{
+ "personagens": [
+  {
+   "id": "kintaro",
+   "nome": "Kintaro Oe",
+   "papel": "protagonista",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "aprender rápido",
+     "sistema": "estudo"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-golden-boy",
+    "ann-golden-boy"
+   ],
+   "tracos": [
+    "freeter de 25 anos, gênio que largou a faculdade",
+    "anda de bicicleta pelo Japão em busca de conhecimento"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "presidente",
+   "nome": "a Presidente",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "empresa-o"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-golden-boy",
+    "tvtropes-golden-boy"
+   ],
+   "tracos": [
+    "dona de uma empresa de software só de mulheres"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "naoko",
+   "nome": "Naoko Katsuda",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-golden-boy",
+    "ann-golden-boy"
+   ],
+   "tracos": [
+    "filha adolescente do candidato a prefeito; Kintaro dá aulas de matemática a ela"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "noriko",
+   "nome": "Noriko",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-golden-boy",
+    "tvtropes-golden-boy"
+   ],
+   "tracos": [
+    "dá refeições à equipe no último episódio"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "ayuko",
+   "nome": "Ayuko Hayami",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "natação",
+     "sistema": "estudo"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-golden-boy",
+    "tvtropes-golden-boy"
+   ],
+   "tracos": [
+    "treinadora de natação, ex-atleta olímpica"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "reiko",
+   "nome": "Reiko Terayama",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "moto",
+     "sistema": "estudo"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "ann-golden-boy",
+    "tvtropes-golden-boy"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "chie",
+   "nome": "Chie",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "estudio-o"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "ann-golden-boy"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "yuka",
+   "nome": "Yuka Kanzaki",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "ann-golden-boy"
+   ],
+   "genero": "f"
+  }
+ ]
+}

@@ -1,0 +1,91 @@
+{
+ "gatilhos": [
+  {
+   "id": "kakutou-bijin-wulong:estilo-de-familia",
+   "nivel": 3,
+   "universo": "kakutou-bijin-wulong",
+   "nome": "o estilo de família",
+   "def": "a heroína domina a arte marcial secreta da família",
+   "pais": [
+    "papel-herdado",
+    "despertar-de-poder"
+   ],
+   "exemplos": [
+    "ev-lan"
+   ],
+   "fontes": [
+    "wp-wulong"
+   ]
+  },
+  {
+   "id": "kakutou-bijin-wulong:irma-que-foge",
+   "nivel": 3,
+   "universo": "kakutou-bijin-wulong",
+   "nome": "a irmã que foge",
+   "def": "a caçula foge do templo para aprender com a irmã e vencer a meia-irmã",
+   "pais": [
+    "fuga-de-casa",
+    "encontro-com-mentor"
+   ],
+   "exemplos": [
+    "ev-rin-foge"
+   ],
+   "fontes": [
+    "wp-wulong"
+   ]
+  },
+  {
+   "id": "kakutou-bijin-wulong:aluno-traidor",
+   "nivel": 3,
+   "universo": "kakutou-bijin-wulong",
+   "nome": "o aluno traidor",
+   "def": "um antigo aluno ensina o estilo em segredo à rival",
+   "pais": [
+    "traicao-do-mestre",
+    "projeto-secreto"
+   ],
+   "exemplos": [
+    "ev-mao-hun",
+    "ev-gangli"
+   ],
+   "fontes": [
+    "wp-wulong"
+   ]
+  },
+  {
+   "id": "kakutou-bijin-wulong:meia-irma-cruel",
+   "nivel": 3,
+   "universo": "kakutou-bijin-wulong",
+   "nome": "a meia-irmã cruel",
+   "def": "a meia-irmã maltrata a caçula e vira rival",
+   "pais": [
+    "rivalidade-de-irmaos",
+    "juramento-de-vinganca"
+   ],
+   "exemplos": [
+    "ev-saco"
+   ],
+   "fontes": [
+    "wp-wulong"
+   ]
+  },
+  {
+   "id": "kakutou-bijin-wulong:contra-tecnica",
+   "nivel": 3,
+   "universo": "kakutou-bijin-wulong",
+   "nome": "a contra-técnica",
+   "def": "a rival aprende a técnica da heroína para anulá-la",
+   "pais": [
+    "rival-mais-forte",
+    "duelo-decisivo"
+   ],
+   "exemplos": [
+    "ev-gangli",
+    "ev-duelo"
+   ],
+   "fontes": [
+    "wp-wulong"
+   ]
+  }
+ ]
+}

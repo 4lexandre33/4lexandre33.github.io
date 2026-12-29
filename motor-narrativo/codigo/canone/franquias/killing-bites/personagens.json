@@ -1,0 +1,267 @@
+{
+ "personagens": [
+  {
+   "id": "hitomi",
+   "nome": "Hitomi Uzaki",
+   "papel": "protagonista",
+   "especie": "brute",
+   "afiliacoes": [
+    {
+     "org": "ishida"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "ratel (texugo-do-mel)",
+     "sistema": "brutes"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "investidor",
+     "id": "yuuya"
+    }
+   ],
+   "fontes": [
+    "wp-killing-bites",
+    "tvtropes-killing-bites"
+   ],
+   "tracos": [
+    "colegial híbrida de texugo-do-mel, sem medo de ninguém",
+    "\"vence quem tem as presas mais afiadas\""
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "yuuya",
+   "nome": "Yuuya Nomoto",
+   "papel": "protagonista",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "ishida"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-killing-bites",
+    "thetvdb-killing-bites"
+   ],
+   "tracos": [
+    "universitário do segundo ano forçado por colegas a dirigir a van; vira investidor de Hitomi"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "shido",
+   "nome": "Dr. Shido",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "ishida"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-killing-bites"
+   ],
+   "tracos": [
+    "cientista que manda Hitomi matar Nomoto depois do torneio"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "nodoka",
+   "nome": "Nodoka Uzaki",
+   "papel": "neutra",
+   "especie": "brute",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "preguiça",
+     "sistema": "brutes"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-killing-bites"
+   ],
+   "tracos": [
+    "híbrida criada pelos experimentos de Shido"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "eruza",
+   "nome": "Eruza Nakanishi",
+   "papel": "rival",
+   "especie": "brute",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "guepardo",
+     "sistema": "brutes"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-killing-bites"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "taiga",
+   "nome": "Taiga",
+   "papel": "aliado",
+   "especie": "brute",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-killing-bites",
+    "thetvdb-killing-bites"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "ichinosuke",
+   "nome": "Ichinosuke",
+   "papel": "aliado",
+   "especie": "brute",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "tvtropes-killing-bites",
+    "thetvdb-killing-bites"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "yoko",
+   "nome": "Yoko",
+   "papel": "vilã",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "mitsukado"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "thetvdb-killing-bites",
+    "tvtropes-killing-bites"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "kido",
+   "nome": "Kido",
+   "papel": "vilão",
+   "especie": "brute",
+   "afiliacoes": [
+    {
+     "org": "kakukyo"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "thetvdb-killing-bites"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "ui",
+   "nome": "Ui Inaba",
+   "papel": "aliada",
+   "especie": "brute",
+   "afiliacoes": [
+    {
+     "org": "ishida"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "tvtropes-killing-bites"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "kaede",
+   "nome": "Kaede",
+   "papel": "rival",
+   "especie": "brute",
+   "afiliacoes": [
+    {
+     "org": "yabishi"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "tvtropes-killing-bites"
+   ],
+   "tracos": [
+    "sabe como vencer um texugo-do-mel"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "den",
+   "nome": "Den",
+   "papel": "rival",
+   "especie": "brute",
+   "afiliacoes": [
+    {
+     "org": "yabishi"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "tvtropes-killing-bites"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "pure",
+   "nome": "Pure Inui",
+   "papel": "protagonista",
+   "especie": "brute",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "beagle",
+     "sistema": "brutes"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "tvtropes-killing-bites"
+   ],
+   "tracos": [
+    "protagonista da fase Bye"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "haiji",
+   "nome": "Haiji Gotoh",
+   "papel": "rival",
+   "especie": "brute",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-killing-bites"
+   ],
+   "genero": "m"
+  }
+ ]
+}

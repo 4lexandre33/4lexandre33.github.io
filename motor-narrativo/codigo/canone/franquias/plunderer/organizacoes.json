@@ -1,0 +1,37 @@
+{
+ "organizacoes": [
+  {
+   "id": "exercito",
+   "nome": "Exército Real de Alcia",
+   "lideres": [
+    "alan"
+   ],
+   "fontes": [
+    "wp-plunderer",
+    "anibase-plunderer"
+   ]
+  },
+  {
+   "id": "ases",
+   "nome": "os Ases",
+   "lideres": [
+    "licht"
+   ],
+   "fontes": [
+    "wp-plunderer",
+    "anibase-plunderer"
+   ]
+  },
+  {
+   "id": "althing",
+   "nome": "o Althing",
+   "lideres": [
+    "schmelman"
+   ],
+   "fontes": [
+    "wp-plunderer",
+    "anibase-plunderer"
+   ]
+  }
+ ]
+}

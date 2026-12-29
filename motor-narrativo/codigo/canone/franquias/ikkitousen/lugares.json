@@ -1,0 +1,76 @@
+{
+ "lugares": [
+  {
+   "id": "kanto-l",
+   "nome": "a região de Kanto",
+   "fontes": [
+    "wp-ikkitousen",
+    "tvtropes-ikkitousen",
+    "fandom-ikkitousen"
+   ]
+  },
+  {
+   "id": "nanyo",
+   "nome": "a Academia Nanyo",
+   "fontes": [
+    "wp-ikkitousen",
+    "tvtropes-ikkitousen",
+    "fandom-ikkitousen"
+   ]
+  },
+  {
+   "id": "kyosho",
+   "nome": "a Academia Kyosho",
+   "fontes": [
+    "wp-ikkitousen",
+    "tvtropes-ikkitousen",
+    "fandom-ikkitousen"
+   ]
+  },
+  {
+   "id": "seito",
+   "nome": "a Academia Seito",
+   "fontes": [
+    "wp-ikkitousen",
+    "tvtropes-ikkitousen",
+    "fandom-ikkitousen"
+   ]
+  },
+  {
+   "id": "rakuyo",
+   "nome": "o Colégio Rakuyo",
+   "fontes": [
+    "wp-ikkitousen",
+    "tvtropes-ikkitousen",
+    "fandom-ikkitousen"
+   ]
+  },
+  {
+   "id": "chibi",
+   "nome": "o campo da Batalha de Chibi",
+   "fontes": [
+    "wp-ikkitousen",
+    "tvtropes-ikkitousen",
+    "fandom-ikkitousen"
+   ]
+  },
+  {
+   "id": "kansai",
+   "nome": "Kansai",
+   "fontes": [
+    "wp-ikkitousen",
+    "tvtropes-ikkitousen",
+    "fandom-ikkitousen"
+   ]
+  },
+  {
+   "id": "telhado",
+   "nome": "o telhado da escola",
+   "fontes": [
+    "wp-ikkitousen",
+    "tvtropes-ikkitousen",
+    "fandom-ikkitousen"
+   ]
+  }
+ ]
+}

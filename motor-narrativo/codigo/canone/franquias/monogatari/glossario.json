@@ -1,0 +1,274 @@
+{
+ "termos": [
+  {
+   "id": "aberracao-t",
+   "termo": "aberração",
+   "original": "kaii",
+   "def": "fenômeno sobrenatural",
+   "fontes": [
+    "wp-monogatari"
+   ]
+  },
+  {
+   "id": "especialista-t",
+   "termo": "especialista",
+   "original": "specialist",
+   "def": "quem lida com aberrações",
+   "fontes": [
+    "wp-monogatari-personagens"
+   ]
+  },
+  {
+   "id": "rainha",
+   "termo": "Rainha das Aberrações",
+   "original": "Queen of Oddities",
+   "def": "o título de Kiss-shot",
+   "fontes": [
+    "tvtropes-monogatari"
+   ]
+  },
+  {
+   "id": "golden-week",
+   "termo": "Golden Week",
+   "original": "Golden Week",
+   "def": "o feriado em que Tsubasa é possuída",
+   "fontes": [
+    "wp-monogatari-personagens"
+   ]
+  },
+  {
+   "id": "ferias-primavera",
+   "termo": "férias de primavera",
+   "original": "spring break",
+   "def": "quando Koyomi vira vampiro",
+   "fontes": [
+    "tvtropes-monogatari"
+   ]
+  },
+  {
+   "id": "caranguejo",
+   "termo": "caranguejo",
+   "original": "crab",
+   "def": "a aberração de Hitagi",
+   "fontes": [
+    "wp-monogatari"
+   ]
+  },
+  {
+   "id": "caracol",
+   "termo": "caracol",
+   "original": "snail",
+   "def": "a aberração de Mayoi",
+   "fontes": [
+    "wp-monogatari"
+   ]
+  },
+  {
+   "id": "macaco",
+   "termo": "macaco",
+   "original": "monkey",
+   "def": "a aberração de Suruga",
+   "fontes": [
+    "wp-monogatari"
+   ]
+  },
+  {
+   "id": "cobra",
+   "termo": "cobra",
+   "original": "snake",
+   "def": "a aberração de Nadeko",
+   "fontes": [
+    "wp-monogatari"
+   ]
+  },
+  {
+   "id": "gato",
+   "termo": "gato",
+   "original": "bakeneko",
+   "def": "a aberração de Tsubasa",
+   "fontes": [
+    "wp-monogatari-personagens"
+   ]
+  },
+  {
+   "id": "tigre",
+   "termo": "tigre",
+   "original": "fire tiger",
+   "def": "a aberração de Nekomonogatari (Shiro)",
+   "fontes": [
+    "tvtropes-monogatari"
+   ]
+  },
+  {
+   "id": "naoetsu",
+   "termo": "Colégio Naoetsu",
+   "original": "Naoetsu High",
+   "def": "a escola",
+   "fontes": [
+    "wp-monogatari-personagens"
+   ]
+  },
+  {
+   "id": "bake-t",
+   "termo": "Bakemonogatari",
+   "original": "Monster Tale",
+   "def": "o primeiro romance",
+   "fontes": [
+    "wp-monogatari-romances"
+   ]
+  },
+  {
+   "id": "kizu-t",
+   "termo": "Kizumonogatari",
+   "original": "Wound Tale",
+   "def": "o prólogo",
+   "fontes": [
+    "wp-monogatari-romances"
+   ]
+  },
+  {
+   "id": "nise-t",
+   "termo": "Nisemonogatari",
+   "original": "Fake Tale",
+   "def": "o segundo arco",
+   "fontes": [
+    "wp-monogatari-romances"
+   ]
+  },
+  {
+   "id": "neko-t",
+   "termo": "Nekomonogatari (Kuro)",
+   "original": "Cat Tale (Black)",
+   "def": "a história da Golden Week",
+   "fontes": [
+    "wp-monogatari-romances"
+   ]
+  },
+  {
+   "id": "tsubasa-family",
+   "termo": "Tsubasa Family",
+   "original": "Tsubasa Family",
+   "def": "a história de Nekomonogatari (Kuro)",
+   "fontes": [
+    "wp-monogatari"
+   ]
+  },
+  {
+   "id": "owari-t",
+   "termo": "Owarimonogatari",
+   "original": "End Tale",
+   "def": "a temporada final",
+   "fontes": [
+    "wp-monogatari-romances"
+   ]
+  },
+  {
+   "id": "vigarista-t",
+   "termo": "vigarista",
+   "original": "con man",
+   "def": "como Kaiki se apresenta",
+   "fontes": [
+    "tvtropes-monogatari"
+   ]
+  },
+  {
+   "id": "caçador",
+   "termo": "caçador de vampiros",
+   "original": "vampire hunter",
+   "def": "os três de Kizumonogatari",
+   "fontes": [
+    "tvtropes-monogatari"
+   ]
+  },
+  {
+   "id": "shikigami-t",
+   "termo": "shikigami",
+   "original": "shikigami",
+   "def": "a natureza de Yotsugi",
+   "fontes": [
+    "tvtropes-monogatari"
+   ]
+  },
+  {
+   "id": "shaft",
+   "termo": "Shaft",
+   "original": "Shaft",
+   "def": "o estúdio do anime",
+   "fontes": [
+    "wp-monogatari"
+   ]
+  },
+  {
+   "id": "vofan",
+   "termo": "VOFAN",
+   "original": "VOFAN",
+   "def": "o ilustrador",
+   "fontes": [
+    "wp-monogatari-romances"
+   ]
+  },
+  {
+   "id": "nisio",
+   "termo": "Nisio Isin",
+   "original": "Nisio Isin",
+   "def": "o autor",
+   "fontes": [
+    "wp-monogatari-romances"
+   ]
+  },
+  {
+   "id": "kodansha",
+   "termo": "Kodansha Box",
+   "original": "Kodansha Box",
+   "def": "a editora",
+   "fontes": [
+    "wp-monogatari-romances"
+   ]
+  },
+  {
+   "id": "primeira-temporada",
+   "termo": "Primeira Temporada",
+   "original": "First Season",
+   "def": "Bake, Kizu, Nise e Neko Kuro",
+   "fontes": [
+    "wp-monogatari-romances"
+   ]
+  },
+  {
+   "id": "segunda-temporada",
+   "termo": "Segunda Temporada",
+   "original": "Second Season",
+   "def": "de Neko Shiro a Koi",
+   "fontes": [
+    "wp-monogatari-romances"
+   ]
+  },
+  {
+   "id": "temporada-final",
+   "termo": "Temporada Final",
+   "original": "Final Season",
+   "def": "de Tsuki a Zoku Owari",
+   "fontes": [
+    "wp-monogatari"
+   ]
+  },
+  {
+   "id": "off-season",
+   "termo": "Off Season",
+   "original": "Off Season",
+   "def": "os romances seguintes",
+   "fontes": [
+    "wp-monogatari-romances"
+   ]
+  },
+  {
+   "id": "energy-drain",
+   "termo": "energy drain",
+   "original": "energy drain",
+   "def": "o toque de Black Hanekawa",
+   "fontes": [
+    "tvtropes-monogatari"
+   ]
+  }
+ ]
+}

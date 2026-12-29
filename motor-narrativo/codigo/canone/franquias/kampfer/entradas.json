@@ -1,0 +1,41 @@
+{
+ "entradas": [
+  {
+   "id": "colega-de-seitetsu",
+   "nome": "ser aluno de Seitetsu",
+   "modos": [
+    "insercao",
+    "reencarnacao"
+   ],
+   "quando": "ev-acorda",
+   "fontes": [
+    "wp-kampfer"
+   ]
+  },
+  {
+   "id": "corpo-de-natsuru",
+   "nome": "ser Natsuru na manhã em que acorda Kämpfer",
+   "modos": [
+    "transmigracao"
+   ],
+   "quando": "ev-acorda",
+   "corpo": "natsuru",
+   "fontes": [
+    "wp-kampfer"
+   ]
+  },
+  {
+   "id": "kampfer-nova",
+   "nome": "ser escolhida como Kämpfer",
+   "modos": [
+    "insercao",
+    "transmigracao"
+   ],
+   "quando": "ev-aliadas",
+   "corpo": "akane",
+   "fontes": [
+    "wp-kampfer"
+   ]
+  }
+ ]
+}

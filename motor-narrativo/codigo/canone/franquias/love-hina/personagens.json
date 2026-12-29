@@ -1,0 +1,312 @@
+{
+ "personagens": [
+  {
+   "id": "keitaro",
+   "nome": "Keitaro Urashima",
+   "papel": "protagonista",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "hinata-o"
+    },
+    {
+     "org": "urashima"
+    }
+   ],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "esposa",
+     "id": "naru"
+    },
+    {
+     "rel": "irmã adotiva",
+     "id": "kanako"
+    }
+   ],
+   "fontes": [
+    "wp-love-hina-personagens",
+    "wp-love-hina-capitulos"
+   ],
+   "tracos": [
+    "ronin de segundo ano expulso de casa por não passar na Todai",
+    "vira gerente do pensionato Hinata"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "naru",
+   "nome": "Naru Narusegawa",
+   "papel": "protagonista",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "hinata-o"
+    }
+   ],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "marido",
+     "id": "keitaro"
+    }
+   ],
+   "fontes": [
+    "wp-love-hina-personagens",
+    "wp-love-hina",
+    "fandom-love-hina"
+   ],
+   "tracos": [
+    "primeira do país nos simulados; ajuda Keitaro a estudar",
+    "a garota da promessa"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "mitsune",
+   "nome": "Mitsune \"Kitsune\" Konno",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "hinata-o"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-love-hina",
+    "wp-love-hina-personagens"
+   ],
+   "tracos": [
+    "moradora interesseira e mais vivida"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "motoko",
+   "nome": "Motoko Aoyama",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "hinata-o"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "espada",
+     "sistema": "todai"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-love-hina-personagens",
+    "tvtropes-love-hina"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "shinobu",
+   "nome": "Shinobu Maehara",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "hinata-o"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-love-hina-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "su",
+   "nome": "Kaolla Su",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "hinata-o"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-love-hina-personagens",
+    "wp-love-hina"
+   ],
+   "tracos": [
+    "princesa de Molmol"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "mutsumi",
+   "nome": "Mutsumi Otohime",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-love-hina",
+    "fandom-love-hina"
+   ],
+   "tracos": [
+    "de Okinawa; também prometeu entrar na Todai"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "haruka",
+   "nome": "Haruka Urashima",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "urashima"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-love-hina-personagens",
+    "fandom-love-hina"
+   ],
+   "tracos": [
+    "tia de Keitaro, cuida do café e do pensionato"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "seta",
+   "nome": "Noriyasu Seta",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-love-hina",
+    "fandom-love-hina"
+   ],
+   "tracos": [
+    "arqueólogo; foi tutor de Naru"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "kanako",
+   "nome": "Kanako Urashima",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "urashima"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "fandom-love-hina",
+    "tvtropes-love-hina"
+   ],
+   "tracos": [
+    "irmã adotiva de Keitaro"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "hina",
+   "nome": "Hina Urashima",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "urashima"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "fandom-love-hina",
+    "wp-love-hina-personagens"
+   ],
+   "tracos": [
+    "avó de Keitaro, dona do Hinata"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "sarah",
+   "nome": "Sarah McDougal",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-love-hina-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "ema",
+   "nome": "Ema Maeda",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-love-hina"
+   ],
+   "tracos": [
+    "nova moradora do epílogo"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "mei",
+   "nome": "Mei Narusegawa",
+   "papel": "família",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-love-hina-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "yoko",
+   "nome": "Yoko Urashima",
+   "papel": "família",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "urashima"
+    }
+   ],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "filha",
+     "id": "haruka"
+    }
+   ],
+   "fontes": [
+    "fandom-love-hina"
+   ],
+   "tracos": [
+    "mãe de Haruka, morta num acidente"
+   ],
+   "genero": "m"
+  }
+ ]
+}

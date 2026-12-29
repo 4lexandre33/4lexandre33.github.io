@@ -1,0 +1,57 @@
+{
+ "eras": [
+  {
+   "id": "era-reinos",
+   "nome": "Os Três Reinos",
+   "ancora": "antes-da-obra",
+   "ordem": 1,
+   "descricao": "1.800 anos antes, os guerreiros dos Três Reinos lutaram; seus espíritos vivem nas magatamas",
+   "fontes": [
+    "wp-ikkitousen",
+    "wp-ikkitousen-capitulos"
+   ]
+  },
+  {
+   "id": "era-kanto",
+   "nome": "A guerra das escolas de Kanto",
+   "ancora": "obra",
+   "ordem": 2,
+   "descricao": "sete colégios de Kanto lutam pela supremacia, e os lutadores repetem o destino dos guerreiros antigos",
+   "fontes": [
+    "wp-ikkitousen",
+    "wp-ikkitousen-capitulos"
+   ]
+  },
+  {
+   "id": "era-shin",
+   "nome": "Shin Ikkitousen",
+   "ancora": "obra",
+   "ordem": 3,
+   "descricao": "a continuação segue Sonken, irmã de Hakufu, em Nanyo",
+   "fontes": [
+    "fandom-ikkitousen"
+   ]
+  }
+ ],
+ "planos": [
+  {
+   "id": "kanto",
+   "nome": "Kanto",
+   "descricao": "a região das sete escolas",
+   "fontes": [
+    "wp-ikkitousen"
+   ]
+  }
+ ],
+ "leis": [
+  {
+   "id": "lei-magatama",
+   "nome": "as magatamas",
+   "descricao": "cada lutador tem uma magatama que guarda o espírito de um guerreiro antigo e o destino dele",
+   "fontes": [
+    "wp-ikkitousen",
+    "tvtropes-ikkitousen"
+   ]
+  }
+ ]
+}

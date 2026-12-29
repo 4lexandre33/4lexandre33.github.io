@@ -1,0 +1,56 @@
+{
+ "arcos": [
+  {
+   "id": "arco-despertar",
+   "nome": "O despertar do Dragão Vermelho",
+   "ordem": 1,
+   "obra": "ln",
+   "eventos": [
+    "ev-issei-morre",
+    "ev-revivido",
+    "ev-asia",
+    "ev-riser",
+    "ev-kokabiel"
+   ],
+   "fontes": [
+    "wp-dxd",
+    "wp-dxd-light-novels"
+   ]
+  },
+  {
+   "id": "arco-faccoes",
+   "nome": "A aliança das facções",
+   "ordem": 2,
+   "obra": "ln",
+   "eventos": [
+    "ev-paz",
+    "ev-jogo-sona",
+    "ev-diodora",
+    "ev-loki",
+    "ev-kokabiel-selado"
+   ],
+   "fontes": [
+    "wp-dxd",
+    "wp-dxd-light-novels"
+   ]
+  },
+  {
+   "id": "arco-brigada",
+   "nome": "A Brigada do Caos",
+   "ordem": 3,
+   "obra": "ln",
+   "eventos": [
+    "ev-kyoto",
+    "ev-ophis",
+    "ev-shemhazai",
+    "ev-rizevim",
+    "ev-trihexa",
+    "ev-fim-ln"
+   ],
+   "fontes": [
+    "wp-dxd",
+    "wp-dxd-light-novels"
+   ]
+  }
+ ]
+}

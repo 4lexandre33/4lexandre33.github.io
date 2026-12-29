@@ -1,0 +1,82 @@
+{
+ "formato": 1,
+ "fontes": [
+  {
+   "id": "wp-bikini-warriors",
+   "titulo": "Bikini Warriors — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Bikini_Warriors"
+  },
+  {
+   "id": "ann-bikini-warriors",
+   "titulo": "Bikini Warriors (TV) — Anime News Network",
+   "url": "https://www.animenewsnetwork.com/encyclopedia/anime.php?id=17084"
+  },
+  {
+   "id": "anibase-bikini-warriors",
+   "titulo": "Bikini Warriors — Anibase",
+   "url": "https://anibase.net/en/anime/moQ8P/Bikini-Warriors"
+  }
+ ],
+ "obras": [
+  {
+   "id": "anime",
+   "titulo": "Bikini Warriors (anime curto, 12 episódios)",
+   "tipo": "anime",
+   "anos": "2015",
+   "cont": "anime"
+  },
+  {
+   "id": "especial",
+   "titulo": "Genkai Toppa, Okite-Yaburi (especial)",
+   "tipo": "especial",
+   "anos": "2015",
+   "cont": "extras"
+  },
+  {
+   "id": "ova",
+   "titulo": "Bikini Warriors OVA",
+   "tipo": "ova",
+   "anos": "2016",
+   "cont": "extras"
+  }
+ ],
+ "continuidades": [
+  {
+   "id": "anime",
+   "nome": "anime",
+   "canonicidade": "principal"
+  },
+  {
+   "id": "extras",
+   "nome": "especial e OVAs",
+   "canonicidade": "secundaria",
+   "semDivergenciaRegistrada": {
+    "fonte": "anibase-bikini-warriors",
+    "nota": "esquetes avulsas do mesmo grupo"
+   }
+  }
+ ],
+ "generos": [
+  "comedia",
+  "fantasia"
+ ],
+ "tags": [
+  "parodia",
+  "rpg",
+  "ecchi"
+ ],
+ "id": "bikini-warriors",
+ "nome": "Bikini Warriors",
+ "criadores": [
+  "Hobby Japan",
+  "Megahouse"
+ ],
+ "referencias": {
+  "arcos": [
+   "A aventura"
+  ],
+  "fonte": "ann-bikini-warriors",
+  "personagensNomeados": 12,
+  "personagensNomeadosNota": "Anime News Network e Anibase"
+ }
+}

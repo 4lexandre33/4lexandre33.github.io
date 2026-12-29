@@ -1,0 +1,44 @@
+{
+ "especies": [
+  {
+   "id": "humano",
+   "nome": "humano",
+   "fontes": [
+    "wp-queens-blade-personagens",
+    "tvtropes-queens-blade"
+   ]
+  },
+  {
+   "id": "elfo",
+   "nome": "elfa",
+   "fontes": [
+    "wp-queens-blade-personagens",
+    "tvtropes-queens-blade"
+   ]
+  },
+  {
+   "id": "anjo",
+   "nome": "anjo",
+   "fontes": [
+    "wp-queens-blade-personagens",
+    "tvtropes-queens-blade"
+   ]
+  },
+  {
+   "id": "morto-vivo",
+   "nome": "morto-vivo",
+   "fontes": [
+    "wp-queens-blade-personagens",
+    "tvtropes-queens-blade"
+   ]
+  },
+  {
+   "id": "demonio",
+   "nome": "demônio",
+   "fontes": [
+    "wp-queens-blade-personagens",
+    "tvtropes-queens-blade"
+   ]
+  }
+ ]
+}

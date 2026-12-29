@@ -1,0 +1,41 @@
+{
+ "entradas": [
+  {
+   "id": "enfermeiro-novo",
+   "nome": "ser um funcionário novo do Hospital Mochizuki",
+   "modos": [
+    "insercao",
+    "reencarnacao"
+   ],
+   "quando": "ev-aranami",
+   "fontes": [
+    "wp-triage-x"
+   ]
+  },
+  {
+   "id": "corpo-de-arashi",
+   "nome": "ser Arashi na primeira operação",
+   "modos": [
+    "transmigracao"
+   ],
+   "quando": "ev-aranami",
+   "corpo": "arashi",
+   "fontes": [
+    "wp-triage-x"
+   ]
+  },
+  {
+   "id": "membro-da-black-label",
+   "nome": "entrar na Black Label",
+   "modos": [
+    "insercao",
+    "transmigracao"
+   ],
+   "quando": "ev-dragao",
+   "corpo": "ryuu",
+   "fontes": [
+    "wp-triage-x"
+   ]
+  }
+ ]
+}

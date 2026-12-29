@@ -1,12 +1,12 @@
 {
- "gerado": "2026-12-28T20:01:45.240Z",
- "requisitos": 279,
- "requisitosSatisfeitos": 277,
+ "gerado": "2026-12-29T01:38:22.559Z",
+ "requisitos": 290,
+ "requisitosSatisfeitos": 288,
  "progressoPorRequisitos": 99.3,
- "tarefas": 934,
- "concluidas": 930,
+ "tarefas": 1019,
+ "concluidas": 1015,
  "porEstado": {
-  "concluida": 930,
+  "concluida": 1015,
   "dispensada": 1,
   "falhou": 3
  },
@@ -345,6 +345,41 @@
    "total": 5,
    "concluidas": 5,
    "avancadas": 5
+  },
+  "CE-A": {
+   "total": 1,
+   "concluidas": 1,
+   "avancadas": 1
+  },
+  "CE-D": {
+   "total": 36,
+   "concluidas": 36,
+   "avancadas": 36
+  },
+  "CE-E": {
+   "total": 36,
+   "concluidas": 36,
+   "avancadas": 36
+  },
+  "CE-M": {
+   "total": 2,
+   "concluidas": 2,
+   "avancadas": 2
+  },
+  "CE-F": {
+   "total": 2,
+   "concluidas": 2,
+   "avancadas": 2
+  },
+  "CE-G": {
+   "total": 3,
+   "concluidas": 3,
+   "avancadas": 3
+  },
+  "CE-H": {
+   "total": 5,
+   "concluidas": 5,
+   "avancadas": 5
   }
  },
  "porPrograma": {
@@ -392,6 +427,12 @@
   "CD": {
    "tarefas": 63,
    "concluidas": 63,
+   "requisitos": 11,
+   "requisitosSatisfeitos": 11
+  },
+  "CE": {
+   "tarefas": 85,
+   "concluidas": 85,
    "requisitos": 11,
    "requisitosSatisfeitos": 11
   }

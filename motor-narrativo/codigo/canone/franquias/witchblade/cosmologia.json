@@ -1,0 +1,45 @@
+{
+ "eras": [
+  {
+   "id": "era-terremoto",
+   "nome": "O Grande Terremoto",
+   "ancora": "antes-da-obra",
+   "ordem": 1,
+   "descricao": "uma catástrofe destrói Tóquio; Masane é achada no marco zero com um bebê, uma joia no pulso e sem memória",
+   "fontes": [
+    "wp-witchblade-2006",
+    "tvtropes-witchblade-anime"
+   ]
+  },
+  {
+   "id": "era-retorno",
+   "nome": "A volta a Tóquio",
+   "ancora": "obra",
+   "ordem": 2,
+   "descricao": "seis anos depois, Masane volta a Tóquio com Rihoko",
+   "fontes": [
+    "wp-witchblade-2006"
+   ]
+  }
+ ],
+ "planos": [
+  {
+   "id": "mundo",
+   "nome": "Tóquio",
+   "descricao": "a cidade reconstruída depois do Grande Terremoto",
+   "fontes": [
+    "wp-witchblade-2006"
+   ]
+  }
+ ],
+ "leis": [
+  {
+   "id": "lei-witchblade",
+   "nome": "a Witchblade",
+   "descricao": "uma manopla sobrenatural e senciente, filha da Escuridão e do Angelus, que se une a uma portadora, em geral mulher, e lhe dá poder contra o mal sobrenatural",
+   "fontes": [
+    "wp-witchblade-quadrinho"
+   ]
+  }
+ ]
+}

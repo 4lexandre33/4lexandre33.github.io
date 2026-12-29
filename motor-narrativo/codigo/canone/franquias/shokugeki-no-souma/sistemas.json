@@ -1,0 +1,28 @@
+{
+ "sistemas": [
+  {
+   "id": "culinaria",
+   "nome": "culinária de alto nível",
+   "recurso": "perícia",
+   "regras": [
+    "cada cozinheiro tem uma especialidade",
+    "o Conselho dos Dez Mestres reúne os melhores alunos",
+    "Asahi absorve técnicas de outros com as Cross-Knives",
+    "Erina tem a Língua Divina"
+   ],
+   "limites": [
+    "não há poder sobrenatural; o que conta é o prato"
+   ],
+   "niveis": [
+    "cozinheiro",
+    "jurado",
+    "membro do conselho",
+    "cozinheiro das sombras"
+   ],
+   "fontes": [
+    "wp-food-wars",
+    "wp-food-wars-personagens"
+   ]
+  }
+ ]
+}

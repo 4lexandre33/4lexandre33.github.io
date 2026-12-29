@@ -1,0 +1,24 @@
+{
+ "organizacoes": [
+  {
+   "id": "mao",
+   "nome": "família Mao",
+   "lideres": [
+    "lan"
+   ],
+   "fontes": [
+    "wp-wulong"
+   ]
+  },
+  {
+   "id": "xao",
+   "nome": "templo Xao",
+   "lideres": [
+    "chun-yan"
+   ],
+   "fontes": [
+    "wp-wulong"
+   ]
+  }
+ ]
+}

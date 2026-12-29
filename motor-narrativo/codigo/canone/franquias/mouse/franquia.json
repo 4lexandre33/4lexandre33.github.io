@@ -1,0 +1,89 @@
+{
+ "formato": 1,
+ "fontes": [
+  {
+   "id": "wp-mouse",
+   "titulo": "Mouse (manga) — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Mouse_(manga)"
+  },
+  {
+   "id": "tvtropes-mouse",
+   "titulo": "Mouse — TV Tropes",
+   "url": "https://tvtropes.org/pmwiki/pmwiki.php/Anime/Mouse"
+  },
+  {
+   "id": "ann-mouse",
+   "titulo": "Mouse (manga) — Anime News Network",
+   "url": "https://www.animenewsnetwork.com/encyclopedia/manga.php?id=6881"
+  }
+ ],
+ "obras": [
+  {
+   "id": "manga",
+   "titulo": "Mouse (mangá, 14 volumes)",
+   "tipo": "manga",
+   "anos": "1999–2004",
+   "cont": "manga"
+  },
+  {
+   "id": "anime",
+   "titulo": "Mouse (anime, 12 episódios)",
+   "tipo": "anime",
+   "anos": "2003",
+   "cont": "anime"
+  },
+  {
+   "id": "romance",
+   "titulo": "Mouse (romance)",
+   "tipo": "livro",
+   "anos": "2003",
+   "cont": "manga"
+  },
+  {
+   "id": "bakumatsu",
+   "titulo": "Mouse Bakumatsu-den (prelúdio)",
+   "tipo": "manga",
+   "anos": "2005",
+   "cont": "manga"
+  }
+ ],
+ "continuidades": [
+  {
+   "id": "manga",
+   "nome": "mangá, romance e prelúdio",
+   "canonicidade": "principal"
+  },
+  {
+   "id": "anime",
+   "nome": "anime",
+   "canonicidade": "secundaria",
+   "semDivergenciaRegistrada": {
+    "fonte": "tvtropes-mouse",
+    "nota": "muda as cores dos uniformes das assistentes"
+   }
+  }
+ ],
+ "generos": [
+  "acao",
+  "comedia"
+ ],
+ "tags": [
+  "ladrao",
+  "dupla-identidade",
+  "ecchi"
+ ],
+ "id": "mouse",
+ "nome": "Mouse",
+ "criadores": [
+  "Satoru Akahori",
+  "Hiroshi Itaba"
+ ],
+ "referencias": {
+  "arcos": [
+   "Os roubos de Mouse"
+  ],
+  "fonte": "wp-mouse",
+  "personagensNomeados": 7,
+  "personagensNomeadosNota": "Wikipedia"
+ }
+}

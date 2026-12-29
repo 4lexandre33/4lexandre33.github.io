@@ -1,0 +1,301 @@
+{
+ "personagens": [
+  {
+   "id": "nozomi",
+   "nome": "Nozomi Kaminashi",
+   "papel": "protagonista",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "setouchi-o"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Canhão de Vácuo",
+     "sistema": "keijo"
+    },
+    {
+     "nome": "ginástica",
+     "sistema": "keijo"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "melhor amiga",
+     "id": "sayaka"
+    }
+   ],
+   "fontes": [
+    "wp-keijo",
+    "ann-keijo"
+   ],
+   "tracos": [
+    "ginasta de família pobre que quer ficar rica no keijo"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "sayaka",
+   "nome": "Sayaka Miyata",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "setouchi-o"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "judô",
+     "sistema": "keijo"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-keijo",
+    "tvtropes-keijo"
+   ],
+   "tracos": [
+    "ex-campeã de judô, a mais rápida das novatas",
+    "o pai aceita a troca de esporte quando ela vence com um golpe de judô"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "kazane",
+   "nome": "Kazane Aoba",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "setouchi-o"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "contra-ataque",
+     "sistema": "keijo"
+    },
+    {
+     "nome": "copiar golpes",
+     "sistema": "keijo"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-keijo"
+   ],
+   "tracos": [
+    "tímida de Hiroshima, envergonhada do sotaque"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "non",
+   "nome": "Non Toyoguchi",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "setouchi-o"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "defesa",
+     "sistema": "keijo"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-keijo"
+   ],
+   "tracos": [
+    "do interior; quer fama para salvar o vilarejo, que perde gente"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "miku",
+   "nome": "Miku Kobayakawa",
+   "papel": "mentora",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "setouchi-o"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Canhão de Vácuo",
+     "sistema": "keijo"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-keijo"
+   ],
+   "tracos": [
+    "professora do Oeste, rival da diretora do Leste"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "mio",
+   "nome": "Mio Kusakai",
+   "papel": "rival",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "elite"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "fandom-keijo"
+   ],
+   "tracos": [
+    "primeira da turma de elite"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "hanabi",
+   "nome": "Hanabi Kawai",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "setouchi-o"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "tvtropes-keijo",
+    "wp-keijo"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "kotone",
+   "nome": "Kotone Fujisaki",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "setouchi-o"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-keijo"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "usagi",
+   "nome": "Usagi Tsukishita",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-keijo"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "maya",
+   "nome": "Maya",
+   "papel": "rival",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "suruga-o"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "tvtropes-keijo"
+   ],
+   "tracos": [
+    "vencida por Nozomi na Guerra Leste-Oeste"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "sanae",
+   "nome": "Sanae Hououin",
+   "papel": "rival",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "suruga-o"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-keijo"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "yuko",
+   "nome": "Yuko Oshima",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "setouchi-o"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "tvtropes-keijo"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "ai",
+   "nome": "Ai Shimada",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "setouchi-o"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "fandom-keijo"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "momo",
+   "nome": "Momo Horiuchi",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "setouchi-o"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "fandom-keijo"
+   ],
+   "genero": "f"
+  }
+ ]
+}

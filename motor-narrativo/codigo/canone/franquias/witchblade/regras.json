@@ -1,0 +1,98 @@
+{
+ "regras": [
+  {
+   "id": "sobrenatural",
+   "resposta": "sim: a Witchblade é uma manopla sobrenatural e senciente, nascida da Escuridão e do Angelus",
+   "fontes": [
+    "wp-witchblade-quadrinho"
+   ]
+  },
+  {
+   "id": "fonte-do-poder",
+   "resposta": "a Witchblade, unida à portadora, e as cópias artificiais: Cloneblades e I-Weapons",
+   "fontes": [
+    "wp-witchblade-2006",
+    "wp-witchblade-quadrinho"
+   ],
+   "sistemas": [
+    "witchblade"
+   ]
+  },
+  {
+   "id": "aquisicao",
+   "resposta": "a Witchblade escolhe e se une a uma portadora; Cloneblades são dadas às Neogenes pela NSWF",
+   "fontes": [
+    "wp-witchblade-2006",
+    "wp-witchblade-quadrinho"
+   ],
+   "sistemas": [
+    "witchblade"
+   ]
+  },
+  {
+   "id": "custo",
+   "resposta": "o poder da Witchblade desfaz o corpo de Masane",
+   "fontes": [
+    "wp-witchblade-2006"
+   ]
+  },
+  {
+   "id": "limites",
+   "resposta": "as Cloneblades viram pó de cristal quando as usuárias chegam ao limite, como Maria e Shiori",
+   "fontes": [
+    "wp-witchblade-2006"
+   ]
+  },
+  {
+   "id": "quem-pode",
+   "resposta": "a portadora da Witchblade, em geral uma mulher, e as Neogenes com Cloneblades",
+   "fontes": [
+    "wp-witchblade-2006",
+    "wp-witchblade-quadrinho"
+   ]
+  },
+  {
+   "id": "heranca",
+   "resposta": "a Witchblade passa de portadora a portadora; nos quadrinhos, de Sara Pezzini a Danielle Baptiste",
+   "fontes": [
+    "wp-witchblade-quadrinho"
+   ]
+  },
+  {
+   "id": "tecnologia",
+   "resposta": "moderna, com armas biológicas feitas de cadáveres e cópias artificiais de um artefato",
+   "fontes": [
+    "wp-witchblade-2006"
+   ]
+  },
+  {
+   "id": "morte",
+   "resposta": "definitiva; Masane, Reina e Maria morrem",
+   "fontes": [
+    "wp-witchblade-2006"
+   ]
+  },
+  {
+   "id": "tempo-e-dimensoes",
+   "resposta": "a fonte não descreve viagem no tempo nem outras dimensões",
+   "fontes": [
+    "wp-witchblade-2006"
+   ]
+  },
+  {
+   "id": "divindades",
+   "resposta": "a fonte não descreve deuses; a Witchblade nasce de duas forças, a Escuridão e o Angelus",
+   "fontes": [
+    "wp-witchblade-quadrinho"
+   ]
+  },
+  {
+   "id": "especies",
+   "resposta": "humanos, Neogenes com Cloneblades e I-Weapons feitas de cadáveres",
+   "fontes": [
+    "wp-witchblade-2006",
+    "tvtropes-witchblade-anime"
+   ]
+  }
+ ]
+}

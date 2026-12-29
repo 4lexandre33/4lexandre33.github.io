@@ -1,0 +1,286 @@
+{
+ "eventos": [
+  {
+   "id": "ev-zaibatsu",
+   "titulo": "os quatro zaibatsu passam a lutar pelo domínio por meio de Brutes",
+   "ordem": 1,
+   "era": "era-zaibatsu",
+   "participantes": [
+    "shido"
+   ],
+   "causas": [],
+   "gatilhos": [
+    "projeto-secreto",
+    "clas-inimigos"
+   ],
+   "muda": [],
+   "fontes": [
+    "thetvdb-killing-bites"
+   ],
+   "lugar": "arena"
+  },
+  {
+   "id": "ev-sequestro",
+   "titulo": "colegas forçam Yuuya a dirigir a van em que sequestram Hitomi; ela mata todos menos ele",
+   "ordem": 10,
+   "era": "era-killing-bites",
+   "participantes": [
+    "yuuya",
+    "hitomi"
+   ],
+   "causas": [
+    "ev-zaibatsu"
+   ],
+   "gatilhos": [
+    "sequestro",
+    "monstro-com-forma-humana"
+   ],
+   "muda": [],
+   "fontes": [
+    "thetvdb-killing-bites",
+    "tvtropes-killing-bites"
+   ],
+   "arco": "arco-encontro",
+   "lugar": "van"
+  },
+  {
+   "id": "ev-aposta",
+   "titulo": "no ferro-velho, Hitomi aposta o valor dos órgãos de Yuuya numa luta e vence revelando ser um texugo-do-mel",
+   "ordem": 11,
+   "era": "era-killing-bites",
+   "participantes": [
+    "hitomi",
+    "yuuya"
+   ],
+   "causas": [
+    "ev-sequestro"
+   ],
+   "gatilhos": [
+    "jogo-mortal-anunciado",
+    "primeira-vitoria"
+   ],
+   "muda": [],
+   "fontes": [
+    "thetvdb-killing-bites"
+   ],
+   "arco": "arco-encontro",
+   "lugar": "ferro-velho"
+  },
+  {
+   "id": "ev-protecao",
+   "titulo": "Hitomi é designada para proteger Yuuya, que vira investidor dela",
+   "ordem": 12,
+   "era": "era-killing-bites",
+   "participantes": [
+    "hitomi",
+    "yuuya",
+    "shido"
+   ],
+   "causas": [
+    "ev-aposta"
+   ],
+   "gatilhos": [
+    "pacto-de-vinculo",
+    "crianca-sob-cuidado"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-killing-bites",
+    "tvtropes-killing-bites"
+   ],
+   "arco": "arco-encontro",
+   "lugar": "laboratorio"
+  },
+  {
+   "id": "ev-ataque",
+   "titulo": "outro híbrido ataca Yuuya querendo saber de Hitomi",
+   "ordem": 13,
+   "era": "era-killing-bites",
+   "participantes": [
+    "yuuya",
+    "eruza"
+   ],
+   "causas": [
+    "ev-protecao"
+   ],
+   "gatilhos": [
+    "ataque-surpresa"
+   ],
+   "muda": [],
+   "fontes": [
+    "thetvdb-killing-bites"
+   ],
+   "arco": "arco-encontro",
+   "lugar": "ferro-velho",
+   "incerto": true
+  },
+  {
+   "id": "ev-ui",
+   "titulo": "no anime, Hitomi, Yuuya e Ichinosuke recrutam Ui; no mangá ela já é da equipe Ishida",
+   "ordem": 14,
+   "era": "era-killing-bites",
+   "participantes": [
+    "ui",
+    "hitomi",
+    "yuuya",
+    "ichinosuke"
+   ],
+   "causas": [
+    "ev-ataque"
+   ],
+   "gatilhos": [
+    "recrutar-companheiro"
+   ],
+   "muda": [],
+   "fontes": [
+    "tvtropes-killing-bites"
+   ],
+   "arco": "arco-encontro",
+   "lugar": "ferro-velho"
+  },
+  {
+   "id": "ev-torneio",
+   "titulo": "começa o torneio Killing Bites entre os zaibatsu",
+   "ordem": 20,
+   "era": "era-killing-bites",
+   "participantes": [
+    "hitomi",
+    "yuuya",
+    "taiga"
+   ],
+   "causas": [
+    "ev-ui"
+   ],
+   "gatilhos": [
+    "torneio",
+    "clas-inimigos"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-killing-bites",
+    "thetvdb-killing-bites"
+   ],
+   "arco": "arco-torneio",
+   "lugar": "arena"
+  },
+  {
+   "id": "ev-kaede",
+   "titulo": "Kaede mostra que o zaibatsu estudou como vencer um texugo-do-mel",
+   "ordem": 21,
+   "era": "era-killing-bites",
+   "participantes": [
+    "kaede",
+    "den",
+    "hitomi"
+   ],
+   "causas": [
+    "ev-torneio"
+   ],
+   "gatilhos": [
+    "rival-mais-forte",
+    "armadilha"
+   ],
+   "muda": [],
+   "fontes": [
+    "tvtropes-killing-bites"
+   ],
+   "arco": "arco-torneio",
+   "lugar": "arena"
+  },
+  {
+   "id": "ev-kido",
+   "titulo": "Kido empala Taiga e Ichinosuke, e Yoko declara vitória do Mitsukado",
+   "ordem": 22,
+   "era": "era-killing-bites",
+   "participantes": [
+    "kido",
+    "taiga",
+    "ichinosuke",
+    "yoko"
+   ],
+   "causas": [
+    "ev-kaede"
+   ],
+   "gatilhos": [
+    "derrota-esmagadora",
+    "vilao-revela-plano"
+   ],
+   "muda": [],
+   "fontes": [
+    "thetvdb-killing-bites-ep9"
+   ],
+   "arco": "arco-torneio",
+   "lugar": "arena"
+  },
+  {
+   "id": "ev-despertar",
+   "titulo": "Hitomi desperta e se transforma ainda mais na forma monstruosa",
+   "ordem": 23,
+   "era": "era-killing-bites",
+   "participantes": [
+    "hitomi",
+    "kido"
+   ],
+   "causas": [
+    "ev-kido"
+   ],
+   "gatilhos": [
+    "power-up-pela-raiva",
+    "nova-transformacao"
+   ],
+   "muda": [],
+   "fontes": [
+    "thetvdb-killing-bites-ep9"
+   ],
+   "arco": "arco-torneio",
+   "lugar": "arena"
+  },
+  {
+   "id": "ev-ordem",
+   "titulo": "depois do torneio, Shido manda Hitomi matar Nomoto, e ela resiste",
+   "ordem": 24,
+   "era": "era-killing-bites",
+   "participantes": [
+    "shido",
+    "hitomi",
+    "yuuya"
+   ],
+   "causas": [
+    "ev-despertar"
+   ],
+   "gatilhos": [
+    "ordem-imoral",
+    "dever-contra-desejo"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-killing-bites"
+   ],
+   "arco": "arco-torneio",
+   "lugar": "laboratorio"
+  },
+  {
+   "id": "ev-bye",
+   "titulo": "as lutas se tornam públicas, e a história passa a seguir a híbrida de beagle Pure Inui",
+   "ordem": 30,
+   "era": "era-bye",
+   "participantes": [
+    "pure",
+    "hitomi"
+   ],
+   "causas": [
+    "ev-ordem"
+   ],
+   "gatilhos": [
+    "era-mudou",
+    "mundo-novo"
+   ],
+   "muda": [],
+   "fontes": [
+    "tvtropes-killing-bites"
+   ],
+   "arco": "arco-torneio",
+   "lugar": "estadio"
+  }
+ ]
+}

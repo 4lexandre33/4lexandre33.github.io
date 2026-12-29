@@ -1,0 +1,55 @@
+{
+ "eras": [
+  {
+   "id": "era-acidente",
+   "nome": "O acidente",
+   "ancora": "antes-da-obra",
+   "ordem": 1,
+   "descricao": "os pais de Teppei morrem num acidente de carro",
+   "fontes": [
+    "wp-princess-lover",
+    "tvmaze-princess-lover"
+   ]
+  },
+  {
+   "id": "era-shuuhou",
+   "nome": "A Academia Shuuhou",
+   "ancora": "obra",
+   "ordem": 2,
+   "descricao": "o avô Isshin adota Teppei e o põe como herdeiro do Grupo Arima; ele entra numa escola só de ricos",
+   "fontes": [
+    "wp-princess-lover",
+    "tvtropes-princess-lover"
+   ]
+  }
+ ],
+ "planos": [
+  {
+   "id": "japao",
+   "nome": "Japão de hoje",
+   "descricao": "a alta sociedade e o Grupo Arima",
+   "fontes": [
+    "wp-princess-lover"
+   ]
+  },
+  {
+   "id": "hazelrink",
+   "nome": "Hazelrink",
+   "descricao": "um principado europeu fictício",
+   "fontes": [
+    "wp-princess-lover",
+    "tvtropes-princess-lover"
+   ]
+  }
+ ],
+ "leis": [
+  {
+   "id": "lei-sociedade",
+   "nome": "a alta sociedade",
+   "descricao": "o herdeiro do Grupo Arima precisa se provar entre nobres e empresários",
+   "fontes": [
+    "wp-princess-lover"
+   ]
+  }
+ ]
+}

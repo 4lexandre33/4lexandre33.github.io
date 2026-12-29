@@ -1,0 +1,166 @@
+{
+ "eventos": [
+  {
+   "id": "ev-susto",
+   "titulo": "criança, Yusuke leva um grande susto das gêmeas vizinhas e passa a ter medo de mulheres",
+   "ordem": 1,
+   "era": "era-infancia",
+   "participantes": [
+    "yusuke",
+    "yuka",
+    "rika"
+   ],
+   "causas": [],
+   "gatilhos": [
+    "acidente",
+    "perda"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-1-2-paradise"
+   ],
+   "lugar": "casa-nakamura"
+  },
+  {
+   "id": "ev-cachorro",
+   "titulo": "Yusuke salva as gêmeas de um cachorro bravo, e elas se apaixonam por ele",
+   "ordem": 10,
+   "era": "era-gemeas",
+   "participantes": [
+    "yusuke",
+    "yuka",
+    "rika"
+   ],
+   "causas": [
+    "ev-susto"
+   ],
+   "gatilhos": [
+    "primeiro-encontro-com-amor",
+    "despertar-na-crise"
+   ],
+   "muda": [],
+   "fontes": [
+    "ann-1-2-paradise-ova"
+   ],
+   "arco": "arco-gemeas",
+   "lugar": "rua"
+  },
+  {
+   "id": "ev-casa",
+   "titulo": "o pai de Yusuke recebe as gêmeas em casa enquanto estudam na faculdade perto dali, para curar o medo do filho",
+   "ordem": 11,
+   "era": "era-gemeas",
+   "participantes": [
+    "pai-yamamoto",
+    "yuka",
+    "rika",
+    "yusuke"
+   ],
+   "causas": [
+    "ev-cachorro"
+   ],
+   "gatilhos": [
+    "casa-mudada",
+    "estrangeiro-chega"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-1-2-paradise",
+    "ann-1-2-paradise"
+   ],
+   "arco": "arco-gemeas",
+   "lugar": "casa-yamamoto"
+  },
+  {
+   "id": "ev-disputa",
+   "titulo": "as gêmeas fazem de tudo para conquistar Yusuke",
+   "ordem": 12,
+   "era": "era-gemeas",
+   "participantes": [
+    "yuka",
+    "rika",
+    "yusuke"
+   ],
+   "causas": [
+    "ev-casa"
+   ],
+   "gatilhos": [
+    "competicao-de-amor",
+    "rivalidade-de-irmaos"
+   ],
+   "muda": [],
+   "fontes": [
+    "ann-1-2-paradise"
+   ],
+   "arco": "arco-gemeas",
+   "lugar": "casa-yamamoto"
+  },
+  {
+   "id": "ev-terceira",
+   "titulo": "uma terceira rival aparece para disputar Yusuke",
+   "ordem": 13,
+   "era": "era-gemeas",
+   "participantes": [
+    "yusuke",
+    "yuka",
+    "rika"
+   ],
+   "causas": [
+    "ev-disputa"
+   ],
+   "gatilhos": [
+    "varios-pretendentes"
+   ],
+   "muda": [],
+   "fontes": [
+    "ann-1-2-paradise-ova"
+   ],
+   "arco": "arco-gemeas",
+   "lugar": "escola"
+  },
+  {
+   "id": "ev-confronto",
+   "titulo": "as \"Irmãs Rosa\" enfrentam a rival no fim da OVA",
+   "ordem": 14,
+   "era": "era-gemeas",
+   "participantes": [
+    "yuka",
+    "rika"
+   ],
+   "causas": [
+    "ev-terceira"
+   ],
+   "gatilhos": [
+    "duelo-decisivo",
+    "ciume"
+   ],
+   "muda": [],
+   "fontes": [
+    "ann-1-2-paradise-ova"
+   ],
+   "arco": "arco-gemeas",
+   "lugar": "escola"
+  },
+  {
+   "id": "ev-cancelado",
+   "titulo": "por causa do conteúdo, o mangá entra em listas de \"mangá nocivo\" e a Kodansha o encerra",
+   "ordem": 15,
+   "era": "era-gemeas",
+   "participantes": [
+    "yusuke"
+   ],
+   "causas": [
+    "ev-confronto"
+   ],
+   "gatilhos": [
+    "era-mudou"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-1-2-paradise"
+   ],
+   "arco": "arco-gemeas",
+   "lugar": "escola"
+  }
+ ]
+}

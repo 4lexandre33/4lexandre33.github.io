@@ -1,0 +1,93 @@
+{
+ "regras": [
+  {
+   "id": "sobrenatural",
+   "resposta": "sim: magia, monstros e um Rei Demônio num mundo de RPG",
+   "fontes": [
+    "anibase-bikini-warriors"
+   ]
+  },
+  {
+   "id": "fonte-do-poder",
+   "resposta": "a classe de cada aventureira: espada, fé ou magia",
+   "fontes": [
+    "ann-bikini-warriors",
+    "anibase-bikini-warriors"
+   ],
+   "sistemas": [
+    "classes-rpg"
+   ]
+  },
+  {
+   "id": "aquisicao",
+   "resposta": "pela classe escolhida, como num RPG",
+   "fontes": [
+    "anibase-bikini-warriors"
+   ]
+  },
+  {
+   "id": "custo",
+   "resposta": "a fonte não registra custo; itens são difíceis de conseguir",
+   "fontes": [
+    "wp-bikini-warriors"
+   ]
+  },
+  {
+   "id": "limites",
+   "resposta": "cada uma age conforme sua classe",
+   "fontes": [
+    "anibase-bikini-warriors"
+   ]
+  },
+  {
+   "id": "quem-pode",
+   "resposta": "aventureiras de cada classe",
+   "fontes": [
+    "ann-bikini-warriors"
+   ]
+  },
+  {
+   "id": "heranca",
+   "resposta": "a Guerreira é filha de um guerreiro lendário",
+   "fontes": [
+    "ann-bikini-warriors"
+   ]
+  },
+  {
+   "id": "tecnologia",
+   "resposta": "fantasia medieval de RPG",
+   "fontes": [
+    "wp-bikini-warriors",
+    "ann-bikini-warriors"
+   ]
+  },
+  {
+   "id": "morte",
+   "resposta": "não registrada; é uma paródia",
+   "fontes": [
+    "wp-bikini-warriors"
+   ]
+  },
+  {
+   "id": "tempo-e-dimensoes",
+   "resposta": "não há viagem no tempo; a Cavaleira Negra diz ter caído da Terra no mundo de fantasia por um portal",
+   "fontes": [
+    "wp-bikini-warriors"
+   ]
+  },
+  {
+   "id": "divindades",
+   "resposta": "não há deuses registrados",
+   "fontes": [
+    "wp-bikini-warriors"
+   ]
+  },
+  {
+   "id": "especies",
+   "resposta": "humanos, elfas negras e monstros",
+   "fontes": [
+    "ann-bikini-warriors"
+   ]
+  }
+ ]
+}

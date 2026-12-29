@@ -1,0 +1,225 @@
+{
+ "personagens": [
+  {
+   "id": "rio",
+   "nome": "Rio Kinezono",
+   "papel": "protagonista",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "warrior"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "artes marciais",
+     "sistema": "team-warrior"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-burn-up-excess",
+    "wp-burn-up-w"
+   ],
+   "tracos": [
+    "vive sem dinheiro e gasta o salário além da conta; artista marcial de primeira"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "maya",
+   "nome": "Maya Jingu",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "warrior"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "armas de fogo",
+     "sistema": "team-warrior"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-burn-up-excess",
+    "ann-burn-up"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "lilica",
+   "nome": "Lilica Ebett",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "warrior"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "hacking",
+     "sistema": "team-warrior"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-burn-up-excess",
+    "wp-burn-up-w"
+   ],
+   "tracos": [
+    "filha de um empresário rico"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "nanvel",
+   "nome": "Nanvel Candlestick",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "warrior"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "invenções",
+     "sistema": "team-warrior"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-burn-up-excess",
+    "wp-burn-up-w"
+   ],
+   "tracos": [
+    "inventora dos aparelhos da equipe, sempre em rosa ou roxo"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "yuji",
+   "nome": "Yuji Naruo",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "warrior"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "pilotagem",
+     "sistema": "team-warrior"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-burn-up-excess",
+    "wp-burn-up-scramble"
+   ],
+   "tracos": [
+    "piloto e motorista; em Scramble vira chefe"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "maki",
+   "nome": "Maki",
+   "papel": "mentora",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "warrior"
+    },
+    {
+     "org": "policia"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-burn-up-w",
+    "ann-burn-up"
+   ],
+   "tracos": [
+    "líder enigmática, como uma mãe para a equipe; pode ser a Maki da OVA de 1991"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "reimi",
+   "nome": "Reimi",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "policia"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-burn-up"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "yuka",
+   "nome": "Yuka",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "policia"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-burn-up"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "ruby",
+   "nome": "Ruby",
+   "papel": "vilã",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-burn-up-excess"
+   ],
+   "tracos": [
+    "muda muito entre W e Excess"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "comandante",
+   "nome": "a Comandante",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "policia"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-burn-up-scramble"
+   ],
+   "tracos": [
+    "cria a Warriors em Scramble"
+   ],
+   "genero": "m"
+  }
+ ]
+}

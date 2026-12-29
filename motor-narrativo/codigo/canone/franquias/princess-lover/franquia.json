@@ -1,0 +1,81 @@
+{
+ "formato": 1,
+ "fontes": [
+  {
+   "id": "wp-princess-lover",
+   "titulo": "Princess Lover! — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Princess_Lover!"
+  },
+  {
+   "id": "tvtropes-princess-lover",
+   "titulo": "Princess Lover! — TV Tropes",
+   "url": "https://tvtropes.org/pmwiki/pmwiki.php/Anime/PrincessLover"
+  },
+  {
+   "id": "tvmaze-princess-lover",
+   "titulo": "Princess Lover! — TVmaze",
+   "url": "https://www.tvmaze.com/shows/17631"
+  }
+ ],
+ "obras": [
+  {
+   "id": "jogo",
+   "titulo": "Princess Lover! (jogo, versão para PC adulta e para PS2)",
+   "tipo": "jogo",
+   "anos": "2009–2010",
+   "cont": "jogo"
+  },
+  {
+   "id": "anime",
+   "titulo": "Princess Lover! (anime, 12 episódios)",
+   "tipo": "anime",
+   "anos": "2009",
+   "cont": "anime"
+  },
+  {
+   "id": "manga",
+   "titulo": "Princess Lover! Pure My Heart (mangá)",
+   "tipo": "manga",
+   "anos": "2009",
+   "cont": "jogo"
+  }
+ ],
+ "continuidades": [
+  {
+   "id": "anime",
+   "nome": "anime de TV",
+   "canonicidade": "principal"
+  },
+  {
+   "id": "jogo",
+   "nome": "jogo e mangá",
+   "canonicidade": "secundaria",
+   "semDivergenciaRegistrada": {
+    "fonte": "wp-princess-lover",
+    "nota": "o jogo tem rotas para cada heroína; o anime segue uma linha própria"
+   }
+  }
+ ],
+ "generos": [
+  "comedia",
+  "romance"
+ ],
+ "tags": [
+  "alta-sociedade",
+  "harem"
+ ],
+ "id": "princess-lover",
+ "nome": "Princess Lover!",
+ "criadores": [
+  "Ricotta"
+ ],
+ "referencias": {
+  "arcos": [
+   "A nova vida na academia",
+   "A crise do Grupo Arima"
+  ],
+  "fonte": "wp-princess-lover",
+  "personagensNomeados": 10,
+  "personagensNomeadosNota": "Wikipedia e TV Tropes"
+ }
+}

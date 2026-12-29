@@ -1,0 +1,92 @@
+{
+ "regras": [
+  {
+   "id": "sobrenatural",
+   "resposta": "não: são artes marciais, com técnicas exageradas",
+   "fontes": [
+    "wp-wulong"
+   ]
+  },
+  {
+   "id": "fonte-do-poder",
+   "resposta": "o estilo Mao Juhe e a técnica Fajing",
+   "fontes": [
+    "wp-wulong",
+    "ann-wulong"
+   ],
+   "sistemas": [
+    "estilo-mao"
+   ]
+  },
+  {
+   "id": "aquisicao",
+   "resposta": "pelo treino na família Mao ou com quem a conhece",
+   "fontes": [
+    "wp-wulong"
+   ]
+  },
+  {
+   "id": "custo",
+   "resposta": "a fonte não registra custo formal",
+   "fontes": [
+    "wp-wulong"
+   ]
+  },
+  {
+   "id": "limites",
+   "resposta": "quem conhece o estilo pode contra-atacar o Fajing",
+   "fontes": [
+    "wp-wulong"
+   ]
+  },
+  {
+   "id": "quem-pode",
+   "resposta": "quem treina o estilo Mao",
+   "fontes": [
+    "wp-wulong"
+   ]
+  },
+  {
+   "id": "heranca",
+   "resposta": "o estilo passa na família Mao",
+   "fontes": [
+    "wp-wulong"
+   ]
+  },
+  {
+   "id": "tecnologia",
+   "resposta": "a do mundo de hoje",
+   "fontes": [
+    "wp-wulong"
+   ]
+  },
+  {
+   "id": "morte",
+   "resposta": "definitiva, sem volta registrada",
+   "fontes": [
+    "wp-wulong"
+   ]
+  },
+  {
+   "id": "tempo-e-dimensoes",
+   "resposta": "não há viagem no tempo",
+   "fontes": [
+    "wp-wulong"
+   ]
+  },
+  {
+   "id": "divindades",
+   "resposta": "não há deuses",
+   "fontes": [
+    "wp-wulong"
+   ]
+  },
+  {
+   "id": "especies",
+   "resposta": "só humanos, sem outras espécies",
+   "fontes": [
+    "wp-wulong"
+   ]
+  }
+ ]
+}

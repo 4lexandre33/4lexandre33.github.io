@@ -1,0 +1,82 @@
+{
+ "formato": 1,
+ "fontes": [
+  {
+   "id": "wp-maken-ki",
+   "titulo": "Maken-ki! — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Maken-ki!"
+  },
+  {
+   "id": "tvtropes-maken-ki",
+   "titulo": "Maken-Ki — TV Tropes (personagens, agentes, análise)",
+   "url": "https://tvtropes.org/pmwiki/pmwiki.php/Characters/MakenKiOthers"
+  },
+  {
+   "id": "anibase-maken-ki",
+   "titulo": "Takeru Ooyama — Anibase",
+   "url": "https://anibase.net/en/history/1q87v/character"
+  }
+ ],
+ "obras": [
+  {
+   "id": "manga",
+   "titulo": "Maken-ki! (mangá, 24 volumes)",
+   "tipo": "manga",
+   "anos": "2007–2020",
+   "cont": "manga"
+  },
+  {
+   "id": "anime",
+   "titulo": "Maken-ki! Battling Venus (anime)",
+   "tipo": "anime",
+   "anos": "2011",
+   "cont": "anime"
+  },
+  {
+   "id": "two",
+   "titulo": "Maken-ki! Two (anime)",
+   "tipo": "anime",
+   "anos": "2014",
+   "cont": "anime"
+  }
+ ],
+ "continuidades": [
+  {
+   "id": "manga",
+   "nome": "mangá",
+   "canonicidade": "principal"
+  },
+  {
+   "id": "anime",
+   "nome": "anime",
+   "canonicidade": "secundaria",
+   "semDivergenciaRegistrada": {
+    "fonte": "wp-maken-ki",
+    "nota": "adapta o começo do mangá"
+   }
+  }
+ ],
+ "generos": [
+  "acao",
+  "comedia"
+ ],
+ "tags": [
+  "harem",
+  "escola",
+  "ecchi"
+ ],
+ "id": "maken-ki",
+ "nome": "Maken-Ki!",
+ "criadores": [
+  "Hiromitsu Takeda"
+ ],
+ "referencias": {
+  "arcos": [
+   "A chegada a Tenbi",
+   "Venus e Yamato"
+  ],
+  "fonte": "wp-maken-ki",
+  "personagensNomeados": 14,
+  "personagensNomeadosNota": "Wikipedia e TV Tropes"
+ }
+}

@@ -1,0 +1,258 @@
+{
+ "eventos": [
+  {
+   "id": "ev-lei",
+   "titulo": "o governo revela a existência dos liminais e aprova a Lei de Intercâmbio Cultural entre Espécies",
+   "ordem": 1,
+   "era": "era-revelacao",
+   "participantes": [
+    "smith"
+   ],
+   "causas": [],
+   "gatilhos": [
+    "verdade-do-mundo",
+    "lei-injusta"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-monster-musume"
+   ],
+   "lugar": "asaka"
+  },
+  {
+   "id": "ev-miia",
+   "titulo": "Smith deixa Miia na casa de Kimihito por engano, e ele vira anfitrião",
+   "ordem": 10,
+   "era": "era-intercambio",
+   "participantes": [
+    "smith",
+    "miia",
+    "kimihito"
+   ],
+   "causas": [
+    "ev-lei"
+   ],
+   "gatilhos": [
+    "estrangeiro-chega",
+    "primeiro-encontro-com-amor"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-monster-musume",
+    "tvtropes-monster-musume"
+   ],
+   "arco": "arco-chegadas",
+   "lugar": "casa-kurusu"
+  },
+  {
+   "id": "ev-papi-cerea",
+   "titulo": "a harpia Papi e a centaura Centorea vão morar na casa",
+   "ordem": 11,
+   "era": "era-intercambio",
+   "participantes": [
+    "papi",
+    "centorea",
+    "kimihito"
+   ],
+   "causas": [
+    "ev-miia"
+   ],
+   "gatilhos": [
+    "casa-mudada"
+   ],
+   "muda": [],
+   "fontes": [
+    "fandom-monster-musume"
+   ],
+   "arco": "arco-chegadas",
+   "lugar": "casa-kurusu"
+  },
+  {
+   "id": "ev-casamento",
+   "titulo": "Smith anuncia que Kimihito terá de se casar com uma das intercambistas, por uma cláusula experimental da lei",
+   "ordem": 12,
+   "era": "era-intercambio",
+   "participantes": [
+    "smith",
+    "kimihito",
+    "miia"
+   ],
+   "causas": [
+    "ev-papi-cerea"
+   ],
+   "gatilhos": [
+    "casamento-arranjado",
+    "competicao-de-amor"
+   ],
+   "muda": [],
+   "fontes": [
+    "tvtropes-monster-musume",
+    "fandom-monster-musume"
+   ],
+   "arco": "arco-chegadas",
+   "lugar": "casa-kurusu"
+  },
+  {
+   "id": "ev-suu",
+   "titulo": "a slime Suu aparece e fica na casa",
+   "ordem": 13,
+   "era": "era-intercambio",
+   "participantes": [
+    "suu",
+    "kimihito"
+   ],
+   "causas": [
+    "ev-casamento"
+   ],
+   "gatilhos": [
+    "estrangeiro-chega"
+   ],
+   "muda": [],
+   "fontes": [
+    "fandom-monster-musume"
+   ],
+   "arco": "arco-chegadas",
+   "lugar": "casa-kurusu"
+  },
+  {
+   "id": "ev-mero",
+   "titulo": "agentes da Agência chegam por causa de Suu, mas o motivo é outro: a sereia Mero vai morar ali",
+   "ordem": 14,
+   "era": "era-intercambio",
+   "participantes": [
+    "mero",
+    "smith"
+   ],
+   "causas": [
+    "ev-suu"
+   ],
+   "gatilhos": [
+    "participante-revela-se"
+   ],
+   "muda": [],
+   "fontes": [
+    "fandom-monster-musume"
+   ],
+   "arco": "arco-chegadas",
+   "lugar": "casa-kurusu"
+  },
+  {
+   "id": "ev-rachnera",
+   "titulo": "depois de um caso com a MON, Smith transfere Rachnera para a casa de Kimihito",
+   "ordem": 20,
+   "era": "era-intercambio",
+   "participantes": [
+    "rachnera",
+    "smith",
+    "zombina",
+    "tionishia",
+    "manako"
+   ],
+   "causas": [
+    "ev-mero"
+   ],
+   "gatilhos": [
+    "aliado-improvavel"
+   ],
+   "muda": [],
+   "fontes": [
+    "otaku-usa-monster-musume"
+   ],
+   "arco": "arco-mon",
+   "lugar": "casa-kurusu"
+  },
+  {
+   "id": "ev-d",
+   "titulo": "bilhetes assinados por \"D\" deixam todos em dúvida; Doppel escreveu o primeiro e Lala os seguintes",
+   "ordem": 21,
+   "era": "era-intercambio",
+   "participantes": [
+    "doppel",
+    "lala"
+   ],
+   "causas": [
+    "ev-rachnera"
+   ],
+   "gatilhos": [
+    "carta-ou-mensagem",
+    "misterio"
+   ],
+   "muda": [],
+   "fontes": [
+    "tvtropes-monster-musume"
+   ],
+   "arco": "arco-mon",
+   "lugar": "casa-kurusu"
+  },
+  {
+   "id": "ev-casa",
+   "titulo": "a casa de Kimihito é destruída e Smith leva todos às fontes termais",
+   "ordem": 22,
+   "era": "era-intercambio",
+   "participantes": [
+    "smith",
+    "kimihito",
+    "miia"
+   ],
+   "causas": [
+    "ev-d"
+   ],
+   "gatilhos": [
+    "destruicao-do-lar",
+    "viagem-obrigatoria"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-monster-musume"
+   ],
+   "arco": "arco-mon",
+   "lugar": "fontes-termais"
+  },
+  {
+   "id": "ev-kii",
+   "titulo": "uma dríade descontrolada pela poluição da floresta ameaça o grupo",
+   "ordem": 23,
+   "era": "era-intercambio",
+   "participantes": [
+    "kii",
+    "kimihito",
+    "papi"
+   ],
+   "causas": [
+    "ev-casa"
+   ],
+   "gatilhos": [
+    "desastre-natural"
+   ],
+   "muda": [],
+   "fontes": [
+    "tvtropes-monster-musume",
+    "fandom-monster-musume"
+   ],
+   "arco": "arco-mon",
+   "lugar": "floresta"
+  },
+  {
+   "id": "ev-polt",
+   "titulo": "o grupo conhece Polt e o clube esportivo Kobold",
+   "ordem": 24,
+   "era": "era-intercambio",
+   "participantes": [
+    "polt",
+    "kimihito"
+   ],
+   "causas": [
+    "ev-kii"
+   ],
+   "gatilhos": [
+    "aliado-improvavel"
+   ],
+   "muda": [],
+   "fontes": [
+    "tvtropes-monster-musume"
+   ],
+   "arco": "arco-mon",
+   "lugar": "clube-kobold"
+  }
+ ]
+}

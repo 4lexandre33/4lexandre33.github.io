@@ -1,0 +1,44 @@
+{
+ "lugares": [
+  {
+   "id": "ferro-velho",
+   "nome": "o ferro-velho onde os sem-rumo se juntam",
+   "fontes": [
+    "thetvdb-killing-bites",
+    "wp-killing-bites"
+   ]
+  },
+  {
+   "id": "arena",
+   "nome": "a arena do torneio",
+   "fontes": [
+    "thetvdb-killing-bites",
+    "wp-killing-bites"
+   ]
+  },
+  {
+   "id": "van",
+   "nome": "a van do sequestro",
+   "fontes": [
+    "thetvdb-killing-bites",
+    "wp-killing-bites"
+   ]
+  },
+  {
+   "id": "laboratorio",
+   "nome": "o laboratório de Shido",
+   "fontes": [
+    "thetvdb-killing-bites",
+    "wp-killing-bites"
+   ]
+  },
+  {
+   "id": "estadio",
+   "nome": "o estádio do torneio público",
+   "fontes": [
+    "thetvdb-killing-bites",
+    "wp-killing-bites"
+   ]
+  }
+ ]
+}

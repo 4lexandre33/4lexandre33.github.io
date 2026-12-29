@@ -1,0 +1,41 @@
+{
+ "entradas": [
+  {
+   "id": "colega-de-koyomi",
+   "nome": "ser colega de turma de Koyomi no Naoetsu",
+   "modos": [
+    "insercao",
+    "reencarnacao"
+   ],
+   "quando": "ev-hitagi",
+   "fontes": [
+    "wp-monogatari-personagens"
+   ]
+  },
+  {
+   "id": "corpo-de-koyomi",
+   "nome": "ser Koyomi no começo das férias de primavera",
+   "modos": [
+    "transmigracao"
+   ],
+   "quando": "ev-vampira",
+   "corpo": "koyomi",
+   "fontes": [
+    "wp-monogatari-personagens"
+   ]
+  },
+  {
+   "id": "especialista-novo",
+   "nome": "ser um especialista em aberrações chegando à cidade",
+   "modos": [
+    "insercao",
+    "transmigracao"
+   ],
+   "quando": "ev-gato",
+   "corpo": "meme",
+   "fontes": [
+    "wp-monogatari-personagens"
+   ]
+  }
+ ]
+}

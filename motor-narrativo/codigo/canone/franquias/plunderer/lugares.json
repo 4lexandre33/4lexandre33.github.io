@@ -1,0 +1,52 @@
+{
+ "lugares": [
+  {
+   "id": "irinis",
+   "nome": "o banho público de Irinis",
+   "fontes": [
+    "wp-plunderer-episodios",
+    "anibase-plunderer"
+   ]
+  },
+  {
+   "id": "fieni",
+   "nome": "Fieni, cidade natal de Hina",
+   "fontes": [
+    "wp-plunderer-episodios",
+    "anibase-plunderer"
+   ]
+  },
+  {
+   "id": "taverna",
+   "nome": "a taverna móvel de Nana",
+   "fontes": [
+    "wp-plunderer-episodios",
+    "anibase-plunderer"
+   ]
+  },
+  {
+   "id": "linden",
+   "nome": "a cidade de Linden",
+   "fontes": [
+    "wp-plunderer-episodios",
+    "anibase-plunderer"
+   ]
+  },
+  {
+   "id": "escola-militar",
+   "nome": "a escola militar experimental",
+   "fontes": [
+    "wp-plunderer-episodios",
+    "anibase-plunderer"
+   ]
+  },
+  {
+   "id": "capital",
+   "nome": "a capital de Alcia",
+   "fontes": [
+    "wp-plunderer-episodios",
+    "anibase-plunderer"
+   ]
+  }
+ ]
+}

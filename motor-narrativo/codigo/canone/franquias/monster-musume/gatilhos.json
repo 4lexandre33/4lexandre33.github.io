@@ -1,0 +1,90 @@
+{
+ "gatilhos": [
+  {
+   "id": "monster-musume:anfitriao-por-engano",
+   "nivel": 3,
+   "universo": "monster-musume",
+   "nome": "o anfitrião por engano",
+   "def": "um estudante comum vira anfitrião de criaturas míticas por um erro da burocracia",
+   "pais": [
+    "primeiro-encontro-com-amor",
+    "estrangeiro-chega"
+   ],
+   "exemplos": [
+    "ev-miia"
+   ],
+   "fontes": [
+    "wp-monster-musume-personagens"
+   ]
+  },
+  {
+   "id": "monster-musume:casa-que-enche",
+   "nivel": 3,
+   "universo": "monster-musume",
+   "nome": "a casa que enche",
+   "def": "a cada mês chega mais uma moradora, e a casa vira um caos",
+   "pais": [
+    "casa-mudada",
+    "estrangeiro-chega"
+   ],
+   "exemplos": [
+    "ev-papi-cerea",
+    "ev-suu"
+   ],
+   "fontes": [
+    "wp-monster-musume-personagens"
+   ]
+  },
+  {
+   "id": "monster-musume:lei-do-casamento",
+   "nivel": 3,
+   "universo": "monster-musume",
+   "nome": "a lei do casamento",
+   "def": "uma lei proíbe a relação entre espécies, e a única saída é casar com uma delas",
+   "pais": [
+    "casamento-arranjado",
+    "lei-injusta"
+   ],
+   "exemplos": [
+    "ev-casamento"
+   ],
+   "fontes": [
+    "wp-monster-musume-personagens"
+   ]
+  },
+  {
+   "id": "monster-musume:bilhete-de-d",
+   "nivel": 3,
+   "universo": "monster-musume",
+   "nome": "o bilhete de D",
+   "def": "bilhetes misteriosos semeiam suspeitas na casa",
+   "pais": [
+    "carta-ou-mensagem",
+    "misterio"
+   ],
+   "exemplos": [
+    "ev-d"
+   ],
+   "fontes": [
+    "wp-monster-musume-personagens"
+   ]
+  },
+  {
+   "id": "monster-musume:agentes-liminais",
+   "nivel": 3,
+   "universo": "monster-musume",
+   "nome": "as agentes liminais",
+   "def": "uma equipe de agentes de espécies diferentes resolve casos que a polícia comum não resolve",
+   "pais": [
+    "aliado-improvavel",
+    "grupo-formado"
+   ],
+   "exemplos": [
+    "ev-rachnera"
+   ],
+   "fontes": [
+    "wp-monster-musume-personagens"
+   ]
+  }
+ ]
+}

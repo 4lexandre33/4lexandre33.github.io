@@ -1,0 +1,52 @@
+{
+ "lugares": [
+  {
+   "id": "empresa",
+   "nome": "a empresa de software de mulheres",
+   "fontes": [
+    "wp-golden-boy",
+    "tvtropes-golden-boy"
+   ]
+  },
+  {
+   "id": "campanha",
+   "nome": "o comitê de campanha do candidato a prefeito",
+   "fontes": [
+    "wp-golden-boy",
+    "tvtropes-golden-boy"
+   ]
+  },
+  {
+   "id": "restaurante",
+   "nome": "o restaurante de Noriko",
+   "fontes": [
+    "wp-golden-boy",
+    "tvtropes-golden-boy"
+   ]
+  },
+  {
+   "id": "piscina",
+   "nome": "a piscina de Ayuko",
+   "fontes": [
+    "wp-golden-boy",
+    "tvtropes-golden-boy"
+   ]
+  },
+  {
+   "id": "estrada",
+   "nome": "as estradas de Reiko",
+   "fontes": [
+    "wp-golden-boy",
+    "tvtropes-golden-boy"
+   ]
+  },
+  {
+   "id": "estudio",
+   "nome": "o estúdio de animação",
+   "fontes": [
+    "wp-golden-boy",
+    "tvtropes-golden-boy"
+   ]
+  }
+ ]
+}

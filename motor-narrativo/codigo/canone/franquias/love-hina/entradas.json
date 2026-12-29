@@ -1,0 +1,41 @@
+{
+ "entradas": [
+  {
+   "id": "morador-do-hinata",
+   "nome": "chegar ao Hinata como novo morador",
+   "modos": [
+    "insercao",
+    "reencarnacao"
+   ],
+   "quando": "ev-expulso",
+   "fontes": [
+    "wp-love-hina-personagens"
+   ]
+  },
+  {
+   "id": "corpo-de-keitaro",
+   "nome": "ser Keitaro no dia em que chega ao Hinata",
+   "modos": [
+    "transmigracao"
+   ],
+   "quando": "ev-expulso",
+   "corpo": "keitaro",
+   "fontes": [
+    "wp-love-hina-personagens"
+   ]
+  },
+  {
+   "id": "colega-de-cursinho",
+   "nome": "estudar para a Todai no mesmo cursinho",
+   "modos": [
+    "insercao",
+    "transmigracao"
+   ],
+   "quando": "ev-estudo",
+   "corpo": "seta",
+   "fontes": [
+    "wp-love-hina-personagens"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,21 @@
+{
+ "especies": [
+  {
+   "id": "humano",
+   "nome": "humano",
+   "fontes": [
+    "wp-plunderer",
+    "anibase-plunderer"
+   ]
+  },
+  {
+   "id": "as",
+   "nome": "Ás",
+   "descricao": "humano modificado por cirurgia genética",
+   "fontes": [
+    "wp-plunderer",
+    "anibase-plunderer"
+   ]
+  }
+ ]
+}

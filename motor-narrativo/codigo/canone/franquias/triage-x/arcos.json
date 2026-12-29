@@ -1,0 +1,38 @@
+{
+ "arcos": [
+  {
+   "id": "arco-operacoes",
+   "nome": "As primeiras operações",
+   "ordem": 1,
+   "obra": "manga",
+   "eventos": [
+    "ev-aranami",
+    "ev-cicatrizes",
+    "ev-dragao",
+    "ev-chumbo",
+    "ev-sagiri"
+   ],
+   "fontes": [
+    "wp-triage-x",
+    "fandom-triage-x"
+   ]
+  },
+  {
+   "id": "arco-syringe",
+   "nome": "Contra a Syringe",
+   "ordem": 2,
+   "obra": "manga",
+   "eventos": [
+    "ev-tuneis",
+    "ev-d",
+    "ev-reika",
+    "ev-fiona",
+    "ev-eua"
+   ],
+   "fontes": [
+    "wp-triage-x",
+    "fandom-triage-x"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,27 @@
+{
+ "especies": [
+  {
+   "id": "humano",
+   "nome": "humano",
+   "fontes": [
+    "tvtropes-air-gear"
+   ]
+  },
+  {
+   "id": "gravity-child",
+   "nome": "Gravity Child",
+   "descricao": "corredor criado em proveta",
+   "fontes": [
+    "tvtropes-air-gear"
+   ]
+  },
+  {
+   "id": "brain-charger",
+   "nome": "Brain Charger",
+   "descricao": "humano modificado para querer voar",
+   "fontes": [
+    "tvtropes-air-gear"
+   ]
+  }
+ ]
+}

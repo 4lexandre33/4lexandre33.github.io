@@ -1,0 +1,102 @@
+{
+ "formato": 1,
+ "fontes": [
+  {
+   "id": "wp-shinmai-maou",
+   "titulo": "The Testament of Sister New Devil — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/The_Testament_of_Sister_New_Devil"
+  },
+  {
+   "id": "wp-shinmai-episodios",
+   "titulo": "List of The Testament of Sister New Devil episodes — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/List_of_The_Testament_of_Sister_New_Devil_episodes"
+  },
+  {
+   "id": "tvtropes-shinmai-maou",
+   "titulo": "The Testament of Sister New Devil — TV Tropes (obra e personagens)",
+   "url": "https://www.tvtropes.org/pmwiki/pmwiki.php/Literature/TheTestamentOfSisterNewDevil"
+  },
+  {
+   "id": "ann-shinmai-maou",
+   "titulo": "The Testament of Sister New Devil — Anime News Network",
+   "url": "https://www.animenewsnetwork.com/encyclopedia/anime.php?id=16888"
+  }
+ ],
+ "obras": [
+  {
+   "id": "ln",
+   "titulo": "Shinmai Maou no Testament (light novels)",
+   "tipo": "light-novel",
+   "anos": "2012–2020",
+   "cont": "ln"
+  },
+  {
+   "id": "anime",
+   "titulo": "Shinmai Maou no Testament (anime)",
+   "tipo": "anime",
+   "anos": "2015",
+   "cont": "anime"
+  },
+  {
+   "id": "burst",
+   "titulo": "Shinmai Maou no Testament Burst (anime)",
+   "tipo": "anime",
+   "anos": "2015",
+   "cont": "anime"
+  },
+  {
+   "id": "burst-specials",
+   "titulo": "Burst Specials",
+   "tipo": "especial",
+   "anos": "2016",
+   "cont": "anime"
+  },
+  {
+   "id": "departures",
+   "titulo": "Departures (OVA)",
+   "tipo": "ova",
+   "anos": "2018",
+   "cont": "anime"
+  }
+ ],
+ "continuidades": [
+  {
+   "id": "ln",
+   "nome": "light novels",
+   "canonicidade": "principal"
+  },
+  {
+   "id": "anime",
+   "nome": "anime, Burst, especiais e Departures",
+   "canonicidade": "secundaria",
+   "semDivergenciaRegistrada": {
+    "fonte": "wp-shinmai-episodios",
+    "nota": "Burst adapta do quarto ao sétimo volume"
+   }
+  }
+ ],
+ "generos": [
+  "acao",
+  "fantasia"
+ ],
+ "tags": [
+  "demonios",
+  "contrato",
+  "ecchi"
+ ],
+ "id": "shinmai-maou-no-testament",
+ "nome": "Shinmai Maou no Testament",
+ "criadores": [
+  "Tetsuto Uesu"
+ ],
+ "referencias": {
+  "arcos": [
+   "As novas irmãs",
+   "Zolgia e Zest",
+   "O torneio no Reino Demoníaco"
+  ],
+  "fonte": "wp-shinmai-maou",
+  "personagensNomeados": 17,
+  "personagensNomeadosNota": "Wikipedia, TV Tropes e ANN"
+ }
+}

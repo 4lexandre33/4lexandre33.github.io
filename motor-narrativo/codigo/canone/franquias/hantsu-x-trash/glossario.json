@@ -1,0 +1,274 @@
+{
+ "termos": [
+  {
+   "id": "polo",
+   "termo": "polo aquático",
+   "original": "water polo",
+   "def": "o esporte",
+   "fontes": [
+    "wp-hantsu-x-trash"
+   ]
+  },
+  {
+   "id": "time-masc-t",
+   "termo": "time masculino",
+   "original": "boys team",
+   "def": "o time de Hamaji",
+   "fontes": [
+    "wp-hantsu-x-trash"
+   ]
+  },
+  {
+   "id": "time-fem-t",
+   "termo": "time feminino",
+   "original": "girls team",
+   "def": "o time de Chisato",
+   "fontes": [
+    "wp-hantsu-x-trash"
+   ]
+  },
+  {
+   "id": "treino-misto",
+   "termo": "treino misto",
+   "original": "co-ed practice",
+   "def": "a promessa que atrai Hamaji",
+   "fontes": [
+    "wp-hantsu-x-trash"
+   ]
+  },
+  {
+   "id": "lixo",
+   "termo": "\"lixo\"",
+   "original": "trash",
+   "def": "o apelido de Hamaji",
+   "fontes": [
+    "wp-hantsu-x-trash"
+   ]
+  },
+  {
+   "id": "estrela",
+   "termo": "estrela do time",
+   "original": "star player",
+   "def": "Chisato",
+   "fontes": [
+    "wp-hantsu-x-trash"
+   ]
+  },
+  {
+   "id": "calouro-t",
+   "termo": "calouro",
+   "original": "first-year",
+   "def": "Hamaji",
+   "fontes": [
+    "wp-hantsu-x-trash"
+   ]
+  },
+  {
+   "id": "segundo-ano",
+   "termo": "segundo ano",
+   "original": "second-year",
+   "def": "Chisato",
+   "fontes": [
+    "wp-hantsu-x-trash"
+   ]
+  },
+  {
+   "id": "kobayashi",
+   "termo": "Hiyoko Kobayashi",
+   "original": "Hiyoko Kobayashi",
+   "def": "o autor",
+   "fontes": [
+    "wp-hantsu-x-trash"
+   ]
+  },
+  {
+   "id": "young-magazine",
+   "termo": "Weekly Young Magazine",
+   "original": "Weekly Young Magazine",
+   "def": "a revista",
+   "fontes": [
+    "wp-hantsu-x-trash"
+   ]
+  },
+  {
+   "id": "kodansha",
+   "termo": "Kodansha",
+   "original": "Kodansha",
+   "def": "a editora",
+   "fontes": [
+    "wp-hantsu-x-trash"
+   ]
+  },
+  {
+   "id": "hoods",
+   "termo": "Hoods Entertainment",
+   "original": "Hoods Entertainment",
+   "def": "o estúdio das OADs",
+   "fontes": [
+    "wp-hantsu-x-trash"
+   ]
+  },
+  {
+   "id": "oad",
+   "termo": "OAD",
+   "original": "OAD",
+   "def": "episódios vendidos com o mangá",
+   "fontes": [
+    "ann-hantsu-x-trash"
+   ]
+  },
+  {
+   "id": "iris",
+   "termo": "i☆Ris",
+   "original": "i☆Ris",
+   "def": "o grupo da abertura",
+   "fontes": [
+    "ann-hantsu-x-trash"
+   ]
+  },
+  {
+   "id": "hachamecha",
+   "termo": "Hachamecha x Strike",
+   "original": "Hachamecha x Strike",
+   "def": "a abertura",
+   "fontes": [
+    "ann-hantsu-x-trash"
+   ]
+  },
+  {
+   "id": "peridot",
+   "termo": "Peridot",
+   "original": "Peridot",
+   "def": "outro mangá do autor",
+   "fontes": [
+    "wp-hantsu-x-trash"
+   ]
+  },
+  {
+   "id": "oku-sama",
+   "termo": "Oku-sama wa Joshi Kōsei",
+   "original": "Oku-sama wa Joshi Kōsei",
+   "def": "outro mangá do autor",
+   "fontes": [
+    "wp-hantsu-x-trash"
+   ]
+  },
+  {
+   "id": "18-volumes",
+   "termo": "18 volumes",
+   "original": "18 volumes",
+   "def": "o tamanho do mangá",
+   "fontes": [
+    "mangaupdates-hantsu-x-trash"
+   ]
+  },
+  {
+   "id": "esporte-duro",
+   "termo": "esporte mais duro",
+   "original": "toughest sport",
+   "def": "a fama do polo",
+   "fontes": [
+    "mangaupdates-hantsu-x-trash"
+   ]
+  },
+  {
+   "id": "piscina-t",
+   "termo": "piscina",
+   "original": "pool",
+   "def": "onde treinam",
+   "fontes": [
+    "wp-hantsu-x-trash"
+   ]
+  },
+  {
+   "id": "enfermaria-t",
+   "termo": "enfermaria",
+   "original": "infirmary",
+   "def": "onde Hamaji se recupera",
+   "fontes": [
+    "ann-hantsu-x-trash"
+   ]
+  },
+  {
+   "id": "oculos",
+   "termo": "óculos escuros",
+   "original": "sunglasses",
+   "def": "marca de um dos rapazes",
+   "fontes": [
+    "wp-hantsu-x-trash"
+   ]
+  },
+  {
+   "id": "comedia",
+   "termo": "comédia esportiva",
+   "original": "sports comedy",
+   "def": "o gênero",
+   "fontes": [
+    "wp-hantsu-x-trash"
+   ]
+  },
+  {
+   "id": "clube",
+   "termo": "clube",
+   "original": "club",
+   "def": "o clube de polo",
+   "fontes": [
+    "ann-hantsu-x-trash"
+   ]
+  },
+  {
+   "id": "convite",
+   "termo": "convite",
+   "original": "invitation",
+   "def": "como Hamaji entra",
+   "fontes": [
+    "ann-hantsu-x-trash"
+   ]
+  },
+  {
+   "id": "2012",
+   "termo": "2012",
+   "original": "2012",
+   "def": "o início do mangá",
+   "fontes": [
+    "ann-hantsu-x-trash"
+   ]
+  },
+  {
+   "id": "2020",
+   "termo": "2020",
+   "original": "2020",
+   "def": "o fim do mangá",
+   "fontes": [
+    "mangaupdates-hantsu-x-trash"
+   ]
+  },
+  {
+   "id": "extras",
+   "termo": "histórias extras",
+   "original": "short stories",
+   "def": "as edições limitadas",
+   "fontes": [
+    "mangaupdates-hantsu-x-trash"
+   ]
+  },
+  {
+   "id": "rejeitado",
+   "termo": "rejeitado",
+   "original": "rejected",
+   "def": "o passado de Hamaji",
+   "fontes": [
+    "mangaupdates-hantsu-x-trash"
+   ]
+  },
+  {
+   "id": "seinen",
+   "termo": "seinen",
+   "original": "seinen",
+   "def": "a demografia",
+   "fontes": [
+    "wp-hantsu-x-trash"
+   ]
+  }
+ ]
+}

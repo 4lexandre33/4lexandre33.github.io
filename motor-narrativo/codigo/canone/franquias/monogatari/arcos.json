@@ -1,0 +1,75 @@
+{
+ "arcos": [
+  {
+   "id": "arco-kizu",
+   "nome": "Kizumonogatari",
+   "ordem": 1,
+   "obra": "romances",
+   "eventos": [
+    "ev-vampira",
+    "ev-cacadores",
+    "ev-coracao",
+    "ev-luta-kiss",
+    "ev-shinobu"
+   ],
+   "fontes": [
+    "wp-monogatari-romances",
+    "tvtropes-monogatari"
+   ]
+  },
+  {
+   "id": "arco-tsubasa-family",
+   "nome": "Tsubasa Family",
+   "ordem": 2,
+   "obra": "romances",
+   "eventos": [
+    "ev-gato",
+    "ev-gato-ataca",
+    "ev-irmas",
+    "ev-amor-tsubasa",
+    "ev-gato-selado"
+   ],
+   "fontes": [
+    "wp-monogatari-romances",
+    "tvtropes-monogatari"
+   ]
+  },
+  {
+   "id": "arco-bake",
+   "nome": "Bakemonogatari",
+   "ordem": 3,
+   "obra": "romances",
+   "eventos": [
+    "ev-hitagi",
+    "ev-mayoi",
+    "ev-suruga",
+    "ev-nadeko-cobra",
+    "ev-tsubasa-gato",
+    "ev-kaiki",
+    "ev-yozuru"
+   ],
+   "fontes": [
+    "wp-monogatari-romances",
+    "tvtropes-monogatari"
+   ]
+  },
+  {
+   "id": "arco-final",
+   "nome": "Do Nadeko Medusa ao fim",
+   "ordem": 4,
+   "obra": "romances",
+   "eventos": [
+    "ev-medusa",
+    "ev-escuridao",
+    "ev-hitagi-end",
+    "ev-ougi",
+    "ev-gaen-sobrinha",
+    "ev-inferno"
+   ],
+   "fontes": [
+    "wp-monogatari-romances",
+    "tvtropes-monogatari"
+   ]
+  }
+ ]
+}

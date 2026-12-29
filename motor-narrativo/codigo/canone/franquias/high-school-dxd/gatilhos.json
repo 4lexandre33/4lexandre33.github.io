@@ -1,0 +1,92 @@
+{
+ "gatilhos": [
+  {
+   "id": "high-school-dxd:morto-e-recrutado",
+   "nivel": 3,
+   "universo": "high-school-dxd",
+   "nome": "o morto recrutado",
+   "def": "o herói é morto num encontro e revivido como servo de uma demônio nobre",
+   "pais": [
+    "traicao-de-amor",
+    "pacto-de-vinculo"
+   ],
+   "exemplos": [
+    "ev-issei-morre",
+    "ev-revivido"
+   ],
+   "fontes": [
+    "wp-dxd-personagens"
+   ]
+  },
+  {
+   "id": "high-school-dxd:xadrez-de-servos",
+   "nivel": 3,
+   "universo": "high-school-dxd",
+   "nome": "o xadrez de servos",
+   "def": "nobres organizam servos como peças e disputam jogos oficiais entre grupos",
+   "pais": [
+    "torneio",
+    "papel-herdado"
+   ],
+   "exemplos": [
+    "ev-riser",
+    "ev-jogo-sona"
+   ],
+   "fontes": [
+    "wp-dxd-personagens"
+   ]
+  },
+  {
+   "id": "high-school-dxd:dragoes-rivais",
+   "nivel": 3,
+   "universo": "high-school-dxd",
+   "nome": "os dragões rivais",
+   "def": "dois portadores de dragões rivais estão destinados a lutar, mas se aliam diante de algo maior",
+   "pais": [
+    "rival-de-infancia",
+    "proposta-de-alianca"
+   ],
+   "exemplos": [
+    "ev-kokabiel",
+    "ev-trihexa"
+   ],
+   "fontes": [
+    "wp-dxd-personagens"
+   ]
+  },
+  {
+   "id": "high-school-dxd:paz-sabotada",
+   "nivel": 3,
+   "universo": "high-school-dxd",
+   "nome": "a paz sabotada",
+   "def": "uma conferência entre facções inimigas é atacada e vira uma aliança contra um inimigo comum",
+   "pais": [
+    "proposta-de-alianca",
+    "traicao-de-amigo"
+   ],
+   "exemplos": [
+    "ev-paz"
+   ],
+   "fontes": [
+    "wp-dxd-personagens"
+   ]
+  },
+  {
+   "id": "high-school-dxd:noivado-desfeito",
+   "nivel": 3,
+   "universo": "high-school-dxd",
+   "nome": "o noivado desfeito",
+   "def": "o herói enfrenta o noivo arranjado da protagonista num duelo oficial",
+   "pais": [
+    "casamento-arranjado",
+    "duelo-decisivo"
+   ],
+   "exemplos": [
+    "ev-riser"
+   ],
+   "fontes": [
+    "wp-dxd-personagens"
+   ]
+  }
+ ]
+}

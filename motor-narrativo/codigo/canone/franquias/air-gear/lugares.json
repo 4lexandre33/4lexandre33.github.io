@@ -1,0 +1,58 @@
+{
+ "lugares": [
+  {
+   "id": "escola",
+   "nome": "a escola de Ikki",
+   "fontes": [
+    "wp-air-gear",
+    "tvtropes-air-gear",
+    "fandom-air-gear-ikki"
+   ]
+  },
+  {
+   "id": "casa-noyamano",
+   "nome": "a casa das Noyamano",
+   "fontes": [
+    "wp-air-gear",
+    "tvtropes-air-gear",
+    "fandom-air-gear-ikki"
+   ]
+  },
+  {
+   "id": "trophaeum",
+   "nome": "a Torre Trophaeum",
+   "fontes": [
+    "wp-air-gear",
+    "tvtropes-air-gear",
+    "fandom-air-gear-ikki"
+   ]
+  },
+  {
+   "id": "porta-avioes",
+   "nome": "o porta-aviões da Genesis",
+   "fontes": [
+    "wp-air-gear",
+    "tvtropes-air-gear",
+    "fandom-air-gear-ikki"
+   ]
+  },
+  {
+   "id": "esgoto",
+   "nome": "o esgoto da Behemoth",
+   "fontes": [
+    "wp-air-gear",
+    "tvtropes-air-gear",
+    "fandom-air-gear-ikki"
+   ]
+  },
+  {
+   "id": "higashi",
+   "nome": "a cidade de Higashi",
+   "fontes": [
+    "wp-air-gear",
+    "tvtropes-air-gear",
+    "fandom-air-gear-ikki"
+   ]
+  }
+ ]
+}

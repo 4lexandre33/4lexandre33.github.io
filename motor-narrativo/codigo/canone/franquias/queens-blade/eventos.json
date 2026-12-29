@@ -1,0 +1,412 @@
+{
+ "eventos": [
+  {
+   "id": "ev-aldra",
+   "titulo": "Aldra vence dois torneios seguidos e governa o Continente",
+   "ordem": 1,
+   "era": "era-aldra",
+   "participantes": [
+    "aldra"
+   ],
+   "causas": [],
+   "gatilhos": [
+    "ascensao-ao-poder",
+    "lei-injusta"
+   ],
+   "muda": [],
+   "fontes": [
+    "tvtropes-queens-blade"
+   ],
+   "lugar": "gainos"
+  },
+  {
+   "id": "ev-partida",
+   "titulo": "Melona ataca Leina, e Risty a salva",
+   "ordem": 10,
+   "era": "era-torneio",
+   "participantes": [
+    "leina",
+    "melona",
+    "risty"
+   ],
+   "causas": [
+    "ev-aldra"
+   ],
+   "gatilhos": [
+    "fuga-de-casa",
+    "alvo-com-recompensa"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-queens-blade-episodios"
+   ],
+   "arco": "arco-viagem",
+   "lugar": "castelo-vance"
+  },
+  {
+   "id": "ev-masmorra",
+   "titulo": "Claudette prende Risty como ladra; ela foge e rouba a armadura de família dos Vance para Leina",
+   "ordem": 11,
+   "era": "era-torneio",
+   "participantes": [
+    "claudette",
+    "risty",
+    "leina"
+   ],
+   "causas": [
+    "ev-partida"
+   ],
+   "gatilhos": [
+    "prisao",
+    "roubo"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-queens-blade-episodios",
+    "wp-queens-blade-personagens"
+   ],
+   "arco": "arco-viagem",
+   "lugar": "masmorra"
+  },
+  {
+   "id": "ev-echidna",
+   "titulo": "Echidna paralisa Leina e Risty, rouba o ouro de Risty e envenena Leina, mas lhe dá o antídoto",
+   "ordem": 12,
+   "era": "era-torneio",
+   "participantes": [
+    "echidna",
+    "leina",
+    "risty"
+   ],
+   "causas": [
+    "ev-masmorra"
+   ],
+   "gatilhos": [
+    "encontro-com-mentor",
+    "armadilha"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-queens-blade-episodios"
+   ],
+   "arco": "arco-viagem",
+   "lugar": "gainos"
+  },
+  {
+   "id": "ev-piramide",
+   "titulo": "Nanael transforma um encontro numa luta; Tomoe e Nanael ficam presas numa pirâmide cheia de armadilhas",
+   "ordem": 13,
+   "era": "era-torneio",
+   "participantes": [
+    "nanael",
+    "tomoe"
+   ],
+   "causas": [
+    "ev-echidna"
+   ],
+   "gatilhos": [
+    "masmorra-ou-labirinto",
+    "armadilha"
+   ],
+   "muda": [],
+   "fontes": [
+    "tvtropes-queens-blade"
+   ],
+   "arco": "arco-viagem",
+   "lugar": "piramide"
+  },
+  {
+   "id": "ev-nowa",
+   "titulo": "Airi rouba a energia de Nowa; o Conselho Élfico a obriga a deixar a vila e lutar no torneio",
+   "ordem": 14,
+   "era": "era-torneio",
+   "participantes": [
+    "airi",
+    "nowa",
+    "alleyne"
+   ],
+   "causas": [
+    "ev-piramide"
+   ],
+   "gatilhos": [
+    "exilio",
+    "missao-recebida"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-queens-blade-personagens"
+   ],
+   "arco": "arco-viagem",
+   "lugar": "vila-elfos"
+  },
+  {
+   "id": "ev-tomoe",
+   "titulo": "os ninjas Kouma matam as sacerdotisas de Hinomoto, e Tomoe entra no torneio com Shizuka",
+   "ordem": 15,
+   "era": "era-torneio",
+   "participantes": [
+    "tomoe",
+    "shizuka"
+   ],
+   "causas": [
+    "ev-nowa"
+   ],
+   "gatilhos": [
+    "massacre-da-familia",
+    "juramento"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-queens-blade-personagens"
+   ],
+   "arco": "arco-viagem",
+   "lugar": "hinomoto"
+  },
+  {
+   "id": "ev-torneio",
+   "titulo": "começa o Queen's Blade; Aldra permite lutas em dupla, como Echidna e Irma contra Alleyne e Nowa",
+   "ordem": 20,
+   "era": "era-torneio",
+   "participantes": [
+    "aldra",
+    "echidna",
+    "irma",
+    "alleyne",
+    "nowa"
+   ],
+   "causas": [
+    "ev-tomoe"
+   ],
+   "gatilhos": [
+    "torneio",
+    "lei-injusta"
+   ],
+   "muda": [],
+   "fontes": [
+    "tvtropes-queens-blade"
+   ],
+   "arco": "arco-torneio",
+   "lugar": "gainos"
+  },
+  {
+   "id": "ev-bruxa",
+   "titulo": "a Bruxa do Pântano domina Werbellia e manda as servas sabotar o torneio",
+   "ordem": 21,
+   "era": "era-torneio",
+   "participantes": [
+    "bruxa",
+    "melona",
+    "airi"
+   ],
+   "causas": [
+    "ev-torneio"
+   ],
+   "gatilhos": [
+    "vilao-revela-plano",
+    "fim-do-mundo-iminente"
+   ],
+   "muda": [],
+   "fontes": [
+    "tvtropes-queens-blade"
+   ],
+   "arco": "arco-torneio",
+   "lugar": "pantano-l"
+  },
+  {
+   "id": "ev-vance-exercito",
+   "titulo": "o exército de Vance sai para derrubar Aldra pela força enquanto Claudette e Risty lutam no pátio",
+   "ordem": 22,
+   "era": "era-torneio",
+   "participantes": [
+    "conde-vance",
+    "claudette",
+    "risty"
+   ],
+   "causas": [
+    "ev-bruxa"
+   ],
+   "gatilhos": [
+    "golpe-de-estado",
+    "duelo-decisivo"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-queens-blade-episodios"
+   ],
+   "arco": "arco-torneio",
+   "lugar": "castelo-vance"
+  },
+  {
+   "id": "ev-final",
+   "titulo": "Leina vence o torneio; Shizuka se sacrifica para ajudar todas a vencer Aldra e Delmore",
+   "ordem": 23,
+   "era": "era-torneio",
+   "participantes": [
+    "leina",
+    "shizuka",
+    "aldra",
+    "delmore"
+   ],
+   "causas": [
+    "ev-vance-exercito"
+   ],
+   "gatilhos": [
+    "sacrificio-por-ele",
+    "grande-guerra-final"
+   ],
+   "muda": [
+    {
+     "personagem": "shizuka",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "tvtropes-queens-blade"
+   ],
+   "arco": "arco-torneio",
+   "lugar": "gainos"
+  },
+  {
+   "id": "ev-irma",
+   "titulo": "Irma fica ferida por uma Risty controlada, e Echidna passa a cuidar dela",
+   "ordem": 24,
+   "era": "era-torneio",
+   "participantes": [
+    "irma",
+    "risty",
+    "echidna"
+   ],
+   "causas": [
+    "ev-final"
+   ],
+   "gatilhos": [
+    "amigo-feito-inimigo"
+   ],
+   "muda": [],
+   "fontes": [
+    "tvtropes-queens-blade"
+   ],
+   "arco": "arco-torneio",
+   "lugar": "gainos"
+  },
+  {
+   "id": "ev-renuncia",
+   "titulo": "Leina renuncia, e Claudette fica como governante de fato de Gainos; nobres vizinhos atacam o Castelo Vance",
+   "ordem": 30,
+   "era": "era-rebellion",
+   "participantes": [
+    "leina",
+    "claudette"
+   ],
+   "causas": [
+    "ev-irma"
+   ],
+   "gatilhos": [
+    "eleicao-ou-sucessao",
+    "invasao"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-queens-blade-rebellion",
+    "wp-queens-blade-episodios"
+   ],
+   "arco": "arco-rebellion",
+   "lugar": "castelo-vance"
+  },
+  {
+   "id": "ev-tirania",
+   "titulo": "Claudette, a Rainha da Nuvem de Trovão, governa o Continente como tirana",
+   "ordem": 31,
+   "era": "era-rebellion",
+   "participantes": [
+    "claudette"
+   ],
+   "causas": [
+    "ev-renuncia"
+   ],
+   "gatilhos": [
+    "queda-em-desgraca",
+    "lei-injusta"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-queens-blade-rebellion",
+    "tvtropes-queens-blade"
+   ],
+   "arco": "arco-rebellion",
+   "lugar": "gainos"
+  },
+  {
+   "id": "ev-maria",
+   "titulo": "Leina vira Maria, a Guerreira Fantasma, e viaja pelo mundo",
+   "ordem": 32,
+   "era": "era-rebellion",
+   "participantes": [
+    "leina"
+   ],
+   "causas": [
+    "ev-tirania"
+   ],
+   "gatilhos": [
+    "identidade-dupla",
+    "viagem-obrigatoria"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-queens-blade-personagens"
+   ],
+   "arco": "arco-rebellion",
+   "lugar": "gainos"
+  },
+  {
+   "id": "ev-maldicoes",
+   "titulo": "depois que Nanael destrói o pântano, a Bruxa ainda lança maldições sobre antigas lutadoras",
+   "ordem": 33,
+   "era": "era-rebellion",
+   "participantes": [
+    "bruxa",
+    "nanael",
+    "leina"
+   ],
+   "causas": [
+    "ev-maria"
+   ],
+   "gatilhos": [
+    "maldicao",
+    "inimigo-volta"
+   ],
+   "muda": [],
+   "fontes": [
+    "tvtropes-queens-blade"
+   ],
+   "arco": "arco-rebellion",
+   "lugar": "pantano-l"
+  },
+  {
+   "id": "ev-menace",
+   "titulo": "a Bruxa dá a Airi e Melona três dias para trazer Menace",
+   "ordem": 34,
+   "era": "era-rebellion",
+   "participantes": [
+    "bruxa",
+    "airi",
+    "melona",
+    "menace"
+   ],
+   "causas": [
+    "ev-maldicoes"
+   ],
+   "gatilhos": [
+    "missao-recebida",
+    "tempo-se-esgotando"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-queens-blade-episodios"
+   ],
+   "arco": "arco-rebellion",
+   "lugar": "pantano-l"
+  }
+ ]
+}

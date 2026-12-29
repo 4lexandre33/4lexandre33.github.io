@@ -1,0 +1,90 @@
+{
+ "gatilhos": [
+  {
+   "id": "bikini-warriors:grupo-de-rpg",
+   "nivel": 3,
+   "universo": "bikini-warriors",
+   "nome": "o grupo de RPG",
+   "def": "quatro aventureiras de classes clássicas partem para derrotar o rei demônio",
+   "pais": [
+    "missao-recebida",
+    "grupo-formado"
+   ],
+   "exemplos": [
+    "ev-missao"
+   ],
+   "fontes": [
+    "ann-bikini-warriors"
+   ]
+  },
+  {
+   "id": "bikini-warriors:filha-do-lendario",
+   "nivel": 3,
+   "universo": "bikini-warriors",
+   "nome": "a filha do lendário",
+   "def": "a heroína é filha de um herói que salvou o país",
+   "pais": [
+    "pai-lendario-ausente",
+    "heranca"
+   ],
+   "exemplos": [
+    "ev-pai"
+   ],
+   "fontes": [
+    "ann-bikini-warriors"
+   ]
+  },
+  {
+   "id": "bikini-warriors:novata-arrogante",
+   "nivel": 3,
+   "universo": "bikini-warriors",
+   "nome": "a novata arrogante",
+   "def": "a nova integrante chega arrogante e atrapalha o grupo",
+   "pais": [
+    "recrutar-companheiro",
+    "aliado-improvavel"
+   ],
+   "exemplos": [
+    "ev-elfa"
+   ],
+   "fontes": [
+    "ann-bikini-warriors"
+   ]
+  },
+  {
+   "id": "bikini-warriors:itens-dificeis",
+   "nivel": 3,
+   "universo": "bikini-warriors",
+   "nome": "os itens difíceis",
+   "def": "o grupo nunca consegue os itens de que precisa",
+   "pais": [
+    "plano-falha",
+    "pobreza"
+   ],
+   "exemplos": [
+    "ev-itens",
+    "ev-loja"
+   ],
+   "fontes": [
+    "ann-bikini-warriors"
+   ]
+  },
+  {
+   "id": "bikini-warriors:fim-em-aberto",
+   "nivel": 3,
+   "universo": "bikini-warriors",
+   "nome": "o fim em aberto",
+   "def": "a paródia chega ao vilão e deixa o fim em aberto",
+   "pais": [
+    "duelo-decisivo",
+    "misterio"
+   ],
+   "exemplos": [
+    "ev-fim"
+   ],
+   "fontes": [
+    "ann-bikini-warriors"
+   ]
+  }
+ ]
+}

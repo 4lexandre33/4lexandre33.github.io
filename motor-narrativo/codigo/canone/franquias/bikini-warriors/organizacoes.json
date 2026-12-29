@@ -1,0 +1,26 @@
+{
+ "organizacoes": [
+  {
+   "id": "grupo",
+   "nome": "o grupo das Bikini Warriors",
+   "lideres": [
+    "guerreira"
+   ],
+   "fontes": [
+    "ann-bikini-warriors",
+    "anibase-bikini-warriors"
+   ]
+  },
+  {
+   "id": "forcas-demonio",
+   "nome": "as forças do Rei Demônio",
+   "lideres": [
+    "rei-demonio"
+   ],
+   "fontes": [
+    "ann-bikini-warriors",
+    "anibase-bikini-warriors"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,110 @@
+{
+ "formato": 1,
+ "fontes": [
+  {
+   "id": "wp-witchblade-2006",
+   "titulo": "Witchblade (2006 TV series) — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Witchblade_(2006_TV_series)"
+  },
+  {
+   "id": "wp-witchblade-quadrinho",
+   "titulo": "Witchblade — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Witchblade"
+  },
+  {
+   "id": "tvtropes-witchblade-anime",
+   "titulo": "Witchblade (anime) — TV Tropes",
+   "url": "https://tvtropes.org/pmwiki/pmwiki.php/Anime/Witchblade"
+  }
+ ],
+ "obras": [
+  {
+   "id": "anime",
+   "titulo": "Witchblade (anime da Gonzo, 24 episódios)",
+   "tipo": "anime",
+   "anos": "2006",
+   "cont": "anime"
+  },
+  {
+   "id": "quadrinhos",
+   "titulo": "Witchblade (quadrinhos da Top Cow, 209 edições e relançamentos)",
+   "tipo": "quadrinho",
+   "anos": "1995–",
+   "cont": "quadrinhos"
+  },
+  {
+   "id": "tnt",
+   "titulo": "Witchblade (filme e série da TNT)",
+   "tipo": "live-action",
+   "anos": "2000–2002",
+   "cont": "tnt"
+  },
+  {
+   "id": "takeru",
+   "titulo": "Witchblade Takeru (mangá)",
+   "tipo": "manga",
+   "anos": "2006",
+   "cont": "takeru"
+  }
+ ],
+ "continuidades": [
+  {
+   "id": "anime",
+   "nome": "anime de 2006",
+   "canonicidade": "principal"
+  },
+  {
+   "id": "quadrinhos",
+   "nome": "quadrinhos da Top Cow",
+   "canonicidade": "secundaria",
+   "semDivergenciaRegistrada": {
+    "fonte": "wp-witchblade-quadrinho",
+    "nota": "a fonte diz que o anime tem personagens novos mas divide a continuidade dos quadrinhos"
+   }
+  },
+  {
+   "id": "tnt",
+   "nome": "série da TNT",
+   "canonicidade": "secundaria",
+   "semDivergenciaRegistrada": {
+    "fonte": "wp-witchblade-quadrinho",
+    "nota": "a fonte só registra as temporadas"
+   }
+  },
+  {
+   "id": "takeru",
+   "nome": "Witchblade Takeru",
+   "canonicidade": "secundaria",
+   "semDivergenciaRegistrada": {
+    "fonte": "wp-witchblade-quadrinho",
+    "nota": "segue Takeru Ibaraki; a fonte não descreve o enredo"
+   }
+  }
+ ],
+ "generos": [
+  "acao",
+  "sobrenatural"
+ ],
+ "tags": [
+  "artefato",
+  "maternidade"
+ ],
+ "id": "witchblade",
+ "nome": "Witchblade",
+ "criadores": [
+  "Marc Silvestri",
+  "David Wohl",
+  "Brian Haberlin",
+  "Michael Turner"
+ ],
+ "referencias": {
+  "arcos": [
+   "O despertar da Witchblade",
+   "As Neogenes",
+   "O fim de Masane"
+  ],
+  "fonte": "wp-witchblade-2006",
+  "personagensNomeados": 16,
+  "personagensNomeadosNota": "Wikipedia e TV Tropes"
+ }
+}

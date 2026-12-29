@@ -1,0 +1,256 @@
+{
+ "eventos": [
+  {
+   "id": "ev-vizinhos",
+   "titulo": "Nene cresce como vizinha e amiga de Junichi",
+   "ordem": 1,
+   "era": "era-infancia",
+   "participantes": [
+    "nene",
+    "junichi"
+   ],
+   "causas": [],
+   "gatilhos": [
+    "rival-de-infancia",
+    "amor-nao-correspondido"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-hajimete-no-gal"
+   ],
+   "lugar": "casa-nene"
+  },
+  {
+   "id": "ev-castigo",
+   "titulo": "num castigo combinado pelos amigos, Junichi se declara de joelhos a Yukana",
+   "ordem": 10,
+   "era": "era-colegio",
+   "participantes": [
+    "junichi",
+    "yukana",
+    "minoru"
+   ],
+   "causas": [
+    "ev-vizinhos"
+   ],
+   "gatilhos": [
+    "declaracao",
+    "desafio-de-rival"
+   ],
+   "muda": [],
+   "fontes": [
+    "mangaupdates-hajimete-no-gal",
+    "mal-hajimete-no-gal"
+   ],
+   "arco": "arco-namoro",
+   "lugar": "escola"
+  },
+  {
+   "id": "ev-aceita",
+   "titulo": "para surpresa dele, Yukana aceita namorar Junichi",
+   "ordem": 11,
+   "era": "era-colegio",
+   "participantes": [
+    "yukana",
+    "junichi"
+   ],
+   "causas": [
+    "ev-castigo"
+   ],
+   "gatilhos": [
+    "primeiro-encontro-com-amor"
+   ],
+   "muda": [],
+   "fontes": [
+    "mal-hajimete-no-gal"
+   ],
+   "arco": "arco-namoro",
+   "lugar": "escola"
+  },
+  {
+   "id": "ev-karaoke",
+   "titulo": "os dois vão ao karaokê, e Ranko os vê de longe",
+   "ordem": 12,
+   "era": "era-colegio",
+   "participantes": [
+    "junichi",
+    "yukana",
+    "ranko"
+   ],
+   "causas": [
+    "ev-aceita"
+   ],
+   "gatilhos": [
+    "ciume"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-hajimete-no-gal"
+   ],
+   "arco": "arco-namoro",
+   "lugar": "karaoke"
+  },
+  {
+   "id": "ev-ranko",
+   "titulo": "Ranko conta a Junichi que ama Yukana e não gosta da proximidade dele",
+   "ordem": 13,
+   "era": "era-colegio",
+   "participantes": [
+    "ranko",
+    "junichi"
+   ],
+   "causas": [
+    "ev-karaoke"
+   ],
+   "gatilhos": [
+    "competicao-de-amor",
+    "ameaca"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-hajimete-no-gal"
+   ],
+   "arco": "arco-namoro",
+   "lugar": "escola"
+  },
+  {
+   "id": "ev-festival",
+   "titulo": "no festival cultural, a turma de Junichi e Yukana monta um café",
+   "ordem": 14,
+   "era": "era-colegio",
+   "participantes": [
+    "junichi",
+    "yukana"
+   ],
+   "causas": [
+    "ev-ranko"
+   ],
+   "gatilhos": [
+    "festa-ou-celebracao"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-hajimete-no-gal",
+    "mal-hajimete-no-gal"
+   ],
+   "arco": "arco-namoro",
+   "lugar": "festival"
+  },
+  {
+   "id": "ev-nene",
+   "titulo": "Nene, que gosta de Junichi há anos, entra na disputa",
+   "ordem": 20,
+   "era": "era-colegio",
+   "participantes": [
+    "nene",
+    "junichi",
+    "yukana"
+   ],
+   "causas": [
+    "ev-festival"
+   ],
+   "gatilhos": [
+    "triangulo-amoroso",
+    "rival-de-infancia"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-hajimete-no-gal"
+   ],
+   "arco": "arco-rivais",
+   "lugar": "casa-nene"
+  },
+  {
+   "id": "ev-yui",
+   "titulo": "Yui, a madonna da escola, também se aproxima de Junichi",
+   "ordem": 21,
+   "era": "era-colegio",
+   "participantes": [
+    "yui",
+    "junichi"
+   ],
+   "causas": [
+    "ev-nene"
+   ],
+   "gatilhos": [
+    "varios-pretendentes"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-hajimete-no-gal"
+   ],
+   "arco": "arco-rivais",
+   "lugar": "escola"
+  },
+  {
+   "id": "ev-varias",
+   "titulo": "Junichi vira alvo de várias garotas que conhecem a ele ou a Yukana",
+   "ordem": 22,
+   "era": "era-colegio",
+   "participantes": [
+    "junichi",
+    "nene",
+    "ranko",
+    "yui"
+   ],
+   "causas": [
+    "ev-yui"
+   ],
+   "gatilhos": [
+    "varios-pretendentes",
+    "ciume"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-hajimete-no-gal"
+   ],
+   "arco": "arco-rivais",
+   "lugar": "escola"
+  },
+  {
+   "id": "ev-confissao",
+   "titulo": "o anime termina com uma nova declaração",
+   "ordem": 23,
+   "era": "era-colegio",
+   "participantes": [
+    "junichi",
+    "yukana"
+   ],
+   "causas": [
+    "ev-varias"
+   ],
+   "gatilhos": [
+    "declaracao"
+   ],
+   "muda": [],
+   "fontes": [
+    "mal-hajimete-no-gal"
+   ],
+   "arco": "arco-rivais",
+   "lugar": "escola",
+   "cont": "anime"
+  },
+  {
+   "id": "ev-jd",
+   "titulo": "os protagonistas entram na universidade, e o mangá passa a se chamar JD-hen",
+   "ordem": 24,
+   "era": "era-faculdade",
+   "participantes": [
+    "junichi",
+    "yukana"
+   ],
+   "causas": [
+    "ev-varias"
+   ],
+   "gatilhos": [
+    "era-mudou"
+   ],
+   "muda": [],
+   "fontes": [
+    "mangaupdates-hajimete-no-gal"
+   ],
+   "arco": "arco-rivais",
+   "lugar": "universidade"
+  }
+ ]
+}

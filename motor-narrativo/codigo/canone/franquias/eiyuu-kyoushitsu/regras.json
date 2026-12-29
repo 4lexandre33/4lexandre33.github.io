@@ -1,0 +1,93 @@
+{
+ "regras": [
+  {
+   "id": "sobrenatural",
+   "resposta": "sim: há um Lorde Demônio, demônios e heróis de poder enorme",
+   "fontes": [
+    "wp-eiyuu-kyoushitsu"
+   ]
+  },
+  {
+   "id": "fonte-do-poder",
+   "resposta": "o treino de herói e armas como a espada da casa Flaming; Blade tem a força de quem venceu o Lorde Demônio",
+   "fontes": [
+    "wp-eiyuu-kyoushitsu",
+    "fandom-eiyuu-kyoushitsu"
+   ],
+   "sistemas": [
+    "herois"
+   ]
+  },
+  {
+   "id": "aquisicao",
+   "resposta": "pelo treino na Academia Rosewood e por herança de família",
+   "fontes": [
+    "ann-eiyuu-kyoushitsu",
+    "fandom-eiyuu-kyoushitsu"
+   ]
+  },
+  {
+   "id": "custo",
+   "resposta": "a espada da casa Flaming é amaldiçoada e muda o cabelo de quem a usa",
+   "fontes": [
+    "fandom-eiyuu-kyoushitsu"
+   ]
+  },
+  {
+   "id": "limites",
+   "resposta": "a fonte não registra limites gerais",
+   "fontes": [
+    "wp-eiyuu-kyoushitsu"
+   ]
+  },
+  {
+   "id": "quem-pode",
+   "resposta": "a academia aceita os alunos com mais potencial para ser herói",
+   "fontes": [
+    "ann-eiyuu-kyoushitsu"
+   ]
+  },
+  {
+   "id": "heranca",
+   "resposta": "quem empunha a espada vira o próximo chefe da casa Flaming",
+   "fontes": [
+    "fandom-eiyuu-kyoushitsu"
+   ]
+  },
+  {
+   "id": "tecnologia",
+   "resposta": "fantasia com treino em realidade virtual",
+   "fontes": [
+    "wp-eiyuu-kyoushitsu"
+   ]
+  },
+  {
+   "id": "morte",
+   "resposta": "definitiva; Blade quase morreu depois da guerra",
+   "fontes": [
+    "wp-eiyuu-kyoushitsu"
+   ]
+  },
+  {
+   "id": "tempo-e-dimensoes",
+   "resposta": "não há viagem no tempo registrada",
+   "fontes": [
+    "wp-eiyuu-kyoushitsu"
+   ]
+  },
+  {
+   "id": "divindades",
+   "resposta": "não há deuses registrados",
+   "fontes": [
+    "wp-eiyuu-kyoushitsu"
+   ]
+  },
+  {
+   "id": "especies",
+   "resposta": "humanos, demônios e dragões",
+   "fontes": [
+    "wp-eiyuu-kyoushitsu"
+   ]
+  }
+ ]
+}

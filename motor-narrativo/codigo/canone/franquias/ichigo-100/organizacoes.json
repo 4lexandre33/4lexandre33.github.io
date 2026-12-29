@@ -1,0 +1,23 @@
+{
+ "organizacoes": [
+  {
+   "id": "clube",
+   "nome": "clube de cinema de Izumizaka",
+   "lideres": [
+    "junpei"
+   ],
+   "fontes": [
+    "wp-ichigo-100",
+    "wp-ichigo-100-capitulos"
+   ]
+  },
+  {
+   "id": "cursinho",
+   "nome": "o curso depois da escola",
+   "fontes": [
+    "wp-ichigo-100",
+    "wp-ichigo-100-capitulos"
+   ]
+  }
+ ]
+}

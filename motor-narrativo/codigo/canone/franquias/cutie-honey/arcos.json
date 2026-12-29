@@ -1,0 +1,38 @@
+{
+ "arcos": [
+  {
+   "id": "arco-vinganca",
+   "nome": "A vingança de Honey",
+   "ordem": 1,
+   "obra": "manga",
+   "eventos": [
+    "ev-morte-pai",
+    "ev-hayami",
+    "ev-androides",
+    "ev-saint-chapel",
+    "ev-covil"
+   ],
+   "fontes": [
+    "fandom-go-nagai-cutie-honey",
+    "wp-new-cutie-honey"
+   ]
+  },
+  {
+   "id": "arco-nova",
+   "nome": "New Cutie Honey",
+   "ordem": 2,
+   "obra": "manga",
+   "eventos": [
+    "ev-dolmeck",
+    "ev-secretaria",
+    "ev-memoria",
+    "ev-light-acordo",
+    "ev-mudanca"
+   ],
+   "fontes": [
+    "fandom-go-nagai-cutie-honey",
+    "wp-new-cutie-honey"
+   ]
+  }
+ ]
+}

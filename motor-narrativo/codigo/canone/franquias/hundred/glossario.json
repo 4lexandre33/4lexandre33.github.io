@@ -1,0 +1,274 @@
+{
+ "termos": [
+  {
+   "id": "hundred-t",
+   "termo": "Hundred",
+   "original": "Hundred",
+   "def": "a arma contra os Savages",
+   "fontes": [
+    "wp-hundred"
+   ]
+  },
+  {
+   "id": "slayer",
+   "termo": "Slayer",
+   "original": "Slayer",
+   "def": "quem usa Hundred",
+   "fontes": [
+    "anibase-hundred"
+   ]
+  },
+  {
+   "id": "savage-t",
+   "termo": "Savage",
+   "original": "Savage",
+   "def": "o invasor",
+   "fontes": [
+    "anibase-hundred"
+   ]
+  },
+  {
+   "id": "variante-t",
+   "termo": "Variante",
+   "original": "Variant",
+   "def": "humano infectado",
+   "fontes": [
+    "anibase-hundred"
+   ]
+  },
+  {
+   "id": "little-garden-t",
+   "termo": "Little Garden",
+   "original": "Little Garden",
+   "def": "o navio-academia",
+   "fontes": [
+    "wp-hundred"
+   ]
+  },
+  {
+   "id": "rainha-t",
+   "termo": "Rainha",
+   "original": "Queen",
+   "def": "o apelido de Claire",
+   "fontes": [
+    "anibase-hundred"
+   ]
+  },
+  {
+   "id": "compatibilidade",
+   "termo": "compatibilidade",
+   "original": "compatibility",
+   "def": "a nota que decide quem usa Hundred",
+   "fontes": [
+    "anibase-hundred"
+   ]
+  },
+  {
+   "id": "virus",
+   "termo": "vírus Savage",
+   "original": "Savage virus",
+   "def": "o que fez de Hayato um Variante",
+   "fontes": [
+    "anibase-hundred"
+   ]
+  },
+  {
+   "id": "yamato-t",
+   "termo": "Yamato",
+   "original": "Yamato",
+   "def": "o país de Hayato",
+   "fontes": [
+    "anibase-hundred"
+   ]
+  },
+  {
+   "id": "conselho-t",
+   "termo": "conselho estudantil",
+   "original": "student council",
+   "def": "o grupo de Claire",
+   "fontes": [
+    "anibase-hundred"
+   ]
+  },
+  {
+   "id": "cavaleiro",
+   "termo": "cavaleiro",
+   "original": "knight",
+   "def": "a promessa de Hayato a Emilia",
+   "fontes": [
+    "anibase-hundred"
+   ]
+  },
+  {
+   "id": "idolo",
+   "termo": "ídolo",
+   "original": "idol",
+   "def": "a profissão de Sakura",
+   "fontes": [
+    "wp-hundred"
+   ]
+  },
+  {
+   "id": "warslan-t",
+   "termo": "Warslan",
+   "original": "Warslan",
+   "def": "a empresa de Judar",
+   "fontes": [
+    "wp-hundred"
+   ]
+  },
+  {
+   "id": "ga-bunko",
+   "termo": "GA Bunko",
+   "original": "GA Bunko",
+   "def": "o selo das novels",
+   "fontes": [
+    "wp-hundred"
+   ]
+  },
+  {
+   "id": "sb",
+   "termo": "SB Creative",
+   "original": "SB Creative",
+   "def": "a editora",
+   "fontes": [
+    "wp-hundred"
+   ]
+  },
+  {
+   "id": "misaki",
+   "termo": "Jun Misaki",
+   "original": "Jun Misaki",
+   "def": "o autor",
+   "fontes": [
+    "wp-hundred"
+   ]
+  },
+  {
+   "id": "okuma",
+   "termo": "Nekosuke Ōkuma",
+   "original": "Nekosuke Ōkuma",
+   "def": "o ilustrador",
+   "fontes": [
+    "wp-hundred"
+   ]
+  },
+  {
+   "id": "ims",
+   "termo": "Production IMS",
+   "original": "Production IMS",
+   "def": "o estúdio do anime",
+   "fontes": [
+    "wp-hundred"
+   ]
+  },
+  {
+   "id": "dragon-age",
+   "termo": "Monthly Dragon Age",
+   "original": "Monthly Dragon Age",
+   "def": "a revista do mangá",
+   "fontes": [
+    "anibase-hundred"
+   ]
+  },
+  {
+   "id": "16-volumes",
+   "termo": "16 volumes",
+   "original": "16 volumes",
+   "def": "o tamanho das novels",
+   "fontes": [
+    "anibase-hundred"
+   ]
+  },
+  {
+   "id": "navio",
+   "termo": "navio-cidade",
+   "original": "ship city",
+   "def": "o que Little Garden é",
+   "fontes": [
+    "anibase-hundred"
+   ]
+  },
+  {
+   "id": "orfanato-t",
+   "termo": "orfanato",
+   "original": "orphanage",
+   "def": "onde Hayato cresceu",
+   "fontes": [
+    "anibase-hundred"
+   ]
+  },
+  {
+   "id": "guarda",
+   "termo": "guarda-costas",
+   "original": "bodyguard",
+   "def": "a missão de Hayato com Sakura",
+   "fontes": [
+    "tvtropes-hundred"
+   ]
+  },
+  {
+   "id": "vice",
+   "termo": "vice-presidente",
+   "original": "vice-president",
+   "def": "o cargo de Hayato",
+   "fontes": [
+    "anibase-hundred"
+   ]
+  },
+  {
+   "id": "nitro",
+   "termo": "Nitroplus",
+   "original": "Nitro+",
+   "def": "o estúdio do ilustrador",
+   "fontes": [
+    "anibase-hundred"
+   ]
+  },
+  {
+   "id": "funimation",
+   "termo": "Funimation",
+   "original": "Funimation",
+   "def": "a licenciadora",
+   "fontes": [
+    "tvtropes-hundred"
+   ]
+  },
+  {
+   "id": "crunchyroll",
+   "termo": "Crunchyroll",
+   "original": "Crunchyroll",
+   "def": "o streaming do anime",
+   "fontes": [
+    "tvtropes-hundred"
+   ]
+  },
+  {
+   "id": "quatro-volumes",
+   "termo": "quatro volumes",
+   "original": "first four volumes",
+   "def": "o que o anime adapta",
+   "fontes": [
+    "tvtropes-hundred"
+   ]
+  },
+  {
+   "id": "emile-t",
+   "termo": "Emile Crossfode",
+   "original": "Emile Crossfode",
+   "def": "o disfarce de Emilia",
+   "fontes": [
+    "anibase-hundred"
+   ]
+  },
+  {
+   "id": "duelo-t",
+   "termo": "duelo",
+   "original": "duel",
+   "def": "o desafio de Claire",
+   "fontes": [
+    "anibase-hundred"
+   ]
+  }
+ ]
+}

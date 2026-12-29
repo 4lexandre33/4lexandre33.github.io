@@ -1,0 +1,134 @@
+{
+ "personagens": [
+  {
+   "id": "junichi",
+   "nome": "Junichi Hashiba",
+   "papel": "protagonista",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "amigos-junichi"
+    }
+   ],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "namorada",
+     "id": "yukana"
+    }
+   ],
+   "fontes": [
+    "wp-hajimete-no-gal",
+    "mal-hajimete-no-gal",
+    "ann-hajimete-no-gal"
+   ],
+   "tracos": [
+    "aluno do segundo ano que quer uma namorada"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "yukana",
+   "nome": "Yukana Yame",
+   "papel": "protagonista",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "grupo-gal"
+    }
+   ],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "namorado",
+     "id": "junichi"
+    }
+   ],
+   "fontes": [
+    "wp-hajimete-no-gal",
+    "mal-hajimete-no-gal"
+   ],
+   "tracos": [
+    "a gal da turma que aceita namorar Junichi"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "nene",
+   "nome": "Nene Fujinoki",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "amigo de infância",
+     "id": "junichi"
+    }
+   ],
+   "fontes": [
+    "wp-hajimete-no-gal"
+   ],
+   "tracos": [
+    "amiga de infância e vizinha de Junichi, gosta dele há tempos"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "ranko",
+   "nome": "Ranko Honjō",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "grupo-gal"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-hajimete-no-gal"
+   ],
+   "tracos": [
+    "amiga gal de Yukana, possessiva com ela; Junichi tem medo dela"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "yui",
+   "nome": "Yui Kashii",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-hajimete-no-gal"
+   ],
+   "tracos": [
+    "a madonna da escola"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "minoru",
+   "nome": "Minoru Kobayakawa",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "amigos-junichi"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "mal-hajimete-no-gal"
+   ],
+   "tracos": [
+    "um dos amigos de Junichi"
+   ],
+   "genero": "m"
+  }
+ ]
+}

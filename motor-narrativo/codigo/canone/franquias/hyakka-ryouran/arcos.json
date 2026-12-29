@@ -1,0 +1,43 @@
+{
+ "arcos": [
+  {
+   "id": "arco-girls",
+   "nome": "Samurai Girls",
+   "ordem": 1,
+   "obra": "ln",
+   "eventos": [
+    "ev-jubei",
+    "ev-hanzo",
+    "ev-interrogatorio",
+    "ev-sen-muda",
+    "ev-sumicos",
+    "ev-selo",
+    "ev-sen-contrato"
+   ],
+   "fontes": [
+    "wp-hyakka-ryouran",
+    "wp-hyakka-episodios",
+    "tvtropes-samurai-girls"
+   ]
+  },
+  {
+   "id": "arco-bride",
+   "nome": "Samurai Bride e o fim",
+   "ordem": 2,
+   "obra": "ln",
+   "eventos": [
+    "ev-gisen",
+    "ev-noiva",
+    "ev-sasuke",
+    "ev-trevas",
+    "ev-final",
+    "ev-after"
+   ],
+   "fontes": [
+    "wp-hyakka-ryouran",
+    "wp-hyakka-episodios",
+    "tvtropes-samurai-girls"
+   ]
+  }
+ ]
+}

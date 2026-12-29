@@ -1,0 +1,26 @@
+{
+ "sistemas": [
+  {
+   "id": "classes-rpg",
+   "nome": "classes de RPG",
+   "recurso": "classe",
+   "regras": [
+    "Guerreira, Paladina, Maga e Elfa Negra formam o grupo",
+    "há outras classes, como Valquíria, Caçadora, Clériga e Kunoichi"
+   ],
+   "limites": [
+    "a paródia segue a lógica dos RPGs"
+   ],
+   "niveis": [
+    "Guerreira",
+    "Paladina",
+    "Maga",
+    "Elfa Negra"
+   ],
+   "fontes": [
+    "ann-bikini-warriors",
+    "wp-bikini-warriors"
+   ]
+  }
+ ]
+}

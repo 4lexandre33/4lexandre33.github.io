@@ -1,0 +1,93 @@
+{
+ "regras": [
+  {
+   "id": "sobrenatural",
+   "resposta": "não: os Brutes são híbridos feitos por ciência",
+   "fontes": [
+    "wp-killing-bites",
+    "thetvdb-killing-bites"
+   ]
+  },
+  {
+   "id": "fonte-do-poder",
+   "resposta": "o DNA animal de cada Brute, que dá força e instinto",
+   "fontes": [
+    "wp-killing-bites",
+    "thetvdb-killing-bites"
+   ],
+   "sistemas": [
+    "brutes"
+   ]
+  },
+  {
+   "id": "aquisicao",
+   "resposta": "por experimentos genéticos como os de Shido",
+   "fontes": [
+    "wp-killing-bites"
+   ]
+  },
+  {
+   "id": "custo",
+   "resposta": "as lutas são até a morte",
+   "fontes": [
+    "thetvdb-killing-bites"
+   ]
+  },
+  {
+   "id": "limites",
+   "resposta": "cada Brute tem as forças e fraquezas do seu animal; Kaede sabe como vencer um texugo-do-mel",
+   "fontes": [
+    "tvtropes-killing-bites"
+   ]
+  },
+  {
+   "id": "quem-pode",
+   "resposta": "só híbridos",
+   "fontes": [
+    "wp-killing-bites"
+   ]
+  },
+  {
+   "id": "heranca",
+   "resposta": "não há herança registrada",
+   "fontes": [
+    "wp-killing-bites"
+   ]
+  },
+  {
+   "id": "tecnologia",
+   "resposta": "a do Japão de hoje, mais engenharia genética secreta",
+   "fontes": [
+    "wp-killing-bites"
+   ]
+  },
+  {
+   "id": "morte",
+   "resposta": "definitiva, sem volta registrada",
+   "fontes": [
+    "thetvdb-killing-bites"
+   ]
+  },
+  {
+   "id": "tempo-e-dimensoes",
+   "resposta": "não há viagem no tempo; a fase Bye salta para a frente",
+   "fontes": [
+    "tvtropes-killing-bites"
+   ]
+  },
+  {
+   "id": "divindades",
+   "resposta": "não há deuses",
+   "fontes": [
+    "wp-killing-bites"
+   ]
+  },
+  {
+   "id": "especies",
+   "resposta": "humanos e Brutes",
+   "fontes": [
+    "wp-killing-bites"
+   ]
+  }
+ ]
+}

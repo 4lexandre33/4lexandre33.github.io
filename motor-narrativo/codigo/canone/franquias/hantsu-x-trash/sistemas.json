@@ -1,0 +1,24 @@
+{
+ "sistemas": [
+  {
+   "id": "polo-aquatico",
+   "nome": "polo aquático",
+   "recurso": "esporte",
+   "regras": [
+    "times masculino e feminino treinam juntos",
+    "o polo aquático é visto como um dos esportes mais duros"
+   ],
+   "limites": [
+    "nenhum poder"
+   ],
+   "niveis": [
+    "estrela do time",
+    "novato"
+   ],
+   "fontes": [
+    "wp-hantsu-x-trash",
+    "mangaupdates-hantsu-x-trash"
+   ]
+  }
+ ]
+}

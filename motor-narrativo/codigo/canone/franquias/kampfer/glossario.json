@@ -1,0 +1,274 @@
+{
+ "termos": [
+  {
+   "id": "kampfer-t",
+   "termo": "Kämpfer",
+   "original": "Kämpfer",
+   "def": "\"lutador\" em alemão; as escolhidas",
+   "fontes": [
+    "wp-kampfer"
+   ]
+  },
+  {
+   "id": "bracelete",
+   "termo": "bracelete",
+   "original": "bracelet",
+   "def": "o que ativa os poderes",
+   "fontes": [
+    "wp-kampfer"
+   ]
+  },
+  {
+   "id": "zauber",
+   "termo": "Zauber",
+   "original": "Zauber",
+   "def": "tipo mágico",
+   "fontes": [
+    "wp-kampfer"
+   ]
+  },
+  {
+   "id": "gewehr",
+   "termo": "Gewehr",
+   "original": "Gewehr",
+   "def": "tipo de arma de fogo",
+   "fontes": [
+    "wp-kampfer"
+   ]
+  },
+  {
+   "id": "schwert",
+   "termo": "Schwert",
+   "original": "Schwert",
+   "def": "tipo de lâmina",
+   "fontes": [
+    "wp-kampfer"
+   ]
+  },
+  {
+   "id": "azul",
+   "termo": "Azul",
+   "original": "Blue",
+   "def": "a facção de Natsuru",
+   "fontes": [
+    "wp-kampfer-episodios"
+   ]
+  },
+  {
+   "id": "vermelha",
+   "termo": "Vermelha",
+   "original": "Red",
+   "def": "a facção inimiga",
+   "fontes": [
+    "wp-kampfer-episodios"
+   ]
+  },
+  {
+   "id": "branca",
+   "termo": "Branca",
+   "original": "White",
+   "def": "quem não quer lutar",
+   "fontes": [
+    "wp-kampfer"
+   ]
+  },
+  {
+   "id": "moderador-t",
+   "termo": "Moderador",
+   "original": "Moderator",
+   "def": "quem escolhe as Kämpfer",
+   "fontes": [
+    "wp-kampfer"
+   ]
+  },
+  {
+   "id": "mensageiro-t",
+   "termo": "mensageiro",
+   "original": "messenger",
+   "def": "o bicho de pelúcia que fala",
+   "fontes": [
+    "wp-kampfer"
+   ]
+  },
+  {
+   "id": "harakiri",
+   "termo": "Harakiri Tora",
+   "original": "Harakiri Tora",
+   "def": "o tigre de Natsuru",
+   "fontes": [
+    "mangaupdates-kampfer"
+   ]
+  },
+  {
+   "id": "seppuku",
+   "termo": "Seppuku Kuro Usagi",
+   "original": "Black Seppuku Rabbit",
+   "def": "o coelho de Akane",
+   "fontes": [
+    "wp-kampfer"
+   ]
+  },
+  {
+   "id": "leao-t",
+   "termo": "Leão Queimado",
+   "original": "Burnt To Death Lion",
+   "def": "o mensageiro de Kaede",
+   "fontes": [
+    "wp-kampfer-episodios"
+   ]
+  },
+  {
+   "id": "tres-belezas",
+   "termo": "Três Belezas de Seitetsu",
+   "original": "Three Beauties",
+   "def": "Shizuku, Kaede e a forma de Natsuru",
+   "fontes": [
+    "wp-kampfer"
+   ]
+  },
+  {
+   "id": "seitetsu-t",
+   "termo": "Seitetsu",
+   "original": "Seitetsu",
+   "def": "a escola",
+   "fontes": [
+    "wp-kampfer"
+   ]
+  },
+  {
+   "id": "beretta",
+   "termo": "Beretta 93R",
+   "original": "Beretta 93R",
+   "def": "a pistola de Kaede",
+   "fontes": [
+    "wp-kampfer"
+   ]
+  },
+  {
+   "id": "m1911",
+   "termo": "M1911A1",
+   "original": "M1911A1",
+   "def": "a pistola de Akane",
+   "fontes": [
+    "wp-kampfer"
+   ]
+  },
+  {
+   "id": "adagas",
+   "termo": "adagas com corrente",
+   "original": "chained daggers",
+   "def": "as armas de Shizuku",
+   "fontes": [
+    "wp-kampfer"
+   ]
+  },
+  {
+   "id": "bola-fogo",
+   "termo": "bola de fogo",
+   "original": "fireball",
+   "def": "o poder de Natsuru",
+   "fontes": [
+    "wp-kampfer"
+   ]
+  },
+  {
+   "id": "alemao",
+   "termo": "alemão",
+   "original": "German",
+   "def": "a língua dos termos",
+   "fontes": [
+    "wp-kampfer"
+   ]
+  },
+  {
+   "id": "tsukiji",
+   "termo": "Toshihiko Tsukiji",
+   "original": "Toshihiko Tsukiji",
+   "def": "o autor",
+   "fontes": [
+    "wp-kampfer"
+   ]
+  },
+  {
+   "id": "senmu",
+   "termo": "Senmu",
+   "original": "Senmu",
+   "def": "o ilustrador",
+   "fontes": [
+    "wp-kampfer"
+   ]
+  },
+  {
+   "id": "mf-bunko",
+   "termo": "MF Bunko J",
+   "original": "MF Bunko J",
+   "def": "o selo",
+   "fontes": [
+    "wp-kampfer"
+   ]
+  },
+  {
+   "id": "media-factory",
+   "termo": "Media Factory",
+   "original": "Media Factory",
+   "def": "a editora",
+   "fontes": [
+    "wp-kampfer"
+   ]
+  },
+  {
+   "id": "nomad",
+   "termo": "Nomad",
+   "original": "Nomad",
+   "def": "o estúdio do anime",
+   "fontes": [
+    "wp-kampfer-episodios"
+   ]
+  },
+  {
+   "id": "fur-die-liebe",
+   "termo": "Für die Liebe",
+   "original": "Kämpfer für die Liebe",
+   "def": "os episódios extras",
+   "fontes": [
+    "tvtropes-kampfer"
+   ]
+  },
+  {
+   "id": "kaempferin",
+   "termo": "Kämpferin",
+   "original": "Kämpferin",
+   "def": "o feminino em alemão",
+   "fontes": [
+    "tvtropes-kampfer"
+   ]
+  },
+  {
+   "id": "karaoke-t",
+   "termo": "karaokê",
+   "original": "karaoke",
+   "def": "o dueto disputado",
+   "fontes": [
+    "wp-kampfer-episodios"
+   ]
+  },
+  {
+   "id": "trégua",
+   "termo": "trégua",
+   "original": "truce",
+   "def": "o acordo entre facções",
+   "fontes": [
+    "wp-kampfer"
+   ]
+  },
+  {
+   "id": "quinze-volumes",
+   "termo": "quinze volumes",
+   "original": "fifteen volumes",
+   "def": "as novels",
+   "fontes": [
+    "wp-kampfer"
+   ]
+  }
+ ]
+}

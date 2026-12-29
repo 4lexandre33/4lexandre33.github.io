@@ -1,0 +1,41 @@
+{
+ "entradas": [
+  {
+   "id": "aluno-de-izumizaka",
+   "nome": "entrar em Izumizaka junto com Junpei",
+   "modos": [
+    "insercao",
+    "reencarnacao"
+   ],
+   "quando": "ev-satsuki",
+   "fontes": [
+    "wp-ichigo-100"
+   ]
+  },
+  {
+   "id": "corpo-de-junpei",
+   "nome": "ser Junpei no dia do terraço",
+   "modos": [
+    "transmigracao"
+   ],
+   "quando": "ev-terraco",
+   "corpo": "junpei",
+   "fontes": [
+    "wp-ichigo-100"
+   ]
+  },
+  {
+   "id": "membro-do-clube",
+   "nome": "entrar no clube de cinema quando ele reabre",
+   "modos": [
+    "insercao",
+    "transmigracao"
+   ],
+   "quando": "ev-clube",
+   "corpo": "sotomura",
+   "fontes": [
+    "wp-ichigo-100"
+   ]
+  }
+ ]
+}

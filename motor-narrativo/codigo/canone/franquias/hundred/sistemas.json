@@ -1,0 +1,26 @@
+{
+ "sistemas": [
+  {
+   "id": "hundred-armas",
+   "nome": "Hundred e Slayers",
+   "recurso": "arma",
+   "regras": [
+    "as Hundred são armas que só funcionam com alta compatibilidade",
+    "os Slayers estudam e lutam a partir de Little Garden",
+    "Variantes têm compatibilidade muito alta"
+   ],
+   "limites": [
+    "a compatibilidade decide quem pode usar"
+   ],
+   "niveis": [
+    "Slayer",
+    "Variante",
+    "Rainha"
+   ],
+   "fontes": [
+    "wp-hundred",
+    "anibase-hundred"
+   ]
+  }
+ ]
+}

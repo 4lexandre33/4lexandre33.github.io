@@ -1,0 +1,274 @@
+{
+ "termos": [
+  {
+   "id": "count-t",
+   "termo": "Count",
+   "original": "Count",
+   "def": "o número no corpo",
+   "fontes": [
+    "wp-plunderer"
+   ]
+  },
+  {
+   "id": "abismo-t",
+   "termo": "Abismo",
+   "original": "Abyss",
+   "def": "para onde vai quem chega a zero",
+   "fontes": [
+    "wp-plunderer"
+   ]
+  },
+  {
+   "id": "as-t",
+   "termo": "Ás",
+   "original": "Ace",
+   "def": "herói da Guerra do Abandono",
+   "fontes": [
+    "wp-plunderer"
+   ]
+  },
+  {
+   "id": "ballot",
+   "termo": "Ballot original",
+   "original": "Original Ballot",
+   "def": "um dos sete objetos que controlam os Counts",
+   "fontes": [
+    "wp-plunderer"
+   ]
+  },
+  {
+   "id": "guerra-abandono",
+   "termo": "Guerra do Abandono",
+   "original": "Waste War",
+   "def": "a guerra de 300 anos atrás",
+   "fontes": [
+    "anibase-plunderer"
+   ]
+  },
+  {
+   "id": "alcia-t",
+   "termo": "Alcia",
+   "original": "Alcia",
+   "def": "o mundo da história",
+   "fontes": [
+    "wp-plunderer"
+   ]
+  },
+  {
+   "id": "calendario",
+   "termo": "calendário de Alcia",
+   "original": "Alcian calendar",
+   "def": "o ano 305",
+   "fontes": [
+    "ann-plunderer"
+   ]
+  },
+  {
+   "id": "estrela",
+   "termo": "estrela branca",
+   "original": "white star",
+   "def": "a marca do Count dos Ases",
+   "fontes": [
+    "wp-plunderer-episodios"
+   ]
+  },
+  {
+   "id": "negativo",
+   "termo": "Count negativo",
+   "original": "negative Count",
+   "def": "o -999 de Licht",
+   "fontes": [
+    "wp-plunderer"
+   ]
+  },
+  {
+   "id": "duelo",
+   "termo": "duelo de Count",
+   "original": "Count battle",
+   "def": "o vencedor toma o Count do perdedor",
+   "fontes": [
+    "anibase-plunderer"
+   ]
+  },
+  {
+   "id": "althing-t",
+   "termo": "Althing",
+   "original": "Althing",
+   "def": "o conselho que governa Alcia",
+   "fontes": [
+    "wp-plunderer"
+   ]
+  },
+  {
+   "id": "exercito-t",
+   "termo": "Exército Real",
+   "original": "Alcian Royal Army",
+   "def": "as forças de Alcia",
+   "fontes": [
+    "wp-plunderer"
+   ]
+  },
+  {
+   "id": "cirurgia",
+   "termo": "cirurgia dos Ases",
+   "original": "Ace genetic surgery",
+   "def": "o que criou os Ases",
+   "fontes": [
+    "wp-plunderer"
+   ]
+  },
+  {
+   "id": "sujeito-7",
+   "termo": "Sujeito de Teste nº 7",
+   "original": "Test Subject no. 7",
+   "def": "o nome de Nana na cirurgia",
+   "fontes": [
+    "wp-plunderer"
+   ]
+  },
+  {
+   "id": "abatidos",
+   "termo": "Rei dos Abatidos",
+   "original": "King of the Shot-Down",
+   "def": "o título de Tokikaze",
+   "fontes": [
+    "anibase-plunderer"
+   ]
+  },
+  {
+   "id": "golpes-relampago",
+   "termo": "Ás dos Golpes Relâmpago",
+   "original": "Ace of Flashing Strikes",
+   "def": "o título de Licht",
+   "fontes": [
+    "wp-plunderer-episodios"
+   ]
+  },
+  {
+   "id": "golpes-conscientes",
+   "termo": "Ás dos Golpes Conscientes",
+   "original": "Ace of Conscious Strikes",
+   "def": "o título de Nana",
+   "fontes": [
+    "wp-plunderer"
+   ]
+  },
+  {
+   "id": "red-baron",
+   "termo": "Barão Vermelho",
+   "original": "Red Baron",
+   "def": "o nome que a mãe de Hina usa",
+   "fontes": [
+    "ann-plunderer"
+   ]
+  },
+  {
+   "id": "taverna-t",
+   "termo": "taverna móvel",
+   "original": "mobile tavern",
+   "def": "o negócio de Nana",
+   "fontes": [
+    "wp-plunderer-episodios"
+   ]
+  },
+  {
+   "id": "banho",
+   "termo": "banho público",
+   "original": "foot bath",
+   "def": "onde Hina conhece Licht",
+   "fontes": [
+    "wp-plunderer-episodios"
+   ]
+  },
+  {
+   "id": "irinis-t",
+   "termo": "Irinis",
+   "original": "Irinis",
+   "def": "a cidade do encontro",
+   "fontes": [
+    "wp-plunderer-episodios"
+   ]
+  },
+  {
+   "id": "fieni-t",
+   "termo": "Fieni",
+   "original": "Fieni",
+   "def": "a cidade de Hina",
+   "fontes": [
+    "wp-plunderer-episodios"
+   ]
+  },
+  {
+   "id": "linden-t",
+   "termo": "Linden",
+   "original": "Linden",
+   "def": "a cidade aniquilada",
+   "fontes": [
+    "wp-plunderer-episodios"
+   ]
+  },
+  {
+   "id": "geektoys",
+   "termo": "GEEKTOYS",
+   "original": "GEEKTOYS",
+   "def": "o estúdio do anime",
+   "fontes": [
+    "anibase-plunderer"
+   ]
+  },
+  {
+   "id": "yen",
+   "termo": "Yen Press",
+   "original": "Yen Press",
+   "def": "a editora em inglês",
+   "fontes": [
+    "ann-plunderer"
+   ]
+  },
+  {
+   "id": "shonen-ace",
+   "termo": "Monthly Shōnen Ace",
+   "original": "Monthly Shōnen Ace",
+   "def": "a revista",
+   "fontes": [
+    "wp-plunderer"
+   ]
+  },
+  {
+   "id": "21-volumes",
+   "termo": "21 volumes",
+   "original": "21 volumes",
+   "def": "o tamanho do mangá",
+   "fontes": [
+    "anibase-plunderer"
+   ]
+  },
+  {
+   "id": "countless",
+   "termo": "Countless days",
+   "original": "Countless days",
+   "def": "um encerramento do anime",
+   "fontes": [
+    "wp-plunderer-episodios"
+   ]
+  },
+  {
+   "id": "mascara",
+   "termo": "máscara",
+   "original": "mask",
+   "def": "o disfarce de Licht",
+   "fontes": [
+    "wp-plunderer"
+   ]
+  },
+  {
+   "id": "minazuki",
+   "termo": "Suu Minazuki",
+   "original": "Suu Minazuki",
+   "def": "o autor",
+   "fontes": [
+    "wp-plunderer"
+   ]
+  }
+ ]
+}

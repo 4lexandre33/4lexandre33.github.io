@@ -1,0 +1,245 @@
+{
+ "personagens": [
+  {
+   "id": "hayato",
+   "nome": "Hayato Kisaragi",
+   "papel": "protagonista",
+   "especie": "variante",
+   "afiliacoes": [
+    {
+     "org": "little-garden-o"
+    },
+    {
+     "org": "conselho"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Hundred",
+     "sistema": "hundred-armas"
+    },
+    {
+     "nome": "Variante",
+     "sistema": "hundred-armas"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "irmã",
+     "id": "karen"
+    },
+    {
+     "rel": "amiga de infância",
+     "id": "emilia"
+    }
+   ],
+   "fontes": [
+    "anibase-hundred",
+    "wp-hundred"
+   ],
+   "tracos": [
+    "órfão que entra em Little Garden para pagar o tratamento da irmã",
+    "tem a maior compatibilidade com Hundred da história"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "emilia",
+   "nome": "Emilia Hermit (Emile Crossfode)",
+   "papel": "protagonista",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "little-garden-o"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "anibase-hundred",
+    "wp-hundred",
+    "tvtropes-hundred"
+   ],
+   "tracos": [
+    "colega de quarto disfarçada de rapaz; amiga de infância de Hayato"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "claire",
+   "nome": "Claire Harvey",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "conselho"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Hundred",
+     "sistema": "hundred-armas"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "anibase-hundred",
+    "tvtropes-hundred"
+   ],
+   "tracos": [
+    "presidente do conselho, a \"Rainha\", a Slayer mais forte"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "sakura",
+   "nome": "Sakura Kirishima",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "little-garden-o"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-hundred",
+    "tvtropes-hundred"
+   ],
+   "tracos": [
+    "ídolo famosa; Hayato vira guarda-costas dela"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "karen",
+   "nome": "Karen Kisaragi",
+   "papel": "família",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-hundred",
+    "anibase-hundred"
+   ],
+   "tracos": [
+    "irmã doente de Hayato; desconfiou de Emilia desde o início"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "judar",
+   "nome": "Judar Harvey",
+   "papel": "antagonista",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "warslan"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-hundred"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "erica",
+   "nome": "Erica Candle",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "conselho"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-hundred"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "liddy",
+   "nome": "Liddy Steinberg",
+   "papel": "rival",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "little-garden-o"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-hundred"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "fritz",
+   "nome": "Fritz Granz",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "little-garden-o"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-hundred"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "vitaly",
+   "nome": "Vitaly Tynyanov",
+   "papel": "antagonista",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-hundred",
+    "anibase-hundred"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "charlotte",
+   "nome": "Charlotte Dimandias",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-hundred"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "miharu",
+   "nome": "Miharu Kashiwagi",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "little-garden-o"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "anibase-hundred"
+   ],
+   "genero": "f"
+  }
+ ]
+}

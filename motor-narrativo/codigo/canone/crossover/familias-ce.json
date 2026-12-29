@@ -1,0 +1,604 @@
+{
+ "formato": 1,
+ "descricao": "Famílias de poder de todas as franquias (CE-G01): as 111 dos programas CA a CD mais as 36 do programa CE, escritas a partir das regras do mundo de cada uma.",
+ "familias": {
+  "energia-interna": "o poder sai de uma energia do corpo ou da alma treinada (ki, chakra, reiatsu, Nen, Hamon, tao, energia amaldiçoada, respiração)",
+  "magia": "o poder vem de magia aprendida, de mana ou de um caminho místico",
+  "biologico": "o poder é uma característica do corpo (individualidade, fruta comida, espécie, células)",
+  "artefato": "o poder mora num objeto ou carta que pode ser levado",
+  "contrato": "o poder depende de um pacto, vínculo ou entidade parceira",
+  "criaturas": "o poder é das criaturas que acompanham a pessoa",
+  "tecnologia": "o poder vem de máquinas",
+  "sem-poder": "o mundo não tem poderes sobrenaturais"
+ },
+ "franquias": {
+  "1-2-paradise": [
+   "sem-poder",
+   "nenhuma"
+  ],
+  "aika": [
+   "sem-poder",
+   "nenhuma"
+  ],
+  "air-gear": [
+   "tecnologia",
+   "objeto"
+  ],
+  "akame-ga-kill": [
+   "artefato",
+   "objeto"
+  ],
+  "astra-lost-in-space": [
+   "sem-poder",
+   "nenhuma"
+  ],
+  "baki": [
+   "sem-poder",
+   "corpo"
+  ],
+  "basilisk": [
+   "biologico",
+   "corpo"
+  ],
+  "berserk": [
+   "contrato",
+   "alma"
+  ],
+  "bikini-warriors": [
+   "magia",
+   "corpo"
+  ],
+  "black-cat": [
+   "energia-interna",
+   "corpo"
+  ],
+  "black-clover": [
+   "magia",
+   "objeto"
+  ],
+  "black-lagoon": [
+   "sem-poder",
+   "corpo"
+  ],
+  "blade-and-soul": [
+   "energia-interna",
+   "corpo"
+  ],
+  "bleach": [
+   "energia-interna",
+   "alma"
+  ],
+  "burn-up": [
+   "sem-poder",
+   "nenhuma"
+  ],
+  "cardcaptor-sakura": [
+   "artefato",
+   "objeto"
+  ],
+  "chobits": [
+   "tecnologia",
+   "maquina"
+  ],
+  "code-geass": [
+   "contrato",
+   "alma"
+  ],
+  "cowboy-bebop": [
+   "sem-poder",
+   "corpo"
+  ],
+  "cutie-honey": [
+   "tecnologia",
+   "maquina"
+  ],
+  "dance-in-the-vampire-bund": [
+   "biologico",
+   "corpo"
+  ],
+  "danmachi": [
+   "contrato",
+   "vinculo"
+  ],
+  "darkstalkers": [
+   "biologico",
+   "alma"
+  ],
+  "dc": [
+   "biologico",
+   "corpo"
+  ],
+  "dc-animacao": [
+   "biologico",
+   "corpo"
+  ],
+  "dc-filmes": [
+   "biologico",
+   "corpo"
+  ],
+  "dc-manga": [
+   "sem-poder",
+   "corpo"
+  ],
+  "demon-slayer": [
+   "energia-interna",
+   "corpo"
+  ],
+  "digimon": [
+   "criaturas",
+   "parceiro"
+  ],
+  "dragon-ball": [
+   "energia-interna",
+   "corpo"
+  ],
+  "eiyuu-kyoushitsu": [
+   "magia",
+   "corpo"
+  ],
+  "evangelion": [
+   "tecnologia",
+   "maquina"
+  ],
+  "fairy-tail": [
+   "magia",
+   "corpo"
+  ],
+  "freezing": [
+   "tecnologia",
+   "corpo"
+  ],
+  "frieren": [
+   "magia",
+   "corpo"
+  ],
+  "fullmetal-alchemist": [
+   "magia",
+   "corpo"
+  ],
+  "ghost-in-the-shell": [
+   "tecnologia",
+   "maquina"
+  ],
+  "golden-boy": [
+   "sem-poder",
+   "nenhuma"
+  ],
+  "guilty-gear": [
+   "magia",
+   "corpo"
+  ],
+  "hajimete-no-gal": [
+   "sem-poder",
+   "nenhuma"
+  ],
+  "hantsu-x-trash": [
+   "sem-poder",
+   "nenhuma"
+  ],
+  "harry-potter": [
+   "magia",
+   "objeto"
+  ],
+  "hells-paradise": [
+   "energia-interna",
+   "corpo"
+  ],
+  "high-school-dxd": [
+   "biologico",
+   "corpo"
+  ],
+  "highschool-of-the-dead": [
+   "sem-poder",
+   "nenhuma"
+  ],
+  "hundred": [
+   "tecnologia",
+   "objeto"
+  ],
+  "hunter-x-hunter": [
+   "energia-interna",
+   "alma"
+  ],
+  "hyakka-ryouran": [
+   "contrato",
+   "vinculo"
+  ],
+  "ichigo-100": [
+   "sem-poder",
+   "nenhuma"
+  ],
+  "ikkitousen": [
+   "artefato",
+   "alma"
+  ],
+  "inuyasha": [
+   "magia",
+   "alma"
+  ],
+  "jojo": [
+   "energia-interna",
+   "alma"
+  ],
+  "jujutsu-kaisen": [
+   "energia-interna",
+   "alma"
+  ],
+  "kakutou-bijin-wulong": [
+   "energia-interna",
+   "corpo"
+  ],
+  "kamen-rider-1971": [
+   "biologico",
+   "corpo"
+  ],
+  "kamen-rider-555": [
+   "tecnologia",
+   "maquina"
+  ],
+  "kamen-rider-agito": [
+   "biologico",
+   "alma"
+  ],
+  "kamen-rider-amazon": [
+   "artefato",
+   "objeto"
+  ],
+  "kamen-rider-black": [
+   "biologico",
+   "corpo"
+  ],
+  "kamen-rider-black-rx": [
+   "biologico",
+   "corpo"
+  ],
+  "kamen-rider-blade": [
+   "artefato",
+   "objeto"
+  ],
+  "kamen-rider-build": [
+   "tecnologia",
+   "maquina"
+  ],
+  "kamen-rider-decade": [
+   "artefato",
+   "objeto"
+  ],
+  "kamen-rider-den-o": [
+   "contrato",
+   "parceiro"
+  ],
+  "kamen-rider-drive": [
+   "tecnologia",
+   "maquina"
+  ],
+  "kamen-rider-ex-aid": [
+   "tecnologia",
+   "maquina"
+  ],
+  "kamen-rider-fourze": [
+   "tecnologia",
+   "maquina"
+  ],
+  "kamen-rider-gaim": [
+   "artefato",
+   "objeto"
+  ],
+  "kamen-rider-gavv": [
+   "criaturas",
+   "parceiro"
+  ],
+  "kamen-rider-geats": [
+   "artefato",
+   "objeto"
+  ],
+  "kamen-rider-ghost": [
+   "contrato",
+   "alma"
+  ],
+  "kamen-rider-gotchard": [
+   "criaturas",
+   "parceiro"
+  ],
+  "kamen-rider-hibiki": [
+   "energia-interna",
+   "corpo"
+  ],
+  "kamen-rider-kabuto": [
+   "tecnologia",
+   "maquina"
+  ],
+  "kamen-rider-kiva": [
+   "contrato",
+   "parceiro"
+  ],
+  "kamen-rider-kuuga": [
+   "artefato",
+   "objeto"
+  ],
+  "kamen-rider-my-th": [
+   "artefato",
+   "objeto"
+  ],
+  "kamen-rider-ooo": [
+   "artefato",
+   "objeto"
+  ],
+  "kamen-rider-revice": [
+   "contrato",
+   "parceiro"
+  ],
+  "kamen-rider-ryuki": [
+   "contrato",
+   "vinculo"
+  ],
+  "kamen-rider-saber": [
+   "magia",
+   "objeto"
+  ],
+  "kamen-rider-skyrider": [
+   "biologico",
+   "corpo"
+  ],
+  "kamen-rider-stronger": [
+   "biologico",
+   "corpo"
+  ],
+  "kamen-rider-super-1": [
+   "biologico",
+   "corpo"
+  ],
+  "kamen-rider-tojima": [
+   "sem-poder",
+   "corpo"
+  ],
+  "kamen-rider-v3": [
+   "biologico",
+   "corpo"
+  ],
+  "kamen-rider-w": [
+   "artefato",
+   "objeto"
+  ],
+  "kamen-rider-wizard": [
+   "magia",
+   "alma"
+  ],
+  "kamen-rider-x": [
+   "biologico",
+   "corpo"
+  ],
+  "kamen-rider-zero-one": [
+   "tecnologia",
+   "maquina"
+  ],
+  "kamen-rider-zeztz": [
+   "tecnologia",
+   "maquina"
+  ],
+  "kamen-rider-zi-o": [
+   "artefato",
+   "objeto"
+  ],
+  "kampfer": [
+   "contrato",
+   "objeto"
+  ],
+  "keijo": [
+   "sem-poder",
+   "nenhuma"
+  ],
+  "kekkon-yubiwa-monogatari": [
+   "contrato",
+   "vinculo"
+  ],
+  "kenichi": [
+   "sem-poder",
+   "corpo"
+  ],
+  "killing-bites": [
+   "biologico",
+   "corpo"
+  ],
+  "king-of-fighters": [
+   "biologico",
+   "corpo"
+  ],
+  "konosuba": [
+   "magia",
+   "corpo"
+  ],
+  "lord-of-mysteries": [
+   "magia",
+   "corpo"
+  ],
+  "love-hina": [
+   "sem-poder",
+   "nenhuma"
+  ],
+  "magi": [
+   "contrato",
+   "objeto"
+  ],
+  "maken-ki": [
+   "energia-interna",
+   "objeto"
+  ],
+  "manyuu-hikenchou": [
+   "energia-interna",
+   "corpo"
+  ],
+  "marvel": [
+   "biologico",
+   "corpo"
+  ],
+  "marvel-animacao": [
+   "biologico",
+   "corpo"
+  ],
+  "marvel-filmes": [
+   "tecnologia",
+   "maquina"
+  ],
+  "marvel-manga": [
+   "biologico",
+   "corpo"
+  ],
+  "matrix": [
+   "tecnologia",
+   "maquina"
+  ],
+  "mirai-nikki": [
+   "artefato",
+   "objeto"
+  ],
+  "monogatari": [
+   "criaturas",
+   "alma"
+  ],
+  "monster-musume": [
+   "biologico",
+   "corpo"
+  ],
+  "mouse": [
+   "sem-poder",
+   "nenhuma"
+  ],
+  "mushoku-tensei": [
+   "magia",
+   "corpo"
+  ],
+  "my-hero-academia": [
+   "biologico",
+   "corpo"
+  ],
+  "nanatsu-no-taizai": [
+   "magia",
+   "corpo"
+  ],
+  "nanoha": [
+   "magia",
+   "objeto"
+  ],
+  "naruto": [
+   "energia-interna",
+   "corpo"
+  ],
+  "negima": [
+   "magia",
+   "alma"
+  ],
+  "noblesse": [
+   "biologico",
+   "corpo"
+  ],
+  "one-piece": [
+   "biologico",
+   "corpo"
+  ],
+  "one-punch-man": [
+   "biologico",
+   "corpo"
+  ],
+  "overlord": [
+   "magia",
+   "corpo"
+  ],
+  "plunderer": [
+   "tecnologia",
+   "corpo"
+  ],
+  "pokemon": [
+   "criaturas",
+   "parceiro"
+  ],
+  "princess-lover": [
+   "sem-poder",
+   "nenhuma"
+  ],
+  "prison-school": [
+   "sem-poder",
+   "nenhuma"
+  ],
+  "queens-blade": [
+   "magia",
+   "corpo"
+  ],
+  "rosario-vampire": [
+   "biologico",
+   "corpo"
+  ],
+  "rurouni-kenshin": [
+   "sem-poder",
+   "corpo"
+  ],
+  "sakamoto-days": [
+   "sem-poder",
+   "corpo"
+  ],
+  "sekirei": [
+   "contrato",
+   "vinculo"
+  ],
+  "shinmai-maou-no-testament": [
+   "contrato",
+   "vinculo"
+  ],
+  "shokugeki-no-souma": [
+   "sem-poder",
+   "nenhuma"
+  ],
+  "solo-leveling": [
+   "contrato",
+   "alma"
+  ],
+  "sora-no-otoshimono": [
+   "tecnologia",
+   "maquina"
+  ],
+  "spy-x-family": [
+   "sem-poder",
+   "corpo"
+  ],
+  "street-fighter": [
+   "energia-interna",
+   "corpo"
+  ],
+  "tenjou-tenge": [
+   "energia-interna",
+   "corpo"
+  ],
+  "to-love-ru": [
+   "biologico",
+   "corpo"
+  ],
+  "tokyo-ghoul": [
+   "biologico",
+   "corpo"
+  ],
+  "toriko": [
+   "biologico",
+   "corpo"
+  ],
+  "triage-x": [
+   "sem-poder",
+   "nenhuma"
+  ],
+  "witchblade": [
+   "artefato",
+   "objeto"
+  ],
+  "yu-gi-oh": [
+   "artefato",
+   "objeto"
+  ],
+  "yu-yu-hakusho": [
+   "energia-interna",
+   "alma"
+  ],
+  "zatch-bell": [
+   "contrato",
+   "vinculo"
+  ]
+ }
+}

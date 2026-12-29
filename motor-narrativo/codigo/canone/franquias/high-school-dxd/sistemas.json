@@ -1,0 +1,32 @@
+{
+ "sistemas": [
+  {
+   "id": "pecas",
+   "nome": "Peças do Mal e Sacred Gears",
+   "recurso": "contrato e dom",
+   "regras": [
+    "Peças do Mal transformam alguém em demônio servo de um nobre",
+    "Sacred Gears são poderes dados a indivíduos; os mais fortes são as Longinus",
+    "o Balance Breaker é a forma suprema de uma Sacred Gear",
+    "Rating Games são duelos oficiais entre grupos de demônios"
+   ],
+   "limites": [
+    "até 15 servos por nobre"
+   ],
+   "niveis": [
+    "Rei",
+    "Rainha",
+    "Torre",
+    "Bispo",
+    "Cavaleiro",
+    "Peão",
+    "Sacred Gear",
+    "Longinus"
+   ],
+   "fontes": [
+    "wp-dxd",
+    "wp-dxd-personagens"
+   ]
+  }
+ ]
+}

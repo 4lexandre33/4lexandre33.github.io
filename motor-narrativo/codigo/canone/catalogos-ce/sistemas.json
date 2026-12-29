@@ -1,0 +1,1072 @@
+{
+ "formato": 1,
+ "descricao": "sistemas de poder das 36 franquias novas do programa CE, com tipos, fontes e a resposta da regra fonte-do-poder",
+ "fonte": "dados das franquias em canone/franquias",
+ "franquias": [
+  {
+   "id": "ichigo-100",
+   "nome": "Ichigo 100%",
+   "sistemas": [
+    {
+     "id": "cinema",
+     "nome": "cinema e ofícios",
+     "tipos": [
+      "diretor",
+      "roteirista",
+      "confeiteira",
+      "cozinheira"
+     ],
+     "fontes": [
+      "wp-ichigo-100"
+     ]
+    }
+   ],
+   "regraFonteDoPoder": {
+    "resposta": "não há poderes; o que move a história são talentos como dirigir, escrever e cozinhar",
+    "sistemas": [
+     "cinema"
+    ],
+    "fontes": [
+     "wp-ichigo-100"
+    ]
+   }
+  },
+  {
+   "id": "air-gear",
+   "nome": "Air Gear",
+   "sistemas": [
+    {
+     "id": "regalia",
+     "nome": "Air Treks e Regalias",
+     "tipos": [
+      "Rei do Céu",
+      "Rei da Tempestade",
+      "Rei do Vento",
+      "Rei da Chama",
+      "Rei do Trovão",
+      "Rainha dos Espinhos"
+     ],
+     "fontes": [
+      "wp-air-gear",
+      "tvtropes-air-gear"
+     ]
+    }
+   ],
+   "regraFonteDoPoder": {
+    "resposta": "os Air Treks, as Regalias de cada estrada e a habilidade do corredor",
+    "sistemas": [
+     "regalia"
+    ],
+    "fontes": [
+     "wp-air-gear",
+     "tvtropes-air-gear"
+    ]
+   }
+  },
+  {
+   "id": "nanoha",
+   "nome": "Mahou Shoujo Lyrical Nanoha",
+   "sistemas": [
+    {
+     "id": "magia-midchilda",
+     "nome": "magia e Devices",
+     "tipos": [
+      "mago",
+      "cavaleiro belkano",
+      "Device inteligente",
+      "Unison Device"
+     ],
+     "fontes": [
+      "wp-nanoha",
+      "wp-nanoha-franquia",
+      "fandom-nanoha"
+     ]
+    }
+   ],
+   "regraFonteDoPoder": {
+    "resposta": "a magia dos magos, lançada por Devices, a magia belkana antiga e artefatos como as Jewel Seeds e o Livro das Trevas",
+    "sistemas": [
+     "magia-midchilda"
+    ],
+    "fontes": [
+     "wp-nanoha",
+     "wp-nanoha-franquia"
+    ]
+   }
+  },
+  {
+   "id": "witchblade",
+   "nome": "Witchblade",
+   "sistemas": [
+    {
+     "id": "witchblade",
+     "nome": "a Witchblade e suas cópias",
+     "tipos": [
+      "Witchblade",
+      "Cloneblade",
+      "I-Weapon",
+      "Ultimateblade"
+     ],
+     "fontes": [
+      "wp-witchblade-2006",
+      "wp-witchblade-quadrinho",
+      "tvtropes-witchblade-anime"
+     ]
+    }
+   ],
+   "regraFonteDoPoder": {
+    "resposta": "a Witchblade, unida à portadora, e as cópias artificiais: Cloneblades e I-Weapons",
+    "sistemas": [
+     "witchblade"
+    ],
+    "fontes": [
+     "wp-witchblade-2006",
+     "wp-witchblade-quadrinho"
+    ]
+   }
+  },
+  {
+   "id": "shokugeki-no-souma",
+   "nome": "Shokugeki no Souma",
+   "sistemas": [
+    {
+     "id": "culinaria",
+     "nome": "culinária de alto nível",
+     "tipos": [
+      "cozinheiro",
+      "jurado",
+      "membro do conselho",
+      "cozinheiro das sombras"
+     ],
+     "fontes": [
+      "wp-food-wars",
+      "wp-food-wars-personagens"
+     ]
+    }
+   ],
+   "regraFonteDoPoder": {
+    "resposta": "a perícia culinária de cada cozinheiro e os duelos de shokugeki que decidem disputas",
+    "sistemas": [
+     "culinaria"
+    ],
+    "fontes": [
+     "wp-food-wars",
+     "wp-food-wars-personagens"
+    ]
+   }
+  },
+  {
+   "id": "high-school-dxd",
+   "nome": "High School DxD",
+   "sistemas": [
+    {
+     "id": "pecas",
+     "nome": "Peças do Mal e Sacred Gears",
+     "tipos": [
+      "Rei",
+      "Rainha",
+      "Torre",
+      "Bispo",
+      "Cavaleiro",
+      "Peão",
+      "Sacred Gear",
+      "Longinus"
+     ],
+     "fontes": [
+      "wp-dxd",
+      "wp-dxd-personagens"
+     ]
+    }
+   ],
+   "regraFonteDoPoder": {
+    "resposta": "as Peças do Mal, que fazem de alguém servo demônio de um nobre, as Sacred Gears dadas a indivíduos e a magia de cada raça",
+    "sistemas": [
+     "pecas"
+    ],
+    "fontes": [
+     "wp-dxd",
+     "wp-dxd-personagens"
+    ]
+   }
+  },
+  {
+   "id": "monster-musume",
+   "nome": "Monster Musume no Iru Nichijou",
+   "sistemas": [
+    {
+     "id": "lei-intercambio",
+     "nome": "a Lei de Intercâmbio Cultural",
+     "tipos": [
+      "coordenadora",
+      "família anfitriã",
+      "agente da MON"
+     ],
+     "fontes": [
+      "wp-monster-musume",
+      "wp-monster-musume-personagens"
+     ]
+    }
+   ],
+   "regraFonteDoPoder": {
+    "resposta": "as capacidades naturais de cada espécie; não há sistema mágico",
+    "sistemas": [
+     "lei-intercambio"
+    ],
+    "fontes": [
+     "wp-monster-musume",
+     "wp-monster-musume-personagens"
+    ]
+   }
+  },
+  {
+   "id": "monogatari",
+   "nome": "Monogatari",
+   "sistemas": [
+    {
+     "id": "aberracoes",
+     "nome": "aberrações e especialistas",
+     "tipos": [
+      "especialista",
+      "vigarista",
+      "caçador de vampiros",
+      "aberração"
+     ],
+     "fontes": [
+      "wp-monogatari",
+      "wp-monogatari-personagens",
+      "tvtropes-monogatari"
+     ]
+    }
+   ],
+   "regraFonteDoPoder": {
+    "resposta": "as aberrações, que nascem da crença e dos sentimentos das pessoas; o vampirismo de Koyomi vem de Kiss-shot",
+    "sistemas": [
+     "aberracoes"
+    ],
+    "fontes": [
+     "wp-monogatari",
+     "tvtropes-monogatari"
+    ]
+   }
+  },
+  {
+   "id": "hajimete-no-gal",
+   "nome": "Hajimete no Gal",
+   "sistemas": [
+    {
+     "id": "vida-escolar",
+     "nome": "vida escolar",
+     "tipos": [
+      "gal",
+      "madonna da escola",
+      "amigo de infância"
+     ],
+     "fontes": [
+      "wp-hajimete-no-gal",
+      "mal-hajimete-no-gal"
+     ]
+    }
+   ],
+   "regraFonteDoPoder": {
+    "resposta": "não há poderes; só a hierarquia social da escola",
+    "sistemas": [
+     "vida-escolar"
+    ],
+    "fontes": [
+     "wp-hajimete-no-gal"
+    ]
+   }
+  },
+  {
+   "id": "sora-no-otoshimono",
+   "nome": "Sora no Otoshimono",
+   "sistemas": [
+    {
+     "id": "angeloides",
+     "nome": "angeloides e Synapse",
+     "tipos": [
+      "tipo α (Ikaros)",
+      "tipo β (Nymph)",
+      "tipo δ (Astraea)",
+      "tipo ε (Chaos)"
+     ],
+     "fontes": [
+      "wp-sora-no-otoshimono",
+      "fandom-sora-no-otoshimono"
+     ]
+    }
+   ],
+   "regraFonteDoPoder": {
+    "resposta": "a tecnologia de Synapse que constrói os angeloides; Ikaros tem o modo Rainha de Urano",
+    "sistemas": [
+     "angeloides"
+    ],
+    "fontes": [
+     "wp-sora-no-otoshimono",
+     "fandom-sora-no-otoshimono"
+    ]
+   }
+  },
+  {
+   "id": "plunderer",
+   "nome": "Plunderer",
+   "sistemas": [
+    {
+     "id": "count",
+     "nome": "Counts, Ballots e Ases",
+     "tipos": [
+      "Ás",
+      "Ballot original",
+      "Count negativo"
+     ],
+     "fontes": [
+      "wp-plunderer",
+      "anibase-plunderer",
+      "wp-plunderer-episodios"
+     ]
+    }
+   ],
+   "regraFonteDoPoder": {
+    "resposta": "o Count de cada pessoa e, nos Ases, a cirurgia genética que dá uma habilidade",
+    "sistemas": [
+     "count"
+    ],
+    "fontes": [
+     "wp-plunderer",
+     "anibase-plunderer"
+    ]
+   }
+  },
+  {
+   "id": "golden-boy",
+   "nome": "Golden Boy",
+   "sistemas": [
+    {
+     "id": "estudo",
+     "nome": "o \"estudo\" de Kintaro",
+     "tipos": [
+      "freeter",
+      "estudante andarilho"
+     ],
+     "fontes": [
+      "wp-golden-boy",
+      "ann-golden-boy"
+     ]
+    }
+   ],
+   "regraFonteDoPoder": {
+    "resposta": "não há poderes; Kintaro aprende tudo muito rápido",
+    "sistemas": [
+     "estudo"
+    ],
+    "fontes": [
+     "wp-golden-boy",
+     "ann-golden-boy"
+    ]
+   }
+  },
+  {
+   "id": "keijo",
+   "nome": "Keijo!!!!!!!!",
+   "sistemas": [
+    {
+     "id": "keijo",
+     "nome": "o keijo",
+     "tipos": [
+      "aluna regular",
+      "turma de elite",
+      "profissional"
+     ],
+     "fontes": [
+      "wp-keijo",
+      "tvtropes-keijo"
+     ]
+    }
+   ],
+   "regraFonteDoPoder": {
+    "resposta": "o treino de cada atleta e os golpes que ela cria",
+    "sistemas": [
+     "keijo"
+    ],
+    "fontes": [
+     "wp-keijo",
+     "tvtropes-keijo"
+    ]
+   }
+  },
+  {
+   "id": "hundred",
+   "nome": "Hundred",
+   "sistemas": [
+    {
+     "id": "hundred-armas",
+     "nome": "Hundred e Slayers",
+     "tipos": [
+      "Slayer",
+      "Variante",
+      "Rainha"
+     ],
+     "fontes": [
+      "wp-hundred",
+      "anibase-hundred"
+     ]
+    }
+   ],
+   "regraFonteDoPoder": {
+    "resposta": "as armas Hundred e a compatibilidade de quem as usa; Variantes ganham poder do vírus Savage",
+    "sistemas": [
+     "hundred-armas"
+    ],
+    "fontes": [
+     "wp-hundred",
+     "anibase-hundred"
+    ]
+   }
+  },
+  {
+   "id": "maken-ki",
+   "nome": "Maken-Ki!",
+   "sistemas": [
+    {
+     "id": "maken-element",
+     "nome": "Maken e Element",
+     "tipos": [
+      "Maken-ki (clube)",
+      "Venus",
+      "Kamigari"
+     ],
+     "fontes": [
+      "wp-maken-ki",
+      "anibase-maken-ki",
+      "tvtropes-maken-ki"
+     ]
+    }
+   ],
+   "regraFonteDoPoder": {
+    "resposta": "o Element de cada pessoa, canalizado por um Maken; Takeru tem o Blood Pointer",
+    "sistemas": [
+     "maken-element"
+    ],
+    "fontes": [
+     "wp-maken-ki",
+     "anibase-maken-ki"
+    ]
+   }
+  },
+  {
+   "id": "love-hina",
+   "nome": "Love Hina",
+   "sistemas": [
+    {
+     "id": "todai",
+     "nome": "o vestibular da Todai",
+     "tipos": [
+      "ronin",
+      "gerente",
+      "aluno da Todai"
+     ],
+     "fontes": [
+      "wp-love-hina",
+      "wp-love-hina-capitulos"
+     ]
+    }
+   ],
+   "regraFonteDoPoder": {
+    "resposta": "não há poderes; Motoko luta com espada por treino",
+    "sistemas": [
+     "todai"
+    ],
+    "fontes": [
+     "wp-love-hina-personagens"
+    ]
+   }
+  },
+  {
+   "id": "kampfer",
+   "nome": "Kämpfer",
+   "sistemas": [
+    {
+     "id": "kampfer-sistema",
+     "nome": "Kämpfer e braceletes",
+     "tipos": [
+      "Zauber",
+      "Gewehr",
+      "Schwert",
+      "Branca"
+     ],
+     "fontes": [
+      "wp-kampfer",
+      "tvtropes-kampfer"
+     ]
+    }
+   ],
+   "regraFonteDoPoder": {
+    "resposta": "o bracelete dado pelo Moderador, que transforma e dá um tipo de poder",
+    "sistemas": [
+     "kampfer-sistema"
+    ],
+    "fontes": [
+     "wp-kampfer",
+     "tvtropes-kampfer"
+    ]
+   }
+  },
+  {
+   "id": "killing-bites",
+   "nome": "Killing Bites",
+   "sistemas": [
+    {
+     "id": "brutes",
+     "nome": "Brutes e Killing Bites",
+     "tipos": [
+      "Brute",
+      "investidor",
+      "zaibatsu"
+     ],
+     "fontes": [
+      "wp-killing-bites",
+      "thetvdb-killing-bites",
+      "tvtropes-killing-bites"
+     ]
+    }
+   ],
+   "regraFonteDoPoder": {
+    "resposta": "o DNA animal de cada Brute, que dá força e instinto",
+    "sistemas": [
+     "brutes"
+    ],
+    "fontes": [
+     "wp-killing-bites",
+     "thetvdb-killing-bites"
+    ]
+   }
+  },
+  {
+   "id": "tenjou-tenge",
+   "nome": "Tenjou Tenge",
+   "sistemas": [
+    {
+     "id": "ki-artes",
+     "nome": "ki e artes marciais",
+     "tipos": [
+      "Olhos de Dragão",
+      "Reiki",
+      "Juken Club"
+     ],
+     "fontes": [
+      "wp-tenjou-tenge-personagens",
+      "tvtropes-tenjou-tenge"
+     ]
+    }
+   ],
+   "regraFonteDoPoder": {
+    "resposta": "o ki, as artes marciais e, para alguns Natsume, os Olhos de Dragão",
+    "sistemas": [
+     "ki-artes"
+    ],
+    "fontes": [
+     "wp-tenjou-tenge-personagens",
+     "tvtropes-tenjou-tenge"
+    ]
+   }
+  },
+  {
+   "id": "hyakka-ryouran",
+   "nome": "Hyakka Ryouran",
+   "sistemas": [
+    {
+     "id": "mestre-samurai",
+     "nome": "Mestres Samurai e Noivas Samurai",
+     "tipos": [
+      "Mestre Samurai",
+      "Noiva Samurai",
+      "Samurai das Trevas"
+     ],
+     "fontes": [
+      "wp-hyakka-ryouran",
+      "anibase-hyakka-ryouran",
+      "tvtropes-samurai-girls"
+     ]
+    }
+   ],
+   "regraFonteDoPoder": {
+    "resposta": "o contrato com Muneakira, que desperta a Mestre Samurai",
+    "sistemas": [
+     "mestre-samurai"
+    ],
+    "fontes": [
+     "wp-hyakka-ryouran",
+     "wp-hyakka-episodios"
+    ]
+   }
+  },
+  {
+   "id": "ikkitousen",
+   "nome": "Ikkitousen",
+   "sistemas": [
+    {
+     "id": "magatama",
+     "nome": "magatamas e dragões",
+     "tipos": [
+      "lutador",
+      "os Quatro Grandes",
+      "dragão"
+     ],
+     "fontes": [
+      "wp-ikkitousen",
+      "wp-ikkitousen-personagens",
+      "tvtropes-ikkitousen"
+     ]
+    }
+   ],
+   "regraFonteDoPoder": {
+    "resposta": "a magatama de cada lutador e o treino; alguns têm um dragão",
+    "sistemas": [
+     "magatama"
+    ],
+    "fontes": [
+     "wp-ikkitousen",
+     "wp-ikkitousen-personagens"
+    ]
+   }
+  },
+  {
+   "id": "eiyuu-kyoushitsu",
+   "nome": "Eiyuu Kyoushitsu",
+   "sistemas": [
+    {
+     "id": "herois",
+     "nome": "heróis e magia",
+     "tipos": [
+      "herói",
+      "Imperatriz das Chamas",
+      "Lorde Demônio"
+     ],
+     "fontes": [
+      "wp-eiyuu-kyoushitsu",
+      "fandom-eiyuu-kyoushitsu"
+     ]
+    }
+   ],
+   "regraFonteDoPoder": {
+    "resposta": "o treino de herói e armas como a espada da casa Flaming; Blade tem a força de quem venceu o Lorde Demônio",
+    "sistemas": [
+     "herois"
+    ],
+    "fontes": [
+     "wp-eiyuu-kyoushitsu",
+     "fandom-eiyuu-kyoushitsu"
+    ]
+   }
+  },
+  {
+   "id": "kekkon-yubiwa-monogatari",
+   "nome": "Kekkon Yubiwa Monogatari",
+   "sistemas": [
+    {
+     "id": "aneis",
+     "nome": "os anéis e o Rei dos Anéis",
+     "tipos": [
+      "Rei dos Anéis",
+      "princesa do anel",
+      "Rei do Abismo"
+     ],
+     "fontes": [
+      "wp-kekkon-yubiwa",
+      "tvtropes-kekkon-yubiwa",
+      "anibase-kekkon-yubiwa"
+     ]
+    }
+   ],
+   "regraFonteDoPoder": {
+    "resposta": "os anéis de casamento, cujo poder vem do laço do casamento",
+    "sistemas": [
+     "aneis"
+    ],
+    "fontes": [
+     "wp-kekkon-yubiwa",
+     "tvtropes-kekkon-yubiwa"
+    ]
+   }
+  },
+  {
+   "id": "queens-blade",
+   "nome": "Queen's Blade",
+   "sistemas": [
+    {
+     "id": "torneio-rainha",
+     "nome": "o torneio e as armas",
+     "tipos": [
+      "rainha",
+      "lutadora",
+      "anjo enviado"
+     ],
+     "fontes": [
+      "wp-queens-blade",
+      "tvtropes-queens-blade",
+      "wp-queens-blade-episodios"
+     ]
+    }
+   ],
+   "regraFonteDoPoder": {
+    "resposta": "o treino com armas e, para algumas, magia, bênçãos do céu ou artes de bruxa",
+    "sistemas": [
+     "torneio-rainha"
+    ],
+    "fontes": [
+     "wp-queens-blade-personagens",
+     "tvtropes-queens-blade"
+    ]
+   }
+  },
+  {
+   "id": "bikini-warriors",
+   "nome": "Bikini Warriors",
+   "sistemas": [
+    {
+     "id": "classes-rpg",
+     "nome": "classes de RPG",
+     "tipos": [
+      "Guerreira",
+      "Paladina",
+      "Maga",
+      "Elfa Negra"
+     ],
+     "fontes": [
+      "ann-bikini-warriors",
+      "wp-bikini-warriors"
+     ]
+    }
+   ],
+   "regraFonteDoPoder": {
+    "resposta": "a classe de cada aventureira: espada, fé ou magia",
+    "sistemas": [
+     "classes-rpg"
+    ],
+    "fontes": [
+     "ann-bikini-warriors",
+     "anibase-bikini-warriors"
+    ]
+   }
+  },
+  {
+   "id": "manyuu-hikenchou",
+   "nome": "Manyuu Hikenchou",
+   "sistemas": [
+    {
+     "id": "tecnica-manyuu",
+     "nome": "as técnicas do clã Manyuu",
+     "tipos": [
+      "herdeira",
+      "inspetor",
+      "assassina"
+     ],
+     "fontes": [
+      "wp-manyuu-hikenchou",
+      "tvtropes-manyuu-hikenchou"
+     ]
+    }
+   ],
+   "regraFonteDoPoder": {
+    "resposta": "as técnicas secretas do clã Manyuu, escritas no pergaminho",
+    "sistemas": [
+     "tecnica-manyuu"
+    ],
+    "fontes": [
+     "wp-manyuu-hikenchou",
+     "tvtropes-manyuu-hikenchou"
+    ]
+   }
+  },
+  {
+   "id": "aika",
+   "nome": "AIKa",
+   "sistemas": [
+    {
+     "id": "salvagem",
+     "nome": "salvagem e Lagu",
+     "tipos": [
+      "salvador classe C",
+      "Delmo",
+      "agente"
+     ],
+     "fontes": [
+      "wp-agent-aika",
+      "wp-aika-r16",
+      "fandom-agent-aika"
+     ]
+    }
+   ],
+   "regraFonteDoPoder": {
+    "resposta": "as habilidades de Aika em luta e pilotagem; a Lagu é o tesouro disputado",
+    "sistemas": [
+     "salvagem"
+    ],
+    "fontes": [
+     "wp-agent-aika",
+     "fandom-agent-aika"
+    ]
+   }
+  },
+  {
+   "id": "shinmai-maou-no-testament",
+   "nome": "Shinmai Maou no Testament",
+   "sistemas": [
+    {
+     "id": "contrato-mestre-servo",
+     "nome": "contrato e poderes",
+     "tipos": [
+      "mestre",
+      "servo",
+      "herói",
+      "Lorde Demônio"
+     ],
+     "fontes": [
+      "wp-shinmai-maou",
+      "tvtropes-shinmai-maou",
+      "wp-shinmai-episodios"
+     ]
+    }
+   ],
+   "regraFonteDoPoder": {
+    "resposta": "o contrato de mestre e servo, a magia dos demônios e o Banishing Shift de Basara",
+    "sistemas": [
+     "contrato-mestre-servo"
+    ],
+    "fontes": [
+     "wp-shinmai-maou",
+     "tvtropes-shinmai-maou"
+    ]
+   }
+  },
+  {
+   "id": "triage-x",
+   "nome": "Triage X",
+   "sistemas": [
+    {
+     "id": "black-label",
+     "nome": "a Black Label",
+     "tipos": [
+      "Ampola Um",
+      "executor",
+      "informante"
+     ],
+     "fontes": [
+      "wp-triage-x",
+      "ann-triage-x"
+     ]
+    }
+   ],
+   "regraFonteDoPoder": {
+    "resposta": "treino de combate, armas e a estrutura do hospital",
+    "sistemas": [
+     "black-label"
+    ],
+    "fontes": [
+     "wp-triage-x",
+     "tvtropes-triage-x"
+    ]
+   }
+  },
+  {
+   "id": "hantsu-x-trash",
+   "nome": "Hantsu × Trash",
+   "sistemas": [
+    {
+     "id": "polo-aquatico",
+     "nome": "polo aquático",
+     "tipos": [
+      "estrela do time",
+      "novato"
+     ],
+     "fontes": [
+      "wp-hantsu-x-trash",
+      "mangaupdates-hantsu-x-trash"
+     ]
+    }
+   ],
+   "regraFonteDoPoder": {
+    "resposta": "não há poderes; só o treino no polo aquático",
+    "sistemas": [
+     "polo-aquatico"
+    ],
+    "fontes": [
+     "wp-hantsu-x-trash"
+    ]
+   }
+  },
+  {
+   "id": "mouse",
+   "nome": "Mouse",
+   "sistemas": [
+    {
+     "id": "ladrao-fantasma",
+     "nome": "o ladrão fantasma Mouse",
+     "tipos": [
+      "Mouse",
+      "assistente",
+      "especialista"
+     ],
+     "fontes": [
+      "wp-mouse",
+      "tvtropes-mouse"
+     ]
+    }
+   ],
+   "regraFonteDoPoder": {
+    "resposta": "a habilidade de Sorata e as especialidades das assistentes",
+    "sistemas": [
+     "ladrao-fantasma"
+    ],
+    "fontes": [
+     "wp-mouse",
+     "tvtropes-mouse"
+    ]
+   }
+  },
+  {
+   "id": "princess-lover",
+   "nome": "Princess Lover!",
+   "sistemas": [
+    {
+     "id": "alta-sociedade",
+     "nome": "alta sociedade e esgrima",
+     "tipos": [
+      "herdeiro",
+      "princesa",
+      "cavaleira",
+      "criada"
+     ],
+     "fontes": [
+      "wp-princess-lover",
+      "tvtropes-princess-lover"
+     ]
+    }
+   ],
+   "regraFonteDoPoder": {
+    "resposta": "não há poderes; há riqueza, posição e esgrima",
+    "sistemas": [
+     "alta-sociedade"
+    ],
+    "fontes": [
+     "wp-princess-lover"
+    ]
+   }
+  },
+  {
+   "id": "cutie-honey",
+   "nome": "Cutie Honey",
+   "sistemas": [
+    {
+     "id": "fixador-elementos",
+     "nome": "o Fixador de Elementos do Ar",
+     "tipos": [
+      "Cutie Honey",
+      "Honey Idol",
+      "Panther Claw"
+     ],
+     "fontes": [
+      "wp-cutie-honey-universe",
+      "fandom-go-nagai-cutie-honey"
+     ]
+    }
+   ],
+   "regraFonteDoPoder": {
+    "resposta": "o Fixador de Elementos do Ar dentro do corpo de Honey",
+    "sistemas": [
+     "fixador-elementos"
+    ],
+    "fontes": [
+     "wp-cutie-honey-universe",
+     "wp-cutie-honey"
+    ]
+   }
+  },
+  {
+   "id": "burn-up",
+   "nome": "Burn Up!",
+   "sistemas": [
+    {
+     "id": "team-warrior",
+     "nome": "a Team Warrior",
+     "tipos": [
+      "ponta de lança",
+      "hacker",
+      "inventora",
+      "piloto"
+     ],
+     "fontes": [
+      "wp-burn-up-excess",
+      "ann-burn-up"
+     ]
+    }
+   ],
+   "regraFonteDoPoder": {
+    "resposta": "treino policial, armas e aparelhos de Nanvel",
+    "sistemas": [
+     "team-warrior"
+    ],
+    "fontes": [
+     "wp-burn-up-excess",
+     "ann-burn-up"
+    ]
+   }
+  },
+  {
+   "id": "1-2-paradise",
+   "nome": "1+2=Paradise",
+   "sistemas": [
+    {
+     "id": "vida-comum",
+     "nome": "vida comum",
+     "tipos": [
+      "vizinha",
+      "rival"
+     ],
+     "fontes": [
+      "wp-1-2-paradise",
+      "ann-1-2-paradise"
+     ]
+    }
+   ],
+   "regraFonteDoPoder": {
+    "resposta": "não há poderes",
+    "sistemas": [
+     "vida-comum"
+    ],
+    "fontes": [
+     "wp-1-2-paradise"
+    ]
+   }
+  },
+  {
+   "id": "kakutou-bijin-wulong",
+   "nome": "Kakutou Bijin Wulong",
+   "sistemas": [
+    {
+     "id": "estilo-mao",
+     "nome": "o estilo Mao Juhe",
+     "tipos": [
+      "mestre",
+      "discípula",
+      "rival"
+     ],
+     "fontes": [
+      "wp-wulong",
+      "ann-wulong"
+     ]
+    }
+   ],
+   "regraFonteDoPoder": {
+    "resposta": "o estilo Mao Juhe e a técnica Fajing",
+    "sistemas": [
+     "estilo-mao"
+    ],
+    "fontes": [
+     "wp-wulong",
+     "ann-wulong"
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,165 @@
+{
+ "eventos": [
+  {
+   "id": "ev-pai",
+   "titulo": "o pai da Guerreira, guerreiro lendário, salva o país",
+   "ordem": 1,
+   "era": "era-lenda",
+   "participantes": [
+    "pai-lendario"
+   ],
+   "causas": [],
+   "gatilhos": [
+    "pai-lendario-ausente",
+    "heranca"
+   ],
+   "muda": [],
+   "fontes": [
+    "ann-bikini-warriors"
+   ],
+   "lugar": "castelo"
+  },
+  {
+   "id": "ev-missao",
+   "titulo": "Guerreira, Paladina, Maga e Elfa Negra aceitam a missão de salvar o mundo",
+   "ordem": 10,
+   "era": "era-aventura",
+   "participantes": [
+    "guerreira",
+    "paladina",
+    "maga",
+    "elfa"
+   ],
+   "causas": [
+    "ev-pai"
+   ],
+   "gatilhos": [
+    "missao-recebida",
+    "grupo-formado"
+   ],
+   "muda": [],
+   "fontes": [
+    "ann-bikini-warriors"
+   ],
+   "arco": "arco-aventura",
+   "lugar": "castelo"
+  },
+  {
+   "id": "ev-loja",
+   "titulo": "o grupo visita a loja de itens",
+   "ordem": 11,
+   "era": "era-aventura",
+   "participantes": [
+    "guerreira",
+    "lojista"
+   ],
+   "causas": [
+    "ev-missao"
+   ],
+   "gatilhos": [
+    "pobreza"
+   ],
+   "muda": [],
+   "fontes": [
+    "ann-bikini-warriors"
+   ],
+   "arco": "arco-aventura",
+   "lugar": "loja"
+  },
+  {
+   "id": "ev-elfa",
+   "titulo": "procurando novos membros, elas lembram quando a Elfa Negra entrou e sua arrogância deu resultados mistos",
+   "ordem": 12,
+   "era": "era-aventura",
+   "participantes": [
+    "elfa",
+    "guerreira",
+    "paladina",
+    "maga"
+   ],
+   "causas": [
+    "ev-loja"
+   ],
+   "gatilhos": [
+    "recrutar-companheiro",
+    "aliado-improvavel"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-bikini-warriors"
+   ],
+   "arco": "arco-aventura",
+   "lugar": "taverna"
+  },
+  {
+   "id": "ev-itens",
+   "titulo": "é difícil conseguir os itens que querem",
+   "ordem": 13,
+   "era": "era-aventura",
+   "participantes": [
+    "guerreira",
+    "maga"
+   ],
+   "causas": [
+    "ev-elfa"
+   ],
+   "gatilhos": [
+    "plano-falha"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-bikini-warriors"
+   ],
+   "arco": "arco-aventura",
+   "lugar": "masmorra"
+  },
+  {
+   "id": "ev-fera",
+   "titulo": "uma fera ameaça a Paladina",
+   "ordem": 14,
+   "era": "era-aventura",
+   "participantes": [
+    "paladina"
+   ],
+   "causas": [
+    "ev-itens"
+   ],
+   "gatilhos": [
+    "monstro-solto"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-bikini-warriors"
+   ],
+   "arco": "arco-aventura",
+   "lugar": "masmorra"
+  },
+  {
+   "id": "ev-fim",
+   "titulo": "no último episódio, o grupo chega ao Rei Demônio, e \"ninguém sabe o fim\"",
+   "ordem": 15,
+   "era": "era-aventura",
+   "participantes": [
+    "guerreira",
+    "paladina",
+    "maga",
+    "elfa",
+    "rei-demonio"
+   ],
+   "causas": [
+    "ev-fera"
+   ],
+   "gatilhos": [
+    "duelo-decisivo",
+    "misterio"
+   ],
+   "muda": [],
+   "fontes": [
+    "ann-bikini-warriors",
+    "wp-bikini-warriors"
+   ],
+   "arco": "arco-aventura",
+   "lugar": "covil"
+  }
+ ]
+}

@@ -1,0 +1,56 @@
+{
+ "arcos": [
+  {
+   "id": "arco-gangues",
+   "nome": "As gangues",
+   "ordem": 1,
+   "obra": "manga",
+   "eventos": [
+    "ev-magaki",
+    "ev-kogarasumaru",
+    "ev-inuyama",
+    "ev-behemoth",
+    "ev-sleipnir"
+   ],
+   "fontes": [
+    "fandom-air-gear-ikki",
+    "tvtropes-air-gear"
+   ]
+  },
+  {
+   "id": "arco-reis",
+   "nome": "Os reis e a traição de Sora",
+   "ordem": 2,
+   "obra": "manga",
+   "eventos": [
+    "ev-genesis",
+    "ev-rei-vento",
+    "ev-traicao",
+    "ev-video",
+    "ev-tempestade"
+   ],
+   "fontes": [
+    "fandom-air-gear-ikki",
+    "tvtropes-air-gear"
+   ]
+  },
+  {
+   "id": "arco-torre",
+   "nome": "A Torre Trophaeum",
+   "ordem": 3,
+   "obra": "manga",
+   "eventos": [
+    "ev-gravity",
+    "ev-torre-mina",
+    "ev-ceu",
+    "ev-porta-avioes",
+    "ev-final",
+    "ev-epilogo"
+   ],
+   "fontes": [
+    "fandom-air-gear-ikki",
+    "tvtropes-air-gear"
+   ]
+  }
+ ]
+}

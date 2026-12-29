@@ -1,0 +1,41 @@
+{
+ "entradas": [
+  {
+   "id": "lutadora-do-torneio",
+   "nome": "ser uma lutadora a caminho de Gainos",
+   "modos": [
+    "insercao",
+    "reencarnacao"
+   ],
+   "quando": "ev-partida",
+   "fontes": [
+    "wp-queens-blade-personagens"
+   ]
+  },
+  {
+   "id": "corpo-de-leina",
+   "nome": "ser Leina no dia em que deixa a família",
+   "modos": [
+    "transmigracao"
+   ],
+   "quando": "ev-partida",
+   "corpo": "leina",
+   "fontes": [
+    "wp-queens-blade-personagens"
+   ]
+  },
+  {
+   "id": "serva-da-bruxa",
+   "nome": "ser serva da Bruxa do Pântano",
+   "modos": [
+    "insercao",
+    "transmigracao"
+   ],
+   "quando": "ev-bruxa",
+   "corpo": "airi",
+   "fontes": [
+    "wp-queens-blade-personagens"
+   ]
+  }
+ ]
+}

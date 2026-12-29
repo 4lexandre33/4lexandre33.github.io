@@ -1,0 +1,26 @@
+{
+ "organizacoes": [
+  {
+   "id": "amigos-junichi",
+   "nome": "os amigos de Junichi",
+   "lideres": [
+    "junichi"
+   ],
+   "fontes": [
+    "wp-hajimete-no-gal",
+    "mal-hajimete-no-gal"
+   ]
+  },
+  {
+   "id": "grupo-gal",
+   "nome": "o grupo das gals",
+   "lideres": [
+    "ranko"
+   ],
+   "fontes": [
+    "wp-hajimete-no-gal",
+    "mal-hajimete-no-gal"
+   ]
+  }
+ ]
+}

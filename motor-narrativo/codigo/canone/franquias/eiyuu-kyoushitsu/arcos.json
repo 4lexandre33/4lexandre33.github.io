@@ -1,0 +1,38 @@
+{
+ "arcos": [
+  {
+   "id": "arco-chegada",
+   "nome": "A chegada de Blade",
+   "ordem": 1,
+   "obra": "ln",
+   "eventos": [
+    "ev-chegada",
+    "ev-rival",
+    "ev-poder",
+    "ev-filha",
+    "ev-amigos"
+   ],
+   "fontes": [
+    "wp-eiyuu-kyoushitsu",
+    "fandom-eiyuu-kyoushitsu"
+   ]
+  },
+  {
+   "id": "arco-amigos",
+   "nome": "Amigos e demônios",
+   "ordem": 2,
+   "obra": "ln",
+   "eventos": [
+    "ev-vr",
+    "ev-dione",
+    "ev-espada",
+    "ev-asmodeus",
+    "ev-epilogo"
+   ],
+   "fontes": [
+    "wp-eiyuu-kyoushitsu",
+    "fandom-eiyuu-kyoushitsu"
+   ]
+  }
+ ]
+}

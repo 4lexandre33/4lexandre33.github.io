@@ -1,0 +1,26 @@
+{
+ "sistemas": [
+  {
+   "id": "estilo-mao",
+   "nome": "o estilo Mao Juhe",
+   "recurso": "artes-marciais",
+   "regras": [
+    "Mao Lan domina o estilo da família",
+    "a técnica Fajing é a marca do estilo",
+    "Gangli ensina o estilo em segredo para combater Lan"
+   ],
+   "limites": [
+    "quem conhece o estilo pode contra-atacá-lo"
+   ],
+   "niveis": [
+    "mestre",
+    "discípula",
+    "rival"
+   ],
+   "fontes": [
+    "wp-wulong",
+    "ann-wulong"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,274 @@
+{
+ "termos": [
+  {
+   "id": "freeter",
+   "termo": "freeter",
+   "original": "freeter",
+   "def": "quem vive de bicos",
+   "fontes": [
+    "wp-golden-boy"
+   ]
+  },
+  {
+   "id": "andarilho",
+   "termo": "estudante andarilho",
+   "original": "travelling student",
+   "def": "como Kintaro se vê",
+   "fontes": [
+    "wp-golden-boy"
+   ]
+  },
+  {
+   "id": "todai",
+   "termo": "Universidade de Tóquio",
+   "original": "Tokyo University",
+   "def": "onde Kintaro estudou Direito",
+   "fontes": [
+    "ann-golden-boy"
+   ]
+  },
+  {
+   "id": "caderno",
+   "termo": "caderno",
+   "original": "notebook",
+   "def": "onde Kintaro anota as lições",
+   "fontes": [
+    "wp-golden-boy"
+   ]
+  },
+  {
+   "id": "bicicleta",
+   "termo": "bicicleta",
+   "original": "bicycle",
+   "def": "o transporte de Kintaro",
+   "fontes": [
+    "wp-golden-boy"
+   ]
+  },
+  {
+   "id": "licao",
+   "termo": "lição",
+   "original": "lesson",
+   "def": "cada emprego",
+   "fontes": [
+    "ann-golden-boy"
+   ]
+  },
+  {
+   "id": "super-jump",
+   "termo": "Super Jump",
+   "original": "Super Jump",
+   "def": "a revista do mangá",
+   "fontes": [
+    "tvtropes-golden-boy"
+   ]
+  },
+  {
+   "id": "business-jump",
+   "termo": "Business Jump",
+   "original": "Business Jump",
+   "def": "a revista da sequência",
+   "fontes": [
+    "wp-golden-boy"
+   ]
+  },
+  {
+   "id": "shueisha",
+   "termo": "Shueisha",
+   "original": "Shueisha",
+   "def": "a editora",
+   "fontes": [
+    "wp-golden-boy"
+   ]
+  },
+  {
+   "id": "kss",
+   "termo": "KSS",
+   "original": "KSS",
+   "def": "a produtora da OVA",
+   "fontes": [
+    "wp-golden-boy"
+   ]
+  },
+  {
+   "id": "egawa",
+   "termo": "Tatsuya Egawa",
+   "original": "Tatsuya Egawa",
+   "def": "o autor",
+   "fontes": [
+    "wp-golden-boy"
+   ]
+  },
+  {
+   "id": "ova-t",
+   "termo": "OVA",
+   "original": "OVA",
+   "def": "seis episódios de 1995–1996",
+   "fontes": [
+    "wp-golden-boy"
+   ]
+  },
+  {
+   "id": "golden-boy-ii",
+   "termo": "Golden Boy II",
+   "original": "Golden Boy II",
+   "def": "a sequência de 2010",
+   "fontes": [
+    "wp-golden-boy"
+   ]
+  },
+  {
+   "id": "discotek",
+   "termo": "Discotek Media",
+   "original": "Discotek Media",
+   "def": "a licenciadora atual",
+   "fontes": [
+    "wp-golden-boy"
+   ]
+  },
+  {
+   "id": "ferrari",
+   "termo": "Ferrari",
+   "original": "Ferrari",
+   "def": "o carro da Presidente",
+   "fontes": [
+    "wp-golden-boy"
+   ]
+  },
+  {
+   "id": "programacao",
+   "termo": "programação",
+   "original": "programming",
+   "def": "a primeira lição",
+   "fontes": [
+    "ann-golden-boy"
+   ]
+  },
+  {
+   "id": "matematica",
+   "termo": "matemática",
+   "original": "math",
+   "def": "a lição de Naoko",
+   "fontes": [
+    "wp-golden-boy"
+   ]
+  },
+  {
+   "id": "natacao-t",
+   "termo": "natação",
+   "original": "swimming",
+   "def": "a lição de Ayuko",
+   "fontes": [
+    "wp-golden-boy"
+   ]
+  },
+  {
+   "id": "animacao",
+   "termo": "animação",
+   "original": "animation",
+   "def": "a última lição",
+   "fontes": [
+    "tvtropes-golden-boy"
+   ]
+  },
+  {
+   "id": "rolo",
+   "termo": "rolos de filme",
+   "original": "film reels",
+   "def": "o que Reiko entrega",
+   "fontes": [
+    "tvtropes-golden-boy"
+   ]
+  },
+  {
+   "id": "prefeito",
+   "termo": "candidato a prefeito",
+   "original": "mayoral candidate",
+   "def": "o patrão de Kintaro",
+   "fontes": [
+    "wp-golden-boy"
+   ]
+  },
+  {
+   "id": "olimpica",
+   "termo": "ex-atleta olímpica",
+   "original": "former Olympian",
+   "def": "o passado de Ayuko",
+   "fontes": [
+    "wp-golden-boy"
+   ]
+  },
+  {
+   "id": "dubladora",
+   "termo": "dubladora",
+   "original": "voice actress",
+   "def": "quem desiste no estúdio",
+   "fontes": [
+    "tvtropes-golden-boy"
+   ]
+  },
+  {
+   "id": "direito",
+   "termo": "Direito",
+   "original": "law",
+   "def": "o curso de Kintaro",
+   "fontes": [
+    "ann-golden-boy"
+   ]
+  },
+  {
+   "id": "25-anos",
+   "termo": "25 anos",
+   "original": "25 years old",
+   "def": "a idade de Kintaro",
+   "fontes": [
+    "wp-golden-boy"
+   ]
+  },
+  {
+   "id": "sasurai",
+   "termo": "Sasurai no O-benkyō Yarō",
+   "original": "Sasurai no O-benkyō Yarō",
+   "def": "o subtítulo japonês",
+   "fontes": [
+    "ann-golden-boy"
+   ]
+  },
+  {
+   "id": "media-blasters",
+   "termo": "Media Blasters",
+   "original": "Media Blasters",
+   "def": "a licenciadora anterior",
+   "fontes": [
+    "wp-golden-boy"
+   ]
+  },
+  {
+   "id": "ecchi-t",
+   "termo": "comédia erótica",
+   "original": "erotic comedy",
+   "def": "o gênero",
+   "fontes": [
+    "wp-golden-boy"
+   ]
+  },
+  {
+   "id": "egawa-traco",
+   "termo": "traço de Egawa",
+   "original": "Egawa style",
+   "def": "o desenho do autor",
+   "fontes": [
+    "wp-golden-boy"
+   ]
+  },
+  {
+   "id": "bico",
+   "termo": "bico",
+   "original": "odd job",
+   "def": "trabalho temporário",
+   "fontes": [
+    "wp-golden-boy"
+   ]
+  }
+ ]
+}

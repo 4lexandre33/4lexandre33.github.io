@@ -1,0 +1,41 @@
+{
+ "entradas": [
+  {
+   "id": "aluno-de-kuoh",
+   "nome": "entrar em Kuoh no mesmo ano que Issei",
+   "modos": [
+    "insercao",
+    "reencarnacao"
+   ],
+   "quando": "ev-revivido",
+   "fontes": [
+    "wp-dxd-personagens"
+   ]
+  },
+  {
+   "id": "corpo-de-issei",
+   "nome": "ser Issei logo depois de ser revivido por Rias",
+   "modos": [
+    "transmigracao"
+   ],
+   "quando": "ev-revivido",
+   "corpo": "issei",
+   "fontes": [
+    "wp-dxd-personagens"
+   ]
+  },
+  {
+   "id": "servo-de-sona",
+   "nome": "ser servo de Sona antes do jogo dos jovens",
+   "modos": [
+    "insercao",
+    "transmigracao"
+   ],
+   "quando": "ev-jogo-sona",
+   "corpo": "saji",
+   "fontes": [
+    "wp-dxd-personagens"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,22 @@
+{
+ "arcos": [
+  {
+   "id": "arco-roubos",
+   "nome": "Os roubos de Mouse",
+   "ordem": 1,
+   "obra": "manga",
+   "eventos": [
+    "ev-assume",
+    "ev-museu",
+    "ev-assistentes",
+    "ev-aviso",
+    "ev-companheiro",
+    "ev-imortal"
+   ],
+   "fontes": [
+    "wp-mouse",
+    "tvtropes-mouse"
+   ]
+  }
+ ]
+}

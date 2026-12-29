@@ -1,0 +1,89 @@
+{
+ "gatilhos": [
+  {
+   "id": "burn-up:policiais-temerarias",
+   "nivel": 3,
+   "universo": "burn-up",
+   "nome": "as policiais temerárias",
+   "def": "uma unidade de policiais imprudentes é solta quando o crime sai do controle",
+   "pais": [
+    "grupo-formado",
+    "missao-recebida"
+   ],
+   "exemplos": [
+    "ev-warrior"
+   ],
+   "fontes": [
+    "wp-burn-up-excess"
+   ]
+  },
+  {
+   "id": "burn-up:sede-atacada",
+   "nivel": 3,
+   "universo": "burn-up",
+   "nome": "a sede atacada",
+   "def": "a própria sede da polícia é atacada",
+   "pais": [
+    "ataque-surpresa",
+    "invasao"
+   ],
+   "exemplos": [
+    "ev-assalto"
+   ],
+   "fontes": [
+    "wp-burn-up-excess"
+   ]
+  },
+  {
+   "id": "burn-up:heroina-sem-dinheiro",
+   "nivel": 3,
+   "universo": "burn-up",
+   "nome": "a heroína sem dinheiro",
+   "def": "a melhor lutadora da equipe vive sem dinheiro",
+   "pais": [
+    "pobreza",
+    "primeira-vitoria"
+   ],
+   "exemplos": [
+    "ev-dinheiro"
+   ],
+   "fontes": [
+    "wp-burn-up-excess"
+   ]
+  },
+  {
+   "id": "burn-up:vila-que-muda",
+   "nivel": 3,
+   "universo": "burn-up",
+   "nome": "a vilã que muda",
+   "def": "a mesma vilã aparece diferente em cada versão",
+   "pais": [
+    "inimigo-volta",
+    "o-enredo-diverge"
+   ],
+   "exemplos": [
+    "ev-ruby"
+   ],
+   "fontes": [
+    "wp-burn-up-excess"
+   ]
+  },
+  {
+   "id": "burn-up:passagem-de-bastao",
+   "nivel": 3,
+   "universo": "burn-up",
+   "nome": "a passagem de bastão",
+   "def": "a veterana guia a novata como alguém que já fez o mesmo",
+   "pais": [
+    "encontro-com-mentor",
+    "papel-herdado"
+   ],
+   "exemplos": [
+    "ev-verba"
+   ],
+   "fontes": [
+    "wp-burn-up-excess"
+   ]
+  }
+ ]
+}

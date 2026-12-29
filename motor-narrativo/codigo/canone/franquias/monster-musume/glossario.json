@@ -1,0 +1,274 @@
+{
+ "termos": [
+  {
+   "id": "liminal",
+   "termo": "liminal",
+   "original": "liminal",
+   "def": "criatura mítica real",
+   "fontes": [
+    "wp-monster-musume-personagens"
+   ]
+  },
+  {
+   "id": "lei-t",
+   "termo": "Lei de Intercâmbio Cultural",
+   "original": "Interspecies Cultural Exchange Act",
+   "def": "a lei dos intercambistas",
+   "fontes": [
+    "wp-monster-musume"
+   ]
+  },
+  {
+   "id": "anfitriao",
+   "termo": "família anfitriã",
+   "original": "host family",
+   "def": "quem recebe os liminais",
+   "fontes": [
+    "wp-monster-musume-personagens"
+   ]
+  },
+  {
+   "id": "coordenadora",
+   "termo": "coordenadora",
+   "original": "coordinator",
+   "def": "quem escolhe as famílias",
+   "fontes": [
+    "wp-monster-musume"
+   ]
+  },
+  {
+   "id": "mon-t",
+   "termo": "MON",
+   "original": "Monster Ops: Neutralization",
+   "def": "a equipe de agentes",
+   "fontes": [
+    "fandom-monster-musume"
+   ]
+  },
+  {
+   "id": "lamia-t",
+   "termo": "lâmia",
+   "original": "lamia",
+   "def": "a espécie de Miia",
+   "fontes": [
+    "wp-monster-musume"
+   ]
+  },
+  {
+   "id": "harpia-t",
+   "termo": "harpia",
+   "original": "harpy",
+   "def": "a espécie de Papi",
+   "fontes": [
+    "wp-monster-musume"
+   ]
+  },
+  {
+   "id": "centauro-t",
+   "termo": "centaura",
+   "original": "centaur",
+   "def": "a espécie de Centorea",
+   "fontes": [
+    "wp-monster-musume"
+   ]
+  },
+  {
+   "id": "slime-t",
+   "termo": "slime",
+   "original": "slime",
+   "def": "a espécie de Suu",
+   "fontes": [
+    "wp-monster-musume"
+   ]
+  },
+  {
+   "id": "sereia-t",
+   "termo": "sereia",
+   "original": "mermaid",
+   "def": "a espécie de Mero",
+   "fontes": [
+    "wp-monster-musume"
+   ]
+  },
+  {
+   "id": "aracne-t",
+   "termo": "aracne",
+   "original": "arachne",
+   "def": "a espécie de Rachnera",
+   "fontes": [
+    "wp-monster-musume"
+   ]
+  },
+  {
+   "id": "dullahan-t",
+   "termo": "dullahan",
+   "original": "dullahan",
+   "def": "a espécie de Lala",
+   "fontes": [
+    "wp-monster-musume"
+   ]
+  },
+  {
+   "id": "ogra-t",
+   "termo": "ogra",
+   "original": "ogre",
+   "def": "a espécie de Tionishia",
+   "fontes": [
+    "fandom-monster-musume"
+   ]
+  },
+  {
+   "id": "ciclope-t",
+   "termo": "ciclope",
+   "original": "cyclops",
+   "def": "a espécie de Manako",
+   "fontes": [
+    "wp-monster-musume-personagens"
+   ]
+  },
+  {
+   "id": "doppel-t",
+   "termo": "doppelgänger",
+   "original": "doppelganger",
+   "def": "a espécie de Doppel",
+   "fontes": [
+    "fandom-monster-musume"
+   ]
+  },
+  {
+   "id": "driade-t",
+   "termo": "dríade",
+   "original": "dryad",
+   "def": "a espécie de Kii",
+   "fontes": [
+    "fandom-monster-musume"
+   ]
+  },
+  {
+   "id": "kobold-t",
+   "termo": "kobold",
+   "original": "kobold",
+   "def": "a espécie de Polt",
+   "fontes": [
+    "fandom-monster-musume"
+   ]
+  },
+  {
+   "id": "darling",
+   "termo": "Darling",
+   "original": "Darling",
+   "def": "como Miia chama Kimihito",
+   "fontes": [
+    "wp-monster-musume"
+   ]
+  },
+  {
+   "id": "d-t",
+   "termo": "\"D\"",
+   "original": "D",
+   "def": "a assinatura dos bilhetes",
+   "fontes": [
+    "tvtropes-monster-musume"
+   ]
+  },
+  {
+   "id": "asaka-t",
+   "termo": "Asaka",
+   "original": "Asaka",
+   "def": "a cidade da história",
+   "fontes": [
+    "wp-monster-musume"
+   ]
+  },
+  {
+   "id": "ryu",
+   "termo": "Monthly Comic Ryū",
+   "original": "Monthly Comic Ryū",
+   "def": "a revista do mangá",
+   "fontes": [
+    "wp-monster-musume"
+   ]
+  },
+  {
+   "id": "tokuma",
+   "termo": "Tokuma Shoten",
+   "original": "Tokuma Shoten",
+   "def": "a editora",
+   "fontes": [
+    "wp-monster-musume"
+   ]
+  },
+  {
+   "id": "lerche",
+   "termo": "Lerche",
+   "original": "Lerche",
+   "def": "o estúdio do anime",
+   "fontes": [
+    "fandom-monster-musume"
+   ]
+  },
+  {
+   "id": "oad",
+   "termo": "OAD",
+   "original": "OAD",
+   "def": "episódios em disco",
+   "fontes": [
+    "fandom-monster-musume"
+   ]
+  },
+  {
+   "id": "4koma",
+   "termo": "I ♥ Monster Girls",
+   "original": "Monster Musume: I Heart Monster Girls",
+   "def": "a antologia de quatro quadros",
+   "fontes": [
+    "wp-monster-musume"
+   ]
+  },
+  {
+   "id": "on-the-job",
+   "termo": "Monster Girls on the Job",
+   "original": "Monster Girls on the Job",
+   "def": "o romance de 2020",
+   "fontes": [
+    "wp-monster-musume-personagens"
+   ]
+  },
+  {
+   "id": "hobo",
+   "termo": "Hobo Mainichi",
+   "original": "Almost Daily ○○!",
+   "def": "os curtas do anime",
+   "fontes": [
+    "wp-monster-musume"
+   ]
+  },
+  {
+   "id": "okayado",
+   "termo": "Okayado",
+   "original": "Okayado",
+   "def": "o autor",
+   "fontes": [
+    "wp-monster-musume"
+   ]
+  },
+  {
+   "id": "sentai",
+   "termo": "Sentai Filmworks",
+   "original": "Sentai Filmworks",
+   "def": "a licenciadora do anime",
+   "fontes": [
+    "wp-monster-musume"
+   ]
+  },
+  {
+   "id": "seven-seas",
+   "termo": "Seven Seas",
+   "original": "Seven Seas Entertainment",
+   "def": "a editora em inglês",
+   "fontes": [
+    "wp-monster-musume-personagens"
+   ]
+  }
+ ]
+}

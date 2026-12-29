@@ -1,0 +1,2141 @@
+{
+ "formato": 1,
+ "descricao": "todas as obras registradas das 46 entradas do pedido, cada uma com a continuidade a que pertence; as excluídas trazem o motivo",
+ "fonte": "dados das franquias em canone/franquias",
+ "titulos": [
+  {
+   "titulo": "ichigo 100%",
+   "id": "ichigo-100",
+   "mesmaFranquia": false,
+   "fontes": [
+    "wp-ichigo-100",
+    "wp-ichigo-100-capitulos",
+    "mal-ichigo-100-personagens",
+    "imdb-ichigo-100-elenco"
+   ],
+   "obras": [
+    {
+     "titulo": "Ichigo 100% (mangá, 167 capítulos em 19 volumes)",
+     "tipo": "manga",
+     "anos": "2002–2005",
+     "cont": "manga",
+     "canonicidade": "principal",
+     "eventosProprios": 0,
+     "semDivergencia": null
+    },
+    {
+     "titulo": "Ichigo 100% (anime da Madhouse, 13 episódios)",
+     "tipo": "anime",
+     "anos": "2005",
+     "cont": "anime",
+     "canonicidade": "secundaria",
+     "eventosProprios": 0,
+     "semDivergencia": {
+      "fonte": "wp-ichigo-100",
+      "nota": "a fonte só lista episódios e datas"
+     }
+    },
+    {
+     "titulo": "OVAs de 2004 e 2005",
+     "tipo": "anime",
+     "anos": "2004–2005",
+     "cont": "anime",
+     "canonicidade": "secundaria",
+     "eventosProprios": 0,
+     "semDivergencia": {
+      "fonte": "wp-ichigo-100",
+      "nota": "a fonte só lista episódios e datas"
+     }
+    },
+    {
+     "titulo": "Strawberry 100%: Strawberry Diary (PlayStation 2)",
+     "tipo": "jogo",
+     "anos": "2005",
+     "cont": "jogo",
+     "canonicidade": "secundaria",
+     "eventosProprios": 0,
+     "semDivergencia": {
+      "fonte": "wp-ichigo-100",
+      "nota": "a fonte só registra o lançamento"
+     }
+    }
+   ]
+  },
+  {
+   "titulo": "air gear",
+   "id": "air-gear",
+   "mesmaFranquia": false,
+   "fontes": [
+    "wp-air-gear",
+    "wp-air-gear-personagens",
+    "tvtropes-air-gear",
+    "fandom-air-gear-ikki"
+   ],
+   "obras": [
+    {
+     "titulo": "Air Gear (mangá, 37 volumes e capítulo extra)",
+     "tipo": "manga",
+     "anos": "2002–2015",
+     "cont": "manga",
+     "canonicidade": "principal",
+     "eventosProprios": 0,
+     "semDivergencia": null
+    },
+    {
+     "titulo": "Air Gear (anime da Toei, 25 episódios)",
+     "tipo": "anime",
+     "anos": "2006",
+     "cont": "anime",
+     "canonicidade": "secundaria",
+     "eventosProprios": 0,
+     "semDivergencia": {
+      "fonte": "tvtropes-air-gear",
+      "nota": "o anime termina antes do fim do mangá"
+     }
+    },
+    {
+     "titulo": "Air Gear: Break on the Sky (OVA)",
+     "tipo": "anime",
+     "anos": "2010–2011",
+     "cont": "anime",
+     "canonicidade": "secundaria",
+     "eventosProprios": 0,
+     "semDivergencia": {
+      "fonte": "tvtropes-air-gear",
+      "nota": "o anime termina antes do fim do mangá"
+     }
+    },
+    {
+     "titulo": "Musical Air Gear",
+     "tipo": "peca",
+     "anos": "2007–2010",
+     "cont": "musical",
+     "canonicidade": "secundaria",
+     "eventosProprios": 0,
+     "semDivergencia": {
+      "fonte": "wp-air-gear",
+      "nota": "adaptação livre do mangá"
+     }
+    }
+   ]
+  },
+  {
+   "titulo": "Mahou Shoujo Lyrical Nanoha",
+   "id": "nanoha",
+   "mesmaFranquia": false,
+   "fontes": [
+    "wp-nanoha",
+    "wp-nanoha-franquia",
+    "wp-nanoha-personagens",
+    "fandom-nanoha",
+    "tvtropes-nanoha"
+   ],
+   "obras": [
+    {
+     "titulo": "Magical Girl Lyrical Nanoha (13 episódios)",
+     "tipo": "anime",
+     "anos": "2004",
+     "cont": "anime",
+     "canonicidade": "principal",
+     "eventosProprios": 0,
+     "semDivergencia": null
+    },
+    {
+     "titulo": "Magical Girl Lyrical Nanoha A's",
+     "tipo": "anime",
+     "anos": "2005",
+     "cont": "anime",
+     "canonicidade": "principal",
+     "eventosProprios": 0,
+     "semDivergencia": null
+    },
+    {
+     "titulo": "Magical Girl Lyrical Nanoha StrikerS",
+     "tipo": "anime",
+     "anos": "2007",
+     "cont": "anime",
+     "canonicidade": "principal",
+     "eventosProprios": 0,
+     "semDivergencia": null
+    },
+    {
+     "titulo": "ViVid e ViVid Strike!",
+     "tipo": "anime",
+     "anos": "2015–2016",
+     "cont": "posteriores",
+     "canonicidade": "secundaria",
+     "eventosProprios": 0,
+     "semDivergencia": {
+      "fonte": "wp-nanoha-franquia",
+      "nota": "continuam a linha do tempo das séries de TV"
+     }
+    },
+    {
+     "titulo": "Magical Record Lyrical Nanoha Force (mangá)",
+     "tipo": "manga",
+     "anos": "2009–2013",
+     "cont": "posteriores",
+     "canonicidade": "secundaria",
+     "eventosProprios": 0,
+     "semDivergencia": {
+      "fonte": "wp-nanoha-franquia",
+      "nota": "continuam a linha do tempo das séries de TV"
+     }
+    },
+    {
+     "titulo": "Sound Stages e StrikerS Sound Stage X (dramas em CD)",
+     "tipo": "especial",
+     "anos": "2005–2008",
+     "cont": "posteriores",
+     "canonicidade": "secundaria",
+     "eventosProprios": 0,
+     "semDivergencia": {
+      "fonte": "wp-nanoha-franquia",
+      "nota": "continuam a linha do tempo das séries de TV"
+     }
+    },
+    {
+     "titulo": "Movie 1st, Reflection e Detonation (filmes)",
+     "tipo": "filme",
+     "anos": "2010–2018",
+     "cont": "filmes",
+     "canonicidade": "divergente",
+     "eventosProprios": 1,
+     "semDivergencia": null
+    },
+    {
+     "titulo": "Exceeds Gun Blaze Vengeance",
+     "tipo": "anime",
+     "anos": "2026",
+     "cont": "posteriores",
+     "canonicidade": "secundaria",
+     "eventosProprios": 0,
+     "semDivergencia": {
+      "fonte": "wp-nanoha-franquia",
+      "nota": "continuam a linha do tempo das séries de TV"
+     }
+    },
+    {
+     "titulo": "romance da série de 2004",
+     "tipo": "livro",
+     "anos": "2005",
+     "cont": "anime",
+     "canonicidade": "principal",
+     "eventosProprios": 0,
+     "semDivergencia": null
+    }
+   ]
+  },
+  {
+   "titulo": "Witchblade",
+   "id": "witchblade",
+   "mesmaFranquia": false,
+   "fontes": [
+    "wp-witchblade-2006",
+    "wp-witchblade-quadrinho",
+    "tvtropes-witchblade-anime"
+   ],
+   "obras": [
+    {
+     "titulo": "Witchblade (anime da Gonzo, 24 episódios)",
+     "tipo": "anime",
+     "anos": "2006",
+     "cont": "anime",
+     "canonicidade": "principal",
+     "eventosProprios": 0,
+     "semDivergencia": null
+    },
+    {
+     "titulo": "Witchblade (quadrinhos da Top Cow, 209 edições e relançamentos)",
+     "tipo": "quadrinho",
+     "anos": "1995–",
+     "cont": "quadrinhos",
+     "canonicidade": "secundaria",
+     "eventosProprios": 0,
+     "semDivergencia": {
+      "fonte": "wp-witchblade-quadrinho",
+      "nota": "a fonte diz que o anime tem personagens novos mas divide a continuidade dos quadrinhos"
+     }
+    },
+    {
+     "titulo": "Witchblade (filme e série da TNT)",
+     "tipo": "live-action",
+     "anos": "2000–2002",
+     "cont": "tnt",
+     "canonicidade": "secundaria",
+     "eventosProprios": 0,
+     "semDivergencia": {
+      "fonte": "wp-witchblade-quadrinho",
+      "nota": "a fonte só registra as temporadas"
+     }
+    },
+    {
+     "titulo": "Witchblade Takeru (mangá)",
+     "tipo": "manga",
+     "anos": "2006",
+     "cont": "takeru",
+     "canonicidade": "secundaria",
+     "eventosProprios": 0,
+     "semDivergencia": {
+      "fonte": "wp-witchblade-quadrinho",
+      "nota": "segue Takeru Ibaraki; a fonte não descreve o enredo"
+     }
+    }
+   ]
+  },
+  {
+   "titulo": "Shokugeki no Souma",
+   "id": "shokugeki-no-souma",
+   "mesmaFranquia": false,
+   "fontes": [
+    "wp-food-wars",
+    "wp-food-wars-personagens",
+    "wp-food-wars-capitulos"
+   ],
+   "obras": [
+    {
+     "titulo": "Food Wars!: Shokugeki no Soma (mangá, 36 volumes)",
+     "tipo": "manga",
+     "anos": "2012–2019",
+     "cont": "manga",
+     "canonicidade": "principal",
+     "eventosProprios": 0,
+     "semDivergencia": null
+    },
+    {
+     "titulo": "Food Wars! (anime da J.C.Staff, cinco temporadas)",
+     "tipo": "anime",
+     "anos": "2015–2020",
+     "cont": "anime",
+     "canonicidade": "secundaria",
+     "eventosProprios": 0,
+     "semDivergencia": {
+      "fonte": "wp-food-wars",
+      "nota": "o anime adapta o mangá"
+     }
+    },
+    {
+     "titulo": "Food Wars! L'étoile (mangá)",
+     "tipo": "manga",
+     "anos": "2015–2019",
+     "cont": "spinoffs",
+     "canonicidade": "secundaria",
+     "eventosProprios": 0,
+     "semDivergencia": {
+      "fonte": "wp-food-wars",
+      "nota": "a fonte só os lista"
+     }
+    },
+    {
+     "titulo": "À la carte e Fratelli Aldini (light novels)",
+     "tipo": "light-novel",
+     "anos": "2014–2015",
+     "cont": "spinoffs",
+     "canonicidade": "secundaria",
+     "eventosProprios": 0,
+     "semDivergencia": {
+      "fonte": "wp-food-wars",
+      "nota": "a fonte só os lista"
+     }
+    },
+    {
+     "titulo": "The Ultimate Recipe e The Dish of Friendship and Bonds (jogos)",
+     "tipo": "jogo",
+     "anos": "2015",
+     "cont": "spinoffs",
+     "canonicidade": "secundaria",
+     "eventosProprios": 0,
+     "semDivergencia": {
+      "fonte": "wp-food-wars",
+      "nota": "a fonte só os lista"
+     }
+    },
+    {
+     "titulo": "Shokugeki no Sanji (cruzamento com One Piece)",
+     "tipo": "manga",
+     "anos": "2018",
+     "cont": "spinoffs",
+     "canonicidade": "secundaria",
+     "eventosProprios": 0,
+     "semDivergencia": {
+      "fonte": "wp-food-wars",
+      "nota": "a fonte só os lista"
+     }
+    }
+   ]
+  },
+  {
+   "titulo": "Highschool of the Dead",
+   "id": "highschool-of-the-dead",
+   "mesmaFranquia": false,
+   "fontes": [
+    "wp-hotd",
+    "wp-hotd-personagens",
+    "wp-hotd-episodios",
+    "fv-hotd-elenco",
+    "anibase-matsudo",
+    "cv-matsushima"
+   ],
+   "obras": [
+    {
+     "titulo": "Highschool of the Dead (mangá, 7 volumes, inacabado)",
+     "tipo": "manga",
+     "anos": "2006–2013",
+     "cont": "manga",
+     "canonicidade": "principal",
+     "eventosProprios": 0,
+     "semDivergencia": null
+    },
+    {
+     "titulo": "Highschool of the Dead (anime, Madhouse)",
+     "tipo": "anime",
+     "anos": "2010",
+     "cont": "anime",
+     "canonicidade": "secundaria",
+     "eventosProprios": 1,
+     "semDivergencia": null
+    }
+   ]
+  },
+  {
+   "titulo": "High School DxD",
+   "id": "high-school-dxd",
+   "mesmaFranquia": false,
+   "fontes": [
+    "wp-dxd",
+    "wp-dxd-personagens",
+    "wp-dxd-light-novels"
+   ],
+   "obras": [
+    {
+     "titulo": "High School DxD (light novels, 25 volumes)",
+     "tipo": "light-novel",
+     "anos": "2008–2018",
+     "cont": "ln",
+     "canonicidade": "principal",
+     "eventosProprios": 0,
+     "semDivergencia": null
+    },
+    {
+     "titulo": "Shin High School DxD (light novels)",
+     "tipo": "light-novel",
+     "anos": "2018–",
+     "cont": "ln",
+     "canonicidade": "principal",
+     "eventosProprios": 0,
+     "semDivergencia": null
+    },
+    {
+     "titulo": "High School DxD (mangá de Hiroji Mishima, 11 volumes) e spin-offs",
+     "tipo": "manga",
+     "anos": "2010–2019",
+     "cont": "anime",
+     "canonicidade": "secundaria",
+     "eventosProprios": 0,
+     "semDivergencia": {
+      "fonte": "wp-dxd",
+      "nota": "a fonte só lista temporadas, volumes e jogos"
+     }
+    },
+    {
+     "titulo": "High School DxD, New, BorN e Hero (anime)",
+     "tipo": "anime",
+     "anos": "2012–2018",
+     "cont": "anime",
+     "canonicidade": "secundaria",
+     "eventosProprios": 0,
+     "semDivergencia": {
+      "fonte": "wp-dxd",
+      "nota": "a fonte só lista temporadas, volumes e jogos"
+     }
+    },
+    {
+     "titulo": "jogos de 3DS e PS Vita",
+     "tipo": "jogo",
+     "anos": "2013–2014",
+     "cont": "anime",
+     "canonicidade": "secundaria",
+     "eventosProprios": 0,
+     "semDivergencia": {
+      "fonte": "wp-dxd",
+      "nota": "a fonte só lista temporadas, volumes e jogos"
+     }
+    }
+   ]
+  },
+  {
+   "titulo": "Monster Musume no Iru Nichijou",
+   "id": "monster-musume",
+   "mesmaFranquia": false,
+   "fontes": [
+    "wp-monster-musume",
+    "wp-monster-musume-personagens",
+    "fandom-monster-musume",
+    "otaku-usa-monster-musume",
+    "tvtropes-monster-musume"
+   ],
+   "obras": [
+    {
+     "titulo": "Monster Musume (mangá)",
+     "tipo": "manga",
+     "anos": "2012–",
+     "cont": "manga",
+     "canonicidade": "principal",
+     "eventosProprios": 0,
+     "semDivergencia": null
+    },
+    {
+     "titulo": "Monster Musume: Everyday Life with Monster Girls (anime, 12 episódios)",
+     "tipo": "anime",
+     "anos": "2015",
+     "cont": "anime",
+     "canonicidade": "secundaria",
+     "eventosProprios": 0,
+     "semDivergencia": {
+      "fonte": "tvtropes-monster-musume",
+      "nota": "o anime corta capítulos, como o de Polt"
+     }
+    },
+    {
+     "titulo": "OADs",
+     "tipo": "ova",
+     "anos": "2015–2017",
+     "cont": "anime",
+     "canonicidade": "secundaria",
+     "eventosProprios": 0,
+     "semDivergencia": {
+      "fonte": "tvtropes-monster-musume",
+      "nota": "o anime corta capítulos, como o de Polt"
+     }
+    },
+    {
+     "titulo": "I ♥ Monster Girls (antologia)",
+     "tipo": "manga",
+     "anos": "2015–2016",
+     "cont": "manga",
+     "canonicidade": "principal",
+     "eventosProprios": 0,
+     "semDivergencia": null
+    },
+    {
+     "titulo": "Monster Girls on the Job (romance)",
+     "tipo": "light-novel",
+     "anos": "2020",
+     "cont": "manga",
+     "canonicidade": "principal",
+     "eventosProprios": 0,
+     "semDivergencia": null
+    }
+   ]
+  },
+  {
+   "titulo": "Nekomonogatari: Kuro",
+   "id": "monogatari",
+   "mesmaFranquia": false,
+   "fontes": [
+    "wp-monogatari",
+    "wp-monogatari-personagens",
+    "wp-monogatari-romances",
+    "tvtropes-monogatari",
+    "fandom-monogatari"
+   ],
+   "obras": [
+    {
+     "titulo": "Monogatari (romances, de Bakemonogatari a Shinomonogatari)",
+     "tipo": "light-novel",
+     "anos": "2006–",
+     "cont": "romances",
+     "canonicidade": "principal",
+     "eventosProprios": 0,
+     "semDivergencia": null
+    },
+    {
+     "titulo": "Nekomonogatari (Kuro)",
+     "tipo": "light-novel",
+     "anos": "2010",
+     "cont": "romances",
+     "canonicidade": "principal",
+     "eventosProprios": 0,
+     "semDivergencia": null
+    },
+    {
+     "titulo": "Bakemonogatari, Nisemonogatari, Nekomonogatari: Kuro e seguintes (anime da Shaft)",
+     "tipo": "anime",
+     "anos": "2009–2024",
+     "cont": "anime",
+     "canonicidade": "secundaria",
+     "eventosProprios": 0,
+     "semDivergencia": {
+      "fonte": "wp-monogatari",
+      "nota": "adapta os romances em outra ordem de lançamento"
+     }
+    },
+    {
+     "titulo": "Kizumonogatari (três filmes)",
+     "tipo": "filme",
+     "anos": "2016–2017",
+     "cont": "anime",
+     "canonicidade": "secundaria",
+     "eventosProprios": 0,
+     "semDivergencia": {
+      "fonte": "wp-monogatari",
+      "nota": "adapta os romances em outra ordem de lançamento"
+     }
+    },
+    {
+     "titulo": "Bakemonogatari (mangá)",
+     "tipo": "manga",
+     "anos": "2018–2023",
+     "cont": "anime",
+     "canonicidade": "secundaria",
+     "eventosProprios": 0,
+     "semDivergencia": {
+      "fonte": "wp-monogatari",
+      "nota": "adapta os romances em outra ordem de lançamento"
+     }
+    }
+   ]
+  },
+  {
+   "titulo": "Hajimete no Gal",
+   "id": "hajimete-no-gal",
+   "mesmaFranquia": false,
+   "fontes": [
+    "wp-hajimete-no-gal",
+    "mal-hajimete-no-gal",
+    "ann-hajimete-no-gal",
+    "mangaupdates-hajimete-no-gal"
+   ],
+   "obras": [
+    {
+     "titulo": "Hajimete no Gal (mangá, inclui JD-hen)",
+     "tipo": "manga",
+     "anos": "2015–",
+     "cont": "manga",
+     "canonicidade": "principal",
+     "eventosProprios": 0,
+     "semDivergencia": null
+    },
+    {
+     "titulo": "My First Girlfriend Is a Gal (anime, 10 episódios)",
+     "tipo": "anime",
+     "anos": "2017",
+     "cont": "anime",
+     "canonicidade": "divergente",
+     "eventosProprios": 1,
+     "semDivergencia": null
+    },
+    {
+     "titulo": "Hajimete no Bunkasai (OVA)",
+     "tipo": "ova",
+     "anos": "2017",
+     "cont": "anime",
+     "canonicidade": "divergente",
+     "eventosProprios": 1,
+     "semDivergencia": null
+    }
+   ]
+  },
+  {
+   "titulo": "Sora no Otoshimono",
+   "id": "sora-no-otoshimono",
+   "mesmaFranquia": false,
+   "fontes": [
+    "wp-sora-no-otoshimono",
+    "wp-sora-episodios",
+    "wp-sora-filmes",
+    "tvtropes-sora-no-otoshimono",
+    "fandom-sora-no-otoshimono"
+   ],
+   "obras": [
+    {
+     "titulo": "Sora no Otoshimono (mangá, 20 volumes)",
+     "tipo": "manga",
+     "anos": "2007–2014",
+     "cont": "manga",
+     "canonicidade": "principal",
+     "eventosProprios": 0,
+     "semDivergencia": null
+    },
+    {
+     "titulo": "Heaven's Lost Property (13 episódios) e OVA",
+     "tipo": "anime",
+     "anos": "2009–2010",
+     "cont": "anime",
+     "canonicidade": "secundaria",
+     "eventosProprios": 0,
+     "semDivergencia": {
+      "fonte": "wp-sora-episodios",
+      "nota": "cobre até o arco de Chaos"
+     }
+    },
+    {
+     "titulo": "Heaven's Lost Property: Forte",
+     "tipo": "anime",
+     "anos": "2010",
+     "cont": "anime",
+     "canonicidade": "secundaria",
+     "eventosProprios": 0,
+     "semDivergencia": {
+      "fonte": "wp-sora-episodios",
+      "nota": "cobre até o arco de Chaos"
+     }
+    },
+    {
+     "titulo": "The Angeloid of Clockwork",
+     "tipo": "filme",
+     "anos": "2011",
+     "cont": "filmes",
+     "canonicidade": "divergente",
+     "eventosProprios": 2,
+     "semDivergencia": null
+    },
+    {
+     "titulo": "Final – Eternally My Master",
+     "tipo": "filme",
+     "anos": "2014",
+     "cont": "filmes",
+     "canonicidade": "divergente",
+     "eventosProprios": 2,
+     "semDivergencia": null
+    }
+   ]
+  },
+  {
+   "titulo": "Plunderer",
+   "id": "plunderer",
+   "mesmaFranquia": false,
+   "fontes": [
+    "wp-plunderer",
+    "wp-plunderer-episodios",
+    "ann-plunderer",
+    "anibase-plunderer"
+   ],
+   "obras": [
+    {
+     "titulo": "Plunderer (mangá, 21 volumes)",
+     "tipo": "manga",
+     "anos": "2014–2022",
+     "cont": "manga",
+     "canonicidade": "principal",
+     "eventosProprios": 0,
+     "semDivergencia": null
+    },
+    {
+     "titulo": "Plunderer (anime, 24 episódios)",
+     "tipo": "anime",
+     "anos": "2020",
+     "cont": "anime",
+     "canonicidade": "secundaria",
+     "eventosProprios": 0,
+     "semDivergencia": {
+      "fonte": "wp-plunderer-episodios",
+      "nota": "adapta a primeira metade do mangá"
+     }
+    }
+   ]
+  },
+  {
+   "titulo": "Golden Boy",
+   "id": "golden-boy",
+   "mesmaFranquia": false,
+   "fontes": [
+    "wp-golden-boy",
+    "ann-golden-boy",
+    "tvtropes-golden-boy"
+   ],
+   "obras": [
+    {
+     "titulo": "Golden Boy (mangá)",
+     "tipo": "manga",
+     "anos": "1992–1997",
+     "cont": "manga",
+     "canonicidade": "principal",
+     "eventosProprios": 0,
+     "semDivergencia": null
+    },
+    {
+     "titulo": "Golden Boy (OVA, 6 episódios)",
+     "tipo": "ova",
+     "anos": "1995–1996",
+     "cont": "manga",
+     "canonicidade": "principal",
+     "eventosProprios": 0,
+     "semDivergencia": null
+    },
+    {
+     "titulo": "Golden Boy II (mangá)",
+     "tipo": "manga",
+     "anos": "2010–2011",
+     "cont": "sequencia",
+     "canonicidade": "secundaria",
+     "eventosProprios": 1,
+     "semDivergencia": {
+      "fonte": "wp-golden-boy",
+      "nota": "continua a história no mundo do entretenimento"
+     }
+    }
+   ]
+  },
+  {
+   "titulo": "Keijo!!!!!!!!",
+   "id": "keijo",
+   "mesmaFranquia": false,
+   "fontes": [
+    "wp-keijo",
+    "tvtropes-keijo",
+    "fandom-keijo",
+    "ann-keijo"
+   ],
+   "obras": [
+    {
+     "titulo": "Keijo!!!!!!!! (mangá)",
+     "tipo": "manga",
+     "anos": "2013–2019",
+     "cont": "manga",
+     "canonicidade": "principal",
+     "eventosProprios": 0,
+     "semDivergencia": null
+    },
+    {
+     "titulo": "Keijo!!!!!!!! (anime, 12 episódios)",
+     "tipo": "anime",
+     "anos": "2016",
+     "cont": "anime",
+     "canonicidade": "secundaria",
+     "eventosProprios": 0,
+     "semDivergencia": {
+      "fonte": "tvtropes-keijo",
+      "nota": "termina na final da Guerra Leste-Oeste"
+     }
+    }
+   ]
+  },
+  {
+   "titulo": "Hundred",
+   "id": "hundred",
+   "mesmaFranquia": false,
+   "fontes": [
+    "wp-hundred",
+    "tvtropes-hundred",
+    "anibase-hundred"
+   ],
+   "obras": [
+    {
+     "titulo": "Hundred (light novel, 16 volumes)",
+     "tipo": "light-novel",
+     "anos": "2012–2017",
+     "cont": "ln",
+     "canonicidade": "principal",
+     "eventosProprios": 0,
+     "semDivergencia": null
+    },
+    {
+     "titulo": "Hundred (anime, 12 episódios)",
+     "tipo": "anime",
+     "anos": "2016",
+     "cont": "anime",
+     "canonicidade": "secundaria",
+     "eventosProprios": 0,
+     "semDivergencia": {
+      "fonte": "tvtropes-hundred",
+      "nota": "adapta os quatro primeiros volumes e pula a visita a Yamato"
+     }
+    },
+    {
+     "titulo": "Hundred (mangá)",
+     "tipo": "manga",
+     "anos": "2014–2017",
+     "cont": "ln",
+     "canonicidade": "principal",
+     "eventosProprios": 0,
+     "semDivergencia": null
+    }
+   ]
+  },
+  {
+   "titulo": "Maken-Ki!",
+   "id": "maken-ki",
+   "mesmaFranquia": false,
+   "fontes": [
+    "wp-maken-ki",
+    "tvtropes-maken-ki",
+    "anibase-maken-ki"
+   ],
+   "obras": [
+    {
+     "titulo": "Maken-ki! (mangá, 24 volumes)",
+     "tipo": "manga",
+     "anos": "2007–2020",
+     "cont": "manga",
+     "canonicidade": "principal",
+     "eventosProprios": 0,
+     "semDivergencia": null
+    },
+    {
+     "titulo": "Maken-ki! Battling Venus (anime)",
+     "tipo": "anime",
+     "anos": "2011",
+     "cont": "anime",
+     "canonicidade": "secundaria",
+     "eventosProprios": 0,
+     "semDivergencia": {
+      "fonte": "wp-maken-ki",
+      "nota": "adapta o começo do mangá"
+     }
+    },
+    {
+     "titulo": "Maken-ki! Two (anime)",
+     "tipo": "anime",
+     "anos": "2014",
+     "cont": "anime",
+     "canonicidade": "secundaria",
+     "eventosProprios": 0,
+     "semDivergencia": {
+      "fonte": "wp-maken-ki",
+      "nota": "adapta o começo do mangá"
+     }
+    }
+   ]
+  },
+  {
+   "titulo": "Love Hina",
+   "id": "love-hina",
+   "mesmaFranquia": false,
+   "fontes": [
+    "wp-love-hina",
+    "wp-love-hina-personagens",
+    "wp-love-hina-capitulos",
+    "fandom-love-hina",
+    "fandom-love-hina-keitaro",
+    "fandom-love-hina-haruka",
+    "tvtropes-love-hina"
+   ],
+   "obras": [
+    {
+     "titulo": "Love Hina (mangá)",
+     "tipo": "manga",
+     "anos": "1998–2001",
+     "cont": "manga",
+     "canonicidade": "principal",
+     "eventosProprios": 0,
+     "semDivergencia": null
+    },
+    {
+     "titulo": "Love Hina (anime, 24 episódios e especiais)",
+     "tipo": "anime",
+     "anos": "2000–2001",
+     "cont": "anime",
+     "canonicidade": "secundaria",
+     "eventosProprios": 0,
+     "semDivergencia": {
+      "fonte": "tvtropes-love-hina",
+      "nota": "o anime suaviza ou muda cenas; a fonte não detalha um final próprio"
+     }
+    },
+    {
+     "titulo": "Love Hina Again (OVA)",
+     "tipo": "ova",
+     "anos": "2002",
+     "cont": "anime",
+     "canonicidade": "secundaria",
+     "eventosProprios": 0,
+     "semDivergencia": {
+      "fonte": "tvtropes-love-hina",
+      "nota": "o anime suaviza ou muda cenas; a fonte não detalha um final próprio"
+     }
+    }
+   ]
+  },
+  {
+   "titulo": "Kämpfer",
+   "id": "kampfer",
+   "mesmaFranquia": false,
+   "fontes": [
+    "wp-kampfer",
+    "wp-kampfer-episodios",
+    "tvtropes-kampfer",
+    "mangaupdates-kampfer"
+   ],
+   "obras": [
+    {
+     "titulo": "Kämpfer (light novels)",
+     "tipo": "light-novel",
+     "anos": "2006–2011",
+     "cont": "ln",
+     "canonicidade": "principal",
+     "eventosProprios": 0,
+     "semDivergencia": null
+    },
+    {
+     "titulo": "Kämpfer (mangá)",
+     "tipo": "manga",
+     "anos": "2008–2014",
+     "cont": "manga",
+     "canonicidade": "divergente",
+     "eventosProprios": 1,
+     "semDivergencia": null
+    },
+    {
+     "titulo": "Kämpfer (anime) e Für die Liebe",
+     "tipo": "anime",
+     "anos": "2009–2011",
+     "cont": "anime",
+     "canonicidade": "divergente",
+     "eventosProprios": 1,
+     "semDivergencia": null
+    }
+   ]
+  },
+  {
+   "titulo": "Killing Bites",
+   "id": "killing-bites",
+   "mesmaFranquia": false,
+   "fontes": [
+    "wp-killing-bites",
+    "tvtropes-killing-bites",
+    "thetvdb-killing-bites-ep9",
+    "thetvdb-killing-bites"
+   ],
+   "obras": [
+    {
+     "titulo": "Killing Bites (mangá, inclui Bye)",
+     "tipo": "manga",
+     "anos": "2013–",
+     "cont": "manga",
+     "canonicidade": "principal",
+     "eventosProprios": 0,
+     "semDivergencia": null
+    },
+    {
+     "titulo": "Killing Bites (anime, 12 episódios)",
+     "tipo": "anime",
+     "anos": "2018",
+     "cont": "anime",
+     "canonicidade": "secundaria",
+     "eventosProprios": 0,
+     "semDivergencia": {
+      "fonte": "tvtropes-killing-bites",
+      "nota": "muda detalhes, como o recrutamento de Ui"
+     }
+    }
+   ]
+  },
+  {
+   "titulo": "Tenjou Tenge",
+   "id": "tenjou-tenge",
+   "mesmaFranquia": false,
+   "fontes": [
+    "wp-tenjou-tenge",
+    "wp-tenjou-tenge-personagens",
+    "wp-tenjou-tenge-episodios",
+    "tvtropes-tenjou-tenge",
+    "ann-tenjou-tenge"
+   ],
+   "obras": [
+    {
+     "titulo": "Tenjou Tenge (mangá)",
+     "tipo": "manga",
+     "anos": "1997–2016",
+     "cont": "manga",
+     "canonicidade": "principal",
+     "eventosProprios": 0,
+     "semDivergencia": null
+    },
+    {
+     "titulo": "Tenjou Tenge (anime, 24 episódios)",
+     "tipo": "anime",
+     "anos": "2004",
+     "cont": "anime",
+     "canonicidade": "secundaria",
+     "eventosProprios": 0,
+     "semDivergencia": {
+      "fonte": "wp-tenjou-tenge-episodios",
+      "nota": "adapta o começo do mangá"
+     }
+    },
+    {
+     "titulo": "Tenjou Tenge: The Ultimate Fight",
+     "tipo": "especial",
+     "anos": "2005",
+     "cont": "anime",
+     "canonicidade": "secundaria",
+     "eventosProprios": 0,
+     "semDivergencia": {
+      "fonte": "wp-tenjou-tenge-episodios",
+      "nota": "adapta o começo do mangá"
+     }
+    }
+   ]
+  },
+  {
+   "titulo": "Hyakka Ryouran: Samurai Girls",
+   "id": "hyakka-ryouran",
+   "mesmaFranquia": true,
+   "fontes": [
+    "wp-hyakka-ryouran",
+    "wp-hyakka-episodios",
+    "tvtropes-samurai-girls",
+    "anibase-hyakka-ryouran"
+   ],
+   "obras": [
+    {
+     "titulo": "Hyakka Ryōran Samurai Girls (light novels, 17 volumes)",
+     "tipo": "light-novel",
+     "anos": "2009–2014",
+     "cont": "ln",
+     "canonicidade": "principal",
+     "eventosProprios": 0,
+     "semDivergencia": null
+    },
+    {
+     "titulo": "Samurai Girls (anime)",
+     "tipo": "anime",
+     "anos": "2010",
+     "cont": "anime",
+     "canonicidade": "secundaria",
+     "eventosProprios": 1,
+     "semDivergencia": {
+      "fonte": "anibase-hyakka-ryouran",
+      "nota": "adapta as novels; Samurai After é uma OVA cômica"
+     }
+    },
+    {
+     "titulo": "Samurai Bride (anime)",
+     "tipo": "anime",
+     "anos": "2013",
+     "cont": "anime",
+     "canonicidade": "secundaria",
+     "eventosProprios": 1,
+     "semDivergencia": {
+      "fonte": "anibase-hyakka-ryouran",
+      "nota": "adapta as novels; Samurai After é uma OVA cômica"
+     }
+    },
+    {
+     "titulo": "Samurai After (OVA, 2 episódios)",
+     "tipo": "ova",
+     "anos": "2014",
+     "cont": "anime",
+     "canonicidade": "secundaria",
+     "eventosProprios": 1,
+     "semDivergencia": {
+      "fonte": "anibase-hyakka-ryouran",
+      "nota": "adapta as novels; Samurai After é uma OVA cômica"
+     }
+    }
+   ]
+  },
+  {
+   "titulo": "Ikkitousen",
+   "id": "ikkitousen",
+   "mesmaFranquia": false,
+   "fontes": [
+    "wp-ikkitousen",
+    "wp-ikkitousen-personagens",
+    "wp-ikkitousen-capitulos",
+    "tvtropes-ikkitousen",
+    "fandom-ikkitousen"
+   ],
+   "obras": [
+    {
+     "titulo": "Ikkitousen (mangá, 24 volumes)",
+     "tipo": "manga",
+     "anos": "2000–2014",
+     "cont": "manga",
+     "canonicidade": "principal",
+     "eventosProprios": 0,
+     "semDivergencia": null
+    },
+    {
+     "titulo": "Shin Ikkitousen (mangá)",
+     "tipo": "manga",
+     "anos": "2015–",
+     "cont": "manga",
+     "canonicidade": "principal",
+     "eventosProprios": 0,
+     "semDivergencia": null
+    },
+    {
+     "titulo": "Ikki Tousen e Dragon Destiny (anime)",
+     "tipo": "anime",
+     "anos": "2003–2007",
+     "cont": "anime",
+     "canonicidade": "secundaria",
+     "eventosProprios": 0,
+     "semDivergencia": {
+      "fonte": "tvtropes-ikkitousen",
+      "nota": "o mangá é mais lento e sério que o anime"
+     }
+    },
+    {
+     "titulo": "Great Guardians e Xtreme Xecutor (anime)",
+     "tipo": "anime",
+     "anos": "2008–2010",
+     "cont": "anime-original",
+     "canonicidade": "divergente",
+     "eventosProprios": 2,
+     "semDivergencia": null
+    },
+    {
+     "titulo": "Western Wolves (OVA)",
+     "tipo": "ova",
+     "anos": "2019",
+     "cont": "anime-original",
+     "canonicidade": "divergente",
+     "eventosProprios": 2,
+     "semDivergencia": null
+    }
+   ]
+  },
+  {
+   "titulo": "Eiyuu Kyoushitsu",
+   "id": "eiyuu-kyoushitsu",
+   "mesmaFranquia": false,
+   "fontes": [
+    "wp-eiyuu-kyoushitsu",
+    "ann-eiyuu-kyoushitsu",
+    "apple-tv-eiyuu-kyoushitsu",
+    "fandom-eiyuu-kyoushitsu"
+   ],
+   "obras": [
+    {
+     "titulo": "Eiyuu Kyoushitsu (light novels)",
+     "tipo": "light-novel",
+     "anos": "2015–",
+     "cont": "ln",
+     "canonicidade": "principal",
+     "eventosProprios": 0,
+     "semDivergencia": null
+    },
+    {
+     "titulo": "Eiyuu Kyoushitsu (mangás)",
+     "tipo": "manga",
+     "anos": "2015–",
+     "cont": "ln",
+     "canonicidade": "principal",
+     "eventosProprios": 0,
+     "semDivergencia": null
+    },
+    {
+     "titulo": "Classroom for Heroes (anime, 12 episódios)",
+     "tipo": "anime",
+     "anos": "2023",
+     "cont": "anime",
+     "canonicidade": "secundaria",
+     "eventosProprios": 0,
+     "semDivergencia": {
+      "fonte": "wp-eiyuu-kyoushitsu",
+      "nota": "adapta o começo das novels"
+     }
+    }
+   ]
+  },
+  {
+   "titulo": "Kekkon Yubiwa Monogatari",
+   "id": "kekkon-yubiwa-monogatari",
+   "mesmaFranquia": false,
+   "fontes": [
+    "wp-kekkon-yubiwa",
+    "tvtropes-kekkon-yubiwa",
+    "anibase-kekkon-yubiwa"
+   ],
+   "obras": [
+    {
+     "titulo": "Kekkon Yubiwa Monogatari (mangá)",
+     "tipo": "manga",
+     "anos": "2014–",
+     "cont": "manga",
+     "canonicidade": "principal",
+     "eventosProprios": 0,
+     "semDivergencia": null
+    },
+    {
+     "titulo": "Tales of Wedding Rings (anime, duas temporadas)",
+     "tipo": "anime",
+     "anos": "2024–2025",
+     "cont": "anime",
+     "canonicidade": "divergente",
+     "eventosProprios": 1,
+     "semDivergencia": null
+    }
+   ]
+  },
+  {
+   "titulo": "Seikon no Qwaser II",
+   "id": null,
+   "excluida": true,
+   "motivo": "o sistema de poder é tirar uma substância do corpo de garotas, muitas menores de idade; não há como registrar as regras do mundo sem isso",
+   "obras": []
+  },
+  {
+   "titulo": "Miru Tights",
+   "id": null,
+   "excluida": true,
+   "motivo": "curtas de fetiche sem enredo",
+   "obras": []
+  },
+  {
+   "titulo": "Queen's Blade",
+   "id": "queens-blade",
+   "mesmaFranquia": false,
+   "fontes": [
+    "wp-queens-blade",
+    "wp-queens-blade-personagens",
+    "wp-queens-blade-episodios",
+    "wp-queens-blade-rebellion",
+    "tvtropes-queens-blade"
+   ],
+   "obras": [
+    {
+     "titulo": "Queen's Blade (livros-jogo)",
+     "tipo": "livro",
+     "anos": "2005–",
+     "cont": "livros",
+     "canonicidade": "secundaria",
+     "eventosProprios": 0,
+     "semDivergencia": {
+      "fonte": "wp-queens-blade",
+      "nota": "os livros-jogo apresentam cada lutadora; a trama contínua vem do anime"
+     }
+    },
+    {
+     "titulo": "Queen's Blade (anime, duas temporadas)",
+     "tipo": "anime",
+     "anos": "2009",
+     "cont": "anime",
+     "canonicidade": "principal",
+     "eventosProprios": 0,
+     "semDivergencia": null
+    },
+    {
+     "titulo": "Queen's Blade: Beautiful Warriors e OVAs",
+     "tipo": "ova",
+     "anos": "2010–2011",
+     "cont": "anime",
+     "canonicidade": "principal",
+     "eventosProprios": 0,
+     "semDivergencia": null
+    },
+    {
+     "titulo": "Queen's Blade Rebellion (anime)",
+     "tipo": "anime",
+     "anos": "2012",
+     "cont": "anime",
+     "canonicidade": "principal",
+     "eventosProprios": 0,
+     "semDivergencia": null
+    }
+   ]
+  },
+  {
+   "titulo": "Bikini Warriors",
+   "id": "bikini-warriors",
+   "mesmaFranquia": false,
+   "fontes": [
+    "wp-bikini-warriors",
+    "ann-bikini-warriors",
+    "anibase-bikini-warriors"
+   ],
+   "obras": [
+    {
+     "titulo": "Bikini Warriors (anime curto, 12 episódios)",
+     "tipo": "anime",
+     "anos": "2015",
+     "cont": "anime",
+     "canonicidade": "principal",
+     "eventosProprios": 0,
+     "semDivergencia": null
+    },
+    {
+     "titulo": "Genkai Toppa, Okite-Yaburi (especial)",
+     "tipo": "especial",
+     "anos": "2015",
+     "cont": "extras",
+     "canonicidade": "secundaria",
+     "eventosProprios": 0,
+     "semDivergencia": {
+      "fonte": "anibase-bikini-warriors",
+      "nota": "esquetes avulsas do mesmo grupo"
+     }
+    },
+    {
+     "titulo": "Bikini Warriors OVA",
+     "tipo": "ova",
+     "anos": "2016",
+     "cont": "extras",
+     "canonicidade": "secundaria",
+     "eventosProprios": 0,
+     "semDivergencia": {
+      "fonte": "anibase-bikini-warriors",
+      "nota": "esquetes avulsas do mesmo grupo"
+     }
+    }
+   ]
+  },
+  {
+   "titulo": "Manyuu Hikenchou",
+   "id": "manyuu-hikenchou",
+   "mesmaFranquia": true,
+   "fontes": [
+    "wp-manyuu-hikenchou",
+    "tvtropes-manyuu-hikenchou",
+    "fandom-manyuu-hikenchou"
+   ],
+   "obras": [
+    {
+     "titulo": "Manyuu Hikenchou (mangá, 7 volumes)",
+     "tipo": "manga",
+     "anos": "2005–2011",
+     "cont": "manga",
+     "canonicidade": "principal",
+     "eventosProprios": 0,
+     "semDivergencia": null
+    },
+    {
+     "titulo": "Manyuu Hikenchou (anime, 12 episódios)",
+     "tipo": "anime",
+     "anos": "2011",
+     "cont": "anime",
+     "canonicidade": "secundaria",
+     "eventosProprios": 0,
+     "semDivergencia": {
+      "fonte": "tvtropes-manyuu-hikenchou",
+      "nota": "o anime faz Kaede acompanhar Chifusa como criada e cria o episódio de Sakuji"
+     }
+    },
+    {
+     "titulo": "Manyuu Hikenchou Specials",
+     "tipo": "especial",
+     "anos": "2011",
+     "cont": "anime",
+     "canonicidade": "secundaria",
+     "eventosProprios": 0,
+     "semDivergencia": {
+      "fonte": "tvtropes-manyuu-hikenchou",
+      "nota": "o anime faz Kaede acompanhar Chifusa como criada e cria o episódio de Sakuji"
+     }
+    }
+   ]
+  },
+  {
+   "titulo": "fairy tail",
+   "id": "fairy-tail",
+   "mesmaFranquia": false,
+   "fontes": [
+    "wp-fairy-tail",
+    "wp-fairy-tail-capitulos",
+    "wp-fairy-tail-personagens"
+   ],
+   "obras": [
+    {
+     "titulo": "Fairy Tail (mangá, 545 capítulos em 63 volumes)",
+     "tipo": "manga",
+     "anos": "2006–2017",
+     "cont": "manga",
+     "canonicidade": "principal",
+     "eventosProprios": 0,
+     "semDivergencia": null
+    },
+    {
+     "titulo": "Fairy Tail (anime, três séries)",
+     "tipo": "anime",
+     "anos": "2009–2019",
+     "cont": "anime",
+     "canonicidade": "secundaria",
+     "eventosProprios": 0,
+     "semDivergencia": {
+      "fonte": "wp-fairy-tail",
+      "nota": "o anime adapta o mangá"
+     }
+    },
+    {
+     "titulo": "Phoenix Priestess e Dragon Cry (filmes)",
+     "tipo": "filme",
+     "anos": "2012–2017",
+     "cont": "anime",
+     "canonicidade": "secundaria",
+     "eventosProprios": 0,
+     "semDivergencia": {
+      "fonte": "wp-fairy-tail",
+      "nota": "o anime adapta o mangá"
+     }
+    },
+    {
+     "titulo": "Fairy Tail: 100 Years Quest",
+     "tipo": "manga",
+     "anos": "2018–",
+     "cont": "cem-anos",
+     "canonicidade": "secundaria",
+     "eventosProprios": 0,
+     "semDivergencia": {
+      "fonte": "wp-fairy-tail",
+      "nota": "continuação depois do fim do mangá"
+     }
+    },
+    {
+     "titulo": "Ice Trail, Blue Mistral, Fairy Girls, Gaiden, Happy's Heroic Adventure e City Hero (spin-offs)",
+     "tipo": "manga",
+     "anos": null,
+     "cont": "spinoffs",
+     "canonicidade": "secundaria",
+     "eventosProprios": 0,
+     "semDivergencia": {
+      "fonte": "wp-fairy-tail-capitulos",
+      "nota": "a fonte só lista os volumes dos spin-offs"
+     }
+    }
+   ]
+  },
+  {
+   "titulo": "AIKa",
+   "id": "aika",
+   "mesmaFranquia": true,
+   "fontes": [
+    "wp-agent-aika",
+    "wp-aika-r16",
+    "ann-aika-r16",
+    "fandom-agent-aika"
+   ],
+   "obras": [
+    {
+     "titulo": "AIKa (OVA, 7 episódios)",
+     "tipo": "ova",
+     "anos": "1997–1999",
+     "cont": "ova",
+     "canonicidade": "principal",
+     "eventosProprios": 0,
+     "semDivergencia": null
+    },
+    {
+     "titulo": "AIKa R-16: Virgin Mission (OVA, 3 episódios)",
+     "tipo": "ova",
+     "anos": "2007",
+     "cont": "r16",
+     "canonicidade": "secundaria",
+     "eventosProprios": 5,
+     "semDivergencia": null
+    },
+    {
+     "titulo": "AIKa ZERO (OVA)",
+     "tipo": "ova",
+     "anos": "2009",
+     "cont": "r16",
+     "canonicidade": "secundaria",
+     "eventosProprios": 5,
+     "semDivergencia": null
+    }
+   ]
+  },
+  {
+   "titulo": "Shinmai Maou no Testament Burst Specials",
+   "id": "shinmai-maou-no-testament",
+   "mesmaFranquia": false,
+   "fontes": [
+    "wp-shinmai-maou",
+    "wp-shinmai-episodios",
+    "tvtropes-shinmai-maou",
+    "ann-shinmai-maou"
+   ],
+   "obras": [
+    {
+     "titulo": "Shinmai Maou no Testament (light novels)",
+     "tipo": "light-novel",
+     "anos": "2012–2020",
+     "cont": "ln",
+     "canonicidade": "principal",
+     "eventosProprios": 0,
+     "semDivergencia": null
+    },
+    {
+     "titulo": "Shinmai Maou no Testament (anime)",
+     "tipo": "anime",
+     "anos": "2015",
+     "cont": "anime",
+     "canonicidade": "secundaria",
+     "eventosProprios": 0,
+     "semDivergencia": {
+      "fonte": "wp-shinmai-episodios",
+      "nota": "Burst adapta do quarto ao sétimo volume"
+     }
+    },
+    {
+     "titulo": "Shinmai Maou no Testament Burst (anime)",
+     "tipo": "anime",
+     "anos": "2015",
+     "cont": "anime",
+     "canonicidade": "secundaria",
+     "eventosProprios": 0,
+     "semDivergencia": {
+      "fonte": "wp-shinmai-episodios",
+      "nota": "Burst adapta do quarto ao sétimo volume"
+     }
+    },
+    {
+     "titulo": "Burst Specials",
+     "tipo": "especial",
+     "anos": "2016",
+     "cont": "anime",
+     "canonicidade": "secundaria",
+     "eventosProprios": 0,
+     "semDivergencia": {
+      "fonte": "wp-shinmai-episodios",
+      "nota": "Burst adapta do quarto ao sétimo volume"
+     }
+    },
+    {
+     "titulo": "Departures (OVA)",
+     "tipo": "ova",
+     "anos": "2018",
+     "cont": "anime",
+     "canonicidade": "secundaria",
+     "eventosProprios": 0,
+     "semDivergencia": {
+      "fonte": "wp-shinmai-episodios",
+      "nota": "Burst adapta do quarto ao sétimo volume"
+     }
+    }
+   ]
+  },
+  {
+   "titulo": "AIKa R-16",
+   "id": "aika",
+   "mesmaFranquia": true,
+   "fontes": [
+    "wp-agent-aika",
+    "wp-aika-r16",
+    "ann-aika-r16",
+    "fandom-agent-aika"
+   ],
+   "obras": [
+    {
+     "titulo": "AIKa (OVA, 7 episódios)",
+     "tipo": "ova",
+     "anos": "1997–1999",
+     "cont": "ova",
+     "canonicidade": "principal",
+     "eventosProprios": 0,
+     "semDivergencia": null
+    },
+    {
+     "titulo": "AIKa R-16: Virgin Mission (OVA, 3 episódios)",
+     "tipo": "ova",
+     "anos": "2007",
+     "cont": "r16",
+     "canonicidade": "secundaria",
+     "eventosProprios": 5,
+     "semDivergencia": null
+    },
+    {
+     "titulo": "AIKa ZERO (OVA)",
+     "tipo": "ova",
+     "anos": "2009",
+     "cont": "r16",
+     "canonicidade": "secundaria",
+     "eventosProprios": 5,
+     "semDivergencia": null
+    }
+   ]
+  },
+  {
+   "titulo": "Triage X",
+   "id": "triage-x",
+   "mesmaFranquia": false,
+   "fontes": [
+    "wp-triage-x",
+    "tvtropes-triage-x",
+    "fandom-triage-x",
+    "hachette-triage-x",
+    "ann-triage-x"
+   ],
+   "obras": [
+    {
+     "titulo": "Triage X (mangá)",
+     "tipo": "manga",
+     "anos": "2009–",
+     "cont": "manga",
+     "canonicidade": "principal",
+     "eventosProprios": 0,
+     "semDivergencia": null
+    },
+    {
+     "titulo": "Triage X (anime, 10 episódios)",
+     "tipo": "anime",
+     "anos": "2015",
+     "cont": "anime",
+     "canonicidade": "secundaria",
+     "eventosProprios": 0,
+     "semDivergencia": {
+      "fonte": "wp-triage-x",
+      "nota": "adapta o começo do mangá"
+     }
+    }
+   ]
+  },
+  {
+   "titulo": "Hantsu x Trash",
+   "id": "hantsu-x-trash",
+   "mesmaFranquia": false,
+   "fontes": [
+    "wp-hantsu-x-trash",
+    "ann-hantsu-x-trash",
+    "mangaupdates-hantsu-x-trash"
+   ],
+   "obras": [
+    {
+     "titulo": "Hantsu × Trash (mangá, 18 volumes)",
+     "tipo": "manga",
+     "anos": "2012–2020",
+     "cont": "manga",
+     "canonicidade": "principal",
+     "eventosProprios": 0,
+     "semDivergencia": null
+    },
+    {
+     "titulo": "Hantsu × Trash (OADs, 3 episódios)",
+     "tipo": "ova",
+     "anos": "2015–2016",
+     "cont": "oad",
+     "canonicidade": "secundaria",
+     "eventosProprios": 0,
+     "semDivergencia": {
+      "fonte": "ann-hantsu-x-trash",
+      "nota": "episódios avulsos vendidos com o mangá"
+     }
+    }
+   ]
+  },
+  {
+   "titulo": "Hyakka Ryouran: Samurai After",
+   "id": "hyakka-ryouran",
+   "mesmaFranquia": true,
+   "fontes": [
+    "wp-hyakka-ryouran",
+    "wp-hyakka-episodios",
+    "tvtropes-samurai-girls",
+    "anibase-hyakka-ryouran"
+   ],
+   "obras": [
+    {
+     "titulo": "Hyakka Ryōran Samurai Girls (light novels, 17 volumes)",
+     "tipo": "light-novel",
+     "anos": "2009–2014",
+     "cont": "ln",
+     "canonicidade": "principal",
+     "eventosProprios": 0,
+     "semDivergencia": null
+    },
+    {
+     "titulo": "Samurai Girls (anime)",
+     "tipo": "anime",
+     "anos": "2010",
+     "cont": "anime",
+     "canonicidade": "secundaria",
+     "eventosProprios": 1,
+     "semDivergencia": {
+      "fonte": "anibase-hyakka-ryouran",
+      "nota": "adapta as novels; Samurai After é uma OVA cômica"
+     }
+    },
+    {
+     "titulo": "Samurai Bride (anime)",
+     "tipo": "anime",
+     "anos": "2013",
+     "cont": "anime",
+     "canonicidade": "secundaria",
+     "eventosProprios": 1,
+     "semDivergencia": {
+      "fonte": "anibase-hyakka-ryouran",
+      "nota": "adapta as novels; Samurai After é uma OVA cômica"
+     }
+    },
+    {
+     "titulo": "Samurai After (OVA, 2 episódios)",
+     "tipo": "ova",
+     "anos": "2014",
+     "cont": "anime",
+     "canonicidade": "secundaria",
+     "eventosProprios": 1,
+     "semDivergencia": {
+      "fonte": "anibase-hyakka-ryouran",
+      "nota": "adapta as novels; Samurai After é uma OVA cômica"
+     }
+    }
+   ]
+  },
+  {
+   "titulo": "Mouse",
+   "id": "mouse",
+   "mesmaFranquia": false,
+   "fontes": [
+    "wp-mouse",
+    "tvtropes-mouse",
+    "ann-mouse"
+   ],
+   "obras": [
+    {
+     "titulo": "Mouse (mangá, 14 volumes)",
+     "tipo": "manga",
+     "anos": "1999–2004",
+     "cont": "manga",
+     "canonicidade": "principal",
+     "eventosProprios": 0,
+     "semDivergencia": null
+    },
+    {
+     "titulo": "Mouse (anime, 12 episódios)",
+     "tipo": "anime",
+     "anos": "2003",
+     "cont": "anime",
+     "canonicidade": "secundaria",
+     "eventosProprios": 0,
+     "semDivergencia": {
+      "fonte": "tvtropes-mouse",
+      "nota": "muda as cores dos uniformes das assistentes"
+     }
+    },
+    {
+     "titulo": "Mouse (romance)",
+     "tipo": "livro",
+     "anos": "2003",
+     "cont": "manga",
+     "canonicidade": "principal",
+     "eventosProprios": 0,
+     "semDivergencia": null
+    },
+    {
+     "titulo": "Mouse Bakumatsu-den (prelúdio)",
+     "tipo": "manga",
+     "anos": "2005",
+     "cont": "manga",
+     "canonicidade": "principal",
+     "eventosProprios": 0,
+     "semDivergencia": null
+    }
+   ]
+  },
+  {
+   "titulo": "Zettai Junpaku♡Mahou Shoujo",
+   "id": null,
+   "excluida": true,
+   "motivo": "promoção de cinco minutos de um doujin ecchi, sem enredo",
+   "obras": []
+  },
+  {
+   "titulo": "Manyuu Hikenchou Specials",
+   "id": "manyuu-hikenchou",
+   "mesmaFranquia": true,
+   "fontes": [
+    "wp-manyuu-hikenchou",
+    "tvtropes-manyuu-hikenchou",
+    "fandom-manyuu-hikenchou"
+   ],
+   "obras": [
+    {
+     "titulo": "Manyuu Hikenchou (mangá, 7 volumes)",
+     "tipo": "manga",
+     "anos": "2005–2011",
+     "cont": "manga",
+     "canonicidade": "principal",
+     "eventosProprios": 0,
+     "semDivergencia": null
+    },
+    {
+     "titulo": "Manyuu Hikenchou (anime, 12 episódios)",
+     "tipo": "anime",
+     "anos": "2011",
+     "cont": "anime",
+     "canonicidade": "secundaria",
+     "eventosProprios": 0,
+     "semDivergencia": {
+      "fonte": "tvtropes-manyuu-hikenchou",
+      "nota": "o anime faz Kaede acompanhar Chifusa como criada e cria o episódio de Sakuji"
+     }
+    },
+    {
+     "titulo": "Manyuu Hikenchou Specials",
+     "tipo": "especial",
+     "anos": "2011",
+     "cont": "anime",
+     "canonicidade": "secundaria",
+     "eventosProprios": 0,
+     "semDivergencia": {
+      "fonte": "tvtropes-manyuu-hikenchou",
+      "nota": "o anime faz Kaede acompanhar Chifusa como criada e cria o episódio de Sakuji"
+     }
+    }
+   ]
+  },
+  {
+   "titulo": "Princess Lover!",
+   "id": "princess-lover",
+   "mesmaFranquia": false,
+   "fontes": [
+    "wp-princess-lover",
+    "tvtropes-princess-lover",
+    "tvmaze-princess-lover"
+   ],
+   "obras": [
+    {
+     "titulo": "Princess Lover! (jogo, versão para PC adulta e para PS2)",
+     "tipo": "jogo",
+     "anos": "2009–2010",
+     "cont": "jogo",
+     "canonicidade": "secundaria",
+     "eventosProprios": 0,
+     "semDivergencia": {
+      "fonte": "wp-princess-lover",
+      "nota": "o jogo tem rotas para cada heroína; o anime segue uma linha própria"
+     }
+    },
+    {
+     "titulo": "Princess Lover! (anime, 12 episódios)",
+     "tipo": "anime",
+     "anos": "2009",
+     "cont": "anime",
+     "canonicidade": "principal",
+     "eventosProprios": 0,
+     "semDivergencia": null
+    },
+    {
+     "titulo": "Princess Lover! Pure My Heart (mangá)",
+     "tipo": "manga",
+     "anos": "2009",
+     "cont": "jogo",
+     "canonicidade": "secundaria",
+     "eventosProprios": 0,
+     "semDivergencia": {
+      "fonte": "wp-princess-lover",
+      "nota": "o jogo tem rotas para cada heroína; o anime segue uma linha própria"
+     }
+    }
+   ]
+  },
+  {
+   "titulo": "Shin Cutie Honey",
+   "id": "cutie-honey",
+   "mesmaFranquia": false,
+   "fontes": [
+    "wp-cutie-honey",
+    "wp-new-cutie-honey",
+    "wp-cutie-honey-universe",
+    "wp-cutie-honey-filme",
+    "wp-cutie-honey-flash",
+    "fandom-go-nagai-cutie-honey"
+   ],
+   "obras": [
+    {
+     "titulo": "Cutie Honey (mangá)",
+     "tipo": "manga",
+     "anos": "1973–1974",
+     "cont": "manga",
+     "canonicidade": "principal",
+     "eventosProprios": 0,
+     "semDivergencia": null
+    },
+    {
+     "titulo": "Cutie Honey (anime)",
+     "tipo": "anime",
+     "anos": "1973–1974",
+     "cont": "manga",
+     "canonicidade": "principal",
+     "eventosProprios": 0,
+     "semDivergencia": null
+    },
+    {
+     "titulo": "Shin Cutie Honey / New Cutie Honey (OVA)",
+     "tipo": "ova",
+     "anos": "1994–1995",
+     "cont": "nova",
+     "canonicidade": "divergente",
+     "eventosProprios": 5,
+     "semDivergencia": null
+    },
+    {
+     "titulo": "Cutie Honey Flash",
+     "tipo": "anime",
+     "anos": "1997",
+     "cont": "outras",
+     "canonicidade": "secundaria",
+     "eventosProprios": 0,
+     "semDivergencia": {
+      "fonte": "wp-cutie-honey",
+      "nota": "cada uma reconta a origem a seu modo"
+     }
+    },
+    {
+     "titulo": "Cutie Honey (filme live-action)",
+     "tipo": "live-action",
+     "anos": "2004",
+     "cont": "outras",
+     "canonicidade": "secundaria",
+     "eventosProprios": 0,
+     "semDivergencia": {
+      "fonte": "wp-cutie-honey",
+      "nota": "cada uma reconta a origem a seu modo"
+     }
+    },
+    {
+     "titulo": "Re: Cutie Honey (OVA)",
+     "tipo": "ova",
+     "anos": "2004",
+     "cont": "outras",
+     "canonicidade": "secundaria",
+     "eventosProprios": 0,
+     "semDivergencia": {
+      "fonte": "wp-cutie-honey",
+      "nota": "cada uma reconta a origem a seu modo"
+     }
+    },
+    {
+     "titulo": "Cutie Honey Universe",
+     "tipo": "anime",
+     "anos": "2018",
+     "cont": "outras",
+     "canonicidade": "secundaria",
+     "eventosProprios": 0,
+     "semDivergencia": {
+      "fonte": "wp-cutie-honey",
+      "nota": "cada uma reconta a origem a seu modo"
+     }
+    }
+   ]
+  },
+  {
+   "titulo": "Burn Up!",
+   "id": "burn-up",
+   "mesmaFranquia": false,
+   "fontes": [
+    "wp-burn-up",
+    "wp-burn-up-w",
+    "wp-burn-up-excess",
+    "wp-burn-up-scramble",
+    "ann-burn-up"
+   ],
+   "obras": [
+    {
+     "titulo": "Burn Up! (OVA)",
+     "tipo": "ova",
+     "anos": "1991",
+     "cont": "w",
+     "canonicidade": "principal",
+     "eventosProprios": 0,
+     "semDivergencia": null
+    },
+    {
+     "titulo": "Burn-Up W (OVA, 4 episódios)",
+     "tipo": "ova",
+     "anos": "1996",
+     "cont": "w",
+     "canonicidade": "principal",
+     "eventosProprios": 0,
+     "semDivergencia": null
+    },
+    {
+     "titulo": "Burn-Up Excess (anime, 13 episódios)",
+     "tipo": "anime",
+     "anos": "1997–1998",
+     "cont": "w",
+     "canonicidade": "principal",
+     "eventosProprios": 0,
+     "semDivergencia": null
+    },
+    {
+     "titulo": "Burn-Up Scramble (anime)",
+     "tipo": "anime",
+     "anos": "2004",
+     "cont": "scramble",
+     "canonicidade": "divergente",
+     "eventosProprios": 1,
+     "semDivergencia": null
+    }
+   ]
+  },
+  {
+   "titulo": "1+2=Paradise",
+   "id": "1-2-paradise",
+   "mesmaFranquia": false,
+   "fontes": [
+    "wp-1-2-paradise",
+    "ann-1-2-paradise",
+    "ann-1-2-paradise-ova"
+   ],
+   "obras": [
+    {
+     "titulo": "1+2=Paradise (mangá, 5 volumes)",
+     "tipo": "manga",
+     "anos": "1988–1990",
+     "cont": "manga",
+     "canonicidade": "principal",
+     "eventosProprios": 0,
+     "semDivergencia": null
+    },
+    {
+     "titulo": "1+2=Paradise (OVA, 2 episódios)",
+     "tipo": "ova",
+     "anos": "1990",
+     "cont": "ova",
+     "canonicidade": "secundaria",
+     "eventosProprios": 0,
+     "semDivergencia": {
+      "fonte": "ann-1-2-paradise-ova",
+      "nota": "segue o começo do mangá"
+     }
+    }
+   ]
+  },
+  {
+   "titulo": "Iya na Kao sare nagara Opantsu Misete Moraitai Returns",
+   "id": null,
+   "excluida": true,
+   "motivo": "curtas de fetiche sem enredo",
+   "obras": []
+  },
+  {
+   "titulo": "Jungle de Ikou!",
+   "id": null,
+   "excluida": true,
+   "motivo": "a protagonista é uma menina de 10 anos cuja transformação é sexualizada; é o centro da obra",
+   "obras": []
+  },
+  {
+   "titulo": "Kakutou Bijin Wulong",
+   "id": "kakutou-bijin-wulong",
+   "mesmaFranquia": false,
+   "fontes": [
+    "wp-wulong",
+    "ann-wulong",
+    "psx-wulong"
+   ],
+   "obras": [
+    {
+     "titulo": "Kakutou Bijin Wulong (mangá, 19 volumes)",
+     "tipo": "manga",
+     "anos": "2002–",
+     "cont": "manga",
+     "canonicidade": "principal",
+     "eventosProprios": 0,
+     "semDivergencia": null
+    },
+    {
+     "titulo": "Fighting Beauty Wulong e Rebirth (anime)",
+     "tipo": "anime",
+     "anos": "2005–2006",
+     "cont": "anime",
+     "canonicidade": "secundaria",
+     "eventosProprios": 4,
+     "semDivergencia": null
+    },
+    {
+     "titulo": "Kakutou Bijin Wulong (jogo de PS2)",
+     "tipo": "jogo",
+     "anos": "2006",
+     "cont": "anime",
+     "canonicidade": "secundaria",
+     "eventosProprios": 4,
+     "semDivergencia": null
+    }
+   ]
+  }
+ ]
+}

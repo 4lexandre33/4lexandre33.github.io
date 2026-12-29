@@ -1,0 +1,385 @@
+{
+ "eventos": [
+  {
+   "id": "ev-promessa",
+   "titulo": "crianças na Hinata, Keitaro, Mutsumi e Naru prometem entrar juntos na Todai; Naru era nova demais e esquece",
+   "ordem": 1,
+   "era": "era-promessa",
+   "participantes": [
+    "keitaro",
+    "mutsumi",
+    "naru"
+   ],
+   "causas": [],
+   "gatilhos": [
+    "juramento",
+    "perda-de-memoria"
+   ],
+   "muda": [],
+   "fontes": [
+    "fandom-love-hina",
+    "wp-love-hina-personagens"
+   ],
+   "lugar": "parque"
+  },
+  {
+   "id": "ev-expulso",
+   "titulo": "expulso de casa por não passar na Todai, Keitaro vai ao Hinata da avó, agora um pensionato feminino",
+   "ordem": 10,
+   "era": "era-hinata",
+   "participantes": [
+    "keitaro"
+   ],
+   "causas": [
+    "ev-promessa"
+   ],
+   "gatilhos": [
+    "exilio",
+    "casa-mudada"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-love-hina-capitulos",
+    "wp-love-hina-personagens"
+   ],
+   "arco": "arco-hinata",
+   "lugar": "hinata-house"
+  },
+  {
+   "id": "ev-mal-entendido",
+   "titulo": "as moradoras o tomam por ladrão, mas Haruka diz que ele já passou na Todai e elas deixam que fique",
+   "ordem": 11,
+   "era": "era-hinata",
+   "participantes": [
+    "keitaro",
+    "haruka",
+    "naru"
+   ],
+   "causas": [
+    "ev-expulso"
+   ],
+   "gatilhos": [
+    "falsa-acusacao",
+    "mentira-descoberta"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-love-hina-personagens"
+   ],
+   "arco": "arco-hinata",
+   "lugar": "hinata-house"
+  },
+  {
+   "id": "ev-gerente",
+   "titulo": "descoberta a mentira, um fax da avó Hina faz de Keitaro o gerente do Hinata",
+   "ordem": 12,
+   "era": "era-hinata",
+   "participantes": [
+    "keitaro",
+    "hina"
+   ],
+   "causas": [
+    "ev-mal-entendido"
+   ],
+   "gatilhos": [
+    "papel-herdado",
+    "carta-ou-mensagem"
+   ],
+   "muda": [],
+   "fontes": [
+    "fandom-love-hina-keitaro"
+   ],
+   "arco": "arco-hinata",
+   "lugar": "hinata-house"
+  },
+  {
+   "id": "ev-estudo",
+   "titulo": "Naru, primeira do país nos simulados, aceita ajudar Keitaro a estudar",
+   "ordem": 13,
+   "era": "era-hinata",
+   "participantes": [
+    "naru",
+    "keitaro"
+   ],
+   "causas": [
+    "ev-gerente"
+   ],
+   "gatilhos": [
+    "treino-com-mestre",
+    "aliado-improvavel"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-love-hina-capitulos",
+    "fandom-love-hina"
+   ],
+   "arco": "arco-hinata",
+   "lugar": "hinata-house"
+  },
+  {
+   "id": "ev-zero",
+   "titulo": "reprovado no simulado com 0% de chance, Keitaro tenta fugir do Hinata de vergonha",
+   "ordem": 14,
+   "era": "era-hinata",
+   "participantes": [
+    "keitaro"
+   ],
+   "causas": [
+    "ev-estudo"
+   ],
+   "gatilhos": [
+    "humilhacao-publica",
+    "fuga-de-casa"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-love-hina-capitulos"
+   ],
+   "arco": "arco-hinata",
+   "lugar": "hinata-house"
+  },
+  {
+   "id": "ev-parque",
+   "titulo": "depois do primeiro dia de prova, Keitaro e Naru acham o parque da infância e ele se convence de que Naru é a garota da promessa",
+   "ordem": 20,
+   "era": "era-hinata",
+   "participantes": [
+    "keitaro",
+    "naru"
+   ],
+   "causas": [
+    "ev-zero"
+   ],
+   "gatilhos": [
+    "reencontro",
+    "exame-ou-prova"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-love-hina-capitulos"
+   ],
+   "arco": "arco-promessa",
+   "lugar": "parque"
+  },
+  {
+   "id": "ev-kyoto",
+   "titulo": "em Kyoto, Keitaro e Naru conhecem Mutsumi, outra candidata à Todai, e a levam até Okinawa",
+   "ordem": 21,
+   "era": "era-hinata",
+   "participantes": [
+    "keitaro",
+    "naru",
+    "mutsumi"
+   ],
+   "causas": [
+    "ev-parque"
+   ],
+   "gatilhos": [
+    "viagem-obrigatoria",
+    "triangulo-amoroso"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-love-hina-capitulos",
+    "wp-love-hina"
+   ],
+   "arco": "arco-promessa",
+   "lugar": "kyoto"
+  },
+  {
+   "id": "ev-mutsumi",
+   "titulo": "Mutsumi chega para o exame, e Naru suspeita que ela seja a garota da promessa",
+   "ordem": 22,
+   "era": "era-hinata",
+   "participantes": [
+    "mutsumi",
+    "naru",
+    "keitaro"
+   ],
+   "causas": [
+    "ev-kyoto"
+   ],
+   "gatilhos": [
+    "ciume",
+    "competicao-de-amor"
+   ],
+   "muda": [],
+   "fontes": [
+    "fandom-love-hina"
+   ],
+   "arco": "arco-promessa",
+   "lugar": "hinata-house"
+  },
+  {
+   "id": "ev-hina-revela",
+   "titulo": "a avó Hina volta e revela que Naru é a garota da promessa",
+   "ordem": 23,
+   "era": "era-hinata",
+   "participantes": [
+    "hina",
+    "naru",
+    "keitaro"
+   ],
+   "causas": [
+    "ev-mutsumi"
+   ],
+   "gatilhos": [
+    "revelacao",
+    "verdadeira-origem"
+   ],
+   "muda": [],
+   "fontes": [
+    "fandom-love-hina"
+   ],
+   "arco": "arco-promessa",
+   "lugar": "hinata-house"
+  },
+  {
+   "id": "ev-aeroporto",
+   "titulo": "quando Keitaro vai partir com Seta, Naru se declara no aeroporto e decide esperar",
+   "ordem": 24,
+   "era": "era-hinata",
+   "participantes": [
+    "naru",
+    "keitaro",
+    "seta"
+   ],
+   "causas": [
+    "ev-hina-revela"
+   ],
+   "gatilhos": [
+    "declaracao",
+    "partida-de-alguem"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-love-hina"
+   ],
+   "arco": "arco-promessa",
+   "lugar": "aeroporto"
+  },
+  {
+   "id": "ev-kanako",
+   "titulo": "Keitaro volta no ano seguinte e encontra a irmã Kanako no Hinata; a Wikipedia diz que Kanako tinha expulsado as moradoras, e a página de Keitaro na wiki fala de um golpe das moradoras contra ela",
+   "ordem": 30,
+   "era": "era-hinata",
+   "participantes": [
+    "keitaro",
+    "kanako",
+    "naru"
+   ],
+   "causas": [
+    "ev-aeroporto"
+   ],
+   "gatilhos": [
+    "golpe-de-estado",
+    "volta-para-casa"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-love-hina-personagens",
+    "fandom-love-hina-keitaro"
+   ],
+   "arco": "arco-molmol",
+   "lugar": "hinata-house",
+   "incerto": true
+  },
+  {
+   "id": "ev-haruka-seta",
+   "titulo": "aos trinta, Seta volta e pede Haruka em casamento; ela recusa",
+   "ordem": 31,
+   "era": "era-hinata",
+   "participantes": [
+    "seta",
+    "haruka"
+   ],
+   "causas": [
+    "ev-kanako"
+   ],
+   "gatilhos": [
+    "promessa-quebrada",
+    "amor-nao-correspondido"
+   ],
+   "muda": [],
+   "fontes": [
+    "fandom-love-hina"
+   ],
+   "arco": "arco-molmol",
+   "lugar": "cafe"
+  },
+  {
+   "id": "ev-molmol",
+   "titulo": "Seta leva Keitaro para devolver um artefato ao Reino de Molmol, e as moradoras vão atrás",
+   "ordem": 32,
+   "era": "era-hinata",
+   "participantes": [
+    "seta",
+    "keitaro",
+    "su",
+    "haruka"
+   ],
+   "causas": [
+    "ev-haruka-seta"
+   ],
+   "gatilhos": [
+    "reliquia-roubada",
+    "viagem-obrigatoria"
+   ],
+   "muda": [],
+   "fontes": [
+    "fandom-love-hina"
+   ],
+   "arco": "arco-molmol",
+   "lugar": "molmol-l"
+  },
+  {
+   "id": "ev-contrato",
+   "titulo": "as moradoras tentam usar um contrato da avó Hina para se casar com Keitaro",
+   "ordem": 33,
+   "era": "era-hinata",
+   "participantes": [
+    "hina",
+    "keitaro",
+    "motoko",
+    "mitsune"
+   ],
+   "causas": [
+    "ev-molmol"
+   ],
+   "gatilhos": [
+    "varios-pretendentes",
+    "casamento-arranjado"
+   ],
+   "muda": [],
+   "fontes": [
+    "fandom-love-hina-haruka"
+   ],
+   "arco": "arco-molmol",
+   "lugar": "molmol-l"
+  },
+  {
+   "id": "ev-casamento",
+   "titulo": "três anos depois, Naru e Keitaro se casam no Hinata, cumprindo a promessa; uma nova moradora, Ema, aparece",
+   "ordem": 40,
+   "era": "era-casamento",
+   "participantes": [
+    "naru",
+    "keitaro",
+    "ema"
+   ],
+   "causas": [
+    "ev-contrato"
+   ],
+   "gatilhos": [
+    "festa-ou-celebracao",
+    "era-mudou"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-love-hina"
+   ],
+   "arco": "arco-molmol",
+   "lugar": "hinata-house"
+  }
+ ]
+}

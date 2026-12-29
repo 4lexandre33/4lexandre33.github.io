@@ -1,0 +1,55 @@
+{
+ "eras": [
+  {
+   "id": "era-infancia",
+   "nome": "A infância de Junichi e Nene",
+   "ancora": "antes-da-obra",
+   "ordem": 1,
+   "descricao": "Nene é amiga de infância e vizinha de Junichi",
+   "fontes": [
+    "wp-hajimete-no-gal"
+   ]
+  },
+  {
+   "id": "era-colegio",
+   "nome": "O segundo ano do colegial",
+   "ancora": "obra",
+   "ordem": 2,
+   "descricao": "Junichi namora Yukana e atrai outras garotas",
+   "fontes": [
+    "wp-hajimete-no-gal"
+   ]
+  },
+  {
+   "id": "era-faculdade",
+   "nome": "A faculdade",
+   "ancora": "obra",
+   "ordem": 3,
+   "descricao": "desde 2021 o mangá segue como \"JD-hen\", com os protagonistas na universidade",
+   "fontes": [
+    "mangaupdates-hajimete-no-gal",
+    "ann-hajimete-no-gal"
+   ]
+  }
+ ],
+ "planos": [
+  {
+   "id": "japao",
+   "nome": "Japão de hoje",
+   "descricao": "uma escola comum",
+   "fontes": [
+    "wp-hajimete-no-gal"
+   ]
+  }
+ ],
+ "leis": [
+  {
+   "id": "lei-comum",
+   "nome": "mundo comum",
+   "descricao": "não há nada sobrenatural; é uma comédia romântica escolar",
+   "fontes": [
+    "wp-hajimete-no-gal"
+   ]
+  }
+ ]
+}

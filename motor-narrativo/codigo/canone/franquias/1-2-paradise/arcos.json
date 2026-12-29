@@ -1,0 +1,22 @@
+{
+ "arcos": [
+  {
+   "id": "arco-gemeas",
+   "nome": "As gêmeas e Yusuke",
+   "ordem": 1,
+   "obra": "manga",
+   "eventos": [
+    "ev-cachorro",
+    "ev-casa",
+    "ev-disputa",
+    "ev-terceira",
+    "ev-confronto",
+    "ev-cancelado"
+   ],
+   "fontes": [
+    "wp-1-2-paradise",
+    "ann-1-2-paradise"
+   ]
+  }
+ ]
+}

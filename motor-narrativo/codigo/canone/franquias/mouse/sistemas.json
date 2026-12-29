@@ -1,0 +1,26 @@
+{
+ "sistemas": [
+  {
+   "id": "ladrao-fantasma",
+   "nome": "o ladrão fantasma Mouse",
+   "recurso": "habilidade",
+   "regras": [
+    "o título de Mouse passa pela família Muon",
+    "três assistentes ligadas à casa Muon ajudam nos roubos",
+    "cada uma tem uma especialidade"
+   ],
+   "limites": [
+    "nenhum poder sobrenatural"
+   ],
+   "niveis": [
+    "Mouse",
+    "assistente",
+    "especialista"
+   ],
+   "fontes": [
+    "wp-mouse",
+    "tvtropes-mouse"
+   ]
+  }
+ ]
+}

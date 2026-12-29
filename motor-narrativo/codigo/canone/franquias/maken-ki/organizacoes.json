@@ -1,0 +1,48 @@
+{
+ "organizacoes": [
+  {
+   "id": "maken-ki-o",
+   "nome": "Maken-ki (clube)",
+   "lideres": [
+    "haruko"
+   ],
+   "fontes": [
+    "wp-maken-ki",
+    "tvtropes-maken-ki"
+   ]
+  },
+  {
+   "id": "venus",
+   "nome": "Unidade Venus",
+   "lideres": [
+    "akaya"
+   ],
+   "fontes": [
+    "wp-maken-ki",
+    "tvtropes-maken-ki"
+   ]
+  },
+  {
+   "id": "kamigari",
+   "nome": "Kamigari",
+   "lideres": [
+    "yamato"
+   ],
+   "fontes": [
+    "wp-maken-ki",
+    "tvtropes-maken-ki"
+   ]
+  },
+  {
+   "id": "conselho",
+   "nome": "conselho estudantil",
+   "lideres": [
+    "minori"
+   ],
+   "fontes": [
+    "wp-maken-ki",
+    "tvtropes-maken-ki"
+   ]
+  }
+ ]
+}

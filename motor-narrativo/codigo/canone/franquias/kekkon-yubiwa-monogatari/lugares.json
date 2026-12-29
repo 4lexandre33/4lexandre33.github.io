@@ -1,0 +1,60 @@
+{
+ "lugares": [
+  {
+   "id": "escola",
+   "nome": "a escola de Satou e Hime",
+   "fontes": [
+    "wp-kekkon-yubiwa",
+    "tvtropes-kekkon-yubiwa"
+   ]
+  },
+  {
+   "id": "reino-luz",
+   "nome": "o Reino da Luz",
+   "fontes": [
+    "wp-kekkon-yubiwa",
+    "tvtropes-kekkon-yubiwa"
+   ]
+  },
+  {
+   "id": "reino-floresta",
+   "nome": "o reino de Nefritis",
+   "fontes": [
+    "wp-kekkon-yubiwa",
+    "tvtropes-kekkon-yubiwa"
+   ]
+  },
+  {
+   "id": "reino-areia",
+   "nome": "o reino de Granart",
+   "fontes": [
+    "wp-kekkon-yubiwa",
+    "tvtropes-kekkon-yubiwa"
+   ]
+  },
+  {
+   "id": "reino-agua",
+   "nome": "o reino de Saphir",
+   "fontes": [
+    "wp-kekkon-yubiwa",
+    "tvtropes-kekkon-yubiwa"
+   ]
+  },
+  {
+   "id": "reino-terra",
+   "nome": "o reino de Amber",
+   "fontes": [
+    "wp-kekkon-yubiwa",
+    "tvtropes-kekkon-yubiwa"
+   ]
+  },
+  {
+   "id": "abismo-l",
+   "nome": "o Abismo",
+   "fontes": [
+    "wp-kekkon-yubiwa",
+    "tvtropes-kekkon-yubiwa"
+   ]
+  }
+ ]
+}

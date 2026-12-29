@@ -11,6 +11,8 @@ export const slug = (s) => String(s).normalize('NFD').replace(/[\u0300-\u036f]/g
 export const franquiasCA = () => JSON.parse(readFileSync(RAIZ + 'docs/desenvolvimento/fontes/Grafo-Canone-Animes.json', 'utf8')).franquias.map((f) => f.id);
 export const franquiasCB = () => JSON.parse(readFileSync(RAIZ + 'docs/desenvolvimento/fontes/Grafo-Canone-Expansao.json', 'utf8')).franquias.map((f) => f.id);
 export const franquiasCD = () => JSON.parse(readFileSync(RAIZ + 'docs/desenvolvimento/fontes/Grafo-Canone-Lista38.json', 'utf8')).franquias.map((f) => f.id);
+export const franquiasCE = () => JSON.parse(readFileSync(RAIZ + 'docs/desenvolvimento/fontes/Grafo-Canone-Lista46.json', 'utf8')).franquias.map((f) => f.id);
+export const existentesCE = () => JSON.parse(readFileSync(RAIZ + 'docs/desenvolvimento/fontes/Grafo-Canone-Lista46.json', 'utf8')).existentes;
 export const existentesCD = () => JSON.parse(readFileSync(RAIZ + 'docs/desenvolvimento/fontes/Grafo-Canone-Lista38.json', 'utf8')).existentes;
 export const franquiasCC = () => JSON.parse(readFileSync(RAIZ + 'docs/desenvolvimento/fontes/Grafo-Canone-Luta.json', 'utf8')).franquias.map((f) => f.id);
 export function listarFranquias(dir = DIR_FRANQUIAS) { return existsSync(dir) ? readdirSync(dir, { withFileTypes: true }).filter((d) => d.isDirectory() && existsSync(dir + d.name + '/franquia.json')).map((d) => d.name).sort() : []; }

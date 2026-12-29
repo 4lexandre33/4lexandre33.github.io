@@ -1,0 +1,40 @@
+{
+ "arcos": [
+  {
+   "id": "arco-ikaros",
+   "nome": "Ikaros e Nymph",
+   "ordem": 1,
+   "obra": "manga",
+   "eventos": [
+    "ev-queda",
+    "ev-clube",
+    "ev-nymph",
+    "ev-urano",
+    "ev-harpias"
+   ],
+   "fontes": [
+    "wp-sora-no-otoshimono",
+    "wp-sora-episodios"
+   ]
+  },
+  {
+   "id": "arco-astraea",
+   "nome": "De Astraea a Chaos",
+   "ordem": 2,
+   "obra": "manga",
+   "eventos": [
+    "ev-astraea",
+    "ev-minos-astraea",
+    "ev-chaos",
+    "ev-daedalus",
+    "ev-astraea-chaos",
+    "ev-hiyori",
+    "ev-final"
+   ],
+   "fontes": [
+    "wp-sora-no-otoshimono",
+    "wp-sora-episodios"
+   ]
+  }
+ ]
+}

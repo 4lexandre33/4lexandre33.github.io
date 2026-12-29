@@ -1,0 +1,332 @@
+{
+ "personagens": [
+  {
+   "id": "souichiro",
+   "nome": "Souichiro Nagi",
+   "papel": "protagonista",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "juken"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "ki",
+     "sistema": "ki-artes"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "noiva",
+     "id": "aya"
+    },
+    {
+     "rel": "amigo de infância",
+     "id": "bob"
+    }
+   ],
+   "fontes": [
+    "wp-tenjou-tenge",
+    "tvtropes-tenjou-tenge"
+   ],
+   "tracos": [
+    "delinquente que quer mandar na escola nova",
+    "aprende técnicas em dias"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "bob",
+   "nome": "Bob Makihara",
+   "papel": "protagonista",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "juken"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-tenjou-tenge",
+    "tvtropes-tenjou-tenge"
+   ],
+   "tracos": [
+    "amigo de infância de Souichiro, meio brasileiro"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "maya",
+   "nome": "Maya Natsume",
+   "papel": "mentora",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "juken"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "forma infantil",
+     "sistema": "ki-artes"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "irmã",
+     "id": "aya"
+    },
+    {
+     "rel": "irmão",
+     "id": "shin"
+    }
+   ],
+   "fontes": [
+    "wp-tenjou-tenge-personagens",
+    "tvtropes-tenjou-tenge"
+   ],
+   "tracos": [
+    "líder do Juken Club, ex-namorada de Mitsuomi",
+    "sem Olhos de Dragão, ao contrário dos irmãos"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "aya",
+   "nome": "Aya Natsume",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "juken"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Olhos de Dragão",
+     "sistema": "ki-artes"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "noivo",
+     "id": "souichiro"
+    }
+   ],
+   "fontes": [
+    "wp-tenjou-tenge-personagens",
+    "tvtropes-tenjou-tenge"
+   ],
+   "tracos": [
+    "quer apoiar Souichiro como puder"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "masataka",
+   "nome": "Masataka Takayanagi",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "juken"
+    },
+    {
+     "org": "takayanagi"
+    }
+   ],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "irmão",
+     "id": "mitsuomi"
+    }
+   ],
+   "fontes": [
+    "wp-tenjou-tenge-personagens",
+    "tvtropes-tenjou-tenge"
+   ],
+   "tracos": [
+    "afastado do irmão por andar com Maya"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "mitsuomi",
+   "nome": "Mitsuomi Takayanagi",
+   "papel": "antagonista",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "conselho"
+    },
+    {
+     "org": "takayanagi"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-tenjou-tenge-episodios",
+    "ann-tenjou-tenge"
+   ],
+   "tracos": [
+    "presidente do Conselho Executivo, fortíssimo"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "shin",
+   "nome": "Shin Natsume",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "juken"
+    },
+    {
+     "org": "katana"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Olhos de Dragão",
+     "sistema": "ki-artes"
+    },
+    {
+     "nome": "Reiki",
+     "sistema": "ki-artes"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-tenjou-tenge-personagens"
+   ],
+   "tracos": [
+    "fundou o Juken Club; os Olhos de Dragão o enlouqueceram"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "bunshichi",
+   "nome": "Bunshichi Tawara",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "juken"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-tenjou-tenge-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "kagesada",
+   "nome": "Kagesada Sugano",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "juken"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-tenjou-tenge-personagens"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "emi",
+   "nome": "Emi Isuzu",
+   "papel": "rival",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "conselho"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-tenjou-tenge-episodios"
+   ],
+   "tracos": [
+    "vice-presidente do conselho"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "tagami",
+   "nome": "Shirō Tagami",
+   "papel": "rival",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "conselho"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-tenjou-tenge-episodios"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "ryuuzaki",
+   "nome": "Tsutomu Ryuuzaki",
+   "papel": "rival",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "conselho"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-tenjou-tenge-episodios"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "chiaki",
+   "nome": "Chiaki",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "namorado",
+     "id": "bob"
+    }
+   ],
+   "fontes": [
+    "wp-tenjou-tenge"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "mae-nagi",
+   "nome": "a mãe de Souichiro",
+   "papel": "família",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "tvtropes-tenjou-tenge"
+   ],
+   "genero": "m"
+  }
+ ]
+}

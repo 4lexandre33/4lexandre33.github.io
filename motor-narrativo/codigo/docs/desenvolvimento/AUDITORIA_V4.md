@@ -940,3 +940,88 @@ Módulos fora do caminho da geração (usados pela análise de texto do site, pe
 | CD-H03 | Relatório final de cobertura (níveis A, B, C e R) dos 38 títulos, com as lacunas | undefined | concluida |
 | CD-H04 | Manual do autor atualizado: triagem de listas e revisão de franquias existentes | undefined | concluida |
 | CD-H05 | Encerrar o programa CD: IDs, dependências e evidências reconciliados, nenhuma afirmação sem fonte | undefined | concluida |
+| CE-A01 | Triagem da lista de 46: o que já está na base, o que é a mesma franquia, o que fica fora e por quê, e o que falta | undefined | concluida |
+| CE-D01 | Núcleo canônico de Ichigo 100% (mangá de Mizuki Kawashita (principal) e anime) | undefined | concluida |
+| CE-D02 | Núcleo canônico de Air Gear (mangá de Oh! Great (principal), anime e OVAs) | undefined | concluida |
+| CE-D03 | Núcleo canônico de Mahou Shoujo Lyrical Nanoha (séries de anime (principal), filmes e mangás) | undefined | concluida |
+| CE-D04 | Núcleo canônico de Witchblade (anime da Gonzo de 2006 (principal), quadrinhos da Top Cow e mangá) | undefined | concluida |
+| CE-D05 | Núcleo canônico de Shokugeki no Souma (Food Wars!) (mangá de Yūto Tsukuda e Shun Saeki (principal) e anime) | undefined | concluida |
+| CE-D06 | Núcleo canônico de High School DxD (light novels de Ichiei Ishibumi (principal), anime e mangá) | undefined | concluida |
+| CE-D07 | Núcleo canônico de Monster Musume no Iru Nichijou (mangá de Okayado (principal) e anime) | undefined | concluida |
+| CE-D08 | Núcleo canônico de Monogatari (Nekomonogatari: Kuro) (romances de Nisio Isin (principal) e animes da Shaft) | undefined | concluida |
+| CE-D09 | Núcleo canônico de Hajimete no Gal (mangá de Meguru Ueno (principal) e anime) | undefined | concluida |
+| CE-D10 | Núcleo canônico de Sora no Otoshimono (mangá de Suu Minazuki (principal), anime e filmes) | undefined | concluida |
+| CE-D11 | Núcleo canônico de Plunderer (mangá de Suu Minazuki (principal) e anime) | undefined | concluida |
+| CE-D12 | Núcleo canônico de Golden Boy (mangá de Tatsuya Egawa (principal) e OVA) | undefined | concluida |
+| CE-D13 | Núcleo canônico de Keijo!!!!!!!! (mangá de Daichi Sorayomi (principal) e anime) | undefined | concluida |
+| CE-D14 | Núcleo canônico de Hundred (light novels de Jun Misaki (principal) e anime) | undefined | concluida |
+| CE-D15 | Núcleo canônico de Maken-Ki! (mangá de Hiromitsu Takeda (principal) e anime) | undefined | concluida |
+| CE-D16 | Núcleo canônico de Love Hina (mangá de Ken Akamatsu (principal), anime e especiais) | undefined | concluida |
+| CE-D17 | Núcleo canônico de Kämpfer (light novels de Toshihiko Tsukiji (principal) e anime) | undefined | concluida |
+| CE-D18 | Núcleo canônico de Killing Bites (mangá de Shinya Murata e Kazuasa Sumita (principal) e anime) | undefined | concluida |
+| CE-D19 | Núcleo canônico de Tenjou Tenge (mangá de Oh! Great (principal) e anime) | undefined | concluida |
+| CE-D20 | Núcleo canônico de Hyakka Ryouran (Samurai Girls e Samurai After) (light novels de Akira Suzuki (principal) e animes) | undefined | concluida |
+| CE-D21 | Núcleo canônico de Ikkitousen (mangá de Yuji Shiozaki (principal) e animes) | undefined | concluida |
+| CE-D22 | Núcleo canônico de Eiyuu Kyoushitsu (Classroom for Heroes) (light novels de Shin Araki (principal) e anime) | undefined | concluida |
+| CE-D23 | Núcleo canônico de Kekkon Yubiwa Monogatari (Tales of Wedding Rings) (mangá de Maybe (principal) e anime) | undefined | concluida |
+| CE-D24 | Núcleo canônico de Queen's Blade (anime de 2009 e Rebellion (principal) e livros-jogo da Hobby Japan) | undefined | concluida |
+| CE-D25 | Núcleo canônico de Bikini Warriors (figuras da Hobby Japan e anime curto) | undefined | concluida |
+| CE-D26 | Núcleo canônico de Manyuu Hikenchou (mangá de Hideki Yamada (principal), anime e especiais) | undefined | concluida |
+| CE-D27 | Núcleo canônico de AIKa (e AIKa R-16) (OVAs de 1997 (principal), AIKa R-16 e AIKa Zero) | undefined | concluida |
+| CE-D28 | Núcleo canônico de Shinmai Maou no Testament (light novels de Tetsuto Uesu (principal), anime, Burst e especiais) | undefined | concluida |
+| CE-D29 | Núcleo canônico de Triage X (mangá de Shouji Sato (principal) e anime) | undefined | concluida |
+| CE-D30 | Núcleo canônico de Hantsu x Trash (mangá de Hiyoko Kobayashi (principal) e OADs) | undefined | concluida |
+| CE-D31 | Núcleo canônico de Mouse (mangá de Satoru Akahori e Hiroshi Itaba (principal) e anime) | undefined | concluida |
+| CE-D32 | Núcleo canônico de Princess Lover! (anime de TV de 2009 (principal) e jogo da Ricotta) | undefined | concluida |
+| CE-D33 | Núcleo canônico de Cutie Honey (Shin Cutie Honey) (mangá de Go Nagai (principal), animes, Shin Cutie Honey e filmes) | undefined | concluida |
+| CE-D34 | Núcleo canônico de Burn Up! (OVA de 1991, Burn-Up W e Excess (principal) e Scramble) | undefined | concluida |
+| CE-D35 | Núcleo canônico de 1+2=Paradise (mangá de Sumiko Kamimura (principal) e OVA) | undefined | concluida |
+| CE-D36 | Núcleo canônico de Kakutou Bijin Wulong (mangá de Yūgo Ishikawa (principal), anime e jogo) | undefined | concluida |
+| CE-E01 | Aprofundar Ichigo 100%: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | concluida |
+| CE-E02 | Aprofundar Air Gear: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | concluida |
+| CE-E03 | Aprofundar Mahou Shoujo Lyrical Nanoha: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | concluida |
+| CE-E04 | Aprofundar Witchblade: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | concluida |
+| CE-E05 | Aprofundar Shokugeki no Souma (Food Wars!): personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | concluida |
+| CE-E06 | Aprofundar High School DxD: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | concluida |
+| CE-E07 | Aprofundar Monster Musume no Iru Nichijou: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | concluida |
+| CE-E08 | Aprofundar Monogatari (Nekomonogatari: Kuro): personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | concluida |
+| CE-E09 | Aprofundar Hajimete no Gal: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | concluida |
+| CE-E10 | Aprofundar Sora no Otoshimono: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | concluida |
+| CE-E11 | Aprofundar Plunderer: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | concluida |
+| CE-E12 | Aprofundar Golden Boy: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | concluida |
+| CE-E13 | Aprofundar Keijo!!!!!!!!: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | concluida |
+| CE-E14 | Aprofundar Hundred: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | concluida |
+| CE-E15 | Aprofundar Maken-Ki!: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | concluida |
+| CE-E16 | Aprofundar Love Hina: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | concluida |
+| CE-E17 | Aprofundar Kämpfer: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | concluida |
+| CE-E18 | Aprofundar Killing Bites: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | concluida |
+| CE-E19 | Aprofundar Tenjou Tenge: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | concluida |
+| CE-E20 | Aprofundar Hyakka Ryouran (Samurai Girls e Samurai After): personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | concluida |
+| CE-E21 | Aprofundar Ikkitousen: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | concluida |
+| CE-E22 | Aprofundar Eiyuu Kyoushitsu (Classroom for Heroes): personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | concluida |
+| CE-E23 | Aprofundar Kekkon Yubiwa Monogatari (Tales of Wedding Rings): personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | concluida |
+| CE-E24 | Aprofundar Queen's Blade: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | concluida |
+| CE-E25 | Aprofundar Bikini Warriors: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | concluida |
+| CE-E26 | Aprofundar Manyuu Hikenchou: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | concluida |
+| CE-E27 | Aprofundar AIKa (e AIKa R-16): personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | concluida |
+| CE-E28 | Aprofundar Shinmai Maou no Testament: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | concluida |
+| CE-E29 | Aprofundar Triage X: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | concluida |
+| CE-E30 | Aprofundar Hantsu x Trash: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | concluida |
+| CE-E31 | Aprofundar Mouse: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | concluida |
+| CE-E32 | Aprofundar Princess Lover!: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | concluida |
+| CE-E33 | Aprofundar Cutie Honey (Shin Cutie Honey): personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | concluida |
+| CE-E34 | Aprofundar Burn Up!: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | concluida |
+| CE-E35 | Aprofundar 1+2=Paradise: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | concluida |
+| CE-E36 | Aprofundar Kakutou Bijin Wulong: personagens nomeados, eventos por arco, continuidades secundárias e glossário | undefined | concluida |
+| CE-M01 | Revisar highschool-of-the-dead: todas as mídias como continuidades, pelo menos três fontes e as 12 regras do mundo | undefined | concluida |
+| CE-M02 | Revisar fairy-tail: todas as mídias como continuidades, pelo menos três fontes e as 12 regras do mundo | undefined | concluida |
+| CE-F01 | Catálogo de mídias das 46 entradas: cada obra com tipo, anos e continuidade, e as entradas excluídas com o motivo | undefined | concluida |
+| CE-F02 | Catálogo dos sistemas de poder das franquias novas, ligado às regras do mundo | undefined | concluida |
+| CE-G01 | Matriz de compatibilidade ampliada às franquias novas, a partir das regras do mundo | undefined | concluida |
+| CE-G02 | Gerar um capítulo de transmigração ou reencarnação em cada franquia nova | undefined | concluida |
+| CE-G03 | Demonstração: um viajante atravessa Mahou Shoujo Lyrical Nanoha, Air Gear e Ikkitousen, com memória, inventário e poderes convertidos | undefined | concluida |
+| CE-H01 | Auditoria de amostra das franquias novas contra as fontes citadas, por revisores separados | undefined | concluida |
+| CE-H02 | Consistência temporal e de estado em todas as franquias | undefined | concluida |
+| CE-H03 | Relatório final de cobertura das franquias novas e revisadas, com as lacunas | undefined | concluida |
+| CE-H04 | Manual do autor atualizado: obras ecchi, exclusões e franquias de mídia curta | undefined | concluida |
+| CE-H05 | Encerrar o programa CE: IDs, dependências e evidências reconciliados, nenhuma afirmação sem fonte | undefined | concluida |

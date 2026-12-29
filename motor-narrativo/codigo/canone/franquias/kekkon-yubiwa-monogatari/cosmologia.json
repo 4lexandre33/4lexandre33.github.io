@@ -1,0 +1,54 @@
+{
+ "eras": [
+  {
+   "id": "era-primeiro-rei",
+   "nome": "O primeiro Rei dos Anéis",
+   "ancora": "antes-da-obra",
+   "ordem": 1,
+   "descricao": "gerações atrás, o primeiro Rei dos Anéis forjou cinco anéis para selar o Rei do Abismo; cada esposa recebeu um e fundou um reino",
+   "fontes": [
+    "wp-kekkon-yubiwa"
+   ]
+  },
+  {
+   "id": "era-aneis",
+   "nome": "A busca dos anéis",
+   "ancora": "obra",
+   "ordem": 2,
+   "descricao": "Satou casa com Hime e precisa dos outros quatro anéis",
+   "fontes": [
+    "wp-kekkon-yubiwa",
+    "tvtropes-kekkon-yubiwa"
+   ]
+  }
+ ],
+ "planos": [
+  {
+   "id": "terra",
+   "nome": "Japão de hoje",
+   "descricao": "onde Satou e Hime cresceram",
+   "fontes": [
+    "wp-kekkon-yubiwa"
+   ]
+  },
+  {
+   "id": "outro-mundo",
+   "nome": "o outro mundo",
+   "descricao": "os cinco reinos dos anéis",
+   "fontes": [
+    "wp-kekkon-yubiwa",
+    "tvtropes-kekkon-yubiwa"
+   ]
+  }
+ ],
+ "leis": [
+  {
+   "id": "lei-anel",
+   "nome": "os anéis de casamento",
+   "descricao": "o poder do anel vem do casamento; um casamento só formal quase não dá poder",
+   "fontes": [
+    "wp-kekkon-yubiwa"
+   ]
+  }
+ ]
+}

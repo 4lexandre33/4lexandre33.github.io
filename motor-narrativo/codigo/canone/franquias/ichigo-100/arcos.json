@@ -1,0 +1,56 @@
+{
+ "arcos": [
+  {
+   "id": "arco-terraco",
+   "nome": "A garota do terraço",
+   "ordem": 1,
+   "obra": "manga",
+   "eventos": [
+    "ev-terraco",
+    "ev-tsukasa",
+    "ev-aya-revelada",
+    "ev-exame",
+    "ev-aya-oumi"
+   ],
+   "fontes": [
+    "wp-ichigo-100-capitulos"
+   ]
+  },
+  {
+   "id": "arco-clube",
+   "nome": "O clube de cinema",
+   "ordem": 2,
+   "obra": "manga",
+   "eventos": [
+    "ev-satsuki",
+    "ev-clube",
+    "ev-filme-1",
+    "ev-yui",
+    "ev-misuzu",
+    "ev-fuga-yui",
+    "ev-kyoto"
+   ],
+   "fontes": [
+    "wp-ichigo-100-capitulos"
+   ]
+  },
+  {
+   "id": "arco-escolha",
+   "nome": "A escolha",
+   "ordem": 3,
+   "obra": "manga",
+   "eventos": [
+    "ev-paris-plano",
+    "ev-noivado",
+    "ev-confissoes",
+    "ev-escolha",
+    "ev-fim-namoro",
+    "ev-reencontro",
+    "ev-tsukasa-volta"
+   ],
+   "fontes": [
+    "wp-ichigo-100-capitulos"
+   ]
+  }
+ ]
+}

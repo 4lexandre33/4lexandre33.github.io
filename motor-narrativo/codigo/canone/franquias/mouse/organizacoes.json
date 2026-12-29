@@ -1,0 +1,26 @@
+{
+ "organizacoes": [
+  {
+   "id": "muon",
+   "nome": "casa Muon",
+   "lideres": [
+    "sorata"
+   ],
+   "fontes": [
+    "wp-mouse",
+    "tvtropes-mouse"
+   ]
+  },
+  {
+   "id": "policia",
+   "nome": "polícia",
+   "lideres": [
+    "onizuka"
+   ],
+   "fontes": [
+    "wp-mouse",
+    "tvtropes-mouse"
+   ]
+  }
+ ]
+}

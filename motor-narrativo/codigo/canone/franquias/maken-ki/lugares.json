@@ -1,0 +1,52 @@
+{
+ "lugares": [
+  {
+   "id": "tenbi",
+   "nome": "a Academia Tenbi",
+   "fontes": [
+    "wp-maken-ki",
+    "tvtropes-maken-ki"
+   ]
+  },
+  {
+   "id": "dormitorio",
+   "nome": "o dormitório de Takeru",
+   "fontes": [
+    "wp-maken-ki",
+    "tvtropes-maken-ki"
+   ]
+  },
+  {
+   "id": "amonhara",
+   "nome": "Amonhara",
+   "fontes": [
+    "wp-maken-ki",
+    "tvtropes-maken-ki"
+   ]
+  },
+  {
+   "id": "dojo",
+   "nome": "o dojô Ooyama",
+   "fontes": [
+    "wp-maken-ki",
+    "tvtropes-maken-ki"
+   ]
+  },
+  {
+   "id": "campo-verao",
+   "nome": "o treino de verão",
+   "fontes": [
+    "wp-maken-ki",
+    "tvtropes-maken-ki"
+   ]
+  },
+  {
+   "id": "venus-l",
+   "nome": "a Academia Venus",
+   "fontes": [
+    "wp-maken-ki",
+    "tvtropes-maken-ki"
+   ]
+  }
+ ]
+}

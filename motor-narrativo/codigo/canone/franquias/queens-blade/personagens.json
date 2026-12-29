@@ -1,0 +1,439 @@
+{
+ "personagens": [
+  {
+   "id": "leina",
+   "nome": "Leina Vance",
+   "papel": "protagonista",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "vance"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "espada",
+     "sistema": "torneio-rainha"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "irmã",
+     "id": "claudette"
+    },
+    {
+     "rel": "irmã",
+     "id": "elina"
+    }
+   ],
+   "fontes": [
+    "wp-queens-blade-personagens",
+    "tvtropes-queens-blade"
+   ],
+   "tracos": [
+    "herdeira dos Vance que viaja para lutar no torneio",
+    "vence e renuncia ao título; em Rebellion vira Maria, a Guerreira Fantasma"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "claudette",
+   "nome": "Claudette",
+   "papel": "rival",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "vance"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "raio",
+     "sistema": "torneio-rainha"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-queens-blade-personagens",
+    "wp-queens-blade-rebellion"
+   ],
+   "tracos": [
+    "irmã de Leina, quer restaurar a glória dos Vance",
+    "em Rebellion é a Rainha da Nuvem de Trovão"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "elina",
+   "nome": "Elina",
+   "papel": "rival",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "vance"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-queens-blade-personagens",
+    "tvtropes-queens-blade"
+   ],
+   "tracos": [
+    "irmã de Leina"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "conde-vance",
+   "nome": "o Conde Vance",
+   "papel": "família",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "vance"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-queens-blade-episodios"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "risty",
+   "nome": "Risty",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-queens-blade-personagens",
+    "wp-queens-blade-episodios"
+   ],
+   "tracos": [
+    "ladra que quer vencer para ajudar órfãos; rouba as armas da família de Leina para ela"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "echidna",
+   "nome": "Echidna",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "cobra Kelta",
+     "sistema": "torneio-rainha"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-queens-blade-episodios",
+    "wp-queens-blade-personagens"
+   ],
+   "tracos": [
+    "mercenária mandada para devolver Leina a Claudette"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "irma",
+   "nome": "Irma",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-queens-blade-personagens",
+    "tvtropes-queens-blade"
+   ],
+   "tracos": [
+    "discípula de Echidna"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "melona",
+   "nome": "Melona",
+   "papel": "vilã",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "bruxa-o"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "tvtropes-queens-blade",
+    "wp-queens-blade-episodios"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "airi",
+   "nome": "Airi",
+   "papel": "vilã",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "bruxa-o"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "roubar energia vital",
+     "sistema": "torneio-rainha"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "tvtropes-queens-blade",
+    "wp-queens-blade-episodios"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "menace",
+   "nome": "Menace",
+   "papel": "neutra",
+   "especie": "morto-vivo",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-queens-blade-personagens"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "nowa",
+   "nome": "Nowa",
+   "papel": "aliada",
+   "especie": "elfo",
+   "afiliacoes": [
+    {
+     "org": "conselho-elfo"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "bastão de ferro",
+     "sistema": "torneio-rainha"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-queens-blade-personagens"
+   ],
+   "tracos": [
+    "exilada pelo Conselho Élfico por um incidente com uma serva da Bruxa"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "alleyne",
+   "nome": "Alleyne",
+   "papel": "neutra",
+   "especie": "elfo",
+   "afiliacoes": [
+    {
+     "org": "conselho-elfo"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "tvtropes-queens-blade"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "tomoe",
+   "nome": "Tomoe",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "sacerdotisas"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "katana Kuchinawa",
+     "sistema": "torneio-rainha"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-queens-blade-personagens"
+   ],
+   "tracos": [
+    "sacerdotisa guerreira de Hinomoto; as colegas foram mortas pelos ninjas Kouma"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "shizuka",
+   "nome": "Shizuka",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "sacerdotisas"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-queens-blade-personagens",
+    "tvtropes-queens-blade"
+   ],
+   "tracos": [
+    "se sacrifica para vencer Aldra e Delmore no anime"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "nanael",
+   "nome": "Nanael",
+   "papel": "neutra",
+   "especie": "anjo",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "tvtropes-queens-blade",
+    "wp-queens-blade-episodios"
+   ],
+   "tracos": [
+    "anja mandada pelo Arcanjo para participar"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "aldra",
+   "nome": "Aldra",
+   "papel": "vilã",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "tvtropes-queens-blade"
+   ],
+   "tracos": [
+    "a rainha bicampeã"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "delmore",
+   "nome": "Delmore",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "tvtropes-queens-blade"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "bruxa",
+   "nome": "a Bruxa do Pântano",
+   "papel": "vilã",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "bruxa-o"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "maldições",
+     "sistema": "torneio-rainha"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "tvtropes-queens-blade"
+   ],
+   "tracos": [
+    "quer sabotar o torneio e arrasar o Continente e o céu"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "cattleya",
+   "nome": "Cattleya",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-queens-blade"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "ymir",
+   "nome": "Ymir",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-queens-blade"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "nyx",
+   "nome": "Nyx",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-queens-blade"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "melpha",
+   "nome": "Melpha",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-queens-blade"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "setora",
+   "nome": "Setora",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-queens-blade"
+   ],
+   "genero": "m"
+  }
+ ]
+}

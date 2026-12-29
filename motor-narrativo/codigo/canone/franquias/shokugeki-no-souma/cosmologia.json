@@ -1,0 +1,55 @@
+{
+ "eras": [
+  {
+   "id": "era-yukihira",
+   "nome": "O restaurante Yukihira",
+   "ancora": "antes-da-obra",
+   "ordem": 1,
+   "descricao": "Soma cresce cozinhando no restaurante de família do pai, Joichiro",
+   "fontes": [
+    "wp-food-wars",
+    "wp-food-wars-personagens"
+   ]
+  },
+  {
+   "id": "era-totsuki",
+   "nome": "Tōtsuki",
+   "ancora": "obra",
+   "ordem": 2,
+   "descricao": "Soma entra na Academia Culinária Tōtsuki, onde as disputas se resolvem em shokugeki",
+   "fontes": [
+    "wp-food-wars"
+   ]
+  },
+  {
+   "id": "era-segundo-ano",
+   "nome": "O segundo ano",
+   "ancora": "obra",
+   "ordem": 3,
+   "descricao": "o conselho investiga os cozinheiros das sombras e Asahi sequestra Erina",
+   "fontes": [
+    "wp-food-wars"
+   ]
+  }
+ ],
+ "planos": [
+  {
+   "id": "japao",
+   "nome": "Japão",
+   "descricao": "Tóquio e a academia, sem nada sobrenatural; a culinária é o que conta",
+   "fontes": [
+    "wp-food-wars"
+   ]
+  }
+ ],
+ "leis": [
+  {
+   "id": "lei-shokugeki",
+   "nome": "o shokugeki",
+   "descricao": "disputas entre alunos se resolvem em duelos de culinária, com apostas que vão de utensílios a vagas no conselho e expulsão",
+   "fontes": [
+    "wp-food-wars"
+   ]
+  }
+ ]
+}

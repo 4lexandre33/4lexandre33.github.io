@@ -1,0 +1,21 @@
+{
+ "especies": [
+  {
+   "id": "humano",
+   "nome": "humano",
+   "fontes": [
+    "wp-hyakka-ryouran",
+    "wp-hyakka-episodios"
+   ]
+  },
+  {
+   "id": "mestre-samurai",
+   "nome": "Mestre Samurai",
+   "descricao": "garota transformada pelo contrato",
+   "fontes": [
+    "wp-hyakka-ryouran",
+    "wp-hyakka-episodios"
+   ]
+  }
+ ]
+}

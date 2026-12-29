@@ -1,0 +1,81 @@
+{
+ "formato": 1,
+ "fontes": [
+  {
+   "id": "wp-manyuu-hikenchou",
+   "titulo": "Manyu Scroll — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Manyu_Scroll"
+  },
+  {
+   "id": "tvtropes-manyuu-hikenchou",
+   "titulo": "Manyu Hikencho — TV Tropes",
+   "url": "https://tvtropes.org/pmwiki/pmwiki.php/Anime/ManyuHikencho"
+  },
+  {
+   "id": "fandom-manyuu-hikenchou",
+   "titulo": "Manyuu Hikenchou Wiki (episódio 12)",
+   "url": "https://manyuuhikenchou.fandom.com/wiki/Breast_Flow!"
+  }
+ ],
+ "obras": [
+  {
+   "id": "manga",
+   "titulo": "Manyuu Hikenchou (mangá, 7 volumes)",
+   "tipo": "manga",
+   "anos": "2005–2011",
+   "cont": "manga"
+  },
+  {
+   "id": "anime",
+   "titulo": "Manyuu Hikenchou (anime, 12 episódios)",
+   "tipo": "anime",
+   "anos": "2011",
+   "cont": "anime"
+  },
+  {
+   "id": "specials",
+   "titulo": "Manyuu Hikenchou Specials",
+   "tipo": "especial",
+   "anos": "2011",
+   "cont": "anime"
+  }
+ ],
+ "continuidades": [
+  {
+   "id": "manga",
+   "nome": "mangá",
+   "canonicidade": "principal"
+  },
+  {
+   "id": "anime",
+   "nome": "anime e especiais",
+   "canonicidade": "secundaria",
+   "semDivergenciaRegistrada": {
+    "fonte": "tvtropes-manyuu-hikenchou",
+    "nota": "o anime faz Kaede acompanhar Chifusa como criada e cria o episódio de Sakuji"
+   }
+  }
+ ],
+ "generos": [
+  "acao",
+  "comedia"
+ ],
+ "tags": [
+  "edo",
+  "cla",
+  "ecchi"
+ ],
+ "id": "manyuu-hikenchou",
+ "nome": "Manyuu Hikenchou",
+ "criadores": [
+  "Hideki Yamada"
+ ],
+ "referencias": {
+  "arcos": [
+   "A fuga com o pergaminho"
+  ],
+  "fonte": "wp-manyuu-hikenchou",
+  "personagensNomeados": 12,
+  "personagensNomeadosNota": "Wikipedia, TV Tropes e Fandom"
+ }
+}

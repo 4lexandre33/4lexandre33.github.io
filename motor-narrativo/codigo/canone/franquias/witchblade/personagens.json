@@ -1,0 +1,391 @@
+{
+ "personagens": [
+  {
+   "id": "masane",
+   "nome": "Masane Amaha",
+   "papel": "protagonista",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "Witchblade",
+     "sistema": "witchblade"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "filha adotiva",
+     "id": "rihoko"
+    }
+   ],
+   "fontes": [
+    "wp-witchblade-2006",
+    "tvtropes-witchblade-anime"
+   ],
+   "tracos": [
+    "portadora da Witchblade, sem memória desde a catástrofe",
+    "morre na batalha final"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "rihoko",
+   "nome": "Rihoko Amaha",
+   "papel": "família",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "mãe adotiva",
+     "id": "masane"
+    },
+    {
+     "rel": "mãe biológica",
+     "id": "reina"
+    },
+    {
+     "rel": "pai biológico",
+     "id": "takayama"
+    }
+   ],
+   "fontes": [
+    "wp-witchblade-2006",
+    "tvtropes-witchblade-anime"
+   ],
+   "tracos": [
+    "filha adotiva de Masane, sobrevive"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "takayama",
+   "nome": "Reiji Takayama",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "douji"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-witchblade-2006",
+    "tvtropes-witchblade-anime"
+   ],
+   "tracos": [
+    "chefe de departamento da Douji que contrata Masane",
+    "pai biológico de Rihoko",
+    "fica com Rihoko no fim"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "reina",
+   "nome": "Reina Soho",
+   "papel": "neutra",
+   "especie": "neogene",
+   "afiliacoes": [
+    {
+     "org": "neogenes"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Cloneblade",
+     "sistema": "witchblade"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-witchblade-2006",
+    "tvtropes-witchblade-anime"
+   ],
+   "tracos": [
+    "a Cloneblade original, mãe biológica de Rihoko",
+    "morta por Maria"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "furumizu",
+   "nome": "Tatsuoki Furumizu",
+   "papel": "antagonista",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "nswf"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-witchblade-2006",
+    "tvtropes-witchblade-anime"
+   ],
+   "tracos": [
+    "líder da NSWF, chamado \"Pai\" pelas Neogenes",
+    "morto por Maria"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "maria",
+   "nome": "Maria",
+   "papel": "antagonista",
+   "especie": "neogene",
+   "afiliacoes": [
+    {
+     "org": "neogenes"
+    },
+    {
+     "org": "nswf"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Cloneblade de segunda geração",
+     "sistema": "witchblade"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "irmã",
+     "id": "aoi"
+    }
+   ],
+   "fontes": [
+    "wp-witchblade-2006",
+    "tvtropes-witchblade-anime"
+   ],
+   "tracos": [
+    "toma a NSWF",
+    "vira pó de cristal no fim"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "nora",
+   "nome": "Nora",
+   "papel": "vilã",
+   "especie": "neogene",
+   "afiliacoes": [
+    {
+     "org": "neogenes"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Cloneblade",
+     "sistema": "witchblade"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-witchblade-2006"
+   ],
+   "tracos": [
+    "captura Masane; morta por Reina"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "aoi",
+   "nome": "Aoi",
+   "papel": "vilã",
+   "especie": "neogene",
+   "afiliacoes": [
+    {
+     "org": "neogenes"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Cloneblade",
+     "sistema": "witchblade"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "irmã",
+     "id": "maria"
+    }
+   ],
+   "fontes": [
+    "wp-witchblade-2006",
+    "tvtropes-witchblade-anime"
+   ],
+   "tracos": [
+    "amiga leal de Maria, morta por Masane"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "asagi",
+   "nome": "Asagi",
+   "papel": "neutra",
+   "especie": "neogene",
+   "afiliacoes": [
+    {
+     "org": "neogenes"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Cloneblade",
+     "sistema": "witchblade"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-witchblade-2006"
+   ],
+   "tracos": [
+    "morta por Maria"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "shiori",
+   "nome": "Shiori Tsuzuki",
+   "papel": "neutra",
+   "especie": "neogene",
+   "afiliacoes": [
+    {
+     "org": "neogenes"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-witchblade-2006",
+    "tvtropes-witchblade-anime"
+   ],
+   "tracos": [
+    "obcecada por Reina",
+    "vira pó de cristal depois de um surto"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "rie",
+   "nome": "Rie Nishida",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "nswf"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-witchblade-2006",
+    "tvtropes-witchblade-anime"
+   ],
+   "tracos": [
+    "pesquisadora da Witchblade, morta quando uma I-Weapon esmaga seu carro"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "wado",
+   "nome": "Masaya Wado",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "douji"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-witchblade-2006"
+   ],
+   "tracos": [
+    "diretor da divisão biológica e rival de Takayama",
+    "por último aparentemente louco"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "yagi",
+   "nome": "Yagi",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "douji"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Ultimateblade",
+     "sistema": "witchblade"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-witchblade-2006"
+   ],
+   "tracos": [
+    "assistente de Wado, forçado a usar uma Ultimateblade; morto por Masane"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "segawa",
+   "nome": "Hiroki Segawa",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "douji"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-witchblade-2006"
+   ],
+   "tracos": [
+    "assistente de Takayama"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "tozawa",
+   "nome": "Yusuke Tozawa",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-witchblade-2006"
+   ],
+   "tracos": [
+    "fotógrafo que ajuda Masane"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "michael",
+   "nome": "Michael",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "tvtropes-witchblade-anime"
+   ],
+   "tracos": [
+    "personagem estoico"
+   ],
+   "genero": "m"
+  }
+ ]
+}

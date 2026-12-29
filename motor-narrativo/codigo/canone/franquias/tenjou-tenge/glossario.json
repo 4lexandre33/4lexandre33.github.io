@@ -1,0 +1,274 @@
+{
+ "termos": [
+  {
+   "id": "juken-t",
+   "termo": "Juken Club",
+   "original": "Jūkenbu",
+   "def": "o clube de Maya",
+   "fontes": [
+    "wp-tenjou-tenge-personagens"
+   ]
+  },
+  {
+   "id": "conselho-t",
+   "termo": "Conselho Executivo",
+   "original": "Executive Council",
+   "def": "quem manda na escola",
+   "fontes": [
+    "tvtropes-tenjou-tenge"
+   ]
+  },
+  {
+   "id": "toudou-t",
+   "termo": "Academia Toudou",
+   "original": "Toudou Academy",
+   "def": "a escola",
+   "fontes": [
+    "wp-tenjou-tenge"
+   ]
+  },
+  {
+   "id": "olhos-dragao",
+   "termo": "Olhos de Dragão",
+   "original": "Dragon Eyes",
+   "def": "poder da família Natsume",
+   "fontes": [
+    "wp-tenjou-tenge-personagens"
+   ]
+  },
+  {
+   "id": "reiki",
+   "termo": "Reiki",
+   "original": "Reiki",
+   "def": "o que enlouqueceu Shin",
+   "fontes": [
+    "wp-tenjou-tenge-personagens"
+   ]
+  },
+  {
+   "id": "katana-t",
+   "termo": "Grupo Katana",
+   "original": "Katana Group",
+   "def": "o grupo que deu origem ao clube",
+   "fontes": [
+    "wp-tenjou-tenge-personagens"
+   ]
+  },
+  {
+   "id": "torneio-eleicao",
+   "termo": "Torneio de Eleição",
+   "original": "Election Tournament",
+   "def": "a disputa que o clube entrou",
+   "fontes": [
+    "wp-tenjou-tenge-personagens"
+   ]
+  },
+  {
+   "id": "ki-t",
+   "termo": "ki",
+   "original": "ki",
+   "def": "a energia dos lutadores",
+   "fontes": [
+    "tvtropes-tenjou-tenge"
+   ]
+  },
+  {
+   "id": "forma-infantil",
+   "termo": "forma infantil",
+   "original": "childlike form",
+   "def": "Maya poupando ki",
+   "fontes": [
+    "tvtropes-tenjou-tenge"
+   ]
+  },
+  {
+   "id": "guerreiro",
+   "termo": "guerreiro supremo",
+   "original": "supreme warrior",
+   "def": "o plano dos Takayanagi",
+   "fontes": [
+    "ann-tenjou-tenge"
+   ]
+  },
+  {
+   "id": "knuckle",
+   "termo": "Knuckle Bombs",
+   "original": "Knuckle Bombs",
+   "def": "o grupo de Bob",
+   "fontes": [
+    "wp-tenjou-tenge"
+   ]
+  },
+  {
+   "id": "noivado",
+   "termo": "noivado",
+   "original": "arranged marriage",
+   "def": "Aya e Souichiro",
+   "fontes": [
+    "tvtropes-tenjou-tenge"
+   ]
+  },
+  {
+   "id": "delinquente",
+   "termo": "delinquente",
+   "original": "delinquent",
+   "def": "Souichiro e Bob",
+   "fontes": [
+    "tvtropes-tenjou-tenge"
+   ]
+  },
+  {
+   "id": "oh-great",
+   "termo": "Oh! Great",
+   "original": "Oh! Great",
+   "def": "o autor",
+   "fontes": [
+    "wp-tenjou-tenge"
+   ]
+  },
+  {
+   "id": "ultra-jump",
+   "termo": "Ultra Jump",
+   "original": "Ultra Jump",
+   "def": "a revista",
+   "fontes": [
+    "wp-tenjou-tenge"
+   ]
+  },
+  {
+   "id": "madhouse",
+   "termo": "Madhouse",
+   "original": "Madhouse",
+   "def": "o estúdio do anime",
+   "fontes": [
+    "wp-tenjou-tenge"
+   ]
+  },
+  {
+   "id": "ultimate-fight",
+   "termo": "The Ultimate Fight",
+   "original": "Tenjou Tenge: The Ultimate Fight",
+   "def": "o especial",
+   "fontes": [
+    "wp-tenjou-tenge"
+   ]
+  },
+  {
+   "id": "full-contact",
+   "termo": "Full Contact Edition",
+   "original": "Full Contact Edition",
+   "def": "a edição em inglês",
+   "fontes": [
+    "ann-tenjou-tenge"
+   ]
+  },
+  {
+   "id": "air-gear-t",
+   "termo": "Air Gear",
+   "original": "Air Gear",
+   "def": "outra obra do autor",
+   "fontes": [
+    "tvtropes-tenjou-tenge"
+   ]
+  },
+  {
+   "id": "expulsao",
+   "termo": "expulsão",
+   "original": "expulsion",
+   "def": "a ameaça de Ryuuzaki",
+   "fontes": [
+    "wp-tenjou-tenge-episodios"
+   ]
+  },
+  {
+   "id": "janela",
+   "termo": "janela",
+   "original": "window",
+   "def": "por onde Maya joga Souichiro",
+   "fontes": [
+    "wp-tenjou-tenge-episodios"
+   ]
+  },
+  {
+   "id": "presidente",
+   "termo": "presidente do conselho",
+   "original": "council president",
+   "def": "Mitsuomi",
+   "fontes": [
+    "wp-tenjou-tenge-episodios"
+   ]
+  },
+  {
+   "id": "vice",
+   "termo": "vice-presidente",
+   "original": "vice president",
+   "def": "Emi",
+   "fontes": [
+    "wp-tenjou-tenge-episodios"
+   ]
+  },
+  {
+   "id": "dois-anos",
+   "termo": "dois anos",
+   "original": "two years",
+   "def": "desde o clube de Shin",
+   "fontes": [
+    "ann-tenjou-tenge"
+   ]
+  },
+  {
+   "id": "brasileiro",
+   "termo": "meio brasileiro",
+   "original": "half-Brazilian",
+   "def": "Bob",
+   "fontes": [
+    "tvtropes-tenjou-tenge"
+   ]
+  },
+  {
+   "id": "lavanderia-t",
+   "termo": "lavanderia",
+   "original": "laundromat",
+   "def": "onde Ryuuzaki ataca",
+   "fontes": [
+    "wp-tenjou-tenge-episodios"
+   ]
+  },
+  {
+   "id": "telhado-t",
+   "termo": "telhado",
+   "original": "roof",
+   "def": "onde Souichiro cai",
+   "fontes": [
+    "wp-tenjou-tenge-episodios"
+   ]
+  },
+  {
+   "id": "takayanagi-t",
+   "termo": "Takayanagi",
+   "original": "Takayanagi",
+   "def": "a família de Mitsuomi",
+   "fontes": [
+    "ann-tenjou-tenge"
+   ]
+  },
+  {
+   "id": "natsume-t",
+   "termo": "Natsume",
+   "original": "Natsume",
+   "def": "a família de Maya",
+   "fontes": [
+    "wp-tenjou-tenge-personagens"
+   ]
+  },
+  {
+   "id": "tapa-olho",
+   "termo": "tapa-olho",
+   "original": "eyepatch",
+   "def": "marca da mãe de Souichiro",
+   "fontes": [
+    "tvtropes-tenjou-tenge"
+   ]
+  }
+ ]
+}

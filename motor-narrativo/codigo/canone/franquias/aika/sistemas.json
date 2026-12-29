@@ -1,0 +1,27 @@
+{
+ "sistemas": [
+  {
+   "id": "salvagem",
+   "nome": "salvagem e Lagu",
+   "recurso": "tecnologia",
+   "regras": [
+    "salvadores operam navios e mergulham nas ruínas",
+    "a Lagu é uma fonte de energia misteriosa",
+    "Rudolf quer usar a Lagu para refazer o mundo"
+   ],
+   "limites": [
+    "licença C é a mais baixa"
+   ],
+   "niveis": [
+    "salvador classe C",
+    "Delmo",
+    "agente"
+   ],
+   "fontes": [
+    "wp-agent-aika",
+    "wp-aika-r16",
+    "fandom-agent-aika"
+   ]
+  }
+ ]
+}

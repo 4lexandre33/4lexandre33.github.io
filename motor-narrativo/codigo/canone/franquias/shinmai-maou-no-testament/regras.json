@@ -1,0 +1,95 @@
+{
+ "regras": [
+  {
+   "id": "sobrenatural",
+   "resposta": "sim: demônios, heróis, espíritos e magia",
+   "fontes": [
+    "wp-shinmai-maou"
+   ]
+  },
+  {
+   "id": "fonte-do-poder",
+   "resposta": "o contrato de mestre e servo, a magia dos demônios e o Banishing Shift de Basara",
+   "fontes": [
+    "wp-shinmai-maou",
+    "tvtropes-shinmai-maou"
+   ],
+   "sistemas": [
+    "contrato-mestre-servo"
+   ]
+  },
+  {
+   "id": "aquisicao",
+   "resposta": "por nascimento no clã dos heróis ou entre os demônios; o contrato aumenta a força",
+   "fontes": [
+    "wp-shinmai-maou",
+    "tvtropes-shinmai-maou"
+   ]
+  },
+  {
+   "id": "custo",
+   "resposta": "a deslealdade do servo é punida pelo contrato; o Banishing Shift fora de controle destruiu uma área",
+   "fontes": [
+    "wp-shinmai-maou",
+    "tvtropes-shinmai-maou"
+   ]
+  },
+  {
+   "id": "limites",
+   "resposta": "Mio tem menos treino que as outras; a fonte não fixa outros limites gerais",
+   "fontes": [
+    "tvtropes-shinmai-maou"
+   ]
+  },
+  {
+   "id": "quem-pode",
+   "resposta": "demônios, heróis e quem firma o contrato",
+   "fontes": [
+    "wp-shinmai-maou"
+   ]
+  },
+  {
+   "id": "heranca",
+   "resposta": "Mio herdou o poder do antigo Lorde Demônio",
+   "fontes": [
+    "wp-shinmai-maou"
+   ]
+  },
+  {
+   "id": "tecnologia",
+   "resposta": "a do Japão de hoje",
+   "fontes": [
+    "wp-shinmai-maou"
+   ]
+  },
+  {
+   "id": "morte",
+   "resposta": "definitiva, sem volta registrada",
+   "fontes": [
+    "wp-shinmai-maou"
+   ]
+  },
+  {
+   "id": "tempo-e-dimensoes",
+   "resposta": "há o Reino Demoníaco, outra dimensão",
+   "fontes": [
+    "wp-shinmai-episodios"
+   ]
+  },
+  {
+   "id": "divindades",
+   "resposta": "há referências a deuses; a fonte não detalha",
+   "fontes": [
+    "tvtropes-shinmai-maou"
+   ]
+  },
+  {
+   "id": "especies",
+   "resposta": "humanos, heróis, demônios e súcubos",
+   "fontes": [
+    "wp-shinmai-maou",
+    "tvtropes-shinmai-maou"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,28 @@
+{
+ "sistemas": [
+  {
+   "id": "magia-midchilda",
+   "nome": "magia e Devices",
+   "recurso": "núcleo de linker",
+   "regras": [
+    "magos lançam magia por meio de Devices inteligentes, como a Raising Heart",
+    "a magia belkana antiga é de combate e superior à moderna",
+    "os Wolkenritter roubam núcleos de linker para encher o Livro das Trevas"
+   ],
+   "limites": [
+    "o Bureau impõe limitadores aos capitães; a fonte não detalha mais"
+   ],
+   "niveis": [
+    "mago",
+    "cavaleiro belkano",
+    "Device inteligente",
+    "Unison Device"
+   ],
+   "fontes": [
+    "wp-nanoha",
+    "wp-nanoha-franquia",
+    "fandom-nanoha"
+   ]
+  }
+ ]
+}

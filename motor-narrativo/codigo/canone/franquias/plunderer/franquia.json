@@ -1,0 +1,80 @@
+{
+ "formato": 1,
+ "fontes": [
+  {
+   "id": "wp-plunderer",
+   "titulo": "Plunderer (manga) — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Plunderer_(manga)"
+  },
+  {
+   "id": "wp-plunderer-episodios",
+   "titulo": "List of Plunderer episodes — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/List_of_Plunderer_episodes"
+  },
+  {
+   "id": "ann-plunderer",
+   "titulo": "Plunderer — Anime News Network (enciclopédia e resenhas)",
+   "url": "https://www.animenewsnetwork.com/encyclopedia/manga.php?id=20675"
+  },
+  {
+   "id": "anibase-plunderer",
+   "titulo": "Plunderer — Anibase",
+   "url": "https://anibase.net/en/anime/1D2al/Plunderer"
+  }
+ ],
+ "obras": [
+  {
+   "id": "manga",
+   "titulo": "Plunderer (mangá, 21 volumes)",
+   "tipo": "manga",
+   "anos": "2014–2022",
+   "cont": "manga"
+  },
+  {
+   "id": "anime",
+   "titulo": "Plunderer (anime, 24 episódios)",
+   "tipo": "anime",
+   "anos": "2020",
+   "cont": "anime"
+  }
+ ],
+ "continuidades": [
+  {
+   "id": "manga",
+   "nome": "mangá",
+   "canonicidade": "principal"
+  },
+  {
+   "id": "anime",
+   "nome": "anime",
+   "canonicidade": "secundaria",
+   "semDivergenciaRegistrada": {
+    "fonte": "wp-plunderer-episodios",
+    "nota": "adapta a primeira metade do mangá"
+   }
+  }
+ ],
+ "generos": [
+  "acao",
+  "fantasia"
+ ],
+ "tags": [
+  "counts",
+  "viagem-no-tempo",
+  "ecchi"
+ ],
+ "id": "plunderer",
+ "nome": "Plunderer",
+ "criadores": [
+  "Suu Minazuki"
+ ],
+ "referencias": {
+  "arcos": [
+   "O Ás lendário",
+   "A viagem ao passado e o Althing"
+  ],
+  "fonte": "wp-plunderer",
+  "personagensNomeados": 14,
+  "personagensNomeadosNota": "Wikipedia e Anibase"
+ }
+}

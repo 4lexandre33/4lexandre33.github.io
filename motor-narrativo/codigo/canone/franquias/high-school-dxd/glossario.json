@@ -1,0 +1,274 @@
+{
+ "termos": [
+  {
+   "id": "pecas-t",
+   "termo": "Peças do Mal",
+   "original": "Evil Pieces",
+   "def": "o sistema de servos dos demônios",
+   "fontes": [
+    "wp-dxd-personagens"
+   ]
+  },
+  {
+   "id": "sacred-gear",
+   "termo": "Sacred Gear",
+   "original": "Sacred Gear",
+   "def": "poder dado a uma pessoa",
+   "fontes": [
+    "wp-dxd-personagens"
+   ]
+  },
+  {
+   "id": "longinus",
+   "termo": "Longinus",
+   "original": "Longinus",
+   "def": "as Sacred Gears mais fortes",
+   "fontes": [
+    "wp-dxd-personagens"
+   ]
+  },
+  {
+   "id": "rating",
+   "termo": "Rating Game",
+   "original": "Rating Game",
+   "def": "duelo oficial entre grupos de demônios",
+   "fontes": [
+    "wp-dxd-personagens"
+   ]
+  },
+  {
+   "id": "balance-breaker",
+   "termo": "Balance Breaker",
+   "original": "Balance Breaker",
+   "def": "a forma suprema de uma Sacred Gear",
+   "fontes": [
+    "wp-dxd-personagens"
+   ]
+  },
+  {
+   "id": "boosted",
+   "termo": "Boosted Gear",
+   "original": "Boosted Gear",
+   "def": "a Sacred Gear de Issei",
+   "fontes": [
+    "wp-dxd-personagens"
+   ]
+  },
+  {
+   "id": "scale-mail",
+   "termo": "Scale Mail",
+   "original": "Scale Mail",
+   "def": "a armadura de Issei",
+   "fontes": [
+    "wp-dxd-personagens"
+   ]
+  },
+  {
+   "id": "divine-dividing",
+   "termo": "Divine Dividing",
+   "original": "Divine Dividing",
+   "def": "a Sacred Gear de Vali",
+   "fontes": [
+    "wp-dxd-personagens"
+   ]
+  },
+  {
+   "id": "rei",
+   "termo": "Rei",
+   "original": "King",
+   "def": "o líder do grupo",
+   "fontes": [
+    "wp-dxd-personagens"
+   ]
+  },
+  {
+   "id": "peao",
+   "termo": "Peão",
+   "original": "Pawn",
+   "def": "a peça de Issei",
+   "fontes": [
+    "wp-dxd-personagens"
+   ]
+  },
+  {
+   "id": "promocao-t",
+   "termo": "promoção",
+   "original": "promotion",
+   "def": "quando um Peão vira outra peça",
+   "fontes": [
+    "wp-dxd-personagens"
+   ]
+  },
+  {
+   "id": "satas-t",
+   "termo": "Quatro Grandes Satãs",
+   "original": "Four Great Devils",
+   "def": "os líderes dos demônios",
+   "fontes": [
+    "wp-dxd-personagens"
+   ]
+  },
+  {
+   "id": "grigori-t",
+   "termo": "Grigori",
+   "original": "Grigori",
+   "def": "a organização dos anjos caídos",
+   "fontes": [
+    "wp-dxd-personagens"
+   ]
+  },
+  {
+   "id": "brigada",
+   "termo": "Brigada do Caos",
+   "original": "Khaos Brigade",
+   "def": "a organização terrorista",
+   "fontes": [
+    "wp-dxd-personagens"
+   ]
+  },
+  {
+   "id": "cocytus-t",
+   "termo": "Cocytus",
+   "original": "Cocytus",
+   "def": "onde Kokabiel é selado",
+   "fontes": [
+    "wp-dxd-personagens"
+   ]
+  },
+  {
+   "id": "excalibur",
+   "termo": "Excalibur",
+   "original": "Excalibur",
+   "def": "as espadas sagradas",
+   "fontes": [
+    "wp-dxd-personagens"
+   ]
+  },
+  {
+   "id": "durandal",
+   "termo": "Durandal",
+   "original": "Durandal",
+   "def": "a espada de Xenovia",
+   "fontes": [
+    "wp-dxd-personagens"
+   ]
+  },
+  {
+   "id": "twilight",
+   "termo": "Twilight Healing",
+   "original": "Twilight Healing",
+   "def": "a cura de Asia",
+   "fontes": [
+    "wp-dxd-personagens"
+   ]
+  },
+  {
+   "id": "imperador-vermelho",
+   "termo": "Imperador Dragão Vermelho",
+   "original": "Red Dragon Emperor",
+   "def": "o título de Issei",
+   "fontes": [
+    "wp-dxd"
+   ]
+  },
+  {
+   "id": "imperador-branco",
+   "termo": "Imperador Dragão Branco",
+   "original": "White Dragon Emperor",
+   "def": "o título de Vali",
+   "fontes": [
+    "wp-dxd-light-novels"
+   ]
+  },
+  {
+   "id": "ouroboros",
+   "termo": "Ouroboros",
+   "original": "Ouroboros Dragon",
+   "def": "o título de Ophis",
+   "fontes": [
+    "wp-dxd-personagens"
+   ]
+  },
+  {
+   "id": "fenda-t",
+   "termo": "Fenda Dimensional",
+   "original": "Dimensional Gap",
+   "def": "o vazio para onde Asia é mandada",
+   "fontes": [
+    "wp-dxd-light-novels"
+   ]
+  },
+  {
+   "id": "clube",
+   "termo": "Clube de Pesquisa do Oculto",
+   "original": "Occult Research Club",
+   "def": "o clube de Rias",
+   "fontes": [
+    "wp-dxd"
+   ]
+  },
+  {
+   "id": "kuoh-t",
+   "termo": "Kuoh",
+   "original": "Kuoh Academy",
+   "def": "a escola",
+   "fontes": [
+    "wp-dxd"
+   ]
+  },
+  {
+   "id": "poder-destruicao",
+   "termo": "Poder da Destruição",
+   "original": "Power of Destruction",
+   "def": "o dom de Rias",
+   "fontes": [
+    "wp-dxd-personagens"
+   ]
+  },
+  {
+   "id": "nekomata-t",
+   "termo": "nekomata",
+   "original": "nekomata",
+   "def": "a raça de Koneko",
+   "fontes": [
+    "wp-dxd-personagens"
+   ]
+  },
+  {
+   "id": "valquiria-t",
+   "termo": "valquíria",
+   "original": "Valkyrie",
+   "def": "o passado de Rossweisse",
+   "fontes": [
+    "wp-dxd-personagens"
+   ]
+  },
+  {
+   "id": "shin",
+   "termo": "Shin High School DxD",
+   "original": "Shin High School DxD",
+   "def": "a continuação",
+   "fontes": [
+    "wp-dxd"
+   ]
+  },
+  {
+   "id": "passione",
+   "termo": "Passione",
+   "original": "Passione",
+   "def": "o estúdio da quarta temporada",
+   "fontes": [
+    "wp-dxd"
+   ]
+  },
+  {
+   "id": "tnk",
+   "termo": "TNK",
+   "original": "TNK",
+   "def": "o estúdio das primeiras temporadas",
+   "fontes": [
+    "wp-dxd"
+   ]
+  }
+ ]
+}

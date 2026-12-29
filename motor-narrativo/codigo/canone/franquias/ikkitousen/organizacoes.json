@@ -1,0 +1,59 @@
+{
+ "organizacoes": [
+  {
+   "id": "nanyo-o",
+   "nome": "Academia Nanyo",
+   "lideres": [
+    "hakufu"
+   ],
+   "fontes": [
+    "wp-ikkitousen",
+    "wp-ikkitousen-personagens"
+   ]
+  },
+  {
+   "id": "kyosho-o",
+   "nome": "Academia Kyosho",
+   "lideres": [
+    "sousou"
+   ],
+   "fontes": [
+    "wp-ikkitousen",
+    "wp-ikkitousen-personagens"
+   ]
+  },
+  {
+   "id": "seito-o",
+   "nome": "Academia Seito",
+   "lideres": [
+    "ryuubi"
+   ],
+   "fontes": [
+    "wp-ikkitousen",
+    "wp-ikkitousen-personagens"
+   ]
+  },
+  {
+   "id": "rakuyo-o",
+   "nome": "Colégio Rakuyo",
+   "lideres": [
+    "totaku"
+   ],
+   "fontes": [
+    "wp-ikkitousen",
+    "wp-ikkitousen-personagens"
+   ]
+  },
+  {
+   "id": "quatro",
+   "nome": "os Quatro Grandes de Nanyo",
+   "lideres": [
+    "ryomou"
+   ],
+   "fontes": [
+    "wp-ikkitousen",
+    "wp-ikkitousen-personagens"
+   ]
+  }
+ ]
+}

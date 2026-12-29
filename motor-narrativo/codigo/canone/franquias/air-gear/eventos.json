@@ -1,0 +1,415 @@
+{
+ "eventos": [
+  {
+   "id": "ev-kilik",
+   "titulo": "Kilik e Sora brigam pela Regalia do Céu, e o Sleeping Forest original se desfaz",
+   "ordem": 1,
+   "era": "era-incidente",
+   "participantes": [
+    "kilik",
+    "sora"
+   ],
+   "causas": [],
+   "gatilhos": [
+    "grupo-dividido",
+    "traicao-de-amigo"
+   ],
+   "muda": [],
+   "fontes": [
+    "tvtropes-air-gear"
+   ],
+   "lugar": "trophaeum"
+  },
+  {
+   "id": "ev-magaki",
+   "titulo": "Ikki vence a primeira disputa de A-T contra Magaki, dos Skull Saders, com o Wheel Spin Drop; as irmãs Noyamano o apoiavam em segredo",
+   "ordem": 10,
+   "era": "era-at",
+   "participantes": [
+    "ikki",
+    "magaki",
+    "ringo",
+    "mikan"
+   ],
+   "causas": [
+    "ev-kilik"
+   ],
+   "gatilhos": [
+    "primeira-vitoria",
+    "despertar-de-poder"
+   ],
+   "muda": [],
+   "fontes": [
+    "fandom-air-gear-ikki"
+   ],
+   "arco": "arco-gangues",
+   "lugar": "higashi"
+  },
+  {
+   "id": "ev-kogarasumaru",
+   "titulo": "Ikki devolve o emblema do Sleeping Forest a Ringo e funda Kogarasumaru com Kazu, Onigiri, Buccha e Agito",
+   "ordem": 11,
+   "era": "era-at",
+   "participantes": [
+    "ikki",
+    "ringo",
+    "kazu",
+    "onigiri",
+    "buccha",
+    "agito"
+   ],
+   "causas": [
+    "ev-magaki"
+   ],
+   "gatilhos": [
+    "grupo-formado",
+    "sonho-de-ser-o-maior"
+   ],
+   "muda": [],
+   "fontes": [
+    "fandom-air-gear-ikki",
+    "tvtropes-air-gear"
+   ],
+   "arco": "arco-gangues",
+   "lugar": "escola"
+  },
+  {
+   "id": "ev-inuyama",
+   "titulo": "Kogarasumaru enfrenta os Rez Boa Dogs de Inuyama",
+   "ordem": 12,
+   "era": "era-at",
+   "participantes": [
+    "ikki",
+    "inuyama"
+   ],
+   "causas": [
+    "ev-kogarasumaru"
+   ],
+   "gatilhos": [
+    "desafio-de-rival"
+   ],
+   "muda": [],
+   "fontes": [
+    "fandom-air-gear-ikki"
+   ],
+   "arco": "arco-gangues",
+   "lugar": "higashi"
+  },
+  {
+   "id": "ev-behemoth",
+   "titulo": "Kogarasumaru enfrenta a Behemoth, gangue de mais de mil membros no esgoto, de Akira Udou",
+   "ordem": 13,
+   "era": "era-at",
+   "participantes": [
+    "ikki",
+    "udou"
+   ],
+   "causas": [
+    "ev-inuyama"
+   ],
+   "gatilhos": [
+    "rival-mais-forte"
+   ],
+   "muda": [],
+   "fontes": [
+    "tvtropes-air-gear"
+   ],
+   "arco": "arco-gangues",
+   "lugar": "esgoto"
+  },
+  {
+   "id": "ev-sleipnir",
+   "titulo": "Kogarasumaru enfrenta o Sleipnir, time de Brain Chargers",
+   "ordem": 14,
+   "era": "era-at",
+   "participantes": [
+    "ikki",
+    "utgarda",
+    "freya"
+   ],
+   "causas": [
+    "ev-behemoth"
+   ],
+   "gatilhos": [
+    "rival-mais-forte"
+   ],
+   "muda": [],
+   "fontes": [
+    "tvtropes-air-gear"
+   ],
+   "arco": "arco-gangues",
+   "lugar": "higashi"
+  },
+  {
+   "id": "ev-genesis",
+   "titulo": "Simca põe a Genesis sob o comando de Ikki, com mais de 375 corredores e cinco dos oito reis, o que o põe em choque com o Sleeping Forest",
+   "ordem": 20,
+   "era": "era-at",
+   "participantes": [
+    "simca",
+    "ikki",
+    "ringo"
+   ],
+   "causas": [
+    "ev-sleipnir"
+   ],
+   "gatilhos": [
+    "ascensao-ao-poder",
+    "lealdade-dividida"
+   ],
+   "muda": [],
+   "fontes": [
+    "fandom-air-gear-ikki"
+   ],
+   "arco": "arco-reis",
+   "lugar": "higashi"
+  },
+  {
+   "id": "ev-rei-vento",
+   "titulo": "Ikki chega a ter o título de Rei do Vento com a Regalia Bagram",
+   "ordem": 21,
+   "era": "era-at",
+   "participantes": [
+    "ikki"
+   ],
+   "causas": [
+    "ev-genesis"
+   ],
+   "gatilhos": [
+    "promocao"
+   ],
+   "muda": [],
+   "fontes": [
+    "fandom-air-gear-ikki"
+   ],
+   "arco": "arco-reis",
+   "lugar": "higashi"
+  },
+  {
+   "id": "ev-traicao",
+   "titulo": "Sora e Nike matam Sano e Spitfire, e Ikki abandona os A-T",
+   "ordem": 22,
+   "era": "era-at",
+   "participantes": [
+    "sora",
+    "nike",
+    "sano",
+    "spitfire",
+    "ikki"
+   ],
+   "causas": [
+    "ev-rei-vento"
+   ],
+   "gatilhos": [
+    "traicao-do-mestre",
+    "morte-do-mentor"
+   ],
+   "muda": [
+    {
+     "personagem": "sano",
+     "campo": "vivo",
+     "valor": false
+    },
+    {
+     "personagem": "spitfire",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "fandom-air-gear-ikki"
+   ],
+   "arco": "arco-reis",
+   "lugar": "higashi"
+  },
+  {
+   "id": "ev-video",
+   "titulo": "o vídeo deixado por Spitfire, entregue por Kazu, traz Ikki de volta",
+   "ordem": 23,
+   "era": "era-at",
+   "participantes": [
+    "kazu",
+    "ikki"
+   ],
+   "causas": [
+    "ev-traicao"
+   ],
+   "gatilhos": [
+    "carta-ou-mensagem",
+    "juramento"
+   ],
+   "muda": [],
+   "fontes": [
+    "fandom-air-gear-ikki",
+    "tvtropes-air-gear"
+   ],
+   "arco": "arco-reis",
+   "lugar": "escola"
+  },
+  {
+   "id": "ev-tempestade",
+   "titulo": "Ikki treina e é declarado Rei da Tempestade da Estrada do Furacão, que combina mais com ele que a Estrada da Asa",
+   "ordem": 24,
+   "era": "era-at",
+   "participantes": [
+    "ikki",
+    "koroji"
+   ],
+   "causas": [
+    "ev-video"
+   ],
+   "gatilhos": [
+    "treino-com-mestre",
+    "promocao"
+   ],
+   "muda": [],
+   "fontes": [
+    "fandom-air-gear-ikki",
+    "tvtropes-air-gear"
+   ],
+   "arco": "arco-reis",
+   "lugar": "escola"
+  },
+  {
+   "id": "ev-gravity",
+   "titulo": "Ikki enfrenta os Gravity Children do Sleeping Forest e descobre que eles controlam o mundo dos A-T por acharem as Regalias destrutivas demais",
+   "ordem": 30,
+   "era": "era-at",
+   "participantes": [
+    "ikki",
+    "ringo",
+    "kilik"
+   ],
+   "causas": [
+    "ev-tempestade"
+   ],
+   "gatilhos": [
+    "verdade-do-mundo",
+    "revelacao"
+   ],
+   "muda": [],
+   "fontes": [
+    "fandom-air-gear-ikki"
+   ],
+   "arco": "arco-torre",
+   "lugar": "trophaeum"
+  },
+  {
+   "id": "ev-torre-mina",
+   "titulo": "a Torre Trophaeum se revela um poço de mina geotérmica",
+   "ordem": 31,
+   "era": "era-at",
+   "participantes": [
+    "ikki"
+   ],
+   "causas": [
+    "ev-gravity"
+   ],
+   "gatilhos": [
+    "verdade-do-mundo"
+   ],
+   "muda": [],
+   "fontes": [
+    "fandom-air-gear-ikki"
+   ],
+   "arco": "arco-torre",
+   "lugar": "trophaeum"
+  },
+  {
+   "id": "ev-ceu",
+   "titulo": "Sora, que juntou os códigos de outras Regalias, inclusive de 21 Gravity Children, toma a Regalia do Céu, vira Rei do Céu e sequestra Rika; a torre sobe a 35 mil metros",
+   "ordem": 32,
+   "era": "era-at",
+   "participantes": [
+    "sora",
+    "rika"
+   ],
+   "causas": [
+    "ev-torre-mina"
+   ],
+   "gatilhos": [
+    "vilao-revela-plano",
+    "sequestro"
+   ],
+   "muda": [],
+   "fontes": [
+    "tvtropes-air-gear"
+   ],
+   "arco": "arco-torre",
+   "lugar": "trophaeum"
+  },
+  {
+   "id": "ev-porta-avioes",
+   "titulo": "Kogarasumaru invade o porta-aviões da Genesis, e Kururu e a Tool Toul To reconstroem a Regalia da Tempestade",
+   "ordem": 33,
+   "era": "era-at",
+   "participantes": [
+    "kururu",
+    "hako",
+    "rune",
+    "ikki"
+   ],
+   "causas": [
+    "ev-ceu"
+   ],
+   "gatilhos": [
+    "invasao",
+    "missao-de-infiltracao"
+   ],
+   "muda": [],
+   "fontes": [
+    "fandom-air-gear-ikki",
+    "tvtropes-air-gear"
+   ],
+   "arco": "arco-torre",
+   "lugar": "porta-avioes"
+  },
+  {
+   "id": "ev-final",
+   "titulo": "Ikki e Ringo enfrentam Sora e Rika dentro da torre; Ringo usa a Regalia da Tempestade e destrói a bomba presa em Rika; Ikki quebra a perna de A-T de Sora e é chamado Rei do Céu",
+   "ordem": 34,
+   "era": "era-at",
+   "participantes": [
+    "ikki",
+    "ringo",
+    "sora",
+    "rika"
+   ],
+   "causas": [
+    "ev-porta-avioes"
+   ],
+   "gatilhos": [
+    "duelo-decisivo",
+    "salvar-um-ou-muitos"
+   ],
+   "muda": [],
+   "fontes": [
+    "fandom-air-gear-ikki",
+    "tvtropes-air-gear"
+   ],
+   "arco": "arco-torre",
+   "lugar": "trophaeum"
+  },
+  {
+   "id": "ev-epilogo",
+   "titulo": "um capítulo extra de 2015 se passa seis meses depois",
+   "ordem": 35,
+   "era": "era-at",
+   "participantes": [
+    "ikki"
+   ],
+   "causas": [
+    "ev-final"
+   ],
+   "gatilhos": [
+    "era-mudou"
+   ],
+   "muda": [],
+   "fontes": [
+    "tvtropes-air-gear"
+   ],
+   "arco": "arco-torre",
+   "lugar": "higashi"
+  }
+ ]
+}

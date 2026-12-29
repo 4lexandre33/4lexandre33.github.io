@@ -1,0 +1,274 @@
+{
+ "termos": [
+  {
+   "id": "contrato-t",
+   "termo": "contrato de mestre e servo",
+   "original": "master-servant contract",
+   "def": "o laço mágico",
+   "fontes": [
+    "wp-shinmai-maou"
+   ]
+  },
+  {
+   "id": "banishing",
+   "termo": "Banishing Shift",
+   "original": "Banishing Shift",
+   "def": "o poder de Basara",
+   "fontes": [
+    "wp-shinmai-maou"
+   ]
+  },
+  {
+   "id": "sakuya",
+   "termo": "Sakuya",
+   "original": "Sakuya",
+   "def": "a espada de Yuki",
+   "fontes": [
+    "wp-shinmai-maou"
+   ]
+  },
+  {
+   "id": "lorde-demonio",
+   "termo": "Lorde Demônio",
+   "original": "Demon Lord",
+   "def": "o governante dos demônios",
+   "fontes": [
+    "wp-shinmai-episodios"
+   ]
+  },
+  {
+   "id": "vila-herois-t",
+   "termo": "Vila dos Heróis",
+   "original": "Village of Heroes",
+   "def": "o clã de Basara",
+   "fontes": [
+    "wp-shinmai-maou"
+   ]
+  },
+  {
+   "id": "cla-herois",
+   "termo": "clã dos heróis",
+   "original": "hero clan",
+   "def": "quem caça demônios",
+   "fontes": [
+    "wp-shinmai-episodios"
+   ]
+  },
+  {
+   "id": "sucubo-t",
+   "termo": "súcubo",
+   "original": "succubus",
+   "def": "a espécie de Maria",
+   "fontes": [
+    "wp-shinmai-maou"
+   ]
+  },
+  {
+   "id": "reino-t",
+   "termo": "Reino Demoníaco",
+   "original": "Demon Realm",
+   "def": "onde ocorre o torneio",
+   "fontes": [
+    "wp-shinmai-episodios"
+   ]
+  },
+  {
+   "id": "maldicao-t",
+   "termo": "maldição",
+   "original": "curse",
+   "def": "o que pune a deslealdade",
+   "fontes": [
+    "wp-shinmai-maou"
+   ]
+  },
+  {
+   "id": "espirito-maligno",
+   "termo": "espírito maligno",
+   "original": "Evil Spirit",
+   "def": "o que atacou Yuki",
+   "fontes": [
+    "wp-shinmai-maou"
+   ]
+  },
+  {
+   "id": "cratera-t",
+   "termo": "cratera",
+   "original": "crater",
+   "def": "o resultado do descontrole de Basara",
+   "fontes": [
+    "wp-shinmai-maou"
+   ]
+  },
+  {
+   "id": "rastreio",
+   "termo": "rastreio",
+   "original": "tracking",
+   "def": "saber onde o outro está",
+   "fontes": [
+    "wp-shinmai-maou"
+   ]
+  },
+  {
+   "id": "barreira",
+   "termo": "barreira",
+   "original": "magical barrier",
+   "def": "o bloqueio de Zolgia",
+   "fontes": [
+    "tvtropes-shinmai-maou"
+   ]
+  },
+  {
+   "id": "nivel",
+   "termo": "nível do contrato",
+   "original": "contract level",
+   "def": "o que fortalece o grupo",
+   "fontes": [
+    "tvtropes-shinmai-maou"
+   ]
+  },
+  {
+   "id": "faccao-moderada",
+   "termo": "facção moderada",
+   "original": "moderate faction",
+   "def": "a de Ramsus",
+   "fontes": [
+    "wp-shinmai-episodios"
+   ]
+  },
+  {
+   "id": "uesu",
+   "termo": "Tetsuto Uesu",
+   "original": "Tetsuto Uesu",
+   "def": "o autor",
+   "fontes": [
+    "wp-shinmai-maou"
+   ]
+  },
+  {
+   "id": "nekosuke",
+   "termo": "Nekosuke Ōkuma",
+   "original": "Nekosuke Ōkuma",
+   "def": "o ilustrador",
+   "fontes": [
+    "wp-shinmai-maou"
+   ]
+  },
+  {
+   "id": "sneaker",
+   "termo": "Kadokawa Sneaker Bunko",
+   "original": "Kadokawa Sneaker Bunko",
+   "def": "o selo",
+   "fontes": [
+    "wp-shinmai-maou"
+   ]
+  },
+  {
+   "id": "production-ims",
+   "termo": "Production IMS",
+   "original": "Production IMS",
+   "def": "o estúdio do anime",
+   "fontes": [
+    "wp-shinmai-maou"
+   ]
+  },
+  {
+   "id": "burst",
+   "termo": "Burst",
+   "original": "Shinmai Maou no Testament Burst",
+   "def": "a segunda temporada",
+   "fontes": [
+    "wp-shinmai-episodios"
+   ]
+  },
+  {
+   "id": "departures",
+   "termo": "Departures",
+   "original": "Shinmai Maou no Testament Departures",
+   "def": "o especial de 2018",
+   "fontes": [
+    "wp-shinmai-maou"
+   ]
+  },
+  {
+   "id": "burst-specials",
+   "termo": "Burst Specials",
+   "original": "Burst Specials",
+   "def": "os especiais da segunda temporada",
+   "fontes": [
+    "wp-shinmai-episodios"
+   ]
+  },
+  {
+   "id": "dual-flare",
+   "termo": "Dual Flare",
+   "original": "Dual Flare",
+   "def": "a dupla do encerramento",
+   "fontes": [
+    "ann-shinmai-maou"
+   ]
+  },
+  {
+   "id": "meia-irma",
+   "termo": "meia-irmã",
+   "original": "step-sister",
+   "def": "Mio e Maria",
+   "fontes": [
+    "ann-shinmai-maou"
+   ]
+  },
+  {
+   "id": "enfermeira",
+   "termo": "enfermeira",
+   "original": "school nurse",
+   "def": "Chisato",
+   "fontes": [
+    "wp-shinmai-episodios"
+   ]
+  },
+  {
+   "id": "torneio-t",
+   "termo": "torneio",
+   "original": "tournament",
+   "def": "no Reino Demoníaco",
+   "fontes": [
+    "wp-shinmai-episodios"
+   ]
+  },
+  {
+   "id": "volume-7",
+   "termo": "volume 7",
+   "original": "volume 7",
+   "def": "onde o casamento de fato aparece",
+   "fontes": [
+    "tvtropes-shinmai-maou"
+   ]
+  },
+  {
+   "id": "fogo",
+   "termo": "magia de fogo",
+   "original": "fire magic",
+   "def": "a de Mio",
+   "fontes": [
+    "tvtropes-shinmai-maou"
+   ]
+  },
+  {
+   "id": "agua",
+   "termo": "magia de água",
+   "original": "water magic",
+   "def": "a de Kurumi",
+   "fontes": [
+    "tvtropes-shinmai-maou"
+   ]
+  },
+  {
+   "id": "antigo-lorde",
+   "termo": "antigo Lorde Demônio",
+   "original": "former Demon Lord",
+   "def": "o pai de Mio",
+   "fontes": [
+    "wp-shinmai-maou"
+   ]
+  }
+ ]
+}

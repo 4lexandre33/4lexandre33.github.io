@@ -1,0 +1,259 @@
+{
+ "eventos": [
+  {
+   "id": "ev-terremotos",
+   "titulo": "terremotos afundam as cidades, e nasce a profissão de salvador",
+   "ordem": 1,
+   "era": "era-terremotos",
+   "participantes": [
+    "gozo"
+   ],
+   "causas": [],
+   "gatilhos": [
+    "desastre-natural",
+    "mundo-novo"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-aika-r16",
+    "wp-agent-aika"
+   ],
+   "lugar": "toquio-submersa"
+  },
+  {
+   "id": "ev-missao",
+   "titulo": "Aika e Rion recebem a missão de recuperar a fonte de energia Lagu",
+   "ordem": 10,
+   "era": "era-salvagem",
+   "participantes": [
+    "aika",
+    "rion"
+   ],
+   "causas": [
+    "ev-terremotos"
+   ],
+   "gatilhos": [
+    "missao-recebida",
+    "tesouro"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-agent-aika"
+   ],
+   "arco": "arco-lagu",
+   "lugar": "toquio-submersa"
+  },
+  {
+   "id": "ev-hagen",
+   "titulo": "os irmãos Rudolf e Neena Hagen, que também querem a Lagu, atrapalham a missão",
+   "ordem": 11,
+   "era": "era-salvagem",
+   "participantes": [
+    "rudolf",
+    "neena",
+    "aika"
+   ],
+   "causas": [
+    "ev-missao"
+   ],
+   "gatilhos": [
+    "rival-mais-forte",
+    "vilao-revela-plano"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-agent-aika"
+   ],
+   "arco": "arco-lagu",
+   "lugar": "base-hagen"
+  },
+  {
+   "id": "ev-captura",
+   "titulo": "Aika e Rion são capturadas por Rudolf, que revela o plano de refazer o mundo com a Lagu",
+   "ordem": 12,
+   "era": "era-salvagem",
+   "participantes": [
+    "rudolf",
+    "aika",
+    "rion"
+   ],
+   "causas": [
+    "ev-hagen"
+   ],
+   "gatilhos": [
+    "membro-capturado",
+    "fim-do-mundo-iminente"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-agent-aika"
+   ],
+   "arco": "arco-lagu",
+   "lugar": "base-hagen"
+  },
+  {
+   "id": "ev-gust",
+   "titulo": "Gust, salvador que também quer a Lagu, entra na disputa",
+   "ordem": 13,
+   "era": "era-salvagem",
+   "participantes": [
+    "gust",
+    "bandora",
+    "aika"
+   ],
+   "causas": [
+    "ev-captura"
+   ],
+   "gatilhos": [
+    "alianca-instavel"
+   ],
+   "muda": [],
+   "fontes": [
+    "fandom-agent-aika"
+   ],
+   "arco": "arco-lagu",
+   "lugar": "base-hagen"
+  },
+  {
+   "id": "ev-delmo",
+   "titulo": "a Operação Delmo arma uma armadilha para estudar os golpes de Aika",
+   "ordem": 14,
+   "era": "era-salvagem",
+   "participantes": [
+    "aika",
+    "neena"
+   ],
+   "causas": [
+    "ev-gust"
+   ],
+   "gatilhos": [
+    "armadilha",
+    "projeto-secreto"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-agent-aika"
+   ],
+   "arco": "arco-lagu",
+   "lugar": "base-hagen"
+  },
+  {
+   "id": "ev-licenca",
+   "titulo": "em R-16, Aika, aos 16 anos, tira a licença C e anuncia os serviços com cartazes na escola",
+   "ordem": 20,
+   "era": "era-salvagem",
+   "participantes": [
+    "aika"
+   ],
+   "causas": [
+    "ev-terremotos"
+   ],
+   "gatilhos": [
+    "exame-ou-prova",
+    "sonho-de-ser-o-maior"
+   ],
+   "muda": [],
+   "fontes": [
+    "ann-aika-r16",
+    "wp-aika-r16"
+   ],
+   "arco": "arco-r16",
+   "lugar": "escola",
+   "cont": "r16"
+  },
+  {
+   "id": "ev-eri",
+   "titulo": "a presidente de classe Eri contrata Aika para pilotar o navio de salvagem dela",
+   "ordem": 21,
+   "era": "era-salvagem",
+   "participantes": [
+    "eri",
+    "aika"
+   ],
+   "causas": [
+    "ev-licenca"
+   ],
+   "gatilhos": [
+    "primeiro-parceiro",
+    "missao-recebida"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-agent-aika"
+   ],
+   "arco": "arco-r16",
+   "lugar": "navio-eri",
+   "cont": "r16"
+  },
+  {
+   "id": "ev-trio",
+   "titulo": "Aika, Eri e Karen formam um trio de amigas",
+   "ordem": 22,
+   "era": "era-salvagem",
+   "participantes": [
+    "aika",
+    "eri",
+    "karen"
+   ],
+   "causas": [
+    "ev-eri"
+   ],
+   "gatilhos": [
+    "grupo-formado"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-aika-r16"
+   ],
+   "arco": "arco-r16",
+   "lugar": "navio-eri",
+   "cont": "r16"
+  },
+  {
+   "id": "ev-karen",
+   "titulo": "perto do destino, Karen age como se lembrasse do lugar",
+   "ordem": 23,
+   "era": "era-salvagem",
+   "participantes": [
+    "karen",
+    "aika"
+   ],
+   "causas": [
+    "ev-trio"
+   ],
+   "gatilhos": [
+    "verdadeira-origem",
+    "misterio"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-aika-r16"
+   ],
+   "arco": "arco-r16",
+   "lugar": "ruinas",
+   "cont": "r16"
+  },
+  {
+   "id": "ev-zero",
+   "titulo": "em AIKa ZERO, Aika tem 19 anos",
+   "ordem": 24,
+   "era": "era-salvagem",
+   "participantes": [
+    "aika"
+   ],
+   "causas": [
+    "ev-karen"
+   ],
+   "gatilhos": [
+    "era-mudou"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-agent-aika"
+   ],
+   "arco": "arco-r16",
+   "lugar": "ruinas",
+   "cont": "r16"
+  }
+ ]
+}

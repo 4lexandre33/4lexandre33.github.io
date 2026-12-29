@@ -696,6 +696,10 @@ entidade
 - Fantasma, robô e dragão existem nos dados e nos testes, mas não aparecem no piloto, que só tem o universo Jujutsu.
 - Fome e sono das pessoas existem como atributos, mas o enredo ainda não os move.
 
+## v5.97.0 · Programa CE: a lista de 46 títulos
+
+36 franquias novas entraram na base, que chega a 147. A triagem está em docs/desenvolvimento/TRIAGEM_CE.md e o relatório em docs/desenvolvimento/RELATORIO_FINAL_CE.md.
+
 ## v5.96.0 · Terceira fonte nas franquias novas
 
 As 14 franquias novas da lista de 38 têm agora três ou mais fontes. Freezing chegou a 62 personagens, Noblesse ganhou o fim da história, e o anime de Black Cat e o de To Love-Ru de 2008 passaram a ser continuidades divergentes.

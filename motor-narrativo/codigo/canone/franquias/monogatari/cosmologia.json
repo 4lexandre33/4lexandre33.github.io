@@ -1,0 +1,66 @@
+{
+ "eras": [
+  {
+   "id": "era-antiga",
+   "nome": "A princesa amaldiçoada",
+   "ancora": "antes-da-obra",
+   "ordem": 1,
+   "descricao": "séculos atrás, Kiss-shot era uma princesa humana amaldiçoada antes de virar vampira",
+   "fontes": [
+    "tvtropes-monogatari",
+    "wp-monogatari-personagens"
+   ]
+  },
+  {
+   "id": "era-ferias",
+   "nome": "As férias de primavera e a Golden Week",
+   "ancora": "obra",
+   "ordem": 2,
+   "descricao": "Koyomi vira vampiro na primavera; na Golden Week, Tsubasa é possuída por um gato",
+   "fontes": [
+    "wp-monogatari-romances",
+    "tvtropes-monogatari"
+   ]
+  },
+  {
+   "id": "era-ensino",
+   "nome": "O último ano do colégio",
+   "ancora": "obra",
+   "ordem": 3,
+   "descricao": "Koyomi ajuda as garotas afetadas por aberrações até a formatura",
+   "fontes": [
+    "wp-monogatari",
+    "wp-monogatari-romances"
+   ]
+  }
+ ],
+ "planos": [
+  {
+   "id": "cidade",
+   "nome": "a cidade de Koyomi",
+   "descricao": "uma cidade comum do Japão cheia de aberrações",
+   "fontes": [
+    "wp-monogatari"
+   ]
+  },
+  {
+   "id": "inferno",
+   "nome": "o Inferno",
+   "descricao": "para onde Mayoi e Koyomi vão em Owarimonogatari",
+   "fontes": [
+    "wp-monogatari-romances"
+   ]
+  }
+ ],
+ "leis": [
+  {
+   "id": "lei-aberracao",
+   "nome": "as aberrações",
+   "descricao": "aberrações aparecem onde as pessoas acreditam nelas e respondem aos desejos e medos de quem atingem",
+   "fontes": [
+    "wp-monogatari",
+    "tvtropes-monogatari"
+   ]
+  }
+ ]
+}

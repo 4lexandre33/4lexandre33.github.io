@@ -1,0 +1,47 @@
+{
+ "eras": [
+  {
+   "id": "era-moderador",
+   "nome": "O Moderador",
+   "ancora": "antes-da-obra",
+   "ordem": 1,
+   "descricao": "o Moderador escolhe candidatas e as faz lutar até a morte por meio de mensageiros",
+   "fontes": [
+    "wp-kampfer",
+    "tvtropes-kampfer"
+   ]
+  },
+  {
+   "id": "era-seitetsu",
+   "nome": "As lutas de Seitetsu",
+   "ancora": "obra",
+   "ordem": 2,
+   "descricao": "Natsuru vira Kämpfer e entra na guerra entre Vermelhas e Azuis",
+   "fontes": [
+    "wp-kampfer",
+    "wp-kampfer-episodios"
+   ]
+  }
+ ],
+ "planos": [
+  {
+   "id": "japao",
+   "nome": "Japão de hoje",
+   "descricao": "a escola Seitetsu",
+   "fontes": [
+    "wp-kampfer"
+   ]
+  }
+ ],
+ "leis": [
+  {
+   "id": "lei-kampfer",
+   "nome": "as Kämpfer",
+   "descricao": "toda Kämpfer é mulher; as escolhidas ganham um bracelete e lutam contra as da outra cor",
+   "fontes": [
+    "wp-kampfer",
+    "tvtropes-kampfer"
+   ]
+  }
+ ]
+}

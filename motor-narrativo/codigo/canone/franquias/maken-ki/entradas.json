@@ -1,0 +1,41 @@
+{
+ "entradas": [
+  {
+   "id": "aluno-de-tenbi",
+   "nome": "ser um dos primeiros rapazes de Tenbi",
+   "modos": [
+    "insercao",
+    "reencarnacao"
+   ],
+   "quando": "ev-entrada",
+   "fontes": [
+    "wp-maken-ki"
+   ]
+  },
+  {
+   "id": "corpo-de-takeru",
+   "nome": "ser Takeru no primeiro dia",
+   "modos": [
+    "transmigracao"
+   ],
+   "quando": "ev-entrada",
+   "corpo": "takeru",
+   "fontes": [
+    "wp-maken-ki"
+   ]
+  },
+  {
+   "id": "membro-do-clube",
+   "nome": "entrar no clube Maken-ki",
+   "modos": [
+    "insercao",
+    "transmigracao"
+   ],
+   "quando": "ev-blood",
+   "corpo": "kengo",
+   "fontes": [
+    "wp-maken-ki"
+   ]
+  }
+ ]
+}

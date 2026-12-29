@@ -1,0 +1,86 @@
+{
+ "formato": 1,
+ "fontes": [
+  {
+   "id": "wp-eiyuu-kyoushitsu",
+   "titulo": "Classroom for Heroes — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Classroom_for_Heroes"
+  },
+  {
+   "id": "ann-eiyuu-kyoushitsu",
+   "titulo": "Classroom For Heroes (light novel) — Anime News Network",
+   "url": "https://www.animenewsnetwork.com/encyclopedia/manga.php?id=24761"
+  },
+  {
+   "id": "apple-tv-eiyuu-kyoushitsu",
+   "titulo": "Classroom for Heroes — Apple TV",
+   "url": "https://tv.apple.com/ca/show/hero-classroom/umc.cmc.2yfxy4qy52u9q615sqoat2egi"
+  },
+  {
+   "id": "fandom-eiyuu-kyoushitsu",
+   "titulo": "Eiyuu Kyoushitsu Wiki",
+   "url": "https://eiyuu-kyoushitsu.fandom.com/wiki/File:Heckert_GNU.svg"
+  }
+ ],
+ "obras": [
+  {
+   "id": "ln",
+   "titulo": "Eiyuu Kyoushitsu (light novels)",
+   "tipo": "light-novel",
+   "anos": "2015–",
+   "cont": "ln"
+  },
+  {
+   "id": "manga",
+   "titulo": "Eiyuu Kyoushitsu (mangás)",
+   "tipo": "manga",
+   "anos": "2015–",
+   "cont": "ln"
+  },
+  {
+   "id": "anime",
+   "titulo": "Classroom for Heroes (anime, 12 episódios)",
+   "tipo": "anime",
+   "anos": "2023",
+   "cont": "anime"
+  }
+ ],
+ "continuidades": [
+  {
+   "id": "ln",
+   "nome": "light novels e mangás",
+   "canonicidade": "principal"
+  },
+  {
+   "id": "anime",
+   "nome": "anime",
+   "canonicidade": "secundaria",
+   "semDivergenciaRegistrada": {
+    "fonte": "wp-eiyuu-kyoushitsu",
+    "nota": "adapta o começo das novels"
+   }
+  }
+ ],
+ "generos": [
+  "fantasia",
+  "comedia"
+ ],
+ "tags": [
+  "academia",
+  "heroi-aposentado"
+ ],
+ "id": "eiyuu-kyoushitsu",
+ "nome": "Eiyuu Kyoushitsu",
+ "criadores": [
+  "Shin Araki"
+ ],
+ "referencias": {
+  "arcos": [
+   "A chegada de Blade",
+   "Amigos e demônios"
+  ],
+  "fonte": "wp-eiyuu-kyoushitsu",
+  "personagensNomeados": 13,
+  "personagensNomeadosNota": "Wikipedia e Fandom"
+ }
+}

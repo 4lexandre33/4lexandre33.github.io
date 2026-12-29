@@ -1,0 +1,39 @@
+{
+ "arcos": [
+  {
+   "id": "arco-encontro",
+   "nome": "O encontro",
+   "ordem": 1,
+   "obra": "manga",
+   "eventos": [
+    "ev-sequestro",
+    "ev-aposta",
+    "ev-protecao",
+    "ev-ataque",
+    "ev-ui"
+   ],
+   "fontes": [
+    "thetvdb-killing-bites",
+    "tvtropes-killing-bites"
+   ]
+  },
+  {
+   "id": "arco-torneio",
+   "nome": "O torneio Killing Bites",
+   "ordem": 2,
+   "obra": "manga",
+   "eventos": [
+    "ev-torneio",
+    "ev-kaede",
+    "ev-kido",
+    "ev-despertar",
+    "ev-ordem",
+    "ev-bye"
+   ],
+   "fontes": [
+    "thetvdb-killing-bites",
+    "tvtropes-killing-bites"
+   ]
+  }
+ ]
+}

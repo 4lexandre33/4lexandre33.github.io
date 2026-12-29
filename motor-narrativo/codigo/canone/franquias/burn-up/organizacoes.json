@@ -1,0 +1,26 @@
+{
+ "organizacoes": [
+  {
+   "id": "warrior",
+   "nome": "Team Warrior",
+   "lideres": [
+    "maki"
+   ],
+   "fontes": [
+    "wp-burn-up-excess",
+    "ann-burn-up"
+   ]
+  },
+  {
+   "id": "policia",
+   "nome": "polícia de Neo-Tóquio",
+   "lideres": [
+    "maki"
+   ],
+   "fontes": [
+    "wp-burn-up-excess",
+    "ann-burn-up"
+   ]
+  }
+ ]
+}

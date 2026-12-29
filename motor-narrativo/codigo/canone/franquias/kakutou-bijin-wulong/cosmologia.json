@@ -1,0 +1,45 @@
+{
+ "eras": [
+  {
+   "id": "era-mao",
+   "nome": "O estilo Mao",
+   "ancora": "antes-da-obra",
+   "ordem": 1,
+   "descricao": "a família Mao guarda um estilo de arte marcial; Gangli foi aluno de Mao Hun",
+   "fontes": [
+    "wp-wulong"
+   ]
+  },
+  {
+   "id": "era-lan",
+   "nome": "Mao Lan",
+   "ancora": "obra",
+   "ordem": 2,
+   "descricao": "Mao Lan domina o estilo da família e enfrenta rivais",
+   "fontes": [
+    "ann-wulong",
+    "wp-wulong"
+   ]
+  }
+ ],
+ "planos": [
+  {
+   "id": "china",
+   "nome": "mundo de artes marciais",
+   "descricao": "escolas e templos de luta",
+   "fontes": [
+    "wp-wulong"
+   ]
+  }
+ ],
+ "leis": [
+  {
+   "id": "lei-estilo",
+   "nome": "o estilo Mao Juhe",
+   "descricao": "a família Mao tem um estilo próprio, com a técnica Fajing",
+   "fontes": [
+    "wp-wulong"
+   ]
+  }
+ ]
+}

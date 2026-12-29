@@ -1,0 +1,95 @@
+{
+ "regras": [
+  {
+   "id": "sobrenatural",
+   "resposta": "não: é uma comédia romântica escolar sem nada sobrenatural",
+   "fontes": [
+    "wp-ichigo-100"
+   ]
+  },
+  {
+   "id": "fonte-do-poder",
+   "resposta": "não há poderes; o que move a história são talentos como dirigir, escrever e cozinhar",
+   "fontes": [
+    "wp-ichigo-100"
+   ],
+   "sistemas": [
+    "cinema"
+   ]
+  },
+  {
+   "id": "aquisicao",
+   "resposta": "por estudo e prática: Aya vira romancista premiada e Junpei ganha um prêmio de cinema",
+   "fontes": [
+    "wp-ichigo-100"
+   ],
+   "sistemas": [
+    "cinema"
+   ]
+  },
+  {
+   "id": "custo",
+   "resposta": "as carreiras custam separações: Tsukasa vai a Paris e o grupo se espalha",
+   "fontes": [
+    "wp-ichigo-100"
+   ]
+  },
+  {
+   "id": "limites",
+   "resposta": "corpos e vidas comuns; nada fora do normal",
+   "fontes": [
+    "wp-ichigo-100"
+   ]
+  },
+  {
+   "id": "quem-pode",
+   "resposta": "qualquer pessoa com talento e esforço",
+   "fontes": [
+    "wp-ichigo-100"
+   ]
+  },
+  {
+   "id": "heranca",
+   "resposta": "não há poder herdado; Satsuki herda o restaurante de um parente",
+   "fontes": [
+    "wp-ichigo-100"
+   ]
+  },
+  {
+   "id": "tecnologia",
+   "resposta": "a de hoje: câmeras de vídeo e cinema amador",
+   "fontes": [
+    "wp-ichigo-100",
+    "wp-ichigo-100-capitulos"
+   ]
+  },
+  {
+   "id": "morte",
+   "resposta": "a fonte não descreve mortes",
+   "fontes": [
+    "wp-ichigo-100"
+   ]
+  },
+  {
+   "id": "tempo-e-dimensoes",
+   "resposta": "não há viagem no tempo nem outras dimensões",
+   "fontes": [
+    "wp-ichigo-100"
+   ]
+  },
+  {
+   "id": "divindades",
+   "resposta": "não há deuses",
+   "fontes": [
+    "wp-ichigo-100"
+   ]
+  },
+  {
+   "id": "especies",
+   "resposta": "só humanos; a fonte não registra outras espécies",
+   "fontes": [
+    "wp-ichigo-100"
+   ]
+  }
+ ]
+}

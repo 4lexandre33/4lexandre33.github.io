@@ -1,0 +1,109 @@
+{
+ "gatilhos": [
+  {
+   "id": "shokugeki-no-souma:duelo-de-cozinha",
+   "nivel": 3,
+   "universo": "shokugeki-no-souma",
+   "nome": "o duelo de cozinha",
+   "def": "uma disputa de escola se resolve num duelo de pratos com aposta alta",
+   "pais": [
+    "desafio-de-rival",
+    "duelo-decisivo"
+   ],
+   "exemplos": [
+    "ev-ikumi",
+    "ev-eizan"
+   ],
+   "fontes": [
+    "wp-food-wars-personagens"
+   ]
+  },
+  {
+   "id": "shokugeki-no-souma:escola-que-expulsa",
+   "nivel": 3,
+   "universo": "shokugeki-no-souma",
+   "nome": "a escola que expulsa",
+   "def": "a academia de elite elimina sem piedade quem não chega ao nível",
+   "pais": [
+    "exame-ou-prova",
+    "limite-atingido"
+   ],
+   "exemplos": [
+    "ev-acampamento"
+   ],
+   "fontes": [
+    "wp-food-wars-personagens"
+   ]
+  },
+  {
+   "id": "shokugeki-no-souma:diretor-tirano",
+   "nivel": 3,
+   "universo": "shokugeki-no-souma",
+   "nome": "o diretor tirano",
+   "def": "um novo diretor toma a escola, fecha os clubes e impõe um só jeito de fazer as coisas",
+   "pais": [
+    "golpe-de-estado",
+    "lei-injusta"
+   ],
+   "exemplos": [
+    "ev-azami"
+   ],
+   "fontes": [
+    "wp-food-wars-personagens"
+   ]
+  },
+  {
+   "id": "shokugeki-no-souma:rebeliao-dos-alunos",
+   "nivel": 3,
+   "universo": "shokugeki-no-souma",
+   "nome": "a rebelião dos alunos",
+   "def": "os alunos se unem a ex-alunos para derrubar o diretor num confronto decisivo",
+   "pais": [
+    "grande-guerra-final",
+    "grupo-formado"
+   ],
+   "exemplos": [
+    "ev-rebeldes"
+   ],
+   "fontes": [
+    "wp-food-wars-personagens"
+   ]
+  },
+  {
+   "id": "shokugeki-no-souma:filho-escondido",
+   "nivel": 3,
+   "universo": "shokugeki-no-souma",
+   "nome": "o filho escondido",
+   "def": "o rival misterioso se revela filho do antigo vilão",
+   "pais": [
+    "segredo-de-familia",
+    "identidade-do-vilao"
+   ],
+   "exemplos": [
+    "ev-noir",
+    "ev-dessert"
+   ],
+   "fontes": [
+    "wp-food-wars-personagens"
+   ]
+  },
+  {
+   "id": "shokugeki-no-souma:torneio-do-ano",
+   "nivel": 3,
+   "universo": "shokugeki-no-souma",
+   "nome": "o torneio do ano",
+   "def": "os calouros disputam um torneio eliminatório por fases",
+   "pais": [
+    "torneio",
+    "rival-mais-forte"
+   ],
+   "exemplos": [
+    "ev-preliminar",
+    "ev-final-outono"
+   ],
+   "fontes": [
+    "wp-food-wars-personagens"
+   ]
+  }
+ ]
+}

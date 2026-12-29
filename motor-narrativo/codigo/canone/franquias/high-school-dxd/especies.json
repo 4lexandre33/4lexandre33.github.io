@@ -1,0 +1,67 @@
+{
+ "especies": [
+  {
+   "id": "humano",
+   "nome": "humano",
+   "fontes": [
+    "wp-dxd-personagens"
+   ]
+  },
+  {
+   "id": "demonio",
+   "nome": "demônio",
+   "fontes": [
+    "wp-dxd-personagens"
+   ]
+  },
+  {
+   "id": "anjo",
+   "nome": "anjo",
+   "fontes": [
+    "wp-dxd-personagens"
+   ]
+  },
+  {
+   "id": "anjo-caido",
+   "nome": "anjo caído",
+   "fontes": [
+    "wp-dxd-personagens"
+   ]
+  },
+  {
+   "id": "dragao",
+   "nome": "dragão",
+   "fontes": [
+    "wp-dxd-personagens"
+   ]
+  },
+  {
+   "id": "nekomata",
+   "nome": "nekomata",
+   "fontes": [
+    "wp-dxd-personagens"
+   ]
+  },
+  {
+   "id": "vampiro",
+   "nome": "vampiro",
+   "fontes": [
+    "wp-dxd-personagens"
+   ]
+  },
+  {
+   "id": "valquiria",
+   "nome": "valquíria",
+   "fontes": [
+    "wp-dxd-personagens"
+   ]
+  },
+  {
+   "id": "deus",
+   "nome": "deus",
+   "fontes": [
+    "wp-dxd-personagens"
+   ]
+  }
+ ]
+}

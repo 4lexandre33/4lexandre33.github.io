@@ -1,0 +1,38 @@
+{
+ "arcos": [
+  {
+   "id": "arco-lagu",
+   "nome": "A Lagu e os Hagen",
+   "ordem": 1,
+   "obra": "ova",
+   "eventos": [
+    "ev-missao",
+    "ev-hagen",
+    "ev-captura",
+    "ev-gust",
+    "ev-delmo"
+   ],
+   "fontes": [
+    "wp-agent-aika",
+    "wp-aika-r16"
+   ]
+  },
+  {
+   "id": "arco-r16",
+   "nome": "R-16: a primeira missão",
+   "ordem": 2,
+   "obra": "ova",
+   "eventos": [
+    "ev-licenca",
+    "ev-eri",
+    "ev-trio",
+    "ev-karen",
+    "ev-zero"
+   ],
+   "fontes": [
+    "wp-agent-aika",
+    "wp-aika-r16"
+   ]
+  }
+ ]
+}

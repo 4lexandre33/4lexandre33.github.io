@@ -1,0 +1,27 @@
+{
+ "sistemas": [
+  {
+   "id": "cinema",
+   "nome": "cinema e ofícios",
+   "recurso": "talento",
+   "regras": [
+    "Junpei quer ser diretor de cinema",
+    "Aya escreve romances e roteiros",
+    "Tsukasa quer estudar confeitaria em Paris",
+    "Satsuki acaba dona de um restaurante"
+   ],
+   "limites": [
+    "não há poderes, só talento e esforço"
+   ],
+   "niveis": [
+    "diretor",
+    "roteirista",
+    "confeiteira",
+    "cozinheira"
+   ],
+   "fontes": [
+    "wp-ichigo-100"
+   ]
+  }
+ ]
+}

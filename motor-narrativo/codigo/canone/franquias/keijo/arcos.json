@@ -1,0 +1,38 @@
+{
+ "arcos": [
+  {
+   "id": "arco-escola",
+   "nome": "A escola de Setouchi",
+   "ordem": 1,
+   "obra": "manga",
+   "eventos": [
+    "ev-entrada",
+    "ev-amigas",
+    "ev-canhao",
+    "ev-exames-mio",
+    "ev-elite"
+   ],
+   "fontes": [
+    "wp-keijo",
+    "fandom-keijo"
+   ]
+  },
+  {
+   "id": "arco-guerra",
+   "nome": "A Guerra Leste-Oeste",
+   "ordem": 2,
+   "obra": "manga",
+   "eventos": [
+    "ev-guerra",
+    "ev-sayaka-pai",
+    "ev-segunda",
+    "ev-final",
+    "ev-pro"
+   ],
+   "fontes": [
+    "wp-keijo",
+    "fandom-keijo"
+   ]
+  }
+ ]
+}

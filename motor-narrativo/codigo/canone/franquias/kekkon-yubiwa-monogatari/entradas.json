@@ -1,0 +1,41 @@
+{
+ "entradas": [
+  {
+   "id": "colega-de-satou",
+   "nome": "ser colega de turma de Satou",
+   "modos": [
+    "insercao",
+    "reencarnacao"
+   ],
+   "quando": "ev-escola",
+   "fontes": [
+    "wp-kekkon-yubiwa"
+   ]
+  },
+  {
+   "id": "corpo-de-satou",
+   "nome": "ser Satou no dia em que Hime parte",
+   "modos": [
+    "transmigracao"
+   ],
+   "quando": "ev-partida",
+   "corpo": "satou",
+   "fontes": [
+    "wp-kekkon-yubiwa"
+   ]
+  },
+  {
+   "id": "cavaleiro-da-luz",
+   "nome": "ser cavaleiro do Reino da Luz",
+   "modos": [
+    "insercao",
+    "transmigracao"
+   ],
+   "quando": "ev-beijo",
+   "corpo": "marse",
+   "fontes": [
+    "wp-kekkon-yubiwa"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,74 @@
+{
+ "formato": 1,
+ "fontes": [
+  {
+   "id": "wp-hantsu-x-trash",
+   "titulo": "Hantsu × Trash — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Hantsu_%C3%97_Trash"
+  },
+  {
+   "id": "ann-hantsu-x-trash",
+   "titulo": "Hantsu x Trash (manga) — Anime News Network",
+   "url": "https://www.animenewsnetwork.com/encyclopedia/manga.php?id=17578"
+  },
+  {
+   "id": "mangaupdates-hantsu-x-trash",
+   "titulo": "Hantsu x Torasshu — MangaUpdates",
+   "url": "https://www.mangaupdates.com/series/ifqbtsv"
+  }
+ ],
+ "obras": [
+  {
+   "id": "manga",
+   "titulo": "Hantsu × Trash (mangá, 18 volumes)",
+   "tipo": "manga",
+   "anos": "2012–2020",
+   "cont": "manga"
+  },
+  {
+   "id": "oad",
+   "titulo": "Hantsu × Trash (OADs, 3 episódios)",
+   "tipo": "ova",
+   "anos": "2015–2016",
+   "cont": "oad"
+  }
+ ],
+ "continuidades": [
+  {
+   "id": "manga",
+   "nome": "mangá",
+   "canonicidade": "principal"
+  },
+  {
+   "id": "oad",
+   "nome": "OADs",
+   "canonicidade": "secundaria",
+   "semDivergenciaRegistrada": {
+    "fonte": "ann-hantsu-x-trash",
+    "nota": "episódios avulsos vendidos com o mangá"
+   }
+  }
+ ],
+ "generos": [
+  "comedia",
+  "esporte"
+ ],
+ "tags": [
+  "polo-aquatico",
+  "escolar",
+  "ecchi"
+ ],
+ "id": "hantsu-x-trash",
+ "nome": "Hantsu × Trash",
+ "criadores": [
+  "Hiyoko Kobayashi"
+ ],
+ "referencias": {
+  "arcos": [
+   "O clube de polo aquático"
+  ],
+  "fonte": "wp-hantsu-x-trash",
+  "personagensNomeados": 4,
+  "personagensNomeadosNota": "personagens com nome na Wikipedia"
+ }
+}

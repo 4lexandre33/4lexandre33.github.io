@@ -1,0 +1,41 @@
+{
+ "entradas": [
+  {
+   "id": "colega-de-turma",
+   "nome": "ser colega de turma de Junichi",
+   "modos": [
+    "insercao",
+    "reencarnacao"
+   ],
+   "quando": "ev-castigo",
+   "fontes": [
+    "wp-hajimete-no-gal"
+   ]
+  },
+  {
+   "id": "corpo-de-junichi",
+   "nome": "ser Junichi no dia da declaração",
+   "modos": [
+    "transmigracao"
+   ],
+   "quando": "ev-castigo",
+   "corpo": "junichi",
+   "fontes": [
+    "wp-hajimete-no-gal"
+   ]
+  },
+  {
+   "id": "amigo-de-junichi",
+   "nome": "ser um dos amigos de Junichi",
+   "modos": [
+    "insercao",
+    "transmigracao"
+   ],
+   "quando": "ev-castigo",
+   "corpo": "minoru",
+   "fontes": [
+    "wp-hajimete-no-gal"
+   ]
+  }
+ ]
+}

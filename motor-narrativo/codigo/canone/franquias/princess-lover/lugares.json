@@ -1,0 +1,44 @@
+{
+ "lugares": [
+  {
+   "id": "shuuhou",
+   "nome": "a Academia Shuuhou",
+   "fontes": [
+    "wp-princess-lover",
+    "tvmaze-princess-lover"
+   ]
+  },
+  {
+   "id": "arima-hills",
+   "nome": "Arima Hills",
+   "fontes": [
+    "wp-princess-lover",
+    "tvmaze-princess-lover"
+   ]
+  },
+  {
+   "id": "mansao",
+   "nome": "a mansão Arima",
+   "fontes": [
+    "wp-princess-lover",
+    "tvmaze-princess-lover"
+   ]
+  },
+  {
+   "id": "baile",
+   "nome": "o baile do Clube Social",
+   "fontes": [
+    "wp-princess-lover",
+    "tvmaze-princess-lover"
+   ]
+  },
+  {
+   "id": "trem",
+   "nome": "o trem",
+   "fontes": [
+    "wp-princess-lover",
+    "tvmaze-princess-lover"
+   ]
+  }
+ ]
+}

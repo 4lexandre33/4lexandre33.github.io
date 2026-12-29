@@ -1,0 +1,254 @@
+{
+ "personagens": [
+  {
+   "id": "blade",
+   "nome": "Blade",
+   "papel": "protagonista",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "amigos"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "força de herói",
+     "sistema": "herois"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-eiyuu-kyoushitsu",
+    "ann-eiyuu-kyoushitsu"
+   ],
+   "tracos": [
+    "antigo herói que venceu o Lorde Demônio e ficou perto da morte",
+    "quer fazer amigos e viver uma vida comum"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "arnest",
+   "nome": "Arnest Flaming",
+   "papel": "protagonista",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "flaming"
+    },
+    {
+     "org": "rosewood-o"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "espada de fogo",
+     "sistema": "herois"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-eiyuu-kyoushitsu",
+    "ann-eiyuu-kyoushitsu",
+    "fandom-eiyuu-kyoushitsu"
+   ],
+   "tracos": [
+    "melhor aluna, a \"Imperatriz das Chamas\"",
+    "o rei pede que ela guie Blade"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "sophie",
+   "nome": "Sophie",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "amigos"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-eiyuu-kyoushitsu"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "claire",
+   "nome": "Claire",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "amigos"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-eiyuu-kyoushitsu"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "yessica",
+   "nome": "Yessica",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "amigos"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-eiyuu-kyoushitsu"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "maria",
+   "nome": "Maria (Mao)",
+   "papel": "aliada",
+   "especie": "demonio",
+   "afiliacoes": [
+    {
+     "org": "amigos"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-eiyuu-kyoushitsu"
+   ],
+   "tracos": [
+    "a filha do Lorde Demônio"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "iona",
+   "nome": "Iona",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "amigos"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-eiyuu-kyoushitsu"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "clay",
+   "nome": "Clay",
+   "papel": "aliado",
+   "especie": "dragao",
+   "afiliacoes": [
+    {
+     "org": "amigos"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-eiyuu-kyoushitsu"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "kassim",
+   "nome": "Kassim",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "amigos"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-eiyuu-kyoushitsu"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "cuchulainn",
+   "nome": "Cú Chulainn",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "rosewood-o"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-eiyuu-kyoushitsu"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "gilgamesh",
+   "nome": "Rei Gilgamesh",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "rosewood-o"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-eiyuu-kyoushitsu",
+    "ann-eiyuu-kyoushitsu"
+   ],
+   "tracos": [
+    "o rei que pede a Arnest que cuide de Blade"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "dione",
+   "nome": "Dione",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "apple-tv-eiyuu-kyoushitsu"
+   ],
+   "tracos": [
+    "antiga companheira de Blade"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "asmodeus",
+   "nome": "Asmodeus",
+   "papel": "vilão",
+   "especie": "demonio",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "fandom-eiyuu-kyoushitsu"
+   ],
+   "tracos": [
+    "demônio vencido por Arnest"
+   ],
+   "genero": "m"
+  }
+ ]
+}

@@ -1,0 +1,59 @@
+{
+ "arcos": [
+  {
+   "id": "arco-irmas",
+   "nome": "As novas irmãs",
+   "ordem": 1,
+   "obra": "ln",
+   "eventos": [
+    "ev-irmas",
+    "ev-contrato",
+    "ev-expulsa",
+    "ev-escola",
+    "ev-yuki",
+    "ev-takashi"
+   ],
+   "fontes": [
+    "wp-shinmai-maou",
+    "wp-shinmai-episodios",
+    "tvtropes-shinmai-maou"
+   ]
+  },
+  {
+   "id": "arco-zolgia",
+   "nome": "Zolgia e Zest",
+   "ordem": 2,
+   "obra": "ln",
+   "eventos": [
+    "ev-nonaka",
+    "ev-maria-trai",
+    "ev-barreira",
+    "ev-zest",
+    "ev-zolgia-cai"
+   ],
+   "fontes": [
+    "wp-shinmai-maou",
+    "wp-shinmai-episodios",
+    "tvtropes-shinmai-maou"
+   ]
+  },
+  {
+   "id": "arco-torneio",
+   "nome": "O torneio no Reino Demoníaco",
+   "ordem": 3,
+   "obra": "ln",
+   "eventos": [
+    "ev-torneio",
+    "ev-faccoes",
+    "ev-leohart",
+    "ev-casamento",
+    "ev-jin"
+   ],
+   "fontes": [
+    "wp-shinmai-maou",
+    "wp-shinmai-episodios",
+    "tvtropes-shinmai-maou"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,21 @@
+{
+ "especies": [
+  {
+   "id": "humano",
+   "nome": "humano",
+   "fontes": [
+    "wp-killing-bites",
+    "thetvdb-killing-bites"
+   ]
+  },
+  {
+   "id": "brute",
+   "nome": "Brute",
+   "descricao": "híbrido de humano e animal",
+   "fontes": [
+    "wp-killing-bites",
+    "thetvdb-killing-bites"
+   ]
+  }
+ ]
+}

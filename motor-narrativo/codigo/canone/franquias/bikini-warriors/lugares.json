@@ -1,0 +1,44 @@
+{
+ "lugares": [
+  {
+   "id": "loja",
+   "nome": "a loja de itens",
+   "fontes": [
+    "ann-bikini-warriors",
+    "wp-bikini-warriors"
+   ]
+  },
+  {
+   "id": "masmorra",
+   "nome": "a masmorra",
+   "fontes": [
+    "ann-bikini-warriors",
+    "wp-bikini-warriors"
+   ]
+  },
+  {
+   "id": "castelo",
+   "nome": "o castelo do rei",
+   "fontes": [
+    "ann-bikini-warriors",
+    "wp-bikini-warriors"
+   ]
+  },
+  {
+   "id": "covil",
+   "nome": "o covil do Rei Demônio",
+   "fontes": [
+    "ann-bikini-warriors",
+    "wp-bikini-warriors"
+   ]
+  },
+  {
+   "id": "taverna",
+   "nome": "a taverna onde procuram membros",
+   "fontes": [
+    "ann-bikini-warriors",
+    "wp-bikini-warriors"
+   ]
+  }
+ ]
+}

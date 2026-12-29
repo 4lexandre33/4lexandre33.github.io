@@ -1,0 +1,94 @@
+{
+ "regras": [
+  {
+   "id": "sobrenatural",
+   "resposta": "sim: braceletes mágicos, mensageiros de pelúcia e transformação",
+   "fontes": [
+    "wp-kampfer",
+    "mangaupdates-kampfer"
+   ]
+  },
+  {
+   "id": "fonte-do-poder",
+   "resposta": "o bracelete dado pelo Moderador, que transforma e dá um tipo de poder",
+   "fontes": [
+    "wp-kampfer",
+    "tvtropes-kampfer"
+   ],
+   "sistemas": [
+    "kampfer-sistema"
+   ]
+  },
+  {
+   "id": "aquisicao",
+   "resposta": "ser escolhida pelo Moderador",
+   "fontes": [
+    "wp-kampfer"
+   ]
+  },
+  {
+   "id": "custo",
+   "resposta": "as Kämpfer devem lutar até a morte, segundo os mensageiros; muitas garotas morreram, segundo o TV Tropes",
+   "fontes": [
+    "tvtropes-kampfer"
+   ]
+  },
+  {
+   "id": "limites",
+   "resposta": "toda Kämpfer é mulher, por isso Natsuru vira garota ao se transformar",
+   "fontes": [
+    "wp-kampfer"
+   ]
+  },
+  {
+   "id": "quem-pode",
+   "resposta": "as escolhidas pelo Moderador",
+   "fontes": [
+    "wp-kampfer"
+   ]
+  },
+  {
+   "id": "heranca",
+   "resposta": "não há herança",
+   "fontes": [
+    "wp-kampfer"
+   ]
+  },
+  {
+   "id": "tecnologia",
+   "resposta": "a do Japão de hoje",
+   "fontes": [
+    "wp-kampfer"
+   ]
+  },
+  {
+   "id": "morte",
+   "resposta": "definitiva, sem volta registrada",
+   "fontes": [
+    "tvtropes-kampfer"
+   ]
+  },
+  {
+   "id": "tempo-e-dimensoes",
+   "resposta": "não há viagem no tempo nem outras dimensões",
+   "fontes": [
+    "wp-kampfer"
+   ]
+  },
+  {
+   "id": "divindades",
+   "resposta": "não há deuses registrados; o leão mensageiro revela o motivo das lutas",
+   "fontes": [
+    "wp-kampfer"
+   ]
+  },
+  {
+   "id": "especies",
+   "resposta": "humanos e mensageiros de pelúcia",
+   "fontes": [
+    "wp-kampfer",
+    "mangaupdates-kampfer"
+   ]
+  }
+ ]
+}

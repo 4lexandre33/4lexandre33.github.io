@@ -1,0 +1,65 @@
+{
+ "eras": [
+  {
+   "id": "era-japao",
+   "nome": "O Japão antes da Guerra do Abandono",
+   "ancora": "antes-da-obra",
+   "ordem": 1,
+   "descricao": "300 anos antes, no Japão, jovens de uma escola militar experimental viram os Ases da Guerra do Abandono",
+   "fontes": [
+    "anibase-plunderer",
+    "wp-plunderer-episodios"
+   ]
+  },
+  {
+   "id": "era-alcia",
+   "nome": "Alcia, ano 305",
+   "ancora": "obra",
+   "ordem": 2,
+   "descricao": "no ano 305 do calendário de Alcia, cada pessoa tem um Count no corpo",
+   "fontes": [
+    "ann-plunderer",
+    "wp-plunderer"
+   ]
+  }
+ ],
+ "planos": [
+  {
+   "id": "alcia",
+   "nome": "Alcia",
+   "descricao": "o mundo dos Counts",
+   "fontes": [
+    "wp-plunderer"
+   ]
+  },
+  {
+   "id": "abismo",
+   "nome": "o Abismo",
+   "descricao": "para onde vai quem chega a Count zero",
+   "fontes": [
+    "wp-plunderer",
+    "wp-plunderer-episodios"
+   ]
+  },
+  {
+   "id": "japao",
+   "nome": "o Japão de 300 anos atrás",
+   "descricao": "com tecnologia muito superior à de Alcia",
+   "fontes": [
+    "wp-plunderer-episodios",
+    "anibase-plunderer"
+   ]
+  }
+ ],
+ "leis": [
+  {
+   "id": "lei-count",
+   "nome": "o Count",
+   "descricao": "todo habitante de Alcia tem um número no corpo; Count mais alto dá mais autoridade, e quem chega a zero é puxado para o Abismo",
+   "fontes": [
+    "wp-plunderer-episodios",
+    "wp-plunderer"
+   ]
+  }
+ ]
+}

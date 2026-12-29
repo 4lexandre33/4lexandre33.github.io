@@ -1,0 +1,103 @@
+{
+ "regras": [
+  {
+   "id": "sobrenatural",
+   "resposta": "sim: há magia, artefatos que criam monstros e universos paralelos",
+   "fontes": [
+    "wp-nanoha"
+   ]
+  },
+  {
+   "id": "fonte-do-poder",
+   "resposta": "a magia dos magos, lançada por Devices, a magia belkana antiga e artefatos como as Jewel Seeds e o Livro das Trevas",
+   "fontes": [
+    "wp-nanoha",
+    "wp-nanoha-franquia"
+   ],
+   "sistemas": [
+    "magia-midchilda"
+   ]
+  },
+  {
+   "id": "aquisicao",
+   "resposta": "por aptidão e treino: Nanoha mostra forte aptidão e aprende com Yūno; os Wolkenritter enchem o Livro roubando núcleos de linker",
+   "fontes": [
+    "wp-nanoha",
+    "wp-nanoha-personagens"
+   ],
+   "sistemas": [
+    "magia-midchilda"
+   ]
+  },
+  {
+   "id": "custo",
+   "resposta": "o Livro das Trevas devora aos poucos a alma de Hayate; acabar com ele custa o sacrifício de Reinforce",
+   "fontes": [
+    "tvtropes-nanoha"
+   ]
+  },
+  {
+   "id": "limites",
+   "resposta": "o Bureau põe limitadores de poder em Nanoha, Fate e Hayate; a Saint's Cradle precisa de Vivio, clone da Rainha Santa, como chave",
+   "fontes": [
+    "tvtropes-nanoha",
+    "fandom-nanoha"
+   ]
+  },
+  {
+   "id": "quem-pode",
+   "resposta": "magos com núcleo de linker, cavaleiros belkanos, familiares e ciborgues de combate",
+   "fontes": [
+    "wp-nanoha-personagens",
+    "fandom-nanoha"
+   ]
+  },
+  {
+   "id": "heranca",
+   "resposta": "Vivio é clone da Rainha Santa Olivie; Fate recebeu as memórias de Alicia",
+   "fontes": [
+    "wp-nanoha",
+    "fandom-nanoha"
+   ]
+  },
+  {
+   "id": "tecnologia",
+   "resposta": "muito alta em Midchilda: naves dimensionais, Devices inteligentes, ciborgues e drones",
+   "fontes": [
+    "wp-nanoha",
+    "fandom-nanoha"
+   ]
+  },
+  {
+   "id": "morte",
+   "resposta": "em geral definitiva; Alicia está morta e Reinforce se sacrifica",
+   "fontes": [
+    "wp-nanoha",
+    "tvtropes-nanoha"
+   ]
+  },
+  {
+   "id": "tempo-e-dimensoes",
+   "resposta": "há universos paralelos e saltos dimensionais, como o de Precia rumo a Al Hazard",
+   "fontes": [
+    "wp-nanoha"
+   ]
+  },
+  {
+   "id": "divindades",
+   "resposta": "não há deuses; a Igreja Santa venera os Reis Santos da Antiga Belka",
+   "fontes": [
+    "tvtropes-nanoha",
+    "fandom-nanoha"
+   ]
+  },
+  {
+   "id": "especies",
+   "resposta": "humanos, familiares, programas do Livro das Trevas, clones e ciborgues de combate",
+   "fontes": [
+    "wp-nanoha",
+    "fandom-nanoha"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,118 @@
+{
+ "formato": 1,
+ "fontes": [
+  {
+   "id": "wp-ikkitousen",
+   "titulo": "Ikki Tousen — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Ikki_Tousen"
+  },
+  {
+   "id": "wp-ikkitousen-personagens",
+   "titulo": "List of Ikki Tousen characters — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/List_of_Ikki_Tousen_characters"
+  },
+  {
+   "id": "wp-ikkitousen-capitulos",
+   "titulo": "List of Ikki Tousen chapters — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/List_of_Ikki_Tousen_chapters"
+  },
+  {
+   "id": "tvtropes-ikkitousen",
+   "titulo": "Ikkitousen — TV Tropes",
+   "url": "https://tvtropes.org/pmwiki/pmwiki.php/Anime/Ikkitousen"
+  },
+  {
+   "id": "fandom-ikkitousen",
+   "titulo": "Ikkitousen Wiki (Hakufu Sonsaku, Sonken)",
+   "url": "https://ikkitousen.fandom.com/wiki/Hakufu_Sonsaku"
+  }
+ ],
+ "obras": [
+  {
+   "id": "manga",
+   "titulo": "Ikkitousen (mangá, 24 volumes)",
+   "tipo": "manga",
+   "anos": "2000–2014",
+   "cont": "manga"
+  },
+  {
+   "id": "shin",
+   "titulo": "Shin Ikkitousen (mangá)",
+   "tipo": "manga",
+   "anos": "2015–",
+   "cont": "manga"
+  },
+  {
+   "id": "anime",
+   "titulo": "Ikki Tousen e Dragon Destiny (anime)",
+   "tipo": "anime",
+   "anos": "2003–2007",
+   "cont": "anime"
+  },
+  {
+   "id": "guardians",
+   "titulo": "Great Guardians e Xtreme Xecutor (anime)",
+   "tipo": "anime",
+   "anos": "2008–2010",
+   "cont": "anime-original"
+  },
+  {
+   "id": "wolves",
+   "titulo": "Western Wolves (OVA)",
+   "tipo": "ova",
+   "anos": "2019",
+   "cont": "anime-original"
+  }
+ ],
+ "continuidades": [
+  {
+   "id": "manga",
+   "nome": "mangá",
+   "canonicidade": "principal"
+  },
+  {
+   "id": "anime",
+   "nome": "anime das duas primeiras temporadas",
+   "canonicidade": "secundaria",
+   "semDivergenciaRegistrada": {
+    "fonte": "tvtropes-ikkitousen",
+    "nota": "o mangá é mais lento e sério que o anime"
+   }
+  },
+  {
+   "id": "anime-original",
+   "nome": "Great Guardians em diante",
+   "canonicidade": "divergente",
+   "divergeDe": "manga",
+   "eventos": [
+    "ev-guardians",
+    "ev-totaku-posse"
+   ],
+   "nota": "enredo próprio com personagens novas"
+  }
+ ],
+ "generos": [
+  "acao",
+  "artes-marciais"
+ ],
+ "tags": [
+  "tres-reinos",
+  "escolas",
+  "ecchi"
+ ],
+ "id": "ikkitousen",
+ "nome": "Ikkitousen",
+ "criadores": [
+  "Yuji Shiozaki"
+ ],
+ "referencias": {
+  "arcos": [
+   "Hakufu em Nanyo",
+   "Rumo a Chibi",
+   "Kansai e Shin Ikkitousen"
+  ],
+  "fonte": "wp-ikkitousen-personagens",
+  "personagensNomeados": 27,
+  "personagensNomeadosNota": "Wikipedia, TV Tropes e Fandom"
+ }
+}

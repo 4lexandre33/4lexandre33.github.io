@@ -1,0 +1,39 @@
+{
+ "arcos": [
+  {
+   "id": "arco-casamento",
+   "nome": "O casamento com Hime",
+   "ordem": 1,
+   "obra": "manga",
+   "eventos": [
+    "ev-partida",
+    "ev-beijo",
+    "ev-cavaleiro",
+    "ev-fuga",
+    "ev-ciume"
+   ],
+   "fontes": [
+    "wp-kekkon-yubiwa",
+    "tvtropes-kekkon-yubiwa"
+   ]
+  },
+  {
+   "id": "arco-abismo",
+   "nome": "As princesas e o Rei do Abismo",
+   "ordem": 2,
+   "obra": "manga",
+   "eventos": [
+    "ev-smaragdi",
+    "ev-cinco",
+    "ev-explosao",
+    "ev-portal",
+    "ev-escola",
+    "ev-final-anime"
+   ],
+   "fontes": [
+    "wp-kekkon-yubiwa",
+    "tvtropes-kekkon-yubiwa"
+   ]
+  }
+ ]
+}

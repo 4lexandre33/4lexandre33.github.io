@@ -1,0 +1,57 @@
+{
+ "eras": [
+  {
+   "id": "era-kisaragi",
+   "nome": "O invento do Dr. Kisaragi",
+   "ancora": "antes-da-obra",
+   "ordem": 1,
+   "descricao": "o Dr. Kisaragi cria a androide Honey com o Fixador de Elementos do Ar, que a deixa se transformar",
+   "fontes": [
+    "wp-cutie-honey-universe",
+    "fandom-go-nagai-cutie-honey"
+   ]
+  },
+  {
+   "id": "era-panther",
+   "nome": "A guerra contra a Panther Claw",
+   "ancora": "obra",
+   "ordem": 2,
+   "descricao": "a Panther Claw mata o Dr. Kisaragi para roubar o invento, e Honey luta para vingá-lo",
+   "fontes": [
+    "fandom-go-nagai-cutie-honey",
+    "wp-cutie-honey-filme"
+   ]
+  },
+  {
+   "id": "era-nova",
+   "nome": "Cidade de Light",
+   "ancora": "obra",
+   "ordem": 3,
+   "descricao": "em New Cutie Honey, Honey vive como secretária do prefeito Light numa cidade tomada pelo crime",
+   "fontes": [
+    "wp-new-cutie-honey"
+   ]
+  }
+ ],
+ "planos": [
+  {
+   "id": "japao",
+   "nome": "Japão",
+   "descricao": "onde Honey luta contra a Panther Claw",
+   "fontes": [
+    "wp-cutie-honey"
+   ]
+  }
+ ],
+ "leis": [
+  {
+   "id": "lei-fixador",
+   "nome": "o Fixador de Elementos do Ar",
+   "descricao": "o aparelho no corpo de Honey junta elementos do ar e lhe dá outras formas, como Cutie Honey",
+   "fontes": [
+    "wp-cutie-honey-universe",
+    "wp-cutie-honey"
+   ]
+  }
+ ]
+}

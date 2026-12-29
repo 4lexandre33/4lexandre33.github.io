@@ -1,0 +1,48 @@
+{
+ "organizacoes": [
+  {
+   "id": "vance",
+   "nome": "família Vance",
+   "lideres": [
+    "conde-vance"
+   ],
+   "fontes": [
+    "wp-queens-blade-personagens",
+    "tvtropes-queens-blade"
+   ]
+  },
+  {
+   "id": "bruxa-o",
+   "nome": "servas da Bruxa do Pântano",
+   "lideres": [
+    "bruxa"
+   ],
+   "fontes": [
+    "wp-queens-blade-personagens",
+    "tvtropes-queens-blade"
+   ]
+  },
+  {
+   "id": "conselho-elfo",
+   "nome": "Conselho Élfico",
+   "lideres": [
+    "alleyne"
+   ],
+   "fontes": [
+    "wp-queens-blade-personagens",
+    "tvtropes-queens-blade"
+   ]
+  },
+  {
+   "id": "sacerdotisas",
+   "nome": "sacerdotisas guerreiras de Hinomoto",
+   "lideres": [
+    "tomoe"
+   ],
+   "fontes": [
+    "wp-queens-blade-personagens",
+    "tvtropes-queens-blade"
+   ]
+  }
+ ]
+}

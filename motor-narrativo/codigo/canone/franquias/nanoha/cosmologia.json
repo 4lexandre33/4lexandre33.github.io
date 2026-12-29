@@ -1,0 +1,84 @@
+{
+ "eras": [
+  {
+   "id": "era-belka",
+   "nome": "A Antiga Belka",
+   "ancora": "antes-da-obra",
+   "ordem": 1,
+   "descricao": "na Antiga Belka reinavam os Reis Santos; a nave Saint's Cradle era a residência deles, e o Livro das Trevas já existia",
+   "fontes": [
+    "fandom-nanoha",
+    "tvtropes-nanoha"
+   ]
+  },
+  {
+   "id": "era-jewel",
+   "nome": "O incidente das Jewel Seeds",
+   "ancora": "obra",
+   "ordem": 2,
+   "descricao": "Nanoha, de nove anos, ganha uma varinha e junta as Jewel Seeds",
+   "fontes": [
+    "wp-nanoha"
+   ]
+  },
+  {
+   "id": "era-livro",
+   "nome": "O incidente do Livro das Trevas",
+   "ancora": "obra",
+   "ordem": 3,
+   "descricao": "seis meses depois, os cavaleiros belkanos enchem o Livro das Trevas para salvar a mestra, Hayate",
+   "fontes": [
+    "wp-nanoha",
+    "fandom-nanoha"
+   ]
+  },
+  {
+   "id": "era-js",
+   "nome": "O incidente Jail Scaglietti",
+   "ancora": "obra",
+   "ordem": 4,
+   "descricao": "dez anos depois, a Riot Force 6 enfrenta Jail Scaglietti em Midchilda",
+   "fontes": [
+    "wp-nanoha-franquia",
+    "tvtropes-nanoha"
+   ]
+  }
+ ],
+ "planos": [
+  {
+   "id": "terra",
+   "nome": "Terra",
+   "descricao": "Uminari, onde Nanoha mora",
+   "fontes": [
+    "wp-nanoha"
+   ]
+  },
+  {
+   "id": "midchilda",
+   "nome": "Midchilda",
+   "descricao": "um universo paralelo, terra natal de Yūno e sede do Bureau",
+   "fontes": [
+    "wp-nanoha"
+   ]
+  },
+  {
+   "id": "al-hazard",
+   "nome": "Al Hazard",
+   "descricao": "o destino lendário que Precia busca",
+   "fontes": [
+    "wp-nanoha"
+   ]
+  }
+ ],
+ "leis": [
+  {
+   "id": "lei-tsab",
+   "nome": "o Bureau",
+   "descricao": "o Bureau de Administração do Espaço-Tempo é uma polícia interdimensional que recolhe artefatos perigosos chamados Lost Logia",
+   "fontes": [
+    "wp-nanoha",
+    "wp-nanoha-franquia"
+   ]
+  }
+ ]
+}

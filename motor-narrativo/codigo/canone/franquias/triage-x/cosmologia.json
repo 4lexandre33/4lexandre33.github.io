@@ -1,0 +1,47 @@
+{
+ "eras": [
+  {
+   "id": "era-transplante",
+   "nome": "O transplante de Arashi",
+   "ancora": "antes-da-obra",
+   "ordem": 1,
+   "descricao": "menino, Arashi se sacrificou para salvar o melhor amigo, Ryuu Mochizuki, e recebeu um transplante de órgãos",
+   "fontes": [
+    "tvtropes-triage-x",
+    "wp-triage-x"
+   ]
+  },
+  {
+   "id": "era-black-label",
+   "nome": "A Black Label",
+   "ancora": "obra",
+   "ordem": 2,
+   "descricao": "por trás do Hospital Geral Mochizuki age a organização justiceira Black Label",
+   "fontes": [
+    "wp-triage-x",
+    "ann-triage-x"
+   ]
+  }
+ ],
+ "planos": [
+  {
+   "id": "tobioka",
+   "nome": "Tobioka",
+   "descricao": "a cidade da história",
+   "fontes": [
+    "wp-triage-x"
+   ]
+  }
+ ],
+ "leis": [
+  {
+   "id": "lei-triagem",
+   "nome": "a triagem",
+   "descricao": "a Black Label elimina criminosos que a justiça não alcança, tratando-os como o \"câncer\" da sociedade",
+   "fontes": [
+    "ann-triage-x",
+    "wp-triage-x"
+   ]
+  }
+ ]
+}

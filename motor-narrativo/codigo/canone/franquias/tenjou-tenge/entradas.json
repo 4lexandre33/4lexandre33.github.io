@@ -1,0 +1,41 @@
+{
+ "entradas": [
+  {
+   "id": "novato-da-toudou",
+   "nome": "ser novato na Academia Toudou",
+   "modos": [
+    "insercao",
+    "reencarnacao"
+   ],
+   "quando": "ev-chegada",
+   "fontes": [
+    "wp-tenjou-tenge-personagens"
+   ]
+  },
+  {
+   "id": "corpo-de-souichiro",
+   "nome": "ser Souichiro no primeiro dia",
+   "modos": [
+    "transmigracao"
+   ],
+   "quando": "ev-chegada",
+   "corpo": "souichiro",
+   "fontes": [
+    "wp-tenjou-tenge-personagens"
+   ]
+  },
+  {
+   "id": "membro-do-juken",
+   "nome": "entrar no Juken Club",
+   "modos": [
+    "insercao",
+    "transmigracao"
+   ],
+   "quando": "ev-entram",
+   "corpo": "bob",
+   "fontes": [
+    "wp-tenjou-tenge-personagens"
+   ]
+  }
+ ]
+}

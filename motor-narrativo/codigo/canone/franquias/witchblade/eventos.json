@@ -1,0 +1,442 @@
+{
+ "eventos": [
+  {
+   "id": "ev-catastrofe",
+   "titulo": "uma catástrofe destrói Tóquio; Masane é achada no marco zero com um bebê, uma joia no pulso e sem memória",
+   "ordem": 1,
+   "era": "era-terremoto",
+   "participantes": [
+    "masane",
+    "rihoko"
+   ],
+   "causas": [],
+   "gatilhos": [
+    "desastre-natural",
+    "perda-de-memoria"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-witchblade-2006",
+    "tvtropes-witchblade-anime"
+   ],
+   "lugar": "marco-zero"
+  },
+  {
+   "id": "ev-volta",
+   "titulo": "seis anos depois, Masane volta a Tóquio com Rihoko, que acredita ser sua filha",
+   "ordem": 10,
+   "era": "era-retorno",
+   "participantes": [
+    "masane",
+    "rihoko"
+   ],
+   "causas": [
+    "ev-catastrofe"
+   ],
+   "gatilhos": [
+    "volta-para-casa",
+    "crianca-sob-cuidado"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-witchblade-2006"
+   ],
+   "arco": "arco-despertar",
+   "lugar": "toquio"
+  },
+  {
+   "id": "ev-presa",
+   "titulo": "Masane é presa por resistir à NSWF, que quer separá-la de Rihoko; um monstro a ataca na cela e desperta a Witchblade",
+   "ordem": 11,
+   "era": "era-retorno",
+   "participantes": [
+    "masane"
+   ],
+   "causas": [
+    "ev-volta"
+   ],
+   "gatilhos": [
+    "prisao",
+    "despertar-de-poder"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-witchblade-2006"
+   ],
+   "arco": "arco-despertar",
+   "lugar": "prisao"
+  },
+  {
+   "id": "ev-cobaia",
+   "titulo": "a NSWF captura Masane como cobaia; Rihoko foge para achá-la, e Masane é obrigada a lutar contra uma I-Weapon",
+   "ordem": 12,
+   "era": "era-retorno",
+   "participantes": [
+    "masane",
+    "rihoko"
+   ],
+   "causas": [
+    "ev-presa"
+   ],
+   "gatilhos": [
+    "membro-capturado",
+    "projeto-secreto"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-witchblade-2006"
+   ],
+   "arco": "arco-despertar",
+   "lugar": "nswf-sede"
+  },
+  {
+   "id": "ev-takayama",
+   "titulo": "Takayama, da Douji, oferece trabalho a Masane, que só quer reencontrar Rihoko",
+   "ordem": 13,
+   "era": "era-retorno",
+   "participantes": [
+    "takayama",
+    "masane"
+   ],
+   "causas": [
+    "ev-cobaia"
+   ],
+   "gatilhos": [
+    "proposta-de-alianca",
+    "missao-recebida"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-witchblade-2006"
+   ],
+   "arco": "arco-despertar",
+   "lugar": "douji-sede"
+  },
+  {
+   "id": "ev-excons",
+   "titulo": "Masane enfrenta Cloneblades e descobre que os Ex-Cons vêm de humanos",
+   "ordem": 14,
+   "era": "era-retorno",
+   "participantes": [
+    "masane"
+   ],
+   "causas": [
+    "ev-takayama"
+   ],
+   "gatilhos": [
+    "verdade-do-mundo"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-witchblade-2006"
+   ],
+   "arco": "arco-despertar",
+   "lugar": "toquio"
+  },
+  {
+   "id": "ev-cadaveres",
+   "titulo": "revela-se que a Douji faz Ex-Cons de cadáveres; surge Maria, uma Neogene perigosa",
+   "ordem": 20,
+   "era": "era-retorno",
+   "participantes": [
+    "maria"
+   ],
+   "causas": [
+    "ev-excons"
+   ],
+   "gatilhos": [
+    "revelacao",
+    "estrangeiro-chega"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-witchblade-2006"
+   ],
+   "arco": "arco-neogenes",
+   "lugar": "douji-sede"
+  },
+  {
+   "id": "ev-nora",
+   "titulo": "Nora captura Masane, que escapa com a ajuda de Takayama e Tozawa e descobre quem são os pais de Rihoko",
+   "ordem": 21,
+   "era": "era-retorno",
+   "participantes": [
+    "nora",
+    "masane",
+    "takayama",
+    "tozawa"
+   ],
+   "causas": [
+    "ev-cadaveres"
+   ],
+   "gatilhos": [
+    "membro-capturado",
+    "segredo-de-familia"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-witchblade-2006"
+   ],
+   "arco": "arco-neogenes",
+   "lugar": "nswf-sede"
+  },
+  {
+   "id": "ev-reina",
+   "titulo": "Masane entrega Rihoko a Reina, a mãe biológica; Reina depois mata Nora",
+   "ordem": 22,
+   "era": "era-retorno",
+   "participantes": [
+    "masane",
+    "rihoko",
+    "reina",
+    "nora"
+   ],
+   "causas": [
+    "ev-nora"
+   ],
+   "gatilhos": [
+    "separacao-forcada",
+    "sacrificio-por-ele"
+   ],
+   "muda": [
+    {
+     "personagem": "nora",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-witchblade-2006",
+    "tvtropes-witchblade-anime"
+   ],
+   "arco": "arco-neogenes",
+   "lugar": "toquio"
+  },
+  {
+   "id": "ev-reina-morre",
+   "titulo": "Maria mata Reina; Takayama perde o cargo para Wado, e as I-Weapons da Douji começam a falhar",
+   "ordem": 23,
+   "era": "era-retorno",
+   "participantes": [
+    "maria",
+    "reina",
+    "takayama",
+    "wado"
+   ],
+   "causas": [
+    "ev-reina"
+   ],
+   "gatilhos": [
+    "morte-de-quem-cuidava",
+    "queda-em-desgraca"
+   ],
+   "muda": [
+    {
+     "personagem": "reina",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-witchblade-2006"
+   ],
+   "arco": "arco-neogenes",
+   "lugar": "douji-sede"
+  },
+  {
+   "id": "ev-furumizu",
+   "titulo": "Maria mata Furumizu e toma a NSWF",
+   "ordem": 24,
+   "era": "era-retorno",
+   "participantes": [
+    "maria",
+    "furumizu"
+   ],
+   "causas": [
+    "ev-reina-morre"
+   ],
+   "gatilhos": [
+    "golpe-de-estado",
+    "traicao-do-mestre"
+   ],
+   "muda": [
+    {
+     "personagem": "furumizu",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-witchblade-2006"
+   ],
+   "arco": "arco-neogenes",
+   "lugar": "nswf-sede"
+  },
+  {
+   "id": "ev-rie",
+   "titulo": "Rie Nishida morre quando uma I-Weapon cai sobre o carro dela",
+   "ordem": 25,
+   "era": "era-retorno",
+   "participantes": [
+    "rie"
+   ],
+   "causas": [
+    "ev-reina-morre"
+   ],
+   "gatilhos": [
+    "acidente"
+   ],
+   "muda": [
+    {
+     "personagem": "rie",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-witchblade-2006",
+    "tvtropes-witchblade-anime"
+   ],
+   "arco": "arco-neogenes",
+   "lugar": "toquio"
+  },
+  {
+   "id": "ev-corpo",
+   "titulo": "o corpo de Masane começa a se desfazer pelo poder da Witchblade, e ela decide levar a Witchblade consigo quando morrer",
+   "ordem": 30,
+   "era": "era-retorno",
+   "participantes": [
+    "masane"
+   ],
+   "causas": [
+    "ev-furumizu"
+   ],
+   "gatilhos": [
+    "doenca-grave",
+    "morte-anunciada"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-witchblade-2006"
+   ],
+   "arco": "arco-fim",
+   "lugar": "toquio"
+  },
+  {
+   "id": "ev-wado",
+   "titulo": "Wado manda I-Weapons atrás da Witchblade, e elas avançam contra Masane",
+   "ordem": 31,
+   "era": "era-retorno",
+   "participantes": [
+    "wado",
+    "masane"
+   ],
+   "causas": [
+    "ev-corpo"
+   ],
+   "gatilhos": [
+    "cacada",
+    "monstro-solto"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-witchblade-2006"
+   ],
+   "arco": "arco-fim",
+   "lugar": "campo-final"
+  },
+  {
+   "id": "ev-yagi",
+   "titulo": "Masane mata Yagi, forçado a usar uma Ultimateblade, e Aoi",
+   "ordem": 32,
+   "era": "era-retorno",
+   "participantes": [
+    "masane",
+    "yagi",
+    "aoi"
+   ],
+   "causas": [
+    "ev-wado"
+   ],
+   "gatilhos": [
+    "duelo-decisivo"
+   ],
+   "muda": [
+    {
+     "personagem": "yagi",
+     "campo": "vivo",
+     "valor": false
+    },
+    {
+     "personagem": "aoi",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-witchblade-2006"
+   ],
+   "arco": "arco-fim",
+   "lugar": "campo-final"
+  },
+  {
+   "id": "ev-fim",
+   "titulo": "na batalha final, Masane destrói a si mesma, a Witchblade e todas as I-Weapons para proteger Rihoko; Maria vira pó de cristal",
+   "ordem": 33,
+   "era": "era-retorno",
+   "participantes": [
+    "masane",
+    "maria",
+    "rihoko"
+   ],
+   "causas": [
+    "ev-yagi"
+   ],
+   "gatilhos": [
+    "sacrificio-por-ele",
+    "grande-guerra-final"
+   ],
+   "muda": [
+    {
+     "personagem": "masane",
+     "campo": "vivo",
+     "valor": false
+    },
+    {
+     "personagem": "maria",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-witchblade-2006",
+    "tvtropes-witchblade-anime"
+   ],
+   "arco": "arco-fim",
+   "lugar": "campo-final"
+  },
+  {
+   "id": "ev-takayama-fica",
+   "titulo": "Rihoko sobrevive, e Takayama assume o papel de pai",
+   "ordem": 34,
+   "era": "era-retorno",
+   "participantes": [
+    "takayama",
+    "rihoko"
+   ],
+   "causas": [
+    "ev-fim"
+   ],
+   "gatilhos": [
+    "familia-adotiva"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-witchblade-2006",
+    "tvtropes-witchblade-anime"
+   ],
+   "arco": "arco-fim",
+   "lugar": "toquio"
+  }
+ ]
+}

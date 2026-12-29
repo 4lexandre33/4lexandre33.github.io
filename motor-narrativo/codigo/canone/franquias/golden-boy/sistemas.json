@@ -1,0 +1,24 @@
+{
+ "sistemas": [
+  {
+   "id": "estudo",
+   "nome": "o \"estudo\" de Kintaro",
+   "recurso": "habilidade",
+   "regras": [
+    "Kintaro anota tudo e aprende cada ofício muito rápido",
+    "cada emprego é uma \"lição\""
+   ],
+   "limites": [
+    "nenhum poder sobrenatural"
+   ],
+   "niveis": [
+    "freeter",
+    "estudante andarilho"
+   ],
+   "fontes": [
+    "wp-golden-boy",
+    "ann-golden-boy"
+   ]
+  }
+ ]
+}

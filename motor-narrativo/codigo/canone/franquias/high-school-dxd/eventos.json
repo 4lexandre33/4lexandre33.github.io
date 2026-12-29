@@ -1,0 +1,441 @@
+{
+ "eventos": [
+  {
+   "id": "ev-guerra",
+   "titulo": "anjos, anjos caídos e demônios travam uma grande guerra; os Satãs originais morrem e a guerra acaba",
+   "ordem": 1,
+   "era": "era-grande-guerra",
+   "participantes": [
+    "michael",
+    "azazel"
+   ],
+   "causas": [],
+   "gatilhos": [
+    "guerra-acabou",
+    "lider-cai"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-dxd",
+    "wp-dxd-personagens"
+   ],
+   "lugar": "submundo-l"
+  },
+  {
+   "id": "ev-issei-morre",
+   "titulo": "Issei é morto no encontro com Yuma Amano, a anja caída Raynare",
+   "ordem": 10,
+   "era": "era-kuoh",
+   "participantes": [
+    "issei",
+    "raynare"
+   ],
+   "causas": [
+    "ev-guerra"
+   ],
+   "gatilhos": [
+    "traicao-de-amor",
+    "assassinato-testemunhado"
+   ],
+   "muda": [
+    {
+     "personagem": "issei",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-dxd",
+    "wp-dxd-personagens"
+   ],
+   "arco": "arco-despertar",
+   "lugar": "kuoh"
+  },
+  {
+   "id": "ev-revivido",
+   "titulo": "Rias Gremory revive Issei como demônio, Peão do grupo dela",
+   "ordem": 11,
+   "era": "era-kuoh",
+   "participantes": [
+    "rias",
+    "issei"
+   ],
+   "causas": [
+    "ev-issei-morre"
+   ],
+   "gatilhos": [
+    "renascer-com-memorias",
+    "pacto-de-vinculo"
+   ],
+   "muda": [
+    {
+     "personagem": "issei",
+     "campo": "vivo",
+     "valor": true
+    }
+   ],
+   "fontes": [
+    "wp-dxd",
+    "wp-dxd-personagens"
+   ],
+   "arco": "arco-despertar",
+   "lugar": "kuoh"
+  },
+  {
+   "id": "ev-asia",
+   "titulo": "Raynare e Freed atacam; Asia morre e Rias a revive como demônio; Issei vence Raynare, e Rias a mata",
+   "ordem": 12,
+   "era": "era-kuoh",
+   "participantes": [
+    "raynare",
+    "freed",
+    "asia",
+    "issei",
+    "rias"
+   ],
+   "causas": [
+    "ev-revivido"
+   ],
+   "gatilhos": [
+    "morte-de-amigo",
+    "primeira-vitoria"
+   ],
+   "muda": [
+    {
+     "personagem": "raynare",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-dxd-personagens",
+    "wp-dxd-light-novels"
+   ],
+   "arco": "arco-despertar",
+   "lugar": "igreja"
+  },
+  {
+   "id": "ev-riser",
+   "titulo": "Issei derrota Riser Phenex, noivo arranjado de Rias, e desfaz o noivado",
+   "ordem": 13,
+   "era": "era-kuoh",
+   "participantes": [
+    "issei",
+    "riser",
+    "rias"
+   ],
+   "causas": [
+    "ev-asia"
+   ],
+   "gatilhos": [
+    "casamento-arranjado",
+    "duelo-decisivo"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-dxd-personagens",
+    "wp-dxd-light-novels"
+   ],
+   "arco": "arco-despertar",
+   "lugar": "submundo-l"
+  },
+  {
+   "id": "ev-kokabiel",
+   "titulo": "Freed e Valper roubam espadas sagradas; Kokabiel é vencido pelo Imperador Dragão Branco, que o leva",
+   "ordem": 14,
+   "era": "era-kuoh",
+   "participantes": [
+    "freed",
+    "valper",
+    "kokabiel",
+    "vali"
+   ],
+   "causas": [
+    "ev-riser"
+   ],
+   "gatilhos": [
+    "reliquia-roubada",
+    "rival-mais-forte"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-dxd-personagens",
+    "wp-dxd-light-novels"
+   ],
+   "arco": "arco-despertar",
+   "lugar": "kuoh"
+  },
+  {
+   "id": "ev-paz",
+   "titulo": "a conferência de paz de Azazel é atacada pela facção dos antigos Satãs; Vali trai as facções, e o encontro acaba numa aliança contra a Brigada do Caos",
+   "ordem": 20,
+   "era": "era-kuoh",
+   "participantes": [
+    "azazel",
+    "vali",
+    "michael",
+    "sirzechs"
+   ],
+   "causas": [
+    "ev-kokabiel"
+   ],
+   "gatilhos": [
+    "proposta-de-alianca",
+    "traicao-de-amigo"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-dxd-light-novels"
+   ],
+   "arco": "arco-faccoes",
+   "lugar": "kuoh"
+  },
+  {
+   "id": "ev-jogo-sona",
+   "titulo": "o grupo de Rias vence o grupo de Sona no Rating Game dos jovens, mas Saji leva o prêmio de melhor jogador",
+   "ordem": 21,
+   "era": "era-kuoh",
+   "participantes": [
+    "rias",
+    "sona",
+    "saji",
+    "issei"
+   ],
+   "causas": [
+    "ev-paz"
+   ],
+   "gatilhos": [
+    "torneio",
+    "desafio-de-rival"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-dxd-light-novels"
+   ],
+   "arco": "arco-faccoes",
+   "lugar": "submundo-l"
+  },
+  {
+   "id": "ev-diodora",
+   "titulo": "Shalba mata Diodora e manda Asia para a Fenda Dimensional; Issei mata Shalba, e Vali traz Asia de volta",
+   "ordem": 22,
+   "era": "era-kuoh",
+   "participantes": [
+    "shalba",
+    "diodora",
+    "asia",
+    "issei",
+    "vali"
+   ],
+   "causas": [
+    "ev-jogo-sona"
+   ],
+   "gatilhos": [
+    "sequestro",
+    "aliado-improvavel"
+   ],
+   "muda": [
+    {
+     "personagem": "diodora",
+     "campo": "vivo",
+     "valor": false
+    },
+    {
+     "personagem": "shalba",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-dxd-personagens",
+    "wp-dxd-light-novels"
+   ],
+   "arco": "arco-faccoes",
+   "lugar": "fenda-l"
+  },
+  {
+   "id": "ev-loki",
+   "titulo": "Loki é vencido pelos grupos de Rias e Vali e selado em camadas",
+   "ordem": 23,
+   "era": "era-kuoh",
+   "participantes": [
+    "loki",
+    "fenrir",
+    "rias",
+    "vali",
+    "odin"
+   ],
+   "causas": [
+    "ev-diodora"
+   ],
+   "gatilhos": [
+    "deus-ou-ser-superior-intervem",
+    "alianca-instavel"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-dxd-personagens"
+   ],
+   "arco": "arco-faccoes",
+   "lugar": "kuoh"
+  },
+  {
+   "id": "ev-kokabiel-selado",
+   "titulo": "Kokabiel fica selado em Cocytus",
+   "ordem": 24,
+   "era": "era-kuoh",
+   "participantes": [
+    "kokabiel"
+   ],
+   "causas": [
+    "ev-kokabiel"
+   ],
+   "gatilhos": [
+    "prisao"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-dxd-personagens"
+   ],
+   "arco": "arco-faccoes",
+   "lugar": "cocytus"
+  },
+  {
+   "id": "ev-kyoto",
+   "titulo": "a Facção dos Heróis ataca em Kyoto",
+   "ordem": 30,
+   "era": "era-kuoh",
+   "participantes": [
+    "cao-cao",
+    "issei"
+   ],
+   "causas": [
+    "ev-loki"
+   ],
+   "gatilhos": [
+    "ataque-surpresa",
+    "inimigo-volta"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-dxd-light-novels"
+   ],
+   "arco": "arco-brigada",
+   "lugar": "kyoto"
+  },
+  {
+   "id": "ev-ophis",
+   "titulo": "Cao Cao trai Ophis, líder nominal da Brigada do Caos",
+   "ordem": 31,
+   "era": "era-kuoh",
+   "participantes": [
+    "cao-cao",
+    "ophis"
+   ],
+   "causas": [
+    "ev-kyoto"
+   ],
+   "gatilhos": [
+    "traicao-de-amigo"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-dxd-personagens"
+   ],
+   "arco": "arco-brigada",
+   "lugar": "fenda-l"
+  },
+  {
+   "id": "ev-shemhazai",
+   "titulo": "Shemhazai vira governador-geral da Grigori",
+   "ordem": 32,
+   "era": "era-kuoh",
+   "participantes": [
+    "shemhazai"
+   ],
+   "causas": [
+    "ev-ophis"
+   ],
+   "gatilhos": [
+    "promocao"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-dxd-personagens"
+   ],
+   "arco": "arco-brigada",
+   "lugar": "submundo-l"
+  },
+  {
+   "id": "ev-rizevim",
+   "titulo": "Rizevim Livan Lucifer age com a Brigada, e Diehauser Belial fica do lado dele",
+   "ordem": 33,
+   "era": "era-kuoh",
+   "participantes": [
+    "rizevim"
+   ],
+   "causas": [
+    "ev-ophis"
+   ],
+   "gatilhos": [
+    "vilao-revela-plano",
+    "traicao-da-organizacao"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-dxd-personagens",
+    "wp-dxd-light-novels"
+   ],
+   "arco": "arco-brigada",
+   "lugar": "submundo-l"
+  },
+  {
+   "id": "ev-trihexa",
+   "titulo": "Trihexa aparece, e Ddraig e Albion fazem frente comum",
+   "ordem": 34,
+   "era": "era-kuoh",
+   "participantes": [
+    "ddraig",
+    "albion",
+    "issei",
+    "vali"
+   ],
+   "causas": [
+    "ev-rizevim"
+   ],
+   "gatilhos": [
+    "fim-do-mundo-iminente",
+    "proposta-de-alianca"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-dxd-light-novels"
+   ],
+   "arco": "arco-brigada",
+   "lugar": "submundo-l"
+  },
+  {
+   "id": "ev-fim-ln",
+   "titulo": "o volume 25 encerra a série; a continuação Shin High School DxD começa em 2018",
+   "ordem": 35,
+   "era": "era-kuoh",
+   "participantes": [
+    "issei",
+    "rias"
+   ],
+   "causas": [
+    "ev-trihexa"
+   ],
+   "gatilhos": [
+    "era-mudou"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-dxd",
+    "wp-dxd-light-novels"
+   ],
+   "arco": "arco-brigada",
+   "lugar": "kuoh"
+  }
+ ]
+}

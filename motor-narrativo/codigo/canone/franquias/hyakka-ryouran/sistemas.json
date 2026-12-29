@@ -1,0 +1,27 @@
+{
+ "sistemas": [
+  {
+   "id": "mestre-samurai",
+   "nome": "Mestres Samurai e Noivas Samurai",
+   "recurso": "contrato",
+   "regras": [
+    "o contrato com Muneakira desperta uma Mestre Samurai",
+    "só Jubei completa o contrato de Noiva Samurai",
+    "cada uma tem a sua cor de energia"
+   ],
+   "limites": [
+    "Muneakira fica preso por correntes durante a transformação de Jubei"
+   ],
+   "niveis": [
+    "Mestre Samurai",
+    "Noiva Samurai",
+    "Samurai das Trevas"
+   ],
+   "fontes": [
+    "wp-hyakka-ryouran",
+    "anibase-hyakka-ryouran",
+    "tvtropes-samurai-girls"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,37 @@
+{
+ "organizacoes": [
+  {
+   "id": "mon",
+   "nome": "MON (Monster Ops: Neutralization)",
+   "lideres": [
+    "smith"
+   ],
+   "fontes": [
+    "wp-monster-musume-personagens",
+    "fandom-monster-musume"
+   ]
+  },
+  {
+   "id": "agencia",
+   "nome": "Agência de Intercâmbio entre Espécies",
+   "lideres": [
+    "smith"
+   ],
+   "fontes": [
+    "wp-monster-musume-personagens",
+    "fandom-monster-musume"
+   ]
+  },
+  {
+   "id": "kobold-ind",
+   "nome": "Kobold Industries",
+   "lideres": [
+    "polt"
+   ],
+   "fontes": [
+    "wp-monster-musume-personagens",
+    "fandom-monster-musume"
+   ]
+  }
+ ]
+}

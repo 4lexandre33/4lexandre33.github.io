@@ -1,0 +1,46 @@
+{
+ "eras": [
+  {
+   "id": "era-shin",
+   "nome": "O Juken Club de Shin",
+   "ancora": "antes-da-obra",
+   "ordem": 1,
+   "descricao": "dois anos antes, Shin Natsume funda o Juken Club com Maya e Mitsuomi; a história gira em torno dos atos e da morte de Shin",
+   "fontes": [
+    "wp-tenjou-tenge-personagens",
+    "ann-tenjou-tenge"
+   ]
+  },
+  {
+   "id": "era-toudou",
+   "nome": "A Academia Toudou",
+   "ancora": "obra",
+   "ordem": 2,
+   "descricao": "Souichiro e Bob chegam à Academia Toudou, uma escola que ensina combate",
+   "fontes": [
+    "wp-tenjou-tenge",
+    "wp-tenjou-tenge-episodios"
+   ]
+  }
+ ],
+ "planos": [
+  {
+   "id": "japao",
+   "nome": "Japão com artes marciais",
+   "descricao": "a Academia Toudou, onde o conselho manda",
+   "fontes": [
+    "wp-tenjou-tenge"
+   ]
+  }
+ ],
+ "leis": [
+  {
+   "id": "lei-conselho",
+   "nome": "o Conselho Executivo",
+   "descricao": "o conselho da Toudou tem autoridade até para matar quem cause problemas na escola",
+   "fontes": [
+    "tvtropes-tenjou-tenge"
+   ]
+  }
+ ]
+}

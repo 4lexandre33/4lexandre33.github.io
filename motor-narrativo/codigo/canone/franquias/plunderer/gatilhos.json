@@ -1,0 +1,89 @@
+{
+ "gatilhos": [
+  {
+   "id": "plunderer:mundo-dos-numeros",
+   "nivel": 3,
+   "universo": "plunderer",
+   "nome": "o mundo dos números",
+   "def": "cada pessoa tem um número no corpo, e quem chega a zero é puxado para o abismo",
+   "pais": [
+    "lei-injusta",
+    "morte-de-quem-cuidava"
+   ],
+   "exemplos": [
+    "ev-tsukina"
+   ],
+   "fontes": [
+    "wp-plunderer"
+   ]
+  },
+  {
+   "id": "plunderer:heroi-que-nega",
+   "nivel": 3,
+   "universo": "plunderer",
+   "nome": "o herói que se nega",
+   "def": "o mascarado bobo é o herói lendário, mas diz não ser quem a garota procura",
+   "pais": [
+    "identidade-dupla",
+    "encontro-com-mentor"
+   ],
+   "exemplos": [
+    "ev-impostor"
+   ],
+   "fontes": [
+    "wp-plunderer"
+   ]
+  },
+  {
+   "id": "plunderer:volta-ao-passado",
+   "nivel": 3,
+   "universo": "plunderer",
+   "nome": "a volta ao passado",
+   "def": "os heróis são mandados ao passado e veem como o mundo foi feito",
+   "pais": [
+    "regressao-no-tempo",
+    "verdade-do-mundo"
+   ],
+   "exemplos": [
+    "ev-passado"
+   ],
+   "fontes": [
+    "wp-plunderer"
+   ]
+  },
+  {
+   "id": "plunderer:irmao-adotivo-inimigo",
+   "nivel": 3,
+   "universo": "plunderer",
+   "nome": "o irmão adotivo inimigo",
+   "def": "o irmão de criação do herói passou séculos na superfície e volta para invadir",
+   "pais": [
+    "amigo-feito-inimigo",
+    "invasao"
+   ],
+   "exemplos": [
+    "ev-tokikaze"
+   ],
+   "fontes": [
+    "wp-plunderer"
+   ]
+  },
+  {
+   "id": "plunderer:conselho-secreto",
+   "nivel": 3,
+   "universo": "plunderer",
+   "nome": "o conselho secreto",
+   "def": "um conselho governa o mundo e esconde a verdade sobre a origem dele",
+   "pais": [
+    "governo-mundial-esconde",
+    "identidade-do-vilao"
+   ],
+   "exemplos": [
+    "ev-althing"
+   ],
+   "fontes": [
+    "wp-plunderer"
+   ]
+  }
+ ]
+}

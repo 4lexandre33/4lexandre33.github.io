@@ -1,0 +1,101 @@
+# Lote Monogatari (CE-D08). Inclui Nekomonogatari: Kuro, que entra aqui como parte da mesma franquia.
+# Romances de Nisio Isin como continuidade principal; anime da Shaft como secundária.
+# Várias personagens são menores de idade: nenhuma descrição física e nenhuma situação sexual.
+# Fontes: Wikipedia (série, personagens, romances), TV Tropes/Tropedia e a wiki Fandom.
+import sys, os; sys.path.insert(0, os.path.dirname(__file__)); from _base import Lote
+W='wp-monogatari'; PL='wp-monogatari-personagens'; WN='wp-monogatari-romances'; TT='tvtropes-monogatari'; FD='fandom-monogatari'
+L=Lote('monogatari','aberracoes',PL)
+L.src(W,'Monogatari (series) — Wikipedia','https://en.wikipedia.org/wiki/Monogatari_(series)')
+L.src(PL,'List of Monogatari characters — Wikipedia','https://en.wikipedia.org/wiki/List_of_Monogatari_characters')
+L.src(WN,'List of Monogatari novels — Wikipedia','https://en.wikipedia.org/wiki/List_of_Monogatari_novels')
+L.src(TT,'Monogatari Series — TV Tropes / Tropedia','https://tropedia.fandom.com/wiki/Monogatari_Series')
+L.src(FD,'Koyomi Araragi — Monogatari Wiki','https://bakemonogatari.fandom.com/wiki/File:Hanekawa_fam.png')
+L.era('era-antiga','A princesa amaldiçoada','antes-da-obra',1,'séculos atrás, Kiss-shot era uma princesa humana amaldiçoada antes de virar vampira',[TT,PL])
+L.era('era-ferias','As férias de primavera e a Golden Week','obra',2,'Koyomi vira vampiro na primavera; na Golden Week, Tsubasa é possuída por um gato',[WN,TT])
+L.era('era-ensino','O último ano do colégio','obra',3,'Koyomi ajuda as garotas afetadas por aberrações até a formatura',[W,WN])
+L.plano('cidade','a cidade de Koyomi','uma cidade comum do Japão cheia de aberrações',W); L.plano('inferno','o Inferno','para onde Mayoi e Koyomi vão em Owarimonogatari',WN)
+L.lei('lei-aberracao','as aberrações','aberrações aparecem onde as pessoas acreditam nelas e respondem aos desejos e medos de quem atingem',[W,TT])
+for i,n,d in [('humano','humano',None),('vampiro','vampiro',None),('fantasma','fantasma',None),('deus','deus local',None),('shikigami','boneca-shikigami',None)]: L.esp(i,n,d,[W,PL])
+L.sis('aberracoes','aberrações e especialistas','folclore',['cada heroína é afetada por uma aberração ligada a um bicho ou espírito','especialistas como Meme Oshino ensinam a pessoa a se salvar sozinha','o vampirismo de Koyomi oscila conforme o sangue que Shinobu toma dele'],['a fonte não traz regras gerais; cada caso tem a sua'],['especialista','vigarista','caçador de vampiros','aberração'],[W,PL,TT])
+for i,n in [('cidade-l','a cidade de Koyomi'),('escola-naoetsu','o Colégio Naoetsu'),('cursinho','o cursinho abandonado'),('parque','o parque onde Koyomi conhece Mayoi'),('santuario','o santuário Kita-Shirahebi'),('casa-araragi','a casa dos Araragi'),('casa-hanekawa','a casa dos Hanekawa'),('inferno-l','o Inferno')]: L.lugar(i,n,None,f=[W,PL,WN,TT])
+for i,n,lid in [('especialistas','os especialistas',['gaen']),('cacadores','os caçadores de vampiros',['dramaturgy']),('familia-araragi','a família Araragi',['koyomi'])]: L.org(i,n,None,lid,[PL,TT])
+L.fem=set('kissshot shinobu hitagi tsubasa black-hanekawa mayoi suruga nadeko karen tsukihi yotsugi yozuru gaen ougi sodachi'.split())
+p=L.p
+p('koyomi','Koyomi Araragi','protagonista',['familia-araragi'],['traços de vampiro','cura rápida'],[('namorada','hitagi'),('vampira ligada','shinobu')],tracos=['aluno do terceiro ano que só passa em matemática','sobrevive ao ataque de uma vampira e passa a ajudar quem está com aberrações'],f=[PL,FD])
+p('kissshot','Kiss-shot Acerola-orion Heart-under-blade','neutra',[],['vampirismo'],tracos=['a Rainha das Aberrações, achada quase morta por Koyomi'],esp='vampiro',f=[PL,TT,FD])
+p('shinobu','Shinobu Oshino','aliada',[],['vampirismo enfraquecido'],tracos=['a forma enfraquecida de Kiss-shot, batizada por Meme'],esp='vampiro',f=[PL,TT])
+p('meme','Meme Oshino','mentor',['especialistas'],['conhecimento de aberrações'],tracos=['especialista excêntrico que ajuda Koyomi no começo'],f=PL)
+p('hitagi','Hitagi Senjougahara','protagonista',[],[],[('namorado','koyomi')],tracos=['colega de Koyomi que perdeu o peso para um deus-caranguejo','se declara a Koyomi e os dois começam a namorar'],f=[W,PL])
+p('tsubasa','Tsubasa Hanekawa','aliada',[],[],tracos=['representante de classe que sabe tudo','possuída por um gato na Golden Week por estresse familiar'],f=[PL,TT])
+p('black-hanekawa','Black Hanekawa','neutra',[],['energy drain'],tracos=['a outra personalidade de Tsubasa, nascida do gato'],f=[TT])
+p('mayoi','Mayoi Hachikuji','aliada',[],[],tracos=['criança perdida que é uma aberração-caracol'],esp='fantasma',f=[W,PL])
+p('suruga','Suruga Kanbaru','aliada',[],['braço de macaco'],tracos=['caloura de Koyomi, afetada por um macaco'],f=[W,PL])
+p('nadeko','Nadeko Sengoku','neutra',[],[],tracos=['amiga das irmãs de Koyomi, afetada por uma cobra','depois vira deusa da cobra'],esp='deus',f=[W,WN])
+p('karen','Karen Araragi','família',['familia-araragi'],[],tracos=['irmã de Koyomi'],f=[PL,WN]); p('tsukihi','Tsukihi Araragi','família',['familia-araragi'],[],tracos=['irmã de Koyomi, alvo de Yozuru'],f=[PL,TT])
+p('kaiki','Deishuu Kaiki','vilão',['especialistas'],['golpes'],tracos=['vigarista por trás dos problemas de Hitagi','em Koimonogatari ajuda Hitagi'],f=[TT,WN])
+p('gaen','Izuko Gaen','neutra',['especialistas'],[],tracos=['a mediadora que sabe tudo, tia de Ougi'],f=[WN,TT])
+p('yozuru','Yozuru Kagenui','neutra',['especialistas'],[],tracos=['especialista radical contra aberrações'],f=TT); p('yotsugi','Yotsugi Ononoki','neutra',['especialistas'],[],tracos=['boneca-shikigami de Yozuru'],esp='shikigami',f=[WN,TT])
+p('ougi','Ougi Oshino','antagonista',[],[],tracos=['suposta parente de Meme, centro da temporada final'],f=[W,TT])
+p('sodachi','Sodachi Oikura','neutra',[],[],tracos=['antiga colega de Koyomi'],f=[WN,TT])
+p('dramaturgy','Dramaturgy','vilão',['cacadores'],[],esp='vampiro',f=TT); p('episode','Episode','vilão',['cacadores'],[],f=TT); p('guillotinecutter','Guillotinecutter','vilão',['cacadores'],[],f=TT)
+p('teori','Tadatsuru Teori','neutro',['especialistas'],[],tracos=['especialista que chama Koyomi de Araragi-kun'],f=FD); p('shishirui','Seishirou Shishirui','neutro',['cacadores'],[],f=FD); p('tooe','Tooe Gaen','família',[],[],[('filha','suruga')],tracos=['mãe de Suruga e irmã de Izuko Gaen'],f=PL)
+p('pais-hanekawa','os pais de Tsubasa','família',[],[],f=TT)
+for a,(i,n) in enumerate([('arco-kizu','Kizumonogatari'),('arco-tsubasa-family','Tsubasa Family'),('arco-bake','Bakemonogatari'),('arco-final','Do Nadeko Medusa ao fim')]): L.arco(i,n,a+1,'romances',[],f=[WN,TT])
+ev=L.ev
+ev('ev-princesa','Kiss-shot era uma princesa humana com uma maldição antes de virar vampira',1,'era-antiga',None,['kissshot'],'cidade-l',gat=['verdadeira-origem','maldicao'],f=TT)
+ev('ev-vampira','nas férias de primavera, Koyomi acha a vampira Kiss-shot quase morta e é transformado em vampiro',10,'era-ferias','arco-kizu',['koyomi','kissshot'],'cidade-l',causas=['ev-princesa'],gat=['despertar-de-poder','pacto-de-vinculo'],f=[PL,TT,FD])
+ev('ev-cacadores','Koyomi enfrenta os três caçadores de vampiros para recuperar os membros dela',11,'era-ferias','arco-kizu',['koyomi','dramaturgy','episode','guillotinecutter','meme'],'cursinho',causas=['ev-vampira'],gat=['missao-recebida','duelo-decisivo'],f=[TT,FD])
+ev('ev-coracao','com os membros e o coração, guardado em segredo por Meme, Kiss-shot volta à forma original',12,'era-ferias','arco-kizu',['kissshot','meme'],'cursinho',causas=['ev-cacadores'],gat=['revelacao','segredo-guardado'],f=FD)
+ev('ev-luta-kiss','Koyomi luta contra Kiss-shot',13,'era-ferias','arco-kizu',['koyomi','kissshot','tsubasa'],'escola-naoetsu',causas=['ev-coracao'],gat=['traicao-de-amor','duelo-decisivo'],f=TT)
+ev('ev-shinobu','Kiss-shot perde os poderes e a personalidade; Meme a chama de Shinobu e Koyomi volta a ser quase humano',14,'era-ferias','arco-kizu',['shinobu','meme','koyomi'],'cursinho',causas=['ev-luta-kiss'],gat=['mudanca-de-corpo','perda-de-poder'],f=[TT,PL])
+ev('ev-gato','na Golden Week, o estresse familiar faz Tsubasa ser possuída por um gato, e nasce Black Hanekawa',20,'era-ferias','arco-tsubasa-family',['tsubasa','black-hanekawa','pais-hanekawa'],'casa-hanekawa',causas=['ev-shinobu'],gat=['segredo-de-familia','virar-monstro'],f=[PL,TT])
+ev('ev-gato-ataca','o gato ataca a cidade, e Koyomi é cortado ao meio por ele',21,'era-ferias','arco-tsubasa-family',['koyomi','black-hanekawa'],'cidade-l',causas=['ev-gato'],gat=['monstro-solto'],f=TT)
+ev('ev-irmas','Koyomi tenta convencer Karen e Tsukihi a não caçar o gato',22,'era-ferias','arco-tsubasa-family',['koyomi','karen','tsukihi'],'casa-araragi',causas=['ev-gato-ataca'],gat=['ameaca-a-familia'],f=TT)
+ev('ev-amor-tsubasa','Koyomi se pergunta se ama Tsubasa e, depois de conversar com Tsukihi, conclui que não',23,'era-ferias','arco-tsubasa-family',['koyomi','tsukihi','tsubasa'],'casa-araragi',causas=['ev-irmas'],gat=['amor-nao-correspondido'],f=TT)
+ev('ev-gato-selado','Shinobu ajuda a selar o gato, e Tsubasa esquece a Golden Week',24,'era-ferias','arco-tsubasa-family',['shinobu','black-hanekawa','meme'],'cidade-l',causas=['ev-amor-tsubasa'],gat=['perda-de-memoria'],incerto=True,f=TT)
+ev('ev-hitagi','Koyomi descobre o caranguejo de Hitagi; os dois começam a namorar',30,'era-ensino','arco-bake',['koyomi','hitagi','meme'],'escola-naoetsu',causas=['ev-gato-selado'],gat=['primeiro-encontro-com-amor','pedido-de-ajuda'],f=[W,TT])
+ev('ev-mayoi','no parque, Koyomi conhece Mayoi, uma criança perdida que é uma aberração-caracol',31,'era-ensino','arco-bake',['koyomi','mayoi','hitagi'],'parque',causas=['ev-hitagi'],gat=['pedido-de-ajuda'],f=[W,PL])
+ev('ev-suruga','Suruga, afetada por um macaco, ataca Koyomi',32,'era-ensino','arco-bake',['suruga','koyomi'],'escola-naoetsu',causas=['ev-mayoi'],gat=['ciume','pacto'],f=[W,TT])
+ev('ev-nadeko-cobra','Nadeko, amiga das irmãs de Koyomi, é afetada por uma aberração ligada a uma cobra',33,'era-ensino','arco-bake',['nadeko','koyomi','suruga'],'santuario',causas=['ev-suruga'],gat=['maldicao','pedido-de-ajuda'],f=W)
+ev('ev-tsubasa-gato','Black Hanekawa volta, e Koyomi enfrenta o gato outra vez',34,'era-ensino','arco-bake',['tsubasa','black-hanekawa','koyomi','shinobu'],'cidade-l',causas=['ev-nadeko-cobra'],gat=['monstro-solto','virar-monstro'],f=[W,TT])
+ev('ev-kaiki','em Nisemonogatari, revela-se que o vigarista Kaiki causou o divórcio dos pais de Hitagi',35,'era-ensino','arco-bake',['kaiki','hitagi','karen'],'cidade-l',causas=['ev-tsubasa-gato'],gat=['identidade-do-vilao'],f=TT)
+ev('ev-yozuru','Yozuru Kagenui marca Tsukihi para morrer por ela ser uma aberração',36,'era-ensino','arco-bake',['yozuru','yotsugi','tsukihi','koyomi'],'casa-araragi',causas=['ev-kaiki'],gat=['ameaca-a-familia'],f=TT)
+ev('ev-medusa','Nadeko vira deusa da cobra e ameaça Koyomi',40,'era-ensino','arco-final',['nadeko','koyomi'],'santuario',causas=['ev-yozuru'],gat=['deus-ou-ser-superior-intervem','amigo-feito-inimigo'],f=[WN,TT])
+ev('ev-escuridao','uma escuridão misteriosa persegue Koyomi e Mayoi, e parte do passado de Shinobu vem à tona',41,'era-ensino','arco-final',['koyomi','mayoi','shinobu'],'cidade-l',causas=['ev-medusa'],gat=['ameaca','verdadeira-origem'],f=TT)
+ev('ev-hitagi-end','Hitagi e Kaiki trabalham juntos para desfazer o problema de Nadeko',42,'era-ensino','arco-final',['hitagi','kaiki','nadeko'],'santuario',causas=['ev-escuridao'],gat=['aliado-improvavel'],f=TT)
+ev('ev-ougi','Ougi Oshino, suposta parente de Meme, aparece e mexe no passado de Koyomi',43,'era-ensino','arco-final',['ougi','koyomi','sodachi'],'escola-naoetsu',causas=['ev-hitagi-end'],gat=['estrangeiro-chega','inimigo-volta'],f=[W,TT])
+ev('ev-gaen-sobrinha','Gaen cobra um favor e pede para conhecer a sobrinha',44,'era-ensino','arco-final',['gaen','koyomi','suruga'],'cidade-l',causas=['ev-ougi'],gat=['divida'],f=WN)
+ev('ev-inferno','Koyomi encontra Mayoi no Inferno e depois volta para encontrar Hitagi',45,'era-ensino','arco-final',['koyomi','mayoi','hitagi'],'inferno-l',causas=['ev-gaen-sobrinha'],gat=['morte-e-mundo-espiritual'],f=WN)
+g=L.gat
+g('aberracao-da-heroina','a aberração da heroína',3,'cada garota tem um problema sobrenatural ligado a um bicho que espelha o que ela sente',['maldicao','pedido-de-ajuda'],['ev-hitagi','ev-nadeko-cobra'])
+g('vampira-moribunda','a vampira moribunda',3,'o rapaz salva uma vampira quase morta e vira vampiro por isso',['despertar-de-poder','pacto-de-vinculo'],['ev-vampira'])
+g('gato-do-estresse','o gato do estresse',3,'o estresse em casa faz a moça perfeita ser possuída por um gato',['segredo-de-familia','virar-monstro'],['ev-gato'])
+g('vigarista','o vigarista',3,'um vigarista está por trás das desgraças que pareciam sobrenaturais',['identidade-do-vilao','aliado-improvavel'],['ev-kaiki','ev-hitagi-end'])
+g('menina-que-vira-deusa','a menina que vira deusa',3,'uma garota afetada por uma cobra vira deusa e ameaça quem a ajudou',['deus-ou-ser-superior-intervem','amigo-feito-inimigo'],['ev-medusa'])
+L.entrada('colega-de-koyomi','ser colega de turma de Koyomi no Naoetsu',['insercao','reencarnacao'],'ev-hitagi')
+L.entrada('corpo-de-koyomi','ser Koyomi no começo das férias de primavera',['transmigracao'],'ev-vampira',corpo='koyomi')
+L.entrada('especialista-novo','ser um especialista em aberrações chegando à cidade',['insercao','transmigracao'],'ev-gato',corpo='meme')
+for i,t,o,d,f in [('aberracao-t','aberração','kaii','fenômeno sobrenatural',W),('especialista-t','especialista','specialist','quem lida com aberrações',PL),('rainha','Rainha das Aberrações','Queen of Oddities','o título de Kiss-shot',TT),('golden-week','Golden Week','Golden Week','o feriado em que Tsubasa é possuída',PL),('ferias-primavera','férias de primavera','spring break','quando Koyomi vira vampiro',TT),
+ ('caranguejo','caranguejo','crab','a aberração de Hitagi',W),('caracol','caracol','snail','a aberração de Mayoi',W),('macaco','macaco','monkey','a aberração de Suruga',W),('cobra','cobra','snake','a aberração de Nadeko',W),('gato','gato','bakeneko','a aberração de Tsubasa',PL),
+ ('tigre','tigre','fire tiger','a aberração de Nekomonogatari (Shiro)',TT),('naoetsu','Colégio Naoetsu','Naoetsu High','a escola',PL),('bake-t','Bakemonogatari','Monster Tale','o primeiro romance',WN),('kizu-t','Kizumonogatari','Wound Tale','o prólogo',WN),('nise-t','Nisemonogatari','Fake Tale','o segundo arco',WN),
+ ('neko-t','Nekomonogatari (Kuro)','Cat Tale (Black)','a história da Golden Week',WN),('tsubasa-family','Tsubasa Family','Tsubasa Family','a história de Nekomonogatari (Kuro)',W),('owari-t','Owarimonogatari','End Tale','a temporada final',WN),('vigarista-t','vigarista','con man','como Kaiki se apresenta',TT),('caçador','caçador de vampiros','vampire hunter','os três de Kizumonogatari',TT),
+ ('shikigami-t','shikigami','shikigami','a natureza de Yotsugi',TT),('shaft','Shaft','Shaft','o estúdio do anime',W),('vofan','VOFAN','VOFAN','o ilustrador',WN),('nisio','Nisio Isin','Nisio Isin','o autor',WN),('kodansha','Kodansha Box','Kodansha Box','a editora',WN),
+ ('primeira-temporada','Primeira Temporada','First Season','Bake, Kizu, Nise e Neko Kuro',WN),('segunda-temporada','Segunda Temporada','Second Season','de Neko Shiro a Koi',WN),('temporada-final','Temporada Final','Final Season','de Tsuki a Zoku Owari',W),('off-season','Off Season','Off Season','os romances seguintes',WN),('energy-drain','energy drain','energy drain','o toque de Black Hanekawa',TT)]: L.termo(i,t,o,d,[f])
+R=L.regra
+R('sobrenatural','sim: aberrações, vampiros, fantasmas e deuses locais existem',W)
+R('fonte-do-poder','as aberrações, que nascem da crença e dos sentimentos das pessoas; o vampirismo de Koyomi vem de Kiss-shot',[W,TT],sistemas=['aberracoes'])
+R('aquisicao','ao ser atingido por uma aberração ou por um vampiro, ou estudando como especialista',[PL,TT])
+R('custo','cada aberração tira algo de quem atinge, como o peso de Hitagi; salvar Kiss-shot custa os poderes dela',[W,TT])
+R('limites','os traços de vampiro de Koyomi vêm do vínculo com Shinobu, que se alimenta do sangue dele; a fonte não fixa outros limites gerais',PL)
+R('quem-pode','qualquer pessoa pode ser atingida por uma aberração',W)
+R('heranca','não há herança formal registrada',W)
+R('tecnologia','a do Japão de hoje',W)
+R('morte','vampiros quase não morrem; Mayoi é um fantasma; Koyomi vai ao Inferno em Owarimonogatari',[PL,WN])
+R('tempo-e-dimensoes','em Kabukimonogatari Shinobu leva Koyomi de volta no tempo; Owarimonogatari tem o episódio "Mayoi Hell"',[WN,TT])
+R('divindades','há deuses locais: Nadeko vira deusa da cobra',WN)
+R('especies','humanos, vampiros, fantasmas, deuses locais e bonecas-shikigami',[PL,TT])
+L.gravar({"id":"monogatari","formato":1,"nome":"Monogatari","criadores":["Nisio Isin"],"generos":["sobrenatural","misterio","romance"],"tags":["aberracoes","vampiros","folclore"],
+ "obras":[{"id":"romances","titulo":"Monogatari (romances, de Bakemonogatari a Shinomonogatari)","tipo":"light-novel","anos":"2006–","cont":"romances"},{"id":"neko-kuro","titulo":"Nekomonogatari (Kuro)","tipo":"light-novel","anos":"2010","cont":"romances"},
+  {"id":"anime","titulo":"Bakemonogatari, Nisemonogatari, Nekomonogatari: Kuro e seguintes (anime da Shaft)","tipo":"anime","anos":"2009–2024","cont":"anime"},{"id":"kizu-filmes","titulo":"Kizumonogatari (três filmes)","tipo":"filme","anos":"2016–2017","cont":"anime"},{"id":"manga","titulo":"Bakemonogatari (mangá)","tipo":"manga","anos":"2018–2023","cont":"anime"}],
+ "continuidades":[{"id":"romances","nome":"romances","canonicidade":"principal"},{"id":"anime","nome":"anime, filmes e mangá","canonicidade":"secundaria","semDivergenciaRegistrada":{"fonte":W,"nota":"adapta os romances em outra ordem de lançamento"}}],
+ "referencias":{"arcos":["Kizumonogatari","Tsubasa Family","Bakemonogatari","Do Nadeko Medusa ao fim"],"fonte":PL,"personagensNomeados":25,"personagensNomeadosNota":"Wikipedia e TV Tropes"}})

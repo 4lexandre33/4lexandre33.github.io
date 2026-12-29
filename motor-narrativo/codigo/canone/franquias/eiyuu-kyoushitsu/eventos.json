@@ -1,0 +1,280 @@
+{
+ "eventos": [
+  {
+   "id": "ev-lorde",
+   "titulo": "um herói vence o Lorde Demônio, e a Academia Rosewood é fundada",
+   "ordem": 1,
+   "era": "era-lorde",
+   "participantes": [
+    "blade"
+   ],
+   "causas": [],
+   "gatilhos": [
+    "guerra-acabou",
+    "escola-de-herois"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-eiyuu-kyoushitsu"
+   ],
+   "lugar": "castelo"
+  },
+  {
+   "id": "ev-morte",
+   "titulo": "depois de vencer o Lorde Demônio, Blade fica à beira da morte e decide buscar uma vida comum",
+   "ordem": 2,
+   "era": "era-lorde",
+   "participantes": [
+    "blade"
+   ],
+   "causas": [
+    "ev-lorde"
+   ],
+   "gatilhos": [
+    "aposentado-volta-a-ativa",
+    "amadurecimento"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-eiyuu-kyoushitsu"
+   ],
+   "lugar": "castelo"
+  },
+  {
+   "id": "ev-chegada",
+   "titulo": "Blade entra em Rosewood e o rei pede a Arnest que o guie",
+   "ordem": 10,
+   "era": "era-rosewood",
+   "participantes": [
+    "blade",
+    "arnest",
+    "gilgamesh"
+   ],
+   "causas": [
+    "ev-morte"
+   ],
+   "gatilhos": [
+    "convite-para-escola",
+    "missao-recebida"
+   ],
+   "muda": [],
+   "fontes": [
+    "ann-eiyuu-kyoushitsu",
+    "wp-eiyuu-kyoushitsu"
+   ],
+   "arco": "arco-chegada",
+   "lugar": "rosewood"
+  },
+  {
+   "id": "ev-rival",
+   "titulo": "Arnest, irritada, quer que Blade seja expulso",
+   "ordem": 11,
+   "era": "era-rosewood",
+   "participantes": [
+    "arnest",
+    "blade"
+   ],
+   "causas": [
+    "ev-chegada"
+   ],
+   "gatilhos": [
+    "desafio-de-rival",
+    "primeiro-encontro-com-rival"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-eiyuu-kyoushitsu"
+   ],
+   "arco": "arco-chegada",
+   "lugar": "rosewood"
+  },
+  {
+   "id": "ev-poder",
+   "titulo": "Blade mostra um poder que rivaliza com o de Arnest",
+   "ordem": 12,
+   "era": "era-rosewood",
+   "participantes": [
+    "blade",
+    "arnest"
+   ],
+   "causas": [
+    "ev-rival"
+   ],
+   "gatilhos": [
+    "identidade-dupla",
+    "rival-mais-forte"
+   ],
+   "muda": [],
+   "fontes": [
+    "ann-eiyuu-kyoushitsu"
+   ],
+   "arco": "arco-chegada",
+   "lugar": "rosewood"
+  },
+  {
+   "id": "ev-filha",
+   "titulo": "Maria, a filha do Lorde Demônio, aparece na academia",
+   "ordem": 13,
+   "era": "era-rosewood",
+   "participantes": [
+    "maria",
+    "blade"
+   ],
+   "causas": [
+    "ev-poder"
+   ],
+   "gatilhos": [
+    "estrangeiro-chega",
+    "verdadeira-origem"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-eiyuu-kyoushitsu"
+   ],
+   "arco": "arco-chegada",
+   "lugar": "rosewood"
+  },
+  {
+   "id": "ev-amigos",
+   "titulo": "Blade faz amizade com Sophie, Claire, Yessica e os outros",
+   "ordem": 14,
+   "era": "era-rosewood",
+   "participantes": [
+    "blade",
+    "sophie",
+    "claire",
+    "yessica"
+   ],
+   "causas": [
+    "ev-filha"
+   ],
+   "gatilhos": [
+    "grupo-formado",
+    "recrutar-companheiro"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-eiyuu-kyoushitsu"
+   ],
+   "arco": "arco-chegada",
+   "lugar": "rosewood"
+  },
+  {
+   "id": "ev-vr",
+   "titulo": "o rei lança um treino em realidade virtual que abre uma briga entre Claire, Yessica, Clay e Kassim; Blade tenta reunir o grupo",
+   "ordem": 20,
+   "era": "era-rosewood",
+   "participantes": [
+    "gilgamesh",
+    "claire",
+    "yessica",
+    "clay",
+    "kassim",
+    "blade"
+   ],
+   "causas": [
+    "ev-amigos"
+   ],
+   "gatilhos": [
+    "grupo-dividido",
+    "reconciliacao"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-eiyuu-kyoushitsu"
+   ],
+   "arco": "arco-amigos",
+   "lugar": "realidade-virtual"
+  },
+  {
+   "id": "ev-dione",
+   "titulo": "Blade reencontra a antiga companheira Dione",
+   "ordem": 21,
+   "era": "era-rosewood",
+   "participantes": [
+    "blade",
+    "dione"
+   ],
+   "causas": [
+    "ev-vr"
+   ],
+   "gatilhos": [
+    "reencontro"
+   ],
+   "muda": [],
+   "fontes": [
+    "apple-tv-eiyuu-kyoushitsu"
+   ],
+   "arco": "arco-amigos",
+   "lugar": "vila"
+  },
+  {
+   "id": "ev-espada",
+   "titulo": "Arnest herda a espada amaldiçoada da casa Flaming, que muda a cor do cabelo de quem a usa",
+   "ordem": 22,
+   "era": "era-rosewood",
+   "participantes": [
+    "arnest"
+   ],
+   "causas": [
+    "ev-dione"
+   ],
+   "gatilhos": [
+    "heranca",
+    "objeto-amaldicoado"
+   ],
+   "muda": [],
+   "fontes": [
+    "fandom-eiyuu-kyoushitsu"
+   ],
+   "arco": "arco-amigos",
+   "lugar": "casa-flaming"
+  },
+  {
+   "id": "ev-asmodeus",
+   "titulo": "Arnest vence o demônio Asmodeus",
+   "ordem": 23,
+   "era": "era-rosewood",
+   "participantes": [
+    "arnest",
+    "asmodeus",
+    "blade"
+   ],
+   "causas": [
+    "ev-espada"
+   ],
+   "gatilhos": [
+    "duelo-decisivo",
+    "primeira-vitoria"
+   ],
+   "muda": [],
+   "fontes": [
+    "fandom-eiyuu-kyoushitsu"
+   ],
+   "arco": "arco-amigos",
+   "lugar": "rosewood"
+  },
+  {
+   "id": "ev-epilogo",
+   "titulo": "depois da vitória, Arnest volta à academia transformada, com outro penteado",
+   "ordem": 24,
+   "era": "era-rosewood",
+   "participantes": [
+    "arnest"
+   ],
+   "causas": [
+    "ev-asmodeus"
+   ],
+   "gatilhos": [
+    "amadurecimento",
+    "era-mudou"
+   ],
+   "muda": [],
+   "fontes": [
+    "fandom-eiyuu-kyoushitsu"
+   ],
+   "arco": "arco-amigos",
+   "lugar": "rosewood"
+  }
+ ]
+}

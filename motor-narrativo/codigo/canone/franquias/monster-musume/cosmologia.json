@@ -1,0 +1,45 @@
+{
+ "eras": [
+  {
+   "id": "era-revelacao",
+   "nome": "A revelação dos liminais",
+   "ancora": "antes-da-obra",
+   "ordem": 1,
+   "descricao": "três anos antes da história, o governo revela que criaturas míticas existem e aprova a Lei de Intercâmbio Cultural entre Espécies",
+   "fontes": [
+    "wp-monster-musume"
+   ]
+  },
+  {
+   "id": "era-intercambio",
+   "nome": "O intercâmbio",
+   "ancora": "obra",
+   "ordem": 2,
+   "descricao": "Kimihito vira família anfitriã de várias liminais em Asaka, Saitama",
+   "fontes": [
+    "wp-monster-musume",
+    "wp-monster-musume-personagens"
+   ]
+  }
+ ],
+ "planos": [
+  {
+   "id": "terra",
+   "nome": "Japão de hoje",
+   "descricao": "Asaka, Saitama, onde as liminais vivem como intercambistas",
+   "fontes": [
+    "wp-monster-musume"
+   ]
+  }
+ ],
+ "leis": [
+  {
+   "id": "lei-intercambio",
+   "nome": "a Lei de Intercâmbio",
+   "descricao": "liminais e humanos não podem ferir uns aos outros nem ter filhos; a única brecha é uma cláusula experimental de casamento",
+   "fontes": [
+    "wp-monster-musume"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,25 @@
+{
+ "sistemas": [
+  {
+   "id": "todai",
+   "nome": "o vestibular da Todai",
+   "recurso": "social",
+   "regras": [
+    "ronins estudam anos para o exame da Universidade de Tóquio",
+    "simulados dão a chance de passar"
+   ],
+   "limites": [
+    "nada sobrenatural"
+   ],
+   "niveis": [
+    "ronin",
+    "gerente",
+    "aluno da Todai"
+   ],
+   "fontes": [
+    "wp-love-hina",
+    "wp-love-hina-capitulos"
+   ]
+  }
+ ]
+}

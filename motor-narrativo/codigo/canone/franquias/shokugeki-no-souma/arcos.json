@@ -1,0 +1,74 @@
+{
+ "arcos": [
+  {
+   "id": "arco-entrada",
+   "nome": "A entrada e o acampamento",
+   "ordem": 1,
+   "obra": "manga",
+   "eventos": [
+    "ev-entrada",
+    "ev-polaris",
+    "ev-ikumi",
+    "ev-acampamento",
+    "ev-shinomiya",
+    "ev-mercado"
+   ],
+   "fontes": [
+    "wp-food-wars",
+    "wp-food-wars-capitulos"
+   ]
+  },
+  {
+   "id": "arco-outono",
+   "nome": "A Clássica de Outono",
+   "ordem": 2,
+   "obra": "manga",
+   "eventos": [
+    "ev-preliminar",
+    "ev-quartas",
+    "ev-subaru",
+    "ev-final-outono",
+    "ev-estagio"
+   ],
+   "fontes": [
+    "wp-food-wars",
+    "wp-food-wars-capitulos"
+   ]
+  },
+  {
+   "id": "arco-central",
+   "nome": "O Festival da Lua e a Central",
+   "ordem": 3,
+   "obra": "manga",
+   "eventos": [
+    "ev-festival",
+    "ev-azami",
+    "ev-eizan",
+    "ev-rebeldes",
+    "ev-erina-diretora"
+   ],
+   "fontes": [
+    "wp-food-wars",
+    "wp-food-wars-capitulos"
+   ]
+  },
+  {
+   "id": "arco-blue",
+   "nome": "O segundo ano e o BLUE",
+   "ordem": 4,
+   "obra": "manga",
+   "eventos": [
+    "ev-renascida",
+    "ev-noir",
+    "ev-blue",
+    "ev-asahi",
+    "ev-final-erina",
+    "ev-dessert"
+   ],
+   "fontes": [
+    "wp-food-wars",
+    "wp-food-wars-capitulos"
+   ]
+  }
+ ]
+}

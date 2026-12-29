@@ -1,0 +1,472 @@
+{
+ "eventos": [
+  {
+   "id": "ev-yui-muda",
+   "titulo": "Yui, vizinha de infância de Junpei e um ano mais nova, se muda para o interior",
+   "ordem": 0,
+   "era": "era-infancia",
+   "participantes": [
+    "yui",
+    "junpei"
+   ],
+   "causas": [],
+   "gatilhos": [
+    "partida-de-alguem"
+   ],
+   "muda": [],
+   "fontes": [
+    "mal-ichigo-100-personagens"
+   ],
+   "lugar": "izumizaka"
+  },
+  {
+   "id": "ev-terraco",
+   "titulo": "Junpei procura a garota misteriosa que viu no terraço da escola e fica amigo de Aya, que escreve um romance em segredo",
+   "ordem": 1,
+   "era": "era-ginasio",
+   "participantes": [
+    "junpei",
+    "aya"
+   ],
+   "causas": [],
+   "gatilhos": [
+    "primeiro-encontro-com-amor",
+    "misterio"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-ichigo-100",
+    "wp-ichigo-100-capitulos"
+   ],
+   "arco": "arco-terraco",
+   "lugar": "terraco"
+  },
+  {
+   "id": "ev-tsukasa",
+   "titulo": "achando que Tsukasa é a garota do terraço, Junpei a pede em namoro e ela aceita",
+   "ordem": 2,
+   "era": "era-ginasio",
+   "participantes": [
+    "junpei",
+    "tsukasa"
+   ],
+   "causas": [
+    "ev-terraco"
+   ],
+   "gatilhos": [
+    "declaracao",
+    "primeiro-encontro-com-amor"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-ichigo-100",
+    "wp-ichigo-100-capitulos"
+   ],
+   "arco": "arco-terraco",
+   "lugar": "terraco"
+  },
+  {
+   "id": "ev-aya-revelada",
+   "titulo": "Junpei descobre que a garota do terraço era Aya, mas continua com Tsukasa",
+   "ordem": 3,
+   "era": "era-ginasio",
+   "participantes": [
+    "junpei",
+    "aya",
+    "tsukasa"
+   ],
+   "causas": [
+    "ev-tsukasa"
+   ],
+   "gatilhos": [
+    "revelacao",
+    "dilema"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-ichigo-100",
+    "wp-ichigo-100-capitulos"
+   ],
+   "arco": "arco-terraco",
+   "lugar": "terraco"
+  },
+  {
+   "id": "ev-exame",
+   "titulo": "Junpei se prepara para o exame de Izumizaka; Tsukasa vai para outra escola",
+   "ordem": 4,
+   "era": "era-ginasio",
+   "participantes": [
+    "junpei",
+    "tsukasa"
+   ],
+   "causas": [
+    "ev-aya-revelada"
+   ],
+   "gatilhos": [
+    "exame-ou-prova",
+    "separacao"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-ichigo-100-capitulos"
+   ],
+   "arco": "arco-terraco",
+   "lugar": "izumizaka"
+  },
+  {
+   "id": "ev-aya-oumi",
+   "titulo": "Aya desiste da Academia Oumi para estudar em Izumizaka com Junpei",
+   "ordem": 5,
+   "era": "era-ginasio",
+   "participantes": [
+    "aya",
+    "junpei"
+   ],
+   "causas": [
+    "ev-exame"
+   ],
+   "gatilhos": [
+    "sacrificio-por-ele"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-ichigo-100"
+   ],
+   "arco": "arco-terraco",
+   "lugar": "oumi"
+  },
+  {
+   "id": "ev-satsuki",
+   "titulo": "em Izumizaka, Junpei conhece Satsuki depois que a câmera dele quebra",
+   "ordem": 10,
+   "era": "era-colegial",
+   "participantes": [
+    "junpei",
+    "satsuki"
+   ],
+   "causas": [
+    "ev-exame"
+   ],
+   "gatilhos": [
+    "primeiro-encontro-com-amor"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-ichigo-100-capitulos"
+   ],
+   "arco": "arco-clube",
+   "lugar": "izumizaka"
+  },
+  {
+   "id": "ev-clube",
+   "titulo": "o clube de cinema tinha sido fechado; Junpei o reabre com Aya, Satsuki e os amigos",
+   "ordem": 11,
+   "era": "era-colegial",
+   "participantes": [
+    "junpei",
+    "aya",
+    "satsuki",
+    "sotomura",
+    "komiyama"
+   ],
+   "causas": [
+    "ev-satsuki"
+   ],
+   "gatilhos": [
+    "grupo-formado",
+    "sonho-de-ser-o-maior"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-ichigo-100",
+    "wp-ichigo-100-capitulos"
+   ],
+   "arco": "arco-clube",
+   "lugar": "izumizaka"
+  },
+  {
+   "id": "ev-filme-1",
+   "titulo": "o primeiro filme do festival faz sucesso",
+   "ordem": 12,
+   "era": "era-colegial",
+   "participantes": [
+    "junpei",
+    "aya",
+    "satsuki",
+    "komiyama"
+   ],
+   "causas": [
+    "ev-clube"
+   ],
+   "gatilhos": [
+    "primeira-vitoria",
+    "festa-ou-celebracao"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-ichigo-100-capitulos"
+   ],
+   "arco": "arco-clube",
+   "lugar": "izumizaka"
+  },
+  {
+   "id": "ev-yui",
+   "titulo": "Yui chega como amiga de infância, e Tsukasa termina com Junpei",
+   "ordem": 13,
+   "era": "era-colegial",
+   "participantes": [
+    "yui",
+    "tsukasa",
+    "junpei"
+   ],
+   "causas": [
+    "ev-filme-1"
+   ],
+   "gatilhos": [
+    "separacao",
+    "estrangeiro-chega"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-ichigo-100",
+    "wp-ichigo-100-capitulos"
+   ],
+   "arco": "arco-clube",
+   "lugar": "izumizaka"
+  },
+  {
+   "id": "ev-misuzu",
+   "titulo": "Yui vem morar perto para o colegial, e Misuzu, irmã de Sotomura, entra no clube",
+   "ordem": 14,
+   "era": "era-colegial",
+   "participantes": [
+    "yui",
+    "misuzu",
+    "sotomura"
+   ],
+   "causas": [
+    "ev-yui"
+   ],
+   "gatilhos": [
+    "recrutar-companheiro"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-ichigo-100-capitulos"
+   ],
+   "arco": "arco-clube",
+   "lugar": "izumizaka"
+  },
+  {
+   "id": "ev-fuga-yui",
+   "titulo": "Yui foge de casa com Junpei depois de brigar com o pai",
+   "ordem": 15,
+   "era": "era-colegial",
+   "participantes": [
+    "yui",
+    "junpei"
+   ],
+   "causas": [
+    "ev-misuzu"
+   ],
+   "gatilhos": [
+    "fuga-de-casa",
+    "segredo-de-familia"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-ichigo-100-capitulos"
+   ],
+   "arco": "arco-clube",
+   "lugar": "izumizaka"
+  },
+  {
+   "id": "ev-kyoto",
+   "titulo": "Aya se perde em Kyoto numa viagem da escola",
+   "ordem": 16,
+   "era": "era-colegial",
+   "participantes": [
+    "aya",
+    "junpei"
+   ],
+   "causas": [
+    "ev-misuzu"
+   ],
+   "gatilhos": [
+    "viagem-obrigatoria",
+    "desaparecimento"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-ichigo-100-capitulos"
+   ],
+   "arco": "arco-clube",
+   "lugar": "kyoto"
+  },
+  {
+   "id": "ev-paris-plano",
+   "titulo": "Satsuki pode sair da escola e Tsukasa planeja estudar em Paris",
+   "ordem": 20,
+   "era": "era-colegial",
+   "participantes": [
+    "satsuki",
+    "tsukasa"
+   ],
+   "causas": [
+    "ev-yui"
+   ],
+   "gatilhos": [
+    "partida-de-alguem",
+    "sonho-de-ser-o-maior"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-ichigo-100-capitulos"
+   ],
+   "arco": "arco-escolha",
+   "lugar": "confeitaria"
+  },
+  {
+   "id": "ev-noivado",
+   "titulo": "Tsukasa enfrenta um falso noivado com Higure, depois revelado inventado",
+   "ordem": 21,
+   "era": "era-colegial",
+   "participantes": [
+    "tsukasa",
+    "higure"
+   ],
+   "causas": [
+    "ev-paris-plano"
+   ],
+   "gatilhos": [
+    "casamento-arranjado",
+    "mentira-descoberta"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-ichigo-100-capitulos"
+   ],
+   "arco": "arco-escolha",
+   "lugar": "confeitaria"
+  },
+  {
+   "id": "ev-confissoes",
+   "titulo": "Tsukasa se declara a Junpei de novo; Aya confessa que o ama desde o ginásio",
+   "ordem": 22,
+   "era": "era-colegial",
+   "participantes": [
+    "tsukasa",
+    "aya",
+    "junpei"
+   ],
+   "causas": [
+    "ev-noivado"
+   ],
+   "gatilhos": [
+    "declaracao",
+    "competicao-de-amor"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-ichigo-100-capitulos"
+   ],
+   "arco": "arco-escolha",
+   "lugar": "izumizaka"
+  },
+  {
+   "id": "ev-escolha",
+   "titulo": "Junpei agradece a Aya e escolhe Tsukasa; os dois voltam a namorar",
+   "ordem": 23,
+   "era": "era-colegial",
+   "participantes": [
+    "junpei",
+    "tsukasa",
+    "aya"
+   ],
+   "causas": [
+    "ev-confissoes"
+   ],
+   "gatilhos": [
+    "reconciliacao"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-ichigo-100",
+    "wp-ichigo-100-capitulos"
+   ],
+   "arco": "arco-escolha",
+   "lugar": "izumizaka"
+  },
+  {
+   "id": "ev-fim-namoro",
+   "titulo": "Junpei termina o namoro para crescer como cineasta; Tsukasa vai para Paris e cada um segue seu caminho",
+   "ordem": 24,
+   "era": "era-colegial",
+   "participantes": [
+    "junpei",
+    "tsukasa"
+   ],
+   "causas": [
+    "ev-escolha"
+   ],
+   "gatilhos": [
+    "separacao",
+    "amadurecimento"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-ichigo-100",
+    "wp-ichigo-100-capitulos"
+   ],
+   "arco": "arco-escolha",
+   "lugar": "paris"
+  },
+  {
+   "id": "ev-reencontro",
+   "titulo": "quatro anos depois, o grupo se reencontra no restaurante de Satsuki; Aya é escritora de sucesso e Junpei tem um prêmio",
+   "ordem": 30,
+   "era": "era-depois",
+   "participantes": [
+    "junpei",
+    "aya",
+    "satsuki"
+   ],
+   "causas": [
+    "ev-fim-namoro"
+   ],
+   "gatilhos": [
+    "reencontro",
+    "era-mudou"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-ichigo-100"
+   ],
+   "arco": "arco-escolha",
+   "lugar": "restaurante"
+  },
+  {
+   "id": "ev-tsukasa-volta",
+   "titulo": "Junpei e Tsukasa se reencontram depois dos anos dela em Paris e recomeçam o namoro",
+   "ordem": 31,
+   "era": "era-depois",
+   "participantes": [
+    "junpei",
+    "tsukasa"
+   ],
+   "causas": [
+    "ev-reencontro"
+   ],
+   "gatilhos": [
+    "reencontro",
+    "declaracao"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-ichigo-100"
+   ],
+   "arco": "arco-escolha",
+   "lugar": "restaurante"
+  }
+ ]
+}

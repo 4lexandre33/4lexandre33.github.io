@@ -1,0 +1,576 @@
+{
+ "eventos": [
+  {
+   "id": "ev-princesa",
+   "titulo": "Kiss-shot era uma princesa humana com uma maldição antes de virar vampira",
+   "ordem": 1,
+   "era": "era-antiga",
+   "participantes": [
+    "kissshot"
+   ],
+   "causas": [],
+   "gatilhos": [
+    "verdadeira-origem",
+    "maldicao"
+   ],
+   "muda": [],
+   "fontes": [
+    "tvtropes-monogatari"
+   ],
+   "lugar": "cidade-l"
+  },
+  {
+   "id": "ev-vampira",
+   "titulo": "nas férias de primavera, Koyomi acha a vampira Kiss-shot quase morta e é transformado em vampiro",
+   "ordem": 10,
+   "era": "era-ferias",
+   "participantes": [
+    "koyomi",
+    "kissshot"
+   ],
+   "causas": [
+    "ev-princesa"
+   ],
+   "gatilhos": [
+    "despertar-de-poder",
+    "pacto-de-vinculo"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-monogatari-personagens",
+    "tvtropes-monogatari",
+    "fandom-monogatari"
+   ],
+   "arco": "arco-kizu",
+   "lugar": "cidade-l"
+  },
+  {
+   "id": "ev-cacadores",
+   "titulo": "Koyomi enfrenta os três caçadores de vampiros para recuperar os membros dela",
+   "ordem": 11,
+   "era": "era-ferias",
+   "participantes": [
+    "koyomi",
+    "dramaturgy",
+    "episode",
+    "guillotinecutter",
+    "meme"
+   ],
+   "causas": [
+    "ev-vampira"
+   ],
+   "gatilhos": [
+    "missao-recebida",
+    "duelo-decisivo"
+   ],
+   "muda": [],
+   "fontes": [
+    "tvtropes-monogatari",
+    "fandom-monogatari"
+   ],
+   "arco": "arco-kizu",
+   "lugar": "cursinho"
+  },
+  {
+   "id": "ev-coracao",
+   "titulo": "com os membros e o coração, guardado em segredo por Meme, Kiss-shot volta à forma original",
+   "ordem": 12,
+   "era": "era-ferias",
+   "participantes": [
+    "kissshot",
+    "meme"
+   ],
+   "causas": [
+    "ev-cacadores"
+   ],
+   "gatilhos": [
+    "revelacao",
+    "segredo-guardado"
+   ],
+   "muda": [],
+   "fontes": [
+    "fandom-monogatari"
+   ],
+   "arco": "arco-kizu",
+   "lugar": "cursinho"
+  },
+  {
+   "id": "ev-luta-kiss",
+   "titulo": "Koyomi luta contra Kiss-shot",
+   "ordem": 13,
+   "era": "era-ferias",
+   "participantes": [
+    "koyomi",
+    "kissshot",
+    "tsubasa"
+   ],
+   "causas": [
+    "ev-coracao"
+   ],
+   "gatilhos": [
+    "traicao-de-amor",
+    "duelo-decisivo"
+   ],
+   "muda": [],
+   "fontes": [
+    "tvtropes-monogatari"
+   ],
+   "arco": "arco-kizu",
+   "lugar": "escola-naoetsu"
+  },
+  {
+   "id": "ev-shinobu",
+   "titulo": "Kiss-shot perde os poderes e a personalidade; Meme a chama de Shinobu e Koyomi volta a ser quase humano",
+   "ordem": 14,
+   "era": "era-ferias",
+   "participantes": [
+    "shinobu",
+    "meme",
+    "koyomi"
+   ],
+   "causas": [
+    "ev-luta-kiss"
+   ],
+   "gatilhos": [
+    "mudanca-de-corpo",
+    "perda-de-poder"
+   ],
+   "muda": [],
+   "fontes": [
+    "tvtropes-monogatari",
+    "wp-monogatari-personagens"
+   ],
+   "arco": "arco-kizu",
+   "lugar": "cursinho"
+  },
+  {
+   "id": "ev-gato",
+   "titulo": "na Golden Week, o estresse familiar faz Tsubasa ser possuída por um gato, e nasce Black Hanekawa",
+   "ordem": 20,
+   "era": "era-ferias",
+   "participantes": [
+    "tsubasa",
+    "black-hanekawa",
+    "pais-hanekawa"
+   ],
+   "causas": [
+    "ev-shinobu"
+   ],
+   "gatilhos": [
+    "segredo-de-familia",
+    "virar-monstro"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-monogatari-personagens",
+    "tvtropes-monogatari"
+   ],
+   "arco": "arco-tsubasa-family",
+   "lugar": "casa-hanekawa"
+  },
+  {
+   "id": "ev-gato-ataca",
+   "titulo": "o gato ataca a cidade, e Koyomi é cortado ao meio por ele",
+   "ordem": 21,
+   "era": "era-ferias",
+   "participantes": [
+    "koyomi",
+    "black-hanekawa"
+   ],
+   "causas": [
+    "ev-gato"
+   ],
+   "gatilhos": [
+    "monstro-solto"
+   ],
+   "muda": [],
+   "fontes": [
+    "tvtropes-monogatari"
+   ],
+   "arco": "arco-tsubasa-family",
+   "lugar": "cidade-l"
+  },
+  {
+   "id": "ev-irmas",
+   "titulo": "Koyomi tenta convencer Karen e Tsukihi a não caçar o gato",
+   "ordem": 22,
+   "era": "era-ferias",
+   "participantes": [
+    "koyomi",
+    "karen",
+    "tsukihi"
+   ],
+   "causas": [
+    "ev-gato-ataca"
+   ],
+   "gatilhos": [
+    "ameaca-a-familia"
+   ],
+   "muda": [],
+   "fontes": [
+    "tvtropes-monogatari"
+   ],
+   "arco": "arco-tsubasa-family",
+   "lugar": "casa-araragi"
+  },
+  {
+   "id": "ev-amor-tsubasa",
+   "titulo": "Koyomi se pergunta se ama Tsubasa e, depois de conversar com Tsukihi, conclui que não",
+   "ordem": 23,
+   "era": "era-ferias",
+   "participantes": [
+    "koyomi",
+    "tsukihi",
+    "tsubasa"
+   ],
+   "causas": [
+    "ev-irmas"
+   ],
+   "gatilhos": [
+    "amor-nao-correspondido"
+   ],
+   "muda": [],
+   "fontes": [
+    "tvtropes-monogatari"
+   ],
+   "arco": "arco-tsubasa-family",
+   "lugar": "casa-araragi"
+  },
+  {
+   "id": "ev-gato-selado",
+   "titulo": "Shinobu ajuda a selar o gato, e Tsubasa esquece a Golden Week",
+   "ordem": 24,
+   "era": "era-ferias",
+   "participantes": [
+    "shinobu",
+    "black-hanekawa",
+    "meme"
+   ],
+   "causas": [
+    "ev-amor-tsubasa"
+   ],
+   "gatilhos": [
+    "perda-de-memoria"
+   ],
+   "muda": [],
+   "fontes": [
+    "tvtropes-monogatari"
+   ],
+   "arco": "arco-tsubasa-family",
+   "lugar": "cidade-l",
+   "incerto": true
+  },
+  {
+   "id": "ev-hitagi",
+   "titulo": "Koyomi descobre o caranguejo de Hitagi; os dois começam a namorar",
+   "ordem": 30,
+   "era": "era-ensino",
+   "participantes": [
+    "koyomi",
+    "hitagi",
+    "meme"
+   ],
+   "causas": [
+    "ev-gato-selado"
+   ],
+   "gatilhos": [
+    "primeiro-encontro-com-amor",
+    "pedido-de-ajuda"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-monogatari",
+    "tvtropes-monogatari"
+   ],
+   "arco": "arco-bake",
+   "lugar": "escola-naoetsu"
+  },
+  {
+   "id": "ev-mayoi",
+   "titulo": "no parque, Koyomi conhece Mayoi, uma criança perdida que é uma aberração-caracol",
+   "ordem": 31,
+   "era": "era-ensino",
+   "participantes": [
+    "koyomi",
+    "mayoi",
+    "hitagi"
+   ],
+   "causas": [
+    "ev-hitagi"
+   ],
+   "gatilhos": [
+    "pedido-de-ajuda"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-monogatari",
+    "wp-monogatari-personagens"
+   ],
+   "arco": "arco-bake",
+   "lugar": "parque"
+  },
+  {
+   "id": "ev-suruga",
+   "titulo": "Suruga, afetada por um macaco, ataca Koyomi",
+   "ordem": 32,
+   "era": "era-ensino",
+   "participantes": [
+    "suruga",
+    "koyomi"
+   ],
+   "causas": [
+    "ev-mayoi"
+   ],
+   "gatilhos": [
+    "ciume",
+    "pacto"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-monogatari",
+    "tvtropes-monogatari"
+   ],
+   "arco": "arco-bake",
+   "lugar": "escola-naoetsu"
+  },
+  {
+   "id": "ev-nadeko-cobra",
+   "titulo": "Nadeko, amiga das irmãs de Koyomi, é afetada por uma aberração ligada a uma cobra",
+   "ordem": 33,
+   "era": "era-ensino",
+   "participantes": [
+    "nadeko",
+    "koyomi",
+    "suruga"
+   ],
+   "causas": [
+    "ev-suruga"
+   ],
+   "gatilhos": [
+    "maldicao",
+    "pedido-de-ajuda"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-monogatari"
+   ],
+   "arco": "arco-bake",
+   "lugar": "santuario"
+  },
+  {
+   "id": "ev-tsubasa-gato",
+   "titulo": "Black Hanekawa volta, e Koyomi enfrenta o gato outra vez",
+   "ordem": 34,
+   "era": "era-ensino",
+   "participantes": [
+    "tsubasa",
+    "black-hanekawa",
+    "koyomi",
+    "shinobu"
+   ],
+   "causas": [
+    "ev-nadeko-cobra"
+   ],
+   "gatilhos": [
+    "monstro-solto",
+    "virar-monstro"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-monogatari",
+    "tvtropes-monogatari"
+   ],
+   "arco": "arco-bake",
+   "lugar": "cidade-l"
+  },
+  {
+   "id": "ev-kaiki",
+   "titulo": "em Nisemonogatari, revela-se que o vigarista Kaiki causou o divórcio dos pais de Hitagi",
+   "ordem": 35,
+   "era": "era-ensino",
+   "participantes": [
+    "kaiki",
+    "hitagi",
+    "karen"
+   ],
+   "causas": [
+    "ev-tsubasa-gato"
+   ],
+   "gatilhos": [
+    "identidade-do-vilao"
+   ],
+   "muda": [],
+   "fontes": [
+    "tvtropes-monogatari"
+   ],
+   "arco": "arco-bake",
+   "lugar": "cidade-l"
+  },
+  {
+   "id": "ev-yozuru",
+   "titulo": "Yozuru Kagenui marca Tsukihi para morrer por ela ser uma aberração",
+   "ordem": 36,
+   "era": "era-ensino",
+   "participantes": [
+    "yozuru",
+    "yotsugi",
+    "tsukihi",
+    "koyomi"
+   ],
+   "causas": [
+    "ev-kaiki"
+   ],
+   "gatilhos": [
+    "ameaca-a-familia"
+   ],
+   "muda": [],
+   "fontes": [
+    "tvtropes-monogatari"
+   ],
+   "arco": "arco-bake",
+   "lugar": "casa-araragi"
+  },
+  {
+   "id": "ev-medusa",
+   "titulo": "Nadeko vira deusa da cobra e ameaça Koyomi",
+   "ordem": 40,
+   "era": "era-ensino",
+   "participantes": [
+    "nadeko",
+    "koyomi"
+   ],
+   "causas": [
+    "ev-yozuru"
+   ],
+   "gatilhos": [
+    "deus-ou-ser-superior-intervem",
+    "amigo-feito-inimigo"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-monogatari-romances",
+    "tvtropes-monogatari"
+   ],
+   "arco": "arco-final",
+   "lugar": "santuario"
+  },
+  {
+   "id": "ev-escuridao",
+   "titulo": "uma escuridão misteriosa persegue Koyomi e Mayoi, e parte do passado de Shinobu vem à tona",
+   "ordem": 41,
+   "era": "era-ensino",
+   "participantes": [
+    "koyomi",
+    "mayoi",
+    "shinobu"
+   ],
+   "causas": [
+    "ev-medusa"
+   ],
+   "gatilhos": [
+    "ameaca",
+    "verdadeira-origem"
+   ],
+   "muda": [],
+   "fontes": [
+    "tvtropes-monogatari"
+   ],
+   "arco": "arco-final",
+   "lugar": "cidade-l"
+  },
+  {
+   "id": "ev-hitagi-end",
+   "titulo": "Hitagi e Kaiki trabalham juntos para desfazer o problema de Nadeko",
+   "ordem": 42,
+   "era": "era-ensino",
+   "participantes": [
+    "hitagi",
+    "kaiki",
+    "nadeko"
+   ],
+   "causas": [
+    "ev-escuridao"
+   ],
+   "gatilhos": [
+    "aliado-improvavel"
+   ],
+   "muda": [],
+   "fontes": [
+    "tvtropes-monogatari"
+   ],
+   "arco": "arco-final",
+   "lugar": "santuario"
+  },
+  {
+   "id": "ev-ougi",
+   "titulo": "Ougi Oshino, suposta parente de Meme, aparece e mexe no passado de Koyomi",
+   "ordem": 43,
+   "era": "era-ensino",
+   "participantes": [
+    "ougi",
+    "koyomi",
+    "sodachi"
+   ],
+   "causas": [
+    "ev-hitagi-end"
+   ],
+   "gatilhos": [
+    "estrangeiro-chega",
+    "inimigo-volta"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-monogatari",
+    "tvtropes-monogatari"
+   ],
+   "arco": "arco-final",
+   "lugar": "escola-naoetsu"
+  },
+  {
+   "id": "ev-gaen-sobrinha",
+   "titulo": "Gaen cobra um favor e pede para conhecer a sobrinha",
+   "ordem": 44,
+   "era": "era-ensino",
+   "participantes": [
+    "gaen",
+    "koyomi",
+    "suruga"
+   ],
+   "causas": [
+    "ev-ougi"
+   ],
+   "gatilhos": [
+    "divida"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-monogatari-romances"
+   ],
+   "arco": "arco-final",
+   "lugar": "cidade-l"
+  },
+  {
+   "id": "ev-inferno",
+   "titulo": "Koyomi encontra Mayoi no Inferno e depois volta para encontrar Hitagi",
+   "ordem": 45,
+   "era": "era-ensino",
+   "participantes": [
+    "koyomi",
+    "mayoi",
+    "hitagi"
+   ],
+   "causas": [
+    "ev-gaen-sobrinha"
+   ],
+   "gatilhos": [
+    "morte-e-mundo-espiritual"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-monogatari-romances"
+   ],
+   "arco": "arco-final",
+   "lugar": "inferno-l"
+  }
+ ]
+}

@@ -1,0 +1,274 @@
+{
+ "termos": [
+  {
+   "id": "rei-aneis",
+   "termo": "Rei dos Anéis",
+   "original": "Ring King",
+   "def": "o título de Satou",
+   "fontes": [
+    "wp-kekkon-yubiwa"
+   ]
+  },
+  {
+   "id": "rei-abismo-t",
+   "termo": "Rei do Abismo",
+   "original": "Abyss King",
+   "def": "o vilão selado",
+   "fontes": [
+    "wp-kekkon-yubiwa"
+   ]
+  },
+  {
+   "id": "anel",
+   "termo": "anel de casamento",
+   "original": "wedding ring",
+   "def": "a fonte do poder",
+   "fontes": [
+    "wp-kekkon-yubiwa"
+   ]
+  },
+  {
+   "id": "cinco-aneis",
+   "termo": "cinco anéis elementais",
+   "original": "five elemental rings",
+   "def": "um por reino",
+   "fontes": [
+    "tvtropes-kekkon-yubiwa"
+   ]
+  },
+  {
+   "id": "abismo-t",
+   "termo": "Abismo",
+   "original": "Abyss",
+   "def": "o reino do vilão",
+   "fontes": [
+    "wp-kekkon-yubiwa"
+   ]
+  },
+  {
+   "id": "sabio",
+   "termo": "Grande Sábio",
+   "original": "Great Sage",
+   "def": "o título de Alabaster",
+   "fontes": [
+    "wp-kekkon-yubiwa"
+   ]
+  },
+  {
+   "id": "reino-luz-t",
+   "termo": "Reino da Luz",
+   "original": "Light Kingdom",
+   "def": "o reino de Hime",
+   "fontes": [
+    "wp-kekkon-yubiwa"
+   ]
+  },
+  {
+   "id": "cavaleiro-abismo",
+   "termo": "Cavaleiro do Abismo",
+   "original": "Knight of the Abyss",
+   "def": "servo do vilão",
+   "fontes": [
+    "wp-kekkon-yubiwa"
+   ]
+  },
+  {
+   "id": "portal-t",
+   "termo": "portal",
+   "original": "portal",
+   "def": "o caminho de volta ao Japão",
+   "fontes": [
+    "anibase-kekkon-yubiwa"
+   ]
+  },
+  {
+   "id": "casamento-formal",
+   "termo": "casamento só formal",
+   "original": "formality",
+   "def": "o que deixa Satou fraco",
+   "fontes": [
+    "wp-kekkon-yubiwa"
+   ]
+  },
+  {
+   "id": "maybe",
+   "termo": "Maybe",
+   "original": "Maybe",
+   "def": "o autor",
+   "fontes": [
+    "wp-kekkon-yubiwa"
+   ]
+  },
+  {
+   "id": "big-gangan",
+   "termo": "Monthly Big Gangan",
+   "original": "Monthly Big Gangan",
+   "def": "a revista",
+   "fontes": [
+    "wp-kekkon-yubiwa"
+   ]
+  },
+  {
+   "id": "square-enix",
+   "termo": "Square Enix",
+   "original": "Square Enix",
+   "def": "a editora",
+   "fontes": [
+    "wp-kekkon-yubiwa"
+   ]
+  },
+  {
+   "id": "yen",
+   "termo": "Yen Press",
+   "original": "Yen Press",
+   "def": "a editora em inglês",
+   "fontes": [
+    "wp-kekkon-yubiwa"
+   ]
+  },
+  {
+   "id": "staple",
+   "termo": "Staple Entertainment",
+   "original": "Staple Entertainment",
+   "def": "o estúdio do anime",
+   "fontes": [
+    "wp-kekkon-yubiwa"
+   ]
+  },
+  {
+   "id": "crunchyroll",
+   "termo": "Crunchyroll",
+   "original": "Crunchyroll",
+   "def": "a distribuidora",
+   "fontes": [
+    "wp-kekkon-yubiwa"
+   ]
+  },
+  {
+   "id": "segunda-temporada",
+   "termo": "segunda temporada",
+   "original": "second season",
+   "def": "o anime de 2025",
+   "fontes": [
+    "anibase-kekkon-yubiwa"
+   ]
+  },
+  {
+   "id": "elfa",
+   "termo": "elfa",
+   "original": "elf",
+   "def": "o povo de Nefritis",
+   "fontes": [
+    "tvtropes-kekkon-yubiwa"
+   ]
+  },
+  {
+   "id": "ana",
+   "termo": "anã",
+   "original": "dwarf",
+   "def": "o povo de Amber",
+   "fontes": [
+    "tvtropes-kekkon-yubiwa"
+   ]
+  },
+  {
+   "id": "povo-dragao",
+   "termo": "povo-dragão",
+   "original": "dragonfolk",
+   "def": "o povo de Granart",
+   "fontes": [
+    "tvtropes-kekkon-yubiwa"
+   ]
+  },
+  {
+   "id": "herdeira",
+   "termo": "herdeira",
+   "original": "heir",
+   "def": "quem guarda cada anel",
+   "fontes": [
+    "tvtropes-kekkon-yubiwa"
+   ]
+  },
+  {
+   "id": "um-quinto",
+   "termo": "um quinto",
+   "original": "one-fifth",
+   "def": "o poder com um anel",
+   "fontes": [
+    "tvtropes-kekkon-yubiwa"
+   ]
+  },
+  {
+   "id": "explosao",
+   "termo": "explosão",
+   "original": "explosion",
+   "def": "o golpe dos cinco anéis",
+   "fontes": [
+    "tvtropes-kekkon-yubiwa"
+   ]
+  },
+  {
+   "id": "principe",
+   "termo": "príncipe",
+   "original": "prince",
+   "def": "o noivo original de Hime",
+   "fontes": [
+    "tvtropes-kekkon-yubiwa"
+   ]
+  },
+  {
+   "id": "amiga-infancia",
+   "termo": "amiga de infância",
+   "original": "childhood friend",
+   "def": "Hime",
+   "fontes": [
+    "wp-kekkon-yubiwa"
+   ]
+  },
+  {
+   "id": "maldicao",
+   "termo": "maldição",
+   "original": "curse",
+   "def": "o que Smaragdi lançou",
+   "fontes": [
+    "wp-kekkon-yubiwa"
+   ]
+  },
+  {
+   "id": "escravizada",
+   "termo": "escravizada",
+   "original": "enslaved",
+   "def": "Smaragdi sob o vilão",
+   "fontes": [
+    "wp-kekkon-yubiwa"
+   ]
+  },
+  {
+   "id": "turma",
+   "termo": "turma",
+   "original": "homeroom",
+   "def": "onde as princesas entram",
+   "fontes": [
+    "tvtropes-kekkon-yubiwa"
+   ]
+  },
+  {
+   "id": "fantasia",
+   "termo": "fantasia romântica",
+   "original": "romantic fantasy",
+   "def": "o gênero",
+   "fontes": [
+    "wp-kekkon-yubiwa"
+   ]
+  },
+  {
+   "id": "casamento-t",
+   "termo": "casamento",
+   "original": "marriage",
+   "def": "o tema central",
+   "fontes": [
+    "wp-kekkon-yubiwa"
+   ]
+  }
+ ]
+}

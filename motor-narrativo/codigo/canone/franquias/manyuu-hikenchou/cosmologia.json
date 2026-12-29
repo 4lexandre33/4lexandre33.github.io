@@ -1,0 +1,45 @@
+{
+ "eras": [
+  {
+   "id": "era-cla",
+   "nome": "O domínio do clã Manyuu",
+   "ancora": "antes-da-obra",
+   "ordem": 1,
+   "descricao": "aliado ao xogunato, o clã Manyuu impõe uma sociedade em que a aparência do corpo das mulheres define posição e riqueza",
+   "fontes": [
+    "wp-manyuu-hikenchou",
+    "tvtropes-manyuu-hikenchou"
+   ]
+  },
+  {
+   "id": "era-fuga",
+   "nome": "A fuga de Chifusa",
+   "ancora": "obra",
+   "ordem": 2,
+   "descricao": "numa versão alternativa da era Edo, a herdeira Chifusa foge com o pergaminho secreto do clã",
+   "fontes": [
+    "wp-manyuu-hikenchou"
+   ]
+  }
+ ],
+ "planos": [
+  {
+   "id": "edo",
+   "nome": "Edo alternativa",
+   "descricao": "um Japão do xogunato Tokugawa com técnicas secretas",
+   "fontes": [
+    "wp-manyuu-hikenchou"
+   ]
+  }
+ ],
+ "leis": [
+  {
+   "id": "lei-manyuu",
+   "nome": "a regra do clã",
+   "descricao": "a aparência física das mulheres define status, e o clã Manyuu controla essa aparência com técnicas secretas",
+   "fontes": [
+    "wp-manyuu-hikenchou"
+   ]
+  }
+ ]
+}

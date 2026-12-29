@@ -1,0 +1,84 @@
+{
+ "lugares": [
+  {
+   "id": "cidade-l",
+   "nome": "a cidade de Koyomi",
+   "fontes": [
+    "wp-monogatari",
+    "wp-monogatari-personagens",
+    "wp-monogatari-romances",
+    "tvtropes-monogatari"
+   ]
+  },
+  {
+   "id": "escola-naoetsu",
+   "nome": "o Colégio Naoetsu",
+   "fontes": [
+    "wp-monogatari",
+    "wp-monogatari-personagens",
+    "wp-monogatari-romances",
+    "tvtropes-monogatari"
+   ]
+  },
+  {
+   "id": "cursinho",
+   "nome": "o cursinho abandonado",
+   "fontes": [
+    "wp-monogatari",
+    "wp-monogatari-personagens",
+    "wp-monogatari-romances",
+    "tvtropes-monogatari"
+   ]
+  },
+  {
+   "id": "parque",
+   "nome": "o parque onde Koyomi conhece Mayoi",
+   "fontes": [
+    "wp-monogatari",
+    "wp-monogatari-personagens",
+    "wp-monogatari-romances",
+    "tvtropes-monogatari"
+   ]
+  },
+  {
+   "id": "santuario",
+   "nome": "o santuário Kita-Shirahebi",
+   "fontes": [
+    "wp-monogatari",
+    "wp-monogatari-personagens",
+    "wp-monogatari-romances",
+    "tvtropes-monogatari"
+   ]
+  },
+  {
+   "id": "casa-araragi",
+   "nome": "a casa dos Araragi",
+   "fontes": [
+    "wp-monogatari",
+    "wp-monogatari-personagens",
+    "wp-monogatari-romances",
+    "tvtropes-monogatari"
+   ]
+  },
+  {
+   "id": "casa-hanekawa",
+   "nome": "a casa dos Hanekawa",
+   "fontes": [
+    "wp-monogatari",
+    "wp-monogatari-personagens",
+    "wp-monogatari-romances",
+    "tvtropes-monogatari"
+   ]
+  },
+  {
+   "id": "inferno-l",
+   "nome": "o Inferno",
+   "fontes": [
+    "wp-monogatari",
+    "wp-monogatari-personagens",
+    "wp-monogatari-romances",
+    "tvtropes-monogatari"
+   ]
+  }
+ ]
+}

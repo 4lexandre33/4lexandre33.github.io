@@ -1,0 +1,274 @@
+{
+ "termos": [
+  {
+   "id": "mestre-t",
+   "termo": "Mestre Samurai",
+   "original": "Master Samurai",
+   "def": "garota transformada pelo contrato",
+   "fontes": [
+    "wp-hyakka-ryouran"
+   ]
+  },
+  {
+   "id": "noiva-t",
+   "termo": "Noiva Samurai",
+   "original": "Samurai Bride",
+   "def": "quem completa o contrato",
+   "fontes": [
+    "wp-hyakka-ryouran"
+   ]
+  },
+  {
+   "id": "contrato",
+   "termo": "contrato",
+   "original": "contract",
+   "def": "o laço com Muneakira",
+   "fontes": [
+    "wp-hyakka-episodios"
+   ]
+  },
+  {
+   "id": "academia-t",
+   "termo": "Grande Academia Samurai",
+   "original": "Great Japan Samurai Academy",
+   "def": "a escola",
+   "fontes": [
+    "wp-hyakka-ryouran"
+   ]
+  },
+  {
+   "id": "toyotomi-t",
+   "termo": "Toyotomi",
+   "original": "Toyotomi",
+   "def": "a facção rebelde",
+   "fontes": [
+    "wp-hyakka-ryouran"
+   ]
+  },
+  {
+   "id": "tokugawa-t",
+   "termo": "Tokugawa",
+   "original": "Tokugawa",
+   "def": "o xogunato",
+   "fontes": [
+    "wp-hyakka-ryouran"
+   ]
+  },
+  {
+   "id": "dojo-t",
+   "termo": "Dojô Yagyu",
+   "original": "Yagyu Dojo",
+   "def": "a casa de Muneakira",
+   "fontes": [
+    "wp-hyakka-ryouran"
+   ]
+  },
+  {
+   "id": "trevas",
+   "termo": "Samurais das Trevas",
+   "original": "Dark Samurai",
+   "def": "os vilões da segunda temporada",
+   "fontes": [
+    "anibase-hyakka-ryouran"
+   ]
+  },
+  {
+   "id": "sumico",
+   "termo": "incidentes do sumiço",
+   "original": "spirited away incidents",
+   "def": "as alunas que somem",
+   "fontes": [
+    "wp-hyakka-episodios"
+   ]
+  },
+  {
+   "id": "selo-t",
+   "termo": "selo contra o mal",
+   "original": "evil-sealing ward",
+   "def": "o talismã de Yukimura",
+   "fontes": [
+    "wp-hyakka-episodios"
+   ]
+  },
+  {
+   "id": "leques",
+   "termo": "leques",
+   "original": "fans",
+   "def": "as armas de Yukimura",
+   "fontes": [
+    "tvtropes-samurai-girls"
+   ]
+  },
+  {
+   "id": "yari",
+   "termo": "lança",
+   "original": "yari",
+   "def": "a arma de Matabei",
+   "fontes": [
+    "wp-hyakka-ryouran"
+   ]
+  },
+  {
+   "id": "beta",
+   "termo": "Beta",
+   "original": "Beta",
+   "def": "o apelido de Matabei",
+   "fontes": [
+    "wp-hyakka-ryouran"
+   ]
+  },
+  {
+   "id": "gittan",
+   "termo": "Gittan",
+   "original": "Gittan",
+   "def": "o apelido de Gisen",
+   "fontes": [
+    "wp-hyakka-ryouran"
+   ]
+  },
+  {
+   "id": "qi",
+   "termo": "energia colorida",
+   "original": "qi",
+   "def": "a cor de cada guerreira",
+   "fontes": [
+    "anibase-hyakka-ryouran"
+   ]
+  },
+  {
+   "id": "suzuki",
+   "termo": "Akira Suzuki",
+   "original": "Akira Suzuki",
+   "def": "o autor",
+   "fontes": [
+    "wp-hyakka-ryouran"
+   ]
+  },
+  {
+   "id": "nio",
+   "termo": "Niθ",
+   "original": "Niθ",
+   "def": "o ilustrador",
+   "fontes": [
+    "wp-hyakka-ryouran"
+   ]
+  },
+  {
+   "id": "hobby-japan",
+   "termo": "Hobby Japan",
+   "original": "Hobby Japan",
+   "def": "a editora",
+   "fontes": [
+    "wp-hyakka-ryouran"
+   ]
+  },
+  {
+   "id": "hj-bunko",
+   "termo": "HJ Bunko",
+   "original": "HJ Bunko",
+   "def": "o selo",
+   "fontes": [
+    "tvtropes-samurai-girls"
+   ]
+  },
+  {
+   "id": "arms",
+   "termo": "Arms",
+   "original": "Arms",
+   "def": "o estúdio do anime",
+   "fontes": [
+    "wp-hyakka-ryouran"
+   ]
+  },
+  {
+   "id": "samurai-girls",
+   "termo": "Samurai Girls",
+   "original": "Hyakka Ryōran Samurai Girls",
+   "def": "a primeira temporada",
+   "fontes": [
+    "wp-hyakka-ryouran"
+   ]
+  },
+  {
+   "id": "samurai-bride",
+   "termo": "Samurai Bride",
+   "original": "Hyakka Ryōran Samurai Bride",
+   "def": "a segunda temporada",
+   "fontes": [
+    "anibase-hyakka-ryouran"
+   ]
+  },
+  {
+   "id": "samurai-after",
+   "termo": "Samurai After",
+   "original": "Hyakka Ryōran Samurai After",
+   "def": "a OVA de 2014",
+   "fontes": [
+    "anibase-hyakka-ryouran"
+   ]
+  },
+  {
+   "id": "17-volumes",
+   "termo": "17 volumes",
+   "original": "17 volumes",
+   "def": "as novels",
+   "fontes": [
+    "tvtropes-samurai-girls"
+   ]
+  },
+  {
+   "id": "faylan",
+   "termo": "Faylan",
+   "original": "Faylan",
+   "def": "a cantora da abertura",
+   "fontes": [
+    "wp-hyakka-ryouran"
+   ]
+  },
+  {
+   "id": "correntes",
+   "termo": "correntes",
+   "original": "chains",
+   "def": "prendem Muneakira na transformação",
+   "fontes": [
+    "wp-hyakka-ryouran"
+   ]
+  },
+  {
+   "id": "controle-mental",
+   "termo": "controle mental",
+   "original": "mind control",
+   "def": "o olho de Gisen",
+   "fontes": [
+    "wp-hyakka-ryouran"
+   ]
+  },
+  {
+   "id": "saida-t",
+   "termo": "saída secreta",
+   "original": "hidden exit",
+   "def": "a fuga do dojô",
+   "fontes": [
+    "wp-hyakka-episodios"
+   ]
+  },
+  {
+   "id": "xogum",
+   "termo": "xogum",
+   "original": "shogun",
+   "def": "o título Tokugawa",
+   "fontes": [
+    "wp-hyakka-ryouran"
+   ]
+  },
+  {
+   "id": "macaca",
+   "termo": "forma de macaca",
+   "original": "monkey form",
+   "def": "a forma de Sasuke",
+   "fontes": [
+    "tvtropes-samurai-girls"
+   ]
+  }
+ ]
+}

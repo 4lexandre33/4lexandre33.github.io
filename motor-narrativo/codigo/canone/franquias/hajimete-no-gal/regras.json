@@ -1,0 +1,91 @@
+{
+ "regras": [
+  {
+   "id": "sobrenatural",
+   "resposta": "não: é uma comédia romântica escolar sem nada sobrenatural",
+   "fontes": [
+    "wp-hajimete-no-gal"
+   ]
+  },
+  {
+   "id": "fonte-do-poder",
+   "resposta": "não há poderes; só a hierarquia social da escola",
+   "fontes": [
+    "wp-hajimete-no-gal"
+   ],
+   "sistemas": [
+    "vida-escolar"
+   ]
+  },
+  {
+   "id": "aquisicao",
+   "resposta": "não há poderes a adquirir",
+   "fontes": [
+    "wp-hajimete-no-gal"
+   ]
+  },
+  {
+   "id": "custo",
+   "resposta": "não há poderes, logo não há custo",
+   "fontes": [
+    "wp-hajimete-no-gal"
+   ]
+  },
+  {
+   "id": "limites",
+   "resposta": "não se aplica: não há poderes",
+   "fontes": [
+    "wp-hajimete-no-gal"
+   ]
+  },
+  {
+   "id": "quem-pode",
+   "resposta": "ninguém tem poderes",
+   "fontes": [
+    "wp-hajimete-no-gal"
+   ]
+  },
+  {
+   "id": "heranca",
+   "resposta": "não há herança de poderes",
+   "fontes": [
+    "wp-hajimete-no-gal"
+   ]
+  },
+  {
+   "id": "tecnologia",
+   "resposta": "a do Japão de hoje",
+   "fontes": [
+    "wp-hajimete-no-gal"
+   ]
+  },
+  {
+   "id": "morte",
+   "resposta": "definitiva, como no mundo real",
+   "fontes": [
+    "wp-hajimete-no-gal"
+   ]
+  },
+  {
+   "id": "tempo-e-dimensoes",
+   "resposta": "não há viagem no tempo nem outras dimensões",
+   "fontes": [
+    "wp-hajimete-no-gal"
+   ]
+  },
+  {
+   "id": "divindades",
+   "resposta": "não há deuses na trama",
+   "fontes": [
+    "wp-hajimete-no-gal"
+   ]
+  },
+  {
+   "id": "especies",
+   "resposta": "só humanos, sem outras espécies",
+   "fontes": [
+    "wp-hajimete-no-gal"
+   ]
+  }
+ ]
+}

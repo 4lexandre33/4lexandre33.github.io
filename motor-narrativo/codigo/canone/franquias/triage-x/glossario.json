@@ -1,0 +1,274 @@
+{
+ "termos": [
+  {
+   "id": "black-label-t",
+   "termo": "Black Label",
+   "original": "Black Label",
+   "def": "a organização justiceira",
+   "fontes": [
+    "wp-triage-x"
+   ]
+  },
+  {
+   "id": "triagem-t",
+   "termo": "triagem",
+   "original": "triage",
+   "def": "separar quem tratar",
+   "fontes": [
+    "wp-triage-x"
+   ]
+  },
+  {
+   "id": "operacao",
+   "termo": "operação",
+   "original": "operation",
+   "def": "cada missão",
+   "fontes": [
+    "wp-triage-x"
+   ]
+  },
+  {
+   "id": "cancer",
+   "termo": "câncer da sociedade",
+   "original": "cancer of society",
+   "def": "os criminosos alvos",
+   "fontes": [
+    "ann-triage-x"
+   ]
+  },
+  {
+   "id": "ampola",
+   "termo": "Ampola Um",
+   "original": "Team Ampoule One",
+   "def": "a equipe de Arashi",
+   "fontes": [
+    "wp-triage-x"
+   ]
+  },
+  {
+   "id": "mochizuki-t",
+   "termo": "Hospital Geral Mochizuki",
+   "original": "Mochizuki General Hospital",
+   "def": "o esconderijo",
+   "fontes": [
+    "wp-triage-x"
+   ]
+  },
+  {
+   "id": "syringe-t",
+   "termo": "Syringe",
+   "original": "Syringe",
+   "def": "a organização inimiga",
+   "fontes": [
+    "wp-triage-x"
+   ]
+  },
+  {
+   "id": "tobioka-t",
+   "termo": "Tobioka",
+   "original": "Tobioka",
+   "def": "a cidade",
+   "fontes": [
+    "wp-triage-x"
+   ]
+  },
+  {
+   "id": "transplante-t",
+   "termo": "transplante",
+   "original": "organ transplant",
+   "def": "a cirurgia de Arashi",
+   "fontes": [
+    "tvtropes-triage-x"
+   ]
+  },
+  {
+   "id": "executor",
+   "termo": "executor",
+   "original": "executioner",
+   "def": "o papel de Arashi",
+   "fontes": [
+    "wp-triage-x"
+   ]
+  },
+  {
+   "id": "receita",
+   "termo": "Receita do Inferno",
+   "original": "Prescription from Hell",
+   "def": "os primeiros capítulos",
+   "fontes": [
+    "fandom-triage-x"
+   ]
+  },
+  {
+   "id": "ataque-cirurgico",
+   "termo": "Ataque Cirúrgico",
+   "original": "Surgical Strike",
+   "def": "outros capítulos",
+   "fontes": [
+    "fandom-triage-x"
+   ]
+  },
+  {
+   "id": "cruz-vermelha",
+   "termo": "cruz vermelha",
+   "original": "red cross",
+   "def": "o símbolo da Black Label",
+   "fontes": [
+    "wp-triage-x"
+   ]
+  },
+  {
+   "id": "isca",
+   "termo": "isca",
+   "original": "decoy",
+   "def": "o papel de Arashi no fim",
+   "fontes": [
+    "wp-triage-x"
+   ]
+  },
+  {
+   "id": "tuneis-t",
+   "termo": "túneis",
+   "original": "underground tunnels",
+   "def": "a rota de fuga",
+   "fontes": [
+    "wp-triage-x"
+   ]
+  },
+  {
+   "id": "sato",
+   "termo": "Shōji Satō",
+   "original": "Shōji Satō",
+   "def": "o autor",
+   "fontes": [
+    "wp-triage-x"
+   ]
+  },
+  {
+   "id": "dragon-age",
+   "termo": "Monthly Dragon Age",
+   "original": "Monthly Dragon Age",
+   "def": "a revista",
+   "fontes": [
+    "wp-triage-x"
+   ]
+  },
+  {
+   "id": "fujimi",
+   "termo": "Fujimi Shobo",
+   "original": "Fujimi Shobo",
+   "def": "a editora",
+   "fontes": [
+    "wp-triage-x"
+   ]
+  },
+  {
+   "id": "xebec",
+   "termo": "Xebec",
+   "original": "Xebec",
+   "def": "o estúdio do anime",
+   "fontes": [
+    "wp-triage-x"
+   ]
+  },
+  {
+   "id": "yen",
+   "termo": "Yen Press",
+   "original": "Yen Press",
+   "def": "a editora em inglês",
+   "fontes": [
+    "wp-triage-x"
+   ]
+  },
+  {
+   "id": "sentai",
+   "termo": "Sentai Filmworks",
+   "original": "Sentai Filmworks",
+   "def": "a licenciadora",
+   "fontes": [
+    "wp-triage-x"
+   ]
+  },
+  {
+   "id": "hotd",
+   "termo": "Highschool of the Dead",
+   "original": "Highschool of the Dead",
+   "def": "outra obra do desenhista",
+   "fontes": [
+    "tvtropes-triage-x"
+   ]
+  },
+  {
+   "id": "ori-ori",
+   "termo": "Ori-Ori",
+   "original": "Ori-Ori",
+   "def": "o apelido de ídolo de Oriha",
+   "fontes": [
+    "wp-triage-x"
+   ]
+  },
+  {
+   "id": "anestesista",
+   "termo": "anestesista",
+   "original": "anesthesiologist",
+   "def": "Miki",
+   "fontes": [
+    "wp-triage-x"
+   ]
+  },
+  {
+   "id": "presidente",
+   "termo": "presidente do hospital",
+   "original": "chairman",
+   "def": "Masamune",
+   "fontes": [
+    "wp-triage-x"
+   ]
+  },
+  {
+   "id": "justiceiro",
+   "termo": "justiceiro",
+   "original": "vigilante",
+   "def": "o que a Black Label é",
+   "fontes": [
+    "wp-triage-x"
+   ]
+  },
+  {
+   "id": "moto",
+   "termo": "motocicleta",
+   "original": "motorcycle",
+   "def": "o transporte de Arashi",
+   "fontes": [
+    "tvtropes-triage-x"
+   ]
+  },
+  {
+   "id": "katana-t",
+   "termo": "katana",
+   "original": "katana",
+   "def": "a arma de Mikoto",
+   "fontes": [
+    "wp-triage-x"
+   ]
+  },
+  {
+   "id": "explosivos",
+   "termo": "explosivos",
+   "original": "demolitions",
+   "def": "a especialidade de Oriha",
+   "fontes": [
+    "wp-triage-x"
+   ]
+  },
+  {
+   "id": "chefona",
+   "termo": "chefona final",
+   "original": "last boss",
+   "def": "Reika",
+   "fontes": [
+    "wp-triage-x"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,26 @@
+{
+ "sistemas": [
+  {
+   "id": "team-warrior",
+   "nome": "a Team Warrior",
+   "recurso": "unidade",
+   "regras": [
+    "Rio é a ponta de lança, Maya a atiradora, Lilica a hacker, Nanvel a inventora, Yuji o piloto",
+    "Maki comanda a equipe"
+   ],
+   "limites": [
+    "nenhum poder sobrenatural"
+   ],
+   "niveis": [
+    "ponta de lança",
+    "hacker",
+    "inventora",
+    "piloto"
+   ],
+   "fontes": [
+    "wp-burn-up-excess",
+    "ann-burn-up"
+   ]
+  }
+ ]
+}

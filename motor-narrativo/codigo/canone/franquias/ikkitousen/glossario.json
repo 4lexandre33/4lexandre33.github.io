@@ -1,0 +1,274 @@
+{
+ "termos": [
+  {
+   "id": "magatama-t",
+   "termo": "magatama",
+   "original": "magatama",
+   "def": "joia que guarda o espírito de um guerreiro",
+   "fontes": [
+    "wp-ikkitousen"
+   ]
+  },
+  {
+   "id": "lutador-t",
+   "termo": "lutador",
+   "original": "tōshi",
+   "def": "quem tem magatama",
+   "fontes": [
+    "wp-ikkitousen"
+   ]
+  },
+  {
+   "id": "ikkitousen-t",
+   "termo": "ikkitousen",
+   "original": "ikkitōsen",
+   "def": "\"um vale mil\", o título da obra",
+   "fontes": [
+    "wp-ikkitousen"
+   ]
+  },
+  {
+   "id": "tres-reinos",
+   "termo": "Romance dos Três Reinos",
+   "original": "Romance of the Three Kingdoms",
+   "def": "o romance chinês de base",
+   "fontes": [
+    "wp-ikkitousen-capitulos"
+   ]
+  },
+  {
+   "id": "selo-t",
+   "termo": "Selo Imperial",
+   "original": "Gyokuji",
+   "def": "o selo roubado",
+   "fontes": [
+    "wp-ikkitousen"
+   ]
+  },
+  {
+   "id": "dragao-t",
+   "termo": "dragão",
+   "original": "dragon",
+   "def": "o poder interior de alguns",
+   "fontes": [
+    "wp-ikkitousen-personagens"
+   ]
+  },
+  {
+   "id": "quatro-t",
+   "termo": "Quatro Grandes",
+   "original": "Big Four",
+   "def": "os melhores de Nanyo",
+   "fontes": [
+    "wp-ikkitousen-personagens"
+   ]
+  },
+  {
+   "id": "chibi-t",
+   "termo": "Batalha de Chibi",
+   "original": "Battle of Chibi",
+   "def": "a grande batalha",
+   "fontes": [
+    "wp-ikkitousen-personagens"
+   ]
+  },
+  {
+   "id": "nanyo-t",
+   "termo": "Nanyo",
+   "original": "Nanyo Academy",
+   "def": "a escola baseada em Wu",
+   "fontes": [
+    "wp-ikkitousen-personagens"
+   ]
+  },
+  {
+   "id": "kyosho-t",
+   "termo": "Kyosho",
+   "original": "Kyosho Academy",
+   "def": "a escola de Sousou",
+   "fontes": [
+    "wp-ikkitousen"
+   ]
+  },
+  {
+   "id": "seito-t",
+   "termo": "Seito",
+   "original": "Seito Academy",
+   "def": "a escola de Ryuubi",
+   "fontes": [
+    "wp-ikkitousen"
+   ]
+  },
+  {
+   "id": "rakuyo-t",
+   "termo": "Rakuyo",
+   "original": "Rakuyo High School",
+   "def": "a escola de Totaku",
+   "fontes": [
+    "wp-ikkitousen"
+   ]
+  },
+  {
+   "id": "gogun",
+   "termo": "Gogun",
+   "original": "Gogun High School",
+   "def": "uma das sete",
+   "fontes": [
+    "wp-ikkitousen"
+   ]
+  },
+  {
+   "id": "yoshu",
+   "termo": "Yoshu",
+   "original": "Yoshu Academy",
+   "def": "uma das sete",
+   "fontes": [
+    "wp-ikkitousen"
+   ]
+  },
+  {
+   "id": "sun-ce",
+   "termo": "Sun Ce",
+   "original": "Sun Ce",
+   "def": "o antepassado de Hakufu",
+   "fontes": [
+    "wp-ikkitousen"
+   ]
+  },
+  {
+   "id": "genjutsu",
+   "termo": "genjutsu",
+   "original": "genjutsu",
+   "def": "a ilusão de Saji",
+   "fontes": [
+    "wp-ikkitousen-personagens"
+   ]
+  },
+  {
+   "id": "wu",
+   "termo": "Wu",
+   "original": "Wu",
+   "def": "o reino de base de Nanyo",
+   "fontes": [
+    "wp-ikkitousen-personagens"
+   ]
+  },
+  {
+   "id": "pequeno-conquistador",
+   "termo": "Pequeno Conquistador",
+   "original": "Little Conqueror",
+   "def": "o título de Hakufu",
+   "fontes": [
+    "fandom-ikkitousen"
+   ]
+  },
+  {
+   "id": "shiozaki",
+   "termo": "Yuji Shiozaki",
+   "original": "Yuji Shiozaki",
+   "def": "o autor",
+   "fontes": [
+    "wp-ikkitousen"
+   ]
+  },
+  {
+   "id": "comic-gum",
+   "termo": "Comic Gum",
+   "original": "Comic Gum",
+   "def": "a revista",
+   "fontes": [
+    "wp-ikkitousen"
+   ]
+  },
+  {
+   "id": "dragon-destiny",
+   "termo": "Dragon Destiny",
+   "original": "Ikki Tousen: Dragon Destiny",
+   "def": "a segunda temporada",
+   "fontes": [
+    "tvtropes-ikkitousen"
+   ]
+  },
+  {
+   "id": "great-guardians",
+   "termo": "Great Guardians",
+   "original": "Ikki Tousen: Great Guardians",
+   "def": "a terceira temporada",
+   "fontes": [
+    "wp-ikkitousen"
+   ]
+  },
+  {
+   "id": "xtreme",
+   "termo": "Xtreme Xecutor",
+   "original": "Ikki Tousen: Xtreme Xecutor",
+   "def": "a quarta temporada",
+   "fontes": [
+    "wp-ikkitousen"
+   ]
+  },
+  {
+   "id": "western-wolves",
+   "termo": "Western Wolves",
+   "original": "Ikki Tousen: Western Wolves",
+   "def": "as OVAs",
+   "fontes": [
+    "fandom-ikkitousen"
+   ]
+  },
+  {
+   "id": "shin-t",
+   "termo": "Shin Ikkitousen",
+   "original": "Shin Ikkitousen",
+   "def": "a continuação",
+   "fontes": [
+    "fandom-ikkitousen"
+   ]
+  },
+  {
+   "id": "senran",
+   "termo": "Senran Kagura",
+   "original": "Senran Kagura",
+   "def": "o jogo com personagens convidadas",
+   "fontes": [
+    "tvtropes-ikkitousen"
+   ]
+  },
+  {
+   "id": "kansai-t",
+   "termo": "Kansai",
+   "original": "Kansai",
+   "def": "para onde levaram as magatamas",
+   "fontes": [
+    "fandom-ikkitousen"
+   ]
+  },
+  {
+   "id": "valentoes",
+   "termo": "valentões",
+   "original": "bullies",
+   "def": "quem ataca Sonken",
+   "fontes": [
+    "fandom-ikkitousen"
+   ]
+  },
+  {
+   "id": "genpou-real",
+   "termo": "o Saji \"real\"",
+   "original": "real Saji",
+   "def": "vilão de Great Guardians",
+   "fontes": [
+    "wp-ikkitousen-personagens"
+   ]
+  },
+  {
+   "id": "1800",
+   "termo": "1.800 anos",
+   "original": "1,800 years",
+   "def": "a distância dos Três Reinos",
+   "fontes": [
+    "wp-ikkitousen"
+   ]
+  }
+ ]
+}

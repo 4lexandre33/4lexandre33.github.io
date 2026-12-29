@@ -1,0 +1,22 @@
+{
+ "arcos": [
+  {
+   "id": "arco-fuga",
+   "nome": "A fuga com o pergaminho",
+   "ordem": 1,
+   "obra": "manga",
+   "eventos": [
+    "ev-deserta",
+    "ev-perseguicao",
+    "ev-kagefusa",
+    "ev-sakuji",
+    "ev-esconderijo",
+    "ev-reconcilia"
+   ],
+   "fontes": [
+    "wp-manyuu-hikenchou",
+    "tvtropes-manyuu-hikenchou"
+   ]
+  }
+ ]
+}

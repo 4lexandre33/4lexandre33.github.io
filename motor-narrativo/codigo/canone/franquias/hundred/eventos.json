@@ -1,0 +1,283 @@
+{
+ "eventos": [
+  {
+   "id": "ev-virus",
+   "titulo": "criança, Hayato é exposto ao vírus Savage ao tentar ajudar Emilia e promete ser o cavaleiro dela",
+   "ordem": 1,
+   "era": "era-infancia",
+   "participantes": [
+    "hayato",
+    "emilia"
+   ],
+   "causas": [],
+   "gatilhos": [
+    "juramento",
+    "mordido"
+   ],
+   "muda": [],
+   "fontes": [
+    "anibase-hundred"
+   ],
+   "lugar": "yamato"
+  },
+  {
+   "id": "ev-orfanato",
+   "titulo": "órfão, Hayato cresce num orfanato com a irmã doente, Karen",
+   "ordem": 2,
+   "era": "era-infancia",
+   "participantes": [
+    "hayato",
+    "karen"
+   ],
+   "causas": [
+    "ev-virus"
+   ],
+   "gatilhos": [
+    "pobreza",
+    "doenca-grave"
+   ],
+   "muda": [],
+   "fontes": [
+    "anibase-hundred"
+   ],
+   "lugar": "orfanato"
+  },
+  {
+   "id": "ev-teste",
+   "titulo": "num teste ao acaso, Hayato tira a maior compatibilidade com Hundred da história e vai a Little Garden",
+   "ordem": 10,
+   "era": "era-little-garden",
+   "participantes": [
+    "hayato"
+   ],
+   "causas": [
+    "ev-orfanato"
+   ],
+   "gatilhos": [
+    "convite-para-escola",
+    "exame-ou-prova"
+   ],
+   "muda": [],
+   "fontes": [
+    "anibase-hundred"
+   ],
+   "arco": "arco-chegada",
+   "lugar": "little-garden"
+  },
+  {
+   "id": "ev-emile",
+   "titulo": "o colega de quarto Emile parece saber muito sobre Hayato e desperta nele uma nostalgia",
+   "ordem": 11,
+   "era": "era-little-garden",
+   "participantes": [
+    "hayato",
+    "emilia"
+   ],
+   "causas": [
+    "ev-teste"
+   ],
+   "gatilhos": [
+    "identidade-dupla",
+    "reencontro"
+   ],
+   "muda": [],
+   "fontes": [
+    "anibase-hundred",
+    "wp-hundred"
+   ],
+   "arco": "arco-chegada",
+   "lugar": "dormitorio"
+  },
+  {
+   "id": "ev-duelo-claire",
+   "titulo": "logo depois de entrar, Hayato é desafiado para um duelo pela \"Rainha\" Claire",
+   "ordem": 12,
+   "era": "era-little-garden",
+   "participantes": [
+    "claire",
+    "hayato"
+   ],
+   "causas": [
+    "ev-emile"
+   ],
+   "gatilhos": [
+    "desafio-de-rival",
+    "duelo-decisivo"
+   ],
+   "muda": [],
+   "fontes": [
+    "anibase-hundred"
+   ],
+   "arco": "arco-chegada",
+   "lugar": "little-garden"
+  },
+  {
+   "id": "ev-savage",
+   "titulo": "Hayato, Emilia e os colegas começam a lutar contra os Savages",
+   "ordem": 13,
+   "era": "era-little-garden",
+   "participantes": [
+    "hayato",
+    "emilia",
+    "claire",
+    "miharu"
+   ],
+   "causas": [
+    "ev-duelo-claire"
+   ],
+   "gatilhos": [
+    "invasao",
+    "grupo-formado"
+   ],
+   "muda": [],
+   "fontes": [
+    "anibase-hundred"
+   ],
+   "arco": "arco-chegada",
+   "lugar": "campo-batalha"
+  },
+  {
+   "id": "ev-variante",
+   "titulo": "Emilia explica a Hayato que ele é um Variante",
+   "ordem": 14,
+   "era": "era-little-garden",
+   "participantes": [
+    "emilia",
+    "hayato"
+   ],
+   "causas": [
+    "ev-savage"
+   ],
+   "gatilhos": [
+    "verdadeira-origem",
+    "revelacao"
+   ],
+   "muda": [],
+   "fontes": [
+    "anibase-hundred"
+   ],
+   "arco": "arco-chegada",
+   "lugar": "little-garden"
+  },
+  {
+   "id": "ev-guarda-costas",
+   "titulo": "Hayato vira guarda-costas da ídolo Sakura, e algo se move nas sombras",
+   "ordem": 20,
+   "era": "era-little-garden",
+   "participantes": [
+    "hayato",
+    "sakura"
+   ],
+   "causas": [
+    "ev-variante"
+   ],
+   "gatilhos": [
+    "missao-recebida",
+    "espiao-no-grupo"
+   ],
+   "muda": [],
+   "fontes": [
+    "tvtropes-hundred"
+   ],
+   "arco": "arco-variantes",
+   "lugar": "little-garden"
+  },
+  {
+   "id": "ev-cabo",
+   "titulo": "depois que Sakura entra em Little Garden, Claire e Emilia disputam Hayato com ela",
+   "ordem": 21,
+   "era": "era-little-garden",
+   "participantes": [
+    "sakura",
+    "claire",
+    "emilia",
+    "hayato"
+   ],
+   "causas": [
+    "ev-guarda-costas"
+   ],
+   "gatilhos": [
+    "competicao-de-amor",
+    "varios-pretendentes"
+   ],
+   "muda": [],
+   "fontes": [
+    "tvtropes-hundred"
+   ],
+   "arco": "arco-variantes",
+   "lugar": "little-garden"
+  },
+  {
+   "id": "ev-karen-amiga",
+   "titulo": "Karen fica amiga de Sakura",
+   "ordem": 22,
+   "era": "era-little-garden",
+   "participantes": [
+    "karen",
+    "sakura"
+   ],
+   "causas": [
+    "ev-cabo"
+   ],
+   "gatilhos": [
+    "aliado-improvavel"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-hundred"
+   ],
+   "arco": "arco-variantes",
+   "lugar": "little-garden"
+  },
+  {
+   "id": "ev-vice",
+   "titulo": "Hayato vira vice-presidente do conselho, dividido entre Emilia e Claire",
+   "ordem": 23,
+   "era": "era-little-garden",
+   "participantes": [
+    "hayato",
+    "emilia",
+    "claire"
+   ],
+   "causas": [
+    "ev-karen-amiga"
+   ],
+   "gatilhos": [
+    "promocao",
+    "triangulo-amoroso"
+   ],
+   "muda": [],
+   "fontes": [
+    "anibase-hundred"
+   ],
+   "arco": "arco-variantes",
+   "lugar": "little-garden",
+   "incerto": true
+  },
+  {
+   "id": "ev-yamato",
+   "titulo": "no volume 4, Hayato, Emilia, Sakura, Karen e Miharu visitam Yamato; o anime pula essa parte",
+   "ordem": 24,
+   "era": "era-little-garden",
+   "participantes": [
+    "hayato",
+    "emilia",
+    "sakura",
+    "karen",
+    "miharu"
+   ],
+   "causas": [
+    "ev-vice"
+   ],
+   "gatilhos": [
+    "volta-para-casa"
+   ],
+   "muda": [],
+   "fontes": [
+    "tvtropes-hundred"
+   ],
+   "arco": "arco-variantes",
+   "lugar": "yamato"
+  }
+ ]
+}

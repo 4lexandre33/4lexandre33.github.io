@@ -1,0 +1,26 @@
+{
+ "sistemas": [
+  {
+   "id": "herois",
+   "nome": "heróis e magia",
+   "recurso": "magia",
+   "regras": [
+    "os alunos treinam para ser heróis",
+    "Arnest herda a espada da casa Flaming",
+    "o rei cria um treino em realidade virtual"
+   ],
+   "limites": [
+    "a espada amaldiçoada muda a cor do cabelo de quem a usa"
+   ],
+   "niveis": [
+    "herói",
+    "Imperatriz das Chamas",
+    "Lorde Demônio"
+   ],
+   "fontes": [
+    "wp-eiyuu-kyoushitsu",
+    "fandom-eiyuu-kyoushitsu"
+   ]
+  }
+ ]
+}

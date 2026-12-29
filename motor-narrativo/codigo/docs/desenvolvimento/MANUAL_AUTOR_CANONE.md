@@ -129,3 +129,28 @@ O catálogo de mídias (`canone/catalogos-cd/midias.json`) lista as obras dos 38
 O exemplo `exemplos/canone/manual-autor-cd.mjs` roda em Frieren: lê a triagem, confere o catálogo de mídias, entra no corpo de Fern no dia em que Heiter pede ajuda a Frieren, gera um capítulo curto e leva a viajante a Black Lagoon pela matriz do CD (`canone/crossover/familias-cd.json`), onde a magia enfraquece porque não há sobrenatural.
 
 - `tools/canone/relatorio-final-cd.mjs` e `tools/canone/amostra-auditoria-cd.mjs`: relatório e amostra de auditoria do programa CD.
+
+## 15. Obras ecchi, exclusões e franquias de mídia curta
+
+O programa CE partiu de uma segunda lista, de 46 entradas, quase toda de obras ecchi. A triagem (`tools/canone/triagem-ce.mjs`, lista em `canone/catalogos-ce/lista-46.json`) aceita títulos sem id: são as entradas deixadas fora, e o motivo vem de `EXCLUIDAS` em `tools/canone/gerar-fonte-grafo-ce.mjs`. Títulos diferentes que caem no mesmo id são a mesma franquia (AIKa e AIKa R-16, Samurai Girls e Samurai After, as duas entradas de Manyuu Hikenchou); Nekomonogatari: Kuro entra em Monogatari e Shinmai Maou no Testament Burst Specials em Shinmai Maou no Testament.
+
+Quando uma entrada fica fora:
+
+- não há enredo registrável sem conteúdo sexual (curtas de fetiche, promoções sem história);
+- o sistema de poder da obra é ele mesmo sexual e envolve personagens menores de idade, e as regras do mundo não podem ser escritas sem isso;
+- a protagonista é criança e a obra a sexualiza.
+
+O motivo fica escrito, aparece na triagem, no catálogo de mídias e no relatório final, e nenhum dado da obra entra na base.
+
+Nas obras que ficam, valem quatro cuidados:
+
+- Só fatos de enredo. Descrição física sai do lote, inclusive o que a própria fonte destaca. Uma premissa que gira em torno do corpo (Manyuu Hikenchou, Keijo) é descrita só pela regra social ou esportiva.
+- Personagens menores de idade (Nanoha, Oriha em Triage X, a Aika de R-16) não ganham descrição física nem aparecem em situação sexual, nem por alusão.
+- Contratos e poderes que a obra liga a sexo (Shinmai Maou no Testament) entram pelo efeito no enredo: o contrato liga mestre e servo, deixa um achar o outro e pune a deslealdade.
+- Quando a obra original é adulta e existe uma versão para todas as idades (o jogo e o anime de Princess Lover!), a continuidade principal é a versão para todas as idades. A adulta só aparece como obra listada, sem nenhum evento tirado dela.
+
+Franquias de mídia curta (Bikini Warriors, 1+2=Paradise, Hantsu × Trash) nomeiam poucos personagens. O elenco mínimo da fonte do grafo desce até o que as fontes nomeiam, e o teste gerado por `tools/canone/gerar-testes-ce.mjs` passa a usar esse número. Episódios que só se conhecem pelo título levam `incerto`.
+
+O exemplo `exemplos/canone/manual-autor-ce.mjs` roda em Mahou Shoujo Lyrical Nanoha: lê a triagem e a lista de exclusões, confere o catálogo de mídias, entra no corpo da recruta Teana quando Hayate forma a Riot Force 6, gera um capítulo curto e leva a viajante a Love Hina pela matriz do CE (`canone/crossover/familias-ce.json`), onde a magia enfraquece porque não há sobrenatural.
+
+- `tools/canone/relatorio-final-ce.mjs` e `tools/canone/amostra-auditoria-ce.mjs`: relatório e amostra de auditoria do programa CE.

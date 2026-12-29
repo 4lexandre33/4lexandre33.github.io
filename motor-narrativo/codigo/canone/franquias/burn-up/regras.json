@@ -1,0 +1,92 @@
+{
+ "regras": [
+  {
+   "id": "sobrenatural",
+   "resposta": "não: é ação policial de ficção científica",
+   "fontes": [
+    "wp-burn-up-w"
+   ]
+  },
+  {
+   "id": "fonte-do-poder",
+   "resposta": "treino policial, armas e aparelhos de Nanvel",
+   "fontes": [
+    "wp-burn-up-excess",
+    "ann-burn-up"
+   ],
+   "sistemas": [
+    "team-warrior"
+   ]
+  },
+  {
+   "id": "aquisicao",
+   "resposta": "pelo treino e pela tecnologia da polícia",
+   "fontes": [
+    "wp-burn-up-excess"
+   ]
+  },
+  {
+   "id": "custo",
+   "resposta": "as missões custam caro à polícia e à cidade",
+   "fontes": [
+    "wp-burn-up-w"
+   ]
+  },
+  {
+   "id": "limites",
+   "resposta": "não há poderes; a equipe depende de verba",
+   "fontes": [
+    "wp-burn-up-w"
+   ]
+  },
+  {
+   "id": "quem-pode",
+   "resposta": "policiais da Team Warrior",
+   "fontes": [
+    "ann-burn-up"
+   ]
+  },
+  {
+   "id": "heranca",
+   "resposta": "não há herança",
+   "fontes": [
+    "wp-burn-up-excess"
+   ]
+  },
+  {
+   "id": "tecnologia",
+   "resposta": "alta: aparelhos e armas de Neo-Tóquio",
+   "fontes": [
+    "wp-burn-up-excess"
+   ]
+  },
+  {
+   "id": "morte",
+   "resposta": "definitiva, sem volta registrada",
+   "fontes": [
+    "wp-burn-up-excess"
+   ]
+  },
+  {
+   "id": "tempo-e-dimensoes",
+   "resposta": "não há viagem no tempo; há uma ídolo virtual",
+   "fontes": [
+    "ann-burn-up"
+   ]
+  },
+  {
+   "id": "divindades",
+   "resposta": "não há deuses",
+   "fontes": [
+    "wp-burn-up-excess"
+   ]
+  },
+  {
+   "id": "especies",
+   "resposta": "só humanos, sem outras espécies",
+   "fontes": [
+    "wp-burn-up-excess"
+   ]
+  }
+ ]
+}

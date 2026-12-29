@@ -1,0 +1,663 @@
+{
+ "personagens": [
+  {
+   "id": "ikki",
+   "nome": "Itsuki \"Ikki\" Minami",
+   "papel": "protagonista",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "kogarasumaru"
+    },
+    {
+     "org": "east-side"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Regalia da Tempestade",
+     "sistema": "regalia"
+    },
+    {
+     "nome": "Wheel Spin Drop",
+     "sistema": "regalia"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "amiga de infância",
+     "id": "ringo"
+    }
+   ],
+   "fontes": [
+    "wp-air-gear",
+    "wp-air-gear-personagens",
+    "fandom-air-gear-ikki"
+   ],
+   "tracos": [
+    "brigão de rua do ginásio, criado pelas irmãs Noyamano",
+    "Rei da Tempestade da Estrada do Furacão e, no fim, Rei do Céu"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "ringo",
+   "nome": "Ringo Noyamano",
+   "papel": "aliada",
+   "especie": "gravity-child",
+   "afiliacoes": [
+    {
+     "org": "sleeping-forest"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Estrada dos Espinhos",
+     "sistema": "regalia"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "irmã",
+     "id": "mikan"
+    },
+    {
+     "rel": "irmã",
+     "id": "rika"
+    }
+   ],
+   "fontes": [
+    "tvtropes-air-gear",
+    "fandom-air-gear-ikki"
+   ],
+   "tracos": [
+    "líder do Sleeping Forest",
+    "usa a Regalia da Tempestade no fim e destrói a bomba presa em Rika"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "mikan",
+   "nome": "Mikan Noyamano",
+   "papel": "família",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "sleeping-forest"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "fandom-air-gear-ikki"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "rika",
+   "nome": "Rika Noyamano",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "sleeping-forest"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Regalia dos Espinhos",
+     "sistema": "regalia"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "tvtropes-air-gear",
+    "fandom-air-gear-ikki"
+   ],
+   "tracos": [
+    "sequestrada por Sora e luta ao lado dele no fim"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "kazu",
+   "nome": "Kazu",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "kogarasumaru"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Regalia da Chama",
+     "sistema": "regalia"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-air-gear-personagens",
+    "fandom-air-gear-ikki"
+   ],
+   "tracos": [
+    "amigo de Ikki, herdeiro da Estrada da Chama"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "onigiri",
+   "nome": "Onigiri",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "kogarasumaru"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "fandom-air-gear-ikki"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "buccha",
+   "nome": "Buccha",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "kogarasumaru"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "fandom-air-gear-ikki"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "agito",
+   "nome": "Agito / Akito / Lind",
+   "papel": "aliado",
+   "especie": "brain-charger",
+   "afiliacoes": [
+    {
+     "org": "kogarasumaru"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Estrada da Presa",
+     "sistema": "regalia"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "tvtropes-air-gear",
+    "fandom-air-gear-ikki"
+   ],
+   "tracos": [
+    "um Brain Charger"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "sora",
+   "nome": "Sora Takeuchi",
+   "papel": "antagonista",
+   "especie": "gravity-child",
+   "afiliacoes": [
+    {
+     "org": "genesis"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Estrada da Asa",
+     "sistema": "regalia"
+    },
+    {
+     "nome": "Regalia do Céu",
+     "sistema": "regalia"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "gêmeo",
+     "id": "nike"
+    }
+   ],
+   "fontes": [
+    "tvtropes-air-gear",
+    "fandom-air-gear-ikki"
+   ],
+   "tracos": [
+    "mentor de Ikki que o trai",
+    "finge fraqueza para manipular os outros",
+    "vira Rei do Céu e é vencido por Ikki"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "nike",
+   "nome": "Nike Takeuchi",
+   "papel": "antagonista",
+   "especie": "gravity-child",
+   "afiliacoes": [
+    {
+     "org": "genesis"
+    }
+   ],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "gêmeo",
+     "id": "sora"
+    }
+   ],
+   "fontes": [
+    "tvtropes-air-gear",
+    "fandom-air-gear-ikki"
+   ],
+   "tracos": [
+    "Gravity Child que matou muitos corredores",
+    "dono da Genesis"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "simca",
+   "nome": "Simca",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "genesis"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Regalia da Joia",
+     "sistema": "regalia"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "tvtropes-air-gear",
+    "fandom-air-gear-ikki"
+   ],
+   "tracos": [
+    "põe a Genesis sob o comando de Ikki"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "kururu",
+   "nome": "Kururu Sumeragi",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "kogarasumaru"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "afinação",
+     "sistema": "regalia"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "fandom-air-gear-ikki"
+   ],
+   "tracos": [
+    "reconstrói a Regalia da Tempestade"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "spitfire",
+   "nome": "Spitfire",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "Estrada da Chama",
+     "sistema": "regalia"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "tvtropes-air-gear",
+    "fandom-air-gear-ikki"
+   ],
+   "tracos": [
+    "antigo Rei da Chama, morto por Sora e Nike",
+    "deixa um vídeo que traz Ikki de volta"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "sano",
+   "nome": "Sano",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "fandom-air-gear-ikki"
+   ],
+   "tracos": [
+    "morto por Sora e Nike"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "kilik",
+   "nome": "Kilik",
+   "papel": "neutro",
+   "especie": "gravity-child",
+   "afiliacoes": [
+    {
+     "org": "sleeping-forest"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "tvtropes-air-gear",
+    "fandom-air-gear-ikki"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "nue",
+   "nome": "Nue",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "black-crow"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "tvtropes-air-gear",
+    "fandom-air-gear-ikki"
+   ],
+   "tracos": [
+    "Rei do Trovão"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "black-burn",
+   "nome": "Black Burn",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "Estrada Ascendente",
+     "sistema": "regalia"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "filho",
+     "id": "nue"
+    }
+   ],
+   "fontes": [
+    "tvtropes-air-gear"
+   ],
+   "tracos": [
+    "antigo Rei do Trovão"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "hako",
+   "nome": "Hako",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "tool-toul-to"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "fandom-air-gear-ikki"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "rune",
+   "nome": "Rune",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "tool-toul-to"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "fandom-air-gear-ikki"
+   ],
+   "tracos": [
+    "segunda em comando da Tool Toul To"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "inuyama",
+   "nome": "Inuyama",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "rez-boa"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "fandom-air-gear-ikki"
+   ],
+   "tracos": [
+    "líder dos Rez Boa Dogs"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "magaki",
+   "nome": "Magaki",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "skull-saders"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "fandom-air-gear-ikki"
+   ],
+   "tracos": [
+    "líder dos Skull Saders, primeiro adversário de Ikki"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "udou",
+   "nome": "Akira Udou",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "behemoth"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "tvtropes-air-gear"
+   ],
+   "tracos": [
+    "\"a Grande Fera\", líder da Behemoth"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "koroji",
+   "nome": "Koroji",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "tvtropes-air-gear"
+   ],
+   "tracos": [
+    "diretor que declara Ikki Rei da Tempestade"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "dontores",
+   "nome": "Dontores",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "sleeping-forest"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "tvtropes-air-gear"
+   ],
+   "tracos": [
+    "antigo Rei do Estrondo"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "yoshitsune",
+   "nome": "Yoshitsune",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "tvtropes-air-gear"
+   ],
+   "tracos": [
+    "depois Rei do Estrondo"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "gazelle",
+   "nome": "Gazelle",
+   "papel": "neutro",
+   "especie": "brain-charger",
+   "afiliacoes": [
+    {
+     "org": "sleipnir"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "tvtropes-air-gear"
+   ],
+   "tracos": [
+    "o primeiro Brain Charger"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "utgarda",
+   "nome": "Utgarda-Loki",
+   "papel": "vilão",
+   "especie": "brain-charger",
+   "afiliacoes": [
+    {
+     "org": "sleipnir"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "tvtropes-air-gear"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "freya",
+   "nome": "Freya",
+   "papel": "vilã",
+   "especie": "brain-charger",
+   "afiliacoes": [
+    {
+     "org": "sleipnir"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "tvtropes-air-gear"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "aeon",
+   "nome": "Aeon Clock",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "tvtropes-air-gear"
+   ],
+   "tracos": [
+    "morre antes do fim e aparece no Espaço Cerebral Elétrico"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "minami",
+   "nome": "Dr. Minami",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "tvtropes-air-gear"
+   ],
+   "tracos": [
+    "criador dos Gravity Children e Brain Chargers, citado no Espaço Cerebral Elétrico"
+   ],
+   "genero": "m"
+  }
+ ]
+}

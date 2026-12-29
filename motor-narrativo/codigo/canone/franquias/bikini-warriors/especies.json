@@ -1,0 +1,28 @@
+{
+ "especies": [
+  {
+   "id": "humano",
+   "nome": "humano",
+   "fontes": [
+    "ann-bikini-warriors",
+    "anibase-bikini-warriors"
+   ]
+  },
+  {
+   "id": "elfa-negra",
+   "nome": "elfa negra",
+   "fontes": [
+    "ann-bikini-warriors",
+    "anibase-bikini-warriors"
+   ]
+  },
+  {
+   "id": "monstro",
+   "nome": "monstro",
+   "fontes": [
+    "ann-bikini-warriors",
+    "anibase-bikini-warriors"
+   ]
+  }
+ ]
+}

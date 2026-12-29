@@ -1,0 +1,29 @@
+{
+ "sistemas": [
+  {
+   "id": "regalia",
+   "nome": "Air Treks e Regalias",
+   "recurso": "tecnologia",
+   "regras": [
+    "Air Treks são patins motorizados derivados de patins de linha",
+    "cada estrada (Vento, Chama, Presa, Tempestade, Trovão, Espinho...) tem uma Regalia",
+    "a Regalia do Céu controla toda máquina com tecnologia de A-T"
+   ],
+   "limites": [
+    "a Regalia do Céu exige os códigos das outras Regalias"
+   ],
+   "niveis": [
+    "Rei do Céu",
+    "Rei da Tempestade",
+    "Rei do Vento",
+    "Rei da Chama",
+    "Rei do Trovão",
+    "Rainha dos Espinhos"
+   ],
+   "fontes": [
+    "wp-air-gear",
+    "tvtropes-air-gear"
+   ]
+  }
+ ]
+}

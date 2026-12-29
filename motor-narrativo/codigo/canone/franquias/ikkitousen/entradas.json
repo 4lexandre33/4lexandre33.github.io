@@ -1,0 +1,41 @@
+{
+ "entradas": [
+  {
+   "id": "aluno-de-nanyo",
+   "nome": "ser aluno de Nanyo quando Hakufu chega",
+   "modos": [
+    "insercao",
+    "reencarnacao"
+   ],
+   "quando": "ev-chegada",
+   "fontes": [
+    "wp-ikkitousen-personagens"
+   ]
+  },
+  {
+   "id": "corpo-de-hakufu",
+   "nome": "ser Hakufu no primeiro dia",
+   "modos": [
+    "transmigracao"
+   ],
+   "quando": "ev-chegada",
+   "corpo": "hakufu",
+   "fontes": [
+    "wp-ikkitousen-personagens"
+   ]
+  },
+  {
+   "id": "lutador-da-seito",
+   "nome": "ser lutador da Seito",
+   "modos": [
+    "insercao",
+    "transmigracao"
+   ],
+   "quando": "ev-kanu",
+   "corpo": "chouhi",
+   "fontes": [
+    "wp-ikkitousen-personagens"
+   ]
+  }
+ ]
+}

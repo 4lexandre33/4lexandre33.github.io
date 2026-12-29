@@ -1,0 +1,94 @@
+{
+ "formato": 1,
+ "fontes": [
+  {
+   "id": "wp-hyakka-ryouran",
+   "titulo": "Hyakka Ryōran — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Hyakka_Ry%C5%8Dran"
+  },
+  {
+   "id": "wp-hyakka-episodios",
+   "titulo": "List of Hyakka Ryōran Samurai Girls episodes — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/List_of_Hyakka_Ry%C5%8Dran_Samurai_Girls_episodes"
+  },
+  {
+   "id": "tvtropes-samurai-girls",
+   "titulo": "Samurai Girls — TV Tropes (obra e personagens)",
+   "url": "https://www.tvtropes.org/pmwiki/pmwiki.php/Literature/SamuraiGirls"
+  },
+  {
+   "id": "anibase-hyakka-ryouran",
+   "titulo": "Hyakka Ryouran e Samurai After — Anibase",
+   "url": "https://anibase.net/en/anime/lyBk5/Hyakka-Ryouran-Samurai-After"
+  }
+ ],
+ "obras": [
+  {
+   "id": "ln",
+   "titulo": "Hyakka Ryōran Samurai Girls (light novels, 17 volumes)",
+   "tipo": "light-novel",
+   "anos": "2009–2014",
+   "cont": "ln"
+  },
+  {
+   "id": "girls",
+   "titulo": "Samurai Girls (anime)",
+   "tipo": "anime",
+   "anos": "2010",
+   "cont": "anime"
+  },
+  {
+   "id": "bride",
+   "titulo": "Samurai Bride (anime)",
+   "tipo": "anime",
+   "anos": "2013",
+   "cont": "anime"
+  },
+  {
+   "id": "after",
+   "titulo": "Samurai After (OVA, 2 episódios)",
+   "tipo": "ova",
+   "anos": "2014",
+   "cont": "anime"
+  }
+ ],
+ "continuidades": [
+  {
+   "id": "ln",
+   "nome": "light novels",
+   "canonicidade": "principal"
+  },
+  {
+   "id": "anime",
+   "nome": "anime e OVAs",
+   "canonicidade": "secundaria",
+   "semDivergenciaRegistrada": {
+    "fonte": "anibase-hyakka-ryouran",
+    "nota": "adapta as novels; Samurai After é uma OVA cômica"
+   }
+  }
+ ],
+ "generos": [
+  "acao",
+  "comedia"
+ ],
+ "tags": [
+  "samurais",
+  "historia-alternativa",
+  "ecchi"
+ ],
+ "id": "hyakka-ryouran",
+ "nome": "Hyakka Ryouran",
+ "criadores": [
+  "Akira Suzuki"
+ ],
+ "referencias": {
+  "arcos": [
+   "Samurai Girls",
+   "Samurai Bride e o fim"
+  ],
+  "fonte": "wp-hyakka-ryouran",
+  "personagensNomeados": 17,
+  "personagensNomeadosNota": "Wikipedia, TV Tropes e Anibase"
+ }
+}

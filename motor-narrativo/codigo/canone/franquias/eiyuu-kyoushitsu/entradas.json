@@ -1,0 +1,41 @@
+{
+ "entradas": [
+  {
+   "id": "aluno-de-rosewood",
+   "nome": "ser aluno de Rosewood quando Blade chega",
+   "modos": [
+    "insercao",
+    "reencarnacao"
+   ],
+   "quando": "ev-chegada",
+   "fontes": [
+    "wp-eiyuu-kyoushitsu"
+   ]
+  },
+  {
+   "id": "corpo-de-blade",
+   "nome": "ser Blade no primeiro dia",
+   "modos": [
+    "transmigracao"
+   ],
+   "quando": "ev-chegada",
+   "corpo": "blade",
+   "fontes": [
+    "wp-eiyuu-kyoushitsu"
+   ]
+  },
+  {
+   "id": "amigo-de-blade",
+   "nome": "ser um dos amigos de Blade",
+   "modos": [
+    "insercao",
+    "transmigracao"
+   ],
+   "quando": "ev-amigos",
+   "corpo": "kassim",
+   "fontes": [
+    "wp-eiyuu-kyoushitsu"
+   ]
+  }
+ ]
+}

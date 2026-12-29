@@ -1,0 +1,44 @@
+{
+ "lugares": [
+  {
+   "id": "escola",
+   "nome": "a Escola Yamanoue",
+   "fontes": [
+    "wp-mouse",
+    "tvtropes-mouse"
+   ]
+  },
+  {
+   "id": "museu",
+   "nome": "o museu",
+   "fontes": [
+    "wp-mouse",
+    "tvtropes-mouse"
+   ]
+  },
+  {
+   "id": "casa-muon",
+   "nome": "a casa Muon",
+   "fontes": [
+    "wp-mouse",
+    "tvtropes-mouse"
+   ]
+  },
+  {
+   "id": "delegacia",
+   "nome": "a polícia",
+   "fontes": [
+    "wp-mouse",
+    "tvtropes-mouse"
+   ]
+  },
+  {
+   "id": "cofre",
+   "nome": "o cofre do alvo",
+   "fontes": [
+    "wp-mouse",
+    "tvtropes-mouse"
+   ]
+  }
+ ]
+}

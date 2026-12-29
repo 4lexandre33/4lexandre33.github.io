@@ -1,0 +1,59 @@
+{
+ "arcos": [
+  {
+   "id": "arco-viagem",
+   "nome": "A viagem de Leina",
+   "ordem": 1,
+   "obra": "anime",
+   "eventos": [
+    "ev-partida",
+    "ev-masmorra",
+    "ev-echidna",
+    "ev-piramide",
+    "ev-nowa",
+    "ev-tomoe"
+   ],
+   "fontes": [
+    "wp-queens-blade-episodios",
+    "tvtropes-queens-blade",
+    "wp-queens-blade-rebellion"
+   ]
+  },
+  {
+   "id": "arco-torneio",
+   "nome": "O torneio e Aldra",
+   "ordem": 2,
+   "obra": "anime",
+   "eventos": [
+    "ev-torneio",
+    "ev-bruxa",
+    "ev-vance-exercito",
+    "ev-final",
+    "ev-irma"
+   ],
+   "fontes": [
+    "wp-queens-blade-episodios",
+    "tvtropes-queens-blade",
+    "wp-queens-blade-rebellion"
+   ]
+  },
+  {
+   "id": "arco-rebellion",
+   "nome": "Rebellion",
+   "ordem": 3,
+   "obra": "anime",
+   "eventos": [
+    "ev-renuncia",
+    "ev-tirania",
+    "ev-maria",
+    "ev-maldicoes",
+    "ev-menace"
+   ],
+   "fontes": [
+    "wp-queens-blade-episodios",
+    "tvtropes-queens-blade",
+    "wp-queens-blade-rebellion"
+   ]
+  }
+ ]
+}

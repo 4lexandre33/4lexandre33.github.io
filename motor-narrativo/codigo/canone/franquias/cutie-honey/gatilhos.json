@@ -1,0 +1,91 @@
+{
+ "gatilhos": [
+  {
+   "id": "cutie-honey:filha-androide",
+   "nivel": 3,
+   "universo": "cutie-honey",
+   "nome": "a filha androide",
+   "def": "um cientista cria uma androide como filha e é morto pelo invento",
+   "pais": [
+    "descoberta-cientifica",
+    "morte-de-quem-cuidava"
+   ],
+   "exemplos": [
+    "ev-criacao",
+    "ev-morte-pai"
+   ],
+   "fontes": [
+    "wp-cutie-honey"
+   ]
+  },
+  {
+   "id": "cutie-honey:familia-que-acolhe",
+   "nivel": 3,
+   "universo": "cutie-honey",
+   "nome": "a família que acolhe",
+   "def": "uma família excêntrica acolhe a heroína e descobre o segredo dela",
+   "pais": [
+    "familia-adotiva",
+    "mascara-caida"
+   ],
+   "exemplos": [
+    "ev-hayami"
+   ],
+   "fontes": [
+    "wp-cutie-honey"
+   ]
+  },
+  {
+   "id": "cutie-honey:organizacao-que-cobica",
+   "nivel": 3,
+   "universo": "cutie-honey",
+   "nome": "a organização que cobiça",
+   "def": "uma organização manda monstros atrás do invento que a heroína carrega",
+   "pais": [
+    "monstro-solto",
+    "reliquia-roubada"
+   ],
+   "exemplos": [
+    "ev-androides"
+   ],
+   "fontes": [
+    "wp-cutie-honey"
+   ]
+  },
+  {
+   "id": "cutie-honey:secretaria-secreta",
+   "nivel": 3,
+   "universo": "cutie-honey",
+   "nome": "a secretária secreta",
+   "def": "a secretária do prefeito é a heroína que combate o crime",
+   "pais": [
+    "identidade-dupla",
+    "proposta-de-alianca"
+   ],
+   "exemplos": [
+    "ev-secretaria",
+    "ev-light-acordo"
+   ],
+   "fontes": [
+    "wp-cutie-honey"
+   ]
+  },
+  {
+   "id": "cutie-honey:memoria-que-volta",
+   "nivel": 3,
+   "universo": "cutie-honey",
+   "nome": "a memória que volta",
+   "def": "a heroína recupera poderes e memórias no meio da luta",
+   "pais": [
+    "perda-de-memoria",
+    "despertar-na-crise"
+   ],
+   "exemplos": [
+    "ev-memoria"
+   ],
+   "fontes": [
+    "wp-cutie-honey"
+   ]
+  }
+ ]
+}

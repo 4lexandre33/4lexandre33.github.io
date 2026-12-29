@@ -1,0 +1,321 @@
+{
+ "eventos": [
+  {
+   "id": "ev-babel",
+   "titulo": "como Rainha de Urano, Ikaros destruiu a Torre de Babel numa visita anterior à Terra",
+   "ordem": 1,
+   "era": "era-babel",
+   "participantes": [
+    "ikaros"
+   ],
+   "causas": [],
+   "gatilhos": [
+    "verdadeira-origem",
+    "poder-selado-dentro"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-sora-no-otoshimono"
+   ],
+   "lugar": "synapse-l"
+  },
+  {
+   "id": "ev-queda",
+   "titulo": "uma garota alada, Ikaros, cai do céu e vira serva de Tomoki",
+   "ordem": 10,
+   "era": "era-sorami",
+   "participantes": [
+    "ikaros",
+    "tomoki"
+   ],
+   "causas": [
+    "ev-babel"
+   ],
+   "gatilhos": [
+    "criatura-encontrada",
+    "pacto-de-vinculo"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-sora-no-otoshimono",
+    "tvtropes-sora-no-otoshimono"
+   ],
+   "arco": "arco-ikaros",
+   "lugar": "casa-tomoki"
+  },
+  {
+   "id": "ev-clube",
+   "titulo": "Tomoki e Sohara procuram Sugata, que vive num acampamento",
+   "ordem": 11,
+   "era": "era-sorami",
+   "participantes": [
+    "tomoki",
+    "sohara",
+    "sugata",
+    "mikako"
+   ],
+   "causas": [
+    "ev-queda"
+   ],
+   "gatilhos": [
+    "grupo-formado"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-sora-episodios"
+   ],
+   "arco": "arco-ikaros",
+   "lugar": "acampamento"
+  },
+  {
+   "id": "ev-nymph",
+   "titulo": "Nymph chega com a missão de levar Ikaros de volta a Synapse",
+   "ordem": 12,
+   "era": "era-sorami",
+   "participantes": [
+    "nymph",
+    "ikaros"
+   ],
+   "causas": [
+    "ev-clube"
+   ],
+   "gatilhos": [
+    "estrangeiro-chega",
+    "missao-recebida"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-sora-no-otoshimono",
+    "fandom-sora-no-otoshimono"
+   ],
+   "arco": "arco-ikaros",
+   "lugar": "praia"
+  },
+  {
+   "id": "ev-urano",
+   "titulo": "ao invadir o sistema errado de Ikaros, Nymph desperta o modo Rainha de Urano e fracassa na missão",
+   "ordem": 13,
+   "era": "era-sorami",
+   "participantes": [
+    "nymph",
+    "ikaros"
+   ],
+   "causas": [
+    "ev-nymph"
+   ],
+   "gatilhos": [
+    "despertar-de-poder",
+    "plano-falha"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-sora-no-otoshimono",
+    "fandom-sora-no-otoshimono"
+   ],
+   "arco": "arco-ikaros",
+   "lugar": "casa-tomoki"
+  },
+  {
+   "id": "ev-harpias",
+   "titulo": "Tomoki, Ikaros, Sugata e Sohara salvam Nymph das Harpias",
+   "ordem": 14,
+   "era": "era-sorami",
+   "participantes": [
+    "tomoki",
+    "ikaros",
+    "sugata",
+    "sohara",
+    "nymph",
+    "harpias"
+   ],
+   "causas": [
+    "ev-urano"
+   ],
+   "gatilhos": [
+    "aliado-improvavel",
+    "traicao-da-organizacao"
+   ],
+   "muda": [],
+   "fontes": [
+    "tvtropes-sora-no-otoshimono"
+   ],
+   "arco": "arco-ikaros",
+   "lugar": "casa-tomoki"
+  },
+  {
+   "id": "ev-astraea",
+   "titulo": "Astraea é mandada para matar Tomoki e falha",
+   "ordem": 20,
+   "era": "era-sorami",
+   "participantes": [
+    "astraea",
+    "tomoki"
+   ],
+   "causas": [
+    "ev-harpias"
+   ],
+   "gatilhos": [
+    "alvo-com-recompensa",
+    "plano-falha"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-sora-episodios",
+    "fandom-sora-no-otoshimono"
+   ],
+   "arco": "arco-astraea",
+   "lugar": "escola"
+  },
+  {
+   "id": "ev-minos-astraea",
+   "titulo": "Minos põe Nymph e Astraea uma contra a outra, e Tomoki salva Nymph",
+   "ordem": 21,
+   "era": "era-sorami",
+   "participantes": [
+    "minos",
+    "nymph",
+    "astraea",
+    "tomoki"
+   ],
+   "causas": [
+    "ev-astraea"
+   ],
+   "gatilhos": [
+    "ordem-imoral",
+    "lealdade-dividida"
+   ],
+   "muda": [],
+   "fontes": [
+    "tvtropes-sora-no-otoshimono"
+   ],
+   "arco": "arco-astraea",
+   "lugar": "escola"
+  },
+  {
+   "id": "ev-chaos",
+   "titulo": "Chaos aparece semanas depois querendo saber o que é o amor",
+   "ordem": 22,
+   "era": "era-sorami",
+   "participantes": [
+    "chaos",
+    "tomoki",
+    "nymph"
+   ],
+   "causas": [
+    "ev-minos-astraea"
+   ],
+   "gatilhos": [
+    "rival-mais-forte",
+    "amadurecimento"
+   ],
+   "muda": [],
+   "fontes": [
+    "fandom-sora-no-otoshimono"
+   ],
+   "arco": "arco-astraea",
+   "lugar": "fundo-mar"
+  },
+  {
+   "id": "ev-daedalus",
+   "titulo": "Tomoki encontra Daedalus pessoalmente",
+   "ordem": 23,
+   "era": "era-sorami",
+   "participantes": [
+    "tomoki",
+    "daedalus",
+    "sugata"
+   ],
+   "causas": [
+    "ev-chaos"
+   ],
+   "gatilhos": [
+    "encontro-com-mentor"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-sora-filmes",
+    "tvtropes-sora-no-otoshimono"
+   ],
+   "arco": "arco-astraea",
+   "lugar": "synapse-l"
+  },
+  {
+   "id": "ev-astraea-chaos",
+   "titulo": "Astraea quebra as próprias correntes e enfrenta Chaos",
+   "ordem": 24,
+   "era": "era-sorami",
+   "participantes": [
+    "astraea",
+    "chaos"
+   ],
+   "causas": [
+    "ev-daedalus"
+   ],
+   "gatilhos": [
+    "duelo-decisivo",
+    "power-up-pela-raiva"
+   ],
+   "muda": [],
+   "fontes": [
+    "tvtropes-sora-no-otoshimono"
+   ],
+   "arco": "arco-astraea",
+   "lugar": "synapse-l"
+  },
+  {
+   "id": "ev-hiyori",
+   "titulo": "no filme de 2011, Hiyori, que se revela angeloide, morre no fim; no mangá isso não acontece",
+   "ordem": 30,
+   "era": "era-sorami",
+   "participantes": [
+    "hiyori",
+    "tomoki"
+   ],
+   "causas": [
+    "ev-astraea-chaos"
+   ],
+   "gatilhos": [
+    "o-enredo-diverge",
+    "morte-do-amor"
+   ],
+   "muda": [
+    {
+     "personagem": "hiyori",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "tvtropes-sora-no-otoshimono",
+    "wp-sora-filmes"
+   ],
+   "arco": "arco-astraea",
+   "lugar": "escola",
+   "cont": "filmes"
+  },
+  {
+   "id": "ev-final",
+   "titulo": "no filme final, Tomoki e Ikaros voam até Synapse depois da destruição de Zeus",
+   "ordem": 31,
+   "era": "era-sorami",
+   "participantes": [
+    "tomoki",
+    "ikaros",
+    "nymph"
+   ],
+   "causas": [
+    "ev-hiyori"
+   ],
+   "gatilhos": [
+    "grande-guerra-final"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-sora-filmes"
+   ],
+   "arco": "arco-astraea",
+   "lugar": "synapse-l",
+   "cont": "filmes"
+  }
+ ]
+}

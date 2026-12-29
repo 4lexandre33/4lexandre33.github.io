@@ -1,0 +1,21 @@
+{
+ "especies": [
+  {
+   "id": "humano",
+   "nome": "humano",
+   "fontes": [
+    "wp-maken-ki",
+    "tvtropes-maken-ki"
+   ]
+  },
+  {
+   "id": "divindade",
+   "nome": "divindade",
+   "descricao": "ser lendário como Yamata no Orochi",
+   "fontes": [
+    "wp-maken-ki",
+    "tvtropes-maken-ki"
+   ]
+  }
+ ]
+}

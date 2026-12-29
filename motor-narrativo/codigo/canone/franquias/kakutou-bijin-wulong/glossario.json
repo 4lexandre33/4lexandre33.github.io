@@ -1,0 +1,274 @@
+{
+ "termos": [
+  {
+   "id": "mao-t",
+   "termo": "estilo Mao Juhe",
+   "original": "Mao Juhe style",
+   "def": "a arte da família",
+   "fontes": [
+    "wp-wulong"
+   ]
+  },
+  {
+   "id": "fajing",
+   "termo": "Fajing",
+   "original": "Fajing",
+   "def": "a técnica de Lan",
+   "fontes": [
+    "wp-wulong"
+   ]
+  },
+  {
+   "id": "xao-t",
+   "termo": "templo Xao",
+   "original": "Xao temple",
+   "def": "de onde Rin Shen foge",
+   "fontes": [
+    "wp-wulong"
+   ]
+  },
+  {
+   "id": "saco",
+   "termo": "saco de pancadas",
+   "original": "sparring dummy",
+   "def": "como Chun Yan usa Rin Shen",
+   "fontes": [
+    "wp-wulong"
+   ]
+  },
+  {
+   "id": "meia-irma",
+   "termo": "meia-irmã",
+   "original": "step-sister",
+   "def": "Chun Yan",
+   "fontes": [
+    "wp-wulong"
+   ]
+  },
+  {
+   "id": "ishikawa",
+   "termo": "Yūgo Ishikawa",
+   "original": "Yūgo Ishikawa",
+   "def": "o autor",
+   "fontes": [
+    "wp-wulong"
+   ]
+  },
+  {
+   "id": "young-sunday",
+   "termo": "Weekly Young Sunday",
+   "original": "Weekly Young Sunday",
+   "def": "a revista",
+   "fontes": [
+    "wp-wulong"
+   ]
+  },
+  {
+   "id": "shogakukan",
+   "termo": "Shogakukan",
+   "original": "Shogakukan",
+   "def": "a editora",
+   "fontes": [
+    "wp-wulong"
+   ]
+  },
+  {
+   "id": "tms",
+   "termo": "TMS Entertainment",
+   "original": "TMS Entertainment",
+   "def": "o estúdio do anime",
+   "fontes": [
+    "wp-wulong"
+   ]
+  },
+  {
+   "id": "tv-tokyo",
+   "termo": "TV Tokyo",
+   "original": "TV Tokyo",
+   "def": "o canal",
+   "fontes": [
+    "wp-wulong"
+   ]
+  },
+  {
+   "id": "rebirth-t",
+   "termo": "Rebirth",
+   "original": "Fighting Beauty Wulong Rebirth",
+   "def": "a segunda temporada",
+   "fontes": [
+    "wp-wulong"
+   ]
+  },
+  {
+   "id": "25-ep",
+   "termo": "25 episódios",
+   "original": "25 episodes",
+   "def": "cada temporada",
+   "fontes": [
+    "wp-wulong"
+   ]
+  },
+  {
+   "id": "ps2",
+   "termo": "PlayStation 2",
+   "original": "PlayStation 2",
+   "def": "a plataforma do jogo",
+   "fontes": [
+    "psx-wulong"
+   ]
+  },
+  {
+   "id": "dream-factory",
+   "termo": "Dream Factory",
+   "original": "Dream Factory",
+   "def": "o estúdio do jogo",
+   "fontes": [
+    "psx-wulong"
+   ]
+  },
+  {
+   "id": "namco",
+   "termo": "Namco Bandai",
+   "original": "Namco Bandai",
+   "def": "a editora do jogo",
+   "fontes": [
+    "psx-wulong"
+   ]
+  },
+  {
+   "id": "beat-em-up",
+   "termo": "luta",
+   "original": "beat 'em up",
+   "def": "o gênero do jogo",
+   "fontes": [
+    "psx-wulong"
+   ]
+  },
+  {
+   "id": "19-volumes",
+   "termo": "19 volumes",
+   "original": "19 volumes",
+   "def": "o tamanho do mangá",
+   "fontes": [
+    "psx-wulong"
+   ]
+  },
+  {
+   "id": "saegusa",
+   "termo": "Yuuka Saegusa",
+   "original": "Yuuka Saegusa",
+   "def": "a cantora da abertura",
+   "fontes": [
+    "ann-wulong"
+   ]
+  },
+  {
+   "id": "kimi-no-ai",
+   "termo": "Kimi no Ai ni Tsuzumarete Itai",
+   "original": "Kimi no Ai ni Tsuzumarete Itai",
+   "def": "a abertura",
+   "fontes": [
+    "ann-wulong"
+   ]
+  },
+  {
+   "id": "seinen",
+   "termo": "seinen",
+   "original": "seinen",
+   "def": "a demografia",
+   "fontes": [
+    "wp-wulong"
+   ]
+  },
+  {
+   "id": "mestre-t",
+   "termo": "mestre",
+   "original": "master",
+   "def": "Mao Hun",
+   "fontes": [
+    "wp-wulong"
+   ]
+  },
+  {
+   "id": "discipula",
+   "termo": "discípula",
+   "original": "student",
+   "def": "Rin Shen com Lan",
+   "fontes": [
+    "wp-wulong"
+   ]
+  },
+  {
+   "id": "aparencia",
+   "termo": "aparência",
+   "original": "looks",
+   "def": "apesar da qual Lan domina o estilo",
+   "fontes": [
+    "ann-wulong"
+   ]
+  },
+  {
+   "id": "rival-t",
+   "termo": "rival",
+   "original": "rival",
+   "def": "Chun Yan",
+   "fontes": [
+    "wp-wulong"
+   ]
+  },
+  {
+   "id": "contra",
+   "termo": "contra-ataque",
+   "original": "counter",
+   "def": "o que Gangli ensina",
+   "fontes": [
+    "wp-wulong"
+   ]
+  },
+  {
+   "id": "wulong",
+   "termo": "Wulong",
+   "original": "Wulong",
+   "def": "\"dragão marcial\", o título",
+   "fontes": [
+    "wp-wulong"
+   ]
+  },
+  {
+   "id": "bishin",
+   "termo": "Bishin",
+   "original": "Bishin",
+   "def": "\"bela deusa\", parte do título",
+   "fontes": [
+    "wp-wulong"
+   ]
+  },
+  {
+   "id": "2005",
+   "termo": "2005",
+   "original": "2005",
+   "def": "o ano do anime",
+   "fontes": [
+    "wp-wulong"
+   ]
+  },
+  {
+   "id": "2006",
+   "termo": "2006",
+   "original": "2006",
+   "def": "o ano de Rebirth e do jogo",
+   "fontes": [
+    "wp-wulong"
+   ]
+  },
+  {
+   "id": "kanji",
+   "termo": "武龍",
+   "original": "武龍",
+   "def": "o título em japonês",
+   "fontes": [
+    "wp-wulong"
+   ]
+  }
+ ]
+}

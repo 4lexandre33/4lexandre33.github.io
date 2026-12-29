@@ -1,0 +1,41 @@
+{
+ "entradas": [
+  {
+   "id": "professor-novo",
+   "nome": "ser professor novo na Escola Yamanoue",
+   "modos": [
+    "insercao",
+    "reencarnacao"
+   ],
+   "quando": "ev-assume",
+   "fontes": [
+    "wp-mouse"
+   ]
+  },
+  {
+   "id": "corpo-de-sorata",
+   "nome": "ser Sorata quando assume o nome de Mouse",
+   "modos": [
+    "transmigracao"
+   ],
+   "quando": "ev-assume",
+   "corpo": "sorata",
+   "fontes": [
+    "wp-mouse"
+   ]
+  },
+  {
+   "id": "detetive",
+   "nome": "ser policial atrás de Mouse",
+   "modos": [
+    "insercao",
+    "transmigracao"
+   ],
+   "quando": "ev-aviso",
+   "corpo": "onizuka",
+   "fontes": [
+    "wp-mouse"
+   ]
+  }
+ ]
+}

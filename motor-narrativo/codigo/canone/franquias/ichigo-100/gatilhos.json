@@ -1,0 +1,92 @@
+{
+ "gatilhos": [
+  {
+   "id": "ichigo-100:garota-do-terraco",
+   "nivel": 3,
+   "universo": "ichigo-100",
+   "nome": "a garota do terraço",
+   "def": "o herói procura uma desconhecida vista uma vez e namora a pessoa errada",
+   "pais": [
+    "misterio",
+    "declaracao"
+   ],
+   "exemplos": [
+    "ev-terraco",
+    "ev-tsukasa"
+   ],
+   "fontes": [
+    "wp-ichigo-100"
+   ]
+  },
+  {
+   "id": "ichigo-100:clube-reaberto",
+   "nivel": 3,
+   "universo": "ichigo-100",
+   "nome": "o clube reaberto",
+   "def": "um grupo de amigos reabre um clube fechado para fazer filmes juntos",
+   "pais": [
+    "grupo-formado",
+    "sonho-de-ser-o-maior"
+   ],
+   "exemplos": [
+    "ev-clube"
+   ],
+   "fontes": [
+    "wp-ichigo-100"
+   ]
+  },
+  {
+   "id": "ichigo-100:tres-anos-indeciso",
+   "nivel": 3,
+   "universo": "ichigo-100",
+   "nome": "os três anos de indecisão",
+   "def": "o herói adia por anos a escolha entre quem gosta dele",
+   "pais": [
+    "dilema",
+    "competicao-de-amor"
+   ],
+   "exemplos": [
+    "ev-confissoes",
+    "ev-escolha"
+   ],
+   "fontes": [
+    "wp-ichigo-100"
+   ]
+  },
+  {
+   "id": "ichigo-100:sonho-acima-do-amor",
+   "nivel": 3,
+   "universo": "ichigo-100",
+   "nome": "o sonho acima do amor",
+   "def": "o casal se separa para que cada um corra atrás da própria carreira",
+   "pais": [
+    "amadurecimento",
+    "separacao"
+   ],
+   "exemplos": [
+    "ev-fim-namoro"
+   ],
+   "fontes": [
+    "wp-ichigo-100"
+   ]
+  },
+  {
+   "id": "ichigo-100:reencontro-anos-depois",
+   "nivel": 3,
+   "universo": "ichigo-100",
+   "nome": "o reencontro anos depois",
+   "def": "os amigos se reencontram já adultos e o romance recomeça",
+   "pais": [
+    "reencontro",
+    "era-mudou"
+   ],
+   "exemplos": [
+    "ev-reencontro",
+    "ev-tsukasa-volta"
+   ],
+   "fontes": [
+    "wp-ichigo-100"
+   ]
+  }
+ ]
+}

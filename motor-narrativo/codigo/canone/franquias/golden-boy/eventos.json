@@ -1,0 +1,255 @@
+{
+ "eventos": [
+  {
+   "id": "ev-todai",
+   "titulo": "Kintaro cumpre o curso de Direito em Tóquio e some antes da formatura",
+   "ordem": 1,
+   "era": "era-todai",
+   "participantes": [
+    "kintaro"
+   ],
+   "causas": [],
+   "gatilhos": [
+    "exame-ou-prova",
+    "fuga-de-casa"
+   ],
+   "muda": [],
+   "fontes": [
+    "ann-golden-boy",
+    "wp-golden-boy"
+   ],
+   "lugar": "estrada"
+  },
+  {
+   "id": "ev-software",
+   "titulo": "Kintaro vira faxineiro numa empresa de software de mulheres; um acidente elétrico ameaça a empresa e ele usa o que aprendeu de programação",
+   "ordem": 10,
+   "era": "era-estrada",
+   "participantes": [
+    "kintaro",
+    "presidente"
+   ],
+   "causas": [
+    "ev-todai"
+   ],
+   "gatilhos": [
+    "acidente",
+    "despertar-na-crise"
+   ],
+   "muda": [],
+   "fontes": [
+    "ann-golden-boy",
+    "wp-golden-boy"
+   ],
+   "arco": "arco-licoes",
+   "lugar": "empresa"
+  },
+  {
+   "id": "ev-campanha",
+   "titulo": "trabalhando na campanha de um candidato a prefeito, Kintaro dá aulas à filha dele, Naoko",
+   "ordem": 11,
+   "era": "era-estrada",
+   "participantes": [
+    "kintaro",
+    "naoko"
+   ],
+   "causas": [
+    "ev-software"
+   ],
+   "gatilhos": [
+    "crianca-sob-cuidado",
+    "eleicao-ou-sucessao"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-golden-boy"
+   ],
+   "arco": "arco-licoes",
+   "lugar": "campanha"
+  },
+  {
+   "id": "ev-noriko",
+   "titulo": "Kintaro passa pelo restaurante de Noriko",
+   "ordem": 12,
+   "era": "era-estrada",
+   "participantes": [
+    "kintaro",
+    "noriko"
+   ],
+   "causas": [
+    "ev-campanha"
+   ],
+   "gatilhos": [
+    "encontro"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-golden-boy",
+    "ann-golden-boy"
+   ],
+   "arco": "arco-licoes",
+   "lugar": "restaurante"
+  },
+  {
+   "id": "ev-natacao",
+   "titulo": "Kintaro desafia Ayuko para uma corrida a nado antes de saber nadar",
+   "ordem": 13,
+   "era": "era-estrada",
+   "participantes": [
+    "kintaro",
+    "ayuko"
+   ],
+   "causas": [
+    "ev-noriko"
+   ],
+   "gatilhos": [
+    "desafio-de-rival",
+    "treino-com-mestre"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-golden-boy"
+   ],
+   "arco": "arco-licoes",
+   "lugar": "piscina"
+  },
+  {
+   "id": "ev-ayuko",
+   "titulo": "depois que Kintaro vai embora, Ayuko percebe que treinar crianças com rigidez não é o melhor jeito",
+   "ordem": 14,
+   "era": "era-estrada",
+   "participantes": [
+    "ayuko"
+   ],
+   "causas": [
+    "ev-natacao"
+   ],
+   "gatilhos": [
+    "amadurecimento"
+   ],
+   "muda": [],
+   "fontes": [
+    "tvtropes-golden-boy"
+   ],
+   "arco": "arco-licoes",
+   "lugar": "piscina"
+  },
+  {
+   "id": "ev-reiko",
+   "titulo": "Kintaro conhece Reiko, que anda de moto",
+   "ordem": 20,
+   "era": "era-estrada",
+   "participantes": [
+    "kintaro",
+    "reiko"
+   ],
+   "causas": [
+    "ev-ayuko"
+   ],
+   "gatilhos": [
+    "encontro"
+   ],
+   "muda": [],
+   "fontes": [
+    "ann-golden-boy"
+   ],
+   "arco": "arco-estudio",
+   "lugar": "estrada"
+  },
+  {
+   "id": "ev-estudio",
+   "titulo": "Kintaro trabalha num estúdio de animação em crise de prazo",
+   "ordem": 21,
+   "era": "era-estrada",
+   "participantes": [
+    "kintaro",
+    "chie"
+   ],
+   "causas": [
+    "ev-reiko"
+   ],
+   "gatilhos": [
+    "tempo-se-esgotando"
+   ],
+   "muda": [],
+   "fontes": [
+    "tvtropes-golden-boy",
+    "ann-golden-boy"
+   ],
+   "arco": "arco-estudio",
+   "lugar": "estudio"
+  },
+  {
+   "id": "ev-reuniao",
+   "titulo": "Naoko e uma amiga cobrem uma dubladora que desistiu; Noriko alimenta a equipe; Ayuko dá filmagens de natação; Reiko leva os rolos de moto",
+   "ordem": 22,
+   "era": "era-estrada",
+   "participantes": [
+    "naoko",
+    "noriko",
+    "ayuko",
+    "reiko",
+    "kintaro"
+   ],
+   "causas": [
+    "ev-estudio"
+   ],
+   "gatilhos": [
+    "reencontro",
+    "grupo-formado"
+   ],
+   "muda": [],
+   "fontes": [
+    "tvtropes-golden-boy"
+   ],
+   "arco": "arco-estudio",
+   "lugar": "estudio"
+  },
+  {
+   "id": "ev-entrega",
+   "titulo": "a equipe entrega o trabalho a tempo, e Kintaro parte de novo",
+   "ordem": 23,
+   "era": "era-estrada",
+   "participantes": [
+    "kintaro",
+    "presidente"
+   ],
+   "causas": [
+    "ev-reuniao"
+   ],
+   "gatilhos": [
+    "partida-de-alguem",
+    "primeira-vitoria"
+   ],
+   "muda": [],
+   "fontes": [
+    "tvtropes-golden-boy"
+   ],
+   "arco": "arco-estudio",
+   "lugar": "estudio",
+   "incerto": true
+  },
+  {
+   "id": "ev-entretenimento",
+   "titulo": "na sequência Golden Boy II, Kintaro encara o mundo do entretenimento",
+   "ordem": 24,
+   "era": "era-estrada",
+   "participantes": [
+    "kintaro"
+   ],
+   "causas": [
+    "ev-entrega"
+   ],
+   "gatilhos": [
+    "mundo-novo"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-golden-boy"
+   ],
+   "arco": "arco-estudio",
+   "lugar": "estudio",
+   "cont": "sequencia"
+  }
+ ]
+}

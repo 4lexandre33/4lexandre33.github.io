@@ -1,0 +1,324 @@
+{
+ "eventos": [
+  {
+   "id": "ev-escola",
+   "titulo": "300 anos antes, no Japão, Rihito Sakai e colegas entram numa escola militar experimental",
+   "ordem": 1,
+   "era": "era-japao",
+   "participantes": [
+    "licht",
+    "tokikaze",
+    "mizuka"
+   ],
+   "causas": [],
+   "gatilhos": [
+    "escola-de-herois",
+    "projeto-secreto"
+   ],
+   "muda": [],
+   "fontes": [
+    "anibase-plunderer"
+   ],
+   "lugar": "escola-militar"
+  },
+  {
+   "id": "ev-guerra",
+   "titulo": "os Ases põem fim à Guerra do Abandono",
+   "ordem": 2,
+   "era": "era-japao",
+   "participantes": [
+    "licht",
+    "tokikaze",
+    "alan"
+   ],
+   "causas": [
+    "ev-escola"
+   ],
+   "gatilhos": [
+    "grande-guerra-final"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-plunderer"
+   ],
+   "lugar": "escola-militar"
+  },
+  {
+   "id": "ev-tsukina",
+   "titulo": "a mãe de Hina chega a Count zero e é puxada para o Abismo, pedindo que ela ache o Ás lendário",
+   "ordem": 10,
+   "era": "era-alcia",
+   "participantes": [
+    "tsukina",
+    "hina"
+   ],
+   "causas": [
+    "ev-guerra"
+   ],
+   "gatilhos": [
+    "morte-de-quem-cuidava",
+    "missao-recebida"
+   ],
+   "muda": [
+    {
+     "personagem": "tsukina",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-plunderer-episodios",
+    "wp-plunderer"
+   ],
+   "arco": "arco-as",
+   "lugar": "fieni"
+  },
+  {
+   "id": "ev-irinis",
+   "titulo": "depois de cinco anos, Hina chega a Irinis e conhece Licht e Nana",
+   "ordem": 11,
+   "era": "era-alcia",
+   "participantes": [
+    "hina",
+    "licht",
+    "nana"
+   ],
+   "causas": [
+    "ev-tsukina"
+   ],
+   "gatilhos": [
+    "encontro-com-mentor",
+    "estrangeiro-chega"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-plunderer-episodios"
+   ],
+   "arco": "arco-as",
+   "lugar": "irinis"
+  },
+  {
+   "id": "ev-impostor",
+   "titulo": "Licht, Ás de estrela branca, salva Hina de um falso Ás do exército, mas diz não ser quem ela procura",
+   "ordem": 12,
+   "era": "era-alcia",
+   "participantes": [
+    "licht",
+    "hina"
+   ],
+   "causas": [
+    "ev-irinis"
+   ],
+   "gatilhos": [
+    "identidade-dupla",
+    "despertar-na-crise"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-plunderer",
+    "wp-plunderer-episodios"
+   ],
+   "arco": "arco-as",
+   "lugar": "irinis"
+  },
+  {
+   "id": "ev-lynn",
+   "titulo": "Licht conhece Lynn, e Jail chega à cidade dela",
+   "ordem": 13,
+   "era": "era-alcia",
+   "participantes": [
+    "licht",
+    "lynn",
+    "jail"
+   ],
+   "causas": [
+    "ev-impostor"
+   ],
+   "gatilhos": [
+    "primeiro-encontro-com-rival"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-plunderer-episodios"
+   ],
+   "arco": "arco-as",
+   "lugar": "capital"
+  },
+  {
+   "id": "ev-jail",
+   "titulo": "Jail revela o Count real de 12.500 e encurrala Licht em velocidade",
+   "ordem": 14,
+   "era": "era-alcia",
+   "participantes": [
+    "jail",
+    "licht",
+    "lynn"
+   ],
+   "causas": [
+    "ev-lynn"
+   ],
+   "gatilhos": [
+    "rival-mais-forte",
+    "mascara-caida"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-plunderer-episodios",
+    "wp-plunderer"
+   ],
+   "arco": "arco-as",
+   "lugar": "capital"
+  },
+  {
+   "id": "ev-linden",
+   "titulo": "em Linden, Jail, Lynn e Pele acham a cidade aniquilada por algo desconhecido",
+   "ordem": 15,
+   "era": "era-alcia",
+   "participantes": [
+    "jail",
+    "lynn",
+    "pele"
+   ],
+   "causas": [
+    "ev-jail"
+   ],
+   "gatilhos": [
+    "massacre-da-familia",
+    "misterio"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-plunderer-episodios"
+   ],
+   "arco": "arco-as",
+   "lugar": "linden"
+  },
+  {
+   "id": "ev-passado",
+   "titulo": "Nana manda Jail, Lynn, Pele e Hina 300 anos ao passado, onde encontram o jovem Rihito",
+   "ordem": 20,
+   "era": "era-alcia",
+   "participantes": [
+    "nana",
+    "jail",
+    "lynn",
+    "pele",
+    "hina",
+    "licht"
+   ],
+   "causas": [
+    "ev-linden"
+   ],
+   "gatilhos": [
+    "regressao-no-tempo",
+    "verdade-do-mundo"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-plunderer",
+    "anibase-plunderer"
+   ],
+   "arco": "arco-passado",
+   "lugar": "escola-militar"
+  },
+  {
+   "id": "ev-promessa",
+   "titulo": "no passado, Hina promete nunca deixar Licht sozinho de novo",
+   "ordem": 21,
+   "era": "era-alcia",
+   "participantes": [
+    "hina",
+    "licht"
+   ],
+   "causas": [
+    "ev-passado"
+   ],
+   "gatilhos": [
+    "juramento",
+    "declaracao"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-plunderer"
+   ],
+   "arco": "arco-passado",
+   "lugar": "escola-militar"
+  },
+  {
+   "id": "ev-tokikaze",
+   "titulo": "Tokikaze rouba Ballots e invade Alcia, depois recua e trabalha pela paz",
+   "ordem": 22,
+   "era": "era-alcia",
+   "participantes": [
+    "tokikaze",
+    "licht"
+   ],
+   "causas": [
+    "ev-promessa"
+   ],
+   "gatilhos": [
+    "invasao",
+    "reconciliacao"
+   ],
+   "muda": [],
+   "fontes": [
+    "anibase-plunderer"
+   ],
+   "arco": "arco-passado",
+   "lugar": "capital",
+   "incerto": true
+  },
+  {
+   "id": "ev-althing",
+   "titulo": "o grupo descobre a conspiração de 300 anos do Althing e a verdade sobre o Abismo",
+   "ordem": 23,
+   "era": "era-alcia",
+   "participantes": [
+    "licht",
+    "hina",
+    "schmelman",
+    "taketora"
+   ],
+   "causas": [
+    "ev-tokikaze"
+   ],
+   "gatilhos": [
+    "governo-mundial-esconde",
+    "identidade-do-vilao"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-plunderer",
+    "anibase-plunderer"
+   ],
+   "arco": "arco-passado",
+   "lugar": "capital"
+  },
+  {
+   "id": "ev-escolha",
+   "titulo": "graças a Hina, Jail, Lynn e Nana, Licht enxerga o erro do caminho que seguia",
+   "ordem": 24,
+   "era": "era-alcia",
+   "participantes": [
+    "licht",
+    "hina",
+    "jail",
+    "lynn",
+    "nana"
+   ],
+   "causas": [
+    "ev-althing"
+   ],
+   "gatilhos": [
+    "amadurecimento",
+    "pedido-de-perdao"
+   ],
+   "muda": [],
+   "fontes": [
+    "ann-plunderer"
+   ],
+   "arco": "arco-passado",
+   "lugar": "capital"
+  }
+ ]
+}

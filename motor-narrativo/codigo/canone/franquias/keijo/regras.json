@@ -1,0 +1,93 @@
+{
+ "regras": [
+  {
+   "id": "sobrenatural",
+   "resposta": "não: é um esporte fictício num Japão realista, com golpes exagerados",
+   "fontes": [
+    "wp-keijo"
+   ]
+  },
+  {
+   "id": "fonte-do-poder",
+   "resposta": "o treino de cada atleta e os golpes que ela cria",
+   "fontes": [
+    "wp-keijo",
+    "tvtropes-keijo"
+   ],
+   "sistemas": [
+    "keijo"
+   ]
+  },
+  {
+   "id": "aquisicao",
+   "resposta": "pelo treino nas escolas de keijo",
+   "fontes": [
+    "wp-keijo"
+   ]
+  },
+  {
+   "id": "custo",
+   "resposta": "golpes como o Canhão de Vácuo são perigosos; Nagisa, que já o usou, conhece o risco",
+   "fontes": [
+    "wp-keijo"
+   ]
+  },
+  {
+   "id": "limites",
+   "resposta": "é proibido usar as mãos; dano demais ao traje dá falta",
+   "fontes": [
+    "wp-keijo",
+    "tvtropes-keijo"
+   ]
+  },
+  {
+   "id": "quem-pode",
+   "resposta": "atletas formadas nas escolas de keijo",
+   "fontes": [
+    "wp-keijo"
+   ]
+  },
+  {
+   "id": "heranca",
+   "resposta": "não há herança",
+   "fontes": [
+    "wp-keijo"
+   ]
+  },
+  {
+   "id": "tecnologia",
+   "resposta": "a do Japão de hoje, com trajes avançados",
+   "fontes": [
+    "wp-keijo"
+   ]
+  },
+  {
+   "id": "morte",
+   "resposta": "definitiva, como no mundo real",
+   "fontes": [
+    "wp-keijo"
+   ]
+  },
+  {
+   "id": "tempo-e-dimensoes",
+   "resposta": "não há viagem no tempo nem outras dimensões",
+   "fontes": [
+    "wp-keijo"
+   ]
+  },
+  {
+   "id": "divindades",
+   "resposta": "não há deuses",
+   "fontes": [
+    "wp-keijo"
+   ]
+  },
+  {
+   "id": "especies",
+   "resposta": "só humanos, sem outras espécies",
+   "fontes": [
+    "wp-keijo"
+   ]
+  }
+ ]
+}

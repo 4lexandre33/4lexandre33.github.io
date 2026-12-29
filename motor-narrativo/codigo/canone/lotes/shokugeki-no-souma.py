@@ -1,0 +1,105 @@
+# Lote Shokugeki no Souma / Food Wars! (CE-D05). Mangá de Yūto Tsukuda e Shun Saeki como continuidade principal; anime, spin-offs e jogos como secundárias.
+# Só fatos de enredo, nada sexualizado; personagens menores de idade sem descrição física.
+# Fontes: Wikipedia (obra, lista de personagens e lista de capítulos).
+import sys, os; sys.path.insert(0, os.path.dirname(__file__)); from _base import Lote
+W='wp-food-wars'; PL='wp-food-wars-personagens'; CH='wp-food-wars-capitulos'
+L=Lote('shokugeki-no-souma','culinaria',PL)
+L.src(W,'Food Wars!: Shokugeki no Soma — Wikipedia','https://en.wikipedia.org/wiki/Food_Wars!:_Shokugeki_no_Soma')
+L.src(PL,'List of Food Wars!: Shokugeki no Soma characters — Wikipedia','https://en.wikipedia.org/wiki/List_of_Food_Wars!:_Shokugeki_no_Soma_characters')
+L.src(CH,'List of Food Wars!: Shokugeki no Soma chapters — Wikipedia','https://en.wikipedia.org/wiki/List_of_Food_Wars!:_Shokugeki_no_Soma_chapters')
+L.era('era-yukihira','O restaurante Yukihira','antes-da-obra',1,'Soma cresce cozinhando no restaurante de família do pai, Joichiro',[W,PL])
+L.era('era-totsuki','Tōtsuki','obra',2,'Soma entra na Academia Culinária Tōtsuki, onde as disputas se resolvem em shokugeki',W)
+L.era('era-segundo-ano','O segundo ano','obra',3,'o conselho investiga os cozinheiros das sombras e Asahi sequestra Erina',W)
+L.plano('japao','Japão','Tóquio e a academia, sem nada sobrenatural; a culinária é o que conta',W)
+L.lei('lei-shokugeki','o shokugeki','disputas entre alunos se resolvem em duelos de culinária, com apostas que vão de utensílios a vagas no conselho e expulsão',W)
+L.esp('humano','humano',None,[W])
+L.sis('culinaria','culinária de alto nível','perícia',['cada cozinheiro tem uma especialidade','o Conselho dos Dez Mestres reúne os melhores alunos','Asahi absorve técnicas de outros com as Cross-Knives','Erina tem a Língua Divina'],['não há poder sobrenatural; o que conta é o prato'],['cozinheiro','jurado','membro do conselho','cozinheiro das sombras'],[W,PL])
+for i,n in [('restaurante-yukihira','restaurante Yukihira'),('totsuki','Academia Culinária Tōtsuki'),('polaris','Dormitório Polaris'),('acampamento','o acampamento de treino'),('mercado','o distrito comercial'),('festival-lua','o Festival da Lua'),('totsuki-resorts','Totsuki Resorts')]: L.lugar(i,n,None,f=[W,PL,CH])
+for i,n,lid in [('polaris-o','Dormitório Polaris',['fumio']),('conselho','Conselho dos Dez Mestres',['tsukasa']),('central','Central (Instituto Central de Gastronomia)',['azami']),('nakiri','família Nakiri',['senzaemon']),('noir','Les Cuisiniers Noirs',['asahi']),('wgo','Organização Mundial de Gastronomia',['mana'])]: L.org(i,n,None,lid,[W,PL])
+L.fem=set('erina megumi fumio yuki ryoko momo nene mea shoko mana leonora alice tamako jun fuyumi hinako sonoka ikumi isami nao hisako miyoko mayumi urara yua anne berta cilla'.split())-{'isami'}
+p=L.p
+p('soma','Soma Yukihira','protagonista',['polaris-o'],['culinária de restaurante popular'],[('pai','joichiro'),('mãe','tamako'),('rival','erina')],tracos=['aspirante a chef, aluno transferido'],f=[W,PL])
+p('erina','Erina Nakiri','rival',['nakiri','conselho'],['Língua Divina'],[('pai','azami'),('mãe','mana'),('avô','senzaemon')],tracos=['neta do diretor, melhor aluna do ano','depois diretora da academia'],f=[W,PL])
+p('megumi','Megumi Tadokoro','aliada',['polaris-o'],[],tracos=['melhor amiga e vizinha de quarto de Soma, tímida'],f=[W,PL])
+p('joichiro','Joichiro Yukihira','família',[],['culinária'],tracos=['pai de Soma, dono do restaurante Yukihira'],f=[W,PL]); p('tamako','Tamako Yukihira','família',[],['arroz frito'],tracos=['mãe de Soma'],f=PL)
+p('azami','Azami Nakiri','antagonista',['nakiri','central'],[],tracos=['pai de Erina, toma a academia e funda a Central'],f=[W,PL])
+p('mana','Mana Nakiri','neutra',['nakiri','wgo'],[],tracos=['mãe de Erina, chefe da Organização Mundial de Gastronomia'],f=[W,PL])
+p('senzaemon','Senzaemon Nakiri','neutro',['nakiri'],[],tracos=['diretor da academia e avô de Erina'],f=PL)
+p('asahi','Asahi Saiba','antagonista',['noir'],['Cross-Knives'],[('pai','azami')],tracos=['líder dos cozinheiros das sombras, filho biológico de Azami','sequestra Erina'],f=[W,PL])
+p('gin','Gin Dōjima','aliado',[],[],tracos=['chefe da Totsuki Resorts, apoia os rebeldes'],f=[W,PL])
+p('fumio','Fumio Daimidō','neutra',['polaris-o'],[],tracos=['zeladora do dormitório'],f=PL); p('yuki','Yūki Yoshino','aliada',['polaris-o'],['caça'],f=PL); p('shun','Shun Ibusaki','aliado',['polaris-o'],['defumados'],f=PL)
+p('marui','Zenji Marui','aliado',['polaris-o'],[],tracos=['"Professor do Sabor"'],f=PL); p('ryoko','Ryoko Sakaki','aliada',['polaris-o'],['fermentação'],f=PL); p('aoki','Daigo Aoki','aliado',['polaris-o'],[],f=PL); p('sato','Shōji Satō','aliado',['polaris-o'],[],f=PL)
+p('tsukasa','Eishi Tsukasa','rival',['conselho','central'],['cozinha gourmet europeia'],tracos=['primeiro lugar do conselho'],f=PL); p('rindo','Rindo Kobayashi','rival',['conselho','central'],['ingredientes raros'],tracos=['segundo lugar do conselho'],f=PL)
+p('megishima','Tōsuke Megishima','neutro',['conselho'],['lámen'],tracos=['terceiro lugar, que odeia shokugeki'],f=PL); p('momo','Momo Akanegakubo','rival',['conselho','central'],['doces'],tracos=['quarto lugar'],f=PL)
+p('saito','Somei Saito','rival',['conselho','central'],['sushi'],tracos=['quinto lugar'],f=PL); p('nene','Nene Kinokuni','rival',['conselho','central'],['soba'],tracos=['sexto lugar'],f=PL)
+p('isshiki','Satoshi Isshiki','aliado',['conselho','polaris-o'],[],tracos=['sétimo lugar'],f=PL); p('kuga','Terunori Kuga','rival',['conselho'],['cozinha de Sichuan'],tracos=['oitavo lugar, dono de barraca lucrativa no Festival da Lua'],f=[PL,CH])
+p('eizan','Etsuya Eizan','rival',['conselho','central'],[],tracos=['nono lugar, "o Alquimista"','perde para Soma'],f=[PL,CH])
+p('kusunoki','Rentarō Kusunoki','rival',['central'],['baixa temperatura'],f=[PL,CH]); p('mea','Mea Yanai','rival',['central'],[],f=PL); p('shige','Shigemichi Kumai','rival',['central'],[],f=PL); p('rui','Rui Kofuru','rival',['central'],[],f=PL)
+p('alice','Alice Nakiri','rival',['nakiri'],['gastronomia molecular'],tracos=['prima de Erina'],f=[PL,CH]); p('soe','Sōe Nakiri','neutro',['nakiri'],[],f=PL); p('leonora','Leonora Nakiri','neutra',['nakiri'],['gastronomia molecular'],f=[PL,CH])
+p('shinomiya','Kojiro Shinomiya','neutro',[],['cozinha francesa'],tracos=['ex-aluno, perde para Soma no acampamento'],f=[PL,CH]); p('jun','Jun Shiomi','neutra',[],['especiarias'],f=PL)
+p('fuyumi','Fuyumi Mizuhara','neutra',[],['cozinha italiana'],f=PL); p('hinako','Hinako Inui','neutra',[],['cozinha japonesa'],f=PL)
+p('hayama','Akira Hayama','rival',[],['curry e especiarias'],tracos=['vence a final da Clássica de Outono'],f=[PL,CH]); p('ikumi','Ikumi Mito','rival',[],['carne'],tracos=['perde para Soma no primeiro shokugeki'],f=[PL,CH])
+p('takumi','Takumi Aldini','rival',[],['cozinha italiana'],[('irmão','isami')],f=[PL,CH]); p('isami','Isami Aldini','neutro',[],[],[('irmão','takumi')],f=PL)
+p('hisako','Hisako Arato','aliada',[],['cozinha medicinal'],tracos=['assistente de Erina'],f=[W,PL,CH]); p('ryo','Ryo Kurokiba','rival',[],['frutos do mar'],tracos=['assistente de Alice'],f=[PL,CH])
+p('subaru','Subaru Mimasaka','rival',[],['copiar pratos'],tracos=['perde para Soma na semifinal'],f=[PL,CH]); p('miyoko','Miyoko Hojo','neutra',[],['wok'],f=PL)
+p('chapelle','Roland Chapelle','neutro',[],[],tracos=['chefe da divisão de cozinha francesa'],f=PL)
+for a,(i,n) in enumerate([('arco-entrada','A entrada e o acampamento'),('arco-outono','A Clássica de Outono'),('arco-central','O Festival da Lua e a Central'),('arco-blue','O segundo ano e o BLUE')]): L.arco(i,n,a+1,'manga',[],f=[W,CH])
+ev=L.ev
+ev('ev-yukihira','Soma cresce cozinhando no restaurante do pai, Joichiro',1,'era-yukihira',None,['soma','joichiro'],'restaurante-yukihira',gat=['treino-com-mestre'],f=[W,PL])
+ev('ev-entrada','Joichiro fecha o restaurante para viajar, e Soma entra em Tōtsuki; Erina o reprova no exame de entrada',10,'era-totsuki','arco-entrada',['soma','joichiro','erina'],'totsuki',causas=['ev-yukihira'],gat=['convite-para-escola','humilhacao-publica'],f=[W,CH])
+ev('ev-polaris','Soma vai morar no Dormitório Polaris e faz dupla com Megumi nas aulas',11,'era-totsuki','arco-entrada',['soma','megumi','fumio'],'polaris',causas=['ev-entrada'],gat=['grupo-formado'],f=[W,CH])
+ev('ev-ikumi','Soma vence Ikumi Mito num shokugeki',12,'era-totsuki','arco-entrada',['soma','ikumi'],'totsuki',causas=['ev-polaris'],gat=['primeira-vitoria','desafio-de-rival'],f=CH)
+ev('ev-acampamento','o acampamento de treino, julgado por ex-alunos, expulsa cerca de um terço dos calouros',13,'era-totsuki','arco-entrada',['soma','megumi','gin'],'acampamento',causas=['ev-polaris'],gat=['exame-ou-prova','limite-atingido'],f=[W,CH])
+ev('ev-shinomiya','no acampamento, Shinomiya demite Megumi; Soma o desafia e vence, e Megumi volta',14,'era-totsuki','arco-entrada',['soma','shinomiya','megumi'],'acampamento',causas=['ev-acampamento'],gat=['injustica-social','primeira-vitoria'],f=CH)
+ev('ev-mercado','Soma conhece Alice Nakiri, reanima o distrito comercial com frango e recusa o convite de Eizan',15,'era-totsuki','arco-entrada',['soma','alice','eizan'],'mercado',causas=['ev-shinomiya'],gat=['pedido-de-ajuda','tentacao'],f=CH)
+ev('ev-preliminar','na preliminar de curry da Clássica de Outono, os 60 melhores calouros são reduzidos a oito',20,'era-totsuki','arco-outono',['soma','hayama','alice','ryo','hisako'],'totsuki',causas=['ev-mercado'],gat=['torneio','exame-ou-prova'],f=[W,CH])
+ev('ev-quartas','Soma vence Alice nas quartas; Ryo vence Megumi e Hayama vence Hisako',21,'era-totsuki','arco-outono',['soma','alice','ryo','megumi','hayama','hisako'],'totsuki',causas=['ev-preliminar'],gat=['torneio','duelo-decisivo'],f=CH)
+ev('ev-subaru','Subaru vence Takumi; Soma vence Subaru na semifinal',22,'era-totsuki','arco-outono',['subaru','takumi','soma'],'totsuki',causas=['ev-quartas'],gat=['rival-mais-forte','duelo-decisivo'],f=CH)
+ev('ev-final-outono','Hayama vence a final a três, com Soma e Ryo em segundo',23,'era-totsuki','arco-outono',['hayama','soma','ryo','senzaemon','gin','leonora'],'totsuki',causas=['ev-subaru'],gat=['derrota-esmagadora','torneio'],f=CH)
+ev('ev-estagio','os calouros fazem estágio em restaurantes; Soma passa sob Shinomiya',24,'era-totsuki','arco-outono',['soma','shinomiya','hisako'],'totsuki',causas=['ev-final-outono'],gat=['estagio-com-profissional'],f=[W,CH])
+ev('ev-festival','no Festival da Lua, a barraca de Soma perde dinheiro ao lado da de Kuga e depois sobe no ranking',30,'era-totsuki','arco-central',['soma','kuga'],'festival-lua',causas=['ev-estagio'],gat=['desafio-de-rival','primeira-vitoria'],f=CH)
+ev('ev-azami','Azami Nakiri assume a academia, cria a Central e demite Hisako',31,'era-totsuki','arco-central',['azami','hisako','senzaemon'],'totsuki',causas=['ev-festival'],gat=['golpe-de-estado','lei-injusta'],f=[W,CH])
+ev('ev-eizan','o Polaris enfrenta despejo; Soma vence Eizan num shokugeki e o despejo é cancelado',32,'era-totsuki','arco-central',['soma','eizan'],'polaris',causas=['ev-azami'],muda=[],gat=['destruicao-do-lar','duelo-decisivo'],f=CH)
+ev('ev-rebeldes','Soma e Erina lideram os rebeldes, que com Joichiro e Gin vencem a Central num Regiment de Cuisine',33,'era-totsuki','arco-central',['soma','erina','joichiro','gin','azami','tsukasa','rindo'],'totsuki',causas=['ev-eizan'],gat=['grande-guerra-final','grupo-formado'],f=W)
+ev('ev-erina-diretora','Erina vira diretora da academia',34,'era-totsuki','arco-central',['erina'],'totsuki',causas=['ev-rebeldes'],gat=['ascensao-ao-poder','era-mudou'],f=W)
+ev('ev-renascida','Tōtsuki renasce, e Soma e Megumi investigam casos em fontes termais',40,'era-segundo-ano','arco-blue',['soma','megumi'],'totsuki',causas=['ev-erina-diretora'],gat=['era-mudou'],f=CH)
+ev('ev-noir','o conselho investiga os cozinheiros das sombras; Asahi Saiba, líder dos Cuisiniers Noirs, sequestra Erina',41,'era-segundo-ano','arco-blue',['asahi','erina'],'totsuki',causas=['ev-renascida'],gat=['sequestro','estrangeiro-chega'],f=W)
+ev('ev-blue','Soma, Megumi e Takumi entram no BLUE, competição da Organização Mundial de Gastronomia de Mana Nakiri',42,'era-segundo-ano','arco-blue',['soma','megumi','takumi','mana'],'totsuki',causas=['ev-noir'],gat=['torneio','missao-recebida'],f=W)
+ev('ev-asahi','Soma vence Asahi',43,'era-segundo-ano','arco-blue',['soma','asahi'],'totsuki',causas=['ev-blue'],gat=['duelo-decisivo','rival-mais-forte'],f=W)
+ev('ev-final-erina','na final, Soma enfrenta Erina, que chama a comida dele de "nojenta" mas a reconhece',44,'era-segundo-ano','arco-blue',['soma','erina'],'totsuki',causas=['ev-asahi'],gat=['duelo-decisivo','reconciliacao'],f=W)
+ev('ev-dessert','no epílogo, revela-se a ligação de Azami com Asahi; anos depois Soma volta e desafia Erina de novo',45,'era-segundo-ano','arco-blue',['soma','erina','azami','asahi'],'totsuki',causas=['ev-final-erina'],gat=['segredo-de-familia','reencontro'],f=W)
+g=L.gat
+g('duelo-de-cozinha','o duelo de cozinha',3,'uma disputa de escola se resolve num duelo de pratos com aposta alta',['desafio-de-rival','duelo-decisivo'],['ev-ikumi','ev-eizan'])
+g('escola-que-expulsa','a escola que expulsa',3,'a academia de elite elimina sem piedade quem não chega ao nível',['exame-ou-prova','limite-atingido'],['ev-acampamento'])
+g('diretor-tirano','o diretor tirano',3,'um novo diretor toma a escola, fecha os clubes e impõe um só jeito de fazer as coisas',['golpe-de-estado','lei-injusta'],['ev-azami'])
+g('rebeliao-dos-alunos','a rebelião dos alunos',3,'os alunos se unem a ex-alunos para derrubar o diretor num confronto decisivo',['grande-guerra-final','grupo-formado'],['ev-rebeldes'])
+g('filho-escondido','o filho escondido',3,'o rival misterioso se revela filho do antigo vilão',['segredo-de-familia','identidade-do-vilao'],['ev-noir','ev-dessert'])
+g('torneio-do-ano','o torneio do ano',3,'os calouros disputam um torneio eliminatório por fases',['torneio','rival-mais-forte'],['ev-preliminar','ev-final-outono'])
+L.entrada('calouro-de-totsuki','entrar em Tōtsuki no mesmo ano que Soma',['insercao','reencarnacao'],'ev-entrada')
+L.entrada('corpo-de-soma','ser Soma no dia do exame de entrada',['transmigracao'],'ev-entrada',corpo='soma')
+L.entrada('morador-do-polaris','morar no Polaris quando Azami assume',['insercao','transmigracao'],'ev-azami',corpo='marui')
+for i,t,o,d,f in [('shokugeki-t','shokugeki','shokugeki','duelo de culinária com aposta',W),('totsuki-t','Tōtsuki','Tōtsuki Culinary Academy','a academia',W),('polaris-t','Polaris','Polaris Dormitory','o dormitório de Soma',W),('conselho-t','Conselho dos Dez Mestres','Council of Ten Masters','os dez melhores alunos',W),('central-t','Central','Central Gourmet Institute','o grupo de Azami',PL),
+ ('regiment','Regiment de Cuisine','Regiment De Cuisine','o confronto entre rebeldes e Central',W),('blue-t','BLUE','BLUE','a competição da Organização Mundial de Gastronomia',W),('noir-t','Cuisiniers Noirs','Les Cuisiniers Noirs','os cozinheiros das sombras',W),('cross-knives','Cross-Knives','Cross-Knives','a técnica de Asahi',PL),('lingua-divina','Língua Divina','Divine Tongue','o paladar de Erina',PL),
+ ('acampamento-t','acampamento de treino','training camp','a prova que expulsa calouros',W),('classica','Clássica de Outono','Fall Classic','o torneio dos calouros',CH),('eleicoes','Eleições de Outono','Autumn Elections','o mesmo torneio',W),('estagio-t','estágio','stagiaire','o estágio em restaurantes',W),('festival-t','Festival da Lua','Moon Festival','a feira de barracas da academia',W),
+ ('curry','preliminar de curry','curry preliminaries','a primeira fase da Clássica',CH),('bento','quartas de bento','bento quarterfinal','a disputa Soma contra Alice',CH),('peixe','sanma','pike','o tema da final',CH),('jidori','guioza de asa de frango jidori','jidori chicken-wing pot stickers','o prato com que Soma vence Eizan',CH),('chaliapin','bowl de bife Chaliapin','Chaliapin steak bowl','o prato do primeiro shokugeki de Soma',CH),
+ ('wgo-t','Organização Mundial de Gastronomia','World Gourmet Organization','a entidade de Mana',W),('bookmaster','Bookmaster','Bookmaster','o título de Mana',PL),('alquimista','Alquimista','The Alchemist','o apelido de Eizan',PL),('molecular','gastronomia molecular','molecular gastronomy','a cozinha de Alice',PL),('dessert','Le dessert','~Le dessert~','o epílogo',W),
+ ('jump','Weekly Shōnen Jump','Weekly Shōnen Jump','a revista do mangá',W),('jcstaff','J.C.Staff','J.C.Staff','o estúdio do anime',W),('etoile','L\'étoile','L\'étoile','o mangá derivado sobre Shinomiya',W),('sanji','Shokugeki no Sanji','Shokugeki no Sanji','o cruzamento com One Piece',W),('totsuki-resorts-t','Totsuki Resorts','Totsuki Resorts','a rede de hotéis de Gin',PL)]: L.termo(i,t,o,d,[f])
+R=L.regra
+R('sobrenatural','não: o mundo é realista; a culinária é retratada de modo exagerado, mas sem magia',W)
+R('fonte-do-poder','a perícia culinária de cada cozinheiro e os duelos de shokugeki que decidem disputas',[W,PL],sistemas=['culinaria'])
+R('aquisicao','por treino e estudo; Soma aprendeu no restaurante do pai, e Asahi absorve técnicas alheias com as Cross-Knives',[W,PL],sistemas=['culinaria'])
+R('custo','perder um shokugeki pode custar utensílios, instalações, vaga no conselho ou a expulsão',W)
+R('limites','corpos humanos comuns; o limite é o talento e o treino',W)
+R('quem-pode','qualquer cozinheiro; na academia, os alunos disputam shokugeki entre si',W)
+R('heranca','a família Nakiri comanda a academia; Asahi é filho biológico de Azami',[W,PL])
+R('tecnologia','a de hoje, com cozinhas profissionais e gastronomia molecular',PL)
+R('morte','a fonte não descreve mortes',W)
+R('tempo-e-dimensoes','não há viagem no tempo nem outras dimensões',W)
+R('divindades','não há deuses; Erina tem a chamada Língua Divina',PL)
+R('especies','só humanos; a fonte não registra outras espécies',W)
+L.gravar({"id":"shokugeki-no-souma","formato":1,"nome":"Shokugeki no Souma","criadores":["Yūto Tsukuda","Shun Saeki","Yuki Morisaki"],"generos":["comedia","esporte"],"tags":["culinaria","escola","torneio"],
+ "obras":[{"id":"manga","titulo":"Food Wars!: Shokugeki no Soma (mangá, 36 volumes)","tipo":"manga","anos":"2012–2019","cont":"manga"},{"id":"anime","titulo":"Food Wars! (anime da J.C.Staff, cinco temporadas)","tipo":"anime","anos":"2015–2020","cont":"anime"},
+  {"id":"etoile","titulo":"Food Wars! L'étoile (mangá)","tipo":"manga","anos":"2015–2019","cont":"spinoffs"},{"id":"novels","titulo":"À la carte e Fratelli Aldini (light novels)","tipo":"light-novel","anos":"2014–2015","cont":"spinoffs"},
+  {"id":"jogos","titulo":"The Ultimate Recipe e The Dish of Friendship and Bonds (jogos)","tipo":"jogo","anos":"2015","cont":"spinoffs"},{"id":"sanji","titulo":"Shokugeki no Sanji (cruzamento com One Piece)","tipo":"manga","anos":"2018","cont":"spinoffs"}],
+ "continuidades":[{"id":"manga","nome":"mangá","canonicidade":"principal"},{"id":"anime","nome":"anime","canonicidade":"secundaria","semDivergenciaRegistrada":{"fonte":W,"nota":"o anime adapta o mangá"}},{"id":"spinoffs","nome":"spin-offs, livros e jogos","canonicidade":"secundaria","semDivergenciaRegistrada":{"fonte":W,"nota":"a fonte só os lista"}}],
+ "referencias":{"arcos":["A entrada e o acampamento","A Clássica de Outono","O Festival da Lua e a Central","O segundo ano e o BLUE"],"fonte":W,"personagensNomeados":50,"personagensNomeadosNota":"o elenco principal da lista de personagens da Wikipedia"}})

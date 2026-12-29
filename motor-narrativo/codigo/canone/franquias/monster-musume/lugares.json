@@ -1,0 +1,52 @@
+{
+ "lugares": [
+  {
+   "id": "casa-kurusu",
+   "nome": "a casa de Kimihito",
+   "fontes": [
+    "wp-monster-musume",
+    "fandom-monster-musume"
+   ]
+  },
+  {
+   "id": "asaka",
+   "nome": "Asaka, Saitama",
+   "fontes": [
+    "wp-monster-musume",
+    "fandom-monster-musume"
+   ]
+  },
+  {
+   "id": "fontes-termais",
+   "nome": "as fontes termais",
+   "fontes": [
+    "wp-monster-musume",
+    "fandom-monster-musume"
+   ]
+  },
+  {
+   "id": "floresta",
+   "nome": "a floresta da dríade",
+   "fontes": [
+    "wp-monster-musume",
+    "fandom-monster-musume"
+   ]
+  },
+  {
+   "id": "clube-kobold",
+   "nome": "o clube esportivo Kobold",
+   "fontes": [
+    "wp-monster-musume",
+    "fandom-monster-musume"
+   ]
+  },
+  {
+   "id": "love-hotel",
+   "nome": "o hotel onde o grupo se esconde",
+   "fontes": [
+    "wp-monster-musume",
+    "fandom-monster-musume"
+   ]
+  }
+ ]
+}

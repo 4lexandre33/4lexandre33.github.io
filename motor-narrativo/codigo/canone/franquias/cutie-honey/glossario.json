@@ -1,0 +1,274 @@
+{
+ "termos": [
+  {
+   "id": "fixador",
+   "termo": "Fixador de Elementos do Ar",
+   "original": "Airborne Element Fixing Device",
+   "def": "o aparelho de Honey",
+   "fontes": [
+    "wp-cutie-honey-universe"
+   ]
+  },
+  {
+   "id": "honey-system",
+   "termo": "Honey System",
+   "original": "Honey System",
+   "def": "outro nome do aparelho",
+   "fontes": [
+    "wp-cutie-honey"
+   ]
+  },
+  {
+   "id": "panther-t",
+   "termo": "Panther Claw",
+   "original": "Panther Claw",
+   "def": "a organização inimiga",
+   "fontes": [
+    "fandom-go-nagai-cutie-honey"
+   ]
+  },
+  {
+   "id": "guerreira-amor",
+   "termo": "guerreira do amor",
+   "original": "warrior of love",
+   "def": "Cutie Honey",
+   "fontes": [
+    "wp-cutie-honey-universe"
+   ]
+  },
+  {
+   "id": "honey-idol",
+   "termo": "Honey Idol",
+   "original": "Idol Honey",
+   "def": "uma das formas",
+   "fontes": [
+    "wp-cutie-honey-universe"
+   ]
+  },
+  {
+   "id": "quatro-generais",
+   "termo": "Quatro Generais",
+   "original": "Four Generals",
+   "def": "os servos de Jill",
+   "fontes": [
+    "wp-cutie-honey"
+   ]
+  },
+  {
+   "id": "pcis",
+   "termo": "PCIS",
+   "original": "PCIS",
+   "def": "a polícia de Universe",
+   "fontes": [
+    "wp-cutie-honey-universe"
+   ]
+  },
+  {
+   "id": "saint-chapel-t",
+   "termo": "Saint Chapel",
+   "original": "Saint Chapel",
+   "def": "a escola de Universe",
+   "fontes": [
+    "wp-cutie-honey-universe"
+   ]
+  },
+  {
+   "id": "principe-crepusculo",
+   "termo": "Príncipe do Crepúsculo",
+   "original": "Twilight Prince",
+   "def": "Zera",
+   "fontes": [
+    "wp-cutie-honey"
+   ]
+  },
+  {
+   "id": "i-system",
+   "termo": "I-System",
+   "original": "I-System",
+   "def": "o invento no filme",
+   "fontes": [
+    "wp-cutie-honey-filme"
+   ]
+  },
+  {
+   "id": "nagai",
+   "termo": "Go Nagai",
+   "original": "Go Nagai",
+   "def": "o criador",
+   "fontes": [
+    "wp-cutie-honey"
+   ]
+  },
+  {
+   "id": "toei",
+   "termo": "Toei",
+   "original": "Toei",
+   "def": "o estúdio de 1973 e 1994",
+   "fontes": [
+    "wp-new-cutie-honey"
+   ]
+  },
+  {
+   "id": "flash",
+   "termo": "Cutie Honey Flash",
+   "original": "Cutie Honey Flash",
+   "def": "a série de 1997",
+   "fontes": [
+    "wp-cutie-honey"
+   ]
+  },
+  {
+   "id": "re-cutie",
+   "termo": "Re: Cutie Honey",
+   "original": "Re: Cutie Honey",
+   "def": "a OVA de 2004",
+   "fontes": [
+    "wp-cutie-honey"
+   ]
+  },
+  {
+   "id": "universe",
+   "termo": "Cutie Honey Universe",
+   "original": "Cutie Honey Universe",
+   "def": "a série de 2018",
+   "fontes": [
+    "wp-cutie-honey-universe"
+   ]
+  },
+  {
+   "id": "anno",
+   "termo": "Hideaki Anno",
+   "original": "Hideaki Anno",
+   "def": "diretor do filme de 2004",
+   "fontes": [
+    "wp-cutie-honey-filme"
+   ]
+  },
+  {
+   "id": "the-live",
+   "termo": "Cutie Honey: The Live",
+   "original": "Cutie Honey: The Live",
+   "def": "a série live-action",
+   "fontes": [
+    "wp-cutie-honey"
+   ]
+  },
+  {
+   "id": "adv",
+   "termo": "ADV Films",
+   "original": "ADV Films",
+   "def": "a licenciadora de New Cutie Honey",
+   "fontes": [
+    "wp-new-cutie-honey"
+   ]
+  },
+  {
+   "id": "shin",
+   "termo": "Shin Cutie Honey",
+   "original": "Shin Kyūtī Hanī",
+   "def": "o título japonês de New Cutie Honey",
+   "fontes": [
+    "wp-new-cutie-honey"
+   ]
+  },
+  {
+   "id": "1973",
+   "termo": "1973",
+   "original": "1973",
+   "def": "o ano da criação",
+   "fontes": [
+    "wp-new-cutie-honey"
+   ]
+  },
+  {
+   "id": "abashiri",
+   "termo": "Abashiri Family",
+   "original": "Abashiri Family",
+   "def": "a obra que inspirou Danbei",
+   "fontes": [
+    "wp-cutie-honey"
+   ]
+  },
+  {
+   "id": "devilman",
+   "termo": "Devilman",
+   "original": "Devilman",
+   "def": "outra obra de Nagai com participação",
+   "fontes": [
+    "wp-cutie-honey"
+   ]
+  },
+  {
+   "id": "mazinger",
+   "termo": "Mazinger Z",
+   "original": "Mazinger Z",
+   "def": "outra obra de Nagai",
+   "fontes": [
+    "wp-cutie-honey"
+   ]
+  },
+  {
+   "id": "chicote",
+   "termo": "chicote",
+   "original": "whip",
+   "def": "a arma de Jill",
+   "fontes": [
+    "wp-cutie-honey"
+   ]
+  },
+  {
+   "id": "secretaria-t",
+   "termo": "secretária",
+   "original": "secretary",
+   "def": "o disfarce de Honey em 1994",
+   "fontes": [
+    "wp-new-cutie-honey"
+   ]
+  },
+  {
+   "id": "prefeito-t",
+   "termo": "prefeito",
+   "original": "Mayor",
+   "def": "Light",
+   "fontes": [
+    "wp-new-cutie-honey"
+   ]
+  },
+  {
+   "id": "jornalista",
+   "termo": "jornalista",
+   "original": "journalist",
+   "def": "Seiji",
+   "fontes": [
+    "fandom-go-nagai-cutie-honey"
+   ]
+  },
+  {
+   "id": "milionario",
+   "termo": "milionário",
+   "original": "millionaire",
+   "def": "Danbei",
+   "fontes": [
+    "wp-cutie-honey-universe"
+   ]
+  },
+  {
+   "id": "androide-t",
+   "termo": "androide",
+   "original": "android",
+   "def": "o que Honey é",
+   "fontes": [
+    "wp-cutie-honey-universe"
+   ]
+  },
+  {
+   "id": "vinganca",
+   "termo": "vingança",
+   "original": "revenge",
+   "def": "o motivo de Honey",
+   "fontes": [
+    "fandom-go-nagai-cutie-honey"
+   ]
+  }
+ ]
+}

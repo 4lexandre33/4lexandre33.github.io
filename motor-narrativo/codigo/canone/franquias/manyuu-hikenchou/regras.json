@@ -1,0 +1,92 @@
+{
+ "regras": [
+  {
+   "id": "sobrenatural",
+   "resposta": "sim: as técnicas do clã alteram o corpo das pessoas",
+   "fontes": [
+    "wp-manyuu-hikenchou"
+   ]
+  },
+  {
+   "id": "fonte-do-poder",
+   "resposta": "as técnicas secretas do clã Manyuu, escritas no pergaminho",
+   "fontes": [
+    "wp-manyuu-hikenchou",
+    "tvtropes-manyuu-hikenchou"
+   ],
+   "sistemas": [
+    "tecnica-manyuu"
+   ]
+  },
+  {
+   "id": "aquisicao",
+   "resposta": "o pergaminho guarda as técnicas do clã, mas a técnica que restaura passa pela linhagem materna; Chifusa a aprende com a tia",
+   "fontes": [
+    "wp-manyuu-hikenchou"
+   ]
+  },
+  {
+   "id": "custo",
+   "resposta": "quem sofre o golpe perde o que lhe dava posição; Kagefusa ficou traumatizada",
+   "fontes": [
+    "tvtropes-manyuu-hikenchou"
+   ]
+  },
+  {
+   "id": "limites",
+   "resposta": "Chifusa ainda não domina a técnica que restaura o que foi tirado",
+   "fontes": [
+    "tvtropes-manyuu-hikenchou"
+   ]
+  },
+  {
+   "id": "quem-pode",
+   "resposta": "membros do clã treinados nas técnicas",
+   "fontes": [
+    "wp-manyuu-hikenchou"
+   ]
+  },
+  {
+   "id": "heranca",
+   "resposta": "a liderança do clã passa à herdeira, Chifusa",
+   "fontes": [
+    "wp-manyuu-hikenchou"
+   ]
+  },
+  {
+   "id": "tecnologia",
+   "resposta": "a da era Edo, com espingardas",
+   "fontes": [
+    "wp-manyuu-hikenchou"
+   ]
+  },
+  {
+   "id": "morte",
+   "resposta": "definitiva, sem volta registrada",
+   "fontes": [
+    "wp-manyuu-hikenchou"
+   ]
+  },
+  {
+   "id": "tempo-e-dimensoes",
+   "resposta": "é uma versão alternativa da era Edo; não há viagem no tempo",
+   "fontes": [
+    "wp-manyuu-hikenchou"
+   ]
+  },
+  {
+   "id": "divindades",
+   "resposta": "não há deuses",
+   "fontes": [
+    "wp-manyuu-hikenchou"
+   ]
+  },
+  {
+   "id": "especies",
+   "resposta": "só humanos, sem outras espécies",
+   "fontes": [
+    "wp-manyuu-hikenchou"
+   ]
+  }
+ ]
+}

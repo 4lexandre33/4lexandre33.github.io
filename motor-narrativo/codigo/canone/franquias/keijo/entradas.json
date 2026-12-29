@@ -1,0 +1,41 @@
+{
+ "entradas": [
+  {
+   "id": "aluna-de-setouchi",
+   "nome": "ser aluna novata de Setouchi",
+   "modos": [
+    "insercao",
+    "reencarnacao"
+   ],
+   "quando": "ev-entrada",
+   "fontes": [
+    "wp-keijo"
+   ]
+  },
+  {
+   "id": "corpo-de-nozomi",
+   "nome": "ser Nozomi no dia em que entra na escola",
+   "modos": [
+    "transmigracao"
+   ],
+   "quando": "ev-entrada",
+   "corpo": "nozomi",
+   "fontes": [
+    "wp-keijo"
+   ]
+  },
+  {
+   "id": "aluna-de-elite",
+   "nome": "ser aluna da turma de elite",
+   "modos": [
+    "insercao",
+    "transmigracao"
+   ],
+   "quando": "ev-elite",
+   "corpo": "mio",
+   "fontes": [
+    "wp-keijo"
+   ]
+  }
+ ]
+}

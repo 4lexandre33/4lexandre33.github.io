@@ -1,0 +1,90 @@
+{
+ "gatilhos": [
+  {
+   "id": "hyakka-ryouran:beijo-que-desperta",
+   "nivel": 3,
+   "universo": "hyakka-ryouran",
+   "nome": "o beijo que desperta",
+   "def": "um beijo acidental desperta uma garota como guerreira ligada ao herói",
+   "pais": [
+    "pacto-de-vinculo",
+    "despertar-de-poder"
+   ],
+   "exemplos": [
+    "ev-jubei",
+    "ev-sen-contrato"
+   ],
+   "fontes": [
+    "wp-hyakka-ryouran"
+   ]
+  },
+  {
+   "id": "hyakka-ryouran:herois-renascidos",
+   "nivel": 3,
+   "universo": "hyakka-ryouran",
+   "nome": "os heróis renascidos como garotas",
+   "def": "samurais históricos voltam como garotas numa academia",
+   "pais": [
+    "clas-inimigos",
+    "memorias-de-outra-vida"
+   ],
+   "exemplos": [
+    "ev-xogunato"
+   ],
+   "fontes": [
+    "wp-hyakka-ryouran"
+   ]
+  },
+  {
+   "id": "hyakka-ryouran:rebeldes-e-conselho",
+   "nivel": 3,
+   "universo": "hyakka-ryouran",
+   "nome": "rebeldes contra o conselho",
+   "def": "a facção rebelde enfrenta o conselho que governa a escola",
+   "pais": [
+    "clas-inimigos",
+    "fuga-de-casa"
+   ],
+   "exemplos": [
+    "ev-hanzo"
+   ],
+   "fontes": [
+    "wp-hyakka-ryouran"
+   ]
+  },
+  {
+   "id": "hyakka-ryouran:alunas-somem",
+   "nivel": 3,
+   "universo": "hyakka-ryouran",
+   "nome": "as alunas que somem",
+   "def": "alunas desaparecem da escola e ninguém sabe por quê",
+   "pais": [
+    "desaparecimento",
+    "misterio"
+   ],
+   "exemplos": [
+    "ev-sumicos"
+   ],
+   "fontes": [
+    "wp-hyakka-ryouran"
+   ]
+  },
+  {
+   "id": "hyakka-ryouran:noiva-que-se-sacrifica",
+   "nivel": 3,
+   "universo": "hyakka-ryouran",
+   "nome": "a noiva que se sacrifica",
+   "def": "a guerreira mais ligada ao herói se sacrifica para vencer o inimigo",
+   "pais": [
+    "sacrificio-por-ele",
+    "grande-guerra-final"
+   ],
+   "exemplos": [
+    "ev-final"
+   ],
+   "fontes": [
+    "wp-hyakka-ryouran"
+   ]
+  }
+ ]
+}

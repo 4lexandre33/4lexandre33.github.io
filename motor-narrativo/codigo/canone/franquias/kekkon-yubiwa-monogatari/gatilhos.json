@@ -1,0 +1,91 @@
+{
+ "gatilhos": [
+  {
+   "id": "kekkon-yubiwa-monogatari:casamento-invadido",
+   "nivel": 3,
+   "universo": "kekkon-yubiwa-monogatari",
+   "nome": "o casamento invadido",
+   "def": "o rapaz invade o casamento da amiga de infância e acaba casando com ela",
+   "pais": [
+    "casamento-arranjado",
+    "declaracao"
+   ],
+   "exemplos": [
+    "ev-partida",
+    "ev-beijo"
+   ],
+   "fontes": [
+    "wp-kekkon-yubiwa"
+   ]
+  },
+  {
+   "id": "kekkon-yubiwa-monogatari:cinco-esposas",
+   "nivel": 3,
+   "universo": "kekkon-yubiwa-monogatari",
+   "nome": "as cinco esposas",
+   "def": "para ter o poder inteiro, o herói precisa casar com cinco princesas",
+   "pais": [
+    "missao-recebida",
+    "varios-pretendentes"
+   ],
+   "exemplos": [
+    "ev-fuga",
+    "ev-cinco"
+   ],
+   "fontes": [
+    "wp-kekkon-yubiwa"
+   ]
+  },
+  {
+   "id": "kekkon-yubiwa-monogatari:cavaleiro-escravo",
+   "nivel": 3,
+   "universo": "kekkon-yubiwa-monogatari",
+   "nome": "o cavaleiro escravo",
+   "def": "o cavaleiro inimigo é uma parente da aliada, escravizada pelo vilão",
+   "pais": [
+    "mascara-caida",
+    "escravidao"
+   ],
+   "exemplos": [
+    "ev-smaragdi"
+   ],
+   "fontes": [
+    "wp-kekkon-yubiwa"
+   ]
+  },
+  {
+   "id": "kekkon-yubiwa-monogatari:mentores-que-se-sacrificam",
+   "nivel": 3,
+   "universo": "kekkon-yubiwa-monogatari",
+   "nome": "os mentores que se sacrificam",
+   "def": "o sábio e o cavaleiro morrem para abrir caminho de volta",
+   "pais": [
+    "mestre-se-sacrifica",
+    "volta-para-casa"
+   ],
+   "exemplos": [
+    "ev-portal"
+   ],
+   "fontes": [
+    "wp-kekkon-yubiwa"
+   ]
+  },
+  {
+   "id": "kekkon-yubiwa-monogatari:princesas-na-escola",
+   "nivel": 3,
+   "universo": "kekkon-yubiwa-monogatari",
+   "nome": "as princesas na escola",
+   "def": "as princesas de outro mundo viram colegas de turma do herói",
+   "pais": [
+    "estrangeiro-chega",
+    "mundo-novo"
+   ],
+   "exemplos": [
+    "ev-escola"
+   ],
+   "fontes": [
+    "wp-kekkon-yubiwa"
+   ]
+  }
+ ]
+}

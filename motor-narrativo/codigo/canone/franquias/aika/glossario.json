@@ -1,0 +1,274 @@
+{
+ "termos": [
+  {
+   "id": "salvador",
+   "termo": "salvador",
+   "original": "salvager",
+   "def": "caçador de tesouros nas ruínas",
+   "fontes": [
+    "wp-aika-r16"
+   ]
+  },
+  {
+   "id": "licenca-c-t",
+   "termo": "licença C",
+   "original": "C-class license",
+   "def": "a licença de Aika em R-16",
+   "fontes": [
+    "wp-aika-r16"
+   ]
+  },
+  {
+   "id": "lagu",
+   "termo": "Lagu",
+   "original": "Lagu",
+   "def": "a fonte de energia misteriosa",
+   "fontes": [
+    "wp-agent-aika"
+   ]
+  },
+  {
+   "id": "delmo",
+   "termo": "Delmo",
+   "original": "Delmo",
+   "def": "as servas de Rudolf",
+   "fontes": [
+    "wp-agent-aika"
+   ]
+  },
+  {
+   "id": "terremoto",
+   "termo": "terremoto",
+   "original": "earthquake",
+   "def": "o que afundou as cidades",
+   "fontes": [
+    "wp-aika-r16"
+   ]
+  },
+  {
+   "id": "ruinas-t",
+   "termo": "ruínas submersas",
+   "original": "submerged ruins",
+   "def": "onde se busca tesouro",
+   "fontes": [
+    "wp-aika-r16"
+   ]
+  },
+  {
+   "id": "navio",
+   "termo": "navio de salvagem",
+   "original": "salvaging vessel",
+   "def": "o barco de Eri",
+   "fontes": [
+    "wp-agent-aika"
+   ]
+  },
+  {
+   "id": "agente",
+   "termo": "agente",
+   "original": "agent",
+   "def": "o título em inglês",
+   "fontes": [
+    "wp-agent-aika"
+   ]
+  },
+  {
+   "id": "fantasia",
+   "termo": "Studio Fantasia",
+   "original": "Studio Fantasia",
+   "def": "o estúdio",
+   "fontes": [
+    "wp-agent-aika"
+   ]
+  },
+  {
+   "id": "nishijima",
+   "termo": "Katsuhiko Nishijima",
+   "original": "Katsuhiko Nishijima",
+   "def": "o diretor",
+   "fontes": [
+    "wp-agent-aika"
+   ]
+  },
+  {
+   "id": "r16",
+   "termo": "R-16",
+   "original": "AIKa R-16: Virgin Mission",
+   "def": "o prelúdio de 2007",
+   "fontes": [
+    "wp-aika-r16"
+   ]
+  },
+  {
+   "id": "zero",
+   "termo": "AIKa ZERO",
+   "original": "AIKa ZERO",
+   "def": "a OVA de 2009",
+   "fontes": [
+    "wp-agent-aika"
+   ]
+  },
+  {
+   "id": "zero-cute",
+   "termo": "Aika Zero Cute",
+   "original": "Aika Zero Cute",
+   "def": "o mangá extra",
+   "fontes": [
+    "wp-aika-r16"
+   ]
+  },
+  {
+   "id": "bandai",
+   "termo": "Bandai Entertainment",
+   "original": "Bandai Entertainment",
+   "def": "a licenciadora",
+   "fontes": [
+    "wp-aika-r16"
+   ]
+  },
+  {
+   "id": "dez-anos",
+   "termo": "décimo aniversário",
+   "original": "tenth anniversary",
+   "def": "quando R-16 saiu",
+   "fontes": [
+    "wp-aika-r16"
+   ]
+  },
+  {
+   "id": "terraformar",
+   "termo": "refazer o mundo",
+   "original": "terraforming",
+   "def": "o plano de Rudolf",
+   "fontes": [
+    "wp-agent-aika"
+   ]
+  },
+  {
+   "id": "cartazes",
+   "termo": "cartazes",
+   "original": "posters",
+   "def": "como Aika anuncia em R-16",
+   "fontes": [
+    "ann-aika-r16"
+   ]
+  },
+  {
+   "id": "presidente-classe",
+   "termo": "presidente de classe",
+   "original": "class president",
+   "def": "Eri",
+   "fontes": [
+    "wp-agent-aika"
+   ]
+  },
+  {
+   "id": "trio-t",
+   "termo": "trio",
+   "original": "trio",
+   "def": "Aika, Eri e Karen",
+   "fontes": [
+    "wp-aika-r16"
+   ]
+  },
+  {
+   "id": "aida-t",
+   "termo": "Aida Salvage",
+   "original": "Aida Salvage",
+   "def": "a empresa de Gozo e Rion",
+   "fontes": [
+    "fandom-agent-aika"
+   ]
+  },
+  {
+   "id": "turbulence",
+   "termo": "Turbulence",
+   "original": "Turbulence",
+   "def": "o sobrenome de Gust",
+   "fontes": [
+    "fandom-agent-aika"
+   ]
+  },
+  {
+   "id": "proveta",
+   "termo": "bebê de proveta",
+   "original": "test tube baby",
+   "def": "a origem dos Hagen",
+   "fontes": [
+    "fandom-agent-aika"
+   ]
+  },
+  {
+   "id": "operacao",
+   "termo": "Operação Delmo",
+   "original": "Delmo Operation",
+   "def": "a armadilha para Aika",
+   "fontes": [
+    "wp-agent-aika"
+   ]
+  },
+  {
+   "id": "tóquio",
+   "termo": "Tóquio submersa",
+   "original": "submerged Tokyo",
+   "def": "o cenário",
+   "fontes": [
+    "wp-agent-aika"
+   ]
+  },
+  {
+   "id": "ova-t",
+   "termo": "OVA",
+   "original": "OVA",
+   "def": "o formato da franquia",
+   "fontes": [
+    "wp-agent-aika"
+   ]
+  },
+  {
+   "id": "sete-episodios",
+   "termo": "sete episódios",
+   "original": "7 episodes",
+   "def": "a OVA original",
+   "fontes": [
+    "wp-agent-aika"
+   ]
+  },
+  {
+   "id": "tres-episodios",
+   "termo": "três episódios",
+   "original": "three episodes",
+   "def": "R-16",
+   "fontes": [
+    "wp-aika-r16"
+   ]
+  },
+  {
+   "id": "universidade",
+   "termo": "universitária",
+   "original": "university student",
+   "def": "Aika em Zero Cute",
+   "fontes": [
+    "wp-aika-r16"
+   ]
+  },
+  {
+   "id": "dominacao",
+   "termo": "dominação mundial",
+   "original": "world domination",
+   "def": "o plano dos Hagen",
+   "fontes": [
+    "wp-agent-aika"
+   ]
+  },
+  {
+   "id": "energia",
+   "termo": "fonte de energia",
+   "original": "energy source",
+   "def": "a Lagu",
+   "fontes": [
+    "wp-agent-aika"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,41 @@
+{
+ "entradas": [
+  {
+   "id": "colega-de-nanoha",
+   "nome": "ser colega de escola de Nanoha em Uminari",
+   "modos": [
+    "insercao",
+    "reencarnacao"
+   ],
+   "quando": "ev-raising",
+   "fontes": [
+    "wp-nanoha"
+   ]
+  },
+  {
+   "id": "corpo-de-nanoha",
+   "nome": "ser Nanoha no dia em que ouve o pedido de socorro",
+   "modos": [
+    "transmigracao"
+   ],
+   "quando": "ev-raising",
+   "corpo": "nanoha",
+   "fontes": [
+    "wp-nanoha"
+   ]
+  },
+  {
+   "id": "recruta-da-rf6",
+   "nome": "ser recruta da Riot Force 6",
+   "modos": [
+    "insercao",
+    "transmigracao"
+   ],
+   "quando": "ev-rf6",
+   "corpo": "teana",
+   "fontes": [
+    "wp-nanoha"
+   ]
+  }
+ ]
+}

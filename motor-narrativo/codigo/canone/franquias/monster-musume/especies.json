@@ -1,0 +1,131 @@
+{
+ "especies": [
+  {
+   "id": "humano",
+   "nome": "humano",
+   "fontes": [
+    "wp-monster-musume",
+    "wp-monster-musume-personagens",
+    "fandom-monster-musume"
+   ]
+  },
+  {
+   "id": "lamia",
+   "nome": "lâmia",
+   "fontes": [
+    "wp-monster-musume",
+    "wp-monster-musume-personagens",
+    "fandom-monster-musume"
+   ]
+  },
+  {
+   "id": "harpia",
+   "nome": "harpia",
+   "fontes": [
+    "wp-monster-musume",
+    "wp-monster-musume-personagens",
+    "fandom-monster-musume"
+   ]
+  },
+  {
+   "id": "centauro",
+   "nome": "centauro",
+   "fontes": [
+    "wp-monster-musume",
+    "wp-monster-musume-personagens",
+    "fandom-monster-musume"
+   ]
+  },
+  {
+   "id": "slime",
+   "nome": "slime",
+   "fontes": [
+    "wp-monster-musume",
+    "wp-monster-musume-personagens",
+    "fandom-monster-musume"
+   ]
+  },
+  {
+   "id": "sereia",
+   "nome": "sereia",
+   "fontes": [
+    "wp-monster-musume",
+    "wp-monster-musume-personagens",
+    "fandom-monster-musume"
+   ]
+  },
+  {
+   "id": "aracne",
+   "nome": "aracne",
+   "fontes": [
+    "wp-monster-musume",
+    "wp-monster-musume-personagens",
+    "fandom-monster-musume"
+   ]
+  },
+  {
+   "id": "dullahan",
+   "nome": "dullahan",
+   "fontes": [
+    "wp-monster-musume",
+    "wp-monster-musume-personagens",
+    "fandom-monster-musume"
+   ]
+  },
+  {
+   "id": "ogra",
+   "nome": "ogra",
+   "fontes": [
+    "wp-monster-musume",
+    "wp-monster-musume-personagens",
+    "fandom-monster-musume"
+   ]
+  },
+  {
+   "id": "ciclope",
+   "nome": "ciclope",
+   "fontes": [
+    "wp-monster-musume",
+    "wp-monster-musume-personagens",
+    "fandom-monster-musume"
+   ]
+  },
+  {
+   "id": "zumbi",
+   "nome": "zumbi",
+   "fontes": [
+    "wp-monster-musume",
+    "wp-monster-musume-personagens",
+    "fandom-monster-musume"
+   ]
+  },
+  {
+   "id": "doppelganger",
+   "nome": "doppelgänger",
+   "descricao": "muda de forma",
+   "fontes": [
+    "wp-monster-musume",
+    "wp-monster-musume-personagens",
+    "fandom-monster-musume"
+   ]
+  },
+  {
+   "id": "driade",
+   "nome": "dríade",
+   "fontes": [
+    "wp-monster-musume",
+    "wp-monster-musume-personagens",
+    "fandom-monster-musume"
+   ]
+  },
+  {
+   "id": "kobold",
+   "nome": "kobold",
+   "fontes": [
+    "wp-monster-musume",
+    "wp-monster-musume-personagens",
+    "fandom-monster-musume"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,48 @@
+{
+ "organizacoes": [
+  {
+   "id": "toyotomi",
+   "nome": "facção Toyotomi",
+   "lideres": [
+    "yukimura"
+   ],
+   "fontes": [
+    "wp-hyakka-ryouran",
+    "wp-hyakka-episodios"
+   ]
+  },
+  {
+   "id": "conselho",
+   "nome": "conselho estudantil",
+   "lideres": [
+    "sen"
+   ],
+   "fontes": [
+    "wp-hyakka-ryouran",
+    "wp-hyakka-episodios"
+   ]
+  },
+  {
+   "id": "yagyu",
+   "nome": "Dojô Yagyu",
+   "lideres": [
+    "muneakira"
+   ],
+   "fontes": [
+    "wp-hyakka-ryouran",
+    "wp-hyakka-episodios"
+   ]
+  },
+  {
+   "id": "uesugi",
+   "nome": "clã Uesugi",
+   "lideres": [
+    "kanetsugu"
+   ],
+   "fontes": [
+    "wp-hyakka-ryouran",
+    "wp-hyakka-episodios"
+   ]
+  }
+ ]
+}

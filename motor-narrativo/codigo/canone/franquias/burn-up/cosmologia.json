@@ -1,0 +1,47 @@
+{
+ "eras": [
+  {
+   "id": "era-1991",
+   "nome": "A primeira Team Warrior",
+   "ancora": "antes-da-obra",
+   "ordem": 1,
+   "descricao": "na OVA de 1991, as policiais Maki, Reimi e Yuka, presas no trânsito, querem tarefas mais emocionantes",
+   "fontes": [
+    "wp-burn-up"
+   ]
+  },
+  {
+   "id": "era-neo-tokyo",
+   "nome": "Neo-Tóquio",
+   "ancora": "obra",
+   "ordem": 2,
+   "descricao": "com crime e terrorismo fora de controle em Tóquio, a polícia solta a Team Warrior",
+   "fontes": [
+    "ann-burn-up",
+    "wp-burn-up-w"
+   ]
+  }
+ ],
+ "planos": [
+  {
+   "id": "neo-tokyo",
+   "nome": "Neo-Tóquio",
+   "descricao": "a cidade da polícia de Policetown",
+   "fontes": [
+    "ann-burn-up",
+    "wp-burn-up-excess"
+   ]
+  }
+ ],
+ "leis": [
+  {
+   "id": "lei-warrior",
+   "nome": "a Team Warrior",
+   "descricao": "uma unidade especial antiterror da polícia, temerária e cara para os cofres da cidade",
+   "fontes": [
+    "ann-burn-up",
+    "wp-burn-up-w"
+   ]
+  }
+ ]
+}

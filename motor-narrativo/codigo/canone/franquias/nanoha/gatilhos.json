@@ -1,0 +1,109 @@
+{
+ "gatilhos": [
+  {
+   "id": "nanoha:furao-que-pede-ajuda",
+   "nivel": 3,
+   "universo": "nanoha",
+   "nome": "o furão que pede ajuda",
+   "def": "uma menina comum atende ao chamado de um ser ferido e ganha uma arma mágica",
+   "pais": [
+    "pedido-de-ajuda",
+    "despertar-de-poder"
+   ],
+   "exemplos": [
+    "ev-raising"
+   ],
+   "fontes": [
+    "wp-nanoha"
+   ]
+  },
+  {
+   "id": "nanoha:rival-vira-amiga",
+   "nivel": 3,
+   "universo": "nanoha",
+   "nome": "a rival que vira amiga",
+   "def": "a garota triste que luta contra a heroína é abandonada pela mãe e vira sua melhor amiga",
+   "pais": [
+    "traicao-de-amor",
+    "reconciliacao"
+   ],
+   "exemplos": [
+    "ev-precia",
+    "ev-amigas"
+   ],
+   "fontes": [
+    "wp-nanoha"
+   ]
+  },
+  {
+   "id": "nanoha:cavaleiros-do-livro",
+   "nivel": 3,
+   "universo": "nanoha",
+   "nome": "os cavaleiros do livro",
+   "def": "guardiões criados por um livro antigo atacam magos para salvar a menina que os ama",
+   "pais": [
+    "pacto-de-vinculo",
+    "dever-contra-desejo"
+   ],
+   "exemplos": [
+    "ev-wolken",
+    "ev-programas"
+   ],
+   "fontes": [
+    "wp-nanoha"
+   ]
+  },
+  {
+   "id": "nanoha:selo-com-sacrificio",
+   "nivel": 3,
+   "universo": "nanoha",
+   "nome": "o selo com sacrifício",
+   "def": "um almirante quer selar o artefato junto com a menina inocente que o carrega",
+   "pais": [
+    "salvar-um-ou-muitos",
+    "mascara-caida"
+   ],
+   "exemplos": [
+    "ev-liese"
+   ],
+   "fontes": [
+    "wp-nanoha"
+   ]
+  },
+  {
+   "id": "nanoha:clone-chave",
+   "nivel": 3,
+   "universo": "nanoha",
+   "nome": "o clone chave",
+   "def": "uma criança clonada de uma rainha antiga é a chave de uma nave de guerra",
+   "pais": [
+    "verdadeira-origem",
+    "sequestro"
+   ],
+   "exemplos": [
+    "ev-vivio",
+    "ev-cradle-sobe"
+   ],
+   "fontes": [
+    "wp-nanoha"
+   ]
+  },
+  {
+   "id": "nanoha:unidade-especial",
+   "nivel": 3,
+   "universo": "nanoha",
+   "nome": "a unidade especial",
+   "def": "as heroínas formam uma unidade com recrutas e enfrentam um cientista e suas ciborgues",
+   "pais": [
+    "grupo-formado",
+    "missao-recebida"
+   ],
+   "exemplos": [
+    "ev-rf6"
+   ],
+   "fontes": [
+    "wp-nanoha"
+   ]
+  }
+ ]
+}

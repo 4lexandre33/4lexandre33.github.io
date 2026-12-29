@@ -1,0 +1,171 @@
+{
+ "eventos": [
+  {
+   "id": "ev-cla",
+   "titulo": "o clã Manyuu, aliado ao xogunato, impõe a regra que define o valor das mulheres pela aparência",
+   "ordem": 1,
+   "era": "era-cla",
+   "participantes": [
+    "munenori"
+   ],
+   "causas": [],
+   "gatilhos": [
+    "lei-injusta",
+    "injustica-social"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-manyuu-hikenchou",
+    "tvtropes-manyuu-hikenchou"
+   ],
+   "lugar": "castelo-manyuu"
+  },
+  {
+   "id": "ev-deserta",
+   "titulo": "Chifusa, herdeira do clã, deserta e leva o pergaminho secreto; Kaede vai com ela",
+   "ordem": 10,
+   "era": "era-fuga",
+   "participantes": [
+    "chifusa",
+    "kaede"
+   ],
+   "causas": [
+    "ev-cla"
+   ],
+   "gatilhos": [
+    "fuga-de-casa",
+    "reliquia-roubada"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-manyuu-hikenchou"
+   ],
+   "arco": "arco-fuga",
+   "lugar": "castelo-manyuu"
+  },
+  {
+   "id": "ev-perseguicao",
+   "titulo": "o clã manda assassinas como Ouka atrás das duas",
+   "ordem": 11,
+   "era": "era-fuga",
+   "participantes": [
+    "ouka",
+    "chifusa",
+    "kaede"
+   ],
+   "causas": [
+    "ev-deserta"
+   ],
+   "gatilhos": [
+    "cacada",
+    "alvo-com-recompensa"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-manyuu-hikenchou",
+    "tvtropes-manyuu-hikenchou"
+   ],
+   "arco": "arco-fuga",
+   "lugar": "estrada"
+  },
+  {
+   "id": "ev-kagefusa",
+   "titulo": "Kagefusa persegue Chifusa por vingança pessoal",
+   "ordem": 12,
+   "era": "era-fuga",
+   "participantes": [
+    "kagefusa",
+    "chifusa"
+   ],
+   "causas": [
+    "ev-perseguicao"
+   ],
+   "gatilhos": [
+    "rivalidade-de-irmaos",
+    "juramento-de-vinganca"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-manyuu-hikenchou"
+   ],
+   "arco": "arco-fuga",
+   "lugar": "vila"
+  },
+  {
+   "id": "ev-sakuji",
+   "titulo": "no anime, Kaede conhece o pintor Sakuji, que se apaixona por ela",
+   "ordem": 13,
+   "era": "era-fuga",
+   "participantes": [
+    "kaede",
+    "sakuji"
+   ],
+   "causas": [
+    "ev-kagefusa"
+   ],
+   "gatilhos": [
+    "primeiro-encontro-com-amor"
+   ],
+   "muda": [],
+   "fontes": [
+    "tvtropes-manyuu-hikenchou"
+   ],
+   "arco": "arco-fuga",
+   "lugar": "atelie"
+  },
+  {
+   "id": "ev-esconderijo",
+   "titulo": "Chifusa e Kaede acham Kagefusa, Kokage, Tsuyuha e a avó, que venceram os assassinos e fugiram também",
+   "ordem": 14,
+   "era": "era-fuga",
+   "participantes": [
+    "chifusa",
+    "kaede",
+    "kagefusa",
+    "kokage",
+    "tsuyuha",
+    "avo"
+   ],
+   "causas": [
+    "ev-sakuji"
+   ],
+   "gatilhos": [
+    "reencontro",
+    "aliado-improvavel"
+   ],
+   "muda": [],
+   "fontes": [
+    "fandom-manyuu-hikenchou"
+   ],
+   "arco": "arco-fuga",
+   "lugar": "esconderijo"
+  },
+  {
+   "id": "ev-reconcilia",
+   "titulo": "Chifusa devolve Hazuki a Tsuyuha e se reconcilia com Kagefusa, prometendo restaurar o que ela perdeu quando dominar a técnica Chichinagare; depois segue viagem com Kaede",
+   "ordem": 15,
+   "era": "era-fuga",
+   "participantes": [
+    "chifusa",
+    "kagefusa",
+    "hazuki",
+    "tsuyuha",
+    "kaede"
+   ],
+   "causas": [
+    "ev-esconderijo"
+   ],
+   "gatilhos": [
+    "reconciliacao",
+    "juramento"
+   ],
+   "muda": [],
+   "fontes": [
+    "fandom-manyuu-hikenchou",
+    "tvtropes-manyuu-hikenchou"
+   ],
+   "arco": "arco-fuga",
+   "lugar": "esconderijo"
+  }
+ ]
+}

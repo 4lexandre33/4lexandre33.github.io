@@ -1,0 +1,139 @@
+{
+ "formato": 1,
+ "fontes": [
+  {
+   "id": "wp-cutie-honey",
+   "titulo": "Cutie Honey — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Cutie_Honey"
+  },
+  {
+   "id": "wp-new-cutie-honey",
+   "titulo": "New Cutie Honey — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/New_Cutie_Honey"
+  },
+  {
+   "id": "wp-cutie-honey-universe",
+   "titulo": "Cutie Honey Universe — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Cutie_Honey_Universe"
+  },
+  {
+   "id": "wp-cutie-honey-filme",
+   "titulo": "Cutie Honey (film) — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Cutie_Honey_(film)"
+  },
+  {
+   "id": "wp-cutie-honey-flash",
+   "titulo": "Cutie Honey Flash — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Cutie_Honey_Flash"
+  },
+  {
+   "id": "fandom-go-nagai-cutie-honey",
+   "titulo": "Cutie Honey — Go Nagai Wiki",
+   "url": "https://gonagai.fandom.com/wiki/Cutie_Honey"
+  }
+ ],
+ "obras": [
+  {
+   "id": "manga",
+   "titulo": "Cutie Honey (mangá)",
+   "tipo": "manga",
+   "anos": "1973–1974",
+   "cont": "manga"
+  },
+  {
+   "id": "anime-1973",
+   "titulo": "Cutie Honey (anime)",
+   "tipo": "anime",
+   "anos": "1973–1974",
+   "cont": "manga"
+  },
+  {
+   "id": "shin",
+   "titulo": "Shin Cutie Honey / New Cutie Honey (OVA)",
+   "tipo": "ova",
+   "anos": "1994–1995",
+   "cont": "nova"
+  },
+  {
+   "id": "flash",
+   "titulo": "Cutie Honey Flash",
+   "tipo": "anime",
+   "anos": "1997",
+   "cont": "outras"
+  },
+  {
+   "id": "filme",
+   "titulo": "Cutie Honey (filme live-action)",
+   "tipo": "live-action",
+   "anos": "2004",
+   "cont": "outras"
+  },
+  {
+   "id": "re",
+   "titulo": "Re: Cutie Honey (OVA)",
+   "tipo": "ova",
+   "anos": "2004",
+   "cont": "outras"
+  },
+  {
+   "id": "universe",
+   "titulo": "Cutie Honey Universe",
+   "tipo": "anime",
+   "anos": "2018",
+   "cont": "outras"
+  }
+ ],
+ "continuidades": [
+  {
+   "id": "manga",
+   "nome": "mangá e anime de 1973",
+   "canonicidade": "principal"
+  },
+  {
+   "id": "nova",
+   "nome": "New Cutie Honey",
+   "canonicidade": "divergente",
+   "divergeDe": "manga",
+   "eventos": [
+    "ev-dolmeck",
+    "ev-secretaria",
+    "ev-memoria",
+    "ev-light-acordo",
+    "ev-mudanca"
+   ],
+   "nota": "história própria na cidade do prefeito Light"
+  },
+  {
+   "id": "outras",
+   "nome": "Flash, filme, Re: e Universe",
+   "canonicidade": "secundaria",
+   "semDivergenciaRegistrada": {
+    "fonte": "wp-cutie-honey",
+    "nota": "cada uma reconta a origem a seu modo"
+   }
+  }
+ ],
+ "generos": [
+  "acao",
+  "ficcao-cientifica"
+ ],
+ "tags": [
+  "androide",
+  "transformacao",
+  "ecchi"
+ ],
+ "id": "cutie-honey",
+ "nome": "Cutie Honey",
+ "criadores": [
+  "Go Nagai"
+ ],
+ "referencias": {
+  "arcos": [
+   "A vingança de Honey",
+   "New Cutie Honey"
+  ],
+  "fonte": "wp-cutie-honey",
+  "personagensNomeados": 20,
+  "personagensNomeadosNota": "Wikipedia e Fandom"
+ }
+}

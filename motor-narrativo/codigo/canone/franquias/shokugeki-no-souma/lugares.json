@@ -1,0 +1,67 @@
+{
+ "lugares": [
+  {
+   "id": "restaurante-yukihira",
+   "nome": "restaurante Yukihira",
+   "fontes": [
+    "wp-food-wars",
+    "wp-food-wars-personagens",
+    "wp-food-wars-capitulos"
+   ]
+  },
+  {
+   "id": "totsuki",
+   "nome": "Academia Culinária Tōtsuki",
+   "fontes": [
+    "wp-food-wars",
+    "wp-food-wars-personagens",
+    "wp-food-wars-capitulos"
+   ]
+  },
+  {
+   "id": "polaris",
+   "nome": "Dormitório Polaris",
+   "fontes": [
+    "wp-food-wars",
+    "wp-food-wars-personagens",
+    "wp-food-wars-capitulos"
+   ]
+  },
+  {
+   "id": "acampamento",
+   "nome": "o acampamento de treino",
+   "fontes": [
+    "wp-food-wars",
+    "wp-food-wars-personagens",
+    "wp-food-wars-capitulos"
+   ]
+  },
+  {
+   "id": "mercado",
+   "nome": "o distrito comercial",
+   "fontes": [
+    "wp-food-wars",
+    "wp-food-wars-personagens",
+    "wp-food-wars-capitulos"
+   ]
+  },
+  {
+   "id": "festival-lua",
+   "nome": "o Festival da Lua",
+   "fontes": [
+    "wp-food-wars",
+    "wp-food-wars-personagens",
+    "wp-food-wars-capitulos"
+   ]
+  },
+  {
+   "id": "totsuki-resorts",
+   "nome": "Totsuki Resorts",
+   "fontes": [
+    "wp-food-wars",
+    "wp-food-wars-personagens",
+    "wp-food-wars-capitulos"
+   ]
+  }
+ ]
+}

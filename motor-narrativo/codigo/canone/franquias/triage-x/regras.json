@@ -1,0 +1,93 @@
+{
+ "regras": [
+  {
+   "id": "sobrenatural",
+   "resposta": "não há magia; o vírus D99 dá cura e regeneração sobre-humanas",
+   "fontes": [
+    "wp-triage-x"
+   ]
+  },
+  {
+   "id": "fonte-do-poder",
+   "resposta": "treino de combate, armas e a estrutura do hospital",
+   "fontes": [
+    "wp-triage-x",
+    "tvtropes-triage-x"
+   ],
+   "sistemas": [
+    "black-label"
+   ]
+  },
+  {
+   "id": "aquisicao",
+   "resposta": "as habilidades vêm de transplantes de órgãos e do vírus D99; Arashi foi treinado por Inunaki",
+   "fontes": [
+    "wp-triage-x"
+   ]
+  },
+  {
+   "id": "custo",
+   "resposta": "Arashi carrega cicatrizes e vive por um transplante",
+   "fontes": [
+    "wp-triage-x",
+    "tvtropes-triage-x"
+   ]
+  },
+  {
+   "id": "limites",
+   "resposta": "a organização age em segredo e fora da lei",
+   "fontes": [
+    "wp-triage-x"
+   ]
+  },
+  {
+   "id": "quem-pode",
+   "resposta": "membros treinados da Black Label",
+   "fontes": [
+    "wp-triage-x"
+   ]
+  },
+  {
+   "id": "heranca",
+   "resposta": "não há herança registrada",
+   "fontes": [
+    "wp-triage-x"
+   ]
+  },
+  {
+   "id": "tecnologia",
+   "resposta": "a de hoje, com aparelhos médicos avançados",
+   "fontes": [
+    "wp-triage-x"
+   ]
+  },
+  {
+   "id": "morte",
+   "resposta": "definitiva, sem volta registrada",
+   "fontes": [
+    "wp-triage-x"
+   ]
+  },
+  {
+   "id": "tempo-e-dimensoes",
+   "resposta": "não há viagem no tempo nem outras dimensões",
+   "fontes": [
+    "wp-triage-x"
+   ]
+  },
+  {
+   "id": "divindades",
+   "resposta": "não há deuses",
+   "fontes": [
+    "wp-triage-x"
+   ]
+  },
+  {
+   "id": "especies",
+   "resposta": "só humanos, sem outras espécies",
+   "fontes": [
+    "wp-triage-x"
+   ]
+  }
+ ]
+}

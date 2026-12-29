@@ -1,0 +1,27 @@
+{
+ "sistemas": [
+  {
+   "id": "angeloides",
+   "nome": "angeloides e Synapse",
+   "recurso": "tecnologia",
+   "regras": [
+    "angeloides são feitos em Synapse e servem a um mestre",
+    "Ikaros tem o modo Rainha de Urano, que controla o Sistema Urano",
+    "existem gerações e tipos de angeloide"
+   ],
+   "limites": [
+    "angeloides não desobedecem ao mestre, segundo o Mestre de Synapse"
+   ],
+   "niveis": [
+    "tipo α (Ikaros)",
+    "tipo β (Nymph)",
+    "tipo δ (Astraea)",
+    "tipo ε (Chaos)"
+   ],
+   "fontes": [
+    "wp-sora-no-otoshimono",
+    "fandom-sora-no-otoshimono"
+   ]
+  }
+ ]
+}

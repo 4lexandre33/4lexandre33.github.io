@@ -1,0 +1,68 @@
+{
+ "lugares": [
+  {
+   "id": "terraco",
+   "nome": "o terraço da escola",
+   "fontes": [
+    "wp-ichigo-100",
+    "wp-ichigo-100-capitulos"
+   ]
+  },
+  {
+   "id": "izumizaka",
+   "nome": "Colégio Izumizaka",
+   "fontes": [
+    "wp-ichigo-100",
+    "wp-ichigo-100-capitulos"
+   ]
+  },
+  {
+   "id": "oumi",
+   "nome": "Academia Oumi",
+   "fontes": [
+    "wp-ichigo-100",
+    "wp-ichigo-100-capitulos"
+   ]
+  },
+  {
+   "id": "confeitaria",
+   "nome": "a confeitaria onde Tsukasa trabalha",
+   "fontes": [
+    "wp-ichigo-100",
+    "wp-ichigo-100-capitulos"
+   ]
+  },
+  {
+   "id": "hamburgueria",
+   "nome": "a hamburgueria onde Junpei e Satsuki trabalham",
+   "fontes": [
+    "wp-ichigo-100",
+    "wp-ichigo-100-capitulos"
+   ]
+  },
+  {
+   "id": "restaurante",
+   "nome": "o restaurante de Satsuki",
+   "fontes": [
+    "wp-ichigo-100",
+    "wp-ichigo-100-capitulos"
+   ]
+  },
+  {
+   "id": "kyoto",
+   "nome": "Kyoto",
+   "fontes": [
+    "wp-ichigo-100",
+    "wp-ichigo-100-capitulos"
+   ]
+  },
+  {
+   "id": "paris",
+   "nome": "Paris",
+   "fontes": [
+    "wp-ichigo-100",
+    "wp-ichigo-100-capitulos"
+   ]
+  }
+ ]
+}

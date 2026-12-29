@@ -1,0 +1,58 @@
+{
+ "lugares": [
+  {
+   "id": "casa-tomoki",
+   "nome": "a casa de Tomoki",
+   "fontes": [
+    "wp-sora-no-otoshimono",
+    "tvtropes-sora-no-otoshimono",
+    "fandom-sora-no-otoshimono"
+   ]
+  },
+  {
+   "id": "escola",
+   "nome": "a escola de Sorami",
+   "fontes": [
+    "wp-sora-no-otoshimono",
+    "tvtropes-sora-no-otoshimono",
+    "fandom-sora-no-otoshimono"
+   ]
+  },
+  {
+   "id": "acampamento",
+   "nome": "o acampamento de Sugata",
+   "fontes": [
+    "wp-sora-no-otoshimono",
+    "tvtropes-sora-no-otoshimono",
+    "fandom-sora-no-otoshimono"
+   ]
+  },
+  {
+   "id": "praia",
+   "nome": "a praia",
+   "fontes": [
+    "wp-sora-no-otoshimono",
+    "tvtropes-sora-no-otoshimono",
+    "fandom-sora-no-otoshimono"
+   ]
+  },
+  {
+   "id": "synapse-l",
+   "nome": "Synapse",
+   "fontes": [
+    "wp-sora-no-otoshimono",
+    "tvtropes-sora-no-otoshimono",
+    "fandom-sora-no-otoshimono"
+   ]
+  },
+  {
+   "id": "fundo-mar",
+   "nome": "o fundo do mar, onde fica o Sistema Urano",
+   "fontes": [
+    "wp-sora-no-otoshimono",
+    "tvtropes-sora-no-otoshimono",
+    "fandom-sora-no-otoshimono"
+   ]
+  }
+ ]
+}

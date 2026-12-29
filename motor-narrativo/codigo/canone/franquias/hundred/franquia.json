@@ -1,0 +1,82 @@
+{
+ "formato": 1,
+ "fontes": [
+  {
+   "id": "wp-hundred",
+   "titulo": "Hundred (novel series) — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Hundred_(novel_series)"
+  },
+  {
+   "id": "tvtropes-hundred",
+   "titulo": "Hundred — TV Tropes",
+   "url": "https://www.tvtropes.org/pmwiki/pmwiki.php/Literature/Hundred"
+  },
+  {
+   "id": "anibase-hundred",
+   "titulo": "Hundred — Anibase (obra e Hayato Kisaragi)",
+   "url": "https://anibase.net/en/character/4dKVa/Hayato-Kisaragi"
+  }
+ ],
+ "obras": [
+  {
+   "id": "ln",
+   "titulo": "Hundred (light novel, 16 volumes)",
+   "tipo": "light-novel",
+   "anos": "2012–2017",
+   "cont": "ln"
+  },
+  {
+   "id": "anime",
+   "titulo": "Hundred (anime, 12 episódios)",
+   "tipo": "anime",
+   "anos": "2016",
+   "cont": "anime"
+  },
+  {
+   "id": "manga",
+   "titulo": "Hundred (mangá)",
+   "tipo": "manga",
+   "anos": "2014–2017",
+   "cont": "ln"
+  }
+ ],
+ "continuidades": [
+  {
+   "id": "ln",
+   "nome": "light novels e mangá",
+   "canonicidade": "principal"
+  },
+  {
+   "id": "anime",
+   "nome": "anime",
+   "canonicidade": "secundaria",
+   "semDivergenciaRegistrada": {
+    "fonte": "tvtropes-hundred",
+    "nota": "adapta os quatro primeiros volumes e pula a visita a Yamato"
+   }
+  }
+ ],
+ "generos": [
+  "acao",
+  "ficcao-cientifica"
+ ],
+ "tags": [
+  "academia",
+  "invasores",
+  "ecchi"
+ ],
+ "id": "hundred",
+ "nome": "Hundred",
+ "criadores": [
+  "Jun Misaki"
+ ],
+ "referencias": {
+  "arcos": [
+   "A chegada a Little Garden",
+   "Sakura e os Variantes"
+  ],
+  "fonte": "wp-hundred",
+  "personagensNomeados": 12,
+  "personagensNomeadosNota": "Wikipedia e Anibase"
+ }
+}

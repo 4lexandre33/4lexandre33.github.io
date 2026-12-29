@@ -1,0 +1,164 @@
+{
+ "eventos": [
+  {
+   "id": "ev-linhagem",
+   "titulo": "a família Muon passa 400 anos roubando bens valiosos, sobretudo os roubados antes",
+   "ordem": 1,
+   "era": "era-linhagem",
+   "participantes": [
+    "sorata"
+   ],
+   "causas": [],
+   "gatilhos": [
+    "papel-herdado",
+    "heranca"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-mouse"
+   ],
+   "lugar": "casa-muon"
+  },
+  {
+   "id": "ev-assume",
+   "titulo": "Sorata, jovem professor de arte, assume o nome de Mouse",
+   "ordem": 10,
+   "era": "era-sorata",
+   "participantes": [
+    "sorata"
+   ],
+   "causas": [
+    "ev-linhagem"
+   ],
+   "gatilhos": [
+    "identidade-dupla",
+    "papel-herdado"
+   ],
+   "muda": [],
+   "fontes": [
+    "ann-mouse"
+   ],
+   "arco": "arco-roubos",
+   "lugar": "escola"
+  },
+  {
+   "id": "ev-museu",
+   "titulo": "no episódio piloto, Mouse rouba não só um crânio de ouro mas o museu inteiro",
+   "ordem": 11,
+   "era": "era-sorata",
+   "participantes": [
+    "sorata",
+    "mei",
+    "yayoi",
+    "hazuki"
+   ],
+   "causas": [
+    "ev-assume"
+   ],
+   "gatilhos": [
+    "roubo",
+    "primeira-vitoria"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-mouse"
+   ],
+   "arco": "arco-roubos",
+   "lugar": "museu"
+  },
+  {
+   "id": "ev-assistentes",
+   "titulo": "Mei, Yayoi e Hazuki são apresentadas como assistentes ligadas à casa Muon",
+   "ordem": 12,
+   "era": "era-sorata",
+   "participantes": [
+    "mei",
+    "yayoi",
+    "hazuki",
+    "sorata"
+   ],
+   "causas": [
+    "ev-museu"
+   ],
+   "gatilhos": [
+    "grupo-formado",
+    "divida"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-mouse",
+    "tvtropes-mouse"
+   ],
+   "arco": "arco-roubos",
+   "lugar": "casa-muon"
+  },
+  {
+   "id": "ev-aviso",
+   "titulo": "a polícia tenta deter Mouse e falha",
+   "ordem": 13,
+   "era": "era-sorata",
+   "participantes": [
+    "sorata",
+    "onizuka"
+   ],
+   "causas": [
+    "ev-assistentes"
+   ],
+   "gatilhos": [
+    "desafio-de-rival",
+    "carta-ou-mensagem"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-mouse"
+   ],
+   "arco": "arco-roubos",
+   "lugar": "delegacia"
+  },
+  {
+   "id": "ev-companheiro",
+   "titulo": "\"Mouse não abandona um companheiro\": ele arrisca tudo para salvar uma assistente",
+   "ordem": 14,
+   "era": "era-sorata",
+   "participantes": [
+    "sorata",
+    "mei"
+   ],
+   "causas": [
+    "ev-aviso"
+   ],
+   "gatilhos": [
+    "membro-capturado",
+    "juramento"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-mouse"
+   ],
+   "arco": "arco-roubos",
+   "lugar": "cofre",
+   "incerto": true
+  },
+  {
+   "id": "ev-imortal",
+   "titulo": "um caso envolve um \"homem imortal\"",
+   "ordem": 15,
+   "era": "era-sorata",
+   "participantes": [
+    "sorata"
+   ],
+   "causas": [
+    "ev-companheiro"
+   ],
+   "gatilhos": [
+    "misterio"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-mouse"
+   ],
+   "arco": "arco-roubos",
+   "lugar": "cofre"
+  }
+ ]
+}

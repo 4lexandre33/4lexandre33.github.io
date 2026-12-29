@@ -1,0 +1,89 @@
+{
+ "gatilhos": [
+  {
+   "id": "tenjou-tenge:delinquentes-novatos",
+   "nivel": 3,
+   "universo": "tenjou-tenge",
+   "nome": "os delinquentes novatos",
+   "def": "dois brigões chegam para mandar na escola e apanham no primeiro dia",
+   "pais": [
+    "convite-para-escola",
+    "derrota-esmagadora"
+   ],
+   "exemplos": [
+    "ev-chegada"
+   ],
+   "fontes": [
+    "wp-tenjou-tenge-personagens"
+   ]
+  },
+  {
+   "id": "tenjou-tenge:conselho-absoluto",
+   "nivel": 3,
+   "universo": "tenjou-tenge",
+   "nome": "o conselho absoluto",
+   "def": "o conselho estudantil tem poder de vida e morte e só um clube se opõe",
+   "pais": [
+    "lei-injusta",
+    "grupo-formado"
+   ],
+   "exemplos": [
+    "ev-entram"
+   ],
+   "fontes": [
+    "wp-tenjou-tenge-personagens"
+   ]
+  },
+  {
+   "id": "tenjou-tenge:irmao-louco",
+   "nivel": 3,
+   "universo": "tenjou-tenge",
+   "nome": "o irmão enlouquecido",
+   "def": "o irmão mais velho foi levado à loucura por um poder de família, e sua morte move tudo",
+   "pais": [
+    "virar-monstro",
+    "culpa-por-morte"
+   ],
+   "exemplos": [
+    "ev-loucura"
+   ],
+   "fontes": [
+    "wp-tenjou-tenge-personagens"
+   ]
+  },
+  {
+   "id": "tenjou-tenge:irmaos-em-lados",
+   "nivel": 3,
+   "universo": "tenjou-tenge",
+   "nome": "irmãos em lados opostos",
+   "def": "o caçula luta no clube rebelde contra o irmão que preside o conselho",
+   "pais": [
+    "amigo-feito-inimigo",
+    "lealdade-dividida"
+   ],
+   "exemplos": [
+    "ev-mitsuomi"
+   ],
+   "fontes": [
+    "wp-tenjou-tenge-personagens"
+   ]
+  },
+  {
+   "id": "tenjou-tenge:guerreiro-supremo",
+   "nivel": 3,
+   "universo": "tenjou-tenge",
+   "nome": "o guerreiro supremo",
+   "def": "uma família tenta criar o guerreiro supremo e falha",
+   "pais": [
+    "projeto-secreto",
+    "segredo-de-familia"
+   ],
+   "exemplos": [
+    "ev-passado"
+   ],
+   "fontes": [
+    "wp-tenjou-tenge-personagens"
+   ]
+  }
+ ]
+}

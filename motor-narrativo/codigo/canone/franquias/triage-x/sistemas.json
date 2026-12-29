@@ -1,0 +1,26 @@
+{
+ "sistemas": [
+  {
+   "id": "black-label",
+   "nome": "a Black Label",
+   "recurso": "organizacao",
+   "regras": [
+    "a organização se esconde no hospital",
+    "as missões são chamadas de operações",
+    "cada membro tem uma especialidade de combate"
+   ],
+   "limites": [
+    "agem fora da lei"
+   ],
+   "niveis": [
+    "Ampola Um",
+    "executor",
+    "informante"
+   ],
+   "fontes": [
+    "wp-triage-x",
+    "ann-triage-x"
+   ]
+  }
+ ]
+}

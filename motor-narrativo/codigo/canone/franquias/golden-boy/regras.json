@@ -1,0 +1,92 @@
+{
+ "regras": [
+  {
+   "id": "sobrenatural",
+   "resposta": "não: é uma comédia sem nada sobrenatural",
+   "fontes": [
+    "wp-golden-boy"
+   ]
+  },
+  {
+   "id": "fonte-do-poder",
+   "resposta": "não há poderes; Kintaro aprende tudo muito rápido",
+   "fontes": [
+    "wp-golden-boy",
+    "ann-golden-boy"
+   ],
+   "sistemas": [
+    "estudo"
+   ]
+  },
+  {
+   "id": "aquisicao",
+   "resposta": "pela prática em cada emprego",
+   "fontes": [
+    "wp-golden-boy"
+   ]
+  },
+  {
+   "id": "custo",
+   "resposta": "não há poderes, logo não há custo",
+   "fontes": [
+    "wp-golden-boy"
+   ]
+  },
+  {
+   "id": "limites",
+   "resposta": "não se aplica",
+   "fontes": [
+    "wp-golden-boy"
+   ]
+  },
+  {
+   "id": "quem-pode",
+   "resposta": "ninguém tem poderes",
+   "fontes": [
+    "wp-golden-boy"
+   ]
+  },
+  {
+   "id": "heranca",
+   "resposta": "não há herança",
+   "fontes": [
+    "wp-golden-boy"
+   ]
+  },
+  {
+   "id": "tecnologia",
+   "resposta": "a do Japão dos anos 1990",
+   "fontes": [
+    "wp-golden-boy"
+   ]
+  },
+  {
+   "id": "morte",
+   "resposta": "definitiva, como no mundo real",
+   "fontes": [
+    "wp-golden-boy"
+   ]
+  },
+  {
+   "id": "tempo-e-dimensoes",
+   "resposta": "não há viagem no tempo nem outras dimensões",
+   "fontes": [
+    "wp-golden-boy"
+   ]
+  },
+  {
+   "id": "divindades",
+   "resposta": "não há deuses",
+   "fontes": [
+    "wp-golden-boy"
+   ]
+  },
+  {
+   "id": "especies",
+   "resposta": "só humanos, sem outras espécies",
+   "fontes": [
+    "wp-golden-boy"
+   ]
+  }
+ ]
+}

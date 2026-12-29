@@ -1,0 +1,41 @@
+{
+ "entradas": [
+  {
+   "id": "calouro",
+   "nome": "ser calouro no colegial de Hamaji",
+   "modos": [
+    "insercao",
+    "reencarnacao"
+   ],
+   "quando": "ev-convite",
+   "fontes": [
+    "wp-hantsu-x-trash"
+   ]
+  },
+  {
+   "id": "corpo-de-hamaji",
+   "nome": "ser Hamaji no dia do convite",
+   "modos": [
+    "transmigracao"
+   ],
+   "quando": "ev-convite",
+   "corpo": "hamaji",
+   "fontes": [
+    "wp-hantsu-x-trash"
+   ]
+  },
+  {
+   "id": "membro-do-time",
+   "nome": "entrar no time de polo aquático",
+   "modos": [
+    "insercao",
+    "transmigracao"
+   ],
+   "quando": "ev-serio",
+   "corpo": "shioda",
+   "fontes": [
+    "wp-hantsu-x-trash"
+   ]
+  }
+ ]
+}

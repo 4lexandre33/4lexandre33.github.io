@@ -1,0 +1,44 @@
+{
+ "especies": [
+  {
+   "id": "humano",
+   "nome": "humano",
+   "fontes": [
+    "wp-monogatari",
+    "wp-monogatari-personagens"
+   ]
+  },
+  {
+   "id": "vampiro",
+   "nome": "vampiro",
+   "fontes": [
+    "wp-monogatari",
+    "wp-monogatari-personagens"
+   ]
+  },
+  {
+   "id": "fantasma",
+   "nome": "fantasma",
+   "fontes": [
+    "wp-monogatari",
+    "wp-monogatari-personagens"
+   ]
+  },
+  {
+   "id": "deus",
+   "nome": "deus local",
+   "fontes": [
+    "wp-monogatari",
+    "wp-monogatari-personagens"
+   ]
+  },
+  {
+   "id": "shikigami",
+   "nome": "boneca-shikigami",
+   "fontes": [
+    "wp-monogatari",
+    "wp-monogatari-personagens"
+   ]
+  }
+ ]
+}

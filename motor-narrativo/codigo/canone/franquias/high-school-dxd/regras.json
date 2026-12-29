@@ -1,0 +1,98 @@
+{
+ "regras": [
+  {
+   "id": "sobrenatural",
+   "resposta": "sim: demônios, anjos, anjos caídos, dragões e deuses vivem escondidos entre humanos",
+   "fontes": [
+    "wp-dxd",
+    "wp-dxd-personagens"
+   ]
+  },
+  {
+   "id": "fonte-do-poder",
+   "resposta": "as Peças do Mal, que fazem de alguém servo demônio de um nobre, as Sacred Gears dadas a indivíduos e a magia de cada raça",
+   "fontes": [
+    "wp-dxd",
+    "wp-dxd-personagens"
+   ],
+   "sistemas": [
+    "pecas"
+   ]
+  },
+  {
+   "id": "aquisicao",
+   "resposta": "um nobre transforma alguém em servo com uma Peça do Mal; Sacred Gears nascem com a pessoa e podem chegar ao Balance Breaker",
+   "fontes": [
+    "wp-dxd-personagens"
+   ],
+   "sistemas": [
+    "pecas"
+   ]
+  },
+  {
+   "id": "custo",
+   "resposta": "a fonte não descreve um custo formal; ser servo prende o demônio ao seu Rei",
+   "fontes": [
+    "wp-dxd-personagens"
+   ]
+  },
+  {
+   "id": "limites",
+   "resposta": "um nobre pode ter até 15 servos",
+   "fontes": [
+    "wp-dxd-personagens"
+   ]
+  },
+  {
+   "id": "quem-pode",
+   "resposta": "demônios nobres e seus servos, portadores de Sacred Gears, anjos, anjos caídos e deuses",
+   "fontes": [
+    "wp-dxd-personagens"
+   ]
+  },
+  {
+   "id": "heranca",
+   "resposta": "os poderes passam pelas casas nobres, como o Poder da Destruição dos Gremory; Akeno é filha do anjo caído Baraqiel",
+   "fontes": [
+    "wp-dxd-personagens"
+   ]
+  },
+  {
+   "id": "tecnologia",
+   "resposta": "a de hoje no mundo humano, com magia de cada raça",
+   "fontes": [
+    "wp-dxd"
+   ]
+  },
+  {
+   "id": "morte",
+   "resposta": "pode ser revertida: Rias revive Issei e Asia como demônios",
+   "fontes": [
+    "wp-dxd",
+    "wp-dxd-light-novels"
+   ]
+  },
+  {
+   "id": "tempo-e-dimensoes",
+   "resposta": "há o Submundo, o Céu e a Fenda Dimensional; a fonte não descreve viagem no tempo",
+   "fontes": [
+    "wp-dxd-personagens",
+    "wp-dxd-light-novels"
+   ]
+  },
+  {
+   "id": "divindades",
+   "resposta": "sim: o Céu de Michael e deuses nórdicos como Odin e Loki",
+   "fontes": [
+    "wp-dxd-personagens"
+   ]
+  },
+  {
+   "id": "especies",
+   "resposta": "humanos, demônios, anjos, anjos caídos, dragões, nekomatas, vampiros, valquírias e deuses",
+   "fontes": [
+    "wp-dxd-personagens"
+   ]
+  }
+ ]
+}

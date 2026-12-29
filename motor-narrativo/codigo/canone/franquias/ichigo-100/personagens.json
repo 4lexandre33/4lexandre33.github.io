@@ -1,0 +1,356 @@
+{
+ "personagens": [
+  {
+   "id": "junpei",
+   "nome": "Junpei Manaka",
+   "papel": "protagonista",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "clube"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "direção de cinema",
+     "sistema": "cinema"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "namorada",
+     "id": "tsukasa"
+    },
+    {
+     "rel": "amiga",
+     "id": "aya"
+    },
+    {
+     "rel": "amiga",
+     "id": "satsuki"
+    }
+   ],
+   "fontes": [
+    "wp-ichigo-100",
+    "wp-ichigo-100-capitulos"
+   ],
+   "tracos": [
+    "estudante que quer ser diretor de cinema",
+    "indeciso por três anos",
+    "ganha um prêmio e emprego num estúdio"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "aya",
+   "nome": "Aya Toujou",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "clube"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "escrita",
+     "sistema": "cinema"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-ichigo-100",
+    "wp-ichigo-100-capitulos"
+   ],
+   "tracos": [
+    "escritora tímida, a garota misteriosa do terraço",
+    "largou a Academia Oumi para estudar em Izumizaka",
+    "vira romancista premiada com o Naoki"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "tsukasa",
+   "nome": "Tsukasa Nishino",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "confeitaria",
+     "sistema": "cinema"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-ichigo-100",
+    "wp-ichigo-100-capitulos"
+   ],
+   "tracos": [
+    "a garota mais popular do ginásio, primeira namorada de Junpei",
+    "estuda na Academia Oumi e vai estudar confeitaria em Paris"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "satsuki",
+   "nome": "Satsuki Kitaoji",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "clube"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "cozinha",
+     "sistema": "cinema"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-ichigo-100",
+    "wp-ichigo-100-capitulos"
+   ],
+   "tracos": [
+    "a primeira a se declarar a Junpei",
+    "trabalha com ele numa hamburgueria",
+    "depois fica com o restaurante de um parente"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "yui",
+   "nome": "Yui Minamito",
+   "papel": "família",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-ichigo-100",
+    "wp-ichigo-100-capitulos"
+   ],
+   "tracos": [
+    "vizinha de infância, um ano mais nova, quase uma irmã",
+    "tem um pai rígido"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "sotomura",
+   "nome": "Hiroshi Sotomura",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "clube"
+    }
+   ],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "irmã",
+     "id": "misuzu"
+    }
+   ],
+   "fontes": [
+    "wp-ichigo-100-capitulos",
+    "mal-ichigo-100-personagens"
+   ],
+   "tracos": [
+    "o melhor aluno da escola, conselheiro de Junpei"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "komiyama",
+   "nome": "Rikiya Komiyama",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "clube"
+    }
+   ],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "namorada",
+     "id": "chinami"
+    }
+   ],
+   "fontes": [
+    "wp-ichigo-100-capitulos",
+    "imdb-ichigo-100-elenco"
+   ],
+   "tracos": [
+    "amigo de Junpei, protagonista do primeiro filme do clube"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "okusa",
+   "nome": "Okusa",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-ichigo-100-capitulos",
+    "imdb-ichigo-100-elenco"
+   ],
+   "tracos": [
+    "colega da Academia Oumi em quem Tsukasa confia"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "amachi",
+   "nome": "Amachi",
+   "papel": "rival",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-ichigo-100-capitulos"
+   ],
+   "tracos": [
+    "aluno transferido que se declara a Aya"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "misuzu",
+   "nome": "Misuzu Sotomura",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "clube"
+    }
+   ],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "irmão",
+     "id": "sotomura"
+    }
+   ],
+   "fontes": [
+    "wp-ichigo-100-capitulos",
+    "imdb-ichigo-100-elenco"
+   ],
+   "tracos": [
+    "entra no clube e escala Tsukasa para um filme"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "chinami",
+   "nome": "Chinami Hashimoto",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "namorado",
+     "id": "komiyama"
+    }
+   ],
+   "fontes": [
+    "wp-ichigo-100-capitulos"
+   ],
+   "tracos": [
+    "causa confusão no festival"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "kozue",
+   "nome": "Kozue",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "cursinho"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-ichigo-100-capitulos"
+   ],
+   "tracos": [
+    "colega do curso depois da escola"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "mai",
+   "nome": "Mai",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "cursinho"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-ichigo-100-capitulos"
+   ],
+   "tracos": [
+    "amiga de Kozue"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "higure",
+   "nome": "Higure",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-ichigo-100-capitulos"
+   ],
+   "tracos": [
+    "o falso noivo de Tsukasa"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "shiori",
+   "nome": "Shiori Kurokawa",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "imdb-ichigo-100-elenco"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "shiratori",
+   "nome": "Shiratori",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "imdb-ichigo-100-elenco"
+   ],
+   "genero": "m"
+  }
+ ]
+}

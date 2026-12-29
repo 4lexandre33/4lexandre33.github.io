@@ -1,0 +1,295 @@
+{
+ "personagens": [
+  {
+   "id": "tomoki",
+   "nome": "Tomoki Sakurai",
+   "papel": "protagonista",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "clube"
+    }
+   ],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "serva",
+     "id": "ikaros"
+    }
+   ],
+   "fontes": [
+    "wp-sora-no-otoshimono",
+    "tvtropes-sora-no-otoshimono"
+   ],
+   "tracos": [
+    "garoto que só quer paz",
+    "gentil e sincero"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "ikaros",
+   "nome": "Ikaros",
+   "papel": "protagonista",
+   "especie": "angeloide",
+   "afiliacoes": [
+    {
+     "org": "clube"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Rainha de Urano",
+     "sistema": "angeloides"
+    },
+    {
+     "nome": "Sistema Urano",
+     "sistema": "angeloides"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "mestre",
+     "id": "tomoki"
+    }
+   ],
+   "fontes": [
+    "wp-sora-no-otoshimono",
+    "fandom-sora-no-otoshimono"
+   ],
+   "tracos": [
+    "angeloide caída do céu que vira serva de Tomoki"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "nymph",
+   "nome": "Nymph",
+   "papel": "aliada",
+   "especie": "angeloide",
+   "afiliacoes": [
+    {
+     "org": "clube"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "invasão eletrônica",
+     "sistema": "angeloides"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-sora-no-otoshimono",
+    "fandom-sora-no-otoshimono"
+   ],
+   "tracos": [
+    "enviada para levar Ikaros de volta; falha e fica com Tomoki"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "astraea",
+   "nome": "Astraea",
+   "papel": "aliada",
+   "especie": "angeloide",
+   "afiliacoes": [
+    {
+     "org": "clube"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "espada",
+     "sistema": "angeloides"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "tvtropes-sora-no-otoshimono",
+    "fandom-sora-no-otoshimono"
+   ],
+   "tracos": [
+    "enviada para matar Tomoki, acaba do lado dele"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "chaos",
+   "nome": "Chaos",
+   "papel": "antagonista",
+   "especie": "angeloide",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "fandom-sora-no-otoshimono",
+    "wp-sora-filmes"
+   ],
+   "tracos": [
+    "angeloide de segunda geração que quer saber o que é o amor",
+    "depois muda de lado"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "sohara",
+   "nome": "Sohara Mitsuki",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "clube"
+    }
+   ],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "amigo de infância",
+     "id": "tomoki"
+    }
+   ],
+   "fontes": [
+    "wp-sora-no-otoshimono",
+    "tvtropes-sora-no-otoshimono"
+   ],
+   "tracos": [
+    "amiga de infância e colega de Tomoki"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "sugata",
+   "nome": "Eishiro Sugata",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "clube"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-sora-no-otoshimono",
+    "wp-sora-episodios"
+   ],
+   "tracos": [
+    "presidente do Clube de Descoberta do Novo Mundo, mora num acampamento"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "mikako",
+   "nome": "Mikako Satsukitane",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "clube"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-sora-no-otoshimono",
+    "wp-sora-filmes"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "hiyori",
+   "nome": "Hiyori Kazane",
+   "papel": "neutra",
+   "especie": "angeloide",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-sora-filmes",
+    "tvtropes-sora-no-otoshimono"
+   ],
+   "tracos": [
+    "aluna do segundo ano que é angeloide em segredo"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "daedalus",
+   "nome": "Daedalus",
+   "papel": "neutra",
+   "especie": "anjo",
+   "afiliacoes": [
+    {
+     "org": "synapse-o"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-sora-filmes",
+    "tvtropes-sora-no-otoshimono"
+   ],
+   "tracos": [
+    "a criadora dos angeloides"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "minos",
+   "nome": "Minos, o Mestre de Synapse",
+   "papel": "vilão",
+   "especie": "anjo",
+   "afiliacoes": [
+    {
+     "org": "synapse-o"
+    },
+    {
+     "org": "harpias"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "fandom-sora-no-otoshimono"
+   ],
+   "tracos": [
+    "o Homem de Synapse, criador e mestre de angeloides como Chaos"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "harpias",
+   "nome": "as Harpias",
+   "papel": "vilã",
+   "especie": "angeloide",
+   "afiliacoes": [
+    {
+     "org": "harpias"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "tvtropes-sora-no-otoshimono"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "yoshitsune",
+   "nome": "Yoshitsune",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "tvtropes-sora-no-otoshimono"
+   ],
+   "tracos": [
+    "salva Sugata quando a arma que destrói o mundo é ativada"
+   ],
+   "genero": "m"
+  }
+ ]
+}

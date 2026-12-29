@@ -1,0 +1,311 @@
+{
+ "personagens": [
+  {
+   "id": "takeru",
+   "nome": "Takeru Ooyama",
+   "papel": "protagonista",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "maken-ki-o"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Blood Pointer",
+     "sistema": "maken-element"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "amiga de infância",
+     "id": "haruko"
+    }
+   ],
+   "fontes": [
+    "wp-maken-ki",
+    "anibase-maken-ki",
+    "tvtropes-maken-ki"
+   ],
+   "tracos": [
+    "vem de uma escola só de rapazes; descendente de Yabiko"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "haruko",
+   "nome": "Haruko Amaya",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "maken-ki-o"
+    },
+    {
+     "org": "conselho"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Murakumo",
+     "sistema": "maken-element"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-maken-ki",
+    "anibase-maken-ki"
+   ],
+   "tracos": [
+    "vice-presidente do conselho e chefe de dormitório",
+    "chamada por Kodama de a mais forte de Tenbi"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "inaho",
+   "nome": "Inaho Kushiya",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "maken-ki-o"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-maken-ki",
+    "anibase-maken-ki"
+   ],
+   "tracos": [
+    "diz ser noiva de Takeru"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "kodama",
+   "nome": "Kodama Himegami",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "maken-ki-o"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-maken-ki",
+    "anibase-maken-ki"
+   ],
+   "tracos": [
+    "quer duelar com Takeru no primeiro dia"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "kengo",
+   "nome": "Kengo Usui",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "maken-ki-o"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-maken-ki",
+    "anibase-maken-ki"
+   ],
+   "tracos": [
+    "amigo de Takeru"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "minori",
+   "nome": "Minori Rokujou",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "conselho"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-maken-ki",
+    "tvtropes-maken-ki"
+   ],
+   "tracos": [
+    "diretora que enfraquece o selo de Himegami"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "azuki",
+   "nome": "Azuki Shinatsu",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "maken-ki-o"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "tvtropes-maken-ki",
+    "wp-maken-ki"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "aki",
+   "nome": "Aki Nijou",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "conselho"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-maken-ki"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "akaya",
+   "nome": "Akaya Kodai",
+   "papel": "antagonista",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "venus"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "tvtropes-maken-ki",
+    "wp-maken-ki"
+   ],
+   "tracos": [
+    "líder da Unidade Venus"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "himegami",
+   "nome": "Himegami",
+   "papel": "neutra",
+   "especie": "divindade",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "Element",
+     "sistema": "maken-element"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-maken-ki",
+    "tvtropes-maken-ki"
+   ],
+   "tracos": [
+    "selada há 2.000 anos; percebe que Takeru descende do irmão dela"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "yabiko",
+   "nome": "Yabiko",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "Blood Pointer",
+     "sistema": "maken-element"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "irmã",
+     "id": "himegami"
+    }
+   ],
+   "fontes": [
+    "tvtropes-maken-ki"
+   ],
+   "tracos": [
+    "matou Yamato Takeru 2.000 anos antes"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "yamato",
+   "nome": "Takeru Yamato",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "kamigari"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Element negro",
+     "sistema": "maken-element"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "tvtropes-maken-ki"
+   ],
+   "tracos": [
+    "volta e ataca a Academia Tenbi com os Shishigami"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "takeshi",
+   "nome": "Takeshi Ooyama",
+   "papel": "família",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "tvtropes-maken-ki"
+   ],
+   "tracos": [
+    "do dojô Ooyama"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "orochi",
+   "nome": "Yamata no Orochi",
+   "papel": "vilão",
+   "especie": "divindade",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-maken-ki"
+   ],
+   "tracos": [
+    "alguém tenta revivê-lo"
+   ],
+   "genero": "m"
+  }
+ ]
+}

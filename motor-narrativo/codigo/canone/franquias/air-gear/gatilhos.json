@@ -1,0 +1,90 @@
+{
+ "gatilhos": [
+  {
+   "id": "air-gear:patins-e-gangues",
+   "nivel": 3,
+   "universo": "air-gear",
+   "nome": "os patins e as gangues",
+   "def": "um brigão de rua descobre uma febre de patins motorizados e funda a própria gangue",
+   "pais": [
+    "grupo-formado",
+    "sonho-de-ser-o-maior"
+   ],
+   "exemplos": [
+    "ev-kogarasumaru"
+   ],
+   "fontes": [
+    "fandom-air-gear-ikki"
+   ]
+  },
+  {
+   "id": "air-gear:mentor-traidor",
+   "nivel": 3,
+   "universo": "air-gear",
+   "nome": "o mentor traidor",
+   "def": "o mentor que preparava o herói para o título máximo o trai e mata quem ele admirava",
+   "pais": [
+    "traicao-do-mestre",
+    "morte-do-mentor"
+   ],
+   "exemplos": [
+    "ev-traicao"
+   ],
+   "fontes": [
+    "fandom-air-gear-ikki"
+   ]
+  },
+  {
+   "id": "air-gear:mensagem-do-morto",
+   "nivel": 3,
+   "universo": "air-gear",
+   "nome": "a mensagem do morto",
+   "def": "um vídeo deixado por quem morreu faz o herói voltar a lutar",
+   "pais": [
+    "carta-ou-mensagem",
+    "juramento"
+   ],
+   "exemplos": [
+    "ev-video"
+   ],
+   "fontes": [
+    "fandom-air-gear-ikki"
+   ]
+  },
+  {
+   "id": "air-gear:torre-do-topo",
+   "nivel": 3,
+   "universo": "air-gear",
+   "nome": "a torre do topo",
+   "def": "todos querem chegar ao alto de uma torre, que esconde a arma capaz de controlar as máquinas",
+   "pais": [
+    "verdade-do-mundo",
+    "vilao-revela-plano"
+   ],
+   "exemplos": [
+    "ev-torre-mina",
+    "ev-ceu"
+   ],
+   "fontes": [
+    "fandom-air-gear-ikki"
+   ]
+  },
+  {
+   "id": "air-gear:criancas-de-proveta",
+   "nivel": 3,
+   "universo": "air-gear",
+   "nome": "as crianças de proveta",
+   "def": "corredores criados em laboratório controlam em segredo o mundo do esporte",
+   "pais": [
+    "projeto-secreto",
+    "verdade-do-mundo"
+   ],
+   "exemplos": [
+    "ev-gravity"
+   ],
+   "fontes": [
+    "fandom-air-gear-ikki"
+   ]
+  }
+ ]
+}

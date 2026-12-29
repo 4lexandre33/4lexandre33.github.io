@@ -1,0 +1,47 @@
+{
+ "eras": [
+  {
+   "id": "era-infancia",
+   "nome": "A infância pobre de Nozomi",
+   "ancora": "antes-da-obra",
+   "ordem": 1,
+   "descricao": "Nozomi cresce numa família pobre treinando ginástica",
+   "fontes": [
+    "wp-keijo",
+    "ann-keijo"
+   ]
+  },
+  {
+   "id": "era-escola",
+   "nome": "A escola de keijo",
+   "ancora": "obra",
+   "ordem": 2,
+   "descricao": "Nozomi entra na Escola de Keijo de Setouchi depois do colegial",
+   "fontes": [
+    "wp-keijo",
+    "fandom-keijo"
+   ]
+  }
+ ],
+ "planos": [
+  {
+   "id": "japao",
+   "nome": "Japão com keijo",
+   "descricao": "um Japão onde o keijo é um esporte de apostas popular",
+   "fontes": [
+    "wp-keijo"
+   ]
+  }
+ ],
+ "leis": [
+  {
+   "id": "lei-keijo",
+   "nome": "as regras do keijo",
+   "descricao": "as atletas lutam em plataformas flutuantes na água; cai quem sai da plataforma",
+   "fontes": [
+    "wp-keijo",
+    "tvtropes-keijo"
+   ]
+  }
+ ]
+}

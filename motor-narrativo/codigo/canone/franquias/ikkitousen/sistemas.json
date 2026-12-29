@@ -1,0 +1,27 @@
+{
+ "sistemas": [
+  {
+   "id": "magatama",
+   "nome": "magatamas e dragões",
+   "recurso": "espirito",
+   "regras": [
+    "as magatamas ligam cada lutador a um guerreiro dos Três Reinos",
+    "alguns têm um dragão dentro de si, como Hakufu, Ryuubi e Sousou",
+    "o Selo Imperial passa de mão em mão"
+   ],
+   "limites": [
+    "o destino da magatama pode levar à morte, como o de Sun Ce"
+   ],
+   "niveis": [
+    "lutador",
+    "os Quatro Grandes",
+    "dragão"
+   ],
+   "fontes": [
+    "wp-ikkitousen",
+    "wp-ikkitousen-personagens",
+    "tvtropes-ikkitousen"
+   ]
+  }
+ ]
+}

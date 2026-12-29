@@ -1,0 +1,96 @@
+{
+ "regras": [
+  {
+   "id": "sobrenatural",
+   "resposta": "sim: magia, anéis lendários e criaturas do Abismo",
+   "fontes": [
+    "wp-kekkon-yubiwa"
+   ]
+  },
+  {
+   "id": "fonte-do-poder",
+   "resposta": "os anéis de casamento, cujo poder vem do laço do casamento",
+   "fontes": [
+    "wp-kekkon-yubiwa",
+    "tvtropes-kekkon-yubiwa"
+   ],
+   "sistemas": [
+    "aneis"
+   ]
+  },
+  {
+   "id": "aquisicao",
+   "resposta": "casando com a herdeira que guarda cada anel",
+   "fontes": [
+    "wp-kekkon-yubiwa",
+    "tvtropes-kekkon-yubiwa"
+   ]
+  },
+  {
+   "id": "custo",
+   "resposta": "um casamento só formal dá pouco poder; usar os cinco anéis custa caro a Satou",
+   "fontes": [
+    "wp-kekkon-yubiwa",
+    "tvtropes-kekkon-yubiwa"
+   ]
+  },
+  {
+   "id": "limites",
+   "resposta": "cada anel é um quinto do poder do Rei dos Anéis",
+   "fontes": [
+    "tvtropes-kekkon-yubiwa"
+   ]
+  },
+  {
+   "id": "quem-pode",
+   "resposta": "o Rei dos Anéis casado com as herdeiras",
+   "fontes": [
+    "wp-kekkon-yubiwa"
+   ]
+  },
+  {
+   "id": "heranca",
+   "resposta": "os anéis passam pelas herdeiras dos cinco reinos",
+   "fontes": [
+    "wp-kekkon-yubiwa"
+   ]
+  },
+  {
+   "id": "tecnologia",
+   "resposta": "fantasia medieval no outro mundo; Japão de hoje",
+   "fontes": [
+    "wp-kekkon-yubiwa"
+   ]
+  },
+  {
+   "id": "morte",
+   "resposta": "definitiva; Alabaster e Marse se sacrificam",
+   "fontes": [
+    "anibase-kekkon-yubiwa"
+   ]
+  },
+  {
+   "id": "tempo-e-dimensoes",
+   "resposta": "há portais entre o Japão e o outro mundo",
+   "fontes": [
+    "wp-kekkon-yubiwa",
+    "anibase-kekkon-yubiwa"
+   ]
+  },
+  {
+   "id": "divindades",
+   "resposta": "não há deuses registrados",
+   "fontes": [
+    "wp-kekkon-yubiwa"
+   ]
+  },
+  {
+   "id": "especies",
+   "resposta": "humanos, elfos, anões, povo-dragão e criaturas do Abismo",
+   "fontes": [
+    "wp-kekkon-yubiwa",
+    "tvtropes-kekkon-yubiwa"
+   ]
+  }
+ ]
+}

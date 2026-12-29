@@ -1,0 +1,52 @@
+{
+ "lugares": [
+  {
+   "id": "escola",
+   "nome": "a escola de Junichi",
+   "fontes": [
+    "wp-hajimete-no-gal",
+    "mal-hajimete-no-gal"
+   ]
+  },
+  {
+   "id": "casa-junichi",
+   "nome": "a casa de Junichi",
+   "fontes": [
+    "wp-hajimete-no-gal",
+    "mal-hajimete-no-gal"
+   ]
+  },
+  {
+   "id": "casa-nene",
+   "nome": "a casa de Nene, vizinha",
+   "fontes": [
+    "wp-hajimete-no-gal",
+    "mal-hajimete-no-gal"
+   ]
+  },
+  {
+   "id": "karaoke",
+   "nome": "o karaokê",
+   "fontes": [
+    "wp-hajimete-no-gal",
+    "mal-hajimete-no-gal"
+   ]
+  },
+  {
+   "id": "festival",
+   "nome": "o festival cultural",
+   "fontes": [
+    "wp-hajimete-no-gal",
+    "mal-hajimete-no-gal"
+   ]
+  },
+  {
+   "id": "universidade",
+   "nome": "a universidade",
+   "fontes": [
+    "wp-hajimete-no-gal",
+    "mal-hajimete-no-gal"
+   ]
+  }
+ ]
+}

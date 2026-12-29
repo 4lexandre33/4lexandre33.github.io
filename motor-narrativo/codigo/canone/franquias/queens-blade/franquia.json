@@ -1,0 +1,100 @@
+{
+ "formato": 1,
+ "fontes": [
+  {
+   "id": "wp-queens-blade",
+   "titulo": "Queen's Blade — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Queen%27s_Blade"
+  },
+  {
+   "id": "wp-queens-blade-personagens",
+   "titulo": "List of Queen's Blade characters — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/List_of_Queen%27s_Blade_characters"
+  },
+  {
+   "id": "wp-queens-blade-episodios",
+   "titulo": "List of Queen's Blade episodes — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/List_of_Queen%27s_Blade_episodes"
+  },
+  {
+   "id": "wp-queens-blade-rebellion",
+   "titulo": "Queen's Blade Rebellion — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Queen%27s_Blade_Rebellion"
+  },
+  {
+   "id": "tvtropes-queens-blade",
+   "titulo": "Queen's Blade — TV Tropes (obra, YMMV, personagens)",
+   "url": "https://tvtropes.org/pmwiki/pmwiki.php/Anime/Queensblade"
+  }
+ ],
+ "obras": [
+  {
+   "id": "livros",
+   "titulo": "Queen's Blade (livros-jogo)",
+   "tipo": "livro",
+   "anos": "2005–",
+   "cont": "livros"
+  },
+  {
+   "id": "anime",
+   "titulo": "Queen's Blade (anime, duas temporadas)",
+   "tipo": "anime",
+   "anos": "2009",
+   "cont": "anime"
+  },
+  {
+   "id": "ovas",
+   "titulo": "Queen's Blade: Beautiful Warriors e OVAs",
+   "tipo": "ova",
+   "anos": "2010–2011",
+   "cont": "anime"
+  },
+  {
+   "id": "rebellion",
+   "titulo": "Queen's Blade Rebellion (anime)",
+   "tipo": "anime",
+   "anos": "2012",
+   "cont": "anime"
+  }
+ ],
+ "continuidades": [
+  {
+   "id": "anime",
+   "nome": "anime, OVAs e Rebellion",
+   "canonicidade": "principal"
+  },
+  {
+   "id": "livros",
+   "nome": "livros-jogo",
+   "canonicidade": "secundaria",
+   "semDivergenciaRegistrada": {
+    "fonte": "wp-queens-blade",
+    "nota": "os livros-jogo apresentam cada lutadora; a trama contínua vem do anime"
+   }
+  }
+ ],
+ "generos": [
+  "fantasia",
+  "acao"
+ ],
+ "tags": [
+  "torneio",
+  "rainha",
+  "ecchi"
+ ],
+ "id": "queens-blade",
+ "nome": "Queen's Blade",
+ "criadores": [
+  "Hobby Japan"
+ ],
+ "referencias": {
+  "arcos": [
+   "A viagem de Leina",
+   "O torneio e Aldra",
+   "Rebellion"
+  ],
+  "fonte": "wp-queens-blade-personagens",
+  "personagensNomeados": 24,
+  "personagensNomeadosNota": "Wikipedia e TV Tropes"
+ }
+}

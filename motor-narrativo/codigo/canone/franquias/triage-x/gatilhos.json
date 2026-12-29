@@ -1,0 +1,89 @@
+{
+ "gatilhos": [
+  {
+   "id": "triage-x:hospital-de-dia",
+   "nivel": 3,
+   "universo": "triage-x",
+   "nome": "o hospital de dia",
+   "def": "por trás de um hospital, a equipe médica caça criminosos à noite",
+   "pais": [
+    "identidade-dupla",
+    "missao-recebida"
+   ],
+   "exemplos": [
+    "ev-aranami"
+   ],
+   "fontes": [
+    "wp-triage-x"
+   ]
+  },
+  {
+   "id": "triage-x:transplante-salvador",
+   "nivel": 3,
+   "universo": "triage-x",
+   "nome": "o transplante salvador",
+   "def": "o garoto que se sacrificou pelo amigo vive graças a um transplante",
+   "pais": [
+    "sacrificio-por-ele",
+    "mudanca-de-corpo"
+   ],
+   "exemplos": [
+    "ev-transplante"
+   ],
+   "fontes": [
+    "wp-triage-x"
+   ]
+  },
+  {
+   "id": "triage-x:cicatrizes-reveladas",
+   "nivel": 3,
+   "universo": "triage-x",
+   "nome": "as cicatrizes reveladas",
+   "def": "a colega descobre as cicatrizes do novato e o passado dele",
+   "pais": [
+    "verdadeira-origem",
+    "revelacao"
+   ],
+   "exemplos": [
+    "ev-cicatrizes"
+   ],
+   "fontes": [
+    "wp-triage-x"
+   ]
+  },
+  {
+   "id": "triage-x:vilã-que-liga-destinos",
+   "nivel": 3,
+   "universo": "triage-x",
+   "nome": "a vilã que liga destinos",
+   "def": "a vilã liga a própria vida à de uma aliada e força uma escolha impossível",
+   "pais": [
+    "salvar-um-ou-muitos",
+    "dilema"
+   ],
+   "exemplos": [
+    "ev-fiona"
+   ],
+   "fontes": [
+    "wp-triage-x"
+   ]
+  },
+  {
+   "id": "triage-x:heroi-isca",
+   "nivel": 3,
+   "universo": "triage-x",
+   "nome": "o herói isca",
+   "def": "o herói sai da cidade como isca e os companheiros vão atrás",
+   "pais": [
+    "partida-de-alguem",
+    "viagem-obrigatoria"
+   ],
+   "exemplos": [
+    "ev-eua"
+   ],
+   "fontes": [
+    "wp-triage-x"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,94 @@
+{
+ "regras": [
+  {
+   "id": "sobrenatural",
+   "resposta": "não: é ficção científica de aventura; a Lagu é uma fonte de energia",
+   "fontes": [
+    "wp-agent-aika"
+   ]
+  },
+  {
+   "id": "fonte-do-poder",
+   "resposta": "as habilidades de Aika em luta e pilotagem; a Lagu é o tesouro disputado",
+   "fontes": [
+    "wp-agent-aika",
+    "fandom-agent-aika"
+   ],
+   "sistemas": [
+    "salvagem"
+   ]
+  },
+  {
+   "id": "aquisicao",
+   "resposta": "por treino e licença de salvador",
+   "fontes": [
+    "wp-aika-r16",
+    "ann-aika-r16"
+   ]
+  },
+  {
+   "id": "custo",
+   "resposta": "a fonte não registra custo formal",
+   "fontes": [
+    "wp-agent-aika"
+   ]
+  },
+  {
+   "id": "limites",
+   "resposta": "a licença C limita os trabalhos de Aika em R-16",
+   "fontes": [
+    "wp-aika-r16"
+   ]
+  },
+  {
+   "id": "quem-pode",
+   "resposta": "salvadores licenciados",
+   "fontes": [
+    "wp-aika-r16"
+   ]
+  },
+  {
+   "id": "heranca",
+   "resposta": "não há herança registrada",
+   "fontes": [
+    "wp-agent-aika"
+   ]
+  },
+  {
+   "id": "tecnologia",
+   "resposta": "alta: navios e aviões num mundo de cidades afundadas",
+   "fontes": [
+    "wp-agent-aika"
+   ]
+  },
+  {
+   "id": "morte",
+   "resposta": "a fonte não trata da morte em geral; os Hagen são lançados ao espaço",
+   "fontes": [
+    "wp-agent-aika"
+   ]
+  },
+  {
+   "id": "tempo-e-dimensoes",
+   "resposta": "não há viagem no tempo; R-16 é um prelúdio e ZERO uma continuação",
+   "fontes": [
+    "wp-agent-aika",
+    "wp-aika-r16"
+   ]
+  },
+  {
+   "id": "divindades",
+   "resposta": "não há deuses",
+   "fontes": [
+    "wp-agent-aika"
+   ]
+  },
+  {
+   "id": "especies",
+   "resposta": "só humanos, sem outras espécies",
+   "fontes": [
+    "wp-agent-aika"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,37 @@
+{
+ "organizacoes": [
+  {
+   "id": "little-garden-o",
+   "nome": "Little Garden",
+   "lideres": [
+    "claire"
+   ],
+   "fontes": [
+    "anibase-hundred",
+    "wp-hundred"
+   ]
+  },
+  {
+   "id": "conselho",
+   "nome": "conselho estudantil",
+   "lideres": [
+    "claire"
+   ],
+   "fontes": [
+    "anibase-hundred",
+    "wp-hundred"
+   ]
+  },
+  {
+   "id": "warslan",
+   "nome": "Warslan",
+   "lideres": [
+    "judar"
+   ],
+   "fontes": [
+    "anibase-hundred",
+    "wp-hundred"
+   ]
+  }
+ ]
+}

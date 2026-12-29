@@ -1,0 +1,94 @@
+{
+ "regras": [
+  {
+   "id": "sobrenatural",
+   "resposta": "sim: as magatamas guardam espíritos e alguns lutadores têm dragões interiores",
+   "fontes": [
+    "wp-ikkitousen",
+    "tvtropes-ikkitousen"
+   ]
+  },
+  {
+   "id": "fonte-do-poder",
+   "resposta": "a magatama de cada lutador e o treino; alguns têm um dragão",
+   "fontes": [
+    "wp-ikkitousen",
+    "wp-ikkitousen-personagens"
+   ],
+   "sistemas": [
+    "magatama"
+   ]
+  },
+  {
+   "id": "aquisicao",
+   "resposta": "herdando a magatama ligada a um guerreiro dos Três Reinos",
+   "fontes": [
+    "wp-ikkitousen"
+   ]
+  },
+  {
+   "id": "custo",
+   "resposta": "o destino do guerreiro pode levar à morte; o dragão de Hakufu é difícil de controlar",
+   "fontes": [
+    "wp-ikkitousen",
+    "wp-ikkitousen-personagens"
+   ]
+  },
+  {
+   "id": "limites",
+   "resposta": "as magatamas guardam a essência e o destino dos guerreiros antigos; a fonte não fixa outros limites",
+   "fontes": [
+    "wp-ikkitousen"
+   ]
+  },
+  {
+   "id": "quem-pode",
+   "resposta": "lutadores com magatama",
+   "fontes": [
+    "wp-ikkitousen"
+   ]
+  },
+  {
+   "id": "heranca",
+   "resposta": "Hakufu descende de Sun Ce; a fonte não diz como as magatamas passam de mão",
+   "fontes": [
+    "wp-ikkitousen"
+   ]
+  },
+  {
+   "id": "tecnologia",
+   "resposta": "a do Japão de hoje",
+   "fontes": [
+    "wp-ikkitousen"
+   ]
+  },
+  {
+   "id": "morte",
+   "resposta": "definitiva; Saji morre no volume 13",
+   "fontes": [
+    "fandom-ikkitousen"
+   ]
+  },
+  {
+   "id": "tempo-e-dimensoes",
+   "resposta": "não há viagem no tempo; o passado volta pelas magatamas",
+   "fontes": [
+    "wp-ikkitousen"
+   ]
+  },
+  {
+   "id": "divindades",
+   "resposta": "não há deuses",
+   "fontes": [
+    "wp-ikkitousen"
+   ]
+  },
+  {
+   "id": "especies",
+   "resposta": "só humanos, sem outras espécies",
+   "fontes": [
+    "wp-ikkitousen"
+   ]
+  }
+ ]
+}

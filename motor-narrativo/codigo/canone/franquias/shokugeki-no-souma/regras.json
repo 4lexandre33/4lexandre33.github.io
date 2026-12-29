@@ -1,0 +1,97 @@
+{
+ "regras": [
+  {
+   "id": "sobrenatural",
+   "resposta": "não: o mundo é realista; a culinária é retratada de modo exagerado, mas sem magia",
+   "fontes": [
+    "wp-food-wars"
+   ]
+  },
+  {
+   "id": "fonte-do-poder",
+   "resposta": "a perícia culinária de cada cozinheiro e os duelos de shokugeki que decidem disputas",
+   "fontes": [
+    "wp-food-wars",
+    "wp-food-wars-personagens"
+   ],
+   "sistemas": [
+    "culinaria"
+   ]
+  },
+  {
+   "id": "aquisicao",
+   "resposta": "por treino e estudo; Soma aprendeu no restaurante do pai, e Asahi absorve técnicas alheias com as Cross-Knives",
+   "fontes": [
+    "wp-food-wars",
+    "wp-food-wars-personagens"
+   ],
+   "sistemas": [
+    "culinaria"
+   ]
+  },
+  {
+   "id": "custo",
+   "resposta": "perder um shokugeki pode custar utensílios, instalações, vaga no conselho ou a expulsão",
+   "fontes": [
+    "wp-food-wars"
+   ]
+  },
+  {
+   "id": "limites",
+   "resposta": "corpos humanos comuns; o limite é o talento e o treino",
+   "fontes": [
+    "wp-food-wars"
+   ]
+  },
+  {
+   "id": "quem-pode",
+   "resposta": "qualquer cozinheiro; na academia, os alunos disputam shokugeki entre si",
+   "fontes": [
+    "wp-food-wars"
+   ]
+  },
+  {
+   "id": "heranca",
+   "resposta": "a família Nakiri comanda a academia; Asahi é filho biológico de Azami",
+   "fontes": [
+    "wp-food-wars",
+    "wp-food-wars-personagens"
+   ]
+  },
+  {
+   "id": "tecnologia",
+   "resposta": "a de hoje, com cozinhas profissionais e gastronomia molecular",
+   "fontes": [
+    "wp-food-wars-personagens"
+   ]
+  },
+  {
+   "id": "morte",
+   "resposta": "a fonte não descreve mortes",
+   "fontes": [
+    "wp-food-wars"
+   ]
+  },
+  {
+   "id": "tempo-e-dimensoes",
+   "resposta": "não há viagem no tempo nem outras dimensões",
+   "fontes": [
+    "wp-food-wars"
+   ]
+  },
+  {
+   "id": "divindades",
+   "resposta": "não há deuses; Erina tem a chamada Língua Divina",
+   "fontes": [
+    "wp-food-wars-personagens"
+   ]
+  },
+  {
+   "id": "especies",
+   "resposta": "só humanos; a fonte não registra outras espécies",
+   "fontes": [
+    "wp-food-wars"
+   ]
+  }
+ ]
+}

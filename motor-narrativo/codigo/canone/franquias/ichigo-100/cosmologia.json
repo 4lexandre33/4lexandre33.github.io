@@ -1,0 +1,67 @@
+{
+ "eras": [
+  {
+   "id": "era-infancia",
+   "nome": "A infância",
+   "ancora": "antes-da-obra",
+   "ordem": 0,
+   "descricao": "Yui cresce como vizinha de Junpei, quase uma irmã, até se mudar para o interior",
+   "fontes": [
+    "wp-ichigo-100",
+    "mal-ichigo-100-personagens"
+   ]
+  },
+  {
+   "id": "era-ginasio",
+   "nome": "O último ano do ginásio",
+   "ancora": "obra",
+   "ordem": 1,
+   "descricao": "Junpei procura a garota misteriosa do terraço e conhece Aya e Tsukasa",
+   "fontes": [
+    "wp-ichigo-100",
+    "wp-ichigo-100-capitulos"
+   ]
+  },
+  {
+   "id": "era-colegial",
+   "nome": "O colegial em Izumizaka",
+   "ancora": "obra",
+   "ordem": 2,
+   "descricao": "três anos do clube de cinema de Izumizaka, um filme por festival",
+   "fontes": [
+    "wp-ichigo-100",
+    "wp-ichigo-100-capitulos"
+   ]
+  },
+  {
+   "id": "era-depois",
+   "nome": "Quatro anos depois",
+   "ancora": "obra",
+   "ordem": 3,
+   "descricao": "o reencontro do grupo depois da formatura",
+   "fontes": [
+    "wp-ichigo-100"
+   ]
+  }
+ ],
+ "planos": [
+  {
+   "id": "japao",
+   "nome": "Japão",
+   "descricao": "escolas e cidades de hoje, sem nada sobrenatural",
+   "fontes": [
+    "wp-ichigo-100"
+   ]
+  }
+ ],
+ "leis": [
+  {
+   "id": "lei-indecisao",
+   "nome": "a indecisão de Junpei",
+   "descricao": "Junpei passa três anos dividido entre as garotas e adia a escolha",
+   "fontes": [
+    "wp-ichigo-100"
+   ]
+  }
+ ]
+}

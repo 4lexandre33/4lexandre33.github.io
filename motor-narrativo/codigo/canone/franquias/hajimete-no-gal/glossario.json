@@ -1,0 +1,274 @@
+{
+ "termos": [
+  {
+   "id": "gal",
+   "termo": "gal",
+   "original": "gyaru",
+   "def": "garota de estilo chamativo",
+   "fontes": [
+    "wp-hajimete-no-gal"
+   ]
+  },
+  {
+   "id": "madonna",
+   "termo": "madonna da escola",
+   "original": "school madonna",
+   "def": "a garota mais admirada",
+   "fontes": [
+    "wp-hajimete-no-gal"
+   ]
+  },
+  {
+   "id": "castigo",
+   "termo": "jogo de castigo",
+   "original": "punishment game",
+   "def": "a aposta que leva à declaração",
+   "fontes": [
+    "mangaupdates-hajimete-no-gal"
+   ]
+  },
+  {
+   "id": "jd",
+   "termo": "JD-hen",
+   "original": "JD Arc",
+   "def": "a fase universitária do mangá",
+   "fontes": [
+    "mangaupdates-hajimete-no-gal"
+   ]
+  },
+  {
+   "id": "shonen-ace",
+   "termo": "Monthly Shōnen Ace",
+   "original": "Monthly Shōnen Ace",
+   "def": "a revista do mangá",
+   "fontes": [
+    "wp-hajimete-no-gal"
+   ]
+  },
+  {
+   "id": "kadokawa",
+   "termo": "Kadokawa Shoten",
+   "original": "Kadokawa Shoten",
+   "def": "a editora",
+   "fontes": [
+    "wp-hajimete-no-gal"
+   ]
+  },
+  {
+   "id": "naz",
+   "termo": "NAZ",
+   "original": "NAZ",
+   "def": "o estúdio do anime",
+   "fontes": [
+    "wp-hajimete-no-gal"
+   ]
+  },
+  {
+   "id": "ueno",
+   "termo": "Meguru Ueno",
+   "original": "Meguru Ueno",
+   "def": "o autor",
+   "fontes": [
+    "wp-hajimete-no-gal"
+   ]
+  },
+  {
+   "id": "ova-t",
+   "termo": "OVA do festival",
+   "original": "My First Cultural Festival",
+   "def": "episódio extra de 2017",
+   "fontes": [
+    "mal-hajimete-no-gal"
+   ]
+  },
+  {
+   "id": "funimation",
+   "termo": "Funimation",
+   "original": "Funimation",
+   "def": "a licenciadora",
+   "fontes": [
+    "mal-hajimete-no-gal"
+   ]
+  },
+  {
+   "id": "karaoke-t",
+   "termo": "karaokê",
+   "original": "karaoke",
+   "def": "o primeiro encontro",
+   "fontes": [
+    "wp-hajimete-no-gal"
+   ]
+  },
+  {
+   "id": "festival-t",
+   "termo": "festival cultural",
+   "original": "bunkasai",
+   "def": "evento da escola",
+   "fontes": [
+    "mal-hajimete-no-gal"
+   ]
+  },
+  {
+   "id": "vizinha",
+   "termo": "vizinha",
+   "original": "neighbor",
+   "def": "Nene mora ao lado",
+   "fontes": [
+    "wp-hajimete-no-gal"
+   ]
+  },
+  {
+   "id": "segundo-ano",
+   "termo": "segundo ano",
+   "original": "second year",
+   "def": "a série de Junichi",
+   "fontes": [
+    "wp-hajimete-no-gal"
+   ]
+  },
+  {
+   "id": "hajimete",
+   "termo": "hajimete",
+   "original": "hajimete",
+   "def": "\"primeira vez\" nos títulos",
+   "fontes": [
+    "wp-hajimete-no-gal"
+   ]
+  },
+  {
+   "id": "season",
+   "termo": "Hajimete no Season",
+   "original": "Hajimete no SEASON",
+   "def": "a abertura do anime",
+   "fontes": [
+    "mal-hajimete-no-gal"
+   ]
+  },
+  {
+   "id": "galtic",
+   "termo": "Galtic Love",
+   "original": "GAL-teki LOVE",
+   "def": "o encerramento",
+   "fontes": [
+    "wp-hajimete-no-gal"
+   ]
+  },
+  {
+   "id": "kuro-gal",
+   "termo": "kuro gal",
+   "original": "kuro gyaru",
+   "def": "gal bronzeada, tema do episódio 3",
+   "fontes": [
+    "wp-hajimete-no-gal"
+   ]
+  },
+  {
+   "id": "seiso",
+   "termo": "seiso",
+   "original": "seiso",
+   "def": "estilo recatado, tema do episódio 4",
+   "fontes": [
+    "wp-hajimete-no-gal"
+   ]
+  },
+  {
+   "id": "afilia",
+   "termo": "Junjō no Afilia",
+   "original": "Junjō no Afilia",
+   "def": "o grupo da abertura",
+   "fontes": [
+    "mal-hajimete-no-gal"
+   ]
+  },
+  {
+   "id": "19-volumes",
+   "termo": "dezenove volumes",
+   "original": "nineteen volumes",
+   "def": "o tamanho do mangá até 2021",
+   "fontes": [
+    "wp-hajimete-no-gal"
+   ]
+  },
+  {
+   "id": "600-mil",
+   "termo": "600 mil cópias",
+   "original": "600,000 copies",
+   "def": "a tiragem em 2018",
+   "fontes": [
+    "ann-hajimete-no-gal"
+   ]
+  },
+  {
+   "id": "dez-episodios",
+   "termo": "dez episódios",
+   "original": "ten episodes",
+   "def": "o tamanho do anime",
+   "fontes": [
+    "wp-hajimete-no-gal"
+   ]
+  },
+  {
+   "id": "peep",
+   "termo": "PEEP",
+   "original": "PEEP",
+   "def": "outro mangá do autor",
+   "fontes": [
+    "ann-hajimete-no-gal"
+   ]
+  },
+  {
+   "id": "gal-sen",
+   "termo": "Gal-Sen",
+   "original": "Gal-Sen",
+   "def": "outro mangá do autor",
+   "fontes": [
+    "ann-hajimete-no-gal"
+   ]
+  },
+  {
+   "id": "kokuhaku",
+   "termo": "kokuhaku",
+   "original": "kokuhaku",
+   "def": "declaração de amor",
+   "fontes": [
+    "mal-hajimete-no-gal"
+   ]
+  },
+  {
+   "id": "hashiba",
+   "termo": "Hashiba",
+   "original": "Hashiba",
+   "def": "sobrenome do protagonista",
+   "fontes": [
+    "wp-hajimete-no-gal"
+   ]
+  },
+  {
+   "id": "yame",
+   "termo": "Yame",
+   "original": "Yame",
+   "def": "sobrenome da protagonista",
+   "fontes": [
+    "wp-hajimete-no-gal"
+   ]
+  },
+  {
+   "id": "honjo",
+   "termo": "Honjō",
+   "original": "Honjō",
+   "def": "sobrenome de Ranko",
+   "fontes": [
+    "wp-hajimete-no-gal"
+   ]
+  },
+  {
+   "id": "fujinoki",
+   "termo": "Fujinoki",
+   "original": "Fujinoki",
+   "def": "sobrenome de Nene",
+   "fontes": [
+    "wp-hajimete-no-gal"
+   ]
+  }
+ ]
+}

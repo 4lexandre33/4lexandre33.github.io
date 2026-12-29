@@ -1,0 +1,274 @@
+{
+ "termos": [
+  {
+   "id": "brute-t",
+   "termo": "Brute",
+   "original": "Brute",
+   "def": "híbrido de humano e animal",
+   "fontes": [
+    "thetvdb-killing-bites"
+   ]
+  },
+  {
+   "id": "killing-bites-t",
+   "termo": "Killing Bites",
+   "original": "Killing Bites",
+   "def": "as lutas entre Brutes",
+   "fontes": [
+    "thetvdb-killing-bites"
+   ]
+  },
+  {
+   "id": "ratel",
+   "termo": "ratel",
+   "original": "Ratel",
+   "def": "o texugo-do-mel de Hitomi",
+   "fontes": [
+    "thetvdb-killing-bites"
+   ]
+  },
+  {
+   "id": "texugo",
+   "termo": "texugo-do-mel",
+   "original": "honey badger",
+   "def": "o animal mais destemido",
+   "fontes": [
+    "tvtropes-killing-bites"
+   ]
+  },
+  {
+   "id": "zaibatsu-t",
+   "termo": "zaibatsu",
+   "original": "zaibatsu",
+   "def": "conglomerado",
+   "fontes": [
+    "thetvdb-killing-bites"
+   ]
+  },
+  {
+   "id": "investidor-t",
+   "termo": "investidor",
+   "original": "investor",
+   "def": "quem banca o Brute",
+   "fontes": [
+    "tvtropes-killing-bites"
+   ]
+  },
+  {
+   "id": "ishida-t",
+   "termo": "Ishida",
+   "original": "Ishida",
+   "def": "um dos zaibatsu",
+   "fontes": [
+    "thetvdb-killing-bites"
+   ]
+  },
+  {
+   "id": "mitsukado-t",
+   "termo": "Mitsukado",
+   "original": "Mitsukado",
+   "def": "um dos zaibatsu",
+   "fontes": [
+    "thetvdb-killing-bites"
+   ]
+  },
+  {
+   "id": "yabishi-t",
+   "termo": "Yabishi",
+   "original": "Yabishi",
+   "def": "um dos zaibatsu",
+   "fontes": [
+    "thetvdb-killing-bites"
+   ]
+  },
+  {
+   "id": "kakukyo-t",
+   "termo": "Kakukyo",
+   "original": "Kakukyo",
+   "def": "um dos zaibatsu",
+   "fontes": [
+    "thetvdb-killing-bites"
+   ]
+  },
+  {
+   "id": "presas",
+   "termo": "presas",
+   "original": "fangs",
+   "def": "\"vence quem tem as presas mais afiadas\"",
+   "fontes": [
+    "tvtropes-killing-bites"
+   ]
+  },
+  {
+   "id": "bye",
+   "termo": "Killing Bites: Bye",
+   "original": "Killing Bites: Bye",
+   "def": "a fase que salta no tempo",
+   "fontes": [
+    "tvtropes-killing-bites"
+   ]
+  },
+  {
+   "id": "beagle",
+   "termo": "beagle",
+   "original": "beagle",
+   "def": "o animal de Pure",
+   "fontes": [
+    "tvtropes-killing-bites"
+   ]
+  },
+  {
+   "id": "guepardo",
+   "termo": "guepardo",
+   "original": "cheetah",
+   "def": "o animal de Eruza",
+   "fontes": [
+    "wp-killing-bites"
+   ]
+  },
+  {
+   "id": "preguica",
+   "termo": "preguiça",
+   "original": "sloth",
+   "def": "o animal de Nodoka",
+   "fontes": [
+    "wp-killing-bites"
+   ]
+  },
+  {
+   "id": "destroyal",
+   "termo": "Destroyal",
+   "original": "Destroyal",
+   "def": "a primeira rodada de lutas",
+   "fontes": [
+    "wp-killing-bites"
+   ]
+  },
+  {
+   "id": "preliminar",
+   "termo": "preliminar",
+   "original": "preliminary round",
+   "def": "a fase do torneio",
+   "fontes": [
+    "wp-killing-bites"
+   ]
+  },
+  {
+   "id": "ferro-velho-t",
+   "termo": "ferro-velho",
+   "original": "junkyard",
+   "def": "onde os sem-rumo se juntam",
+   "fontes": [
+    "thetvdb-killing-bites"
+   ]
+  },
+  {
+   "id": "murata",
+   "termo": "Shinya Murata",
+   "original": "Shinya Murata",
+   "def": "o roteirista",
+   "fontes": [
+    "wp-killing-bites"
+   ]
+  },
+  {
+   "id": "sumita",
+   "termo": "Kazuasa Sumita",
+   "original": "Kazuasa Sumita",
+   "def": "o desenhista",
+   "fontes": [
+    "wp-killing-bites"
+   ]
+  },
+  {
+   "id": "heros",
+   "termo": "Monthly Hero's",
+   "original": "Monthly Hero's",
+   "def": "a revista",
+   "fontes": [
+    "wp-killing-bites"
+   ]
+  },
+  {
+   "id": "liden",
+   "termo": "Liden Films",
+   "original": "Liden Films",
+   "def": "o estúdio do anime",
+   "fontes": [
+    "wp-killing-bites"
+   ]
+  },
+  {
+   "id": "fripside",
+   "termo": "fripSide",
+   "original": "fripSide",
+   "def": "a banda da abertura",
+   "fontes": [
+    "wp-killing-bites"
+   ]
+  },
+  {
+   "id": "kedamono",
+   "termo": "Kedamono Damono",
+   "original": "Kedamono Damono",
+   "def": "o encerramento",
+   "fontes": [
+    "wp-killing-bites"
+   ]
+  },
+  {
+   "id": "forma-monstro",
+   "termo": "forma monstruosa",
+   "original": "monstrous form",
+   "def": "o despertar de Hitomi",
+   "fontes": [
+    "thetvdb-killing-bites"
+   ]
+  },
+  {
+   "id": "van-t",
+   "termo": "van",
+   "original": "van",
+   "def": "onde tudo começa",
+   "fontes": [
+    "thetvdb-killing-bites"
+   ]
+  },
+  {
+   "id": "aposta-t",
+   "termo": "aposta",
+   "original": "wager",
+   "def": "o valor dos órgãos de Yuuya",
+   "fontes": [
+    "thetvdb-killing-bites"
+   ]
+  },
+  {
+   "id": "dna",
+   "termo": "DNA animal",
+   "original": "animal DNA",
+   "def": "o que dá o instinto",
+   "fontes": [
+    "wp-killing-bites"
+   ]
+  },
+  {
+   "id": "instinto",
+   "termo": "instinto",
+   "original": "instinct",
+   "def": "o que cada Brute herda",
+   "fontes": [
+    "thetvdb-killing-bites"
+   ]
+  },
+  {
+   "id": "hibrido",
+   "termo": "híbrido",
+   "original": "hybrid",
+   "def": "outro nome dos Brutes",
+   "fontes": [
+    "wp-killing-bites"
+   ]
+  }
+ ]
+}

@@ -2,6 +2,16 @@
 
 O estado autoritativo é `GRAFO_TAREFAS.json` e `REQUISITOS.json`, com dois programas: o legado (especificação mestra v6, 417 tarefas e 206 requisitos, concluído) e o programa MN (motor procedural local, desde 2026-12-24). Os números saem de `tools/desenvolvimento/calcular-progresso.mjs` (campo `porPrograma`); progresso é contado por **requisito satisfeito**, não por tarefa marcada. A reconciliação do legado (o que cada requisito tem de unidade, integração, efeito na geração e pendência) está em `docs/desenvolvimento/mn/RECONCILIACAO_LEGADO.md`.
 
+## Incremento 198 · 2026-12-28 · v5.97.0 · programa CE concluído (85/85): a lista de 46 títulos
+
+- Pedido do dono em 2026-12-28 21:33: uma lista de 46 títulos com links do MyAnimeList, com a ordem de buscar informações completas, fazer o grafo e aplicar. Lista em canone/catalogos-ce/lista-46.json; importador em tools/desenvolvimento/definicao-ce.mjs.
+- Triagem (docs/desenvolvimento/TRIAGEM_CE.md, gerada por tools/canone/triagem-ce.mjs): 46 títulos, 38 franquias distintas, 2 já na base (Highschool of the Dead e Fairy Tail) e 36 novas. Sequências, especiais e remakes entraram na franquia de origem (Samurai Girls e Samurai After em Hyakka Ryouran; AIKa R-16 em AIKa; Nekomonogatari: Kuro em Monogatari; Shin Cutie Honey em Cutie Honey; os especiais de Manyuu Hikenchou e de Shinmai Maou).
+- Cinco títulos ficaram de fora, com o motivo registrado na triagem e no catálogo de mídias: Seikon no Qwaser II, Miru Tights, Zettai Junpaku Mahou Shoujo, Iya na Kao sare nagara... Returns e Jungle de Ikou!.
+- Obras ecchi entraram só com fatos de enredo, sem nada sexualizado; personagens menores de idade sem descrição física.
+- Cada uma das 36 franquias novas tem três fontes ou mais, 30 termos ou mais, cinco gatilhos G3, três entradas e 12 regras. Mínimos de elenco abaixo de 15 onde a obra é curta e as fontes não sustentam mais (Hajimete no Gal 6, Hantsu × Trash 4, 1+2=Paradise 4, Mouse 7, Wulong 7 e outras).
+- Matriz de crossover em canone/crossover/*-ce.json: 147 franquias e 21.462 pares. Demonstração Nanoha → Air Gear → Ikkitousen.
+- Auditoria CE-H01: 216 afirmações (duas por módulo em cada franquia) conferidas por revisores separados que abriram a fonte. 157 confirmadas (72,7%); as outras 59 foram corrigidas, tiveram a fonte trocada, foram reconferidas ou removidas. Krystal saiu de Kekkon Yubiwa Monogatari (é o nome verdadeiro de Hime) e fica em foraDaAmostraAtual.
+
 ## Incremento 197 · 2026-12-28 · v5.96.0 · terceira fonte nas franquias novas do programa CD
 
 - Pedido do dono em 2026-12-28 16:47: somar uma terceira fonte às franquias novas mais fracas, começando por Freezing e Noblesse. As 11 que tinham menos de três fontes passaram a ter três ou mais, e cada fonte nova sustenta algo no lote.

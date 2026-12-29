@@ -1,0 +1,298 @@
+{
+ "eventos": [
+  {
+   "id": "ev-juken-shin",
+   "titulo": "Shin Natsume cria o Juken Club para unir o que restava do Grupo Katana, com Mitsuomi, Bunshichi, Maya e Kagesada",
+   "ordem": 1,
+   "era": "era-shin",
+   "participantes": [
+    "shin",
+    "mitsuomi",
+    "bunshichi",
+    "maya",
+    "kagesada"
+   ],
+   "causas": [],
+   "gatilhos": [
+    "grupo-formado",
+    "torneio"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-tenjou-tenge-personagens"
+   ],
+   "lugar": "sala-juken"
+  },
+  {
+   "id": "ev-loucura",
+   "titulo": "os Olhos de Dragão levam Shin à loucura, e ele morre; Maya culpa Mitsuomi",
+   "ordem": 2,
+   "era": "era-shin",
+   "participantes": [
+    "shin",
+    "maya",
+    "mitsuomi"
+   ],
+   "causas": [
+    "ev-juken-shin"
+   ],
+   "gatilhos": [
+    "virar-monstro",
+    "culpa-por-morte"
+   ],
+   "muda": [
+    {
+     "personagem": "shin",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "wp-tenjou-tenge-personagens",
+    "ann-tenjou-tenge"
+   ],
+   "lugar": "toudou"
+  },
+  {
+   "id": "ev-chegada",
+   "titulo": "Souichiro e Bob chegam à Toudou para mandar na escola; Maya joga Souichiro pela janela",
+   "ordem": 10,
+   "era": "era-toudou",
+   "participantes": [
+    "souichiro",
+    "bob",
+    "maya"
+   ],
+   "causas": [
+    "ev-loucura"
+   ],
+   "gatilhos": [
+    "convite-para-escola",
+    "derrota-esmagadora"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-tenjou-tenge-episodios",
+    "wp-tenjou-tenge"
+   ],
+   "arco": "arco-chegada",
+   "lugar": "toudou"
+  },
+  {
+   "id": "ev-noivado",
+   "titulo": "Souichiro cai na sala do Juken Club, e Aya decide que vai se casar com ele",
+   "ordem": 11,
+   "era": "era-toudou",
+   "participantes": [
+    "souichiro",
+    "aya"
+   ],
+   "causas": [
+    "ev-chegada"
+   ],
+   "gatilhos": [
+    "casamento-arranjado",
+    "primeiro-encontro-com-amor"
+   ],
+   "muda": [],
+   "fontes": [
+    "tvtropes-tenjou-tenge",
+    "wp-tenjou-tenge-episodios"
+   ],
+   "arco": "arco-chegada",
+   "lugar": "sala-juken"
+  },
+  {
+   "id": "ev-ryuuzaki",
+   "titulo": "o conselho manda Tsutomu Ryuuzaki atrás dos dois, e eles são derrotados",
+   "ordem": 12,
+   "era": "era-toudou",
+   "participantes": [
+    "ryuuzaki",
+    "bob",
+    "souichiro"
+   ],
+   "causas": [
+    "ev-noivado"
+   ],
+   "gatilhos": [
+    "derrota-esmagadora",
+    "ameaca"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-tenjou-tenge-episodios",
+    "tvtropes-tenjou-tenge"
+   ],
+   "arco": "arco-chegada",
+   "lugar": "lavanderia"
+  },
+  {
+   "id": "ev-entram",
+   "titulo": "vencidos, Souichiro e Bob entram no Juken Club, a única oposição ao conselho",
+   "ordem": 13,
+   "era": "era-toudou",
+   "participantes": [
+    "souichiro",
+    "bob",
+    "maya",
+    "masataka"
+   ],
+   "causas": [
+    "ev-ryuuzaki"
+   ],
+   "gatilhos": [
+    "recrutar-companheiro",
+    "grupo-formado"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-tenjou-tenge",
+    "wp-tenjou-tenge-episodios"
+   ],
+   "arco": "arco-chegada",
+   "lugar": "sala-juken"
+  },
+  {
+   "id": "ev-treino",
+   "titulo": "Maya vê o potencial de Souichiro, que domina técnicas em poucos dias",
+   "ordem": 14,
+   "era": "era-toudou",
+   "participantes": [
+    "maya",
+    "souichiro"
+   ],
+   "causas": [
+    "ev-entram"
+   ],
+   "gatilhos": [
+    "treino-com-mestre",
+    "despertar-de-poder"
+   ],
+   "muda": [],
+   "fontes": [
+    "tvtropes-tenjou-tenge"
+   ],
+   "arco": "arco-chegada",
+   "lugar": "sala-juken"
+  },
+  {
+   "id": "ev-divididos",
+   "titulo": "o clube é dividido; Emi embosca Maya e Shirō enfrenta Aya",
+   "ordem": 20,
+   "era": "era-toudou",
+   "participantes": [
+    "emi",
+    "maya",
+    "tagami",
+    "aya"
+   ],
+   "causas": [
+    "ev-treino"
+   ],
+   "gatilhos": [
+    "grupo-dividido",
+    "ataque-surpresa"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-tenjou-tenge-episodios"
+   ],
+   "arco": "arco-conselho",
+   "lugar": "banheiro"
+  },
+  {
+   "id": "ev-mitsuomi",
+   "titulo": "Mitsuomi, irmão de Masataka e presidente do conselho, entra na luta",
+   "ordem": 21,
+   "era": "era-toudou",
+   "participantes": [
+    "mitsuomi",
+    "masataka",
+    "bob"
+   ],
+   "causas": [
+    "ev-divididos"
+   ],
+   "gatilhos": [
+    "rival-mais-forte",
+    "identidade-do-vilao"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-tenjou-tenge-episodios",
+    "ann-tenjou-tenge"
+   ],
+   "arco": "arco-conselho",
+   "lugar": "telhado"
+  },
+  {
+   "id": "ev-passado",
+   "titulo": "a história volta ao passado de Shin, Maya e Mitsuomi e ao plano dos Takayanagi de criar o \"guerreiro supremo\"",
+   "ordem": 22,
+   "era": "era-toudou",
+   "participantes": [
+    "maya",
+    "mitsuomi"
+   ],
+   "causas": [
+    "ev-mitsuomi"
+   ],
+   "gatilhos": [
+    "segredo-de-familia",
+    "projeto-secreto"
+   ],
+   "muda": [],
+   "fontes": [
+    "ann-tenjou-tenge"
+   ],
+   "arco": "arco-conselho",
+   "lugar": "toudou"
+  },
+  {
+   "id": "ev-maya-sai",
+   "titulo": "depois da batalha, Maya decide largar a escola",
+   "ordem": 23,
+   "era": "era-toudou",
+   "participantes": [
+    "maya"
+   ],
+   "causas": [
+    "ev-passado"
+   ],
+   "gatilhos": [
+    "partida-de-alguem"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-tenjou-tenge"
+   ],
+   "arco": "arco-conselho",
+   "lugar": "toudou"
+  },
+  {
+   "id": "ev-aya-maya",
+   "titulo": "desesperada, Aya desafia a irmã por Souichiro",
+   "ordem": 24,
+   "era": "era-toudou",
+   "participantes": [
+    "aya",
+    "maya",
+    "souichiro"
+   ],
+   "causas": [
+    "ev-maya-sai"
+   ],
+   "gatilhos": [
+    "rivalidade-de-irmaos",
+    "ciume"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-tenjou-tenge"
+   ],
+   "arco": "arco-conselho",
+   "lugar": "sala-juken"
+  }
+ ]
+}

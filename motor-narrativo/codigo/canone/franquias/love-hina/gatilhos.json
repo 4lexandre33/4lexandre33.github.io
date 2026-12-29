@@ -1,0 +1,92 @@
+{
+ "gatilhos": [
+  {
+   "id": "love-hina:promessa-esquecida",
+   "nivel": 3,
+   "universo": "love-hina",
+   "nome": "a promessa esquecida",
+   "def": "duas crianças prometem algo, e uma delas esquece quem era a outra",
+   "pais": [
+    "juramento",
+    "perda-de-memoria"
+   ],
+   "exemplos": [
+    "ev-promessa"
+   ],
+   "fontes": [
+    "wp-love-hina-personagens"
+   ]
+  },
+  {
+   "id": "love-hina:pensionato-feminino",
+   "nivel": 3,
+   "universo": "love-hina",
+   "nome": "o pensionato feminino",
+   "def": "o rapaz chega à casa da avó e descobre que virou pensionato feminino",
+   "pais": [
+    "casa-mudada",
+    "falsa-acusacao"
+   ],
+   "exemplos": [
+    "ev-expulso",
+    "ev-mal-entendido"
+   ],
+   "fontes": [
+    "wp-love-hina-personagens"
+   ]
+  },
+  {
+   "id": "love-hina:ronin-que-estuda",
+   "nivel": 3,
+   "universo": "love-hina",
+   "nome": "o ronin que estuda",
+   "def": "o rapaz que falhou anos no vestibular estuda com a primeira do país",
+   "pais": [
+    "exame-ou-prova",
+    "treino-com-mestre"
+   ],
+   "exemplos": [
+    "ev-estudo",
+    "ev-parque"
+   ],
+   "fontes": [
+    "wp-love-hina-personagens"
+   ]
+  },
+  {
+   "id": "love-hina:duas-candidatas",
+   "nivel": 3,
+   "universo": "love-hina",
+   "nome": "as duas candidatas à promessa",
+   "def": "duas garotas podem ser a da promessa de infância",
+   "pais": [
+    "triangulo-amoroso",
+    "competicao-de-amor"
+   ],
+   "exemplos": [
+    "ev-kyoto",
+    "ev-mutsumi"
+   ],
+   "fontes": [
+    "wp-love-hina-personagens"
+   ]
+  },
+  {
+   "id": "love-hina:declaracao-no-aeroporto",
+   "nivel": 3,
+   "universo": "love-hina",
+   "nome": "a declaração no aeroporto",
+   "def": "ela se declara quando ele vai partir e decide esperá-lo",
+   "pais": [
+    "declaracao",
+    "partida-de-alguem"
+   ],
+   "exemplos": [
+    "ev-aeroporto"
+   ],
+   "fontes": [
+    "wp-love-hina-personagens"
+   ]
+  }
+ ]
+}

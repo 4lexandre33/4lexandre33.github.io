@@ -1,0 +1,38 @@
+{
+ "arcos": [
+  {
+   "id": "arco-namoro",
+   "nome": "O primeiro namoro",
+   "ordem": 1,
+   "obra": "manga",
+   "eventos": [
+    "ev-castigo",
+    "ev-aceita",
+    "ev-karaoke",
+    "ev-ranko",
+    "ev-festival"
+   ],
+   "fontes": [
+    "wp-hajimete-no-gal",
+    "mal-hajimete-no-gal"
+   ]
+  },
+  {
+   "id": "arco-rivais",
+   "nome": "As rivais",
+   "ordem": 2,
+   "obra": "manga",
+   "eventos": [
+    "ev-nene",
+    "ev-yui",
+    "ev-varias",
+    "ev-confissao",
+    "ev-jd"
+   ],
+   "fontes": [
+    "wp-hajimete-no-gal",
+    "mal-hajimete-no-gal"
+   ]
+  }
+ ]
+}

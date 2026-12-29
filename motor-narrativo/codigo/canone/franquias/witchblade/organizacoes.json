@@ -1,0 +1,45 @@
+{
+ "organizacoes": [
+  {
+   "id": "douji",
+   "nome": "Grupo Douji",
+   "lideres": [
+    "takayama"
+   ],
+   "fontes": [
+    "wp-witchblade-2006",
+    "tvtropes-witchblade-anime"
+   ]
+  },
+  {
+   "id": "nswf",
+   "nome": "NSWF",
+   "lideres": [
+    "furumizu"
+   ],
+   "fontes": [
+    "wp-witchblade-2006",
+    "tvtropes-witchblade-anime"
+   ]
+  },
+  {
+   "id": "neogenes",
+   "nome": "as Neogenes",
+   "lideres": [
+    "maria"
+   ],
+   "fontes": [
+    "wp-witchblade-2006",
+    "tvtropes-witchblade-anime"
+   ]
+  },
+  {
+   "id": "bem-estar",
+   "nome": "Departamento de Serviços de Bem-Estar",
+   "fontes": [
+    "wp-witchblade-2006",
+    "tvtropes-witchblade-anime"
+   ]
+  }
+ ]
+}

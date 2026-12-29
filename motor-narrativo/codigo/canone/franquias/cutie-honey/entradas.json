@@ -1,0 +1,41 @@
+{
+ "entradas": [
+  {
+   "id": "amigo-dos-hayami",
+   "nome": "ser amigo da família Hayami",
+   "modos": [
+    "insercao",
+    "reencarnacao"
+   ],
+   "quando": "ev-hayami",
+   "fontes": [
+    "wp-cutie-honey"
+   ]
+  },
+  {
+   "id": "corpo-de-honey",
+   "nome": "ser Honey no dia em que o pai morre",
+   "modos": [
+    "transmigracao"
+   ],
+   "quando": "ev-morte-pai",
+   "corpo": "honey",
+   "fontes": [
+    "wp-cutie-honey"
+   ]
+  },
+  {
+   "id": "morador-da-cidade",
+   "nome": "ser morador da cidade de Light",
+   "modos": [
+    "insercao",
+    "transmigracao"
+   ],
+   "quando": "ev-dolmeck",
+   "corpo": "chokkei",
+   "fontes": [
+    "wp-cutie-honey"
+   ]
+  }
+ ]
+}

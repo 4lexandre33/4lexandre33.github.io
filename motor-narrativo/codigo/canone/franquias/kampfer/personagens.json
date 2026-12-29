@@ -1,0 +1,243 @@
+{
+ "personagens": [
+  {
+   "id": "natsuru",
+   "nome": "Natsuru Senou",
+   "papel": "protagonista",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "azuis"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Zauber de fogo",
+     "sistema": "kampfer-sistema"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-kampfer",
+    "mangaupdates-kampfer"
+   ],
+   "tracos": [
+    "colegial comum que, como Kämpfer, vira garota",
+    "gosta de Kaede"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "akane",
+   "nome": "Akane Mishima",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "azuis"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Gewehr",
+     "sistema": "kampfer-sistema"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-kampfer",
+    "tvtropes-kampfer"
+   ],
+   "tracos": [
+    "tímida da biblioteca que, transformada, vira atiradora falastrona",
+    "também gosta de Natsuru"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "shizuku",
+   "nome": "Shizuku Sangou",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "vermelhas"
+    },
+    {
+     "org": "conselho"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Schwert",
+     "sistema": "kampfer-sistema"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-kampfer",
+    "wp-kampfer-episodios"
+   ],
+   "tracos": [
+    "presidente do conselho; quer expor o Moderador"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "mikoto",
+   "nome": "Mikoto Kondou",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "vermelhas"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kampfer",
+    "wp-kampfer-episodios"
+   ],
+   "tracos": [
+    "amiga de infância de Natsuru, depois Kämpfer Vermelha"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "kaede",
+   "nome": "Kaede Sakura",
+   "papel": "antagonista",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "brancas"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "katana",
+     "sistema": "kampfer-sistema"
+    },
+    {
+     "nome": "pistola",
+     "sistema": "kampfer-sistema"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-kampfer",
+    "tvtropes-kampfer"
+   ],
+   "tracos": [
+    "se apaixona pela forma Kämpfer de Natsuru",
+    "no mangá, a personalidade dominante é o Moderador"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "tora",
+   "nome": "Harakiri Tora",
+   "papel": "mensageiro",
+   "especie": "mensageiro",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "mangaupdates-kampfer"
+   ],
+   "tracos": [
+    "tigre de pelúcia, mensageiro de Natsuru"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "usagi",
+   "nome": "Seppuku Kuro Usagi",
+   "papel": "mensageiro",
+   "especie": "mensageiro",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kampfer"
+   ],
+   "tracos": [
+    "coelho, mensageiro de Akane"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "leao",
+   "nome": "o Leão Queimado",
+   "papel": "mensageiro",
+   "especie": "mensageiro",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kampfer-episodios"
+   ],
+   "tracos": [
+    "mensageiro de Kaede"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "moderador",
+   "nome": "o Moderador",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kampfer",
+    "tvtropes-kampfer"
+   ],
+   "tracos": [
+    "escolhe as Kämpfer e as faz lutar"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "sayaka",
+   "nome": "Sayaka Nakao",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kampfer"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "hitomi",
+   "nome": "Hitomi Minagawa",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kampfer"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "rika",
+   "nome": "Rika Ueda",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-kampfer"
+   ],
+   "genero": "f"
+  }
+ ]
+}

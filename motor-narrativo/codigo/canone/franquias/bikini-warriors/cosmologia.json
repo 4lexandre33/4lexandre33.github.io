@@ -1,0 +1,46 @@
+{
+ "eras": [
+  {
+   "id": "era-lenda",
+   "nome": "O guerreiro lendário",
+   "ancora": "antes-da-obra",
+   "ordem": 1,
+   "descricao": "o pai da Guerreira, um guerreiro lendário, salvou o país no passado",
+   "fontes": [
+    "ann-bikini-warriors"
+   ]
+  },
+  {
+   "id": "era-aventura",
+   "nome": "A aventura do grupo",
+   "ancora": "obra",
+   "ordem": 2,
+   "descricao": "quatro aventureiras aceitam a missão de salvar o mundo do Rei Demônio",
+   "fontes": [
+    "ann-bikini-warriors",
+    "anibase-bikini-warriors"
+   ]
+  }
+ ],
+ "planos": [
+  {
+   "id": "mundo-rpg",
+   "nome": "o mundo de RPG",
+   "descricao": "um mundo de espada e magia que imita os RPGs antigos",
+   "fontes": [
+    "anibase-bikini-warriors"
+   ]
+  }
+ ],
+ "leis": [
+  {
+   "id": "lei-rpg",
+   "nome": "as regras de RPG",
+   "descricao": "cada aventureira tem uma classe clássica de RPG e o grupo enfrenta masmorras e monstros",
+   "fontes": [
+    "anibase-bikini-warriors",
+    "ann-bikini-warriors"
+   ]
+  }
+ ]
+}

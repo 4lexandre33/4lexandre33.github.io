@@ -1,0 +1,41 @@
+{
+ "entradas": [
+  {
+   "id": "colega-de-bico",
+   "nome": "ser colega de Kintaro num dos empregos",
+   "modos": [
+    "insercao",
+    "reencarnacao"
+   ],
+   "quando": "ev-software",
+   "fontes": [
+    "wp-golden-boy"
+   ]
+  },
+  {
+   "id": "corpo-de-kintaro",
+   "nome": "ser Kintaro na estrada",
+   "modos": [
+    "transmigracao"
+   ],
+   "quando": "ev-software",
+   "corpo": "kintaro",
+   "fontes": [
+    "wp-golden-boy"
+   ]
+  },
+  {
+   "id": "animador",
+   "nome": "ser animador do estúdio em crise",
+   "modos": [
+    "insercao",
+    "transmigracao"
+   ],
+   "quando": "ev-estudio",
+   "corpo": "chie",
+   "fontes": [
+    "wp-golden-boy"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,93 @@
+{
+ "gatilhos": [
+  {
+   "id": "witchblade:mae-sem-memoria",
+   "nivel": 3,
+   "universo": "witchblade",
+   "nome": "a mãe sem memória",
+   "def": "uma mulher que perdeu a memória numa catástrofe cria um bebê que não é dela e luta para não ser separada dele",
+   "pais": [
+    "perda-de-memoria",
+    "crianca-sob-cuidado"
+   ],
+   "exemplos": [
+    "ev-catastrofe",
+    "ev-volta"
+   ],
+   "fontes": [
+    "wp-witchblade-2006"
+   ]
+  },
+  {
+   "id": "witchblade:manopla-que-consome",
+   "nivel": 3,
+   "universo": "witchblade",
+   "nome": "a manopla que consome",
+   "def": "a arma que dá poder à portadora a destrói aos poucos",
+   "pais": [
+    "despertar-de-poder",
+    "doenca-grave"
+   ],
+   "exemplos": [
+    "ev-presa",
+    "ev-corpo"
+   ],
+   "fontes": [
+    "wp-witchblade-2006"
+   ]
+  },
+  {
+   "id": "witchblade:copias-da-arma",
+   "nivel": 3,
+   "universo": "witchblade",
+   "nome": "as cópias da arma",
+   "def": "governo e empresa disputam cópias artificiais de um artefato único",
+   "pais": [
+    "projeto-secreto",
+    "alianca-instavel"
+   ],
+   "exemplos": [
+    "ev-cobaia",
+    "ev-cadaveres"
+   ],
+   "fontes": [
+    "wp-witchblade-2006"
+   ]
+  },
+  {
+   "id": "witchblade:filha-devolvida",
+   "nivel": 3,
+   "universo": "witchblade",
+   "nome": "a filha devolvida",
+   "def": "a mãe adotiva entrega a criança à mãe biológica, que morre logo depois",
+   "pais": [
+    "separacao-forcada",
+    "morte-de-quem-cuidava"
+   ],
+   "exemplos": [
+    "ev-reina",
+    "ev-reina-morre"
+   ],
+   "fontes": [
+    "wp-witchblade-2006"
+   ]
+  },
+  {
+   "id": "witchblade:sacrificio-final",
+   "nivel": 3,
+   "universo": "witchblade",
+   "nome": "o sacrifício final",
+   "def": "a heroína leva consigo a arma e todos os seus frutos para proteger a filha",
+   "pais": [
+    "sacrificio-por-ele",
+    "grande-guerra-final"
+   ],
+   "exemplos": [
+    "ev-fim"
+   ],
+   "fontes": [
+    "wp-witchblade-2006"
+   ]
+  }
+ ]
+}

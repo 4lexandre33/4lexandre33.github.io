@@ -1,0 +1,3805 @@
+{
+ "revisor": "sete agentes revisores separados, que não escreveram os dados; seis conferiram 36 afirmações cada e um conferiu o item que entrou na amostra depois das correções, sempre abrindo a fonte citada",
+ "data": "2026-12-28",
+ "semente": "ce-h01",
+ "taxa": {
+  "itens": 216,
+  "confirmadas": 157,
+  "taxaConfirmacao": 72.7,
+  "corrigidas": 59
+ },
+ "itens": [
+  {
+   "franquia": "ichigo-100",
+   "modulo": "eventos",
+   "id": "ev-tsukasa",
+   "afirmacao": "achando que Tsukasa é a garota do terraço, Junpei a pede em namoro e ela aceita",
+   "fontes": [
+    {
+     "id": "wp-ichigo-100",
+     "titulo": "Strawberry 100% — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Ichigo_100%25"
+    },
+    {
+     "id": "wp-ichigo-100-capitulos",
+     "titulo": "List of Strawberry 100% chapters — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_Strawberry_100%25_chapters"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "A Wikipedia diz que Junpei, achando que Tsukasa é a garota do terraço, a pede em namoro e ela, achando graça, aceita."
+  },
+  {
+   "franquia": "ichigo-100",
+   "modulo": "eventos",
+   "id": "ev-yui",
+   "afirmacao": "Yui chega como amiga de infância, e Tsukasa termina com Junpei",
+   "fontes": [
+    {
+     "id": "wp-ichigo-100",
+     "titulo": "Strawberry 100% — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Ichigo_100%25"
+    },
+    {
+     "id": "wp-ichigo-100-capitulos",
+     "titulo": "List of Strawberry 100% chapters — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_Strawberry_100%25_chapters"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "As páginas descrevem Yui como amiga de infância de Junpei que vai morar na casa dele, e dizem que Tsukasa acaba terminando com ele."
+  },
+  {
+   "franquia": "ichigo-100",
+   "modulo": "personagens",
+   "id": "kozue",
+   "afirmacao": "Kozue · neutra",
+   "fontes": [
+    {
+     "id": "wp-ichigo-100-capitulos",
+     "titulo": "List of Strawberry 100% chapters — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_Strawberry_100%25_chapters"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "A lista de capítulos traz Kozue, uma garota tímida com os rapazes que também gosta de Junpei."
+  },
+  {
+   "franquia": "ichigo-100",
+   "modulo": "personagens",
+   "id": "yui",
+   "afirmacao": "Yui Minamito · família",
+   "fontes": [
+    {
+     "id": "wp-ichigo-100",
+     "titulo": "Strawberry 100% — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Ichigo_100%25"
+    },
+    {
+     "id": "wp-ichigo-100-capitulos",
+     "titulo": "List of Strawberry 100% chapters — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_Strawberry_100%25_chapters"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "A Wikipedia traz Yui Minamito, amiga de infância de Junpei que mora na casa dele e age como uma irmã; a página do MyAnimeList citada é de Hiroshi Sotomura e não fala dela."
+  },
+  {
+   "franquia": "ichigo-100",
+   "modulo": "regras",
+   "id": "custo",
+   "afirmacao": "o que o uso custa e que riscos traz → as carreiras custam separações: Tsukasa vai a Paris e o grupo se espalha",
+   "fontes": [
+    {
+     "id": "wp-ichigo-100",
+     "titulo": "Strawberry 100% — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Ichigo_100%25"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "A Wikipedia diz que Tsukasa vai a Paris para ser patissière e que as carreiras (Paris, a faculdade de Aya, os filmes de Junpei) separam os personagens."
+  },
+  {
+   "franquia": "ichigo-100",
+   "modulo": "regras",
+   "id": "morte",
+   "afirmacao": "a morte é definitiva? há vida após a morte, ressurreição ou mundo dos mortos? → a fonte não descreve mortes",
+   "fontes": [
+    {
+     "id": "wp-ichigo-100",
+     "titulo": "Strawberry 100% — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Ichigo_100%25"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "A Wikipedia descreve uma comédia romântica escolar e não cita nenhuma morte."
+  },
+  {
+   "franquia": "air-gear",
+   "modulo": "eventos",
+   "id": "ev-ceu",
+   "afirmacao": "Sora, que juntou os códigos de outras Regalias, inclusive de 21 Gravity Children, toma a Regalia do Céu, vira Rei do Céu e sequestra Rika; a torre sobe a 35 mil metros",
+   "fontes": [
+    {
+     "id": "tvtropes-air-gear",
+     "titulo": "Air Gear — TV Tropes",
+     "url": "https://www.tvtropes.org/pmwiki/pmwiki.php/Manga/AirGear"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "O TV Tropes diz que Sora juntou os códigos que faltavam e a força de 21 Regalias roubadas de Gravity Children, usou a Regalia do Céu, sequestrou Rika e fez a Trophaeum Tower chegar a 35 mil metros."
+  },
+  {
+   "franquia": "air-gear",
+   "modulo": "eventos",
+   "id": "ev-kilik",
+   "afirmacao": "Kilik e Sora brigam pela Regalia do Céu, e o Sleeping Forest original se desfaz",
+   "fontes": [
+    {
+     "id": "tvtropes-air-gear",
+     "titulo": "Air Gear — TV Tropes",
+     "url": "https://www.tvtropes.org/pmwiki/pmwiki.php/Manga/AirGear"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "O TV Tropes diz que o antigo Sleeping Forest se desfez quando Kilik e Sora brigaram pela Regalia do Céu."
+  },
+  {
+   "franquia": "air-gear",
+   "modulo": "personagens",
+   "id": "utgarda",
+   "afirmacao": "Utgarda-Loki · vilão",
+   "fontes": [
+    {
+     "id": "tvtropes-air-gear",
+     "titulo": "Air Gear — TV Tropes",
+     "url": "https://www.tvtropes.org/pmwiki/pmwiki.php/Manga/AirGear"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "O TV Tropes cita Utgarda-Loki, da equipe Sleipnir, que carrega uma espada nas costas."
+  },
+  {
+   "franquia": "air-gear",
+   "modulo": "personagens",
+   "id": "freya",
+   "afirmacao": "Freya · vilã",
+   "fontes": [
+    {
+     "id": "tvtropes-air-gear",
+     "titulo": "Air Gear — TV Tropes",
+     "url": "https://www.tvtropes.org/pmwiki/pmwiki.php/Manga/AirGear"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "O TV Tropes cita Freya, da equipe Sleipnir, que tem um fã-clube de otakus e usa saltos de combate."
+  },
+  {
+   "franquia": "air-gear",
+   "modulo": "regras",
+   "id": "sobrenatural",
+   "afirmacao": "o sobrenatural (magia, poderes, energia especial) existe no mundo? em que forma? → não: tudo é tecnologia de Air Trek e engenharia genética, sem magia",
+   "fontes": [
+    {
+     "id": "wp-air-gear",
+     "titulo": "Air Gear — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Air_Gear"
+    },
+    {
+     "id": "tvtropes-air-gear",
+     "titulo": "Air Gear — TV Tropes",
+     "url": "https://www.tvtropes.org/pmwiki/pmwiki.php/Manga/AirGear"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "O TV Tropes diz que tudo o que acontece vem da tecnologia de A-T, com explicação 'científica', e que os Gravity Children são feitos por engenharia genética; a Wikipedia só descreve os Air Treks como invenção derivada de patins."
+  },
+  {
+   "franquia": "air-gear",
+   "modulo": "regras",
+   "id": "tecnologia",
+   "afirmacao": "o nível de tecnologia do mundo e como ela convive com o poder → alta: patins motorizados, Regalias e uma Regalia capaz de controlar máquinas",
+   "fontes": [
+    {
+     "id": "tvtropes-air-gear",
+     "titulo": "Air Gear — TV Tropes",
+     "url": "https://www.tvtropes.org/pmwiki/pmwiki.php/Manga/AirGear"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "O TV Tropes descreve os A-T como motores pequenos e eficientes nos calçados, Regalias, e uma Regalia capaz de controlar qualquer coisa com tecnologia A-T."
+  },
+  {
+   "franquia": "nanoha",
+   "modulo": "eventos",
+   "id": "ev-amigas",
+   "afirmacao": "Nanoha e Fate se unem contra Precia, que foge e some; as duas viram amigas",
+   "fontes": [
+    {
+     "id": "wp-nanoha",
+     "titulo": "Magical Girl Lyrical Nanoha — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Magical_Girl_Lyrical_Nanoha"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "A Wikipedia diz que Fate ajuda o TSAB e Nanoha a deter Precia, cujo paradeiro final fica desconhecido, e que as duas decidem ser amigas."
+  },
+  {
+   "franquia": "nanoha",
+   "modulo": "eventos",
+   "id": "ev-rf6",
+   "afirmacao": "dez anos depois, Hayate forma a Riot Force 6 com Nanoha, Fate e quatro recrutas: Subaru, Teana, Erio e Caro",
+   "fontes": [
+    {
+     "id": "wp-nanoha-franquia",
+     "titulo": "Magical Girl Lyrical Nanoha (series) — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Magical_Girl_Lyrical_Nanoha_(series)"
+    },
+    {
+     "id": "tvtropes-nanoha",
+     "titulo": "Magical Girl Lyrical Nanoha StrikerS e A's — TV Tropes",
+     "url": "https://tvtropes.org/pmwiki/pmwiki.php/Anime/NanohaStrikers"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "A Wikipedia diz que StrikerS se passa dez anos depois de A's e que Hayate forma a Riot Force 6 com Nanoha, Fate e quatro jovens magos; o TV Tropes dá os nomes dos Forwards: Subaru, Teana, Erio e Caro."
+  },
+  {
+   "franquia": "nanoha",
+   "modulo": "personagens",
+   "id": "lutecia",
+   "afirmacao": "Lutecia · neutra",
+   "fontes": [
+    {
+     "id": "tvtropes-nanoha",
+     "titulo": "Magical Girl Lyrical Nanoha StrikerS e A's — TV Tropes",
+     "url": "https://tvtropes.org/pmwiki/pmwiki.php/Anime/NanohaStrikers"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "O TV Tropes descreve Lutecia, que sequestra Vivio sob controle mental e procura uma Relic para trazer a mãe de volta; a página Vivio da Fandom não cita Lutecia."
+  },
+  {
+   "franquia": "nanoha",
+   "modulo": "personagens",
+   "id": "thoma",
+   "afirmacao": "Thoma Avenir · neutro",
+   "fontes": [
+    {
+     "id": "wp-nanoha-personagens",
+     "titulo": "List of Magical Girl Lyrical Nanoha characters — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_Magical_Girl_Lyrical_Nanoha_characters"
+    },
+    {
+     "id": "wp-nanoha-franquia",
+     "titulo": "Magical Girl Lyrical Nanoha (series) — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Magical_Girl_Lyrical_Nanoha_(series)"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "A Wikipedia apresenta Thoma Avenir como protagonista de Nanoha Force, um arqueólogo freelancer que resgata Lily Strosek."
+  },
+  {
+   "franquia": "nanoha",
+   "modulo": "regras",
+   "id": "limites",
+   "afirmacao": "o que o poder não pode fazer; fraquezas e regras que o contêm → o Bureau põe limitadores de poder em Nanoha, Fate e Hayate; a Saint's Cradle precisa de Vivio, clone da Rainha Santa, como chave",
+   "fontes": [
+    {
+     "id": "tvtropes-nanoha",
+     "titulo": "Magical Girl Lyrical Nanoha StrikerS e A's — TV Tropes",
+     "url": "https://tvtropes.org/pmwiki/pmwiki.php/Anime/NanohaStrikers"
+    },
+    {
+     "id": "fandom-nanoha",
+     "titulo": "Magical Girl Lyrical Nanoha Wiki (A's, Numbers, Vivio, Saint's Cradle, NachtWal, Quattro)",
+     "url": "https://nanoha.fandom.com/wiki/Vivio"
+    }
+   ],
+   "veredito": "parcial",
+   "nota": "O TV Tropes diz que Nanoha, Fate e Hayate (e os Devices dos Forwards e Lutecia) recebem limitadores, mas não fala de uma regra geral para capitães; as fontes dizem que Vivio, clone do último Sankt Kaiser, é necessária para ativar a Saint's Cradle, mas não dizem que só a linhagem pode ativá-la.",
+   "correcao": {
+    "acao": "corrigida",
+    "descricao": "resposta trocada: limitadores em Nanoha, Fate e Hayate; a Cradle precisa de Vivio como chave"
+   }
+  },
+  {
+   "franquia": "nanoha",
+   "modulo": "regras",
+   "id": "fonte-do-poder",
+   "afirmacao": "de onde vem o poder ou a habilidade especial → a magia dos magos, lançada por Devices, a magia belkana antiga e artefatos como as Jewel Seeds e o Livro das Trevas",
+   "fontes": [
+    {
+     "id": "wp-nanoha",
+     "titulo": "Magical Girl Lyrical Nanoha — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Magical_Girl_Lyrical_Nanoha"
+    },
+    {
+     "id": "wp-nanoha-franquia",
+     "titulo": "Magical Girl Lyrical Nanoha (series) — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Magical_Girl_Lyrical_Nanoha_(series)"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "As páginas da Wikipedia citam magia aprendida e usada com o Device inteligente Raising Heart, a magia de combate belkana antiga dos Wolkenritter, as Jewel Seeds e o Livro das Trevas."
+  },
+  {
+   "franquia": "witchblade",
+   "modulo": "eventos",
+   "id": "ev-volta",
+   "afirmacao": "seis anos depois, Masane volta a Tóquio com Rihoko, que acredita ser sua filha",
+   "fontes": [
+    {
+     "id": "wp-witchblade-2006",
+     "titulo": "Witchblade (2006 TV series) — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Witchblade_(2006_TV_series)"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "A Wikipedia diz que seis anos depois Masane volta a Tóquio com a criança, que ela acredita ser sua filha."
+  },
+  {
+   "franquia": "witchblade",
+   "modulo": "eventos",
+   "id": "ev-takayama-fica",
+   "afirmacao": "Rihoko sobrevive, e Takayama assume o papel de pai",
+   "fontes": [
+    {
+     "id": "wp-witchblade-2006",
+     "titulo": "Witchblade (2006 TV series) — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Witchblade_(2006_TV_series)"
+    },
+    {
+     "id": "tvtropes-witchblade-anime",
+     "titulo": "Witchblade (anime) — TV Tropes",
+     "url": "https://tvtropes.org/pmwiki/pmwiki.php/Anime/Witchblade"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "O TV Tropes diz que Masane morre protegendo Rihoko e que Takayama assume o papel de pai substituto; a Wikipedia só diz que ele é o pai biológico e aparece ao lado de Riko no fim."
+  },
+  {
+   "franquia": "witchblade",
+   "modulo": "personagens",
+   "id": "shiori",
+   "afirmacao": "Shiori Tsuzuki · neutra",
+   "fontes": [
+    {
+     "id": "wp-witchblade-2006",
+     "titulo": "Witchblade (2006 TV series) — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Witchblade_(2006_TV_series)"
+    },
+    {
+     "id": "tvtropes-witchblade-anime",
+     "titulo": "Witchblade (anime) — TV Tropes",
+     "url": "https://tvtropes.org/pmwiki/pmwiki.php/Anime/Witchblade"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "A Wikipedia diz que Shiori é uma Cloneblade que luta com Masane no começo; o TV Tropes não a chama de Cloneblade."
+  },
+  {
+   "franquia": "witchblade",
+   "modulo": "personagens",
+   "id": "asagi",
+   "afirmacao": "Asagi · neutra · Cloneblade",
+   "fontes": [
+    {
+     "id": "wp-witchblade-2006",
+     "titulo": "Witchblade (2006 TV series) — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Witchblade_(2006_TV_series)"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "A Wikipedia diz que Asagi é a única Cloneblade do anime que não luta."
+  },
+  {
+   "franquia": "witchblade",
+   "modulo": "regras",
+   "id": "tempo-e-dimensoes",
+   "afirmacao": "viagem no tempo, outros mundos, dimensões ou multiverso: existem e como funcionam → a fonte não descreve viagem no tempo nem outras dimensões",
+   "fontes": [
+    {
+     "id": "wp-witchblade-2006",
+     "titulo": "Witchblade (2006 TV series) — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Witchblade_(2006_TV_series)"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "A página do anime de 2006 não cita viagem no tempo nem outras dimensões."
+  },
+  {
+   "franquia": "witchblade",
+   "modulo": "regras",
+   "id": "divindades",
+   "afirmacao": "deuses ou seres superiores existem e intervêm? → a fonte não descreve deuses; a Witchblade nasce de duas forças, a Escuridão e o Angelus",
+   "fontes": [
+    {
+     "id": "wp-witchblade-quadrinho",
+     "titulo": "Witchblade — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Witchblade"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "A Wikipedia diz que a Witchblade é filha da Escuridão e do Angelus, forças primordiais, e só fala de um demônio 'quase divino', sem descrever deuses."
+  },
+  {
+   "franquia": "shokugeki-no-souma",
+   "modulo": "eventos",
+   "id": "ev-ikumi",
+   "afirmacao": "Soma vence Ikumi Mito num shokugeki",
+   "fontes": [
+    {
+     "id": "wp-food-wars-capitulos",
+     "titulo": "List of Food Wars!: Shokugeki no Soma chapters — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_Food_Wars!:_Shokugeki_no_Soma_chapters"
+    }
+   ],
+   "veredito": "parcial",
+   "nota": "A lista de capítulos diz que Soma aceita o shokugeki de Ikumi Mito e vence com um donburi de bife Chaliapin, mas não diz que era o primeiro shokugeki dele.",
+   "correcao": {
+    "acao": "corrigida",
+    "descricao": "tirado o \"primeiro\": Soma vence Ikumi num shokugeki"
+   }
+  },
+  {
+   "franquia": "shokugeki-no-souma",
+   "modulo": "eventos",
+   "id": "ev-blue",
+   "afirmacao": "Soma, Megumi e Takumi entram no BLUE, competição da Organização Mundial de Gastronomia de Mana Nakiri",
+   "fontes": [
+    {
+     "id": "wp-food-wars",
+     "titulo": "Food Wars!: Shokugeki no Soma — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Food_Wars!:_Shokugeki_no_Soma"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "A Wikipedia diz que Soma, Megumi e Takumi entram no BLUE, competição fechada a convidados da Organização Mundial de Gastronomia, comandada por Mana Nakiri."
+  },
+  {
+   "franquia": "shokugeki-no-souma",
+   "modulo": "personagens",
+   "id": "mea",
+   "afirmacao": "Mea Yanai · rival",
+   "fontes": [
+    {
+     "id": "wp-food-wars-personagens",
+     "titulo": "List of Food Wars!: Shokugeki no Soma characters — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_Food_Wars!:_Shokugeki_no_Soma_characters"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "A lista de personagens traz Mea Yanai, aluna do segundo ano ligada à Central, sem outra descrição."
+  },
+  {
+   "franquia": "shokugeki-no-souma",
+   "modulo": "personagens",
+   "id": "megumi",
+   "afirmacao": "Megumi Tadokoro · aliada",
+   "fontes": [
+    {
+     "id": "wp-food-wars",
+     "titulo": "Food Wars!: Shokugeki no Soma — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Food_Wars!:_Shokugeki_no_Soma"
+    },
+    {
+     "id": "wp-food-wars-personagens",
+     "titulo": "List of Food Wars!: Shokugeki no Soma characters — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_Food_Wars!:_Shokugeki_no_Soma_characters"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "As páginas descrevem Megumi Tadokoro como melhor amiga e colega de Soma, vizinha dele no dormitório Polaris, tímida e com medo de palco."
+  },
+  {
+   "franquia": "shokugeki-no-souma",
+   "modulo": "regras",
+   "id": "divindades",
+   "afirmacao": "deuses ou seres superiores existem e intervêm? → não há deuses; Erina tem a chamada Língua Divina",
+   "fontes": [
+    {
+     "id": "wp-food-wars-personagens",
+     "titulo": "List of Food Wars!: Shokugeki no Soma characters — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_Food_Wars!:_Shokugeki_no_Soma_characters"
+    }
+   ],
+   "veredito": "parcial",
+   "nota": "A lista de personagens não cita nenhum deus e fala da 'Língua Divina' de Erina, moldada pelo pai Azami, mas não a explica como um paladar raro.",
+   "correcao": {
+    "acao": "corrigida",
+    "descricao": "tirada a explicação da Língua Divina como paladar raro"
+   }
+  },
+  {
+   "franquia": "shokugeki-no-souma",
+   "modulo": "regras",
+   "id": "heranca",
+   "afirmacao": "se o poder passa de pais para filhos ou por linhagem → a família Nakiri comanda a academia; Asahi é filho biológico de Azami",
+   "fontes": [
+    {
+     "id": "wp-food-wars",
+     "titulo": "Food Wars!: Shokugeki no Soma — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Food_Wars!:_Shokugeki_no_Soma"
+    },
+    {
+     "id": "wp-food-wars-personagens",
+     "titulo": "List of Food Wars!: Shokugeki no Soma characters — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_Food_Wars!:_Shokugeki_no_Soma_characters"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "As fontes mostram Senzaemon Nakiri, patriarca da família, como diretor de Totsuki, seguido por Azami e depois por Erina, e dizem que Asahi é filho biológico de Azami e meio-irmão de Erina."
+  },
+  {
+   "franquia": "high-school-dxd",
+   "modulo": "eventos",
+   "id": "ev-kyoto",
+   "afirmacao": "a Facção dos Heróis ataca em Kyoto",
+   "fontes": [
+    {
+     "id": "wp-dxd-light-novels",
+     "titulo": "List of High School DxD light novels — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_High_School_DxD_light_novels"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "No volume 9 da lista de light novels há os capítulos 'Showdown in Kyoto! Gremory Family vs. Hero Faction!' e 'The Group of Heroes Has Arrived!'."
+  },
+  {
+   "franquia": "high-school-dxd",
+   "modulo": "eventos",
+   "id": "ev-diodora",
+   "afirmacao": "Shalba mata Diodora e manda Asia para a Fenda Dimensional; Issei mata Shalba, e Vali traz Asia de volta",
+   "fontes": [
+    {
+     "id": "wp-dxd-personagens",
+     "titulo": "List of High School DxD characters — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_High_School_DxD_characters"
+    },
+    {
+     "id": "wp-dxd-light-novels",
+     "titulo": "List of High School DxD light novels — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_High_School_DxD_light_novels"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "A lista de light novels diz que no volume 6 Shalba mata Diodora e joga Asia na Fenda Dimensional, Issei mata Shalba e Vali traz Asia de volta pela Fenda."
+  },
+  {
+   "franquia": "high-school-dxd",
+   "modulo": "personagens",
+   "id": "baraqiel",
+   "afirmacao": "Baraqiel · neutro",
+   "fontes": [
+    {
+     "id": "wp-dxd-personagens",
+     "titulo": "List of High School DxD characters — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_High_School_DxD_characters"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "A lista de personagens traz Baraqiel, líder dos anjos caídos, amigo de Azazel e pai de Akeno, que usa raios e trovões."
+  },
+  {
+   "franquia": "high-school-dxd",
+   "modulo": "personagens",
+   "id": "griselda",
+   "afirmacao": "Griselda Quarta · neutra",
+   "fontes": [
+    {
+     "id": "wp-dxd-personagens",
+     "titulo": "List of High School DxD characters — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_High_School_DxD_characters"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "A lista de personagens traz Griselda Quarta, anjo reencarnada, Rainha de Gabriel, mestra de espada de Xenovia e uma das cinco maiores exorcistas do Céu."
+  },
+  {
+   "franquia": "high-school-dxd",
+   "modulo": "regras",
+   "id": "tempo-e-dimensoes",
+   "afirmacao": "viagem no tempo, outros mundos, dimensões ou multiverso: existem e como funcionam → há o Submundo, o Céu e a Fenda Dimensional; a fonte não descreve viagem no tempo",
+   "fontes": [
+    {
+     "id": "wp-dxd-personagens",
+     "titulo": "List of High School DxD characters — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_High_School_DxD_characters"
+    },
+    {
+     "id": "wp-dxd-light-novels",
+     "titulo": "List of High School DxD light novels — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_High_School_DxD_light_novels"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "As páginas citam o Submundo, o Céu e a Fenda Dimensional e não falam de viagem no tempo (Gasper só congela o tempo)."
+  },
+  {
+   "franquia": "high-school-dxd",
+   "modulo": "regras",
+   "id": "custo",
+   "afirmacao": "o que o uso custa e que riscos traz → a fonte não descreve um custo formal; ser servo prende o demônio ao seu Rei",
+   "fontes": [
+    {
+     "id": "wp-dxd-personagens",
+     "titulo": "List of High School DxD characters — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_High_School_DxD_characters"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "A lista de personagens descreve um sistema feudal em que os servos têm peças de xadrez e quem se liberta do mestre vira demônio renegado e deve ser executado, e não cita custo formal dos poderes."
+  },
+  {
+   "franquia": "monster-musume",
+   "modulo": "eventos",
+   "id": "ev-miia",
+   "afirmacao": "Smith deixa Miia na casa de Kimihito por engano, e ele vira anfitrião",
+   "fontes": [
+    {
+     "id": "wp-monster-musume",
+     "titulo": "Monster Musume — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Monster_Musume"
+    },
+    {
+     "id": "tvtropes-monster-musume",
+     "titulo": "Monster Musume — TV Tropes (YMMV, Trivia)",
+     "url": "https://www.tvtropes.org/pmwiki/pmwiki.php/YMMV/MonsterMusume"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "A Wikipedia diz que a coordenadora Kuroko Smith entrega Miia na porta de Kimihito por engano e ele a deixa ficar; a página YMMV do TV Tropes não trata disso."
+  },
+  {
+   "franquia": "monster-musume",
+   "modulo": "eventos",
+   "id": "ev-rachnera",
+   "afirmacao": "depois de um caso com a MON, Smith transfere Rachnera para a casa de Kimihito",
+   "fontes": [
+    {
+     "id": "otaku-usa-monster-musume",
+     "titulo": "Monster Musume episodes — Otaku USA Magazine",
+     "url": "https://otakuusamagazine.com/?p=213976"
+    }
+   ],
+   "veredito": "nao-confirmada",
+   "nota": "A página do Fandom citada (capítulo/episódio 1, Lâmia) não fala de Rachnera ser transferida por Smith; ela só aparece no menu de navegação.",
+   "correcao": {
+    "acao": "fonte-trocada",
+    "descricao": "fonte trocada para a matéria da Otaku USA, que diz que Smith transfere Rachnera para a casa de Kimihito"
+   }
+  },
+  {
+   "franquia": "monster-musume",
+   "modulo": "personagens",
+   "id": "manako",
+   "afirmacao": "Manako · neutra · tiro",
+   "fontes": [
+    {
+     "id": "wp-monster-musume",
+     "titulo": "Monster Musume — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Monster_Musume"
+    },
+    {
+     "id": "wp-monster-musume-personagens",
+     "titulo": "List of Monster Musume characters — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_Monster_Musume_characters"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "As duas páginas da Wikipedia descrevem Manako como a franco-atiradora de longo alcance do esquadrão MON."
+  },
+  {
+   "franquia": "monster-musume",
+   "modulo": "personagens",
+   "id": "suu",
+   "afirmacao": "Suu · aliada",
+   "fontes": [
+    {
+     "id": "wp-monster-musume",
+     "titulo": "Monster Musume — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Monster_Musume"
+    },
+    {
+     "id": "wp-monster-musume-personagens",
+     "titulo": "List of Monster Musume characters — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_Monster_Musume_characters"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "A Wikipedia descreve Suu, a slime que mora na casa de Kimihito; Papi deu o nome a ela."
+  },
+  {
+   "franquia": "monster-musume",
+   "modulo": "regras",
+   "id": "especies",
+   "afirmacao": "que espécies ou povos inteligentes existem além dos humanos → humanos e muitas espécies liminais: lâmias, harpias, centauros, slimes, sereias, aracnes, dullahans, ogras e outras",
+   "fontes": [
+    {
+     "id": "wp-monster-musume",
+     "titulo": "Monster Musume — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Monster_Musume"
+    },
+    {
+     "id": "wp-monster-musume-personagens",
+     "titulo": "List of Monster Musume characters — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_Monster_Musume_characters"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "A lista de personagens da Wikipedia cita lâmias, harpias, centauros, slimes, sereias, aracnes, dullahans, ogras e muitas outras espécies."
+  },
+  {
+   "franquia": "monster-musume",
+   "modulo": "regras",
+   "id": "morte",
+   "afirmacao": "a morte é definitiva? há vida após a morte, ressurreição ou mundo dos mortos? → definitiva para os vivos; Zombina é uma morta que virou zumbi, e Lala, como dullahan, leva as almas dos mortos",
+   "fontes": [
+    {
+     "id": "wp-monster-musume-personagens",
+     "titulo": "List of Monster Musume characters — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_Monster_Musume_characters"
+    }
+   ],
+   "veredito": "parcial",
+   "nota": "A lista da Wikipedia diz que Zombina está morta mas virou zumbi, porém não traz uma regra geral sobre a morte e diz que Lala, como dullahan, toma a alma dos mortos (o que sugere algo após a morte); a página do Fandom nada diz.",
+   "correcao": {
+    "acao": "corrigida",
+    "descricao": "resposta trocada: Zombina é uma morta que virou zumbi e Lala leva as almas dos mortos"
+   }
+  },
+  {
+   "franquia": "monogatari",
+   "modulo": "eventos",
+   "id": "ev-nadeko-cobra",
+   "afirmacao": "Nadeko, amiga das irmãs de Koyomi, é afetada por uma aberração ligada a uma cobra",
+   "fontes": [
+    {
+     "id": "wp-monogatari",
+     "titulo": "Monogatari (series) — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Monogatari_(series)"
+    }
+   ],
+   "veredito": "parcial",
+   "nota": "A Wikipedia diz que Nadeko Sengoku é amiga das irmãs de Koyomi e que o chapéu e a jaqueta dela simbolizam uma cobra, mas não descreve uma maldição de cobra nem Koyomi a ajudando.",
+   "correcao": {
+    "acao": "corrigida",
+    "descricao": "texto reduzido ao que a fonte diz: Nadeko é afetada por uma aberração ligada a uma cobra"
+   }
+  },
+  {
+   "franquia": "monogatari",
+   "modulo": "eventos",
+   "id": "ev-escuridao",
+   "afirmacao": "uma escuridão misteriosa persegue Koyomi e Mayoi, e parte do passado de Shinobu vem à tona",
+   "fontes": [
+    {
+     "id": "tvtropes-monogatari",
+     "titulo": "Monogatari Series — TV Tropes / Tropedia",
+     "url": "https://tropedia.fandom.com/wiki/Monogatari_Series"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "O Tropedia diz que em Onimonogatari uma escuridão enigmática persegue Araragi e Mayoi e que a história revela parte do passado de Shinobu."
+  },
+  {
+   "franquia": "monogatari",
+   "modulo": "personagens",
+   "id": "shishirui",
+   "afirmacao": "Seishirou Shishirui · neutro",
+   "fontes": [
+    {
+     "id": "fandom-monogatari",
+     "titulo": "Koyomi Araragi — Monogatari Wiki",
+     "url": "https://bakemonogatari.fandom.com/wiki/File:Hanekawa_fam.png"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "A página do wiki (sobre Koyomi, embora a URL seja de um arquivo) cita Seishirou Shishirui como o primeiro servo de Shinobu, que volta em Shinobu Mail."
+  },
+  {
+   "franquia": "monogatari",
+   "modulo": "personagens",
+   "id": "meme",
+   "afirmacao": "Meme Oshino · mentor · conhecimento de aberrações",
+   "fontes": [
+    {
+     "id": "wp-monogatari-personagens",
+     "titulo": "List of Monogatari characters — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_Monogatari_characters"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "A Wikipedia chama Meme Oshino de especialista em aberrações que resolve os problemas de Koyomi e de outros mediante pagamento."
+  },
+  {
+   "franquia": "monogatari",
+   "modulo": "regras",
+   "id": "tempo-e-dimensoes",
+   "afirmacao": "viagem no tempo, outros mundos, dimensões ou multiverso: existem e como funcionam → em Kabukimonogatari Shinobu leva Koyomi de volta no tempo; Owarimonogatari tem o episódio \"Mayoi Hell\"",
+   "fontes": [
+    {
+     "id": "wp-monogatari-romances",
+     "titulo": "List of Monogatari novels — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_Monogatari_novels"
+    },
+    {
+     "id": "tvtropes-monogatari",
+     "titulo": "Monogatari Series — TV Tropes / Tropedia",
+     "url": "https://tropedia.fandom.com/wiki/Monogatari_Series"
+    }
+   ],
+   "veredito": "parcial",
+   "nota": "O Tropedia confirma que em Kabukimonogatari Shinobu leva Araragi de volta no tempo; o Inferno só aparece no título de episódio 'Mayoi Hell' (Owarimonogatari) da lista de romances, sem descrição.",
+   "correcao": {
+    "acao": "corrigida",
+    "descricao": "resposta trocada: viagem no tempo em Kabukimonogatari; o Inferno fica só como título de episódio"
+   }
+  },
+  {
+   "franquia": "monogatari",
+   "modulo": "regras",
+   "id": "limites",
+   "afirmacao": "o que o poder não pode fazer; fraquezas e regras que o contêm → os traços de vampiro de Koyomi vêm do vínculo com Shinobu, que se alimenta do sangue dele; a fonte não fixa outros limites gerais",
+   "fontes": [
+    {
+     "id": "wp-monogatari-personagens",
+     "titulo": "List of Monogatari characters — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_Monogatari_characters"
+    }
+   ],
+   "veredito": "parcial",
+   "nota": "A Wikipedia diz que os efeitos vampíricos de Koyomi vêm do vínculo com Shinobu e que ela se alimenta do sangue dele, mas não diz que o vampirismo dele depende do sangue que ela bebe.",
+   "correcao": {
+    "acao": "corrigida",
+    "descricao": "resposta trocada: os traços de vampiro vêm do vínculo com Shinobu, que se alimenta do sangue dele"
+   }
+  },
+  {
+   "franquia": "hajimete-no-gal",
+   "modulo": "eventos",
+   "id": "ev-festival",
+   "afirmacao": "no festival cultural, a turma de Junichi e Yukana monta um café",
+   "fontes": [
+    {
+     "id": "wp-hajimete-no-gal",
+     "titulo": "My First Girlfriend Is a Gal — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/My_First_Girlfriend_Is_a_Gal"
+    },
+    {
+     "id": "mal-hajimete-no-gal",
+     "titulo": "Hajimete no Gal — MyAnimeList",
+     "url": "https://myanimelist.net/anime/34403"
+    }
+   ],
+   "veredito": "nao-confirmada",
+   "nota": "O MyAnimeList citado só lista uma OVA chamada 'Hajimete no Bunkasai' e não fala do café da turma nem de sucesso (é a Wikipedia, não citada aqui, que menciona o cosplay café).",
+   "correcao": {
+    "acao": "fonte-trocada",
+    "descricao": "a Wikipedia entrou como fonte; o texto ficou só no café da turma, sem o sucesso"
+   }
+  },
+  {
+   "franquia": "hajimete-no-gal",
+   "modulo": "eventos",
+   "id": "ev-karaoke",
+   "afirmacao": "os dois vão ao karaokê, e Ranko os vê de longe",
+   "fontes": [
+    {
+     "id": "wp-hajimete-no-gal",
+     "titulo": "My First Girlfriend Is a Gal — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/My_First_Girlfriend_Is_a_Gal"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "A Wikipedia diz que no episódio 2 Yukana convida Junichi para o karaokê e Ranko os vê de longe quando saem."
+  },
+  {
+   "franquia": "hajimete-no-gal",
+   "modulo": "personagens",
+   "id": "junichi",
+   "afirmacao": "Junichi Hashiba · protagonista",
+   "fontes": [
+    {
+     "id": "wp-hajimete-no-gal",
+     "titulo": "My First Girlfriend Is a Gal — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/My_First_Girlfriend_Is_a_Gal"
+    },
+    {
+     "id": "mal-hajimete-no-gal",
+     "titulo": "Hajimete no Gal — MyAnimeList",
+     "url": "https://myanimelist.net/anime/34403"
+    },
+    {
+     "id": "ann-hajimete-no-gal",
+     "titulo": "Hajimete no Gal (manga) — Anime News Network",
+     "url": "https://www.animenewsnetwork.com/encyclopedia/manga.php?id=19016"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "Wikipedia, MyAnimeList e ANN põem Junichi Hashiba como personagem central/principal da história."
+  },
+  {
+   "franquia": "hajimete-no-gal",
+   "modulo": "personagens",
+   "id": "nene",
+   "afirmacao": "Nene Fujinoki · neutra",
+   "fontes": [
+    {
+     "id": "wp-hajimete-no-gal",
+     "titulo": "My First Girlfriend Is a Gal — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/My_First_Girlfriend_Is_a_Gal"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "A Wikipedia descreve Nene Fujinoki como amiga de infância de Junichi, obcecada por ele."
+  },
+  {
+   "franquia": "hajimete-no-gal",
+   "modulo": "regras",
+   "id": "tempo-e-dimensoes",
+   "afirmacao": "viagem no tempo, outros mundos, dimensões ou multiverso: existem e como funcionam → não há viagem no tempo nem outras dimensões",
+   "fontes": [
+    {
+     "id": "wp-hajimete-no-gal",
+     "titulo": "My First Girlfriend Is a Gal — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/My_First_Girlfriend_Is_a_Gal"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "A Wikipedia classifica a obra como comédia romântica/harém/slice of life realista, sem viagem no tempo nem outras dimensões."
+  },
+  {
+   "franquia": "hajimete-no-gal",
+   "modulo": "regras",
+   "id": "limites",
+   "afirmacao": "o que o poder não pode fazer; fraquezas e regras que o contêm → não se aplica: não há poderes",
+   "fontes": [
+    {
+     "id": "wp-hajimete-no-gal",
+     "titulo": "My First Girlfriend Is a Gal — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/My_First_Girlfriend_Is_a_Gal"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "A Wikipedia descreve uma comédia romântica realista sem nenhum poder sobrenatural."
+  },
+  {
+   "franquia": "sora-no-otoshimono",
+   "modulo": "eventos",
+   "id": "ev-astraea",
+   "afirmacao": "Astraea é mandada para matar Tomoki e falha",
+   "fontes": [
+    {
+     "id": "wp-sora-episodios",
+     "titulo": "List of Heaven's Lost Property episodes — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_Heaven%27s_Lost_Property_episodes"
+    },
+    {
+     "id": "fandom-sora-no-otoshimono",
+     "titulo": "Sora No Otoshimono Wiki (Chaos, Minos)",
+     "url": "https://soranootoshimono.fandom.com/wiki/Chaos"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "A lista de episódios diz que a missão de Astraea era eliminar Tomoki e que ela falha várias vezes; o wiki do Fandom cita o fracasso dela em matá-lo."
+  },
+  {
+   "franquia": "sora-no-otoshimono",
+   "modulo": "eventos",
+   "id": "ev-hiyori",
+   "afirmacao": "no filme de 2011, Hiyori, que se revela angeloide, morre no fim; no mangá isso não acontece",
+   "fontes": [
+    {
+     "id": "tvtropes-sora-no-otoshimono",
+     "titulo": "Sora no Otoshimono — TV Tropes",
+     "url": "https://tvtropes.org/pmwiki/pmwiki.php/Manga/SoraNoOtoshimono"
+    },
+    {
+     "id": "wp-sora-filmes",
+     "titulo": "Heaven's Lost Property (filmes de 2011 e 2014) — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Heaven%27s_Lost_Property_Final_%E2%80%93_The_Movie:_Eternally_My_Master"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "O TV Tropes diz que Hiyori é transformada em angeloide e que, diferente do mangá, ela morre no fim de The Angeloid of Clockwork (embora outra entrada diga que no mangá o avatar dela morre); a página da Wikipedia é do filme de 2014 e não trata disso."
+  },
+  {
+   "franquia": "sora-no-otoshimono",
+   "modulo": "personagens",
+   "id": "harpias",
+   "afirmacao": "as Harpias · vilã",
+   "fontes": [
+    {
+     "id": "tvtropes-sora-no-otoshimono",
+     "titulo": "Sora no Otoshimono — TV Tropes",
+     "url": "https://tvtropes.org/pmwiki/pmwiki.php/Manga/SoraNoOtoshimono"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "O TV Tropes cita as Harpias como adversárias de quem salvam Nymph, mas registra que depois elas fazem amizade com o grupo principal."
+  },
+  {
+   "franquia": "sora-no-otoshimono",
+   "modulo": "personagens",
+   "id": "nymph",
+   "afirmacao": "Nymph · aliada · invasão eletrônica",
+   "fontes": [
+    {
+     "id": "wp-sora-no-otoshimono",
+     "titulo": "Heaven's Lost Property — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Heaven%27s_Lost_Property"
+    },
+    {
+     "id": "fandom-sora-no-otoshimono",
+     "titulo": "Sora No Otoshimono Wiki (Chaos, Minos)",
+     "url": "https://soranootoshimono.fandom.com/wiki/Chaos"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "A Wikipedia diz que Nymph invade sistemas de computador e outras angeloides, e o Fandom a chama de hacker excepcional."
+  },
+  {
+   "franquia": "sora-no-otoshimono",
+   "modulo": "regras",
+   "id": "fonte-do-poder",
+   "afirmacao": "de onde vem o poder ou a habilidade especial → a tecnologia de Synapse que constrói os angeloides; Ikaros tem o modo Rainha de Urano",
+   "fontes": [
+    {
+     "id": "wp-sora-no-otoshimono",
+     "titulo": "Heaven's Lost Property — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Heaven%27s_Lost_Property"
+    },
+    {
+     "id": "fandom-sora-no-otoshimono",
+     "titulo": "Sora No Otoshimono Wiki (Chaos, Minos)",
+     "url": "https://soranootoshimono.fandom.com/wiki/Chaos"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "A Wikipedia diz que as angeloides são ginoides de Synapse criadas por Daedalus e que Ikaros tem o modo Rainha de Urano, que controla o Sistema Urano."
+  },
+  {
+   "franquia": "sora-no-otoshimono",
+   "modulo": "regras",
+   "id": "divindades",
+   "afirmacao": "deuses ou seres superiores existem e intervêm? → a fonte não fala de deuses; Minos, o Homem de Synapse, cria e comanda angeloides",
+   "fontes": [
+    {
+     "id": "fandom-sora-no-otoshimono",
+     "titulo": "Sora No Otoshimono Wiki (Chaos, Minos)",
+     "url": "https://soranootoshimono.fandom.com/wiki/Chaos"
+    }
+   ],
+   "veredito": "nao-confirmada",
+   "nota": "A página do Fandom sobre Chaos chama Minos de 'o Homem de Synapse', criador e ex-mestre de Chaos, mas nunca de deus.",
+   "correcao": {
+    "acao": "corrigida",
+    "descricao": "Minos deixou de ser chamado de deus, também no traço do personagem: é o Homem de Synapse"
+   }
+  },
+  {
+   "franquia": "plunderer",
+   "modulo": "eventos",
+   "id": "ev-tokikaze",
+   "afirmacao": "Tokikaze rouba Ballots e invade Alcia, depois recua e trabalha pela paz",
+   "fontes": [
+    {
+     "id": "anibase-plunderer",
+     "titulo": "Plunderer — Anibase",
+     "url": "https://anibase.net/en/anime/1D2al/Plunderer"
+    }
+   ],
+   "veredito": "fonte-inacessivel",
+   "nota": "A página do Anibase não abriu (erro do site) nem pela versão em francês achada pela busca.",
+   "correcao": {
+    "acao": "reconferida",
+    "descricao": "o Anibase não abriu para o revisor; o texto veio do trecho da página mostrado na busca, e o evento passou a ser marcado como incerto"
+   }
+  },
+  {
+   "franquia": "plunderer",
+   "modulo": "eventos",
+   "id": "ev-linden",
+   "afirmacao": "em Linden, Jail, Lynn e Pele acham a cidade aniquilada por algo desconhecido",
+   "fontes": [
+    {
+     "id": "wp-plunderer-episodios",
+     "titulo": "List of Plunderer episodes — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_Plunderer_episodes"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "A lista de episódios diz que Jail, Lynn e Pele chegam a Linden completamente destruída, sem sobreviventes, e um soldado culpa um demônio do Abismo, o que Jail não aceita."
+  },
+  {
+   "franquia": "plunderer",
+   "modulo": "personagens",
+   "id": "taketora",
+   "afirmacao": "Taketora Doan · antagonista",
+   "fontes": [
+    {
+     "id": "anibase-plunderer",
+     "titulo": "Plunderer — Anibase",
+     "url": "https://anibase.net/en/anime/1D2al/Plunderer"
+    }
+   ],
+   "veredito": "fonte-inacessivel",
+   "nota": "A página do Anibase não abriu (erro do site) nem pela versão em francês achada pela busca.",
+   "correcao": {
+    "acao": "reconferida",
+    "descricao": "o Anibase não abriu para o revisor; o texto veio do trecho da página mostrado na busca (general das Forças Especiais, sob Schmelman)"
+   }
+  },
+  {
+   "franquia": "plunderer",
+   "modulo": "personagens",
+   "id": "schmelman",
+   "afirmacao": "Schmelman Bach · vilão",
+   "fontes": [
+    {
+     "id": "anibase-plunderer",
+     "titulo": "Plunderer — Anibase",
+     "url": "https://anibase.net/en/anime/1D2al/Plunderer"
+    }
+   ],
+   "veredito": "fonte-inacessivel",
+   "nota": "A página do Anibase não abriu (erro do site) nem pela versão em francês achada pela busca.",
+   "correcao": {
+    "acao": "reconferida",
+    "descricao": "o Anibase não abriu para o revisor; o nome veio do trecho da ficha de Taketora mostrado na busca"
+   }
+  },
+  {
+   "franquia": "plunderer",
+   "modulo": "regras",
+   "id": "heranca",
+   "afirmacao": "se o poder passa de pais para filhos ou por linhagem → não há herança de Count registrada",
+   "fontes": [
+    {
+     "id": "wp-plunderer",
+     "titulo": "Plunderer (manga) — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Plunderer_(manga)"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "A Wikipedia não diz que o Count passa de pais para filhos; o de Hina vem da distância que ela andou, e só o Ballot foi confiado a ela pela mãe."
+  },
+  {
+   "franquia": "plunderer",
+   "modulo": "regras",
+   "id": "aquisicao",
+   "afirmacao": "como alguém obtém o poder (nasce com ele, treina, ganha, rouba, faz contrato, usa um aparelho) → cada Count registra um aspecto da vida e sobe ou desce conforme o que mede, como quilômetros andados",
+   "fontes": [
+    {
+     "id": "wp-plunderer",
+     "titulo": "Plunderer (manga) — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Plunderer_(manga)"
+    }
+   ],
+   "veredito": "parcial",
+   "nota": "A Wikipedia diz que cada Count registra um aspecto da vida e muda conforme o que mede (ex.: rejeições, quilômetros andados), mas não fala de duelos para tomar o Count do outro; o Anibase não abriu.",
+   "correcao": {
+    "acao": "corrigida",
+    "descricao": "tirados os duelos; a resposta fica no que a Wikipedia diz sobre o Count"
+   }
+  },
+  {
+   "franquia": "golden-boy",
+   "modulo": "eventos",
+   "id": "ev-estudio",
+   "afirmacao": "Kintaro trabalha num estúdio de animação em crise de prazo",
+   "fontes": [
+    {
+     "id": "tvtropes-golden-boy",
+     "titulo": "Golden Boy — TV Tropes",
+     "url": "https://www.tvtropes.org/pmwiki/pmwiki.php/Manga/GoldenBoy"
+    },
+    {
+     "id": "ann-golden-boy",
+     "titulo": "Golden Boy (OAV) — Anime News Network",
+     "url": "https://www.animenewsnetwork.com/encyclopedia/anime.php?id=373"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "O TV Tropes diz que no último episódio as garotas ajudam Chie e o estúdio de animação dela a cumprir um prazo; a Wikipedia acrescenta que Kintaro trabalha lá como faz-tudo."
+  },
+  {
+   "franquia": "golden-boy",
+   "modulo": "eventos",
+   "id": "ev-noriko",
+   "afirmacao": "Kintaro passa pelo restaurante de Noriko",
+   "fontes": [
+    {
+     "id": "wp-golden-boy",
+     "titulo": "Golden Boy (manga) — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Golden_Boy_(manga)"
+    },
+    {
+     "id": "ann-golden-boy",
+     "titulo": "Golden Boy (OAV) — Anime News Network",
+     "url": "https://www.animenewsnetwork.com/encyclopedia/anime.php?id=373"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "A Wikipedia diz que no episódio 3 Kintaro ajuda num restaurante de udon cujo dono é o pai de Noriko; o ANN lista Noriko e o restaurante de udon."
+  },
+  {
+   "franquia": "golden-boy",
+   "modulo": "personagens",
+   "id": "kintaro",
+   "afirmacao": "Kintaro Oe · protagonista · aprender rápido",
+   "fontes": [
+    {
+     "id": "wp-golden-boy",
+     "titulo": "Golden Boy (manga) — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Golden_Boy_(manga)"
+    },
+    {
+     "id": "ann-golden-boy",
+     "titulo": "Golden Boy (OAV) — Anime News Network",
+     "url": "https://www.animenewsnetwork.com/encyclopedia/anime.php?id=373"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "A Wikipedia diz que Kintaro Oe aprende cada ofício nos bicos que pega e reutiliza essas habilidades; o ANN o chama de gênio."
+  },
+  {
+   "franquia": "golden-boy",
+   "modulo": "personagens",
+   "id": "chie",
+   "afirmacao": "Chie · neutra",
+   "fontes": [
+    {
+     "id": "ann-golden-boy",
+     "titulo": "Golden Boy (OAV) — Anime News Network",
+     "url": "https://www.animenewsnetwork.com/encyclopedia/anime.php?id=373"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "O ANN lista a personagem Chie no elenco (episódio 6), sem descrever o papel dela."
+  },
+  {
+   "franquia": "golden-boy",
+   "modulo": "regras",
+   "id": "heranca",
+   "afirmacao": "se o poder passa de pais para filhos ou por linhagem → não há herança",
+   "fontes": [
+    {
+     "id": "wp-golden-boy",
+     "titulo": "Golden Boy (manga) — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Golden_Boy_(manga)"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "A Wikipedia descreve uma comédia erótica realista, sem poderes nem nada que se herde."
+  },
+  {
+   "franquia": "golden-boy",
+   "modulo": "regras",
+   "id": "custo",
+   "afirmacao": "o que o uso custa e que riscos traz → não há poderes, logo não há custo",
+   "fontes": [
+    {
+     "id": "wp-golden-boy",
+     "titulo": "Golden Boy (manga) — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Golden_Boy_(manga)"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "A Wikipedia descreve uma comédia erótica realista, sem nenhum poder sobrenatural."
+  },
+  {
+   "franquia": "keijo",
+   "modulo": "eventos",
+   "id": "ev-segunda",
+   "afirmacao": "na segunda corrida, Kazane copia os golpes de quem toca, mas o Leste vence com Sanae quase caindo na água",
+   "fontes": [
+    {
+     "id": "wp-keijo",
+     "titulo": "Keijo (manga) — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Keijo_(manga)"
+    }
+   ],
+   "veredito": "parcial",
+   "nota": "A Wikipedia confirma a Segunda Guerra Leste-Oeste, que Kazane copia golpes de quem toca e que o Leste vence com Sanae Hououin quase caindo na água, mas não descreve Kazane, Usagi e Non lutando por Setouchi (Usagi só aparece no episódio 8).",
+   "correcao": {
+    "acao": "corrigida",
+    "descricao": "tiradas Usagi e Non; Kazane copia golpes e o Leste vence com Sanae quase caindo na água"
+   }
+  },
+  {
+   "franquia": "keijo",
+   "modulo": "eventos",
+   "id": "ev-pro",
+   "afirmacao": "na primeira corrida como profissional, Nozomi cai nos primeiros segundos",
+   "fontes": [
+    {
+     "id": "tvtropes-keijo",
+     "titulo": "Keijo — TV Tropes",
+     "url": "https://tvtropes.org/pmwiki/pmwiki.php/Anime/Keijo"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "O TV Tropes diz que a primeira corrida de Nozomi como profissional termina com ela fora nos primeiros segundos."
+  },
+  {
+   "franquia": "keijo",
+   "modulo": "personagens",
+   "id": "non",
+   "afirmacao": "Non Toyoguchi · aliada · defesa",
+   "fontes": [
+    {
+     "id": "wp-keijo",
+     "titulo": "Keijo (manga) — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Keijo_(manga)"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "A Wikipedia diz que Non Toyoguchi tem o corpo mais macio, absorvendo ataques e devolvendo-os (defesa), além de ser desastrada e distraída."
+  },
+  {
+   "franquia": "keijo",
+   "modulo": "personagens",
+   "id": "usagi",
+   "afirmacao": "Usagi Tsukishita · neutra",
+   "fontes": [
+    {
+     "id": "wp-keijo",
+     "titulo": "Keijo (manga) — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Keijo_(manga)"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "A Wikipedia cita Usagi Tsukishita como adversária derrotada por Nozomi no episódio 8."
+  },
+  {
+   "franquia": "keijo",
+   "modulo": "regras",
+   "id": "especies",
+   "afirmacao": "que espécies ou povos inteligentes existem além dos humanos → só humanos, sem outras espécies",
+   "fontes": [
+    {
+     "id": "wp-keijo",
+     "titulo": "Keijo (manga) — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Keijo_(manga)"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "A Wikipedia descreve uma realidade alternativa no Japão onde o keijo vira moda, sem espécies não humanas."
+  },
+  {
+   "franquia": "keijo",
+   "modulo": "regras",
+   "id": "custo",
+   "afirmacao": "o que o uso custa e que riscos traz → golpes como o Canhão de Vácuo são perigosos; Nagisa, que já o usou, conhece o risco",
+   "fontes": [
+    {
+     "id": "wp-keijo",
+     "titulo": "Keijo (manga) — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Keijo_(manga)"
+    }
+   ],
+   "veredito": "parcial",
+   "nota": "A Wikipedia diz que o Vacuum Butt Cannon é perigoso, mas quem conhece os perigos é Nagisa (que já o usou), não Miku, descrita só como professora do Oeste.",
+   "correcao": {
+    "acao": "corrigida",
+    "descricao": "quem conhece o perigo do golpe é Nagisa, não Miku; o traço de Miku e o evento do golpe também foram corrigidos"
+   }
+  },
+  {
+   "franquia": "hundred",
+   "modulo": "eventos",
+   "id": "ev-cabo",
+   "afirmacao": "depois que Sakura entra em Little Garden, Claire e Emilia disputam Hayato com ela",
+   "fontes": [
+    {
+     "id": "tvtropes-hundred",
+     "titulo": "Hundred — TV Tropes",
+     "url": "https://www.tvtropes.org/pmwiki/pmwiki.php/Literature/Hundred"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "O TV Tropes descreve Claire e Emilia disputando Hayato com Sakura (tropo Lover Tug of War e incômodo quando ele a chama pelo primeiro nome)."
+  },
+  {
+   "franquia": "hundred",
+   "modulo": "eventos",
+   "id": "ev-vice",
+   "afirmacao": "Hayato vira vice-presidente do conselho, dividido entre Emilia e Claire",
+   "fontes": [
+    {
+     "id": "anibase-hundred",
+     "titulo": "Hundred — Anibase (obra e Hayato Kisaragi)",
+     "url": "https://anibase.net/en/character/4dKVa/Hayato-Kisaragi"
+    }
+   ],
+   "veredito": "fonte-inacessivel",
+   "nota": "A página do Anibase retornou erro em todas as tentativas, inclusive pelos links da busca.",
+   "correcao": {
+    "acao": "reconferida",
+    "descricao": "o Anibase não abriu para o revisor; o texto veio do trecho da página mostrado na busca, e o evento passou a ser marcado como incerto"
+   }
+  },
+  {
+   "franquia": "hundred",
+   "modulo": "personagens",
+   "id": "vitaly",
+   "afirmacao": "Vitaly Tynyanov · antagonista",
+   "fontes": [
+    {
+     "id": "wp-hundred",
+     "titulo": "Hundred (novel series) — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Hundred_(novel_series)"
+    },
+    {
+     "id": "anibase-hundred",
+     "titulo": "Hundred — Anibase (obra e Hayato Kisaragi)",
+     "url": "https://anibase.net/en/character/4dKVa/Hayato-Kisaragi"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "A Wikipedia chama Vitaly Tynyanov de uma das principais antagonistas, que criou monstros tipo Savage para atacar Little Garden (Anibase inacessível)."
+  },
+  {
+   "franquia": "hundred",
+   "modulo": "personagens",
+   "id": "miharu",
+   "afirmacao": "Miharu Kashiwagi · aliada",
+   "fontes": [
+    {
+     "id": "anibase-hundred",
+     "titulo": "Hundred — Anibase (obra e Hayato Kisaragi)",
+     "url": "https://anibase.net/en/character/4dKVa/Hayato-Kisaragi"
+    }
+   ],
+   "veredito": "fonte-inacessivel",
+   "nota": "A única fonte citada (Anibase) retornou erro em todas as tentativas.",
+   "correcao": {
+    "acao": "reconferida",
+    "descricao": "o Anibase não abriu para o revisor; o nome veio do trecho da ficha mostrado na busca"
+   }
+  },
+  {
+   "franquia": "hundred",
+   "modulo": "regras",
+   "id": "tecnologia",
+   "afirmacao": "o nível de tecnologia do mundo e como ela convive com o poder → alta: navios-cidade e armas Hundred",
+   "fontes": [
+    {
+     "id": "wp-hundred",
+     "titulo": "Hundred (novel series) — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Hundred_(novel_series)"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "A Wikipedia descreve Little Garden como uma cidade-navio acadêmica e os Hundred como armas que mudam de forma, únicas capazes de enfrentar os Savages."
+  },
+  {
+   "franquia": "hundred",
+   "modulo": "regras",
+   "id": "tempo-e-dimensoes",
+   "afirmacao": "viagem no tempo, outros mundos, dimensões ou multiverso: existem e como funcionam → não há viagem no tempo registrada",
+   "fontes": [
+    {
+     "id": "wp-hundred",
+     "titulo": "Hundred (novel series) — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Hundred_(novel_series)"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "A Wikipedia situa a história na Terra e não menciona viagem no tempo nem outros mundos."
+  },
+  {
+   "franquia": "maken-ki",
+   "modulo": "eventos",
+   "id": "ev-blood",
+   "afirmacao": "Takeru aprende a controlar o Blood Pointer com treino",
+   "fontes": [
+    {
+     "id": "anibase-maken-ki",
+     "titulo": "Takeru Ooyama — Anibase",
+     "url": "https://anibase.net/en/history/1q87v/character"
+    }
+   ],
+   "veredito": "fonte-inacessivel",
+   "nota": "A página do Anibase (e a versão alternativa achada por busca) retornou erro em todas as tentativas.",
+   "correcao": {
+    "acao": "reconferida",
+    "descricao": "o Anibase não abriu para o revisor; o texto veio do trecho da página mostrado na busca, e o evento passou a ser marcado como incerto"
+   }
+  },
+  {
+   "franquia": "maken-ki",
+   "modulo": "eventos",
+   "id": "ev-verao",
+   "afirmacao": "depois que a Venus sai de Tenbi, os Kamigari possuem pessoas e criam monstros para atacar o clube no treino de verão",
+   "fontes": [
+    {
+     "id": "wp-maken-ki",
+     "titulo": "Maken-ki! — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Maken-ki!"
+    }
+   ],
+   "veredito": "parcial",
+   "nota": "A Wikipedia diz que, após Venus deixar Tenbi, são os Kamigari que possuem pessoas e criam monstros para atacar o Maken-ki no treino de verão, não a própria Venus.",
+   "correcao": {
+    "acao": "corrigida",
+    "descricao": "quem possui pessoas e cria monstros são os Kamigari, não a Venus"
+   }
+  },
+  {
+   "franquia": "maken-ki",
+   "modulo": "personagens",
+   "id": "haruko",
+   "afirmacao": "Haruko Amaya · aliada · Murakumo",
+   "fontes": [
+    {
+     "id": "wp-maken-ki",
+     "titulo": "Maken-ki! — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Maken-ki!"
+    },
+    {
+     "id": "anibase-maken-ki",
+     "titulo": "Takeru Ooyama — Anibase",
+     "url": "https://anibase.net/en/history/1q87v/character"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "A Wikipedia diz que o Maken de Haruko Amaya é Murakumo, espada suspeita de ser um dos Oito Maken Lendários (Anibase inacessível)."
+  },
+  {
+   "franquia": "maken-ki",
+   "modulo": "personagens",
+   "id": "himegami",
+   "afirmacao": "Himegami · neutra · Element",
+   "fontes": [
+    {
+     "id": "wp-maken-ki",
+     "titulo": "Maken-ki! — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Maken-ki!"
+    },
+    {
+     "id": "tvtropes-maken-ki",
+     "titulo": "Maken-Ki — TV Tropes (personagens, agentes, análise)",
+     "url": "https://tvtropes.org/pmwiki/pmwiki.php/Characters/MakenKiOthers"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "A Wikipedia diz que Kodama Himegami usa seu Element para manifestar uma encarnação de si mesma; o TV Tropes liga Himegami aos Oito Maken originais."
+  },
+  {
+   "franquia": "maken-ki",
+   "modulo": "regras",
+   "id": "heranca",
+   "afirmacao": "se o poder passa de pais para filhos ou por linhagem → o Blood Pointer passa pela linhagem de Yabiko até Takeru",
+   "fontes": [
+    {
+     "id": "tvtropes-maken-ki",
+     "titulo": "Maken-Ki — TV Tropes (personagens, agentes, análise)",
+     "url": "https://tvtropes.org/pmwiki/pmwiki.php/Characters/MakenKiOthers"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "O TV Tropes diz que o Blood Pointer parece ser traço herdado dos descendentes de Yabiko e identifica Takeru como descendente dele."
+  },
+  {
+   "franquia": "maken-ki",
+   "modulo": "regras",
+   "id": "tempo-e-dimensoes",
+   "afirmacao": "viagem no tempo, outros mundos, dimensões ou multiverso: existem e como funcionam → não há viagem no tempo registrada",
+   "fontes": [
+    {
+     "id": "wp-maken-ki",
+     "titulo": "Maken-ki! — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Maken-ki!"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "A Wikipedia não menciona viagem no tempo, embora cite poderes que abrem portais para outras dimensões."
+  },
+  {
+   "franquia": "love-hina",
+   "modulo": "eventos",
+   "id": "ev-kanako",
+   "afirmacao": "Keitaro volta no ano seguinte e encontra a irmã Kanako no Hinata; a Wikipedia diz que Kanako tinha expulsado as moradoras, e a página de Keitaro na wiki fala de um golpe das moradoras contra ela",
+   "fontes": [
+    {
+     "id": "wp-love-hina-personagens",
+     "titulo": "List of Love Hina characters — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_Love_Hina_characters"
+    },
+    {
+     "id": "fandom-love-hina-keitaro",
+     "titulo": "Keitaro Urashima — Love Hina Wiki",
+     "url": "https://lovehina.fandom.com/wiki/Keitaro_Urashima"
+    }
+   ],
+   "veredito": "nao-confirmada",
+   "nota": "A página da Love Hina Wiki não menciona Kanako nem golpe das moradoras; a lista da Wikipedia diz, ao contrário, que Kanako expulsou as moradoras da pensão.",
+   "correcao": {
+    "acao": "corrigida",
+    "descricao": "as fontes discordam: o evento ficou incerto e diz o que a Wikipedia e a wiki de Keitaro afirmam"
+   }
+  },
+  {
+   "franquia": "love-hina",
+   "modulo": "eventos",
+   "id": "ev-contrato",
+   "afirmacao": "as moradoras tentam usar um contrato da avó Hina para se casar com Keitaro",
+   "fontes": [
+    {
+     "id": "fandom-love-hina-haruka",
+     "titulo": "Haruka Urashima — Love Hina Wiki",
+     "url": "https://lovehina.fandom.com/wiki/Haruka_Urashima"
+    }
+   ],
+   "veredito": "nao-confirmada",
+   "nota": "A Love Hina Wiki não menciona contrato da avó Hina; só diz que Hina volta e revela que Naru é a garota da promessa.",
+   "correcao": {
+    "acao": "fonte-trocada",
+    "descricao": "fonte trocada para a página de Haruka na Love Hina Wiki, que fala do contrato da avó Hina"
+   }
+  },
+  {
+   "franquia": "love-hina",
+   "modulo": "personagens",
+   "id": "haruka",
+   "afirmacao": "Haruka Urashima · neutra",
+   "fontes": [
+    {
+     "id": "wp-love-hina-personagens",
+     "titulo": "List of Love Hina characters — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_Love_Hina_characters"
+    },
+    {
+     "id": "fandom-love-hina",
+     "titulo": "Love Hina Wiki (obra, Keitaro, Haruka, Mutsumi)",
+     "url": "https://lovehina.fandom.com/wiki/Love_Hina"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "A lista da Wikipedia descreve Haruka Urashima, prima de Keitaro chamada de 'tia', que administra a casa de chá Hinata."
+  },
+  {
+   "franquia": "love-hina",
+   "modulo": "personagens",
+   "id": "su",
+   "afirmacao": "Kaolla Su · aliada",
+   "fontes": [
+    {
+     "id": "wp-love-hina-personagens",
+     "titulo": "List of Love Hina characters — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_Love_Hina_characters"
+    },
+    {
+     "id": "wp-love-hina",
+     "titulo": "Love Hina — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Love_Hina"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "A lista da Wikipedia descreve Kaolla Su, princesa de Molmol de 13 anos, hiperativa e moradora do quarto 301."
+  },
+  {
+   "franquia": "love-hina",
+   "modulo": "regras",
+   "id": "custo",
+   "afirmacao": "o que o uso custa e que riscos traz → não há poderes, logo não há custo",
+   "fontes": [
+    {
+     "id": "wp-love-hina",
+     "titulo": "Love Hina — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Love_Hina"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "A Wikipedia descreve uma história realista (vestibular, pensionato, viagem a Kyoto) sem magia ou poderes."
+  },
+  {
+   "franquia": "love-hina",
+   "modulo": "regras",
+   "id": "heranca",
+   "afirmacao": "se o poder passa de pais para filhos ou por linhagem → o pensionato Hinata passa da avó para Keitaro, que vira o gerente",
+   "fontes": [
+    {
+     "id": "fandom-love-hina-keitaro",
+     "titulo": "Keitaro Urashima — Love Hina Wiki",
+     "url": "https://lovehina.fandom.com/wiki/Keitaro_Urashima"
+    }
+   ],
+   "veredito": "nao-confirmada",
+   "nota": "A página citada da Love Hina Wiki não menciona a passagem do pensionato da avó para Keitaro (isso aparece na Wikipedia, não na fonte citada).",
+   "correcao": {
+    "acao": "fonte-trocada",
+    "descricao": "fonte trocada para a página de Keitaro na Love Hina Wiki (o fax da avó e o cargo de gerente)"
+   }
+  },
+  {
+   "franquia": "kampfer",
+   "modulo": "eventos",
+   "id": "ev-kaede-moderador",
+   "afirmacao": "Kaede empunha katana e pistola contra a coalizão de Vermelhas e Azuis; as Brancas seguem as ordens dela",
+   "fontes": [
+    {
+     "id": "wp-kampfer",
+     "titulo": "Kämpfer — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/K%C3%A4mpfer"
+    }
+   ],
+   "veredito": "parcial",
+   "nota": "A Wikipedia diz que Kaede usa katana e Beretta 93R contra a coalizão de Kämpfer Vermelhos e Azuis e que as Brancas seguem ordens dela, mas não diz que ela está sem bracelete.",
+   "correcao": {
+    "acao": "corrigida",
+    "descricao": "tirado o \"sem bracelete\""
+   }
+  },
+  {
+   "franquia": "kampfer",
+   "modulo": "eventos",
+   "id": "ev-final-ln",
+   "afirmacao": "no último volume das novels, Natsuru fica com Akane, segundo uma versão antiga da Wikipedia; a atual só diz que Akane passa a gostar dele",
+   "fontes": [
+    {
+     "id": "wp-kampfer",
+     "titulo": "Kämpfer — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/K%C3%A4mpfer"
+    }
+   ],
+   "veredito": "nao-confirmada",
+   "nota": "A Wikipedia não fala do último volume das novels; só diz que Akane passa a gostar de Natsuru.",
+   "correcao": {
+    "acao": "corrigida",
+    "descricao": "evento marcado como incerto; o texto diz que só uma versão antiga da Wikipedia traz o final com Akane"
+   }
+  },
+  {
+   "franquia": "kampfer",
+   "modulo": "personagens",
+   "id": "usagi",
+   "afirmacao": "Seppuku Kuro Usagi · mensageiro",
+   "fontes": [
+    {
+     "id": "wp-kampfer",
+     "titulo": "Kämpfer — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/K%C3%A4mpfer"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "A Wikipedia descreve Seppuku Kuro Usagi como o Mensageiro de Akane, um coelho empalado, sarcástico e boca-suja."
+  },
+  {
+   "franquia": "kampfer",
+   "modulo": "personagens",
+   "id": "rika",
+   "afirmacao": "Rika Ueda · neutra",
+   "fontes": [
+    {
+     "id": "wp-kampfer",
+     "titulo": "Kämpfer — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/K%C3%A4mpfer"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "A Wikipedia descreve Rika Ueda como Kämpfer Branca de escola média que usa kusarigama."
+  },
+  {
+   "franquia": "kampfer",
+   "modulo": "regras",
+   "id": "divindades",
+   "afirmacao": "deuses ou seres superiores existem e intervêm? → não há deuses registrados; o leão mensageiro revela o motivo das lutas",
+   "fontes": [
+    {
+     "id": "wp-kampfer",
+     "titulo": "Kämpfer — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/K%C3%A4mpfer"
+    }
+   ],
+   "veredito": "parcial",
+   "nota": "A Wikipedia não menciona deuses, mas também não cita nenhum 'Moderador'; só diz que o leão Burnt Alive revela o motivo das batalhas.",
+   "correcao": {
+    "acao": "corrigida",
+    "descricao": "tirado o Moderador da resposta; o leão mensageiro revela o motivo das lutas"
+   }
+  },
+  {
+   "franquia": "kampfer",
+   "modulo": "regras",
+   "id": "heranca",
+   "afirmacao": "se o poder passa de pais para filhos ou por linhagem → não há herança",
+   "fontes": [
+    {
+     "id": "wp-kampfer",
+     "titulo": "Kämpfer — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/K%C3%A4mpfer"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "A Wikipedia diz que os poderes vêm de bonecos/Mensageiros e Braceletes de Juramento, sem herança por linhagem."
+  },
+  {
+   "franquia": "killing-bites",
+   "modulo": "eventos",
+   "id": "ev-kido",
+   "afirmacao": "Kido empala Taiga e Ichinosuke, e Yoko declara vitória do Mitsukado",
+   "fontes": [
+    {
+     "id": "thetvdb-killing-bites-ep9",
+     "titulo": "Killing Bites episódio 9 — TheTVDB",
+     "url": "https://thetvdb.com/series/killing-bites/episodes/6516627"
+    }
+   ],
+   "veredito": "nao-confirmada",
+   "nota": "A página do TheTVDB só traz dados gerais da série e elenco, sem resumo de episódio nem menção a Kido.",
+   "correcao": {
+    "acao": "fonte-trocada",
+    "descricao": "fonte trocada para a página do episódio no TheTVDB, que descreve Kido empalando Taiga e Ichinosuke"
+   }
+  },
+  {
+   "franquia": "killing-bites",
+   "modulo": "eventos",
+   "id": "ev-ui",
+   "afirmacao": "no anime, Hitomi, Yuuya e Ichinosuke recrutam Ui; no mangá ela já é da equipe Ishida",
+   "fontes": [
+    {
+     "id": "tvtropes-killing-bites",
+     "titulo": "Killing Bites — TV Tropes",
+     "url": "https://tvtropes.org/pmwiki/pmwiki.php/Manga/KillingBites"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "O TV Tropes diz que no anime Ui é recrutada por Hitomi, Yuuya e Ichinosuke, enquanto no mangá ela já está na equipe Ishida."
+  },
+  {
+   "franquia": "killing-bites",
+   "modulo": "personagens",
+   "id": "hitomi",
+   "afirmacao": "Hitomi Uzaki · protagonista · ratel (texugo-do-mel)",
+   "fontes": [
+    {
+     "id": "wp-killing-bites",
+     "titulo": "Killing Bites — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Killing_Bites"
+    },
+    {
+     "id": "tvtropes-killing-bites",
+     "titulo": "Killing Bites — TV Tropes",
+     "url": "https://tvtropes.org/pmwiki/pmwiki.php/Manga/KillingBites"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "A Wikipedia e o TV Tropes descrevem Hitomi Uzaki como híbrida de ratel (texugo-do-mel), destemida."
+  },
+  {
+   "franquia": "killing-bites",
+   "modulo": "personagens",
+   "id": "eruza",
+   "afirmacao": "Eruza Nakanishi · rival · guepardo",
+   "fontes": [
+    {
+     "id": "wp-killing-bites",
+     "titulo": "Killing Bites — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Killing_Bites"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "A Wikipedia descreve Eruza Nakanishi como híbrida de guepardo especializada em velocidade."
+  },
+  {
+   "franquia": "killing-bites",
+   "modulo": "regras",
+   "id": "divindades",
+   "afirmacao": "deuses ou seres superiores existem e intervêm? → não há deuses",
+   "fontes": [
+    {
+     "id": "wp-killing-bites",
+     "titulo": "Killing Bites — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Killing_Bites"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "A Wikipedia descreve um mundo moderno com híbridos de DNA animal, sem deuses ou seres sobrenaturais."
+  },
+  {
+   "franquia": "killing-bites",
+   "modulo": "regras",
+   "id": "tecnologia",
+   "afirmacao": "o nível de tecnologia do mundo e como ela convive com o poder → a do Japão de hoje, mais engenharia genética secreta",
+   "fontes": [
+    {
+     "id": "wp-killing-bites",
+     "titulo": "Killing Bites — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Killing_Bites"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "A Wikipedia descreve o Japão moderno com zaibatsus e híbridos geneticamente modificados (Brutes) em lutas secretas."
+  },
+  {
+   "franquia": "tenjou-tenge",
+   "modulo": "eventos",
+   "id": "ev-mitsuomi",
+   "afirmacao": "Mitsuomi, irmão de Masataka e presidente do conselho, entra na luta",
+   "fontes": [
+    {
+     "id": "wp-tenjou-tenge-episodios",
+     "titulo": "List of Tenjho Tenge episodes — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_Tenjho_Tenge_episodes"
+    },
+    {
+     "id": "ann-tenjou-tenge",
+     "titulo": "Tenjo Tenge Full Contact Edition GN 4 — Anime News Network",
+     "url": "https://www.animenewsnetwork.com/review/tenjo-tenge-full-contact-edition/gn-4"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "A Wikipedia (ep. 8) diz que Mitsuomi Takayanagi, presidente do Conselho Executivo e irmão mais velho de Masataka, chega à cena; a ANN confirma o parentesco."
+  },
+  {
+   "franquia": "tenjou-tenge",
+   "modulo": "eventos",
+   "id": "ev-noivado",
+   "afirmacao": "Souichiro cai na sala do Juken Club, e Aya decide que vai se casar com ele",
+   "fontes": [
+    {
+     "id": "tvtropes-tenjou-tenge",
+     "titulo": "Tenjho Tenge — TV Tropes",
+     "url": "https://tvtropes.org/pmwiki/pmwiki.php/Manga/TenjhoTenge"
+    },
+    {
+     "id": "wp-tenjou-tenge-episodios",
+     "titulo": "List of Tenjho Tenge episodes — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_Tenjho_Tenge_episodes"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "A Wikipedia (ep. 1) diz que Souichiro cai pelo telhado do Juken Club, vê Aya no banho e ela o beija e pede em casamento; o TV Tropes cita o casamento arranjado."
+  },
+  {
+   "franquia": "tenjou-tenge",
+   "modulo": "personagens",
+   "id": "kagesada",
+   "afirmacao": "Kagesada Sugano · neutro",
+   "fontes": [
+    {
+     "id": "wp-tenjou-tenge-personagens",
+     "titulo": "List of Tenjho Tenge characters — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_Tenjho_Tenge_characters"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "A Wikipedia lista Kagesada Sugano como membro original do Juken Club que foi obrigado por Maya a entrar."
+  },
+  {
+   "franquia": "tenjou-tenge",
+   "modulo": "personagens",
+   "id": "ryuuzaki",
+   "afirmacao": "Tsutomu Ryuuzaki · rival",
+   "fontes": [
+    {
+     "id": "wp-tenjou-tenge-episodios",
+     "titulo": "List of Tenjho Tenge episodes — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_Tenjho_Tenge_episodes"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "A Wikipedia (eps. 2-3) apresenta Tsutomu Ryuuzaki, do Conselho Executivo, que feriu Chiaki e ameaça os garotos de expulsão."
+  },
+  {
+   "franquia": "tenjou-tenge",
+   "modulo": "regras",
+   "id": "tempo-e-dimensoes",
+   "afirmacao": "viagem no tempo, outros mundos, dimensões ou multiverso: existem e como funcionam → não há viagem no tempo; há longas lembranças do passado",
+   "fontes": [
+    {
+     "id": "ann-tenjou-tenge",
+     "titulo": "Tenjo Tenge Full Contact Edition GN 4 — Anime News Network",
+     "url": "https://www.animenewsnetwork.com/review/tenjo-tenge-full-contact-edition/gn-4"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "A resenha da ANN descreve um longo arco de flashback de Shin Natsume e não menciona viagem no tempo."
+  },
+  {
+   "franquia": "tenjou-tenge",
+   "modulo": "regras",
+   "id": "fonte-do-poder",
+   "afirmacao": "de onde vem o poder ou a habilidade especial → o ki, as artes marciais e, para alguns Natsume, os Olhos de Dragão",
+   "fontes": [
+    {
+     "id": "wp-tenjou-tenge-personagens",
+     "titulo": "List of Tenjho Tenge characters — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_Tenjho_Tenge_characters"
+    },
+    {
+     "id": "tvtropes-tenjou-tenge",
+     "titulo": "Tenjho Tenge — TV Tropes",
+     "url": "https://tvtropes.org/pmwiki/pmwiki.php/Manga/TenjhoTenge"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "O TV Tropes cita o ki, as artes marciais da Academia Toudou e o Olho de Dragão de Aya; a Wikipedia diz que Aya e Shin têm os olhos de dragão."
+  },
+  {
+   "franquia": "hyakka-ryouran",
+   "modulo": "eventos",
+   "id": "ev-selo",
+   "afirmacao": "Yukimura e Matabei vêm selar Jubei, mas não encontram mal nela",
+   "fontes": [
+    {
+     "id": "wp-hyakka-episodios",
+     "titulo": "List of Hyakka Ryōran Samurai Girls episodes — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_Hyakka_Ry%C5%8Dran_Samurai_Girls_episodes"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "A Wikipedia (ep. 3) diz que Yukimura e Matabei vieram selar Jubei com o selo contra o mal, mas não encontraram mal nela."
+  },
+  {
+   "franquia": "hyakka-ryouran",
+   "modulo": "eventos",
+   "id": "ev-after",
+   "afirmacao": "na OVA Samurai After, as garotas voltam à vida cotidiana",
+   "fontes": [
+    {
+     "id": "anibase-hyakka-ryouran",
+     "titulo": "Hyakka Ryouran e Samurai After — Anibase",
+     "url": "https://anibase.net/en/anime/lyBk5/Hyakka-Ryouran-Samurai-After"
+    }
+   ],
+   "veredito": "fonte-inacessivel",
+   "nota": "A página do Anibase não abriu em nenhuma tentativa (nem a versão em espanhol que a busca retornou).",
+   "correcao": {
+    "acao": "reconferida",
+    "descricao": "o Anibase não abriu para o revisor; o texto veio do trecho da página mostrado na busca, e o evento passou a ser marcado como incerto"
+   }
+  },
+  {
+   "franquia": "hyakka-ryouran",
+   "modulo": "personagens",
+   "id": "keiji",
+   "afirmacao": "Keiji · vilã",
+   "fontes": [
+    {
+     "id": "tvtropes-samurai-girls",
+     "titulo": "Samurai Girls — TV Tropes (obra e personagens)",
+     "url": "https://www.tvtropes.org/pmwiki/pmwiki.php/Literature/SamuraiGirls"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "O TV Tropes cita Keiji Maeda como Dark Action Girl e mentora trapaceira que se disfarça de Kanetsugu."
+  },
+  {
+   "franquia": "hyakka-ryouran",
+   "modulo": "personagens",
+   "id": "yoshihiko",
+   "afirmacao": "Yoshihiko Tokugawa · neutro",
+   "fontes": [
+    {
+     "id": "tvtropes-samurai-girls",
+     "titulo": "Samurai Girls — TV Tropes (obra e personagens)",
+     "url": "https://www.tvtropes.org/pmwiki/pmwiki.php/Literature/SamuraiGirls"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "O TV Tropes descreve Yoshihiko, irmão mais velho de Sen Tokugawa, como chefe cruel e extremista bem-intencionado que foi o Big Bad até a revelação de Amakusa."
+  },
+  {
+   "franquia": "hyakka-ryouran",
+   "modulo": "regras",
+   "id": "especies",
+   "afirmacao": "que espécies ou povos inteligentes existem além dos humanos → humanos; as Mestres Samurai são guerreiras humanas ligadas a figuras históricas, e Sasuke é uma macaca que vira humana",
+   "fontes": [
+    {
+     "id": "wp-hyakka-ryouran",
+     "titulo": "Hyakka Ryōran — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Hyakka_Ry%C5%8Dran"
+    },
+    {
+     "id": "tvtropes-samurai-girls",
+     "titulo": "Samurai Girls — TV Tropes (obra e personagens)",
+     "url": "https://www.tvtropes.org/pmwiki/pmwiki.php/Literature/SamuraiGirls"
+    }
+   ],
+   "veredito": "parcial",
+   "nota": "A Wikipedia descreve as Mestres Samurai como guerreiras humanas descendentes de figuras históricas, não como outra espécie, e menciona também Sasuke, uma macaca que vira humana.",
+   "correcao": {
+    "acao": "corrigida",
+    "descricao": "resposta trocada: as Mestres Samurai são humanas; Sasuke é uma macaca que vira humana"
+   }
+  },
+  {
+   "franquia": "hyakka-ryouran",
+   "modulo": "regras",
+   "id": "morte",
+   "afirmacao": "a morte é definitiva? há vida após a morte, ressurreição ou mundo dos mortos? → a fonte não define regra geral; Jubei se sacrifica explodindo com Gisen, e na versão em disco ela volta à Terra",
+   "fontes": [
+    {
+     "id": "tvtropes-samurai-girls",
+     "titulo": "Samurai Girls — TV Tropes (obra e personagens)",
+     "url": "https://www.tvtropes.org/pmwiki/pmwiki.php/Literature/SamuraiGirls"
+    }
+   ],
+   "veredito": "parcial",
+   "nota": "O TV Tropes confirma o sacrifício heroico de Jubei ao explodir com Gisen, mas diz que na versão Blu-ray/DVD ela volta à Terra, e não define uma regra geral sobre a morte.",
+   "correcao": {
+    "acao": "corrigida",
+    "descricao": "resposta completada: na versão em disco Jubei volta à Terra"
+   }
+  },
+  {
+   "franquia": "ikkitousen",
+   "modulo": "eventos",
+   "id": "ev-totaku-posse",
+   "afirmacao": "no anime, Totaku chega a possuir Hakufu e a magatama dela fica vermelha, segundo uma versão antiga da Wikipedia; a atual só cita um arco de Toutaku",
+   "fontes": [
+    {
+     "id": "wp-ikkitousen",
+     "titulo": "Ikki Tousen — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Ikki_Tousen"
+    }
+   ],
+   "veredito": "nao-confirmada",
+   "nota": "A Wikipedia não diz que Totaku possui Hakufu nem troca sua magatama; só cita um 'arco de Toutaku' do mangá.",
+   "correcao": {
+    "acao": "corrigida",
+    "descricao": "evento marcado como incerto; o texto diz que só uma versão antiga da Wikipedia fala da possessão"
+   }
+  },
+  {
+   "franquia": "ikkitousen",
+   "modulo": "eventos",
+   "id": "ev-saji",
+   "afirmacao": "para tomar Nanyo, Saji manda Kannei matar Enjutsu; Hakufu enfrenta Ryomou",
+   "fontes": [
+    {
+     "id": "wp-ikkitousen-personagens",
+     "titulo": "List of Ikki Tousen characters — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_Ikki_Tousen_characters"
+    }
+   ],
+   "veredito": "parcial",
+   "nota": "A Wikipedia diz que, no anime, Saji manda Kannei matar Enjutsu para tomar Nanyo, e sugere que Ryomou perdeu para Hakufu, mas não mostra Hakufu enfrentando Kannei.",
+   "correcao": {
+    "acao": "corrigida",
+    "descricao": "texto trocado: Saji manda Kannei matar Enjutsu; Hakufu enfrenta Ryomou"
+   }
+  },
+  {
+   "franquia": "ikkitousen",
+   "modulo": "personagens",
+   "id": "kanu",
+   "afirmacao": "Unchou Kan'u · aliada",
+   "fontes": [
+    {
+     "id": "tvtropes-ikkitousen",
+     "titulo": "Ikkitousen — TV Tropes",
+     "url": "https://tvtropes.org/pmwiki/pmwiki.php/Anime/Ikkitousen"
+    },
+    {
+     "id": "fandom-ikkitousen",
+     "titulo": "Ikkitousen Wiki (Hakufu Sonsaku, Sonken)",
+     "url": "https://ikkitousen.fandom.com/wiki/Hakufu_Sonsaku"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "O TV Tropes e a wiki Fandom citam Unchou Kan'u, de Seito, que salva Ryuubi e luta contra Hakufu."
+  },
+  {
+   "franquia": "ikkitousen",
+   "modulo": "personagens",
+   "id": "bachou",
+   "afirmacao": "Bachou Mouki · rival",
+   "fontes": [
+    {
+     "id": "wp-ikkitousen",
+     "titulo": "Ikki Tousen — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Ikki_Tousen"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "A Wikipedia cita Bachou Mouki (voz de Aya Endo) no tema de encerramento de Xtreme Xecutor."
+  },
+  {
+   "franquia": "ikkitousen",
+   "modulo": "regras",
+   "id": "limites",
+   "afirmacao": "o que o poder não pode fazer; fraquezas e regras que o contêm → as magatamas guardam a essência e o destino dos guerreiros antigos; a fonte não fixa outros limites",
+   "fontes": [
+    {
+     "id": "wp-ikkitousen",
+     "titulo": "Ikki Tousen — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Ikki_Tousen"
+    }
+   ],
+   "veredito": "parcial",
+   "nota": "A Wikipedia diz que as magatamas guardam a essência e os destinos dos guerreiros, mas não diz que o destino se repete salvo se o lutador o romper.",
+   "correcao": {
+    "acao": "corrigida",
+    "descricao": "tirada a repetição obrigatória do destino"
+   }
+  },
+  {
+   "franquia": "ikkitousen",
+   "modulo": "regras",
+   "id": "heranca",
+   "afirmacao": "se o poder passa de pais para filhos ou por linhagem → Hakufu descende de Sun Ce; a fonte não diz como as magatamas passam de mão",
+   "fontes": [
+    {
+     "id": "wp-ikkitousen",
+     "titulo": "Ikki Tousen — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Ikki_Tousen"
+    }
+   ],
+   "veredito": "parcial",
+   "nota": "A Wikipedia diz que Hakufu é descendente de Sun Ce, mas não diz que as magatamas passam para os descendentes.",
+   "correcao": {
+    "acao": "corrigida",
+    "descricao": "tirada a passagem das magatamas a descendentes"
+   }
+  },
+  {
+   "franquia": "eiyuu-kyoushitsu",
+   "modulo": "eventos",
+   "id": "ev-espada",
+   "afirmacao": "Arnest herda a espada amaldiçoada da casa Flaming, que muda a cor do cabelo de quem a usa",
+   "fontes": [
+    {
+     "id": "fandom-eiyuu-kyoushitsu",
+     "titulo": "Eiyuu Kyoushitsu Wiki",
+     "url": "https://eiyuu-kyoushitsu.fandom.com/wiki/File:Heckert_GNU.svg"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "A wiki Fandom diz que a espada passa pela Casa Flaming e que sua maldição às vezes deixa o cabelo do portador vermelho (vermelhão, no caso de Arnest)."
+  },
+  {
+   "franquia": "eiyuu-kyoushitsu",
+   "modulo": "eventos",
+   "id": "ev-poder",
+   "afirmacao": "Blade mostra um poder que rivaliza com o de Arnest",
+   "fontes": [
+    {
+     "id": "ann-eiyuu-kyoushitsu",
+     "titulo": "Classroom For Heroes (light novel) — Anime News Network",
+     "url": "https://www.animenewsnetwork.com/encyclopedia/manga.php?id=24761"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "A sinopse da ANN diz que Blade, o novo aluno, rivaliza com o poder de Arnest."
+  },
+  {
+   "franquia": "eiyuu-kyoushitsu",
+   "modulo": "personagens",
+   "id": "gilgamesh",
+   "afirmacao": "Rei Gilgamesh · neutro",
+   "fontes": [
+    {
+     "id": "wp-eiyuu-kyoushitsu",
+     "titulo": "Classroom for Heroes — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Classroom_for_Heroes"
+    },
+    {
+     "id": "ann-eiyuu-kyoushitsu",
+     "titulo": "Classroom For Heroes (light novel) — Anime News Network",
+     "url": "https://www.animenewsnetwork.com/encyclopedia/manga.php?id=24761"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "A Wikipedia lista o Rei Gilgamesh Soulmaker no elenco do anime (a ANN não o menciona)."
+  },
+  {
+   "franquia": "eiyuu-kyoushitsu",
+   "modulo": "personagens",
+   "id": "dione",
+   "afirmacao": "Dione · neutra",
+   "fontes": [
+    {
+     "id": "apple-tv-eiyuu-kyoushitsu",
+     "titulo": "Classroom for Heroes — Apple TV",
+     "url": "https://tv.apple.com/ca/show/hero-classroom/umc.cmc.2yfxy4qy52u9q615sqoat2egi"
+    }
+   ],
+   "veredito": "nao-confirmada",
+   "nota": "A Wikipedia não menciona nenhuma Dione: ela não está no elenco nem nas personagens.",
+   "correcao": {
+    "acao": "fonte-trocada",
+    "descricao": "fonte trocada para a página do Apple TV, cuja sinopse do episódio cita Dione, antiga companheira de Blade"
+   }
+  },
+  {
+   "franquia": "eiyuu-kyoushitsu",
+   "modulo": "regras",
+   "id": "sobrenatural",
+   "afirmacao": "o sobrenatural (magia, poderes, energia especial) existe no mundo? em que forma? → sim: há um Lorde Demônio, demônios e heróis de poder enorme",
+   "fontes": [
+    {
+     "id": "wp-eiyuu-kyoushitsu",
+     "titulo": "Classroom for Heroes — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Classroom_for_Heroes"
+    }
+   ],
+   "veredito": "parcial",
+   "nota": "A Wikipedia cita um herói que derrotou um lorde demônio e heróis em treinamento, mas não menciona magia diretamente.",
+   "correcao": {
+    "acao": "corrigida",
+    "descricao": "tirada a magia, que a fonte não cita"
+   }
+  },
+  {
+   "franquia": "eiyuu-kyoushitsu",
+   "modulo": "regras",
+   "id": "quem-pode",
+   "afirmacao": "quem pode usar e quem não pode → a academia aceita os alunos com mais potencial para ser herói",
+   "fontes": [
+    {
+     "id": "ann-eiyuu-kyoushitsu",
+     "titulo": "Classroom For Heroes (light novel) — Anime News Network",
+     "url": "https://www.animenewsnetwork.com/encyclopedia/manga.php?id=24761"
+    }
+   ],
+   "veredito": "parcial",
+   "nota": "A ANN diz só que a academia treina futuros heróis e aceita os de maior potencial; não diz quem pode ou não usar poderes.",
+   "correcao": {
+    "acao": "corrigida",
+    "descricao": "resposta reduzida ao critério de entrada da academia"
+   }
+  },
+  {
+   "franquia": "kekkon-yubiwa-monogatari",
+   "modulo": "eventos",
+   "id": "ev-partida",
+   "afirmacao": "Hime volta ao seu mundo para se casar, e Satou invade o casamento",
+   "fontes": [
+    {
+     "id": "anibase-kekkon-yubiwa",
+     "titulo": "Tales of Wedding Rings — Anibase",
+     "url": "https://anibase.net/en/anime/4dXA4/Tales-of-Wedding-Rings"
+    },
+    {
+     "id": "wp-kekkon-yubiwa",
+     "titulo": "Tales of Wedding Rings — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Tales_of_Wedding_Rings"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "A Wikipedia diz que Satou segue Hime por um portal até Arnalus e interrompe o casamento dela com o príncipe Marse (o Anibase não abriu)."
+  },
+  {
+   "franquia": "kekkon-yubiwa-monogatari",
+   "modulo": "eventos",
+   "id": "ev-fuga",
+   "afirmacao": "Satou foge com Alabaster, Hime e Marse; Alabaster revela que ele precisa casar com mais quatro princesas",
+   "fontes": [
+    {
+     "id": "wp-kekkon-yubiwa",
+     "titulo": "Tales of Wedding Rings — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Tales_of_Wedding_Rings"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "A Wikipedia diz que Satou foge com Alabaster, Hime e Marse e que Alabaster revela que ele precisa de mais quatro anéis, ou seja, casar com mais quatro princesas."
+  },
+  {
+   "franquia": "kekkon-yubiwa-monogatari",
+   "modulo": "personagens",
+   "id": "rei-primeiro",
+   "afirmacao": "o primeiro Rei dos Anéis · neutro",
+   "fontes": [
+    {
+     "id": "wp-kekkon-yubiwa",
+     "titulo": "Tales of Wedding Rings — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Tales_of_Wedding_Rings"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "A Wikipedia cita o primeiro Rei dos Anéis, que selou o Rei do Abismo há gerações."
+  },
+  {
+   "franquia": "kekkon-yubiwa-monogatari",
+   "modulo": "personagens",
+   "id": "rei-abismo",
+   "afirmacao": "o Rei do Abismo · vilão",
+   "fontes": [
+    {
+     "id": "wp-kekkon-yubiwa",
+     "titulo": "Tales of Wedding Rings — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Tales_of_Wedding_Rings"
+    },
+    {
+     "id": "anibase-kekkon-yubiwa",
+     "titulo": "Tales of Wedding Rings — Anibase",
+     "url": "https://anibase.net/en/anime/4dXA4/Tales-of-Wedding-Rings"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "A Wikipédia descreve o Abyss King (Rei do Abismo) como o antagonista selado pelo primeiro Ring King, revivido pelos anéis amaldiçoados e líder de cinco Generais; a página da Anibase não pôde ser lida."
+  },
+  {
+   "franquia": "kekkon-yubiwa-monogatari",
+   "modulo": "regras",
+   "id": "divindades",
+   "afirmacao": "deuses ou seres superiores existem e intervêm? → não há deuses registrados",
+   "fontes": [
+    {
+     "id": "wp-kekkon-yubiwa",
+     "titulo": "Tales of Wedding Rings — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Tales_of_Wedding_Rings"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "A Wikipedia não cita nenhum deus; o sobrenatural é o Rei do Abismo e seus demônios."
+  },
+  {
+   "franquia": "kekkon-yubiwa-monogatari",
+   "modulo": "regras",
+   "id": "tempo-e-dimensoes",
+   "afirmacao": "viagem no tempo, outros mundos, dimensões ou multiverso: existem e como funcionam → há portais entre o Japão e o outro mundo",
+   "fontes": [
+    {
+     "id": "wp-kekkon-yubiwa",
+     "titulo": "Tales of Wedding Rings — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Tales_of_Wedding_Rings"
+    },
+    {
+     "id": "anibase-kekkon-yubiwa",
+     "titulo": "Tales of Wedding Rings — Anibase",
+     "url": "https://anibase.net/en/anime/4dXA4/Tales-of-Wedding-Rings"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "A Wikipedia diz que Hime e Alabaster se teleportaram do outro mundo para o Japão e que Satou passa por um círculo de teletransporte e por portais (o Anibase não abriu)."
+  },
+  {
+   "franquia": "queens-blade",
+   "modulo": "eventos",
+   "id": "ev-partida",
+   "afirmacao": "Melona ataca Leina, e Risty a salva",
+   "fontes": [
+    {
+     "id": "wp-queens-blade-episodios",
+     "titulo": "List of Queen's Blade episodes — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_Queen%27s_Blade_episodes"
+    }
+   ],
+   "veredito": "parcial",
+   "nota": "A Wikipedia (ep. 1) confirma que Melona ataca Leina e Risty a salva, mas não diz que Leina deixou a família para lutar no torneio.",
+   "correcao": {
+    "acao": "corrigida",
+    "descricao": "tirada a saída de casa; fica o ataque de Melona e o socorro de Risty"
+   }
+  },
+  {
+   "franquia": "queens-blade",
+   "modulo": "eventos",
+   "id": "ev-aldra",
+   "afirmacao": "Aldra vence dois torneios seguidos e governa o Continente",
+   "fontes": [
+    {
+     "id": "tvtropes-queens-blade",
+     "titulo": "Queen's Blade — TV Tropes (obra, YMMV, personagens)",
+     "url": "https://tvtropes.org/pmwiki/pmwiki.php/Anime/Queensblade"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "O TV Tropes diz que Aldra venceu os dois torneios anteriores e governa o Continente há uns 8 anos."
+  },
+  {
+   "franquia": "queens-blade",
+   "modulo": "personagens",
+   "id": "aldra",
+   "afirmacao": "Aldra · vilã",
+   "fontes": [
+    {
+     "id": "tvtropes-queens-blade",
+     "titulo": "Queen's Blade — TV Tropes (obra, YMMV, personagens)",
+     "url": "https://tvtropes.org/pmwiki/pmwiki.php/Anime/Queensblade"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "O TV Tropes chama Aldra de perversa rainha e Big Bad feminina, que é peão do demônio Delmore."
+  },
+  {
+   "franquia": "queens-blade",
+   "modulo": "personagens",
+   "id": "bruxa",
+   "afirmacao": "a Bruxa do Pântano · vilã · maldições",
+   "fontes": [
+    {
+     "id": "tvtropes-queens-blade",
+     "titulo": "Queen's Blade — TV Tropes (obra, YMMV, personagens)",
+     "url": "https://tvtropes.org/pmwiki/pmwiki.php/Anime/Queensblade"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "O TV Tropes diz que a Bruxa do Pântano é a principal antagonista, usa magia e amaldiçoou a maior parte do elenco original."
+  },
+  {
+   "franquia": "queens-blade",
+   "modulo": "regras",
+   "id": "morte",
+   "afirmacao": "a morte é definitiva? há vida após a morte, ressurreição ou mundo dos mortos? → definitiva; Shizuka se sacrifica",
+   "fontes": [
+    {
+     "id": "tvtropes-queens-blade",
+     "titulo": "Queen's Blade — TV Tropes (obra, YMMV, personagens)",
+     "url": "https://tvtropes.org/pmwiki/pmwiki.php/Anime/Queensblade"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "O TV Tropes diz que Shizuka faz um sacrifício heroico, que todos vivem menos ela e não fala em ressurreição (mas a lista de personagens da Wikipedia diz que Menace foi ressuscitada pela Bruxa)."
+  },
+  {
+   "franquia": "queens-blade",
+   "modulo": "regras",
+   "id": "aquisicao",
+   "afirmacao": "como alguém obtém o poder (nasce com ele, treina, ganha, rouba, faz contrato, usa um aparelho) → pelo treino e pela espécie; Menace deve o poder à Bruxa do Pântano",
+   "fontes": [
+    {
+     "id": "wp-queens-blade-personagens",
+     "titulo": "List of Queen's Blade characters — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_Queen%27s_Blade_characters"
+    },
+    {
+     "id": "tvtropes-queens-blade",
+     "titulo": "Queen's Blade — TV Tropes (obra, YMMV, personagens)",
+     "url": "https://tvtropes.org/pmwiki/pmwiki.php/Anime/Queensblade"
+    }
+   ],
+   "veredito": "parcial",
+   "nota": "As fontes citam treino, espécie, contratos e objetos (Funikura), mas só Menace tem o poder explicitamente ligado à Bruxa; não dizem isso de todas as servas.",
+   "correcao": {
+    "acao": "corrigida",
+    "descricao": "resposta trocada: só Menace tem o poder ligado à Bruxa"
+   }
+  },
+  {
+   "franquia": "bikini-warriors",
+   "modulo": "eventos",
+   "id": "ev-pai",
+   "afirmacao": "o pai da Guerreira, guerreiro lendário, salva o país",
+   "fontes": [
+    {
+     "id": "ann-bikini-warriors",
+     "titulo": "Bikini Warriors (TV) — Anime News Network",
+     "url": "https://www.animenewsnetwork.com/encyclopedia/anime.php?id=17084"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "A ANN descreve a Guerreira (Fighter) como filha de um guerreiro lendário que salvou o país no passado."
+  },
+  {
+   "franquia": "bikini-warriors",
+   "modulo": "eventos",
+   "id": "ev-elfa",
+   "afirmacao": "procurando novos membros, elas lembram quando a Elfa Negra entrou e sua arrogância deu resultados mistos",
+   "fontes": [
+    {
+     "id": "wp-bikini-warriors",
+     "titulo": "Bikini Warriors — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Bikini_Warriors"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "A Wikipedia resume o episódio 7: o grupo procura novos membros e lembra como a arrogância da Elfa Negra deu resultados mistos para as colegas."
+  },
+  {
+   "franquia": "bikini-warriors",
+   "modulo": "personagens",
+   "id": "guerreira",
+   "afirmacao": "a Guerreira · protagonista",
+   "fontes": [
+    {
+     "id": "ann-bikini-warriors",
+     "titulo": "Bikini Warriors (TV) — Anime News Network",
+     "url": "https://www.animenewsnetwork.com/encyclopedia/anime.php?id=17084"
+    },
+    {
+     "id": "wp-bikini-warriors",
+     "titulo": "Bikini Warriors — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Bikini_Warriors"
+    }
+   ],
+   "veredito": "parcial",
+   "nota": "As fontes confirmam a Guerreira (Fighter), ruiva, impulsiva e líder, filha de um guerreiro lendário, mas nenhuma das duas menciona uma espada.",
+   "correcao": {
+    "acao": "corrigida",
+    "descricao": "tirada a espada"
+   }
+  },
+  {
+   "franquia": "bikini-warriors",
+   "modulo": "personagens",
+   "id": "valquiria",
+   "afirmacao": "a Valquíria · neutra",
+   "fontes": [
+    {
+     "id": "anibase-bikini-warriors",
+     "titulo": "Bikini Warriors — Anibase",
+     "url": "https://anibase.net/en/anime/moQ8P/Bikini-Warriors"
+    }
+   ],
+   "veredito": "fonte-inacessivel",
+   "nota": "A página da Anibase não abriu em nenhuma tentativa (nem a versão em alemão encontrada pela busca).",
+   "correcao": {
+    "acao": "reconferida",
+    "descricao": "o Anibase não abriu para o revisor; a Valquíria aparece no elenco do Apple TV e no trecho da página mostrado na busca"
+   }
+  },
+  {
+   "franquia": "bikini-warriors",
+   "modulo": "regras",
+   "id": "tempo-e-dimensoes",
+   "afirmacao": "viagem no tempo, outros mundos, dimensões ou multiverso: existem e como funcionam → não há viagem no tempo; a Cavaleira Negra diz ter caído da Terra no mundo de fantasia por um portal",
+   "fontes": [
+    {
+     "id": "wp-bikini-warriors",
+     "titulo": "Bikini Warriors — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Bikini_Warriors"
+    }
+   ],
+   "veredito": "parcial",
+   "nota": "A Wikipedia não fala de viagem no tempo, mas mostra outro mundo: a Cavaleira Negra diz ter caído da Terra no mundo de fantasia por um portal, e a resposta deixa isso de fora.",
+   "correcao": {
+    "acao": "corrigida",
+    "descricao": "resposta completada com a Cavaleira Negra, que veio da Terra por um portal"
+   }
+  },
+  {
+   "franquia": "bikini-warriors",
+   "modulo": "regras",
+   "id": "tecnologia",
+   "afirmacao": "o nível de tecnologia do mundo e como ela convive com o poder → fantasia medieval de RPG",
+   "fontes": [
+    {
+     "id": "wp-bikini-warriors",
+     "titulo": "Bikini Warriors — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Bikini_Warriors"
+    },
+    {
+     "id": "ann-bikini-warriors",
+     "titulo": "Bikini Warriors (TV) — Anime News Network",
+     "url": "https://www.animenewsnetwork.com/encyclopedia/anime.php?id=17084"
+    }
+   ],
+   "veredito": "fonte-inacessivel",
+   "nota": "A página da Anibase não abriu em nenhuma tentativa (nem a versão em alemão encontrada pela busca).",
+   "correcao": {
+    "acao": "fonte-trocada",
+    "descricao": "fontes trocadas para a Wikipedia e a ANN"
+   }
+  },
+  {
+   "franquia": "manyuu-hikenchou",
+   "modulo": "eventos",
+   "id": "ev-esconderijo",
+   "afirmacao": "Chifusa e Kaede acham Kagefusa, Kokage, Tsuyuha e a avó, que venceram os assassinos e fugiram também",
+   "fontes": [
+    {
+     "id": "fandom-manyuu-hikenchou",
+     "titulo": "Manyuu Hikenchou Wiki (episódio 12)",
+     "url": "https://manyuuhikenchou.fandom.com/wiki/Breast_Flow!"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "O resumo do episódio diz que Chifusa e Kaede encontram Kagefusa, Kokage, Tsuyuha e a avó, que tinham derrotado os assassinos e também fugido."
+  },
+  {
+   "franquia": "manyuu-hikenchou",
+   "modulo": "eventos",
+   "id": "ev-deserta",
+   "afirmacao": "Chifusa, herdeira do clã, deserta e leva o pergaminho secreto; Kaede vai com ela",
+   "fontes": [
+    {
+     "id": "wp-manyuu-hikenchou",
+     "titulo": "Manyu Scroll — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Manyu_Scroll"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "A Wikipedia diz que Chifusa, sucessora do clã, foge levando o pergaminho secreto e que Kaede, sua acompanhante, abandona o clã com ela."
+  },
+  {
+   "franquia": "manyuu-hikenchou",
+   "modulo": "personagens",
+   "id": "chifusa",
+   "afirmacao": "Chifusa Manyuu · protagonista · técnica Manyuu · espada",
+   "fontes": [
+    {
+     "id": "wp-manyuu-hikenchou",
+     "titulo": "Manyu Scroll — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Manyu_Scroll"
+    },
+    {
+     "id": "tvtropes-manyuu-hikenchou",
+     "titulo": "Manyu Hikencho — TV Tropes",
+     "url": "https://tvtropes.org/pmwiki/pmwiki.php/Anime/ManyuHikencho"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "As fontes atribuem a Chifusa a técnica Chichinagashi/Breast Flow do clã Manyu e a chamam de samurai habilidosa que tenta dominar a arte de espada Chichinagashi."
+  },
+  {
+   "franquia": "manyuu-hikenchou",
+   "modulo": "personagens",
+   "id": "hazuki",
+   "afirmacao": "Hazuki · neutra",
+   "fontes": [
+    {
+     "id": "fandom-manyuu-hikenchou",
+     "titulo": "Manyuu Hikenchou Wiki (episódio 12)",
+     "url": "https://manyuuhikenchou.fandom.com/wiki/Breast_Flow!"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "Hazuki aparece no episódio 12 como última criança da linhagem Munamori; Chifusa foge com ela e depois a devolve a Tsuyuha."
+  },
+  {
+   "franquia": "manyuu-hikenchou",
+   "modulo": "regras",
+   "id": "aquisicao",
+   "afirmacao": "como alguém obtém o poder (nasce com ele, treina, ganha, rouba, faz contrato, usa um aparelho) → o pergaminho guarda as técnicas do clã, mas a técnica que restaura passa pela linhagem materna; Chifusa a aprende com a tia",
+   "fontes": [
+    {
+     "id": "wp-manyuu-hikenchou",
+     "titulo": "Manyu Scroll — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Manyu_Scroll"
+    }
+   ],
+   "veredito": "parcial",
+   "nota": "A Wikipedia diz que o pergaminho guarda as técnicas do clã, mas que a Breast Flow não se aprende só por ele: passa pela linhagem materna, e Chifusa a aprende com a tia e só a desperta depois de amamentar Hazuki.",
+   "correcao": {
+    "acao": "corrigida",
+    "descricao": "resposta completada: a técnica que restaura passa pela linhagem materna e Chifusa a aprende com a tia"
+   }
+  },
+  {
+   "franquia": "manyuu-hikenchou",
+   "modulo": "regras",
+   "id": "tecnologia",
+   "afirmacao": "o nível de tecnologia do mundo e como ela convive com o poder → a da era Edo, com espingardas",
+   "fontes": [
+    {
+     "id": "wp-manyuu-hikenchou",
+     "titulo": "Manyu Scroll — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Manyu_Scroll"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "A Wikipedia situa a história numa versão paralela do período Edo e descreve Kagefusa como mestre do teppo (arcabuz)."
+  },
+  {
+   "franquia": "aika",
+   "modulo": "eventos",
+   "id": "ev-delmo",
+   "afirmacao": "a Operação Delmo arma uma armadilha para estudar os golpes de Aika",
+   "fontes": [
+    {
+     "id": "wp-agent-aika",
+     "titulo": "Agent Aika — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Agent_Aika"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "A Wikipedia diz que o Delmo quer capturar e estudar Aika; no episódio 6, Ria se disfarça de examinadora e filma a luta para coletar dados de combate de Aika."
+  },
+  {
+   "franquia": "aika",
+   "modulo": "eventos",
+   "id": "ev-trio",
+   "afirmacao": "Aika, Eri e Karen formam um trio de amigas",
+   "fontes": [
+    {
+     "id": "wp-aika-r16",
+     "titulo": "Aika R-16: Virgin Mission — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Aika_R-16:_Virgin_Mission"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "A Wikipedia não usa a palavra trio, mas mostra Aika, Eri e Karen agindo juntas; Aika e Eri viram amigas, e as três se reúnem de novo em Aika Zero."
+  },
+  {
+   "franquia": "aika",
+   "modulo": "personagens",
+   "id": "bandora",
+   "afirmacao": "B.A. Bandora · neutra",
+   "fontes": [
+    {
+     "id": "fandom-agent-aika",
+     "titulo": "Agent Aika — Manga Wiki (Fandom)",
+     "url": "https://manga.fandom.com/wiki/Agent_Aika"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "A wiki lista B.A. Bandora no grupo de Aika, com perfil cyberpunk e experiência como salvador(a), parceria de Gust que nem sempre concorda com ele mas o ajuda."
+  },
+  {
+   "franquia": "aika",
+   "modulo": "personagens",
+   "id": "risako",
+   "afirmacao": "Risako Nagisa · neutra",
+   "fontes": [
+    {
+     "id": "ann-aika-r16",
+     "titulo": "AIKa R-16: Virgin Mission (OAV) — Anime News Network",
+     "url": "https://www.animenewsnetwork.com/encyclopedia/anime.php?id=7170"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "A ANN lista Risako Nagisa no elenco como professora da escola que tenta sabotar a expedição e capturar Karen."
+  },
+  {
+   "franquia": "aika",
+   "modulo": "regras",
+   "id": "heranca",
+   "afirmacao": "se o poder passa de pais para filhos ou por linhagem → não há herança registrada",
+   "fontes": [
+    {
+     "id": "wp-agent-aika",
+     "titulo": "Agent Aika — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Agent_Aika"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "A Wikipedia não registra herança de poder: os poderes de Aika vêm do bustiê (ultranate), e os pais dela eram cientistas que a usaram como cobaia."
+  },
+  {
+   "franquia": "aika",
+   "modulo": "regras",
+   "id": "morte",
+   "afirmacao": "a morte é definitiva? há vida após a morte, ressurreição ou mundo dos mortos? → a fonte não trata da morte em geral; os Hagen são lançados ao espaço",
+   "fontes": [
+    {
+     "id": "wp-agent-aika",
+     "titulo": "Agent Aika — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Agent_Aika"
+    }
+   ],
+   "veredito": "parcial",
+   "nota": "A Wikipedia não menciona ressurreição nem vida após a morte, mas também não trata de a morte ser definitiva (os Hagen são lançados ao espaço sem destino descrito).",
+   "correcao": {
+    "acao": "corrigida",
+    "descricao": "resposta trocada: a fonte não trata da morte em geral"
+   }
+  },
+  {
+   "franquia": "shinmai-maou-no-testament",
+   "modulo": "eventos",
+   "id": "ev-nonaka",
+   "afirmacao": "as irmãs Nonaka mudam de lado depois de lutar contra Basara; Yuki firma contrato com ele",
+   "fontes": [
+    {
+     "id": "tvtropes-shinmai-maou",
+     "titulo": "The Testament of Sister New Devil — TV Tropes (obra e personagens)",
+     "url": "https://www.tvtropes.org/pmwiki/pmwiki.php/Literature/TheTestamentOfSisterNewDevil"
+    },
+    {
+     "id": "wp-shinmai-maou",
+     "titulo": "The Testament of Sister New Devil — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/The_Testament_of_Sister_New_Devil"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "O TV Tropes diz que as irmãs Nonaka mudam de lado no episódio 7 e que Yuki faz o pacto mestre-servo com Basara (a Wikipedia confirma o contrato, mas diz que Yuki nunca foi inimiga, só Kurumi)."
+  },
+  {
+   "franquia": "shinmai-maou-no-testament",
+   "modulo": "eventos",
+   "id": "ev-jin",
+   "afirmacao": "Jin Toujou é o pai de Basara",
+   "fontes": [
+    {
+     "id": "ann-shinmai-maou",
+     "titulo": "The Testament of Sister New Devil — Anime News Network",
+     "url": "https://www.animenewsnetwork.com/encyclopedia/anime.php?id=16888"
+    }
+   ],
+   "veredito": "nao-confirmada",
+   "nota": "A ANN só lista Jin como pai de Basara no elenco e não diz que ele aparece no Reino Demoníaco.",
+   "correcao": {
+    "acao": "corrigida",
+    "descricao": "texto reduzido ao que a fonte diz: Jin é o pai de Basara"
+   }
+  },
+  {
+   "franquia": "shinmai-maou-no-testament",
+   "modulo": "personagens",
+   "id": "sakazaki",
+   "afirmacao": "Mamoru Sakazaki · neutro",
+   "fontes": [
+    {
+     "id": "ann-shinmai-maou",
+     "titulo": "The Testament of Sister New Devil — Anime News Network",
+     "url": "https://www.animenewsnetwork.com/encyclopedia/anime.php?id=16888"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "A ANN lista Mamoru Sakazaki no elenco (Kenjirō Tsuda/Harvey Manfrenjensen)."
+  },
+  {
+   "franquia": "shinmai-maou-no-testament",
+   "modulo": "personagens",
+   "id": "ramsus",
+   "afirmacao": "Ramsus · neutro",
+   "fontes": [
+    {
+     "id": "ann-shinmai-maou",
+     "titulo": "The Testament of Sister New Devil — Anime News Network",
+     "url": "https://www.animenewsnetwork.com/encyclopedia/anime.php?id=16888"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "A ANN lista Ramsus no elenco (Tesshō Genda/Christopher Smith)."
+  },
+  {
+   "franquia": "shinmai-maou-no-testament",
+   "modulo": "regras",
+   "id": "tempo-e-dimensoes",
+   "afirmacao": "viagem no tempo, outros mundos, dimensões ou multiverso: existem e como funcionam → há o Reino Demoníaco, outra dimensão",
+   "fontes": [
+    {
+     "id": "wp-shinmai-episodios",
+     "titulo": "List of The Testament of Sister New Devil episodes — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/List_of_The_Testament_of_Sister_New_Devil_episodes"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "A lista de episódios trata o Reino Demoníaco como mundo separado do humano, para onde os personagens viajam, embora não use a palavra dimensão."
+  },
+  {
+   "franquia": "shinmai-maou-no-testament",
+   "modulo": "regras",
+   "id": "aquisicao",
+   "afirmacao": "como alguém obtém o poder (nasce com ele, treina, ganha, rouba, faz contrato, usa um aparelho) → por nascimento no clã dos heróis ou entre os demônios; o contrato aumenta a força",
+   "fontes": [
+    {
+     "id": "wp-shinmai-maou",
+     "titulo": "The Testament of Sister New Devil — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/The_Testament_of_Sister_New_Devil"
+    },
+    {
+     "id": "tvtropes-shinmai-maou",
+     "titulo": "The Testament of Sister New Devil — TV Tropes (obra e personagens)",
+     "url": "https://www.tvtropes.org/pmwiki/pmwiki.php/Literature/TheTestamentOfSisterNewDevil"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "As fontes dizem que Basara e Yuki são do clã/Tribo dos Heróis, que Mio herdou o poder demoníaco do pai e que o pacto mestre-servo aumenta a força em combate."
+  },
+  {
+   "franquia": "triage-x",
+   "modulo": "eventos",
+   "id": "ev-eua",
+   "afirmacao": "Arashi deixa Tobioka como isca, e a Black Label o procura até os Estados Unidos",
+   "fontes": [
+    {
+     "id": "hachette-triage-x",
+     "titulo": "Triage X (volumes 20 a 29) — Hachette",
+     "url": "https://www.hachette.co.uk/contributor/shouji-sato/"
+    }
+   ],
+   "veredito": "nao-confirmada",
+   "nota": "A Wikipedia só cita Tobioka como a polícia onde trabalha a detetive Konomi Suzue e não fala de isca nem de Estados Unidos.",
+   "correcao": {
+    "acao": "fonte-trocada",
+    "descricao": "fonte trocada para as sinopses dos volumes na Hachette (vol. 29: Arashi deixa Tobioka como isca e a Black Label vai aos Estados Unidos)"
+   }
+  },
+  {
+   "franquia": "triage-x",
+   "modulo": "eventos",
+   "id": "ev-dragao",
+   "afirmacao": "na segunda operação aparecem Ryuu, Hinako e Miki",
+   "fontes": [
+    {
+     "id": "fandom-triage-x",
+     "titulo": "Triage X Wiki (Volume 1)",
+     "url": "https://triagex.fandom.com/wiki/Triage_X_Volume_1?oldid=4519"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "A wiki mostra Ryu Mochizuki, Hinako Kominato e Miki Tsurugi no segundo capítulo (Prescription from Hell II) do volume 1."
+  },
+  {
+   "franquia": "triage-x",
+   "modulo": "personagens",
+   "id": "taisei",
+   "afirmacao": "Taisei Aranami · vilão",
+   "fontes": [
+    {
+     "id": "fandom-triage-x",
+     "titulo": "Triage X Wiki (Volume 1)",
+     "url": "https://triagex.fandom.com/wiki/Triage_X_Volume_1?oldid=4519"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "A wiki lista Taisei Aranami no capítulo 3 do volume 1, sem dizer qual é o papel dele."
+  },
+  {
+   "franquia": "triage-x",
+   "modulo": "personagens",
+   "id": "reika",
+   "afirmacao": "Reika Togo · vilã",
+   "fontes": [
+    {
+     "id": "hachette-triage-x",
+     "titulo": "Triage X (volumes 20 a 29) — Hachette",
+     "url": "https://www.hachette.co.uk/contributor/shouji-sato/"
+    }
+   ],
+   "veredito": "nao-confirmada",
+   "nota": "A Wikipedia não menciona Reika Togo; a única Togo citada é Itaru Togo, pesquisador do vírus D99.",
+   "correcao": {
+    "acao": "fonte-trocada",
+    "descricao": "fonte trocada para as sinopses da Hachette, que citam Reika como a chefona final; os eventos dos volumes 20 a 28 também"
+   }
+  },
+  {
+   "franquia": "triage-x",
+   "modulo": "regras",
+   "id": "aquisicao",
+   "afirmacao": "como alguém obtém o poder (nasce com ele, treina, ganha, rouba, faz contrato, usa um aparelho) → as habilidades vêm de transplantes de órgãos e do vírus D99; Arashi foi treinado por Inunaki",
+   "fontes": [
+    {
+     "id": "wp-triage-x",
+     "titulo": "Triage X — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Triage_X"
+    }
+   ],
+   "veredito": "nao-confirmada",
+   "nota": "A Wikipedia não descreve treino formal na Black Label: as habilidades vêm de transplantes de órgãos, do vírus D99 e de uma 'princesa', e Arashi foi treinado por Inunaki.",
+   "correcao": {
+    "acao": "corrigida",
+    "descricao": "resposta trocada: transplantes, o vírus D99 e o treino com Inunaki"
+   }
+  },
+  {
+   "franquia": "triage-x",
+   "modulo": "regras",
+   "id": "sobrenatural",
+   "afirmacao": "o sobrenatural (magia, poderes, energia especial) existe no mundo? em que forma? → não há magia; o vírus D99 dá cura e regeneração sobre-humanas",
+   "fontes": [
+    {
+     "id": "wp-triage-x",
+     "titulo": "Triage X — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Triage_X"
+    }
+   ],
+   "veredito": "parcial",
+   "nota": "A ação é sobretudo com armas, explosivos e medicina, mas a Wikipedia descreve o vírus D99, que dá cura e regeneração sobre-humanas, e a katana de Yuuko, que corta metal.",
+   "correcao": {
+    "acao": "corrigida",
+    "descricao": "resposta trocada: não há magia, mas o vírus D99 dá regeneração sobre-humana"
+   }
+  },
+  {
+   "franquia": "hantsu-x-trash",
+   "modulo": "eventos",
+   "id": "ev-serio",
+   "afirmacao": "para conquistar Chisato, Hamaji passa a levar o polo aquático a sério",
+   "fontes": [
+    {
+     "id": "wp-hantsu-x-trash",
+     "titulo": "Hantsu × Trash — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Hantsu_%C3%97_Trash"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "A Wikipedia diz que Hamaji passa a levar o polo aquático a sério para conquistar Chisato."
+  },
+  {
+   "franquia": "hantsu-x-trash",
+   "modulo": "eventos",
+   "id": "ev-chisato",
+   "afirmacao": "Chisato repreende Hamaji, e ele se apaixona por ela por ser uma das poucas que se importam com ele",
+   "fontes": [
+    {
+     "id": "wp-hantsu-x-trash",
+     "titulo": "Hantsu × Trash — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Hantsu_%C3%97_Trash"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "A Wikipedia diz que Chisato repreende Hamaji e que ele se apaixona por ela por ser uma das poucas pessoas que se importam com ele."
+  },
+  {
+   "franquia": "hantsu-x-trash",
+   "modulo": "personagens",
+   "id": "shioda",
+   "afirmacao": "Shioda · aliado",
+   "fontes": [
+    {
+     "id": "wp-hantsu-x-trash",
+     "titulo": "Hantsu × Trash — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Hantsu_%C3%97_Trash"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "A Wikipedia cita Shioda como um dos rapazes do polo aquático, por quem Amamiya se interessa."
+  },
+  {
+   "franquia": "hantsu-x-trash",
+   "modulo": "personagens",
+   "id": "maki",
+   "afirmacao": "Maki Hayami · neutra",
+   "fontes": [
+    {
+     "id": "wp-hantsu-x-trash",
+     "titulo": "Hantsu × Trash — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Hantsu_%C3%97_Trash"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "A Wikipedia descreve Maki Hayami como caloura tímida que saiu do atletismo, entra no polo aquático por Hamaji e se apaixona por ele."
+  },
+  {
+   "franquia": "hantsu-x-trash",
+   "modulo": "regras",
+   "id": "especies",
+   "afirmacao": "que espécies ou povos inteligentes existem além dos humanos → só humanos, sem outras espécies",
+   "fontes": [
+    {
+     "id": "wp-hantsu-x-trash",
+     "titulo": "Hantsu × Trash — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Hantsu_%C3%97_Trash"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "A Wikipedia descreve um colégio realista, comédia esportiva e sexual, sem espécies não humanas."
+  },
+  {
+   "franquia": "hantsu-x-trash",
+   "modulo": "regras",
+   "id": "custo",
+   "afirmacao": "o que o uso custa e que riscos traz → não há poderes, logo não há custo",
+   "fontes": [
+    {
+     "id": "wp-hantsu-x-trash",
+     "titulo": "Hantsu × Trash — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Hantsu_%C3%97_Trash"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "A Wikipedia descreve uma obra realista sem poderes nem sobrenatural, então não há custo de poder."
+  },
+  {
+   "franquia": "mouse",
+   "modulo": "eventos",
+   "id": "ev-museu",
+   "afirmacao": "no episódio piloto, Mouse rouba não só um crânio de ouro mas o museu inteiro",
+   "fontes": [
+    {
+     "id": "wp-mouse",
+     "titulo": "Mouse (manga) — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Mouse_(manga)"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "A Wikipedia diz que no piloto Mouse rouba não só um Crânio de Ouro mas o museu inteiro."
+  },
+  {
+   "franquia": "mouse",
+   "modulo": "eventos",
+   "id": "ev-aviso",
+   "afirmacao": "a polícia tenta deter Mouse e falha",
+   "fontes": [
+    {
+     "id": "wp-mouse",
+     "titulo": "Mouse (manga) — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Mouse_(manga)"
+    }
+   ],
+   "veredito": "parcial",
+   "nota": "A Wikipedia diz que Mouse sempre escapa e nunca é pego, mas não menciona que ele avise a polícia antes dos roubos (é o detetive quem o desafia pela TV).",
+   "correcao": {
+    "acao": "corrigida",
+    "descricao": "evento reescrito: a polícia tenta deter Mouse e falha; o aviso saiu também da lei, do gatilho e do glossário"
+   }
+  },
+  {
+   "franquia": "mouse",
+   "modulo": "personagens",
+   "id": "yayoi",
+   "afirmacao": "Yayoi Kuribayashi · aliada · biologia",
+   "fontes": [
+    {
+     "id": "wp-mouse",
+     "titulo": "Mouse (manga) — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Mouse_(manga)"
+    },
+    {
+     "id": "tvtropes-mouse",
+     "titulo": "Mouse — TV Tropes",
+     "url": "https://tvtropes.org/pmwiki/pmwiki.php/Anime/Mouse"
+    }
+   ],
+   "veredito": "nao-confirmada",
+   "nota": "A Wikipedia descreve Yayoi Kuribayashi como especialista em biologia e enfermeira da faculdade, não em química; o TV Tropes não cita habilidades.",
+   "correcao": {
+    "acao": "corrigida",
+    "descricao": "especialidade trocada de química para biologia"
+   }
+  },
+  {
+   "franquia": "mouse",
+   "modulo": "personagens",
+   "id": "mei",
+   "afirmacao": "Mei Momozono · aliada · computação e física",
+   "fontes": [
+    {
+     "id": "wp-mouse",
+     "titulo": "Mouse (manga) — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Mouse_(manga)"
+    },
+    {
+     "id": "tvtropes-mouse",
+     "titulo": "Mouse — TV Tropes",
+     "url": "https://tvtropes.org/pmwiki/pmwiki.php/Anime/Mouse"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "A Wikipedia descreve Mei Momozono como especialista em computação e física, professora de matemática no departamento de física."
+  },
+  {
+   "franquia": "mouse",
+   "modulo": "regras",
+   "id": "quem-pode",
+   "afirmacao": "quem pode usar e quem não pode → quem segue a tradição de 400 anos da família Muon",
+   "fontes": [
+    {
+     "id": "wp-mouse",
+     "titulo": "Mouse (manga) — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Mouse_(manga)"
+    }
+   ],
+   "veredito": "parcial",
+   "nota": "A Wikipedia diz que Sorata Muon é o mais recente a assumir o nome de Mouse numa tradição de 400 anos, mas não usa o termo herdeiro nem restringe o título à casa Muon.",
+   "correcao": {
+    "acao": "corrigida",
+    "descricao": "resposta trocada para quem segue a tradição de 400 anos da família Muon"
+   }
+  },
+  {
+   "franquia": "mouse",
+   "modulo": "regras",
+   "id": "limites",
+   "afirmacao": "o que o poder não pode fazer; fraquezas e regras que o contêm → a fonte não registra limites; Mouse sempre escapa da polícia",
+   "fontes": [
+    {
+     "id": "wp-mouse",
+     "titulo": "Mouse (manga) — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Mouse_(manga)"
+    }
+   ],
+   "veredito": "nao-confirmada",
+   "nota": "A Wikipedia não diz que Mouse avisa antes de roubar; menciona apenas o detetive desafiando-o pela TV.",
+   "correcao": {
+    "acao": "corrigida",
+    "descricao": "tirado o aviso antes do roubo; a fonte só diz que Mouse sempre escapa"
+   }
+  },
+  {
+   "franquia": "princess-lover",
+   "modulo": "eventos",
+   "id": "ev-adocao",
+   "afirmacao": "o avô Isshin adota Teppei e manda que ele suceda o chefe do Grupo Arima",
+   "fontes": [
+    {
+     "id": "wp-princess-lover",
+     "titulo": "Princess Lover! — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Princess_Lover!"
+    },
+    {
+     "id": "tvmaze-princess-lover",
+     "titulo": "Princess Lover! — TVmaze",
+     "url": "https://www.tvmaze.com/shows/17631"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "A Wikipedia diz que o avô Isshin o adotou e ordenou que sucedesse o chefe do Grupo Arima; o TVmaze concorda."
+  },
+  {
+   "franquia": "princess-lover",
+   "modulo": "eventos",
+   "id": "ev-cavalaria",
+   "afirmacao": "o episódio 11 se chama \"Cavalaria e Trem\"; a fonte não traz a sinopse",
+   "fontes": [
+    {
+     "id": "tvmaze-princess-lover",
+     "titulo": "Princess Lover! — TVmaze",
+     "url": "https://www.tvmaze.com/shows/17631"
+    }
+   ],
+   "veredito": "parcial",
+   "nota": "O TVmaze lista o episódio 11 'Cavalry and Train', mas não traz sinopse dizendo que os Cavaleiros entram na luta.",
+   "correcao": {
+    "acao": "corrigida",
+    "descricao": "texto reduzido ao título do episódio, que é o que a fonte traz; segue incerto"
+   }
+  },
+  {
+   "franquia": "princess-lover",
+   "modulo": "personagens",
+   "id": "charlotte",
+   "afirmacao": "Charlotte Hazelrink · aliada",
+   "fontes": [
+    {
+     "id": "wp-princess-lover",
+     "titulo": "Princess Lover! — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Princess_Lover!"
+    },
+    {
+     "id": "tvtropes-princess-lover",
+     "titulo": "Princess Lover! — TV Tropes",
+     "url": "https://tvtropes.org/pmwiki/pmwiki.php/Anime/PrincessLover"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "Wikipedia e TV Tropes descrevem Charlotte Hazelrink como princesa de Hazelrink e uma das heroínas principais."
+  },
+  {
+   "franquia": "princess-lover",
+   "modulo": "personagens",
+   "id": "erika",
+   "afirmacao": "Erika Takezono · neutra",
+   "fontes": [
+    {
+     "id": "wp-princess-lover",
+     "titulo": "Princess Lover! — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Princess_Lover!"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "A Wikipedia cita Erika Takezono como membro do grupo de Seika Hōjōin no Society Club, sem outros detalhes."
+  },
+  {
+   "franquia": "princess-lover",
+   "modulo": "regras",
+   "id": "especies",
+   "afirmacao": "que espécies ou povos inteligentes existem além dos humanos → só humanos, sem outras espécies",
+   "fontes": [
+    {
+     "id": "wp-princess-lover",
+     "titulo": "Princess Lover! — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Princess_Lover!"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "A Wikipedia descreve só personagens humanos num cenário escolar de elite, sem outras espécies."
+  },
+  {
+   "franquia": "princess-lover",
+   "modulo": "regras",
+   "id": "quem-pode",
+   "afirmacao": "quem pode usar e quem não pode → ninguém tem poderes",
+   "fontes": [
+    {
+     "id": "wp-princess-lover",
+     "titulo": "Princess Lover! — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Princess_Lover!"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "A Wikipedia não descreve poderes sobrenaturais; o máximo é uma personagem que digita em velocidade quase sobre-humana, uma habilidade comum."
+  },
+  {
+   "franquia": "cutie-honey",
+   "modulo": "eventos",
+   "id": "ev-dolmeck",
+   "afirmacao": "em New Cutie Honey, Dolmeck para os atacantes e propõe ao prefeito Light governar a cidade sob ele",
+   "fontes": [
+    {
+     "id": "wp-new-cutie-honey",
+     "titulo": "New Cutie Honey — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/New_Cutie_Honey"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "A Wikipedia diz que Dolmeck interrompe os atacantes e pede ao Prefeito Light que governe a cidade com ele e sob ele."
+  },
+  {
+   "franquia": "cutie-honey",
+   "modulo": "eventos",
+   "id": "ev-mudanca",
+   "afirmacao": "Honey vai morar na casa de Danbei Hayami, personagem que volta da série de 1973",
+   "fontes": [
+    {
+     "id": "wp-new-cutie-honey",
+     "titulo": "New Cutie Honey — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/New_Cutie_Honey"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "A Wikipedia diz que Honey se muda para a casa de Danbei Hayami, personagem que retorna da série de 1973."
+  },
+  {
+   "franquia": "cutie-honey",
+   "modulo": "personagens",
+   "id": "seira",
+   "afirmacao": "Seira · neutra",
+   "fontes": [
+    {
+     "id": "wp-cutie-honey-flash",
+     "titulo": "Cutie Honey Flash — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Cutie_Honey_Flash"
+    }
+   ],
+   "veredito": "nao-confirmada",
+   "nota": "A página Cutie Honey da Wikipedia não menciona nenhuma personagem chamada Seira (só Seiko, de Legend of an Angel).",
+   "correcao": {
+    "acao": "fonte-trocada",
+    "descricao": "fonte trocada para a página de Cutie Honey Flash, onde Seira aparece; o mesmo para Zera"
+   }
+  },
+  {
+   "franquia": "cutie-honey",
+   "modulo": "personagens",
+   "id": "gold-claw",
+   "afirmacao": "Gold Claw · vilã",
+   "fontes": [
+    {
+     "id": "wp-cutie-honey-filme",
+     "titulo": "Cutie Honey (film) — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Cutie_Honey_(film)"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "A Wikipedia do filme descreve Gold Claw como a egocêntrica primeira general da organização terrorista Panther Claw."
+  },
+  {
+   "franquia": "cutie-honey",
+   "modulo": "regras",
+   "id": "divindades",
+   "afirmacao": "deuses ou seres superiores existem e intervêm? → não há deuses registrados; algumas versões têm elementos angelicais",
+   "fontes": [
+    {
+     "id": "wp-cutie-honey",
+     "titulo": "Cutie Honey — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Cutie_Honey"
+    }
+   ],
+   "veredito": "parcial",
+   "nota": "A Wikipedia não descreve deuses, mas menciona elementos angelicais (Legend of an Angel, Angel Honey formada por espíritos), então não é uma obra sem seres superiores de forma clara.",
+   "correcao": {
+    "acao": "corrigida",
+    "descricao": "resposta completada: algumas versões têm elementos angelicais"
+   }
+  },
+  {
+   "franquia": "cutie-honey",
+   "modulo": "regras",
+   "id": "tempo-e-dimensoes",
+   "afirmacao": "viagem no tempo, outros mundos, dimensões ou multiverso: existem e como funcionam → cada série é uma continuidade própria; o one-shot Oedo Honey tem viagem no tempo",
+   "fontes": [
+    {
+     "id": "wp-cutie-honey",
+     "titulo": "Cutie Honey — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Cutie_Honey"
+    }
+   ],
+   "veredito": "parcial",
+   "nota": "A Wikipedia confirma que várias séries são reimaginações sem relação entre si, mas contradiz a falta de viagem no tempo: o one-shot Oedo Honey tem Honey e Sister Jill voltando ao período Edo.",
+   "correcao": {
+    "acao": "corrigida",
+    "descricao": "resposta trocada: o one-shot Oedo Honey tem viagem no tempo"
+   }
+  },
+  {
+   "franquia": "burn-up",
+   "modulo": "eventos",
+   "id": "ev-ruby",
+   "afirmacao": "Ruby reaparece em Excess como outra pessoa",
+   "fontes": [
+    {
+     "id": "wp-burn-up-excess",
+     "titulo": "Burn-Up Excess — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Burn-Up_Excess"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "A Wikipedia diz que a Ruby de Burn-Up W parece ser uma personagem totalmente diferente em Burn-Up Excess."
+  },
+  {
+   "franquia": "burn-up",
+   "modulo": "eventos",
+   "id": "ev-1991",
+   "afirmacao": "na OVA de 1991, Maki, Reimi e Yuka, entediadas no trânsito, entram numa perseguição por conta própria",
+   "fontes": [
+    {
+     "id": "wp-burn-up",
+     "titulo": "Burn Up! — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Burn_Up!"
+    }
+   ],
+   "veredito": "parcial",
+   "nota": "A Wikipedia diz que Maki, Reimi e Yuka estão presas no trânsito e entram por conta própria numa perseguição a um sequestro, não que recebam uma missão especial.",
+   "correcao": {
+    "acao": "corrigida",
+    "descricao": "texto trocado: as três entram numa perseguição por conta própria"
+   }
+  },
+  {
+   "franquia": "burn-up",
+   "modulo": "personagens",
+   "id": "reimi",
+   "afirmacao": "Reimi · neutra",
+   "fontes": [
+    {
+     "id": "wp-burn-up",
+     "titulo": "Burn Up! — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Burn_Up!"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "A Wikipedia descreve Reimi como amiga e colega de Maki, apaixonada por aparelhos eletrônicos."
+  },
+  {
+   "franquia": "burn-up",
+   "modulo": "personagens",
+   "id": "maya",
+   "afirmacao": "Maya Jingu · aliada · armas de fogo",
+   "fontes": [
+    {
+     "id": "wp-burn-up-excess",
+     "titulo": "Burn-Up Excess — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Burn-Up_Excess"
+    },
+    {
+     "id": "ann-burn-up",
+     "titulo": "Burn Up W e Burn Up Excess — Anime News Network",
+     "url": "https://www.animenewsnetwork.com/encyclopedia/anime.php?id=532"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "A Wikipedia descreve Maya Jingu como a atiradora de elite da equipe que ama suas armas; a ANN a chama de 'gun-crazy Maya'."
+  },
+  {
+   "franquia": "burn-up",
+   "modulo": "regras",
+   "id": "limites",
+   "afirmacao": "o que o poder não pode fazer; fraquezas e regras que o contêm → não há poderes; a equipe depende de verba",
+   "fontes": [
+    {
+     "id": "wp-burn-up-w",
+     "titulo": "Burn-Up W — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Burn-Up_W"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "A Wikipedia não menciona poderes (só armas, luta, hacking, robótica) e diz que o departamento de Nanvel é subfinanciado e depois recebe mais verba."
+  },
+  {
+   "franquia": "burn-up",
+   "modulo": "regras",
+   "id": "custo",
+   "afirmacao": "o que o uso custa e que riscos traz → as missões custam caro à polícia e à cidade",
+   "fontes": [
+    {
+     "id": "wp-burn-up-w",
+     "titulo": "Burn-Up W — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Burn-Up_W"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "A Wikipedia diz que as missões ocorrem sem importar o custo para a polícia de Tóquio ou a cidade, e cita um estouro de orçamento ao destruir uma ponte."
+  },
+  {
+   "franquia": "1-2-paradise",
+   "modulo": "eventos",
+   "id": "ev-disputa",
+   "afirmacao": "as gêmeas fazem de tudo para conquistar Yusuke",
+   "fontes": [
+    {
+     "id": "ann-1-2-paradise",
+     "titulo": "1+2=Paradise (manga) — Anime News Network",
+     "url": "https://www.animenewsnetwork.com/encyclopedia/manga.php?id=2464"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "A ANN diz que as gêmeas farão tudo para ter Yusuke, mesmo à custa da sanidade dele."
+  },
+  {
+   "franquia": "1-2-paradise",
+   "modulo": "eventos",
+   "id": "ev-susto",
+   "afirmacao": "criança, Yusuke leva um grande susto das gêmeas vizinhas e passa a ter medo de mulheres",
+   "fontes": [
+    {
+     "id": "wp-1-2-paradise",
+     "titulo": "1+2=Paradise — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/1%2B2%3DParadise"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "A Wikipedia diz que as gêmeas vizinhas quase o castraram na infância, o que se liga ao medo de mulheres dele."
+  },
+  {
+   "franquia": "1-2-paradise",
+   "modulo": "personagens",
+   "id": "pai-yamamoto",
+   "afirmacao": "o pai de Yusuke · família",
+   "fontes": [
+    {
+     "id": "wp-1-2-paradise",
+     "titulo": "1+2=Paradise — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/1%2B2%3DParadise"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "A Wikipedia descreve o pai de Yusuke, dono de uma clínica de ginecologia, que acolhe as gêmeas para curar a ginofobia do filho."
+  },
+  {
+   "franquia": "1-2-paradise",
+   "modulo": "personagens",
+   "id": "rika",
+   "afirmacao": "Rika Nakamura · neutra",
+   "fontes": [
+    {
+     "id": "wp-1-2-paradise",
+     "titulo": "1+2=Paradise — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/1%2B2%3DParadise"
+    },
+    {
+     "id": "ann-1-2-paradise-ova",
+     "titulo": "1+2=Paradise (OAV) — Anime News Network",
+     "url": "https://www.animenewsnetwork.com/encyclopedia/anime.php?id=3226"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "A Wikipedia descreve Rika Nakamura como a gêmea mais nova e brincalhona; a ANN a lista no elenco (Chieko Honda)."
+  },
+  {
+   "franquia": "1-2-paradise",
+   "modulo": "regras",
+   "id": "fonte-do-poder",
+   "afirmacao": "de onde vem o poder ou a habilidade especial → não há poderes",
+   "fontes": [
+    {
+     "id": "wp-1-2-paradise",
+     "titulo": "1+2=Paradise — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/1%2B2%3DParadise"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "A Wikipedia descreve uma comédia romântica cotidiana sem nenhum poder sobrenatural."
+  },
+  {
+   "franquia": "1-2-paradise",
+   "modulo": "regras",
+   "id": "morte",
+   "afirmacao": "a morte é definitiva? há vida após a morte, ressurreição ou mundo dos mortos? → definitiva, como no mundo real",
+   "fontes": [
+    {
+     "id": "wp-1-2-paradise",
+     "titulo": "1+2=Paradise — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/1%2B2%3DParadise"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "A Wikipedia descreve uma obra realista (vizinhas, clínica familiar) sem vida após a morte nem ressurreição."
+  },
+  {
+   "franquia": "kakutou-bijin-wulong",
+   "modulo": "eventos",
+   "id": "ev-saco",
+   "afirmacao": "Chun Yan usava Rin Shen como saco de pancadas",
+   "fontes": [
+    {
+     "id": "wp-wulong",
+     "titulo": "Fighting Beauty Wulong — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Fighting_Beauty_Wulong"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "A Wikipedia diz que Chun Yan odeia a meia-irmã mais nova a ponto de quase matá-la usando-a como saco de treino."
+  },
+  {
+   "franquia": "kakutou-bijin-wulong",
+   "modulo": "eventos",
+   "id": "ev-rebirth",
+   "afirmacao": "o anime ganha uma segunda temporada, Rebirth",
+   "fontes": [
+    {
+     "id": "wp-wulong",
+     "titulo": "Fighting Beauty Wulong — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Fighting_Beauty_Wulong"
+    },
+    {
+     "id": "ann-wulong",
+     "titulo": "Fighting Beauty Wulong (TV) — Anime News Network",
+     "url": "https://www.animenewsnetwork.com/encyclopedia/anime.php?id=6347"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "Wikipedia e ANN registram a segunda temporada Fighting Beauty Wulong Rebirth (2006)."
+  },
+  {
+   "franquia": "kakutou-bijin-wulong",
+   "modulo": "personagens",
+   "id": "rin-shen",
+   "afirmacao": "Rin Shen · aliada",
+   "fontes": [
+    {
+     "id": "wp-wulong",
+     "titulo": "Fighting Beauty Wulong — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Fighting_Beauty_Wulong"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "A Wikipedia descreve Rin Shen (Cao Ling-Shen) como irmã de Lan que foge para aprender o estilo Mao Juhe com ela."
+  },
+  {
+   "franquia": "kakutou-bijin-wulong",
+   "modulo": "personagens",
+   "id": "lan",
+   "afirmacao": "Mao Lan · protagonista · estilo Mao Juhe · Fajing",
+   "fontes": [
+    {
+     "id": "ann-wulong",
+     "titulo": "Fighting Beauty Wulong (TV) — Anime News Network",
+     "url": "https://www.animenewsnetwork.com/encyclopedia/anime.php?id=6347"
+    },
+    {
+     "id": "wp-wulong",
+     "titulo": "Fighting Beauty Wulong — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Fighting_Beauty_Wulong"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "A Wikipedia diz que Lan treina o punho Mao Juhe desde criança e cita sua técnica Fajing; a ANN diz que ela domina o estilo da família."
+  },
+  {
+   "franquia": "kakutou-bijin-wulong",
+   "modulo": "regras",
+   "id": "tempo-e-dimensoes",
+   "afirmacao": "viagem no tempo, outros mundos, dimensões ou multiverso: existem e como funcionam → não há viagem no tempo",
+   "fontes": [
+    {
+     "id": "wp-wulong",
+     "titulo": "Fighting Beauty Wulong — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Fighting_Beauty_Wulong"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "A Wikipedia descreve uma obra de artes marciais sem viagem no tempo nem outros mundos."
+  },
+  {
+   "franquia": "kakutou-bijin-wulong",
+   "modulo": "regras",
+   "id": "heranca",
+   "afirmacao": "se o poder passa de pais para filhos ou por linhagem → o estilo passa na família Mao",
+   "fontes": [
+    {
+     "id": "wp-wulong",
+     "titulo": "Fighting Beauty Wulong — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Fighting_Beauty_Wulong"
+    }
+   ],
+   "veredito": "confirmada",
+   "nota": "A Wikipedia diz que o Mao Juhe é o estilo da família, criado pelo grão-mestre Mao Hun, que treina Lan; a ANN fala no estilo da família dela."
+  }
+ ],
+ "foraDaAmostraAtual": [
+  {
+   "franquia": "kekkon-yubiwa-monogatari",
+   "modulo": "personagens",
+   "id": "krystal",
+   "afirmacao": "Krystal · neutra",
+   "fontes": [
+    {
+     "id": "wp-kekkon-yubiwa",
+     "titulo": "Tales of Wedding Rings — Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Tales_of_Wedding_Rings"
+    }
+   ],
+   "veredito": "parcial",
+   "nota": "A Wikipedia cita Krystal, mas como o nome verdadeiro da própria Hime (Princesa Krystal do Reino da Luz), não como outra personagem.",
+   "correcao": {
+    "acao": "removida",
+    "descricao": "Krystal é o nome verdadeiro de Hime, não outra personagem: o registro saiu e o nome passou ao traço de Hime"
+   }
+  }
+ ]
+}

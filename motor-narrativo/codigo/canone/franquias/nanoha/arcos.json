@@ -1,0 +1,62 @@
+{
+ "arcos": [
+  {
+   "id": "arco-jewel",
+   "nome": "As Jewel Seeds",
+   "ordem": 1,
+   "obra": "anime-1",
+   "eventos": [
+    "ev-seeds",
+    "ev-raising",
+    "ev-fate",
+    "ev-tsab",
+    "ev-precia",
+    "ev-amigas"
+   ],
+   "fontes": [
+    "wp-nanoha",
+    "fandom-nanoha",
+    "tvtropes-nanoha"
+   ]
+  },
+  {
+   "id": "arco-livro",
+   "nome": "O Livro das Trevas",
+   "ordem": 2,
+   "obra": "as",
+   "eventos": [
+    "ev-wolken",
+    "ev-programas",
+    "ev-liese",
+    "ev-sonho",
+    "ev-reinforce-nome",
+    "ev-nachtwal",
+    "ev-reinforce-sac"
+   ],
+   "fontes": [
+    "wp-nanoha",
+    "fandom-nanoha",
+    "tvtropes-nanoha"
+   ]
+  },
+  {
+   "id": "arco-js",
+   "nome": "O incidente JS",
+   "ordem": 3,
+   "obra": "strikers",
+   "eventos": [
+    "ev-rf6",
+    "ev-vivio",
+    "ev-long-arch",
+    "ev-cradle-sobe",
+    "ev-quattro",
+    "ev-js-fim"
+   ],
+   "fontes": [
+    "wp-nanoha",
+    "fandom-nanoha",
+    "tvtropes-nanoha"
+   ]
+  }
+ ]
+}

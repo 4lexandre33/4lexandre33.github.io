@@ -1,0 +1,37 @@
+{
+ "organizacoes": [
+  {
+   "id": "panther",
+   "nome": "Panther Claw",
+   "lideres": [
+    "jill"
+   ],
+   "fontes": [
+    "fandom-go-nagai-cutie-honey",
+    "wp-new-cutie-honey"
+   ]
+  },
+  {
+   "id": "hayami",
+   "nome": "família Hayami",
+   "lideres": [
+    "danbei"
+   ],
+   "fontes": [
+    "fandom-go-nagai-cutie-honey",
+    "wp-new-cutie-honey"
+   ]
+  },
+  {
+   "id": "dolmeck-o",
+   "nome": "o bando de Dolmeck",
+   "lideres": [
+    "dolmeck"
+   ],
+   "fontes": [
+    "fandom-go-nagai-cutie-honey",
+    "wp-new-cutie-honey"
+   ]
+  }
+ ]
+}

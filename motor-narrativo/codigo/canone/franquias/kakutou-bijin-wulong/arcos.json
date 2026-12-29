@@ -1,0 +1,38 @@
+{
+ "arcos": [
+  {
+   "id": "arco-lan",
+   "nome": "As lutas de Lan",
+   "ordem": 1,
+   "obra": "manga",
+   "eventos": [
+    "ev-lan",
+    "ev-rin-foge",
+    "ev-saco",
+    "ev-gangli",
+    "ev-duelo"
+   ],
+   "fontes": [
+    "wp-wulong",
+    "ann-wulong"
+   ]
+  },
+  {
+   "id": "arco-rebirth",
+   "nome": "Rebirth",
+   "ordem": 2,
+   "obra": "manga",
+   "eventos": [
+    "ev-rebirth",
+    "ev-jogo",
+    "ev-li-zang",
+    "ev-sachi",
+    "ev-19"
+   ],
+   "fontes": [
+    "wp-wulong",
+    "ann-wulong"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,14 @@
+{
+ "organizacoes": [
+  {
+   "id": "yamamoto",
+   "nome": "família Yamamoto",
+   "lideres": [
+    "pai-yamamoto"
+   ],
+   "fontes": [
+    "wp-1-2-paradise"
+   ]
+  }
+ ]
+}

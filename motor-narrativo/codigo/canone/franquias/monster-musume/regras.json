@@ -1,0 +1,96 @@
+{
+ "regras": [
+  {
+   "id": "sobrenatural",
+   "resposta": "sim: criaturas míticas existem e vivem entre humanos",
+   "fontes": [
+    "wp-monster-musume"
+   ]
+  },
+  {
+   "id": "fonte-do-poder",
+   "resposta": "as capacidades naturais de cada espécie; não há sistema mágico",
+   "fontes": [
+    "wp-monster-musume",
+    "wp-monster-musume-personagens"
+   ],
+   "sistemas": [
+    "lei-intercambio"
+   ]
+  },
+  {
+   "id": "aquisicao",
+   "resposta": "pela espécie de nascimento; os humanos não ganham poderes",
+   "fontes": [
+    "wp-monster-musume"
+   ]
+  },
+  {
+   "id": "custo",
+   "resposta": "não há custo de poder; a Lei pune quem fere ou tenta ter filhos entre espécies",
+   "fontes": [
+    "wp-monster-musume"
+   ]
+  },
+  {
+   "id": "limites",
+   "resposta": "a Lei proíbe ferir e ter filhos entre espécies, salvo a cláusula experimental de casamento",
+   "fontes": [
+    "wp-monster-musume"
+   ],
+   "sistemas": [
+    "lei-intercambio"
+   ]
+  },
+  {
+   "id": "quem-pode",
+   "resposta": "só liminais têm capacidades de espécie",
+   "fontes": [
+    "wp-monster-musume-personagens"
+   ]
+  },
+  {
+   "id": "heranca",
+   "resposta": "as capacidades vêm da espécie",
+   "fontes": [
+    "wp-monster-musume-personagens"
+   ]
+  },
+  {
+   "id": "tecnologia",
+   "resposta": "a do Japão de hoje",
+   "fontes": [
+    "wp-monster-musume"
+   ]
+  },
+  {
+   "id": "morte",
+   "resposta": "definitiva para os vivos; Zombina é uma morta que virou zumbi, e Lala, como dullahan, leva as almas dos mortos",
+   "fontes": [
+    "wp-monster-musume-personagens"
+   ]
+  },
+  {
+   "id": "tempo-e-dimensoes",
+   "resposta": "não há viagem no tempo nem outras dimensões registradas",
+   "fontes": [
+    "wp-monster-musume"
+   ]
+  },
+  {
+   "id": "divindades",
+   "resposta": "não há deuses na trama",
+   "fontes": [
+    "wp-monster-musume"
+   ]
+  },
+  {
+   "id": "especies",
+   "resposta": "humanos e muitas espécies liminais: lâmias, harpias, centauros, slimes, sereias, aracnes, dullahans, ogras e outras",
+   "fontes": [
+    "wp-monster-musume",
+    "wp-monster-musume-personagens"
+   ]
+  }
+ ]
+}

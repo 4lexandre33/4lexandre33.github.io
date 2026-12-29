@@ -1,0 +1,84 @@
+{
+ "personagens": [
+  {
+   "id": "yusuke",
+   "nome": "Yusuke Yamamoto",
+   "papel": "protagonista",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "yamamoto"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-1-2-paradise",
+    "ann-1-2-paradise"
+   ],
+   "tracos": [
+    "adolescente, filho de dois ginecologistas, com medo de mulheres"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "yuka",
+   "nome": "Yuka Nakamura",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "irmã gêmea",
+     "id": "rika"
+    }
+   ],
+   "fontes": [
+    "wp-1-2-paradise",
+    "ann-1-2-paradise-ova"
+   ],
+   "tracos": [
+    "a gêmea mais ousada"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "rika",
+   "nome": "Rika Nakamura",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-1-2-paradise",
+    "ann-1-2-paradise-ova"
+   ],
+   "tracos": [
+    "a gêmea mais reservada"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "pai-yamamoto",
+   "nome": "o pai de Yusuke",
+   "papel": "família",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "yamamoto"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-1-2-paradise"
+   ],
+   "tracos": [
+    "recebe as gêmeas para curar o medo do filho"
+   ],
+   "genero": "m"
+  }
+ ]
+}

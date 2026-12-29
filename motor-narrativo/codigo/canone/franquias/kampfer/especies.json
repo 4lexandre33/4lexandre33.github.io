@@ -1,0 +1,21 @@
+{
+ "especies": [
+  {
+   "id": "humano",
+   "nome": "humano",
+   "fontes": [
+    "wp-kampfer",
+    "mangaupdates-kampfer"
+   ]
+  },
+  {
+   "id": "mensageiro",
+   "nome": "mensageiro",
+   "descricao": "bicho de pelúcia que fala",
+   "fontes": [
+    "wp-kampfer",
+    "mangaupdates-kampfer"
+   ]
+  }
+ ]
+}

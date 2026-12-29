@@ -4,6 +4,10 @@
 
 Às vezes o motor escrevia frases certinhas na gramática e estranhas no sentido: alguém "tateando os telhados", alguém que desistia de um gesto porque "os telhados pingaram", alguém que "pisava no tapete sem que ninguém mandasse". Agora essas frases são barradas antes de entrar no livro, e o motor escreve outra no lugar. A avaliação automática não mudou de forma clara, porque ela mede a forma do texto, e o problema aqui era de sentido.
 
+## 2026-12-28 · v5.97.0 · Programa CE: a lista de 46 títulos
+
+Dos 46 títulos da lista, saíram 38 franquias: 2 já estavam na base e 36 entraram completas, de Ichigo 100% e Air Gear a Nanoha, Shokugeki no Souma, High School DxD e Monogatari. Cinco títulos ficaram de fora com o motivo anotado. Uma auditoria conferiu 216 afirmações nas fontes; 72,7% estavam certas de primeira e as outras foram corrigidas.
+
 ## 2026-12-28 · v5.96.0 · Terceira fonte nas franquias novas
 
 As franquias novas da lista de 38 agora têm três ou mais fontes. Freezing passou de 14 para 62 personagens, e Noblesse ganhou as temporadas finais e o epílogo. Black Cat, Ghost in the Shell, Tokyo Ghoul, Frieren e as outras ganharam eventos e notas de continuidade tirados das fontes novas. Em Frieren, isso corrigiu uma regra do mundo: há, sim, uma viagem ao passado.

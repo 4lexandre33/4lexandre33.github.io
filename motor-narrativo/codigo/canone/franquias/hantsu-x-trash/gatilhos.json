@@ -1,0 +1,90 @@
+{
+ "gatilhos": [
+  {
+   "id": "hantsu-x-trash:convite-enganoso",
+   "nivel": 3,
+   "universo": "hantsu-x-trash",
+   "nome": "o convite enganoso",
+   "def": "o rapaz entra num clube por uma promessa enganosa e acaba no esporte",
+   "pais": [
+    "convite-para-escola",
+    "mentira-descoberta"
+   ],
+   "exemplos": [
+    "ev-convite"
+   ],
+   "fontes": [
+    "wp-hantsu-x-trash"
+   ]
+  },
+  {
+   "id": "hantsu-x-trash:esporte-por-amor",
+   "nivel": 3,
+   "universo": "hantsu-x-trash",
+   "nome": "o esporte por amor",
+   "def": "o rapaz sem rumo leva o esporte a sério para conquistar a estrela do time",
+   "pais": [
+    "amadurecimento",
+    "primeiro-encontro-com-amor"
+   ],
+   "exemplos": [
+    "ev-serio",
+    "ev-chisato"
+   ],
+   "fontes": [
+    "wp-hantsu-x-trash"
+   ]
+  },
+  {
+   "id": "hantsu-x-trash:lixo-que-melhora",
+   "nivel": 3,
+   "universo": "hantsu-x-trash",
+   "nome": "o lixo que melhora",
+   "def": "o rapaz chamado de \"lixo\" tenta ser alguém",
+   "pais": [
+    "humilhacao-publica",
+    "amadurecimento"
+   ],
+   "exemplos": [
+    "ev-lixo"
+   ],
+   "fontes": [
+    "wp-hantsu-x-trash"
+   ]
+  },
+  {
+   "id": "hantsu-x-trash:caloura-apaixonada",
+   "nivel": 3,
+   "universo": "hantsu-x-trash",
+   "nome": "a caloura apaixonada",
+   "def": "a garota entra no clube pelo rapaz e descobre que ele gosta de outra",
+   "pais": [
+    "triangulo-amoroso",
+    "amor-nao-correspondido"
+   ],
+   "exemplos": [
+    "ev-maki"
+   ],
+   "fontes": [
+    "wp-hantsu-x-trash"
+   ]
+  },
+  {
+   "id": "hantsu-x-trash:lesao-no-jogo",
+   "nivel": 3,
+   "universo": "hantsu-x-trash",
+   "nome": "a lesão no jogo",
+   "def": "o novato se machuca e precisa se recuperar",
+   "pais": [
+    "acidente",
+    "limite-atingido"
+   ],
+   "exemplos": [
+    "ev-lesao"
+   ],
+   "fontes": [
+    "wp-hantsu-x-trash"
+   ]
+  }
+ ]
+}

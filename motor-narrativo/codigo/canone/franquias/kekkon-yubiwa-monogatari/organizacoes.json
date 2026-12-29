@@ -1,0 +1,37 @@
+{
+ "organizacoes": [
+  {
+   "id": "luz",
+   "nome": "Reino da Luz",
+   "lideres": [
+    "hime"
+   ],
+   "fontes": [
+    "wp-kekkon-yubiwa",
+    "anibase-kekkon-yubiwa"
+   ]
+  },
+  {
+   "id": "abismo-o",
+   "nome": "forças do Abismo",
+   "lideres": [
+    "rei-abismo"
+   ],
+   "fontes": [
+    "wp-kekkon-yubiwa",
+    "anibase-kekkon-yubiwa"
+   ]
+  },
+  {
+   "id": "esposas",
+   "nome": "as princesas dos anéis",
+   "lideres": [
+    "hime"
+   ],
+   "fontes": [
+    "wp-kekkon-yubiwa",
+    "anibase-kekkon-yubiwa"
+   ]
+  }
+ ]
+}

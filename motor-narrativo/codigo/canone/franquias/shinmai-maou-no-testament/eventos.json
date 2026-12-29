@@ -1,0 +1,419 @@
+{
+ "eventos": [
+  {
+   "id": "ev-cratera",
+   "titulo": "vendo um espírito maligno ameaçar Yuki, Basara perde o controle do Banishing Shift e abre uma grande cratera",
+   "ordem": 1,
+   "era": "era-vila",
+   "participantes": [
+    "basara",
+    "yuki"
+   ],
+   "causas": [],
+   "gatilhos": [
+    "despertar-na-crise",
+    "culpa-por-morte"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-shinmai-maou"
+   ],
+   "lugar": "cratera"
+  },
+  {
+   "id": "ev-irmas",
+   "titulo": "o pai de Basara se casa de novo, e ele ganha as meias-irmãs Mio e Maria",
+   "ordem": 10,
+   "era": "era-irmas",
+   "participantes": [
+    "basara",
+    "mio",
+    "maria",
+    "jin"
+   ],
+   "causas": [
+    "ev-cratera"
+   ],
+   "gatilhos": [
+    "familia-adotiva",
+    "estrangeiro-chega"
+   ],
+   "muda": [],
+   "fontes": [
+    "ann-shinmai-maou",
+    "wp-shinmai-episodios"
+   ],
+   "arco": "arco-irmas",
+   "lugar": "casa-toujou"
+  },
+  {
+   "id": "ev-contrato",
+   "titulo": "Mio tenta forçar um contrato com Basara, mas Maria o faz ao contrário, com Basara de mestre",
+   "ordem": 11,
+   "era": "era-irmas",
+   "participantes": [
+    "mio",
+    "maria",
+    "basara"
+   ],
+   "causas": [
+    "ev-irmas"
+   ],
+   "gatilhos": [
+    "pacto-de-vinculo",
+    "plano-falha"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-shinmai-maou",
+    "wp-shinmai-episodios"
+   ],
+   "arco": "arco-irmas",
+   "lugar": "casa-toujou"
+  },
+  {
+   "id": "ev-expulsa",
+   "titulo": "Basara expulsa Mio e Maria de casa sem saber da situação delas e depois decide protegê-las",
+   "ordem": 12,
+   "era": "era-irmas",
+   "participantes": [
+    "basara",
+    "mio",
+    "maria"
+   ],
+   "causas": [
+    "ev-contrato"
+   ],
+   "gatilhos": [
+    "dever-contra-desejo",
+    "reconciliacao"
+   ],
+   "muda": [],
+   "fontes": [
+    "tvtropes-shinmai-maou",
+    "ann-shinmai-maou"
+   ],
+   "arco": "arco-irmas",
+   "lugar": "casa-toujou"
+  },
+  {
+   "id": "ev-escola",
+   "titulo": "na escola, a maldição de Mio a deixa exausta; Chisato aconselha Basara a escolher bem amigos e inimigos",
+   "ordem": 13,
+   "era": "era-irmas",
+   "participantes": [
+    "mio",
+    "basara",
+    "chisato"
+   ],
+   "causas": [
+    "ev-expulsa"
+   ],
+   "gatilhos": [
+    "encontro-com-mentor",
+    "maldicao"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-shinmai-episodios"
+   ],
+   "arco": "arco-irmas",
+   "lugar": "enfermaria"
+  },
+  {
+   "id": "ev-yuki",
+   "titulo": "Yuki ameaça Mio; o clã dos heróis passa a ordem de matar Mio",
+   "ordem": 14,
+   "era": "era-irmas",
+   "participantes": [
+    "yuki",
+    "mio",
+    "basara"
+   ],
+   "causas": [
+    "ev-escola"
+   ],
+   "gatilhos": [
+    "ordem-imoral",
+    "amigo-feito-inimigo"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-shinmai-episodios",
+    "tvtropes-shinmai-maou"
+   ],
+   "arco": "arco-irmas",
+   "lugar": "escola"
+  },
+  {
+   "id": "ev-takashi",
+   "titulo": "com poder novo, Basara e Mio enfrentam Takashi e Kurumi, que querem eliminá-la",
+   "ordem": 15,
+   "era": "era-irmas",
+   "participantes": [
+    "basara",
+    "mio",
+    "takashi",
+    "kurumi"
+   ],
+   "causas": [
+    "ev-yuki"
+   ],
+   "gatilhos": [
+    "duelo-decisivo",
+    "despertar-de-poder"
+   ],
+   "muda": [],
+   "fontes": [
+    "tvtropes-shinmai-maou"
+   ],
+   "arco": "arco-irmas",
+   "lugar": "escola"
+  },
+  {
+   "id": "ev-nonaka",
+   "titulo": "as irmãs Nonaka mudam de lado depois de lutar contra Basara; Yuki firma contrato com ele",
+   "ordem": 20,
+   "era": "era-irmas",
+   "participantes": [
+    "yuki",
+    "kurumi",
+    "basara"
+   ],
+   "causas": [
+    "ev-takashi"
+   ],
+   "gatilhos": [
+    "aliado-improvavel",
+    "pacto-de-vinculo"
+   ],
+   "muda": [],
+   "fontes": [
+    "tvtropes-shinmai-maou",
+    "wp-shinmai-maou"
+   ],
+   "arco": "arco-zolgia",
+   "lugar": "casa-toujou"
+  },
+  {
+   "id": "ev-maria-trai",
+   "titulo": "Maria é forçada a trair Mio para Zolgia",
+   "ordem": 21,
+   "era": "era-irmas",
+   "participantes": [
+    "maria",
+    "mio",
+    "zolgia"
+   ],
+   "causas": [
+    "ev-nonaka"
+   ],
+   "gatilhos": [
+    "traicao-de-amigo",
+    "chantagem"
+   ],
+   "muda": [],
+   "fontes": [
+    "tvtropes-shinmai-maou"
+   ],
+   "arco": "arco-zolgia",
+   "lugar": "reino-l"
+  },
+  {
+   "id": "ev-barreira",
+   "titulo": "Basara desfaz a barreira de Zolgia que bloqueava o rastreio do contrato, com Yuki por perto",
+   "ordem": 22,
+   "era": "era-irmas",
+   "participantes": [
+    "basara",
+    "yuki",
+    "zolgia"
+   ],
+   "causas": [
+    "ev-maria-trai"
+   ],
+   "gatilhos": [
+    "invasao",
+    "plano-falha"
+   ],
+   "muda": [],
+   "fontes": [
+    "tvtropes-shinmai-maou"
+   ],
+   "arco": "arco-zolgia",
+   "lugar": "reino-l"
+  },
+  {
+   "id": "ev-zest",
+   "titulo": "Basara impede Zolgia de matar Zest, que muda de lado",
+   "ordem": 23,
+   "era": "era-irmas",
+   "participantes": [
+    "basara",
+    "zolgia",
+    "zest"
+   ],
+   "causas": [
+    "ev-barreira"
+   ],
+   "gatilhos": [
+    "aliado-improvavel",
+    "inimigo-ferido-a-merce"
+   ],
+   "muda": [],
+   "fontes": [
+    "tvtropes-shinmai-maou"
+   ],
+   "arco": "arco-zolgia",
+   "lugar": "reino-l"
+  },
+  {
+   "id": "ev-zolgia-cai",
+   "titulo": "Zolgia é derrotado",
+   "ordem": 24,
+   "era": "era-irmas",
+   "participantes": [
+    "zolgia",
+    "basara"
+   ],
+   "causas": [
+    "ev-zest"
+   ],
+   "gatilhos": [
+    "primeira-vitoria"
+   ],
+   "muda": [],
+   "fontes": [
+    "tvtropes-shinmai-maou"
+   ],
+   "arco": "arco-zolgia",
+   "lugar": "reino-l",
+   "incerto": true
+  },
+  {
+   "id": "ev-torneio",
+   "titulo": "Basara, Mio, Maria, Yuki, Kurumi e Zest entram num torneio no Reino Demoníaco para proteger Mio",
+   "ordem": 30,
+   "era": "era-irmas",
+   "participantes": [
+    "basara",
+    "mio",
+    "maria",
+    "yuki",
+    "kurumi",
+    "zest"
+   ],
+   "causas": [
+    "ev-zolgia-cai"
+   ],
+   "gatilhos": [
+    "torneio",
+    "viagem-obrigatoria"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-shinmai-episodios"
+   ],
+   "arco": "arco-torneio",
+   "lugar": "reino-l"
+  },
+  {
+   "id": "ev-faccoes",
+   "titulo": "o torneio opõe a facção do atual Lorde Demônio à facção moderada de Ramsus",
+   "ordem": 31,
+   "era": "era-irmas",
+   "participantes": [
+    "leohart",
+    "ramsus",
+    "basara"
+   ],
+   "causas": [
+    "ev-torneio"
+   ],
+   "gatilhos": [
+    "clas-inimigos",
+    "lealdade-dividida"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-shinmai-episodios",
+    "ann-shinmai-maou"
+   ],
+   "arco": "arco-torneio",
+   "lugar": "reino-l"
+  },
+  {
+   "id": "ev-leohart",
+   "titulo": "Basara e os outros enfrentam o atual Lorde Demônio, Leohart",
+   "ordem": 32,
+   "era": "era-irmas",
+   "participantes": [
+    "basara",
+    "leohart",
+    "mio"
+   ],
+   "causas": [
+    "ev-faccoes"
+   ],
+   "gatilhos": [
+    "duelo-decisivo",
+    "rival-mais-forte"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-shinmai-episodios"
+   ],
+   "arco": "arco-torneio",
+   "lugar": "reino-l"
+  },
+  {
+   "id": "ev-casamento",
+   "titulo": "no fim do volume 7, Basara está num casamento de fato com Mio, Yuki e Zest",
+   "ordem": 33,
+   "era": "era-irmas",
+   "participantes": [
+    "basara",
+    "mio",
+    "yuki",
+    "zest"
+   ],
+   "causas": [
+    "ev-leohart"
+   ],
+   "gatilhos": [
+    "varios-pretendentes",
+    "festa-ou-celebracao"
+   ],
+   "muda": [],
+   "fontes": [
+    "tvtropes-shinmai-maou"
+   ],
+   "arco": "arco-torneio",
+   "lugar": "casa-toujou"
+  },
+  {
+   "id": "ev-jin",
+   "titulo": "Jin Toujou é o pai de Basara",
+   "ordem": 34,
+   "era": "era-irmas",
+   "participantes": [
+    "jin",
+    "basara"
+   ],
+   "causas": [
+    "ev-casamento"
+   ],
+   "gatilhos": [
+    "pai-lendario-ausente",
+    "reencontro"
+   ],
+   "muda": [],
+   "fontes": [
+    "ann-shinmai-maou"
+   ],
+   "arco": "arco-torneio",
+   "lugar": "reino-l",
+   "incerto": true
+  }
+ ]
+}

@@ -1,0 +1,38 @@
+{
+ "arcos": [
+  {
+   "id": "arco-licoes",
+   "nome": "As lições",
+   "ordem": 1,
+   "obra": "manga",
+   "eventos": [
+    "ev-software",
+    "ev-campanha",
+    "ev-noriko",
+    "ev-natacao",
+    "ev-ayuko"
+   ],
+   "fontes": [
+    "wp-golden-boy",
+    "tvtropes-golden-boy"
+   ]
+  },
+  {
+   "id": "arco-estudio",
+   "nome": "O estúdio de animação",
+   "ordem": 2,
+   "obra": "manga",
+   "eventos": [
+    "ev-reiko",
+    "ev-estudio",
+    "ev-reuniao",
+    "ev-entrega",
+    "ev-entretenimento"
+   ],
+   "fontes": [
+    "wp-golden-boy",
+    "tvtropes-golden-boy"
+   ]
+  }
+ ]
+}

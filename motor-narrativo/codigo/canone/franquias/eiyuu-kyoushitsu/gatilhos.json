@@ -1,0 +1,90 @@
+{
+ "gatilhos": [
+  {
+   "id": "eiyuu-kyoushitsu:heroi-aposentado",
+   "nivel": 3,
+   "universo": "eiyuu-kyoushitsu",
+   "nome": "o herói aposentado",
+   "def": "o herói que salvou o mundo só quer amigos e uma vida comum",
+   "pais": [
+    "aposentado-volta-a-ativa",
+    "convite-para-escola"
+   ],
+   "exemplos": [
+    "ev-morte",
+    "ev-chegada"
+   ],
+   "fontes": [
+    "wp-eiyuu-kyoushitsu"
+   ]
+  },
+  {
+   "id": "eiyuu-kyoushitsu:melhor-aluna-rival",
+   "nivel": 3,
+   "universo": "eiyuu-kyoushitsu",
+   "nome": "a melhor aluna rival",
+   "def": "a primeira da escola recebe ordem de guiar o novato que a ameaça",
+   "pais": [
+    "desafio-de-rival",
+    "missao-recebida"
+   ],
+   "exemplos": [
+    "ev-rival"
+   ],
+   "fontes": [
+    "wp-eiyuu-kyoushitsu"
+   ]
+  },
+  {
+   "id": "eiyuu-kyoushitsu:filha-do-inimigo",
+   "nivel": 3,
+   "universo": "eiyuu-kyoushitsu",
+   "nome": "a filha do inimigo",
+   "def": "a filha do vilão derrotado vira colega do herói",
+   "pais": [
+    "estrangeiro-chega",
+    "aliado-improvavel"
+   ],
+   "exemplos": [
+    "ev-filha"
+   ],
+   "fontes": [
+    "wp-eiyuu-kyoushitsu"
+   ]
+  },
+  {
+   "id": "eiyuu-kyoushitsu:espada-da-familia",
+   "nivel": 3,
+   "universo": "eiyuu-kyoushitsu",
+   "nome": "a espada da família",
+   "def": "a herdeira recebe a espada amaldiçoada da casa",
+   "pais": [
+    "heranca",
+    "objeto-amaldicoado"
+   ],
+   "exemplos": [
+    "ev-espada"
+   ],
+   "fontes": [
+    "wp-eiyuu-kyoushitsu"
+   ]
+  },
+  {
+   "id": "eiyuu-kyoushitsu:amigos-que-brigam",
+   "nivel": 3,
+   "universo": "eiyuu-kyoushitsu",
+   "nome": "os amigos que brigam",
+   "def": "um treino novo divide o grupo e o herói tenta reuni-lo",
+   "pais": [
+    "grupo-dividido",
+    "reconciliacao"
+   ],
+   "exemplos": [
+    "ev-vr"
+   ],
+   "fontes": [
+    "wp-eiyuu-kyoushitsu"
+   ]
+  }
+ ]
+}

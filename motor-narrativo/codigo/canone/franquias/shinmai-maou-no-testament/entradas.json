@@ -1,0 +1,41 @@
+{
+ "entradas": [
+  {
+   "id": "colega-de-basara",
+   "nome": "ser colega de turma de Basara",
+   "modos": [
+    "insercao",
+    "reencarnacao"
+   ],
+   "quando": "ev-escola",
+   "fontes": [
+    "wp-shinmai-maou"
+   ]
+  },
+  {
+   "id": "corpo-de-basara",
+   "nome": "ser Basara no dia em que as irmãs chegam",
+   "modos": [
+    "transmigracao"
+   ],
+   "quando": "ev-irmas",
+   "corpo": "basara",
+   "fontes": [
+    "wp-shinmai-maou"
+   ]
+  },
+  {
+   "id": "heroi-do-cla",
+   "nome": "ser membro do clã dos heróis",
+   "modos": [
+    "insercao",
+    "transmigracao"
+   ],
+   "quando": "ev-yuki",
+   "corpo": "takashi",
+   "fontes": [
+    "wp-shinmai-maou"
+   ]
+  }
+ ]
+}

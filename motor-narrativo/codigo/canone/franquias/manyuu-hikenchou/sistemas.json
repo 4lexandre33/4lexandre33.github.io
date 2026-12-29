@@ -1,0 +1,26 @@
+{
+ "sistemas": [
+  {
+   "id": "tecnica-manyuu",
+   "nome": "as técnicas do clã Manyuu",
+   "recurso": "tecnica",
+   "regras": [
+    "um golpe de espada do clã tira de uma mulher o atributo que dá status",
+    "o pergaminho secreto guarda as técnicas",
+    "Chifusa busca dominar a técnica que devolve o que foi tirado"
+   ],
+   "limites": [
+    "as técnicas só valem para quem as estuda no clã"
+   ],
+   "niveis": [
+    "herdeira",
+    "inspetor",
+    "assassina"
+   ],
+   "fontes": [
+    "wp-manyuu-hikenchou",
+    "tvtropes-manyuu-hikenchou"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,44 @@
+{
+ "lugares": [
+  {
+   "id": "toquio-submersa",
+   "nome": "a Tóquio submersa",
+   "fontes": [
+    "wp-agent-aika",
+    "wp-aika-r16"
+   ]
+  },
+  {
+   "id": "navio-eri",
+   "nome": "o navio de salvagem de Eri",
+   "fontes": [
+    "wp-agent-aika",
+    "wp-aika-r16"
+   ]
+  },
+  {
+   "id": "escola",
+   "nome": "a escola de Aika em R-16",
+   "fontes": [
+    "wp-agent-aika",
+    "wp-aika-r16"
+   ]
+  },
+  {
+   "id": "base-hagen",
+   "nome": "a base dos Hagen",
+   "fontes": [
+    "wp-agent-aika",
+    "wp-aika-r16"
+   ]
+  },
+  {
+   "id": "ruinas",
+   "nome": "as ruínas do destino",
+   "fontes": [
+    "wp-agent-aika",
+    "wp-aika-r16"
+   ]
+  }
+ ]
+}

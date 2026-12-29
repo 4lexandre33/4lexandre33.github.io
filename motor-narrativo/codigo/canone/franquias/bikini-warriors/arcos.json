@@ -1,0 +1,22 @@
+{
+ "arcos": [
+  {
+   "id": "arco-aventura",
+   "nome": "A aventura",
+   "ordem": 1,
+   "obra": "anime",
+   "eventos": [
+    "ev-missao",
+    "ev-loja",
+    "ev-elfa",
+    "ev-itens",
+    "ev-fera",
+    "ev-fim"
+   ],
+   "fontes": [
+    "ann-bikini-warriors",
+    "wp-bikini-warriors"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,44 @@
+{
+ "lugares": [
+  {
+   "id": "rosewood",
+   "nome": "a Academia Rosewood",
+   "fontes": [
+    "wp-eiyuu-kyoushitsu",
+    "fandom-eiyuu-kyoushitsu"
+   ]
+  },
+  {
+   "id": "castelo",
+   "nome": "o castelo do rei",
+   "fontes": [
+    "wp-eiyuu-kyoushitsu",
+    "fandom-eiyuu-kyoushitsu"
+   ]
+  },
+  {
+   "id": "casa-flaming",
+   "nome": "a casa Flaming",
+   "fontes": [
+    "wp-eiyuu-kyoushitsu",
+    "fandom-eiyuu-kyoushitsu"
+   ]
+  },
+  {
+   "id": "realidade-virtual",
+   "nome": "o treino em realidade virtual",
+   "fontes": [
+    "wp-eiyuu-kyoushitsu",
+    "fandom-eiyuu-kyoushitsu"
+   ]
+  },
+  {
+   "id": "vila",
+   "nome": "a capital",
+   "fontes": [
+    "wp-eiyuu-kyoushitsu",
+    "fandom-eiyuu-kyoushitsu"
+   ]
+  }
+ ]
+}

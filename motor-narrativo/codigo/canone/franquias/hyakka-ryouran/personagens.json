@@ -1,0 +1,324 @@
+{
+ "personagens": [
+  {
+   "id": "muneakira",
+   "nome": "Muneakira Yagyu",
+   "papel": "protagonista",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "yagyu"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "contrato de Mestre Samurai",
+     "sistema": "mestre-samurai"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "noiva samurai",
+     "id": "jubei"
+    }
+   ],
+   "fontes": [
+    "wp-hyakka-ryouran",
+    "anibase-hyakka-ryouran"
+   ],
+   "tracos": [
+    "dono do Dojô Yagyu; ganha sete Mestres Samurai"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "jubei",
+   "nome": "Jubei Yagyu",
+   "papel": "protagonista",
+   "especie": "mestre-samurai",
+   "afiliacoes": [
+    {
+     "org": "yagyu"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "Mestre Samurai",
+     "sistema": "mestre-samurai"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-hyakka-ryouran"
+   ],
+   "tracos": [
+    "a primeira Mestre Samurai de Muneakira, a única que vira Noiva Samurai"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "yukimura",
+   "nome": "Yukimura Sanada",
+   "papel": "aliada",
+   "especie": "mestre-samurai",
+   "afiliacoes": [
+    {
+     "org": "toyotomi"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "ventos com leques",
+     "sistema": "mestre-samurai"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-hyakka-ryouran",
+    "tvtropes-samurai-girls"
+   ],
+   "tracos": [
+    "líder rebelde da facção Toyotomi"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "sen",
+   "nome": "Sen Tokugawa",
+   "papel": "aliada",
+   "especie": "mestre-samurai",
+   "afiliacoes": [
+    {
+     "org": "conselho"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-hyakka-ryouran",
+    "wp-hyakka-episodios"
+   ],
+   "tracos": [
+    "amiga de infância de Muneakira e filha mais velha do Xogunato"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "matabei",
+   "nome": "Matabei Gotou",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "toyotomi"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "lança",
+     "sistema": "mestre-samurai"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-hyakka-ryouran",
+    "wp-hyakka-episodios"
+   ],
+   "tracos": [
+    "guarda-costas leal de Yukimura"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "hanzo",
+   "nome": "Hanzo Hattori",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "conselho"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-hyakka-episodios",
+    "tvtropes-samurai-girls"
+   ],
+   "tracos": [
+    "serva de Sen"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "kanetsugu",
+   "nome": "Kanetsugu Naoe",
+   "papel": "rival",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "uesugi"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-hyakka-episodios",
+    "tvtropes-samurai-girls"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "kagekatsu",
+   "nome": "Kagekatsu Uesugi",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "uesugi"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "anibase-hyakka-ryouran"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "gisen",
+   "nome": "Gisen Yagyu",
+   "papel": "antagonista",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "controle mental",
+     "sistema": "mestre-samurai"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "tvtropes-samurai-girls",
+    "anibase-hyakka-ryouran"
+   ],
+   "tracos": [
+    "chama Muneakira de \"mestre\"; salva Jubei na segunda temporada"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "yoshihiko",
+   "nome": "Yoshihiko Tokugawa",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "conselho"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "tvtropes-samurai-girls"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "sasuke",
+   "nome": "Sasuke",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "forma de macaca",
+     "sistema": "mestre-samurai"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "tvtropes-samurai-girls"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "nia",
+   "nome": "Nia",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "tvtropes-samurai-girls"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "musashi",
+   "nome": "Musashi",
+   "papel": "vilã",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "tvtropes-samurai-girls"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "houzouin",
+   "nome": "Houzouin",
+   "papel": "vilã",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "tvtropes-samurai-girls"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "keiji",
+   "nome": "Keiji",
+   "papel": "vilã",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "tvtropes-samurai-girls"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "kojiro",
+   "nome": "Sasaki Kojiro",
+   "papel": "rival",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "tvtropes-samurai-girls"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "dartagnan",
+   "nome": "Charles d'Artagnan",
+   "papel": "rival",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "anibase-hyakka-ryouran"
+   ],
+   "genero": "m"
+  }
+ ]
+}

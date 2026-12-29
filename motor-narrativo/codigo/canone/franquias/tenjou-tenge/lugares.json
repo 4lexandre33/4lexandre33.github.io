@@ -1,0 +1,44 @@
+{
+ "lugares": [
+  {
+   "id": "toudou",
+   "nome": "a Academia Toudou",
+   "fontes": [
+    "wp-tenjou-tenge-episodios",
+    "tvtropes-tenjou-tenge"
+   ]
+  },
+  {
+   "id": "sala-juken",
+   "nome": "a sala do Juken Club",
+   "fontes": [
+    "wp-tenjou-tenge-episodios",
+    "tvtropes-tenjou-tenge"
+   ]
+  },
+  {
+   "id": "lavanderia",
+   "nome": "a lavanderia",
+   "fontes": [
+    "wp-tenjou-tenge-episodios",
+    "tvtropes-tenjou-tenge"
+   ]
+  },
+  {
+   "id": "banheiro",
+   "nome": "o banheiro onde Emi embosca Maya",
+   "fontes": [
+    "wp-tenjou-tenge-episodios",
+    "tvtropes-tenjou-tenge"
+   ]
+  },
+  {
+   "id": "telhado",
+   "nome": "o telhado da escola",
+   "fontes": [
+    "wp-tenjou-tenge-episodios",
+    "tvtropes-tenjou-tenge"
+   ]
+  }
+ ]
+}

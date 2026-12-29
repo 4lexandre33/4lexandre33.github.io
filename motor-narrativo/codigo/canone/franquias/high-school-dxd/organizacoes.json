@@ -1,0 +1,114 @@
+{
+ "organizacoes": [
+  {
+   "id": "gremory",
+   "nome": "grupo de Rias Gremory",
+   "lideres": [
+    "rias"
+   ],
+   "fontes": [
+    "wp-dxd-personagens",
+    "wp-dxd-light-novels"
+   ]
+  },
+  {
+   "id": "sitri",
+   "nome": "grupo de Sona Sitri",
+   "lideres": [
+    "sona"
+   ],
+   "fontes": [
+    "wp-dxd-personagens",
+    "wp-dxd-light-novels"
+   ]
+  },
+  {
+   "id": "phenex",
+   "nome": "grupo de Riser Phenex",
+   "lideres": [
+    "riser"
+   ],
+   "fontes": [
+    "wp-dxd-personagens",
+    "wp-dxd-light-novels"
+   ]
+  },
+  {
+   "id": "grigori",
+   "nome": "Grigori",
+   "lideres": [
+    "azazel"
+   ],
+   "fontes": [
+    "wp-dxd-personagens",
+    "wp-dxd-light-novels"
+   ]
+  },
+  {
+   "id": "ceu-o",
+   "nome": "o Céu",
+   "lideres": [
+    "michael"
+   ],
+   "fontes": [
+    "wp-dxd-personagens",
+    "wp-dxd-light-novels"
+   ]
+  },
+  {
+   "id": "khaos",
+   "nome": "Brigada do Caos",
+   "lideres": [
+    "ophis"
+   ],
+   "fontes": [
+    "wp-dxd-personagens",
+    "wp-dxd-light-novels"
+   ]
+  },
+  {
+   "id": "vali-time",
+   "nome": "time de Vali",
+   "lideres": [
+    "vali"
+   ],
+   "fontes": [
+    "wp-dxd-personagens",
+    "wp-dxd-light-novels"
+   ]
+  },
+  {
+   "id": "satas",
+   "nome": "os Quatro Grandes Satãs",
+   "lideres": [
+    "sirzechs"
+   ],
+   "fontes": [
+    "wp-dxd-personagens",
+    "wp-dxd-light-novels"
+   ]
+  },
+  {
+   "id": "nordicos",
+   "nome": "deuses nórdicos",
+   "lideres": [
+    "odin"
+   ],
+   "fontes": [
+    "wp-dxd-personagens",
+    "wp-dxd-light-novels"
+   ]
+  },
+  {
+   "id": "herois",
+   "nome": "Facção dos Heróis",
+   "lideres": [
+    "cao-cao"
+   ],
+   "fontes": [
+    "wp-dxd-personagens",
+    "wp-dxd-light-novels"
+   ]
+  }
+ ]
+}

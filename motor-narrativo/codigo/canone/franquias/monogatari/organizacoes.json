@@ -1,0 +1,37 @@
+{
+ "organizacoes": [
+  {
+   "id": "especialistas",
+   "nome": "os especialistas",
+   "lideres": [
+    "gaen"
+   ],
+   "fontes": [
+    "wp-monogatari-personagens",
+    "tvtropes-monogatari"
+   ]
+  },
+  {
+   "id": "cacadores",
+   "nome": "os caçadores de vampiros",
+   "lideres": [
+    "dramaturgy"
+   ],
+   "fontes": [
+    "wp-monogatari-personagens",
+    "tvtropes-monogatari"
+   ]
+  },
+  {
+   "id": "familia-araragi",
+   "nome": "a família Araragi",
+   "lideres": [
+    "koyomi"
+   ],
+   "fontes": [
+    "wp-monogatari-personagens",
+    "tvtropes-monogatari"
+   ]
+  }
+ ]
+}

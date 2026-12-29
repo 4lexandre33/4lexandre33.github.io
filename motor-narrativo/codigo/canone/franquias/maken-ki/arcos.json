@@ -1,0 +1,38 @@
+{
+ "arcos": [
+  {
+   "id": "arco-tenbi",
+   "nome": "A chegada a Tenbi",
+   "ordem": 1,
+   "obra": "manga",
+   "eventos": [
+    "ev-entrada",
+    "ev-duelo",
+    "ev-dormitorio",
+    "ev-encontro",
+    "ev-blood"
+   ],
+   "fontes": [
+    "wp-maken-ki",
+    "tvtropes-maken-ki"
+   ]
+  },
+  {
+   "id": "arco-venus",
+   "nome": "Venus e Yamato",
+   "ordem": 2,
+   "obra": "manga",
+   "eventos": [
+    "ev-venus",
+    "ev-refem",
+    "ev-verao",
+    "ev-himegami",
+    "ev-ataque"
+   ],
+   "fontes": [
+    "wp-maken-ki",
+    "tvtropes-maken-ki"
+   ]
+  }
+ ]
+}

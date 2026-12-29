@@ -1,0 +1,105 @@
+# Lote Mahou Shoujo Lyrical Nanoha (CE-D03). Séries de anime (2004, A's, StrikerS) como continuidade principal;
+# os filmes são outra continuidade ("nova história paralela"); ViVid, Force e os jogos como secundárias.
+# Fontes: Wikipedia (série original, A's, StrikerS, lista de personagens e página da franquia), a wiki Fandom e TV Tropes.
+import sys, os; sys.path.insert(0, os.path.dirname(__file__)); from _base import Lote
+W='wp-nanoha'; WS='wp-nanoha-franquia'; PL='wp-nanoha-personagens'; FD='fandom-nanoha'; TT='tvtropes-nanoha'
+L=Lote('nanoha','magia-midchilda',W)
+L.src(W,'Magical Girl Lyrical Nanoha — Wikipedia','https://en.wikipedia.org/wiki/Magical_Girl_Lyrical_Nanoha')
+L.src(WS,'Magical Girl Lyrical Nanoha (series) — Wikipedia','https://en.wikipedia.org/wiki/Magical_Girl_Lyrical_Nanoha_(series)')
+L.src(PL,'List of Magical Girl Lyrical Nanoha characters — Wikipedia','https://en.wikipedia.org/wiki/List_of_Magical_Girl_Lyrical_Nanoha_characters')
+L.src(FD,'Magical Girl Lyrical Nanoha Wiki (A\'s, Numbers, Vivio, Saint\'s Cradle, NachtWal, Quattro)','https://nanoha.fandom.com/wiki/Vivio')
+L.src(TT,'Magical Girl Lyrical Nanoha StrikerS e A\'s — TV Tropes','https://tvtropes.org/pmwiki/pmwiki.php/Anime/NanohaStrikers')
+L.era('era-belka','A Antiga Belka','antes-da-obra',1,'na Antiga Belka reinavam os Reis Santos; a nave Saint\'s Cradle era a residência deles, e o Livro das Trevas já existia',[FD,TT])
+L.era('era-jewel','O incidente das Jewel Seeds','obra',2,'Nanoha, de nove anos, ganha uma varinha e junta as Jewel Seeds',W)
+L.era('era-livro','O incidente do Livro das Trevas','obra',3,'seis meses depois, os cavaleiros belkanos enchem o Livro das Trevas para salvar a mestra, Hayate',[W,FD])
+L.era('era-js','O incidente Jail Scaglietti','obra',4,'dez anos depois, a Riot Force 6 enfrenta Jail Scaglietti em Midchilda',[WS,TT])
+L.plano('terra','Terra','Uminari, onde Nanoha mora',W); L.plano('midchilda','Midchilda','um universo paralelo, terra natal de Yūno e sede do Bureau',W); L.plano('al-hazard','Al Hazard','o destino lendário que Precia busca',W)
+L.lei('lei-tsab','o Bureau','o Bureau de Administração do Espaço-Tempo é uma polícia interdimensional que recolhe artefatos perigosos chamados Lost Logia',[W,WS])
+for i,n,d in [('humano','humano',None),('familiar','familiar','criatura ligada a um mago'),('programa','programa do Livro','como os Wolkenritter'),('ciborgue','ciborgue de combate','como as Numbers'),('clone','clone','como Fate e Vivio')]: L.esp(i,n,d,[W,FD])
+L.sis('magia-midchilda','magia e Devices','núcleo de linker',['magos lançam magia por meio de Devices inteligentes, como a Raising Heart','a magia belkana antiga é de combate e superior à moderna','os Wolkenritter roubam núcleos de linker para encher o Livro das Trevas'],['o Bureau impõe limitadores aos capitães; a fonte não detalha mais'],['mago','cavaleiro belkano','Device inteligente','Unison Device'],[W,WS,FD])
+for i,n in [('uminari','Uminari'),('casa-hayate','a casa de Hayate'),('arthra','a nave do Bureau'),('long-arch','Long Arch, a base da Riot Force 6'),('cradle','a Saint\'s Cradle'),('bunker','o bunker de Scaglietti'),('igreja-santa','a Igreja Santa')]: L.lugar(i,n,None,f=[W,FD,TT])
+for i,n,lid in [('tsab','Bureau de Administração do Espaço-Tempo',['lindy']),('rf6','Riot Force 6',['hayate']),('wolken','Wolkenritter',['signum']),('numbers','as Numbers',['scaglietti']),('igreja','Igreja Santa de Belka',['carim']),('testarossa','casa Testarossa',['precia'])]: L.org(i,n,None,lid,[W,FD,TT])
+L.fem=set('nanoha fate hayate vivio einhart fuuka rinne lily arf precia alicia signum vita shamal subaru teana caro quattro uno lutecia ginga carim lindy aria lotte reinforce olivie dieci'.split())
+p=L.p
+p('nanoha','Nanoha Takamachi','protagonista',['tsab','rf6'],['Raising Heart','Divine Buster','Excelion Buster'],[('amiga','fate'),('filha adotiva','vivio')],tracos=['menina de nove anos que atende ao pedido de socorro de um furão','depois capitã da Riot Force 6'],f=[W,PL,FD])
+p('fate','Fate Testarossa','protagonista',['testarossa','tsab','rf6'],['magia'],[('criadora','precia'),('amiga','nanoha')],tracos=['clone de Alicia, criada por Precia','enfrenta Nanoha e depois entra no Bureau'],esp='clone',f=[W,PL])
+p('yuno','Yūno Scrya','aliado',[],['transformação em furão'],tracos=['arqueólogo de Midchilda que achou as Jewel Seeds'],f=W)
+p('arf','Arf','aliada',['testarossa'],[],tracos=['familiar de Fate'],esp='familiar',f=W)
+p('precia','Precia Testarossa','antagonista',['testarossa'],[],[('filha','alicia')],tracos=['criadora de Fate, busca Al Hazard com as Jewel Seeds; foge e some'],f=W)
+p('alicia','Alicia Testarossa','família',['testarossa'],[],tracos=['filha falecida de Precia, cujas memórias foram postas em Fate'],f=W)
+p('hayate','Hayate Yagami','protagonista',['wolken','rf6'],['Livro das Trevas','magia belkana'],tracos=['órfã cadeirante, mestra dos Wolkenritter','depois tenente-coronel e comandante da Riot Force 6'],f=[PL,WS])
+p('signum','Signum','aliada',['wolken','rf6'],['espada'],tracos=['cavaleira belkana'],esp='programa',f=[W,FD]); p('vita','Vita','aliada',['wolken','rf6'],['martelo'],esp='programa',f=[W,FD])
+p('shamal','Shamal','aliada',['wolken','rf6'],['cura'],esp='programa',f=[W,FD]); p('zafira','Zafira','aliado',['wolken','rf6'],[],esp='programa',f=[W,FD])
+p('reinforce','Reinforce','aliada',['wolken'],['Unison'],tracos=['a vontade do Livro das Trevas, renomeada por Hayate','se sacrifica no fim de A\'s'],esp='programa',f=[FD,TT])
+p('nachtwal','NachtWal (Programa de Defesa)','antagonista',[],[],tracos=['o programa de defesa corrompido do Livro das Trevas'],f=FD)
+p('graham','Gil Graham','neutro',['tsab'],[],tracos=['almirante que planejava selar o Livro com Hayate dentro'],f=[TT,FD]); p('aria','Aria Liese','neutra',['tsab'],[],[('irmã','lotte')],tracos=['familiar de Graham'],esp='familiar',f=FD); p('lotte','Lotte Liese','neutra',['tsab'],[],tracos=['familiar de Graham'],esp='familiar',f=FD)
+p('chrono','Chrono Harlaown','aliado',['tsab'],[],tracos=['descobre o plano de Graham'],f=[TT,FD]); p('lindy','Lindy Harlaown','aliada',['tsab'],[],tracos=['patrocinadora da Riot Force 6'],f=TT)
+p('subaru','Subaru Nakajima','aliada',['rf6'],['magia de contato total'],tracos=['recruta da Riot Force 6'],f=[PL,TT]); p('teana','Teana Lanster','aliada',['rf6'],['ilusões'],tracos=['recruta'],f=[PL,TT])
+p('erio','Erio Mondial','aliado',['rf6'],[],tracos=['recruta'],f=[PL,TT]); p('caro','Caro Ru Lushe','aliada',['rf6'],[],tracos=['recruta'],f=[PL,TT])
+p('scaglietti','Jail Scaglietti','antagonista',['numbers'],['ciência'],tracos=['criminoso atrás das Lost Logia, criador das Numbers e de Vivio'],f=[PL,TT,FD])
+p('vivio','Vivio Takamachi','aliada',['rf6'],['Armadura Santa'],[('mãe adotiva','nanoha')],tracos=['clone da Rainha Santa Olivie criado por Scaglietti como chave da Saint\'s Cradle','adotada por Nanoha; protagonista de ViVid'],esp='clone',f=[PL,FD])
+p('quattro','Quattro','vilã',['numbers'],['Silver Curtain'],tracos=['Number que controla Vivio na Cradle; vencida pelo Divine Buster de Nanoha'],esp='ciborgue',f=FD)
+p('uno','Uno','vilã',['numbers'],[],esp='ciborgue',f=TT); p('dieci','Dieci','vilã',['numbers'],[],esp='ciborgue',f=FD)
+p('lutecia','Lutecia','neutra',[],[],f=TT); p('zest','Zest','neutro',[],[],f=[FD,TT]); p('agito','Agito','neutra',[],['Unison'],f=TT); p('ginga','Ginga Nakajima','aliada',[],[],tracos=['capturada no ataque'],f=[FD,TT])
+p('carim','Carim','aliada',['igreja'],[],tracos=['líder da Igreja Santa de Belka e patrocinadora da Riot Force 6'],f=TT); p('olivie','Olivie Sägebrecht','neutra',['igreja'],[],tracos=['a última Rainha Santa da Antiga Belka'],f=FD)
+p('einhart','Einhart Stratos','neutra',[],['Kaiser Arts'],tracos=['protagonista de ViVid'],f=PL); p('fuuka','Fuuka Reventon','neutra',[],[],tracos=['protagonista de ViVid Strike!'],f=PL); p('rinne','Rinne Berlinetta','neutra',[],[],f=PL)
+p('thoma','Thoma Avenir','neutro',[],[],tracos=['protagonista de Force'],f=[PL,WS]); p('lily','Lily-Strosek','neutra',[],[],tracos=['protagonista de Force'],f=PL)
+for a,i in enumerate([('arco-jewel','As Jewel Seeds','anime-1'),('arco-livro','O Livro das Trevas','as'),('arco-js','O incidente JS','strikers')]): L.arco(i[0],i[1],a+1,i[2],[],f=[W,FD,TT])
+ev=L.ev
+ev('ev-belka','a Saint\'s Cradle, nave de guerra belkana, era a residência dos Reis Santos; só alguém da linhagem deles a ativa',1,'era-belka',None,['olivie'],'cradle',gat=['verdade-do-mundo','artefato-encontrado'],f=FD)
+ev('ev-seeds','21 Jewel Seeds, artefatos que transformam seres vivos em monstros, se espalham pela Terra',10,'era-jewel','arco-jewel',['yuno'],'uminari',causas=['ev-belka'],gat=['monstro-solto','joia-estilhacada'],f=[W,WS])
+ev('ev-raising','Nanoha atende ao pedido de socorro de Yūno, ferido em forma de furão, e ganha a Raising Heart',11,'era-jewel','arco-jewel',['nanoha','yuno'],'uminari',causas=['ev-seeds'],gat=['pedido-de-ajuda','despertar-de-poder'],f=[W,PL])
+ev('ev-fate','Nanoha encontra Fate, outra garota que busca as Jewel Seeds, e as duas lutam',12,'era-jewel','arco-jewel',['nanoha','fate','arf'],'uminari',causas=['ev-raising'],gat=['primeiro-encontro-com-rival','desafio-de-rival'],f=[W,PL])
+ev('ev-tsab','o Bureau intervém para evitar danos colaterais das lutas',13,'era-jewel','arco-jewel',['chrono','lindy'],'arthra',causas=['ev-fate'],gat=['estrangeiro-chega'],f=W)
+ev('ev-precia','Nanoha vence Fate; Precia abandona Fate e tenta um salto dimensional até Al Hazard',14,'era-jewel','arco-jewel',['nanoha','fate','precia'],'arthra',causas=['ev-tsab'],gat=['traicao-de-amor','verdadeira-origem'],f=W)
+ev('ev-amigas','Nanoha e Fate se unem contra Precia, que foge e some; as duas viram amigas',15,'era-jewel','arco-jewel',['nanoha','fate','precia'],'arthra',causas=['ev-precia'],gat=['reconciliacao','aliado-improvavel'],f=W)
+ev('ev-wolken','os cavaleiros belkanos atacam magos para encher o Livro das Trevas e proteger a mestra, Hayate',20,'era-livro','arco-livro',['signum','vita','shamal','zafira','hayate'],'uminari',causas=['ev-amigas'],gat=['pacto-de-vinculo','dever-contra-desejo'],f=[W,FD])
+ev('ev-programas','revela-se que os Wolkenritter são programas do Livro das Trevas',21,'era-livro','arco-livro',['signum','shamal'],'uminari',causas=['ev-wolken'],gat=['verdadeira-origem'],f=FD)
+ev('ev-liese','Chrono descobre que os mascarados são as irmãs Liese, familiares de Graham, que queria completar o Livro com Hayate para selá-los juntos',22,'era-livro','arco-livro',['chrono','aria','lotte','graham'],'arthra',causas=['ev-programas'],gat=['mascara-caida','salvar-um-ou-muitos'],f=[FD,TT])
+ev('ev-sonho','Fate fica presa num sonho de vida ideal com Alicia e uma Precia sã, e se liberta',23,'era-livro','arco-livro',['fate'],'uminari',causas=['ev-liese'],gat=['tentacao','dilema'],f=FD)
+ev('ev-reinforce-nome','Hayate retoma o controle e rebatiza o Livro de Reinforce; Nanoha derruba o Programa de Defesa com o Excelion Buster',24,'era-livro','arco-livro',['hayate','reinforce','nanoha'],'uminari',causas=['ev-sonho'],gat=['despertar-na-crise','reconciliacao'],f=[FD,TT])
+ev('ev-nachtwal','Hayate revive os Wolkenritter, e todos com o Bureau vencem o Programa de Defesa corrompido',25,'era-livro','arco-livro',['hayate','signum','nanoha','fate','nachtwal'],'uminari',causas=['ev-reinforce-nome'],gat=['proposta-de-alianca','grande-guerra-final'],f=FD)
+ev('ev-reinforce-sac','a ameaça acaba, mas exige o sacrifício de Reinforce',26,'era-livro','arco-livro',['reinforce','hayate'],'uminari',causas=['ev-nachtwal'],muda=[('reinforce','vivo',False)],gat=['sacrificio-por-ele'],f=TT)
+ev('ev-rf6','dez anos depois, Hayate forma a Riot Force 6 com Nanoha, Fate e quatro recrutas: Subaru, Teana, Erio e Caro',30,'era-js','arco-js',['hayate','nanoha','fate','subaru','teana','erio','caro'],'long-arch',causas=['ev-reinforce-sac'],gat=['grupo-formado','missao-recebida'],f=[WS,TT])
+ev('ev-vivio','a Riot Force 6 encontra Vivio, órfã ligada ao "Projeto F" que criou Fate, e Nanoha a adota',31,'era-js','arco-js',['vivio','nanoha','fate','erio','caro'],'long-arch',causas=['ev-rf6'],gat=['crianca-sob-cuidado','verdadeira-origem'],f=[TT,PL])
+ev('ev-long-arch','as Numbers, com milhares de drones Gadget, destroem Long Arch e as defesas do Bureau; Ginga e Vivio são capturadas',32,'era-js','arco-js',['scaglietti','ginga','vivio'],'long-arch',causas=['ev-vivio'],gat=['destruicao-do-lar','sequestro'],f=[FD,TT])
+ev('ev-cradle-sobe','Scaglietti ergue a Saint\'s Cradle com Vivio como chave; Carim libera os limitadores dos capitães, e a Riot Force 6 se divide em quatro frentes',33,'era-js','arco-js',['scaglietti','vivio','carim','hayate'],'cradle',causas=['ev-long-arch'],gat=['vilao-revela-plano','fim-do-mundo-iminente'],f=[FD,TT])
+ev('ev-quattro','na Cradle, Nanoha vence Vivio e Quattro, que a controlava, com um Divine Buster através da nave; Vita e Hayate destroem o reator',34,'era-js','arco-js',['nanoha','vivio','quattro','vita','hayate'],'cradle',causas=['ev-cradle-sobe'],gat=['duelo-decisivo','salvar-um-ou-muitos'],f=FD)
+ev('ev-js-fim','todas as Numbers são vencidas e a Cradle é destruída com a ajuda da Marinha Dimensional; Hayate fica famosa',35,'era-js','arco-js',['hayate','subaru','teana'],'cradle',causas=['ev-quattro'],gat=['guerra-acabou','primeira-vitoria'],f=[FD,TT])
+ev('ev-filme','nos filmes, a história de 2004 é recontada como uma "nova história paralela"',40,'era-jewel',None,['nanoha','fate'],'uminari',cont='filmes',gat=['o-enredo-diverge'],f=W)
+g=L.gat
+g('furao-que-pede-ajuda','o furão que pede ajuda',3,'uma menina comum atende ao chamado de um ser ferido e ganha uma arma mágica',['pedido-de-ajuda','despertar-de-poder'],['ev-raising'])
+g('rival-vira-amiga','a rival que vira amiga',3,'a garota triste que luta contra a heroína é abandonada pela mãe e vira sua melhor amiga',['traicao-de-amor','reconciliacao'],['ev-precia','ev-amigas'])
+g('cavaleiros-do-livro','os cavaleiros do livro',3,'guardiões criados por um livro antigo atacam magos para salvar a menina que os ama',['pacto-de-vinculo','dever-contra-desejo'],['ev-wolken','ev-programas'])
+g('selo-com-sacrificio','o selo com sacrifício',3,'um almirante quer selar o artefato junto com a menina inocente que o carrega',['salvar-um-ou-muitos','mascara-caida'],['ev-liese'])
+g('clone-chave','o clone chave',3,'uma criança clonada de uma rainha antiga é a chave de uma nave de guerra',['verdadeira-origem','sequestro'],['ev-vivio','ev-cradle-sobe'])
+g('unidade-especial','a unidade especial',3,'as heroínas formam uma unidade com recrutas e enfrentam um cientista e suas ciborgues',['grupo-formado','missao-recebida'],['ev-rf6'])
+L.entrada('colega-de-nanoha','ser colega de escola de Nanoha em Uminari',['insercao','reencarnacao'],'ev-raising')
+L.entrada('corpo-de-nanoha','ser Nanoha no dia em que ouve o pedido de socorro',['transmigracao'],'ev-raising',corpo='nanoha')
+L.entrada('recruta-da-rf6','ser recruta da Riot Force 6',['insercao','transmigracao'],'ev-rf6',corpo='teana')
+for i,t,o,d,f in [('jewel','Jewel Seed','Jewel Seed','artefato que transforma seres em monstros',W),('tsab-t','Bureau de Administração do Espaço-Tempo','Time-Space Administration Bureau','a polícia interdimensional',W),('device','Device inteligente','intelligent device','a varinha que pensa',W),('raising','Raising Heart','Raising Heart','o Device de Nanoha',W),('midchilda-t','Midchilda','Midchilda','o universo de Yūno',W),
+ ('al-hazard-t','Al Hazard','Al Hazard','o lugar que Precia busca',W),('livro','Livro das Trevas','Book of Darkness','o artefato de Hayate',PL),('wolken-t','Wolkenritter','Wolkenritter','os cavaleiros do Livro',PL),('reinforce-t','Reinforce','Reinforce','o novo nome do Livro',FD),('nachtwal-t','NachtWal','NachtWal','o Programa de Defesa',FD),
+ ('lost-logia','Lost Logia','Lost Logia','artefatos perigosos',WS),('rf6-t','Riot Force 6','Lost Property Riot Force 6','a unidade de Hayate',WS),('numbers-t','Numbers','Numbers','as doze ciborgues de Scaglietti',FD),('cradle-t','Saint\'s Cradle','Saint\'s Cradle','a nave belkana',FD),('belka','Belka','Ancient Belka','o reino antigo',FD),
+ ('rei-santo','Rei Santo','Saint King','os reis de Belka',FD),('projeto-f','Projeto F','Project F','o projeto que criou Fate e Vivio',TT),('gadget','drones Gadget','Gadget Drones','os robôs de Scaglietti',FD),('long-arch-t','Long Arch','Long Arch','a base da Riot Force 6',FD),('linker','núcleo de linker','Linker Core','a fonte de poder dos magos',PL),
+ ('divine-buster','Divine Buster','Divine Buster','o tiro de Nanoha',FD),('excelion','Excelion Buster','Excelion Buster','o golpe contra o Programa de Defesa',FD),('silver-curtain','Silver Curtain','Silver Curtain','a habilidade de Quattro',FD),('js','incidente JS','JS Incident','o caso Jail Scaglietti',FD),('kaiser','Kaiser Arts','Kaiser Arts','a arte de Einhart',PL),
+ ('seven-arcs','Seven Arcs','Seven Arcs','o estúdio do anime',W),('vivid','ViVid','Magical Girl Lyrical Nanoha ViVid','a série de Vivio',W),('force','Force','Magical Record Lyrical Nanoha Force','o mangá de Thoma',WS),('sound-stage','Sound Stage','Sound Stage','os dramas em CD',W),('reflection','Reflection','Reflection','o filme de 2017',W)]: L.termo(i,t,o,d,[f])
+R=L.regra
+R('sobrenatural','sim: há magia, artefatos que criam monstros e universos paralelos',W)
+R('fonte-do-poder','a magia dos magos, lançada por Devices, a magia belkana antiga e artefatos como as Jewel Seeds e o Livro das Trevas',[W,WS],sistemas=['magia-midchilda'])
+R('aquisicao','por aptidão e treino: Nanoha mostra forte aptidão e aprende com Yūno; os Wolkenritter enchem o Livro roubando núcleos de linker',[W,PL],sistemas=['magia-midchilda'])
+R('custo','o Livro das Trevas devora aos poucos a alma de Hayate; acabar com ele custa o sacrifício de Reinforce',TT)
+R('limites','o Bureau põe limitadores de poder em Nanoha, Fate e Hayate; a Saint\'s Cradle precisa de Vivio, clone da Rainha Santa, como chave',[TT,FD])
+R('quem-pode','magos com núcleo de linker, cavaleiros belkanos, familiares e ciborgues de combate',[PL,FD])
+R('heranca','Vivio é clone da Rainha Santa Olivie; Fate recebeu as memórias de Alicia',[W,FD])
+R('tecnologia','muito alta em Midchilda: naves dimensionais, Devices inteligentes, ciborgues e drones',[W,FD])
+R('morte','em geral definitiva; Alicia está morta e Reinforce se sacrifica',[W,TT])
+R('tempo-e-dimensoes','há universos paralelos e saltos dimensionais, como o de Precia rumo a Al Hazard',W)
+R('divindades','não há deuses; a Igreja Santa venera os Reis Santos da Antiga Belka',[TT,FD])
+R('especies','humanos, familiares, programas do Livro das Trevas, clones e ciborgues de combate',[W,FD])
+L.gravar({"id":"nanoha","formato":1,"nome":"Mahou Shoujo Lyrical Nanoha","criadores":["Masaki Tsuzuki"],"generos":["acao","fantasia","ficcao-cientifica"],"tags":["garota-magica","multiverso","policia-dimensional"],
+ "obras":[{"id":"anime-1","titulo":"Magical Girl Lyrical Nanoha (13 episódios)","tipo":"anime","anos":"2004","cont":"anime"},{"id":"as","titulo":"Magical Girl Lyrical Nanoha A's","tipo":"anime","anos":"2005","cont":"anime"},{"id":"strikers","titulo":"Magical Girl Lyrical Nanoha StrikerS","tipo":"anime","anos":"2007","cont":"anime"},
+  {"id":"vivid","titulo":"ViVid e ViVid Strike!","tipo":"anime","anos":"2015–2016","cont":"posteriores"},{"id":"force","titulo":"Magical Record Lyrical Nanoha Force (mangá)","tipo":"manga","anos":"2009–2013","cont":"posteriores"},{"id":"sound-stage","titulo":"Sound Stages e StrikerS Sound Stage X (dramas em CD)","tipo":"especial","anos":"2005–2008","cont":"posteriores"},
+  {"id":"filme-1","titulo":"Movie 1st, Reflection e Detonation (filmes)","tipo":"filme","anos":"2010–2018","cont":"filmes"},{"id":"exceeds","titulo":"Exceeds Gun Blaze Vengeance","tipo":"anime","anos":"2026","cont":"posteriores"},{"id":"novel","titulo":"romance da série de 2004","tipo":"livro","anos":"2005","cont":"anime"}],
+ "continuidades":[{"id":"anime","nome":"séries de TV (2004, A's, StrikerS)","canonicidade":"principal"},{"id":"posteriores","nome":"ViVid, Force, Sound Stages e Exceeds","canonicidade":"secundaria","semDivergenciaRegistrada":{"fonte":WS,"nota":"continuam a linha do tempo das séries de TV"}},
+  {"id":"filmes","nome":"filmes","canonicidade":"divergente","divergeDe":"anime","eventos":["ev-filme"],"nota":"o primeiro filme reconta a série como uma nova história paralela"}],
+ "referencias":{"arcos":["As Jewel Seeds","O Livro das Trevas","O incidente JS"],"fonte":FD,"personagensNomeados":39,"personagensNomeadosNota":"Wikipedia, Fandom e TV Tropes"}})

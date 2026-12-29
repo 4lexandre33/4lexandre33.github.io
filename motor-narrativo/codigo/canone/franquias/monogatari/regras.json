@@ -1,0 +1,97 @@
+{
+ "regras": [
+  {
+   "id": "sobrenatural",
+   "resposta": "sim: aberrações, vampiros, fantasmas e deuses locais existem",
+   "fontes": [
+    "wp-monogatari"
+   ]
+  },
+  {
+   "id": "fonte-do-poder",
+   "resposta": "as aberrações, que nascem da crença e dos sentimentos das pessoas; o vampirismo de Koyomi vem de Kiss-shot",
+   "fontes": [
+    "wp-monogatari",
+    "tvtropes-monogatari"
+   ],
+   "sistemas": [
+    "aberracoes"
+   ]
+  },
+  {
+   "id": "aquisicao",
+   "resposta": "ao ser atingido por uma aberração ou por um vampiro, ou estudando como especialista",
+   "fontes": [
+    "wp-monogatari-personagens",
+    "tvtropes-monogatari"
+   ]
+  },
+  {
+   "id": "custo",
+   "resposta": "cada aberração tira algo de quem atinge, como o peso de Hitagi; salvar Kiss-shot custa os poderes dela",
+   "fontes": [
+    "wp-monogatari",
+    "tvtropes-monogatari"
+   ]
+  },
+  {
+   "id": "limites",
+   "resposta": "os traços de vampiro de Koyomi vêm do vínculo com Shinobu, que se alimenta do sangue dele; a fonte não fixa outros limites gerais",
+   "fontes": [
+    "wp-monogatari-personagens"
+   ]
+  },
+  {
+   "id": "quem-pode",
+   "resposta": "qualquer pessoa pode ser atingida por uma aberração",
+   "fontes": [
+    "wp-monogatari"
+   ]
+  },
+  {
+   "id": "heranca",
+   "resposta": "não há herança formal registrada",
+   "fontes": [
+    "wp-monogatari"
+   ]
+  },
+  {
+   "id": "tecnologia",
+   "resposta": "a do Japão de hoje",
+   "fontes": [
+    "wp-monogatari"
+   ]
+  },
+  {
+   "id": "morte",
+   "resposta": "vampiros quase não morrem; Mayoi é um fantasma; Koyomi vai ao Inferno em Owarimonogatari",
+   "fontes": [
+    "wp-monogatari-personagens",
+    "wp-monogatari-romances"
+   ]
+  },
+  {
+   "id": "tempo-e-dimensoes",
+   "resposta": "em Kabukimonogatari Shinobu leva Koyomi de volta no tempo; Owarimonogatari tem o episódio \"Mayoi Hell\"",
+   "fontes": [
+    "wp-monogatari-romances",
+    "tvtropes-monogatari"
+   ]
+  },
+  {
+   "id": "divindades",
+   "resposta": "há deuses locais: Nadeko vira deusa da cobra",
+   "fontes": [
+    "wp-monogatari-romances"
+   ]
+  },
+  {
+   "id": "especies",
+   "resposta": "humanos, vampiros, fantasmas, deuses locais e bonecas-shikigami",
+   "fontes": [
+    "wp-monogatari-personagens",
+    "tvtropes-monogatari"
+   ]
+  }
+ ]
+}

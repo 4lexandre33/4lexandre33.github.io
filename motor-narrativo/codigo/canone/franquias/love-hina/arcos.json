@@ -1,0 +1,55 @@
+{
+ "arcos": [
+  {
+   "id": "arco-hinata",
+   "nome": "A chegada ao Hinata",
+   "ordem": 1,
+   "obra": "manga",
+   "eventos": [
+    "ev-expulso",
+    "ev-mal-entendido",
+    "ev-gerente",
+    "ev-estudo",
+    "ev-zero"
+   ],
+   "fontes": [
+    "wp-love-hina-capitulos",
+    "fandom-love-hina"
+   ]
+  },
+  {
+   "id": "arco-promessa",
+   "nome": "A garota da promessa",
+   "ordem": 2,
+   "obra": "manga",
+   "eventos": [
+    "ev-parque",
+    "ev-kyoto",
+    "ev-mutsumi",
+    "ev-hina-revela",
+    "ev-aeroporto"
+   ],
+   "fontes": [
+    "wp-love-hina-capitulos",
+    "fandom-love-hina"
+   ]
+  },
+  {
+   "id": "arco-molmol",
+   "nome": "Molmol e o casamento",
+   "ordem": 3,
+   "obra": "manga",
+   "eventos": [
+    "ev-kanako",
+    "ev-haruka-seta",
+    "ev-molmol",
+    "ev-contrato",
+    "ev-casamento"
+   ],
+   "fontes": [
+    "wp-love-hina-capitulos",
+    "fandom-love-hina"
+   ]
+  }
+ ]
+}

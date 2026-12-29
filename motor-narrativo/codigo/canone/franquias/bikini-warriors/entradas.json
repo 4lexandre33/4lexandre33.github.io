@@ -1,0 +1,41 @@
+{
+ "entradas": [
+  {
+   "id": "aventureiro-novo",
+   "nome": "entrar no grupo como novo membro",
+   "modos": [
+    "insercao",
+    "reencarnacao"
+   ],
+   "quando": "ev-elfa",
+   "fontes": [
+    "ann-bikini-warriors"
+   ]
+  },
+  {
+   "id": "corpo-da-guerreira",
+   "nome": "ser a Guerreira no início da missão",
+   "modos": [
+    "transmigracao"
+   ],
+   "quando": "ev-missao",
+   "corpo": "guerreira",
+   "fontes": [
+    "ann-bikini-warriors"
+   ]
+  },
+  {
+   "id": "lojista-novo",
+   "nome": "ser o lojista da cidade",
+   "modos": [
+    "insercao",
+    "transmigracao"
+   ],
+   "quando": "ev-loja",
+   "corpo": "lojista",
+   "fontes": [
+    "ann-bikini-warriors"
+   ]
+  }
+ ]
+}

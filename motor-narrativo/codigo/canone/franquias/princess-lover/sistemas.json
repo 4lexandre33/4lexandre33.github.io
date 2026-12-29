@@ -1,0 +1,27 @@
+{
+ "sistemas": [
+  {
+   "id": "alta-sociedade",
+   "nome": "alta sociedade e esgrima",
+   "recurso": "social",
+   "regras": [
+    "o Clube Social da academia só aceita poucos",
+    "Sylvia é mestra de esgrima e capitã dos Cavaleiros",
+    "o Grupo Arima é o maior conglomerado do Japão"
+   ],
+   "limites": [
+    "nenhum poder"
+   ],
+   "niveis": [
+    "herdeiro",
+    "princesa",
+    "cavaleira",
+    "criada"
+   ],
+   "fontes": [
+    "wp-princess-lover",
+    "tvtropes-princess-lover"
+   ]
+  }
+ ]
+}

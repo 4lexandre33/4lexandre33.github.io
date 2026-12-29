@@ -1,0 +1,274 @@
+{
+ "termos": [
+  {
+   "id": "jewel",
+   "termo": "Jewel Seed",
+   "original": "Jewel Seed",
+   "def": "artefato que transforma seres em monstros",
+   "fontes": [
+    "wp-nanoha"
+   ]
+  },
+  {
+   "id": "tsab-t",
+   "termo": "Bureau de Administração do Espaço-Tempo",
+   "original": "Time-Space Administration Bureau",
+   "def": "a polícia interdimensional",
+   "fontes": [
+    "wp-nanoha"
+   ]
+  },
+  {
+   "id": "device",
+   "termo": "Device inteligente",
+   "original": "intelligent device",
+   "def": "a varinha que pensa",
+   "fontes": [
+    "wp-nanoha"
+   ]
+  },
+  {
+   "id": "raising",
+   "termo": "Raising Heart",
+   "original": "Raising Heart",
+   "def": "o Device de Nanoha",
+   "fontes": [
+    "wp-nanoha"
+   ]
+  },
+  {
+   "id": "midchilda-t",
+   "termo": "Midchilda",
+   "original": "Midchilda",
+   "def": "o universo de Yūno",
+   "fontes": [
+    "wp-nanoha"
+   ]
+  },
+  {
+   "id": "al-hazard-t",
+   "termo": "Al Hazard",
+   "original": "Al Hazard",
+   "def": "o lugar que Precia busca",
+   "fontes": [
+    "wp-nanoha"
+   ]
+  },
+  {
+   "id": "livro",
+   "termo": "Livro das Trevas",
+   "original": "Book of Darkness",
+   "def": "o artefato de Hayate",
+   "fontes": [
+    "wp-nanoha-personagens"
+   ]
+  },
+  {
+   "id": "wolken-t",
+   "termo": "Wolkenritter",
+   "original": "Wolkenritter",
+   "def": "os cavaleiros do Livro",
+   "fontes": [
+    "wp-nanoha-personagens"
+   ]
+  },
+  {
+   "id": "reinforce-t",
+   "termo": "Reinforce",
+   "original": "Reinforce",
+   "def": "o novo nome do Livro",
+   "fontes": [
+    "fandom-nanoha"
+   ]
+  },
+  {
+   "id": "nachtwal-t",
+   "termo": "NachtWal",
+   "original": "NachtWal",
+   "def": "o Programa de Defesa",
+   "fontes": [
+    "fandom-nanoha"
+   ]
+  },
+  {
+   "id": "lost-logia",
+   "termo": "Lost Logia",
+   "original": "Lost Logia",
+   "def": "artefatos perigosos",
+   "fontes": [
+    "wp-nanoha-franquia"
+   ]
+  },
+  {
+   "id": "rf6-t",
+   "termo": "Riot Force 6",
+   "original": "Lost Property Riot Force 6",
+   "def": "a unidade de Hayate",
+   "fontes": [
+    "wp-nanoha-franquia"
+   ]
+  },
+  {
+   "id": "numbers-t",
+   "termo": "Numbers",
+   "original": "Numbers",
+   "def": "as doze ciborgues de Scaglietti",
+   "fontes": [
+    "fandom-nanoha"
+   ]
+  },
+  {
+   "id": "cradle-t",
+   "termo": "Saint's Cradle",
+   "original": "Saint's Cradle",
+   "def": "a nave belkana",
+   "fontes": [
+    "fandom-nanoha"
+   ]
+  },
+  {
+   "id": "belka",
+   "termo": "Belka",
+   "original": "Ancient Belka",
+   "def": "o reino antigo",
+   "fontes": [
+    "fandom-nanoha"
+   ]
+  },
+  {
+   "id": "rei-santo",
+   "termo": "Rei Santo",
+   "original": "Saint King",
+   "def": "os reis de Belka",
+   "fontes": [
+    "fandom-nanoha"
+   ]
+  },
+  {
+   "id": "projeto-f",
+   "termo": "Projeto F",
+   "original": "Project F",
+   "def": "o projeto que criou Fate e Vivio",
+   "fontes": [
+    "tvtropes-nanoha"
+   ]
+  },
+  {
+   "id": "gadget",
+   "termo": "drones Gadget",
+   "original": "Gadget Drones",
+   "def": "os robôs de Scaglietti",
+   "fontes": [
+    "fandom-nanoha"
+   ]
+  },
+  {
+   "id": "long-arch-t",
+   "termo": "Long Arch",
+   "original": "Long Arch",
+   "def": "a base da Riot Force 6",
+   "fontes": [
+    "fandom-nanoha"
+   ]
+  },
+  {
+   "id": "linker",
+   "termo": "núcleo de linker",
+   "original": "Linker Core",
+   "def": "a fonte de poder dos magos",
+   "fontes": [
+    "wp-nanoha-personagens"
+   ]
+  },
+  {
+   "id": "divine-buster",
+   "termo": "Divine Buster",
+   "original": "Divine Buster",
+   "def": "o tiro de Nanoha",
+   "fontes": [
+    "fandom-nanoha"
+   ]
+  },
+  {
+   "id": "excelion",
+   "termo": "Excelion Buster",
+   "original": "Excelion Buster",
+   "def": "o golpe contra o Programa de Defesa",
+   "fontes": [
+    "fandom-nanoha"
+   ]
+  },
+  {
+   "id": "silver-curtain",
+   "termo": "Silver Curtain",
+   "original": "Silver Curtain",
+   "def": "a habilidade de Quattro",
+   "fontes": [
+    "fandom-nanoha"
+   ]
+  },
+  {
+   "id": "js",
+   "termo": "incidente JS",
+   "original": "JS Incident",
+   "def": "o caso Jail Scaglietti",
+   "fontes": [
+    "fandom-nanoha"
+   ]
+  },
+  {
+   "id": "kaiser",
+   "termo": "Kaiser Arts",
+   "original": "Kaiser Arts",
+   "def": "a arte de Einhart",
+   "fontes": [
+    "wp-nanoha-personagens"
+   ]
+  },
+  {
+   "id": "seven-arcs",
+   "termo": "Seven Arcs",
+   "original": "Seven Arcs",
+   "def": "o estúdio do anime",
+   "fontes": [
+    "wp-nanoha"
+   ]
+  },
+  {
+   "id": "vivid",
+   "termo": "ViVid",
+   "original": "Magical Girl Lyrical Nanoha ViVid",
+   "def": "a série de Vivio",
+   "fontes": [
+    "wp-nanoha"
+   ]
+  },
+  {
+   "id": "force",
+   "termo": "Force",
+   "original": "Magical Record Lyrical Nanoha Force",
+   "def": "o mangá de Thoma",
+   "fontes": [
+    "wp-nanoha-franquia"
+   ]
+  },
+  {
+   "id": "sound-stage",
+   "termo": "Sound Stage",
+   "original": "Sound Stage",
+   "def": "os dramas em CD",
+   "fontes": [
+    "wp-nanoha"
+   ]
+  },
+  {
+   "id": "reflection",
+   "termo": "Reflection",
+   "original": "Reflection",
+   "def": "o filme de 2017",
+   "fontes": [
+    "wp-nanoha"
+   ]
+  }
+ ]
+}

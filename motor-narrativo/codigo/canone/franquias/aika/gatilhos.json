@@ -1,0 +1,92 @@
+{
+ "gatilhos": [
+  {
+   "id": "aika:cidades-afundadas",
+   "nivel": 3,
+   "universo": "aika",
+   "nome": "as cidades afundadas",
+   "def": "terremotos afundam as cidades e criam caçadores de tesouros nas ruínas",
+   "pais": [
+    "desastre-natural",
+    "tesouro"
+   ],
+   "exemplos": [
+    "ev-terremotos",
+    "ev-missao"
+   ],
+   "fontes": [
+    "wp-agent-aika"
+   ]
+  },
+  {
+   "id": "aika:irmaos-hagen",
+   "nivel": 3,
+   "universo": "aika",
+   "nome": "os irmãos Hagen",
+   "def": "um casal de irmãos quer a mesma fonte de energia para refazer o mundo",
+   "pais": [
+    "vilao-revela-plano",
+    "fim-do-mundo-iminente"
+   ],
+   "exemplos": [
+    "ev-hagen",
+    "ev-captura"
+   ],
+   "fontes": [
+    "wp-agent-aika"
+   ]
+  },
+  {
+   "id": "aika:rival-salvador",
+   "nivel": 3,
+   "universo": "aika",
+   "nome": "o salvador rival",
+   "def": "um salvador rival disputa o tesouro e às vezes ajuda",
+   "pais": [
+    "alianca-instavel",
+    "rival-mais-forte"
+   ],
+   "exemplos": [
+    "ev-gust"
+   ],
+   "fontes": [
+    "wp-agent-aika"
+   ]
+  },
+  {
+   "id": "aika:licenca-c",
+   "nivel": 3,
+   "universo": "aika",
+   "nome": "a licença C",
+   "def": "a adolescente tira a licença mais baixa e consegue o primeiro trabalho",
+   "pais": [
+    "exame-ou-prova",
+    "primeiro-parceiro"
+   ],
+   "exemplos": [
+    "ev-licenca",
+    "ev-eri"
+   ],
+   "fontes": [
+    "wp-agent-aika"
+   ]
+  },
+  {
+   "id": "aika:amiga-que-lembra",
+   "nivel": 3,
+   "universo": "aika",
+   "nome": "a amiga que lembra",
+   "def": "perto do destino, uma amiga parece lembrar de um lugar onde nunca esteve",
+   "pais": [
+    "verdadeira-origem",
+    "misterio"
+   ],
+   "exemplos": [
+    "ev-karen"
+   ],
+   "fontes": [
+    "wp-agent-aika"
+   ]
+  }
+ ]
+}

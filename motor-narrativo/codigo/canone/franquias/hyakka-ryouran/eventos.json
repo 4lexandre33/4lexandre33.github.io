@@ -1,0 +1,339 @@
+{
+ "eventos": [
+  {
+   "id": "ev-xogunato",
+   "titulo": "o Xogunato Tokugawa segue no poder, e a academia vira palco da disputa com os Toyotomi",
+   "ordem": 1,
+   "era": "era-xogunato",
+   "participantes": [
+    "sen",
+    "yukimura"
+   ],
+   "causas": [],
+   "gatilhos": [
+    "clas-inimigos",
+    "lei-injusta"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-hyakka-ryouran",
+    "tvtropes-samurai-girls"
+   ],
+   "lugar": "academia"
+  },
+  {
+   "id": "ev-jubei",
+   "titulo": "uma garota cai do céu, e um beijo acidental com Muneakira a desperta como Mestre Samurai",
+   "ordem": 10,
+   "era": "era-academia",
+   "participantes": [
+    "muneakira",
+    "jubei"
+   ],
+   "causas": [
+    "ev-xogunato"
+   ],
+   "gatilhos": [
+    "criatura-encontrada",
+    "pacto-de-vinculo"
+   ],
+   "muda": [],
+   "fontes": [
+    "anibase-hyakka-ryouran",
+    "wp-hyakka-episodios"
+   ],
+   "arco": "arco-girls",
+   "lugar": "dojo"
+  },
+  {
+   "id": "ev-hanzo",
+   "titulo": "Hanzo Hattori embosca o grupo para levá-lo aos Tokugawa, e Muneakira ajuda Yukimura e Matabei a fugir pela saída secreta",
+   "ordem": 11,
+   "era": "era-academia",
+   "participantes": [
+    "hanzo",
+    "muneakira",
+    "yukimura",
+    "matabei"
+   ],
+   "causas": [
+    "ev-jubei"
+   ],
+   "gatilhos": [
+    "ataque-surpresa",
+    "fuga-de-casa"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-hyakka-episodios"
+   ],
+   "arco": "arco-girls",
+   "lugar": "saida-secreta"
+  },
+  {
+   "id": "ev-interrogatorio",
+   "titulo": "Sen leva todos à academia; Jubei acorda sem lembrar a luta com Hanzo",
+   "ordem": 12,
+   "era": "era-academia",
+   "participantes": [
+    "sen",
+    "jubei",
+    "muneakira"
+   ],
+   "causas": [
+    "ev-hanzo"
+   ],
+   "gatilhos": [
+    "prisao",
+    "perda-de-memoria"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-hyakka-episodios"
+   ],
+   "arco": "arco-girls",
+   "lugar": "conselho-sala"
+  },
+  {
+   "id": "ev-sen-muda",
+   "titulo": "Sen manda Yukimura e Matabei saírem do dojô e passa a morar lá com Muneakira, Jubei e Hanzo",
+   "ordem": 13,
+   "era": "era-academia",
+   "participantes": [
+    "sen",
+    "yukimura",
+    "matabei",
+    "hanzo"
+   ],
+   "causas": [
+    "ev-interrogatorio"
+   ],
+   "gatilhos": [
+    "casa-mudada",
+    "competicao-de-amor"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-hyakka-episodios"
+   ],
+   "arco": "arco-girls",
+   "lugar": "dojo"
+  },
+  {
+   "id": "ev-sumicos",
+   "titulo": "Muneakira e Sen investigam o sumiço de alunas, os \"incidentes do sumiço\"",
+   "ordem": 14,
+   "era": "era-academia",
+   "participantes": [
+    "muneakira",
+    "sen"
+   ],
+   "causas": [
+    "ev-sen-muda"
+   ],
+   "gatilhos": [
+    "desaparecimento",
+    "misterio"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-hyakka-episodios"
+   ],
+   "arco": "arco-girls",
+   "lugar": "academia"
+  },
+  {
+   "id": "ev-selo",
+   "titulo": "Yukimura e Matabei vêm selar Jubei, mas não encontram mal nela",
+   "ordem": 15,
+   "era": "era-academia",
+   "participantes": [
+    "yukimura",
+    "matabei",
+    "jubei"
+   ],
+   "causas": [
+    "ev-sumicos"
+   ],
+   "gatilhos": [
+    "falsa-acusacao"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-hyakka-episodios"
+   ],
+   "arco": "arco-girls",
+   "lugar": "dojo"
+  },
+  {
+   "id": "ev-sen-contrato",
+   "titulo": "Sen declara o que sente, e o contrato a torna Mestre Samurai; Kanetsugu, derrotada, foge",
+   "ordem": 16,
+   "era": "era-academia",
+   "participantes": [
+    "sen",
+    "muneakira",
+    "kanetsugu"
+   ],
+   "causas": [
+    "ev-selo"
+   ],
+   "gatilhos": [
+    "declaracao",
+    "despertar-de-poder"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-hyakka-episodios"
+   ],
+   "arco": "arco-girls",
+   "lugar": "dojo"
+  },
+  {
+   "id": "ev-gisen",
+   "titulo": "na segunda temporada, Gisen aparece e salva Jubei de ser morta",
+   "ordem": 20,
+   "era": "era-academia",
+   "participantes": [
+    "gisen",
+    "jubei"
+   ],
+   "causas": [
+    "ev-sen-contrato"
+   ],
+   "gatilhos": [
+    "aliado-improvavel",
+    "estrangeiro-chega"
+   ],
+   "muda": [],
+   "fontes": [
+    "tvtropes-samurai-girls"
+   ],
+   "arco": "arco-bride",
+   "lugar": "academia"
+  },
+  {
+   "id": "ev-noiva",
+   "titulo": "Jubei completa o contrato e vira Noiva Samurai",
+   "ordem": 21,
+   "era": "era-academia",
+   "participantes": [
+    "jubei",
+    "muneakira"
+   ],
+   "causas": [
+    "ev-gisen"
+   ],
+   "gatilhos": [
+    "nova-transformacao",
+    "juramento"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-hyakka-ryouran"
+   ],
+   "arco": "arco-bride",
+   "lugar": "dojo"
+  },
+  {
+   "id": "ev-sasuke",
+   "titulo": "Sasuke vira Mestre Samurai por acidente, mas volta a ser macaca depois de um tempo",
+   "ordem": 22,
+   "era": "era-academia",
+   "participantes": [
+    "sasuke",
+    "muneakira"
+   ],
+   "causas": [
+    "ev-noiva"
+   ],
+   "gatilhos": [
+    "mudanca-de-corpo"
+   ],
+   "muda": [],
+   "fontes": [
+    "tvtropes-samurai-girls"
+   ],
+   "arco": "arco-bride",
+   "lugar": "dojo"
+  },
+  {
+   "id": "ev-trevas",
+   "titulo": "os Samurais das Trevas, como Musashi, Houzouin e Keiji, atacam",
+   "ordem": 23,
+   "era": "era-academia",
+   "participantes": [
+    "musashi",
+    "houzouin",
+    "keiji",
+    "jubei"
+   ],
+   "causas": [
+    "ev-sasuke"
+   ],
+   "gatilhos": [
+    "rival-mais-forte",
+    "invasao"
+   ],
+   "muda": [],
+   "fontes": [
+    "tvtropes-samurai-girls",
+    "anibase-hyakka-ryouran"
+   ],
+   "arco": "arco-bride",
+   "lugar": "academia"
+  },
+  {
+   "id": "ev-final",
+   "titulo": "Muneakira, Yoshihiko e Nia vencem Gisen, mas Jubei se sacrifica explodindo com ela no espaço",
+   "ordem": 24,
+   "era": "era-academia",
+   "participantes": [
+    "muneakira",
+    "yoshihiko",
+    "nia",
+    "jubei",
+    "gisen"
+   ],
+   "causas": [
+    "ev-trevas"
+   ],
+   "gatilhos": [
+    "sacrificio-por-ele",
+    "grande-guerra-final"
+   ],
+   "muda": [],
+   "fontes": [
+    "tvtropes-samurai-girls"
+   ],
+   "arco": "arco-bride",
+   "lugar": "espaco",
+   "incerto": true
+  },
+  {
+   "id": "ev-after",
+   "titulo": "na OVA Samurai After, as garotas voltam à vida cotidiana",
+   "ordem": 30,
+   "era": "era-academia",
+   "participantes": [
+    "muneakira",
+    "sen",
+    "yukimura"
+   ],
+   "causas": [
+    "ev-noiva"
+   ],
+   "gatilhos": [
+    "festa-ou-celebracao"
+   ],
+   "muda": [],
+   "fontes": [
+    "anibase-hyakka-ryouran"
+   ],
+   "arco": "arco-bride",
+   "lugar": "dojo",
+   "cont": "anime",
+   "incerto": true
+  }
+ ]
+}

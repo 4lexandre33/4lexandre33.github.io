@@ -1,6 +1,6 @@
 # Relatório final do programa CD (lista de 38 animes)
 
-Gerado por `tools/canone/relatorio-final-cd.mjs` a partir dos dados. Franquias novas do programa CD: 14; pedidas: 14; na base inteira: 111.
+Gerado por `tools/canone/relatorio-final-cd.mjs` a partir dos dados. Franquias novas do programa CD: 14; pedidas: 14; na base inteira: 147.
 
 Níveis nas franquias novas do CD: A 14, B 14, C 0 de 0 com catálogo, R (12 regras do mundo) 14. 
 
@@ -8,7 +8,7 @@ Franquias da lista que já estavam na base e foram revisadas: 24; nível A (com 
 
 Totais nas franquias novas: 646 personagens, 361 eventos, 50 arcos, 421 termos de glossário, 168 respostas de regras do mundo, 42 modos de entrada e 49 fontes citadas. 
 
-Consistência temporal e de estado na base inteira (`tools/canone/consistencia.mjs`): 0 contradições em 111 franquias.
+Consistência temporal e de estado na base inteira (`tools/canone/consistencia.mjs`): 0 contradições em 147 franquias.
 
 Grupos de franquias (`canone/grupos/`): DC (4 membros, 0 pontes); Kamen Rider (38 membros, 26 pontes); Marvel (4 membros, 0 pontes).
 

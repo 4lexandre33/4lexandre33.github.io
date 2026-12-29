@@ -1,0 +1,90 @@
+{
+ "gatilhos": [
+  {
+   "id": "manyuu-hikenchou:herdeira-desertora",
+   "nivel": 3,
+   "universo": "manyuu-hikenchou",
+   "nome": "a herdeira desertora",
+   "def": "a herdeira foge com o segredo do clã para combater a injustiça que ele criou",
+   "pais": [
+    "fuga-de-casa",
+    "reliquia-roubada"
+   ],
+   "exemplos": [
+    "ev-deserta"
+   ],
+   "fontes": [
+    "wp-manyuu-hikenchou"
+   ]
+  },
+  {
+   "id": "manyuu-hikenchou:sociedade-injusta",
+   "nivel": 3,
+   "universo": "manyuu-hikenchou",
+   "nome": "a sociedade injusta",
+   "def": "um clã impõe a regra que decide o valor das pessoas",
+   "pais": [
+    "lei-injusta",
+    "injustica-social"
+   ],
+   "exemplos": [
+    "ev-cla"
+   ],
+   "fontes": [
+    "wp-manyuu-hikenchou"
+   ]
+  },
+  {
+   "id": "manyuu-hikenchou:assassinas-do-cla",
+   "nivel": 3,
+   "universo": "manyuu-hikenchou",
+   "nome": "as assassinas do clã",
+   "def": "o clã manda assassinas atrás da desertora",
+   "pais": [
+    "cacada",
+    "alvo-com-recompensa"
+   ],
+   "exemplos": [
+    "ev-perseguicao"
+   ],
+   "fontes": [
+    "wp-manyuu-hikenchou"
+   ]
+  },
+  {
+   "id": "manyuu-hikenchou:irma-vingativa",
+   "nivel": 3,
+   "universo": "manyuu-hikenchou",
+   "nome": "a irmã vingativa",
+   "def": "a irmã mais velha persegue a caçula e no fim se reconcilia",
+   "pais": [
+    "rivalidade-de-irmaos",
+    "reconciliacao"
+   ],
+   "exemplos": [
+    "ev-kagefusa",
+    "ev-reconcilia"
+   ],
+   "fontes": [
+    "wp-manyuu-hikenchou"
+   ]
+  },
+  {
+   "id": "manyuu-hikenchou:promessa-de-restaurar",
+   "nivel": 3,
+   "universo": "manyuu-hikenchou",
+   "nome": "a promessa de restaurar",
+   "def": "a heroína promete desfazer o mal que a técnica do clã causou",
+   "pais": [
+    "juramento",
+    "amadurecimento"
+   ],
+   "exemplos": [
+    "ev-reconcilia"
+   ],
+   "fontes": [
+    "wp-manyuu-hikenchou"
+   ]
+  }
+ ]
+}

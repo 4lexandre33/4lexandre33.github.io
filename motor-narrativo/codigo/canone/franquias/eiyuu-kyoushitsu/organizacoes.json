@@ -1,0 +1,37 @@
+{
+ "organizacoes": [
+  {
+   "id": "rosewood-o",
+   "nome": "Academia Rosewood",
+   "lideres": [
+    "gilgamesh"
+   ],
+   "fontes": [
+    "wp-eiyuu-kyoushitsu",
+    "fandom-eiyuu-kyoushitsu"
+   ]
+  },
+  {
+   "id": "flaming",
+   "nome": "casa Flaming",
+   "lideres": [
+    "arnest"
+   ],
+   "fontes": [
+    "wp-eiyuu-kyoushitsu",
+    "fandom-eiyuu-kyoushitsu"
+   ]
+  },
+  {
+   "id": "amigos",
+   "nome": "grupo de amigos de Blade",
+   "lideres": [
+    "blade"
+   ],
+   "fontes": [
+    "wp-eiyuu-kyoushitsu",
+    "fandom-eiyuu-kyoushitsu"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,89 @@
+{
+ "gatilhos": [
+  {
+   "id": "princess-lover:orfao-herdeiro",
+   "nivel": 3,
+   "universo": "princess-lover",
+   "nome": "o órfão herdeiro",
+   "def": "o órfão comum descobre que é herdeiro do maior grupo do país",
+   "pais": [
+    "papel-herdado",
+    "familia-adotiva"
+   ],
+   "exemplos": [
+    "ev-adocao"
+   ],
+   "fontes": [
+    "wp-princess-lover"
+   ]
+  },
+  {
+   "id": "princess-lover:princesa-salva",
+   "nivel": 3,
+   "universo": "princess-lover",
+   "nome": "a princesa salva",
+   "def": "o rapaz salva uma princesa e a reencontra na escola",
+   "pais": [
+    "primeiro-encontro-com-amor",
+    "reencontro"
+   ],
+   "exemplos": [
+    "ev-charlotte"
+   ],
+   "fontes": [
+    "wp-princess-lover"
+   ]
+  },
+  {
+   "id": "princess-lover:cavaleira-esgrimista",
+   "nivel": 3,
+   "universo": "princess-lover",
+   "nome": "a cavaleira esgrimista",
+   "def": "a nobre esgrimista desafia o novato",
+   "pais": [
+    "desafio-de-rival",
+    "duelo-decisivo"
+   ],
+   "exemplos": [
+    "ev-esgrima"
+   ],
+   "fontes": [
+    "wp-princess-lover"
+   ]
+  },
+  {
+   "id": "princess-lover:baile-da-escolha",
+   "nivel": 3,
+   "universo": "princess-lover",
+   "nome": "o baile da escolha",
+   "def": "no baile o herói precisa escolher uma parceira",
+   "pais": [
+    "varios-pretendentes",
+    "festa-ou-celebracao"
+   ],
+   "exemplos": [
+    "ev-clube"
+   ],
+   "fontes": [
+    "wp-princess-lover"
+   ]
+  },
+  {
+   "id": "princess-lover:ataque-ao-grupo",
+   "nivel": 3,
+   "universo": "princess-lover",
+   "nome": "o ataque ao grupo",
+   "def": "um grupo armado toma a sede da família e o herói vai salvar todos",
+   "pais": [
+    "sequestro",
+    "invasao"
+   ],
+   "exemplos": [
+    "ev-hills"
+   ],
+   "fontes": [
+    "wp-princess-lover"
+   ]
+  }
+ ]
+}

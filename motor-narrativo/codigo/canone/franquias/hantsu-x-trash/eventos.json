@@ -1,0 +1,158 @@
+{
+ "eventos": [
+  {
+   "id": "ev-lixo",
+   "titulo": "Hamaji é tido como \"lixo\" por não agradar às garotas",
+   "ordem": 1,
+   "era": "era-ginasio",
+   "participantes": [
+    "hamaji"
+   ],
+   "causas": [],
+   "gatilhos": [
+    "humilhacao-publica",
+    "pobreza"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-hantsu-x-trash"
+   ],
+   "lugar": "escola"
+  },
+  {
+   "id": "ev-convite",
+   "titulo": "um aluno do segundo ano convence Hamaji a entrar num clube com uma promessa enganosa, e ele vai parar no polo aquático",
+   "ordem": 10,
+   "era": "era-polo",
+   "participantes": [
+    "hamaji"
+   ],
+   "causas": [
+    "ev-lixo"
+   ],
+   "gatilhos": [
+    "convite-para-escola",
+    "mentira-descoberta"
+   ],
+   "muda": [],
+   "fontes": [
+    "ann-hantsu-x-trash",
+    "mangaupdates-hantsu-x-trash"
+   ],
+   "arco": "arco-clube",
+   "lugar": "vestiario"
+  },
+  {
+   "id": "ev-chisato",
+   "titulo": "Chisato repreende Hamaji, e ele se apaixona por ela por ser uma das poucas que se importam com ele",
+   "ordem": 11,
+   "era": "era-polo",
+   "participantes": [
+    "chisato",
+    "hamaji"
+   ],
+   "causas": [
+    "ev-convite"
+   ],
+   "gatilhos": [
+    "primeiro-encontro-com-amor",
+    "amor-nao-correspondido"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-hantsu-x-trash"
+   ],
+   "arco": "arco-clube",
+   "lugar": "piscina"
+  },
+  {
+   "id": "ev-serio",
+   "titulo": "para conquistar Chisato, Hamaji passa a levar o polo aquático a sério",
+   "ordem": 12,
+   "era": "era-polo",
+   "participantes": [
+    "hamaji",
+    "chisato"
+   ],
+   "causas": [
+    "ev-chisato"
+   ],
+   "gatilhos": [
+    "amadurecimento",
+    "treino-com-mestre"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-hantsu-x-trash"
+   ],
+   "arco": "arco-clube",
+   "lugar": "piscina"
+  },
+  {
+   "id": "ev-lesao",
+   "titulo": "Hamaji se machuca num jogo e se recupera na enfermaria",
+   "ordem": 13,
+   "era": "era-polo",
+   "participantes": [
+    "hamaji"
+   ],
+   "causas": [
+    "ev-serio"
+   ],
+   "gatilhos": [
+    "acidente"
+   ],
+   "muda": [],
+   "fontes": [
+    "ann-hantsu-x-trash"
+   ],
+   "arco": "arco-clube",
+   "lugar": "enfermaria"
+  },
+  {
+   "id": "ev-maki",
+   "titulo": "Maki entra no time por Hamaji, mas desanima ao saber que ele gosta de Chisato",
+   "ordem": 14,
+   "era": "era-polo",
+   "participantes": [
+    "maki",
+    "hamaji",
+    "chisato"
+   ],
+   "causas": [
+    "ev-lesao"
+   ],
+   "gatilhos": [
+    "triangulo-amoroso",
+    "amor-nao-correspondido"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-hantsu-x-trash"
+   ],
+   "arco": "arco-clube",
+   "lugar": "piscina"
+  },
+  {
+   "id": "ev-shioda",
+   "titulo": "Shioda se interessa por uma colega de Chisato, que o acha chato",
+   "ordem": 15,
+   "era": "era-polo",
+   "participantes": [
+    "shioda"
+   ],
+   "causas": [
+    "ev-maki"
+   ],
+   "gatilhos": [
+    "amor-nao-correspondido"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-hantsu-x-trash"
+   ],
+   "arco": "arco-clube",
+   "lugar": "piscina"
+  }
+ ]
+}

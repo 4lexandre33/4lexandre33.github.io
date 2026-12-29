@@ -1,0 +1,95 @@
+{
+ "regras": [
+  {
+   "id": "sobrenatural",
+   "resposta": "sim: contratos que despertam guerreiras e poderes como controlar ventos ou mentes",
+   "fontes": [
+    "wp-hyakka-ryouran",
+    "tvtropes-samurai-girls"
+   ]
+  },
+  {
+   "id": "fonte-do-poder",
+   "resposta": "o contrato com Muneakira, que desperta a Mestre Samurai",
+   "fontes": [
+    "wp-hyakka-ryouran",
+    "wp-hyakka-episodios"
+   ],
+   "sistemas": [
+    "mestre-samurai"
+   ]
+  },
+  {
+   "id": "aquisicao",
+   "resposta": "por um beijo que cria o contrato",
+   "fontes": [
+    "wp-hyakka-episodios"
+   ]
+  },
+  {
+   "id": "custo",
+   "resposta": "Muneakira fica preso por correntes durante a transformação de Jubei; a forma de Sasuke não dura",
+   "fontes": [
+    "wp-hyakka-ryouran",
+    "tvtropes-samurai-girls"
+   ]
+  },
+  {
+   "id": "limites",
+   "resposta": "só Jubei completa o contrato de Noiva Samurai",
+   "fontes": [
+    "wp-hyakka-ryouran"
+   ]
+  },
+  {
+   "id": "quem-pode",
+   "resposta": "garotas que fazem o contrato com Muneakira",
+   "fontes": [
+    "wp-hyakka-ryouran"
+   ]
+  },
+  {
+   "id": "heranca",
+   "resposta": "as garotas carregam nomes de samurais históricos",
+   "fontes": [
+    "tvtropes-samurai-girls"
+   ]
+  },
+  {
+   "id": "tecnologia",
+   "resposta": "a de hoje, num Japão onde o xogunato continua",
+   "fontes": [
+    "wp-hyakka-ryouran"
+   ]
+  },
+  {
+   "id": "morte",
+   "resposta": "a fonte não define regra geral; Jubei se sacrifica explodindo com Gisen, e na versão em disco ela volta à Terra",
+   "fontes": [
+    "tvtropes-samurai-girls"
+   ]
+  },
+  {
+   "id": "tempo-e-dimensoes",
+   "resposta": "é uma história alternativa; a fonte não registra viagem no tempo",
+   "fontes": [
+    "wp-hyakka-ryouran"
+   ]
+  },
+  {
+   "id": "divindades",
+   "resposta": "não há deuses registrados",
+   "fontes": [
+    "wp-hyakka-ryouran"
+   ]
+  },
+  {
+   "id": "especies",
+   "resposta": "humanos; as Mestres Samurai são guerreiras humanas ligadas a figuras históricas, e Sasuke é uma macaca que vira humana",
+   "fontes": [
+    "wp-hyakka-ryouran",
+    "tvtropes-samurai-girls"
+   ]
+  }
+ ]
+}

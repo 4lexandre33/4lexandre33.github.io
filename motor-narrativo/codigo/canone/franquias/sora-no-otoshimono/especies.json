@@ -1,0 +1,30 @@
+{
+ "especies": [
+  {
+   "id": "humano",
+   "nome": "humano",
+   "fontes": [
+    "wp-sora-no-otoshimono",
+    "fandom-sora-no-otoshimono"
+   ]
+  },
+  {
+   "id": "angeloide",
+   "nome": "angeloide",
+   "descricao": "androide alado criado em Synapse",
+   "fontes": [
+    "wp-sora-no-otoshimono",
+    "fandom-sora-no-otoshimono"
+   ]
+  },
+  {
+   "id": "anjo",
+   "nome": "anjo",
+   "descricao": "morador de Synapse",
+   "fontes": [
+    "wp-sora-no-otoshimono",
+    "fandom-sora-no-otoshimono"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,91 @@
+{
+ "gatilhos": [
+  {
+   "id": "sora-no-otoshimono:anjo-que-cai",
+   "nivel": 3,
+   "universo": "sora-no-otoshimono",
+   "nome": "o anjo que cai",
+   "def": "uma garota alada cai do céu e vira serva de um garoto comum",
+   "pais": [
+    "criatura-encontrada",
+    "pacto-de-vinculo"
+   ],
+   "exemplos": [
+    "ev-queda"
+   ],
+   "fontes": [
+    "wp-sora-no-otoshimono"
+   ]
+  },
+  {
+   "id": "sora-no-otoshimono:enviada-para-buscar",
+   "nivel": 3,
+   "universo": "sora-no-otoshimono",
+   "nome": "a enviada para buscar",
+   "def": "a segunda angeloide vem levar a primeira de volta, falha e fica",
+   "pais": [
+    "missao-recebida",
+    "plano-falha"
+   ],
+   "exemplos": [
+    "ev-nymph",
+    "ev-urano"
+   ],
+   "fontes": [
+    "wp-sora-no-otoshimono"
+   ]
+  },
+  {
+   "id": "sora-no-otoshimono:assassina-que-muda",
+   "nivel": 3,
+   "universo": "sora-no-otoshimono",
+   "nome": "a assassina que muda de lado",
+   "def": "a angeloide mandada para matar o herói acaba do lado dele",
+   "pais": [
+    "alvo-com-recompensa",
+    "aliado-improvavel"
+   ],
+   "exemplos": [
+    "ev-astraea"
+   ],
+   "fontes": [
+    "wp-sora-no-otoshimono"
+   ]
+  },
+  {
+   "id": "sora-no-otoshimono:mestre-cruel",
+   "nivel": 3,
+   "universo": "sora-no-otoshimono",
+   "nome": "o mestre cruel",
+   "def": "o mestre de Synapse joga as próprias servas umas contra as outras",
+   "pais": [
+    "ordem-imoral",
+    "traicao-da-organizacao"
+   ],
+   "exemplos": [
+    "ev-minos-astraea",
+    "ev-harpias"
+   ],
+   "fontes": [
+    "wp-sora-no-otoshimono"
+   ]
+  },
+  {
+   "id": "sora-no-otoshimono:rainha-adormecida",
+   "nivel": 3,
+   "universo": "sora-no-otoshimono",
+   "nome": "a rainha adormecida",
+   "def": "a serva doce guarda dentro de si uma arma capaz de destruir torres",
+   "pais": [
+    "poder-selado-dentro",
+    "despertar-de-poder"
+   ],
+   "exemplos": [
+    "ev-urano"
+   ],
+   "fontes": [
+    "wp-sora-no-otoshimono"
+   ]
+  }
+ ]
+}

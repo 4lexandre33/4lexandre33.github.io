@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Motor narrativo — funções do narrador
 // @namespace    motor-narrativo
-// @version      5.51.0
+// @version      5.97.0
 // @description  Marca, frase a frase, as 8 funções do narrador (representar, expor, enunciar, descrever, interiorizar, estruturar, focalizar, avaliar) e mostra onde o foco muda, se mantém ou alterna.
 // @match        https://archiveofourown.org/*
 // @match        https://www.spiritfanfics.com/*
@@ -1019,7 +1019,7 @@ pousar|pardal libélula corvo vespa
     "focalizar",
     "avaliar"
   ]);
-  var VERSAO = "5.51.0";
+  var VERSAO = "5.97.0";
   var LIMIAR_PADRAO = 0.35;
   function funcaoVazia() {
     return { score: 0, ativo: false, pistas: [] };
@@ -7914,8 +7914,8 @@ N11.extincao 0.5: sumir desaparecer
     }
     const atosK = blocos(inicioAto);
     const seqsK = blocos(inicioSeq);
-    const F = (k) => idx[k];
-    const faixa = ([a, b]) => [F(a), F(b)];
+    const F2 = (k) => idx[k];
+    const faixa = ([a, b]) => [F2(a), F2(b)];
     const opsEm = ([a, b]) => {
       const r = [];
       for (let k = a; k <= b; k++) if (sinais[k].op) r.push(sinais[k].op);
@@ -7961,7 +7961,7 @@ N11.extincao 0.5: sumir desaparecer
     const sequencias = seqsK.map((s, j) => {
       const os = opsEm(s);
       const ab = os.find(abre), fe = [...os].reverse().find(fecha);
-      return { indice: j, frases: faixa(s), cenas: cenas2.filter((c2) => c2.frases[0] >= F(s[0]) && c2.frases[0] <= F(s[1])).length, abre: ab?.sigla || null, fecha: fe?.sigla || null, completa: !!(ab && fe) };
+      return { indice: j, frases: faixa(s), cenas: cenas2.filter((c2) => c2.frases[0] >= F2(s[0]) && c2.frases[0] <= F2(s[1])).length, abre: ab?.sigla || null, fecha: fe?.sigla || null, completa: !!(ab && fe) };
     });
     const atos = [];
     {
@@ -7979,7 +7979,7 @@ N11.extincao 0.5: sumir desaparecer
     const arcos = arcosK.map((a, j) => {
       const os = opsEm(a);
       const s = sinais[a[0]];
-      return { indice: j, frases: faixa(a), titulo: s.tituloArco ? frases[F(a[0]) - 1]?.texto?.trim() || null : null, resolve: os.filter((o) => o.n === "N7").map((o) => o.sigla).pop() || null, motivo: j === 0 ? "início do texto" : s.tituloArco ? "título de arco" : s.tempoGrande ? "resolução + grande salto de tempo" : "resolução + novo começo" };
+      return { indice: j, frases: faixa(a), titulo: s.tituloArco ? frases[F2(a[0]) - 1]?.texto?.trim() || null : null, resolve: os.filter((o) => o.n === "N7").map((o) => o.sigla).pop() || null, motivo: j === 0 ? "início do texto" : s.tituloArco ? "título de arco" : s.tempoGrande ? "resolução + grande salto de tempo" : "resolução + novo começo" };
     });
     const porFrase = frases.map(() => null);
     const dentro = (lst, i) => lst.findIndex((x) => i >= x.frases[0] && i <= x.frases[1]);
@@ -8080,8 +8080,8 @@ N11.extincao 0.5: sumir desaparecer
       const m = t2.match(new RegExp(`${obj.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\s+(?:de|do|da)\\s+([\\p{Lu}][\\p{L}'-]+)`, "u"));
       return m ? m[1] : null;
     };
-    const ultimaMudanca = (e, comp) => {
-      for (let k = mudancas.length - 1; k >= 0; k--) if (mudancas[k].entidade === e.nome && mudancas[k].componente === comp) return mudancas[k];
+    const ultimaMudanca = (e, comp2) => {
+      for (let k = mudancas.length - 1; k >= 0; k--) if (mudancas[k].entidade === e.nome && mudancas[k].componente === comp2) return mudancas[k];
       return null;
     };
     const cenaDe = (i) => cam?.porFrase?.[i]?.cena ?? 0;
@@ -9958,9 +9958,20 @@ N11.extincao 0.5: sumir desaparecer
   var CONTRATO2 = Object.freeze({ "responsabilidade": "instala as funções compactar, mudarRelacao, reputacao, conviver, fofocar, visibilidade, mudarPercepcao, divergencias, deEnredo, probPara, perceber, registrarCiclo, chancePersuasao, persuadir e mais 24", "modulo": "agentes-fabrica-funcoes-01", "funcoes": ["instalarFuncoes1"], "obra": ["A", "AF0", "AVAL", "BDI", "CT", "DEV", "DIM_PERC", "ESCONDIDAS", "EVO", "LIMITE_GRADUAL", "MOT", "P", "PERC", "PERS", "PLN", "PQ", "PSI", "R", "RATR", "REAV", "REP", "TIPOS_PERSUASAO", "TRACO_DA_CATEGORIA", "acoesLog", "aprender", "aprendizados", "atualizarFontes", "atualizarNecessidades", "candidatos", "chancePersuasao", "cicatriz", "compactar", "contextoFontes", "contraTraco", "conviver", "criterios", "custoDeAbandono", "custoDeAbandonoLigado", "deEnredo", "dilemas", "divergencias", "escolher", "escolher0", "evolucaoRelacional", "fama", "fofocar", "fonteDaEscolha", "fontes", "gradual", "historicoPerc", "historicoRel", "idDe", "ids", "indicePQ", "lidos", "limiarCompromisso", "marcarRelevante", "motiv", "mudarAtributo", "mudarPercepcao", "mudarRelacao", "mudarTraco", "nomeDe", "nucleo", "opcaoPsique", "paraCriterios", "perc", "percDe", "perceber", "perfis", "persuadir", "pesoPsique", "porqueDe", "praticar", "presenca", "probPara", "psiqueDe", "reavaliar", "registrarAtributo", "registrarAvaliacao", "registrarCiclo", "registrarDever", "registrarPlano", "rel", "reputacao", "rnd", "tom", "tr", "transformadosLog", "transmitir", "trocarIntencao", "utilidadePorCriterios", "visibilidade", "vistosDev"], "capitulo": [] });
 
   // engine/src/agentes-fabrica-funcoes-02.js
-  var CONTRATO3 = Object.freeze({ "responsabilidade": "instala as funções passo, simular, interferenciaPara, devolver, noticiaDe, tendenciaResposta, registrarDeliberacao, decidirArco, deliberarCena, exportar", "modulo": "agentes-fabrica-funcoes-02", "funcoes": ["instalarFuncoes2"], "obra": ["A", "AF0", "ARCO_AGENTE", "AVAL", "BDI", "CT", "DELIB", "DEV", "EVO", "FABRICAS", "LIMITE_CACHE_GOAP", "LIMITE_GRADUAL", "MOT", "NDG", "OPCOES_RESPOSTA", "P", "PERC", "PERS", "PLN", "PQ", "PSI", "R", "RATR", "REAV", "REP", "ToM", "acoesLog", "acontecimentoDaAcao", "agenda", "aprender", "aprendizados", "assinatura", "atualizarFontes", "atualizarNecessidades", "cacheGOAP", "candidatos", "conflitoNaGeracao", "contraTraco", "conviver", "criterios", "custoDeAbandono", "custoDeAbandonoLigado", "custoPara", "decidirArco", "decisoesG", "deliberadorCriterios", "deliberarCena", "devolver", "dilemas", "divergencias", "escolher", "escolher0", "evolucaoRelacional", "exportar", "fama", "fatorPlanejamento", "filaG", "fofocar", "fontes", "fontesParaDeliberar", "historicoPerc", "historicoRel", "ids", "interferenciaPara", "limiarCompromisso", "motiv", "mudarRelacao", "mudarTraco", "nomeDe", "noticiaDe", "nucleo", "opcaoPsique", "paraCriterios", "passo", "perceber", "perfis", "pesoPsique", "planosDeMetas", "porqueDe", "praticar", "probPara", "psiqueDe", "registrarAtributo", "registrarCiclo", "registrarDeliberacao", "registrarPlano", "rnd", "simular", "tendenciaResposta", "tom", "transformadosLog", "trocarIntencao"], "capitulo": [] });
+  var CONTRATO3 = Object.freeze({ "responsabilidade": "instala as funções passo, simular, interferenciaPara, devolver, noticiaDe, tendenciaResposta, registrarDeliberacao, decidirArco, deliberarCena, exportar", "modulo": "agentes-fabrica-funcoes-02", "funcoes": ["instalarFuncoes2"], "obra": ["A", "AF0", "ARCO_AGENTE", "AVAL", "BDI", "CT", "DELIB", "DEV", "EVO", "FABRICAS", "LIMITE_CACHE_GOAP", "LIMITE_GRADUAL", "MOT", "NDG", "OPCOES_RESPOSTA", "P", "PERC", "PERS", "PLN", "PQ", "PSI", "R", "RATR", "REAV", "REP", "ToM", "acoesLog", "acontecimentoDaAcao", "agenda", "aprender", "aprendizados", "assinatura", "atualizarFontes", "atualizarNecessidades", "cacheGOAP", "candidatos", "conflitoNaGeracao", "contraTraco", "conviver", "criterios", "custoDeAbandono", "custoDeAbandonoLigado", "custoPara", "decidirArco", "decisoesG", "deliberadorCriterios", "deliberarCena", "devolver", "dilemas", "divergencias", "escolher", "escolher0", "evolucaoRelacional", "exportar", "fama", "fatorPlanejamento", "filaG", "fofocar", "fontes", "fontesParaDeliberar", "historicoPerc", "historicoRel", "ids", "interferenciaPara", "janelaDilema", "limiarCompromisso", "motiv", "mudarRelacao", "mudarTraco", "nomeDe", "noticiaDe", "nucleo", "opcaoPsique", "paraCriterios", "passo", "perceber", "perfis", "pesoPsique", "planosDeMetas", "porqueDe", "praticar", "probPara", "psiqueDe", "registrarAtributo", "registrarCiclo", "registrarDeliberacao", "registrarPlano", "rnd", "simular", "tendenciaResposta", "tom", "transformadosLog", "trocarIntencao"], "capitulo": [] });
 
   // engine/src/dialogo.js
+  var DICENDI_AMPLO = Object.freeze({
+    informar: ["contou", "explicou", "disse", "relatou", "avisou"],
+    solicitar: ["pediu", "disse", "quis saber"],
+    concordar: ["concordou", "disse", "assentiu"],
+    discordar: ["discordou", "rebateu", "objetou"],
+    mentir: ["garantiu", "disse", "jurou"],
+    desviar: ["desconversou", "disse", "mudou de assunto"],
+    encerrar: ["encerrou", "disse", "arrematou"],
+    agradecer: ["agradeceu", "disse"],
+    justificar: ["se justificou", "respondeu", "explicou-se"]
+  });
   var EXPRESSOES3 = { debochado: ["Relaxa.", "Fala sério.", "Que drama.", "Confia."], severo: ["Sem desculpas.", "De novo.", "Concentre-se."], formal: ["Com todo o respeito.", "Convém lembrar.", "Naturalmente."], frio: ["Tanto faz.", "Não importa.", "Trabalho é trabalho."], calmo: ["Calma.", "Tudo tem seu tempo.", "Pense nisso."], seco: ["Hm.", "Certo.", "Que seja."], ironica: ["Que surpresa.", "Claro, claro.", "Ótimo plano."] };
   var FORMAL_BASE = { formal: 0.9, severo: 0.7, frio: 0.55, calmo: 0.6, seco: 0.45, debochado: 0.15 };
   function perfilVoz(p, tr = personalidadeDe(p)) {
@@ -10059,6 +10070,25 @@ N11.extincao 0.5: sumir desaparecer
   var CLASSE_NOME = {};
   for (const [c2, ws] of Object.entries({ janela: "janela vidraça", porta: "porta portão", vela: "vela lamparina lanterna", livro: "livro caderno diário", copo: "copo xícara caneca", chao: "chão piso assoalho" })) for (const w of ws.split(" ")) CLASSE_NOME[w] = c2;
   var VAZIAS3 = new Set("o a os as um uma uns umas de do da dos das em no na nos nas para pra com por pelo pela ao à e que se ele ela sua seu suas seus lhe mais muito pouco bem mal só já não sem até sobre entre como quando onde".split(" "));
+
+  // engine/src/pacote-v2.js
+  var FORMATO_PACOTE = 2;
+  function paraFormatoDoMotor(p2) {
+    if ((p2?.manifesto?.formato ?? 1) !== FORMATO_PACOTE) return p2;
+    const { adaptadores = {}, marcos = [], misterios = [], fontes = [], afirmacoes, manifesto, ...resto } = structuredClone(p2);
+    const { convertidoDe, ...man } = manifesto;
+    const v1 = { manifesto: { ...man, formato: 1 }, ...resto, ...adaptadores.desconhecido || {} };
+    const pil = adaptadores.piloto || {};
+    if (pil.termos !== void 0) v1.vocabulario = { ...v1.vocabulario || {}, termos: pil.termos };
+    if (pil.tecnicasPorPapel !== void 0) v1.poderes = { ...v1.poderes || {}, tecnicas: pil.tecnicasPorPapel };
+    if (pil.plano !== void 0 || misterios.length) v1.cronologia = { ...v1.cronologia || {}, ...pil.plano !== void 0 ? { plano: pil.plano } : {}, ...misterios.length ? { misterio: misterios[0] } : {} };
+    const comCena = marcos.filter((m) => m.cenaDoPlano);
+    if (comCena.length) v1["eventos-canonicos"] = comCena.map((m) => ({ id: m.id, descricao: m.descricao, cap: m.janela?.cap, cena: m.cenaDoPlano, ...m.politica === "obrigatorio" ? { obrigatorio: true } : {} }));
+    const lista5 = Array.isArray(fontes) ? fontes : Object.entries(fontes || {}).map(([id, f]) => ({ id, ...f }));
+    const deSinais = lista5.filter((f) => Array.isArray(f?.gatilhos));
+    if (deSinais.length) v1.fontes = Array.isArray(fontes) ? Object.fromEntries(deSinais.map((f) => [f.id, f])) : fontes;
+    return v1;
+  }
 
   // engine/src/dados/atributos.js
   var t = (id, efeitos) => ({ id, familia: "tracos", faixa: [0, 1], neutro: 0.5, sonda: "traco", efeitos });
@@ -10246,9 +10276,9 @@ N11.extincao 0.5: sumir desaparecer
     habito: (dim, x) => {
       const ctx = ctxFontes(dim.id === "repeticao" ? { repeticao: x, acaoRepetida: "beber" } : dim.id === "habitoFormado" ? { repeticao: 6, acaoRepetida: "beber", habitos: x ? ["beber"] : [], dissonancias: 2 } : { repeticao: 6, acaoRepetida: "beber", habitos: ["beber"], dissonancias: x });
       const E2 = { at: {}, n: 0 };
-      const F = criarFontesAgente(FONTES, E2);
-      F.atualizar(ctx, 1);
-      return { decisao: Object.fromEntries(Object.entries(E2.at).map(([k, y]) => [k, [y.i, y.gatilho]])), emocao: criticoPsicologico(criarPsique({ tracos: { disciplina: 0.9 } }), { contra: { traco: "disciplina" } }, { fonte: F.ler("habito") }).ok };
+      const F2 = criarFontesAgente(FONTES, E2);
+      F2.atualizar(ctx, 1);
+      return { decisao: Object.fromEntries(Object.entries(E2.at).map(([k, y]) => [k, [y.i, y.gatilho]])), emocao: criticoPsicologico(criarPsique({ tracos: { disciplina: 0.9 } }), { contra: { traco: "disciplina" } }, { fonte: F2.ler("habito") }).ok };
     },
     competencia: (dim, x) => ({ decisao: chanceDeSucesso(0.5, { s: 0, f: 0 }, x) }),
     crenca: (dim, x) => {
@@ -10417,6 +10447,7 @@ N11.extincao 0.5: sumir desaparecer
     }
   };
   function carregarPacote(p) {
+    if (p?.manifesto?.formato === 2) p = paraFormatoDoMotor(p);
     const erros = validarPacote(p);
     if (erros.length) throw new PacoteInvalido(p?.manifesto?.id || "?", erros);
     const m = p.manifesto, v2 = p.vocabulario || {};
@@ -10561,6 +10592,56 @@ N11.extincao 0.5: sumir desaparecer
   var B64V = new Int8Array(128).fill(-1);
   for (let i = 0; i < 64; i++) B64V[B64A.charCodeAt(i)] = i;
 
+  // engine/src/enredo-generico.js
+  var PESO_FUNCAO = Object.freeze({ estabelecer: 0.9, apresentar: 0.9, desenvolver: 1, investigar: 1, complicar: 1.2, descobrir: 1.15, revelar: 1.3, confrontar: 1.4, descansar: 0.6, recuperar: 0.7, preparar: 0.85, reorientar: 0.85, contextualizar: 0.7, resolver: 1.35, transformar: 1.2 });
+  var ABR = ["", "Naquela hora, ", "Sem pensar duas vezes, ", "Depois de um longo silêncio, ", "Ainda com a voz presa, ", "Quase sem querer, ", "De repente, ", "Por fim, "];
+  var comp = (nucleos) => (...a) => ABR.flatMap((ab) => nucleos.map((f) => {
+    const t2 = f(...a);
+    return ab + t2;
+  })).map((t2) => t2.replace(/^([a-zà-ú])/u, (m) => m.toUpperCase()));
+  var DEV = {
+    decidir: comp([
+      (F2, m) => `${F2} decidiu não esperar mais: ${m}.`,
+      (F2, m) => `${F2} escolheu, de vez: ${m}.`,
+      (F2, m) => `${F2} pesou o que perdia e o que ganhava, e escolheu ${m}.`,
+      (F2, m) => `${F2} resolveu, sem dizer nada a ninguém: ${m}.`,
+      (F2, m) => `${F2} entendeu que, se não fosse agora, não seria nunca: ${m}.`,
+      (F2, m) => `${F2} tomou partido — ${m}.`,
+      (F2, m) => `${F2} riscou as outras saídas e ficou com uma só: ${m}.`,
+      (F2, m) => `${F2} assumiu o risco: ${m}.`
+    ]),
+    reagirContra: comp([
+      (F2, O3) => `${O3} disse a ${F2} que haveria troco.`,
+      (F2, O3) => `${O3} respondeu com um silêncio que pesou mais do que uma ameaça.`,
+      (F2, O3) => `${O3} avisou a ${F2} que aquilo teria preço.`,
+      (F2, O3) => `${O3} riu, mas o riso não chegou aos olhos.`,
+      (F2, O3) => `${O3} deu as costas a ${F2} e saiu batendo a porta.`,
+      (F2, O3) => `${O3} guardou aquilo para cobrar depois, e ${F2} percebeu.`,
+      (F2, O3) => `${O3} zombou de ${F2} na frente de todos.`,
+      (F2, O3) => `${O3} fechou o rosto e não disse mais nenhuma palavra a ${F2}.`
+    ]),
+    reagirFavor: comp([
+      (F2, O3) => `${O3} prometeu a ${F2} ajudar no que pudesse.`,
+      (F2, O3) => `${O3} concordou, ainda que com medo do que viria.`,
+      (F2, O3) => `${O3} quis saber de ${F2} o que viria depois, e ficou para ouvir.`,
+      (F2, O3) => `${O3} segurou o braço de ${F2}, sem disfarçar a preocupação.`,
+      (F2, O3) => `${O3} ofereceu a ${F2} o pouco que tinha guardado.`,
+      (F2, O3) => `${O3} disse que iria junto, e ${F2} não teve coragem de recusar.`,
+      (F2, O3) => `${O3} discordou em voz alta, mas ficou ao lado de ${F2}.`,
+      (F2, O3) => `${O3} ajudou ${F2} a pensar no próximo passo.`
+    ]),
+    consequencia: comp([
+      (F2) => `${F2} teve de refazer os planos do dia seguinte.`,
+      (F2) => `a escolha deixou ${F2} sem caminho de volta.`,
+      (F2) => `o preço veio logo: ${F2} perdeu a chance de recuar.`,
+      (F2) => `ninguém mais olhou para ${F2} do mesmo jeito.`,
+      (F2) => `a notícia da escolha de ${F2} correu pela vizinhança.`,
+      (F2) => `o que ${F2} tinha guardado foi gasto ali mesmo.`,
+      (F2) => `uma porta se abriu para ${F2}, e outra, mais antiga, se fechou.`,
+      (F2) => `${F2} ganhou um aliado e, sem saber, um inimigo.`
+    ])
+  };
+
   // engine/src/aprendizado.js
   var VAZIAS5 = new Set("a o as os um uma de da do das dos em na no nas nos e que se ele ela eles elas por para com sem mas foi era".split(" "));
   var ESCOPOS_APRENDIZADO = Object.freeze(["global", "estilo", "obra", "personagem", "usuario"]);
@@ -10702,6 +10783,34 @@ N11.extincao 0.5: sumir desaparecer
   var FASES_ARCO = ["estabelecimento", "incidente", "comprometimento", "desenvolvimento", "complicacao", "escalada", "crise", "climax", "consequencia", "resolucao", "novoEquilibrio"];
   var IFASE = Object.fromEntries(FASES_ARCO.map((f, i) => [f, i]));
 
+  // engine/src/cadeia-narrativa.js
+  var ETAPAS = Object.freeze(["gatilho", "percepcao", "avaliacao", "motivo", "objetivo", "conflito", "plano", "acao", "desfecho", "resultado", "consequencias", "reacao"]);
+  var ETAPAS_OBRIGATORIAS = Object.freeze(["gatilho", "percepcao", "avaliacao", "motivo", "objetivo", "acao", "desfecho", "resultado"]);
+  var NOME_ETAPA = Object.freeze({ gatilho: "gatilho", percepcao: "percepção e crença", avaliacao: "avaliação e emoção", motivo: "motivo", objetivo: "objetivo", conflito: "conflito", plano: "plano e escolha do meio", acao: "ação", desfecho: "desfecho", resultado: "resultado", consequencias: "consequências", reacao: "reação e revisão" });
+  var DESFECHOS2 = Object.freeze(["sim", "nao", "simMas", "naoEPior"]);
+  var NIVEIS_OBJETIVO = Object.freeze(["ser", "projeto", "programa", "sequencia"]);
+  var MOMENTOS_CONFLITO = Object.freeze(["antecipado", "encontrado"]);
+  var TIPOS_CONFLITO = Object.freeze(["interno", "pessoal", "social", "mundo"]);
+  var PRAZOS2 = Object.freeze(["imediato", "adiado"]);
+  var REVISOES = Object.freeze(["manter", "trocarMeio", "adiar", "desistir", "mudarObjetivo", "concluir"]);
+
+  // engine/src/gatilhos.js
+  var NIVEIS_GATILHO = Object.freeze([
+    { nivel: 0, nome: "primitivo", descricao: "o tipo de mudança que mexe com qualquer ser que quer alguma coisa" },
+    { nivel: 1, nome: "situação arquetípica", descricao: "uma situação humana que existe em qualquer história" },
+    { nivel: 2, nome: "gênero ou tropo", descricao: "como um gênero costuma apresentar a situação" },
+    { nivel: 3, nome: "sistema do universo", descricao: "a situação nos termos das regras de um mundo" },
+    { nivel: 4, nome: "canônico", descricao: "o acontecimento específico da obra" },
+    { nivel: 5, nome: "instância", descricao: "o gatilho concreto dentro da obra gerada" }
+  ]);
+
+  // engine/src/dados/preferencias-calibradas.js
+  var PREFERENCIAS_CALIBRADAS = Object.freeze({ versao: "k01 · vazia", porGenero: {}, porNarrador: {} });
+
+  // engine/src/dramaturgia-geracao.js
+  var PECAS_DRAMATURGIA = Object.freeze(["escalada", "viradas", "climax", "sequela"]);
+  var FASES_CAPITULO = Object.freeze(["apresentacao", "complicacao", "ponto-medio", "agravamento", "crise", "climax"]);
+
   // engine/src/obra-base.js
   var VERBOS_DO_MUNDO = VERBOS.filter((v2) => verboDoMundo(v2.inf));
   var VERBOS_SEM_MUNDO = VERBOS.filter((v2) => !verboDoMundo(v2.inf));
@@ -10777,22 +10886,22 @@ estudar de perto||peq fixo
   };
 
   // engine/src/obra-preparo-01.js
-  var CONTRATO4 = Object.freeze({ "responsabilidade": "v4.0 · multiverso: um viajante (adaptarViajante) assume o papel de protagonista levando identi; v4.59 · BUG-022: o que o viajante trouxe e ainda funciona: um nome do léxico (ou um nome feito na hora, c; v4.51 · P15-C-01 (caminho A): com `experimento.decisaoSeparada`, cada subsistema de decisão tem o seu gera; v4.3 · funções criadas durante a obra são nomeadas (fábrica + argumentos) para entrar no check; Fase 2: núcleo semântico — IDs, histórico de eventos imutável, projeção, grafo, regras (não usa; v4.6 · BUG-031: armazenamento frio síncrono (opcoes.frio: criarFrio(baseArquivo(...)) no Node, baseOPFS", "modulo": "obra-preparo-01", "funcoes": ["preparar1", "preparar2"], "obra": ["$SUBSISTEMAS_DECISAO", "AF", "AG", "ARC", "ARCO", "ARCO_POR_TIPO", "CAMPOS_REL", "CANONE_PLANO", "CAUSA_FISICA", "CAUSA_REL", "DEC", "DEC_CENA", "DIARIO", "DIM", "DO_VIAJANTE", "E", "EXP", "EXPR", "FAB", "FIGURANTES", "FIM_PREP", "FORMA", "FRIO", "FRIO_PREP", "GC", "GERACAO_MOLDE", "HR", "INT_CENA", "JANELA", "LI", "LIM", "LIMV", "MEM", "MEMP", "MOT", "MOTIVO_NARRADO", "NI", "NIVEL_CANONE", "NOMES_RX", "NUC", "OB", "ORC", "P", "PAR", "PERFIS_ELENCO", "PERTENCES", "PESO", "PMEM", "PN", "RASTRO", "REGISTRO_VIAJANTE", "REL", "RNG", "RNGS", "SATURACAO", "SG", "SIMULADOS", "SIS_PODER", "SIT", "SUBSISTEMAS", "THM", "U", "U0", "VIAJ", "VOC", "adaptacoes", "agenda", "ajustarRel", "alvoPalavras", "anotar", "barradosK3", "capAtual", "capCompleto", "capitulos", "chamadasDec", "chaveMolde", "custoTecnica", "dentroDeTentativa", "diaAgora", "ecos", "emissoesEmTentativa", "emitir", "envolverDecisao", "escolhasPelaCrenca", "escolher", "escolherD", "fonteFisica", "fonteRelacoes", "gastarTecnica", "hashSem", "idDeEnt", "mudarRel", "nCap", "nomeDeOrigem", "objLidos", "opcoes", "pensadosObra", "planejando", "planejar", "plano", "plantarPrep", "protegidos", "raizArco", "registrarRel", "registro", "rel", "relDe", "relDo", "relExtras", "relPares", "ressemear", "revelarMandante", "rnd", "rndD", "rndDe", "rndPC", "saberes", "sincObjetivos", "sitRef", "temCampo", "textoFechamento", "textoFioAberto", "titulosUsados", "ultimoPorPai", "ultimosArcos", "usadas", "usoMolde", "usoMoldeVelho", "vetarResultado", "vistaRel", "vistaSaber", "vistas", "vistoCap"], "capitulo": [] });
+  var CONTRATO4 = Object.freeze({ "responsabilidade": "v4.0 · multiverso: um viajante (adaptarViajante) assume o papel de protagonista levando identi; v4.59 · BUG-022: o que o viajante trouxe e ainda funciona: um nome do léxico (ou um nome feito na hora, c; v4.51 · P15-C-01 (caminho A): com `experimento.decisaoSeparada`, cada subsistema de decisão tem o seu gera; v4.3 · funções criadas durante a obra são nomeadas (fábrica + argumentos) para entrar no check; Fase 2: núcleo semântico — IDs, histórico de eventos imutável, projeção, grafo, regras (não usa; v4.6 · BUG-031: armazenamento frio síncrono (opcoes.frio: criarFrio(baseArquivo(...)) no Node, baseOPFS", "modulo": "obra-preparo-01", "funcoes": ["preparar1", "preparar2"], "obra": ["$FUNCOES_DE_PROSA", "$SUBSISTEMAS_DECISAO", "AF", "AG", "ARC", "ARCO", "ARCO_POR_TIPO", "CAMPOS_REL", "CANONE_PLANO", "CAUSA_FISICA", "CAUSA_REL", "DEC", "DEC_CENA", "DIARIO", "DIM", "DO_VIAJANTE", "DRAM", "E", "EXP", "EXPR", "FAB", "FIGURANTES", "FIM_PREP", "FORMA", "FRIO", "FRIO_PREP", "GC", "GERACAO_MOLDE", "HR", "INT_CENA", "JANELA", "LI", "LIM", "LIMV", "MEM", "MEMP", "MOT", "MOTIVO_NARRADO", "NI", "NIVEL_CANONE", "NOMES_RX", "NUC", "OB", "ORC", "P", "PAR", "PERFIS_ELENCO", "PERTENCES", "PESO", "PMEM", "PN", "PREF", "RASTRO", "REGISTRO_VIAJANTE", "REL", "RNG", "RNGP", "RNGS", "SATURACAO", "SEM", "SG", "SIMULADOS", "SIS_PODER", "SIT", "SUBSISTEMAS", "THM", "U", "U0", "VIAJ", "VOC", "adaptacoes", "agenda", "ajustarRel", "alvoPalavras", "anotar", "barradosK3", "capAtual", "capCompleto", "capitulos", "chamadasDec", "chaveMolde", "custoTecnica", "dentroDeTentativa", "diaAgora", "ecos", "emissoesEmTentativa", "emitir", "envolverDecisao", "escolhasPelaCrenca", "escolher", "escolherD", "fonteFisica", "fonteRelacoes", "gastarTecnica", "hashSem", "idDeEnt", "mudarRel", "nCap", "nomeDeOrigem", "objLidos", "opcoes", "pensadosObra", "planejando", "planejar", "plano", "plantarPrep", "protegidos", "raizArco", "registrarRel", "registro", "rel", "relDe", "relDiario", "relDo", "relExtras", "relPares", "ressemear", "revelarMandante", "rnd", "rndD", "rndDe", "rndPC", "saberes", "sincObjetivos", "sitRef", "temCampo", "textoFechamento", "textoFioAberto", "titulosUsados", "ultimoPorPai", "ultimosArcos", "usadas", "usoMolde", "usoMoldeVelho", "vetarResultado", "vistaRel", "vistaSaber", "vistas", "vistoCap"], "capitulo": [] });
 
   // engine/src/obra-preparo-02.js
-  var CONTRATO5 = Object.freeze({ "responsabilidade": "Fase 6: linguagem — discurso e correferência, diálogo com estado e voz, diversidade semântica, c; Fase 7: crítica e autorrevisão; v4.0 · observabilidade: tempo por fase, memória, candidatos rejeitados com o motivo (diferença; v4.2 · P02-B: armazenamento persistente opcional — capítulos arquivados e salvamentos vão para o adapt; v4.68 · P02-G-01: só as escritas pendentes ficam guardadas (antes, toda promessa ficava no array para semp; v4.0 · desfecho: o último capítulo fecha cada fio pelo estado real do mundo (texto próprio, va", "modulo": "obra-preparo-02", "funcoes": ["preparar3", "preparar4", "preparar5"], "obra": ["$VERSAO_CHECKPOINT", "$ramificadoDe", "AF", "AG", "APR", "ARC", "ARCO", "ARCO_POR_TIPO", "ARM", "ATO", "AUT", "C0", "CAS", "CKA", "CKP", "COL", "CRIA", "CRIT", "CTRL", "DEC", "DIARIO", "DICENDI2", "DIM", "DIRETOR", "DISC", "DIV", "DLG", "E", "ESCRITAS", "ESTADO_OBRA", "EXP", "EXP0", "FAB", "FALHAS_ESCRITA", "FOC", "FONTES", "FRIO", "G", "GC", "HASHES", "HOOKS_PROSA", "HR", "IA", "INT_CENA", "JANELA_MEM", "LI", "LIM", "LING", "LM", "MEM", "MEMP", "MOT", "MOTIVO_NARRADO", "MT", "MW", "NARR", "NARRADOR", "NESCRITAS", "NI", "NUC", "NUC_ACOES", "OB", "OBS", "ORC", "P", "PAR", "PENDENTES", "PESO", "PESOS_CRIT", "PMEM", "PN", "RASTRO", "RD", "REGISTRO_VIAJANTE", "REGRAS_CASCATA", "REL", "RE_NOMES", "RNG", "RNGS", "SATURACAO", "SEGREDOS", "SELECAO", "SEM_LING", "SG", "SISTEMAS", "SIT", "THM", "TOM", "TRACO_LUGAR", "U", "U0", "achaQueSabe", "adaptacoes", "agenda", "aguardarEscritas", "arquivadosAte", "arquivarPagina", "avaliarPedido", "barradosK3", "capAtual", "capCompleto", "capitulos", "checkpoint", "compactadosAte", "cont", "dentroDeTentativa", "desfechoFinal", "emissoesEmTentativa", "emitir", "envolverDecisao", "escolhasPelaCrenca", "escolher", "exposicaoDe", "exposicaoLugar", "fem", "figuranteDe", "fonteFisica", "fonteRelacoes", "generoLugar", "gravarArm", "idDeEnt", "local", "manifestoObra", "nCap", "nomeSuspeito", "objLidos", "opcoes", "pad", "pensadosObra", "plano", "plantarPrep", "protegidos", "realizarEvento", "registro", "relExtras", "relPares", "resumoFrases", "rnd", "rndDe", "saberes", "sincronizarHora", "sitRef", "textoLembranca", "titulosUsados", "ultimoPorPai", "ultimosArcos", "usadas", "usoMolde", "usoMoldeVelho", "vistoCap"], "capitulo": [] });
+  var CONTRATO5 = Object.freeze({ "responsabilidade": "Fase 6: linguagem — discurso e correferência, diálogo com estado e voz, diversidade semântica, c; Fase 7: crítica e autorrevisão; v4.0 · observabilidade: tempo por fase, memória, candidatos rejeitados com o motivo (diferença; v4.2 · P02-B: armazenamento persistente opcional — capítulos arquivados e salvamentos vão para o adapt; v4.68 · P02-G-01: só as escritas pendentes ficam guardadas (antes, toda promessa ficava no array para semp; v4.0 · desfecho: o último capítulo fecha cada fio pelo estado real do mundo (texto próprio, va", "modulo": "obra-preparo-02", "funcoes": ["preparar3", "preparar4", "preparar5"], "obra": ["$VERSAO_CHECKPOINT", "$ramificadoDe", "AF", "AG", "APR", "ARC", "ARCO", "ARCO_POR_TIPO", "ARM", "ATO", "AUT", "C0", "CAS", "CKA", "CKP", "COL", "CRIA", "CRIT", "CTRL", "DEC", "DIARIO", "DICENDI2", "DIM", "DIRETOR", "DISC", "DIV", "DLG", "E", "ESCRITAS", "ESTADO_OBRA", "EXP", "EXP0", "FAB", "FALHAS_ESCRITA", "FOC", "FONTES", "FRIO", "G", "GC", "HASHES", "HOOKS_PROSA", "HR", "IA", "INT_CENA", "JANELA_MEM", "LI", "LIM", "LING", "LM", "MEM", "MEMP", "MOT", "MOTIVO_NARRADO", "MT", "MW", "NARR", "NARRADOR", "NESCRITAS", "NI", "NUC", "NUC_ACOES", "OB", "OBS", "ORC", "P", "PAR", "PENDENTES", "PESO", "PESOS_CRIT", "PMEM", "PN", "RASTRO", "RD", "REGISTRO_VIAJANTE", "REGRAS_CASCATA", "REL", "RE_NOMES", "RNG", "RNGP", "RNGS", "SATURACAO", "SEGREDOS", "SELECAO", "SEM_LING", "SG", "SISTEMAS", "SIT", "THM", "TOM", "TRACO_LUGAR", "U", "U0", "achaQueSabe", "adaptacoes", "agenda", "aguardarEscritas", "arquivadosAte", "arquivarPagina", "avaliarPedido", "barradosK3", "capAtual", "capCompleto", "capitulos", "checkpoint", "compactadosAte", "cont", "dentroDeTentativa", "desfechoFinal", "emissoesEmTentativa", "emitir", "envolverDecisao", "escolhasPelaCrenca", "escolher", "exposicaoDe", "exposicaoLugar", "fem", "figuranteDe", "fonteFisica", "fonteRelacoes", "generoLugar", "gravarArm", "idDeEnt", "local", "manifestoObra", "nCap", "nomeSuspeito", "objLidos", "opcoes", "pad", "pensadosObra", "plano", "plantarPrep", "protegidos", "realizarEvento", "registro", "relExtras", "relPares", "resumoFrases", "rnd", "rndDe", "saberes", "sincronizarHora", "sitRef", "textoLembranca", "titulosUsados", "ultimoPorPai", "ultimosArcos", "usadas", "usoMolde", "usoMoldeVelho", "vistoCap"], "capitulo": [] });
 
   // engine/src/obra-fecho-01.js
-  var CONTRATO6 = Object.freeze({ "responsabilidade": "v4.72 · BUG-037: fora do piloto, os dados estruturados saem com os termos do universo (o texto dos capítu; v4.27 · P06-C-02: as sete perguntas de um acontecimento (por quê, quem, condições, objetivo, mudança, efei; v4.30 · P04-C: resumos estruturados (cena e capítulo, do histórico pelo índice) e consolidação em arco,", "modulo": "obra-fecho-01", "funcoes": ["preparar6"], "obra": ["AF", "AG", "APR", "ARC", "ARM", "CANONE_PLANO", "CAS", "CF0", "COL", "CRIA", "CRIT", "DIM", "DIRETOR", "DISC", "DIV", "DLG", "E", "ESCRITAS", "EXP", "FOC", "FONTES", "FORMA", "FRIO", "G", "GC", "HASHES", "IA", "JANELA_MEM", "LI", "LIM", "LING", "LM", "MEM", "MOT", "MOTIVO_NARRADO", "MT", "MW", "NARR", "NARRADOR", "NESCRITAS", "NI", "NIVEL_CANONE", "NUC", "OB", "OBS", "OBT", "OLC", "ORC", "P", "PAR", "PESO", "PESOS_CRIT", "PMEM", "PN", "RASTRO", "RD", "REGISTRO_VIAJANTE", "REL", "SELECAO", "SG", "SIT", "THM", "TOM", "U", "VD", "VIAJ", "VOC", "afR", "afeto", "agenda", "agentes", "aguardarEscritas", "aliases", "aprendizado", "arco", "barradosK3", "cadeias", "canone", "capitulos", "classesUsadas", "coletivos", "comVoc", "cont", "continuidade", "criatividade", "critica", "emissoesEmTentativa", "escolhasPelaCrenca", "estado", "funcoes", "linguagem", "media0", "memoria", "metas", "multiverso", "mundo", "nCap", "nCrit", "nF", "narrador", "narrativa", "nomeDe", "nucleo", "objetivos", "observabilidade", "opcoes", "pad", "rede", "registro", "resumoFrases", "saberes", "saida", "sincObjetivos", "totMs"], "capitulo": [] });
+  var CONTRATO6 = Object.freeze({ "responsabilidade": "v4.72 · BUG-037: fora do piloto, os dados estruturados saem com os termos do universo (o texto dos capítu; v4.27 · P06-C-02: as sete perguntas de um acontecimento (por quê, quem, condições, objetivo, mudança, efei; v4.30 · P04-C: resumos estruturados (cena e capítulo, do histórico pelo índice) e consolidação em arco,", "modulo": "obra-fecho-01", "funcoes": ["preparar6"], "obra": ["AF", "AG", "APR", "ARC", "ARM", "CANONE_PLANO", "CAS", "CF0", "COL", "CRIA", "CRIT", "DIM", "DIRETOR", "DISC", "DIV", "DLG", "E", "ESCRITAS", "EXP", "FOC", "FONTES", "FORMA", "FRIO", "G", "GC", "HASHES", "IA", "JANELA_MEM", "LI", "LIM", "LING", "LM", "MEM", "MOT", "MOTIVO_NARRADO", "MT", "MW", "NARR", "NARRADOR", "NESCRITAS", "NI", "NIVEL_CANONE", "NUC", "OB", "OBS", "OBT", "OLC", "ORC", "P", "PAR", "PESO", "PESOS_CRIT", "PMEM", "PN", "RASTRO", "RD", "REGISTRO_VIAJANTE", "REL", "SELECAO", "SG", "SIT", "THM", "TOM", "U", "VD", "VIAJ", "VOC", "afR", "afeto", "agenda", "agentes", "aguardarEscritas", "aliases", "aprendizado", "arco", "barradosK3", "cadeias", "canone", "capitulos", "chamadasDec", "classesUsadas", "coletivos", "comVoc", "cont", "continuidade", "criatividade", "critica", "emissoesEmTentativa", "escolhasPelaCrenca", "estado", "funcoes", "linguagem", "media0", "memoria", "metas", "multiverso", "mundo", "nCap", "nCrit", "nF", "narrador", "narrativa", "nomeDe", "nucleo", "objetivos", "observabilidade", "opcoes", "pad", "rede", "registro", "resumoFrases", "saberes", "saida", "sincObjetivos", "totMs"], "capitulo": [] });
 
   // engine/src/obra-capitulo-01.js
   var CONTRATO7 = Object.freeze({ "responsabilidade": "v4.56: entre capítulos não há frase candidata nem cena: o diário do mundo fecha, e as decisões; v5.2 · P12-A-01 (seção 104): a primeira conversa genérica do plano vira a cena de uma situação composta d; Fase 4: o mundo anda antes do capítulo; quem o plano do capítulo traz é simulado em detalhe", "modulo": "obra-capitulo-01", "funcoes": ["capitulo1", "capitulo2"], "obra": ["AG", "ARM", "C0", "CAS", "CKA", "CTRL", "DEC", "DEC_CENA", "DIARIO", "E", "EXP", "EXPR", "LIM", "MEMP", "MW", "NI", "NUC", "OBS", "ORC", "P", "SATURACAO", "SIT", "THM", "U", "alvoPalavras", "chamadasDec", "checkpoint", "dentroDeTentativa", "gravarArm", "opcoes", "pad", "planejar", "ressemear"], "capitulo": ["c", "garantirMisterio", "idxEvCap", "marcar", "pc", "tFase"] });
 
   // engine/src/obra-capitulo-02.js
-  var CONTRATO8 = Object.freeze({ "responsabilidade": "v4.55: com decisaoSeparada, uma frase pronta (sentença inteira) não volta mais de duas vezes na; v2.6 · transação: a frase aprovada confirma o que o texto dela mexeu no mundo; a rejeitada des; v2.6 · 48: críticos antes de aceitar — concordância e elemento repetido rejeitam o candidato (ou co; v4.61 · BUG-027: o que a cena já sabe para fundamentar uma expressão de importância; v4.56: com decisaoSeparada, o acontecimento decidido que a frase anterior acabou de contar fica; v4.2 · P01-B: auditoria de transação — com opcoes.auditarTransacoes, compara a pegada de cada subsiste", "modulo": "obra-capitulo-02", "funcoes": ["capitulo3"], "obra": ["$falharDepois", "AF", "AG", "APR", "CAS", "CRIA", "CRIT", "DEC", "DIARIO", "DISC", "DIV", "DLG", "E", "EXP", "EXPR", "FOC", "G", "HOOKS_PROSA", "HR", "JANELA", "LM", "MT", "MW", "NARR", "NI", "NOMES_RX", "NUC", "OBS", "P", "PESO", "REL", "RE_NOMES", "SATURACAO", "SEGREDOS", "TOM", "U", "VIAJ", "achaQueSabe", "capAtual", "chaveMolde", "cont", "dentroDeTentativa", "emitir", "escolher", "local", "mudarRel", "opcoes", "pensadosObra", "planejando", "ressemear", "rnd", "rndDe", "sincronizarHora", "usadas", "usoMolde", "usoMoldeVelho"], "capitulo": ["ATOS_DA_CENA", "AUD", "AVULSO", "CONSEQ_NEG", "CTX_LIVRE", "GD", "JANELA_SAT", "LIM_SAT", "PAUTA", "REACAO", "RET", "ROT", "SAT", "SEG_REP", "SLOT", "TX_PROSA", "aceita", "antConteudo", "ausentes0", "c", "cenaAtual", "cenaEv", "checar", "checarParte", "comMarco", "comecos", "comoPlano", "composta", "contar3", "contar3ok", "contar4", "conteudo", "contextoRetorico", "copiarCtx", "criticar0", "ctx", "dramatizarAto", "elipticos", "ensinar", "escolhaDaFala", "faixaAlvo", "fecharPauta", "fecharRoteiro", "frase", "frase0", "frases", "itemRoteiro", "ligarUltima", "longa", "marcar", "marcarFrase", "marcarSaturacao", "minus", "montarPauta", "montarRoteiro", "mortosNoInicio", "muitoLonga", "nTam", "noticiasCap", "novosDesde", "palavras", "pctx", "pegadas", "pparte", "reaplicarPlanoNaPosse", "recentes", "ref", "reforcarLonga", "rej0", "restaurarCtx", "roteiroLog", "sabe", "saturada", "somaTam", "sortearFaixa", "tentar", "toks", "ultimaFala", "usoReacao", "vezesFrase", "vistos3", "vistos4"] });
+  var CONTRATO8 = Object.freeze({ "responsabilidade": "v4.55: com decisaoSeparada, uma frase pronta (sentença inteira) não volta mais de duas vezes na; v2.6 · transação: a frase aprovada confirma o que o texto dela mexeu no mundo; a rejeitada des; v2.6 · 48: críticos antes de aceitar — concordância e elemento repetido rejeitam o candidato (ou co; v4.61 · BUG-027: o que a cena já sabe para fundamentar uma expressão de importância; v4.56: com decisaoSeparada, o acontecimento decidido que a frase anterior acabou de contar fica; v4.2 · P01-B: auditoria de transação — com opcoes.auditarTransacoes, compara a pegada de cada subsiste", "modulo": "obra-capitulo-02", "funcoes": ["capitulo3"], "obra": ["$falharDepois", "$idxAntes", "AF", "AG", "APR", "CAS", "CRIA", "CRIT", "DEC", "DIARIO", "DISC", "DIV", "DLG", "E", "EXP", "EXPR", "FOC", "G", "HOOKS_PROSA", "HR", "JANELA", "LM", "MT", "MW", "NARR", "NI", "NOMES_RX", "NUC", "OBS", "P", "PESO", "REL", "RE_NOMES", "SATURACAO", "SEGREDOS", "TOM", "U", "VIAJ", "achaQueSabe", "capAtual", "chaveMolde", "cont", "dentroDeTentativa", "emitir", "escolher", "local", "mudarRel", "opcoes", "pensadosObra", "planejando", "ressemear", "rnd", "rndDe", "sincronizarHora", "usadas", "usoMolde", "usoMoldeVelho"], "capitulo": ["ATOS_DA_CENA", "AUD", "AVULSO", "CONSEQ_NEG", "CTX_LIVRE", "GD", "JANELA_SAT", "LIM_SAT", "PAUTA", "REACAO", "RET", "ROT", "SAT", "SEG_REP", "SLOT", "TX_PROSA", "aceita", "antConteudo", "ausentes0", "c", "cenaAtual", "cenaEv", "checar", "checarParte", "comMarco", "comecos", "comoPlano", "composta", "contar3", "contar3ok", "contar4", "conteudo", "contextoRetorico", "copiarCtx", "criticar0", "ctx", "dramatizarAto", "elipticos", "ensinar", "escolhaDaFala", "faixaAlvo", "fecharPauta", "fecharRoteiro", "frase", "frase0", "frases", "itemRoteiro", "ligarUltima", "longa", "marcar", "marcarFrase", "marcarSaturacao", "minus", "montarPauta", "montarRoteiro", "mortosNoInicio", "muitoLonga", "nTam", "noticiasCap", "novosDesde", "palavras", "pctx", "pegadas", "pparte", "reaplicarPlanoNaPosse", "recentes", "ref", "reforcarLonga", "rej0", "restaurarCtx", "roteiroLog", "sabe", "saturada", "somaTam", "sortearFaixa", "tentar", "toks", "ultimaFala", "usoReacao", "vezesFrase", "vistos3", "vistos4"] });
 
   // engine/src/obra-capitulo-03.js
-  var CONTRATO9 = Object.freeze({ "responsabilidade": "v4.44 · P03-G-04: um plano por ação da frase — a 2ª oração de uma frase composta planeja a sua própria açã; v4.44 · P03-G-01: frase montada fora de uma tentativa (sem slot) também planeja: o núcleo valida a ação an; Fase 6: ação montada pela gramática (sintagmas com traços → coordenação com elipse ou subordinad; v4.60 · BUG-025: a descrição tem finalidade decidida antes do texto (seção 78), e o detalhe segue a final; v2.6 · 41: par adjacente — pergunta feita a alguém presente recebe resposta, recusa ou desvio na ho; Fase 4: a personalidade decide o primeiro movimento (quem é fechado recusa, quem é pouco honesto", "modulo": "obra-capitulo-03", "funcoes": ["capitulo4"], "obra": ["$falharDepois", "$marcoCena", "AF", "AG", "ATO", "CKP", "CRIT", "DEC", "DIARIO", "DICENDI2", "DIV", "DLG", "E", "EXP", "EXPR", "FIGURANTES", "G", "HOOKS_PROSA", "LIM", "LING", "LM", "MEM", "MOT", "MW", "NI", "NUC", "OB", "P", "PERTENCES", "PESO", "RD", "REL", "RNGS", "SELECAO", "SG", "TOM", "U", "alvoPalavras", "anotar", "barradosK3", "cont", "dentroDeTentativa", "emitir", "escolher", "escolherD", "exposicaoDe", "figuranteDe", "hashSem", "local", "mudarRel", "opcoes", "registro", "rnd", "saberes", "sincObjetivos", "sincronizarHora"], "capitulo": ["AUD", "AVULSO", "GD", "PAUTA", "PESO_MODO", "ROT", "SLOT", "TENSAS", "TX_PROSA", "abrirCena", "acao", "acaoLista", "agirComposto", "alvoCena", "alvoDaCena", "c", "cenaAtual", "cenaParalela", "cenas", "checar", "comMarco", "comecos", "comoPlano", "composta", "conversa", "conversa0", "copiarCtx", "ctx", "ctxAnterior", "doerFerido", "ecoEmocional", "elipticos", "encher", "ensinar", "exporAlgo", "extrasDeFuncao", "faixaAlvo", "falar", "falar0", "falar1", "fatoPara", "fecharSlot", "figurante", "finalidadeDescricao", "foraDaCena", "frase", "frases", "importanciaCena", "itemRoteiro", "lembrar", "longa", "lugarPara", "meta", "modoCena", "montarRoteiro", "muitoLonga", "narrarObjetivos", "outroDe", "palavras", "pc", "pctx", "pegadas", "pensar", "pensarComCausa", "pparte", "reagir", "reagirTransicao", "reaplicarPlanoNaPosse", "ref", "reforcarLonga", "responderPergunta", "restaurarCtx", "roteiroLog", "sabe", "sentir", "sortearFaixa", "sortearFuncao", "tentar", "tentar0", "toks", "ultimaFala", "vistos3"] });
+  var CONTRATO9 = Object.freeze({ "responsabilidade": "v4.44 · P03-G-04: um plano por ação da frase — a 2ª oração de uma frase composta planeja a sua própria açã; v4.44 · P03-G-01: frase montada fora de uma tentativa (sem slot) também planeja: o núcleo valida a ação an; Fase 6: ação montada pela gramática (sintagmas com traços → coordenação com elipse ou subordinad; v4.60 · BUG-025: a descrição tem finalidade decidida antes do texto (seção 78), e o detalhe segue a final; v2.6 · 41: par adjacente — pergunta feita a alguém presente recebe resposta, recusa ou desvio na ho; Fase 4: a personalidade decide o primeiro movimento (quem é fechado recusa, quem é pouco honesto", "modulo": "obra-capitulo-03", "funcoes": ["capitulo4"], "obra": ["$falharDepois", "$marcoCena", "$relCls", "AF", "AG", "ATO", "CKP", "CRIT", "DEC", "DIARIO", "DICENDI2", "DIV", "DLG", "E", "EXP", "EXPR", "FIGURANTES", "G", "HOOKS_PROSA", "LIM", "LING", "LM", "MEM", "MOT", "MW", "NI", "NUC", "OB", "P", "PERTENCES", "PESO", "RD", "REL", "RNGS", "SELECAO", "SG", "TOM", "U", "alvoPalavras", "anotar", "barradosK3", "cont", "dentroDeTentativa", "emitir", "escolher", "escolherD", "exposicaoDe", "figuranteDe", "hashSem", "local", "mudarRel", "opcoes", "registro", "relDe", "relDiario", "relPares", "rnd", "saberes", "sincObjetivos", "sincronizarHora"], "capitulo": ["AUD", "AVULSO", "GD", "PAUTA", "PESO_MODO", "ROT", "SLOT", "TENSAS", "TX_PROSA", "abrirCena", "acao", "acaoLista", "agirComposto", "alvoCena", "alvoDaCena", "c", "cenaAtual", "cenaParalela", "cenas", "checar", "comMarco", "comecos", "comoPlano", "composta", "conversa", "conversa0", "copiarCtx", "ctx", "ctxAnterior", "desfazerParesNovos", "doerFerido", "ecoEmocional", "elipticos", "encher", "ensinar", "exporAlgo", "extrasDeFuncao", "faixaAlvo", "falar", "falar0", "falar1", "fatoPara", "fecharSlot", "figurante", "finalidadeDescricao", "foraDaCena", "frase", "frases", "importanciaCena", "itemRoteiro", "lembrar", "longa", "lugarPara", "meta", "modoCena", "montarRoteiro", "muitoLonga", "narrarObjetivos", "outroDe", "palavras", "pc", "pctx", "pegadas", "pensar", "pensarComCausa", "pparte", "reagir", "reagirTransicao", "reaplicarPlanoNaPosse", "ref", "reforcarLonga", "relSnapshot", "responderPergunta", "restaurarCtx", "roteiroLog", "sabe", "sentir", "sortearFaixa", "sortearFuncao", "tentar", "tentar0", "toks", "ultimaFala", "vistaRelDe", "vistos3"] });
 
   // engine/src/obra-capitulo-04.js
   var CONTRATO10 = Object.freeze({ "responsabilidade": "v4.55: com decisaoSeparada, as rodadas são da cena; o que falta de texto vem de prosa sem acont; Fase 4: só vira texto a interferência que um opositor de fato executou na simulação (tipo e obje; v4.86 · P07-F-02: preparação relevante que fechou sem pagamento (a janela passou) é dita, não some calada; v4.74 · P07-A-03: a pendência vencida de um arco ainda aberto (ativo ou adormecido) é adiada uma vez, não; Fase 5: a revelação não cai do céu — uma pista vem antes (mistério da mentira); Fase 5: contrato de cena (estado inicial → transformação realizada)", "modulo": "obra-capitulo-04", "funcoes": ["capitulo5"], "obra": ["AF", "AG", "ARC", "AUT", "CAS", "DEC", "E", "EXP", "EXPR", "FAB", "G", "IA", "MOTIVO_NARRADO", "MT", "MW", "NARRADOR", "NI", "NUC", "P", "RD", "REL", "SG", "THM", "TOM", "U", "achaQueSabe", "agenda", "avaliarPedido", "cont", "custoTecnica", "emitir", "escolher", "escolherD", "gastarTecnica", "local", "nomeSuspeito", "opcoes", "plantarPrep", "registrarRel", "registro", "rel", "rnd", "rndPC", "textoFechamento"], "capitulo": ["CENA", "GD", "MUNDO_EVT", "acao", "acaoLista", "c", "cenas", "cenasExtras", "centralFeita", "contarMundo", "continuidadeDoDia", "contratoAtual", "conversa", "ctx", "encher", "estadoNarr", "falar", "fecharContratoAtual", "feridoAoAbrir", "figurante", "frase", "frases", "idxMundo", "meta", "nMundo", "narrarObjetivos", "outroDe", "palavras", "pc", "pensar", "pistasAoAbrir", "pressaoFeita", "ref", "sentir", "tentar"] });
@@ -11089,6 +11198,7 @@ estudar de perto||peq fixo
     texto: "SELECT chave FROM textos WHERE textos MATCH ? AND obra = ? AND ramo = ? ORDER BY rank",
     devidos: "SELECT id, vence, dados FROM agenda WHERE obra = ? AND ramo = ? AND estado = 'pendente' AND vence <= ? ORDER BY vence, id"
   });
+  var TIPOS_VINCULO = Object.freeze(["causa", "origem", "gatilho", "motivo", "intencao", "meio", "obstaculo", "resultado", "efeito", "habilitadora", "inibidora", "conjunta"]);
 
   // engine/src/memoria-contratos.js
   var forma = (tipo, campos = []) => ({ tipo, campos });
@@ -11640,6 +11750,167 @@ estudar de perto||peq fixo
 
   // engine/src/memoria-niveis.js
   var NIVEIS_MEMORIA = Object.freeze(["trabalho", "ativa", "historica", "permanente"]);
+
+  // engine/src/perspectivas.js
+  var VISOES = Object.freeze(["mundo", "autor", "personagem", "narrador", "leitor"]);
+
+  // engine/src/plano-hierarquico.js
+  var MUDANCAS = Object.freeze(["descoberta", "resistência", "escolha", "consequência", "reação", "nova pergunta"]);
+  var CAMINHOS = Object.freeze(["confronto direto", "aliança improvável", "investigação", "fuga e retorno", "sacrifício", "negociação"]);
+
+  // engine/src/ficha-personagem.js
+  var CAMPOS_FICHA_MN = Object.freeze({
+    identidade: "objeto",
+    personalidade: "tracos",
+    temperamento: "tracos",
+    valores: "tracos",
+    necessidades: "tracos",
+    desejos: "lista",
+    objetivos: "lista",
+    intencoes: "lista",
+    crencas: "lista",
+    conhecimento: "lista",
+    memorias: "lista",
+    traumas: "lista",
+    medos: "lista",
+    preferencias: "objeto",
+    limitacoes: "lista",
+    habilidades: "tracos",
+    recursos: "tracos",
+    relacionamentos: "objeto",
+    reputacao: "tracos",
+    segredos: "lista",
+    estrategias: "lista",
+    expectativas: "lista",
+    conflitosInternos: "lista",
+    autocontrole: "escala",
+    experiencia: "tracos"
+  });
+
+  // engine/src/deliberacao-bdi.js
+  var ACOES_SOCIAIS = Object.freeze(["mentir", "negociar", "recusar", "esperar", "confrontar"]);
+  var MANEIRAS_PADRAO = Object.freeze({
+    obter: [
+      { maneira: "comprar {alvo}", tipo: "negociar", requisitos: [{ tipo: "recurso", recurso: "dinheiro", minimo: 5 }], ganho: { seguranca: 4 }, preco: { valor: 2, descricao: "o dinheiro" } },
+      { maneira: "subornar o guarda de {alvo}", tipo: "negociar", premissa: "guarda_de_{alvo}_aceita_suborno", requisitos: [{ tipo: "recurso", recurso: "dinheiro", minimo: 2 }], ganho: { liberdade: 5 }, risco: { probabilidade: 0.2, perda: 4, descricao: "ser denunciado" }, preco: { valor: 1, descricao: "propina" } },
+      { maneira: "pegar {alvo} pela passagem secreta", tipo: "mentir", premissa: "passagem_secreta_ate_{alvo}", ganho: { liberdade: 6 }, risco: { probabilidade: 0.3, perda: 3, descricao: "ser visto" } },
+      { maneira: "exigir {alvo} à força", tipo: "confrontar", requisitos: [{ tipo: "vivo" }], ganho: { liberdade: 4 }, risco: { probabilidade: 0.7, perda: 8, descricao: "apanhar" } },
+      { maneira: "esperar uma chance de ter {alvo}", tipo: "esperar", ganho: { seguranca: 1 }, preco: { valor: 0.5, descricao: "tempo" } }
+    ]
+  });
+
+  // engine/src/proposicoes.js
+  var LEXICO_VERBOS = Object.freeze({
+    pegar: { inf: "pegar", pret: "pegou", part: "pego", fut: "vai pegar" },
+    abrir: { inf: "abrir", pret: "abriu", part: "aberto", fut: "vai abrir" },
+    atacar: { inf: "atacar", pret: "atacou", part: "atacado", fut: "vai atacar" },
+    matar: { inf: "matar", pret: "matou", part: "morto", fut: "vai matar" },
+    contar: { inf: "contar", pret: "contou", part: "contado", fut: "vai contar" },
+    mover: { inf: "ir", pret: "foi", part: null, fut: "vai", prep: "a" },
+    fugir: { inf: "fugir", pret: "fugiu", part: null, fut: "vai fugir", prep: "de" },
+    dar: { inf: "dar", pret: "deu", part: "dado", fut: "vai dar" }
+  });
+
+  // engine/src/curvas-genero.js
+  var F = (funcao, intensidade, tipo) => ({ funcao, intensidade, tipo });
+  var SEQUENCIAS_GENERO = Object.freeze({
+    misterio: [F("crime", 0.6, "incidente"), F("pergunta", 0.4, "curiosidade"), F("investigacao", 0.45, "descoberta"), F("pista", 0.5, "descoberta"), F("pista_falsa", 0.55, "reversao"), F("suspeito", 0.6, "suspense"), F("confronto_com_suspeito", 0.75, "conflito"), F("revelacao", 0.95, "climax"), F("reinterpretacao", 0.4, "consequencia")],
+    aventura: [F("chamado", 0.4, "incidente"), F("partida", 0.45, "comprometimento"), F("obstaculo", 0.6, "conflito"), F("aliado", 0.4, "relacao"), F("perigo", 0.75, "conflito"), F("perda", 0.8, "reversao"), F("recuperacao", 0.45, "respiro"), F("climax_fisico", 1, "climax"), F("retorno", 0.3, "consequencia")],
+    romance: [F("encontro", 0.4, "incidente"), F("atracao", 0.45, "relacao"), F("obstaculo_interno", 0.55, "conflito"), F("aproximacao", 0.5, "relacao"), F("ruptura", 0.8, "reversao"), F("saudade", 0.5, "respiro"), F("grande_gesto", 0.9, "climax"), F("uniao", 0.4, "consequencia")],
+    terror: [F("normalidade", 0.2, "estabelecimento"), F("sinal", 0.45, "suspense"), F("negacao", 0.4, "suspense"), F("ameaca", 0.65, "conflito"), F("isolamento", 0.7, "suspense"), F("perseguicao", 0.9, "conflito"), F("confronto", 1, "climax"), F("sobrevivencia", 0.5, "consequencia")]
+  });
+
+  // engine/src/oracao.js
+  var VALENCIAS = Object.freeze({
+    gostar: { prep: "de", obrigatorio: true },
+    precisar: { prep: "de", obrigatorio: true },
+    pensar: { prep: "em", obrigatorio: false },
+    confiar: { prep: "em", obrigatorio: true },
+    chegar: { prep: "a", obrigatorio: false },
+    abrir: { prep: null, obrigatorio: true },
+    ver: { prep: null, obrigatorio: true },
+    voltar: { prep: "para", obrigatorio: false },
+    estar: { cópula: true },
+    ficar: { cópula: true },
+    partir: { prep: null, obrigatorio: false }
+  });
+
+  // engine/src/backup-obra.js
+  var COLECOES_BACKUP = Object.freeze(["capitulos", "checkpoints", "manifestos"]);
+
+  // engine/src/opcoes-ambiente.js
+  var EXPERIMENTOS_REMOVIDOS = Object.freeze({
+    preenchimentoAntigo: "o diretor acrescenta uma cena com objetivo quando o capítulo vai ficar curto (v2.6), sem laço de frases soltas",
+    energiaAntiga: "a energia de cada personagem mora no núcleo e muda por acontecimento (v4.10)",
+    coisasAntigas: "o estado das coisas que o núcleo conhece muda por acontecimento no núcleo (v4.9)"
+  });
+  var OPCOES_CONHECIDAS = Object.freeze(["universo", "semDesenvolvimento", "piso", "perfil", "dramaturgia", "preferencias", "pisoSemBloqueio", "pacote", "capitulos", "palavras", "semente", "protegidos", "decisoes", "arco", "funcoes", "narrador", "genero", "leve", "limites", "distanciaNarrativa", "usarModelo", "fidelidadeCanonica", "aprendizado", "figurantesNomeados", "selecaoCandidatos", "orcamentos", "experimento", "anotar", "efemero"]);
+  var AMBIENTES2 = Object.freeze({
+    site: { backends: ["indexeddb", "memoria"], modelo: true, longo: true },
+    worker: { backends: ["opfs", "memoria"], modelo: false, longo: true },
+    modelo: { backends: ["indexeddb", "memoria"], modelo: true, longo: true },
+    cli: { backends: ["sqlite", "arquivos", "memoria"], modelo: false, longo: false }
+  });
+
+  // engine/src/perfil-editorial.js
+  var EIXOS_EDITORIAIS = Object.freeze(["violencia", "terror", "linguagem", "romanceAdulto"]);
+
+  // engine/src/niveis-detalhe.js
+  var NIVEIS_DETALHE = Object.freeze(["estatistico", "resumo", "agenda", "agregado", "individual", "cena"]);
+
+  // engine/src/interesse-janelas.js
+  var PESOS_INTERESSE = Object.freeze({
+    neutro: { expectativa: 1, relacao: 1, revelacao: 1, custo: 1, risco: 1 },
+    romance: { expectativa: 1, relacao: 2.2, revelacao: 1, custo: 1, risco: 0.4 },
+    misterio: { expectativa: 1.2, relacao: 0.7, revelacao: 2.2, custo: 0.8, risco: 0.6 },
+    drama: { expectativa: 1, relacao: 1.6, revelacao: 1, custo: 1.6, risco: 0.5 },
+    aventura: { expectativa: 1.4, relacao: 0.8, revelacao: 1.1, custo: 1, risco: 1.5 },
+    acao: { expectativa: 1.2, relacao: 0.5, revelacao: 0.8, custo: 1.2, risco: 2 },
+    terror: { expectativa: 1.3, relacao: 0.6, revelacao: 1.4, custo: 1.4, risco: 1.4 }
+  });
+
+  // engine/src/diagnostico-obra.js
+  var MB = 1024 * 1024;
+
+  // engine/src/projecao-custo.js
+  var TAMANHOS_PROJECAO = Object.freeze([100, 1e3, 1e4, 5e4, 1e5]);
+  var MB2 = 1024 * 1024;
+
+  // engine/src/comparar-fatos-texto.js
+  var TEMPO = ["na manhã seguinte", "no dia seguinte", "na noite seguinte", "naquela noite", "ontem", "hoje", "amanhã", "anteontem", "depois de amanhã", "de manhã", "à tarde", "à noite", "de madrugada", "ao amanhecer", "ao anoitecer", "antes", "depois", "domingo", "segunda-feira", "terça-feira", "quarta-feira", "quinta-feira", "sexta-feira", "sábado", "semana passada", "semana que vem", "no ano seguinte"];
+  var RX_TEMPO = TEMPO.map((t2) => [t2, new RegExp(`(^|[^\\p{L}])${t2}(?=[^\\p{L}]|$)`, "u")]);
+
+  // engine/src/perfis-extensos.js
+  var PERFIS_EXTENSOS = Object.freeze({
+    "5mil": Object.freeze({ palavras: 5e3, piso: 5e3, tamanhoLote: 2, descricao: "capítulo de 5 mil palavras de corpo" }),
+    "10mil": Object.freeze({ palavras: 1e4, piso: 1e4, tamanhoLote: 1, descricao: "capítulo de 10 mil palavras de corpo" })
+  });
+
+  // engine/src/canone-base.js
+  var MODULOS_CANONE = Object.freeze(["franquia", "cosmologia", "arcos", "eventos", "personagens", "lugares", "organizacoes", "sistemas", "especies", "itens", "glossario", "gatilhos", "entradas", "regras"]);
+  var CANONICIDADES = Object.freeze(["principal", "secundaria", "divergente", "nao-canonica"]);
+  var TIPOS_OBRA = Object.freeze(["manga", "anime", "filme", "jogo", "romance", "light-novel", "novel", "ova", "especial", "databook", "manhua", "donghua", "webnovel", "live-action", "quadrinho", "livro", "peca", "tokusatsu", "animacao", "serie"]);
+  var PERGUNTAS_REGRAS = Object.freeze({
+    sobrenatural: "o sobrenatural (magia, poderes, energia especial) existe no mundo? em que forma?",
+    "fonte-do-poder": "de onde vem o poder ou a habilidade especial",
+    aquisicao: "como alguém obtém o poder (nasce com ele, treina, ganha, rouba, faz contrato, usa um aparelho)",
+    custo: "o que o uso custa e que riscos traz",
+    limites: "o que o poder não pode fazer; fraquezas e regras que o contêm",
+    "quem-pode": "quem pode usar e quem não pode",
+    heranca: "se o poder passa de pais para filhos ou por linhagem",
+    tecnologia: "o nível de tecnologia do mundo e como ela convive com o poder",
+    morte: "a morte é definitiva? há vida após a morte, ressurreição ou mundo dos mortos?",
+    "tempo-e-dimensoes": "viagem no tempo, outros mundos, dimensões ou multiverso: existem e como funcionam",
+    divindades: "deuses ou seres superiores existem e intervêm?",
+    especies: "que espécies ou povos inteligentes existem além dos humanos"
+  });
+  var ANCORAS_ERA = Object.freeze(["antes-da-obra", "obra", "depois-da-obra"]);
+  var MODOS_ENTRADA = Object.freeze(["transmigracao", "reencarnacao", "insercao", "troca-de-corpo", "invocacao", "regressao"]);
+  var CAMPOS_MUDANCA = Object.freeze(["vivo", "afiliacao", "lugar", "poder", "papel", "aparencia", "relacao", "posse"]);
+
+  // engine/src/canone-crossover.js
+  var VIZINHAS = Object.freeze({ "energia-interna": ["magia", "biologico"], magia: ["energia-interna", "artefato", "contrato"], biologico: ["energia-interna", "criaturas"], artefato: ["magia", "contrato"], contrato: ["magia", "artefato", "criaturas"], criaturas: ["contrato", "biologico"], tecnologia: ["artefato"], "sem-poder": [] });
+  var LEI_EXCLUSIVA = Object.freeze(["mirai-nikki", "sekirei", "zatch-bell"]);
 
   // engine/src/index.js
   function registroPadrao() {

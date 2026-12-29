@@ -1,0 +1,104 @@
+{
+ "formato": 1,
+ "fontes": [
+  {
+   "id": "wp-air-gear",
+   "titulo": "Air Gear — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Air_Gear"
+  },
+  {
+   "id": "wp-air-gear-personagens",
+   "titulo": "List of Air Gear characters — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/List_of_Air_Gear_characters"
+  },
+  {
+   "id": "tvtropes-air-gear",
+   "titulo": "Air Gear — TV Tropes",
+   "url": "https://www.tvtropes.org/pmwiki/pmwiki.php/Manga/AirGear"
+  },
+  {
+   "id": "fandom-air-gear-ikki",
+   "titulo": "Ikki — Air Gear Wiki",
+   "url": "https://airgear.fandom.com/wiki/File:017-018.png"
+  }
+ ],
+ "obras": [
+  {
+   "id": "manga",
+   "titulo": "Air Gear (mangá, 37 volumes e capítulo extra)",
+   "tipo": "manga",
+   "anos": "2002–2015",
+   "cont": "manga"
+  },
+  {
+   "id": "anime",
+   "titulo": "Air Gear (anime da Toei, 25 episódios)",
+   "tipo": "anime",
+   "anos": "2006",
+   "cont": "anime"
+  },
+  {
+   "id": "ova",
+   "titulo": "Air Gear: Break on the Sky (OVA)",
+   "tipo": "anime",
+   "anos": "2010–2011",
+   "cont": "anime"
+  },
+  {
+   "id": "musical",
+   "titulo": "Musical Air Gear",
+   "tipo": "peca",
+   "anos": "2007–2010",
+   "cont": "musical"
+  }
+ ],
+ "continuidades": [
+  {
+   "id": "manga",
+   "nome": "mangá",
+   "canonicidade": "principal"
+  },
+  {
+   "id": "anime",
+   "nome": "anime e OVA",
+   "canonicidade": "secundaria",
+   "semDivergenciaRegistrada": {
+    "fonte": "tvtropes-air-gear",
+    "nota": "o anime termina antes do fim do mangá"
+   }
+  },
+  {
+   "id": "musical",
+   "nome": "musical",
+   "canonicidade": "secundaria",
+   "semDivergenciaRegistrada": {
+    "fonte": "wp-air-gear",
+    "nota": "adaptação livre do mangá"
+   }
+  }
+ ],
+ "generos": [
+  "acao",
+  "esporte"
+ ],
+ "tags": [
+  "patins",
+  "gangues",
+  "tecnologia"
+ ],
+ "id": "air-gear",
+ "nome": "Air Gear",
+ "criadores": [
+  "Oh! Great"
+ ],
+ "referencias": {
+  "arcos": [
+   "As gangues",
+   "Os reis e a traição de Sora",
+   "A Torre Trophaeum"
+  ],
+  "fonte": "fandom-air-gear-ikki",
+  "personagensNomeados": 31,
+  "personagensNomeadosNota": "Fandom, TV Tropes e Wikipedia"
+ }
+}

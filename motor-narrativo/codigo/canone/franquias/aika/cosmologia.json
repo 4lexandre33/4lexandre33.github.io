@@ -1,0 +1,48 @@
+{
+ "eras": [
+  {
+   "id": "era-terremotos",
+   "nome": "Os grandes terremotos",
+   "ancora": "antes-da-obra",
+   "ordem": 1,
+   "descricao": "terremotos pelo mundo afundam as cidades da Terra; salvadores caçam tesouros nas ruínas submersas",
+   "fontes": [
+    "wp-aika-r16",
+    "wp-agent-aika"
+   ]
+  },
+  {
+   "id": "era-salvagem",
+   "nome": "A era dos salvadores",
+   "ancora": "obra",
+   "ordem": 2,
+   "descricao": "Aika trabalha como salvadora de aluguel e se vê no meio de um plano de dominação do mundo",
+   "fontes": [
+    "wp-agent-aika",
+    "fandom-agent-aika"
+   ]
+  }
+ ],
+ "planos": [
+  {
+   "id": "terra",
+   "nome": "Terra afundada",
+   "descricao": "cidades submersas como Tóquio",
+   "fontes": [
+    "wp-aika-r16",
+    "wp-agent-aika"
+   ]
+  }
+ ],
+ "leis": [
+  {
+   "id": "lei-salvagem",
+   "nome": "os salvadores",
+   "descricao": "salvadores têm licença por classe e buscam tesouros nas ruínas submersas",
+   "fontes": [
+    "wp-aika-r16",
+    "ann-aika-r16"
+   ]
+  }
+ ]
+}

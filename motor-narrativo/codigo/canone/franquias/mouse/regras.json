@@ -1,0 +1,92 @@
+{
+ "regras": [
+  {
+   "id": "sobrenatural",
+   "resposta": "não: é uma comédia de ladrão sem nada sobrenatural",
+   "fontes": [
+    "wp-mouse"
+   ]
+  },
+  {
+   "id": "fonte-do-poder",
+   "resposta": "a habilidade de Sorata e as especialidades das assistentes",
+   "fontes": [
+    "wp-mouse",
+    "tvtropes-mouse"
+   ],
+   "sistemas": [
+    "ladrao-fantasma"
+   ]
+  },
+  {
+   "id": "aquisicao",
+   "resposta": "herdando o título da família e treinando",
+   "fontes": [
+    "wp-mouse"
+   ]
+  },
+  {
+   "id": "custo",
+   "resposta": "a fonte não registra custo formal",
+   "fontes": [
+    "wp-mouse"
+   ]
+  },
+  {
+   "id": "limites",
+   "resposta": "a fonte não registra limites; Mouse sempre escapa da polícia",
+   "fontes": [
+    "wp-mouse"
+   ]
+  },
+  {
+   "id": "quem-pode",
+   "resposta": "quem segue a tradição de 400 anos da família Muon",
+   "fontes": [
+    "wp-mouse"
+   ]
+  },
+  {
+   "id": "heranca",
+   "resposta": "o título de Mouse passa na família há 400 anos",
+   "fontes": [
+    "wp-mouse"
+   ]
+  },
+  {
+   "id": "tecnologia",
+   "resposta": "a do Japão de hoje",
+   "fontes": [
+    "wp-mouse"
+   ]
+  },
+  {
+   "id": "morte",
+   "resposta": "definitiva, como no mundo real",
+   "fontes": [
+    "wp-mouse"
+   ]
+  },
+  {
+   "id": "tempo-e-dimensoes",
+   "resposta": "não há viagem no tempo",
+   "fontes": [
+    "wp-mouse"
+   ]
+  },
+  {
+   "id": "divindades",
+   "resposta": "não há deuses",
+   "fontes": [
+    "wp-mouse"
+   ]
+  },
+  {
+   "id": "especies",
+   "resposta": "só humanos, sem outras espécies",
+   "fontes": [
+    "wp-mouse"
+   ]
+  }
+ ]
+}

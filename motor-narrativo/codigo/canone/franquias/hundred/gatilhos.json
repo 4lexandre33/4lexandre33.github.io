@@ -1,0 +1,91 @@
+{
+ "gatilhos": [
+  {
+   "id": "hundred:irmao-pela-irma",
+   "nivel": 3,
+   "universo": "hundred",
+   "nome": "o irmão pela irmã",
+   "def": "o órfão entra na academia de guerra para pagar o tratamento da irmã doente",
+   "pais": [
+    "doenca-grave",
+    "convite-para-escola"
+   ],
+   "exemplos": [
+    "ev-orfanato",
+    "ev-teste"
+   ],
+   "fontes": [
+    "wp-hundred"
+   ]
+  },
+  {
+   "id": "hundred:colega-disfarcada",
+   "nivel": 3,
+   "universo": "hundred",
+   "nome": "a colega disfarçada",
+   "def": "o colega de quarto é na verdade a amiga de infância disfarçada",
+   "pais": [
+    "identidade-dupla",
+    "reencontro"
+   ],
+   "exemplos": [
+    "ev-emile"
+   ],
+   "fontes": [
+    "wp-hundred"
+   ]
+  },
+  {
+   "id": "hundred:rainha-desafia",
+   "nivel": 3,
+   "universo": "hundred",
+   "nome": "a rainha desafia",
+   "def": "a aluna mais forte desafia o novato recém-chegado",
+   "pais": [
+    "desafio-de-rival",
+    "duelo-decisivo"
+   ],
+   "exemplos": [
+    "ev-duelo-claire"
+   ],
+   "fontes": [
+    "wp-hundred"
+   ]
+  },
+  {
+   "id": "hundred:infectado-pelo-inimigo",
+   "nivel": 3,
+   "universo": "hundred",
+   "nome": "o infectado pelo inimigo",
+   "def": "o herói tirou o poder do vírus do inimigo que enfrenta",
+   "pais": [
+    "mordido",
+    "verdadeira-origem"
+   ],
+   "exemplos": [
+    "ev-virus",
+    "ev-variante"
+   ],
+   "fontes": [
+    "wp-hundred"
+   ]
+  },
+  {
+   "id": "hundred:guarda-da-idolo",
+   "nivel": 3,
+   "universo": "hundred",
+   "nome": "o guarda da ídolo",
+   "def": "o herói vira guarda-costas de uma ídolo enquanto algo se move nas sombras",
+   "pais": [
+    "missao-recebida",
+    "espiao-no-grupo"
+   ],
+   "exemplos": [
+    "ev-guarda-costas"
+   ],
+   "fontes": [
+    "wp-hundred"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,89 @@
+{
+ "gatilhos": [
+  {
+   "id": "mouse:ladrao-herdeiro",
+   "nivel": 3,
+   "universo": "mouse",
+   "nome": "o ladrão herdeiro",
+   "def": "um professor tímido herda o título de ladrão lendário da família",
+   "pais": [
+    "identidade-dupla",
+    "papel-herdado"
+   ],
+   "exemplos": [
+    "ev-assume"
+   ],
+   "fontes": [
+    "wp-mouse"
+   ]
+  },
+  {
+   "id": "mouse:roubo-impossivel",
+   "nivel": 3,
+   "universo": "mouse",
+   "nome": "o roubo impossível",
+   "def": "o ladrão rouba não só a joia mas o prédio inteiro",
+   "pais": [
+    "roubo",
+    "primeira-vitoria"
+   ],
+   "exemplos": [
+    "ev-museu"
+   ],
+   "fontes": [
+    "wp-mouse"
+   ]
+  },
+  {
+   "id": "mouse:aviso-antes-do-roubo",
+   "nivel": 3,
+   "universo": "mouse",
+   "nome": "o aviso antes do roubo",
+   "def": "a polícia persegue o ladrão e sempre falha",
+   "pais": [
+    "desafio-de-rival",
+    "carta-ou-mensagem"
+   ],
+   "exemplos": [
+    "ev-aviso"
+   ],
+   "fontes": [
+    "wp-mouse"
+   ]
+  },
+  {
+   "id": "mouse:equipe-de-especialistas",
+   "nivel": 3,
+   "universo": "mouse",
+   "nome": "a equipe de especialistas",
+   "def": "cada assistente traz uma especialidade ao roubo",
+   "pais": [
+    "grupo-formado",
+    "divida"
+   ],
+   "exemplos": [
+    "ev-assistentes"
+   ],
+   "fontes": [
+    "wp-mouse"
+   ]
+  },
+  {
+   "id": "mouse:nao-abandona",
+   "nivel": 3,
+   "universo": "mouse",
+   "nome": "não abandonar ninguém",
+   "def": "o líder arrisca tudo para não deixar uma companheira para trás",
+   "pais": [
+    "membro-capturado",
+    "juramento"
+   ],
+   "exemplos": [
+    "ev-companheiro"
+   ],
+   "fontes": [
+    "wp-mouse"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,381 @@
+{
+ "personagens": [
+  {
+   "id": "honey",
+   "nome": "Honey Kisaragi",
+   "papel": "protagonista",
+   "especie": "androide",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "Cutie Honey",
+     "sistema": "fixador-elementos"
+    },
+    {
+     "nome": "outras formas",
+     "sistema": "fixador-elementos"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "pai",
+     "id": "kisaragi"
+    }
+   ],
+   "fontes": [
+    "wp-cutie-honey-universe",
+    "fandom-go-nagai-cutie-honey",
+    "wp-cutie-honey"
+   ],
+   "tracos": [
+    "androide criada pelo Dr. Kisaragi, guerreira do amor"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "kisaragi",
+   "nome": "Dr. Kisaragi",
+   "papel": "família",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-cutie-honey-filme",
+    "fandom-go-nagai-cutie-honey"
+   ],
+   "tracos": [
+    "cientista que inventou o Fixador; morto pela Panther Claw"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "danbei",
+   "nome": "Danbei Hayami",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "hayami"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-cutie-honey-universe",
+    "fandom-go-nagai-cutie-honey"
+   ],
+   "tracos": [
+    "pai de Seiji e Junpei, milionário com senso de justiça"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "seiji",
+   "nome": "Seiji Hayami",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "hayami"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "fandom-go-nagai-cutie-honey",
+    "wp-cutie-honey"
+   ],
+   "tracos": [
+    "jornalista, o primeiro a descobrir o segredo de Honey"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "junpei",
+   "nome": "Junpei Hayami",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "hayami"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-cutie-honey",
+    "fandom-go-nagai-cutie-honey"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "naojiro",
+   "nome": "Naojiro",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "hayami"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-cutie-honey",
+    "fandom-go-nagai-cutie-honey"
+   ],
+   "tracos": [
+    "sobrinho de Danbei"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "jill",
+   "nome": "Sister Jill",
+   "papel": "vilã",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "panther"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "chicote",
+     "sistema": "fixador-elementos"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "fandom-go-nagai-cutie-honey",
+    "wp-cutie-honey-universe"
+   ],
+   "tracos": [
+    "chefe da Panther Claw no Japão, a principal inimiga de Honey"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "zora",
+   "nome": "Panther Zora",
+   "papel": "vilã",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "panther"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-cutie-honey",
+    "fandom-go-nagai-cutie-honey"
+   ],
+   "tracos": [
+    "irmã mais velha de Jill, comanda a Panther Claw"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "light",
+   "nome": "o prefeito Light",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-new-cutie-honey"
+   ],
+   "tracos": [
+    "prefeito da cidade de New Cutie Honey"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "dolmeck",
+   "nome": "Dolmeck",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "dolmeck-o"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-new-cutie-honey"
+   ],
+   "tracos": [
+    "quer governar a cidade sob seu comando"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "chokkei",
+   "nome": "Chokkei Hayami",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "hayami"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-new-cutie-honey"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "akakabu",
+   "nome": "Akakabu Hayami",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "hayami"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-new-cutie-honey"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "daiko",
+   "nome": "Daiko Hayami",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "hayami"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-new-cutie-honey"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "deathstar",
+   "nome": "Deathstar",
+   "papel": "vilã",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "dolmeck-o"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-new-cutie-honey"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "natsuko",
+   "nome": "Natsuko",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-cutie-honey-filme"
+   ],
+   "tracos": [
+    "policial no filme de 2004"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "zera",
+   "nome": "Príncipe Zera",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-cutie-honey-flash"
+   ],
+   "tracos": [
+    "o \"Príncipe do Crepúsculo\" de Cutie Honey Flash"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "seira",
+   "nome": "Seira",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-cutie-honey-flash"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "gold-claw",
+   "nome": "Gold Claw",
+   "papel": "vilã",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "panther"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-cutie-honey-filme"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "scarlet-claw",
+   "nome": "Scarlet Claw",
+   "papel": "vilã",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "panther"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-cutie-honey"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "cobalt",
+   "nome": "Cobalt Claw",
+   "papel": "vilã",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "panther"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-cutie-honey"
+   ],
+   "genero": "m"
+  }
+ ]
+}

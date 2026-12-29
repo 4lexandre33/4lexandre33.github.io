@@ -1,0 +1,26 @@
+{
+ "sistemas": [
+  {
+   "id": "keijo",
+   "nome": "o keijo",
+   "recurso": "esporte",
+   "regras": [
+    "partidas em plataformas flutuantes sobre a água",
+    "vence quem fica na plataforma",
+    "é proibido usar as mãos; as atletas criam golpes especiais"
+   ],
+   "limites": [
+    "dano demais ao traje dá falta por exposição"
+   ],
+   "niveis": [
+    "aluna regular",
+    "turma de elite",
+    "profissional"
+   ],
+   "fontes": [
+    "wp-keijo",
+    "tvtropes-keijo"
+   ]
+  }
+ ]
+}

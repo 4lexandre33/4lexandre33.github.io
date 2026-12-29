@@ -1,0 +1,274 @@
+{
+ "termos": [
+  {
+   "id": "at",
+   "termo": "Air Trek",
+   "original": "Air Treck",
+   "def": "patins motorizados",
+   "fontes": [
+    "wp-air-gear"
+   ]
+  },
+  {
+   "id": "storm-rider",
+   "termo": "Storm Rider",
+   "original": "Storm Rider",
+   "def": "quem corre de A-T",
+   "fontes": [
+    "wp-air-gear"
+   ]
+  },
+  {
+   "id": "trophaeum-t",
+   "termo": "Torre Trophaeum",
+   "original": "Trophaeum Tower",
+   "def": "o topo que todos querem",
+   "fontes": [
+    "wp-air-gear"
+   ]
+  },
+  {
+   "id": "regalia-t",
+   "termo": "Regalia",
+   "original": "Regalia",
+   "def": "peça que dá as habilidades de uma estrada",
+   "fontes": [
+    "tvtropes-air-gear"
+   ]
+  },
+  {
+   "id": "regalia-ceu",
+   "termo": "Regalia do Céu",
+   "original": "Sky Regalia",
+   "def": "controla toda máquina com tecnologia de A-T",
+   "fontes": [
+    "tvtropes-air-gear"
+   ]
+  },
+  {
+   "id": "estrada",
+   "termo": "estrada",
+   "original": "road",
+   "def": "cada estilo de corrida",
+   "fontes": [
+    "tvtropes-air-gear"
+   ]
+  },
+  {
+   "id": "rei-ceu",
+   "termo": "Rei do Céu",
+   "original": "Sky King",
+   "def": "o melhor corredor do mundo",
+   "fontes": [
+    "tvtropes-air-gear"
+   ]
+  },
+  {
+   "id": "rei-tempestade",
+   "termo": "Rei da Tempestade",
+   "original": "Storm King",
+   "def": "o título de Ikki",
+   "fontes": [
+    "tvtropes-air-gear"
+   ]
+  },
+  {
+   "id": "rei-trovao",
+   "termo": "Rei do Trovão",
+   "original": "Thunder King",
+   "def": "o título de Nue",
+   "fontes": [
+    "tvtropes-air-gear"
+   ]
+  },
+  {
+   "id": "rei-estrondo",
+   "termo": "Rei do Estrondo",
+   "original": "Rumble King",
+   "def": "o título de Dontores",
+   "fontes": [
+    "tvtropes-air-gear"
+   ]
+  },
+  {
+   "id": "estrada-furacao",
+   "termo": "Estrada do Furacão",
+   "original": "Hurricane Road",
+   "def": "a estrada de Ikki",
+   "fontes": [
+    "fandom-air-gear-ikki"
+   ]
+  },
+  {
+   "id": "estrada-asa",
+   "termo": "Estrada da Asa",
+   "original": "Wing Road",
+   "def": "a estrada de Sora",
+   "fontes": [
+    "fandom-air-gear-ikki"
+   ]
+  },
+  {
+   "id": "estrada-chama",
+   "termo": "Estrada da Chama",
+   "original": "Flame Road",
+   "def": "a estrada de Spitfire e Kazu",
+   "fontes": [
+    "tvtropes-air-gear"
+   ]
+  },
+  {
+   "id": "estrada-presa",
+   "termo": "Estrada da Presa",
+   "original": "Fang Road",
+   "def": "a estrada de Agito",
+   "fontes": [
+    "tvtropes-air-gear"
+   ]
+  },
+  {
+   "id": "estrada-gaia",
+   "termo": "Estrada de Gaia",
+   "original": "Gaia Road",
+   "def": "estrada da vibração",
+   "fontes": [
+    "tvtropes-air-gear"
+   ]
+  },
+  {
+   "id": "gravity-t",
+   "termo": "Gravity Children",
+   "original": "Gravity Children",
+   "def": "corredores criados em proveta",
+   "fontes": [
+    "tvtropes-air-gear"
+   ]
+  },
+  {
+   "id": "brain-t",
+   "termo": "Brain Chargers",
+   "original": "Brain Chargers",
+   "def": "humanos modificados para querer voar",
+   "fontes": [
+    "tvtropes-air-gear"
+   ]
+  },
+  {
+   "id": "twinkle",
+   "termo": "Twinkle Eyes",
+   "original": "Twinkle Eyes",
+   "def": "os olhos dos Gravity Children",
+   "fontes": [
+    "tvtropes-air-gear"
+   ]
+  },
+  {
+   "id": "bagram",
+   "termo": "Bagram",
+   "original": "Bagram",
+   "def": "a Regalia do Vento",
+   "fontes": [
+    "fandom-air-gear-ikki"
+   ]
+  },
+  {
+   "id": "wheel-spin",
+   "termo": "Wheel Spin Drop",
+   "original": "Wheel Spin Drop",
+   "def": "o golpe da primeira vitória de Ikki",
+   "fontes": [
+    "fandom-air-gear-ikki"
+   ]
+  },
+  {
+   "id": "kilik-incidente",
+   "termo": "Incidente Kilik",
+   "original": "Kilik Incident",
+   "def": "a briga que desfez o Sleeping Forest",
+   "fontes": [
+    "tvtropes-air-gear"
+   ]
+  },
+  {
+   "id": "espaco-t",
+   "termo": "Espaço Cerebral Elétrico",
+   "original": "Electric Brain Space",
+   "def": "onde os mortos aconselham Kogarasumaru",
+   "fontes": [
+    "tvtropes-air-gear"
+   ]
+  },
+  {
+   "id": "genesis-t",
+   "termo": "Genesis",
+   "original": "Genesis",
+   "def": "a organização de Nike",
+   "fontes": [
+    "tvtropes-air-gear"
+   ]
+  },
+  {
+   "id": "mina",
+   "termo": "mina geotérmica",
+   "original": "geothermal mine shaft",
+   "def": "o que a torre é",
+   "fontes": [
+    "fandom-air-gear-ikki"
+   ]
+  },
+  {
+   "id": "tool-t",
+   "termo": "Tool Toul To",
+   "original": "Tool Toul To",
+   "def": "afinadores de A-T",
+   "fontes": [
+    "fandom-air-gear-ikki"
+   ]
+  },
+  {
+   "id": "magazine",
+   "termo": "Weekly Shōnen Magazine",
+   "original": "Weekly Shōnen Magazine",
+   "def": "a revista do mangá",
+   "fontes": [
+    "wp-air-gear"
+   ]
+  },
+  {
+   "id": "toei",
+   "termo": "Toei Animation",
+   "original": "Toei Animation",
+   "def": "o estúdio do anime",
+   "fontes": [
+    "wp-air-gear"
+   ]
+  },
+  {
+   "id": "break-sky",
+   "termo": "Break on the Sky",
+   "original": "Air Gear: Break on the Sky",
+   "def": "o OVA",
+   "fontes": [
+    "wp-air-gear"
+   ]
+  },
+  {
+   "id": "musical",
+   "termo": "musical",
+   "original": "stage musical",
+   "def": "as montagens de 2007 a 2010",
+   "fontes": [
+    "wp-air-gear"
+   ]
+  },
+  {
+   "id": "bacchus",
+   "termo": "Bacchus",
+   "original": "Bacchus",
+   "def": "o time rival no musical",
+   "fontes": [
+    "wp-air-gear-personagens"
+   ]
+  }
+ ]
+}

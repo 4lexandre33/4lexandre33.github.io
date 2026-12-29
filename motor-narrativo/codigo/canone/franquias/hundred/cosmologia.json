@@ -1,0 +1,47 @@
+{
+ "eras": [
+  {
+   "id": "era-infancia",
+   "nome": "O vírus Savage",
+   "ancora": "antes-da-obra",
+   "ordem": 1,
+   "descricao": "criança, Hayato é exposto ao vírus Savage ao tentar ajudar Emilia e vira um Variante",
+   "fontes": [
+    "anibase-hundred"
+   ]
+  },
+  {
+   "id": "era-little-garden",
+   "nome": "Little Garden",
+   "ancora": "obra",
+   "ordem": 2,
+   "descricao": "Hayato entra no navio-academia Little Garden para lutar contra os Savages",
+   "fontes": [
+    "wp-hundred",
+    "anibase-hundred"
+   ]
+  }
+ ],
+ "planos": [
+  {
+   "id": "terra",
+   "nome": "Terra invadida",
+   "descricao": "a Terra atacada por seres misteriosos chamados Savages",
+   "fontes": [
+    "anibase-hundred",
+    "wp-hundred"
+   ]
+  }
+ ],
+ "leis": [
+  {
+   "id": "lei-hundred",
+   "nome": "as Hundred",
+   "descricao": "só as armas chamadas Hundred enfrentam os Savages; quem as usa é um Slayer",
+   "fontes": [
+    "anibase-hundred",
+    "wp-hundred"
+   ]
+  }
+ ]
+}

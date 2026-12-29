@@ -1,0 +1,45 @@
+{
+ "eras": [
+  {
+   "id": "era-linhagem",
+   "nome": "Quatrocentos anos de ladrões",
+   "ancora": "antes-da-obra",
+   "ordem": 1,
+   "descricao": "por 400 anos uma família de ladrões rouba dinheiro e bens valiosos, sobretudo os que foram roubados antes",
+   "fontes": [
+    "wp-mouse"
+   ]
+  },
+  {
+   "id": "era-sorata",
+   "nome": "O novo Mouse",
+   "ancora": "obra",
+   "ordem": 2,
+   "descricao": "o professor de arte Sorata Muon assume o nome de Mouse",
+   "fontes": [
+    "ann-mouse",
+    "wp-mouse"
+   ]
+  }
+ ],
+ "planos": [
+  {
+   "id": "japao",
+   "nome": "Japão de hoje",
+   "descricao": "a Escola Yamanoue e os museus da cidade",
+   "fontes": [
+    "wp-mouse"
+   ]
+  }
+ ],
+ "leis": [
+  {
+   "id": "lei-aviso",
+   "nome": "o ladrão que escapa",
+   "descricao": "a polícia não consegue deter Mouse",
+   "fontes": [
+    "wp-mouse"
+   ]
+  }
+ ]
+}

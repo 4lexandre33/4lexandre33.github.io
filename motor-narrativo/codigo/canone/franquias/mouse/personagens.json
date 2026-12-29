@@ -1,0 +1,151 @@
+{
+ "personagens": [
+  {
+   "id": "sorata",
+   "nome": "Sorata Muon",
+   "papel": "protagonista",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "muon"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "roubo",
+     "sistema": "ladrao-fantasma"
+    },
+    {
+     "nome": "disfarce",
+     "sistema": "ladrao-fantasma"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-mouse",
+    "ann-mouse",
+    "tvtropes-mouse"
+   ],
+   "tracos": [
+    "professor de arte tímido que é o ladrão Mouse",
+    "herdeiro de uma linhagem de ladrões de quatro séculos"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "mei",
+   "nome": "Mei Momozono",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "muon"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "computação e física",
+     "sistema": "ladrao-fantasma"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-mouse",
+    "tvtropes-mouse"
+   ],
+   "tracos": [
+    "colega de Sorata na escola e assistente nos roubos"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "yayoi",
+   "nome": "Yayoi Kuribayashi",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "muon"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "biologia",
+     "sistema": "ladrao-fantasma"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-mouse",
+    "tvtropes-mouse"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "hazuki",
+   "nome": "Hazuki Kakio",
+   "papel": "aliada",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "muon"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "luta e esportes",
+     "sistema": "ladrao-fantasma"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-mouse",
+    "tvtropes-mouse"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "fuyuharu",
+   "nome": "Fuyuharu Momozono",
+   "papel": "neutro",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-mouse"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "machiko",
+   "nome": "Machiko Tsukioka",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-mouse"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "onizuka",
+   "nome": "Heitaro Onizuka",
+   "papel": "rival",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "policia"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-mouse"
+   ],
+   "genero": "m"
+  }
+ ]
+}

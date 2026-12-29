@@ -1,0 +1,44 @@
+{
+ "lugares": [
+  {
+   "id": "policetown",
+   "nome": "Policetown, a sede da polícia",
+   "fontes": [
+    "ann-burn-up",
+    "wp-burn-up-w"
+   ]
+  },
+  {
+   "id": "ruas",
+   "nome": "as ruas de Neo-Tóquio",
+   "fontes": [
+    "ann-burn-up",
+    "wp-burn-up-w"
+   ]
+  },
+  {
+   "id": "oficina",
+   "nome": "a oficina de Nanvel",
+   "fontes": [
+    "ann-burn-up",
+    "wp-burn-up-w"
+   ]
+  },
+  {
+   "id": "virtual",
+   "nome": "o mundo da ídolo virtual",
+   "fontes": [
+    "ann-burn-up",
+    "wp-burn-up-w"
+   ]
+  },
+  {
+   "id": "mar",
+   "nome": "o mergulho no mar",
+   "fontes": [
+    "ann-burn-up",
+    "wp-burn-up-w"
+   ]
+  }
+ ]
+}

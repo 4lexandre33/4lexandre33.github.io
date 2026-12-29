@@ -1,0 +1,41 @@
+{
+ "entradas": [
+  {
+   "id": "membro-de-gangue",
+   "nome": "entrar numa gangue de A-T quando Ikki começa",
+   "modos": [
+    "insercao",
+    "reencarnacao"
+   ],
+   "quando": "ev-magaki",
+   "fontes": [
+    "fandom-air-gear-ikki"
+   ]
+  },
+  {
+   "id": "corpo-de-ikki",
+   "nome": "ser Ikki no dia da primeira disputa",
+   "modos": [
+    "transmigracao"
+   ],
+   "quando": "ev-magaki",
+   "corpo": "ikki",
+   "fontes": [
+    "fandom-air-gear-ikki"
+   ]
+  },
+  {
+   "id": "membro-de-kogarasumaru",
+   "nome": "entrar em Kogarasumaru quando ela é fundada",
+   "modos": [
+    "insercao",
+    "transmigracao"
+   ],
+   "quando": "ev-kogarasumaru",
+   "corpo": "onigiri",
+   "fontes": [
+    "fandom-air-gear-ikki"
+   ]
+  }
+ ]
+}

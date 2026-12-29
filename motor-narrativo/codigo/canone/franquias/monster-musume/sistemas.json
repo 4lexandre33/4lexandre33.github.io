@@ -1,0 +1,26 @@
+{
+ "sistemas": [
+  {
+   "id": "lei-intercambio",
+   "nome": "a Lei de Intercâmbio Cultural",
+   "recurso": "lei",
+   "regras": [
+    "liminais vivem como intercambistas em casas de famílias anfitriãs",
+    "coordenadoras como Smith escolhem as famílias",
+    "a equipe MON resolve casos que envolvem liminais"
+   ],
+   "limites": [
+    "é proibido ferir ou ter filhos entre espécies"
+   ],
+   "niveis": [
+    "coordenadora",
+    "família anfitriã",
+    "agente da MON"
+   ],
+   "fontes": [
+    "wp-monster-musume",
+    "wp-monster-musume-personagens"
+   ]
+  }
+ ]
+}

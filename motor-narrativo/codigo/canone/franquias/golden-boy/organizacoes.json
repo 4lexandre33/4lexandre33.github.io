@@ -1,0 +1,26 @@
+{
+ "organizacoes": [
+  {
+   "id": "empresa-o",
+   "nome": "empresa de software",
+   "lideres": [
+    "presidente"
+   ],
+   "fontes": [
+    "tvtropes-golden-boy",
+    "ann-golden-boy"
+   ]
+  },
+  {
+   "id": "estudio-o",
+   "nome": "estúdio de animação",
+   "lideres": [
+    "chie"
+   ],
+   "fontes": [
+    "tvtropes-golden-boy",
+    "ann-golden-boy"
+   ]
+  }
+ ]
+}

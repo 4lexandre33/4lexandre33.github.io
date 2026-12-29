@@ -1,0 +1,90 @@
+{
+ "gatilhos": [
+  {
+   "id": "golden-boy:genio-andarilho",
+   "nivel": 3,
+   "universo": "golden-boy",
+   "nome": "o gênio andarilho",
+   "def": "um gênio larga a faculdade e roda o país aprendendo cada ofício",
+   "pais": [
+    "fuga-de-casa",
+    "exame-ou-prova"
+   ],
+   "exemplos": [
+    "ev-todai"
+   ],
+   "fontes": [
+    "wp-golden-boy"
+   ]
+  },
+  {
+   "id": "golden-boy:faxineiro-salva",
+   "nivel": 3,
+   "universo": "golden-boy",
+   "nome": "o faxineiro que salva a empresa",
+   "def": "o faxineiro usa o que aprendeu escondido para salvar a empresa",
+   "pais": [
+    "acidente",
+    "despertar-na-crise"
+   ],
+   "exemplos": [
+    "ev-software"
+   ],
+   "fontes": [
+    "wp-golden-boy"
+   ]
+  },
+  {
+   "id": "golden-boy:desafio-sem-saber",
+   "nivel": 3,
+   "universo": "golden-boy",
+   "nome": "o desafio sem saber",
+   "def": "o herói desafia a campeã antes de aprender o esporte",
+   "pais": [
+    "desafio-de-rival",
+    "treino-com-mestre"
+   ],
+   "exemplos": [
+    "ev-natacao"
+   ],
+   "fontes": [
+    "wp-golden-boy"
+   ]
+  },
+  {
+   "id": "golden-boy:todas-voltam",
+   "nivel": 3,
+   "universo": "golden-boy",
+   "nome": "todas voltam",
+   "def": "as pessoas que ele ajudou voltam juntas para ajudá-lo",
+   "pais": [
+    "reencontro",
+    "grupo-formado"
+   ],
+   "exemplos": [
+    "ev-reuniao"
+   ],
+   "fontes": [
+    "wp-golden-boy"
+   ]
+  },
+  {
+   "id": "golden-boy:partir-de-novo",
+   "nivel": 3,
+   "universo": "golden-boy",
+   "nome": "partir de novo",
+   "def": "ao fim de cada lição, ele vai embora antes que o prendam",
+   "pais": [
+    "partida-de-alguem",
+    "amadurecimento"
+   ],
+   "exemplos": [
+    "ev-entrega",
+    "ev-ayuko"
+   ],
+   "fontes": [
+    "wp-golden-boy"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,91 @@
+{
+ "gatilhos": [
+  {
+   "id": "ikkitousen:destino-da-magatama",
+   "nivel": 3,
+   "universo": "ikkitousen",
+   "nome": "o destino da magatama",
+   "def": "cada lutador carrega o destino de um guerreiro antigo, inclusive a morte dele",
+   "pais": [
+    "profecia",
+    "morte-anunciada"
+   ],
+   "exemplos": [
+    "ev-reinos",
+    "ev-heroica"
+   ],
+   "fontes": [
+    "wp-ikkitousen-personagens"
+   ]
+  },
+  {
+   "id": "ikkitousen:guerra-das-escolas",
+   "nivel": 3,
+   "universo": "ikkitousen",
+   "nome": "a guerra das escolas",
+   "def": "sete colégios lutam pela supremacia de uma região",
+   "pais": [
+    "clas-inimigos",
+    "torneio"
+   ],
+   "exemplos": [
+    "ev-rakuyo"
+   ],
+   "fontes": [
+    "wp-ikkitousen-personagens"
+   ]
+  },
+  {
+   "id": "ikkitousen:dragao-interior",
+   "nivel": 3,
+   "universo": "ikkitousen",
+   "nome": "o dragão interior",
+   "def": "a heroína carrega um dragão que a torna fortíssima e descontrolada",
+   "pais": [
+    "despertar-de-poder",
+    "virar-monstro"
+   ],
+   "exemplos": [
+    "ev-dragao"
+   ],
+   "fontes": [
+    "wp-ikkitousen-personagens"
+   ]
+  },
+  {
+   "id": "ikkitousen:alianca-em-chibi",
+   "nivel": 3,
+   "universo": "ikkitousen",
+   "nome": "a aliança em Chibi",
+   "def": "duas escolas se unem contra a terceira numa batalha decisiva",
+   "pais": [
+    "proposta-de-alianca",
+    "grande-guerra-final"
+   ],
+   "exemplos": [
+    "ev-chibi"
+   ],
+   "fontes": [
+    "wp-ikkitousen-personagens"
+   ]
+  },
+  {
+   "id": "ikkitousen:selo-que-passa",
+   "nivel": 3,
+   "universo": "ikkitousen",
+   "nome": "o selo que passa de mão em mão",
+   "def": "um selo imperial roubado passa por várias mãos até voltar",
+   "pais": [
+    "reliquia-roubada",
+    "artefato-encontrado"
+   ],
+   "exemplos": [
+    "ev-selo",
+    "ev-kansai"
+   ],
+   "fontes": [
+    "wp-ikkitousen-personagens"
+   ]
+  }
+ ]
+}

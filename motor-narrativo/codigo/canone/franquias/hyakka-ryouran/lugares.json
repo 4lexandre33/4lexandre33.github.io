@@ -1,0 +1,49 @@
+{
+ "lugares": [
+  {
+   "id": "academia",
+   "nome": "a Grande Academia Samurai",
+   "fontes": [
+    "wp-hyakka-ryouran",
+    "wp-hyakka-episodios",
+    "tvtropes-samurai-girls"
+   ]
+  },
+  {
+   "id": "dojo",
+   "nome": "o Dojô Yagyu",
+   "fontes": [
+    "wp-hyakka-ryouran",
+    "wp-hyakka-episodios",
+    "tvtropes-samurai-girls"
+   ]
+  },
+  {
+   "id": "saida-secreta",
+   "nome": "a saída secreta do dojô",
+   "fontes": [
+    "wp-hyakka-ryouran",
+    "wp-hyakka-episodios",
+    "tvtropes-samurai-girls"
+   ]
+  },
+  {
+   "id": "espaco",
+   "nome": "o espaço",
+   "fontes": [
+    "wp-hyakka-ryouran",
+    "wp-hyakka-episodios",
+    "tvtropes-samurai-girls"
+   ]
+  },
+  {
+   "id": "conselho-sala",
+   "nome": "a sala do conselho",
+   "fontes": [
+    "wp-hyakka-ryouran",
+    "wp-hyakka-episodios",
+    "tvtropes-samurai-girls"
+   ]
+  }
+ ]
+}

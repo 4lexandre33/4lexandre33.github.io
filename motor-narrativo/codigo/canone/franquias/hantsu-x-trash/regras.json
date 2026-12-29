@@ -1,0 +1,91 @@
+{
+ "regras": [
+  {
+   "id": "sobrenatural",
+   "resposta": "não: é uma comédia esportiva escolar",
+   "fontes": [
+    "wp-hantsu-x-trash"
+   ]
+  },
+  {
+   "id": "fonte-do-poder",
+   "resposta": "não há poderes; só o treino no polo aquático",
+   "fontes": [
+    "wp-hantsu-x-trash"
+   ],
+   "sistemas": [
+    "polo-aquatico"
+   ]
+  },
+  {
+   "id": "aquisicao",
+   "resposta": "pelo treino no clube",
+   "fontes": [
+    "wp-hantsu-x-trash"
+   ]
+  },
+  {
+   "id": "custo",
+   "resposta": "não há poderes, logo não há custo",
+   "fontes": [
+    "wp-hantsu-x-trash"
+   ]
+  },
+  {
+   "id": "limites",
+   "resposta": "não se aplica",
+   "fontes": [
+    "wp-hantsu-x-trash"
+   ]
+  },
+  {
+   "id": "quem-pode",
+   "resposta": "ninguém tem poderes",
+   "fontes": [
+    "wp-hantsu-x-trash"
+   ]
+  },
+  {
+   "id": "heranca",
+   "resposta": "não há herança",
+   "fontes": [
+    "wp-hantsu-x-trash"
+   ]
+  },
+  {
+   "id": "tecnologia",
+   "resposta": "a do Japão de hoje",
+   "fontes": [
+    "wp-hantsu-x-trash"
+   ]
+  },
+  {
+   "id": "morte",
+   "resposta": "definitiva, como no mundo real",
+   "fontes": [
+    "wp-hantsu-x-trash"
+   ]
+  },
+  {
+   "id": "tempo-e-dimensoes",
+   "resposta": "não há viagem no tempo",
+   "fontes": [
+    "wp-hantsu-x-trash"
+   ]
+  },
+  {
+   "id": "divindades",
+   "resposta": "não há deuses",
+   "fontes": [
+    "wp-hantsu-x-trash"
+   ]
+  },
+  {
+   "id": "especies",
+   "resposta": "só humanos, sem outras espécies",
+   "fontes": [
+    "wp-hantsu-x-trash"
+   ]
+  }
+ ]
+}

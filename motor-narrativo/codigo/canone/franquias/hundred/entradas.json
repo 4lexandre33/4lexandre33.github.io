@@ -1,0 +1,41 @@
+{
+ "entradas": [
+  {
+   "id": "aluno-de-little-garden",
+   "nome": "ser aluno novato de Little Garden",
+   "modos": [
+    "insercao",
+    "reencarnacao"
+   ],
+   "quando": "ev-teste",
+   "fontes": [
+    "wp-hundred"
+   ]
+  },
+  {
+   "id": "corpo-de-hayato",
+   "nome": "ser Hayato no dia do teste",
+   "modos": [
+    "transmigracao"
+   ],
+   "quando": "ev-teste",
+   "corpo": "hayato",
+   "fontes": [
+    "wp-hundred"
+   ]
+  },
+  {
+   "id": "membro-do-conselho",
+   "nome": "entrar no conselho estudantil",
+   "modos": [
+    "insercao",
+    "transmigracao"
+   ],
+   "quando": "ev-duelo-claire",
+   "corpo": "fritz",
+   "fontes": [
+    "wp-hundred"
+   ]
+  }
+ ]
+}

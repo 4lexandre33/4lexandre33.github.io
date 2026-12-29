@@ -1,0 +1,25 @@
+{
+ "sistemas": [
+  {
+   "id": "vida-escolar",
+   "nome": "vida escolar",
+   "recurso": "social",
+   "regras": [
+    "a hierarquia da escola separa os populares dos \"sem graça\"",
+    "as gals têm estilo e grupo próprios"
+   ],
+   "limites": [
+    "nenhum poder"
+   ],
+   "niveis": [
+    "gal",
+    "madonna da escola",
+    "amigo de infância"
+   ],
+   "fontes": [
+    "wp-hajimete-no-gal",
+    "mal-hajimete-no-gal"
+   ]
+  }
+ ]
+}

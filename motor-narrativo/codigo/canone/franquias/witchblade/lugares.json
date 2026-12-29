@@ -1,0 +1,52 @@
+{
+ "lugares": [
+  {
+   "id": "toquio",
+   "nome": "Tóquio",
+   "fontes": [
+    "wp-witchblade-2006",
+    "tvtropes-witchblade-anime"
+   ]
+  },
+  {
+   "id": "marco-zero",
+   "nome": "o marco zero da catástrofe",
+   "fontes": [
+    "wp-witchblade-2006",
+    "tvtropes-witchblade-anime"
+   ]
+  },
+  {
+   "id": "prisao",
+   "nome": "a cela da polícia",
+   "fontes": [
+    "wp-witchblade-2006",
+    "tvtropes-witchblade-anime"
+   ]
+  },
+  {
+   "id": "nswf-sede",
+   "nome": "a sede da NSWF",
+   "fontes": [
+    "wp-witchblade-2006",
+    "tvtropes-witchblade-anime"
+   ]
+  },
+  {
+   "id": "douji-sede",
+   "nome": "a sede do Grupo Douji",
+   "fontes": [
+    "wp-witchblade-2006",
+    "tvtropes-witchblade-anime"
+   ]
+  },
+  {
+   "id": "campo-final",
+   "nome": "o campo da batalha final",
+   "fontes": [
+    "wp-witchblade-2006",
+    "tvtropes-witchblade-anime"
+   ]
+  }
+ ]
+}

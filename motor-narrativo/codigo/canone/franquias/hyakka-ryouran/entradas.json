@@ -1,0 +1,41 @@
+{
+ "entradas": [
+  {
+   "id": "aluno-da-academia",
+   "nome": "ser aluno da Grande Academia Samurai",
+   "modos": [
+    "insercao",
+    "reencarnacao"
+   ],
+   "quando": "ev-jubei",
+   "fontes": [
+    "wp-hyakka-ryouran"
+   ]
+  },
+  {
+   "id": "corpo-de-muneakira",
+   "nome": "ser Muneakira no dia em que Jubei cai do céu",
+   "modos": [
+    "transmigracao"
+   ],
+   "quando": "ev-jubei",
+   "corpo": "muneakira",
+   "fontes": [
+    "wp-hyakka-ryouran"
+   ]
+  },
+  {
+   "id": "rebelde-toyotomi",
+   "nome": "entrar na facção Toyotomi",
+   "modos": [
+    "insercao",
+    "transmigracao"
+   ],
+   "quando": "ev-hanzo",
+   "corpo": "matabei",
+   "fontes": [
+    "wp-hyakka-ryouran"
+   ]
+  }
+ ]
+}

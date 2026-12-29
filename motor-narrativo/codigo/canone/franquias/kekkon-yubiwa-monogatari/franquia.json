@@ -1,0 +1,76 @@
+{
+ "formato": 1,
+ "fontes": [
+  {
+   "id": "wp-kekkon-yubiwa",
+   "titulo": "Tales of Wedding Rings — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Tales_of_Wedding_Rings"
+  },
+  {
+   "id": "tvtropes-kekkon-yubiwa",
+   "titulo": "Tales of Wedding Rings — TV Tropes",
+   "url": "https://tvtropes.org/pmwiki/pmwiki.php/Manga/WeddingRingStory"
+  },
+  {
+   "id": "anibase-kekkon-yubiwa",
+   "titulo": "Tales of Wedding Rings — Anibase",
+   "url": "https://anibase.net/en/anime/4dXA4/Tales-of-Wedding-Rings"
+  }
+ ],
+ "obras": [
+  {
+   "id": "manga",
+   "titulo": "Kekkon Yubiwa Monogatari (mangá)",
+   "tipo": "manga",
+   "anos": "2014–",
+   "cont": "manga"
+  },
+  {
+   "id": "anime",
+   "titulo": "Tales of Wedding Rings (anime, duas temporadas)",
+   "tipo": "anime",
+   "anos": "2024–2025",
+   "cont": "anime"
+  }
+ ],
+ "continuidades": [
+  {
+   "id": "manga",
+   "nome": "mangá",
+   "canonicidade": "principal"
+  },
+  {
+   "id": "anime",
+   "nome": "anime",
+   "canonicidade": "divergente",
+   "divergeDe": "manga",
+   "eventos": [
+    "ev-final-anime"
+   ],
+   "nota": "a segunda temporada leva a luta final a uma conclusão própria"
+  }
+ ],
+ "generos": [
+  "fantasia",
+  "romance"
+ ],
+ "tags": [
+  "outro-mundo",
+  "harem",
+  "ecchi"
+ ],
+ "id": "kekkon-yubiwa-monogatari",
+ "nome": "Kekkon Yubiwa Monogatari",
+ "criadores": [
+  "Maybe"
+ ],
+ "referencias": {
+  "arcos": [
+   "O casamento com Hime",
+   "As princesas e o Rei do Abismo"
+  ],
+  "fonte": "wp-kekkon-yubiwa",
+  "personagensNomeados": 11,
+  "personagensNomeadosNota": "Wikipedia e TV Tropes"
+ }
+}

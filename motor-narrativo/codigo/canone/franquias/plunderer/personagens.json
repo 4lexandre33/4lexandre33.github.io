@@ -1,0 +1,318 @@
+{
+ "personagens": [
+  {
+   "id": "licht",
+   "nome": "Licht Bach (Rihito Sakai)",
+   "papel": "protagonista",
+   "especie": "as",
+   "afiliacoes": [
+    {
+     "org": "ases"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "velocidade",
+     "sistema": "count"
+    },
+    {
+     "nome": "espada",
+     "sistema": "count"
+    },
+    {
+     "nome": "ler mentes",
+     "sistema": "count"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "par",
+     "id": "hina"
+    },
+    {
+     "rel": "irmão adotivo",
+     "id": "tokikaze"
+    }
+   ],
+   "fontes": [
+    "wp-plunderer",
+    "anibase-plunderer"
+   ],
+   "tracos": [
+    "mascarado de Count -999 que é um Ás lendário",
+    "órfão criado pela família Sakai há mais de 300 anos"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "hina",
+   "nome": "Hina Farrow",
+   "papel": "protagonista",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [
+    {
+     "nome": "Ballot original",
+     "sistema": "count"
+    }
+   ],
+   "familia": [
+    {
+     "rel": "mãe",
+     "id": "tsukina"
+    }
+   ],
+   "fontes": [
+    "wp-plunderer",
+    "wp-plunderer-episodios",
+    "anibase-plunderer"
+   ],
+   "tracos": [
+    "viajante cujo Count conta centenas de quilômetros andados"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "nana",
+   "nome": "Nana Bassler",
+   "papel": "aliada",
+   "especie": "as",
+   "afiliacoes": [
+    {
+     "org": "ases"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "enviar pessoas ao passado",
+     "sistema": "count"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-plunderer",
+    "wp-plunderer-episodios"
+   ],
+   "tracos": [
+    "dona da taverna móvel; a primeira sobrevivente da cirurgia dos Ases"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "lynn",
+   "nome": "Lynn May",
+   "papel": "aliada",
+   "especie": "as",
+   "afiliacoes": [
+    {
+     "org": "exercito"
+    }
+   ],
+   "poderes": [
+    {
+     "nome": "controlar balas",
+     "sistema": "count"
+    }
+   ],
+   "familia": [],
+   "fontes": [
+    "wp-plunderer-episodios",
+    "anibase-plunderer"
+   ],
+   "tracos": [
+    "oficial do exército que se apaixona por Licht"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "jail",
+   "nome": "Jail Murdoch",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "exercito"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-plunderer",
+    "wp-plunderer-episodios"
+   ],
+   "tracos": [
+    "primeiro-tenente rígido; Count real 12.500, disfarçado de 900"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "pele",
+   "nome": "Pele Poporo (Gespenst Zerlegen)",
+   "papel": "aliado",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "exercito"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "anibase-plunderer",
+    "ann-plunderer"
+   ],
+   "tracos": [
+    "sargento que gosta de Lynn"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "alan",
+   "nome": "Alan",
+   "papel": "neutro",
+   "especie": "as",
+   "afiliacoes": [
+    {
+     "org": "exercito"
+    },
+    {
+     "org": "ases"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "anibase-plunderer"
+   ],
+   "tracos": [
+    "comandante supremo do exército, um Ás com três Ballots originais"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "tokikaze",
+   "nome": "Tokikaze Sakai",
+   "papel": "antagonista",
+   "especie": "as",
+   "afiliacoes": [
+    {
+     "org": "ases"
+    }
+   ],
+   "poderes": [],
+   "familia": [
+    {
+     "rel": "irmão adotivo",
+     "id": "licht"
+    }
+   ],
+   "fontes": [
+    "anibase-plunderer"
+   ],
+   "tracos": [
+    "o \"Rei dos Abatidos\"; viveu 300 anos na superfície e invadiu Alcia antes de buscar a paz"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "mizuka",
+   "nome": "Mizuka Sonohara",
+   "papel": "neutra",
+   "especie": "as",
+   "afiliacoes": [
+    {
+     "org": "ases"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "anibase-plunderer"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "taketora",
+   "nome": "Taketora Doan",
+   "papel": "antagonista",
+   "especie": "as",
+   "afiliacoes": [
+    {
+     "org": "althing"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "anibase-plunderer"
+   ],
+   "tracos": [
+    "general das Forças Especiais"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "schmelman",
+   "nome": "Schmelman Bach",
+   "papel": "vilão",
+   "especie": "humano",
+   "afiliacoes": [
+    {
+     "org": "althing"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "anibase-plunderer"
+   ],
+   "genero": "m"
+  },
+  {
+   "id": "tsukina",
+   "nome": "Tsukina",
+   "papel": "família",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-plunderer-episodios"
+   ],
+   "tracos": [
+    "mãe de Hina, puxada para o Abismo"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "pelmo",
+   "nome": "Pelmo",
+   "papel": "neutra",
+   "especie": "humano",
+   "afiliacoes": [],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "wp-plunderer-episodios"
+   ],
+   "genero": "f"
+  },
+  {
+   "id": "alexandrov",
+   "nome": "Alexandrov",
+   "papel": "neutro",
+   "especie": "as",
+   "afiliacoes": [
+    {
+     "org": "ases"
+    }
+   ],
+   "poderes": [],
+   "familia": [],
+   "fontes": [
+    "anibase-plunderer"
+   ],
+   "genero": "m"
+  }
+ ]
+}

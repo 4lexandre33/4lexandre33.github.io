@@ -1,0 +1,91 @@
+{
+ "regras": [
+  {
+   "id": "sobrenatural",
+   "resposta": "não, salvo exageros cômicos",
+   "fontes": [
+    "wp-love-hina"
+   ]
+  },
+  {
+   "id": "fonte-do-poder",
+   "resposta": "não há poderes; Motoko luta com espada por treino",
+   "fontes": [
+    "wp-love-hina-personagens"
+   ],
+   "sistemas": [
+    "todai"
+   ]
+  },
+  {
+   "id": "aquisicao",
+   "resposta": "não há poderes a adquirir; só estudo",
+   "fontes": [
+    "wp-love-hina"
+   ]
+  },
+  {
+   "id": "custo",
+   "resposta": "não há poderes, logo não há custo",
+   "fontes": [
+    "wp-love-hina"
+   ]
+  },
+  {
+   "id": "limites",
+   "resposta": "não se aplica",
+   "fontes": [
+    "wp-love-hina"
+   ]
+  },
+  {
+   "id": "quem-pode",
+   "resposta": "ninguém tem poderes",
+   "fontes": [
+    "wp-love-hina"
+   ]
+  },
+  {
+   "id": "heranca",
+   "resposta": "o pensionato Hinata passa da avó para Keitaro, que vira o gerente",
+   "fontes": [
+    "fandom-love-hina-keitaro"
+   ]
+  },
+  {
+   "id": "tecnologia",
+   "resposta": "a do Japão de hoje; Su inventa aparelhos cômicos",
+   "fontes": [
+    "wp-love-hina-personagens"
+   ]
+  },
+  {
+   "id": "morte",
+   "resposta": "definitiva; os pais de Haruka morreram num acidente",
+   "fontes": [
+    "fandom-love-hina"
+   ]
+  },
+  {
+   "id": "tempo-e-dimensoes",
+   "resposta": "não há viagem no tempo nem outras dimensões",
+   "fontes": [
+    "wp-love-hina"
+   ]
+  },
+  {
+   "id": "divindades",
+   "resposta": "não há deuses",
+   "fontes": [
+    "wp-love-hina"
+   ]
+  },
+  {
+   "id": "especies",
+   "resposta": "só humanos, sem outras espécies",
+   "fontes": [
+    "wp-love-hina"
+   ]
+  }
+ ]
+}

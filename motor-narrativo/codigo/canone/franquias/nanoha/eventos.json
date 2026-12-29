@@ -1,0 +1,519 @@
+{
+ "eventos": [
+  {
+   "id": "ev-belka",
+   "titulo": "a Saint's Cradle, nave de guerra belkana, era a residência dos Reis Santos; só alguém da linhagem deles a ativa",
+   "ordem": 1,
+   "era": "era-belka",
+   "participantes": [
+    "olivie"
+   ],
+   "causas": [],
+   "gatilhos": [
+    "verdade-do-mundo",
+    "artefato-encontrado"
+   ],
+   "muda": [],
+   "fontes": [
+    "fandom-nanoha"
+   ],
+   "lugar": "cradle"
+  },
+  {
+   "id": "ev-seeds",
+   "titulo": "21 Jewel Seeds, artefatos que transformam seres vivos em monstros, se espalham pela Terra",
+   "ordem": 10,
+   "era": "era-jewel",
+   "participantes": [
+    "yuno"
+   ],
+   "causas": [
+    "ev-belka"
+   ],
+   "gatilhos": [
+    "monstro-solto",
+    "joia-estilhacada"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-nanoha",
+    "wp-nanoha-franquia"
+   ],
+   "arco": "arco-jewel",
+   "lugar": "uminari"
+  },
+  {
+   "id": "ev-raising",
+   "titulo": "Nanoha atende ao pedido de socorro de Yūno, ferido em forma de furão, e ganha a Raising Heart",
+   "ordem": 11,
+   "era": "era-jewel",
+   "participantes": [
+    "nanoha",
+    "yuno"
+   ],
+   "causas": [
+    "ev-seeds"
+   ],
+   "gatilhos": [
+    "pedido-de-ajuda",
+    "despertar-de-poder"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-nanoha",
+    "wp-nanoha-personagens"
+   ],
+   "arco": "arco-jewel",
+   "lugar": "uminari"
+  },
+  {
+   "id": "ev-fate",
+   "titulo": "Nanoha encontra Fate, outra garota que busca as Jewel Seeds, e as duas lutam",
+   "ordem": 12,
+   "era": "era-jewel",
+   "participantes": [
+    "nanoha",
+    "fate",
+    "arf"
+   ],
+   "causas": [
+    "ev-raising"
+   ],
+   "gatilhos": [
+    "primeiro-encontro-com-rival",
+    "desafio-de-rival"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-nanoha",
+    "wp-nanoha-personagens"
+   ],
+   "arco": "arco-jewel",
+   "lugar": "uminari"
+  },
+  {
+   "id": "ev-tsab",
+   "titulo": "o Bureau intervém para evitar danos colaterais das lutas",
+   "ordem": 13,
+   "era": "era-jewel",
+   "participantes": [
+    "chrono",
+    "lindy"
+   ],
+   "causas": [
+    "ev-fate"
+   ],
+   "gatilhos": [
+    "estrangeiro-chega"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-nanoha"
+   ],
+   "arco": "arco-jewel",
+   "lugar": "arthra"
+  },
+  {
+   "id": "ev-precia",
+   "titulo": "Nanoha vence Fate; Precia abandona Fate e tenta um salto dimensional até Al Hazard",
+   "ordem": 14,
+   "era": "era-jewel",
+   "participantes": [
+    "nanoha",
+    "fate",
+    "precia"
+   ],
+   "causas": [
+    "ev-tsab"
+   ],
+   "gatilhos": [
+    "traicao-de-amor",
+    "verdadeira-origem"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-nanoha"
+   ],
+   "arco": "arco-jewel",
+   "lugar": "arthra"
+  },
+  {
+   "id": "ev-amigas",
+   "titulo": "Nanoha e Fate se unem contra Precia, que foge e some; as duas viram amigas",
+   "ordem": 15,
+   "era": "era-jewel",
+   "participantes": [
+    "nanoha",
+    "fate",
+    "precia"
+   ],
+   "causas": [
+    "ev-precia"
+   ],
+   "gatilhos": [
+    "reconciliacao",
+    "aliado-improvavel"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-nanoha"
+   ],
+   "arco": "arco-jewel",
+   "lugar": "arthra"
+  },
+  {
+   "id": "ev-wolken",
+   "titulo": "os cavaleiros belkanos atacam magos para encher o Livro das Trevas e proteger a mestra, Hayate",
+   "ordem": 20,
+   "era": "era-livro",
+   "participantes": [
+    "signum",
+    "vita",
+    "shamal",
+    "zafira",
+    "hayate"
+   ],
+   "causas": [
+    "ev-amigas"
+   ],
+   "gatilhos": [
+    "pacto-de-vinculo",
+    "dever-contra-desejo"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-nanoha",
+    "fandom-nanoha"
+   ],
+   "arco": "arco-livro",
+   "lugar": "uminari"
+  },
+  {
+   "id": "ev-programas",
+   "titulo": "revela-se que os Wolkenritter são programas do Livro das Trevas",
+   "ordem": 21,
+   "era": "era-livro",
+   "participantes": [
+    "signum",
+    "shamal"
+   ],
+   "causas": [
+    "ev-wolken"
+   ],
+   "gatilhos": [
+    "verdadeira-origem"
+   ],
+   "muda": [],
+   "fontes": [
+    "fandom-nanoha"
+   ],
+   "arco": "arco-livro",
+   "lugar": "uminari"
+  },
+  {
+   "id": "ev-liese",
+   "titulo": "Chrono descobre que os mascarados são as irmãs Liese, familiares de Graham, que queria completar o Livro com Hayate para selá-los juntos",
+   "ordem": 22,
+   "era": "era-livro",
+   "participantes": [
+    "chrono",
+    "aria",
+    "lotte",
+    "graham"
+   ],
+   "causas": [
+    "ev-programas"
+   ],
+   "gatilhos": [
+    "mascara-caida",
+    "salvar-um-ou-muitos"
+   ],
+   "muda": [],
+   "fontes": [
+    "fandom-nanoha",
+    "tvtropes-nanoha"
+   ],
+   "arco": "arco-livro",
+   "lugar": "arthra"
+  },
+  {
+   "id": "ev-sonho",
+   "titulo": "Fate fica presa num sonho de vida ideal com Alicia e uma Precia sã, e se liberta",
+   "ordem": 23,
+   "era": "era-livro",
+   "participantes": [
+    "fate"
+   ],
+   "causas": [
+    "ev-liese"
+   ],
+   "gatilhos": [
+    "tentacao",
+    "dilema"
+   ],
+   "muda": [],
+   "fontes": [
+    "fandom-nanoha"
+   ],
+   "arco": "arco-livro",
+   "lugar": "uminari"
+  },
+  {
+   "id": "ev-reinforce-nome",
+   "titulo": "Hayate retoma o controle e rebatiza o Livro de Reinforce; Nanoha derruba o Programa de Defesa com o Excelion Buster",
+   "ordem": 24,
+   "era": "era-livro",
+   "participantes": [
+    "hayate",
+    "reinforce",
+    "nanoha"
+   ],
+   "causas": [
+    "ev-sonho"
+   ],
+   "gatilhos": [
+    "despertar-na-crise",
+    "reconciliacao"
+   ],
+   "muda": [],
+   "fontes": [
+    "fandom-nanoha",
+    "tvtropes-nanoha"
+   ],
+   "arco": "arco-livro",
+   "lugar": "uminari"
+  },
+  {
+   "id": "ev-nachtwal",
+   "titulo": "Hayate revive os Wolkenritter, e todos com o Bureau vencem o Programa de Defesa corrompido",
+   "ordem": 25,
+   "era": "era-livro",
+   "participantes": [
+    "hayate",
+    "signum",
+    "nanoha",
+    "fate",
+    "nachtwal"
+   ],
+   "causas": [
+    "ev-reinforce-nome"
+   ],
+   "gatilhos": [
+    "proposta-de-alianca",
+    "grande-guerra-final"
+   ],
+   "muda": [],
+   "fontes": [
+    "fandom-nanoha"
+   ],
+   "arco": "arco-livro",
+   "lugar": "uminari"
+  },
+  {
+   "id": "ev-reinforce-sac",
+   "titulo": "a ameaça acaba, mas exige o sacrifício de Reinforce",
+   "ordem": 26,
+   "era": "era-livro",
+   "participantes": [
+    "reinforce",
+    "hayate"
+   ],
+   "causas": [
+    "ev-nachtwal"
+   ],
+   "gatilhos": [
+    "sacrificio-por-ele"
+   ],
+   "muda": [
+    {
+     "personagem": "reinforce",
+     "campo": "vivo",
+     "valor": false
+    }
+   ],
+   "fontes": [
+    "tvtropes-nanoha"
+   ],
+   "arco": "arco-livro",
+   "lugar": "uminari"
+  },
+  {
+   "id": "ev-rf6",
+   "titulo": "dez anos depois, Hayate forma a Riot Force 6 com Nanoha, Fate e quatro recrutas: Subaru, Teana, Erio e Caro",
+   "ordem": 30,
+   "era": "era-js",
+   "participantes": [
+    "hayate",
+    "nanoha",
+    "fate",
+    "subaru",
+    "teana",
+    "erio",
+    "caro"
+   ],
+   "causas": [
+    "ev-reinforce-sac"
+   ],
+   "gatilhos": [
+    "grupo-formado",
+    "missao-recebida"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-nanoha-franquia",
+    "tvtropes-nanoha"
+   ],
+   "arco": "arco-js",
+   "lugar": "long-arch"
+  },
+  {
+   "id": "ev-vivio",
+   "titulo": "a Riot Force 6 encontra Vivio, órfã ligada ao \"Projeto F\" que criou Fate, e Nanoha a adota",
+   "ordem": 31,
+   "era": "era-js",
+   "participantes": [
+    "vivio",
+    "nanoha",
+    "fate",
+    "erio",
+    "caro"
+   ],
+   "causas": [
+    "ev-rf6"
+   ],
+   "gatilhos": [
+    "crianca-sob-cuidado",
+    "verdadeira-origem"
+   ],
+   "muda": [],
+   "fontes": [
+    "tvtropes-nanoha",
+    "wp-nanoha-personagens"
+   ],
+   "arco": "arco-js",
+   "lugar": "long-arch"
+  },
+  {
+   "id": "ev-long-arch",
+   "titulo": "as Numbers, com milhares de drones Gadget, destroem Long Arch e as defesas do Bureau; Ginga e Vivio são capturadas",
+   "ordem": 32,
+   "era": "era-js",
+   "participantes": [
+    "scaglietti",
+    "ginga",
+    "vivio"
+   ],
+   "causas": [
+    "ev-vivio"
+   ],
+   "gatilhos": [
+    "destruicao-do-lar",
+    "sequestro"
+   ],
+   "muda": [],
+   "fontes": [
+    "fandom-nanoha",
+    "tvtropes-nanoha"
+   ],
+   "arco": "arco-js",
+   "lugar": "long-arch"
+  },
+  {
+   "id": "ev-cradle-sobe",
+   "titulo": "Scaglietti ergue a Saint's Cradle com Vivio como chave; Carim libera os limitadores dos capitães, e a Riot Force 6 se divide em quatro frentes",
+   "ordem": 33,
+   "era": "era-js",
+   "participantes": [
+    "scaglietti",
+    "vivio",
+    "carim",
+    "hayate"
+   ],
+   "causas": [
+    "ev-long-arch"
+   ],
+   "gatilhos": [
+    "vilao-revela-plano",
+    "fim-do-mundo-iminente"
+   ],
+   "muda": [],
+   "fontes": [
+    "fandom-nanoha",
+    "tvtropes-nanoha"
+   ],
+   "arco": "arco-js",
+   "lugar": "cradle"
+  },
+  {
+   "id": "ev-quattro",
+   "titulo": "na Cradle, Nanoha vence Vivio e Quattro, que a controlava, com um Divine Buster através da nave; Vita e Hayate destroem o reator",
+   "ordem": 34,
+   "era": "era-js",
+   "participantes": [
+    "nanoha",
+    "vivio",
+    "quattro",
+    "vita",
+    "hayate"
+   ],
+   "causas": [
+    "ev-cradle-sobe"
+   ],
+   "gatilhos": [
+    "duelo-decisivo",
+    "salvar-um-ou-muitos"
+   ],
+   "muda": [],
+   "fontes": [
+    "fandom-nanoha"
+   ],
+   "arco": "arco-js",
+   "lugar": "cradle"
+  },
+  {
+   "id": "ev-js-fim",
+   "titulo": "todas as Numbers são vencidas e a Cradle é destruída com a ajuda da Marinha Dimensional; Hayate fica famosa",
+   "ordem": 35,
+   "era": "era-js",
+   "participantes": [
+    "hayate",
+    "subaru",
+    "teana"
+   ],
+   "causas": [
+    "ev-quattro"
+   ],
+   "gatilhos": [
+    "guerra-acabou",
+    "primeira-vitoria"
+   ],
+   "muda": [],
+   "fontes": [
+    "fandom-nanoha",
+    "tvtropes-nanoha"
+   ],
+   "arco": "arco-js",
+   "lugar": "cradle"
+  },
+  {
+   "id": "ev-filme",
+   "titulo": "nos filmes, a história de 2004 é recontada como uma \"nova história paralela\"",
+   "ordem": 40,
+   "era": "era-jewel",
+   "participantes": [
+    "nanoha",
+    "fate"
+   ],
+   "causas": [],
+   "gatilhos": [
+    "o-enredo-diverge"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-nanoha"
+   ],
+   "lugar": "uminari",
+   "cont": "filmes"
+  }
+ ]
+}

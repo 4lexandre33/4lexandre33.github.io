@@ -1,0 +1,274 @@
+{
+ "termos": [
+  {
+   "id": "warrior-t",
+   "termo": "Team Warrior",
+   "original": "Team Warrior",
+   "def": "a unidade especial",
+   "fontes": [
+    "ann-burn-up"
+   ]
+  },
+  {
+   "id": "policetown-t",
+   "termo": "Policetown",
+   "original": "Policetown",
+   "def": "a sede da polícia",
+   "fontes": [
+    "wp-burn-up-w"
+   ]
+  },
+  {
+   "id": "neo-tokyo-t",
+   "termo": "Neo-Tóquio",
+   "original": "Neo-Tokyo",
+   "def": "a cidade",
+   "fontes": [
+    "ann-burn-up"
+   ]
+  },
+  {
+   "id": "pointman",
+   "termo": "ponta de lança",
+   "original": "pointman",
+   "def": "o papel de Rio",
+   "fontes": [
+    "wp-burn-up-w"
+   ]
+  },
+  {
+   "id": "hacker",
+   "termo": "hacker",
+   "original": "ace hacker",
+   "def": "Lilica",
+   "fontes": [
+    "wp-burn-up-w"
+   ]
+  },
+  {
+   "id": "inventora",
+   "termo": "inventora",
+   "original": "engineering wizard",
+   "def": "Nanvel",
+   "fontes": [
+    "wp-burn-up-excess"
+   ]
+  },
+  {
+   "id": "piloto",
+   "termo": "piloto",
+   "original": "drop-operation pilot",
+   "def": "Yuji",
+   "fontes": [
+    "wp-burn-up-excess"
+   ]
+  },
+  {
+   "id": "antiterror",
+   "termo": "antiterror",
+   "original": "anti-terror",
+   "def": "a missão da equipe",
+   "fontes": [
+    "ann-burn-up"
+   ]
+  },
+  {
+   "id": "transito",
+   "termo": "patrulha de trânsito",
+   "original": "traffic patrol",
+   "def": "o tédio da OVA de 1991",
+   "fontes": [
+    "wp-burn-up"
+   ]
+  },
+  {
+   "id": "verba",
+   "termo": "verba",
+   "original": "funding",
+   "def": "o que Maki consegue",
+   "fontes": [
+    "wp-burn-up-w"
+   ]
+  },
+  {
+   "id": "aic",
+   "termo": "AIC",
+   "original": "AIC",
+   "def": "o estúdio",
+   "fontes": [
+    "wp-burn-up-excess"
+   ]
+  },
+  {
+   "id": "negishi",
+   "termo": "Hiroshi Negishi",
+   "original": "Hiroshi Negishi",
+   "def": "diretor de W",
+   "fontes": [
+    "wp-burn-up-w"
+   ]
+  },
+  {
+   "id": "kimura",
+   "termo": "Shinichiro Kimura",
+   "original": "Shinichiro Kimura",
+   "def": "diretor de Excess",
+   "fontes": [
+    "wp-burn-up-excess"
+   ]
+  },
+  {
+   "id": "animeigo",
+   "termo": "AnimEigo",
+   "original": "AnimEigo",
+   "def": "licenciadora da OVA",
+   "fontes": [
+    "wp-burn-up"
+   ]
+  },
+  {
+   "id": "sentai",
+   "termo": "Sentai Filmworks",
+   "original": "Sentai Filmworks",
+   "def": "relançou a OVA",
+   "fontes": [
+    "wp-burn-up"
+   ]
+  },
+  {
+   "id": "w",
+   "termo": "Burn-Up W",
+   "original": "Burn-Up W",
+   "def": "a OVA de 1996",
+   "fontes": [
+    "wp-burn-up-w"
+   ]
+  },
+  {
+   "id": "excess",
+   "termo": "Burn-Up Excess",
+   "original": "Burn-Up Excess",
+   "def": "a série de 1997",
+   "fontes": [
+    "wp-burn-up-excess"
+   ]
+  },
+  {
+   "id": "scramble",
+   "termo": "Burn-Up Scramble",
+   "original": "Burn-Up Scramble",
+   "def": "o reboot de 2004",
+   "fontes": [
+    "wp-burn-up-scramble"
+   ]
+  },
+  {
+   "id": "skin-dive",
+   "termo": "Skin Dive",
+   "original": "Skin Dive",
+   "def": "o primeiro episódio de W",
+   "fontes": [
+    "ann-burn-up"
+   ]
+  },
+  {
+   "id": "idolo-virtual",
+   "termo": "ídolo virtual",
+   "original": "Virtual Idol",
+   "def": "o segundo episódio de W",
+   "fontes": [
+    "ann-burn-up"
+   ]
+  },
+  {
+   "id": "policetown-assault",
+   "termo": "Ataque a Policetown",
+   "original": "Policetown Assault",
+   "def": "os episódios finais de W",
+   "fontes": [
+    "ann-burn-up"
+   ]
+  },
+  {
+   "id": "rosa",
+   "termo": "rosa e roxo",
+   "original": "pink and purple",
+   "def": "as cores das invenções",
+   "fontes": [
+    "wp-burn-up-excess"
+   ]
+  },
+  {
+   "id": "salario",
+   "termo": "salário",
+   "original": "paycheck",
+   "def": "o que Rio gasta",
+   "fontes": [
+    "wp-burn-up-excess"
+   ]
+  },
+  {
+   "id": "warriors",
+   "termo": "Warriors",
+   "original": "Warriors",
+   "def": "o nome em Scramble",
+   "fontes": [
+    "wp-burn-up-scramble"
+   ]
+  },
+  {
+   "id": "conselho",
+   "termo": "Conselho Central da Polícia",
+   "original": "Central Police Council",
+   "def": "a quem a Comandante responde",
+   "fontes": [
+    "wp-burn-up-scramble"
+   ]
+  },
+  {
+   "id": "1991",
+   "termo": "1991",
+   "original": "1991",
+   "def": "o ano da primeira OVA",
+   "fontes": [
+    "wp-burn-up"
+   ]
+  },
+  {
+   "id": "13-episodios",
+   "termo": "13 episódios",
+   "original": "13 parts",
+   "def": "Excess",
+   "fontes": [
+    "wp-burn-up"
+   ]
+  },
+  {
+   "id": "4-episodios",
+   "termo": "4 episódios",
+   "original": "4 parts",
+   "def": "W",
+   "fontes": [
+    "wp-burn-up"
+   ]
+  },
+  {
+   "id": "continuidade",
+   "termo": "continuidade",
+   "original": "continuity",
+   "def": "W e Excess nem sempre batem",
+   "fontes": [
+    "wp-burn-up-excess"
+   ]
+  },
+  {
+   "id": "fanservice",
+   "termo": "fanservice",
+   "original": "fan service",
+   "def": "marca da franquia",
+   "fontes": [
+    "wp-burn-up-w"
+   ]
+  }
+ ]
+}

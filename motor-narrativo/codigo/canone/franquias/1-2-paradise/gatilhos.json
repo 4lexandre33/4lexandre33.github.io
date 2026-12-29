@@ -1,0 +1,90 @@
+{
+ "gatilhos": [
+  {
+   "id": "1-2-paradise:medo-de-infancia",
+   "nivel": 3,
+   "universo": "1-2-paradise",
+   "nome": "o medo de infância",
+   "def": "um susto de infância deixa o rapaz com medo de mulheres",
+   "pais": [
+    "acidente",
+    "perda"
+   ],
+   "exemplos": [
+    "ev-susto"
+   ],
+   "fontes": [
+    "wp-1-2-paradise"
+   ]
+  },
+  {
+   "id": "1-2-paradise:salvador-inesperado",
+   "nivel": 3,
+   "universo": "1-2-paradise",
+   "nome": "o salvador inesperado",
+   "def": "o rapaz medroso salva as garotas e elas se apaixonam",
+   "pais": [
+    "primeiro-encontro-com-amor",
+    "despertar-na-crise"
+   ],
+   "exemplos": [
+    "ev-cachorro"
+   ],
+   "fontes": [
+    "wp-1-2-paradise"
+   ]
+  },
+  {
+   "id": "1-2-paradise:gemeas-em-casa",
+   "nivel": 3,
+   "universo": "1-2-paradise",
+   "nome": "as gêmeas em casa",
+   "def": "o pai traz as gêmeas para morar em casa e curar o medo do filho",
+   "pais": [
+    "casa-mudada",
+    "estrangeiro-chega"
+   ],
+   "exemplos": [
+    "ev-casa"
+   ],
+   "fontes": [
+    "wp-1-2-paradise"
+   ]
+  },
+  {
+   "id": "1-2-paradise:irmas-rivais",
+   "nivel": 3,
+   "universo": "1-2-paradise",
+   "nome": "as irmãs rivais",
+   "def": "duas irmãs disputam o mesmo rapaz",
+   "pais": [
+    "competicao-de-amor",
+    "rivalidade-de-irmaos"
+   ],
+   "exemplos": [
+    "ev-disputa"
+   ],
+   "fontes": [
+    "wp-1-2-paradise"
+   ]
+  },
+  {
+   "id": "1-2-paradise:terceira-rival",
+   "nivel": 3,
+   "universo": "1-2-paradise",
+   "nome": "a terceira rival",
+   "def": "uma terceira garota entra na disputa",
+   "pais": [
+    "varios-pretendentes",
+    "ciume"
+   ],
+   "exemplos": [
+    "ev-terceira",
+    "ev-confronto"
+   ],
+   "fontes": [
+    "wp-1-2-paradise"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,74 @@
+{
+ "formato": 1,
+ "fontes": [
+  {
+   "id": "wp-1-2-paradise",
+   "titulo": "1+2=Paradise — Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/1%2B2%3DParadise"
+  },
+  {
+   "id": "ann-1-2-paradise",
+   "titulo": "1+2=Paradise (manga) — Anime News Network",
+   "url": "https://www.animenewsnetwork.com/encyclopedia/manga.php?id=2464"
+  },
+  {
+   "id": "ann-1-2-paradise-ova",
+   "titulo": "1+2=Paradise (OAV) — Anime News Network",
+   "url": "https://www.animenewsnetwork.com/encyclopedia/anime.php?id=3226"
+  }
+ ],
+ "obras": [
+  {
+   "id": "manga",
+   "titulo": "1+2=Paradise (mangá, 5 volumes)",
+   "tipo": "manga",
+   "anos": "1988–1990",
+   "cont": "manga"
+  },
+  {
+   "id": "ova",
+   "titulo": "1+2=Paradise (OVA, 2 episódios)",
+   "tipo": "ova",
+   "anos": "1990",
+   "cont": "ova"
+  }
+ ],
+ "continuidades": [
+  {
+   "id": "manga",
+   "nome": "mangá",
+   "canonicidade": "principal"
+  },
+  {
+   "id": "ova",
+   "nome": "OVA",
+   "canonicidade": "secundaria",
+   "semDivergenciaRegistrada": {
+    "fonte": "ann-1-2-paradise-ova",
+    "nota": "segue o começo do mangá"
+   }
+  }
+ ],
+ "generos": [
+  "comedia",
+  "romance"
+ ],
+ "tags": [
+  "gemeas",
+  "harem",
+  "ecchi"
+ ],
+ "id": "1-2-paradise",
+ "nome": "1+2=Paradise",
+ "criadores": [
+  "Sumiko Kamimura"
+ ],
+ "referencias": {
+  "arcos": [
+   "As gêmeas e Yusuke"
+  ],
+  "fonte": "wp-1-2-paradise",
+  "personagensNomeados": 4,
+  "personagensNomeadosNota": "Wikipedia e ANN"
+ }
+}

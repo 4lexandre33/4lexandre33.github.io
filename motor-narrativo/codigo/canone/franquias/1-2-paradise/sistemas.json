@@ -1,0 +1,24 @@
+{
+ "sistemas": [
+  {
+   "id": "vida-comum",
+   "nome": "vida comum",
+   "recurso": "social",
+   "regras": [
+    "Yusuke tem medo de mulheres",
+    "as gêmeas disputam a atenção dele"
+   ],
+   "limites": [
+    "nenhum poder"
+   ],
+   "niveis": [
+    "vizinha",
+    "rival"
+   ],
+   "fontes": [
+    "wp-1-2-paradise",
+    "ann-1-2-paradise"
+   ]
+  }
+ ]
+}

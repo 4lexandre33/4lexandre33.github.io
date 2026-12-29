@@ -1,0 +1,48 @@
+{
+ "organizacoes": [
+  {
+   "id": "ishida",
+   "nome": "zaibatsu Ishida",
+   "lideres": [
+    "shido"
+   ],
+   "fontes": [
+    "thetvdb-killing-bites",
+    "tvtropes-killing-bites"
+   ]
+  },
+  {
+   "id": "mitsukado",
+   "nome": "zaibatsu Mitsukado",
+   "lideres": [
+    "yoko"
+   ],
+   "fontes": [
+    "thetvdb-killing-bites",
+    "tvtropes-killing-bites"
+   ]
+  },
+  {
+   "id": "yabishi",
+   "nome": "zaibatsu Yabishi",
+   "lideres": [
+    "kaede"
+   ],
+   "fontes": [
+    "thetvdb-killing-bites",
+    "tvtropes-killing-bites"
+   ]
+  },
+  {
+   "id": "kakukyo",
+   "nome": "zaibatsu Kakukyo",
+   "lideres": [
+    "kido"
+   ],
+   "fontes": [
+    "thetvdb-killing-bites",
+    "tvtropes-killing-bites"
+   ]
+  }
+ ]
+}

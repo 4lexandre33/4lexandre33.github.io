@@ -1,0 +1,27 @@
+{
+ "sistemas": [
+  {
+   "id": "maken-element",
+   "nome": "Maken e Element",
+   "recurso": "arma",
+   "regras": [
+    "o Maken canaliza o Element de quem o usa",
+    "há os Oito Maken Lendários, e Murakumo pode ser um deles",
+    "Takeru tem o Blood Pointer, poder herdado"
+   ],
+   "limites": [
+    "Takeru não tem compatibilidade comum com Maken"
+   ],
+   "niveis": [
+    "Maken-ki (clube)",
+    "Venus",
+    "Kamigari"
+   ],
+   "fontes": [
+    "wp-maken-ki",
+    "anibase-maken-ki",
+    "tvtropes-maken-ki"
+   ]
+  }
+ ]
+}

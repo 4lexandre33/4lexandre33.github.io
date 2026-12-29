@@ -1,0 +1,76 @@
+{
+ "organizacoes": [
+  {
+   "id": "tsab",
+   "nome": "Bureau de Administração do Espaço-Tempo",
+   "lideres": [
+    "lindy"
+   ],
+   "fontes": [
+    "wp-nanoha",
+    "fandom-nanoha",
+    "tvtropes-nanoha"
+   ]
+  },
+  {
+   "id": "rf6",
+   "nome": "Riot Force 6",
+   "lideres": [
+    "hayate"
+   ],
+   "fontes": [
+    "wp-nanoha",
+    "fandom-nanoha",
+    "tvtropes-nanoha"
+   ]
+  },
+  {
+   "id": "wolken",
+   "nome": "Wolkenritter",
+   "lideres": [
+    "signum"
+   ],
+   "fontes": [
+    "wp-nanoha",
+    "fandom-nanoha",
+    "tvtropes-nanoha"
+   ]
+  },
+  {
+   "id": "numbers",
+   "nome": "as Numbers",
+   "lideres": [
+    "scaglietti"
+   ],
+   "fontes": [
+    "wp-nanoha",
+    "fandom-nanoha",
+    "tvtropes-nanoha"
+   ]
+  },
+  {
+   "id": "igreja",
+   "nome": "Igreja Santa de Belka",
+   "lideres": [
+    "carim"
+   ],
+   "fontes": [
+    "wp-nanoha",
+    "fandom-nanoha",
+    "tvtropes-nanoha"
+   ]
+  },
+  {
+   "id": "testarossa",
+   "nome": "casa Testarossa",
+   "lideres": [
+    "precia"
+   ],
+   "fontes": [
+    "wp-nanoha",
+    "fandom-nanoha",
+    "tvtropes-nanoha"
+   ]
+  }
+ ]
+}

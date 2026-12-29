@@ -1,0 +1,58 @@
+{
+ "arcos": [
+  {
+   "id": "arco-nanyo",
+   "nome": "Hakufu em Nanyo",
+   "ordem": 1,
+   "obra": "manga",
+   "eventos": [
+    "ev-chegada",
+    "ev-rakuyo",
+    "ev-saji",
+    "ev-kanu",
+    "ev-dragao"
+   ],
+   "fontes": [
+    "wp-ikkitousen-capitulos",
+    "wp-ikkitousen-personagens",
+    "fandom-ikkitousen"
+   ]
+  },
+  {
+   "id": "arco-chibi",
+   "nome": "Rumo a Chibi",
+   "ordem": 2,
+   "obra": "manga",
+   "eventos": [
+    "ev-selo",
+    "ev-heroica",
+    "ev-saji-morte",
+    "ev-furia",
+    "ev-chibi"
+   ],
+   "fontes": [
+    "wp-ikkitousen-capitulos",
+    "wp-ikkitousen-personagens",
+    "fandom-ikkitousen"
+   ]
+  },
+  {
+   "id": "arco-kansai",
+   "nome": "Kansai e Shin Ikkitousen",
+   "ordem": 3,
+   "obra": "manga",
+   "eventos": [
+    "ev-bachou",
+    "ev-kansai",
+    "ev-sonken",
+    "ev-guardians",
+    "ev-totaku-posse"
+   ],
+   "fontes": [
+    "wp-ikkitousen-capitulos",
+    "wp-ikkitousen-personagens",
+    "fandom-ikkitousen"
+   ]
+  }
+ ]
+}

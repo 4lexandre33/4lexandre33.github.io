@@ -1,0 +1,41 @@
+{
+ "entradas": [
+  {
+   "id": "viajante-de-alcia",
+   "nome": "ser um viajante de Alcia no ano 305",
+   "modos": [
+    "insercao",
+    "reencarnacao"
+   ],
+   "quando": "ev-irinis",
+   "fontes": [
+    "wp-plunderer"
+   ]
+  },
+  {
+   "id": "corpo-de-licht",
+   "nome": "ser Licht quando Hina chega a Irinis",
+   "modos": [
+    "transmigracao"
+   ],
+   "quando": "ev-irinis",
+   "corpo": "licht",
+   "fontes": [
+    "wp-plunderer"
+   ]
+  },
+  {
+   "id": "soldado-de-alcia",
+   "nome": "ser soldado sob o comando de Jail",
+   "modos": [
+    "insercao",
+    "transmigracao"
+   ],
+   "quando": "ev-lynn",
+   "corpo": "pele",
+   "fontes": [
+    "wp-plunderer"
+   ]
+  }
+ ]
+}
