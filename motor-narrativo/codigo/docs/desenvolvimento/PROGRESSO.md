@@ -2,6 +2,15 @@
 
 O estado autoritativo é `GRAFO_TAREFAS.json` e `REQUISITOS.json`, com dois programas: o legado (especificação mestra v6, 417 tarefas e 206 requisitos, concluído) e o programa MN (motor procedural local, desde 2026-12-24). Os números saem de `tools/desenvolvimento/calcular-progresso.mjs` (campo `porPrograma`); progresso é contado por **requisito satisfeito**, não por tarefa marcada. A reconciliação do legado (o que cada requisito tem de unidade, integração, efeito na geração e pendência) está em `docs/desenvolvimento/mn/RECONCILIACAO_LEGADO.md`.
 
+## Incremento 199 · 2026-12-29 · v5.98.0 · programa BL concluído (24/24): o motor de blocos
+
+- Pedido do dono em 2026-12-29: blocos de texto com função, como templates com variáveis que mudam com a situação, o efeito e a consequência; mínimo e máximo de palavras por bloco (de 70 a 150); blocos, ramificações, conexões e vinculações escritos pelo Claude; um outro motor integrado na aplicação, com os recursos do motor anterior. Grafo em docs/desenvolvimento/fontes/Grafo-Motor-Blocos.json (tools/blocos/gerar-fonte-grafo-bl.mjs), importador tools/desenvolvimento/definicao-bl.mjs.
+- Código em engine/src/blocos/: esquema.js (contrato, 23 funções ligadas à cena e sequela e às funções do narrador, validador), variaveis.js (linguagem de variáveis com concordância), estado.js (estado da ficha, condições e efeitos sem mutação), motor.js (vinculação, seleção por semente sem repetir, faixa de palavras, rastro), troca.js (instruções para o Claude e importador que valida), biblioteca-*.js (96 blocos).
+- Recursos do motor anterior usados: dramaturgia.planejarEscalada (desfechos) e criarCenaESequela (ordem), deliberador.deliberar (decisões), contagem.contarPalavrasCorpo (faixa), morfologia (artigos e contrações), lexico-grande.generoDe (gênero dos lugares).
+- Site: seção "Motor de blocos" com a ficha de "Escrever a história" e o rastro de cada bloco. Linha de comando: tools/blocos/escrever.mjs.
+- Teste em massa (200 sementes, seis elencos, 3 a 12 cenas): nenhum erro, todos os blocos entre 91 e 135 palavras, nenhum morto agindo, nenhuma condição falsa. O escritor anterior dá o mesmo texto da v5.97.0 (hash 3a3849aaf92b) e os pilotos continuam iguais.
+- Comparação (docs/desenvolvimento/COMPARACAO_BLOCOS.md): nota das réguas 84,8 contra 52,6, com a ressalva de tamanho; piora o reuso de parágrafos entre histórias diferentes (37%), porque os blocos são textos fixos.
+
 ## Incremento 198 · 2026-12-28 · v5.97.0 · programa CE concluído (85/85): a lista de 46 títulos
 
 - Pedido do dono em 2026-12-28 21:33: uma lista de 46 títulos com links do MyAnimeList, com a ordem de buscar informações completas, fazer o grafo e aplicar. Lista em canone/catalogos-ce/lista-46.json; importador em tools/desenvolvimento/definicao-ce.mjs.

@@ -2,13 +2,13 @@
 
 Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/desenvolvimento/gerar-grafo-markdown.mjs`. Não edite à mão: mude o grafo com as ferramentas abaixo e gere de novo.
 
-- **Versão do motor:** 5.97.0
+- **Versão do motor:** 5.98.0
 - **Versão do grafo:** 1
-- **Grafo gerado em:** 2026-12-29T01:37:12.216Z
-- **Tarefas:** 1019 (723 macrotarefas, 259 subtarefas, 37 correções de defeito)
-- **Concluídas:** 930 de 934
-- **Requisitos:** 279, satisfeitos 277 (99,3%)
-- **Por estado:** concluida 930 · dispensada 1 · falhou 3
+- **Grafo gerado em:** 2026-12-29T17:02:23.081Z
+- **Tarefas:** 1043 (747 macrotarefas, 259 subtarefas, 37 correções de defeito)
+- **Concluídas:** 1039 de 1043
+- **Requisitos:** 300, satisfeitos 298 (99,3%)
+- **Por estado:** concluida 1039 · dispensada 1 · falhou 3
 
 ## Como usar (Claude Code)
 
@@ -25,6 +25,11 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 
 | | Fase | Título | Tarefas | Concluídas |
 |---|---|---|---|---|
+| [x] | [BL-A](#fase-bl-a) | — | 3 | 3 |
+| [x] | [BL-B](#fase-bl-b) | — | 6 | 6 |
+| [x] | [BL-C](#fase-bl-c) | — | 7 | 7 |
+| [x] | [BL-D](#fase-bl-d) | — | 4 | 4 |
+| [x] | [BL-E](#fase-bl-e) | — | 4 | 4 |
 | [x] | [CA-A](#fase-ca-a) | — | 3 | 3 |
 | [x] | [CA-B](#fase-ca-b) | — | 6 | 6 |
 | [x] | [CA-C](#fase-ca-c) | — | 7 | 7 |
@@ -105,6 +110,895 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 —
 
 # Fases, macrotarefas e subtarefas
+
+## Fase BL-A
+
+**BL-A** — 3 de 3 tarefas concluídas.
+
+### [x] BL-A01 · Esquema do bloco e validador: função, faixa de palavras, papéis, condições, efeitos, ramificações, conexões, vinculações e texto
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `BL-A01`
+- **Tipo:** macrotarefa
+- **Fase:** BL-A
+- **Tarefa-mãe:** —
+- **Categoria:** Contrato do bloco
+- **Prioridade:** P0
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 3
+- **Descrição:** Contrato do bloco: Esquema do bloco e validador: função, faixa de palavras, papéis, condições, efeitos, ramificações, conexões, vinculações e texto. Aceite mínimo: o validador recusa bloco sem função, com faixa de palavras inválida, variável sem papel declarado, efeito ou condição de tipo desconhecido e conexão para função que não existe.
+- **Dependências:** —
+- **Subtarefas:** —
+- **Requisitos:** `REQ-BL-A`, `REQ-BL-CR-01`
+- **Arquivos afetados:** `engine/src/blocos/esquema.js`, `engine/src/blocos/variaveis.js`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] o validador recusa bloco sem função, com faixa de palavras inválida, variável sem papel declarado, efeito ou condição de tipo desconhecido e conexão para função que não existe
+  - [x] Definição de concluído: teste positivo e negativo, nada mudado no escritor anterior, textos de controle do piloto inalterados
+- **Testes obrigatórios:**
+  - [x] `tests/bl/contrato.test.js › BL-A01 o validador recusa bloco sem função, com faixa de palavras inválida, variável sem papel declarado, efeito ou condição de tipo desconhecido e conexão para função que não existe`
+- **Riscos:**
+  - texto do bloco fora da faixa ou incoerente com o estado: validador, testes em massa e rastro
+- **Migração:** —
+- **Rollback:** reverter o commit; o motor de blocos é separado e o escritor anterior não depende dele
+- **Evidências:**
+  - [x] teste: `tests/bl/contrato.test.js › BL-A01 o validador recusa bloco sem função, com faixa de palavras inválida, variável sem papel declarado, efeito ou condição de tipo desconhecido e conexão para função que não existe` (2026-12-29)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - engine/src/blocos/esquema.js: contrato do bloco (função, faixa, papéis, condições, efeitos, ramificações, conexões, vinculações, texto) e validarBloco/validarBiblioteca
+- **programa:** BL
+- **refPrompt:** A01
+- **origem:** pedido
+- **onda:** 1
+- **legado:** []
+
+### [x] BL-A02 · Funções de bloco ligadas à cena e sequela, às viradas e às funções do narrador
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `BL-A02`
+- **Tipo:** macrotarefa
+- **Fase:** BL-A
+- **Tarefa-mãe:** —
+- **Categoria:** Contrato do bloco
+- **Prioridade:** P0
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 3
+- **Descrição:** Contrato do bloco: Funções de bloco ligadas à cena e sequela, às viradas e às funções do narrador. Aceite mínimo: cada função tem família, lugar na cena e sequela e função do narrador dominante, e cada desfecho da escalada do motor tem uma função de bloco.
+- **Dependências:** `BL-A01` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-BL-A`, `REQ-BL-CR-01`
+- **Arquivos afetados:** `engine/src/blocos/esquema.js`, `engine/src/blocos/variaveis.js`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] cada função tem família, lugar na cena e sequela e função do narrador dominante, e cada desfecho da escalada do motor tem uma função de bloco
+  - [x] Definição de concluído: teste positivo e negativo, nada mudado no escritor anterior, textos de controle do piloto inalterados
+- **Testes obrigatórios:**
+  - [x] `tests/bl/contrato.test.js › BL-A02 cada função tem família, lugar na cena e sequela e função do narrador dominante, e cada desfecho da escalada do motor tem uma função de bloco`
+- **Riscos:**
+  - texto do bloco fora da faixa ou incoerente com o estado: validador, testes em massa e rastro
+- **Migração:** —
+- **Rollback:** reverter o commit; o motor de blocos é separado e o escritor anterior não depende dele
+- **Evidências:**
+  - [x] teste: `tests/bl/contrato.test.js › BL-A02 cada função tem família, lugar na cena e sequela e função do narrador dominante, e cada desfecho da escalada do motor tem uma função de bloco` (2026-12-29)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - 23 funções em FUNCOES_BLOCO, cada uma com família, lugar na cena e sequela, função do narrador e o que pode vir depois; os quatro desfechos da escalada têm função própria
+- **programa:** BL
+- **refPrompt:** A02
+- **origem:** pedido
+- **onda:** 2
+- **legado:** []
+
+### [x] BL-A03 · Linguagem de variáveis com concordância: nomes, pronomes, artigos e contrações de personagem, lugar e objeto
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `BL-A03`
+- **Tipo:** macrotarefa
+- **Fase:** BL-A
+- **Tarefa-mãe:** —
+- **Categoria:** Contrato do bloco
+- **Prioridade:** P0
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 3
+- **Descrição:** Contrato do bloco: Linguagem de variáveis com concordância: nomes, pronomes, artigos e contrações de personagem, lugar e objeto. Aceite mínimo: nome, pronomes, artigos e contrações saem certos no masculino e no feminino, e variável desconhecida é erro, nunca texto cru.
+- **Dependências:** `BL-A01` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-BL-A`, `REQ-BL-CR-01`
+- **Arquivos afetados:** `engine/src/blocos/esquema.js`, `engine/src/blocos/variaveis.js`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] nome, pronomes, artigos e contrações saem certos no masculino e no feminino, e variável desconhecida é erro, nunca texto cru
+  - [x] Definição de concluído: teste positivo e negativo, nada mudado no escritor anterior, textos de controle do piloto inalterados
+- **Testes obrigatórios:**
+  - [x] `tests/bl/contrato.test.js › BL-A03 nome, pronomes, artigos e contrações saem certos no masculino e no feminino, e variável desconhecida é erro, nunca texto cru`
+- **Riscos:**
+  - texto do bloco fora da faixa ou incoerente com o estado: validador, testes em massa e rastro
+- **Migração:** —
+- **Rollback:** reverter o commit; o motor de blocos é separado e o escritor anterior não depende dele
+- **Evidências:**
+  - [x] teste: `tests/bl/contrato.test.js › BL-A03 nome, pronomes, artigos e contrações saem certos no masculino e no feminino, e variável desconhecida é erro, nunca texto cru` (2026-12-29)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - engine/src/blocos/variaveis.js: {A}, {A.ele}, {A.dele}, {A.o}, {A.com}, {A:x|y}, {A&B:x|y}, {L.no}, {X.do} e valores da situação, com artigo e contrairPrep da morfologia; variável desconhecida lança erro
+- **programa:** BL
+- **refPrompt:** A03
+- **origem:** pedido
+- **onda:** 2
+- **legado:** []
+
+
+## Fase BL-B
+
+**BL-B** — 6 de 6 tarefas concluídas.
+
+### [x] BL-B01 · Blocos de moldura: abertura, apresentação, transição e fecho
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `BL-B01`
+- **Tipo:** macrotarefa
+- **Fase:** BL-B
+- **Tarefa-mãe:** —
+- **Categoria:** Biblioteca de blocos escrita pelo Claude
+- **Prioridade:** P0
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 4
+- **Descrição:** Biblioteca de blocos escrita pelo Claude: Blocos de moldura: abertura, apresentação, transição e fecho. Aceite mínimo: todos os blocos das funções da família escritos para o motor, cada um dentro da própria faixa de palavras com qualquer elenco de teste, com condições, efeitos e conexões.
+- **Dependências:** `BL-A02` (concluída), `BL-A03` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-BL-B`, `REQ-BL-CR-03`
+- **Arquivos afetados:** `engine/src/blocos`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] todos os blocos das funções da família escritos para o motor, cada um dentro da própria faixa de palavras com qualquer elenco de teste, com condições, efeitos e conexões
+  - [x] Definição de concluído: teste positivo e negativo, nada mudado no escritor anterior, textos de controle do piloto inalterados
+- **Testes obrigatórios:**
+  - [x] `tests/bl/biblioteca.test.js › BL-B01 todos os blocos das funções da família escritos para o motor, cada um dentro da própria faixa de palavras com qualquer elenco de teste, com condições, efeitos e conexões`
+- **Riscos:**
+  - texto do bloco fora da faixa ou incoerente com o estado: validador, testes em massa e rastro
+- **Migração:** —
+- **Rollback:** reverter o commit; o motor de blocos é separado e o escritor anterior não depende dele
+- **Evidências:**
+  - [x] teste: `tests/bl/biblioteca.test.js › BL-B01 todos os blocos das funções da família escritos para o motor, cada um dentro da própria faixa de palavras com qualquer elenco de teste, com condições, efeitos e conexões` (2026-12-29)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - moldura: 4 aberturas (uma por tom), 5 apresentações (protagonista, antagonista, aliado, mentor), 5 transições e 3 fechos
+- **programa:** BL
+- **refPrompt:** B01
+- **origem:** pedido
+- **onda:** 3
+- **legado:** []
+
+### [x] BL-B02 · Blocos de cena: objetivo, tentativa, obstáculo e confronto
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `BL-B02`
+- **Tipo:** macrotarefa
+- **Fase:** BL-B
+- **Tarefa-mãe:** —
+- **Categoria:** Biblioteca de blocos escrita pelo Claude
+- **Prioridade:** P0
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 4
+- **Descrição:** Biblioteca de blocos escrita pelo Claude: Blocos de cena: objetivo, tentativa, obstáculo e confronto. Aceite mínimo: todos os blocos das funções da família escritos para o motor, cada um dentro da própria faixa de palavras com qualquer elenco de teste, com condições, efeitos e conexões.
+- **Dependências:** `BL-A02` (concluída), `BL-A03` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-BL-B`, `REQ-BL-CR-03`
+- **Arquivos afetados:** `engine/src/blocos`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] todos os blocos das funções da família escritos para o motor, cada um dentro da própria faixa de palavras com qualquer elenco de teste, com condições, efeitos e conexões
+  - [x] Definição de concluído: teste positivo e negativo, nada mudado no escritor anterior, textos de controle do piloto inalterados
+- **Testes obrigatórios:**
+  - [x] `tests/bl/biblioteca.test.js › BL-B02 todos os blocos das funções da família escritos para o motor, cada um dentro da própria faixa de palavras com qualquer elenco de teste, com condições, efeitos e conexões`
+- **Riscos:**
+  - texto do bloco fora da faixa ou incoerente com o estado: validador, testes em massa e rastro
+- **Migração:** —
+- **Rollback:** reverter o commit; o motor de blocos é separado e o escritor anterior não depende dele
+- **Evidências:**
+  - [x] teste: `tests/bl/biblioteca.test.js › BL-B02 todos os blocos das funções da família escritos para o motor, cada um dentro da própria faixa de palavras com qualquer elenco de teste, com condições, efeitos e conexões` (2026-12-29)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - cena: 3 objetivos, 6 tentativas, 5 obstáculos, 4 confrontos e 3 clímax
+- **programa:** BL
+- **refPrompt:** B02
+- **origem:** pedido
+- **onda:** 3
+- **legado:** []
+
+### [x] BL-B03 · Blocos de desfecho: sim, sim mas, não e não e pior
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `BL-B03`
+- **Tipo:** macrotarefa
+- **Fase:** BL-B
+- **Tarefa-mãe:** —
+- **Categoria:** Biblioteca de blocos escrita pelo Claude
+- **Prioridade:** P0
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 4
+- **Descrição:** Biblioteca de blocos escrita pelo Claude: Blocos de desfecho: sim, sim mas, não e não e pior. Aceite mínimo: todos os blocos das funções da família escritos para o motor, cada um dentro da própria faixa de palavras com qualquer elenco de teste, com condições, efeitos e conexões.
+- **Dependências:** `BL-A02` (concluída), `BL-A03` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-BL-B`, `REQ-BL-CR-03`
+- **Arquivos afetados:** `engine/src/blocos`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] todos os blocos das funções da família escritos para o motor, cada um dentro da própria faixa de palavras com qualquer elenco de teste, com condições, efeitos e conexões
+  - [x] Definição de concluído: teste positivo e negativo, nada mudado no escritor anterior, textos de controle do piloto inalterados
+- **Testes obrigatórios:**
+  - [x] `tests/bl/biblioteca.test.js › BL-B03 todos os blocos das funções da família escritos para o motor, cada um dentro da própria faixa de palavras com qualquer elenco de teste, com condições, efeitos e conexões`
+- **Riscos:**
+  - texto do bloco fora da faixa ou incoerente com o estado: validador, testes em massa e rastro
+- **Migração:** —
+- **Rollback:** reverter o commit; o motor de blocos é separado e o escritor anterior não depende dele
+- **Evidências:**
+  - [x] teste: `tests/bl/biblioteca.test.js › BL-B03 todos os blocos das funções da família escritos para o motor, cada um dentro da própria faixa de palavras com qualquer elenco de teste, com condições, efeitos e conexões` (2026-12-29)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - desfecho: 5 sim (2 no clímax), 3 sim mas, 4 não e 4 não e pior (1 no clímax)
+- **programa:** BL
+- **refPrompt:** B03
+- **origem:** pedido
+- **onda:** 3
+- **legado:** []
+
+### [x] BL-B04 · Blocos de sequela: reação, dilema e decisão
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `BL-B04`
+- **Tipo:** macrotarefa
+- **Fase:** BL-B
+- **Tarefa-mãe:** —
+- **Categoria:** Biblioteca de blocos escrita pelo Claude
+- **Prioridade:** P0
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 4
+- **Descrição:** Biblioteca de blocos escrita pelo Claude: Blocos de sequela: reação, dilema e decisão. Aceite mínimo: todos os blocos das funções da família escritos para o motor, cada um dentro da própria faixa de palavras com qualquer elenco de teste, com condições, efeitos e conexões.
+- **Dependências:** `BL-A02` (concluída), `BL-A03` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-BL-B`, `REQ-BL-CR-03`
+- **Arquivos afetados:** `engine/src/blocos`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] todos os blocos das funções da família escritos para o motor, cada um dentro da própria faixa de palavras com qualquer elenco de teste, com condições, efeitos e conexões
+  - [x] Definição de concluído: teste positivo e negativo, nada mudado no escritor anterior, textos de controle do piloto inalterados
+- **Testes obrigatórios:**
+  - [x] `tests/bl/biblioteca.test.js › BL-B04 todos os blocos das funções da família escritos para o motor, cada um dentro da própria faixa de palavras com qualquer elenco de teste, com condições, efeitos e conexões`
+- **Riscos:**
+  - texto do bloco fora da faixa ou incoerente com o estado: validador, testes em massa e rastro
+- **Migração:** —
+- **Rollback:** reverter o commit; o motor de blocos é separado e o escritor anterior não depende dele
+- **Evidências:**
+  - [x] teste: `tests/bl/biblioteca.test.js › BL-B04 todos os blocos das funções da família escritos para o motor, cada um dentro da própria faixa de palavras com qualquer elenco de teste, com condições, efeitos e conexões` (2026-12-29)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - sequela: 6 reações, 5 dilemas e 10 decisões (duas por opção do deliberador)
+- **programa:** BL
+- **refPrompt:** B04
+- **origem:** pedido
+- **onda:** 3
+- **legado:** []
+
+### [x] BL-B05 · Blocos de virada e relação: revelação, acordo, traição, perda, reconciliação, crise, clímax e resolução
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `BL-B05`
+- **Tipo:** macrotarefa
+- **Fase:** BL-B
+- **Tarefa-mãe:** —
+- **Categoria:** Biblioteca de blocos escrita pelo Claude
+- **Prioridade:** P0
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 4
+- **Descrição:** Biblioteca de blocos escrita pelo Claude: Blocos de virada e relação: revelação, acordo, traição, perda, reconciliação, crise, clímax e resolução. Aceite mínimo: todos os blocos das funções da família escritos para o motor, cada um dentro da própria faixa de palavras com qualquer elenco de teste, com condições, efeitos e conexões.
+- **Dependências:** `BL-A02` (concluída), `BL-A03` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-BL-B`, `REQ-BL-CR-03`
+- **Arquivos afetados:** `engine/src/blocos`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] todos os blocos das funções da família escritos para o motor, cada um dentro da própria faixa de palavras com qualquer elenco de teste, com condições, efeitos e conexões
+  - [x] Definição de concluído: teste positivo e negativo, nada mudado no escritor anterior, textos de controle do piloto inalterados
+- **Testes obrigatórios:**
+  - [x] `tests/bl/biblioteca.test.js › BL-B05 todos os blocos das funções da família escritos para o motor, cada um dentro da própria faixa de palavras com qualquer elenco de teste, com condições, efeitos e conexões`
+- **Riscos:**
+  - texto do bloco fora da faixa ou incoerente com o estado: validador, testes em massa e rastro
+- **Migração:** —
+- **Rollback:** reverter o commit; o motor de blocos é separado e o escritor anterior não depende dele
+- **Evidências:**
+  - [x] teste: `tests/bl/biblioteca.test.js › BL-B05 todos os blocos das funções da família escritos para o motor, cada um dentro da própria faixa de palavras com qualquer elenco de teste, com condições, efeitos e conexões` (2026-12-29)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - viradas: 2 revelações, 2 acordos, 2 traições, 3 perdas, 2 reconciliações, 3 crises e 7 resoluções (por destino)
+- **programa:** BL
+- **refPrompt:** B05
+- **origem:** pedido
+- **onda:** 3
+- **legado:** []
+
+### [x] BL-B06 · Ramificações, conexões e vinculações da biblioteca
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `BL-B06`
+- **Tipo:** macrotarefa
+- **Fase:** BL-B
+- **Tarefa-mãe:** —
+- **Categoria:** Biblioteca de blocos escrita pelo Claude
+- **Prioridade:** P0
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 4
+- **Descrição:** Biblioteca de blocos escrita pelo Claude: Ramificações, conexões e vinculações da biblioteca. Aceite mínimo: toda função tem bloco, todo bloco é alcançável a partir da abertura e chega a um fecho, e toda ramificação aponta para uma função com bloco.
+- **Dependências:** `BL-B01` (concluída), `BL-B02` (concluída), `BL-B03` (concluída), `BL-B04` (concluída), `BL-B05` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-BL-B`, `REQ-BL-CR-03`
+- **Arquivos afetados:** `engine/src/blocos`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] toda função tem bloco, todo bloco é alcançável a partir da abertura e chega a um fecho, e toda ramificação aponta para uma função com bloco
+  - [x] Definição de concluído: teste positivo e negativo, nada mudado no escritor anterior, textos de controle do piloto inalterados
+- **Testes obrigatórios:**
+  - [x] `tests/bl/biblioteca.test.js › BL-B06 toda função tem bloco, todo bloco é alcançável a partir da abertura e chega a um fecho, e toda ramificação aponta para uma função com bloco`
+- **Riscos:**
+  - texto do bloco fora da faixa ou incoerente com o estado: validador, testes em massa e rastro
+- **Migração:** —
+- **Rollback:** reverter o commit; o motor de blocos é separado e o escritor anterior não depende dele
+- **Evidências:**
+  - [x] teste: `tests/bl/biblioteca.test.js › BL-B06 toda função tem bloco, todo bloco é alcançável a partir da abertura e chega a um fecho, e toda ramificação aponta para uma função com bloco` (2026-12-29)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - 96 blocos; validarBiblioteca sem erro: toda função tem bloco, tudo se alcança a partir da abertura e chega ao fecho; ramificações (revelação, traição, perda, acordo, reconciliação) e vínculos anterior.B
+- **programa:** BL
+- **refPrompt:** B06
+- **origem:** pedido
+- **onda:** 4
+- **legado:** []
+
+
+## Fase BL-C
+
+**BL-C** — 7 de 7 tarefas concluídas.
+
+### [x] BL-C01 · Estado do mundo dos blocos: personagens, relações, saberes, fatos, emoções, objeto e tensão, sem mutação
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `BL-C01`
+- **Tipo:** macrotarefa
+- **Fase:** BL-C
+- **Tarefa-mãe:** —
+- **Categoria:** Motor de blocos
+- **Prioridade:** P0
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 4
+- **Descrição:** Motor de blocos: Estado do mundo dos blocos: personagens, relações, saberes, fatos, emoções, objeto e tensão, sem mutação. Aceite mínimo: o estado sai da mesma ficha do Escrever a história e cada passo devolve um estado novo sem mudar o anterior.
+- **Dependências:** `BL-A01` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-BL-C`
+- **Arquivos afetados:** `engine/src/blocos/estado.js`, `engine/src/blocos/motor.js`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] o estado sai da mesma ficha do Escrever a história e cada passo devolve um estado novo sem mudar o anterior
+  - [x] Definição de concluído: teste positivo e negativo, nada mudado no escritor anterior, textos de controle do piloto inalterados
+- **Testes obrigatórios:**
+  - [x] `tests/bl/motor.test.js › BL-C01 o estado sai da mesma ficha do Escrever a história e cada passo devolve um estado novo sem mudar o anterior`
+- **Riscos:**
+  - texto do bloco fora da faixa ou incoerente com o estado: validador, testes em massa e rastro
+- **Migração:** —
+- **Rollback:** reverter o commit; o motor de blocos é separado e o escritor anterior não depende dele
+- **Evidências:**
+  - [x] teste: `tests/bl/motor.test.js › BL-C01 o estado sai da mesma ficha do Escrever a história e cada passo devolve um estado novo sem mudar o anterior` (2026-12-29)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - engine/src/blocos/estado.js: criarEstadoBlocos lê a ficha do site; aplicarEfeitos devolve estado novo congelado e a lista do que mudou
+- **programa:** BL
+- **refPrompt:** C01
+- **origem:** pedido
+- **onda:** 2
+- **legado:** []
+
+### [x] BL-C02 · Condições e efeitos: causa e consequência entre blocos
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `BL-C02`
+- **Tipo:** macrotarefa
+- **Fase:** BL-C
+- **Tarefa-mãe:** —
+- **Categoria:** Motor de blocos
+- **Prioridade:** P0
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 4
+- **Descrição:** Motor de blocos: Condições e efeitos: causa e consequência entre blocos. Aceite mínimo: um bloco só entra com as condições verdadeiras no estado, e os efeitos dele mudam o estado que decide os blocos seguintes.
+- **Dependências:** `BL-C01` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-BL-C`, `REQ-BL-CR-04`
+- **Arquivos afetados:** `engine/src/blocos/estado.js`, `engine/src/blocos/motor.js`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] um bloco só entra com as condições verdadeiras no estado, e os efeitos dele mudam o estado que decide os blocos seguintes
+  - [x] Definição de concluído: teste positivo e negativo, nada mudado no escritor anterior, textos de controle do piloto inalterados
+- **Testes obrigatórios:**
+  - [x] `tests/bl/motor.test.js › BL-C02 um bloco só entra com as condições verdadeiras no estado, e os efeitos dele mudam o estado que decide os blocos seguintes`
+- **Riscos:**
+  - texto do bloco fora da faixa ou incoerente com o estado: validador, testes em massa e rastro
+- **Migração:** —
+- **Rollback:** reverter o commit; o motor de blocos é separado e o escritor anterior não depende dele
+- **Evidências:**
+  - [x] teste: `tests/bl/motor.test.js › BL-C02 um bloco só entra com as condições verdadeiras no estado, e os efeitos dele mudam o estado que decide os blocos seguintes` (2026-12-29)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - condições avaliadas com os papéis vinculados; nos testes, toda traição vem depois da suspeita plantada e toda revelação do informante depois do segredo plantado
+- **programa:** BL
+- **refPrompt:** C02
+- **origem:** pedido
+- **onda:** 3
+- **legado:** []
+
+### [x] BL-C03 · Vinculação de papéis a personagens, com continuidade de um bloco ao seguinte
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `BL-C03`
+- **Tipo:** macrotarefa
+- **Fase:** BL-C
+- **Tarefa-mãe:** —
+- **Categoria:** Motor de blocos
+- **Prioridade:** P0
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 4
+- **Descrição:** Motor de blocos: Vinculação de papéis a personagens, com continuidade de um bloco ao seguinte. Aceite mínimo: os papéis respeitam as restrições do bloco, o vínculo com o bloco anterior é mantido e morto nunca recebe papel de quem age.
+- **Dependências:** `BL-C01` (concluída), `BL-A03` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-BL-C`
+- **Arquivos afetados:** `engine/src/blocos/estado.js`, `engine/src/blocos/motor.js`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] os papéis respeitam as restrições do bloco, o vínculo com o bloco anterior é mantido e morto nunca recebe papel de quem age
+  - [x] Definição de concluído: teste positivo e negativo, nada mudado no escritor anterior, textos de controle do piloto inalterados
+- **Testes obrigatórios:**
+  - [x] `tests/bl/motor.test.js › BL-C03 os papéis respeitam as restrições do bloco, o vínculo com o bloco anterior é mantido e morto nunca recebe papel de quem age`
+- **Riscos:**
+  - texto do bloco fora da faixa ou incoerente com o estado: validador, testes em massa e rastro
+- **Migração:** —
+- **Rollback:** reverter o commit; o motor de blocos é separado e o escritor anterior não depende dele
+- **Evidências:**
+  - [x] teste: `tests/bl/motor.test.js › BL-C03 os papéis respeitam as restrições do bloco, o vínculo com o bloco anterior é mantido e morto nunca recebe papel de quem age` (2026-12-29)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - vinculacoes(): restrições de papel (foco, papel da ficha, morto), vínculo anterior.X e preferência por continuidade; morto não recebe papel de quem age
+- **programa:** BL
+- **refPrompt:** C03
+- **origem:** pedido
+- **onda:** 3
+- **legado:** []
+
+### [x] BL-C04 · Seleção determinística por semente, com conexões, ramificações e antirrepetição
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `BL-C04`
+- **Tipo:** macrotarefa
+- **Fase:** BL-C
+- **Tarefa-mãe:** —
+- **Categoria:** Motor de blocos
+- **Prioridade:** P0
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 4
+- **Descrição:** Motor de blocos: Seleção determinística por semente, com conexões, ramificações e antirrepetição. Aceite mínimo: a mesma ficha e a mesma semente dão o mesmo texto, sementes diferentes dão textos diferentes e nenhum bloco se repete enquanto houver outro possível.
+- **Dependências:** `BL-C02` (concluída), `BL-C03` (concluída), `BL-B06` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-BL-C`
+- **Arquivos afetados:** `engine/src/blocos/estado.js`, `engine/src/blocos/motor.js`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] a mesma ficha e a mesma semente dão o mesmo texto, sementes diferentes dão textos diferentes e nenhum bloco se repete enquanto houver outro possível
+  - [x] Definição de concluído: teste positivo e negativo, nada mudado no escritor anterior, textos de controle do piloto inalterados
+- **Testes obrigatórios:**
+  - [x] `tests/bl/motor.test.js › BL-C04 a mesma ficha e a mesma semente dão o mesmo texto, sementes diferentes dão textos diferentes e nenhum bloco se repete enquanto houver outro possível`
+- **Riscos:**
+  - texto do bloco fora da faixa ou incoerente com o estado: validador, testes em massa e rastro
+- **Migração:** —
+- **Rollback:** reverter o commit; o motor de blocos é separado e o escritor anterior não depende dele
+- **Evidências:**
+  - [x] teste: `tests/bl/motor.test.js › BL-C04 a mesma ficha e a mesma semente dão o mesmo texto, sementes diferentes dão textos diferentes e nenhum bloco se repete enquanto houver outro possível` (2026-12-29)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - sorteio por semente entre os blocos que servem, sempre entre os menos usados; mesma ficha e semente, mesmo texto
+- **programa:** BL
+- **refPrompt:** C04
+- **origem:** pedido
+- **onda:** 5
+- **legado:** []
+
+### [x] BL-C05 · Faixa de palavras garantida depois de preencher as variáveis
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `BL-C05`
+- **Tipo:** macrotarefa
+- **Fase:** BL-C
+- **Tarefa-mãe:** —
+- **Categoria:** Motor de blocos
+- **Prioridade:** P0
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 4
+- **Descrição:** Motor de blocos: Faixa de palavras garantida depois de preencher as variáveis. Aceite mínimo: todo bloco do texto final fica entre o mínimo e o máximo de palavras dele, contados como o motor conta.
+- **Dependências:** `BL-C04` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-BL-C`, `REQ-BL-CR-02`
+- **Arquivos afetados:** `engine/src/blocos/estado.js`, `engine/src/blocos/motor.js`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] todo bloco do texto final fica entre o mínimo e o máximo de palavras dele, contados como o motor conta
+  - [x] Definição de concluído: teste positivo e negativo, nada mudado no escritor anterior, textos de controle do piloto inalterados
+- **Testes obrigatórios:**
+  - [x] `tests/bl/motor.test.js › BL-C05 todo bloco do texto final fica entre o mínimo e o máximo de palavras dele, contados como o motor conta`
+- **Riscos:**
+  - texto do bloco fora da faixa ou incoerente com o estado: validador, testes em massa e rastro
+- **Migração:** —
+- **Rollback:** reverter o commit; o motor de blocos é separado e o escritor anterior não depende dele
+- **Evidências:**
+  - [x] teste: `tests/bl/motor.test.js › BL-C05 todo bloco do texto final fica entre o mínimo e o máximo de palavras dele, contados como o motor conta` (2026-12-29)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - faixa conferida depois de preencher, com contarPalavrasCorpo (a regra do motor); bloco fora da faixa não entra
+- **programa:** BL
+- **refPrompt:** C05
+- **origem:** pedido
+- **onda:** 6
+- **legado:** []
+
+### [x] BL-C06 · Dramaturgia do motor anterior: cena e sequela alternadas, escalada de desfechos e decisão pelo deliberador
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `BL-C06`
+- **Tipo:** macrotarefa
+- **Fase:** BL-C
+- **Tarefa-mãe:** —
+- **Categoria:** Motor de blocos
+- **Prioridade:** P0
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 4
+- **Descrição:** Motor de blocos: Dramaturgia do motor anterior: cena e sequela alternadas, escalada de desfechos e decisão pelo deliberador. Aceite mínimo: a sequência passa pelo verificador de cena e sequela sem recusa, os desfechos seguem a escalada e cada decisão vem do deliberador com explicação.
+- **Dependências:** `BL-C04` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-BL-C`, `REQ-BL-CR-05`
+- **Arquivos afetados:** `engine/src/blocos/estado.js`, `engine/src/blocos/motor.js`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] a sequência passa pelo verificador de cena e sequela sem recusa, os desfechos seguem a escalada e cada decisão vem do deliberador com explicação
+  - [x] Definição de concluído: teste positivo e negativo, nada mudado no escritor anterior, textos de controle do piloto inalterados
+- **Testes obrigatórios:**
+  - [x] `tests/bl/motor.test.js › BL-C06 a sequência passa pelo verificador de cena e sequela sem recusa, os desfechos seguem a escalada e cada decisão vem do deliberador com explicação`
+- **Riscos:**
+  - texto do bloco fora da faixa ou incoerente com o estado: validador, testes em massa e rastro
+- **Migração:** —
+- **Rollback:** reverter o commit; o motor de blocos é separado e o escritor anterior não depende dele
+- **Evidências:**
+  - [x] teste: `tests/bl/motor.test.js › BL-C06 a sequência passa pelo verificador de cena e sequela sem recusa, os desfechos seguem a escalada e cada decisão vem do deliberador com explicação` (2026-12-29)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - escalada de dramaturgia.planejarEscalada (clímax pelo destino da ficha), ordem conferida por criarCenaESequela e decisão por deliberador.deliberar com explicação
+- **programa:** BL
+- **refPrompt:** C06
+- **origem:** pedido
+- **onda:** 6
+- **legado:** []
+
+### [x] BL-C07 · Rastro: por que cada bloco entrou e o que mudou no mundo
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `BL-C07`
+- **Tipo:** macrotarefa
+- **Fase:** BL-C
+- **Tarefa-mãe:** —
+- **Categoria:** Motor de blocos
+- **Prioridade:** P0
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 4
+- **Descrição:** Motor de blocos: Rastro: por que cada bloco entrou e o que mudou no mundo. Aceite mínimo: cada bloco do texto traz a função, as condições que o liberaram, os efeitos que aplicou e o bloco que o causou.
+- **Dependências:** `BL-C04` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-BL-C`, `REQ-BL-CR-04`
+- **Arquivos afetados:** `engine/src/blocos/estado.js`, `engine/src/blocos/motor.js`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] cada bloco do texto traz a função, as condições que o liberaram, os efeitos que aplicou e o bloco que o causou
+  - [x] Definição de concluído: teste positivo e negativo, nada mudado no escritor anterior, textos de controle do piloto inalterados
+- **Testes obrigatórios:**
+  - [x] `tests/bl/motor.test.js › BL-C07 cada bloco do texto traz a função, as condições que o liberaram, os efeitos que aplicou e o bloco que o causou`
+- **Riscos:**
+  - texto do bloco fora da faixa ou incoerente com o estado: validador, testes em massa e rastro
+- **Migração:** —
+- **Rollback:** reverter o commit; o motor de blocos é separado e o escritor anterior não depende dele
+- **Evidências:**
+  - [x] teste: `tests/bl/motor.test.js › BL-C07 cada bloco do texto traz a função, as condições que o liberaram, os efeitos que aplicou e o bloco que o causou` (2026-12-29)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - cada bloco do resultado traz função, condições com o valor na hora, efeitos aplicados, candidatos, uso anterior e a causa (sequência ou ramificação, com o bloco de origem)
+- **programa:** BL
+- **refPrompt:** C07
+- **origem:** pedido
+- **onda:** 6
+- **legado:** []
+
+
+## Fase BL-D
+
+**BL-D** — 4 de 4 tarefas concluídas.
+
+### [x] BL-D01 · API do motor de blocos no motor (index-mn.js), com a mesma ficha do Escrever a história
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `BL-D01`
+- **Tipo:** macrotarefa
+- **Fase:** BL-D
+- **Tarefa-mãe:** —
+- **Categoria:** Integração na aplicação
+- **Prioridade:** P0
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 3
+- **Descrição:** Integração na aplicação: API do motor de blocos no motor (index-mn.js), com a mesma ficha do Escrever a história. Aceite mínimo: escreverComBlocos sai do pacote do motor e escreve a partir da ficha do site sem tocar no escritor anterior.
+- **Dependências:** `BL-C05` (concluída), `BL-C06` (concluída), `BL-C07` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-BL-D`, `REQ-BL-CR-05`
+- **Arquivos afetados:** `engine/src/index-mn.js`, `site/index.template.html`, `tools/blocos`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] escreverComBlocos sai do pacote do motor e escreve a partir da ficha do site sem tocar no escritor anterior
+  - [x] Definição de concluído: teste positivo e negativo, nada mudado no escritor anterior, textos de controle do piloto inalterados
+- **Testes obrigatórios:**
+  - [x] `tests/bl/integracao.test.js › BL-D01 escreverComBlocos sai do pacote do motor e escreve a partir da ficha do site sem tocar no escritor anterior`
+- **Riscos:**
+  - pode mexer no site: o teste do site precisa continuar idêntico
+- **Migração:** —
+- **Rollback:** reverter o commit; o motor de blocos é separado e o escritor anterior não depende dele
+- **Evidências:**
+  - [x] teste: `tests/bl/integracao.test.js › BL-D01 escreverComBlocos sai do pacote do motor e escreve a partir da ficha do site sem tocar no escritor anterior` (2026-12-29)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - escreverComBlocos, medirBloco, importarBlocos e o resto exportados em index-mn.js; o escritor anterior dá o mesmo hash da v5.97.0 (3a3849aaf92b)
+- **programa:** BL
+- **refPrompt:** D01
+- **origem:** pedido
+- **onda:** 7
+- **legado:** []
+
+### [x] BL-D02 · Painel na Mesa do narrador: escrever com blocos e ver cada bloco com o rastro
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `BL-D02`
+- **Tipo:** macrotarefa
+- **Fase:** BL-D
+- **Tarefa-mãe:** —
+- **Categoria:** Integração na aplicação
+- **Prioridade:** P1
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 3
+- **Descrição:** Integração na aplicação: Painel na Mesa do narrador: escrever com blocos e ver cada bloco com o rastro. Aceite mínimo: o site tem o botão de escrever com blocos, mostra os blocos com função e palavras e o teste do site continua idêntico.
+- **Dependências:** `BL-D01` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-BL-D`, `REQ-BL-CR-05`
+- **Arquivos afetados:** `engine/src/index-mn.js`, `site/index.template.html`, `tools/blocos`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] o site tem o botão de escrever com blocos, mostra os blocos com função e palavras e o teste do site continua idêntico
+  - [x] Definição de concluído: teste positivo e negativo, nada mudado no escritor anterior, textos de controle do piloto inalterados
+- **Testes obrigatórios:**
+  - [x] `tests/bl/integracao.test.js › BL-D02 o site tem o botão de escrever com blocos, mostra os blocos com função e palavras e o teste do site continua idêntico`
+- **Riscos:**
+  - pode mexer no site: o teste do site precisa continuar idêntico
+- **Migração:** —
+- **Rollback:** reverter o commit; o motor de blocos é separado e o escritor anterior não depende dele
+- **Evidências:**
+  - [x] teste: `tests/bl/integracao.test.js › BL-D02 o site tem o botão de escrever com blocos, mostra os blocos com função e palavras e o teste do site continua idêntico` (2026-12-29)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - seção Motor de blocos no site, com a ficha de Escrever a história, rastro opcional por bloco; testar-site com 3 IDÊNTICA e o painel conferido no Chrome (tools/blocos/testar-painel.mjs)
+- **programa:** BL
+- **refPrompt:** D02
+- **origem:** pedido
+- **onda:** 8
+- **legado:** []
+
+### [x] BL-D03 · Formato de troca para o Claude criar blocos novos: instruções e importador que valida
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `BL-D03`
+- **Tipo:** macrotarefa
+- **Fase:** BL-D
+- **Tarefa-mãe:** —
+- **Categoria:** Integração na aplicação
+- **Prioridade:** P1
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 3
+- **Descrição:** Integração na aplicação: Formato de troca para o Claude criar blocos novos: instruções e importador que valida. Aceite mínimo: as instruções saem dos dados do esquema e o importador aceita bloco válido e recusa bloco fora das regras, com o motivo.
+- **Dependências:** `BL-A01` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-BL-D`, `REQ-BL-CR-03`
+- **Arquivos afetados:** `engine/src/index-mn.js`, `site/index.template.html`, `tools/blocos`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] as instruções saem dos dados do esquema e o importador aceita bloco válido e recusa bloco fora das regras, com o motivo
+  - [x] Definição de concluído: teste positivo e negativo, nada mudado no escritor anterior, textos de controle do piloto inalterados
+- **Testes obrigatórios:**
+  - [x] `tests/bl/integracao.test.js › BL-D03 as instruções saem dos dados do esquema e o importador aceita bloco válido e recusa bloco fora das regras, com o motivo`
+- **Riscos:**
+  - pode mexer no site: o teste do site precisa continuar idêntico
+- **Migração:** —
+- **Rollback:** reverter o commit; o motor de blocos é separado e o escritor anterior não depende dele
+- **Evidências:**
+  - [x] teste: `tests/bl/integracao.test.js › BL-D03 as instruções saem dos dados do esquema e o importador aceita bloco válido e recusa bloco fora das regras, com o motivo` (2026-12-29)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - engine/src/blocos/troca.js: instrucoesParaClaude sai do esquema; importarBlocos confere contrato, id e faixa com os elencos de medida e diz o motivo da recusa
+- **programa:** BL
+- **refPrompt:** D03
+- **origem:** pedido
+- **onda:** 2
+- **legado:** []
+
+### [x] BL-D04 · Ferramenta de linha de comando e relatório da biblioteca
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `BL-D04`
+- **Tipo:** macrotarefa
+- **Fase:** BL-D
+- **Tarefa-mãe:** —
+- **Categoria:** Integração na aplicação
+- **Prioridade:** P1
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 3
+- **Descrição:** Integração na aplicação: Ferramenta de linha de comando e relatório da biblioteca. Aceite mínimo: o relatório lista cada função com os blocos, as faixas de palavras medidas e as conexões, gerado pelos dados.
+- **Dependências:** `BL-B06` (concluída), `BL-C05` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-BL-D`
+- **Arquivos afetados:** `engine/src/index-mn.js`, `site/index.template.html`, `tools/blocos`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] o relatório lista cada função com os blocos, as faixas de palavras medidas e as conexões, gerado pelos dados
+  - [x] Definição de concluído: teste positivo e negativo, nada mudado no escritor anterior, textos de controle do piloto inalterados
+- **Testes obrigatórios:**
+  - [x] `tests/bl/integracao.test.js › BL-D04 o relatório lista cada função com os blocos, as faixas de palavras medidas e as conexões, gerado pelos dados`
+- **Riscos:**
+  - pode mexer no site: o teste do site precisa continuar idêntico
+- **Migração:** —
+- **Rollback:** reverter o commit; o motor de blocos é separado e o escritor anterior não depende dele
+- **Evidências:**
+  - [x] teste: `tests/bl/integracao.test.js › BL-D04 o relatório lista cada função com os blocos, as faixas de palavras medidas e as conexões, gerado pelos dados` (2026-12-29)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - tools/blocos/relatorio-blocos.mjs gera BIBLIOTECA_BLOCOS.md (função, blocos, faixa medida, papéis, condições, efeitos, ramificações, conexões); tools/blocos/escrever.mjs escreve pela linha de comando
+- **programa:** BL
+- **refPrompt:** D04
+- **origem:** pedido
+- **onda:** 7
+- **legado:** []
+
+
+## Fase BL-E
+
+**BL-E** — 4 de 4 tarefas concluídas.
+
+### [x] BL-E01 · Faixa de palavras em massa: muitas sementes e elencos variados
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `BL-E01`
+- **Tipo:** macrotarefa
+- **Fase:** BL-E
+- **Tarefa-mãe:** —
+- **Categoria:** Verificação e entrega
+- **Prioridade:** P0
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 3
+- **Descrição:** Verificação e entrega: Faixa de palavras em massa: muitas sementes e elencos variados. Aceite mínimo: em 200 sementes com elencos de nomes curtos e longos, masculinos e femininos, nenhum bloco sai da faixa e nenhuma variável fica sem preencher.
+- **Dependências:** `BL-D01` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-BL-E`, `REQ-BL-CR-02`
+- **Arquivos afetados:** `tests/bl`, `docs`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] em 200 sementes com elencos de nomes curtos e longos, masculinos e femininos, nenhum bloco sai da faixa e nenhuma variável fica sem preencher
+  - [x] Definição de concluído: teste positivo e negativo, nada mudado no escritor anterior, textos de controle do piloto inalterados
+- **Testes obrigatórios:**
+  - [x] `tests/bl/verificacao.test.js › BL-E01 em 200 sementes com elencos de nomes curtos e longos, masculinos e femininos, nenhum bloco sai da faixa e nenhuma variável fica sem preencher`
+- **Riscos:**
+  - texto do bloco fora da faixa ou incoerente com o estado: validador, testes em massa e rastro
+- **Migração:** —
+- **Rollback:** reverter o commit; o motor de blocos é separado e o escritor anterior não depende dele
+- **Evidências:**
+  - [x] teste: `tests/bl/verificacao.test.js › BL-E01 em 200 sementes com elencos de nomes curtos e longos, masculinos e femininos, nenhum bloco sai da faixa e nenhuma variável fica sem preencher` (2026-12-29)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - 200 sementes, seis elencos (nomes de 3 letras a 4 palavras, só mulheres, só homens, misto), 3 a 12 cenas: nenhum bloco fora da faixa, nenhuma variável sem preencher
+- **programa:** BL
+- **refPrompt:** E01
+- **origem:** pedido
+- **onda:** 8
+- **legado:** []
+
+### [x] BL-E02 · Coerência: mortos não agem, condições valem na hora do bloco e o gênero concorda
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `BL-E02`
+- **Tipo:** macrotarefa
+- **Fase:** BL-E
+- **Tarefa-mãe:** —
+- **Categoria:** Verificação e entrega
+- **Prioridade:** P0
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 3
+- **Descrição:** Verificação e entrega: Coerência: mortos não agem, condições valem na hora do bloco e o gênero concorda. Aceite mínimo: em 200 sementes nenhuma condição falsa, nenhum morto agindo, nenhum efeito sem registro e nenhuma concordância errada de pronome.
+- **Dependências:** `BL-D01` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-BL-E`, `REQ-BL-CR-04`
+- **Arquivos afetados:** `tests/bl`, `docs`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] em 200 sementes nenhuma condição falsa, nenhum morto agindo, nenhum efeito sem registro e nenhuma concordância errada de pronome
+  - [x] Definição de concluído: teste positivo e negativo, nada mudado no escritor anterior, textos de controle do piloto inalterados
+- **Testes obrigatórios:**
+  - [x] `tests/bl/verificacao.test.js › BL-E02 em 200 sementes nenhuma condição falsa, nenhum morto agindo, nenhum efeito sem registro e nenhuma concordância errada de pronome`
+- **Riscos:**
+  - texto do bloco fora da faixa ou incoerente com o estado: validador, testes em massa e rastro
+- **Migração:** —
+- **Rollback:** reverter o commit; o motor de blocos é separado e o escritor anterior não depende dele
+- **Evidências:**
+  - [x] teste: `tests/bl/verificacao.test.js › BL-E02 em 200 sementes nenhuma condição falsa, nenhum morto agindo, nenhum efeito sem registro e nenhuma concordância errada de pronome` (2026-12-29)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - 200 sementes: condições todas verdadeiras na hora, nenhum morto agindo, mortes e fatos do estado final batem com os efeitos registrados, nenhuma forma do outro gênero em elencos de um gênero só
+- **programa:** BL
+- **refPrompt:** E02
+- **origem:** pedido
+- **onda:** 8
+- **legado:** []
+
+### [x] BL-E03 · Qualidade medida com as réguas do motor e comparação honesta com o escritor anterior
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `BL-E03`
+- **Tipo:** macrotarefa
+- **Fase:** BL-E
+- **Tarefa-mãe:** —
+- **Categoria:** Verificação e entrega
+- **Prioridade:** P0
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 3
+- **Descrição:** Verificação e entrega: Qualidade medida com as réguas do motor e comparação honesta com o escritor anterior. Aceite mínimo: relatório com as medidas dos dois escritores na mesma ficha, dito o que melhora e o que piora.
+- **Dependências:** `BL-D01` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-BL-E`
+- **Arquivos afetados:** `tests/bl`, `docs`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] relatório com as medidas dos dois escritores na mesma ficha, dito o que melhora e o que piora
+  - [x] Definição de concluído: teste positivo e negativo, nada mudado no escritor anterior, textos de controle do piloto inalterados
+- **Testes obrigatórios:**
+  - [x] `tests/bl/verificacao.test.js › BL-E03 relatório com as medidas dos dois escritores na mesma ficha, dito o que melhora e o que piora`
+- **Riscos:**
+  - texto do bloco fora da faixa ou incoerente com o estado: validador, testes em massa e rastro
+- **Migração:** —
+- **Rollback:** reverter o commit; o motor de blocos é separado e o escritor anterior não depende dele
+- **Evidências:**
+  - [x] teste: `tests/bl/verificacao.test.js › BL-E03 relatório com as medidas dos dois escritores na mesma ficha, dito o que melhora e o que piora` (2026-12-29)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - COMPARACAO_BLOCOS.md: nota 84,8 (blocos) × 52,6 (anterior); piora o reuso de parágrafos entre histórias (37% × 0%); ressalva de tamanho (cerca de 4.000 × 190 palavras)
+- **programa:** BL
+- **refPrompt:** E03
+- **origem:** pedido
+- **onda:** 8
+- **legado:** []
+
+### [x] BL-E04 · Entrega: textos de controle do piloto, manual do autor de blocos, relatório final e suíte
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `BL-E04`
+- **Tipo:** macrotarefa
+- **Fase:** BL-E
+- **Tarefa-mãe:** —
+- **Categoria:** Verificação e entrega
+- **Prioridade:** P0
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 3
+- **Descrição:** Verificação e entrega: Entrega: textos de controle do piloto, manual do autor de blocos, relatório final e suíte. Aceite mínimo: os textos de controle do piloto continuam iguais, o manual e o relatório saem dos dados e as tarefas do programa estão concluídas.
+- **Dependências:** `BL-D02` (concluída), `BL-D03` (concluída), `BL-D04` (concluída), `BL-E01` (concluída), `BL-E02` (concluída), `BL-E03` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-BL-E`
+- **Arquivos afetados:** `tests/bl`, `docs`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] os textos de controle do piloto continuam iguais, o manual e o relatório saem dos dados e as tarefas do programa estão concluídas
+  - [x] Definição de concluído: teste positivo e negativo, nada mudado no escritor anterior, textos de controle do piloto inalterados
+- **Testes obrigatórios:**
+  - [x] `tests/bl/verificacao.test.js › BL-E04 os textos de controle do piloto continuam iguais, o manual e o relatório saem dos dados e as tarefas do programa estão concluídas`
+- **Riscos:**
+  - texto do bloco fora da faixa ou incoerente com o estado: validador, testes em massa e rastro
+- **Migração:** —
+- **Rollback:** reverter o commit; o motor de blocos é separado e o escritor anterior não depende dele
+- **Evidências:**
+  - [x] teste: `tests/bl/verificacao.test.js › BL-E04 os textos de controle do piloto continuam iguais, o manual e o relatório saem dos dados e as tarefas do programa estão concluídas` (2026-12-29)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - pilotos iguais (jujutsu 7e9a7f316c27, ilhas-de-sal 6e65cb8ef11e), MANUAL_AUTOR_BLOCOS.md e RELATORIO_FINAL_BL.md gerados pelos dados, 24 de 24 tarefas
+- **programa:** BL
+- **refPrompt:** E04
+- **origem:** pedido
+- **onda:** 9
+- **legado:** []
+
 
 ## Fase CA-A
 
@@ -36953,7 +37847,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **programa:** V6
 
 
-# Requisitos (290)
+# Requisitos (300)
 
 Um requisito está satisfeito quando todas as tarefas que o cobrem estão concluídas.
 
@@ -37537,6 +38431,26 @@ Um requisito está satisfeito quando todas as tarefas que o cobrem estão conclu
   - tarefas: `CE-M01` ✓, `CE-M02` ✓, `CE-F01` ✓
 - [x] **REQ-CE-CR-04** (pedido do dono 2026-12-28 21:33 · critérios) Toda afirmação com fonte, auditada por revisores separados; nada sexualizado nas obras ecchi — obrigatório
   - tarefas: `CE-H01` ✓, `CE-H05` ✓
+- [x] **REQ-BL-A** (pedido do dono 2026-12-29 · A) Contrato do bloco (P0) — obrigatório
+  - tarefas: `BL-A01` ✓, `BL-A02` ✓, `BL-A03` ✓
+- [x] **REQ-BL-B** (pedido do dono 2026-12-29 · B) Biblioteca de blocos escrita pelo Claude (P0) — obrigatório
+  - tarefas: `BL-B01` ✓, `BL-B02` ✓, `BL-B03` ✓, `BL-B04` ✓, `BL-B05` ✓, `BL-B06` ✓
+- [x] **REQ-BL-C** (pedido do dono 2026-12-29 · C) Motor de blocos (P0) — obrigatório
+  - tarefas: `BL-C01` ✓, `BL-C02` ✓, `BL-C03` ✓, `BL-C04` ✓, `BL-C05` ✓, `BL-C06` ✓, `BL-C07` ✓
+- [x] **REQ-BL-D** (pedido do dono 2026-12-29 · D) Integração na aplicação (P1) — obrigatório
+  - tarefas: `BL-D01` ✓, `BL-D02` ✓, `BL-D03` ✓, `BL-D04` ✓
+- [x] **REQ-BL-E** (pedido do dono 2026-12-29 · E) Verificação e entrega (P0) — obrigatório
+  - tarefas: `BL-E01` ✓, `BL-E02` ✓, `BL-E03` ✓, `BL-E04` ✓
+- [x] **REQ-BL-CR-01** (pedido do dono 2026-12-29 · critérios) Blocos de texto com função, como templates com variáveis que mudam com a situação — obrigatório
+  - tarefas: `BL-A01` ✓, `BL-A02` ✓, `BL-A03` ✓
+- [x] **REQ-BL-CR-02** (pedido do dono 2026-12-29 · critérios) Cada bloco com mínimo e máximo de palavras (por exemplo, de 70 a 150) — obrigatório
+  - tarefas: `BL-C05` ✓, `BL-E01` ✓
+- [x] **REQ-BL-CR-03** (pedido do dono 2026-12-29 · critérios) Blocos, ramificações, conexões e vinculações escritos pelo Claude — obrigatório
+  - tarefas: `BL-B01` ✓, `BL-B02` ✓, `BL-B03` ✓, `BL-B04` ✓, `BL-B05` ✓, `BL-B06` ✓, `BL-D03` ✓
+- [x] **REQ-BL-CR-04** (pedido do dono 2026-12-29 · critérios) Efeito e consequência: o que um bloco faz muda os blocos seguintes — obrigatório
+  - tarefas: `BL-C02` ✓, `BL-C07` ✓, `BL-E02` ✓
+- [x] **REQ-BL-CR-05** (pedido do dono 2026-12-29 · critérios) Outro tipo de motor, integrado na aplicação, com os recursos do motor anterior — obrigatório
+  - tarefas: `BL-C06` ✓, `BL-D01` ✓, `BL-D02` ✓
 
 # Invariantes do sistema
 
@@ -40408,6 +41322,54 @@ Um requisito está satisfeito quando todas as tarefas que o cobrem estão conclu
   - seção 15 do manual (obras ecchi, exclusões e mídia curta) e exemplos/canone/manual-autor-ce.mjs, que roda em Nanoha e leva a viajante a Love Hina
 - [x] `CE-H05` Encerrar o programa CE: IDs, dependências e evidências reconciliados, nenhuma afirmação sem fonte
   - teste de encerramento confere as 85 tarefas do programa concluídas
+- [x] `BL-A01` Esquema do bloco e validador: função, faixa de palavras, papéis, condições, efeitos, ramificações, conexões, vinculações e texto
+  - engine/src/blocos/esquema.js: contrato do bloco (função, faixa, papéis, condições, efeitos, ramificações, conexões, vinculações, texto) e validarBloco/validarBiblioteca
+- [x] `BL-A02` Funções de bloco ligadas à cena e sequela, às viradas e às funções do narrador
+  - 23 funções em FUNCOES_BLOCO, cada uma com família, lugar na cena e sequela, função do narrador e o que pode vir depois; os quatro desfechos da escalada têm função própria
+- [x] `BL-A03` Linguagem de variáveis com concordância: nomes, pronomes, artigos e contrações de personagem, lugar e objeto
+  - engine/src/blocos/variaveis.js: {A}, {A.ele}, {A.dele}, {A.o}, {A.com}, {A:x|y}, {A&B:x|y}, {L.no}, {X.do} e valores da situação, com artigo e contrairPrep da morfologia; variável desconhecida lança erro
+- [x] `BL-B01` Blocos de moldura: abertura, apresentação, transição e fecho
+  - moldura: 4 aberturas (uma por tom), 5 apresentações (protagonista, antagonista, aliado, mentor), 5 transições e 3 fechos
+- [x] `BL-B02` Blocos de cena: objetivo, tentativa, obstáculo e confronto
+  - cena: 3 objetivos, 6 tentativas, 5 obstáculos, 4 confrontos e 3 clímax
+- [x] `BL-B03` Blocos de desfecho: sim, sim mas, não e não e pior
+  - desfecho: 5 sim (2 no clímax), 3 sim mas, 4 não e 4 não e pior (1 no clímax)
+- [x] `BL-B04` Blocos de sequela: reação, dilema e decisão
+  - sequela: 6 reações, 5 dilemas e 10 decisões (duas por opção do deliberador)
+- [x] `BL-B05` Blocos de virada e relação: revelação, acordo, traição, perda, reconciliação, crise, clímax e resolução
+  - viradas: 2 revelações, 2 acordos, 2 traições, 3 perdas, 2 reconciliações, 3 crises e 7 resoluções (por destino)
+- [x] `BL-B06` Ramificações, conexões e vinculações da biblioteca
+  - 96 blocos; validarBiblioteca sem erro: toda função tem bloco, tudo se alcança a partir da abertura e chega ao fecho; ramificações (revelação, traição, perda, acordo, reconciliação) e vínculos anterior.B
+- [x] `BL-C01` Estado do mundo dos blocos: personagens, relações, saberes, fatos, emoções, objeto e tensão, sem mutação
+  - engine/src/blocos/estado.js: criarEstadoBlocos lê a ficha do site; aplicarEfeitos devolve estado novo congelado e a lista do que mudou
+- [x] `BL-C02` Condições e efeitos: causa e consequência entre blocos
+  - condições avaliadas com os papéis vinculados; nos testes, toda traição vem depois da suspeita plantada e toda revelação do informante depois do segredo plantado
+- [x] `BL-C03` Vinculação de papéis a personagens, com continuidade de um bloco ao seguinte
+  - vinculacoes(): restrições de papel (foco, papel da ficha, morto), vínculo anterior.X e preferência por continuidade; morto não recebe papel de quem age
+- [x] `BL-C04` Seleção determinística por semente, com conexões, ramificações e antirrepetição
+  - sorteio por semente entre os blocos que servem, sempre entre os menos usados; mesma ficha e semente, mesmo texto
+- [x] `BL-C05` Faixa de palavras garantida depois de preencher as variáveis
+  - faixa conferida depois de preencher, com contarPalavrasCorpo (a regra do motor); bloco fora da faixa não entra
+- [x] `BL-C06` Dramaturgia do motor anterior: cena e sequela alternadas, escalada de desfechos e decisão pelo deliberador
+  - escalada de dramaturgia.planejarEscalada (clímax pelo destino da ficha), ordem conferida por criarCenaESequela e decisão por deliberador.deliberar com explicação
+- [x] `BL-C07` Rastro: por que cada bloco entrou e o que mudou no mundo
+  - cada bloco do resultado traz função, condições com o valor na hora, efeitos aplicados, candidatos, uso anterior e a causa (sequência ou ramificação, com o bloco de origem)
+- [x] `BL-D01` API do motor de blocos no motor (index-mn.js), com a mesma ficha do Escrever a história
+  - escreverComBlocos, medirBloco, importarBlocos e o resto exportados em index-mn.js; o escritor anterior dá o mesmo hash da v5.97.0 (3a3849aaf92b)
+- [x] `BL-D02` Painel na Mesa do narrador: escrever com blocos e ver cada bloco com o rastro
+  - seção Motor de blocos no site, com a ficha de Escrever a história, rastro opcional por bloco; testar-site com 3 IDÊNTICA e o painel conferido no Chrome (tools/blocos/testar-painel.mjs)
+- [x] `BL-D03` Formato de troca para o Claude criar blocos novos: instruções e importador que valida
+  - engine/src/blocos/troca.js: instrucoesParaClaude sai do esquema; importarBlocos confere contrato, id e faixa com os elencos de medida e diz o motivo da recusa
+- [x] `BL-D04` Ferramenta de linha de comando e relatório da biblioteca
+  - tools/blocos/relatorio-blocos.mjs gera BIBLIOTECA_BLOCOS.md (função, blocos, faixa medida, papéis, condições, efeitos, ramificações, conexões); tools/blocos/escrever.mjs escreve pela linha de comando
+- [x] `BL-E01` Faixa de palavras em massa: muitas sementes e elencos variados
+  - 200 sementes, seis elencos (nomes de 3 letras a 4 palavras, só mulheres, só homens, misto), 3 a 12 cenas: nenhum bloco fora da faixa, nenhuma variável sem preencher
+- [x] `BL-E02` Coerência: mortos não agem, condições valem na hora do bloco e o gênero concorda
+  - 200 sementes: condições todas verdadeiras na hora, nenhum morto agindo, mortes e fatos do estado final batem com os efeitos registrados, nenhuma forma do outro gênero em elencos de um gênero só
+- [x] `BL-E03` Qualidade medida com as réguas do motor e comparação honesta com o escritor anterior
+  - COMPARACAO_BLOCOS.md: nota 84,8 (blocos) × 52,6 (anterior); piora o reuso de parágrafos entre histórias (37% × 0%); ressalva de tamanho (cerca de 4.000 × 190 palavras)
+- [x] `BL-E04` Entrega: textos de controle do piloto, manual do autor de blocos, relatório final e suíte
+  - pilotos iguais (jujutsu 7e9a7f316c27, ilhas-de-sal 6e65cb8ef11e), MANUAL_AUTOR_BLOCOS.md e RELATORIO_FINAL_BL.md gerados pelos dados, 24 de 24 tarefas
 
 ## Conclusões com evidência, por data
 
@@ -41596,6 +42558,30 @@ Um requisito está satisfeito quando todas as tarefas que o cobrem estão conclu
 
 ### 2026-12-29
 
+- [x] `BL-A01` — teste: `tests/bl/contrato.test.js › BL-A01 o validador recusa bloco sem função, com faixa de palavras inválida, variável sem papel declarado, efeito ou condição de tipo desconhecido e conexão para função que não existe`
+- [x] `BL-A02` — teste: `tests/bl/contrato.test.js › BL-A02 cada função tem família, lugar na cena e sequela e função do narrador dominante, e cada desfecho da escalada do motor tem uma função de bloco`
+- [x] `BL-A03` — teste: `tests/bl/contrato.test.js › BL-A03 nome, pronomes, artigos e contrações saem certos no masculino e no feminino, e variável desconhecida é erro, nunca texto cru`
+- [x] `BL-B01` — teste: `tests/bl/biblioteca.test.js › BL-B01 todos os blocos das funções da família escritos para o motor, cada um dentro da própria faixa de palavras com qualquer elenco de teste, com condições, efeitos e conexões`
+- [x] `BL-B02` — teste: `tests/bl/biblioteca.test.js › BL-B02 todos os blocos das funções da família escritos para o motor, cada um dentro da própria faixa de palavras com qualquer elenco de teste, com condições, efeitos e conexões`
+- [x] `BL-B03` — teste: `tests/bl/biblioteca.test.js › BL-B03 todos os blocos das funções da família escritos para o motor, cada um dentro da própria faixa de palavras com qualquer elenco de teste, com condições, efeitos e conexões`
+- [x] `BL-B04` — teste: `tests/bl/biblioteca.test.js › BL-B04 todos os blocos das funções da família escritos para o motor, cada um dentro da própria faixa de palavras com qualquer elenco de teste, com condições, efeitos e conexões`
+- [x] `BL-B05` — teste: `tests/bl/biblioteca.test.js › BL-B05 todos os blocos das funções da família escritos para o motor, cada um dentro da própria faixa de palavras com qualquer elenco de teste, com condições, efeitos e conexões`
+- [x] `BL-B06` — teste: `tests/bl/biblioteca.test.js › BL-B06 toda função tem bloco, todo bloco é alcançável a partir da abertura e chega a um fecho, e toda ramificação aponta para uma função com bloco`
+- [x] `BL-C01` — teste: `tests/bl/motor.test.js › BL-C01 o estado sai da mesma ficha do Escrever a história e cada passo devolve um estado novo sem mudar o anterior`
+- [x] `BL-C02` — teste: `tests/bl/motor.test.js › BL-C02 um bloco só entra com as condições verdadeiras no estado, e os efeitos dele mudam o estado que decide os blocos seguintes`
+- [x] `BL-C03` — teste: `tests/bl/motor.test.js › BL-C03 os papéis respeitam as restrições do bloco, o vínculo com o bloco anterior é mantido e morto nunca recebe papel de quem age`
+- [x] `BL-C04` — teste: `tests/bl/motor.test.js › BL-C04 a mesma ficha e a mesma semente dão o mesmo texto, sementes diferentes dão textos diferentes e nenhum bloco se repete enquanto houver outro possível`
+- [x] `BL-C05` — teste: `tests/bl/motor.test.js › BL-C05 todo bloco do texto final fica entre o mínimo e o máximo de palavras dele, contados como o motor conta`
+- [x] `BL-C06` — teste: `tests/bl/motor.test.js › BL-C06 a sequência passa pelo verificador de cena e sequela sem recusa, os desfechos seguem a escalada e cada decisão vem do deliberador com explicação`
+- [x] `BL-C07` — teste: `tests/bl/motor.test.js › BL-C07 cada bloco do texto traz a função, as condições que o liberaram, os efeitos que aplicou e o bloco que o causou`
+- [x] `BL-D01` — teste: `tests/bl/integracao.test.js › BL-D01 escreverComBlocos sai do pacote do motor e escreve a partir da ficha do site sem tocar no escritor anterior`
+- [x] `BL-D02` — teste: `tests/bl/integracao.test.js › BL-D02 o site tem o botão de escrever com blocos, mostra os blocos com função e palavras e o teste do site continua idêntico`
+- [x] `BL-D03` — teste: `tests/bl/integracao.test.js › BL-D03 as instruções saem dos dados do esquema e o importador aceita bloco válido e recusa bloco fora das regras, com o motivo`
+- [x] `BL-D04` — teste: `tests/bl/integracao.test.js › BL-D04 o relatório lista cada função com os blocos, as faixas de palavras medidas e as conexões, gerado pelos dados`
+- [x] `BL-E01` — teste: `tests/bl/verificacao.test.js › BL-E01 em 200 sementes com elencos de nomes curtos e longos, masculinos e femininos, nenhum bloco sai da faixa e nenhuma variável fica sem preencher`
+- [x] `BL-E02` — teste: `tests/bl/verificacao.test.js › BL-E02 em 200 sementes nenhuma condição falsa, nenhum morto agindo, nenhum efeito sem registro e nenhuma concordância errada de pronome`
+- [x] `BL-E03` — teste: `tests/bl/verificacao.test.js › BL-E03 relatório com as medidas dos dois escritores na mesma ficha, dito o que melhora e o que piora`
+- [x] `BL-E04` — teste: `tests/bl/verificacao.test.js › BL-E04 os textos de controle do piloto continuam iguais, o manual e o relatório saem dos dados e as tarefas do programa estão concluídas`
 - [x] `CE-A01` — teste: `tests/ce/fase-a.test.js › CE-A01 relatório de triagem gerado pelos dados, cobrindo as 46 entradas sem faltar nenhuma`
 - [x] `CE-D01` — teste: `tests/ce/franquias-nucleo.test.js › CE-D01 cosmologia e origem; linha do tempo com todos os arcos; o elenco mínimo da fonte do grafo com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo`
 - [x] `CE-D02` — teste: `tests/ce/franquias-nucleo.test.js › CE-D02 cosmologia e origem; linha do tempo com todos os arcos; o elenco mínimo da fonte do grafo com afiliação, poderes e estado por arco; regras do mundo completas; lugares, organizações, glossário, gatilhos G3/G4 e modos de entrada, tudo com fonte; nível A completo`

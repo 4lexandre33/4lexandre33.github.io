@@ -1,9 +1,9 @@
 {
- "gerado": "2026-12-28T20:35:29.323Z",
+ "gerado": "2026-12-29T17:34:58.242Z",
  "totais": {
-  "modulos": 280,
-  "linhas": 33898,
-  "kb": 3290,
+  "modulos": 291,
+  "linhas": 34996,
+  "kb": 3416,
   "obraKB": 10.3,
   "naGeracao": 111,
   "foraDaGeracao": [
@@ -21,6 +21,17 @@
    "benchmark-agencia.js",
    "benchmark-literario.js",
    "biblioteca.js",
+   "blocos/biblioteca-cena.js",
+   "blocos/biblioteca-desfecho.js",
+   "blocos/biblioteca-moldura.js",
+   "blocos/biblioteca-sequela.js",
+   "blocos/biblioteca-viradas.js",
+   "blocos/biblioteca.js",
+   "blocos/esquema.js",
+   "blocos/estado.js",
+   "blocos/motor.js",
+   "blocos/troca.js",
+   "blocos/variaveis.js",
    "busca-hibrida.js",
    "cadeia-causal.js",
    "calibracao-humana.js",
@@ -644,6 +655,181 @@
     "index.js"
    ],
    "responsabilidade": "L1–L9 · Biblioteca de palavras por função e subtipo.",
+   "mencoesTeste": 0,
+   "naGeracao": false,
+   "exposto": true
+  },
+  "blocos/biblioteca-cena.js": {
+   "linhas": 93,
+   "kb": 15.2,
+   "exportacoes": 1,
+   "imports": [],
+   "importadoPor": [
+    "blocos/biblioteca.js"
+   ],
+   "responsabilidade": "Motor de blocos — BL-B02: blocos de cena (objetivo, tentativa, obstáculo, confronto e clímax), escritos para o motor.",
+   "mencoesTeste": 0,
+   "naGeracao": false,
+   "exposto": true
+  },
+  "blocos/biblioteca-desfecho.js": {
+   "linhas": 78,
+   "kb": 13.1,
+   "exportacoes": 1,
+   "imports": [],
+   "importadoPor": [
+    "blocos/biblioteca.js"
+   ],
+   "responsabilidade": "Motor de blocos — BL-B03: blocos de desfecho (sim; sim, mas; não; não, e pior), escritos para o motor.",
+   "mencoesTeste": 0,
+   "naGeracao": false,
+   "exposto": true
+  },
+  "blocos/biblioteca-moldura.js": {
+   "linhas": 74,
+   "kb": 12.3,
+   "exportacoes": 1,
+   "imports": [],
+   "importadoPor": [
+    "blocos/biblioteca.js"
+   ],
+   "responsabilidade": "Motor de blocos — BL-B01: blocos de moldura (abertura, apresentação, transição e fecho), escritos para o motor.",
+   "mencoesTeste": 0,
+   "naGeracao": false,
+   "exposto": true
+  },
+  "blocos/biblioteca-sequela.js": {
+   "linhas": 94,
+   "kb": 15.6,
+   "exportacoes": 1,
+   "imports": [],
+   "importadoPor": [
+    "blocos/biblioteca.js"
+   ],
+   "responsabilidade": "Motor de blocos — BL-B04: blocos de sequela (reação, dilema e decisão), escritos para o motor.",
+   "mencoesTeste": 0,
+   "naGeracao": false,
+   "exposto": true
+  },
+  "blocos/biblioteca-viradas.js": {
+   "linhas": 103,
+   "kb": 17.5,
+   "exportacoes": 1,
+   "imports": [],
+   "importadoPor": [
+    "blocos/biblioteca.js"
+   ],
+   "responsabilidade": "Motor de blocos — BL-B05: blocos de virada e relação (revelação, acordo, traição, perda, reconciliação, crise e resolução), escritos para o motor.",
+   "mencoesTeste": 0,
+   "naGeracao": false,
+   "exposto": true
+  },
+  "blocos/biblioteca.js": {
+   "linhas": 9,
+   "kb": 0.7,
+   "exportacoes": 2,
+   "imports": [
+    "blocos/biblioteca-moldura.js",
+    "blocos/biblioteca-cena.js",
+    "blocos/biblioteca-desfecho.js",
+    "blocos/biblioteca-sequela.js",
+    "blocos/biblioteca-viradas.js"
+   ],
+   "importadoPor": [
+    "blocos/motor.js",
+    "blocos/troca.js",
+    "index-mn.js"
+   ],
+   "responsabilidade": "Motor de blocos — BL-B06: a biblioteca inteira, escrita pelo Claude para o motor (ramificações, conexões e vinculações nos próprios blocos).",
+   "mencoesTeste": 0,
+   "naGeracao": false,
+   "exposto": true
+  },
+  "blocos/esquema.js": {
+   "linhas": 169,
+   "kb": 15.4,
+   "exportacoes": 21,
+   "imports": [],
+   "importadoPor": [
+    "blocos/motor.js",
+    "blocos/troca.js",
+    "index-mn.js"
+   ],
+   "responsabilidade": "Motor de blocos — BL-A01, BL-A02: o contrato do bloco.",
+   "mencoesTeste": 1,
+   "naGeracao": false,
+   "exposto": true
+  },
+  "blocos/estado.js": {
+   "linhas": 118,
+   "kb": 8,
+   "exportacoes": 7,
+   "imports": [
+    "blocos/lexico-grande.js"
+   ],
+   "importadoPor": [
+    "blocos/motor.js",
+    "index-mn.js"
+   ],
+   "responsabilidade": "Motor de blocos — BL-C01, BL-C02: o estado do mundo e a causa e consequência entre blocos.",
+   "mencoesTeste": 0,
+   "naGeracao": false,
+   "exposto": true
+  },
+  "blocos/motor.js": {
+   "linhas": 215,
+   "kb": 17.5,
+   "exportacoes": 5,
+   "imports": [
+    "blocos/esquema.js",
+    "blocos/variaveis.js",
+    "blocos/estado.js",
+    "blocos/biblioteca.js",
+    "blocos/dramaturgia.js",
+    "blocos/deliberador.js",
+    "blocos/contagem.js",
+    "blocos/morfologia.js"
+   ],
+   "importadoPor": [
+    "blocos/troca.js",
+    "index-mn.js"
+   ],
+   "responsabilidade": "Motor de blocos — BL-C03 a BL-C07: vinculação, seleção, faixa de palavras, dramaturgia e rastro.",
+   "mencoesTeste": 0,
+   "naGeracao": false,
+   "exposto": true
+  },
+  "blocos/troca.js": {
+   "linhas": 63,
+   "kb": 5.4,
+   "exportacoes": 3,
+   "imports": [
+    "blocos/esquema.js",
+    "blocos/variaveis.js",
+    "blocos/motor.js",
+    "blocos/biblioteca.js"
+   ],
+   "importadoPor": [
+    "index-mn.js"
+   ],
+   "responsabilidade": "Motor de blocos — BL-D03: formato de troca para o Claude criar blocos novos.",
+   "mencoesTeste": 0,
+   "naGeracao": false,
+   "exposto": true
+  },
+  "blocos/variaveis.js": {
+   "linhas": 76,
+   "kb": 4.5,
+   "exportacoes": 7,
+   "imports": [
+    "blocos/morfologia.js"
+   ],
+   "importadoPor": [
+    "blocos/motor.js",
+    "blocos/troca.js",
+    "index-mn.js"
+   ],
+   "responsabilidade": "Motor de blocos — BL-A03: a linguagem de variáveis dos blocos, com concordância.",
    "mencoesTeste": 0,
    "naGeracao": false,
    "exposto": true
@@ -2473,8 +2659,8 @@
    "exposto": true
   },
   "index-mn.js": {
-   "linhas": 90,
-   "kb": 8.5,
+   "linhas": 96,
+   "kb": 9.3,
    "exportacoes": 0,
    "imports": [
     "contratos-mn.js",
@@ -2564,7 +2750,13 @@
     "canone-base.js",
     "canone-compilar.js",
     "canone-crossover.js",
-    "gatilhos-diario.js"
+    "gatilhos-diario.js",
+    "blocos/esquema.js",
+    "blocos/variaveis.js",
+    "blocos/estado.js",
+    "blocos/biblioteca.js",
+    "blocos/motor.js",
+    "blocos/troca.js"
    ],
    "importadoPor": [
     "index.js"

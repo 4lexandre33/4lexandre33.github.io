@@ -3348,6 +3348,128 @@
     "CE-H05"
    ],
    "obrigatorio": true
+  },
+  {
+   "id": "REQ-BL-A",
+   "origem": "pedido do dono 2026-12-29 · A",
+   "titulo": "Contrato do bloco (P0)",
+   "tarefas": [
+    "BL-A01",
+    "BL-A02",
+    "BL-A03"
+   ],
+   "obrigatorio": true
+  },
+  {
+   "id": "REQ-BL-B",
+   "origem": "pedido do dono 2026-12-29 · B",
+   "titulo": "Biblioteca de blocos escrita pelo Claude (P0)",
+   "tarefas": [
+    "BL-B01",
+    "BL-B02",
+    "BL-B03",
+    "BL-B04",
+    "BL-B05",
+    "BL-B06"
+   ],
+   "obrigatorio": true
+  },
+  {
+   "id": "REQ-BL-C",
+   "origem": "pedido do dono 2026-12-29 · C",
+   "titulo": "Motor de blocos (P0)",
+   "tarefas": [
+    "BL-C01",
+    "BL-C02",
+    "BL-C03",
+    "BL-C04",
+    "BL-C05",
+    "BL-C06",
+    "BL-C07"
+   ],
+   "obrigatorio": true
+  },
+  {
+   "id": "REQ-BL-D",
+   "origem": "pedido do dono 2026-12-29 · D",
+   "titulo": "Integração na aplicação (P1)",
+   "tarefas": [
+    "BL-D01",
+    "BL-D02",
+    "BL-D03",
+    "BL-D04"
+   ],
+   "obrigatorio": true
+  },
+  {
+   "id": "REQ-BL-E",
+   "origem": "pedido do dono 2026-12-29 · E",
+   "titulo": "Verificação e entrega (P0)",
+   "tarefas": [
+    "BL-E01",
+    "BL-E02",
+    "BL-E03",
+    "BL-E04"
+   ],
+   "obrigatorio": true
+  },
+  {
+   "id": "REQ-BL-CR-01",
+   "origem": "pedido do dono 2026-12-29 · critérios",
+   "titulo": "Blocos de texto com função, como templates com variáveis que mudam com a situação",
+   "tarefas": [
+    "BL-A01",
+    "BL-A02",
+    "BL-A03"
+   ],
+   "obrigatorio": true
+  },
+  {
+   "id": "REQ-BL-CR-02",
+   "origem": "pedido do dono 2026-12-29 · critérios",
+   "titulo": "Cada bloco com mínimo e máximo de palavras (por exemplo, de 70 a 150)",
+   "tarefas": [
+    "BL-C05",
+    "BL-E01"
+   ],
+   "obrigatorio": true
+  },
+  {
+   "id": "REQ-BL-CR-03",
+   "origem": "pedido do dono 2026-12-29 · critérios",
+   "titulo": "Blocos, ramificações, conexões e vinculações escritos pelo Claude",
+   "tarefas": [
+    "BL-B01",
+    "BL-B02",
+    "BL-B03",
+    "BL-B04",
+    "BL-B05",
+    "BL-B06",
+    "BL-D03"
+   ],
+   "obrigatorio": true
+  },
+  {
+   "id": "REQ-BL-CR-04",
+   "origem": "pedido do dono 2026-12-29 · critérios",
+   "titulo": "Efeito e consequência: o que um bloco faz muda os blocos seguintes",
+   "tarefas": [
+    "BL-C02",
+    "BL-C07",
+    "BL-E02"
+   ],
+   "obrigatorio": true
+  },
+  {
+   "id": "REQ-BL-CR-05",
+   "origem": "pedido do dono 2026-12-29 · critérios",
+   "titulo": "Outro tipo de motor, integrado na aplicação, com os recursos do motor anterior",
+   "tarefas": [
+    "BL-C06",
+    "BL-D01",
+    "BL-D02"
+   ],
+   "obrigatorio": true
   }
  ]
 }

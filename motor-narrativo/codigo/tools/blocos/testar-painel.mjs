@@ -1,0 +1,13 @@
+import puppeteer from 'puppeteer-core';
+const b = await puppeteer.launch({ executablePath: process.env.CHROME || '/usr/bin/google-chrome', args: ['--no-sandbox'] });
+const p = await b.newPage(); const erros = [];
+p.on('pageerror', (e) => erros.push(e.message));
+await p.setViewport({ width: 1280, height: 900 });
+await p.goto('file:///home/claude/motor-narrativo/site/index.html', { waitUntil: 'networkidle0' });
+await p.evaluate(() => { document.getElementById('blRastro').checked = true; document.getElementById('blGo').click(); });
+await new Promise((r) => setTimeout(r, 1500));
+const res = await p.evaluate(() => [document.getElementById('blRes').textContent, document.querySelectorAll('#blOut p').length, document.querySelector('#blOut p.cenaEv')?.textContent, document.querySelectorAll('#blOut p')[1]?.textContent.slice(0, 120)]);
+console.log(res, erros);
+await p.evaluate(() => document.getElementById('blocos').scrollIntoView());
+await p.screenshot({ path: '/tmp/ck/site-blocos.png' });
+await b.close();

@@ -696,6 +696,10 @@ entidade
 - Fantasma, robô e dragão existem nos dados e nos testes, mas não aparecem no piloto, que só tem o universo Jujutsu.
 - Fome e sono das pessoas existem como atributos, mas o enredo ainda não os move.
 
+## v5.98.0 · Motor de blocos
+
+Novo escritor em engine/src/blocos/: 96 blocos com função, faixa de palavras, condições, efeitos, ramificações e vínculos, encadeados por causa e consequência. Manual em docs/desenvolvimento/MANUAL_AUTOR_BLOCOS.md e relatório em docs/desenvolvimento/RELATORIO_FINAL_BL.md.
+
 ## v5.97.0 · Programa CE: a lista de 46 títulos
 
 36 franquias novas entraram na base, que chega a 147. A triagem está em docs/desenvolvimento/TRIAGEM_CE.md e o relatório em docs/desenvolvimento/RELATORIO_FINAL_CE.md.

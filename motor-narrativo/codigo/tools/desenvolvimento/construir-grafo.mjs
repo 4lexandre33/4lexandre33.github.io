@@ -8,6 +8,7 @@ import { tarefasCB, requisitosCB } from './definicao-cb.mjs';
 import { tarefasCC, requisitosCC } from './definicao-cc.mjs';
 import { tarefasCD, requisitosCD } from './definicao-cd.mjs';
 import { tarefasCE, requisitosCE } from './definicao-ce.mjs';
+import { tarefasBL, requisitosBL } from './definicao-bl.mjs';
 const D = new URL('../../docs/desenvolvimento/', import.meta.url).pathname;
 const espec = readFileSync(D + 'ESPECIFICACAO_MESTRA.md', 'utf8');
 const titulos = Object.fromEntries([...espec.matchAll(/^## (\d+)\. (.+)$/gm)].map((m) => [+m[1], m[2].trim()]));
@@ -69,6 +70,10 @@ for (const t of tarefas.filter((x) => x.programa === 'CD')) t.requisitos = req.f
 for (const t of tarefasCE()) { const ant0 = ant.get(t.id); tarefas.push({ ...t, invariantes: [], ...(ant0 ? { estado: ant0.estado, evidencias: ant0.evidencias } : {}) }); }
 req.push(...requisitosCE(tarefas.filter((t) => t.programa === 'CE')));
 for (const t of tarefas.filter((x) => x.programa === 'CE')) t.requisitos = req.filter((r) => r.tarefas.includes(t.id)).map((r) => r.id);
+// programa BL (2026-12-29, fontes/Grafo-Motor-Blocos.json): o motor de blocos
+for (const t of tarefasBL()) { const ant0 = ant.get(t.id); tarefas.push({ ...t, invariantes: [], ...(ant0 ? { estado: ant0.estado, evidencias: ant0.evidencias } : {}) }); }
+req.push(...requisitosBL(tarefas.filter((t) => t.programa === 'BL')));
+for (const t of tarefas.filter((x) => x.programa === 'BL')) t.requisitos = req.filter((r) => r.tarefas.includes(t.id)).map((r) => r.id);
 // o pai só conclui depois das correções e subtarefas que lhe pertencem (dependência real)
 for (const t of tarefas) if (t.subtarefas?.length) for (const s of t.subtarefas) if (!t.dependencias.includes(s)) t.dependencias = [...t.dependencias, s];
 // seção 6: todos os campos obrigatórios em toda tarefa (macro e correção herdam das partes)

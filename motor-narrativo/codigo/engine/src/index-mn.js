@@ -87,3 +87,9 @@ export { FORMATO_CANONE, MODULOS_CANONE, PERGUNTAS_REGRAS, CANONICIDADES, MODOS_
 export { compilarPacote } from './canone-compilar.js'; // CA-C04, CA-C06
 export { regraDeConversao, compilarCrossover, planejarViagem } from './canone-crossover.js'; // CA-G01, CA-G02, CA-G04
 export { registrarGatilhosNoDiario } from './gatilhos-diario.js'; // CA-B06
+export { FAIXA_PADRAO as FAIXA_BLOCOS, FUNCOES_BLOCO, FUNCAO_DO_DESFECHO, CONDICOES as CONDICOES_BLOCO, EFEITOS as EFEITOS_BLOCO, validarBloco, validarBiblioteca, conexoesDe } from './blocos/esquema.js'; // BL-A01, BL-A02, BL-B06
+export { preencher as preencherBloco, resolverVariavel, capitalizarFrases } from './blocos/variaveis.js'; // BL-A03
+export { criarEstadoBlocos, avaliarCondicao as avaliarCondicaoBloco, aplicarEfeitos as aplicarEfeitosBloco } from './blocos/estado.js'; // BL-C01, BL-C02
+export { BIBLIOTECA_BLOCOS, FAMILIAS_DA_BIBLIOTECA } from './blocos/biblioteca.js'; // BL-B01..B06
+export { escreverComBlocos, vinculacoes as vinculacoesDoBloco, prepararBloco, medirBloco, FICHAS_DE_MEDIDA } from './blocos/motor.js'; // BL-C03..C07, BL-D01
+export { FORMATO_TROCA_BLOCOS, instrucoesParaClaude, importarBlocos } from './blocos/troca.js'; // BL-D03

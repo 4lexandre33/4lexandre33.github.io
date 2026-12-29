@@ -1,0 +1,292 @@
+{
+ "formato": "grafo-pedido/1",
+ "namespace": "BL",
+ "pedido": "Pedido do dono em 2026-12-29: blocos de texto com função, como templates com variáveis que mudam com a situação, o efeito e a consequência; cada bloco com mínimo e máximo de palavras (por exemplo, de 70 a 150); blocos, ramificações, conexões e vinculações escritos pelo próprio Claude; um outro tipo de motor integrado na aplicação, usando os recursos do motor anterior; grafo de tarefas completo, aplicado.",
+ "fases": {
+  "A": {
+   "titulo": "Contrato do bloco",
+   "prioridade": "P0",
+   "areas": "blocos/esquema.js, blocos/variaveis.js"
+  },
+  "B": {
+   "titulo": "Biblioteca de blocos escrita pelo Claude",
+   "prioridade": "P0",
+   "areas": "engine/src/blocos"
+  },
+  "C": {
+   "titulo": "Motor de blocos",
+   "prioridade": "P0",
+   "areas": "blocos/estado.js, blocos/motor.js"
+  },
+  "D": {
+   "titulo": "Integração na aplicação",
+   "prioridade": "P1",
+   "areas": "index-mn.js, site/index.template.html, tools/blocos"
+  },
+  "E": {
+   "titulo": "Verificação e entrega",
+   "prioridade": "P0",
+   "areas": "tests/bl, docs"
+  }
+ },
+ "tarefas": [
+  {
+   "id": "A01",
+   "fase": "A",
+   "prioridade": "P0",
+   "dependencias": [],
+   "tarefa": "Esquema do bloco e validador: função, faixa de palavras, papéis, condições, efeitos, ramificações, conexões, vinculações e texto",
+   "aceite": "o validador recusa bloco sem função, com faixa de palavras inválida, variável sem papel declarado, efeito ou condição de tipo desconhecido e conexão para função que não existe"
+  },
+  {
+   "id": "A02",
+   "fase": "A",
+   "prioridade": "P0",
+   "dependencias": [
+    "A01"
+   ],
+   "tarefa": "Funções de bloco ligadas à cena e sequela, às viradas e às funções do narrador",
+   "aceite": "cada função tem família, lugar na cena e sequela e função do narrador dominante, e cada desfecho da escalada do motor tem uma função de bloco"
+  },
+  {
+   "id": "A03",
+   "fase": "A",
+   "prioridade": "P0",
+   "dependencias": [
+    "A01"
+   ],
+   "tarefa": "Linguagem de variáveis com concordância: nomes, pronomes, artigos e contrações de personagem, lugar e objeto",
+   "aceite": "nome, pronomes, artigos e contrações saem certos no masculino e no feminino, e variável desconhecida é erro, nunca texto cru"
+  },
+  {
+   "id": "B01",
+   "fase": "B",
+   "prioridade": "P0",
+   "dependencias": [
+    "A02",
+    "A03"
+   ],
+   "tarefa": "Blocos de moldura: abertura, apresentação, transição e fecho",
+   "aceite": "todos os blocos das funções da família escritos para o motor, cada um dentro da própria faixa de palavras com qualquer elenco de teste, com condições, efeitos e conexões"
+  },
+  {
+   "id": "B02",
+   "fase": "B",
+   "prioridade": "P0",
+   "dependencias": [
+    "A02",
+    "A03"
+   ],
+   "tarefa": "Blocos de cena: objetivo, tentativa, obstáculo e confronto",
+   "aceite": "todos os blocos das funções da família escritos para o motor, cada um dentro da própria faixa de palavras com qualquer elenco de teste, com condições, efeitos e conexões"
+  },
+  {
+   "id": "B03",
+   "fase": "B",
+   "prioridade": "P0",
+   "dependencias": [
+    "A02",
+    "A03"
+   ],
+   "tarefa": "Blocos de desfecho: sim, sim mas, não e não e pior",
+   "aceite": "todos os blocos das funções da família escritos para o motor, cada um dentro da própria faixa de palavras com qualquer elenco de teste, com condições, efeitos e conexões"
+  },
+  {
+   "id": "B04",
+   "fase": "B",
+   "prioridade": "P0",
+   "dependencias": [
+    "A02",
+    "A03"
+   ],
+   "tarefa": "Blocos de sequela: reação, dilema e decisão",
+   "aceite": "todos os blocos das funções da família escritos para o motor, cada um dentro da própria faixa de palavras com qualquer elenco de teste, com condições, efeitos e conexões"
+  },
+  {
+   "id": "B05",
+   "fase": "B",
+   "prioridade": "P0",
+   "dependencias": [
+    "A02",
+    "A03"
+   ],
+   "tarefa": "Blocos de virada e relação: revelação, acordo, traição, perda, reconciliação, crise, clímax e resolução",
+   "aceite": "todos os blocos das funções da família escritos para o motor, cada um dentro da própria faixa de palavras com qualquer elenco de teste, com condições, efeitos e conexões"
+  },
+  {
+   "id": "B06",
+   "fase": "B",
+   "prioridade": "P0",
+   "dependencias": [
+    "B01",
+    "B02",
+    "B03",
+    "B04",
+    "B05"
+   ],
+   "tarefa": "Ramificações, conexões e vinculações da biblioteca",
+   "aceite": "toda função tem bloco, todo bloco é alcançável a partir da abertura e chega a um fecho, e toda ramificação aponta para uma função com bloco"
+  },
+  {
+   "id": "C01",
+   "fase": "C",
+   "prioridade": "P0",
+   "dependencias": [
+    "A01"
+   ],
+   "tarefa": "Estado do mundo dos blocos: personagens, relações, saberes, fatos, emoções, objeto e tensão, sem mutação",
+   "aceite": "o estado sai da mesma ficha do Escrever a história e cada passo devolve um estado novo sem mudar o anterior"
+  },
+  {
+   "id": "C02",
+   "fase": "C",
+   "prioridade": "P0",
+   "dependencias": [
+    "C01"
+   ],
+   "tarefa": "Condições e efeitos: causa e consequência entre blocos",
+   "aceite": "um bloco só entra com as condições verdadeiras no estado, e os efeitos dele mudam o estado que decide os blocos seguintes"
+  },
+  {
+   "id": "C03",
+   "fase": "C",
+   "prioridade": "P0",
+   "dependencias": [
+    "C01",
+    "A03"
+   ],
+   "tarefa": "Vinculação de papéis a personagens, com continuidade de um bloco ao seguinte",
+   "aceite": "os papéis respeitam as restrições do bloco, o vínculo com o bloco anterior é mantido e morto nunca recebe papel de quem age"
+  },
+  {
+   "id": "C04",
+   "fase": "C",
+   "prioridade": "P0",
+   "dependencias": [
+    "C02",
+    "C03",
+    "B06"
+   ],
+   "tarefa": "Seleção determinística por semente, com conexões, ramificações e antirrepetição",
+   "aceite": "a mesma ficha e a mesma semente dão o mesmo texto, sementes diferentes dão textos diferentes e nenhum bloco se repete enquanto houver outro possível"
+  },
+  {
+   "id": "C05",
+   "fase": "C",
+   "prioridade": "P0",
+   "dependencias": [
+    "C04"
+   ],
+   "tarefa": "Faixa de palavras garantida depois de preencher as variáveis",
+   "aceite": "todo bloco do texto final fica entre o mínimo e o máximo de palavras dele, contados como o motor conta"
+  },
+  {
+   "id": "C06",
+   "fase": "C",
+   "prioridade": "P0",
+   "dependencias": [
+    "C04"
+   ],
+   "tarefa": "Dramaturgia do motor anterior: cena e sequela alternadas, escalada de desfechos e decisão pelo deliberador",
+   "aceite": "a sequência passa pelo verificador de cena e sequela sem recusa, os desfechos seguem a escalada e cada decisão vem do deliberador com explicação"
+  },
+  {
+   "id": "C07",
+   "fase": "C",
+   "prioridade": "P0",
+   "dependencias": [
+    "C04"
+   ],
+   "tarefa": "Rastro: por que cada bloco entrou e o que mudou no mundo",
+   "aceite": "cada bloco do texto traz a função, as condições que o liberaram, os efeitos que aplicou e o bloco que o causou"
+  },
+  {
+   "id": "D01",
+   "fase": "D",
+   "prioridade": "P0",
+   "dependencias": [
+    "C05",
+    "C06",
+    "C07"
+   ],
+   "tarefa": "API do motor de blocos no motor (index-mn.js), com a mesma ficha do Escrever a história",
+   "aceite": "escreverComBlocos sai do pacote do motor e escreve a partir da ficha do site sem tocar no escritor anterior"
+  },
+  {
+   "id": "D02",
+   "fase": "D",
+   "prioridade": "P1",
+   "dependencias": [
+    "D01"
+   ],
+   "tarefa": "Painel na Mesa do narrador: escrever com blocos e ver cada bloco com o rastro",
+   "aceite": "o site tem o botão de escrever com blocos, mostra os blocos com função e palavras e o teste do site continua idêntico"
+  },
+  {
+   "id": "D03",
+   "fase": "D",
+   "prioridade": "P1",
+   "dependencias": [
+    "A01"
+   ],
+   "tarefa": "Formato de troca para o Claude criar blocos novos: instruções e importador que valida",
+   "aceite": "as instruções saem dos dados do esquema e o importador aceita bloco válido e recusa bloco fora das regras, com o motivo"
+  },
+  {
+   "id": "D04",
+   "fase": "D",
+   "prioridade": "P1",
+   "dependencias": [
+    "B06",
+    "C05"
+   ],
+   "tarefa": "Ferramenta de linha de comando e relatório da biblioteca",
+   "aceite": "o relatório lista cada função com os blocos, as faixas de palavras medidas e as conexões, gerado pelos dados"
+  },
+  {
+   "id": "E01",
+   "fase": "E",
+   "prioridade": "P0",
+   "dependencias": [
+    "D01"
+   ],
+   "tarefa": "Faixa de palavras em massa: muitas sementes e elencos variados",
+   "aceite": "em 200 sementes com elencos de nomes curtos e longos, masculinos e femininos, nenhum bloco sai da faixa e nenhuma variável fica sem preencher"
+  },
+  {
+   "id": "E02",
+   "fase": "E",
+   "prioridade": "P0",
+   "dependencias": [
+    "D01"
+   ],
+   "tarefa": "Coerência: mortos não agem, condições valem na hora do bloco e o gênero concorda",
+   "aceite": "em 200 sementes nenhuma condição falsa, nenhum morto agindo, nenhum efeito sem registro e nenhuma concordância errada de pronome"
+  },
+  {
+   "id": "E03",
+   "fase": "E",
+   "prioridade": "P0",
+   "dependencias": [
+    "D01"
+   ],
+   "tarefa": "Qualidade medida com as réguas do motor e comparação honesta com o escritor anterior",
+   "aceite": "relatório com as medidas dos dois escritores na mesma ficha, dito o que melhora e o que piora"
+  },
+  {
+   "id": "E04",
+   "fase": "E",
+   "prioridade": "P0",
+   "dependencias": [
+    "D02",
+    "D03",
+    "D04",
+    "E01",
+    "E02",
+    "E03"
+   ],
+   "tarefa": "Entrega: textos de controle do piloto, manual do autor de blocos, relatório final e suíte",
+   "aceite": "os textos de controle do piloto continuam iguais, o manual e o relatório saem dos dados e as tarefas do programa estão concluídas"
+  }
+ ]
+}

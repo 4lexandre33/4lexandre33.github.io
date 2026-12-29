@@ -1023,6 +1023,30 @@ flowchart TD
   CE_H03["CE-H03<br/>Relatório final de cobertura das franquias novas"]:::ok
   CE_H04["CE-H04<br/>Manual do autor atualizado: obras ecchi, exclusõ"]:::ok
   CE_H05["CE-H05<br/>Encerrar o programa CE: IDs, dependências e evid"]:::ok
+  BL_A01["BL-A01<br/>Esquema do bloco e validador: função, faixa de p"]:::ok
+  BL_A02["BL-A02<br/>Funções de bloco ligadas à cena e sequela, às vi"]:::ok
+  BL_A03["BL-A03<br/>Linguagem de variáveis com concordância: nomes, "]:::ok
+  BL_B01["BL-B01<br/>Blocos de moldura: abertura, apresentação, trans"]:::ok
+  BL_B02["BL-B02<br/>Blocos de cena: objetivo, tentativa, obstáculo e"]:::ok
+  BL_B03["BL-B03<br/>Blocos de desfecho: sim, sim mas, não e não e pi"]:::ok
+  BL_B04["BL-B04<br/>Blocos de sequela: reação, dilema e decisão"]:::ok
+  BL_B05["BL-B05<br/>Blocos de virada e relação: revelação, acordo, t"]:::ok
+  BL_B06["BL-B06<br/>Ramificações, conexões e vinculações da bibliote"]:::ok
+  BL_C01["BL-C01<br/>Estado do mundo dos blocos: personagens, relaçõe"]:::ok
+  BL_C02["BL-C02<br/>Condições e efeitos: causa e consequência entre "]:::ok
+  BL_C03["BL-C03<br/>Vinculação de papéis a personagens, com continui"]:::ok
+  BL_C04["BL-C04<br/>Seleção determinística por semente, com conexões"]:::ok
+  BL_C05["BL-C05<br/>Faixa de palavras garantida depois de preencher "]:::ok
+  BL_C06["BL-C06<br/>Dramaturgia do motor anterior: cena e sequela al"]:::ok
+  BL_C07["BL-C07<br/>Rastro: por que cada bloco entrou e o que mudou "]:::ok
+  BL_D01["BL-D01<br/>API do motor de blocos no motor (index-mn.js), c"]:::ok
+  BL_D02["BL-D02<br/>Painel na Mesa do narrador: escrever com blocos "]:::ok
+  BL_D03["BL-D03<br/>Formato de troca para o Claude criar blocos novo"]:::ok
+  BL_D04["BL-D04<br/>Ferramenta de linha de comando e relatório da bi"]:::ok
+  BL_E01["BL-E01<br/>Faixa de palavras em massa: muitas sementes e el"]:::ok
+  BL_E02["BL-E02<br/>Coerência: mortos não agem, condições valem na h"]:::ok
+  BL_E03["BL-E03<br/>Qualidade medida com as réguas do motor e compar"]:::ok
+  BL_E04["BL-E04<br/>Entrega: textos de controle do piloto, manual do"]:::ok
   P00_A --> P00_B
   P00_A --> P00_C
   P00_C --> P00_D
@@ -4242,3 +4266,46 @@ flowchart TD
   CE_H02 --> CE_H05
   CE_H03 --> CE_H05
   CE_H04 --> CE_H05
+  BL_A01 --> BL_A02
+  BL_A01 --> BL_A03
+  BL_A02 --> BL_B01
+  BL_A03 --> BL_B01
+  BL_A02 --> BL_B02
+  BL_A03 --> BL_B02
+  BL_A02 --> BL_B03
+  BL_A03 --> BL_B03
+  BL_A02 --> BL_B04
+  BL_A03 --> BL_B04
+  BL_A02 --> BL_B05
+  BL_A03 --> BL_B05
+  BL_B01 --> BL_B06
+  BL_B02 --> BL_B06
+  BL_B03 --> BL_B06
+  BL_B04 --> BL_B06
+  BL_B05 --> BL_B06
+  BL_A01 --> BL_C01
+  BL_C01 --> BL_C02
+  BL_C01 --> BL_C03
+  BL_A03 --> BL_C03
+  BL_C02 --> BL_C04
+  BL_C03 --> BL_C04
+  BL_B06 --> BL_C04
+  BL_C04 --> BL_C05
+  BL_C04 --> BL_C06
+  BL_C04 --> BL_C07
+  BL_C05 --> BL_D01
+  BL_C06 --> BL_D01
+  BL_C07 --> BL_D01
+  BL_D01 --> BL_D02
+  BL_A01 --> BL_D03
+  BL_B06 --> BL_D04
+  BL_C05 --> BL_D04
+  BL_D01 --> BL_E01
+  BL_D01 --> BL_E02
+  BL_D01 --> BL_E03
+  BL_D02 --> BL_E04
+  BL_D03 --> BL_E04
+  BL_D04 --> BL_E04
+  BL_E01 --> BL_E04
+  BL_E02 --> BL_E04
+  BL_E03 --> BL_E04

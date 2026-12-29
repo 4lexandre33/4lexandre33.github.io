@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Motor narrativo — funções do narrador
 // @namespace    motor-narrativo
-// @version      5.97.0
+// @version      5.98.0
 // @description  Marca, frase a frase, as 8 funções do narrador (representar, expor, enunciar, descrever, interiorizar, estruturar, focalizar, avaliar) e mostra onde o foco muda, se mantém ou alterna.
 // @match        https://archiveofourown.org/*
 // @match        https://www.spiritfanfics.com/*
@@ -152,6 +152,20 @@
     }
     if (tempo === "infinitivo pessoal") return lema + ["", "es", "", "mos", "des", "em"][p];
     return null;
+  }
+  function artigo(def, g, pl) {
+    return def ? g === "f" ? pl ? "as" : "a" : pl ? "os" : "o" : g === "f" ? pl ? "umas" : "uma" : pl ? "uns" : "um";
+  }
+  var CONTRACOES = {
+    de: { o: "do", a: "da", os: "dos", as: "das", um: "de um", uma: "de uma", ele: "dele", ela: "dela", eles: "deles", elas: "delas", este: "deste", esta: "desta", esse: "desse", essa: "dessa", aquele: "daquele", aquela: "daquela", isso: "disso", isto: "disto", aquilo: "daquilo", aqui: "daqui", ali: "dali" },
+    em: { o: "no", a: "na", os: "nos", as: "nas", um: "num", uma: "numa", uns: "nuns", umas: "numas", ele: "nele", ela: "nela", eles: "neles", elas: "nelas", este: "neste", esta: "nesta", esse: "nesse", essa: "nessa", aquele: "naquele", aquela: "naquela", isso: "nisso", isto: "nisto", aquilo: "naquilo" },
+    a: { o: "ao", a: "à", os: "aos", as: "às", aquele: "àquele", aquela: "àquela", aquilo: "àquilo" },
+    por: { o: "pelo", a: "pela", os: "pelos", as: "pelas" }
+  };
+  function contrairPrep(prep, sn2) {
+    const [w, ...resto] = String(sn2).split(" ");
+    const c2 = CONTRACOES[prep]?.[w.toLowerCase()];
+    return c2 ? [c2, ...resto].join(" ") : `${prep} ${sn2}`;
   }
   var CACHE_LEMA = /* @__PURE__ */ new Map();
   var INDICE = null;
@@ -1019,7 +1033,7 @@ pousar|pardal libélula corvo vespa
     "focalizar",
     "avaliar"
   ]);
-  var VERSAO = "5.97.0";
+  var VERSAO = "5.98.0";
   var LIMIAR_PADRAO = 0.35;
   function funcaoVazia() {
     return { score: 0, ativo: false, pistas: [] };
@@ -7914,8 +7928,8 @@ N11.extincao 0.5: sumir desaparecer
     }
     const atosK = blocos(inicioAto);
     const seqsK = blocos(inicioSeq);
-    const F2 = (k) => idx[k];
-    const faixa = ([a, b]) => [F2(a), F2(b)];
+    const F3 = (k) => idx[k];
+    const faixa = ([a, b]) => [F3(a), F3(b)];
     const opsEm = ([a, b]) => {
       const r = [];
       for (let k = a; k <= b; k++) if (sinais[k].op) r.push(sinais[k].op);
@@ -7961,7 +7975,7 @@ N11.extincao 0.5: sumir desaparecer
     const sequencias = seqsK.map((s, j) => {
       const os = opsEm(s);
       const ab = os.find(abre), fe = [...os].reverse().find(fecha);
-      return { indice: j, frases: faixa(s), cenas: cenas2.filter((c2) => c2.frases[0] >= F2(s[0]) && c2.frases[0] <= F2(s[1])).length, abre: ab?.sigla || null, fecha: fe?.sigla || null, completa: !!(ab && fe) };
+      return { indice: j, frases: faixa(s), cenas: cenas2.filter((c2) => c2.frases[0] >= F3(s[0]) && c2.frases[0] <= F3(s[1])).length, abre: ab?.sigla || null, fecha: fe?.sigla || null, completa: !!(ab && fe) };
     });
     const atos = [];
     {
@@ -7979,7 +7993,7 @@ N11.extincao 0.5: sumir desaparecer
     const arcos = arcosK.map((a, j) => {
       const os = opsEm(a);
       const s = sinais[a[0]];
-      return { indice: j, frases: faixa(a), titulo: s.tituloArco ? frases[F2(a[0]) - 1]?.texto?.trim() || null : null, resolve: os.filter((o) => o.n === "N7").map((o) => o.sigla).pop() || null, motivo: j === 0 ? "início do texto" : s.tituloArco ? "título de arco" : s.tempoGrande ? "resolução + grande salto de tempo" : "resolução + novo começo" };
+      return { indice: j, frases: faixa(a), titulo: s.tituloArco ? frases[F3(a[0]) - 1]?.texto?.trim() || null : null, resolve: os.filter((o) => o.n === "N7").map((o) => o.sigla).pop() || null, motivo: j === 0 ? "início do texto" : s.tituloArco ? "título de arco" : s.tempoGrande ? "resolução + grande salto de tempo" : "resolução + novo começo" };
     });
     const porFrase = frases.map(() => null);
     const dentro = (lst, i) => lst.findIndex((x) => i >= x.frases[0] && i <= x.frases[1]);
@@ -10276,9 +10290,9 @@ N11.extincao 0.5: sumir desaparecer
     habito: (dim, x) => {
       const ctx = ctxFontes(dim.id === "repeticao" ? { repeticao: x, acaoRepetida: "beber" } : dim.id === "habitoFormado" ? { repeticao: 6, acaoRepetida: "beber", habitos: x ? ["beber"] : [], dissonancias: 2 } : { repeticao: 6, acaoRepetida: "beber", habitos: ["beber"], dissonancias: x });
       const E2 = { at: {}, n: 0 };
-      const F2 = criarFontesAgente(FONTES, E2);
-      F2.atualizar(ctx, 1);
-      return { decisao: Object.fromEntries(Object.entries(E2.at).map(([k, y]) => [k, [y.i, y.gatilho]])), emocao: criticoPsicologico(criarPsique({ tracos: { disciplina: 0.9 } }), { contra: { traco: "disciplina" } }, { fonte: F2.ler("habito") }).ok };
+      const F3 = criarFontesAgente(FONTES, E2);
+      F3.atualizar(ctx, 1);
+      return { decisao: Object.fromEntries(Object.entries(E2.at).map(([k, y]) => [k, [y.i, y.gatilho]])), emocao: criticoPsicologico(criarPsique({ tracos: { disciplina: 0.9 } }), { contra: { traco: "disciplina" } }, { fonte: F3.ler("habito") }).ok };
     },
     competencia: (dim, x) => ({ decisao: chanceDeSucesso(0.5, { s: 0, f: 0 }, x) }),
     crenca: (dim, x) => {
@@ -10601,44 +10615,44 @@ N11.extincao 0.5: sumir desaparecer
   })).map((t2) => t2.replace(/^([a-zà-ú])/u, (m) => m.toUpperCase()));
   var DEV = {
     decidir: comp([
-      (F2, m) => `${F2} decidiu não esperar mais: ${m}.`,
-      (F2, m) => `${F2} escolheu, de vez: ${m}.`,
-      (F2, m) => `${F2} pesou o que perdia e o que ganhava, e escolheu ${m}.`,
-      (F2, m) => `${F2} resolveu, sem dizer nada a ninguém: ${m}.`,
-      (F2, m) => `${F2} entendeu que, se não fosse agora, não seria nunca: ${m}.`,
-      (F2, m) => `${F2} tomou partido — ${m}.`,
-      (F2, m) => `${F2} riscou as outras saídas e ficou com uma só: ${m}.`,
-      (F2, m) => `${F2} assumiu o risco: ${m}.`
+      (F3, m) => `${F3} decidiu não esperar mais: ${m}.`,
+      (F3, m) => `${F3} escolheu, de vez: ${m}.`,
+      (F3, m) => `${F3} pesou o que perdia e o que ganhava, e escolheu ${m}.`,
+      (F3, m) => `${F3} resolveu, sem dizer nada a ninguém: ${m}.`,
+      (F3, m) => `${F3} entendeu que, se não fosse agora, não seria nunca: ${m}.`,
+      (F3, m) => `${F3} tomou partido — ${m}.`,
+      (F3, m) => `${F3} riscou as outras saídas e ficou com uma só: ${m}.`,
+      (F3, m) => `${F3} assumiu o risco: ${m}.`
     ]),
     reagirContra: comp([
-      (F2, O3) => `${O3} disse a ${F2} que haveria troco.`,
-      (F2, O3) => `${O3} respondeu com um silêncio que pesou mais do que uma ameaça.`,
-      (F2, O3) => `${O3} avisou a ${F2} que aquilo teria preço.`,
-      (F2, O3) => `${O3} riu, mas o riso não chegou aos olhos.`,
-      (F2, O3) => `${O3} deu as costas a ${F2} e saiu batendo a porta.`,
-      (F2, O3) => `${O3} guardou aquilo para cobrar depois, e ${F2} percebeu.`,
-      (F2, O3) => `${O3} zombou de ${F2} na frente de todos.`,
-      (F2, O3) => `${O3} fechou o rosto e não disse mais nenhuma palavra a ${F2}.`
+      (F3, O3) => `${O3} disse a ${F3} que haveria troco.`,
+      (F3, O3) => `${O3} respondeu com um silêncio que pesou mais do que uma ameaça.`,
+      (F3, O3) => `${O3} avisou a ${F3} que aquilo teria preço.`,
+      (F3, O3) => `${O3} riu, mas o riso não chegou aos olhos.`,
+      (F3, O3) => `${O3} deu as costas a ${F3} e saiu batendo a porta.`,
+      (F3, O3) => `${O3} guardou aquilo para cobrar depois, e ${F3} percebeu.`,
+      (F3, O3) => `${O3} zombou de ${F3} na frente de todos.`,
+      (F3, O3) => `${O3} fechou o rosto e não disse mais nenhuma palavra a ${F3}.`
     ]),
     reagirFavor: comp([
-      (F2, O3) => `${O3} prometeu a ${F2} ajudar no que pudesse.`,
-      (F2, O3) => `${O3} concordou, ainda que com medo do que viria.`,
-      (F2, O3) => `${O3} quis saber de ${F2} o que viria depois, e ficou para ouvir.`,
-      (F2, O3) => `${O3} segurou o braço de ${F2}, sem disfarçar a preocupação.`,
-      (F2, O3) => `${O3} ofereceu a ${F2} o pouco que tinha guardado.`,
-      (F2, O3) => `${O3} disse que iria junto, e ${F2} não teve coragem de recusar.`,
-      (F2, O3) => `${O3} discordou em voz alta, mas ficou ao lado de ${F2}.`,
-      (F2, O3) => `${O3} ajudou ${F2} a pensar no próximo passo.`
+      (F3, O3) => `${O3} prometeu a ${F3} ajudar no que pudesse.`,
+      (F3, O3) => `${O3} concordou, ainda que com medo do que viria.`,
+      (F3, O3) => `${O3} quis saber de ${F3} o que viria depois, e ficou para ouvir.`,
+      (F3, O3) => `${O3} segurou o braço de ${F3}, sem disfarçar a preocupação.`,
+      (F3, O3) => `${O3} ofereceu a ${F3} o pouco que tinha guardado.`,
+      (F3, O3) => `${O3} disse que iria junto, e ${F3} não teve coragem de recusar.`,
+      (F3, O3) => `${O3} discordou em voz alta, mas ficou ao lado de ${F3}.`,
+      (F3, O3) => `${O3} ajudou ${F3} a pensar no próximo passo.`
     ]),
     consequencia: comp([
-      (F2) => `${F2} teve de refazer os planos do dia seguinte.`,
-      (F2) => `a escolha deixou ${F2} sem caminho de volta.`,
-      (F2) => `o preço veio logo: ${F2} perdeu a chance de recuar.`,
-      (F2) => `ninguém mais olhou para ${F2} do mesmo jeito.`,
-      (F2) => `a notícia da escolha de ${F2} correu pela vizinhança.`,
-      (F2) => `o que ${F2} tinha guardado foi gasto ali mesmo.`,
-      (F2) => `uma porta se abriu para ${F2}, e outra, mais antiga, se fechou.`,
-      (F2) => `${F2} ganhou um aliado e, sem saber, um inimigo.`
+      (F3) => `${F3} teve de refazer os planos do dia seguinte.`,
+      (F3) => `a escolha deixou ${F3} sem caminho de volta.`,
+      (F3) => `o preço veio logo: ${F3} perdeu a chance de recuar.`,
+      (F3) => `ninguém mais olhou para ${F3} do mesmo jeito.`,
+      (F3) => `a notícia da escolha de ${F3} correu pela vizinhança.`,
+      (F3) => `o que ${F3} tinha guardado foi gasto ali mesmo.`,
+      (F3) => `uma porta se abriu para ${F3}, e outra, mais antiga, se fechou.`,
+      (F3) => `${F3} ganhou um aliado e, sem saber, um inimigo.`
     ])
   };
 
@@ -11911,6 +11925,879 @@ estudar de perto||peq fixo
   // engine/src/canone-crossover.js
   var VIZINHAS = Object.freeze({ "energia-interna": ["magia", "biologico"], magia: ["energia-interna", "artefato", "contrato"], biologico: ["energia-interna", "criaturas"], artefato: ["magia", "contrato"], contrato: ["magia", "artefato", "criaturas"], criaturas: ["contrato", "biologico"], tecnologia: ["artefato"], "sem-poder": [] });
   var LEI_EXCLUSIVA = Object.freeze(["mirai-nikki", "sekirei", "zatch-bell"]);
+
+  // engine/src/blocos/esquema.js
+  var FAIXA_PADRAO = Object.freeze({ min: 70, max: 150 });
+  var FUNCOES_NARRADOR = Object.freeze(["representar", "expor", "enunciar", "descrever", "interiorizar", "estruturar", "focalizar", "avaliar"]);
+  var FAMILIAS5 = Object.freeze(["moldura", "cena", "desfecho", "sequela", "virada"]);
+  var DESF = ["sim", "simMas", "nao", "naoEPior"];
+  var F2 = (nome, familia, cenaSequela, parte, narrador, segue) => Object.freeze({ nome, familia, cenaSequela, parte, narrador, segue: Object.freeze(segue) });
+  var FUNCOES_BLOCO = Object.freeze({
+    abertura: F2("abertura", "moldura", null, null, "descrever", ["apresentacao"]),
+    apresentacao: F2("apresentação de personagem", "moldura", null, null, "expor", ["apresentacao", "objetivo"]),
+    objetivo: F2("objetivo", "cena", "cena", "objetivo", "interiorizar", ["tentativa"]),
+    tentativa: F2("tentativa", "cena", "cena", "conflito", "representar", ["obstaculo", "confronto"]),
+    obstaculo: F2("obstáculo", "cena", "cena", "conflito", "representar", DESF),
+    confronto: F2("confronto", "cena", "cena", "conflito", "enunciar", DESF),
+    sim: F2("desfecho: sim", "desfecho", "cena", "desfecho", "representar", ["reacao", "revelacao", "resolucao"]),
+    simMas: F2("desfecho: sim, mas", "desfecho", "cena", "desfecho", "representar", ["reacao", "revelacao", "traicao"]),
+    nao: F2("desfecho: não", "desfecho", "cena", "desfecho", "representar", ["reacao", "revelacao", "traicao"]),
+    naoEPior: F2("desfecho: não, e pior", "desfecho", "cena", "desfecho", "representar", ["reacao", "perda", "traicao", "resolucao"]),
+    reacao: F2("reação", "sequela", "sequela", "reacao", "interiorizar", ["dilema"]),
+    dilema: F2("dilema", "sequela", "sequela", "dilema", "interiorizar", ["decisao"]),
+    decisao: F2("decisão", "sequela", "sequela", "decisao", "interiorizar", ["transicao", "acordo", "reconciliacao", "crise", "tentativa"]),
+    transicao: F2("transição", "moldura", null, null, "estruturar", ["tentativa", "crise", "climax"]),
+    revelacao: F2("revelação", "virada", null, null, "expor", ["reacao"]),
+    acordo: F2("acordo", "virada", null, null, "enunciar", ["transicao", "tentativa", "crise"]),
+    traicao: F2("traição", "virada", null, null, "representar", ["reacao"]),
+    perda: F2("perda", "virada", null, null, "representar", ["reacao", "resolucao"]),
+    reconciliacao: F2("reconciliação", "virada", null, null, "enunciar", ["transicao", "tentativa", "crise"]),
+    crise: F2("crise", "virada", null, null, "interiorizar", ["tentativa", "climax"]),
+    climax: F2("clímax", "virada", "cena", "conflito", "representar", ["sim", "naoEPior"]),
+    resolucao: F2("resolução", "virada", null, null, "avaliar", ["fecho"]),
+    fecho: F2("fecho", "moldura", null, null, "avaliar", [])
+  });
+  var FUNCAO_DO_DESFECHO = Object.freeze({ sim: "sim", simMas: "simMas", nao: "nao", naoEPior: "naoEPior" });
+  var PAPEIS_PESSOA = Object.freeze(["A", "B", "C"]);
+  var PAPEIS_GLOBAIS = Object.freeze({ L: "lugar", L2: "lugar", X: "objeto" });
+  var VALORES = Object.freeze(["objetivo", "aposta", "motivo", "emocao", "decisao", "segredo", "perigo"]);
+  var PAPEIS_FICHA2 = Object.freeze(["protagonista", "antagonista", "aliado", "mentor"]);
+  var DESTINOS = Object.freeze(["sucesso", "fracasso", "acordo", "sacrificio"]);
+  var TONS = Object.freeze(["aventura", "drama", "terror", "romance"]);
+  var FASES = Object.freeze(["apresentacao", "complicacao", "ponto-medio", "agravamento", "crise", "climax"]);
+  var DECISOES = Object.freeze(["insistir", "ajuda", "negociar", "recuar", "arriscar"]);
+  var EMOCOES4 = Object.freeze(["medo", "raiva", "alivio", "culpa", "esperanca", "tristeza", "determinacao", "vergonha", "desconfianca"]);
+  var CONDICOES2 = Object.freeze({
+    vivo: "papel",
+    morto: "papel",
+    ferido: "papel",
+    naoFerido: "papel",
+    rel: '[papel, papel, "<"|"<="|">"|">="|"==", número]',
+    fato: 'fato com papéis, ex. "acordo(A,B)"',
+    semFato: "fato com papéis",
+    sabe: "[papel, fato]",
+    naoSabe: "[papel, fato]",
+    fase: "lista de fases",
+    tensao: "[comparador, número]",
+    desfecho: "lista de desfechos planejados",
+    destino: "lista de destinos",
+    papelFicha: "[papel, lista de papéis da ficha]",
+    tem: '[papel, "X"]',
+    naoTem: '[papel, "X"]',
+    tom: "lista de tons",
+    decisao: "lista de decisões",
+    primeira: "true: só na primeira tentativa",
+    variosLugares: "true: a ficha tem mais de um lugar",
+    depoisDe: "função que já entrou no texto"
+  });
+  var EFEITOS3 = Object.freeze({
+    rel: "[papel, papel, delta]",
+    fato: "fato com papéis",
+    tirarFato: "fato com papéis",
+    saber: "[papel, fato]",
+    ferir: "papel",
+    curar: "papel",
+    emocao: "[papel, emoção]",
+    tensao: "delta",
+    mover: '[papel, "L"|"L2"]',
+    dar: '["X", papel]',
+    perder: '["X", papel]',
+    matar: "papel",
+    segredo: "texto do segredo (com papéis)"
+  });
+
+  // engine/src/blocos/variaveis.js
+  var PESSOA = {
+    ele: (p) => p.genero === "f" ? "ela" : "ele",
+    Ele: (p) => p.genero === "f" ? "Ela" : "Ele",
+    dele: (p) => p.genero === "f" ? "dela" : "dele",
+    o: (p) => p.genero === "f" ? "a" : "o",
+    nele: (p) => p.genero === "f" ? "nela" : "nele",
+    com: (p) => p.genero === "f" ? "com ela" : "com ele"
+  };
+  var comArtigo = (n, def) => `${artigo(def, n.genero, !!n.plural)} ${n.nome}`;
+  var NOME2 = {
+    o: (n) => comArtigo(n, true),
+    um: (n) => comArtigo(n, false),
+    no: (n) => contrairPrep("em", comArtigo(n, true)),
+    do: (n) => contrairPrep("de", comArtigo(n, true)),
+    ao: (n) => contrairPrep("a", comArtigo(n, true)),
+    pelo: (n) => contrairPrep("por", comArtigo(n, true)),
+    para: (n) => `para ${comArtigo(n, true)}`
+  };
+  var CAMPOS_PESSOA = Object.freeze(Object.keys(PESSOA));
+  var CAMPOS_NOME = Object.freeze(Object.keys(NOME2));
+
+  // engine/src/blocos/biblioteca-moldura.js
+  var FOCO = { A: { foco: true } };
+  var ALIADO = { papelFicha: ["aliado", "mentor"] };
+  var BLOCOS_MOLDURA = Object.freeze([
+    {
+      id: "abertura-aventura",
+      funcao: "abertura",
+      condicoes: [{ tom: ["aventura"] }],
+      texto: "O dia começou cedo {L.no}, como sempre começava, com o barulho das primeiras portas se abrindo e o cheiro de pão saindo dos fornos. Quem olhasse de longe não veria nada de errado. As crianças corriam entre as casas, os velhos discutiam o preço das coisas, e o vento trazia notícias de lugares que ninguém ali conhecia. Mas havia uma inquietação no ar, dessas que não se explicam. Fazia dias que se falava {X.do} em voz baixa, e cada um contava a história de um jeito diferente. Ninguém sabia ainda, mas aquela manhã seria a última de uma longa paz, e o caminho que começava ali ia levar alguém para muito longe de casa."
+    },
+    {
+      id: "abertura-drama",
+      funcao: "abertura",
+      condicoes: [{ tom: ["drama"] }],
+      texto: "Há lugares que guardam as pessoas e há lugares que as prendem. {L.o} era as duas coisas ao mesmo tempo. Ali tudo tinha nome e história: o banco onde alguém esperou por anos, a janela que nunca mais se abriu, a rua onde uma promessa foi feita e quebrada na mesma noite. Quem nascia ali aprendia cedo a carregar o passado dos outros junto com o seu. Naquele fim de tarde, a luz entrava torta pelas frestas e deixava tudo com cara de lembrança. Alguma coisa estava para mudar, e todos sentiam isso, até os que fingiam não sentir. A mudança tinha começado com {X.o}, e ninguém ainda tinha coragem de dizer isso em voz alta."
+    },
+    {
+      id: "abertura-terror",
+      funcao: "abertura",
+      condicoes: [{ tom: ["terror"] }],
+      texto: "A primeira coisa que se notava {L.no} era o silêncio. Não o silêncio bom das noites calmas, mas um silêncio atento, como se alguma coisa estivesse escutando. Os cachorros tinham parado de latir havia três noites. As pessoas trancavam as portas mais cedo e evitavam olhar pelas janelas depois que escurecia. Ninguém dizia o motivo, mas todos sabiam que tinha a ver com {X.o} e com o que tinha acontecido na última vez em que alguém mexeu naquilo. As velhas rezavam baixinho. Os mais novos riam alto demais, do jeito de quem ri para não pensar. E, a cada noite, a escuridão parecia chegar um pouco antes da hora."
+    },
+    {
+      id: "abertura-romance",
+      funcao: "abertura",
+      condicoes: [{ tom: ["romance"] }],
+      texto: "Havia uma graça própria nas manhãs {L.do}, uma luz macia que deixava tudo mais bonito do que de fato era. As flores nas janelas, as conversas pela metade, o cheiro de chuva que sempre parecia estar a caminho. Era um lugar onde as pessoas se conheciam demais e, ao mesmo tempo, quase nada. Todo mundo sabia a cor favorita do vizinho, mas ninguém sabia o que ele sentia de verdade. Talvez por isso tantas coisas importantes ficassem tanto tempo sem ser ditas. Naquela estação, porém, alguma coisa estava fora do lugar. Tinha a ver com {X.o} e com duas pessoas que ainda não sabiam o quanto iam mudar a vida uma da outra."
+    },
+    {
+      id: "apresentacao-protagonista-quieto",
+      funcao: "apresentacao",
+      papeis: FOCO,
+      texto: "{A} tinha o hábito de acordar antes de todo mundo e ficar alguns minutos parad{A:o|a}, ouvindo o mundo começar. Não era de muitas palavras, mas quem prestava atenção percebia que {A.ele} via tudo: o cansaço no rosto dos outros, o que ficava por dizer, a mentira pequena escondida numa frase gentil. Tinha medo, como qualquer um, mas tinha também uma teimosia antiga, que já {A.o} tinha tirado de muita encrenca e jogado em outras tantas. Quando alguma coisa precisava ser feita, {A.ele} demorava a decidir. Depois que decidia, não havia quem {A.o} fizesse voltar atrás. Era assim desde pequen{A:o|a}, e ninguém esperava que fosse mudar."
+    },
+    {
+      id: "apresentacao-protagonista-inquieto",
+      funcao: "apresentacao",
+      papeis: FOCO,
+      texto: "Quem conhecia {A} costumava dizer que {A.ele} tinha nascido no lugar errado. Pensava rápido demais para a calma {L.do} e sonhava longe demais para quem nunca tinha saído dali. Ria fácil, brigava mais fácil ainda e tinha um jeito de entrar nas conversas como quem abre uma janela num quarto abafado. Por trás de tudo isso, havia uma ferida que {A.ele} não mostrava a ninguém e uma vontade enorme de provar que valia alguma coisa. Os mais velhos olhavam para {A} com um misto de carinho e preocupação. Sabiam que gente assim ou faz coisas grandes ou se perde no caminho, e quase nunca fica no meio."
+    },
+    {
+      id: "apresentacao-antagonista",
+      funcao: "apresentacao",
+      papeis: { A: { papelFicha: ["antagonista"] } },
+      texto: "Já {A} era outra história. Poucos sabiam de onde {A.ele} tinha vindo, e os que sabiam preferiam não falar. Tinha a voz calma de quem nunca precisou gritar para ser obedecid{A:o|a} e um olhar que pesava cada pessoa como se fosse uma peça num tabuleiro. Não fazia o mal por prazer, ou pelo menos não só por prazer. Tinha um objetivo, e para {A.ele} qualquer coisa que estivesse no caminho era apenas um obstáculo a remover. O que tornava {A} perigos{A:o|a} de verdade era a paciência. Sabia esperar como poucos. E tudo o que {A.ele} queria, havia muito tempo, passava {X.pelo}."
+    },
+    {
+      id: "apresentacao-aliado",
+      funcao: "apresentacao",
+      papeis: { A: { papelFicha: ["aliado"] } },
+      texto: "Havia também {A}, que estava sempre por perto quando as coisas apertavam. Não era o tipo de pessoa que pede atenção; preferia resolver os problemas em silêncio e só depois contar, se alguém perguntasse. Tinha uma lealdade que às vezes beirava a teimosia e um senso de humor que aparecia nas horas mais impróprias. Muita gente {A.o} subestimava, e {A.ele} deixava, porque achava útil. Os amigos sabiam que podiam contar {A.com} para qualquer coisa, menos para ficar parad{A:o|a} enquanto alguém que {A.ele} amava corria perigo. E isso, nos dias que estavam por vir, ia fazer toda a diferença."
+    },
+    {
+      id: "apresentacao-mentor",
+      funcao: "apresentacao",
+      papeis: { A: { papelFicha: ["mentor"] } },
+      texto: "E havia {A}, que tinha visto mais invernos do que gostava de admitir. Falava pouco e ouvia muito, e quando enfim dizia alguma coisa, todo mundo parava para escutar. Diziam que {A.ele} já tinha enfrentado coisas parecidas no passado e que tinha pago caro por isso, mas {A.ele} nunca confirmava nem negava. Tinha um jeito de fazer perguntas que obrigava os outros a encontrar as próprias respostas, o que às vezes irritava mais do que ajudava. Por trás da calma, porém, havia um cansaço antigo e um medo bem escondido: o de ver alguém repetir os seus erros sem que pudesse fazer nada para impedir."
+    },
+    {
+      id: "transicao-estrada",
+      funcao: "transicao",
+      papeis: FOCO,
+      condicoes: [{ variosLugares: true }],
+      efeitos: [{ mover: ["A", "L2"] }],
+      texto: "O caminho até {L2.o} levou mais tempo do que {A} esperava. A paisagem mudava devagar e, com ela, mudava também alguma coisa por dentro. Cada passo afastava {A} do que tinha acontecido e, ao mesmo tempo, {A.o} aproximava do que ainda estava por vir. Houve horas de silêncio, horas de dúvida e uma ou duas em que quase desistiu. Mas a lembrança do que estava em jogo, {aposta}, era um peso que não deixava parar. Quando enfim avistou {L2.o}, o sol já ia baixo, e a luz dava ao lugar uma cara estranha, ao mesmo tempo convidativa e ameaçadora, como uma porta deixada entreaberta."
+    },
+    {
+      id: "transicao-partida",
+      funcao: "transicao",
+      papeis: FOCO,
+      condicoes: [{ variosLugares: true }],
+      efeitos: [{ mover: ["A", "L2"] }],
+      texto: "{A} deixou {L.o} antes do amanhecer, sem se despedir de ninguém. Não era falta de afeto; era medo de que, se olhasse para trás, não tivesse coragem de ir. A estrada até {L2.o} era conhecida só de histórias, e as histórias não falavam bem dela. Pelo caminho, {A} repassou tudo o que tinha dado errado e tudo o que ainda podia dar. Sentiu {emocao} ir e vir, como uma maré. Lembrou por que estava ali, {motivo}, e isso bastou para seguir em frente. Ao meio-dia, já não reconhecia mais nada à sua volta. Era como entrar em outro mundo, com regras que ainda teria de aprender."
+    },
+    {
+      id: "transicao-dias",
+      funcao: "transicao",
+      papeis: FOCO,
+      efeitos: [{ curar: "A" }],
+      texto: "Os dias seguintes passaram devagar {L.no}. {A} tentava manter a rotina, mas tudo parecia diferente: as mesmas ruas, as mesmas vozes e, ainda assim, a sensação de que o chão tinha se deslocado um pouco. Dormia mal e acordava com a cabeça cheia de planos que se desfaziam antes do café. Às vezes, no meio de uma conversa qualquer, lembrava de repente o que estava em jogo, {aposta}, e perdia o fio do que estava dizendo. Os outros notavam e não perguntavam. Havia entre todos uma espécie de acordo silencioso: enquanto ninguém falasse em voz alta, era possível fingir que a próxima tentativa ainda estava longe."
+    },
+    {
+      id: "transicao-companhia",
+      funcao: "transicao",
+      papeis: { A: { foco: true }, B: ALIADO },
+      condicoes: [{ variosLugares: true }, { rel: ["A", "B", ">=", 1] }],
+      efeitos: [{ mover: ["A", "L2"] }, { rel: ["A", "B", 1] }, { rel: ["B", "A", 1] }],
+      texto: "{A} e {B} seguiram {A&B:juntos|juntas} até {L2.o}, {A&B:cada um|cada uma} com os próprios pensamentos. Por um bom trecho, {A&B:nenhum dos dois|nenhuma das duas} disse nada. Depois, quase sem perceber, começaram a conversar sobre coisas pequenas: comida, lembranças, gente que tinham conhecido. Era um jeito de não falar do que importava, e {A&B:os dois|as duas} sabiam disso. Em certo momento, {B} parou no meio da estrada e perguntou se {A} tinha certeza do que estava fazendo. {A} demorou a responder. Por fim, disse que não, que não tinha certeza de nada, mas que ia mesmo assim. {B} sorriu, balançou a cabeça e voltou a andar ao lado {A.dele}."
+    },
+    {
+      id: "fecho-versoes",
+      funcao: "fecho",
+      papeis: FOCO,
+      texto: "Muito tempo depois, quando contavam aquela história {L.no}, cada um contava de um jeito. Uns exageravam os perigos, outros diminuíam os erros, e quase ninguém lembrava os detalhes que de fato importaram: um olhar, uma escolha feita no último segundo, uma palavra que quase não foi dita. {A} ouvia essas versões em silêncio e não corrigia ninguém. Tinha aprendido que as histórias são assim, que mudam de dono e de forma conforme passam de boca em boca. O que tinha acontecido de verdade ficava guardado {A.com}, num lugar onde nenhuma versão podia alcançar. E isso, de algum modo, bastava."
+    },
+    {
+      id: "fecho-noite",
+      funcao: "fecho",
+      papeis: FOCO,
+      texto: "A noite caiu devagar sobre {L.o}, como se o mundo inteiro estivesse cansado. {A} ficou do lado de fora por muito tempo, olhando o céu sem pensar em nada em particular. Pela primeira vez em muitos dias, não havia nada urgente para resolver, nenhum plano, nenhuma ameaça esperando na próxima curva. Era estranho. O corpo ainda estava preparado para correr, e a cabeça ainda procurava perigos que já não existiam. Aos poucos, porém, o silêncio deixou de assustar. {A} respirou fundo, sentiu o ar frio encher o peito e entendeu que aquilo, aquela calma frágil e sem garantia, era o que tinha restado. E que era muito."
+    },
+    {
+      id: "fecho-manha",
+      funcao: "fecho",
+      papeis: { A: { foco: true }, B: ALIADO },
+      condicoes: [{ rel: ["A", "B", ">=", 1] }],
+      texto: "Na manhã seguinte, {A} acordou com o barulho de alguém mexendo nas coisas lá fora. Era {B}, que tinha levantado cedo para preparar alguma coisa quente, como se fosse um dia qualquer. Por um instante, {A} ficou só olhando, sem coragem de interromper. Tanta coisa tinha acontecido, e ainda assim ali estava {B}, fazendo café, resmungando com o fogo, sendo exatamente quem sempre foi. {A} percebeu que era isso o que tinha defendido o tempo todo, mais do que qualquer objeto ou vitória: essas pequenas permanências. Saiu, sentou ao lado {B.dele} sem dizer nada, e {A&B:os dois|as duas} ficaram ali, vendo o dia começar."
+    },
+    {
+      id: "transicao-preparo",
+      funcao: "transicao",
+      papeis: FOCO,
+      texto: "Antes de tentar de novo, {A} precisava se preparar. Passou dias inteiros {L.no}, reunindo o pouco que tinha, consertando o que estava quebrado, conversando com quem talvez soubesse de alguma coisa útil. A maioria não sabia de nada. Uns poucos sabiam demais e preferiam não dizer. Mesmo assim, aos poucos, as peças foram se juntando. {A} começou a entender melhor o que enfrentava e, junto com o entendimento, veio uma calma nova, diferente do medo de antes. Não era confiança, ainda não. Era só a sensação de estar, enfim, olhando para o problema de frente, sem fechar os olhos."
+    }
+  ]);
+
+  // engine/src/blocos/biblioteca-cena.js
+  var FOCO2 = { A: { foco: true } };
+  var ALIADO2 = { papelFicha: ["aliado", "mentor"] };
+  var ANT = { papelFicha: ["antagonista"] };
+  var BLOCOS_CENA = Object.freeze([
+    {
+      id: "objetivo-noite",
+      funcao: "objetivo",
+      papeis: FOCO2,
+      efeitos: [{ emocao: ["A", "determinacao"] }],
+      texto: "Naquela noite, {A} tomou uma decisão. Não foi uma decisão bonita, dessas que aparecem nas canções, cheias de música e certeza. Foi uma decisão cansada, feita no escuro, entre um pensamento ruim e outro. Precisava {objetivo}. Não havia mais ninguém em condições de fazer isso, e esperar só deixaria as coisas piores. Sabia que o caminho ia ser difícil e que talvez não voltasse inteir{A:o|a}. Sabia também o que estava em jogo: {aposta}. Repetiu isso para si mesm{A:o|a} algumas vezes, até que as palavras perdessem o peso e virassem apenas um fato. Então apagou a luz e tentou dormir, sem muito sucesso."
+    },
+    {
+      id: "objetivo-descoberta",
+      funcao: "objetivo",
+      papeis: { A: { foco: true }, B: ANT },
+      condicoes: [{ tem: ["B", "X"] }],
+      efeitos: [{ emocao: ["A", "raiva"] }, { rel: ["A", "B", -1] }],
+      texto: "Tudo ficou claro no instante em que {A} soube que {X.o} estava com {B}. Até ali, havia dúvidas, hipóteses, conversas que davam voltas e não chegavam a lugar nenhum. Agora não havia mais o que discutir. Era preciso {objetivo}, e era preciso fazer isso antes que {B} descobrisse como usar o que tinha nas mãos. {A} sentiu o medo chegar e, logo atrás dele, uma raiva fria que {A.o} deixou estranhamente calm{A:o|a}. Se era aquilo o que o destino tinha reservado, que fosse. Ninguém mais ia pagar pelos erros dos outros enquanto {A.ele} pudesse fazer alguma coisa."
+    },
+    {
+      id: "objetivo-conversa",
+      funcao: "objetivo",
+      papeis: { A: { foco: true }, B: ALIADO2 },
+      efeitos: [{ rel: ["A", "B", 1] }],
+      texto: "Foi {B} quem disse primeiro, numa conversa que tinha começado falando de outra coisa. Disse que alguém precisava {objetivo} e que, gostando ou não, esse alguém era {A}. {A} riu, achando que fosse brincadeira. Depois viu a cara {B.dele} e parou de rir. Discutiram por horas. {A} listou todos os motivos para não ir, e {B} respondeu a cada um com uma paciência irritante. No fim, já de madrugada, {A} ficou em silêncio por um longo tempo. Pensou no que estava em jogo, {aposta}, e entendeu que não tinha escolha. Quando enfim respondeu, foi com uma palavra só: sim."
+    },
+    {
+      id: "tentativa-cuidado",
+      funcao: "tentativa",
+      papeis: FOCO2,
+      texto: "{A} começou pelo caminho mais simples, o que qualquer pessoa sensata escolheria. Estudou {L.o} com cuidado, contou os passos, observou quem entrava e quem saía, anotou as horas em que tudo ficava mais quieto. Depois esperou. Esperar era a parte mais difícil: o corpo queria agir, e a cabeça inventava mil razões para fazer tudo de uma vez. Quando a hora enfim chegou, {A} se moveu devagar, rente às sombras, prestando atenção a cada ruído. Por alguns instantes, pareceu que ia dar certo. O coração batia tão alto que {A.ele} tinha a impressão de que qualquer um ali podia ouvir."
+    },
+    {
+      id: "tentativa-impulso",
+      funcao: "tentativa",
+      papeis: FOCO2,
+      texto: "Não houve plano elaborado dessa vez. {A} simplesmente foi. Atravessou {L.o} sem olhar para os lados, com a decisão firme de quem já pensou demais e não quer pensar mais nada. Algumas pessoas {A.o} olharam com espanto, outras fingiram não ver. Havia uma espécie de alegria estranha naquilo, uma leveza que vinha de ter parado de calcular. {A} sabia que era imprudente. Sabia que, se alguma coisa desse errado, não teria para onde correr. Mas também sabia que todos os caminhos cuidadosos tinham falhado ou levado tempo demais, e que tempo, agora, era justamente o que faltava."
+    },
+    {
+      id: "tentativa-dupla",
+      funcao: "tentativa",
+      papeis: { A: { foco: true }, B: ALIADO2 },
+      condicoes: [{ rel: ["A", "B", ">=", 1] }],
+      texto: "{A} e {B} dividiram o trabalho do jeito que tinham combinado. {B} ficaria com a parte que exigia paciência; {A}, com a que exigia coragem. Pareceu uma boa ideia na hora. Na prática, {A&B:cada um passou o tempo todo preocupado com o outro|cada uma passou o tempo todo preocupada com a outra}, olhando para trás, esperando um sinal que não vinha. Mesmo assim, avançaram. Atravessaram {L.o} por caminhos que ninguém usava, trocando poucas palavras, quase só gestos. Em certo momento, {B} tocou o braço {A.dele} e apontou para a frente, sem dizer nada. {A} entendeu na hora. Era ali. Respirou fundo, contou até três e seguiu."
+    },
+    {
+      id: "tentativa-de-novo",
+      funcao: "tentativa",
+      papeis: FOCO2,
+      condicoes: [{ decisao: ["insistir"] }],
+      texto: "Dessa vez, {A} fez diferente. Tinha passado a noite repassando cada erro das tentativas anteriores e resolvido seguir o que escolhera: {decisao}. Não era um plano perfeito, mas era o seu, e havia algum conforto nisso. Saiu cedo, com o corpo ainda dolorido e a cabeça estranhamente clara. {L.o} parecia menor à luz da manhã, menos ameaçador do que nas lembranças. Talvez fosse só cansaço. Talvez fosse a sensação de que, depois de tanto tropeçar, enfim tinha entendido alguma coisa. {A} avançou passo a passo, atent{A:o|a} a tudo, pront{A:o|a} para recuar ao primeiro sinal de perigo."
+    },
+    {
+      id: "obstaculo-perigo",
+      funcao: "obstaculo",
+      papeis: FOCO2,
+      efeitos: [{ tensao: 1 }],
+      texto: "Foi então que tudo mudou. Um ruído, um passo fora do lugar, uma porta que devia estar aberta e não estava. {A} parou e, no silêncio que veio depois, entendeu que não estava sozinh{A:o|a}. Havia ali {perigo}, e {A.ele} tinha caminhado direto para dentro. Por um instante, o corpo inteiro congelou. A cabeça corria em todas as direções ao mesmo tempo, procurando saídas, desculpas, qualquer coisa. Não havia tempo para pensar direito. Só para escolher entre seguir em frente e ver no que dava, ou voltar e perder tudo o que tinha conquistado até ali. {A} escolheu seguir."
+    },
+    {
+      id: "obstaculo-caminho",
+      funcao: "obstaculo",
+      papeis: FOCO2,
+      efeitos: [{ tensao: 1 }],
+      texto: "O problema apareceu onde menos se esperava. O caminho que {A} tinha estudado com tanto cuidado simplesmente não existia mais: alguém tinha mudado as coisas de lugar, ou talvez elas nunca tivessem sido como {A.ele} imaginava. Cada passo para a frente revelava uma nova dificuldade, e cada dificuldade custava tempo, força e um pouco da confiança que restava. {A} sentiu a frustração subir pela garganta. Teve vontade de gritar, de quebrar alguma coisa, de culpar alguém. Em vez disso, parou, respirou e olhou de novo. Havia uma passagem estreita e arriscada, que ninguém em sã consciência tentaria. Era o que sobrava."
+    },
+    {
+      id: "obstaculo-vigiado",
+      funcao: "obstaculo",
+      papeis: { A: { foco: true }, B: ANT },
+      condicoes: [{ semFato: "segredo(B)" }],
+      efeitos: [{ tensao: 1 }, { segredo: "alguém muito próximo vinha contando a {B} cada passo que {A} dava" }, { fato: "segredo(B)" }],
+      ramificacoes: [{ funcao: "confronto", quando: [{ fase: ["agravamento", "crise"] }], peso: 0.2 }],
+      texto: "Antes que {A} pudesse avançar, veio o aviso: {B} já sabia. Ninguém soube dizer como, talvez por um descuido, talvez por traição, talvez apenas porque {B} sempre parecia saber de tudo. Os caminhos estavam vigiados, as portas, trancadas, e as pessoas que antes ajudavam agora desviavam o olhar. {A} sentiu o chão sumir por um momento. Todo o cuidado, todas as horas de preparação, e ainda assim {B} estava um passo à frente. Mas havia uma coisa que {A} tinha aprendido nos últimos dias: quem está sempre um passo à frente também pode tropeçar. Bastava descobrir onde."
+    },
+    {
+      id: "confronto-espera",
+      funcao: "confronto",
+      papeis: { A: { foco: true }, B: ANT },
+      efeitos: [{ tensao: 1 }],
+      texto: "{B} estava esperando, como se soubesse a hora exata em que {A} ia chegar. Não fugiu, não chamou ninguém, não fez nenhum gesto de ameaça. Apenas olhou. — Você demorou — disse, com uma calma que doía mais do que qualquer grito. {A} não respondeu. Tinha ensaiado tantas frases para aquele momento, e agora nenhuma servia. {A&B:Os dois|As duas} ficaram frente a frente por um tempo que pareceu longo demais. Então {B} deu um passo à frente, e o ar mudou. Não havia mais conversa possível. O que tinha de acontecer entre {A&B:os dois|as duas} ia acontecer agora, ali mesmo, {L.no}, diante de quem quisesse ver."
+    },
+    {
+      id: "confronto-devolve",
+      funcao: "confronto",
+      papeis: { A: { foco: true }, B: ANT },
+      condicoes: [{ tem: ["B", "X"] }],
+      efeitos: [{ tensao: 1 }, { rel: ["A", "B", -1] }],
+      texto: "— Devolve {X.o} — disse {A}, e a própria voz soou estranha, mais firme do que se sentia. {B} riu baixo, como quem ouve uma criança pedir a lua. — Devolver? — repetiu. — Você nem sabe o que está pedindo. A conversa durou pouco. {B} falou de coisas que {A} não entendia, de acordos antigos, de dívidas que vinham de muito antes do nascimento {A&B:dos dois|das duas}. {A} ouviu tudo sem baixar os olhos. Quando {B} terminou, houve um silêncio pesado. E então, sem aviso, {A} avançou. Não pensou, não planejou. O corpo simplesmente decidiu antes da cabeça, e já não havia como voltar."
+    },
+    {
+      id: "confronto-palavras",
+      funcao: "confronto",
+      papeis: { A: { foco: true }, B: ANT },
+      efeitos: [{ rel: ["A", "B", -1] }, { emocao: ["A", "raiva"] }],
+      texto: "{A} e {B} se encontraram no pior lugar possível, no meio {L.do}, sem ter para onde recuar. Por um momento, {A&B:nenhum dos dois|nenhuma das duas} se mexeu. Havia entre {A&B:eles|elas} uma história inteira de desconfiança e ressentimento, e {A&B:cada um parecia esperar que o outro começasse|cada uma parecia esperar que a outra começasse}. Foi {B} quem falou primeiro, com palavras escolhidas para ferir: disse que {A} era frac{A:o|a}, que tinha chegado até ali por sorte, que ia perder tudo o que amava. {A} sentiu cada palavra entrar como uma agulha. Mas, em vez de responder, apertou os punhos e esperou. Sabia que a raiva era exatamente o que {B} queria."
+    },
+    {
+      id: "climax-duelo",
+      funcao: "climax",
+      papeis: { A: { foco: true }, B: ANT },
+      efeitos: [{ tensao: 2 }],
+      texto: "Tudo o que tinha acontecido até ali levava àquele instante. {A} e {B}, frente a frente, {L.no}, sem ninguém para interferir. Não havia mais segredos entre {A&B:os dois|as duas}, nem desculpas, nem caminhos laterais. Havia apenas {X.o}, o que estava em jogo, {aposta}, e a certeza de que só um sairia dali com o que queria. {B} atacou primeiro, com toda a força acumulada em anos de espera. {A} recuou, tropeçou, levantou de novo. Cada movimento custava mais do que o anterior. Em algum momento, deixou de pensar em vencer e passou a pensar só em não desistir. E foi aí, no limite, que viu a brecha."
+    },
+    {
+      id: "climax-porta",
+      funcao: "climax",
+      papeis: FOCO2,
+      efeitos: [{ tensao: 2 }],
+      texto: "Quando chegou a hora, não houve aviso. {A} estava {L.no}, sozinh{A:o|a} diante da última porta, e soube sem que ninguém precisasse dizer: era agora ou nunca. Todo o medo dos últimos dias voltou de uma vez, inteiro, pesado como pedra. As pernas tremiam. A respiração falhava. {A} pensou em tudo o que tinha perdido para chegar até ali e em tudo o que ainda podia perder. Pensou no que estava em jogo: {aposta}. E então, de um jeito que nunca conseguiu explicar depois, o medo simplesmente parou de importar. Não sumiu; só deixou de mandar. {A} deu o passo que faltava, e o mundo inteiro pareceu prender a respiração."
+    },
+    {
+      id: "climax-juntos",
+      funcao: "climax",
+      papeis: { A: { foco: true }, B: ALIADO2 },
+      condicoes: [{ rel: ["A", "B", ">=", 1] }],
+      efeitos: [{ tensao: 2 }, { rel: ["A", "B", 1] }],
+      texto: "No momento decisivo, {A} não estava sozinh{A:o|a}. {B} estava ao seu lado, como tinha prometido, e isso mudava tudo. Juntos, enfrentaram o que ainda havia entre {A&B:os dois|as duas} e {X.o}: o cansaço, o medo, as feridas abertas nas tentativas anteriores. Houve um instante em que tudo pareceu perdido, em que {A} caiu e não conseguiu se levantar. Foi a mão {B.dele} que {A.o} puxou de volta. — Ainda não acabou — disse {B}, ofegante. {A} olhou para {B} e, pela primeira vez em muito tempo, sentiu vontade de rir. Ficou de pé, limpou o sangue do rosto e voltou para a luta."
+    },
+    {
+      id: "tentativa-disfarce",
+      funcao: "tentativa",
+      papeis: FOCO2,
+      texto: "O plano de {A} dependia de passar despercebid{A:o|a}. Trocou de roupa, prendeu o cabelo de outro jeito, ensaiou um modo de andar que não era o seu. Era ridículo, e {A.ele} sabia, mas às vezes o ridículo funciona melhor do que a coragem. Misturou-se às pessoas {L.do} como se tivesse nascido ali, respondendo aos cumprimentos com acenos curtos, evitando olhar nos olhos de quem quer que fosse. Cada minuto parecia uma hora. Cada rosto parecia desconfiar. Mesmo assim, foi avançando, um passo de cada vez, cada vez mais perto do lugar onde tudo ia se decidir."
+    },
+    {
+      id: "tentativa-madrugada",
+      funcao: "tentativa",
+      papeis: FOCO2,
+      texto: "{A} esperou a hora mais escura da madrugada, quando até os mais atentos cochilam. Saiu sem fazer barulho, com o frio entrando pela roupa e a respiração formando nuvens pequenas diante do rosto. {L.o} parecia outro lugar àquela hora, cheio de sombras que mudavam de forma conforme a lua aparecia e sumia entre as nuvens. {A} conhecia cada pedra do caminho, ou achava que conhecia. Contou mentalmente os passos, como tinha ensaiado, e tentou não pensar no que estava em jogo. Pensar não ajudava. O que ajudava era seguir em frente, devagar, sem parar."
+    },
+    {
+      id: "obstaculo-tempo",
+      funcao: "obstaculo",
+      papeis: FOCO2,
+      efeitos: [{ tensao: 1 }],
+      texto: "O tempo, que já era pouco, acabou antes da hora. {A} percebeu tarde demais que tinha calculado mal: o que devia levar minutos estava levando muito mais, e cada atraso puxava outro. Ouviu passos ao longe, depois mais perto. Ouviu vozes. Alguém estava vindo, e logo. {A} sentiu o pânico subir e precisou de toda a força que tinha para não sair correndo. Olhou em volta, procurando uma saída, um esconderijo, qualquer coisa. Não havia nada. Só restava uma escolha, e as duas pontas dela eram ruins: terminar o que tinha começado ou abandonar tudo ali mesmo."
+    },
+    {
+      id: "obstaculo-tom",
+      funcao: "obstaculo",
+      papeis: FOCO2,
+      efeitos: [{ tensao: 1 }],
+      texto: "Havia alguma coisa errada {L.no}, e {A} sentiu antes mesmo de entender. Talvez fosse o silêncio, talvez o cheiro, talvez só a intuição que vem de muitos dias com medo. Parou e esperou. Do escuro veio {perigo}, e tudo o que {A} tinha planejado perdeu o sentido de uma vez. Não era o que esperava. Não era nada que soubesse enfrentar. Por um instante, quis desaparecer, voltar no tempo, ser outra pessoa em outro lugar. Mas não havia como. Estava ali, e o que estava diante {A.dele} não ia simplesmente ir embora porque {A.ele} queria."
+    },
+    {
+      id: "confronto-sem-saida",
+      funcao: "confronto",
+      papeis: { A: { foco: true }, B: ANT },
+      condicoes: [{ fase: ["agravamento", "crise", "ponto-medio"] }],
+      efeitos: [{ tensao: 1 }, { emocao: ["A", "medo"] }],
+      texto: "Dessa vez foi {B} quem encontrou {A}, e não o contrário. Apareceu de repente, saindo das sombras como se sempre tivesse estado ali, e bloqueou a única saída. — Achou mesmo que eu não ia perceber? — perguntou, quase com pena. {A} não respondeu. Mediu a distância, as chances, a força que ainda tinha. Nada estava a seu favor. {B} sabia disso e sorria. Por um momento, {A} pensou em pedir uma trégua, em negociar, em ganhar tempo com palavras. Depois viu o olhar {B.dele} e entendeu que não havia conversa possível. Só havia uma coisa a fazer, e {A} fez."
+    }
+  ]);
+
+  // engine/src/blocos/biblioteca-desfecho.js
+  var FOCO3 = { A: { foco: true } };
+  var ALIADO3 = { papelFicha: ["aliado", "mentor"] };
+  var ANT2 = { papelFicha: ["antagonista"] };
+  var ANTES_DO_CLIMAX = { fase: ["apresentacao", "complicacao", "ponto-medio", "agravamento", "crise"] };
+  var NO_CLIMAX = { fase: ["climax"] };
+  var REVELA = { funcao: "revelacao", quando: [{ tensao: [">=", 3] }], peso: 0.5 };
+  var SACRIFICIO = { funcao: "perda", quando: [{ destino: ["sacrificio"] }], peso: 1 };
+  var PERDA = { funcao: "perda", quando: [{ tensao: [">=", 6] }, { fase: ["agravamento", "crise"] }], peso: 0.35 };
+  var TRAI = { funcao: "traicao", quando: [{ tensao: [">=", 3] }], peso: 0.45 };
+  var BLOCOS_DESFECHO = Object.freeze([
+    {
+      id: "sim-deu-certo",
+      funcao: "sim",
+      papeis: FOCO3,
+      condicoes: [ANTES_DO_CLIMAX],
+      efeitos: [{ emocao: ["A", "alivio"] }, { tensao: -1 }],
+      ramificacoes: [REVELA],
+      texto: "E deu certo. Não do jeito perfeito que {A} tinha imaginado, com tudo no lugar e ninguém se ferindo, mas deu certo. Por alguns segundos, {A} nem acreditou. Ficou parad{A:o|a}, esperando a armadilha, o golpe, a voz que diria que era tudo engano. Nada disso veio. Só o silêncio e a constatação lenta de que, pela primeira vez em muito tempo, alguma coisa tinha saído como planejado. {A} sentiu as pernas fraquejarem e precisou se apoiar na parede. Riu sozinh{A:o|a}, um riso curto e nervoso. Era só um passo, e sabia disso. Mas era um passo na direção certa."
+    },
+    {
+      id: "sim-de-pe",
+      funcao: "sim",
+      papeis: FOCO3,
+      condicoes: [ANTES_DO_CLIMAX],
+      efeitos: [{ emocao: ["A", "esperanca"] }, { tensao: -1 }],
+      ramificacoes: [REVELA],
+      texto: "Quando a poeira baixou, {A} ainda estava de pé, e o caminho à frente estava livre. Tinha conseguido. O corpo doía em lugares que {A.ele} nem sabia que existiam, mas a cabeça estava leve como não ficava havia dias. Olhou em volta, conferindo se não tinha esquecido nada, se ninguém {A.o} seguia, se o que tinha conquistado era mesmo real. Era. Por um momento, permitiu-se sentir orgulho. Depois, como sempre, veio a pergunta inevitável: e agora? Porque cada pequena vitória só deixava mais visível o tamanho do que ainda faltava fazer, e {A} sabia que a parte difícil mal tinha começado."
+    },
+    {
+      id: "sim-final-nas-maos",
+      funcao: "sim",
+      papeis: FOCO3,
+      condicoes: [NO_CLIMAX],
+      efeitos: [{ dar: ["X", "A"] }, { emocao: ["A", "alivio"] }, { tensao: -3 }],
+      ramificacoes: [SACRIFICIO],
+      texto: "E então acabou. Assim, de repente, do jeito que as coisas grandes às vezes acabam: sem fanfarra, sem testemunhas, sem nenhuma sensação de grandeza. {A} estava de pé, ofegante, e {X.o} estava enfim nas suas mãos. Demorou a entender. Olhou para {X.o} como se fosse a primeira vez, virou de um lado e de outro, apertou contra o peito. Era real. Depois de tudo, era real. As lágrimas vieram sem pedir licença, e {A} não fez nenhum esforço para segurar. Tinha carregado medo demais por tempo demais. Agora, enfim, podia soltar um pouco daquele peso que vinha arrastando desde o começo."
+    },
+    {
+      id: "sim-final-queda",
+      funcao: "sim",
+      papeis: { A: { foco: true }, B: ANT2 },
+      condicoes: [NO_CLIMAX],
+      efeitos: [{ dar: ["X", "A"] }, { ferir: "B" }, { emocao: ["A", "alivio"] }, { tensao: -3 }],
+      ramificacoes: [SACRIFICIO],
+      texto: "O último golpe não foi o mais forte, mas foi o mais certo. {B} cambaleou, tentou se firmar e não conseguiu. Caiu de joelhos e, pela primeira vez desde que tudo começou, havia no rosto {B.dele} algo parecido com espanto. {A} não comemorou. Ficou ali, de pé, olhando para quem tinha causado tanta dor, e descobriu que não sentia o ódio que esperava sentir. Só cansaço. Estendeu a mão e pegou {X.o}, que tinha rolado para longe na queda. Pesava menos do que imaginava. Ou talvez fosse {A} quem estivesse mais forte do que antes, depois de tudo o que tinha passado."
+    },
+    {
+      id: "simmas-rastro",
+      funcao: "simMas",
+      papeis: FOCO3,
+      condicoes: [ANTES_DO_CLIMAX],
+      efeitos: [{ emocao: ["A", "desconfianca"] }, { tensao: 1 }],
+      ramificacoes: [REVELA],
+      texto: "Conseguiu, mas o preço veio logo. {A} mal teve tempo de sentir alívio antes de perceber o que tinha deixado para trás: uma pista, um rastro, alguém que tinha visto mais do que devia. A vitória ainda estava ali, mas agora pesava diferente, como uma moeda que pode ser falsa. {A} repassou cada passo, tentando lembrar onde tinha errado, e não encontrou resposta. Talvez não tivesse errado em nada. Talvez fosse só assim que as coisas funcionavam: cada porta aberta deixava outra entreaberta atrás. De um jeito ou de outro, alguém agora sabia onde {A} estava. E esse alguém não ia esperar muito para agir."
+    },
+    {
+      id: "simmas-ferido",
+      funcao: "simMas",
+      papeis: { A: { foco: true }, B: ALIADO3 },
+      condicoes: [ANTES_DO_CLIMAX, { rel: ["A", "B", ">=", 0] }, { naoFerido: "B" }],
+      efeitos: [{ ferir: "B" }, { emocao: ["A", "culpa"] }, { tensao: 1 }],
+      texto: "Deu certo, mas {B} saiu ferid{B:o|a}. Não era nada grave, {B.ele} garantiu, com aquele sorriso que sempre usava para esconder a dor, mas {A} viu o sangue e viu também o jeito como {B} evitava apoiar o peso no lado machucado. A conquista do dia ficou amarga de repente. {A} quis dizer alguma coisa, pedir desculpas, prometer que não ia acontecer de novo, mas as palavras não vieram. {B} percebeu e tocou o ombro {A.dele}. — Valeu a pena — disse. {A} não teve coragem de discordar em voz alta. Mas guardou a dúvida, e ela ficou ali, crescendo devagar."
+    },
+    {
+      id: "simmas-facil-demais",
+      funcao: "simMas",
+      papeis: { A: { foco: true }, B: { papelFicha: ["aliado"] } },
+      condicoes: [ANTES_DO_CLIMAX, { semFato: "suspeita(A,B)" }, { semFato: "traiu(B,A)" }],
+      efeitos: [{ rel: ["A", "B", -1] }, { fato: "suspeita(A,B)" }, { emocao: ["A", "desconfianca"] }, { tensao: 1 }],
+      ramificacoes: [{ funcao: "traicao", quando: [{ fato: "suspeita(A,B)" }], peso: 0.4 }],
+      texto: "Funcionou, e foi exatamente isso que deixou {A} desconfiad{A:o|a}. Fácil demais. As portas certas abertas na hora certa, os guardas distraídos no momento exato, como se alguém tivesse preparado o caminho. {A} lembrou de quem sabia do plano. Era uma lista curta, e um dos nomes nela era {B}. Afastou o pensamento na hora, com raiva de si mesm{A:o|a} por ter pensado aquilo. {B} era de confiança. Sempre tinha sido. Mesmo assim, a dúvida tinha encontrado uma fresta, e dúvidas, uma vez dentro, não costumam ir embora sozinhas. {A} resolveu observar mais de perto, sem dizer nada a ninguém."
+    },
+    {
+      id: "nao-maos-vazias",
+      funcao: "nao",
+      papeis: FOCO3,
+      condicoes: [ANTES_DO_CLIMAX],
+      efeitos: [{ emocao: ["A", "raiva"] }, { tensao: 1 }],
+      ramificacoes: [TRAI],
+      texto: "Não deu. Simples assim, sem drama, sem uma explicação clara do que tinha dado errado. Num momento, tudo parecia sob controle; no seguinte, {A} estava recuando de mãos vazias, com a sensação amarga de ter chegado perto demais para aceitar o fracasso com calma. Ninguém {A.o} perseguiu. Ninguém precisou. A derrota bastava. {A} voltou pelo mesmo caminho por onde tinha vindo, cada passo mais pesado que o anterior, repetindo para si mesm{A:o|a} que ainda havia outras chances. Não acreditava muito nisso. Mas era o que tinha, e às vezes uma mentira pequena é o que mantém alguém de pé até o dia seguinte."
+    },
+    {
+      id: "nao-humilhado",
+      funcao: "nao",
+      papeis: { A: { foco: true }, B: ANT2 },
+      condicoes: [ANTES_DO_CLIMAX],
+      efeitos: [{ rel: ["A", "B", -1] }, { emocao: ["A", "raiva"] }, { tensao: 1 }],
+      texto: "{B} venceu aquela rodada sem nem precisar se esforçar muito. Bastou um movimento, uma palavra, uma vantagem que {A} não tinha visto, e tudo desmoronou. {A} se viu obrigad{A:o|a} a recuar, humilhad{A:o|a}, enquanto {B} observava com um meio sorriso, como quem assiste a um espetáculo previsível. — Volte quando estiver pront{A:o|a} — disse {B}, sem pressa. Aquilo doeu mais do que qualquer ferida. {A} foi embora sem olhar para trás, mas levou consigo cada detalhe daquele rosto, daquela voz, daquele desprezo. Ia lembrar de tudo. E, da próxima vez, ia estar pront{A:o|a} de verdade."
+    },
+    {
+      id: "nao-pista-errada",
+      funcao: "nao",
+      papeis: FOCO3,
+      condicoes: [ANTES_DO_CLIMAX],
+      efeitos: [{ emocao: ["A", "vergonha"] }, { tensao: 1 }],
+      ramificacoes: [REVELA],
+      texto: "A tentativa terminou antes do que devia. {A} chegou ao ponto onde tudo devia se resolver e encontrou só ausência: o que procurava não estava ali, talvez nunca tivesse estado. Tinha seguido a pista errada, ou a certa tarde demais. Ficou um longo tempo parad{A:o|a}, sem saber o que fazer com as mãos, com a raiva, com o tempo perdido. Havia uma vergonha difícil de engolir em ter acreditado tanto. Mas, no fundo da frustração, começava a nascer uma pergunta útil: se não estava ali, então onde? E quem tinha feito questão de que {A} acreditasse no contrário?"
+    },
+    {
+      id: "naoepior-ferido",
+      funcao: "naoEPior",
+      papeis: FOCO3,
+      condicoes: [ANTES_DO_CLIMAX],
+      efeitos: [{ ferir: "A" }, { emocao: ["A", "medo"] }, { tensao: 2 }],
+      ramificacoes: [PERDA, TRAI],
+      texto: "Não só deu errado como deu errado do pior jeito possível. {A} perdeu o que tinha ido buscar e, de quebra, saiu ferid{A:o|a}, sem saber direito como. Houve um barulho, uma dor aguda, e depois só a corrida desesperada para longe dali, sem pensar em nada além de continuar se movendo. Quando enfim parou, escondid{A:o|a} num canto escuro, as mãos tremiam tanto que mal conseguia examinar o ferimento. Não era mortal. Mas era um aviso. {A} entendeu, ali, que não podia mais contar com a sorte, e que quem estava do outro lado não ia ter piedade da próxima vez."
+    },
+    {
+      id: "naoepior-tomado",
+      funcao: "naoEPior",
+      papeis: { A: { foco: true }, B: ANT2 },
+      condicoes: [ANTES_DO_CLIMAX],
+      efeitos: [{ dar: ["X", "B"] }, { emocao: ["A", "vergonha"] }, { tensao: 2 }],
+      ramificacoes: [PERDA],
+      texto: "O desastre foi completo. {B} não apenas frustrou a tentativa como tomou de {A} a única vantagem que ainda restava. Em poucos minutos, tudo o que tinha sido conquistado com tanto esforço passou para as mãos erradas. {A} assistiu sem poder fazer nada, pres{A:o|a} num canto, e ouviu {B} rir baixinho. — Obrigad{B:o|a} — disse {B}, com uma gentileza cruel. — Você me poupou muito trabalho. A frase ficou ecoando muito tempo depois que {B} foi embora. {A} tinha piorado tudo. Agora não se tratava mais de vencer; tratava-se de consertar o estrago que {A.ele} mesm{A:o|a} tinha feito."
+    },
+    {
+      id: "naoepior-fuga",
+      funcao: "naoEPior",
+      papeis: FOCO3,
+      condicoes: [ANTES_DO_CLIMAX, { tom: ["aventura", "terror"] }],
+      efeitos: [{ emocao: ["A", "medo"] }, { tensao: 2 }],
+      ramificacoes: [PERDA],
+      texto: "Foi pior do que qualquer previsão. {^perigo} estava à espera de {A}, e não havia como evitar. Em poucos instantes, a tentativa virou fuga, e a fuga virou pesadelo. {A} correu sem direção, caiu, levantou, caiu de novo. Perdeu o caminho, perdeu o fôlego, quase perdeu a cabeça. Quando enfim conseguiu se esconder, estava mais longe do objetivo do que no começo e com a certeza incômoda de ter deixado rastros por toda parte. A noite seria longa. E a próxima tentativa, se houvesse uma, ia exigir muito mais do que coragem e boa vontade."
+    },
+    {
+      id: "naoepior-final",
+      funcao: "naoEPior",
+      papeis: FOCO3,
+      condicoes: [NO_CLIMAX],
+      efeitos: [{ emocao: ["A", "tristeza"] }, { ferir: "A" }],
+      texto: "Até o fim, {A} acreditou que ia conseguir. Foi essa crença que tornou a queda tão dura. No instante decisivo, quando tudo dependia de um único movimento, o corpo falhou, a mão hesitou, e a chance passou como água entre os dedos. {X.o} ficou fora de alcance, agora para sempre. {A} caiu de joelhos, sem forças nem para gritar. Ao redor, o mundo seguia indiferente: o vento, o barulho distante, a luz que mudava de cor. Nada parou para lamentar. {A} ficou ali por muito tempo, entendendo devagar que algumas derrotas não têm volta, e que a sua era uma delas."
+    },
+    {
+      id: "sim-passo",
+      funcao: "sim",
+      papeis: FOCO3,
+      condicoes: [ANTES_DO_CLIMAX],
+      efeitos: [{ emocao: ["A", "esperanca"] }, { tensao: -1 }],
+      texto: "Funcionou. {A} demorou alguns segundos para acreditar, e só quando estava longe o bastante permitiu que o coração desacelerasse. Tinha conseguido o que queria, ou pelo menos uma parte. Era pouco perto do que faltava, mas era real, concreto, uma prova de que o caminho existia. Sentou-se numa pedra à beira da estrada e ficou olhando para as próprias mãos, que ainda tremiam. Pensou em todas as vezes em que tinha duvidado de si mesm{A:o|a}. Não ia apagar aquelas dúvidas com uma vitória só. Mas, pela primeira vez em muitos dias, elas falavam um pouco mais baixo."
+    },
+    {
+      id: "nao-quase",
+      funcao: "nao",
+      papeis: FOCO3,
+      condicoes: [ANTES_DO_CLIMAX],
+      efeitos: [{ emocao: ["A", "raiva"] }, { tensao: 1 }],
+      texto: "Foi por pouco. Tão pouco que {A} chegou a sentir o gosto da vitória antes de ela escapar. Faltou um segundo, um passo, uma decisão tomada um instante antes. Quando entendeu que tinha perdido a chance, já era tarde, e o que restava era recuar antes que as coisas piorassem. {A} recuou, mas com uma raiva que fazia as mãos fecharem sozinhas. Não era raiva de ninguém em particular; era raiva do acaso, do tempo, de si mesm{A:o|a}. Repetiu mentalmente cada movimento, procurando o erro. Encontrou vários. E guardou todos, um por um, para não repetir nenhum."
+    }
+  ]);
+
+  // engine/src/blocos/biblioteca-sequela.js
+  var FOCO4 = { A: { foco: true } };
+  var ALIADO4 = { papelFicha: ["aliado", "mentor"] };
+  var ANT3 = { papelFicha: ["antagonista"] };
+  var RECONCILIA = { funcao: "reconciliacao", quando: [{ tensao: [">=", 2] }], peso: 0.6 };
+  var BLOCOS_SEQUELA = Object.freeze([
+    {
+      id: "reacao-depois",
+      funcao: "reacao",
+      papeis: FOCO4,
+      condicoes: [{ desfecho: ["sim", "simMas"] }],
+      texto: "Mais tarde, longe do perigo, {A} deixou o corpo cair num canto e ficou um bom tempo olhando para o nada. As mãos ainda tremiam um pouco. Era {emocao} o que sentia, misturado a um cansaço que chegava aos ossos. Repassou cada momento do que tinha acontecido, como se precisasse confirmar que tinha sido real. Lembrou do medo, das hesitações, das decisões tomadas em frações de segundo. Algumas tinham sido boas por pura sorte. Outras, {A} preferia esquecer. Aos poucos, a respiração voltou ao normal. E, com ela, voltou também a consciência de que nada estava resolvido ainda."
+    },
+    {
+      id: "reacao-chao",
+      funcao: "reacao",
+      papeis: FOCO4,
+      condicoes: [{ desfecho: ["nao", "naoEPior"] }],
+      texto: "A primeira coisa que veio foi {emocao}. Depois, a vontade de desistir. {A} se sentou no chão, encostad{A:o|a} na parede fria, e deixou que tudo viesse de uma vez: as falhas, os erros, as vozes que diziam desde o começo que aquilo era loucura. Talvez tivessem razão. Talvez {A} nunca tivesse sido a pessoa certa para aquilo. Ficou assim por muito tempo, até que a raiva de si mesm{A:o|a} começou a virar outra coisa, mais fria e mais útil. Ainda doía. Ia doer por um bom tempo. Mas a dor, pelo menos, era a prova de que ainda havia alguma coisa por que lutar."
+    },
+    {
+      id: "reacao-companhia",
+      funcao: "reacao",
+      papeis: { A: { foco: true }, B: ALIADO4 },
+      condicoes: [{ rel: ["A", "B", ">=", 1] }],
+      efeitos: [{ rel: ["A", "B", 1] }],
+      texto: "{B} encontrou {A} pouco depois, sentad{A:o|a} sozinh{A:o|a}, com o olhar perdido. Não perguntou nada. Sentou ao lado {A.dele} e esperou. Por um bom tempo, {A&B:os dois|as duas} ficaram em silêncio, ouvindo os barulhos distantes {L.do}. Foi {A} quem falou primeiro, com a voz rouca: contou o que tinha acontecido, o que tinha sentido, o que tinha medo de sentir dali em diante. {B} ouviu tudo sem interromper. Quando {A} terminou, {B} apenas disse que era normal sentir {emocao}, que qualquer um sentiria, e que isso não fazia {A.dele} uma pessoa mais fraca. {A} não respondeu. Mas alguma coisa por dentro se acalmou um pouco."
+    },
+    {
+      id: "reacao-ferida",
+      funcao: "reacao",
+      papeis: FOCO4,
+      condicoes: [{ ferido: "A" }],
+      texto: "O ferimento latejava a cada batida do coração, lembrando {A} do preço do que tinha tentado. Limpou o machucado como pôde, com a água que restava e um pedaço de pano rasgado da própria roupa, mordendo os lábios para não gritar. Doía, mas a dor do corpo era quase um alívio perto da outra, a que não se limpava com água. {A} pensou em tudo o que tinha dado errado e sentiu {emocao} subir devagar, como febre. Deitou de lado, encolhid{A:o|a}, e tentou dormir. Não conseguiu. Ficou acordad{A:o|a} até o céu clarear, ouvindo o próprio coração bater."
+    },
+    {
+      id: "dilema-preco",
+      funcao: "dilema",
+      papeis: FOCO4,
+      texto: "O problema era que não havia escolha boa. {A} podia insistir no caminho que já conhecia, com todos os riscos que ele trazia, ou tentar algo novo, sem saber onde ia dar. Podia pedir ajuda e arriscar envolver quem não merecia pagar pelos seus erros, ou seguir sozinh{A:o|a} e carregar tudo nas costas. Cada alternativa tinha um preço, e cada preço parecia alto demais. {A} passou a noite pesando os dois lados, como se fosse possível encontrar a resposta certa à força de pensar. Não era. Em algum momento, entendeu que qualquer decisão ia doer. A questão era só qual dor podia suportar."
+    },
+    {
+      id: "dilema-vozes",
+      funcao: "dilema",
+      papeis: FOCO4,
+      texto: "{A} sabia o que queria fazer. O difícil era saber se devia. Uma parte {A.dele} gritava para seguir em frente sem medir as consequências, porque cada dia de espera deixava ainda mais em risco {aposta}. Outra parte, mais quieta e mais antiga, pedia cautela e lembrava das vezes em que a pressa tinha custado caro. As duas vozes discutiam sem parar, e nenhuma convencia a outra. {A} pensou nas pessoas que dependiam {A.dele}, nas que já tinham se machucado, nas que ainda podiam se machucar. Pensou em si mesm{A:o|a}, com uma honestidade que doía. E, aos poucos, a pergunta mudou: não era mais o que fazer, mas quem queria ser depois."
+    },
+    {
+      id: "dilema-inimigo",
+      funcao: "dilema",
+      papeis: { A: { foco: true }, B: ANT3 },
+      texto: "Havia uma possibilidade que {A} não queria considerar, mas que voltava sempre: falar com {B}. Não para se render, mas para entender. Talvez houvesse um acordo possível, um ponto em que os interesses {A&B:dos dois|das duas} se cruzassem sem que ninguém precisasse ser destruído. Ou talvez fosse só ingenuidade, a mesma que já tinha custado tão caro. {A} pesou tudo: o risco de ser enganad{A:o|a}, o custo de continuar lutando, as pessoas que podiam sair feridas de um jeito ou de outro. Era humilhante pensar em negociar com quem tinha causado tanto mal. Mas orgulho não salvava ninguém, e {A} sabia disso melhor do que gostaria."
+    },
+    {
+      id: "decisao-insistir",
+      funcao: "decisao",
+      papeis: FOCO4,
+      condicoes: [{ decisao: ["insistir"] }],
+      efeitos: [{ emocao: ["A", "determinacao"] }],
+      ramificacoes: [RECONCILIA],
+      texto: "No fim, {A} decidiu tentar de novo. Não por teimosia, ou não só por teimosia, mas porque cada erro tinha ensinado alguma coisa, e seria um desperdício abandonar tudo justo agora. Pegou um pedaço de carvão e começou a rabiscar no chão o que sabia: os caminhos, os horários, os pontos fracos que tinha visto. Riscou, corrigiu, riscou de novo. Quando terminou, o desenho não era bonito, mas fazia sentido. Desta vez seria diferente. Desta vez, {A} sabia onde estavam as armadilhas. Ou pelo menos achava que sabia, o que, naquelas circunstâncias, era o mais perto de certeza que ia conseguir."
+    },
+    {
+      id: "decisao-ajuda",
+      funcao: "decisao",
+      papeis: { A: { foco: true }, B: ALIADO4 },
+      condicoes: [{ decisao: ["ajuda"] }, { rel: ["A", "B", ">=", 1] }],
+      efeitos: [{ rel: ["A", "B", 1] }, { fato: "juntos(A,B)" }],
+      texto: "{A} decidiu que não ia mais fazer tudo sozinh{A:o|a}. Foi uma decisão difícil, porque admitir que precisava de ajuda era admitir que não dava conta, e isso doía num lugar antigo. Mesmo assim, foi procurar {B}, que estava no lugar de sempre. Antes que pudesse se arrepender, contou tudo: o plano, os erros, o medo. {B} ouviu em silêncio e, quando {A} terminou, fez uma única pergunta: quando começamos? {A} sentiu um nó se desfazer no peito. Não estava mais sozinh{A:o|a}. E, de repente, o que parecia impossível passou a parecer apenas muito difícil, o que já era uma diferença enorme."
+    },
+    {
+      id: "decisao-negociar",
+      funcao: "decisao",
+      papeis: { A: { foco: true }, B: ANT3 },
+      condicoes: [{ decisao: ["negociar"] }],
+      efeitos: [{ fato: "encontro(A,B)" }],
+      ramificacoes: [{ funcao: "acordo", quando: [{ semFato: "acordo(A,B)" }], peso: 0.85 }],
+      texto: "Contra todos os conselhos e contra o próprio orgulho, {A} decidiu procurar {B} para conversar. Não sabia se ia ouvir uma proposta ou uma ameaça, nem se sairia de lá inteir{A:o|a}. Sabia apenas que lutar do mesmo jeito não estava levando a lugar nenhum, e que às vezes a coragem mais difícil é a de sentar diante do inimigo e ouvir o que ele tem a dizer. Mandou o recado por alguém de confiança. A resposta veio mais rápido do que esperava: {B} aceitava o encontro. {A} passou a noite em claro, ensaiando o que diria, e de manhã descobriu que tinha esquecido tudo."
+    },
+    {
+      id: "decisao-recuar",
+      funcao: "decisao",
+      papeis: FOCO4,
+      condicoes: [{ decisao: ["recuar"] }],
+      efeitos: [{ curar: "A" }, { tensao: -1 }],
+      ramificacoes: [RECONCILIA],
+      texto: "{A} decidiu recuar. Não era fuga, repetia para si mesm{A:o|a}, era estratégia: dar tempo ao tempo, curar as feridas, observar de longe até entender melhor o que estava enfrentando. Mesmo assim, a sensação era de derrota. Cada dia parad{A:o|a} parecia um dia entregue ao outro lado. {A} ocupou as horas com tarefas pequenas, conversas banais, cuidados que tinha deixado de lado. Aos poucos, descobriu que a pausa tinha um valor que não esperava. Começou a ver coisas que antes passavam despercebidas: padrões, falhas, pequenas rachaduras. Quando enfim se sentiu pront{A:o|a}, já não era a mesma pessoa que tinha recuado."
+    },
+    {
+      id: "decisao-arriscar",
+      funcao: "decisao",
+      papeis: FOCO4,
+      condicoes: [{ decisao: ["arriscar"] }],
+      efeitos: [{ emocao: ["A", "determinacao"] }, { tensao: 1 }],
+      texto: "Não havia mais tempo para cautela. {A} sabia disso com uma clareza assustadora. Cada tentativa cuidadosa tinha falhado ou custado caro, e o outro lado ficava mais forte a cada dia de hesitação. Restava uma única saída, e era a mais perigosa de todas: {decisao}. Se desse errado, não haveria segunda chance. {A} aceitou isso com uma calma que surpreendeu a si mesm{A:o|a}. Escreveu algumas palavras num pedaço de papel, dobrou e guardou no bolso, para o caso de não voltar. Depois arrumou o pouco que tinha, olhou uma última vez para {L.o} e saiu antes que a coragem acabasse."
+    },
+    {
+      id: "reacao-silencio",
+      funcao: "reacao",
+      papeis: FOCO4,
+      texto: "Naquela noite, {A} não conseguiu comer. Ficou sentad{A:o|a} diante do prato, mexendo na comida sem levar nada à boca, ouvindo os barulhos de fora como se viessem de muito longe. Sentia {emocao}, mas não só isso: havia também uma espécie de vazio, como se uma parte {A.dele} ainda estivesse lá atrás, no lugar onde tudo tinha acontecido. Tentou pensar em outra coisa. Não deu. As imagens voltavam sozinhas, sempre as mesmas, cada vez mais nítidas. Por fim, desistiu de lutar contra elas e deixou que viessem. Era o único jeito de, um dia, conseguir deixá-las ir."
+    },
+    {
+      id: "reacao-raiva",
+      funcao: "reacao",
+      papeis: FOCO4,
+      condicoes: [{ desfecho: ["nao", "naoEPior", "simMas"] }],
+      texto: "{A} chutou a primeira coisa que encontrou pela frente e se arrependeu na hora, mais pela dor no pé do que pelo gesto. Depois andou de um lado para o outro, falando sozinh{A:o|a}, repetindo o que devia ter feito e não fez. Sentia {emocao}, e o sentimento era grande demais para caber parado no peito. Precisava sair de algum jeito. Aos poucos, porém, o cansaço venceu. {A} se sentou, apoiou a cabeça nas mãos e ficou assim por muito tempo. Quando enfim levantou o rosto, a fúria tinha ido embora. No lugar dela, ficou uma pergunta simples e difícil: e agora, o que fazer?"
+    },
+    {
+      id: "dilema-tempo",
+      funcao: "dilema",
+      papeis: FOCO4,
+      texto: "O tempo corria contra {A}, e isso tornava tudo mais difícil. Agir rápido significava agir sem pensar direito, e as últimas vezes em que tinha feito isso não tinham terminado bem. Esperar, por outro lado, significava dar ao outro lado mais tempo para se preparar. {A} ficou acordad{A:o|a} até tarde, olhando para o teto, pesando cada possibilidade como quem pesa pedras numa balança torta. Nenhuma pesava menos que as outras. Todas tinham um custo, e alguns custos não seriam pagos só por {A.ele}. Era isso o que mais doía: saber que a escolha, qualquer que fosse, ia atingir outras pessoas também."
+    },
+    {
+      id: "dilema-lealdade",
+      funcao: "dilema",
+      papeis: { A: { foco: true }, B: ALIADO4 },
+      condicoes: [{ rel: ["A", "B", ">=", 0] }],
+      texto: "O que mais pesava na decisão era {B}. Se {A} seguisse pelo caminho mais perigoso, {B} ia querer ir junto, e {A} sabia que não conseguiria impedir. Se escolhesse o caminho mais seguro, talvez ninguém se ferisse, mas o objetivo ficaria mais distante, e o tempo não esperava. {A} pensou nas vezes em que {B} tinha arriscado tudo por {A.ele}, sem pedir nada em troca. Pensou também em como seria perder {B} por causa de uma escolha sua. A ideia era insuportável. E, no entanto, decidir só para proteger {B} também parecia uma forma de traição."
+    },
+    {
+      id: "decisao-insistir-plano",
+      funcao: "decisao",
+      papeis: FOCO4,
+      condicoes: [{ decisao: ["insistir"] }],
+      efeitos: [{ emocao: ["A", "determinacao"] }],
+      texto: "{A} acordou com a decisão já tomada, como se o sono tivesse resolvido o que a vigília não conseguiu. Ia tentar de novo. Não da mesma forma, nem com a mesma pressa, mas ia. Passou a manhã reunindo o que precisava e corrigindo, um a um, os erros da última vez. Onde tinha sido apressad{A:o|a}, seria paciente. Onde tinha confiado demais, ia desconfiar. Não era garantia de nada, e {A} sabia disso. Mas havia uma diferença enorme entre tentar de novo por teimosia e tentar de novo por ter aprendido alguma coisa. E, dessa vez, {A} tinha aprendido."
+    },
+    {
+      id: "decisao-ajuda-carta",
+      funcao: "decisao",
+      papeis: { A: { foco: true }, B: ALIADO4 },
+      condicoes: [{ decisao: ["ajuda"] }, { rel: ["A", "B", ">=", 1] }],
+      efeitos: [{ rel: ["A", "B", 1] }, { fato: "juntos(A,B)" }],
+      texto: "Escrever o pedido foi mais difícil do que {A} imaginava. Começou três vezes, rasgou duas. Na terceira, desistiu das frases bonitas e escreveu só a verdade: que não conseguia sozinh{A:o|a}, que precisava de {B}, que entenderia se a resposta fosse não. Mandou o recado antes que pudesse mudar de ideia. A resposta veio no mesmo dia, em pessoa. {B} apareceu na porta com uma bolsa nas costas e uma expressão que misturava preocupação e alívio. — Achei que você nunca ia pedir — disse. {A} não soube o que responder. Só abriu a porta e deixou {B} entrar."
+    },
+    {
+      id: "decisao-negociar-sinal",
+      funcao: "decisao",
+      papeis: { A: { foco: true }, B: ANT3 },
+      condicoes: [{ decisao: ["negociar"] }],
+      efeitos: [{ fato: "encontro(A,B)" }],
+      ramificacoes: [{ funcao: "acordo", quando: [{ semFato: "acordo(A,B)" }], peso: 0.85 }],
+      texto: "A ideia veio aos poucos e, quando chegou inteira, assustou {A}: e se, em vez de continuar lutando, tentasse conversar com {B}? Era arriscado, talvez inútil, talvez uma armadilha. Mas tudo o que tinha feito até ali tinha custado caro e trazido pouco. {A} passou o dia pensando em como fazer, o que dizer, o que oferecer e o que jamais aceitaria. No fim da tarde, deixou um sinal combinado num lugar onde sabia que {B} ia ver. Depois esperou, com o coração apertado. Não sabia se estava sendo corajos{A:o|a} ou só desesperad{A:o|a}. Talvez fossem a mesma coisa."
+    },
+    {
+      id: "decisao-recuar-descanso",
+      funcao: "decisao",
+      papeis: FOCO4,
+      condicoes: [{ decisao: ["recuar"] }],
+      efeitos: [{ curar: "A" }, { tensao: -1 }],
+      texto: "O corpo decidiu antes da cabeça: {A} precisava parar. Dormiu quase um dia inteiro e acordou com fome, com dor, mas com a mente mais clara do que em muito tempo. Resolveu que ia esperar. Não para sempre, só o bastante para recuperar as forças e entender o que tinha dado errado. Usou os dias seguintes para observar, ouvir, juntar pedaços de informação que antes não tinha tido paciência de procurar. Descobriu coisas que mudavam o jeito de ver o problema. Quando enfim sentiu que estava pront{A:o|a}, já não tinha pressa. Tinha um plano, e isso valia mais do que pressa."
+    },
+    {
+      id: "decisao-arriscar-tudo",
+      funcao: "decisao",
+      papeis: FOCO4,
+      condicoes: [{ decisao: ["arriscar"] }],
+      efeitos: [{ emocao: ["A", "determinacao"] }, { tensao: 1 }],
+      texto: "{A} decidiu que não ia mais medir os passos. Se fosse para perder, que fosse tentando tudo de uma vez, e não aos poucos, numa sequência de pequenas derrotas. Havia uma liberdade estranha naquela decisão, quase uma alegria. Passou a noite preparando o que precisava, sem dormir, com uma energia que não sentia havia dias. Pela manhã, olhou em volta como quem se despede, guardou cada detalhe na memória e respirou fundo. O plano era simples: {decisao}. Simples e perigoso. Mas, depois de tanto tempo tentando ser prudente, {A} queria pelo menos uma vez apostar alto."
+    }
+  ]);
+
+  // engine/src/blocos/biblioteca-viradas.js
+  var FOCO5 = { A: { foco: true } };
+  var ALIADO5 = { papelFicha: ["aliado", "mentor"] };
+  var ANT4 = { papelFicha: ["antagonista"] };
+  var ANTES_DO_CLIMAX2 = { fase: ["apresentacao", "complicacao", "ponto-medio", "agravamento", "crise"] };
+  var BLOCOS_VIRADAS = Object.freeze([
+    {
+      id: "revelacao-informante",
+      funcao: "revelacao",
+      papeis: { A: { foco: true }, B: ANT4 },
+      condicoes: [{ fato: "segredo(B)" }, { naoSabe: ["A", "segredo(B)"] }],
+      efeitos: [{ saber: ["A", "segredo(B)"] }, { emocao: ["A", "raiva"] }, { tensao: 1 }],
+      texto: "A verdade apareceu do jeito mais banal possível, numa frase dita sem querer por alguém que não devia saber de nada. {A} ouviu e, por um instante, achou que tinha entendido errado. Pediu que repetissem. Não tinha entendido errado. Descobriu ali que {segredo}. De repente, tudo fez sentido: as portas trancadas na hora certa, os passos antecipados, a sensação constante de estar sendo observad{A:o|a}. {A} sentiu o estômago revirar. Não era só raiva; era também uma espécie de alívio amargo, o de enfim saber contra o que estava lutando. Agora, pelo menos, podia lutar de olhos abertos."
+    },
+    {
+      id: "revelacao-confissao",
+      funcao: "revelacao",
+      papeis: { A: { foco: true }, B: ALIADO5 },
+      condicoes: [{ semFato: "confessou(B)" }, { rel: ["A", "B", ">=", 1] }],
+      efeitos: [{ fato: "confessou(B)" }, { saber: ["A", "passado(B)"] }, { rel: ["A", "B", 1] }],
+      texto: "{B} esperou que estivessem sozinhos para contar. Falou devagar, escolhendo as palavras, sem olhar para {A}. Contou que já tinha estado naquela mesma situação, muitos anos antes, e que tinha falhado. Contou quem tinha pago o preço daquela falha e como, desde então, carregava aquilo todos os dias. {A} ouviu sem conseguir dizer nada. Tudo o que achava saber sobre {B} se rearranjou em poucos minutos, como as peças de um quebra-cabeça que de repente mostram outra figura. Quando {B} terminou, havia lágrimas nos olhos {B.dele}. — Não quero que você repita o meu erro — disse. — Só isso."
+    },
+    {
+      id: "acordo-neutro",
+      funcao: "acordo",
+      papeis: { A: { foco: true }, B: ANT4 },
+      condicoes: [{ semFato: "acordo(A,B)" }],
+      efeitos: [{ fato: "acordo(A,B)" }, { rel: ["A", "B", 1] }, { rel: ["B", "A", 1] }, { tensao: -1 }],
+      texto: "O encontro aconteceu num lugar neutro, longe de olhares curiosos. {A} e {B} se sentaram frente a frente, {A&B:cada um desconfiando de cada gesto do outro|cada uma desconfiando de cada gesto da outra}. A conversa começou dura, cheia de acusações e silêncios. Mas, aos poucos, alguma coisa foi cedendo. Descobriram que queriam coisas diferentes, mas não opostas, e que havia um espaço estreito onde {A&B:os dois|as duas} podiam ganhar alguma coisa sem que {A&B:o outro|a outra} perdesse tudo. Não era amizade. Estava longe disso. Era um acordo frágil, sustentado mais pela necessidade do que pela confiança. Apertaram as mãos sem sorrir. {A&B:Os dois|As duas} sabiam que qualquer deslize podia desfazer tudo."
+    },
+    {
+      id: "acordo-trato",
+      funcao: "acordo",
+      papeis: { A: { foco: true }, B: ANT4 },
+      vinculos: { B: "anterior.B" },
+      condicoes: [{ semFato: "acordo(A,B)" }, { fato: "encontro(A,B)" }],
+      efeitos: [{ fato: "acordo(A,B)" }, { rel: ["A", "B", 1] }, { rel: ["B", "A", 1] }, { tensao: -1 }],
+      texto: "{B} ouviu a proposta com um interesse que não se preocupou em esconder. Fez perguntas, contrapropostas, exigências que {A} achou absurdas e depois, pensando melhor, apenas difíceis. Negociaram por horas. Houve momentos em que tudo pareceu prestes a desabar e outros em que quase riram {A&B:juntos|juntas} de alguma ironia. No fim, chegaram a um entendimento: {A&B:cada um|cada uma} cederia uma parte, e {A&B:nenhum dos dois|nenhuma das duas} atacaria {A&B:o outro|a outra} enquanto o trato valesse. {A} saiu de lá exaust{A:o|a} e sem saber se tinha feito a coisa certa. Mas, pela primeira vez em muito tempo, o caminho à frente parecia um pouco menos escuro."
+    },
+    {
+      id: "traicao-noite",
+      funcao: "traicao",
+      papeis: { A: { foco: true }, B: { papelFicha: ["aliado"] } },
+      vinculos: { B: "anterior.B" },
+      condicoes: [ANTES_DO_CLIMAX2, { fato: "suspeita(A,B)" }, { semFato: "traiu(B,A)" }, { tem: ["A", "X"] }],
+      efeitos: [{ rel: ["A", "B", -3] }, { fato: "traiu(B,A)" }, { tirarFato: "suspeita(A,B)" }, { dar: ["X", "B"] }, { emocao: ["A", "tristeza"] }, { tensao: 2 }],
+      texto: "A suspeita virou certeza numa noite sem lua. {A} viu {B} conversando em voz baixa com alguém que não devia estar ali e entendeu tudo antes mesmo de ouvir as palavras. Cada favor, cada conselho, cada sorriso dos últimos dias ganhou outra cor. {B} percebeu que tinha sido vist{B:o|a} e, por um instante, {A&B:os dois|as duas} apenas se olharam. Não houve gritos. {B} não tentou se explicar, e {A} não perguntou. Havia uma tristeza enorme naquele silêncio, maior até que a raiva. Quando {B} enfim virou as costas e foi embora, levou consigo {X.o} e uma parte de {A} que nunca mais voltaria."
+    },
+    {
+      id: "traicao-armadilha",
+      funcao: "traicao",
+      papeis: { A: { foco: true }, B: { papelFicha: ["aliado"] } },
+      condicoes: [ANTES_DO_CLIMAX2, { fato: "suspeita(A,B)" }, { semFato: "traiu(B,A)" }],
+      efeitos: [{ rel: ["A", "B", -3] }, { fato: "traiu(B,A)" }, { tirarFato: "suspeita(A,B)" }, { emocao: ["A", "tristeza"] }, { tensao: 2 }],
+      texto: "{A} descobriu da pior maneira: entrando na armadilha que {B} tinha ajudado a preparar. Não houve dúvida possível. Os detalhes que só {A&B:os dois|as duas} conheciam, o caminho que só {A&B:os dois|as duas} tinham combinado, tudo estava lá, usado contra {A}. Escapou por pouco, mais por sorte do que por mérito, e passou a noite tentando entender por quê. Dinheiro? Medo? Alguma promessa feita por quem estava do outro lado? Nenhuma resposta servia. O que mais doía não era o perigo que tinha corrido. Era lembrar de todas as vezes em que tinha confiado sem pensar duas vezes, e saber que nunca mais conseguiria fazer isso."
+    },
+    {
+      id: "perda-escudo",
+      funcao: "perda",
+      papeis: { A: { foco: true }, B: ALIADO5 },
+      condicoes: [ANTES_DO_CLIMAX2, { rel: ["A", "B", ">=", 1] }],
+      efeitos: [{ matar: "B" }, { fato: "perdeu(A,B)" }, { emocao: ["A", "tristeza"] }, { tensao: 2 }],
+      texto: "Aconteceu rápido demais para que alguém pudesse impedir. {B} se pôs entre {A} e o perigo, sem hesitar, do jeito que sempre tinha feito. Só que, dessa vez, não houve como sair ile{B:so|sa}. {A} chegou a tempo de segurar {B} nos braços e de ouvir as últimas palavras, ditas num fôlego curto que quase não se ouvia. Depois, mais nada. O mundo continuou fazendo barulho em volta, mas para {A} tudo tinha parado. Ficou ali muito tempo, sem conseguir soltar, sem conseguir chorar, sem conseguir entender como uma pessoa inteira podia simplesmente deixar de estar ali."
+    },
+    {
+      id: "perda-sacrificio",
+      funcao: "perda",
+      papeis: { A: { foco: true }, B: ALIADO5 },
+      condicoes: [{ fase: ["climax"] }, { destino: ["sacrificio"] }],
+      efeitos: [{ matar: "B" }, { fato: "sacrificio(B)" }, { emocao: ["A", "tristeza"] }],
+      texto: "Só depois {A} entendeu o preço da vitória. {B} tinha ficado para trás, segurando a passagem para que {A} pudesse chegar até o fim, e não tinha conseguido sair. Quando {A} voltou, já não havia nada a fazer. {B} estava deitad{B:o|a} no chão, com uma expressão estranhamente tranquila, como quem tinha feito exatamente o que queria fazer. {A} se ajoelhou ao lado {B.dele} e segurou a mão já fria. Tudo o que tinha conquistado pesava agora de outro jeito. Valia a pena, dizia a cabeça. Valia, mas custava. E {A} ia carregar esse custo pelo resto da vida, com amor e com dor, sem nunca saber separar os dois."
+    },
+    {
+      id: "perda-preco",
+      funcao: "perda",
+      papeis: FOCO5,
+      peso: 0.25,
+      condicoes: [{ fase: ["climax"] }, { destino: ["sacrificio"] }],
+      efeitos: [{ ferir: "A" }, { fato: "sacrificio(A)" }],
+      texto: "A vitória cobrou o seu preço logo em seguida. {A} sentiu primeiro um frio estranho, depois uma fraqueza que subia das pernas para o peito. O que tinha feito para chegar até ali tinha custado mais do que imaginava, e parte desse custo não tinha volta. Nunca mais seria a mesma pessoa. Alguma coisa {A.dele}, talvez a força, talvez a inocência, talvez os anos que ainda teria pela frente, tinha ficado para trás naquele último esforço. {A} soube disso com uma certeza tranquila. E, curiosamente, não se arrependeu. Tinha escolhido aquele preço. E, se fosse preciso, escolheria de novo, sem pensar duas vezes."
+    },
+    {
+      id: "reconciliacao-chuva",
+      funcao: "reconciliacao",
+      papeis: { A: { foco: true }, B: { papelFicha: ["aliado"] } },
+      condicoes: [{ fato: "traiu(B,A)" }, { semFato: "perdoou(A,B)" }, { tensao: [">=", 3] }],
+      efeitos: [{ rel: ["A", "B", 4] }, { fato: "perdoou(A,B)" }, { emocao: ["A", "esperanca"] }],
+      texto: "{B} voltou numa noite de chuva, encharcad{B:o|a} e de cabeça baixa. Não pediu para entrar. Ficou parad{B:o|a} na porta, esperando que {A} decidisse. Por muito tempo, {A} não disse nada. Havia tanto a acusar que não sabia por onde começar. Foi {B} quem quebrou o silêncio, contando tudo: as ameaças que tinha recebido, a escolha impossível, a vergonha que carregava desde então. Não pediu perdão. Disse apenas que entenderia se {A} nunca mais quisesse vê-l{B:o|a}. {A} olhou para {B} por um longo tempo. Depois, sem uma palavra, abriu espaço na porta."
+    },
+    {
+      id: "reconciliacao-falta",
+      funcao: "reconciliacao",
+      papeis: { A: { foco: true }, B: ALIADO5 },
+      condicoes: [{ rel: ["A", "B", "<=", 0] }, { semFato: "perdoou(A,B)" }, { semFato: "traiu(B,A)" }],
+      efeitos: [{ rel: ["A", "B", 2] }, { fato: "perdoou(A,B)" }, { tirarFato: "suspeita(A,B)" }],
+      texto: "Foi {A} quem procurou {B}, depois de muitos dias de silêncio entre {A&B:os dois|as duas}. Tinha ensaiado um discurso inteiro, cheio de razões e justificativas, mas quando ficou frente a frente com {B}, tudo o que conseguiu dizer foi que sentia falta. {B} desviou o olhar, e por um momento pareceu que ia mandar {A} embora. Depois suspirou. Admitiu que também tinha errado, que tinha dito coisas que não devia, que o orgulho tinha falado mais alto. Não resolveram tudo naquela conversa. Algumas feridas ainda iam demorar a fechar. Mas, quando se despediram, já não eram mais {A&B:dois estranhos|duas estranhas}."
+    },
+    {
+      id: "crise-fundo",
+      funcao: "crise",
+      papeis: FOCO5,
+      efeitos: [{ emocao: ["A", "determinacao"] }, { tensao: 1 }],
+      texto: "Foi naquela noite que {A} chegou ao fundo. Tudo o que podia dar errado tinha dado, e o que ainda restava parecia pequeno demais diante do que vinha pela frente. Sentad{A:o|a} sozinh{A:o|a} no escuro, {A} pensou seriamente em desistir. Imaginou como seria simplesmente ir embora, esquecer tudo, começar de novo em algum lugar onde ninguém soubesse o seu nome. A ideia era tentadora, quase doce. Mas, por baixo dela, havia uma pergunta que não ia embora: quem ia fazer aquilo, se não fosse {A.ele}? A resposta era ninguém. E foi essa resposta, amarga e inevitável, que {A.o} fez levantar quando o dia nasceu."
+    },
+    {
+      id: "crise-crenca",
+      funcao: "crise",
+      papeis: FOCO5,
+      efeitos: [{ emocao: ["A", "determinacao"] }, { tensao: 1 }],
+      texto: "Havia uma crença que {A} carregava desde sempre, tão antiga que nem parecia crença, e sim um fato: a de que precisava dar conta de tudo sozinh{A:o|a}, que pedir ajuda era fraqueza, que só valia alguma coisa quem nunca caía. Naquela hora, cercad{A:o|a} pelos próprios erros, a crença começou a rachar. {A} olhou para trás e viu, com uma clareza dolorosa, todas as vezes em que esse orgulho tinha custado caro, a si e a quem estava por perto. Doeu admitir. Doeu muito. Mas, do outro lado da dor, havia uma leveza nova. Pela primeira vez, {A} não precisava ser perfeit{A:o|a}. Só precisava continuar."
+    },
+    {
+      id: "crise-recado",
+      funcao: "crise",
+      papeis: { A: { foco: true }, B: ANT4 },
+      condicoes: [{ semFato: "acordo(A,B)" }],
+      efeitos: [{ emocao: ["A", "determinacao"] }, { tensao: 1 }, { rel: ["A", "B", -1] }],
+      texto: "{B} mandou um recado, curto e sem assinatura, mas {A} soube na hora de quem era. Dizia que ainda havia tempo de desistir, que ninguém precisava sair mais ferido, que bastava entregar o que restava e ir embora. Por um momento, {A} quase acreditou. Estava cansad{A:o|a}, machucad{A:o|a}, sem forças. Seria tão fácil. Leu o recado de novo, e de novo, até que as palavras perderam o sentido. Então entendeu: era exatamente isso que {B} queria, que desistisse por cansaço, sem nem precisar ser derrotad{A:o|a}. {A} rasgou o papel em pedaços pequenos e jogou no fogo. A resposta seria dada pessoalmente."
+    },
+    {
+      id: "resolucao-sucesso",
+      funcao: "resolucao",
+      papeis: FOCO5,
+      condicoes: [{ destino: ["sucesso"] }, { tem: ["A", "X"] }],
+      texto: "Nos dias que se seguiram, a notícia correu {L.o} inteir{L:o|a}, e cada um a contava de um jeito. {A} preferia não ouvir. Tinha voltado com {X.o}, tinha cumprido o que prometera, e isso bastava. As pessoas {A.o} olhavam de outro modo agora, com respeito, às vezes com um pouco de medo, e {A} não sabia muito bem o que fazer com isso. A vida, aos poucos, voltou ao normal. Mas o normal já não era o mesmo de antes. Havia nele uma camada nova, feita de tudo o que tinha sido vivido, e {A} carregava essa camada com cuidado, como se carrega uma coisa frágil e muito valiosa."
+    },
+    {
+      id: "resolucao-partida-inimigo",
+      funcao: "resolucao",
+      papeis: { A: { foco: true }, B: ANT4 },
+      condicoes: [{ destino: ["sucesso"] }],
+      texto: "{B} foi embora {L.do} na mesma semana, derrotad{B:o|a}, sem olhar para trás. Ninguém sabia para onde ia, e ninguém fez questão de perguntar. {A} assistiu de longe à partida, com sentimentos misturados que não sabia nomear. Tinha vencido. Deveria sentir alegria, orgulho, alívio. Sentia um pouco de tudo isso, mas sentia também uma espécie de pena, a pena de ver alguém tão inteiro reduzido àquilo. Guardou {X.o} num lugar seguro e prometeu a si mesm{A:o|a} que nunca mais deixaria que caísse em mãos erradas. Depois foi para casa, dormiu doze horas seguidas e acordou com fome, como qualquer pessoa viva."
+    },
+    {
+      id: "resolucao-fracasso",
+      funcao: "resolucao",
+      papeis: FOCO5,
+      condicoes: [{ destino: ["fracasso"] }],
+      texto: "Não houve vitória. {A} voltou para casa de mãos vazias, com o corpo cheio de marcas e a cabeça cheia de perguntas sem resposta. {X.o} estava perdid{X:o|a}, talvez para sempre, e com isso tinha ido embora uma parte do mundo que {A} conhecia. Os primeiros dias foram os piores. Depois, devagar, a vida começou a pedir de volta o seu espaço: as pessoas precisavam comer, as casas precisavam de conserto, o tempo continuava passando. {A} aprendeu a conviver com a derrota como se aprende a conviver com uma cicatriz. Não esquecia. Mas descobriu que ainda era possível fazer algo de bom, mesmo depois de perder o que mais importava."
+    },
+    {
+      id: "resolucao-paz-estranha",
+      funcao: "resolucao",
+      papeis: { A: { foco: true }, B: ANT4 },
+      condicoes: [{ destino: ["acordo"] }],
+      texto: "O acordo com {B} durou mais do que qualquer um esperava. Não foi fácil: houve desconfianças, pequenas quebras, ameaças de que tudo voltaria a ser como antes. Mas, contra todas as previsões, o trato se manteve. {A} e {B} nunca chegaram a ser {A&B:amigos|amigas}, e {A&B:nenhum dos dois|nenhuma das duas} fingia que eram. Ainda assim, aprenderam a se respeitar, do jeito cauteloso de quem conhece bem a força {A&B:do outro|da outra}. {X.o} ficou guardad{X:o|a} num lugar que {A&B:os dois|as duas} conheciam e que {A&B:nenhum dos dois|nenhuma das duas} tocava. Era uma paz estranha, construída sobre uma guerra que quase aconteceu. Mas era paz, e {A} tinha aprendido a dar valor a isso."
+    },
+    {
+      id: "resolucao-meio-termo",
+      funcao: "resolucao",
+      papeis: FOCO5,
+      condicoes: [{ destino: ["acordo"] }],
+      texto: "No fim, ninguém venceu de verdade, e talvez tenha sido por isso que tudo acabou bem. {A} entendeu que insistir na vitória completa só traria mais dor e escolheu outro caminho: cedeu onde podia ceder, exigiu aquilo de que não podia abrir mão e deixou o resto para o tempo resolver. Houve quem achasse que era fraqueza. {A} deixou que achassem. Sabia o quanto tinha custado chegar àquele meio-termo e sabia também quantas vidas aquilo tinha poupado. {X.o} voltou ao lugar de onde nunca devia ter saído, e {L.o}, aos poucos, reaprendeu a dormir em paz."
+    },
+    {
+      id: "resolucao-enterro",
+      funcao: "resolucao",
+      papeis: { A: { foco: true }, B: { morto: true } },
+      condicoes: [{ destino: ["sacrificio"] }, { fato: "sacrificio(B)" }],
+      texto: "Enterraram {B} numa manhã clara, do jeito que {B.ele} teria gostado. Muita gente veio, mais do que {A} esperava, e cada um tinha uma história para contar sobre {B}: uma gentileza, uma teimosia, uma piada fora de hora. {A} ouviu todas em silêncio. Quando chegou a sua vez de falar, disse só algumas palavras, porque as outras não cabiam na garganta. Depois voltou para casa com {X.o}, que agora significava outra coisa. Não era mais só um objeto. Era o que {B} tinha deixado, a prova de que tinha valido a pena. {A} prometeu cuidar daquilo, e de tudo o que {B} amava, pelo resto da vida."
+    },
+    {
+      id: "resolucao-marca",
+      funcao: "resolucao",
+      papeis: FOCO5,
+      condicoes: [{ destino: ["sacrificio"] }, { fato: "sacrificio(A)" }],
+      texto: "O preço ficou marcado em {A} para sempre. Nos meses seguintes, as pessoas notavam a diferença: o jeito mais lento de andar, os silêncios mais longos, um cansaço que não passava com o sono. Algumas perguntavam o que tinha acontecido. {A} sorria e mudava de assunto. Não havia como explicar que tinha trocado uma parte de si pela segurança de todos, e que faria tudo de novo. {X.o} estava a salvo. {L.o} estava a salvo. Quem amava estava a salvo. Diante disso, o que tinha perdido parecia, na maioria dos dias, um preço justo. Nos outros dias, {A} simplesmente seguia em frente."
+    }
+  ]);
+
+  // engine/src/blocos/biblioteca.js
+  var BIBLIOTECA_BLOCOS = Object.freeze([...BLOCOS_MOLDURA, ...BLOCOS_CENA, ...BLOCOS_DESFECHO, ...BLOCOS_SEQUELA, ...BLOCOS_VIRADAS]);
+  var FAMILIAS_DA_BIBLIOTECA = Object.freeze({ moldura: BLOCOS_MOLDURA, cena: BLOCOS_CENA, desfecho: BLOCOS_DESFECHO, sequela: BLOCOS_SEQUELA, viradas: BLOCOS_VIRADAS });
+
+  // engine/src/blocos/motor.js
+  var FICHAS_DE_MEDIDA = Object.freeze([
+    { personagens: [{ nome: "Ana", genero: "f", papel: "protagonista" }, { nome: "Rui", genero: "m", papel: "antagonista" }, { nome: "Leo", genero: "m", papel: "aliado" }, { nome: "Bia", genero: "f", papel: "mentor" }], lugares: ["vila", "porto"], objeto: "chave" },
+    { personagens: [{ nome: "Bartolomeu Aurélio da Silva", genero: "m", papel: "protagonista" }, { nome: "Maria Eduarda Fonseca", genero: "f", papel: "antagonista" }, { nome: "João Pedro Albuquerque", genero: "m", papel: "aliado" }, { nome: "Teresa Cristina Moraes", genero: "f", papel: "mentor" }], lugares: ["floresta das sombras antigas", "mosteiro abandonado no alto da serra"], objeto: "espada de prata do primeiro rei" },
+    { personagens: [{ nome: "Sora", genero: "f", papel: "protagonista" }, { nome: "Ruka", genero: "f", papel: "antagonista" }, { nome: "Mei", genero: "f", papel: "aliado" }, { nome: "Hana", genero: "f", papel: "mentor" }], lugares: ["cidade", "torre"], objeto: "carta" },
+    { personagens: [{ nome: "Kai", genero: "m", papel: "protagonista" }, { nome: "Toji", genero: "m", papel: "antagonista" }, { nome: "Ren", genero: "m", papel: "aliado" }, { nome: "Gen", genero: "m", papel: "mentor" }], lugares: ["templo", "montanha"], objeto: "amuleto" }
+  ]);
 
   // engine/src/index.js
   function registroPadrao() {

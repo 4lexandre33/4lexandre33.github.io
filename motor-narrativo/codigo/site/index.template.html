@@ -312,6 +312,17 @@ button.chip[aria-pressed=true]{background:var(--acc);color:var(--bg)}
       <div class="manip"><input id="escNum" aria-label="Número da frase" value="734002119" style="width:180px"><button class="bt" type="button" id="escVer">Ver a frase nº</button></div>
       <p id="escFrase" style="margin:6px 0 0"></p>
     </section>
+    <section id="blocos">
+      <h2>Motor de blocos <small>blocos com função, de 70 a 150 palavras</small></h2>
+      <p class="mut">Usa a mesma ficha de cima. Cada parágrafo é um bloco escrito pelo Claude, com uma função na história (abertura, tentativa, obstáculo, desfecho, reação, dilema, decisão, virada) e variáveis que mudam com a situação. Um bloco só entra quando as condições dele valem no mundo, e o que ele faz muda os blocos seguintes. A escalada de desfechos e as decisões vêm do motor anterior. Mesma ficha e mesma semente dão o mesmo texto.</p>
+      <div class="manip">
+        <button class="bt" type="button" id="blGo">Escrever com blocos</button>
+        <button class="bt" type="button" id="blOutra">Outra versão</button>
+        <label><input id="blRastro" type="checkbox"> mostrar por que cada bloco entrou</label>
+      </div>
+      <p class="mut" id="blRes"></p>
+      <div id="blOut"></div>
+    </section>
     <section id="obra">
       <h2>Obra longa <small>capítulos pelo algoritmo</small></h2>
       <p class="mut">Escreve capítulos de milhares de palavras a partir do banco do universo, sem IA: o diretor planeja cada capítulo, os personagens agem com energia, ferimentos, saber e relações, e o texto é montado frase a frase sem repetir. Depois, o próprio leitor relê cada capítulo e confere a continuidade.</p>
@@ -1945,6 +1956,17 @@ $('qualGo')?.addEventListener('click', () => {
 });
 $('obGo').addEventListener('click', escreverObraTela);
 try { opcoesUniverso(); montarLimites(); $('obPacote').addEventListener('change', (e) => e.target.files[0] && carregarPacoteArquivo(e.target.files[0])); } catch (e) { console.warn('fase 8 init', e); }
+function escreverBlocos() {
+  const r = M.escreverComBlocos(fichaDaTela());
+  if (r.erro) { $('blOut').innerHTML = `<p class="mut">${esc(r.erro)}</p>`; $('blRes').textContent = ''; return; }
+  const ver = $('blRastro').checked;
+  const dec = r.deliberacoes.map((d) => `${d.tentativa}: ${esc(d.escolha)}`).join(' · ');
+  $('blRes').innerHTML = `${r.blocos.length} blocos · ${r.palavras.toLocaleString('pt-BR')} palavras · desfechos: ${r.escalada.map((t) => esc(t.desfecho)).join(', ')}${dec ? ' · decisões: ' + dec : ''}${r.erros.length ? ' · <b>avisos: ' + r.erros.map(esc).join(' | ') + '</b>' : ''}`;
+  $('blOut').innerHTML = r.blocos.map((b) => `${ver ? `<p class="cenaEv">#${b.ordem} ${esc(b.nomeFuncao)} · ${esc(b.id)} · ${b.palavras} palavras (${b.faixa.min}–${b.faixa.max}) · ${b.causa.tipo === 'ramificação' ? 'ramificação de ' + esc(b.causa.de) : esc(b.causa.tipo)}${b.efeitos.length ? ' · ' + b.efeitos.map(esc).join('; ') : ''}${b.deliberacao ? ' · ' + esc(b.deliberacao.explicacao) : ''}</p>` : ''}<p style="font:16px/1.6 Literata,Georgia,serif;margin:0 0 10px">${esc(b.texto)}</p>`).join('');
+}
+$('blGo').addEventListener('click', escreverBlocos);
+$('blOutra').addEventListener('click', () => { $('escSem').value = String((Number($('escSem').value) || 0) + 1); escreverBlocos(); });
+$('blRastro').addEventListener('change', () => { if ($('blOut').innerHTML) escreverBlocos(); });
 $('escGo').addEventListener('click', escreverHist);
 $('escOutra').addEventListener('click', () => { $('escSem').value = String((Number($('escSem').value) || 0) + 1); escreverHist(); });
 {

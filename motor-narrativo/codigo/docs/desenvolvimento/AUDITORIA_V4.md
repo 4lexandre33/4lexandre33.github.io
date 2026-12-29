@@ -6,12 +6,12 @@ Gerada por `tools/desenvolvimento/inventario.mjs` e `gerar-relatorios.mjs`.
 
 | Indicador | Auditoria anterior | Agora |
 |---|---:|---:|
-| Módulos JavaScript | — | 280 |
-| Linhas dos módulos | 16.650 | 33.898 |
+| Módulos JavaScript | — | 291 |
+| Linhas dos módulos | 16.650 | 34.996 |
 | Tamanho de obra.js | 175 KB | 10.3 KB |
 | Módulos no caminho da geração (alcançáveis de obra.js) | — | 111 |
 
-Módulos fora do caminho da geração (usados pela análise de texto do site, pela API ou sem uso): ablacao.js, alinhamento-semantico.js, alma-corpo.js, analiseobra.js, armazenamento.js, arvore.js, assistente-importacao.js, atos-de-fala.js, autoridade.js, avaliacao-humana.js, backup-obra.js, benchmark-agencia.js, benchmark-literario.js, biblioteca.js, busca-hibrida.js, cadeia-causal.js, calibracao-humana.js, camadas-canone.js, camadas-tabelas-lexico.js, camadas-tabelas.js, camadas.js, canone-base.js, canone-compilar.js, canone-crossover.js, canone.js, casar.js, catalogo.js, catalogos/bibliotecas.js, centering.js, classes.js, comandos-revisao.js, combinacoes.js, comparar-fatos-texto.js, composicao-dados.js, composicao.js, conceitos-novos.js, confianca-gradual.js, confirmacao.js, confronto-texto.js, conjugar.js, contagem.js, continuidade.js, contratos-canonicos.js, contratos-mn.js, contratos.js, conversao-universos.js, correferencia.js, curvas-genero.js, dados/calibracao-humana.js, dados/camadas-composicao.js, dados/valencias-2.js, dados/valencias.js, decisao-acessivel.js, deliberacao-bdi.js, detectores/index.js, diagnostico-obra.js, diferidos.js, direcao-retroalimentada.js, diversidade-niveis.js, dramaturgia.js, edicao-ramo.js, emergencia.js, emocao-avaliada.js, emocoes-multitemporais.js, emocoes.js, entidades.js, epistemico.js, equivalencia-texto.js, escala-semantica.js, estrutura.js, eventos.js, expressao-referencial.js, fabula-discurso.js, faccoes.js, ficha-personagem.js, ficha.js, fidelidade.js, fila-fora-de-cena.js, final-autoral.js, fora-de-cena.js, frames.js, funcao-cena.js, futuros-alternativos.js, gramatica.js, guarda-canonica.js, historia-fato.js, htn-niveis.js, htn-operadores.js, index-mn.js, index.js, indice-frio.js, inferencia.js, informacao-leitor.js, inspetor-obra.js, intencoes.js, intercambio-obra.js, interesse-janelas.js, ipocl.js, kb-conceitos.js, leitorseres.js, lexico-grande.js, lexico.js, lote-duravel.js, lote-editorial.js, lote-worker-alvo.js, lote-worker.js, lotes.js, memoria-contratos.js, memoria-leitor.js, memoria-niveis.js, mente-motivacional.js, modelos-json.js, ngramas-kn.js, niveis-detalhe.js, obrigacoes-futuras.js, observabilidade.js, opcoes-ambiente.js, operadores-criativos.js, oracao.js, orcamento-memoria.js, ordem-relato.js, pacote-editorial.js, pcfg.js, perfil-editorial.js, perfil-linguistico.js, perfis-estilo.js, perfis-extensos.js, perfis-piloto.js, pergunta-resposta.js, personagens.js, perspectivas.js, planejador.js, plano-hierarquico.js, planos-concorrentes.js, preparacao-pagamento.js, preprocessar.js, previa-impacto.js, previsao-transmigrado.js, progressao-poder.js, projecao-custo.js, projecoes-incrementais.js, proposicoes.js, re.js, recuperacao-cena.js, recuperacao-hibrida.js, registro.js, reparo.js, repeticao-situacao.js, replanejamento.js, resumos-reversiveis.js, retcon.js, revisao-discursiva.js, segmentar.js, sentido.js, sentidos.js, subtexto.js, subtramas.js, sugestoes.js, taxonomia3.js, temporal.js, tipos.js, transferencia.js, valencia.js, verificadores.js, viagem-mundos.js, vida-emocional.js, vinculo-frases.js, viradas-obra.js, voz-interlocutor.js.
+Módulos fora do caminho da geração (usados pela análise de texto do site, pela API ou sem uso): ablacao.js, alinhamento-semantico.js, alma-corpo.js, analiseobra.js, armazenamento.js, arvore.js, assistente-importacao.js, atos-de-fala.js, autoridade.js, avaliacao-humana.js, backup-obra.js, benchmark-agencia.js, benchmark-literario.js, biblioteca.js, blocos/biblioteca-cena.js, blocos/biblioteca-desfecho.js, blocos/biblioteca-moldura.js, blocos/biblioteca-sequela.js, blocos/biblioteca-viradas.js, blocos/biblioteca.js, blocos/esquema.js, blocos/estado.js, blocos/motor.js, blocos/troca.js, blocos/variaveis.js, busca-hibrida.js, cadeia-causal.js, calibracao-humana.js, camadas-canone.js, camadas-tabelas-lexico.js, camadas-tabelas.js, camadas.js, canone-base.js, canone-compilar.js, canone-crossover.js, canone.js, casar.js, catalogo.js, catalogos/bibliotecas.js, centering.js, classes.js, comandos-revisao.js, combinacoes.js, comparar-fatos-texto.js, composicao-dados.js, composicao.js, conceitos-novos.js, confianca-gradual.js, confirmacao.js, confronto-texto.js, conjugar.js, contagem.js, continuidade.js, contratos-canonicos.js, contratos-mn.js, contratos.js, conversao-universos.js, correferencia.js, curvas-genero.js, dados/calibracao-humana.js, dados/camadas-composicao.js, dados/valencias-2.js, dados/valencias.js, decisao-acessivel.js, deliberacao-bdi.js, detectores/index.js, diagnostico-obra.js, diferidos.js, direcao-retroalimentada.js, diversidade-niveis.js, dramaturgia.js, edicao-ramo.js, emergencia.js, emocao-avaliada.js, emocoes-multitemporais.js, emocoes.js, entidades.js, epistemico.js, equivalencia-texto.js, escala-semantica.js, estrutura.js, eventos.js, expressao-referencial.js, fabula-discurso.js, faccoes.js, ficha-personagem.js, ficha.js, fidelidade.js, fila-fora-de-cena.js, final-autoral.js, fora-de-cena.js, frames.js, funcao-cena.js, futuros-alternativos.js, gramatica.js, guarda-canonica.js, historia-fato.js, htn-niveis.js, htn-operadores.js, index-mn.js, index.js, indice-frio.js, inferencia.js, informacao-leitor.js, inspetor-obra.js, intencoes.js, intercambio-obra.js, interesse-janelas.js, ipocl.js, kb-conceitos.js, leitorseres.js, lexico-grande.js, lexico.js, lote-duravel.js, lote-editorial.js, lote-worker-alvo.js, lote-worker.js, lotes.js, memoria-contratos.js, memoria-leitor.js, memoria-niveis.js, mente-motivacional.js, modelos-json.js, ngramas-kn.js, niveis-detalhe.js, obrigacoes-futuras.js, observabilidade.js, opcoes-ambiente.js, operadores-criativos.js, oracao.js, orcamento-memoria.js, ordem-relato.js, pacote-editorial.js, pcfg.js, perfil-editorial.js, perfil-linguistico.js, perfis-estilo.js, perfis-extensos.js, perfis-piloto.js, pergunta-resposta.js, personagens.js, perspectivas.js, planejador.js, plano-hierarquico.js, planos-concorrentes.js, preparacao-pagamento.js, preprocessar.js, previa-impacto.js, previsao-transmigrado.js, progressao-poder.js, projecao-custo.js, projecoes-incrementais.js, proposicoes.js, re.js, recuperacao-cena.js, recuperacao-hibrida.js, registro.js, reparo.js, repeticao-situacao.js, replanejamento.js, resumos-reversiveis.js, retcon.js, revisao-discursiva.js, segmentar.js, sentido.js, sentidos.js, subtexto.js, subtramas.js, sugestoes.js, taxonomia3.js, temporal.js, tipos.js, transferencia.js, valencia.js, verificadores.js, viagem-mundos.js, vida-emocional.js, vinculo-frases.js, viradas-obra.js, voz-interlocutor.js.
 
 ## Módulos
 
@@ -64,6 +64,7 @@ Módulos fora do caminho da geração (usados pela análise de texto do site, pe
 | aprendizado.js | 216 | 18.1 | 19 | 4 | sim | Motor narrativo — v4.0 · Aprendizado por feedback (Fase 8, seção 52). |
 | criticas.js | 216 | 29.3 | 7 | 6 | sim | Fase 7 · os 24 críticos especializados (seção 48) e a separação entre restrição obrigatória e preferência (seção 49). |
 | agentes-fabrica-01.js | 215 | 17.7 | 20 | 1 | sim | Motor narrativo — v5.47 · P15-A-01: agentes-fabrica-01 — parte de criarAgentes (agentes.js), movida para um módulo próprio. |
+| blocos/motor.js | 215 | 17.5 | 5 | 2 | não | Motor de blocos — BL-C03 a BL-C07: vinculação, seleção, faixa de palavras, dramaturgia e rastro. |
 | pacotes.js | 210 | 21.7 | 12 | 7 | sim | Motor narrativo — v4.0 · Pacotes de universo (Fase 8, seção 61). |
 | multiverso.js | 209 | 17.9 | 10 | 5 | sim | Motor narrativo — v4.0 · Multiverso e fidelidade canônica (Fase 8, seções 62 e 63). |
 | obra-preparo-02.js | 207 | 39.7 | 5 | 1 | sim | Motor narrativo — v5.47 · P15-A-01: obra-preparo-02 — parte de gerarObra (obra.js), movida para um módulo próprio. |
@@ -84,6 +85,7 @@ Módulos fora do caminho da geração (usados pela análise de texto do site, pe
 | criterios.js | 170 | 14.1 | 7 | 9 | sim | Critérios de avaliação (seção 144, P18-A-02) — separados das fontes motivacionais. |
 | enredo-generico.js | 170 | 22.1 | 2 | 2 | sim | Motor narrativo — v4.45 · BUG-024: enredo genérico, sem o esqueleto do piloto. |
 | psicologia.js | 170 | 13.9 | 10 | 4 | sim | Motor narrativo — v4.37 · P05-C: psicologia computacional multicamadas (seções 47 e 48). |
+| blocos/esquema.js | 169 | 15.4 | 21 | 3 | não | Motor de blocos — BL-A01, BL-A02: o contrato do bloco. |
 | emocoes.js | 167 | 13.5 | 2 | 2 | não | Leitor de emoções, motivos, gatilhos, oposição, obstáculos e necessidade em QUALQUER texto (Parte 23, faixa 161). |
 | catalogo.js | 166 | 15.5 | 4 | 4 | não | Catálogo do mundo narrativo: o que existe na história, por categoria e subtipo. |
 | pontuacao.js | 165 | 17.8 | 10 | 6 | sim | Fase 7 · pontuação multidimensional (seção 50), restrições obrigatórias (49) e calibração das métricas. |
@@ -110,6 +112,7 @@ Módulos fora do caminho da geração (usados pela análise de texto do site, pe
 | espaco-tempo.js | 124 | 9.5 | 11 | 3 | sim | Motor narrativo — v4.24 · P03-E · espaço e tempo no núcleo. |
 | paralelos.js | 124 | 11.8 | 5 | 3 | sim | Paralelismos e contrastes entre arcos (seção 71 · P07-G-02). |
 | camadas-tabelas-lexico.js | 119 | 12.7 | 1 | 2 | não | Motor narrativo — v5.47 · P15-A-01: camadas-tabelas-lexico.js — declarações de camadas-tabelas.js que não dependem do resto do módulo |
+| blocos/estado.js | 118 | 8 | 7 | 2 | não | Motor de blocos — BL-C01, BL-C02: o estado do mundo e a causa e consequência entre blocos. |
 | frio.js | 116 | 10.2 | 3 | 3 | sim | Motor narrativo — v4.6 · Armazenamento frio síncrono (BUG-031). |
 | mente-motivacional.js | 114 | 8.9 | 5 | 1 | não | Teoria da mente motivacional (seção 149, P18-F-01): o que cada um acredita que os outros QUEREM e POR QUÊ. |
 | obra-fecho-01.js | 114 | 23.6 | 3 | 1 | sim | Motor narrativo — v5.47 · P15-A-01: obra-fecho-01 — parte de gerarObra (obra.js), movida para um módulo próprio. |
@@ -122,6 +125,7 @@ Módulos fora do caminho da geração (usados pela análise de texto do site, pe
 | planejador.js | 109 | 8.4 | 5 | 1 | não | Motor narrativo — v4.23 · P05-B · planejador A* sobre os operadores declarativos da linguagem de ações. |
 | pacote-v2.js | 107 | 12 | 5 | 3 | sim | Motor narrativo — MN-C01: formato 2 do pacote de universo (entrada externa versionada) e conversor do formato 1. |
 | lote-duravel.js | 104 | 13.4 | 2 | 2 | não | Motor narrativo — MN-M03: lote durável. Arquivos externos são gravados com nome versionado (nunca por cima da versão |
+| blocos/biblioteca-viradas.js | 103 | 17.5 | 1 | 1 | não | Motor de blocos — BL-B05: blocos de virada e relação (revelação, acordo, traição, perda, reconciliação, crise e resolução), escritos para o motor. |
 | metas.js | 103 | 9.5 | 6 | 4 | sim | Parte 29 · objetivos com peso, aposta e urgência; oposição com papéis e objetivos próprios; ponto de vista. |
 | criticos.js | 102 | 8.1 | 5 | 5 | sim | v2.6 · críticos especializados (seção 48 da especificação), primeira leva. |
 | contratos.js | 101 | 7.6 | 8 | 1 | não | Motor narrativo — v4.7 · Contratos semânticos (P03-A, seções 31 e 32 da especificação mestra). |
@@ -131,14 +135,16 @@ Módulos fora do caminho da geração (usados pela análise de texto do site, pe
 | inferencia.js | 99 | 7.7 | 3 | 1 | não | Motor narrativo — v4.13 · Motor de inferência com justificativa (P03-F, seção 36 da especificação mestra). |
 | atributos.js | 98 | 8.7 | 7 | 4 | sim | Registro de atributos em famílias, declarado em dados (seção 152, P18-I-01). |
 | catalogos/vocab.js | 97 | 11.7 | 4 | 2 | sim | Vocabulário curado dos catálogos (Parte 24, C4–C7). Escrito para o motor: palavras comuns, com gênero e número, |
+| index-mn.js | 96 | 9.3 | 0 | 1 | não | Motor narrativo — exportações do programa MN (separadas do index.js para manter cada arquivo abaixo de 60 KB). |
 | canone-compilar.js | 95 | 12.7 | 1 | 2 | não | Motor narrativo — CA-C04 e CA-C06: compilar a base canônica de uma franquia num pacote jogável. |
 | teoria-mente.js | 95 | 7.3 | 2 | 3 | sim | Motor narrativo — v4.41 · P05-E: teoria da mente configurável (crenças sobre crenças, seção 50). |
+| blocos/biblioteca-sequela.js | 94 | 15.6 | 1 | 1 | não | Motor de blocos — BL-B04: blocos de sequela (reação, dilema e decisão), escritos para o motor. |
 | conjugar.js | 94 | 6.5 | 3 | 7 | não | L3 · Conjugador simples do português (o suficiente para reconhecer verbos na narração). |
 | memoria-leitor.js | 94 | 7.6 | 3 | 1 | não | Motor narrativo — v4.33 · P04-E: memória do leitor. |
 | perfil-linguistico.js | 94 | 8.1 | 6 | 1 | não | Motor narrativo — v5.43 · P10-D-01: perfil linguístico por personagem. |
+| blocos/biblioteca-cena.js | 93 | 15.2 | 1 | 1 | não | Motor de blocos — BL-B02: blocos de cena (objetivo, tentativa, obstáculo, confronto e clímax), escritos para o motor. |
 | catalogos/bibliotecas.js | 92 | 9 | 8 | 1 | não | Motor narrativo — v5.32 · KB-D-01: bibliotecas de situações, conflitos e dilemas com pré-condições. |
 | obra-capitulo-06.js | 91 | 16 | 4 | 1 | sim | Motor narrativo — v5.47 · P15-A-01: obra-capitulo-06 — parte de gerarObra (obra.js), movida para um módulo próprio. |
-| index-mn.js | 90 | 8.5 | 0 | 1 | não | Motor narrativo — exportações do programa MN (separadas do index.js para manter cada arquivo abaixo de 60 KB). |
 | taxonomia3.js | 90 | 5.7 | 5 | 2 | não | Terceiro nível da taxonomia: subtipos dos subtipos. |
 | consolidacao.js | 89 | 8.5 | 4 | 3 | sim | Motor narrativo — v4.30 · P04-C: consolidação em níveis (cena → capítulo → arco → saga → obra). |
 | contratos-mn.js | 87 | 8.6 | 7 | 2 | não | Motor narrativo — MN-A05: contratos de domínio (Evento, Estado, Cena, Plano, Fato, Capítulo, Salvo) com validação de |
@@ -149,9 +155,12 @@ Módulos fora do caminho da geração (usados pela análise de texto do site, pe
 | arcos.js | 80 | 6.6 | 8 | 4 | sim | Motor narrativo — v2.1 · As seis formas de arco emocional. |
 | comandos-revisao.js | 80 | 8.6 | 1 | 1 | não | Motor narrativo — v5.74 · MN-K02: comandos escritos de revisão com gramática restrita. |
 | dramaturgia-geracao.js | 79 | 6.1 | 6 | 2 | sim | Motor narrativo — v5.72 · MN-G09: a dramaturgia da v5.39–5.47 ligada à geração do piloto. |
+| blocos/biblioteca-desfecho.js | 78 | 13.1 | 1 | 1 | não | Motor de blocos — BL-B03: blocos de desfecho (sim; sim, mas; não; não, e pior), escritos para o motor. |
 | conceitos-novos.js | 78 | 5.3 | 4 | 1 | não | Motor narrativo — v5.35 · P12-C-01: conceito novo integrado à ontologia e à memória. |
+| blocos/variaveis.js | 76 | 4.5 | 7 | 3 | não | Motor de blocos — BL-A03: a linguagem de variáveis dos blocos, com concordância. |
 | composicao.js | 76 | 6.4 | 4 | 2 | não | Motor narrativo — v5.30 · P13-B-01: composição declarativa de universo + gênero + premissa + sistema (+ estilo). |
 | dados/atributos.js | 75 | 8.6 | 2 | 3 | sim | Registro de atributos do agente (seção 152, P18-I-01) — DADOS. |
+| blocos/biblioteca-moldura.js | 74 | 12.3 | 1 | 1 | não | Motor de blocos — BL-B01: blocos de moldura (abertura, apresentação, transição e fecho), escritos para o motor. |
 | emocoes-multitemporais.js | 72 | 6.7 | 3 | 3 | não | Motor narrativo — v4.41 · P05-D: emoções em quatro escalas de tempo, avaliação OCC e regulação (seção 49). |
 | inspetor-obra.js | 72 | 10.1 | 2 | 1 | não | Motor narrativo — MN-N06: inspetor por cena, personagem, objeto, relação e arco, o mesmo para o painel do site e para a |
 | operadores-criativos.js | 72 | 9.3 | 3 | 1 | não | Motor narrativo — v5.30 · P12-B-01: os 15 operadores criativos da seção 105, sobre estruturas semânticas. |
@@ -163,6 +172,7 @@ Módulos fora do caminho da geração (usados pela análise de texto do site, pe
 | diagnostico-obra.js | 64 | 6.8 | 1 | 1 | não | Motor narrativo — MN-L06: diagnóstico de uma obra em geração, o mesmo para o painel do site e para a CLI. Recebe o que |
 | focalizacao.js | 64 | 5.7 | 2 | 4 | sim | Fase 6 · ponto de vista de verdade (seção 45): o focalizador decide o que pode ser narrado, e o pensamento do |
 | subtexto.js | 64 | 5.7 | 3 | 1 | não | Motor narrativo — v5.37 · P10-C-01: literal × intenção × emoção demonstrada, com evasiva e ironia decididas pela teoria da mente. |
+| blocos/troca.js | 63 | 5.4 | 3 | 1 | não | Motor de blocos — BL-D03: formato de troca para o Claude criar blocos novos. |
 | orcamentos.js | 63 | 4.3 | 5 | 3 | sim | Motor narrativo — v5.27 · P15-D-01: orçamentos adaptativos por subsistema, com comportamento seguro. |
 | autoridade.js | 62 | 5.7 | 6 | 1 | não | Motor narrativo — MN-D01: autoridade de cada campo do estado. Para cada campo: quem é a fonte da verdade (núcleo, |
 | ngramas-kn.js | 62 | 4.7 | 3 | 1 | não | Motor narrativo — v5.42 · P09-D-01: n-gramas com Kneser-Ney modificado (Chen e Goodman) para escolher realizações. |
@@ -285,6 +295,7 @@ Módulos fora do caminho da geração (usados pela análise de texto do site, pe
 | lote-worker-alvo.js | 12 | 1.2 | 0 | 0 | não | MN-L05 · lado de dentro do Worker: um lote durável por vez; o principal manda seguir ou parar. |
 | obra-configuracao.js | 12 | 0.9 | 2 | 1 | sim | Motor narrativo — MN-A06: configuração da obra (extraída de obra.js). Confere as opções antes de qualquer capítulo. |
 | re.js | 12 | 0.4 | 1 | 7 | não | \b do JavaScript só reconhece letras ASCII: "atrás\b" ou "\bé" falham. |
+| blocos/biblioteca.js | 9 | 0.7 | 2 | 3 | não | Motor de blocos — BL-B06: a biblioteca inteira, escrita pelo Claude para o motor (ramificações, conexões e vinculações nos próprios blocos). |
 | dados/calibracao.js | 8 | 2 | 5 | 4 | sim |  |
 | dados/colocacoes.js | 6 | 32.2 | 3 | 2 | sim |  |
 | perfis-piloto.js | 5 | 0.2 | 1 | 1 | não | Compatibilidade: os perfis do elenco do piloto, lidos dos dados do universo (universos/jujutsu/perfis.json). |
@@ -1025,3 +1036,27 @@ Módulos fora do caminho da geração (usados pela análise de texto do site, pe
 | CE-H03 | Relatório final de cobertura das franquias novas e revisadas, com as lacunas | undefined | concluida |
 | CE-H04 | Manual do autor atualizado: obras ecchi, exclusões e franquias de mídia curta | undefined | concluida |
 | CE-H05 | Encerrar o programa CE: IDs, dependências e evidências reconciliados, nenhuma afirmação sem fonte | undefined | concluida |
+| BL-A01 | Esquema do bloco e validador: função, faixa de palavras, papéis, condições, efeitos, ramificações, conexões, vinculações e texto | undefined | concluida |
+| BL-A02 | Funções de bloco ligadas à cena e sequela, às viradas e às funções do narrador | undefined | concluida |
+| BL-A03 | Linguagem de variáveis com concordância: nomes, pronomes, artigos e contrações de personagem, lugar e objeto | undefined | concluida |
+| BL-B01 | Blocos de moldura: abertura, apresentação, transição e fecho | undefined | concluida |
+| BL-B02 | Blocos de cena: objetivo, tentativa, obstáculo e confronto | undefined | concluida |
+| BL-B03 | Blocos de desfecho: sim, sim mas, não e não e pior | undefined | concluida |
+| BL-B04 | Blocos de sequela: reação, dilema e decisão | undefined | concluida |
+| BL-B05 | Blocos de virada e relação: revelação, acordo, traição, perda, reconciliação, crise, clímax e resolução | undefined | concluida |
+| BL-B06 | Ramificações, conexões e vinculações da biblioteca | undefined | concluida |
+| BL-C01 | Estado do mundo dos blocos: personagens, relações, saberes, fatos, emoções, objeto e tensão, sem mutação | undefined | concluida |
+| BL-C02 | Condições e efeitos: causa e consequência entre blocos | undefined | concluida |
+| BL-C03 | Vinculação de papéis a personagens, com continuidade de um bloco ao seguinte | undefined | concluida |
+| BL-C04 | Seleção determinística por semente, com conexões, ramificações e antirrepetição | undefined | concluida |
+| BL-C05 | Faixa de palavras garantida depois de preencher as variáveis | undefined | concluida |
+| BL-C06 | Dramaturgia do motor anterior: cena e sequela alternadas, escalada de desfechos e decisão pelo deliberador | undefined | concluida |
+| BL-C07 | Rastro: por que cada bloco entrou e o que mudou no mundo | undefined | concluida |
+| BL-D01 | API do motor de blocos no motor (index-mn.js), com a mesma ficha do Escrever a história | undefined | concluida |
+| BL-D02 | Painel na Mesa do narrador: escrever com blocos e ver cada bloco com o rastro | undefined | concluida |
+| BL-D03 | Formato de troca para o Claude criar blocos novos: instruções e importador que valida | undefined | concluida |
+| BL-D04 | Ferramenta de linha de comando e relatório da biblioteca | undefined | concluida |
+| BL-E01 | Faixa de palavras em massa: muitas sementes e elencos variados | undefined | concluida |
+| BL-E02 | Coerência: mortos não agem, condições valem na hora do bloco e o gênero concorda | undefined | concluida |
+| BL-E03 | Qualidade medida com as réguas do motor e comparação honesta com o escritor anterior | undefined | concluida |
+| BL-E04 | Entrega: textos de controle do piloto, manual do autor de blocos, relatório final e suíte | undefined | concluida |

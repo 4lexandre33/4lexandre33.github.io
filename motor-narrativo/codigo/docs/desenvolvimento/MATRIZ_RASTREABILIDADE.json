@@ -11017,16 +11017,36 @@
    "CE-H05"
   ],
   "estados": [
-   "pendente",
    "concluida",
-   "pendente",
-   "pendente",
-   "pendente"
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida"
   ],
   "evidencias": [
    {
     "tipo": "teste",
+    "ref": "tests/ce/encerramento.test.js › CE-H01 amostra de cada franquia conferida; erros corrigidos e taxa registrada",
+    "data": "2026-12-29"
+   },
+   {
+    "tipo": "teste",
     "ref": "tests/ce/encerramento.test.js › CE-H02 verificador sem contradição em todas as franquias",
+    "data": "2026-12-29"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/ce/encerramento.test.js › CE-H03 relatório gerado pelos dados, sem número escrito à mão",
+    "data": "2026-12-29"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/ce/encerramento.test.js › CE-H04 manual com exemplo que roda em uma franquia nova",
+    "data": "2026-12-29"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/ce/encerramento.test.js › CE-H05 teste de encerramento passa",
     "data": "2026-12-29"
    }
   ]
@@ -11349,6 +11369,191 @@
    "CE-H05"
   ],
   "estados": [
+   "concluida",
+   "concluida"
+  ],
+  "evidencias": [
+   {
+    "tipo": "teste",
+    "ref": "tests/ce/encerramento.test.js › CE-H01 amostra de cada franquia conferida; erros corrigidos e taxa registrada",
+    "data": "2026-12-29"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/ce/encerramento.test.js › CE-H05 teste de encerramento passa",
+    "data": "2026-12-29"
+   }
+  ]
+ },
+ {
+  "requisito": "REQ-BL-A",
+  "titulo": "Contrato do bloco (P0)",
+  "tarefas": [
+   "BL-A01",
+   "BL-A02",
+   "BL-A03"
+  ],
+  "estados": [
+   "pendente",
+   "pendente",
+   "pendente"
+  ],
+  "evidencias": []
+ },
+ {
+  "requisito": "REQ-BL-B",
+  "titulo": "Biblioteca de blocos escrita pelo Claude (P0)",
+  "tarefas": [
+   "BL-B01",
+   "BL-B02",
+   "BL-B03",
+   "BL-B04",
+   "BL-B05",
+   "BL-B06"
+  ],
+  "estados": [
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente"
+  ],
+  "evidencias": []
+ },
+ {
+  "requisito": "REQ-BL-C",
+  "titulo": "Motor de blocos (P0)",
+  "tarefas": [
+   "BL-C01",
+   "BL-C02",
+   "BL-C03",
+   "BL-C04",
+   "BL-C05",
+   "BL-C06",
+   "BL-C07"
+  ],
+  "estados": [
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente"
+  ],
+  "evidencias": []
+ },
+ {
+  "requisito": "REQ-BL-D",
+  "titulo": "Integração na aplicação (P1)",
+  "tarefas": [
+   "BL-D01",
+   "BL-D02",
+   "BL-D03",
+   "BL-D04"
+  ],
+  "estados": [
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente"
+  ],
+  "evidencias": []
+ },
+ {
+  "requisito": "REQ-BL-E",
+  "titulo": "Verificação e entrega (P0)",
+  "tarefas": [
+   "BL-E01",
+   "BL-E02",
+   "BL-E03",
+   "BL-E04"
+  ],
+  "estados": [
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente"
+  ],
+  "evidencias": []
+ },
+ {
+  "requisito": "REQ-BL-CR-01",
+  "titulo": "Blocos de texto com função, como templates com variáveis que mudam com a situação",
+  "tarefas": [
+   "BL-A01",
+   "BL-A02",
+   "BL-A03"
+  ],
+  "estados": [
+   "pendente",
+   "pendente",
+   "pendente"
+  ],
+  "evidencias": []
+ },
+ {
+  "requisito": "REQ-BL-CR-02",
+  "titulo": "Cada bloco com mínimo e máximo de palavras (por exemplo, de 70 a 150)",
+  "tarefas": [
+   "BL-C05",
+   "BL-E01"
+  ],
+  "estados": [
+   "pendente",
+   "pendente"
+  ],
+  "evidencias": []
+ },
+ {
+  "requisito": "REQ-BL-CR-03",
+  "titulo": "Blocos, ramificações, conexões e vinculações escritos pelo Claude",
+  "tarefas": [
+   "BL-B01",
+   "BL-B02",
+   "BL-B03",
+   "BL-B04",
+   "BL-B05",
+   "BL-B06",
+   "BL-D03"
+  ],
+  "estados": [
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente"
+  ],
+  "evidencias": []
+ },
+ {
+  "requisito": "REQ-BL-CR-04",
+  "titulo": "Efeito e consequência: o que um bloco faz muda os blocos seguintes",
+  "tarefas": [
+   "BL-C02",
+   "BL-C07",
+   "BL-E02"
+  ],
+  "estados": [
+   "pendente",
+   "pendente",
+   "pendente"
+  ],
+  "evidencias": []
+ },
+ {
+  "requisito": "REQ-BL-CR-05",
+  "titulo": "Outro tipo de motor, integrado na aplicação, com os recursos do motor anterior",
+  "tarefas": [
+   "BL-C06",
+   "BL-D01",
+   "BL-D02"
+  ],
+  "estados": [
+   "pendente",
    "pendente",
    "pendente"
   ],
