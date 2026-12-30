@@ -277,22 +277,22 @@ Funções: 226. Menor contagem no meio da sequência: 29.145. Funções abaixo d
 
 | função | no meio da sequência | liberado | palavras (mín–máx) |
 |---|---|---|---|
-| chegada | 166.702 | 2.061.073 | 47–128 |
-| reencarnacao | 157.161 | 1.847.289 | 44–124 |
-| reconhecimentoDoCanone | 76.971 | 880.977 | 40–119 |
-| pontoDeDivergencia | 114.046 | 1.175.408 | 41–115 |
-| encontroComCanonico | 112.994 | 1.348.770 | 41–125 |
-| cenaCanonica | 66.870 | 721.911 | 40–111 |
-| eventoAlterado | 114.046 | 1.175.408 | 41–116 |
-| choqueDeRegras | 129.951 | 1.480.691 | 44–128 |
-| conhecimentoDoFuturo | 89.183 | 864.669 | 41–116 |
-| identidadeRevelada | 122.317 | 1.187.009 | 41–117 |
-| poderDeOutroMundo | 85.024 | 835.327 | 37–120 |
-| travessia | 56.966 | 625.707 | 36–115 |
-| trocaDePapel | 68.125 | 754.811 | 40–117 |
-| conserto | 99.871 | 984.468 | 40–114 |
-| reacaoAoForasteiro | 71.347 | 702.461 | 42–121 |
-| participacaoEspecial | 69.713 | 707.193 | 37–117 |
+| chegada | 166.702 | 2.061.073 | 47–126 |
+| reencarnacao | 157.161 | 1.847.289 | 44–122 |
+| reconhecimentoDoCanone | 76.971 | 880.977 | 40–118 |
+| pontoDeDivergencia | 114.046 | 1.175.408 | 41–114 |
+| encontroComCanonico | 112.994 | 1.348.770 | 41–124 |
+| cenaCanonica | 66.870 | 721.911 | 40–110 |
+| eventoAlterado | 114.046 | 1.175.408 | 41–115 |
+| choqueDeRegras | 129.951 | 1.480.691 | 44–126 |
+| conhecimentoDoFuturo | 89.183 | 864.669 | 41–115 |
+| identidadeRevelada | 122.317 | 1.187.009 | 41–116 |
+| poderDeOutroMundo | 85.024 | 835.327 | 37–118 |
+| travessia | 56.966 | 625.707 | 36–114 |
+| trocaDePapel | 68.125 | 754.811 | 40–116 |
+| conserto | 99.871 | 984.468 | 40–113 |
+| reacaoAoForasteiro | 71.347 | 702.461 | 42–120 |
+| participacaoEspecial | 69.713 | 707.193 | 37–116 |
 
 ## 15. tema
 

@@ -335,6 +335,15 @@ button.chip[aria-pressed=true]{background:var(--acc);color:var(--bg)}
         <label><input id="prMemoria" type="checkbox"> lembrar entre histórias</label>
       </div>
       <div class="manip">
+        <label>universo do cânone <select id="prCanon"><option value="">nenhum (só a ficha)</option></select></label>
+        <label>entrada <select id="prEntrada"></select></label>
+        <label>arco de destino <select id="prAlvo"><option value="">o próximo do cânone</option></select></label>
+        <label>nome do protagonista <input id="prNome" placeholder="Kaito" style="width:90px"></label>
+        <label>gênero <select id="prGenero"><option value="m">masculino</option><option value="f">feminino</option></select></label>
+        <label>poder <input id="prPoder" placeholder="a Mera Mera no Mi" style="width:140px"></label>
+      </div>
+      <p class="mut" style="font-size:12px">Com um universo do cânone, o elenco, os lugares e a rota vêm da base canônica: a história começa no ponto da entrada, segue a rota de navegação até o lugar do antagonista do arco, ninguém age fora do lugar em que está, o que acontece longe chega por notícia, e cada bloco passa por um verificador de coerência antes de entrar.</p>
+      <div class="manip">
         <button class="bt" type="button" id="prGo">Escrever procedural</button>
         <button class="bt" type="button" id="prOutra">Outra versão</button>
         <button class="bt" type="button" id="prEsquecer">Esquecer a memória</button>
@@ -1992,12 +2001,20 @@ function escreverProc() {
   const f = fichaDaTela(); const tom = $('prTom').value; if (tom) f.tom = tom;
   const fan = $('prFanfic').checked ? { origem: $('prOrigem').value.trim() || undefined, universo: $('prUniverso').value.trim() || undefined } : false;
   const temp = Number($('prTemp').value); const usarMem = $('prMemoria').checked;
-  const r = M.escreverProcedural(f, { temperatura: Number.isFinite(temp) ? temp : 1, fanfic: fan, memoria: usarMem ? memoriaProcedural() : null });
+  let universo = null; const canon = $('prCanon').value;
+  if (canon) { try { universo = M.prepararUniverso(M.UNIVERSOS_PROCEDURAIS[canon], { entrada: $('prEntrada').value || undefined, alvo: $('prAlvo').value || undefined, poder: $('prPoder').value.trim() || undefined, origem: $('prOrigem').value.trim() || undefined, protagonista: { nome: $('prNome').value.trim() || 'Kaito', genero: $('prGenero').value }, cenas: Number(f.cenas) || 5 }); } catch (e) { $('prOut').innerHTML = `<p class="mut">${esc(e.message)}</p>`; $('prRes').textContent = ''; return; } }
+  const r = M.escreverProcedural(f, { temperatura: Number.isFinite(temp) ? temp : 1, fanfic: fan, memoria: usarMem ? memoriaProcedural() : null, universo });
   if (r.erro) { $('prOut').innerHTML = `<p class="mut">${esc(r.erro)}</p>`; $('prRes').textContent = ''; return; }
   if (usarMem) { try { localStorage.setItem('mn-memoria-procedural', JSON.stringify(r.memoria)); } catch { /* sem armazenamento */ } }
   const ver = $('prRastro').checked;
   $('prRes').innerHTML = `${r.blocos.length} blocos · ${r.palavras.toLocaleString('pt-BR')} palavras · ${new Set(r.blocos.map((b) => b.funcao)).size} funções diferentes · modo ${esc(r.modo)} · fios fechados: ${r.fios.fechados.length}${r.fios.encerrados.length ? ' · encerrados sem pagamento: ' + r.fios.encerrados.length : ''}${usarMem ? ' · memória: ' + r.memoria.historias + ' história(s)' : ''}${r.erros.length ? ' · <b>avisos: ' + r.erros.map(esc).join(' | ') + '</b>' : ''}`;
-  $('prOut').innerHTML = r.blocos.map((b) => `${ver ? `<p class="cenaEv">#${b.ordem} ${esc(b.escala)} · ${esc(b.nomeFamilia)} · ${esc(b.funcao)} · ${b.palavras} palavras · ${esc(b.motivo)}${b.fioAberto ? ' · abre fio ' + esc(b.fioAberto) : ''}${b.fiosFechados.length ? ' · fecha ' + b.fiosFechados.map(esc).join(', ') : ''} · ${b.movimentos.map(esc).join(' + ')}</p>` : ''}<p style="font:16px/1.6 Literata,Georgia,serif;margin:0 0 10px">${esc(b.texto)}</p>`).join('');
+  if (universo) { const au = M.auditarCoerencia(universo, r); $('prRes').innerHTML += `<br>universo: ${esc(r.universo.mundo)} · ${esc(r.universo.era)} · rota ${r.universo.itinerario.map(esc).join(' → ')} · antagonista ${esc(r.universo.antagonista || 'nenhum')} · marcos mudados: ${r.universo.invalidados.length} · auditoria de coerência: ${au.violacoes.length} violação(ões)`; }
+  $('prOut').innerHTML = r.blocos.map((b) => `${ver ? `<p class="cenaEv">#${b.ordem}${b.universo ? ' [' + esc(b.universo.lugar) + ']' : ''} ${esc(b.escala)} · ${esc(b.nomeFamilia)} · ${esc(b.funcao)} · ${b.palavras} palavras · ${esc(b.motivo)}${b.fioAberto ? ' · abre fio ' + esc(b.fioAberto) : ''}${b.fiosFechados.length ? ' · fecha ' + b.fiosFechados.map(esc).join(', ') : ''} · ${b.movimentos.map(esc).join(' + ')}</p>` : ''}<p style="font:16px/1.6 Literata,Georgia,serif;margin:0 0 10px">${esc(b.texto)}</p>`).join('');
+}
+{ /* UC-E01: universos do cânone no painel procedural */
+  const sel = $('prCanon'); for (const [id, F] of Object.entries(M.UNIVERSOS_PROCEDURAIS)) sel.insertAdjacentHTML('beforeend', `<option value="${esc(id)}">${esc(F.franquia.nome || id)}</option>`);
+  const encher = () => { const F = M.UNIVERSOS_PROCEDURAIS[sel.value]; $('prEntrada').innerHTML = F ? F.entradas.entradas.map((e) => `<option value="${esc(e.id)}">${esc(e.nome)} (${esc(e.modos.join(', '))})</option>`).join('') : ''; $('prAlvo').innerHTML = '<option value="">o próximo do cânone</option>' + (F ? F.arcos.arcos.map((a) => `<option value="${esc(a.id)}">${esc(a.nome)}</option>`).join('') : ''); };
+  sel.addEventListener('change', encher); encher();
 }
 $('prGo').addEventListener('click', escreverProc);
 $('prOutra').addEventListener('click', () => { $('escSem').value = String((Number($('escSem').value) || 0) + 1); escreverProc(); });

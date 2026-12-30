@@ -53,7 +53,7 @@ Afirmações novas das terceiras fontes, conferidas à parte: 19; confirmadas de
 | Mushoku Tensei | revisada | sim | sim | — | sim | 64 | 35 | 32 | 3 |
 | Jujutsu Kaisen | revisada | sim | sim | — | sim | 118 | 81 | 30 | 3 |
 | Magi: The Labyrinth of Magic e Adventure of Sinbad | revisada | sim | sim | — | sim | 93 | 48 | 31 | 3 |
-| One Piece | revisada | sim | sim | — | sim | 200 | 76 | 30 | 4 |
+| One Piece | revisada | sim | sim | — | sim | 200 | 79 | 30 | 4 |
 | Neon Genesis Evangelion | revisada | sim | sim | — | sim | 37 | 34 | 31 | 3 |
 | Naruto e Boruto | revisada | sim | sim | — | sim | 92 | 74 | 30 | 3 |
 | Black Clover | revisada | sim | sim | — | sim | 143 | 28 | 30 | 3 |

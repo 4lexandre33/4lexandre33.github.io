@@ -151,7 +151,8 @@
    "muda": [],
    "fontes": [
     "wp-luffy"
-   ]
+   ],
+   "lugar": "reino-de-goa"
   },
   {
    "id": "ev-alvida",
@@ -202,7 +203,7 @@
     "wp-op-t1"
    ],
    "arco": "saga-east-blue",
-   "lugar": "east-blue"
+   "lugar": "cidade-da-base-da-marinha"
   },
   {
    "id": "ev-usopp-entra",
@@ -228,7 +229,7 @@
     "wp-op-t1"
    ],
    "arco": "saga-east-blue",
-   "lugar": "east-blue"
+   "lugar": "vila-syrup"
   },
   {
    "id": "ev-mihawk-zoro",
@@ -253,7 +254,80 @@
     "wp-op-t1"
    ],
    "arco": "saga-east-blue",
-   "lugar": "east-blue"
+   "lugar": "baratie"
+  },
+  {
+   "id": "ev-buggy-orange",
+   "titulo": "em Orange Town, Luffy enfrenta Buggy e conhece Nami",
+   "ordem": 7.5,
+   "era": "era-paraiso",
+   "participantes": [
+    "luffy",
+    "buggy",
+    "nami",
+    "zoro"
+   ],
+   "causas": [
+    "ev-zoro-entra"
+   ],
+   "gatilhos": [
+    "aliado-improvavel"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-op-t1"
+   ],
+   "arco": "saga-east-blue",
+   "lugar": "orange-town"
+  },
+  {
+   "id": "ev-baratie",
+   "titulo": "no restaurante Baratie, Luffy conhece Sanji e Zeff e o bando enfrenta Don Krieg",
+   "ordem": 8.7,
+   "era": "era-paraiso",
+   "participantes": [
+    "luffy",
+    "sanji",
+    "zeff",
+    "don-krieg"
+   ],
+   "causas": [
+    "ev-usopp-entra"
+   ],
+   "gatilhos": [
+    "recrutar-companheiro"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-op-t1"
+   ],
+   "arco": "saga-east-blue",
+   "lugar": "baratie"
+  },
+  {
+   "id": "ev-loguetown",
+   "titulo": "em Loguetown, Smoker e Tashigi tentam prender Luffy, e Buggy e Alvida armam uma emboscada",
+   "ordem": 9.5,
+   "era": "era-paraiso",
+   "participantes": [
+    "luffy",
+    "smoker",
+    "tashigi",
+    "buggy",
+    "alvida"
+   ],
+   "causas": [
+    "ev-nami-entra"
+   ],
+   "gatilhos": [
+    "cacada"
+   ],
+   "muda": [],
+   "fontes": [
+    "wp-op-t1"
+   ],
+   "arco": "saga-east-blue",
+   "lugar": "loguetown"
   },
   {
    "id": "ev-nami-entra",

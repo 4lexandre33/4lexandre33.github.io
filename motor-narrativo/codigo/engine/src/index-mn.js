@@ -100,3 +100,9 @@ export { CORRELACOES, VAGAS as VAGAS_PROCEDURAIS, INTERLUDIOS, pesoTransicao, gr
 export { escolherPonderado, lerMemoriaEntreHistorias, atualizarMemoriaEntreHistorias, FORMATO_MEMORIA } from './procedural/memoria.js'; // BP-D01..D03
 export { escreverProcedural } from './procedural/planejador.js'; // BP-E01..E03, BP-F01
 export { instrucoesMovimentos, importarMovimentos, FORMATO_TROCA_MOVIMENTOS } from './procedural/troca.js'; // BP-F02
+// programa UC (v5.100): universo coerente no motor procedural
+export { prepararUniverso, atlasDe, nomeCurto, invalidarMarcos, valoresDoUniverso, conferirBloco, trechoValido, auditarCoerencia, FUNCOES_INFORMATIVAS } from './procedural/universo.js';
+export { NUCLEOS_UNIVERSO } from './procedural/nucleos-universo.js';
+export { VALORES_UNIVERSO } from './procedural/escalas.js';
+export { preencherMovimento } from './procedural/montagem.js';
+export { UNIVERSOS_PROCEDURAIS } from './dados/universos-procedurais.js';

@@ -25504,7 +25504,7 @@
      },
      {
       "criterio": "lugares",
-      "valor": 18,
+      "valor": 39,
       "alvo": 5,
       "ok": true
      },
@@ -25528,7 +25528,7 @@
      },
      {
       "criterio": "eventos da obra principal",
-      "valor": 75,
+      "valor": 78,
       "alvo": 22,
       "ok": true
      }

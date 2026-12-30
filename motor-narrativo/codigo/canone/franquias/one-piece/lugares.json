@@ -1,26 +1,171 @@
 {
  "lugares": [
   {
+   "id": "red-line",
+   "nome": "Red Line",
+   "fontes": [
+    "wp-op"
+   ],
+   "tipo": "mar"
+  },
+  {
+   "id": "grand-line",
+   "nome": "Grand Line",
+   "fontes": [
+    "wp-op"
+   ],
+   "tipo": "mar"
+  },
+  {
+   "id": "paraiso",
+   "nome": "Paraíso (primeira metade da Grand Line)",
+   "dentro": "grand-line",
+   "fontes": [
+    "wp-op"
+   ],
+   "tipo": "regiao"
+  },
+  {
+   "id": "novo-mundo",
+   "nome": "Novo Mundo",
+   "dentro": "grand-line",
+   "fontes": [
+    "wp-op"
+   ],
+   "tipo": "regiao"
+  },
+  {
+   "id": "calm-belt",
+   "nome": "Calm Belt",
+   "fontes": [
+    "wp-op"
+   ],
+   "tipo": "mar"
+  },
+  {
    "id": "east-blue",
    "nome": "East Blue",
    "fontes": [
     "wp-op"
+   ],
+   "tipo": "mar",
+   "liga": [
+    "reverse-mountain"
    ]
+  },
+  {
+   "id": "north-blue",
+   "nome": "North Blue",
+   "fontes": [
+    "wp-op"
+   ],
+   "tipo": "mar",
+   "liga": [
+    "reverse-mountain"
+   ]
+  },
+  {
+   "id": "west-blue",
+   "nome": "West Blue",
+   "fontes": [
+    "wp-op"
+   ],
+   "tipo": "mar",
+   "liga": [
+    "reverse-mountain"
+   ]
+  },
+  {
+   "id": "south-blue",
+   "nome": "South Blue",
+   "fontes": [
+    "wp-op"
+   ],
+   "tipo": "mar",
+   "liga": [
+    "reverse-mountain"
+   ]
+  },
+  {
+   "id": "reino-de-goa",
+   "nome": "Reino de Goa",
+   "dentro": "east-blue",
+   "fontes": [
+    "wp-luffy"
+   ],
+   "tipo": "regiao"
   },
   {
    "id": "vila-moinho",
    "nome": "Vila Moinho",
-   "dentro": "east-blue",
+   "dentro": "reino-de-goa",
    "fontes": [
-    "wp-op"
+    "wp-luffy"
+   ],
+   "tipo": "ilha",
+   "liga": [
+    "cidade-da-base-da-marinha"
    ]
   },
   {
-   "id": "loguetown",
-   "nome": "Loguetown",
+   "id": "cidade-da-base-da-marinha",
+   "nome": "cidade da base da Marinha",
    "dentro": "east-blue",
    "fontes": [
-    "wp-op"
+    "wp-op-t1"
+   ],
+   "tipo": "ilha",
+   "liga": [
+    "orange-town"
+   ]
+  },
+  {
+   "id": "orange-town",
+   "nome": "Orange Town",
+   "dentro": "east-blue",
+   "fontes": [
+    "wp-op-t1"
+   ],
+   "tipo": "ilha",
+   "liga": [
+    "vila-syrup"
+   ]
+  },
+  {
+   "id": "vila-syrup",
+   "nome": "Vila Syrup",
+   "dentro": "east-blue",
+   "fontes": [
+    "wp-op-t1"
+   ],
+   "tipo": "ilha",
+   "liga": [
+    "baratie"
+   ]
+  },
+  {
+   "id": "baratie",
+   "nome": "Baratie",
+   "dentro": "east-blue",
+   "fontes": [
+    "wp-op-t1"
+   ],
+   "tipo": "ilha",
+   "liga": [
+    "vila-cocoyasi"
+   ]
+  },
+  {
+   "id": "vila-cocoyasi",
+   "nome": "Vila Cocoyasi",
+   "dentro": "east-blue",
+   "fontes": [
+    "wp-op-t1"
+   ],
+   "tipo": "ilha",
+   "liga": [
+    "arlong-park",
+    "loguetown"
    ]
   },
   {
@@ -28,106 +173,264 @@
    "nome": "Arlong Park",
    "dentro": "east-blue",
    "fontes": [
+    "wp-op-t1"
+   ],
+   "tipo": "ilha"
+  },
+  {
+   "id": "loguetown",
+   "nome": "Loguetown",
+   "dentro": "east-blue",
+   "fontes": [
     "wp-op"
+   ],
+   "tipo": "ilha",
+   "liga": [
+    "reverse-mountain"
+   ]
+  },
+  {
+   "id": "reverse-mountain",
+   "nome": "Reverse Mountain",
+   "dentro": "grand-line",
+   "fontes": [
+    "wp-op"
+   ],
+   "tipo": "passagem",
+   "liga": [
+    "whiskey-peak"
+   ]
+  },
+  {
+   "id": "whiskey-peak",
+   "nome": "Whiskey Peak",
+   "dentro": "paraiso",
+   "fontes": [
+    "wp-op"
+   ],
+   "tipo": "ilha",
+   "liga": [
+    "little-garden"
+   ]
+  },
+  {
+   "id": "little-garden",
+   "nome": "Little Garden",
+   "dentro": "paraiso",
+   "fontes": [
+    "wp-op"
+   ],
+   "tipo": "ilha",
+   "liga": [
+    "ilha-de-drum"
+   ]
+  },
+  {
+   "id": "ilha-de-drum",
+   "nome": "Ilha de Drum",
+   "dentro": "paraiso",
+   "fontes": [
+    "wp-op"
+   ],
+   "tipo": "ilha",
+   "liga": [
+    "alabasta"
    ]
   },
   {
    "id": "alabasta",
    "nome": "Alabasta",
+   "dentro": "paraiso",
    "fontes": [
     "wp-op"
+   ],
+   "tipo": "ilha",
+   "liga": [
+    "jaya"
+   ]
+  },
+  {
+   "id": "jaya",
+   "nome": "Jaya",
+   "dentro": "paraiso",
+   "fontes": [
+    "wp-op"
+   ],
+   "tipo": "ilha",
+   "liga": [
+    "skypiea",
+    "water-7"
    ]
   },
   {
    "id": "skypiea",
    "nome": "Skypiea",
+   "dentro": "paraiso",
    "fontes": [
     "wp-op"
-   ]
+   ],
+   "tipo": "ilha"
   },
   {
    "id": "water-7",
    "nome": "Water 7",
+   "dentro": "paraiso",
    "fontes": [
     "wp-op"
+   ],
+   "tipo": "ilha",
+   "liga": [
+    "enies-lobby",
+    "thriller-bark"
    ]
   },
   {
    "id": "enies-lobby",
    "nome": "Enies Lobby",
+   "dentro": "paraiso",
    "fontes": [
     "wp-op"
-   ]
+   ],
+   "tipo": "ilha"
   },
   {
    "id": "thriller-bark",
    "nome": "Thriller Bark",
+   "dentro": "paraiso",
    "fontes": [
     "wp-op"
+   ],
+   "tipo": "ilha",
+   "liga": [
+    "sabaody"
    ]
   },
   {
    "id": "sabaody",
    "nome": "Arquipélago Sabaody",
+   "dentro": "paraiso",
    "fontes": [
     "wp-op"
+   ],
+   "tipo": "ilha",
+   "liga": [
+    "impel-down",
+    "ilha-dos-tritoes"
    ]
   },
   {
    "id": "impel-down",
    "nome": "Impel Down",
+   "dentro": "paraiso",
    "fontes": [
     "wp-op"
+   ],
+   "tipo": "ilha",
+   "liga": [
+    "marineford"
    ]
   },
   {
    "id": "marineford",
    "nome": "Marineford",
+   "dentro": "paraiso",
    "fontes": [
     "wp-op"
-   ]
+   ],
+   "tipo": "ilha"
   },
   {
    "id": "ilha-dos-tritoes",
    "nome": "Ilha dos Tritões",
+   "dentro": "novo-mundo",
    "fontes": [
     "wp-op"
+   ],
+   "tipo": "ilha",
+   "liga": [
+    "punk-hazard"
+   ]
+  },
+  {
+   "id": "punk-hazard",
+   "nome": "Punk Hazard",
+   "dentro": "novo-mundo",
+   "fontes": [
+    "wp-op"
+   ],
+   "tipo": "ilha",
+   "liga": [
+    "dressrosa"
    ]
   },
   {
    "id": "dressrosa",
    "nome": "Dressrosa",
+   "dentro": "novo-mundo",
    "fontes": [
     "wp-op"
+   ],
+   "tipo": "ilha",
+   "liga": [
+    "zou"
+   ]
+  },
+  {
+   "id": "zou",
+   "nome": "Zou",
+   "dentro": "novo-mundo",
+   "fontes": [
+    "wp-op"
+   ],
+   "tipo": "ilha",
+   "liga": [
+    "whole-cake"
    ]
   },
   {
    "id": "whole-cake",
    "nome": "Whole Cake Island",
+   "dentro": "novo-mundo",
    "fontes": [
     "wp-op"
+   ],
+   "tipo": "ilha",
+   "liga": [
+    "wano"
    ]
   },
   {
    "id": "wano",
    "nome": "País de Wano",
+   "dentro": "novo-mundo",
    "fontes": [
     "wp-op"
+   ],
+   "tipo": "ilha",
+   "liga": [
+    "egghead"
    ]
   },
   {
    "id": "egghead",
    "nome": "Egghead",
+   "dentro": "novo-mundo",
    "fontes": [
     "wp-op"
+   ],
+   "tipo": "ilha",
+   "liga": [
+    "elbaph"
    ]
   },
   {
    "id": "elbaph",
    "nome": "Elbaph",
+   "dentro": "novo-mundo",
    "fontes": [
     "wp-op"
-   ]
+   ],
+   "tipo": "ilha"
   }
  ]
 }

@@ -1,9 +1,9 @@
 {
- "gerado": "2026-12-30T14:26:42.771Z",
+ "gerado": "2026-12-30T17:58:07.071Z",
  "totais": {
-  "modulos": 306,
-  "linhas": 37767,
-  "kb": 3633,
+  "modulos": 313,
+  "linhas": 38205,
+  "kb": 3799,
   "obraKB": 10.3,
   "naGeracao": 111,
   "foraDaGeracao": [
@@ -68,6 +68,11 @@
    "curvas-genero.js",
    "dados/calibracao-humana.js",
    "dados/camadas-composicao.js",
+   "dados/universo-bleach.js",
+   "dados/universo-jujutsu-kaisen.js",
+   "dados/universo-naruto.js",
+   "dados/universo-one-piece.js",
+   "dados/universos-procedurais.js",
    "dados/valencias-2.js",
    "dados/valencias.js",
    "decisao-acessivel.js",
@@ -167,10 +172,12 @@
    "procedural/nucleos-4.js",
    "procedural/nucleos-5.js",
    "procedural/nucleos-6.js",
+   "procedural/nucleos-universo.js",
    "procedural/nucleos.js",
    "procedural/planejador.js",
    "procedural/relacoes.js",
    "procedural/troca.js",
+   "procedural/universo.js",
    "progressao-poder.js",
    "projecao-custo.js",
    "projecoes-incrementais.js",
@@ -1011,7 +1018,7 @@
   },
   "canone-base.js": {
    "linhas": 173,
-   "kb": 18.4,
+   "kb": 18.5,
    "exportacoes": 15,
    "imports": [
     "gatilhos.js"
@@ -1764,6 +1771,76 @@
    "responsabilidade": "",
    "mencoesTeste": 0,
    "naGeracao": true,
+   "exposto": true
+  },
+  "dados/universo-bleach.js": {
+   "linhas": 3,
+   "kb": 24.6,
+   "exportacoes": 1,
+   "imports": [],
+   "importadoPor": [
+    "dados/universos-procedurais.js"
+   ],
+   "responsabilidade": "",
+   "mencoesTeste": 0,
+   "naGeracao": false,
+   "exposto": true
+  },
+  "dados/universo-jujutsu-kaisen.js": {
+   "linhas": 3,
+   "kb": 33,
+   "exportacoes": 1,
+   "imports": [],
+   "importadoPor": [
+    "dados/universos-procedurais.js"
+   ],
+   "responsabilidade": "",
+   "mencoesTeste": 0,
+   "naGeracao": false,
+   "exposto": true
+  },
+  "dados/universo-naruto.js": {
+   "linhas": 3,
+   "kb": 33.3,
+   "exportacoes": 1,
+   "imports": [],
+   "importadoPor": [
+    "dados/universos-procedurais.js"
+   ],
+   "responsabilidade": "",
+   "mencoesTeste": 0,
+   "naGeracao": false,
+   "exposto": true
+  },
+  "dados/universo-one-piece.js": {
+   "linhas": 3,
+   "kb": 37.1,
+   "exportacoes": 1,
+   "imports": [],
+   "importadoPor": [
+    "dados/universos-procedurais.js"
+   ],
+   "responsabilidade": "",
+   "mencoesTeste": 0,
+   "naGeracao": false,
+   "exposto": true
+  },
+  "dados/universos-procedurais.js": {
+   "linhas": 7,
+   "kb": 0.5,
+   "exportacoes": 1,
+   "imports": [
+    "dados/universo-one-piece.js",
+    "dados/universo-naruto.js",
+    "dados/universo-jujutsu-kaisen.js",
+    "dados/universo-bleach.js"
+   ],
+   "importadoPor": [
+    "index-mn.js"
+   ],
+   "responsabilidade": "",
+   "mencoesTeste": 0,
+   "naGeracao": false,
    "exposto": true
   },
   "dados/valencias-2.js": {
@@ -2674,8 +2751,8 @@
    "exposto": true
   },
   "index-mn.js": {
-   "linhas": 103,
-   "kb": 10.3,
+   "linhas": 109,
+   "kb": 10.8,
    "exportacoes": 0,
    "imports": [
     "contratos-mn.js",
@@ -2778,7 +2855,12 @@
     "procedural/relacoes.js",
     "procedural/memoria.js",
     "procedural/planejador.js",
-    "procedural/troca.js"
+    "procedural/troca.js",
+    "procedural/universo.js",
+    "procedural/nucleos-universo.js",
+    "procedural/escalas.js",
+    "procedural/montagem.js",
+    "dados/universos-procedurais.js"
    ],
    "importadoPor": [
     "index.js"
@@ -4607,13 +4689,14 @@
    "exposto": true
   },
   "procedural/escalas.js": {
-   "linhas": 87,
-   "kb": 6.1,
-   "exportacoes": 12,
+   "linhas": 89,
+   "kb": 6.4,
+   "exportacoes": 13,
    "imports": [
     "procedural/blocos/esquema.js"
    ],
    "importadoPor": [
+    "index-mn.js",
     "index-mn.js",
     "procedural/montagem.js",
     "procedural/planejador.js",
@@ -4639,19 +4722,22 @@
    "exposto": true
   },
   "procedural/montagem.js": {
-   "linhas": 70,
-   "kb": 4.7,
-   "exportacoes": 7,
+   "linhas": 83,
+   "kb": 5.7,
+   "exportacoes": 8,
    "imports": [
     "procedural/escalas.js",
     "procedural/movimentos.js",
     "procedural/nucleos.js",
     "procedural/catalogo.js",
     "procedural/blocos/variaveis.js",
+    "procedural/morfologia.js",
+    "procedural/nucleos-universo.js",
     "procedural/contagem.js",
     "procedural/blocos/esquema.js"
    ],
    "importadoPor": [
+    "index-mn.js",
     "index-mn.js",
     "procedural/planejador.js"
    ],
@@ -4752,6 +4838,20 @@
    "naGeracao": false,
    "exposto": true
   },
+  "procedural/nucleos-universo.js": {
+   "linhas": 119,
+   "kb": 8.7,
+   "exportacoes": 1,
+   "imports": [],
+   "importadoPor": [
+    "index-mn.js",
+    "procedural/montagem.js"
+   ],
+   "responsabilidade": "Motor procedural — UC-D04: núcleos que citam o universo da franquia (valores de universo.js), para qualquer franquia",
+   "mencoesTeste": 0,
+   "naGeracao": false,
+   "exposto": true
+  },
   "procedural/nucleos.js": {
    "linhas": 11,
    "kb": 0.8,
@@ -4773,8 +4873,8 @@
    "exposto": true
   },
   "procedural/planejador.js": {
-   "linhas": 226,
-   "kb": 19.7,
+   "linhas": 279,
+   "kb": 25.9,
    "exportacoes": 1,
    "imports": [
     "procedural/catalogo.js",
@@ -4787,7 +4887,9 @@
     "procedural/dramaturgia.js",
     "procedural/blocos/motor.js",
     "procedural/contagem.js",
-    "procedural/morfologia.js"
+    "procedural/morfologia.js",
+    "procedural/universo.js",
+    "procedural/blocos/estado.js"
    ],
    "importadoPor": [
     "index-mn.js"
@@ -4827,6 +4929,22 @@
     "index-mn.js"
    ],
    "responsabilidade": "Motor procedural — BP-F02: troca com o Claude para escrever movimentos novos.",
+   "mencoesTeste": 0,
+   "naGeracao": false,
+   "exposto": true
+  },
+  "procedural/universo.js": {
+   "linhas": 226,
+   "kb": 20.9,
+   "exportacoes": 10,
+   "imports": [
+    "procedural/canone-base.js"
+   ],
+   "importadoPor": [
+    "index-mn.js",
+    "procedural/planejador.js"
+   ],
+   "responsabilidade": "Motor procedural — programa UC: o universo de uma franquia da base canônica dentro da história procedural.",
    "mencoesTeste": 0,
    "naGeracao": false,
    "exposto": true

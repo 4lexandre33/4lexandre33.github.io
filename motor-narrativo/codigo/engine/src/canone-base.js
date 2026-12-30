@@ -88,7 +88,7 @@ export function validarFranquia(F, { catalogoBase } = {}) {
     if (p.especie && idx.especies.size && !tem('especies', p.especie)) E(`personagem ${p.id}: espécie inexistente ${p.especie}`);
     if (p.origem) ref(`personagem ${p.id}`, 'lugares', p.origem);
   }
-  for (const l of listaDe(F, 'lugares')) if (l.dentro) ref(`lugar ${l.id}`, 'lugares', l.dentro);
+  for (const l of listaDe(F, 'lugares')) { if (l.dentro) ref(`lugar ${l.id}`, 'lugares', l.dentro); for (const x of l.liga || []) ref(`lugar ${l.id} (liga)`, 'lugares', x); } /* UC-B02: rotas */
   for (const o of listaDe(F, 'organizacoes')) { if (o.sede) ref(`organização ${o.id}`, 'lugares', o.sede); for (const l of o.lideres || []) ref(`organização ${o.id}`, 'personagens', l); }
   for (const g of listaDe(F, 'gatilhos')) { if (g.universo !== m.id) E(`gatilho ${g.id}: universo ${g.universo} diferente da franquia ${m.id}`); for (const ev of g.exemplos || []) ref(`gatilho ${g.id}`, 'eventos', ev); }
   for (const en of listaDe(F, 'entradas')) { for (const mo of en.modos || []) if (!MODOS_ENTRADA.includes(mo)) E(`entrada ${en.id}: modo desconhecido ${mo}`); if (en.corpo) ref(`entrada ${en.id}`, 'personagens', en.corpo); ref(`entrada ${en.id}`, 'eventos', en.quando); }

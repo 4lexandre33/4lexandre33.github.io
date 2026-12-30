@@ -1073,6 +1073,29 @@ flowchart TD
   BP_G02["BP-G02<br/>Cobertura: as 226 funções aparecem nas histórias"]:::ok
   BP_G03["BP-G03<br/>Qualidade e reuso medidos contra os dois escrito"]:::ok
   BP_G04["BP-G04<br/>Entrega: pilotos, manual, relatório final e suít"]:::ok
+  UC_A01["UC-A01<br/>Análise: o que a aplicação já tem para a coerênc"]:::ok
+  UC_B01["UC-B01<br/>Atlas de One Piece: mares, metades da Grand Line"]:::ok
+  UC_B02["UC-B02<br/>Rotas entre lugares (liga) e validação das refer"]:::ok
+  UC_B03["UC-B03<br/>Eventos localizados: onde cada personagem do Eas"]:::ok
+  UC_B04["UC-B04<br/>Dados do universo no site: pacote compacto gerad"]:::ok
+  UC_C01["UC-C01<br/>Ponto de partida: entrada (reencarnação, transmi"]:::ok
+  UC_C02["UC-C02<br/>Atlas e rota: hierarquia, alcance e itinerário a"]:::ok
+  UC_C03["UC-C03<br/>Presença: onde cada personagem canônico está no "]:::ok
+  UC_C04["UC-C04<br/>Marcos e divergência: os próximos acontecimentos"]:::ok
+  UC_C05["UC-C05<br/>Conhecimento: lembrança da obra separada do que "]:::ok
+  UC_C06["UC-C06<br/>Regras do mundo: sistema de poder e restrições c"]:::ok
+  UC_C07["UC-C07<br/>Vocabulário e variáveis do universo: mundo, regi"]:::ok
+  UC_D01["UC-D01<br/>Elenco e lugares do cânone na história procedura"]:::ok
+  UC_D02["UC-D02<br/>Transições pela rota; a chegada apresenta quem e"]:::ok
+  UC_D03["UC-D03<br/>Presença na vinculação: ninguém age fora do luga"]:::ok
+  UC_D04["UC-D04<br/>Núcleos do universo com prioridade sobre os gené"]:::ok
+  UC_D05["UC-D05<br/>Verificador de coerência por bloco: recusa e tro"]:::ok
+  UC_D06["UC-D06<br/>Contrações das preposições antes de valores (em "]:::ok
+  UC_E01["UC-E01<br/>API no motor, linha de comando e painel do site "]:::ok
+  UC_F01["UC-F01<br/>Teste em massa: 300 histórias sem nenhuma violaç"]:::ok
+  UC_F02["UC-F02<br/>O mesmo mecanismo em outras franquias da base"]:::ok
+  UC_F03["UC-F03<br/>A/B e comparação de qualidade com e sem universo"]:::ok
+  UC_F04["UC-F04<br/>Manual, relatório final e pilotos inalterados"]:::ok
   P00_A --> P00_B
   P00_A --> P00_C
   P00_C --> P00_D
@@ -4380,3 +4403,35 @@ flowchart TD
   BP_G01 --> BP_G04
   BP_G02 --> BP_G04
   BP_G03 --> BP_G04
+  UC_A01 --> UC_B01
+  UC_B01 --> UC_B02
+  UC_B01 --> UC_B03
+  UC_B02 --> UC_B04
+  UC_B03 --> UC_B04
+  UC_B03 --> UC_C01
+  UC_B02 --> UC_C02
+  UC_C01 --> UC_C02
+  UC_C01 --> UC_C03
+  UC_C01 --> UC_C04
+  UC_C04 --> UC_C05
+  UC_C01 --> UC_C06
+  UC_C01 --> UC_C07
+  UC_C02 --> UC_D01
+  UC_C03 --> UC_D01
+  UC_D01 --> UC_D02
+  UC_D01 --> UC_D03
+  UC_C07 --> UC_D04
+  UC_D03 --> UC_D05
+  UC_C06 --> UC_D05
+  UC_C05 --> UC_D05
+  UC_C07 --> UC_D06
+  UC_D02 --> UC_E01
+  UC_D04 --> UC_E01
+  UC_D05 --> UC_E01
+  UC_B04 --> UC_E01
+  UC_E01 --> UC_F01
+  UC_D06 --> UC_F01
+  UC_E01 --> UC_F02
+  UC_F01 --> UC_F03
+  UC_F02 --> UC_F04
+  UC_F03 --> UC_F04

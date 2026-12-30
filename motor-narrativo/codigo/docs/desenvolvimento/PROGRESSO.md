@@ -2,6 +2,15 @@
 
 O estado autoritativo é `GRAFO_TAREFAS.json` e `REQUISITOS.json`, com dois programas: o legado (especificação mestra v6, 417 tarefas e 206 requisitos, concluído) e o programa MN (motor procedural local, desde 2026-12-24). Os números saem de `tools/desenvolvimento/calcular-progresso.mjs` (campo `porPrograma`); progresso é contado por **requisito satisfeito**, não por tarefa marcada. A reconciliação do legado (o que cada requisito tem de unidade, integração, efeito na geração e pendência) está em `docs/desenvolvimento/mn/RECONCILIACAO_LEGADO.md`.
 
+## Incremento 201 · 2026-12-30 · v5.100.0 · programa UC concluído (23/23): universo coerente no motor procedural
+
+- Pedido do dono em 2026-12-30: fanfic (reencarnação em One Piece) feita pelo motor procedural com plot, arcos, blocos e variáveis, sem IA externa, só com os recursos da aplicação, e com o máximo de coerência (nada de ilha do North Blue enquanto o personagem está no East Blue). Grafo em docs/desenvolvimento/fontes/Grafo-Universo-Coerente.json (tools/procedural/gerar-fonte-grafo-uc.mjs), importador tools/desenvolvimento/definicao-uc.mjs.
+- Dados (canone/lotes/one-piece.py): atlas com mares, metades da Grand Line, Reino de Goa e ilhas, cada uma dentro do seu mar; ligações de navegação (liga) pela ordem dos arcos; eventos que situam Zoro, Buggy, Usopp, Sanji, Smoker, Arlong e os irmãos de Luffy. validarFranquia confere liga.
+- Motor (engine/src/procedural/universo.js e nucleos-universo.js): prepararUniverso (entrada → corte no cânone, era, lugar inicial, itinerário até o antagonista do arco, elenco pelo cânone), presença, marcos e divergência pelas causas, notícias do passado, restrições das regras, valores do universo, verificador por bloco e auditoria independente. Sem rotas na base, a ordem dos acontecimentos vira caminho.
+- Planejador: elenco e lugares do cânone, transição passo a passo, apresentação de quem está no lugar, antagonista distante por notícia, clímax no lugar dele; contrações antes de valores dentro do movimento (contagem exata).
+- Site: universo do cânone no painel procedural (One Piece, Naruto, Jujutsu Kaisen, Bleach; pacote compacto em engine/src/dados/universo-<id>.js). Linha de comando: tools/procedural/escrever.mjs --franquia --entrada --auditar.
+- Medidas (COERENCIA_UNIVERSO.md, COMPARACAO_UNIVERSO.md): 480 histórias em 4 franquias, nenhuma com erro ou violação; réguas 42.1 com universo e 43.8 sem; sem viajante o texto do procedural é o mesmo da v5.99.0.
+
 ## Incremento 200 · 2026-12-30 · v5.99.0 · programa BP concluído (26/26): blocos procedurais
 
 - Pedido do dono em 2026-12-30: pelo menos 1.000 blocos de cada uma das 226 funções do documento "Funções de bloco para qualquer narrativa", com níveis, camadas e escalas; relações, correlações e ramificações; a história feita de forma procedural a partir dos blocos, com variáveis, memória e escolha determinística ou probabilística. Grafo em docs/desenvolvimento/fontes/Grafo-Blocos-Procedurais.json (tools/procedural/gerar-fonte-grafo-bp.mjs), importador tools/desenvolvimento/definicao-bp.mjs.

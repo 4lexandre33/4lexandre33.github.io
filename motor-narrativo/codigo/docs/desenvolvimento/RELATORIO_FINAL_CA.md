@@ -2,7 +2,7 @@
 
 Gerado por `tools/canone/relatorio-final-ca.mjs` a partir dos dados. Franquias pedidas: 40; com dados: 40; no nível A: 40; no nível B: 40; no nível C: 1 de 1 com catálogo.
 
-Totais: 3215 personagens, 1711 eventos, 257 arcos, 1215 termos de glossário, 224 gatilhos próprios, 137 modos de entrada e 234 fontes citadas.
+Totais: 3215 personagens, 1714 eventos, 257 arcos, 1215 termos de glossário, 224 gatilhos próprios, 137 modos de entrada e 234 fontes citadas.
 
 Consistência temporal e de estado (`tools/canone/consistencia.mjs`): 0 contradições em 40 franquias.
 
@@ -37,7 +37,7 @@ Auditoria por revisor separado (`canone/auditoria/auditoria-h01.json`): 120 afir
 | The Seven Deadly Sins (Nanatsu no Taizai) | sim | sim | — | 112 | 38 | 5 | 30 | 2 |
 | Naruto e Boruto | sim | sim | — | 92 | 74 | 11 | 30 | 3 |
 | Mahou Sensei Negima! e UQ Holder! | sim | sim | — | 69 | 48 | 7 | 32 | 4 |
-| One Piece | sim | sim | — | 200 | 76 | 11 | 30 | 4 |
+| One Piece | sim | sim | — | 200 | 79 | 11 | 30 | 4 |
 | Overlord | sim | sim | — | 110 | 37 | 6 | 31 | 3 |
 | Pokémon | sim | sim | sim | 117 | 105 | 19 | 31 | 3 |
 | Prison School | sim | sim | — | 16 | 31 | 5 | 30 | 3 |

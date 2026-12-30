@@ -3616,6 +3616,128 @@
     "BP-G03"
    ],
    "obrigatorio": true
+  },
+  {
+   "id": "REQ-UC-A",
+   "origem": "pedido do dono 2026-12-30 · A",
+   "titulo": "Análise de coerência (P0)",
+   "tarefas": [
+    "UC-A01"
+   ],
+   "obrigatorio": true
+  },
+  {
+   "id": "REQ-UC-B",
+   "origem": "pedido do dono 2026-12-30 · B",
+   "titulo": "Dados canônicos para a coerência (P0)",
+   "tarefas": [
+    "UC-B01",
+    "UC-B02",
+    "UC-B03",
+    "UC-B04"
+   ],
+   "obrigatorio": true
+  },
+  {
+   "id": "REQ-UC-C",
+   "origem": "pedido do dono 2026-12-30 · C",
+   "titulo": "Motor de universo (P0)",
+   "tarefas": [
+    "UC-C01",
+    "UC-C02",
+    "UC-C03",
+    "UC-C04",
+    "UC-C05",
+    "UC-C06",
+    "UC-C07"
+   ],
+   "obrigatorio": true
+  },
+  {
+   "id": "REQ-UC-D",
+   "origem": "pedido do dono 2026-12-30 · D",
+   "titulo": "Universo no planejador procedural (P0)",
+   "tarefas": [
+    "UC-D01",
+    "UC-D02",
+    "UC-D03",
+    "UC-D04",
+    "UC-D05",
+    "UC-D06"
+   ],
+   "obrigatorio": true
+  },
+  {
+   "id": "REQ-UC-E",
+   "origem": "pedido do dono 2026-12-30 · E",
+   "titulo": "Integração na aplicação (P1)",
+   "tarefas": [
+    "UC-E01"
+   ],
+   "obrigatorio": true
+  },
+  {
+   "id": "REQ-UC-F",
+   "origem": "pedido do dono 2026-12-30 · F",
+   "titulo": "Verificação e entrega (P0)",
+   "tarefas": [
+    "UC-F01",
+    "UC-F02",
+    "UC-F03",
+    "UC-F04"
+   ],
+   "obrigatorio": true
+  },
+  {
+   "id": "REQ-UC-CR-01",
+   "origem": "pedido do dono 2026-12-30 · critérios",
+   "titulo": "Fanfic de reencarnação feita pelo motor procedural com plot, arcos, blocos e variáveis do cânone, sem IA externa",
+   "tarefas": [
+    "UC-C01",
+    "UC-D01",
+    "UC-D04",
+    "UC-E01"
+   ],
+   "obrigatorio": true
+  },
+  {
+   "id": "REQ-UC-CR-02",
+   "origem": "pedido do dono 2026-12-30 · critérios",
+   "titulo": "Coerência de lugar: nada de ilha de outro mar enquanto o personagem está num mar",
+   "tarefas": [
+    "UC-B01",
+    "UC-B02",
+    "UC-C02",
+    "UC-D02",
+    "UC-F01"
+   ],
+   "obrigatorio": true
+  },
+  {
+   "id": "REQ-UC-CR-03",
+   "origem": "pedido do dono 2026-12-30 · critérios",
+   "titulo": "Coerência de personagens, tempo, conhecimento e regras",
+   "tarefas": [
+    "UC-B03",
+    "UC-C03",
+    "UC-C04",
+    "UC-C05",
+    "UC-C06",
+    "UC-D03",
+    "UC-D05"
+   ],
+   "obrigatorio": true
+  },
+  {
+   "id": "REQ-UC-CR-04",
+   "origem": "pedido do dono 2026-12-30 · critérios",
+   "titulo": "Usar todos os recursos da aplicação e analisar como ter o máximo de coerência",
+   "tarefas": [
+    "UC-A01",
+    "UC-F02",
+    "UC-F03"
+   ],
+   "obrigatorio": true
   }
  ]
 }

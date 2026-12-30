@@ -4,6 +4,10 @@
 
 Às vezes o motor escrevia frases certinhas na gramática e estranhas no sentido: alguém "tateando os telhados", alguém que desistia de um gesto porque "os telhados pingaram", alguém que "pisava no tapete sem que ninguém mandasse". Agora essas frases são barradas antes de entrar no livro, e o motor escreve outra no lugar. A avaliação automática não mudou de forma clara, porque ela mede a forma do texto, e o problema aqui era de sentido.
 
+## 2026-12-30 · v5.100.0 · Universo coerente
+
+O motor procedural agora escreve dentro de um universo da base canônica. Você escolhe a franquia e a entrada (por exemplo, renascer na Vila Moinho com Luffy, Ace e Sabo), e a história começa naquela época e lugar, segue a rota de navegação até o vilão do arco, só deixa agir quem está no lugar, traz o que acontece longe por notícia e confere cada bloco antes de aceitá-lo. Mudar um acontecimento do cânone derruba o que dependia dele.
+
 ## 2026-12-30 · v5.99.0 · Motor procedural
 
 Um terceiro escritor monta a história inteira sozinho a partir de blocos. São 226 funções, cada uma com milhares de blocos possíveis feitos de camadas (o núcleo da função mais gestos, ambiente, interior, ponte e fecho). Ele escolhe o que vem depois por relações entre funções, abre e fecha fios (uma pista pede uma dedução, um mal-entendido pede um esclarecimento) e lembra o que já usou, dentro da história e entre histórias. No site, a seção "Motor procedural" usa a mesma ficha de "Escrever a história".

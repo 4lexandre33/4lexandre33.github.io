@@ -55,9 +55,11 @@ const RX = /\{([^{}]+)\}/g;
 export const variaveisDe = (t) => [...String(t).matchAll(RX)].map((m) => m[1].replace(/^\^/, ''));
 const papeisDe = (v) => { const m = /^([A-Z][0-9A-Z]?(?:&[A-Z][0-9A-Z]?)*)(?:[.:]|$)/.exec(v); return m ? m[1].split('&') : []; };
 export const VALORES_PROCEDURAIS = Object.freeze(['objetivo', 'aposta', 'motivo', 'perigo', 'emocao', 'decisao', 'segredo', 'origem', 'universo']);
+/** UC-C07: valores do universo da franquia (procedural/universo.js), usados só pelos núcleos do universo. */
+export const VALORES_UNIVERSO = Object.freeze(['mundo', 'regiao', 'poder', 'org', 'marco', 'noticia', 'era', 'ameaca']);
 
 /** Confere um movimento: texto, camada e papéis permitidos. */
-export function validarMovimento(texto, { camada, papeis = ['A'], onde = '' } = {}) {
+export function validarMovimento(texto, { camada, papeis = ['A'], onde = '', universo = false } = {}) {
   const err = [];
   if (!(camada in CAMADAS)) err.push(`${onde}: movimento sem camada válida (${camada})`);
   if (typeof texto !== 'string' || texto.trim().length < 20) err.push(`${onde}: movimento vazio ou curto demais`);
@@ -67,7 +69,7 @@ export function validarMovimento(texto, { camada, papeis = ['A'], onde = '' } = 
     for (const v of variaveisDe(texto)) {
       const ps = papeisDe(v);
       if (ps.length) { for (const p of ps) if (!ok.has(p)) err.push(`${onde}: variável {${v}} usa o papel ${p}, que esta camada não pode usar`); }
-      else if (!VALORES_PROCEDURAIS.includes(v)) err.push(`${onde}: variável desconhecida {${v}}`);
+      else if (!VALORES_PROCEDURAIS.includes(v) && !(universo && VALORES_UNIVERSO.includes(v))) err.push(`${onde}: variável desconhecida {${v}}`);
     }
   }
   return err;

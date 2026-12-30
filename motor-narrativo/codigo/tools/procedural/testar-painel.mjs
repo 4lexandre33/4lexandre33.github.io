@@ -11,3 +11,12 @@ console.log(res, erros);
 await p.evaluate(() => document.getElementById('procedural').scrollIntoView());
 await p.screenshot({ path: '/tmp/ck/site-procedural.png' });
 await b.close();
+/* UC-E01: o mesmo painel com o universo de One Piece */
+const b2 = await puppeteer.launch({ executablePath: process.env.CHROME || '/usr/bin/google-chrome', args: ['--no-sandbox'] });
+const p2 = await b2.newPage(); const erros2 = []; p2.on('pageerror', (e) => erros2.push(e.message)); await p2.setViewport({ width: 1280, height: 900 });
+await p2.goto('file:///home/claude/motor-narrativo/site/index.html', { waitUntil: 'networkidle0' });
+await p2.evaluate(() => { const s = document.getElementById('prCanon'); s.value = 'one-piece'; s.dispatchEvent(new Event('change')); document.getElementById('prEntrada').value = 'irmao-de-dadan'; document.getElementById('prAlvo').value = 'saga-alabasta'; document.getElementById('prPoder').value = 'a Mera Mera no Mi'; document.getElementById('prOrigem').value = 'o Brasil de 2026'; document.getElementById('prRastro').checked = true; document.getElementById('prGo').click(); });
+await new Promise((r) => setTimeout(r, 1500));
+console.log(await p2.evaluate(() => [document.getElementById('prOut').innerText.slice(0, 200), document.getElementById('prRes').innerText, document.querySelectorAll('#prOut p').length, document.querySelectorAll('#prEntrada option').length, [...document.querySelectorAll('#prOut p.cenaEv')].slice(-2).map((x) => x.textContent.slice(0, 90))]), erros2);
+await p2.evaluate(() => document.getElementById('procedural').scrollIntoView()); await p2.screenshot({ path: '/tmp/ck/site-procedural-universo.png' });
+await b2.close();

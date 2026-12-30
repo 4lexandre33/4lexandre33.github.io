@@ -2,13 +2,13 @@
 
 Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/desenvolvimento/gerar-grafo-markdown.mjs`. Não edite à mão: mude o grafo com as ferramentas abaixo e gere de novo.
 
-- **Versão do motor:** 5.99.0
+- **Versão do motor:** 5.100.0
 - **Versão do grafo:** 1
-- **Grafo gerado em:** 2026-12-30T13:41:02.871Z
-- **Tarefas:** 1069 (773 macrotarefas, 259 subtarefas, 37 correções de defeito)
-- **Concluídas:** 1039 de 1043
-- **Requisitos:** 300, satisfeitos 298 (99,3%)
-- **Por estado:** concluida 1039 · dispensada 1 · falhou 3
+- **Grafo gerado em:** 2026-12-30T17:05:05.399Z
+- **Tarefas:** 1092 (796 macrotarefas, 259 subtarefas, 37 correções de defeito)
+- **Concluídas:** 1065 de 1069
+- **Requisitos:** 313, satisfeitos 311 (99,4%)
+- **Por estado:** concluida 1065 · dispensada 1 · falhou 3
 
 ## Como usar (Claude Code)
 
@@ -111,6 +111,12 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 | [x] | [P16](#fase-p16) | TESTES SOBRE TESTES E VALIDAÇÃO EXTREMA | 19 | 19 |
 | [x] | [P17](#fase-p17) | AUDITORIA FINAL E CONCLUSÃO INTEGRAL | 8 | 8 |
 | [x] | [P18](#fase-p18) | AGÊNCIA MOTIVACIONAL UNIFICADA | 51 | 51 |
+| [x] | [UC-A](#fase-uc-a) | — | 1 | 1 |
+| [x] | [UC-B](#fase-uc-b) | — | 4 | 4 |
+| [x] | [UC-C](#fase-uc-c) | — | 7 | 7 |
+| [x] | [UC-D](#fase-uc-d) | — | 6 | 6 |
+| [x] | [UC-E](#fase-uc-e) | — | 1 | 1 |
+| [x] | [UC-F](#fase-uc-f) | — | 4 | 4 |
 
 ## Próximas tarefas prontas
 
@@ -38825,7 +38831,865 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **programa:** V6
 
 
-# Requisitos (313)
+## Fase UC-A
+
+**UC-A** — 1 de 1 tarefas concluídas.
+
+### [x] UC-A01 · Análise: o que a aplicação já tem para a coerência (cânone, estado no ponto, espaço, guarda canônica, conhecimento, regras) e o que falta
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `UC-A01`
+- **Tipo:** macrotarefa
+- **Fase:** UC-A
+- **Tarefa-mãe:** —
+- **Categoria:** Análise de coerência
+- **Prioridade:** P0
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 3
+- **Descrição:** Análise de coerência: Análise: o que a aplicação já tem para a coerência (cânone, estado no ponto, espaço, guarda canônica, conhecimento, regras) e o que falta. Aceite mínimo: o documento lista cada recurso usado, cada lacuna de dados medida (lugares sem mar, personagens sem lugar, eventos sem lugar) e a tarefa que a resolve.
+- **Dependências:** —
+- **Subtarefas:** —
+- **Requisitos:** `REQ-UC-A`, `REQ-UC-CR-04`
+- **Arquivos afetados:** `docs/desenvolvimento`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] o documento lista cada recurso usado, cada lacuna de dados medida (lugares sem mar, personagens sem lugar, eventos sem lugar) e a tarefa que a resolve
+  - [x] Definição de concluído: teste positivo e negativo, nada mudado no escritor anterior, textos de controle do piloto e do escritor anterior inalterados
+- **Testes obrigatórios:**
+  - [x] `tests/uc/analise.test.js › UC-A01 o documento lista cada recurso usado, cada lacuna de dados medida (lugares sem mar, personagens sem lugar, eventos sem lugar) e a tarefa que a resolve`
+- **Riscos:**
+  - texto do bloco fora da faixa ou incoerente com o estado: validador, testes em massa e rastro
+- **Migração:** —
+- **Rollback:** reverter o commit; sem a opção universo o motor procedural segue lendo só a ficha
+- **Evidências:**
+  - [x] teste: `tests/uc/analise.test.js › UC-A01 o documento lista cada recurso usado, cada lacuna de dados medida (lugares sem mar, personagens sem lugar, eventos sem lugar) e a tarefa que a resolve` (2026-12-30)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - docs/desenvolvimento/ANALISE_COERENCIA_UNIVERSO.md, gerado por tools/procedural/relatorios-uc.mjs: recursos usados (base canônica, estadoNoPonto, entradas, causas, sistemas e regras, validarFranquia, motor procedural) e lacunas medidas contra o ponto de partida guardado em fontes/uc-ponto-de-partida.json (18 lugares, 3 com mar, nenhuma rota, 1 personagem com origem)
+- **programa:** UC
+- **refPrompt:** A01
+- **origem:** pedido
+- **onda:** 1
+- **legado:** []
+
+
+## Fase UC-B
+
+**UC-B** — 4 de 4 tarefas concluídas.
+
+### [x] UC-B01 · Atlas de One Piece: mares, metades da Grand Line, regiões e ilhas, cada uma dentro do seu mar, com fonte
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `UC-B01`
+- **Tipo:** macrotarefa
+- **Fase:** UC-B
+- **Tarefa-mãe:** —
+- **Categoria:** Dados canônicos para a coerência
+- **Prioridade:** P0
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 3
+- **Descrição:** Dados canônicos para a coerência: Atlas de One Piece: mares, metades da Grand Line, regiões e ilhas, cada uma dentro do seu mar, com fonte. Aceite mínimo: toda ilha usada pela história tem mar (dentro de East Blue, Paraíso ou Novo Mundo), os quatro mares e a Grand Line existem, e toda afirmação tem fonte.
+- **Dependências:** `UC-A01` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-UC-B`, `REQ-UC-CR-02`
+- **Arquivos afetados:** `canone/lotes/one-piece.py`, `canone/franquias/one-piece`, `engine/src/canone-base.js`, `engine/src/dados/universos-procedurais.js`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] toda ilha usada pela história tem mar (dentro de East Blue, Paraíso ou Novo Mundo), os quatro mares e a Grand Line existem, e toda afirmação tem fonte
+  - [x] Definição de concluído: teste positivo e negativo, nada mudado no escritor anterior, textos de controle do piloto e do escritor anterior inalterados
+- **Testes obrigatórios:**
+  - [x] `tests/uc/dados.test.js › UC-B01 toda ilha usada pela história tem mar (dentro de East Blue, Paraíso ou Novo Mundo), os quatro mares e a Grand Line existem, e toda afirmação tem fonte`
+- **Riscos:**
+  - texto do bloco fora da faixa ou incoerente com o estado: validador, testes em massa e rastro
+- **Migração:** —
+- **Rollback:** reverter o commit; sem a opção universo o motor procedural segue lendo só a ficha
+- **Evidências:**
+  - [x] teste: `tests/uc/dados.test.js › UC-B01 toda ilha usada pela história tem mar (dentro de East Blue, Paraíso ou Novo Mundo), os quatro mares e a Grand Line existem, e toda afirmação tem fonte` (2026-12-30)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - canone/lotes/one-piece.py: quatro mares, Red Line, Grand Line com Paraíso e Novo Mundo, Calm Belt, Reino de Goa e as ilhas do East Blue (temporada 1) e da Grand Line (ordem dos arcos da obra), cada uma dentro do seu mar e com fonte
+- **programa:** UC
+- **refPrompt:** B01
+- **origem:** pedido
+- **onda:** 2
+- **legado:** []
+
+### [x] UC-B02 · Rotas entre lugares (liga) e validação das referências no cânone
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `UC-B02`
+- **Tipo:** macrotarefa
+- **Fase:** UC-B
+- **Tarefa-mãe:** —
+- **Categoria:** Dados canônicos para a coerência
+- **Prioridade:** P0
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 3
+- **Descrição:** Dados canônicos para a coerência: Rotas entre lugares (liga) e validação das referências no cânone. Aceite mínimo: cada ilha do atlas alcança a seguinte do caminho canônico, os quatro mares só se ligam à Grand Line pela Reverse Mountain, e o validador recusa liga para lugar inexistente.
+- **Dependências:** `UC-B01` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-UC-B`, `REQ-UC-CR-02`
+- **Arquivos afetados:** `canone/lotes/one-piece.py`, `canone/franquias/one-piece`, `engine/src/canone-base.js`, `engine/src/dados/universos-procedurais.js`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] cada ilha do atlas alcança a seguinte do caminho canônico, os quatro mares só se ligam à Grand Line pela Reverse Mountain, e o validador recusa liga para lugar inexistente
+  - [x] Definição de concluído: teste positivo e negativo, nada mudado no escritor anterior, textos de controle do piloto e do escritor anterior inalterados
+- **Testes obrigatórios:**
+  - [x] `tests/uc/dados.test.js › UC-B02 cada ilha do atlas alcança a seguinte do caminho canônico, os quatro mares só se ligam à Grand Line pela Reverse Mountain, e o validador recusa liga para lugar inexistente`
+- **Riscos:**
+  - texto do bloco fora da faixa ou incoerente com o estado: validador, testes em massa e rastro
+- **Migração:** —
+- **Rollback:** reverter o commit; sem a opção universo o motor procedural segue lendo só a ficha
+- **Evidências:**
+  - [x] teste: `tests/uc/dados.test.js › UC-B02 cada ilha do atlas alcança a seguinte do caminho canônico, os quatro mares só se ligam à Grand Line pela Reverse Mountain, e o validador recusa liga para lugar inexistente` (2026-12-30)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - campo liga (ligação de navegação entre vizinhos da ordem canônica); os quatro mares só ligam à Reverse Mountain; validarFranquia confere liga (canone-base.js)
+- **programa:** UC
+- **refPrompt:** B02
+- **origem:** pedido
+- **onda:** 3
+- **legado:** []
+
+### [x] UC-B03 · Eventos localizados: onde cada personagem do East Blue está no começo da obra
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `UC-B03`
+- **Tipo:** macrotarefa
+- **Fase:** UC-B
+- **Tarefa-mãe:** —
+- **Categoria:** Dados canônicos para a coerência
+- **Prioridade:** P0
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 3
+- **Descrição:** Dados canônicos para a coerência: Eventos localizados: onde cada personagem do East Blue está no começo da obra. Aceite mínimo: Zoro, Buggy, Usopp, Sanji, Smoker, Arlong e os irmãos de Luffy têm um evento com lugar que os situa, com fonte.
+- **Dependências:** `UC-B01` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-UC-B`, `REQ-UC-CR-03`
+- **Arquivos afetados:** `canone/lotes/one-piece.py`, `canone/franquias/one-piece`, `engine/src/canone-base.js`, `engine/src/dados/universos-procedurais.js`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] Zoro, Buggy, Usopp, Sanji, Smoker, Arlong e os irmãos de Luffy têm um evento com lugar que os situa, com fonte
+  - [x] Definição de concluído: teste positivo e negativo, nada mudado no escritor anterior, textos de controle do piloto e do escritor anterior inalterados
+- **Testes obrigatórios:**
+  - [x] `tests/uc/dados.test.js › UC-B03 Zoro, Buggy, Usopp, Sanji, Smoker, Arlong e os irmãos de Luffy têm um evento com lugar que os situa, com fonte`
+- **Riscos:**
+  - texto do bloco fora da faixa ou incoerente com o estado: validador, testes em massa e rastro
+- **Migração:** —
+- **Rollback:** reverter o commit; sem a opção universo o motor procedural segue lendo só a ficha
+- **Evidências:**
+  - [x] teste: `tests/uc/dados.test.js › UC-B03 Zoro, Buggy, Usopp, Sanji, Smoker, Arlong e os irmãos de Luffy têm um evento com lugar que os situa, com fonte` (2026-12-30)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - eventos com lugar de ilha: Zoro na cidade da base da Marinha, Usopp na Vila Syrup, Mihawk no Baratie, os irmãos no Reino de Goa e três novos (Buggy em Orange Town, Sanji e Zeff no Baratie, Smoker e Tashigi em Loguetown), com a fonte da temporada 1 e da página de Luffy
+- **programa:** UC
+- **refPrompt:** B03
+- **origem:** pedido
+- **onda:** 3
+- **legado:** []
+
+### [x] UC-B04 · Dados do universo no site: pacote compacto gerado do cânone
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `UC-B04`
+- **Tipo:** macrotarefa
+- **Fase:** UC-B
+- **Tarefa-mãe:** —
+- **Categoria:** Dados canônicos para a coerência
+- **Prioridade:** P0
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 3
+- **Descrição:** Dados canônicos para a coerência: Dados do universo no site: pacote compacto gerado do cânone. Aceite mínimo: o pacote compacto sai do cânone por um gerador, fica abaixo de 60 KB e traz lugares, rotas, eventos, personagens, regras e entradas.
+- **Dependências:** `UC-B02` (concluída), `UC-B03` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-UC-B`
+- **Arquivos afetados:** `canone/lotes/one-piece.py`, `canone/franquias/one-piece`, `engine/src/canone-base.js`, `engine/src/dados/universos-procedurais.js`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] o pacote compacto sai do cânone por um gerador, fica abaixo de 60 KB e traz lugares, rotas, eventos, personagens, regras e entradas
+  - [x] Definição de concluído: teste positivo e negativo, nada mudado no escritor anterior, textos de controle do piloto e do escritor anterior inalterados
+- **Testes obrigatórios:**
+  - [x] `tests/uc/dados.test.js › UC-B04 o pacote compacto sai do cânone por um gerador, fica abaixo de 60 KB e traz lugares, rotas, eventos, personagens, regras e entradas`
+- **Riscos:**
+  - texto do bloco fora da faixa ou incoerente com o estado: validador, testes em massa e rastro
+- **Migração:** —
+- **Rollback:** reverter o commit; sem a opção universo o motor procedural segue lendo só a ficha
+- **Evidências:**
+  - [x] teste: `tests/uc/dados.test.js › UC-B04 o pacote compacto sai do cânone por um gerador, fica abaixo de 60 KB e traz lugares, rotas, eventos, personagens, regras e entradas` (2026-12-30)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - tools/procedural/gerar-universos-site.mjs gera engine/src/dados/universo-<id>.js (One Piece, Naruto, Jujutsu Kaisen, Bleach; cada um abaixo de 60 KB, só personagens que aparecem nos eventos) e o índice universos-procedurais.js
+- **programa:** UC
+- **refPrompt:** B04
+- **origem:** pedido
+- **onda:** 4
+- **legado:** []
+
+
+## Fase UC-C
+
+**UC-C** — 7 de 7 tarefas concluídas.
+
+### [x] UC-C01 · Ponto de partida: entrada (reencarnação, transmigração, inserção), corte no cânone, era e lugar inicial
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `UC-C01`
+- **Tipo:** macrotarefa
+- **Fase:** UC-C
+- **Tarefa-mãe:** —
+- **Categoria:** Motor de universo
+- **Prioridade:** P0
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 4
+- **Descrição:** Motor de universo: Ponto de partida: entrada (reencarnação, transmigração, inserção), corte no cânone, era e lugar inicial. Aceite mínimo: prepararUniverso com a entrada irmao-de-dadan começa na era da infância de Luffy, no Reino de Goa (East Blue), com Ace, Sabo, Dadan e Garp vivos e por perto.
+- **Dependências:** `UC-B03` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-UC-C`, `REQ-UC-CR-01`
+- **Arquivos afetados:** `engine/src/procedural/universo.js`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] prepararUniverso com a entrada irmao-de-dadan começa na era da infância de Luffy, no Reino de Goa (East Blue), com Ace, Sabo, Dadan e Garp vivos e por perto
+  - [x] Definição de concluído: teste positivo e negativo, nada mudado no escritor anterior, textos de controle do piloto e do escritor anterior inalterados
+- **Testes obrigatórios:**
+  - [x] `tests/uc/universo.test.js › UC-C01 prepararUniverso com a entrada irmao-de-dadan começa na era da infância de Luffy, no Reino de Goa (East Blue), com Ace, Sabo, Dadan e Garp vivos e por perto`
+- **Riscos:**
+  - texto do bloco fora da faixa ou incoerente com o estado: validador, testes em massa e rastro
+- **Migração:** —
+- **Rollback:** reverter o commit; sem a opção universo o motor procedural segue lendo só a ficha
+- **Evidências:**
+  - [x] teste: `tests/uc/universo.test.js › UC-C01 prepararUniverso com a entrada irmao-de-dadan começa na era da infância de Luffy, no Reino de Goa (East Blue), com Ace, Sabo, Dadan e Garp vivos e por perto` (2026-12-30)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - procedural/universo.js prepararUniverso: entrada → ponto de corte (estadoNoPonto), modo, era e lugar inicial (uma ilha dentro da região do corte); transmigração usa o corpo do personagem como protagonista
+- **programa:** UC
+- **refPrompt:** C01
+- **origem:** pedido
+- **onda:** 4
+- **legado:** []
+
+### [x] UC-C02 · Atlas e rota: hierarquia, alcance e itinerário até o lugar do arco escolhido
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `UC-C02`
+- **Tipo:** macrotarefa
+- **Fase:** UC-C
+- **Tarefa-mãe:** —
+- **Categoria:** Motor de universo
+- **Prioridade:** P0
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 4
+- **Descrição:** Motor de universo: Atlas e rota: hierarquia, alcance e itinerário até o lugar do arco escolhido. Aceite mínimo: o itinerário de Vila Moinho até Alabasta passa por Loguetown e pela Reverse Mountain, e não existe caminho que leve do East Blue ao North Blue sem a Reverse Mountain.
+- **Dependências:** `UC-B02` (concluída), `UC-C01` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-UC-C`, `REQ-UC-CR-02`
+- **Arquivos afetados:** `engine/src/procedural/universo.js`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] o itinerário de Vila Moinho até Alabasta passa por Loguetown e pela Reverse Mountain, e não existe caminho que leve do East Blue ao North Blue sem a Reverse Mountain
+  - [x] Definição de concluído: teste positivo e negativo, nada mudado no escritor anterior, textos de controle do piloto e do escritor anterior inalterados
+- **Testes obrigatórios:**
+  - [x] `tests/uc/universo.test.js › UC-C02 o itinerário de Vila Moinho até Alabasta passa por Loguetown e pela Reverse Mountain, e não existe caminho que leve do East Blue ao North Blue sem a Reverse Mountain`
+- **Riscos:**
+  - texto do bloco fora da faixa ou incoerente com o estado: validador, testes em massa e rastro
+- **Migração:** —
+- **Rollback:** reverter o commit; sem a opção universo o motor procedural segue lendo só a ficha
+- **Evidências:**
+  - [x] teste: `tests/uc/universo.test.js › UC-C02 o itinerário de Vila Moinho até Alabasta passa por Loguetown e pela Reverse Mountain, e não existe caminho que leve do East Blue ao North Blue sem a Reverse Mountain` (2026-12-30)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - atlasDe: camadas (dentro), zona (mar ou metade da Grand Line), rota por busca em largura nas ligações; sem rotas na base, a ordem dos acontecimentos vira caminho; itinerário comprimido que mantém as passagens obrigatórias
+- **programa:** UC
+- **refPrompt:** C02
+- **origem:** pedido
+- **onda:** 5
+- **legado:** []
+
+### [x] UC-C03 · Presença: onde cada personagem canônico está no ponto de corte; elenco montado pelo cânone
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `UC-C03`
+- **Tipo:** macrotarefa
+- **Fase:** UC-C
+- **Tarefa-mãe:** —
+- **Categoria:** Motor de universo
+- **Prioridade:** P0
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 4
+- **Descrição:** Motor de universo: Presença: onde cada personagem canônico está no ponto de corte; elenco montado pelo cânone. Aceite mínimo: cada personagem do elenco tem lugar no ponto de corte (Crocodile em Alabasta, Arlong em Arlong Park), e o elenco traz quem está no lugar inicial e o antagonista do arco.
+- **Dependências:** `UC-C01` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-UC-C`, `REQ-UC-CR-03`
+- **Arquivos afetados:** `engine/src/procedural/universo.js`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] cada personagem do elenco tem lugar no ponto de corte (Crocodile em Alabasta, Arlong em Arlong Park), e o elenco traz quem está no lugar inicial e o antagonista do arco
+  - [x] Definição de concluído: teste positivo e negativo, nada mudado no escritor anterior, textos de controle do piloto e do escritor anterior inalterados
+- **Testes obrigatórios:**
+  - [x] `tests/uc/universo.test.js › UC-C03 cada personagem do elenco tem lugar no ponto de corte (Crocodile em Alabasta, Arlong em Arlong Park), e o elenco traz quem está no lugar inicial e o antagonista do arco`
+- **Riscos:**
+  - texto do bloco fora da faixa ou incoerente com o estado: validador, testes em massa e rastro
+- **Migração:** —
+- **Rollback:** reverter o commit; sem a opção universo o motor procedural segue lendo só a ficha
+- **Evidências:**
+  - [x] teste: `tests/uc/universo.test.js › UC-C03 cada personagem do elenco tem lugar no ponto de corte (Crocodile em Alabasta, Arlong em Arlong Park), e o elenco traz quem está no lugar inicial e o antagonista do arco` (2026-12-30)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - posição de cada personagem pelo acontecimento do cânone mais próximo do corte; elenco com quem está no começo, um nome de cada parada (sem vilões) e o antagonista vivo do arco, no lugar dele
+- **programa:** UC
+- **refPrompt:** C03
+- **origem:** pedido
+- **onda:** 5
+- **legado:** []
+
+### [x] UC-C04 · Marcos e divergência: os próximos acontecimentos do cânone e o que cai quando um deles muda
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `UC-C04`
+- **Tipo:** macrotarefa
+- **Fase:** UC-C
+- **Tarefa-mãe:** —
+- **Categoria:** Motor de universo
+- **Prioridade:** P0
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 4
+- **Descrição:** Motor de universo: Marcos e divergência: os próximos acontecimentos do cânone e o que cai quando um deles muda. Aceite mínimo: depois da divergência num marco, todo marco que depende dele (pelas causas) fica invalidado e nunca volta como lembrança, notícia ou marco seguinte.
+- **Dependências:** `UC-C01` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-UC-C`, `REQ-UC-CR-03`
+- **Arquivos afetados:** `engine/src/procedural/universo.js`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] depois da divergência num marco, todo marco que depende dele (pelas causas) fica invalidado e nunca volta como lembrança, notícia ou marco seguinte
+  - [x] Definição de concluído: teste positivo e negativo, nada mudado no escritor anterior, textos de controle do piloto e do escritor anterior inalterados
+- **Testes obrigatórios:**
+  - [x] `tests/uc/universo.test.js › UC-C04 depois da divergência num marco, todo marco que depende dele (pelas causas) fica invalidado e nunca volta como lembrança, notícia ou marco seguinte`
+- **Riscos:**
+  - texto do bloco fora da faixa ou incoerente com o estado: validador, testes em massa e rastro
+- **Migração:** —
+- **Rollback:** reverter o commit; sem a opção universo o motor procedural segue lendo só a ficha
+- **Evidências:**
+  - [x] teste: `tests/uc/universo.test.js › UC-C04 depois da divergência num marco, todo marco que depende dele (pelas causas) fica invalidado e nunca volta como lembrança, notícia ou marco seguinte` (2026-12-30)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - invalidarMarcos: o marco da divergência e todo marco que depende dele pelas causas; o rastro guarda os invalidados de cada bloco
+- **programa:** UC
+- **refPrompt:** C04
+- **origem:** pedido
+- **onda:** 5
+- **legado:** []
+
+### [x] UC-C05 · Conhecimento: lembrança da obra separada do que o mundo sabe; notícias do que já aconteceu longe
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `UC-C05`
+- **Tipo:** macrotarefa
+- **Fase:** UC-C
+- **Tarefa-mãe:** —
+- **Categoria:** Motor de universo
+- **Prioridade:** P0
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 4
+- **Descrição:** Motor de universo: Conhecimento: lembrança da obra separada do que o mundo sabe; notícias do que já aconteceu longe. Aceite mínimo: as notícias só trazem acontecimentos já ocorridos no ponto de corte e em outro lugar, e a lembrança da obra fala só de marcos futuros ainda válidos.
+- **Dependências:** `UC-C04` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-UC-C`, `REQ-UC-CR-03`
+- **Arquivos afetados:** `engine/src/procedural/universo.js`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] as notícias só trazem acontecimentos já ocorridos no ponto de corte e em outro lugar, e a lembrança da obra fala só de marcos futuros ainda válidos
+  - [x] Definição de concluído: teste positivo e negativo, nada mudado no escritor anterior, textos de controle do piloto e do escritor anterior inalterados
+- **Testes obrigatórios:**
+  - [x] `tests/uc/universo.test.js › UC-C05 as notícias só trazem acontecimentos já ocorridos no ponto de corte e em outro lugar, e a lembrança da obra fala só de marcos futuros ainda válidos`
+- **Riscos:**
+  - texto do bloco fora da faixa ou incoerente com o estado: validador, testes em massa e rastro
+- **Migração:** —
+- **Rollback:** reverter o commit; sem a opção universo o motor procedural segue lendo só a ficha
+- **Evidências:**
+  - [x] teste: `tests/uc/universo.test.js › UC-C05 as notícias só trazem acontecimentos já ocorridos no ponto de corte e em outro lugar, e a lembrança da obra fala só de marcos futuros ainda válidos` (2026-12-30)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - valoresDoUniverso: {noticia} só com acontecimentos de antes do corte e de outro lugar; {marco} com o próximo marco futuro válido da zona
+- **programa:** UC
+- **refPrompt:** C05
+- **origem:** pedido
+- **onda:** 6
+- **legado:** []
+
+### [x] UC-C06 · Regras do mundo: sistema de poder e restrições como condições do bloco
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `UC-C06`
+- **Tipo:** macrotarefa
+- **Fase:** UC-C
+- **Tarefa-mãe:** —
+- **Categoria:** Motor de universo
+- **Prioridade:** P0
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 4
+- **Descrição:** Motor de universo: Regras do mundo: sistema de poder e restrições como condições do bloco. Aceite mínimo: com uma fruta do diabo na ficha, nenhum bloco mostra o protagonista nadando ou mergulhando, e o poder aparece pelo nome do sistema.
+- **Dependências:** `UC-C01` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-UC-C`, `REQ-UC-CR-03`
+- **Arquivos afetados:** `engine/src/procedural/universo.js`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] com uma fruta do diabo na ficha, nenhum bloco mostra o protagonista nadando ou mergulhando, e o poder aparece pelo nome do sistema
+  - [x] Definição de concluído: teste positivo e negativo, nada mudado no escritor anterior, textos de controle do piloto e do escritor anterior inalterados
+- **Testes obrigatórios:**
+  - [x] `tests/uc/universo.test.js › UC-C06 com uma fruta do diabo na ficha, nenhum bloco mostra o protagonista nadando ou mergulhando, e o poder aparece pelo nome do sistema`
+- **Riscos:**
+  - texto do bloco fora da faixa ou incoerente com o estado: validador, testes em massa e rastro
+- **Migração:** —
+- **Rollback:** reverter o commit; sem a opção universo o motor procedural segue lendo só a ficha
+- **Evidências:**
+  - [x] teste: `tests/uc/universo.test.js › UC-C06 com uma fruta do diabo na ficha, nenhum bloco mostra o protagonista nadando ou mergulhando, e o poder aparece pelo nome do sistema` (2026-12-30)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - restrições a partir dos sistemas e regras da franquia: com poder na ficha e regra de não nadar, nenhum bloco mostra o protagonista nadando ou mergulhando
+- **programa:** UC
+- **refPrompt:** C06
+- **origem:** pedido
+- **onda:** 5
+- **legado:** []
+
+### [x] UC-C07 · Vocabulário e variáveis do universo: mundo, região, poder, organização, marco, notícia, era
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `UC-C07`
+- **Tipo:** macrotarefa
+- **Fase:** UC-C
+- **Tarefa-mãe:** —
+- **Categoria:** Motor de universo
+- **Prioridade:** P0
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 4
+- **Descrição:** Motor de universo: Vocabulário e variáveis do universo: mundo, região, poder, organização, marco, notícia, era. Aceite mínimo: as variáveis do universo resolvem com dados do cânone e o validador de movimentos as aceita.
+- **Dependências:** `UC-C01` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-UC-C`
+- **Arquivos afetados:** `engine/src/procedural/universo.js`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] as variáveis do universo resolvem com dados do cânone e o validador de movimentos as aceita
+  - [x] Definição de concluído: teste positivo e negativo, nada mudado no escritor anterior, textos de controle do piloto e do escritor anterior inalterados
+- **Testes obrigatórios:**
+  - [x] `tests/uc/universo.test.js › UC-C07 as variáveis do universo resolvem com dados do cânone e o validador de movimentos as aceita`
+- **Riscos:**
+  - texto do bloco fora da faixa ou incoerente com o estado: validador, testes em massa e rastro
+- **Migração:** —
+- **Rollback:** reverter o commit; sem a opção universo o motor procedural segue lendo só a ficha
+- **Evidências:**
+  - [x] teste: `tests/uc/universo.test.js › UC-C07 as variáveis do universo resolvem com dados do cânone e o validador de movimentos as aceita` (2026-12-30)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - VALORES_UNIVERSO (mundo, regiao, poder, org, marco, noticia, era, ameaca) aceitos por validarMovimento com universo; organização com artigo
+- **programa:** UC
+- **refPrompt:** C07
+- **origem:** pedido
+- **onda:** 5
+- **legado:** []
+
+
+## Fase UC-D
+
+**UC-D** — 6 de 6 tarefas concluídas.
+
+### [x] UC-D01 · Elenco e lugares do cânone na história procedural
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `UC-D01`
+- **Tipo:** macrotarefa
+- **Fase:** UC-D
+- **Tarefa-mãe:** —
+- **Categoria:** Universo no planejador procedural
+- **Prioridade:** P0
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 4
+- **Descrição:** Universo no planejador procedural: Elenco e lugares do cânone na história procedural. Aceite mínimo: escreverProcedural com universo usa o elenco e o itinerário do cânone, e sem universo continua lendo só a ficha.
+- **Dependências:** `UC-C02` (concluída), `UC-C03` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-UC-D`, `REQ-UC-CR-01`
+- **Arquivos afetados:** `engine/src/procedural/planejador.js`, `engine/src/procedural/nucleos-universo.js`, `engine/src/procedural/montagem.js`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] escreverProcedural com universo usa o elenco e o itinerário do cânone, e sem universo continua lendo só a ficha
+  - [x] Definição de concluído: teste positivo e negativo, nada mudado no escritor anterior, textos de controle do piloto e do escritor anterior inalterados
+- **Testes obrigatórios:**
+  - [x] `tests/uc/planejador.test.js › UC-D01 escreverProcedural com universo usa o elenco e o itinerário do cânone, e sem universo continua lendo só a ficha`
+- **Riscos:**
+  - texto do bloco fora da faixa ou incoerente com o estado: validador, testes em massa e rastro
+- **Migração:** —
+- **Rollback:** reverter o commit; sem a opção universo o motor procedural segue lendo só a ficha
+- **Evidências:**
+  - [x] teste: `tests/uc/planejador.test.js › UC-D01 escreverProcedural com universo usa o elenco e o itinerário do cânone, e sem universo continua lendo só a ficha` (2026-12-30)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - escreverProcedural com opcoes.universo: elenco e lugares do cânone; sem universo a ficha continua mandando
+- **programa:** UC
+- **refPrompt:** D01
+- **origem:** pedido
+- **onda:** 6
+- **legado:** []
+
+### [x] UC-D02 · Transições pela rota; a chegada apresenta quem está no lugar; o clímax acontece no lugar do antagonista
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `UC-D02`
+- **Tipo:** macrotarefa
+- **Fase:** UC-D
+- **Tarefa-mãe:** —
+- **Categoria:** Universo no planejador procedural
+- **Prioridade:** P0
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 4
+- **Descrição:** Universo no planejador procedural: Transições pela rota; a chegada apresenta quem está no lugar; o clímax acontece no lugar do antagonista. Aceite mínimo: cada transição avança um passo do itinerário, e o clímax só acontece depois de chegar ao lugar do antagonista.
+- **Dependências:** `UC-D01` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-UC-D`, `REQ-UC-CR-02`
+- **Arquivos afetados:** `engine/src/procedural/planejador.js`, `engine/src/procedural/nucleos-universo.js`, `engine/src/procedural/montagem.js`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] cada transição avança um passo do itinerário, e o clímax só acontece depois de chegar ao lugar do antagonista
+  - [x] Definição de concluído: teste positivo e negativo, nada mudado no escritor anterior, textos de controle do piloto e do escritor anterior inalterados
+- **Testes obrigatórios:**
+  - [x] `tests/uc/planejador.test.js › UC-D02 cada transição avança um passo do itinerário, e o clímax só acontece depois de chegar ao lugar do antagonista`
+- **Riscos:**
+  - texto do bloco fora da faixa ou incoerente com o estado: validador, testes em massa e rastro
+- **Migração:** —
+- **Rollback:** reverter o commit; sem a opção universo o motor procedural segue lendo só a ficha
+- **Evidências:**
+  - [x] teste: `tests/uc/planejador.test.js › UC-D02 cada transição avança um passo do itinerário, e o clímax só acontece depois de chegar ao lugar do antagonista` (2026-12-30)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - transição avança um passo e não volta ao começo; na chegada, quem está no lugar é apresentado; antes do clímax a rota é percorrida até o lugar do antagonista
+- **programa:** UC
+- **refPrompt:** D02
+- **origem:** pedido
+- **onda:** 7
+- **legado:** []
+
+### [x] UC-D03 · Presença na vinculação: ninguém age fora do lugar; o antagonista distante entra por notícia
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `UC-D03`
+- **Tipo:** macrotarefa
+- **Fase:** UC-D
+- **Tarefa-mãe:** —
+- **Categoria:** Universo no planejador procedural
+- **Prioridade:** P0
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 4
+- **Descrição:** Universo no planejador procedural: Presença na vinculação: ninguém age fora do lugar; o antagonista distante entra por notícia. Aceite mínimo: nenhum personagem age num bloco sem estar no lugar atual ou viajar com o protagonista.
+- **Dependências:** `UC-D01` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-UC-D`, `REQ-UC-CR-03`
+- **Arquivos afetados:** `engine/src/procedural/planejador.js`, `engine/src/procedural/nucleos-universo.js`, `engine/src/procedural/montagem.js`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] nenhum personagem age num bloco sem estar no lugar atual ou viajar com o protagonista
+  - [x] Definição de concluído: teste positivo e negativo, nada mudado no escritor anterior, textos de controle do piloto e do escritor anterior inalterados
+- **Testes obrigatórios:**
+  - [x] `tests/uc/planejador.test.js › UC-D03 nenhum personagem age num bloco sem estar no lugar atual ou viajar com o protagonista`
+- **Riscos:**
+  - texto do bloco fora da faixa ou incoerente com o estado: validador, testes em massa e rastro
+- **Migração:** —
+- **Rollback:** reverter o commit; sem a opção universo o motor procedural segue lendo só a ficha
+- **Evidências:**
+  - [x] teste: `tests/uc/planejador.test.js › UC-D03 nenhum personagem age num bloco sem estar no lugar atual ou viajar com o protagonista` (2026-12-30)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - presença na vinculação (lugar atual ou região que o contém, companheiro de viagem ou aliado); antagonista longe entra por boato ou notícia
+- **programa:** UC
+- **refPrompt:** D03
+- **origem:** pedido
+- **onda:** 7
+- **legado:** []
+
+### [x] UC-D04 · Núcleos do universo com prioridade sobre os genéricos
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `UC-D04`
+- **Tipo:** macrotarefa
+- **Fase:** UC-D
+- **Tarefa-mãe:** —
+- **Categoria:** Universo no planejador procedural
+- **Prioridade:** P0
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 4
+- **Descrição:** Universo no planejador procedural: Núcleos do universo com prioridade sobre os genéricos. Aceite mínimo: as funções de fanfic, poder, viagem, notícia e divergência têm núcleos que citam o mundo, o poder, a organização e o marco, e eles entram com peso maior.
+- **Dependências:** `UC-C07` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-UC-D`, `REQ-UC-CR-01`
+- **Arquivos afetados:** `engine/src/procedural/planejador.js`, `engine/src/procedural/nucleos-universo.js`, `engine/src/procedural/montagem.js`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] as funções de fanfic, poder, viagem, notícia e divergência têm núcleos que citam o mundo, o poder, a organização e o marco, e eles entram com peso maior
+  - [x] Definição de concluído: teste positivo e negativo, nada mudado no escritor anterior, textos de controle do piloto e do escritor anterior inalterados
+- **Testes obrigatórios:**
+  - [x] `tests/uc/planejador.test.js › UC-D04 as funções de fanfic, poder, viagem, notícia e divergência têm núcleos que citam o mundo, o poder, a organização e o marco, e eles entram com peso maior`
+- **Riscos:**
+  - texto do bloco fora da faixa ou incoerente com o estado: validador, testes em massa e rastro
+- **Migração:** —
+- **Rollback:** reverter o commit; sem a opção universo o motor procedural segue lendo só a ficha
+- **Evidências:**
+  - [x] teste: `tests/uc/planejador.test.js › UC-D04 as funções de fanfic, poder, viagem, notícia e divergência têm núcleos que citam o mundo, o poder, a organização e o marco, e eles entram com peso maior` (2026-12-30)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - procedural/nucleos-universo.js: 57 núcleos em 26 funções, para qualquer franquia; peso 4 na escolha do núcleo
+- **programa:** UC
+- **refPrompt:** D04
+- **origem:** pedido
+- **onda:** 6
+- **legado:** []
+
+### [x] UC-D05 · Verificador de coerência por bloco: recusa e troca
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `UC-D05`
+- **Tipo:** macrotarefa
+- **Fase:** UC-D
+- **Tarefa-mãe:** —
+- **Categoria:** Universo no planejador procedural
+- **Prioridade:** P0
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 4
+- **Descrição:** Universo no planejador procedural: Verificador de coerência por bloco: recusa e troca. Aceite mínimo: um bloco que cita lugar fora do alcance, personagem ausente, regra quebrada ou marco invalidado é recusado e trocado, com o motivo no rastro.
+- **Dependências:** `UC-D03` (concluída), `UC-C06` (concluída), `UC-C05` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-UC-D`, `REQ-UC-CR-03`
+- **Arquivos afetados:** `engine/src/procedural/planejador.js`, `engine/src/procedural/nucleos-universo.js`, `engine/src/procedural/montagem.js`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] um bloco que cita lugar fora do alcance, personagem ausente, regra quebrada ou marco invalidado é recusado e trocado, com o motivo no rastro
+  - [x] Definição de concluído: teste positivo e negativo, nada mudado no escritor anterior, textos de controle do piloto e do escritor anterior inalterados
+- **Testes obrigatórios:**
+  - [x] `tests/uc/planejador.test.js › UC-D05 um bloco que cita lugar fora do alcance, personagem ausente, regra quebrada ou marco invalidado é recusado e trocado, com o motivo no rastro`
+- **Riscos:**
+  - texto do bloco fora da faixa ou incoerente com o estado: validador, testes em massa e rastro
+- **Migração:** —
+- **Rollback:** reverter o commit; sem a opção universo o motor procedural segue lendo só a ficha
+- **Evidências:**
+  - [x] teste: `tests/uc/planejador.test.js › UC-D05 um bloco que cita lugar fora do alcance, personagem ausente, regra quebrada ou marco invalidado é recusado e trocado, com o motivo no rastro` (2026-12-30)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - conferirBloco antes de aceitar o bloco: lugar fora do alcance, personagem fora de cena, regra do mundo, marco invalidado; o que entra por valor é menção; recusas no rastro (universo.recusas)
+- **programa:** UC
+- **refPrompt:** D05
+- **origem:** pedido
+- **onda:** 8
+- **legado:** []
+
+### [x] UC-D06 · Contrações das preposições antes de valores (em o → no), com a contagem de blocos exata
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `UC-D06`
+- **Tipo:** macrotarefa
+- **Fase:** UC-D
+- **Tarefa-mãe:** —
+- **Categoria:** Universo no planejador procedural
+- **Prioridade:** P0
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 4
+- **Descrição:** Universo no planejador procedural: Contrações das preposições antes de valores (em o → no), com a contagem de blocos exata. Aceite mínimo: nenhum bloco tem "em o", "de o", "por o" ou "a o" antes de valor, e a contagem de blocos continua igual à soma dos movimentos.
+- **Dependências:** `UC-C07` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-UC-D`
+- **Arquivos afetados:** `engine/src/procedural/planejador.js`, `engine/src/procedural/nucleos-universo.js`, `engine/src/procedural/montagem.js`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] nenhum bloco tem "em o", "de o", "por o" ou "a o" antes de valor, e a contagem de blocos continua igual à soma dos movimentos
+  - [x] Definição de concluído: teste positivo e negativo, nada mudado no escritor anterior, textos de controle do piloto e do escritor anterior inalterados
+- **Testes obrigatórios:**
+  - [x] `tests/uc/planejador.test.js › UC-D06 nenhum bloco tem "em o", "de o", "por o" ou "a o" antes de valor, e a contagem de blocos continua igual à soma dos movimentos`
+- **Riscos:**
+  - texto do bloco fora da faixa ou incoerente com o estado: validador, testes em massa e rastro
+- **Migração:** —
+- **Rollback:** reverter o commit; sem a opção universo o motor procedural segue lendo só a ficha
+- **Evidências:**
+  - [x] teste: `tests/uc/planejador.test.js › UC-D06 nenhum bloco tem "em o", "de o", "por o" ou "a o" antes de valor, e a contagem de blocos continua igual à soma dos movimentos` (2026-12-30)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - preencherMovimento contrai a preposição antes de valor com artigo dentro do movimento; montarBloco e contarBlocos usam a mesma função, e a soma das palavras continua exata
+- **programa:** UC
+- **refPrompt:** D06
+- **origem:** pedido
+- **onda:** 6
+- **legado:** []
+
+
+## Fase UC-E
+
+**UC-E** — 1 de 1 tarefas concluídas.
+
+### [x] UC-E01 · API no motor, linha de comando e painel do site com universo e entrada
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `UC-E01`
+- **Tipo:** macrotarefa
+- **Fase:** UC-E
+- **Tarefa-mãe:** —
+- **Categoria:** Integração na aplicação
+- **Prioridade:** P1
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 3
+- **Descrição:** Integração na aplicação: API no motor, linha de comando e painel do site com universo e entrada. Aceite mínimo: o motor exporta prepararUniverso, a linha de comando lê qualquer franquia, o site escreve One Piece pela entrada escolhida e o teste do site continua idêntico.
+- **Dependências:** `UC-D02` (concluída), `UC-D04` (concluída), `UC-D05` (concluída), `UC-B04` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-UC-E`, `REQ-UC-CR-01`
+- **Arquivos afetados:** `engine/src/index-mn.js`, `site/index.template.html`, `tools/procedural`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] o motor exporta prepararUniverso, a linha de comando lê qualquer franquia, o site escreve One Piece pela entrada escolhida e o teste do site continua idêntico
+  - [x] Definição de concluído: teste positivo e negativo, nada mudado no escritor anterior, textos de controle do piloto e do escritor anterior inalterados
+- **Testes obrigatórios:**
+  - [x] `tests/uc/integracao.test.js › UC-E01 o motor exporta prepararUniverso, a linha de comando lê qualquer franquia, o site escreve One Piece pela entrada escolhida e o teste do site continua idêntico`
+- **Riscos:**
+  - pode mexer no site: o teste do site precisa continuar idêntico
+- **Migração:** —
+- **Rollback:** reverter o commit; sem a opção universo o motor procedural segue lendo só a ficha
+- **Evidências:**
+  - [x] teste: `tests/uc/integracao.test.js › UC-E01 o motor exporta prepararUniverso, a linha de comando lê qualquer franquia, o site escreve One Piece pela entrada escolhida e o teste do site continua idêntico` (2026-12-30)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - index-mn.js exporta a API; tools/procedural/escrever.mjs --franquia --entrada --alvo --poder --auditar; painel do site com universo, entrada, arco, nome, gênero e poder, conferido no Chrome; testar-site com 3 IDÊNTICA
+- **programa:** UC
+- **refPrompt:** E01
+- **origem:** pedido
+- **onda:** 9
+- **legado:** []
+
+
+## Fase UC-F
+
+**UC-F** — 4 de 4 tarefas concluídas.
+
+### [x] UC-F01 · Teste em massa: 300 histórias sem nenhuma violação de coerência
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `UC-F01`
+- **Tipo:** macrotarefa
+- **Fase:** UC-F
+- **Tarefa-mãe:** —
+- **Categoria:** Verificação e entrega
+- **Prioridade:** P0
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 3
+- **Descrição:** Verificação e entrega: Teste em massa: 300 histórias sem nenhuma violação de coerência. Aceite mínimo: em 300 sementes com entradas de One Piece: zero lugar fora da rota, zero personagem fora do lugar, zero regra quebrada, zero marco invalidado citado, zero erro.
+- **Dependências:** `UC-E01` (concluída), `UC-D06` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-UC-F`, `REQ-UC-CR-02`
+- **Arquivos afetados:** `tests/uc`, `docs`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] em 300 sementes com entradas de One Piece: zero lugar fora da rota, zero personagem fora do lugar, zero regra quebrada, zero marco invalidado citado, zero erro
+  - [x] Definição de concluído: teste positivo e negativo, nada mudado no escritor anterior, textos de controle do piloto e do escritor anterior inalterados
+- **Testes obrigatórios:**
+  - [x] `tests/uc/verificacao.test.js › UC-F01 em 300 sementes com entradas de One Piece: zero lugar fora da rota, zero personagem fora do lugar, zero regra quebrada, zero marco invalidado citado, zero erro`
+- **Riscos:**
+  - texto do bloco fora da faixa ou incoerente com o estado: validador, testes em massa e rastro
+- **Migração:** —
+- **Rollback:** reverter o commit; sem a opção universo o motor procedural segue lendo só a ficha
+- **Evidências:**
+  - [x] teste: `tests/uc/verificacao.test.js › UC-F01 em 300 sementes com entradas de One Piece: zero lugar fora da rota, zero personagem fora do lugar, zero regra quebrada, zero marco invalidado citado, zero erro` (2026-12-30)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - COERENCIA_UNIVERSO.md: 300 histórias de One Piece, nenhuma com erro nem violação na auditoria independente, todas chegam ao destino
+- **programa:** UC
+- **refPrompt:** F01
+- **origem:** pedido
+- **onda:** 10
+- **legado:** []
+
+### [x] UC-F02 · O mesmo mecanismo em outras franquias da base
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `UC-F02`
+- **Tipo:** macrotarefa
+- **Fase:** UC-F
+- **Tarefa-mãe:** —
+- **Categoria:** Verificação e entrega
+- **Prioridade:** P0
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 3
+- **Descrição:** Verificação e entrega: O mesmo mecanismo em outras franquias da base. Aceite mínimo: Naruto e Jujutsu Kaisen escrevem pelo cânone sem erro e sem violação de presença.
+- **Dependências:** `UC-E01` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-UC-F`, `REQ-UC-CR-04`
+- **Arquivos afetados:** `tests/uc`, `docs`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] Naruto e Jujutsu Kaisen escrevem pelo cânone sem erro e sem violação de presença
+  - [x] Definição de concluído: teste positivo e negativo, nada mudado no escritor anterior, textos de controle do piloto e do escritor anterior inalterados
+- **Testes obrigatórios:**
+  - [x] `tests/uc/verificacao.test.js › UC-F02 Naruto e Jujutsu Kaisen escrevem pelo cânone sem erro e sem violação de presença`
+- **Riscos:**
+  - texto do bloco fora da faixa ou incoerente com o estado: validador, testes em massa e rastro
+- **Migração:** —
+- **Rollback:** reverter o commit; sem a opção universo o motor procedural segue lendo só a ficha
+- **Evidências:**
+  - [x] teste: `tests/uc/verificacao.test.js › UC-F02 Naruto e Jujutsu Kaisen escrevem pelo cânone sem erro e sem violação de presença` (2026-12-30)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - Naruto, Jujutsu Kaisen e Bleach (60 cada no relatório, 40 no teste) sem erro nem violação, com caminho pela ordem dos acontecimentos
+- **programa:** UC
+- **refPrompt:** F02
+- **origem:** pedido
+- **onda:** 10
+- **legado:** []
+
+### [x] UC-F03 · A/B e comparação de qualidade com e sem universo
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `UC-F03`
+- **Tipo:** macrotarefa
+- **Fase:** UC-F
+- **Tarefa-mãe:** —
+- **Categoria:** Verificação e entrega
+- **Prioridade:** P0
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 3
+- **Descrição:** Verificação e entrega: A/B e comparação de qualidade com e sem universo. Aceite mínimo: o relatório compara as réguas com e sem universo nas mesmas sementes e mostra a diferença; sem universo o texto só muda nas contrações.
+- **Dependências:** `UC-F01` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-UC-F`, `REQ-UC-CR-04`
+- **Arquivos afetados:** `tests/uc`, `docs`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] o relatório compara as réguas com e sem universo nas mesmas sementes e mostra a diferença; sem universo o texto só muda nas contrações
+  - [x] Definição de concluído: teste positivo e negativo, nada mudado no escritor anterior, textos de controle do piloto e do escritor anterior inalterados
+- **Testes obrigatórios:**
+  - [x] `tests/uc/verificacao.test.js › UC-F03 o relatório compara as réguas com e sem universo nas mesmas sementes e mostra a diferença; sem universo o texto só muda nas contrações`
+- **Riscos:**
+  - texto do bloco fora da faixa ou incoerente com o estado: validador, testes em massa e rastro
+- **Migração:** —
+- **Rollback:** reverter o commit; sem a opção universo o motor procedural segue lendo só a ficha
+- **Evidências:**
+  - [x] teste: `tests/uc/verificacao.test.js › UC-F03 o relatório compara as réguas com e sem universo nas mesmas sementes e mostra a diferença; sem universo o texto só muda nas contrações` (2026-12-30)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - COMPARACAO_UNIVERSO.md com as réguas com e sem universo; sem viajante, os hashes do texto são os da v5.99.0 (fontes/uc-ab-antes.json); com viajante, só as contrações e o que elas mexem na escolha das camadas
+- **programa:** UC
+- **refPrompt:** F03
+- **origem:** pedido
+- **onda:** 11
+- **legado:** []
+
+### [x] UC-F04 · Manual, relatório final e pilotos inalterados
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `UC-F04`
+- **Tipo:** macrotarefa
+- **Fase:** UC-F
+- **Tarefa-mãe:** —
+- **Categoria:** Verificação e entrega
+- **Prioridade:** P0
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 3
+- **Descrição:** Verificação e entrega: Manual, relatório final e pilotos inalterados. Aceite mínimo: manual e relatório final saem dos dados, os pilotos e o escritor anterior continuam com os mesmos hashes, e as 23 tarefas estão concluídas.
+- **Dependências:** `UC-F02` (concluída), `UC-F03` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-UC-F`
+- **Arquivos afetados:** `tests/uc`, `docs`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] manual e relatório final saem dos dados, os pilotos e o escritor anterior continuam com os mesmos hashes, e as 23 tarefas estão concluídas
+  - [x] Definição de concluído: teste positivo e negativo, nada mudado no escritor anterior, textos de controle do piloto e do escritor anterior inalterados
+- **Testes obrigatórios:**
+  - [x] `tests/uc/verificacao.test.js › UC-F04 manual e relatório final saem dos dados, os pilotos e o escritor anterior continuam com os mesmos hashes, e as 23 tarefas estão concluídas`
+- **Riscos:**
+  - texto do bloco fora da faixa ou incoerente com o estado: validador, testes em massa e rastro
+- **Migração:** —
+- **Rollback:** reverter o commit; sem a opção universo o motor procedural segue lendo só a ficha
+- **Evidências:**
+  - [x] teste: `tests/uc/verificacao.test.js › UC-F04 manual e relatório final saem dos dados, os pilotos e o escritor anterior continuam com os mesmos hashes, e as 23 tarefas estão concluídas` (2026-12-30)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - manual e relatório final pelos dados; pilotos e escritor anterior com os mesmos hashes; 23 de 23 tarefas
+- **programa:** UC
+- **refPrompt:** F04
+- **origem:** pedido
+- **onda:** 12
+- **legado:** []
+
+
+# Requisitos (323)
 
 Um requisito está satisfeito quando todas as tarefas que o cobrem estão concluídas.
 
@@ -39455,6 +40319,26 @@ Um requisito está satisfeito quando todas as tarefas que o cobrem estão conclu
   - tarefas: `BP-D01` ✓, `BP-D02` ✓, `BP-D03` ✓
 - [x] **REQ-BP-CR-06** (pedido do dono 2026-12-30 · critérios) Analisar e ver como melhorar para permitir isso — obrigatório
   - tarefas: `BP-A01` ✓, `BP-G03` ✓
+- [x] **REQ-UC-A** (pedido do dono 2026-12-30 · A) Análise de coerência (P0) — obrigatório
+  - tarefas: `UC-A01` ✓
+- [x] **REQ-UC-B** (pedido do dono 2026-12-30 · B) Dados canônicos para a coerência (P0) — obrigatório
+  - tarefas: `UC-B01` ✓, `UC-B02` ✓, `UC-B03` ✓, `UC-B04` ✓
+- [x] **REQ-UC-C** (pedido do dono 2026-12-30 · C) Motor de universo (P0) — obrigatório
+  - tarefas: `UC-C01` ✓, `UC-C02` ✓, `UC-C03` ✓, `UC-C04` ✓, `UC-C05` ✓, `UC-C06` ✓, `UC-C07` ✓
+- [x] **REQ-UC-D** (pedido do dono 2026-12-30 · D) Universo no planejador procedural (P0) — obrigatório
+  - tarefas: `UC-D01` ✓, `UC-D02` ✓, `UC-D03` ✓, `UC-D04` ✓, `UC-D05` ✓, `UC-D06` ✓
+- [x] **REQ-UC-E** (pedido do dono 2026-12-30 · E) Integração na aplicação (P1) — obrigatório
+  - tarefas: `UC-E01` ✓
+- [x] **REQ-UC-F** (pedido do dono 2026-12-30 · F) Verificação e entrega (P0) — obrigatório
+  - tarefas: `UC-F01` ✓, `UC-F02` ✓, `UC-F03` ✓, `UC-F04` ✓
+- [x] **REQ-UC-CR-01** (pedido do dono 2026-12-30 · critérios) Fanfic de reencarnação feita pelo motor procedural com plot, arcos, blocos e variáveis do cânone, sem IA externa — obrigatório
+  - tarefas: `UC-C01` ✓, `UC-D01` ✓, `UC-D04` ✓, `UC-E01` ✓
+- [x] **REQ-UC-CR-02** (pedido do dono 2026-12-30 · critérios) Coerência de lugar: nada de ilha de outro mar enquanto o personagem está num mar — obrigatório
+  - tarefas: `UC-B01` ✓, `UC-B02` ✓, `UC-C02` ✓, `UC-D02` ✓, `UC-F01` ✓
+- [x] **REQ-UC-CR-03** (pedido do dono 2026-12-30 · critérios) Coerência de personagens, tempo, conhecimento e regras — obrigatório
+  - tarefas: `UC-B03` ✓, `UC-C03` ✓, `UC-C04` ✓, `UC-C05` ✓, `UC-C06` ✓, `UC-D03` ✓, `UC-D05` ✓
+- [x] **REQ-UC-CR-04** (pedido do dono 2026-12-30 · critérios) Usar todos os recursos da aplicação e analisar como ter o máximo de coerência — obrigatório
+  - tarefas: `UC-A01` ✓, `UC-F02` ✓, `UC-F03` ✓
 
 # Invariantes do sistema
 
@@ -42426,6 +43310,52 @@ Um requisito está satisfeito quando todas as tarefas que o cobrem estão conclu
   - COMPARACAO_PROCEDURAL.md: nota das réguas 48.6 (procedural) × 84.7 (blocos) × 55.9 (anterior); melhora a variedade entre histórias (0% de parágrafos repetidos) e a cobertura; piora a repetição de trechos dentro da história
 - [x] `BP-G04` Entrega: pilotos, manual, relatório final e suíte
   - pilotos e escritor anterior iguais; manual, contagem e relatório final gerados pelos dados; 26 de 26 tarefas
+- [x] `UC-A01` Análise: o que a aplicação já tem para a coerência (cânone, estado no ponto, espaço, guarda canônica, conhecimento, regras) e o que falta
+  - docs/desenvolvimento/ANALISE_COERENCIA_UNIVERSO.md, gerado por tools/procedural/relatorios-uc.mjs: recursos usados (base canônica, estadoNoPonto, entradas, causas, sistemas e regras, validarFranquia, motor procedural) e lacunas medidas contra o ponto de partida guardado em fontes/uc-ponto-de-partida.json (18 lugares, 3 com mar, nenhuma rota, 1 personagem com origem)
+- [x] `UC-B01` Atlas de One Piece: mares, metades da Grand Line, regiões e ilhas, cada uma dentro do seu mar, com fonte
+  - canone/lotes/one-piece.py: quatro mares, Red Line, Grand Line com Paraíso e Novo Mundo, Calm Belt, Reino de Goa e as ilhas do East Blue (temporada 1) e da Grand Line (ordem dos arcos da obra), cada uma dentro do seu mar e com fonte
+- [x] `UC-B02` Rotas entre lugares (liga) e validação das referências no cânone
+  - campo liga (ligação de navegação entre vizinhos da ordem canônica); os quatro mares só ligam à Reverse Mountain; validarFranquia confere liga (canone-base.js)
+- [x] `UC-B03` Eventos localizados: onde cada personagem do East Blue está no começo da obra
+  - eventos com lugar de ilha: Zoro na cidade da base da Marinha, Usopp na Vila Syrup, Mihawk no Baratie, os irmãos no Reino de Goa e três novos (Buggy em Orange Town, Sanji e Zeff no Baratie, Smoker e Tashigi em Loguetown), com a fonte da temporada 1 e da página de Luffy
+- [x] `UC-B04` Dados do universo no site: pacote compacto gerado do cânone
+  - tools/procedural/gerar-universos-site.mjs gera engine/src/dados/universo-<id>.js (One Piece, Naruto, Jujutsu Kaisen, Bleach; cada um abaixo de 60 KB, só personagens que aparecem nos eventos) e o índice universos-procedurais.js
+- [x] `UC-C01` Ponto de partida: entrada (reencarnação, transmigração, inserção), corte no cânone, era e lugar inicial
+  - procedural/universo.js prepararUniverso: entrada → ponto de corte (estadoNoPonto), modo, era e lugar inicial (uma ilha dentro da região do corte); transmigração usa o corpo do personagem como protagonista
+- [x] `UC-C02` Atlas e rota: hierarquia, alcance e itinerário até o lugar do arco escolhido
+  - atlasDe: camadas (dentro), zona (mar ou metade da Grand Line), rota por busca em largura nas ligações; sem rotas na base, a ordem dos acontecimentos vira caminho; itinerário comprimido que mantém as passagens obrigatórias
+- [x] `UC-C03` Presença: onde cada personagem canônico está no ponto de corte; elenco montado pelo cânone
+  - posição de cada personagem pelo acontecimento do cânone mais próximo do corte; elenco com quem está no começo, um nome de cada parada (sem vilões) e o antagonista vivo do arco, no lugar dele
+- [x] `UC-C04` Marcos e divergência: os próximos acontecimentos do cânone e o que cai quando um deles muda
+  - invalidarMarcos: o marco da divergência e todo marco que depende dele pelas causas; o rastro guarda os invalidados de cada bloco
+- [x] `UC-C05` Conhecimento: lembrança da obra separada do que o mundo sabe; notícias do que já aconteceu longe
+  - valoresDoUniverso: {noticia} só com acontecimentos de antes do corte e de outro lugar; {marco} com o próximo marco futuro válido da zona
+- [x] `UC-C06` Regras do mundo: sistema de poder e restrições como condições do bloco
+  - restrições a partir dos sistemas e regras da franquia: com poder na ficha e regra de não nadar, nenhum bloco mostra o protagonista nadando ou mergulhando
+- [x] `UC-C07` Vocabulário e variáveis do universo: mundo, região, poder, organização, marco, notícia, era
+  - VALORES_UNIVERSO (mundo, regiao, poder, org, marco, noticia, era, ameaca) aceitos por validarMovimento com universo; organização com artigo
+- [x] `UC-D01` Elenco e lugares do cânone na história procedural
+  - escreverProcedural com opcoes.universo: elenco e lugares do cânone; sem universo a ficha continua mandando
+- [x] `UC-D02` Transições pela rota; a chegada apresenta quem está no lugar; o clímax acontece no lugar do antagonista
+  - transição avança um passo e não volta ao começo; na chegada, quem está no lugar é apresentado; antes do clímax a rota é percorrida até o lugar do antagonista
+- [x] `UC-D03` Presença na vinculação: ninguém age fora do lugar; o antagonista distante entra por notícia
+  - presença na vinculação (lugar atual ou região que o contém, companheiro de viagem ou aliado); antagonista longe entra por boato ou notícia
+- [x] `UC-D04` Núcleos do universo com prioridade sobre os genéricos
+  - procedural/nucleos-universo.js: 57 núcleos em 26 funções, para qualquer franquia; peso 4 na escolha do núcleo
+- [x] `UC-D05` Verificador de coerência por bloco: recusa e troca
+  - conferirBloco antes de aceitar o bloco: lugar fora do alcance, personagem fora de cena, regra do mundo, marco invalidado; o que entra por valor é menção; recusas no rastro (universo.recusas)
+- [x] `UC-D06` Contrações das preposições antes de valores (em o → no), com a contagem de blocos exata
+  - preencherMovimento contrai a preposição antes de valor com artigo dentro do movimento; montarBloco e contarBlocos usam a mesma função, e a soma das palavras continua exata
+- [x] `UC-E01` API no motor, linha de comando e painel do site com universo e entrada
+  - index-mn.js exporta a API; tools/procedural/escrever.mjs --franquia --entrada --alvo --poder --auditar; painel do site com universo, entrada, arco, nome, gênero e poder, conferido no Chrome; testar-site com 3 IDÊNTICA
+- [x] `UC-F01` Teste em massa: 300 histórias sem nenhuma violação de coerência
+  - COERENCIA_UNIVERSO.md: 300 histórias de One Piece, nenhuma com erro nem violação na auditoria independente, todas chegam ao destino
+- [x] `UC-F02` O mesmo mecanismo em outras franquias da base
+  - Naruto, Jujutsu Kaisen e Bleach (60 cada no relatório, 40 no teste) sem erro nem violação, com caminho pela ordem dos acontecimentos
+- [x] `UC-F03` A/B e comparação de qualidade com e sem universo
+  - COMPARACAO_UNIVERSO.md com as réguas com e sem universo; sem viajante, os hashes do texto são os da v5.99.0 (fontes/uc-ab-antes.json); com viajante, só as contrações e o que elas mexem na escolha das camadas
+- [x] `UC-F04` Manual, relatório final e pilotos inalterados
+  - manual e relatório final pelos dados; pilotos e escritor anterior com os mesmos hashes; 23 de 23 tarefas
 
 ## Conclusões com evidência, por data
 
@@ -43752,6 +44682,29 @@ Um requisito está satisfeito quando todas as tarefas que o cobrem estão conclu
 - [x] `BP-G02` — teste: `tests/bp/verificacao.test.js › BP-G02 em 400 sementes com todos os gêneros e com e sem fanfic, cada uma das 226 funções aparece pelo menos uma vez`
 - [x] `BP-G03` — teste: `tests/bp/verificacao.test.js › BP-G03 relatório com as réguas de qualidade e o reuso entre histórias dos três escritores, dito o que melhora e o que piora`
 - [x] `BP-G04` — teste: `tests/bp/verificacao.test.js › BP-G04 os textos de controle do piloto e do escritor anterior continuam iguais, o manual e o relatório saem dos dados e as tarefas do programa estão concluídas`
+- [x] `UC-A01` — teste: `tests/uc/analise.test.js › UC-A01 o documento lista cada recurso usado, cada lacuna de dados medida (lugares sem mar, personagens sem lugar, eventos sem lugar) e a tarefa que a resolve`
+- [x] `UC-B01` — teste: `tests/uc/dados.test.js › UC-B01 toda ilha usada pela história tem mar (dentro de East Blue, Paraíso ou Novo Mundo), os quatro mares e a Grand Line existem, e toda afirmação tem fonte`
+- [x] `UC-B02` — teste: `tests/uc/dados.test.js › UC-B02 cada ilha do atlas alcança a seguinte do caminho canônico, os quatro mares só se ligam à Grand Line pela Reverse Mountain, e o validador recusa liga para lugar inexistente`
+- [x] `UC-B03` — teste: `tests/uc/dados.test.js › UC-B03 Zoro, Buggy, Usopp, Sanji, Smoker, Arlong e os irmãos de Luffy têm um evento com lugar que os situa, com fonte`
+- [x] `UC-B04` — teste: `tests/uc/dados.test.js › UC-B04 o pacote compacto sai do cânone por um gerador, fica abaixo de 60 KB e traz lugares, rotas, eventos, personagens, regras e entradas`
+- [x] `UC-C01` — teste: `tests/uc/universo.test.js › UC-C01 prepararUniverso com a entrada irmao-de-dadan começa na era da infância de Luffy, no Reino de Goa (East Blue), com Ace, Sabo, Dadan e Garp vivos e por perto`
+- [x] `UC-C02` — teste: `tests/uc/universo.test.js › UC-C02 o itinerário de Vila Moinho até Alabasta passa por Loguetown e pela Reverse Mountain, e não existe caminho que leve do East Blue ao North Blue sem a Reverse Mountain`
+- [x] `UC-C03` — teste: `tests/uc/universo.test.js › UC-C03 cada personagem do elenco tem lugar no ponto de corte (Crocodile em Alabasta, Arlong em Arlong Park), e o elenco traz quem está no lugar inicial e o antagonista do arco`
+- [x] `UC-C04` — teste: `tests/uc/universo.test.js › UC-C04 depois da divergência num marco, todo marco que depende dele (pelas causas) fica invalidado e nunca volta como lembrança, notícia ou marco seguinte`
+- [x] `UC-C05` — teste: `tests/uc/universo.test.js › UC-C05 as notícias só trazem acontecimentos já ocorridos no ponto de corte e em outro lugar, e a lembrança da obra fala só de marcos futuros ainda válidos`
+- [x] `UC-C06` — teste: `tests/uc/universo.test.js › UC-C06 com uma fruta do diabo na ficha, nenhum bloco mostra o protagonista nadando ou mergulhando, e o poder aparece pelo nome do sistema`
+- [x] `UC-C07` — teste: `tests/uc/universo.test.js › UC-C07 as variáveis do universo resolvem com dados do cânone e o validador de movimentos as aceita`
+- [x] `UC-D01` — teste: `tests/uc/planejador.test.js › UC-D01 escreverProcedural com universo usa o elenco e o itinerário do cânone, e sem universo continua lendo só a ficha`
+- [x] `UC-D02` — teste: `tests/uc/planejador.test.js › UC-D02 cada transição avança um passo do itinerário, e o clímax só acontece depois de chegar ao lugar do antagonista`
+- [x] `UC-D03` — teste: `tests/uc/planejador.test.js › UC-D03 nenhum personagem age num bloco sem estar no lugar atual ou viajar com o protagonista`
+- [x] `UC-D04` — teste: `tests/uc/planejador.test.js › UC-D04 as funções de fanfic, poder, viagem, notícia e divergência têm núcleos que citam o mundo, o poder, a organização e o marco, e eles entram com peso maior`
+- [x] `UC-D05` — teste: `tests/uc/planejador.test.js › UC-D05 um bloco que cita lugar fora do alcance, personagem ausente, regra quebrada ou marco invalidado é recusado e trocado, com o motivo no rastro`
+- [x] `UC-D06` — teste: `tests/uc/planejador.test.js › UC-D06 nenhum bloco tem "em o", "de o", "por o" ou "a o" antes de valor, e a contagem de blocos continua igual à soma dos movimentos`
+- [x] `UC-E01` — teste: `tests/uc/integracao.test.js › UC-E01 o motor exporta prepararUniverso, a linha de comando lê qualquer franquia, o site escreve One Piece pela entrada escolhida e o teste do site continua idêntico`
+- [x] `UC-F01` — teste: `tests/uc/verificacao.test.js › UC-F01 em 300 sementes com entradas de One Piece: zero lugar fora da rota, zero personagem fora do lugar, zero regra quebrada, zero marco invalidado citado, zero erro`
+- [x] `UC-F02` — teste: `tests/uc/verificacao.test.js › UC-F02 Naruto e Jujutsu Kaisen escrevem pelo cânone sem erro e sem violação de presença`
+- [x] `UC-F03` — teste: `tests/uc/verificacao.test.js › UC-F03 o relatório compara as réguas com e sem universo nas mesmas sementes e mostra a diferença; sem universo o texto só muda nas contrações`
+- [x] `UC-F04` — teste: `tests/uc/verificacao.test.js › UC-F04 manual e relatório final saem dos dados, os pilotos e o escritor anterior continuam com os mesmos hashes, e as 23 tarefas estão concluídas`
 
 ## Reavaliações do grafo (texto integral de PROGRESSO.md)
 

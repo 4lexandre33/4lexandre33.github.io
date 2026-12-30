@@ -696,6 +696,10 @@ entidade
 - Fantasma, robô e dragão existem nos dados e nos testes, mas não aparecem no piloto, que só tem o universo Jujutsu.
 - Fome e sono das pessoas existem como atributos, mas o enredo ainda não os move.
 
+## v5.100.0 · Universo coerente
+
+O motor procedural escreve dentro de um universo do cânone (atlas, rotas, presença, marcos, regras e verificador de coerência). Manual em docs/desenvolvimento/MANUAL_UNIVERSO.md e relatório em docs/desenvolvimento/RELATORIO_FINAL_UC.md.
+
 ## v5.99.0 · Motor procedural
 
 226 funções, mais de 1.000 blocos por função por combinação de camadas, grafo de relações, fios, memória e temperatura. Manual em docs/desenvolvimento/MANUAL_PROCEDURAL.md e relatório em docs/desenvolvimento/RELATORIO_FINAL_BP.md.

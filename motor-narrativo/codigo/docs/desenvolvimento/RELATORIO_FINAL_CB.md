@@ -4,7 +4,7 @@ Gerado por `tools/canone/relatorio-final-cb.mjs` a partir dos dados. Franquias d
 
 Níveis em toda a base: A 92, B 92, C 1 de 1 com catálogo, R (12 regras do mundo) 92. Só nas franquias do CB: A 52, B 52, R 52 de 52.
 
-Totais: 4900 personagens, 2540 eventos, 352 arcos, 2792 termos de glossário, 1104 respostas de regras do mundo, 294 modos de entrada e 439 fontes citadas. Nas franquias do CB: 1685 personagens e 829 eventos.
+Totais: 4900 personagens, 2543 eventos, 352 arcos, 2792 termos de glossário, 1104 respostas de regras do mundo, 294 modos de entrada e 439 fontes citadas. Nas franquias do CB: 1685 personagens e 829 eventos.
 
 Consistência temporal e de estado (`tools/canone/consistencia.mjs`): 0 contradições em 92 franquias.
 
@@ -97,7 +97,7 @@ Auditoria por revisores separados (`canone/auditoria/auditoria-cb-h01.json`): 19
 | The Seven Deadly Sins (Nanatsu no Taizai) | CA | sim | sim | — | sim | 112 | 38 | 30 | 2 |
 | Naruto e Boruto | CA | sim | sim | — | sim | 92 | 74 | 30 | 3 |
 | Mahou Sensei Negima! e UQ Holder! | CA | sim | sim | — | sim | 69 | 48 | 32 | 4 |
-| One Piece | CA | sim | sim | — | sim | 200 | 76 | 30 | 4 |
+| One Piece | CA | sim | sim | — | sim | 200 | 79 | 30 | 4 |
 | Overlord | CA | sim | sim | — | sim | 110 | 37 | 31 | 3 |
 | Pokémon | CA | sim | sim | sim | sim | 117 | 105 | 31 | 3 |
 | Prison School | CA | sim | sim | — | sim | 16 | 31 | 30 | 3 |

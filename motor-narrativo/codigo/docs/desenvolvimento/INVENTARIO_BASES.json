@@ -321,6 +321,76 @@
    "usadaNoMotor": true
   },
   {
+   "arquivo": "engine/src/dados/universo-bleach.js",
+   "bytes": 25355,
+   "linhas": 2,
+   "origem": "gerado de canone/franquias/bleach por tools/procedural/gerar-universos-site.mjs (UC-B04)",
+   "licenca": "próprio (fatos de enredo com fonte, escritos com palavras próprias)",
+   "fontesNoArquivo": null,
+   "funcao": "pacote compacto do cânone para escrever com universo no site",
+   "cobertura": {},
+   "usadaPor": [
+    "engine/src/dados/universos-procedurais.js"
+   ],
+   "usadaNoMotor": true
+  },
+  {
+   "arquivo": "engine/src/dados/universo-jujutsu-kaisen.js",
+   "bytes": 34074,
+   "linhas": 2,
+   "origem": "gerado de canone/franquias/jujutsu-kaisen por tools/procedural/gerar-universos-site.mjs (UC-B04)",
+   "licenca": "próprio (fatos de enredo com fonte, escritos com palavras próprias)",
+   "fontesNoArquivo": null,
+   "funcao": "pacote compacto do cânone para escrever com universo no site",
+   "cobertura": {},
+   "usadaPor": [
+    "engine/src/dados/universos-procedurais.js"
+   ],
+   "usadaNoMotor": true
+  },
+  {
+   "arquivo": "engine/src/dados/universo-naruto.js",
+   "bytes": 34263,
+   "linhas": 2,
+   "origem": "gerado de canone/franquias/naruto por tools/procedural/gerar-universos-site.mjs (UC-B04)",
+   "licenca": "próprio (fatos de enredo com fonte, escritos com palavras próprias)",
+   "fontesNoArquivo": null,
+   "funcao": "pacote compacto do cânone para escrever com universo no site",
+   "cobertura": {},
+   "usadaPor": [
+    "engine/src/dados/universos-procedurais.js"
+   ],
+   "usadaNoMotor": true
+  },
+  {
+   "arquivo": "engine/src/dados/universo-one-piece.js",
+   "bytes": 38138,
+   "linhas": 2,
+   "origem": "gerado de canone/franquias/one-piece por tools/procedural/gerar-universos-site.mjs (UC-B04)",
+   "licenca": "próprio (fatos de enredo com fonte, escritos com palavras próprias)",
+   "fontesNoArquivo": null,
+   "funcao": "pacote compacto do cânone para escrever com universo no site",
+   "cobertura": {},
+   "usadaPor": [
+    "engine/src/dados/universos-procedurais.js"
+   ],
+   "usadaNoMotor": true
+  },
+  {
+   "arquivo": "engine/src/dados/universos-procedurais.js",
+   "bytes": 505,
+   "linhas": 6,
+   "origem": "gerado por tools/procedural/gerar-universos-site.mjs (UC-B04)",
+   "licenca": "próprio",
+   "fontesNoArquivo": null,
+   "funcao": "índice das franquias que o site oferece para escrever com universo",
+   "cobertura": {},
+   "usadaPor": [
+    "engine/src/index-mn.js"
+   ],
+   "usadaNoMotor": true
+  },
+  {
    "arquivo": "engine/src/dados/valencias-2.js",
    "bytes": 40705,
    "linhas": 2,
@@ -402,6 +472,6 @@
    "usadaNoMotor": true
   }
  ],
- "totalBytes": 24960306,
+ "totalBytes": 25092641,
  "problemas": []
 }

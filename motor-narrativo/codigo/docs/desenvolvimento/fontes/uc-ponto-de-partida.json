@@ -1,0 +1,16 @@
+{
+ "formato": "uc-ponto-de-partida/1",
+ "franquia": "one-piece",
+ "data": "2026-12-30",
+ "origem": "canone/franquias/one-piece da v5.99.0 (cópia publicada)",
+ "lugares": 18,
+ "lugaresComMar": 3,
+ "lugaresComRota": 0,
+ "eventos": 76,
+ "eventosComLugar": 69,
+ "eventosComLugarDeIlha": 65,
+ "eventosQueMudamEstado": 11,
+ "personagens": 200,
+ "personagensComOrigem": 1,
+ "procedural": "escreverProcedural lia só a ficha: sem elenco, lugares, rota, época, regras nem marcos do cânone"
+}

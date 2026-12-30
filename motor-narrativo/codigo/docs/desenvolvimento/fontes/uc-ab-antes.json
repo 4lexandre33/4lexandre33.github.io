@@ -1,0 +1,56 @@
+{
+ "formato": "uc-ab-antes/1",
+ "origem": "escreverProcedural da v5.99.0 (cópia publicada), FICHA_PADRAO de relatorios-bp, sementes 1 a 12",
+ "hashTextoSemViajante": {
+  "1": "6aa9bc2928eca2ca",
+  "2": "e2d7003bff8b1546",
+  "3": "6e4fbffd6222f7fe",
+  "4": "c18032e214bc8c45",
+  "5": "e6749a7b218846a2",
+  "6": "49a7932a33b00e73",
+  "7": "cbf32e83e21d15a3",
+  "8": "a10a817f3ce1b650",
+  "9": "669abae015e7907f",
+  "10": "0271ceb9541f676e",
+  "11": "046321e71179e0d7",
+  "12": "87dce0e73d2879b9"
+ },
+ "comViajante": {
+  "1": {
+   "contracoesQueFaltavam": 3
+  },
+  "2": {
+   "contracoesQueFaltavam": 1
+  },
+  "3": {
+   "contracoesQueFaltavam": 3
+  },
+  "4": {
+   "contracoesQueFaltavam": 3
+  },
+  "5": {
+   "contracoesQueFaltavam": 3
+  },
+  "6": {
+   "contracoesQueFaltavam": 3
+  },
+  "7": {
+   "contracoesQueFaltavam": 3
+  },
+  "8": {
+   "contracoesQueFaltavam": 1
+  },
+  "9": {
+   "contracoesQueFaltavam": 3
+  },
+  "10": {
+   "contracoesQueFaltavam": 3
+  },
+  "11": {
+   "contracoesQueFaltavam": 1
+  },
+  "12": {
+   "contracoesQueFaltavam": 3
+  }
+ }
+}

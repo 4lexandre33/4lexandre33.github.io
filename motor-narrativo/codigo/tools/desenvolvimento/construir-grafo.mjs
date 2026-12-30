@@ -10,6 +10,7 @@ import { tarefasCD, requisitosCD } from './definicao-cd.mjs';
 import { tarefasCE, requisitosCE } from './definicao-ce.mjs';
 import { tarefasBL, requisitosBL } from './definicao-bl.mjs';
 import { tarefasBP, requisitosBP } from './definicao-bp.mjs';
+import { tarefasUC, requisitosUC } from './definicao-uc.mjs';
 const D = new URL('../../docs/desenvolvimento/', import.meta.url).pathname;
 const espec = readFileSync(D + 'ESPECIFICACAO_MESTRA.md', 'utf8');
 const titulos = Object.fromEntries([...espec.matchAll(/^## (\d+)\. (.+)$/gm)].map((m) => [+m[1], m[2].trim()]));
@@ -79,6 +80,10 @@ for (const t of tarefas.filter((x) => x.programa === 'BL')) t.requisitos = req.f
 for (const t of tarefasBP()) { const ant0 = ant.get(t.id); tarefas.push({ ...t, invariantes: [], ...(ant0 ? { estado: ant0.estado, evidencias: ant0.evidencias } : {}) }); }
 req.push(...requisitosBP(tarefas.filter((t) => t.programa === 'BP')));
 for (const t of tarefas.filter((x) => x.programa === 'BP')) t.requisitos = req.filter((r) => r.tarefas.includes(t.id)).map((r) => r.id);
+// programa UC (2026-12-30, fontes/Grafo-Universo-Coerente.json): universo coerente no motor procedural
+for (const t of tarefasUC()) { const ant0 = ant.get(t.id); tarefas.push({ ...t, invariantes: [], ...(ant0 ? { estado: ant0.estado, evidencias: ant0.evidencias } : {}) }); }
+req.push(...requisitosUC(tarefas.filter((t) => t.programa === 'UC')));
+for (const t of tarefas.filter((x) => x.programa === 'UC')) t.requisitos = req.filter((r) => r.tarefas.includes(t.id)).map((r) => r.id);
 // o pai só conclui depois das correções e subtarefas que lhe pertencem (dependência real)
 for (const t of tarefas) if (t.subtarefas?.length) for (const s of t.subtarefas) if (!t.dependencias.includes(s)) t.dependencias = [...t.dependencias, s];
 // seção 6: todos os campos obrigatórios em toda tarefa (macro e correção herdam das partes)

@@ -126,7 +126,7 @@ Níveis: **A** núcleo (o mínimo para a franquia ser usável), **B** aprofundad
 | Naruto e Boruto | completo | completo | — | 92 | 74 | 11 |
 | Mahou Sensei Negima! e UQ Holder! | completo | completo | — | 69 | 48 | 7 |
 | Noblesse | completo | completo | — | 44 | 31 | 4 |
-| One Piece | completo | completo | — | 200 | 76 | 11 |
+| One Piece | completo | completo | — | 200 | 79 | 11 |
 | One-Punch Man | completo | completo | — | 67 | 35 | 4 |
 | Overlord | completo | completo | — | 110 | 37 | 6 |
 | Plunderer | 13/14 | completo | — | 14 | 13 | 2 |
