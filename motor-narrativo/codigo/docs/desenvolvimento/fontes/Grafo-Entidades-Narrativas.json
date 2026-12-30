@@ -1,0 +1,311 @@
+{
+ "programa": "EN",
+ "titulo": "Entidades narrativas no motor procedural",
+ "pedido": "Pedido do dono em 2026-12-30: ver se o motor tem entrada de personagens, lugares, objetos, criaturas, grupos, entidades, organizações (se tem de tudo); ver se faltam funções de outras coisas; verificar, analisar, adicionar e ajustar; grafo de tarefas completo, o máximo possível, vendo todas as possibilidades.",
+ "data": "2026-12-30",
+ "fases": {
+  "A": {
+   "titulo": "Análise e tipos de entidade",
+   "prioridade": "P0",
+   "areas": "docs/desenvolvimento, procedural/entidades-narrativas.js"
+  },
+  "B": {
+   "titulo": "Registro, estado e presença das entidades",
+   "prioridade": "P0",
+   "areas": "procedural/entidades-narrativas.js"
+  },
+  "C": {
+   "titulo": "Entidades do cânone e linguagem de variáveis",
+   "prioridade": "P0",
+   "areas": "procedural/entidades-narrativas.js, procedural/universo.js, procedural/escalas.js"
+  },
+  "D": {
+   "titulo": "Funções novas por tipo de entidade",
+   "prioridade": "P0",
+   "areas": "procedural/catalogo-entidades.js, procedural/nucleos-entidades-1.js, procedural/nucleos-entidades-2.js, procedural/movimentos-entidades.js"
+  },
+  "E": {
+   "titulo": "Relações, planejador e verificador",
+   "prioridade": "P0",
+   "areas": "procedural/relacoes.js, procedural/planejador.js, procedural/universo.js"
+  },
+  "F": {
+   "titulo": "Integração na aplicação",
+   "prioridade": "P1",
+   "areas": "index-mn.js, site/index.template.html, tools/procedural"
+  },
+  "G": {
+   "titulo": "Verificação e entrega",
+   "prioridade": "P0",
+   "areas": "tests/en, docs"
+  }
+ },
+ "tarefas": [
+  {
+   "id": "A01",
+   "fase": "A",
+   "prioridade": "P0",
+   "dependencias": [],
+   "tarefa": "Análise: o que existe hoje para cada tipo de coisa (ficha, cânone, estado, variável, funções, presença, verificador, site)",
+   "aceite": "o documento mede a matriz de tipos × capacidades no ponto de partida (só personagens, lugares e um objeto na ficha; organização só como palavra) e liga cada lacuna a uma tarefa"
+  },
+  {
+   "id": "A02",
+   "fase": "A",
+   "prioridade": "P0",
+   "dependencias": [
+    "A01"
+   ],
+   "tarefa": "Tipos de entidade: personagem, lugar, objeto, veículo, criatura, espécie, grupo, organização, entidade sobrenatural, técnica, evento, título e recurso",
+   "aceite": "os 13 tipos têm papel (letra da variável), regra de presença e situações possíveis, e o validador recusa tipo desconhecido"
+  },
+  {
+   "id": "B01",
+   "fase": "B",
+   "prioridade": "P0",
+   "dependencias": [
+    "A02"
+   ],
+   "tarefa": "Registro de entidades a partir da ficha (tipo, nome, gênero, plural, lugar, dono, líder, descrição)",
+   "aceite": "a ficha aceita entidades de todos os tipos, com gênero e plural deduzidos quando faltam, e recusa entidade sem nome, de tipo desconhecido ou com dono que não existe"
+  },
+  {
+   "id": "B02",
+   "fase": "B",
+   "prioridade": "P0",
+   "dependencias": [
+    "B01"
+   ],
+   "tarefa": "Entidades em texto, uma por linha (para o site e a linha de comando)",
+   "aceite": "lerEntidadesTexto lê \"tipo: nome @ lugar (dono)\" com acentos e sinônimos dos tipos, e aponta a linha que não entendeu"
+  },
+  {
+   "id": "B03",
+   "fase": "B",
+   "prioridade": "P0",
+   "dependencias": [
+    "B01"
+   ],
+   "tarefa": "Estado das entidades na história: lugar, dono, situação, membros, quem conhece; efeitos e condições próprios",
+   "aceite": "os efeitos obter, perder, roubar, dar, quebrar, reparar, domar, embarcar, afiliar, sair, manifestar, selar, pacto, aprender, titular, ganhar e gastar mudam o estado sem tocar no recebido, e as condições leem o estado"
+  },
+  {
+   "id": "B04",
+   "fase": "B",
+   "prioridade": "P0",
+   "dependencias": [
+    "B03"
+   ],
+   "tarefa": "Presença por tipo: pelo lugar, pelo dono, pelo líder ou em toda parte",
+   "aceite": "um objeto com dono só está onde o dono está, uma criatura domada acompanha o foco, uma organização sem sede está em toda parte e um grupo está onde o líder está"
+  },
+  {
+   "id": "C01",
+   "fase": "C",
+   "prioridade": "P0",
+   "dependencias": [
+    "A02"
+   ],
+   "tarefa": "Classificador dos termos do glossário do cânone em tipos de entidade",
+   "aceite": "os termos do glossário das 147 franquias são classificados por regras escritas (navio → veículo, agência → organização, técnica → técnica...) com taxa medida, e One Piece tem pelo menos um veículo, um objeto, uma técnica e uma organização"
+  },
+  {
+   "id": "C02",
+   "fase": "C",
+   "prioridade": "P0",
+   "dependencias": [
+    "C01",
+    "B04"
+   ],
+   "tarefa": "O universo traz as entidades do cânone com presença coerente",
+   "aceite": "prepararUniverso devolve organizações (com sede e líderes), espécies do elenco, técnicas dos personagens do elenco, o poder do protagonista e os termos classificados, cada um com regra de presença"
+  },
+  {
+   "id": "C03",
+   "fase": "C",
+   "prioridade": "P0",
+   "dependencias": [
+    "A02"
+   ],
+   "tarefa": "Variáveis de entidade na linguagem dos blocos, com concordância e plural",
+   "aceite": "as letras X, V, K, Q, G, R, N, T, E, Y e M resolvem com artigo, contração e plural (\"os Piratas\", \"da Marinha\"), e o validador aceita só as letras dos papéis da função"
+  },
+  {
+   "id": "D01",
+   "fase": "D",
+   "prioridade": "P0",
+   "dependencias": [
+    "B03",
+    "C03"
+   ],
+   "tarefa": "Funções de objetos: descobrir, obter, usar, perder, recuperar, roubo, quebrar, reparar, dar e segredo do objeto",
+   "aceite": "as 10 funções da família estão no catálogo com papéis, efeitos e condições, cada uma com pelo menos 3 núcleos, e a família tem desdobramento próprio"
+  },
+  {
+   "id": "D02",
+   "fase": "D",
+   "prioridade": "P0",
+   "dependencias": [
+    "B03",
+    "C03"
+   ],
+   "tarefa": "Funções de veículos: embarque, navegação, avaria, conserto, abordagem e naufrágio",
+   "aceite": "as 6 funções da família estão no catálogo com papéis, efeitos e condições, cada uma com pelo menos 3 núcleos, e a família tem desdobramento próprio"
+  },
+  {
+   "id": "D03",
+   "fase": "D",
+   "prioridade": "P0",
+   "dependencias": [
+    "B03",
+    "C03"
+   ],
+   "tarefa": "Funções de criaturas e espécies: avistamento, ataque, fuga, domar, criatura aliada, caçada, natureza da espécie, encontro com a espécie e preconceito",
+   "aceite": "as 9 funções da família estão no catálogo com papéis, efeitos e condições, cada uma com pelo menos 3 núcleos, e a família tem desdobramento próprio"
+  },
+  {
+   "id": "D04",
+   "fase": "D",
+   "prioridade": "P0",
+   "dependencias": [
+    "B03",
+    "C03"
+   ],
+   "tarefa": "Funções de grupos e organizações: apresentação, entrada, reunião, conflito interno, saída, rivalidade, ordem, perseguição, recompensa, infiltração, negociação e hierarquia",
+   "aceite": "as 12 funções da família estão no catálogo com papéis, efeitos e condições, cada uma com pelo menos 3 núcleos, e a família tem desdobramento próprio"
+  },
+  {
+   "id": "D05",
+   "fase": "D",
+   "prioridade": "P0",
+   "dependencias": [
+    "B03",
+    "C03"
+   ],
+   "tarefa": "Funções de entidades sobrenaturais: manifestação, pacto, cobrança do pacto, invocação, possessão, selamento, oferenda e profecia",
+   "aceite": "as 8 funções da família estão no catálogo com papéis, efeitos e condições, cada uma com pelo menos 3 núcleos, e a família tem desdobramento próprio"
+  },
+  {
+   "id": "D06",
+   "fase": "D",
+   "prioridade": "P0",
+   "dependencias": [
+    "B03",
+    "C03"
+   ],
+   "tarefa": "Funções de poderes e técnicas: aprender, demonstrar, evoluir, limite e técnica anulada",
+   "aceite": "as 5 funções da família estão no catálogo com papéis, efeitos e condições, cada uma com pelo menos 3 núcleos, e a família tem desdobramento próprio"
+  },
+  {
+   "id": "D07",
+   "fase": "D",
+   "prioridade": "P0",
+   "dependencias": [
+    "B03",
+    "C03"
+   ],
+   "tarefa": "Funções do mundo vivo: tempestade, desastre, festival, evento público, guerra ao longe, promoção, perda do título, recompensa, escassez e comércio",
+   "aceite": "as 10 funções da família estão no catálogo com papéis, efeitos e condições, cada uma com pelo menos 3 núcleos, e a família tem desdobramento próprio"
+  },
+  {
+   "id": "D08",
+   "fase": "D",
+   "prioridade": "P0",
+   "dependencias": [
+    "D01",
+    "D02",
+    "D03",
+    "D04",
+    "D05",
+    "D06",
+    "D07"
+   ],
+   "tarefa": "Pelo menos 1.000 blocos por função nova",
+   "aceite": "as 60 funções novas têm, cada uma, pelo menos 1.000 combinações distintas de 70 a 150 palavras com os elencos e entidades de medida"
+  },
+  {
+   "id": "E01",
+   "fase": "E",
+   "prioridade": "P0",
+   "dependencias": [
+    "D08"
+   ],
+   "tarefa": "Relações das famílias novas: afinidade, correlações, tom, vagas, interlúdios e fios novos",
+   "aceite": "toda função nova tem entrada e saída no grafo, as de conflito entram nas vagas de ação e conflito, e os fios perda, pacto e recompensa têm pagamento"
+  },
+  {
+   "id": "E02",
+   "fase": "E",
+   "prioridade": "P0",
+   "dependencias": [
+    "E01",
+    "B04"
+   ],
+   "tarefa": "Planejador com entidades: vinculação, efeitos, apresentação e rastro; sem entidades, o texto é o mesmo",
+   "aceite": "escreverProcedural com entidades vincula cada letra a uma entidade presente, aplica os efeitos, apresenta as entidades e registra no rastro; sem entidades, os hashes são os de antes"
+  },
+  {
+   "id": "E03",
+   "fase": "E",
+   "prioridade": "P0",
+   "dependencias": [
+    "E02",
+    "C02"
+   ],
+   "tarefa": "Verificador e auditoria de entidades: presença e situação",
+   "aceite": "nenhum bloco usa objeto perdido ou quebrado como se estivesse inteiro, criatura domada não ataca, entidade selada não age e nenhuma entidade aparece longe de onde está"
+  },
+  {
+   "id": "F01",
+   "fase": "F",
+   "prioridade": "P1",
+   "dependencias": [
+    "E03",
+    "B02"
+   ],
+   "tarefa": "API, linha de comando, painel do site e documento de funções atualizado",
+   "aceite": "o motor exporta o registro e as funções novas, a linha de comando aceita --entidades, o site tem o editor de entidades, o documento de funções ganha as famílias novas e o teste do site continua idêntico"
+  },
+  {
+   "id": "G01",
+   "fase": "G",
+   "prioridade": "P0",
+   "dependencias": [
+    "F01"
+   ],
+   "tarefa": "Teste em massa com entidades da ficha e do cânone",
+   "aceite": "em 300 histórias com entidades de todos os tipos (ficha e One Piece) nenhum erro, nenhum bloco fora da faixa, nenhuma variável crua e nenhuma violação de entidade"
+  },
+  {
+   "id": "G02",
+   "fase": "G",
+   "prioridade": "P0",
+   "dependencias": [
+    "G01"
+   ],
+   "tarefa": "Cobertura: todas as funções novas aparecem",
+   "aceite": "em 400 sementes com entidades, cada uma das 60 funções novas aparece pelo menos uma vez"
+  },
+  {
+   "id": "G03",
+   "fase": "G",
+   "prioridade": "P0",
+   "dependencias": [
+    "G01"
+   ],
+   "tarefa": "A/B e qualidade com e sem entidades",
+   "aceite": "sem entidades o texto do procedural é o mesmo da versão anterior, e o relatório compara as réguas com e sem entidades nas mesmas sementes"
+  },
+  {
+   "id": "G04",
+   "fase": "G",
+   "prioridade": "P0",
+   "dependencias": [
+    "G02",
+    "G03"
+   ],
+   "tarefa": "Manual, relatório final e pilotos inalterados",
+   "aceite": "manual e relatório final saem dos dados, os pilotos e o escritor anterior continuam com os mesmos hashes, e as 25 tarefas estão concluídas"
+  }
+ ]
+}

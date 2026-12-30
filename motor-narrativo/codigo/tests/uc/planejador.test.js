@@ -50,7 +50,7 @@ describe('programa UC · fase D', () => {
       for (const b of r.blocos) { expect(b.texto).not.toMatch(/Em Alabasta|Crocodile estava ali|mergulhou no mar gelado/); if (b.universo.recusas.length) expect(b.universo.recusas.length).toBeGreaterThan(0); }
       expect(auditarCoerencia(U, r).violacoes).toEqual([]);
     }
-    expect(recusados).toBeGreaterThan(0); expect([...motivos].sort()).toEqual(['lugar fora do alcance', 'personagem fora de cena', 'regra do mundo']);
+    expect(recusados).toBeGreaterThan(0); expect([...motivos]).toEqual(expect.arrayContaining(['lugar fora do alcance', 'personagem fora de cena', 'regra do mundo'])); /* com as entidades do cânone (EN) entra também 'entidade fora de cena' */
   }, 120000);
   it('UC-D06 nenhum bloco tem "em o", "de o", "por o" ou "a o" antes de valor, e a contagem de blocos continua igual à soma dos movimentos', () => {
     for (const r of [...hist(U, 15), ...hist(null, 15, { fanfic: { origem: 'o Japão de hoje', universo: 'o mundo de Jujutsu Kaisen' } })]) expect(r.texto).not.toMatch(/(^|[^\p{L}])(em|de|por|a) (o|a|os|as) (mundo|Brasil|Japão|Marinha|Governo)/u);

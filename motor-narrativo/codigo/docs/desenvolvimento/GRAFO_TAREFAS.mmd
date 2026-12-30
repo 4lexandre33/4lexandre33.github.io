@@ -1096,6 +1096,31 @@ flowchart TD
   UC_F02["UC-F02<br/>O mesmo mecanismo em outras franquias da base"]:::ok
   UC_F03["UC-F03<br/>A/B e comparação de qualidade com e sem universo"]:::ok
   UC_F04["UC-F04<br/>Manual, relatório final e pilotos inalterados"]:::ok
+  EN_A01["EN-A01<br/>Análise: o que existe hoje para cada tipo de coi"]:::ok
+  EN_A02["EN-A02<br/>Tipos de entidade: personagem, lugar, objeto, ve"]:::ok
+  EN_B01["EN-B01<br/>Registro de entidades a partir da ficha (tipo, n"]:::ok
+  EN_B02["EN-B02<br/>Entidades em texto, uma por linha (para o site e"]:::ok
+  EN_B03["EN-B03<br/>Estado das entidades na história: lugar, dono, s"]:::ok
+  EN_B04["EN-B04<br/>Presença por tipo: pelo lugar, pelo dono, pelo l"]:::ok
+  EN_C01["EN-C01<br/>Classificador dos termos do glossário do cânone "]:::ok
+  EN_C02["EN-C02<br/>O universo traz as entidades do cânone com prese"]:::ok
+  EN_C03["EN-C03<br/>Variáveis de entidade na linguagem dos blocos, c"]:::ok
+  EN_D01["EN-D01<br/>Funções de objetos: descobrir, obter, usar, perd"]:::ok
+  EN_D02["EN-D02<br/>Funções de veículos: embarque, navegação, avaria"]:::ok
+  EN_D03["EN-D03<br/>Funções de criaturas e espécies: avistamento, at"]:::ok
+  EN_D04["EN-D04<br/>Funções de grupos e organizações: apresentação, "]:::ok
+  EN_D05["EN-D05<br/>Funções de entidades sobrenaturais: manifestação"]:::ok
+  EN_D06["EN-D06<br/>Funções de poderes e técnicas: aprender, demonst"]:::ok
+  EN_D07["EN-D07<br/>Funções do mundo vivo: tempestade, desastre, fes"]:::ok
+  EN_D08["EN-D08<br/>Pelo menos 1.000 blocos por função nova"]:::ok
+  EN_E01["EN-E01<br/>Relações das famílias novas: afinidade, correlaç"]:::ok
+  EN_E02["EN-E02<br/>Planejador com entidades: vinculação, efeitos, a"]:::ok
+  EN_E03["EN-E03<br/>Verificador e auditoria de entidades: presença e"]:::ok
+  EN_F01["EN-F01<br/>API, linha de comando, painel do site e document"]:::ok
+  EN_G01["EN-G01<br/>Teste em massa com entidades da ficha e do cânon"]:::ok
+  EN_G02["EN-G02<br/>Cobertura: todas as funções novas aparecem"]:::ok
+  EN_G03["EN-G03<br/>A/B e qualidade com e sem entidades"]:::ok
+  EN_G04["EN-G04<br/>Manual, relatório final e pilotos inalterados"]:::ok
   P00_A --> P00_B
   P00_A --> P00_C
   P00_C --> P00_D
@@ -4435,3 +4460,45 @@ flowchart TD
   UC_F01 --> UC_F03
   UC_F02 --> UC_F04
   UC_F03 --> UC_F04
+  EN_A01 --> EN_A02
+  EN_A02 --> EN_B01
+  EN_B01 --> EN_B02
+  EN_B01 --> EN_B03
+  EN_B03 --> EN_B04
+  EN_A02 --> EN_C01
+  EN_C01 --> EN_C02
+  EN_B04 --> EN_C02
+  EN_A02 --> EN_C03
+  EN_B03 --> EN_D01
+  EN_C03 --> EN_D01
+  EN_B03 --> EN_D02
+  EN_C03 --> EN_D02
+  EN_B03 --> EN_D03
+  EN_C03 --> EN_D03
+  EN_B03 --> EN_D04
+  EN_C03 --> EN_D04
+  EN_B03 --> EN_D05
+  EN_C03 --> EN_D05
+  EN_B03 --> EN_D06
+  EN_C03 --> EN_D06
+  EN_B03 --> EN_D07
+  EN_C03 --> EN_D07
+  EN_D01 --> EN_D08
+  EN_D02 --> EN_D08
+  EN_D03 --> EN_D08
+  EN_D04 --> EN_D08
+  EN_D05 --> EN_D08
+  EN_D06 --> EN_D08
+  EN_D07 --> EN_D08
+  EN_D08 --> EN_E01
+  EN_E01 --> EN_E02
+  EN_B04 --> EN_E02
+  EN_E02 --> EN_E03
+  EN_C02 --> EN_E03
+  EN_E03 --> EN_F01
+  EN_B02 --> EN_F01
+  EN_F01 --> EN_G01
+  EN_G01 --> EN_G02
+  EN_G01 --> EN_G03
+  EN_G02 --> EN_G04
+  EN_G03 --> EN_G04

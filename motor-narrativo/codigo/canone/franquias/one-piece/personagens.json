@@ -7,10 +7,12 @@
    "especie": "humano",
    "afiliacoes": [
     {
-     "org": "chapeu-de-palha"
+     "org": "chapeu-de-palha",
+     "desde": "ev-alvida"
     },
     {
-     "org": "grande-frota"
+     "org": "grande-frota",
+     "desde": "ev-dressrosa"
     }
    ],
    "poderes": [
@@ -64,7 +66,8 @@
    "especie": "humano",
    "afiliacoes": [
     {
-     "org": "chapeu-de-palha"
+     "org": "chapeu-de-palha",
+     "desde": "ev-zoro-entra"
     }
    ],
    "poderes": [
@@ -95,7 +98,8 @@
    "especie": "humano",
    "afiliacoes": [
     {
-     "org": "chapeu-de-palha"
+     "org": "chapeu-de-palha",
+     "desde": "ev-nami-entra"
     }
    ],
    "poderes": [
@@ -126,7 +130,8 @@
    "especie": "humano",
    "afiliacoes": [
     {
-     "org": "chapeu-de-palha"
+     "org": "chapeu-de-palha",
+     "desde": "ev-usopp-entra"
     }
    ],
    "poderes": [
@@ -157,7 +162,8 @@
    "especie": "humano",
    "afiliacoes": [
     {
-     "org": "chapeu-de-palha"
+     "org": "chapeu-de-palha",
+     "desde": "ev-baratie"
     }
    ],
    "poderes": [
@@ -192,7 +198,8 @@
    "especie": "rena-humana",
    "afiliacoes": [
     {
-     "org": "chapeu-de-palha"
+     "org": "chapeu-de-palha",
+     "desde": "ev-alabasta"
     }
    ],
    "poderes": [
@@ -223,7 +230,8 @@
    "especie": "humano",
    "afiliacoes": [
     {
-     "org": "chapeu-de-palha"
+     "org": "chapeu-de-palha",
+     "desde": "ev-robin-entra"
     }
    ],
    "poderes": [
@@ -254,7 +262,8 @@
    "especie": "ciborgue",
    "afiliacoes": [
     {
-     "org": "chapeu-de-palha"
+     "org": "chapeu-de-palha",
+     "desde": "ev-enies-lobby"
     }
    ],
    "poderes": [
@@ -281,7 +290,8 @@
    "especie": "esqueleto-vivo",
    "afiliacoes": [
     {
-     "org": "chapeu-de-palha"
+     "org": "chapeu-de-palha",
+     "desde": "ev-brook-entra"
     }
    ],
    "poderes": [

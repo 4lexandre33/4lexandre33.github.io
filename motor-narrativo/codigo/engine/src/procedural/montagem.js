@@ -10,6 +10,8 @@ import { POR_ID } from './catalogo.js';
 import { preencher } from '../blocos/variaveis.js';
 import { contrairPrep } from '../morfologia.js';
 import { NUCLEOS_UNIVERSO } from './nucleos-universo.js';
+import { DESDOBRAMENTO_ENTIDADES } from './movimentos-entidades.js';
+const DESDOBRAMENTO_TODO = { ...DESDOBRAMENTO, ...DESDOBRAMENTO_ENTIDADES }; /* EN: famílias 16 a 22 */
 import { contarPalavrasCorpo } from '../contagem.js';
 import { FAIXA_PADRAO } from '../blocos/esquema.js';
 
@@ -24,7 +26,7 @@ export function reservasDe(funcao, { tom = 'aventura', emocao = null, extra = nu
   const lista = (camada, chave, arr) => [...arr.map((texto, i) => ({ id: `${camada}:${chave}:${i}`, camada, texto })), ...mais(camada, chave)];
   return {
     ambiente: lista('ambiente', t, AMBIENTE[t]), nucleo: [...lista('nucleo', funcao, NUCLEOS[funcao] || []), ...(universo ? (NUCLEOS_UNIVERSO[funcao] || []).map((texto, i) => ({ id: `nucleo:${funcao}:u${i}`, camada: 'nucleo', texto, universo: true })) : [])],
-    desdobramento: lista('desdobramento', f.familia, DESDOBRAMENTO[f.familia]), interior: lista('interior', emo, INTERIOR[emo]), perfil: lista('perfil', 'p', PERFIL), detalhe: [...lista('detalhe', t, DETALHE[t]), ...lista('detalhe', 'comum', DETALHE_COMUM)], ponte: lista('ponte', sent, PONTE[sent]), fecho: lista('fecho', sent, FECHO[sent]),
+    desdobramento: lista('desdobramento', f.familia, DESDOBRAMENTO_TODO[f.familia]), interior: lista('interior', emo, INTERIOR[emo]), perfil: lista('perfil', 'p', PERFIL), detalhe: [...lista('detalhe', t, DETALHE[t]), ...lista('detalhe', 'comum', DETALHE_COMUM)], ponte: lista('ponte', sent, PONTE[sent]), fecho: lista('fecho', sent, FECHO[sent]),
   };
 }
 /**

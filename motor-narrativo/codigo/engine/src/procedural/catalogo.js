@@ -7,7 +7,10 @@
  *   A  o foco (protagonista)          P  a pessoa de quem o bloco fala (o planejador escolhe; sem escolha, é o foco)
  *   B  o oponente (antagonista vivo)  C  o companheiro (aliado ou mentor vivo)      O  outra pessoa viva qualquer
  * Os efeitos usam a mesma linguagem do motor de blocos (estado.js). Módulo só de dados.
+ * EN: as 60 funções de entidades (famílias 16 a 22) ficam em catalogo-entidades.js; POR_ID e FIOS juntam as duas listas,
+ * mas CATALOGO continua sendo só as 226 do documento.
  */
+import { CATALOGO_ENTIDADES, FIOS_ENTIDADES, FAMILIAS_ENTIDADES } from './catalogo-entidades.js';
 export const FAMILIAS_PROCEDURAIS = Object.freeze({
   1: 'estrutura', 2: 'mundo', 3: 'personagem', 4: 'objetivo', 5: 'acao', 6: 'desfecho', 7: 'interior', 8: 'relacoes',
   9: 'informacao', 10: 'antagonismo', 11: 'viradas', 12: 'ritmo', 13: 'cotidiano', 14: 'fanfic', 15: 'tema',
@@ -33,6 +36,7 @@ export const FIOS = Object.freeze({
   treino: { pagam: ['prova', 'competicao', 'duelo', 'luta'], obrigatorio: false },
   rivalidade: { pagam: ['duelo', 'competicao', 'alianca'], obrigatorio: false },
   chamado: { pagam: ['objetivo', 'recusa'], obrigatorio: false },
+  ...FIOS_ENTIDADES,
 });
 const f = (id, familia, papeis, emocao, tensao, o = {}) => Object.freeze({ id, familia, nomeFamilia: FAMILIAS_PROCEDURAIS[familia], papeis, emocao, tensao, escala: o.escala || (familia === 11 ? 'arco' : 'bloco'), efeitos: o.ef || [], condicoes: o.cond || [], abre: o.abre || null, fecha: o.fecha || [], exigeFio: !!o.exigeFio, vezes: o.vezes ?? null, fanfic: !!o.fanfic, inicio: !!o.inicio, fim: !!o.fim, motor: !!o.motor, tons: o.tons || null });
 const AF = (a, b, d) => ({ rel: [a, b, d] });
@@ -279,4 +283,7 @@ export const CATALOGO = Object.freeze([
   f('licao', 15, '', 'esperanca', -1, { vezes: 1, fecha: ['tema', 'promessa'] }),
   f('perguntaAberta', 15, '', 'neutra', 0, { vezes: 1, fim: true }),
 ]);
-export const POR_ID = Object.freeze(Object.fromEntries(CATALOGO.map((x) => [x.id, x])));
+/** EN: todas as funções (as 226 do documento e as 60 de entidades), e as 22 famílias. */
+export const CATALOGO_TOTAL = Object.freeze([...CATALOGO, ...CATALOGO_ENTIDADES]);
+export const FAMILIAS_TODAS = Object.freeze({ ...FAMILIAS_PROCEDURAIS, ...FAMILIAS_ENTIDADES });
+export const POR_ID = Object.freeze(Object.fromEntries(CATALOGO_TOTAL.map((x) => [x.id, x])));

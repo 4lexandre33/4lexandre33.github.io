@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Motor narrativo — funções do narrador
 // @namespace    motor-narrativo
-// @version      5.100.0
+// @version      5.101.0
 // @description  Marca, frase a frase, as 8 funções do narrador (representar, expor, enunciar, descrever, interiorizar, estruturar, focalizar, avaliar) e mostra onde o foco muda, se mantém ou alterna.
 // @match        https://archiveofourown.org/*
 // @match        https://www.spiritfanfics.com/*
@@ -174,27 +174,27 @@
     for (const t2 of ["presente", "perfeito", "imperfeito", "mais-que-perfeito", "futuro do pretérito", "subjuntivo presente", "subjuntivo imperfeito", "gerúndio", "particípio"]) {
       const ps = ["gerúndio", "particípio"].includes(t2) ? [null] : [2, 5, 0, 3, 1];
       for (const p of ps) {
-        const f2 = formaSimples(lema, t2, p ?? 2);
-        if (f2 && !INDICE.has(f2)) INDICE.set(f2, { lema, tempo: t2, pessoa: p });
+        const f3 = formaSimples(lema, t2, p ?? 2);
+        if (f3 && !INDICE.has(f3)) INDICE.set(f3, { lema, tempo: t2, pessoa: p });
       }
     }
     if (!INDICE.has(lema)) INDICE.set(lema, { lema, tempo: "infinitivo", pessoa: null });
   }
   for (const l of Object.keys(IRR)) indexar(l);
   function lematizar(forma2) {
-    const f2 = String(forma2 || "").toLowerCase();
-    if (CACHE_LEMA.has(f2)) return CACHE_LEMA.get(f2);
-    let r = INDICE?.get(f2) || null;
+    const f3 = String(forma2 || "").toLowerCase();
+    if (CACHE_LEMA.has(f3)) return CACHE_LEMA.get(f3);
+    let r = INDICE?.get(f3) || null;
     if (!r) {
       const tenta2 = [[/(ou)$/, "ar", "perfeito", 2], [/(aram)$/, "ar", "perfeito", 5], [/(ava)$/, "ar", "imperfeito", 2], [/(avam)$/, "ar", "imperfeito", 5], [/(eu)$/, "er", "perfeito", 2], [/(iu)$/, "ir", "perfeito", 2], [/(eram)$/, "er", "perfeito", 5], [/(iram)$/, "ir", "perfeito", 5], [/(ando)$/, "ar", "gerúndio", null], [/(endo)$/, "er", "gerúndio", null], [/(indo)$/, "ir", "gerúndio", null]];
-      for (const [re2, c2, t2, p] of tenta2) if (re2.test(f2) && f2.length > 4) {
-        let rz = f2.replace(re2, "");
+      for (const [re2, c2, t2, p] of tenta2) if (re2.test(f3) && f3.length > 4) {
+        let rz = f3.replace(re2, "");
         if (c2 === "ar") rz = rz.replace(/qu$/, "c").replace(/gu$/, "g");
         r = { lema: rz + c2, tempo: t2, pessoa: p, adivinhado: true };
         break;
       }
     }
-    CACHE_LEMA.set(f2, r);
+    CACHE_LEMA.set(f3, r);
     return r;
   }
 
@@ -582,8 +582,8 @@ gelado/gelada|met ped agua
 `;
   var ADJETIVOS = ADJ_TXT.trim().split("\n").map((l) => {
     const [formas2, cl] = l.split("|");
-    const [m, f2] = formas2.split("/");
-    return { m, f: f2 || m, cl: cl.split(" ") };
+    const [m, f3] = formas2.split("/");
+    return { m, f: f3 || m, cl: cl.split(" ") };
   });
   var VERBOS_TXT = `
 pegar||peq
@@ -747,10 +747,10 @@ pousar|pardal libélula corvo vespa
     GEN_ADJ.set(a.f, "f");
   }
   for (const par of "vazio/vazia fraco/fraca quieto/quieta cheio/cheia aberto/aberta fechado/fechada escuro/escura frio/fria molhado/molhada seco/seca velho/velha novo/nova pesado/pesada silencioso/silenciosa calmo/calma sujo/suja limpo/limpa cansado/cansada sozinho/sozinha parado/parada apagado/apagada aceso/acesa quente/quente branco/branca preto/preta vermelho/vermelha amarelo/amarela cinzento/cinzenta torto/torta úmido/úmida largo/larga estreito/estreita baixo/baixa alto/alta pequeno/pequena tranquilo/tranquila assustado/assustada preocupado/preocupada ferido/ferida morto/morta vivo/viva".split(" ")) {
-    const [m, f2] = par.split("/");
-    if (m !== f2) {
+    const [m, f3] = par.split("/");
+    if (m !== f3) {
       GEN_ADJ.set(m, "m");
-      GEN_ADJ.set(f2, "f");
+      GEN_ADJ.set(f3, "f");
     }
   }
   var GEN_NOME = /* @__PURE__ */ new Map();
@@ -766,7 +766,7 @@ pousar|pardal libélula corvo vespa
   // engine/src/qualidade.js
   var VAZIAS = new Set("a o as os um uma uns umas de da do das dos em na no nas nos por pela pelo pelas pelos para pra com sem sob sobre entre até e ou mas que se como quando onde porque pois já não nem mais menos muito pouco tão também só ainda então lá ali aqui aí ele ela eles elas eu tu você vocês nós me te lhe lhes nos vos seu sua seus suas meu minha meus minhas teu tua dele dela deles delas isso isto aquilo esse essa este esta aquele aquela era foi ser estar estava está tinha ter há havia é são ao aos à às num numa".split(" "));
   function frasesDe(texto) {
-    return String(texto).replace(/\r/g, "").split(/(?<=[.!?…])\s+(?![—–]\s*\p{Ll})|\n+/u).map((f2) => f2.replace(/^[\s—–-]+/, "").trim()).filter((f2) => /\p{L}/u.test(f2));
+    return String(texto).replace(/\r/g, "").split(/(?<=[.!?…])\s+(?![—–]\s*\p{Ll})|\n+/u).map((f3) => f3.replace(/^[\s—–-]+/, "").trim()).filter((f3) => /\p{L}/u.test(f3));
   }
 
   // engine/src/intencoes.js
@@ -788,12 +788,12 @@ pousar|pardal libélula corvo vespa
     const nomesRe = nomes.length ? new RegExp(`(?<![\\p{L}])(${nomes.map((n2) => n2.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|")})(?![\\p{L}])`, "u") : /(?<=\s|^)(\p{Lu}\p{Ll}{2,})(?![\p{L}])/u;
     const abertos = [], todos = [];
     let ultimoDono = null;
-    fs.forEach((f2, i) => {
-      const dn = f2.match(nomesRe);
+    fs.forEach((f3, i) => {
+      const dn = f3.match(nomesRe);
       if (dn) ultimoDono = dn[1];
       for (const [re2, estado2] of DESFECHOS) {
-        if (!re2.test(f2)) continue;
-        const k = chaves(f2);
+        if (!re2.test(f3)) continue;
+        const k = chaves(f3);
         let alvo = null;
         for (let j = abertos.length - 1; j >= 0 && !alvo; j--) {
           const a = abertos[j];
@@ -806,22 +806,22 @@ pousar|pardal libélula corvo vespa
         }
         if (alvo) {
           alvo.estado = estado2;
-          alvo.desfecho = { frase: i, texto: f2 };
+          alvo.desfecho = { frase: i, texto: f3 };
           if (!["suspenso"].includes(estado2)) abertos.splice(abertos.indexOf(alvo), 1);
         }
         break;
       }
       INTENCAO.lastIndex = 0;
       let m;
-      while (m = INTENCAO.exec(f2)) {
-        const dono2 = (f2.slice(0, m.index).match(nomesRe) || [])[1] || ultimoDono;
+      while (m = INTENCAO.exec(f3)) {
+        const dono2 = (f3.slice(0, m.index).match(nomesRe) || [])[1] || ultimoDono;
         const objeto = (m[2] + m[3]).split(/\s[—–]\s/)[0].replace(/[,;:]\s*$/, "").trim();
-        const it = { frase: i, dono: dono2, marca: m[1], objeto, chaves: chaves(objeto), estado: "aberto", texto: f2 };
+        const it = { frase: i, dono: dono2, marca: m[1], objeto, chaves: chaves(objeto), estado: "aberto", texto: f3 };
         if (!it.chaves.length) continue;
         todos.push(it);
         abertos.push(it);
       }
-      const kk = chaves(f2);
+      const kk = chaves(f3);
       for (const a of abertos) if (a.frase < i && a.chaves.some((x) => kk.includes(x))) a.ultimaMencao = i;
     });
     const n = fs.length;
@@ -863,8 +863,8 @@ pousar|pardal libélula corvo vespa
     ["arregalou os olhos|ficou de boca aberta|piscou duas vezes", "surpresa"],
     ["torceu o nariz|fez careta de nojo", "aversao"]
   ];
-  var MOSTRADAS_RX = MOSTRADAS.map(([s, f2]) => [R(s), f2]);
-  var FAM_RX = Object.entries(FAMILIAS).map(([f2, d2]) => [f2, R(d2.nomes), d2.v]);
+  var MOSTRADAS_RX = MOSTRADAS.map(([s, f3]) => [R(s), f3]);
+  var FAM_RX = Object.entries(FAMILIAS).map(([f3, d2]) => [f3, R(d2.nomes), d2.v]);
   var NEGA = /(^|[^\p{L}])(não|nem|sem|nunca|jamais|nenhum\p{L}*)(\s+\p{L}+){0,3}\s*$/iu;
   var FINGE = /(fingiu|fingia|disfarç\p{L}*|escondeu o que|tentou não demonstrar|por fora|como se não|engoliu a)/iu;
   var INTENSO = /(muito|imens\p{L}*|profund\p{L}*|enorme|terrível|violent\p{L}*|tomad[oa] de|cheio de|cheia de)/iu;
@@ -911,26 +911,26 @@ pousar|pardal libélula corvo vespa
     const canon = /* @__PURE__ */ new Map();
     for (const n of nomes) {
       const fs = String(n).split("|").filter(Boolean);
-      for (const f2 of fs) canon.set(f2.toLowerCase(), fs[0]);
+      for (const f3 of fs) canon.set(f3.toLowerCase(), fs[0]);
     }
     const NOME_RX = canon.size ? new RegExp(`(^|[^\\p{L}])(${[...canon.keys()].sort((a, b) => b.length - a.length).map((x) => x.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|")})(?![\\p{L}])`, "giu") : null;
     const frases = separar(texto);
     let trecho = 0, nesteTrecho = 0, ultimoSujeito = null;
     const sujeito = [];
     const ocorrencias = [], motivos = {}, gatilhos = [], oposicao = [], obstaculos = [], necessidade = [];
-    frases.forEach((f2, i) => {
-      if (/^Cap[íi]tulo\b/i.test(f2) || nesteTrecho >= 40) {
+    frases.forEach((f3, i) => {
+      if (/^Cap[íi]tulo\b/i.test(f3) || nesteTrecho >= 40) {
         trecho++;
         nesteTrecho = 0;
       }
       nesteTrecho++;
-      const nomesF = NOME_RX ? [...f2.matchAll(NOME_RX)].map((m) => canon.get(m[2].toLowerCase())) : [];
+      const nomesF = NOME_RX ? [...f3.matchAll(NOME_RX)].map((m) => canon.get(m[2].toLowerCase())) : [];
       if (nomesF.length) ultimoSujeito = nomesF[0];
       sujeito[i] = ultimoSujeito;
       const quemDe = (pos) => {
         if (!NOME_RX) return ultimoSujeito;
         let melhor = null, d2 = 1e9;
-        for (const m of f2.matchAll(NOME_RX)) {
+        for (const m of f3.matchAll(NOME_RX)) {
           const dd = Math.abs(m.index - pos);
           if (dd < d2) {
             d2 = dd;
@@ -940,45 +940,45 @@ pousar|pardal libélula corvo vespa
         return melhor || ultimoSujeito;
       };
       const achou = (familia, pos, sinal2, trechoTxt) => {
-        const antes = f2.slice(Math.max(0, pos - 30), pos);
+        const antes = f3.slice(Math.max(0, pos - 30), pos);
         const negada = NEGA.test(antes);
-        const escondida = FINGE.test(f2);
-        const intensidade = INTENSO.test(f2.slice(Math.max(0, pos - 25), pos + 25)) ? 3 : FRACO.test(f2.slice(Math.max(0, pos - 25), pos + 25)) ? 1 : 2;
-        const cm = f2.match(CAUSA);
+        const escondida = FINGE.test(f3);
+        const intensidade = INTENSO.test(f3.slice(Math.max(0, pos - 25), pos + 25)) ? 3 : FRACO.test(f3.slice(Math.max(0, pos - 25), pos + 25)) ? 1 : 2;
+        const cm = f3.match(CAUSA);
         const v2 = FAMILIAS[familia]?.v ?? 0;
-        ocorrencias.push({ frase: i, trecho, quem: quemDe(pos), familia, sinal: sinal2, negada, escondida, intensidade, valencia: negada ? 0 : v2, causa: cm ? cm[2].trim() : null, texto: trechoTxt, contexto: f2.length > 160 ? f2.slice(0, 157) + "…" : f2 });
+        ocorrencias.push({ frase: i, trecho, quem: quemDe(pos), familia, sinal: sinal2, negada, escondida, intensidade, valencia: negada ? 0 : v2, causa: cm ? cm[2].trim() : null, texto: trechoTxt, contexto: f3.length > 160 ? f3.slice(0, 157) + "…" : f3 });
       };
-      for (const [fam2, rx] of FAM_RX) for (const m of f2.matchAll(rx)) achou(fam2, m.index, "nomeada", m[2]);
-      for (const [rx, fam2] of MOSTRADAS_RX) for (const m of f2.matchAll(rx)) achou(fam2, m.index, "mostrada", m[2]);
+      for (const [fam2, rx] of FAM_RX) for (const m of f3.matchAll(rx)) achou(fam2, m.index, "nomeada", m[2]);
+      for (const [rx, fam2] of MOSTRADAS_RX) for (const m of f3.matchAll(rx)) achou(fam2, m.index, "mostrada", m[2]);
       for (const [k, rx] of MOTIVOS_RX) {
         rx.lastIndex = 0;
-        if (rx.test(f2)) {
+        if (rx.test(f3)) {
           (motivos[k] || (motivos[k] = [])).push(i);
         }
       }
       for (const [k, rx] of GATILHO_RX) {
         rx.lastIndex = 0;
-        if (rx.test(f2)) gatilhos.push({ frase: i, tipo: k, origem: k === "acaso" ? "acaso" : "externo", contexto: f2.slice(0, 140) });
+        if (rx.test(f3)) gatilhos.push({ frase: i, tipo: k, origem: k === "acaso" ? "acaso" : "externo", contexto: f3.slice(0, 140) });
       }
       OPOSICAO_RX.lastIndex = 0;
-      if (OPOSICAO_RX.test(f2)) oposicao.push({ frase: i, quem: nomesF[0] || null, contexto: f2.slice(0, 140) });
+      if (OPOSICAO_RX.test(f3)) oposicao.push({ frase: i, quem: nomesF[0] || null, contexto: f3.slice(0, 140) });
       for (const [k, rx] of OBSTACULO_RX) {
         rx.lastIndex = 0;
-        if (rx.test(f2)) obstaculos.push({ frase: i, classe: k, contexto: f2.slice(0, 140) });
+        if (rx.test(f3)) obstaculos.push({ frase: i, classe: k, contexto: f3.slice(0, 140) });
       }
       NECESSIDADE_RX.lastIndex = 0;
-      if (NECESSIDADE_RX.test(f2)) necessidade.push({ frase: i, quem: nomesF[0] || ultimoSujeito, contexto: f2.slice(0, 160) });
+      if (NECESSIDADE_RX.test(f3)) necessidade.push({ frase: i, quem: nomesF[0] || ultimoSujeito, contexto: f3.slice(0, 160) });
     });
     const INF = [[R("não conseguiu|falhou|fracassou|em vão|perdeu a chance|deu tudo errado"), "decepcao", -1], [R("conseguiu|finalmente|deu certo|venceu|alcançou")]];
-    frases.forEach((f2, i) => {
+    frases.forEach((f3, i) => {
       for (const [rx, fam2] of INF) {
         if (!fam2) continue;
         rx.lastIndex = 0;
-        if (rx.test(f2) && !ocorrencias.some((o) => Math.abs(o.frase - i) <= 2)) ocorrencias.push({ frase: i, trecho: null, quem: sujeito[i] || null, familia: fam2, sinal: "inferida", negada: false, escondida: false, intensidade: 1, valencia: FAMILIAS[fam2].v, causa: f2.slice(0, 80), texto: "", contexto: f2.slice(0, 140) });
+        if (rx.test(f3) && !ocorrencias.some((o) => Math.abs(o.frase - i) <= 2)) ocorrencias.push({ frase: i, trecho: null, quem: sujeito[i] || null, familia: fam2, sinal: "inferida", negada: false, escondida: false, intensidade: 1, valencia: FAMILIAS[fam2].v, causa: f3.slice(0, 80), texto: "", contexto: f3.slice(0, 140) });
       }
       const rxOk = INF[1][0];
       rxOk.lastIndex = 0;
-      if (rxOk.test(f2) && !/não conseguiu|não deu certo|entendeu finalmente|finalmente entend/i.test(f2) && !ocorrencias.some((o) => Math.abs(o.frase - i) <= 2)) ocorrencias.push({ frase: i, trecho: null, quem: sujeito[i] || null, familia: "alegria", sinal: "inferida", negada: false, escondida: false, intensidade: 1, valencia: 1, causa: f2.slice(0, 80), texto: "", contexto: f2.slice(0, 140) });
+      if (rxOk.test(f3) && !/não conseguiu|não deu certo|entendeu finalmente|finalmente entend/i.test(f3) && !ocorrencias.some((o) => Math.abs(o.frase - i) <= 2)) ocorrencias.push({ frase: i, trecho: null, quem: sujeito[i] || null, familia: "alegria", sinal: "inferida", negada: false, escondida: false, intensidade: 1, valencia: 1, causa: f3.slice(0, 80), texto: "", contexto: f3.slice(0, 140) });
     });
     ocorrencias.sort((a, b) => a.frase - b.frase);
     const porPersonagem = {};
@@ -1033,7 +1033,7 @@ pousar|pardal libélula corvo vespa
     "focalizar",
     "avaliar"
   ]);
-  var VERSAO = "5.100.0";
+  var VERSAO = "5.101.0";
   var LIMIAR_PADRAO = 0.35;
   function funcaoVazia() {
     return { score: 0, ativo: false, pistas: [] };
@@ -1351,22 +1351,22 @@ pousar|pardal libélula corvo vespa
     for (const entrada of nomesDoUsuario) {
       const formas2 = String(entrada).split("|").map((s) => s.trim()).filter(Boolean);
       if (!formas2.length) continue;
-      for (const f2 of formas2) canonico.set(f2.toLowerCase(), formas2[0]);
+      for (const f3 of formas2) canonico.set(f3.toLowerCase(), formas2[0]);
     }
     const total = /* @__PURE__ */ new Map();
     const foraDoInicio = /* @__PURE__ */ new Set();
-    for (const f2 of frases) {
-      if (f2.tipo === "quebra") continue;
-      if (f2.tipo === "titulo") {
+    for (const f3 of frases) {
+      if (f3.tipo === "quebra") continue;
+      if (f3.tipo === "titulo") {
         for (const re2 of POV_CABECALHO) {
-          const m = f2.texto.match(re2);
+          const m = f3.texto.match(re2);
           if (m) {
             for (const w of m[1].split(/\s+/)) if (!canonico.has(w.toLowerCase())) canonico.set(w.toLowerCase(), m[1].split(/\s+/)[0]);
           }
         }
         continue;
       }
-      const ws = palavras(f2.texto);
+      const ws = palavras(f3.texto);
       ws.forEach((w, i) => {
         if (!/^[A-ZÀ-Ý][a-zà-ÿ]/.test(w)) return;
         if (STOPWORDS_NOMES.has(w)) return;
@@ -1698,17 +1698,17 @@ pousar|pardal libélula corvo vespa
       const r = reg(formas2[0]);
       r.dado = true;
       r.pessoa += 10;
-      for (const f2 of formas2) {
-        ligar(f2, formas2[0]);
-        for (const p of f2.split(/\s+/)) if (p.length > 2 && /^\p{Lu}/u.test(p)) ligar(p, formas2[0]);
+      for (const f3 of formas2) {
+        ligar(f3, formas2[0]);
+        for (const p of f3.split(/\s+/)) if (p.length > 2 && /^\p{Lu}/u.test(p)) ligar(p, formas2[0]);
       }
     }
     const canon = (w) => apelido.get(w.toLowerCase()) || null;
-    frases.forEach((f2, iFrase) => {
-      if (f2.tipo === "quebra") return;
-      if (f2.tipo === "titulo") {
+    frases.forEach((f3, iFrase) => {
+      if (f3.tipo === "quebra") return;
+      if (f3.tipo === "titulo") {
         for (const re2 of POV_CABECALHO) {
-          const m = f2.texto.match(re2);
+          const m = f3.texto.match(re2);
           if (m) {
             const nome = canon(m[1]) || m[1].split(/\s+/)[0];
             const r = reg(nome);
@@ -1720,7 +1720,7 @@ pousar|pardal libélula corvo vespa
         }
         return;
       }
-      const ws = palavrasCom(f2.texto);
+      const ws = palavrasCom(f3.texto);
       for (let i = 0; i < ws.length; i++) {
         let w = ws[i];
         let suf = null;
@@ -1772,7 +1772,7 @@ pousar|pardal libélula corvo vespa
           r.pessoa += 1;
           r.sujeito++;
         }
-        if (f2.tipo === "dialogo" && (/^[,!?]/.test(f2.texto.slice(f2.texto.indexOf(w) + w.length).trim()) || /,\s*$/.test(f2.texto.slice(0, f2.texto.indexOf(w))))) r.pessoa += 1.5;
+        if (f3.tipo === "dialogo" && (/^[,!?]/.test(f3.texto.slice(f3.texto.indexOf(w) + w.length).trim()) || /,\s*$/.test(f3.texto.slice(0, f3.texto.indexOf(w))))) r.pessoa += 1.5;
         if (PREP_LUGAR.has(ant)) r.lugar += 2;
         if (NOME_LUGAR.has(ant) || ant === "de" && NOME_LUGAR.has(ant2)) r.lugar += 3;
         if (ant === "a" || ant === "da" || ant === "na" || ant === "pela") r.g.f += 1;
@@ -1811,7 +1811,7 @@ pousar|pardal libélula corvo vespa
       }
     });
     const minusculas = /* @__PURE__ */ new Set();
-    for (const f2 of frases) for (const w of String(f2.texto || "").match(/(?<![\p{L}])\p{Ll}[\p{L}-]*/gu) || []) minusculas.add(w);
+    for (const f3 of frases) for (const w of String(f3.texto || "").match(/(?<![\p{L}])\p{Ll}[\p{L}-]*/gu) || []) minusculas.add(w);
     const lista5 = [];
     for (const r of C2.values()) {
       if (!r.dado && !r.meio && !r.nome.includes(" ") && minusculas.has(r.nome.toLowerCase())) continue;
@@ -1909,7 +1909,7 @@ pousar|pardal libélula corvo vespa
     else {
       const m = l.match(/^(.*)(ar|er|ir|or)$/);
       if (!m) out = [l];
-      else if (m[2] === "or") out = IRREGULARES["pôr"].split(" ").map((f2) => m[1].slice(0, -1) + f2.replace("pôr", "por"));
+      else if (m[2] === "or") out = IRREGULARES["pôr"].split(" ").map((f3) => m[1].slice(0, -1) + f3.replace("pôr", "por"));
       else {
         const [, raiz3, t2] = m;
         out = SUFIXOS[t2].map((s) => raiz3 + s);
@@ -2103,7 +2103,7 @@ pousar|pardal libélula corvo vespa
   function irregulares() {
     if (IRREG) return IRREG;
     IRREG = /* @__PURE__ */ new Map();
-    for (const [lema, s] of Object.entries(IRREGULARES)) for (const f2 of s.split(" ")) if (!IRREG.has(f2)) IRREG.set(f2, lema);
+    for (const [lema, s] of Object.entries(IRREGULARES)) for (const f3 of s.split(" ")) if (!IRREG.has(f3)) IRREG.set(f3, lema);
     return IRREG;
   }
   var VERB = [];
@@ -2339,14 +2339,14 @@ pousar|pardal libélula corvo vespa
   var IRREG_POS14 = IRREG_POS.filter((_, j) => j !== 3);
   var posDe = (lista5) => lista5.length === 15 ? IRREG_POS : lista5.length === 14 ? IRREG_POS14 : null;
   function tempoEPessoa(forma2, lema) {
-    const f2 = String(forma2).toLowerCase().replace(/-.*$/, "");
-    if (f2 === lema) return { tempo: "infinitivo", pessoa: null };
+    const f3 = String(forma2).toLowerCase().replace(/-.*$/, "");
+    if (f3 === lema) return { tempo: "infinitivo", pessoa: null };
     const irr = IRREGULARES[lema];
     if (irr) {
       const lista5 = irr.split(" ");
       const POS = posDe(lista5);
       if (POS) {
-        const ks = lista5.map((x, j) => x === f2 ? j : -1).filter((j) => j >= 0 && POS[j]);
+        const ks = lista5.map((x, j) => x === f3 ? j : -1).filter((j) => j >= 0 && POS[j]);
         const k = ks.find((j) => POS[j][1] === 2) ?? ks[0] ?? -1;
         if (k >= 0) {
           const [tempo, i] = POS[k];
@@ -2363,11 +2363,11 @@ pousar|pardal libélula corvo vespa
       const ordem = lista5.length === 6 ? [2, 5, 0, 3, 1, 4] : [0];
       for (const i of ordem) {
         const suf = lista5[i];
-        if (!f2.endsWith(suf)) continue;
-        if (raizes(f2.slice(0, f2.length - suf.length)).includes(raiz3)) return { tempo, pessoa: lista5.length === 6 ? lista5[0] === lista5[2] && i === 2 ? "1ª ou 3ª do singular" : PESSOAS[i] : null, i };
+        if (!f3.endsWith(suf)) continue;
+        if (raizes(f3.slice(0, f3.length - suf.length)).includes(raiz3)) return { tempo, pessoa: lista5.length === 6 ? lista5[0] === lista5[2] && i === 2 ? "1ª ou 3ª do singular" : PESSOAS[i] : null, i };
       }
     }
-    if (/(ada|ados|adas|ida|idos|idas)$/.test(f2)) return { tempo: "particípio", pessoa: null };
+    if (/(ada|ados|adas|ida|idos|idas)$/.test(f3)) return { tempo: "particípio", pessoa: null };
     return null;
   }
   function conjugar2(lema, tempo, i = 2) {
@@ -2583,7 +2583,7 @@ pousar|pardal libélula corvo vespa
     return w;
   }
   var PAR_GENERO = { o: "a", os: "as", um: "uma", uns: "umas", do: "da", dos: "das", no: "na", nos: "nas", pelo: "pela", pelos: "pelas", ao: "à", aos: "às", este: "esta", estes: "estas", esse: "essa", esses: "essas", aquele: "aquela", aqueles: "aquelas", seu: "sua", seus: "suas", meu: "minha", meus: "minhas", teu: "tua", teus: "tuas", nosso: "nossa", nossos: "nossas", dele: "dele", num: "numa", dum: "duma" };
-  var GENERO_INV = Object.fromEntries(Object.entries(PAR_GENERO).flatMap(([m, f2]) => [[m, f2], [f2, m]]));
+  var GENERO_INV = Object.fromEntries(Object.entries(PAR_GENERO).flatMap(([m, f3]) => [[m, f3], [f3, m]]));
   function generoDe(palavra) {
     const a = analisarPalavra(palavra);
     if (!a) return null;
@@ -3497,7 +3497,7 @@ pousar|pardal libélula corvo vespa
       const peso = e.peso ?? 1;
       for (const v2 of lista(e.v)) {
         nTermos++;
-        for (const f2 of formas(v2)) add2(palavras3, f2, { chave: chave2, peso, termo: v2, verbo: true });
+        for (const f3 of formas(v2)) add2(palavras3, f3, { chave: chave2, peso, termo: v2, verbo: true });
       }
       for (const p of lista(e.p)) {
         nTermos++;
@@ -3508,7 +3508,7 @@ pousar|pardal libélula corvo vespa
         const specs = l.trim().split(/\s+/).map(especificar);
         const item = { chave: chave2, peso: Math.max(1, peso) * 1.2, specs, termo: l };
         if (specs[0].qualquer) locucoesAbertas.push(item);
-        else for (const f2 of specs[0].set) add2(locucoes, f2, item);
+        else for (const f3 of specs[0].set) add2(locucoes, f3, item);
       }
     }
     indice = { palavras: palavras3, locucoes, locucoesAbertas, nTermos, nFormas: palavras3.size };
@@ -3649,9 +3649,9 @@ pousar|pardal libélula corvo vespa
     for (const [sem, s] of Object.entries(ADVERBIOS)) for (const w of lista2(s)) if (!adv.has(w)) adv.set(w, sem);
     const verbo = /* @__PURE__ */ new Map();
     for (const [ch, e] of Object.entries(BIBLIOTECA)) {
-      for (const v2 of lista2(e.v)) for (const f2 of formas(v2)) if (!verbo.has(f2)) verbo.set(f2, SEM_VERBO[ch] || ch.split(".")[1]);
+      for (const v2 of lista2(e.v)) for (const f3 of formas(v2)) if (!verbo.has(f3)) verbo.set(f3, SEM_VERBO[ch] || ch.split(".")[1]);
     }
-    for (const v2 of COMUNS) for (const f2 of formas(v2)) if (!verbo.has(f2)) verbo.set(f2, "ação");
+    for (const v2 of COMUNS) for (const f3 of formas(v2)) if (!verbo.has(f3)) verbo.set(f3, "ação");
     const adj = /* @__PURE__ */ new Map();
     const addAdj = (s, sem) => {
       for (const w of lista2(s)) if (!adj.has(w)) adj.set(w, sem);
@@ -3668,11 +3668,11 @@ pousar|pardal libélula corvo vespa
       for (const [sub2, s] of Object.entries(c2.subtipos)) {
         for (const p of lista2(s.p)) {
           if (p.includes("_")) continue;
-          for (const f2 of [p, ...plural2(p)]) if (!subst.has(f2)) subst.set(f2, `${cat}.${sub2}`);
+          for (const f3 of [p, ...plural2(p)]) if (!subst.has(f3)) subst.set(f3, `${cat}.${sub2}`);
         }
       }
     }
-    for (const p of lista2(PESSOAS_COMUNS)) for (const f2 of [p, ...plural2(p)]) if (!subst.has(f2)) subst.set(f2, "personagem.sem_nome");
+    for (const p of lista2(PESSOAS_COMUNS)) for (const f3 of [p, ...plural2(p)]) if (!subst.has(f3)) subst.set(f3, "personagem.sem_nome");
     for (const p of lista2(COLETIVOS)) if (!subst.has(p)) subst.set(p, "personagem.coletivo");
     IDX = { fech, adv, verbo, adj, subst };
     return IDX;
@@ -3783,7 +3783,7 @@ pousar|pardal libélula corvo vespa
             if (!multi.has(toks[0])) multi.set(toks[0], []);
             multi.get(toks[0]).push({ toks, cat, sub: sub2, lema: toks.join(" ") });
           } else {
-            for (const f2 of [p, ...plural2(p)]) if (!um.has(f2)) um.set(f2, { cat, sub: sub2, lema: p });
+            for (const f3 of [p, ...plural2(p)]) if (!um.has(f3)) um.set(f3, { cat, sub: sub2, lema: p });
           }
         }
       }
@@ -3791,7 +3791,7 @@ pousar|pardal libélula corvo vespa
     const pessoas = /* @__PURE__ */ new Set();
     for (const p of lista3(PESSOAS_COMUNS)) {
       pessoas.add(p);
-      for (const f2 of plural2(p)) pessoas.add(f2);
+      for (const f3 of plural2(p)) pessoas.add(f3);
     }
     const coletivos = new Set(lista3(COLETIVOS));
     IDX2 = { um, multi, pessoas, coletivos };
@@ -3818,12 +3818,12 @@ pousar|pardal libélula corvo vespa
       nomeados.set(p.nome.toLowerCase(), p);
       for (const a of p.apelidos) nomeados.set(a.toLowerCase(), p);
     }
-    frases.forEach((f2, iF) => {
+    frases.forEach((f3, iF) => {
       const ms = [];
       mencoesPorFrase.push(ms);
-      if (f2.tipo === "quebra") return;
-      const toks = tokensComPos(f2.texto);
-      const anat = anatomia(f2.texto, ident.mapa);
+      if (f3.tipo === "quebra") return;
+      const toks = tokensComPos(f3.texto);
+      const anat = anatomia(f3.texto, ident.mapa);
       const adjDe = (k) => {
         const out = [];
         for (const d2 of [k + 1, k + 2, k - 1]) {
@@ -3836,9 +3836,9 @@ pousar|pardal libélula corvo vespa
         const fi = ficha(cat, sub2, nome);
         fi.mencoes++;
         if (fi.frases[fi.frases.length - 1] !== iF) fi.frases.push(iF);
-        fi.formas.add(f2.texto.slice(toks[k].ini, toks[k + len - 1].fim));
+        fi.formas.add(f3.texto.slice(toks[k].ini, toks[k + len - 1].fim));
         for (const a of adjDe(k + len - 1)) fi.atributos.set(a, (fi.atributos.get(a) || 0) + 1);
-        ms.push({ id: fi.id, nome, categoria: cat, subtipo: sub2, ini: f2.inicio + toks[k].ini, fim: f2.inicio + toks[k + len - 1].fim });
+        ms.push({ id: fi.id, nome, categoria: cat, subtipo: sub2, ini: f3.inicio + toks[k].ini, fim: f3.inicio + toks[k + len - 1].fim });
       };
       for (let k = 0; k < toks.length; k++) {
         const { t: t2, w } = toks[k];
@@ -3860,7 +3860,7 @@ pousar|pardal libélula corvo vespa
           k += len - 1;
           continue;
         }
-        const aposto = toks[k - 2] && nomeados.has(toks[k - 2].w) && /,\s*$/.test(f2.texto.slice(toks[k - 2].fim, toks[k - 1].ini + 0) + ",") && f2.texto.slice(toks[k - 2].fim, toks[k - 1].ini).includes(",");
+        const aposto = toks[k - 2] && nomeados.has(toks[k - 2].w) && /,\s*$/.test(f3.texto.slice(toks[k - 2].fim, toks[k - 1].ini + 0) + ",") && f3.texto.slice(toks[k - 2].fim, toks[k - 1].ini).includes(",");
         if (aposto && I.pessoas.has(w)) {
           const p = nomeados.get(toks[k - 2].w);
           if (p.tipo === "personagem") {
@@ -3919,7 +3919,7 @@ pousar|pardal libélula corvo vespa
     });
     if (narrador && narrador.pessoa === 1) {
       const fi = ficha("personagem", "narrador", "narrador");
-      fi.mencoes = frases.filter((f2) => f2.tipo === "narracao").length;
+      fi.mencoes = frases.filter((f3) => f3.tipo === "narracao").length;
     }
     const rel2 = /* @__PURE__ */ new Map();
     const somaRel = (a, b, tipo) => {
@@ -3929,15 +3929,15 @@ pousar|pardal libélula corvo vespa
       if (!rel2.has(k)) rel2.set(k, { tipo, a: x, b: y, vezes: 0 });
       rel2.get(k).vezes++;
     };
-    const falante = (f2) => {
-      const m = f2.texto.match(/[—–-]\s*([a-zà-ÿ]+)\s+([A-ZÀ-Ý][\wÀ-ÿ'-]*)/);
+    const falante = (f3) => {
+      const m = f3.texto.match(/[—–-]\s*([a-zà-ÿ]+)\s+([A-ZÀ-Ý][\wÀ-ÿ'-]*)/);
       if (m && FALA.has(m[1].toLowerCase()) && nomeados.has(m[2].toLowerCase())) return nomeados.get(m[2].toLowerCase()).nome;
       return null;
     };
     let cena = /* @__PURE__ */ new Set();
     let ultimaFala = null;
-    frases.forEach((f2, i) => {
-      if (f2.tipo === "quebra") {
+    frases.forEach((f3, i) => {
+      if (f3.tipo === "quebra") {
         const arr2 = [...cena];
         for (let x = 0; x < arr2.length; x++) for (let y = x + 1; y < arr2.length; y++) somaRel(arr2[x], arr2[y], "aparecem juntos");
         cena = /* @__PURE__ */ new Set();
@@ -3945,8 +3945,8 @@ pousar|pardal libélula corvo vespa
         return;
       }
       for (const m of mencoesPorFrase[i]) if (m.categoria === "personagem" && m.subtipo === "nomeado") cena.add(m.nome);
-      if (f2.tipo === "dialogo") {
-        const q = falante(f2);
+      if (f3.tipo === "dialogo") {
+        const q = falante(f3);
         if (q && ultimaFala && ultimaFala.q !== q && i - ultimaFala.i <= 3) somaRel(q, ultimaFala.q, "conversam");
         if (q) ultimaFala = { q, i };
       }
@@ -3954,17 +3954,17 @@ pousar|pardal libélula corvo vespa
       for (let k = 0; k < ms.length - 1; k++) {
         const a = ms[k];
         const b = ms[k + 1];
-        if (a.categoria === "objeto" && b.categoria === "personagem" && /^\s*d[eoa]s?\s*$/.test(f2.texto.slice(a.fim - f2.inicio, b.ini - f2.inicio))) somaRel(b.nome, a.nome, "possui");
-        if (a.categoria === "personagem" && b.categoria === "lugar" && /\s(em|no|na|nos|nas|para o|para a|até o|até a)\s/.test(f2.texto.slice(a.fim - f2.inicio, b.ini - f2.inicio))) somaRel(a.nome, b.nome, "está em");
+        if (a.categoria === "objeto" && b.categoria === "personagem" && /^\s*d[eoa]s?\s*$/.test(f3.texto.slice(a.fim - f3.inicio, b.ini - f3.inicio))) somaRel(b.nome, a.nome, "possui");
+        if (a.categoria === "personagem" && b.categoria === "lugar" && /\s(em|no|na|nos|nas|para o|para a|até o|até a)\s/.test(f3.texto.slice(a.fim - f3.inicio, b.ini - f3.inicio))) somaRel(a.nome, b.nome, "está em");
       }
     });
     const arr = [...cena];
     for (let x = 0; x < arr.length; x++) for (let y = x + 1; y < arr.length; y++) somaRel(arr[x], arr[y], "aparecem juntos");
-    const entidades = [...fichas.values()].map((f2) => ({
-      ...f2,
-      atributos: [...f2.atributos.entries()].sort((a, b) => b[1] - a[1]).slice(0, 6).map(([a]) => a),
-      formas: [...f2.formas].slice(0, 6),
-      primeira: f2.frases[0] ?? null
+    const entidades = [...fichas.values()].map((f3) => ({
+      ...f3,
+      atributos: [...f3.atributos.entries()].sort((a, b) => b[1] - a[1]).slice(0, 6).map(([a]) => a),
+      formas: [...f3.formas].slice(0, 6),
+      primeira: f3.frases[0] ?? null
     })).sort((a, b) => b.mencoes - a.mencoes);
     const porCategoria = {};
     for (const e of entidades) porCategoria[e.categoria] = (porCategoria[e.categoria] || 0) + 1;
@@ -4138,8 +4138,8 @@ pousar|pardal libélula corvo vespa
       if (x === lema || /\s/.test(x)) continue;
       const a = analisarPalavra(x);
       if (!a || a.classe !== "verbo" || GENERICOS.has(a.lema)) continue;
-      const f2 = flexionarComo(forma2, x.replace(/-se$/, ""));
-      if (f2 && !out.includes(f2)) out.push(f2);
+      const f3 = flexionarComo(forma2, x.replace(/-se$/, ""));
+      if (f3 && !out.includes(f3)) out.push(f3);
       if (out.length >= n) break;
     }
     return out;
@@ -4152,8 +4152,8 @@ pousar|pardal libélula corvo vespa
     const out = [];
     for (const x of [...rel2.S || [], ...rel2.V || []]) {
       if (/\s/.test(x) || x === (a && a.lema)) continue;
-      const f2 = flexionarComo(forma2, x.replace(/-se$/, ""));
-      if (f2 && !out.includes(f2) && f2 !== forma2) out.push(f2);
+      const f3 = flexionarComo(forma2, x.replace(/-se$/, ""));
+      if (f3 && !out.includes(f3) && f3 !== forma2) out.push(f3);
       if (out.length >= n) break;
     }
     return out;
@@ -4165,23 +4165,23 @@ pousar|pardal libélula corvo vespa
     const fr = r.frases;
     const out = [];
     const add2 = (s) => out.push(s);
-    const narr = (f2) => f2 && f2.tipo === "narracao";
-    fr.forEach((f2, i) => {
-      if (!narr(f2)) return;
-      const t2 = f2.texto;
+    const narr = (f3) => f3 && f3.tipo === "narracao";
+    fr.forEach((f3, i) => {
+      if (!narr(f3)) return;
+      const t2 = f3.texto;
       const mF = t2.match(FILTRO);
-      if (mF && f2.funcoes.focalizar.quem) {
+      if (mF && f3.funcoes.focalizar.quem) {
         add2({
           i,
           regra: "filtro",
           funcao: "focalizar",
           titulo: "Tire o filtro de percepção",
-          detalhe: "O leitor já está nos olhos de " + f2.funcoes.focalizar.quem + ". Mostrar direto o que foi percebido aproxima a cena.",
+          detalhe: "O leitor já está nos olhos de " + f3.funcoes.focalizar.quem + ". Mostrar direto o que foi percebido aproxima a cena.",
           troca: { de: t2, para: maiuscula(mF.groups.resto) }
         });
       }
       const mP = t2.match(PENSOU_QUE);
-      if (mP && f2.funcoes.interiorizar.modo === 1) {
+      if (mP && f3.funcoes.interiorizar.modo === 1) {
         add2({
           i,
           regra: "indireto-livre",
@@ -4202,8 +4202,8 @@ pousar|pardal libélula corvo vespa
           troca: { de: t2, para: maiuscula(mQ.groups.resto) + "?" }
         });
       }
-      const emo = (f2.termos || []).find((x) => x.chave === "interiorizar.emocao" && MOSTRAR_EMOCAO[x.termo]);
-      const temCorpo = [fr[i - 1], f2, fr[i + 1]].some((x) => x && (x.termos || []).some((y) => y.chave === "representar.gesto" || y.chave === "interiorizar.corpo"));
+      const emo = (f3.termos || []).find((x) => x.chave === "interiorizar.emocao" && MOSTRAR_EMOCAO[x.termo]);
+      const temCorpo = [fr[i - 1], f3, fr[i + 1]].some((x) => x && (x.termos || []).some((y) => y.chave === "representar.gesto" || y.chave === "interiorizar.corpo"));
       if (emo && !temCorpo && /\b(sentiu|sentia|estava|ficou|com)\b/i.test(t2)) {
         add2({
           i,
@@ -4259,12 +4259,12 @@ pousar|pardal libélula corvo vespa
       }
     });
     let seq = [];
-    fr.forEach((f2, i) => {
-      if (f2.tipo !== "dialogo") {
+    fr.forEach((f3, i) => {
+      if (f3.tipo !== "dialogo") {
         seq = [];
         return;
       }
-      const v2 = (f2.texto.toLowerCase().match(/[—–-]\s*([a-zà-ÿ]+)/g) || []).map((x) => x.replace(/[—–-]\s*/, "")).find((w) => FALA.has(w));
+      const v2 = (f3.texto.toLowerCase().match(/[—–-]\s*([a-zà-ÿ]+)/g) || []).map((x) => x.replace(/[—–-]\s*/, "")).find((w) => FALA.has(w));
       if (v2 && !["disse", "perguntou", "respondeu", "falou"].includes(v2)) seq.push(i);
       else seq = [];
       if (seq.length === 3) add2({
@@ -4278,9 +4278,9 @@ pousar|pardal libélula corvo vespa
     for (const c2 of r.cenas || []) {
       const sc = fr.slice(c2.inicio, c2.fim + 1).filter(narr);
       if (sc.length < 4) continue;
-      const temSub = (fn, subs) => sc.some((f2) => f2.funcoes[fn].ativo && subs.includes(f2.funcoes[fn].subtipo));
+      const temSub = (fn, subs) => sc.some((f3) => f3.funcoes[fn].ativo && subs.includes(f3.funcoes[fn].subtipo));
       const abre2 = sc.slice(0, 3);
-      const orientado = abre2.some((f2) => ["orientacao", "elipse", "transicao_espaco", "paralela", "analepse"].includes(f2.funcoes.estruturar.subtipo) || ["topografia", "cronografia"].includes(f2.funcoes.descrever.subtipo));
+      const orientado = abre2.some((f3) => ["orientacao", "elipse", "transicao_espaco", "paralela", "analepse"].includes(f3.funcoes.estruturar.subtipo) || ["topografia", "cronografia"].includes(f3.funcoes.descrever.subtipo));
       if (!orientado) add2({
         i: sc[0].indice,
         regra: "orientacao",
@@ -4288,7 +4288,7 @@ pousar|pardal libélula corvo vespa
         titulo: "A cena começa sem dizer onde nem quando",
         detalhe: "Uma frase de orientação (lugar, hora, quem está) nas primeiras linhas evita que o leitor se perca."
       });
-      const desc = sc.filter((f2) => f2.funcoes.descrever.ativo);
+      const desc = sc.filter((f3) => f3.funcoes.descrever.ativo);
       const sentidos = c2.perfil && c2.perfil.sentidos || [];
       const soVisao = sentidos.length && sentidos.every((x) => /\.(visao|cor|luz)$/.test(x.chave)) && sentidos.reduce((t2, x) => t2 + x.vezes, 0) >= 3;
       if (!soVisao && desc.length >= 3 && !temSub("descrever", ["sensorial", "atmosfera"])) add2({
@@ -4316,9 +4316,9 @@ pousar|pardal libélula corvo vespa
       });
     }
     const visto = /* @__PURE__ */ new Map();
-    fr.forEach((f2, i) => {
-      if (!narr(f2)) return;
-      for (const w of new Set((f2.texto.toLowerCase().match(/[a-zà-ÿ]{5,}/g) || []).filter((w2) => !STOP.has(w2)))) {
+    fr.forEach((f3, i) => {
+      if (!narr(f3)) return;
+      for (const w of new Set((f3.texto.toLowerCase().match(/[a-zà-ÿ]{5,}/g) || []).filter((w2) => !STOP.has(w2)))) {
         const arr = (visto.get(w) || []).filter((j) => i - j <= 2);
         arr.push(i);
         visto.set(w, arr);
@@ -4340,9 +4340,9 @@ pousar|pardal libélula corvo vespa
     });
     if (relacoesCarregadas()) {
       let feitas = 0;
-      fr.forEach((f2, i) => {
-        if (!narr(f2) || feitas >= 12) return;
-        const toks = [...f2.texto.matchAll(/[\p{L}]+(?:-[\p{L}]+)*/gu)];
+      fr.forEach((f3, i) => {
+        if (!narr(f3) || feitas >= 12) return;
+        const toks = [...f3.texto.matchAll(/[\p{L}]+(?:-[\p{L}]+)*/gu)];
         for (let k = 0; k < toks.length && feitas < 12; k++) {
           const t2 = toks[k][0];
           const a = analisarPalavra(t2);
@@ -4359,7 +4359,7 @@ pousar|pardal libélula corvo vespa
                 detalhe: `Um verbo mais específico mostra o jeito da ação: ${ops.join(", ")}.`,
                 opcoes: ops,
                 palavra: t2,
-                troca: { de: f2.texto, para: f2.texto.slice(0, toks[k].index) + casarCaixa(t2, ops[0]) + f2.texto.slice(toks[k].index + t2.length) }
+                troca: { de: f3.texto, para: f3.texto.slice(0, toks[k].index) + casarCaixa(t2, ops[0]) + f3.texto.slice(toks[k].index + t2.length) }
               });
             }
           }
@@ -4389,10 +4389,10 @@ pousar|pardal libélula corvo vespa
     }
     if (relacoesCarregadas()) {
       const nomesMap = new Map((r.personagens || []).map((p) => [p.toLowerCase(), p]));
-      const tempos = fr.map((f2) => {
-        if (!narr(f2) || f2.funcoes.interiorizar.ativo || f2.funcoes.expor.ativo && f2.funcoes.expor.subtipo === "regra_mundo") return null;
+      const tempos = fr.map((f3) => {
+        if (!narr(f3) || f3.funcoes.interiorizar.ativo || f3.funcoes.expor.ativo && f3.funcoes.expor.subtipo === "regra_mundo") return null;
         let pas = 0, pre = 0;
-        for (const x of anatomia(f2.texto, nomesMap)) {
+        for (const x of anatomia(f3.texto, nomesMap)) {
           if (x.classe !== "verbo") continue;
           const tr = x.tracos || (analisarPalavra(x.t) || {}).traços;
           if (!tr || !tr.pessoa || !/3ª/.test(tr.pessoa)) continue;
@@ -4416,7 +4416,7 @@ pousar|pardal libélula corvo vespa
     }
     {
       let corrida = [];
-      const tam = (f2) => (f2.texto.match(/[\p{L}]+/gu) || []).length;
+      const tam = (f3) => (f3.texto.match(/[\p{L}]+/gu) || []).length;
       const fecha2 = () => {
         if (corrida.length >= 4) {
           const ts = corrida.map(tam);
@@ -4432,14 +4432,14 @@ pousar|pardal libélula corvo vespa
         }
         corrida = [];
       };
-      fr.forEach((f2) => {
-        if (!narr(f2)) {
+      fr.forEach((f3) => {
+        if (!narr(f3)) {
           fecha2();
           return;
         }
-        const t2 = tam(f2);
+        const t2 = tam(f3);
         if (corrida.length && Math.abs(t2 - tam(corrida[corrida.length - 1])) > Math.max(5, t2 * 0.4)) fecha2();
-        corrida.push(f2);
+        corrida.push(f3);
       });
       fecha2();
     }
@@ -4458,7 +4458,7 @@ pousar|pardal libélula corvo vespa
       for (const e of ev.eventos) {
         if (!e.nucleo || !["vida", "comunicacao", "conflito"].includes(e.tipo) || !["morte", "revelacao", "ferimento", "vitoria"].includes(e.subtipo)) continue;
         const depois = fr.slice(e.frase + 1, e.frase + 4);
-        if (depois.length && !depois.some((f2) => f2.funcoes.interiorizar.ativo || f2.tipo === "dialogo")) add2({
+        if (depois.length && !depois.some((f3) => f3.funcoes.interiorizar.ativo || f3.tipo === "dialogo")) add2({
           i: e.frase,
           regra: "sem-reacao",
           funcao: "interiorizar",
@@ -4642,9 +4642,9 @@ pousar|pardal libélula corvo vespa
           const l = lema.replace(/-se$/, "");
           const m = l.match(/^(.*)(ar|er|ir)$/);
           const extra = m ? REG[m[2]].map((x) => m[1] + x) : [];
-          for (const f2 of [...formas(lema), ...extra]) {
-            if (f2.length < 3) continue;
-            if (!verbo.has(f2)) verbo.set(f2, { chave: `${tipo}.${sub2}`, lema: lema.replace(/-se$/, "") });
+          for (const f3 of [...formas(lema), ...extra]) {
+            if (f3.length < 3) continue;
+            if (!verbo.has(f3)) verbo.set(f3, { chave: `${tipo}.${sub2}`, lema: lema.replace(/-se$/, "") });
           }
         }
       }
@@ -4681,17 +4681,17 @@ pousar|pardal libélula corvo vespa
     let ultimoPorGenero = { m: null, f: null };
     const posicoes = /* @__PURE__ */ new Map();
     const historicoPos = [];
-    frases.forEach((f2, iF) => {
-      if (f2.tipo === "quebra" || f2.tipo === "titulo") {
+    frases.forEach((f3, iF) => {
+      if (f3.tipo === "quebra" || f3.tipo === "titulo") {
         cena++;
         lugarDaCena = null;
         ultimoAgente = null;
         return;
       }
-      const texto = f2.texto;
+      const texto = f3.texto;
       const toks = tokens2(texto);
-      const ments = (mundo ? mundo.mencoesPorFrase[iF] : []).map((m) => ({ ...m, a: m.ini - f2.inicio, b: m.fim - f2.inicio }));
-      const falas = trechosDeFala(texto, f2.tipo);
+      const ments = (mundo ? mundo.mencoesPorFrase[iF] : []).map((m) => ({ ...m, a: m.ini - f3.inicio, b: m.fim - f3.inicio }));
+      const falas = trechosDeFala(texto, f3.tipo);
       const naFala = (pos) => falas.some(([a, b]) => pos >= a && pos < b);
       const lugarNaFrase = ments.find((m) => m.categoria === "lugar" && !PARTE.has(m.nome) && !naFala(m.a));
       if (lugarNaFrase) lugarDaCena = lugarNaFrase.nome;
@@ -4700,7 +4700,7 @@ pousar|pardal libélula corvo vespa
       const habito = RE_HABITO.test(texto);
       const antesTxt = RE_ANTES.test(texto);
       const depoisTxt = RE_DEPOIS.test(texto);
-      const dentroLembranca = f2.funcoes && f2.funcoes.expor && f2.funcoes.expor.ativo && f2.funcoes.expor.subtipo === "antecedente";
+      const dentroLembranca = f3.funcoes && f3.funcoes.expor && f3.funcoes.expor.ativo && f3.funcoes.expor.subtipo === "antecedente";
       const daFrase = [];
       for (let k = 0; k < toks.length; k++) {
         const { t: t2, w, ini } = toks[k];
@@ -4772,8 +4772,8 @@ pousar|pardal libélula corvo vespa
           id: eventos.length,
           frase: iF,
           cena,
-          ini: f2.inicio + ini,
-          fim: f2.inicio + toks[k].fim,
+          ini: f3.inicio + ini,
+          fim: f3.inicio + toks[k].fim,
           verbo: aux ? `${toks[k - 1].t} ${t2}` : t2,
           lema: hit.lema,
           tipo,
@@ -4845,11 +4845,11 @@ pousar|pardal libélula corvo vespa
       }
       for (const m of ments) if (m.categoria === "personagem" && m.subtipo === "nomeado" && !naFala(m.a)) ultimoNomeado = m.nome;
       const primeiroNome = ments.find((m) => m.categoria === "personagem" && !naFala(m.a));
-      if (primeiroNome && f2.tipo === "narracao") ultimoAgente = primeiroNome.nome;
+      if (primeiroNome && f3.tipo === "narracao") ultimoAgente = primeiroNome.nome;
       daFrase.sort((a, b) => a.ini - b.ini);
       const pq = texto.match(RE_PORQUE);
       if (pq) {
-        const corte = f2.inicio + pq.index;
+        const corte = f3.inicio + pq.index;
         const efeito = daFrase.filter((e) => e.ini < corte).pop();
         const causa = daFrase.find((e) => e.ini > corte);
         if (efeito && causa) {
@@ -4858,7 +4858,7 @@ pousar|pardal libélula corvo vespa
       }
       const fez = texto.match(RE_FEZ);
       if (fez) {
-        const corte = f2.inicio + fez.index;
+        const corte = f3.inicio + fez.index;
         const causa = daFrase.filter((e) => e.ini < corte).pop();
         const efeito = daFrase.find((e) => e.ini > corte);
         if (efeito && causa) causa._efeito = efeito;
@@ -4901,8 +4901,8 @@ pousar|pardal libélula corvo vespa
       }
     }
     for (const e of eventos) {
-      const f2 = frases[e.frase];
-      const gancho = f2.funcoes && f2.funcoes.estruturar && f2.funcoes.estruturar.ativo && /gancho|ruptura/.test(f2.funcoes.estruturar.subtipo || "");
+      const f3 = frases[e.frase];
+      const gancho = f3.funcoes && f3.funcoes.estruturar && f3.funcoes.estruturar.ativo && /gancho|ruptura/.test(f3.funcoes.estruturar.subtipo || "");
       e.nucleo = e.modo === "aconteceu" && !e.relatado && e.frequencia === "singular" && (NUCLEO.has(`${e.tipo}.${e.subtipo}`) || e.nominal || gancho || e.causas.length > 0 || e.efeitos.length > 0);
     }
     const cenas2 = [];
@@ -5316,7 +5316,7 @@ pousar|pardal libélula corvo vespa
   function nomePapel(n, papel) {
     return FAMILIAS2[n]?.papeis[papel] || papel;
   }
-  var TOTAL_PAPEIS = Object.values(FAMILIAS2).reduce((s, f2) => s + Object.keys(f2.papeis).length, 0);
+  var TOTAL_PAPEIS = Object.values(FAMILIAS2).reduce((s, f3) => s + Object.keys(f3.papeis).length, 0);
   var VERBOS_OPERACAO = `
 N1.referencia 0.55: existir haver viver morar habitar residir permanecer jazer repousar situar-se localizar-se estender-se manter-se habitar
 N1.status 0.5: governar reinar comandar liderar chefiar presidir administrar dirigir
@@ -6123,10 +6123,10 @@ N11.extincao 0.5: sumir desaparecer
       for (const v0 of m[3].trim().split(/\s+/)) {
         const v2 = v0.replace(/-se$/, "");
         for (const [tempo, p] of [["perfeito", 2], ["imperfeito", 2], ["presente", 2]]) {
-          const f2 = conjugar2(v2, tempo, p);
-          if (!f2) continue;
+          const f3 = conjugar2(v2, tempo, p);
+          if (!f3) continue;
           const nomes = [rnd.escolher(BANCO.nomes), rnd.escolher(BANCO.nomes)];
-          itens.push({ texto: `${nomes[0]} ${f2} ${rnd() < 0.5 ? nomes[1] : "o " + rnd.escolher(BANCO.objetos)}.`, chave: `${m[1]}.${m[2]}`, mascarar: nomes });
+          itens.push({ texto: `${nomes[0]} ${f3} ${rnd() < 0.5 ? nomes[1] : "o " + rnd.escolher(BANCO.objetos)}.`, chave: `${m[1]}.${m[2]}`, mascarar: nomes });
         }
       }
     }
@@ -6161,8 +6161,8 @@ N11.extincao 0.5: sumir desaparecer
     const sims = [];
     for (const it of banco) {
       let s = 0;
-      for (const [f2, x] of q) {
-        const y = it.norma.get(f2);
+      for (const [f3, x] of q) {
+        const y = it.norma.get(f3);
         if (y) s += x * y;
       }
       if (s > 0) sims.push([s, it]);
@@ -6280,9 +6280,9 @@ N11.extincao 0.5: sumir desaparecer
           const s2 = analisarPalavra(v2)?.sentido;
           return !campo || !s2 || s2 === campo;
         };
-        for (const [lst, f2] of [[r.S, 0.8]]) for (const v2 of (lst || []).filter(mesmoCampo)) for (const e of LEMAS.get(v2) || []) {
+        for (const [lst, f3] of [[r.S, 0.8]]) for (const v2 of (lst || []).filter(mesmoCampo)) for (const e of LEMAS.get(v2) || []) {
           const k = `${e.n}.${e.papel}`;
-          const w = e.peso * f2;
+          const w = e.peso * f3;
           if (!best.has(k) || best.get(k).peso < w) best.set(k, { ...e, peso: w, via: v2 });
         }
         out = [...best.values()].sort((a, b) => b.peso - a.peso).slice(0, 2);
@@ -6386,12 +6386,12 @@ N11.extincao 0.5: sumir desaparecer
     return w;
   }
   var estadoAntes = (depois) => OPOSTOS[depois.replace(/a(s?)$/, "o$1").replace(/s$/, "")] || null;
-  function falanteDe(f2) {
-    const m = f2.texto.match(/[—–]\s*(?:\p{L}+\s+)?(disse|perguntou|respondeu|gritou|sussurrou|murmurou|falou|exclamou|retrucou|ameaçou|prometeu|confessou|mentiu|ordenou|pediu|declarou|implorou|rosnou|riu|suspirou)\s+([\p{Lu}][\p{L}'-]*|ele|ela)/u);
+  function falanteDe(f3) {
+    const m = f3.texto.match(/[—–]\s*(?:\p{L}+\s+)?(disse|perguntou|respondeu|gritou|sussurrou|murmurou|falou|exclamou|retrucou|ameaçou|prometeu|confessou|mentiu|ordenou|pediu|declarou|implorou|rosnou|riu|suspirou)\s+([\p{Lu}][\p{L}'-]*|ele|ela)/u);
     return m ? m[2] : null;
   }
-  function falaPura(f2) {
-    let t2 = f2.texto.replace(/^\s*[—–-]\s*/, "");
+  function falaPura(f3) {
+    let t2 = f3.texto.replace(/^\s*[—–-]\s*/, "");
     const k = t2.search(/\s[—–]\s/);
     if (k > 0) t2 = t2.slice(0, k);
     return t2.trim();
@@ -6414,7 +6414,7 @@ N11.extincao 0.5: sumir desaparecer
   var ATMO_VERBO = u(/\b(passavam|caíam|subia|escondia|aumentava|pesava|brilhavam|estava|estavam|era|eram|cobria|cobriam|trazia|caía|caiu|começou a cair|brilhava|brilhavam|iluminava|soprava|sopravam|passava|mudou de direção|cruzou o céu|enchiam|tingia|pairava|vinha|vinham|batia|tomou conta|não parava|aquecia|se acendiam|custavam|rangia|grasnou|nasceu|se punha|voavam|cheirava|sumiu|continuava|chegou)\b/i);
   var EMOCAO_INTERIOR = u(/\b(?:(?:uma onda|um arrepio|uma pontada|um aperto|um calafrio) de (?:medo|raiva|alívio|esperança|culpa|saudade|tristeza|angústia|mágoa|pavor|desespero|ciúme|insegurança|orgulho|ternura|paz|coragem|calma|alegria|vergonha|ódio|nervosismo|ansiedade|emoção|emoções|lágrimas|dor)\s+(?:atravessou|tomou conta de|invadiu|percorreu|subiu por)|(?:tentou|tentava|tentaram) (?:disfarçar|esconder|controlar|conter|engolir) (?:o|a|os|as|seu|sua|seus|suas) (?:medo|raiva|alívio|esperança|culpa|saudade|tristeza|angústia|mágoa|pavor|desespero|ciúme|insegurança|orgulho|ternura|paz|coragem|calma|alegria|vergonha|ódio|nervosismo|ansiedade|emoção|emoções|lágrimas|dor))\b/gi);
   var GESTO_SOMATICO = u(/\b(?:(?:as mãos|os joelhos|as pernas|a voz|o queixo|os lábios|o corpo|os dedos)\s+(?:tremiam|tremia|tremeram|tremeu|falharam|falhou|cederam|vacilaram)|(?:o coração|o peito|a garganta|o estômago)\s+(?:disparou|disparava|apertou|apertava|acelerou|fechou|afundou|gelou|deu um salto)|soltou o ar|soltou um suspiro|prendeu a respiração|respirou fundo|cerrou os punhos|baixou os olhos|desviou o olhar|mordeu o lábio|engoliu em seco|endireitou os ombros|levantou a cabeça|fechou os olhos|sorriu sem vontade|sorriu de leve|riu sem perceber|a respiração falhou|os olhos se encheram de lágrimas)\b/gi);
-  function candidatos(f2, info) {
+  function candidatos(f3, info) {
     const c2 = /* @__PURE__ */ new Map();
     const add2 = (n, papel, s, pista, extra = {}) => {
       if (s <= 0) return;
@@ -6429,14 +6429,14 @@ N11.extincao 0.5: sumir desaparecer
         }
       }
     };
-    const texto = f2.texto;
-    if (f2.tipo === "quebra" || f2.tipo === "titulo") return c2;
+    const texto = f3.texto;
+    if (f3.tipo === "quebra" || f3.tipo === "titulo") return c2;
     const toks = tokens3(texto);
     const low = texto.toLowerCase();
-    const perguntaNaFala = f2.tipo === "dialogo" && /\?\s*$/.test(falaPura(f2));
+    const perguntaNaFala = f3.tipo === "dialogo" && /\?\s*$/.test(falaPura(f3));
     const fatorFala = 1;
-    const vozNarrador = f2.tipo === "narracao" && u(/^\s*(confesso|admito|acho|sei|juro|acredito|reconheço|confesso que|não sei)\b/i).test(texto);
-    const fimFala = f2.tipo === "dialogo" ? (() => {
+    const vozNarrador = f3.tipo === "narracao" && u(/^\s*(confesso|admito|acho|sei|juro|acredito|reconheço|confesso que|não sei)\b/i).test(texto);
+    const fimFala = f3.tipo === "dialogo" ? (() => {
       const k = texto.slice(2).search(/\s[—–]\s/);
       return k >= 0 ? k + 2 : texto.length;
     })() : 0;
@@ -6463,7 +6463,7 @@ N11.extincao 0.5: sumir desaparecer
       if (DETERMINANTES.has(ant1) && !(tempo && /(ia|iam|ava|avam|ou|eu|iu|aram|eram|iram)$/.test(tk.t.toLowerCase()))) continue;
       if (lemas.includes(tk.t.toLowerCase()) && !/^(ao|sem|após)$/.test(ant1)) continue;
       const sub2 = emSubordinada(texto, tk.ini);
-      if (f2.tipo === "narracao" && /^(confesso|admito|conto|juro|prometo|revelo|confessei|admiti)$/i.test(tk.t)) continue;
+      if (f3.tipo === "narracao" && /^(confesso|admito|conto|juro|prometo|revelo|confessei|admiti)$/i.test(tk.t)) continue;
       const auxAntes = /^(foi|foram|fora|é|são|era|eram|tinha|tinham|havia|haviam|tem|têm|sido|ter|ser|estava|estavam|ficou|ficaram)$/.test(ant1);
       const ehPart = /(ad|id)[oa]s?$/.test(tk.t.toLowerCase()) && (!auxAntes || /^(estava|estavam|ficou|ficaram|está|estão|tinha|tinham)$/.test(ant1) && !/(ad|id)[oa]s?$/.test(ant1) && /^(estava|estavam|está|estão)$/.test(ant1));
       if (ehPart) continue;
@@ -6615,12 +6615,12 @@ N11.extincao 0.5: sumir desaparecer
     if (u(/\b(assinaram|assinou|selaram|selou|firmaram|firmou|fizeram as pazes|apertaram as mãos)\b/i).test(texto) && u(/\b(tratado|acordo|paz|pacto|trégua|aliança|contrato|mãos)\b/i).test(texto)) add2("N7", "acordo", 0.76, "acordo firmado");
     if (u(/\b(como recompensa|em recompensa|como prêmio|em troca|recompensou|premiou)\b/i).test(texto)) add2("N8", "recompensa", 0.76, "recompensa");
     if (u(/\b(de propósito|propositalmente|falsificad|forjad|adulterad|era falso|era falsa)/i).test(texto)) add2("N9", "mentira", 0.62, "falsidade deliberada");
-    if (f2.tipo === "dialogo" && u(/\b(fui eu|era eu|eu (matei|menti|roubei|traí|escondi|fiz isso)|a verdade é|confesso|tenho que (te |lhe )?contar)\b/i).test(texto.slice(0, fimFala))) add2("N5", "segredo", 0.76, "confissão na fala");
+    if (f3.tipo === "dialogo" && u(/\b(fui eu|era eu|eu (matei|menti|roubei|traí|escondi|fiz isso)|a verdade é|confesso|tenho que (te |lhe )?contar)\b/i).test(texto.slice(0, fimFala))) add2("N5", "segredo", 0.76, "confissão na fala");
     for (const [re2, n, papel, peso, nome] of EXPRESSOES) if (re2.test(texto)) add2(n, papel, peso, `expressão: ${nome}`);
     if (CONCESSIVA.test(texto) && (/\b(não|nunca|nem)\b/i.test(texto) || RX.falha.test(texto))) add2("N4", "obstaculo", 0.68, "por mais que… não");
     if (u(/\b(separava|separavam|bloqueava|bloqueavam|isolava|isolavam|barrava|barravam)\b/i).test(texto)) add2("N4", "barramento", 0.66, "algo se interpõe");
-    if (u(/\b(tinha|tinham|tenho|temos|tive) (que|de) \p{L}+r\b|\b(precisava|precisavam|precisava de)\b/i).test(texto) && f2.tipo === "narracao" && !/\?\s*$/.test(texto)) add2("N3", "objetivo", 0.6, "tinha que / precisava");
-    if (f2.tipo === "dialogo" && u(/\b(é você|foi você|era você|(o|a) (traidor|traidora|culpado|culpada|assassino|assassina) é)\b/i).test(texto.slice(0, fimFala))) add2("N5", "identificacao", 0.7, "acusação na fala");
+    if (u(/\b(tinha|tinham|tenho|temos|tive) (que|de) \p{L}+r\b|\b(precisava|precisavam|precisava de)\b/i).test(texto) && f3.tipo === "narracao" && !/\?\s*$/.test(texto)) add2("N3", "objetivo", 0.6, "tinha que / precisava");
+    if (f3.tipo === "dialogo" && u(/\b(é você|foi você|era você|(o|a) (traidor|traidora|culpado|culpada|assassino|assassina) é)\b/i).test(texto.slice(0, fimFala))) add2("N5", "identificacao", 0.7, "acusação na fala");
     nominais(texto, toks, add2);
     const semVerboForte = ![...c2.values()].some((x) => x.n !== "N1" && x.score >= 0.5);
     if (RX.est.test(texto)) add2("N1", "referencia", 0.66, "havia / existia / vivia");
@@ -6631,12 +6631,12 @@ N11.extincao 0.5: sumir desaparecer
     if (info.regras.length && semVerboForte) add2("N1", "regra", 0.58, "regra do mundo");
     if (info.estados.length && semVerboForte && RX.copula.test(texto)) add2("N1", "referencia", 0.5, "estado vigente");
     const maxRegra = Math.max(0, ...[...c2.values()].map((x) => x.score));
-    if (maxRegra < 0.4 && f2.tipo === "narracao" && f2.dominante === "representar" && !f2.funcoes?.interiorizar?.ativo && !vozNarrador && !/\?\s*$/.test(texto) && toks.length >= 3) {
+    if (maxRegra < 0.4 && f3.tipo === "narracao" && f3.dominante === "representar" && !f3.funcoes?.interiorizar?.ativo && !vozNarrador && !/\?\s*$/.test(texto) && toks.length >= 3) {
       const L3 = lerSentido(texto);
       if (L3 && L3.confianca >= 0.4 && L3.semelhanca >= SEM_MIN) add2(L3.n, L3.papel, 0.3 + 0.3 * L3.confianca, `protótipos (${Math.round(L3.confianca * 100)}%): parecida com "${L3.vizinhos[0].texto}"`, { prototipo: true });
     }
-    if (f2.tipo === "dialogo") {
-      const fala2 = falaPura(f2);
+    if (f3.tipo === "dialogo") {
+      const fala2 = falaPura(f3);
       if (u(/\b(vou te|vou lhe|vai pagar|vai se arrepender|se você|se der mais|ou eu|você vai morrer|eu te mato)\b/i).test(fala2)) add2("N2", "ameaca", 0.62, "ameaça na fala");
       else if (u(/\b(prometo|juro)\b/i).test(fala2)) add2("N3", "intencao", 0.5, "promessa na fala");
     }
@@ -6740,25 +6740,25 @@ N11.extincao 0.5: sumir desaparecer
     if (o === "O.E5" && (a.mundo === "grupo.instituicao" || OBJ_CENARIO.get(a.lema) === "O.E6")) o = "O.E6";
     return { lema: a.lema, o };
   };
-  function mencoesLexicais(f2, menc) {
-    if (f2.tipo === "quebra" || f2.tipo === "titulo") return [];
+  function mencoesLexicais(f3, menc) {
+    if (f3.tipo === "quebra" || f3.tipo === "titulo") return [];
     const out = [];
     const ocupado = (ini, fim) => menc.some((m) => m.ini < fim && m.fim > ini) || out.some((m) => m.ini < fim && m.fim > ini);
-    const toks = tokens3(f2.texto);
+    const toks = tokens3(f3.texto);
     for (let k = 0; k < toks.length; k++) {
       const tk = toks[k];
-      const ini = f2.inicio + tk.ini, fim = f2.inicio + tk.fim;
+      const ini = f3.inicio + tk.ini, fim = f3.inicio + tk.fim;
       if (ocupado(ini, fim)) continue;
       const ant = (toks[k - 1]?.t || "").toLowerCase();
-      if (/^[\p{Lu}]/u.test(tk.t) && dentroDeItalico(f2.texto, tk.ini)) continue;
+      if (/^[\p{Lu}]/u.test(tk.t) && dentroDeItalico(f3.texto, tk.ini)) continue;
       if (/^[\p{Lu}]/u.test(tk.t) && k > 1 && /^d[eoa]s?$/i.test(toks[k - 1].t) && /^[\p{Lu}]/u.test(toks[k - 2].t)) continue;
-      if (/^[\p{Lu}]/u.test(tk.t) && (k === 0 || /[.!?…—:]\s*$/.test(f2.texto.slice(0, tk.ini))) && !NOMES_NO_MEIO.has(tk.t)) {
+      if (/^[\p{Lu}]/u.test(tk.t) && (k === 0 || /[.!?…—:]\s*$/.test(f3.texto.slice(0, tk.ini))) && !NOMES_NO_MEIO.has(tk.t)) {
         const lw = tk.t.toLowerCase();
         if (NAO_NOME.has(tk.t) || /^(\d|um|dois|três|quatro|cinco|seis|sete|oito|nove|dez|vinte|trinta|cem|mil|sessenta|setenta|oitenta|noventa|quarenta|cinquenta)/i.test(lw)) continue;
         if (lexicoCarregado() && analisarPalavra(lw) && !/próprio/.test(analisarPalavra(lw).classe || "")) continue;
         if (lemasDe(lw).length || tempoDe(lw)) continue;
         const prox = toks[k + 1]?.t || "";
-        if (!(tempoDe(prox) || lemasDe(prox).length || /^,$/.test(f2.texto[tk.fim]))) continue;
+        if (!(tempoDe(prox) || lemasDe(prox).length || /^,$/.test(f3.texto[tk.fim]))) continue;
       }
       if (/^[\p{Lu}]/u.test(tk.t) && !NAO_NOME.has(tk.t) && (k > 0 || toks.length > 1)) {
         let j = k;
@@ -6775,7 +6775,7 @@ N11.extincao 0.5: sumir desaparecer
         const cab = tipoLexical(tk.t.toLowerCase());
         const comArt = /^(o|a|os|as|um|uma|do|da|no|na|ao|à|pelo|pela)$/.test(ant);
         const o = lugar || /^lugar/.test(lex?.mundo || "") ? "O.E4" : comArt && cab ? cab.o : "O.E1";
-        out.push({ nome, categoria: o === "O.E1" ? "personagem" : "lugar", subtipo: "novo", o, id: "N:" + nome, ini, fim: f2.inicio + toks[j].fim });
+        out.push({ nome, categoria: o === "O.E1" ? "personagem" : "lugar", subtipo: "novo", o, id: "N:" + nome, ini, fim: f3.inicio + toks[j].fim });
         k = j;
         continue;
       }
@@ -6796,17 +6796,17 @@ N11.extincao 0.5: sumir desaparecer
     if (/^(ele|ela|eles|elas|não|nunca|então|depois|naquela|naquele|quando|mas|e|se|já|desde|até|quantos|quantas|que|qual|quem|onde|como|três|dois|duas|um|uma|mil|cem|horas|dias|anos|ninguém|alguém|nada|tudo|talvez|sem|por|para|com|em|de|ao|à)$/i.test(w.split(/\s/)[0])) return null;
     return w.split(/\s+/).slice(0, 5).join(" ");
   }
-  function estadosDa(f2, menc) {
+  function estadosDa(f3, menc) {
     const out = [];
-    const toks = tokens3(f2.texto);
+    const toks = tokens3(f3.texto);
     for (const [cod2, raizes] of Object.entries(ESTADOS_TIPO)) {
       const rs = raizes.split(" ");
       for (const tk of toks) {
         const w = tk.t.toLowerCase();
         if (rs.some((r) => r.length <= 4 ? w === r || w === r + "s" || w === r + "a" || w === r + "o" || w === r + "as" || w === r + "os" : w.startsWith(r))) {
-          if (cod2 !== "O.S2" && !RX.copula.test(f2.texto) && !/\b(ficou|ficaram|tornou-se|caiu|jazia|mantinha-se|parecia|pareciam|estava|estavam)\b/i.test(f2.texto)) continue;
-          const portador = menc.filter((m) => m.ini - f2.inicio <= tk.ini).slice(-1)[0] || null;
-          const nome = portador ? portador.nome : sujeitoTexto(f2.texto) || menc[0]?.nome || null;
+          if (cod2 !== "O.S2" && !RX.copula.test(f3.texto) && !/\b(ficou|ficaram|tornou-se|caiu|jazia|mantinha-se|parecia|pareciam|estava|estavam)\b/i.test(f3.texto)) continue;
+          const portador = menc.filter((m) => m.ini - f3.inicio <= tk.ini).slice(-1)[0] || null;
+          const nome = portador ? portador.nome : sujeitoTexto(f3.texto) || menc[0]?.nome || null;
           out.push({ codigo: cod2, valor: w, portador: nome, portadorId: portador ? portador.id : null });
           break;
         }
@@ -6814,37 +6814,37 @@ N11.extincao 0.5: sumir desaparecer
     }
     return out;
   }
-  function relacoesDa(f2, menc) {
+  function relacoesDa(f3, menc) {
     const out = [];
-    const ap = f2.texto.match(/([\p{Lu}][\p{L}'-]+(?:\s[\p{Lu}][\p{L}'-]+)?),\s+(?:o|a)\s+([^,.;]{3,45}),/u);
+    const ap = f3.texto.match(/([\p{Lu}][\p{L}'-]+(?:\s[\p{Lu}][\p{L}'-]+)?),\s+(?:o|a)\s+([^,.;]{3,45}),/u);
     if (ap) out.push({ codigo: "O.R1", marca: "aposto", a: ap[1], b: ap[2].trim(), aId: null, bId: null });
-    const tem = RX_LIG.test(f2.texto) || /\b(pertenc|comand|lider|obedec|represent|simboliz|signific|possu|ligava|ligavam|conectava|jurisdi)/i.test(f2.texto);
+    const tem = RX_LIG.test(f3.texto) || /\b(pertenc|comand|lider|obedec|represent|simboliz|signific|possu|ligava|ligavam|conectava|jurisdi)/i.test(f3.texto);
     if (!tem) return out;
     for (const [cod2, re2] of PADROES_RELACAO) {
-      const m = u(re2).exec(f2.texto);
+      const m = u(re2).exec(f3.texto);
       if (!m) continue;
       if (cod2 === "O.R8" && menc.length < 2 && !/separad|entre/i.test(m[0])) continue;
       const a = menc[0] || null;
       const b = menc.find((x) => x.nome !== a?.nome) || null;
-      const aNome = a?.nome || sujeitoTexto(f2.texto);
+      const aNome = a?.nome || sujeitoTexto(f3.texto);
       if (!aNome) continue;
       out.push({ codigo: cod2, marca: m[0], a: aNome, b: b?.nome || null, aId: a?.id || null, bId: b?.id || null });
     }
     return out;
   }
-  function regrasDa(f2) {
+  function regrasDa(f3) {
     const out = [];
-    if (f2.tipo === "quebra" || f2.tipo === "titulo") return out;
+    if (f3.tipo === "quebra" || f3.tipo === "titulo") return out;
     for (const [cod2, re2] of PADROES_REGRA) {
-      const m = u(re2).exec(f2.texto);
+      const m = u(re2).exec(f3.texto);
       if (!m) continue;
-      if (f2.tipo === "dialogo" && cod2 !== "O.G6") continue;
+      if (f3.tipo === "dialogo" && cod2 !== "O.G6") continue;
       out.push({ codigo: cod2, marca: m[0] });
     }
     return out;
   }
-  function discursoDa(f2, sits, contexto) {
-    const fn = f2.funcoes || {};
+  function discursoDa(f3, sits, contexto) {
+    const fn = f3.funcoes || {};
     const out = { ativas: [] };
     for (const nome of Object.keys(FUNCAO_PARA_D)) {
       const x = fn[nome];
@@ -6853,11 +6853,11 @@ N11.extincao 0.5: sumir desaparecer
       out.ativas.push({ funcao: nome, d: FUNCAO_PARA_D[nome], sub: sub3 });
     }
     const rep = fn.representar || {};
-    const fala2 = f2.tipo === "dialogo" || rep.ativo && ["fala_direta", "fala_relatada", "fala_livre"].includes(rep.subtipo);
-    let d2 = FUNCAO_PARA_D[f2.dominante] || "D1";
+    const fala2 = f3.tipo === "dialogo" || rep.ativo && ["fala_direta", "fala_relatada", "fala_livre"].includes(rep.subtipo);
+    let d2 = FUNCAO_PARA_D[f3.dominante] || "D1";
     let sub2 = null;
-    let dominante = f2.dominante;
-    if ((d2 === "D7" || d2 === "D8") && f2.tipo === "narracao") {
+    let dominante = f3.dominante;
+    if ((d2 === "D7" || d2 === "D8") && f3.tipo === "narracao") {
       const cont = Object.keys(FUNCAO_PARA_D).filter((n) => !["focalizar", "estruturar"].includes(n) && fn[n]?.ativo).sort((a, b) => fn[b].score - fn[a].score)[0];
       if (cont) {
         dominante = cont;
@@ -6866,14 +6866,14 @@ N11.extincao 0.5: sumir desaparecer
         dominante = "representar";
         d2 = "D1";
       }
-      out.controle = FUNCAO_PARA_D[f2.dominante];
+      out.controle = FUNCAO_PARA_D[f3.dominante];
     }
     if (fala2) {
       d2 = "D5";
-      if (f2.tipo === "dialogo") {
-        const t2 = falaPura(f2);
+      if (f3.tipo === "dialogo") {
+        const t2 = falaPura(f3);
         sub2 = atoDeFala(t2);
-        const verboFala = (f2.texto.match(/[—–]\s*(\p{L}+)\s+[\p{Lu}]/u) || [])[1] || "";
+        const verboFala = (f3.texto.match(/[—–]\s*(\p{L}+)\s+[\p{Lu}]/u) || [])[1] || "";
         if (/^(ordenou|mandou|exigiu|implorou|suplicou|pediu)$/.test(verboFala)) sub2 = "D5.3";
         else if (/^(perguntou|indagou)$/.test(verboFala)) sub2 = "D5.2";
         else if (/^(prometeu|jurou|ameaçou)$/.test(verboFala)) sub2 = "D5.4";
@@ -6881,11 +6881,11 @@ N11.extincao 0.5: sumir desaparecer
         out.modo = "direto";
         out.fala = t2;
       } else {
-        sub2 = atoRelatado(f2.texto);
+        sub2 = atoRelatado(f3.texto);
         out.modo = rep.subtipo === "fala_livre" ? "indireto livre" : "indireto";
       }
       out.enunciador = contexto.falante || null;
-    } else if (/\b(conversaram|discutiram|falaram|negociaram|trocaram palavras)\b/i.test(f2.texto) && !fn.interiorizar?.ativo) {
+    } else if (/\b(conversaram|discutiram|falaram|negociaram|trocaram palavras)\b/i.test(f3.texto) && !fn.interiorizar?.ativo) {
       d2 = "D5";
       sub2 = "D5.1";
       out.modo = "narrativizado";
@@ -6898,16 +6898,16 @@ N11.extincao 0.5: sumir desaparecer
         sub2 = tipos.has("PRO") ? "D1.5" : muda && tipos.has("EVE") ? "D1.4" : tipos.has("ACA") ? "D1.2" : tipos.has("EVE") ? "D1.1" : tipos.has("EST") ? "D1.3" : sub2 || "D1.2";
       }
       if (d2 === "D3") {
-        if (u(/\b(porque|pois|já que|uma vez que|visto que|por causa d)/i).test(f2.texto)) sub2 = "D3.4a";
-        else if (u(/\b(é preciso|era preciso|deve-se|devia-se|basta|primeiro,|para isso)/i).test(f2.texto)) sub2 = "D3.4b";
-        else if (u(/^\s*(se|caso)\b|\b(a menos que|desde que|contanto que)\b/i).test(f2.texto)) sub2 = "D3.4c";
-        else if (u(/\b(para que|a fim de que|com o objetivo de)\b/i).test(f2.texto)) sub2 = "D3.4d";
+        if (u(/\b(porque|pois|já que|uma vez que|visto que|por causa d)/i).test(f3.texto)) sub2 = "D3.4a";
+        else if (u(/\b(é preciso|era preciso|deve-se|devia-se|basta|primeiro,|para isso)/i).test(f3.texto)) sub2 = "D3.4b";
+        else if (u(/^\s*(se|caso)\b|\b(a menos que|desde que|contanto que)\b/i).test(f3.texto)) sub2 = "D3.4c";
+        else if (u(/\b(para que|a fim de que|com o objetivo de)\b/i).test(f3.texto)) sub2 = "D3.4d";
         else sub2 = sub2 || "D3.1";
       }
       if (d2 === "D4") {
         if (!sub2) sub2 = "D4.2";
-        if (u(/\b(planejou|planejava|traçou um plano|calculou|primeiro .{2,40} depois)\b/i).test(f2.texto)) sub2 = "D4.10";
-        else if (u(/\b(pretendia|tinha a intenção|tencionava|estava decidid[oa] a|ia +\p{L}+r)\b/i).test(f2.texto) && sub2 === "D4.7") sub2 = "D4.8";
+        if (u(/\b(planejou|planejava|traçou um plano|calculou|primeiro .{2,40} depois)\b/i).test(f3.texto)) sub2 = "D4.10";
+        else if (u(/\b(pretendia|tinha a intenção|tencionava|estava decidid[oa] a|ia +\p{L}+r)\b/i).test(f3.texto) && sub2 === "D4.7") sub2 = "D4.8";
         if (fn.focalizar?.ativo && fn.focalizar.subtipo === "percepcao" && !fn.interiorizar?.subtipo) sub2 = "D4.1";
       }
       if (d2 === "D6" && !sub2) sub2 = dominante === "enunciar" ? "D6.5" : "D6.1";
@@ -6915,11 +6915,11 @@ N11.extincao 0.5: sumir desaparecer
       if (d2 === "D7" && !sub2) sub2 = "D7.1";
       if (d2 === "D8" && !sub2) sub2 = "D8.3";
     }
-    if (!fala2 && f2.tipo === "narracao" && ANTES.test(f2.texto) && /\b(fora|foram|tinha|tinham|havia|haviam|\p{L}+ara|\p{L}+era|\p{L}+ira)\b/u.test(f2.texto) && !fn.interiorizar?.ativo) {
+    if (!fala2 && f3.tipo === "narracao" && ANTES.test(f3.texto) && /\b(fora|foram|tinha|tinham|havia|haviam|\p{L}+ara|\p{L}+era|\p{L}+ira)\b/u.test(f3.texto) && !fn.interiorizar?.ativo) {
       d2 = "D3";
       sub2 = "D3.2";
     }
-    if (f2.tipo === "quebra" || f2.tipo === "titulo") {
+    if (f3.tipo === "quebra" || f3.tipo === "titulo") {
       d2 = "D8";
       sub2 = "D8.3";
     }
@@ -6932,9 +6932,9 @@ N11.extincao 0.5: sumir desaparecer
     const est = fn.estruturar || {};
     out.tempo = {
       ordem: sits.some((s) => s.ordem === "antes") || est.subtipo === "analepse" ? "analepse" : sits.some((s) => s.ordem === "depois") || est.subtipo === "prolepse" ? "prolepse" : "cronológica",
-      ritmo: est.ativo && est.subtipo === "elipse" ? "elipse" : rep.subtipo === "habito" || sits.some((s) => s.habitual) ? "iterativo" : rep.subtipo === "sumario" || u(/\b(durante (anos|meses|semanas|dias)|anos se passaram|meses depois|com o passar)\b/i).test(f2.texto) ? "sumário" : ["D2", "D3", "D6"].includes(d2) && !sits.some((s) => s.tipo === "ACA" || s.tipo === "EVE") ? "pausa" : "cena"
+      ritmo: est.ativo && est.subtipo === "elipse" ? "elipse" : rep.subtipo === "habito" || sits.some((s) => s.habitual) ? "iterativo" : rep.subtipo === "sumario" || u(/\b(durante (anos|meses|semanas|dias)|anos se passaram|meses depois|com o passar)\b/i).test(f3.texto) ? "sumário" : ["D2", "D3", "D6"].includes(d2) && !sits.some((s) => s.tipo === "ACA" || s.tipo === "EVE") ? "pausa" : "cena"
     };
-    out.distancia = f2.tipo === "dialogo" ? "mimese (mínima)" : fn.interiorizar?.ativo && fn.interiorizar.modo === 2 ? "indireto livre (média)" : out.modo === "indireto" || out.modo === "narrativizado" || out.tempo.ritmo === "sumário" ? "diegese (máxima)" : "narração (média-alta)";
+    out.distancia = f3.tipo === "dialogo" ? "mimese (mínima)" : fn.interiorizar?.ativo && fn.interiorizar.modo === 2 ? "indireto livre (média)" : out.modo === "indireto" || out.modo === "narrativizado" || out.tempo.ritmo === "sumário" ? "diegese (máxima)" : "narração (média-alta)";
     if (est.ativo && ["quebra", "titulo", "transicao_espaco", "paralela", "moldura", "gancho"].includes(est.subtipo)) out.discursiva = est.subtipo;
     return out;
   }
@@ -6949,18 +6949,18 @@ N11.extincao 0.5: sumir desaparecer
       if (!LEMAS.has(v2)) LEMAS.set(v2, []);
       const lst = LEMAS.get(v2);
       if (!lst.some((x) => x.n === n && x.papel === papel)) lst.push({ n, papel, peso: Number(peso) });
-      for (const f2 of [v2, ...formas(v2)]) {
-        if (!FORMAS.has(f2)) FORMAS.set(f2, /* @__PURE__ */ new Set());
-        FORMAS.get(f2).add(v2);
+      for (const f3 of [v2, ...formas(v2)]) {
+        if (!FORMAS.has(f3)) FORMAS.set(f3, /* @__PURE__ */ new Set());
+        FORMAS.get(f3).add(v2);
       }
     }
   }
-  for (const [f2, ls] of FORMAS) {
-    const k = semAcento2(f2);
+  for (const [f3, ls] of FORMAS) {
+    const k = semAcento2(f3);
     if (!FORMAS_SA.has(k)) FORMAS_SA.set(k, /* @__PURE__ */ new Set());
     for (const l of ls) FORMAS_SA.get(k).add(l);
   }
-  for (const v2 of VERBOS_CAUSA) for (const f2 of [v2, ...formas(v2)]) FORMAS_CAUSA.set(f2, v2);
+  for (const v2 of VERBOS_CAUSA) for (const f3 of [v2, ...formas(v2)]) FORMAS_CAUSA.set(f3, v2);
   for (const o of ["O.E7", "O.E6", "O.E5", "O.E4", "O.E3", "O.E2"]) for (const w of CENARIO[o].split(" ")) if (!OBJ_CENARIO.has(w)) OBJ_CENARIO.set(w, o);
   function calcularCamadas(resultado) {
     const frases = resultado.frases || [];
@@ -6972,7 +6972,7 @@ N11.extincao 0.5: sumir desaparecer
     ]);
     const idPorNome = new Map(entidades.map((e) => [e.nome, e.id]));
     NOMES_NO_MEIO.clear();
-    for (const f2 of frases) for (const tk of tokens3(f2.texto).slice(1)) if (/^[\p{Lu}]/u.test(tk.t) && !/[.!?…—:]\s*$/.test(f2.texto.slice(0, tk.ini))) NOMES_NO_MEIO.add(tk.t);
+    for (const f3 of frases) for (const tk of tokens3(f3.texto).slice(1)) if (/^[\p{Lu}]/u.test(tk.t) && !/[.!?…—:]\s*$/.test(f3.texto.slice(0, tk.ini))) NOMES_NO_MEIO.add(tk.t);
     for (const e of entidades) NOMES_NO_MEIO.add(e.nome.split(" ")[0]);
     const elementos = [];
     const vetados = [];
@@ -7001,9 +7001,9 @@ N11.extincao 0.5: sumir desaparecer
     const regras = [];
     let ultimoAgente = null;
     let falanteAnterior = null;
-    const infos = frases.map((f2, i) => {
-      const menc0 = (f2.entidades || []).map((m) => ({ ...m, id: idPorNome.get(m.nome) || m.nome })).filter((m) => m.categoria !== "tempo" && m.categoria !== "evento");
-      const lexs = mencoesLexicais(f2, f2.entidades || []);
+    const infos = frases.map((f3, i) => {
+      const menc0 = (f3.entidades || []).map((m) => ({ ...m, id: idPorNome.get(m.nome) || m.nome })).filter((m) => m.categoria !== "tempo" && m.categoria !== "evento");
+      const lexs = mencoesLexicais(f3, f3.entidades || []);
       for (const m of lexs) {
         let el = elPorId.get(m.id) || elementos.find((e) => e.nome.toLowerCase() === m.nome.toLowerCase());
         if (!el) {
@@ -7021,12 +7021,12 @@ N11.extincao 0.5: sumir desaparecer
       }
       const menc = [...menc0, ...lexs].sort((a, b) => a.ini - b.ini);
       const eventos = evs.filter((e) => e.frase === i);
-      const estados = f2.tipo === "narracao" ? estadosDa(f2, menc) : [];
-      const rels = f2.tipo !== "quebra" ? relacoesDa(f2, menc) : [];
-      const rgs = regrasDa(f2);
+      const estados = f3.tipo === "narracao" ? estadosDa(f3, menc) : [];
+      const rels = f3.tipo !== "quebra" ? relacoesDa(f3, menc) : [];
+      const rgs = regrasDa(f3);
       let falante = null;
-      if (f2.tipo === "dialogo") {
-        falante = falanteDe(f2);
+      if (f3.tipo === "dialogo") {
+        falante = falanteDe(f3);
         if (falante === "ele" || falante === "ela") falante = ultimoAgente;
         if (!falante) falante = falanteAnterior && frases[i - 2]?.tipo === "dialogo" ? null : null;
         if (falante) falanteAnterior = falante;
@@ -7038,28 +7038,28 @@ N11.extincao 0.5: sumir desaparecer
     const situacoes = [];
     const sitPorFrase = frases.map(() => []);
     const ultimoEstado = /* @__PURE__ */ new Map();
-    frases.forEach((f2, i) => {
+    frases.forEach((f3, i) => {
       const info = infos[i];
-      const dur = RX_DUR.test(f2.texto);
+      const dur = RX_DUR.test(f3.texto);
       for (let e of info.eventos) {
         if (["encontrar", "achar"].includes(e.lema) && /-se$/.test(e.verbo)) continue;
         const tempo = tempoDe(e.verbo);
         {
-          const pv = f2.inicio + Math.max(0, f2.texto.indexOf(e.verbo));
+          const pv = f3.inicio + Math.max(0, f3.texto.indexOf(e.verbo));
           const antesV = info.menc.filter((m) => m.fim <= pv).slice(-1)[0];
-          if (antesV && !nomesSeres.has(antesV.nome) && pv - antesV.fim <= 25 && e.agente && !f2.texto.slice(antesV.fim - f2.inicio, pv - f2.inicio).includes(e.agente)) e = { ...e, agente: null };
+          if (antesV && !nomesSeres.has(antesV.nome) && pv - antesV.fim <= 25 && e.agente && !f3.texto.slice(antesV.fim - f3.inicio, pv - f3.inicio).includes(e.agente)) e = { ...e, agente: null };
         }
         if (!e.agente) {
-          const pos = f2.texto.indexOf(e.verbo);
-          const suj = info.menc.filter((m) => m.ini - f2.inicio < pos && nomesSeres.has(m.nome)).slice(-1)[0];
-          const sujT = !suj && pos > 0 ? sujeitoTexto(f2.texto.slice(0, pos)) : null;
+          const pos = f3.texto.indexOf(e.verbo);
+          const suj = info.menc.filter((m) => m.ini - f3.inicio < pos && nomesSeres.has(m.nome)).slice(-1)[0];
+          const sujT = !suj && pos > 0 ? sujeitoTexto(f3.texto.slice(0, pos)) : null;
           if (suj) e.agente = suj.nome;
-          else if (sujT && (SER_COMUM.test(sujT) || /^[\p{Lu}][\p{Ll}'-]+$/u.test(sujT) && !/^\s*(O|A|Os|As)\s/.test(f2.texto))) e.agente = sujT;
+          else if (sujT && (SER_COMUM.test(sujT) || /^[\p{Lu}][\p{Ll}'-]+$/u.test(sujT) && !/^\s*(O|A|Os|As)\s/.test(f3.texto))) e.agente = sujT;
         }
         const agenteSer = e.agente && (nomesSeres.has(e.agente) || SER_COMUM.test(e.agente) || /^[\p{Lu}]/u.test(e.agente));
         let tipo = e.frequencia === "habitual" || ESTATIVOS.has(e.lema) ? "EST" : dur || tempo === "imperfeito" && ["mundo", "vida"].includes(e.tipo) ? "PRO" : agenteSer && !INVOLUNTARIO.has(e.lema) ? "ACA" : "EVE";
         const muda = ["mundo", "vida", "poder"].includes(e.tipo) || ["perda", "ganho", "troca", "criacao", "manipulacao", "ruptura", "aproximacao"].includes(e.subtipo);
-        const posV = f2.inicio + Math.max(0, f2.texto.indexOf(e.verbo));
+        const posV = f3.inicio + Math.max(0, f3.texto.indexOf(e.verbo));
         const quem = e.alvo || info.menc.find((m) => m.ini > posV && !nomesSeres.has(m.nome))?.nome || e.agente || info.menc[0]?.nome || null;
         const sit = {
           id: situacoes.length,
@@ -7071,7 +7071,7 @@ N11.extincao 0.5: sumir desaparecer
           verbo: e.verbo,
           agente: e.agente,
           alvo: e.alvo,
-          lugar: e.lugar && f2.texto.includes(e.lugar) ? e.lugar : null,
+          lugar: e.lugar && f3.texto.includes(e.lugar) ? e.lugar : null,
           lugarDaCena: e.lugar,
           quando: e.quando,
           ordem: e.ordem,
@@ -7092,10 +7092,10 @@ N11.extincao 0.5: sumir desaparecer
         situacoes.push(sit);
         sitPorFrase[i].push(sit.id);
       }
-      if (f2.tipo === "narracao" && !info.eventos.length) {
-        const m = f2.texto.match(u(/\b(repousava|repousavam|repousa|repousam|jazia|jaziam|jaz|permanecia|permaneciam|permanece|vigora|vigorava|vigoram|existia|existiam|existe|habitava|habitavam|habita|morava|moravam|mora|vivia|viviam|vive|mantinha-se|mantinham-se|mantém-se|ficava|ficavam)\b/i));
+      if (f3.tipo === "narracao" && !info.eventos.length) {
+        const m = f3.texto.match(u(/\b(repousava|repousavam|repousa|repousam|jazia|jaziam|jaz|permanecia|permaneciam|permanece|vigora|vigorava|vigoram|existia|existiam|existe|habitava|habitavam|habita|morava|moravam|mora|vivia|viviam|vive|mantinha-se|mantinham-se|mantém-se|ficava|ficavam)\b/i));
         if (m) {
-          const quem = sujeitoTexto(f2.texto) || info.menc[0]?.nome || null;
+          const quem = sujeitoTexto(f3.texto) || info.menc[0]?.nome || null;
           const sit = { id: situacoes.length, frase: i, tipo: "EST", tipoNome: "Estado", subtipo: /vigor/i.test(m[0]) ? "O.G3" : "O.S1", valor: m[0], participantes: quem ? [quem] : [], descricao: `${quem || "—"} · ${m[0]}`, ordem: "agora", virtual: false, relatado: false };
           sit.subtipoNome = ONTOLOGIA[sit.subtipo].nome;
           sit.validacao = { realidade: true, tempo: true, independencia: true, cenico: sit.participantes.length > 0 };
@@ -7103,19 +7103,19 @@ N11.extincao 0.5: sumir desaparecer
           sitPorFrase[i].push(sit.id);
         }
       }
-      if (f2.tipo === "narracao") {
+      if (f3.tipo === "narracao") {
         let feitos = 0;
         const jaVerbos = new Set(info.eventos.map((e) => e.verbo.toLowerCase()));
-        for (const tk of tokens3(f2.texto)) {
+        for (const tk of tokens3(f3.texto)) {
           if (feitos >= 3 || jaVerbos.has(tk.t.toLowerCase())) continue;
-          if (sitPorFrase[i].length && !/^(e|mas|depois|então)$/i.test(tokens3(f2.texto.slice(0, tk.ini)).slice(-1)[0]?.t || "") && !/,\s*$/.test(f2.texto.slice(0, tk.ini))) continue;
+          if (sitPorFrase[i].length && !/^(e|mas|depois|então)$/i.test(tokens3(f3.texto.slice(0, tk.ini)).slice(-1)[0]?.t || "") && !/,\s*$/.test(f3.texto.slice(0, tk.ini))) continue;
           const tm = tempoDe(tk.t) || (/(ía|íam)$/.test(tk.t) ? "imperfeito" : null);
           if (!tm || !["perfeito", "imperfeito"].includes(tm) || /^(era|eram|estava|estavam|tinha|tinham|havia|ia|iam|foi|foram)$/i.test(tk.t)) continue;
-          if (tm === "imperfeito" && !RX_DUR.test(f2.texto)) continue;
+          if (tm === "imperfeito" && !RX_DUR.test(f3.texto)) continue;
           const an = lexicoCarregado() ? analisarPalavra(tk.t) : null;
           const lema = an?.lema || tk.t.toLowerCase().replace(/(ou|ava|avam|aram)$/, "ar").replace(/(eu|eram)$/, "er").replace(/(iu|iram)$/, "ir").replace(/ia(m)?$/, "er");
-          const suj = info.menc.filter((m) => m.ini - f2.inicio < tk.ini && nomesSeres.has(m.nome)).slice(-1)[0]?.nome || sujeitoTexto(f2.texto.slice(0, tk.ini));
-          const ser = suj && (nomesSeres.has(suj) || SER_COMUM.test(suj) || /^[\p{Lu}][\p{Ll}'-]+$/u.test(suj) && !/^\s*(O|A|Os|As)\s/.test(f2.texto));
+          const suj = info.menc.filter((m) => m.ini - f3.inicio < tk.ini && nomesSeres.has(m.nome)).slice(-1)[0]?.nome || sujeitoTexto(f3.texto.slice(0, tk.ini));
+          const ser = suj && (nomesSeres.has(suj) || SER_COMUM.test(suj) || /^[\p{Lu}][\p{Ll}'-]+$/u.test(suj) && !/^\s*(O|A|Os|As)\s/.test(f3.texto));
           const tipo = tm === "imperfeito" ? "PRO" : ser && !INVOLUNTARIO.has(lema) ? "ACA" : "EVE";
           const sit = { id: situacoes.length, frase: i, tipo, tipoNome: TIPOS_SITUACAO[tipo].nome, subtipo: "verbo", lema, verbo: tk.t, agente: ser ? suj : null, alvo: null, participantes: suj ? [suj] : [], descricao: `${suj || "—"} · ${lema}`, ordem: "agora", modo: "aconteceu", virtual: false, relatado: false };
           sit.validacao = { realidade: true, tempo: true, independencia: true, cenico: sit.participantes.length > 0 };
@@ -7124,13 +7124,13 @@ N11.extincao 0.5: sumir desaparecer
           feitos++;
         }
       }
-      if (f2.tipo === "narracao") {
-        const pm = f2.texto.match(/\b(foi|foram)\s+(\p{L}+?)(ad[oa]s?|id[oa]s?)\b/u);
-        if (pm && !info.eventos.some((e) => f2.texto.indexOf(e.verbo) >= pm.index)) {
+      if (f3.tipo === "narracao") {
+        const pm = f3.texto.match(/\b(foi|foram)\s+(\p{L}+?)(ad[oa]s?|id[oa]s?)\b/u);
+        if (pm && !info.eventos.some((e) => f3.texto.indexOf(e.verbo) >= pm.index)) {
           const raiz3 = pm[2];
           const lema = pm[3].startsWith("a") ? raiz3 + "ar" : LEMAS.has(raiz3 + "ir") || /(ir|uir)$/.test(raiz3 + "ir") && !LEMAS.has(raiz3 + "er") ? raiz3 + "ir" : raiz3 + "er";
-          const quem = sujeitoTexto(f2.texto) || info.menc[0]?.nome || null;
-          const por = f2.texto.slice(pm.index).match(/\bpel[oa]s?\s+([\p{L}'-]+)/u);
+          const quem = sujeitoTexto(f3.texto) || info.menc[0]?.nome || null;
+          const por = f3.texto.slice(pm.index).match(/\bpel[oa]s?\s+([\p{L}'-]+)/u);
           const sit = {
             id: situacoes.length,
             frase: i,
@@ -7189,7 +7189,7 @@ N11.extincao 0.5: sumir desaparecer
           descricao: `${r.a || "—"} ${r.marca} ${r.b || ""}`.trim(),
           ordem: "agora",
           virtual: false,
-          relatado: f2.tipo === "dialogo"
+          relatado: f3.tipo === "dialogo"
         };
         sit.validacao = { realidade: true, tempo: true, independencia: true, cenico: sit.participantes.length > 0 };
         situacoes.push(sit);
@@ -7201,11 +7201,11 @@ N11.extincao 0.5: sumir desaparecer
         }
       }
       for (const g of info.regras) {
-        regras.push({ codigo: g.codigo, nome: ONTOLOGIA[g.codigo].nome, frase: i, marca: g.marca, texto: f2.texto, elementos: info.menc.map((m) => m.nome) });
+        regras.push({ codigo: g.codigo, nome: ONTOLOGIA[g.codigo].nome, frase: i, marca: g.marca, texto: f3.texto, elementos: info.menc.map((m) => m.nome) });
       }
     });
-    const listas = frases.map((f2, i) => candidatos(f2, infos[i]));
-    const quebras = frases.map((f2) => f2.tipo === "quebra" || f2.tipo === "titulo");
+    const listas = frases.map((f3, i) => candidatos(f3, infos[i]));
+    const quebras = frases.map((f3) => f3.tipo === "quebra" || f3.tipo === "titulo");
     const trilha = viterbi(listas, quebras);
     const operacoes = [];
     const opPorFrase = frases.map(() => ({ principal: null, secundarias: [] }));
@@ -7252,7 +7252,7 @@ N11.extincao 0.5: sumir desaparecer
       }
       return null;
     }
-    frases.forEach((f2, i) => {
+    frases.forEach((f3, i) => {
       const c2 = listas[i];
       const esc = trilha[i];
       const mk = (x, principal) => {
@@ -7282,7 +7282,7 @@ N11.extincao 0.5: sumir desaparecer
         opPorFrase[i].secundarias.push(mk(x, false));
       }
     });
-    frases.forEach((f2, i) => {
+    frases.forEach((f3, i) => {
       for (const op2 of [opPorFrase[i].principal, ...opPorFrase[i].secundarias].filter(Boolean)) {
         if (!op2.lema || !op2.agente) continue;
         const st = sitPorFrase[i].map((id) => situacoes[id]).find((x) => x.lema === op2.lema);
@@ -7298,7 +7298,7 @@ N11.extincao 0.5: sumir desaparecer
     });
     let perNaCena = 0;
     let resDesde = true;
-    frases.forEach((f2, i) => {
+    frases.forEach((f3, i) => {
       if (quebras[i]) {
         perNaCena = 0;
         resDesde = true;
@@ -7337,7 +7337,7 @@ N11.extincao 0.5: sumir desaparecer
     let t2 = 0;
     const abertas = () => questoes.filter((q) => !q.desfecho);
     const ligacoes = [];
-    frases.forEach((f2, i) => {
+    frases.forEach((f3, i) => {
       const ops = [opPorFrase[i].principal, ...opPorFrase[i].secundarias].filter(Boolean);
       for (const op2 of ops) {
         const quem = op2.agente || op2.portador || "alguém";
@@ -7346,8 +7346,8 @@ N11.extincao 0.5: sumir desaparecer
           questoes.push({ id: questoes.length, abre: i, op: op2.id, tipo: op2.n === "N9" ? "epistêmica" : op2.n === "N10" ? "escolha" : "mundo", pergunta, participantes: [op2.agente, op2.alvo, op2.portador].filter(Boolean), desfecho: null, fecha: null, custos: [] });
           op2.abre = questoes.length - 1;
         }
-        const comMeta = op2.meta || ["busca", "fuga", "perseguicao", "plano", "objetivo", "intencao"].includes(op2.papel) || RX.rumo.test(f2.texto);
-        if (op2.n === "N3" && op2.principal && f2.tipo === "narracao" && comMeta) {
+        const comMeta = op2.meta || ["busca", "fuga", "perseguicao", "plano", "objetivo", "intencao"].includes(op2.papel) || RX.rumo.test(f3.texto);
+        if (op2.n === "N3" && op2.principal && f3.tipo === "narracao" && comMeta) {
           const meta = op2.meta ? op2.meta.replace(/^(para|a fim de|de modo a)\s+/i, "") : op2.alvo ? `${op2.lema || "chegar a"} ${op2.alvo}` : op2.papelNome.toLowerCase();
           trajetorias.push({ id: trajetorias.length, agente: op2.agente, meta, inicio: i, op: op2.id, papel: op2.papel, oposicoes: [], desfecho: null, fim: null });
           const motivo = [...abertas()].reverse().find((x) => x.tipo === "mundo" && x.resposta == null);
@@ -7386,7 +7386,7 @@ N11.extincao 0.5: sumir desaparecer
             ligacoes.push({ de: i, para: q.abre, tipo: "revela o encoberto" });
           }
           const k = op2.agente || "leitor";
-          const m = f2.texto.match(/\bque\s+(.{3,80}?)[.!?…]?$/i);
+          const m = f3.texto.match(/\bque\s+(.{3,80}?)[.!?…]?$/i);
           (conhecimento[k] || (conhecimento[k] = [])).push({ frase: i, info: m ? m[1] : op2.alvo || op2.verbo || "", via: "REV", papel: op2.papel, corrige: op2.papel === "desmistificacao" });
         }
         if (op2.n === "N9") {
@@ -7456,7 +7456,7 @@ N11.extincao 0.5: sumir desaparecer
     {
       let presentes = /* @__PURE__ */ new Set();
       let lugarCena = null;
-      frases.forEach((f2, i) => {
+      frases.forEach((f3, i) => {
         if (quebras[i]) {
           presentes = /* @__PURE__ */ new Set();
           lugarCena = null;
@@ -7496,7 +7496,7 @@ N11.extincao 0.5: sumir desaparecer
         const fim = cs.length ? cs[cs.length - 1] : 0;
         cenasC1.push({ cena: cenasC1.length, frases: [a, b], operacoes: ops.map((o) => o.sigla), inicio: sinal2(inicio), fim: sinal2(fim), virada: cs.length >= 2 && inicio !== fim, tensaoMax: Math.max(0, ...tensao.slice(a, b + 1)) });
       };
-      frases.forEach((f2, i) => {
+      frases.forEach((f3, i) => {
         if (quebras[i]) {
           if (i > ini) fechar(ini, i - 1);
           ini = i + 1;
@@ -7507,7 +7507,7 @@ N11.extincao 0.5: sumir desaparecer
     const ritmo = [];
     for (const c2 of cenasC1) if (c2.frases[1] - c2.frases[0] >= 5 && !c2.virada) ritmo.push({ tipo: "cena sem virada", frase: c2.frases[0], gravidade: "dica", mensagem: `A cena das frases ${c2.frases[0] + 1}–${c2.frases[1] + 1} termina com o mesmo valor com que começou (${c2.inicio} → ${c2.fim}). Uma cena costuma virar: algo melhora ou piora.` });
     for (const tr of trajetorias) if (tr.desfecho === "alcançada" && !tr.oposicoes.length && tr.fim - tr.inicio <= 2) ritmo.push({ tipo: "resolução fácil", frase: tr.fim, gravidade: "dica", mensagem: `${tr.agente || "A personagem"} conseguiu "${tr.meta}" sem nenhum obstáculo no caminho.` });
-    const narrs = frases.filter((f2) => f2.tipo === "narracao").length;
+    const narrs = frases.filter((f3) => f3.tipo === "narracao").length;
     const pp = operacoes.find((o) => o.n === "N2" && o.principal);
     if (narrs >= 12 && pp && pp.frase / frases.length > 0.3) ritmo.push({ tipo: "início lento", frase: 0, gravidade: "dica", mensagem: `A primeira perturbação só aparece na frase ${pp.frase + 1} (${Math.round(pp.frase / frases.length * 100)}% do texto).` });
     if (narrs >= 12 && !pp) ritmo.push({ tipo: "sem perturbação", frase: 0, gravidade: "dica", mensagem: "Nada desestabiliza a situação inicial: falta um gatilho." });
@@ -7537,21 +7537,21 @@ N11.extincao 0.5: sumir desaparecer
     for (const t3 of tchekhov) ritmo.push({ tipo: "Tchekhov", frase: t3.frase, gravidade: "dica", mensagem: `${t3.elemento} é apresentado com destaque e não volta a ter papel na história.` });
     const cenaDe = [];
     let cena = 0;
-    frases.forEach((f2, i) => {
+    frases.forEach((f3, i) => {
       if (quebras[i] && i > 0) cena++;
       cenaDe.push(cena);
     });
     const mentesPorCena = /* @__PURE__ */ new Map();
-    frases.forEach((f2, i) => {
-      const q = f2.funcoes?.interiorizar?.ativo ? f2.funcoes.interiorizar.quem : null;
+    frases.forEach((f3, i) => {
+      const q = f3.funcoes?.interiorizar?.ativo ? f3.funcoes.interiorizar.quem : null;
       if (q && q !== "narrador") {
         if (!mentesPorCena.has(cenaDe[i])) mentesPorCena.set(cenaDe[i], /* @__PURE__ */ new Set());
         mentesPorCena.get(cenaDe[i]).add(q);
       }
     });
     const focosPorCena = /* @__PURE__ */ new Map();
-    const porFrase = frases.map((f2, i) => {
-      const foc = f2.funcoes?.focalizar || {};
+    const porFrase = frases.map((f3, i) => {
+      const foc = f3.funcoes?.focalizar || {};
       const mentes = mentesPorCena.get(cenaDe[i]) || /* @__PURE__ */ new Set();
       const grau = resultado.narrador?.pessoa === 1 ? "interna" : mentes.size >= 2 ? "zero" : foc.quem && foc.quem !== "narrador" ? "interna" : "externa";
       if (foc.quem) {
@@ -7559,7 +7559,7 @@ N11.extincao 0.5: sumir desaparecer
         focosPorCena.get(cenaDe[i]).add(foc.quem);
       }
       const sits = sitPorFrase[i].map((id) => situacoes[id]);
-      const c5 = discursoDa(f2, sits, { grau, falante: infos[i].falante });
+      const c5 = discursoDa(f3, sits, { grau, falante: infos[i].falante });
       const ops = opPorFrase[i];
       return {
         indice: i,
@@ -7590,9 +7590,9 @@ N11.extincao 0.5: sumir desaparecer
     }
     for (const e of evs) for (const c2 of e.causas || []) ligacoes.push({ de: e.frase, para: evs[c2].frase, tipo: "causa" });
     const pars = /* @__PURE__ */ new Map();
-    frases.forEach((f2, i) => {
-      if (!pars.has(f2.paragrafo)) pars.set(f2.paragrafo, []);
-      pars.get(f2.paragrafo).push(i);
+    frases.forEach((f3, i) => {
+      if (!pars.has(f3.paragrafo)) pars.set(f3.paragrafo, []);
+      pars.get(f3.paragrafo).push(i);
     });
     const paragrafos3 = [];
     let anterior = null;
@@ -7665,7 +7665,7 @@ N11.extincao 0.5: sumir desaparecer
     coerencia.sort((a, b) => a.frase - b.frase);
     const nos = [];
     const arestas = [];
-    frases.forEach((f2, i) => {
+    frases.forEach((f3, i) => {
       if (quebras[i]) return;
       nos.push({ id: `f${i}`, camada: 5, rotulo: porFrase[i].c5.sub || porFrase[i].c5.d });
       for (const s of porFrase[i].c4) {
@@ -7748,10 +7748,10 @@ N11.extincao 0.5: sumir desaparecer
     const antesMarca = {}, tituloArco = {};
     {
       let pendente = null, arcoPend = false;
-      frases.forEach((f2, i) => {
+      frases.forEach((f3, i) => {
         if (marca(i)) {
-          pendente = f2.tipo;
-          if (f2.tipo === "titulo" && TITULO_ARCO.test(f2.texto)) arcoPend = true;
+          pendente = f3.tipo;
+          if (f3.tipo === "titulo" && TITULO_ARCO.test(f3.texto)) arcoPend = true;
           return;
         }
         if (pendente) {
@@ -8106,16 +8106,16 @@ N11.extincao 0.5: sumir desaparecer
       [/\b(desapareceu|desaparecido|sumiu|sumido|se perdeu|perdeu)\b/i, "perda", "perder"]
     ];
     const posseDita = [];
-    frases.forEach((f2, i) => {
-      if (f2.tipo === "quebra" || f2.tipo === "titulo" || f2.tipo === "dialogo") return;
+    frases.forEach((f3, i) => {
+      if (f3.tipo === "quebra" || f3.tipo === "titulo" || f3.tipo === "dialogo") return;
       const objs = objetosDa(i);
       if (!objs.length) return;
-      const t2 = f2.texto;
+      const t2 = f3.texto;
       for (const [re2, subtipo, lema] of POSSE2) {
         const m = t2.match(re2);
         if (!m) continue;
         if (evs.some((e) => e.frase === i && e.tipo === "posse" && e.subtipo === subtipo)) break;
-        const seres = (f2.entidades || []).filter((x) => SERES.has(x.categoria) || SERES.has(cat.get(norm(x.nome))));
+        const seres = (f3.entidades || []).filter((x) => SERES.has(x.categoria) || SERES.has(cat.get(norm(x.nome))));
         const antes = seres.filter((x) => t2.indexOf(x.nome) < m.index);
         const depois = seres.filter((x) => t2.indexOf(x.nome) > m.index);
         const agente = lema === "perder" && /desaparec|sumi/.test(m[1]) ? null : antes[0]?.nome || null;
@@ -8277,9 +8277,9 @@ N11.extincao 0.5: sumir desaparecer
     const ligacoes = [];
     const atos = [];
     const evs = resultado.eventos?.eventos || [];
-    (resultado.frases || []).forEach((f2, i) => {
-      if (f2.tipo === "quebra" || f2.tipo === "titulo") return;
-      const t2 = f2.texto;
+    (resultado.frases || []).forEach((f3, i) => {
+      if (f3.tipo === "quebra" || f3.tipo === "titulo") return;
+      const t2 = f3.texto;
       for (const [forma2, nome] of mapa) {
         const re2 = new RegExp(`(^|[^\\p{L}])(${forma2.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")})(?![\\p{L}])`, "iu");
         const m = t2.match(re2);
@@ -8422,7 +8422,7 @@ N11.extincao 0.5: sumir desaparecer
     const out = {};
     for (const [id, c2] of Object.entries(criterios)) {
       let w = c2.peso;
-      for (const [k, f2] of Object.entries(c2.tracos || {})) w *= 1 + f2 * (lim(num(t2[k], 0.5)) - 0.5) * 2;
+      for (const [k, f3] of Object.entries(c2.tracos || {})) w *= 1 + f3 * (lim(num(t2[k], 0.5)) - 0.5) * 2;
       out[id] = r3(Math.max(0.05, w));
     }
     return out;
@@ -8610,7 +8610,7 @@ N11.extincao 0.5: sumir desaparecer
     if (!FAMILIAS3.includes(o.familia)) e.push(`${o.id}: família desconhecida ${o.familia}`);
     if (!["primitivo", "composto", "parametrizado", "especializado"].includes(o.categoria)) e.push(`${o.id}: categoria ${o.categoria}`);
     for (const c2 of o.pre || []) if (!CONDICOES.has(c2.tipo)) e.push(`${o.id}: condição ${c2.tipo}`);
-    for (const f2 of [...o.efe || [], ...o.falha || []]) if (!EFEITOS.has(f2.tipo)) e.push(`${o.id}: efeito ${f2.tipo}`);
+    for (const f3 of [...o.efe || [], ...o.falha || []]) if (!EFEITOS.has(f3.tipo)) e.push(`${o.id}: efeito ${f3.tipo}`);
     const usados = JSON.stringify([o.pre, o.efe, o.falha]).match(/"\$(\w+)"/g)?.map((x) => x.slice(2, -1)) || [];
     for (const u2 of new Set(usados)) if (!o.papeis[u2]) e.push(`${o.id}: papel ${u2} usado e não declarado`);
     if (!(o.probabilidade >= 0 && o.probabilidade <= 1) || !(o.risco >= 0 && o.risco <= 1)) e.push(`${o.id}: risco/probabilidade fora de [0,1]`);
@@ -8747,7 +8747,7 @@ N11.extincao 0.5: sumir desaparecer
       if (!modo || modo === "o") return sn(x, "o");
       if (["um", "de", "em", "a", "por", "nu", "seu"].includes(modo)) return sn(x, modo);
       return modo + " " + sn(x, "o");
-    }).replace(/~(?:(\w+):)?([^|~]*)\|([^~]*)~/g, (_, slot, sg, pl) => (slot ? valores[slot] : Object.values(valores)[0])?.p ? pl : sg).replace(/\^(\w+):([^|^]*)\|([^^]*)\^/g, (_, slot, m, f2) => valores[slot]?.g === "f" ? f2 : m).replace(/(^|\s)(por|de|em) (o|a|os|as)(?=\s)/g, (_, e, p, art) => e + CONTR[p][art]).replace(/\s+/g, " ").trim();
+    }).replace(/~(?:(\w+):)?([^|~]*)\|([^~]*)~/g, (_, slot, sg, pl) => (slot ? valores[slot] : Object.values(valores)[0])?.p ? pl : sg).replace(/\^(\w+):([^|^]*)\|([^^]*)\^/g, (_, slot, m, f3) => valores[slot]?.g === "f" ? f3 : m).replace(/(^|\s)(por|de|em) (o|a|os|as)(?=\s)/g, (_, e, p, art) => e + CONTR[p][art]).replace(/\s+/g, " ").trim();
   }
   var CONTR = { por: { o: "pelo", a: "pela", os: "pelos", as: "pelas" }, de: { o: "do", a: "da", os: "dos", as: "das" }, em: { o: "no", a: "na", os: "nos", as: "nas" } };
   function criarCatalogo(nome, esquemas, { listas = VOCAB, extras = [] } = {}) {
@@ -8759,7 +8759,7 @@ N11.extincao 0.5: sumir desaparecer
         return l;
       });
       let n = 1;
-      for (const f2 of fontes) n *= f2.length;
+      for (const f3 of fontes) n *= f3.length;
       for (const x of extras) n *= x.valores.length;
       return { ...e, slots, fontes, n };
     });
@@ -8787,12 +8787,12 @@ N11.extincao 0.5: sumir desaparecer
       const valores = {};
       const usados = /* @__PURE__ */ new Set();
       e.slots.forEach((s, k) => {
-        const f2 = e.fontes[k];
-        let j = r % f2.length;
-        r = Math.floor(r / f2.length);
-        let v2 = f2[j];
+        const f3 = e.fontes[k];
+        let j = r % f3.length;
+        r = Math.floor(r / f3.length);
+        let v2 = f3[j];
         let guard = 0;
-        while (usados.has(v2.w) && guard++ < f2.length) v2 = f2[++j % f2.length];
+        while (usados.has(v2.w) && guard++ < f3.length) v2 = f3[++j % f3.length];
         usados.add(v2.w);
         valores[s] = v2;
       });
@@ -8964,8 +8964,8 @@ N11.extincao 0.5: sumir desaparecer
     const fichas = Object.fromEntries((pacote?.personagens || []).map((x) => [x.id, x]));
     const declarou = !!pacote?.perfis;
     for (const [id, p] of Object.entries(P5 || {})) {
-      const f2 = doPacote[id] || fichas[id]?.perfil || p.perfil || (declarou ? null : gerarPerfil({ ...fichas[id], ...p, papel: p.papel || fichas[id]?.papel }));
-      if (f2) out[id] = f2;
+      const f3 = doPacote[id] || fichas[id]?.perfil || p.perfil || (declarou ? null : gerarPerfil({ ...fichas[id], ...p, papel: p.papel || fichas[id]?.papel }));
+      if (f3) out[id] = f3;
     }
     return out;
   }
@@ -9061,9 +9061,9 @@ N11.extincao 0.5: sumir desaparecer
     function escolhaPelaCrenca(id, S) {
       const p = perfil(id);
       if (!p) return null;
-      const f2 = crenca[id];
-      if (f2 >= 6) return esc([`${S} recusou a ajuda antes mesmo de pensar: ${p.mentira}, e ele vivia por isso.`, `Era mais fácil fazer sozinho. Sempre tinha sido — ${p.mentira}.`, `${S} quase pediu ajuda; a velha certeza de que ${p.mentira} falou mais alto.`], "crencaF");
-      if (f2 >= 3) return esc([`${S} hesitou antes de aceitar a ajuda; a velha certeza de que ${p.mentira} já não soava tão firme.`, `Pela primeira vez, ${S} considerou que talvez estivesse errado sobre isso de que ${p.mentira}.`], "crencaM");
+      const f3 = crenca[id];
+      if (f3 >= 6) return esc([`${S} recusou a ajuda antes mesmo de pensar: ${p.mentira}, e ele vivia por isso.`, `Era mais fácil fazer sozinho. Sempre tinha sido — ${p.mentira}.`, `${S} quase pediu ajuda; a velha certeza de que ${p.mentira} falou mais alto.`], "crencaF");
+      if (f3 >= 3) return esc([`${S} hesitou antes de aceitar a ajuda; a velha certeza de que ${p.mentira} já não soava tão firme.`, `Pela primeira vez, ${S} considerou que talvez estivesse errado sobre isso de que ${p.mentira}.`], "crencaM");
       return esc([`${S} aceitou a ajuda sem pensar duas vezes, e só depois percebeu o quanto isso era novo.`, `Já não lembrava direito por que tinha achado, um dia, que ${p.mentira}.`], "crencaB");
     }
     function revelacao(id, S) {
@@ -9678,38 +9678,38 @@ N11.extincao 0.5: sumir desaparecer
   });
   var fala = (acao) => String(acao).replace(/_/g, " ").replace(/ G$/, " o protagonista");
   var topo = (o = {}) => Object.entries(o).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))[0] || [null, 0];
-  var maior = (rel2 = {}, f2) => {
+  var maior = (rel2 = {}, f3) => {
     let m = [null, 0];
     for (const [b, r] of Object.entries(rel2).sort((x, y) => x[0].localeCompare(y[0]))) {
-      const v2 = f2(r);
+      const v2 = f3(r);
       if (v2 > m[1]) m = [b, v2];
     }
     return m;
   };
-  function validarFonte(f2) {
+  function validarFonte(f3) {
     const e = [];
-    if (!f2 || typeof f2 !== "object") return ["deve ser um objeto"];
-    if (!Array.isArray(f2.gatilhos) || !f2.gatilhos.length) e.push('falta "gatilhos" (lista de sinais)');
-    else for (const g of f2.gatilhos) if (!SINAIS[g]) e.push(`gatilho desconhecido "${g}"`);
-    if (f2.intensidade != null && !(f2.intensidade > 0 && f2.intensidade <= 1)) e.push('"intensidade" deve estar entre 0 e 1');
-    if (f2.decaimento != null && !(f2.decaimento >= 0 && f2.decaimento <= 1)) e.push('"decaimento" deve estar entre 0 e 1');
+    if (!f3 || typeof f3 !== "object") return ["deve ser um objeto"];
+    if (!Array.isArray(f3.gatilhos) || !f3.gatilhos.length) e.push('falta "gatilhos" (lista de sinais)');
+    else for (const g of f3.gatilhos) if (!SINAIS[g]) e.push(`gatilho desconhecido "${g}"`);
+    if (f3.intensidade != null && !(f3.intensidade > 0 && f3.intensidade <= 1)) e.push('"intensidade" deve estar entre 0 e 1');
+    if (f3.decaimento != null && !(f3.decaimento >= 0 && f3.decaimento <= 1)) e.push('"decaimento" deve estar entre 0 e 1');
     return e;
   }
-  function intensidadeBase(f2, tracos = {}) {
+  function intensidadeBase(f3, tracos = {}) {
     const fin = (x, d2) => typeof x === "number" && Number.isFinite(x) ? x : d2;
-    let v2 = fin(f2.intensidade, 0);
-    for (const [k, w] of Object.entries(f2.tracos || {})) v2 *= 1 + fin(w, 0) * (Math.max(0, Math.min(1, fin(tracos[k], 0.5))) - 0.5) * 2;
+    let v2 = fin(f3.intensidade, 0);
+    for (const [k, w] of Object.entries(f3.tracos || {})) v2 *= 1 + fin(w, 0) * (Math.max(0, Math.min(1, fin(tracos[k], 0.5))) - 0.5) * 2;
     return lim2(v2);
   }
   function criarFontesAgente(fontes = FONTES, E2 = { at: {}, n: 0 }) {
     const at = E2.at;
     return {
       atualizar(c2, cap3) {
-        for (const [id, f2] of Object.entries(fontes)) {
+        for (const [id, f3] of Object.entries(fontes)) {
           let melhor = [0, null];
-          const base2 = intensidadeBase(f2, c2.tracos);
-          const pg = f2.porCategoria ? {} : null;
-          for (const g of f2.gatilhos) {
+          const base2 = intensidadeBase(f3, c2.tracos);
+          const pg = f3.porCategoria ? {} : null;
+          for (const g of f3.gatilhos) {
             const [v2, txt] = SINAIS[g](c2);
             if (v2 > melhor[0]) melhor = [v2, txt];
             if (pg && v2 > 0.05) pg[g] = [r32(Math.min(1, base2 * v2)), txt];
@@ -9720,15 +9720,15 @@ N11.extincao 0.5: sumir desaparecer
             if (!x || x.i < 0.05) E2.n++;
             at[id] = { i: alvo, gatilho: melhor[1], desde: x && x.i >= 0.05 ? x.desde : cap3, ultimo: cap3, ...pg ? { pg } : {} };
           } else if (x) {
-            x.i = r32(x.i * (1 - f2.decaimento));
-            if (x.pg) for (const g of Object.keys(x.pg)) x.pg[g][0] = r32(x.pg[g][0] * (1 - f2.decaimento));
+            x.i = r32(x.i * (1 - f3.decaimento));
+            if (x.pg) for (const g of Object.keys(x.pg)) x.pg[g][0] = r32(x.pg[g][0] * (1 - f3.decaimento));
             if (x.i < 0.02) delete at[id];
           }
         }
       },
       satisfazer(categoria, cap3) {
         const apagadas = [];
-        for (const [id, f2] of Object.entries(fontes)) if (at[id] && f2.satisfazem.includes(categoria)) {
+        for (const [id, f3] of Object.entries(fontes)) if (at[id] && f3.satisfazem.includes(categoria)) {
           at[id].i = r32(at[id].i * 0.4);
           if (at[id].pg) for (const g of Object.keys(at[id].pg)) at[id].pg[g][0] = r32(at[id].pg[g][0] * 0.4);
           at[id].satisfeita = cap3;
@@ -9740,19 +9740,19 @@ N11.extincao 0.5: sumir desaparecer
         let m = null;
         for (const [id, x] of Object.entries(at)) {
           if (excluir.includes(id)) continue;
-          const f2 = fontes[id];
+          const f3 = fontes[id];
           let i = x.i;
           let gat = x.gatilho;
-          if (f2.porCategoria) {
-            const g = f2.porCategoria[categoria];
+          if (f3.porCategoria) {
+            const g = f3.porCategoria[categoria];
             const sub2 = g && x.pg?.[g];
             if (sub2) {
               i = sub2[0];
               gat = sub2[1];
             } else i *= 0.25;
           }
-          const v2 = i * (f2.categorias.includes(categoria) || meta && f2.movesMetas ? 1 : 0.25);
-          if (!m || v2 > m.v || v2 === m.v && id < m.fonte) m = { fonte: id, v: v2, gatilho: gat, intensidade: i, deliberada: f2.deliberada };
+          const v2 = i * (f3.categorias.includes(categoria) || meta && f3.movesMetas ? 1 : 0.25);
+          if (!m || v2 > m.v || v2 === m.v && id < m.fonte) m = { fonte: id, v: v2, gatilho: gat, intensidade: i, deliberada: f3.deliberada };
         }
         return m && m.v > 0 ? { fonte: m.fonte, nome: fontes[m.fonte].nome, gatilho: m.gatilho, intensidade: m.intensidade, deliberada: m.deliberada } : { fonte: "impulso", nome: fontes.impulso?.nome || "impulso", gatilho: "sem motivo maior: agiu no impulso", intensidade: 0, deliberada: false };
       },
@@ -9762,8 +9762,8 @@ N11.extincao 0.5: sumir desaparecer
       /** A ativação de uma fonte: { fonte, nome, intensidade, gatilho, deliberada } ou null. */
       ler(id) {
         const x = at[id];
-        const f2 = fontes[id];
-        return x && f2 ? { fonte: id, nome: f2.nome, intensidade: x.i, gatilho: x.gatilho, deliberada: f2.deliberada } : null;
+        const f3 = fontes[id];
+        return x && f3 ? { fonte: id, nome: f3.nome, intensidade: x.i, gatilho: x.gatilho, deliberada: f3.deliberada } : null;
       },
       ativacoes: () => E2.n,
       estado: () => E2
@@ -9817,8 +9817,8 @@ N11.extincao 0.5: sumir desaparecer
       const d2 = desvio[camada][chave2] ?? 0;
       if (!d2) return +b.toFixed(4);
       const t2 = Math.max(0, cap3 - (ultimo[camada][chave2] ?? cap3));
-      const f2 = C2.meiaVida === Infinity ? 1 : 0.5 ** (t2 / C2.meiaVida);
-      return +(b + d2 * f2).toFixed(4);
+      const f3 = C2.meiaVida === Infinity ? 1 : 0.5 ** (t2 / C2.meiaVida);
+      return +(b + d2 * f3).toFixed(4);
     }
     function estimular(camada, chave2, delta, cap3, motivo = null) {
       const C2 = CAMADAS_PSIQUE[camada];
@@ -9857,9 +9857,9 @@ N11.extincao 0.5: sumir desaparecer
     if (!t2) return { ok: true, motivo: "a ação não contraria traço" };
     const forca = Math.abs(psi.traco(t2, cap3) - 0.5) * 2;
     if (forca < 0.4) return { ok: true, motivo: `${t2} é um traço fraco nesta pessoa (${forca.toFixed(2)}): agir contra não é sair do personagem` };
-    const f2 = contexto.fonte;
-    const fi = f2 && f2.intensidade > 0 ? f2.intensidade : 0;
-    const fonteExp = f2 && fi ? [[f2.deliberada === false ? `${f2.nome || f2.fonte} (${f2.gatilho || "sem gatilho"})` : `motivação: ${f2.nome || f2.fonte} (${f2.gatilho || "sem gatilho"})`, f2.deliberada === false ? Math.min(1, fi * (1.15 - psi.ler("autocontrole", "reserva", cap3) * 0.3)) : fi * 0.9]] : [];
+    const f3 = contexto.fonte;
+    const fi = f3 && f3.intensidade > 0 ? f3.intensidade : 0;
+    const fonteExp = f3 && fi ? [[f3.deliberada === false ? `${f3.nome || f3.fonte} (${f3.gatilho || "sem gatilho"})` : `motivação: ${f3.nome || f3.fonte} (${f3.gatilho || "sem gatilho"})`, f3.deliberada === false ? Math.min(1, fi * (1.15 - psi.ler("autocontrole", "reserva", cap3) * 0.3)) : fi * 0.9]] : [];
     const explicacao = [...fonteExp, ["motivação", contexto.motivacao || 0], ["emoção do momento", (contexto.emocao || 0) * (1 - psi.ler("autocontrole", "reserva", cap3) * 0.5)], ["pressão social", (contexto.pressao || 0) * psi.traco("sociabilidade", cap3)]].sort((a, b) => b[1] - a[1]);
     const peso = explicacao[0][1] + explicacao.slice(1).reduce((s, x) => s + x[1] * 0.3, 0);
     if (peso >= forca * 0.8) return { ok: true, motivo: `contraria ${t2} (${forca.toFixed(2)}), explicado por ${explicacao[0][0]} (${explicacao[0][1].toFixed(2)})` };
@@ -9953,8 +9953,8 @@ N11.extincao 0.5: sumir desaparecer
     const fin = (x, d2) => typeof x === "number" && Number.isFinite(x) ? x : d2;
     const e = estimativa || { s: 0, f: 0 };
     const p0 = Math.max(0, Math.min(1, fin(prior, 0.5)));
-    const s = Math.max(0, fin(e.s, 0)), f2 = Math.max(0, fin(e.f, 0));
-    return Math.max(0, Math.min(0.97, (p0 * 2 + s) / (2 + s + f2) + 0.04 * Math.min(4, Math.max(0, fin(pratica, 0)))));
+    const s = Math.max(0, fin(e.s, 0)), f3 = Math.max(0, fin(e.f, 0));
+    return Math.max(0, Math.min(0.97, (p0 * 2 + s) / (2 + s + f3) + 0.04 * Math.min(4, Math.max(0, fin(pratica, 0)))));
   }
   function personalidadeDe(p, perfil = p?.perfil ?? null) {
     const t2 = Object.fromEntries(TRACOS.map((k) => [k, 0.5]));
@@ -10098,9 +10098,9 @@ N11.extincao 0.5: sumir desaparecer
     if (pil.plano !== void 0 || misterios.length) v1.cronologia = { ...v1.cronologia || {}, ...pil.plano !== void 0 ? { plano: pil.plano } : {}, ...misterios.length ? { misterio: misterios[0] } : {} };
     const comCena = marcos.filter((m) => m.cenaDoPlano);
     if (comCena.length) v1["eventos-canonicos"] = comCena.map((m) => ({ id: m.id, descricao: m.descricao, cap: m.janela?.cap, cena: m.cenaDoPlano, ...m.politica === "obrigatorio" ? { obrigatorio: true } : {} }));
-    const lista5 = Array.isArray(fontes) ? fontes : Object.entries(fontes || {}).map(([id, f2]) => ({ id, ...f2 }));
-    const deSinais = lista5.filter((f2) => Array.isArray(f2?.gatilhos));
-    if (deSinais.length) v1.fontes = Array.isArray(fontes) ? Object.fromEntries(deSinais.map((f2) => [f2.id, f2])) : fontes;
+    const lista5 = Array.isArray(fontes) ? fontes : Object.entries(fontes || {}).map(([id, f3]) => ({ id, ...f3 }));
+    const deSinais = lista5.filter((f3) => Array.isArray(f3?.gatilhos));
+    if (deSinais.length) v1.fontes = Array.isArray(fontes) ? Object.fromEntries(deSinais.map((f3) => [f3.id, f3])) : fontes;
     return v1;
   }
 
@@ -10278,7 +10278,7 @@ N11.extincao 0.5: sumir desaparecer
       const tr = { ...neutroTracos(), [dim.id]: x };
       const ps = criarPsique({ tracos: { [dim.id]: x } });
       return {
-        decisao: [pesosDoAgente({ tracos: tr }), Object.fromEntries(Object.entries(FONTES).map(([k, f2]) => [k, intensidadeBase(f2, tr)])), fontesDe(ctxFontes({ tracos: tr, necessidades: { fisica: 0.6, material: 0.6, social: 0.6, intelectual: 0.6 }, abalo: 1, rel: { Y: { medo: 5, afeto: 5, ressentimento: 5, lealdade: 5 } }, padroes: { tradicao: 8 } }))],
+        decisao: [pesosDoAgente({ tracos: tr }), Object.fromEntries(Object.entries(FONTES).map(([k, f3]) => [k, intensidadeBase(f3, tr)])), fontesDe(ctxFontes({ tracos: tr, necessidades: { fisica: 0.6, material: 0.6, social: 0.6, intelectual: 0.6 }, abalo: 1, rel: { Y: { medo: 5, afeto: 5, ressentimento: 5, lealdade: 5 } }, padroes: { tradicao: 8 } }))],
         fala: perfilVoz({ nome: "x", papel: "aliado", tracos: [] }, tr),
         emocao: criticoPsicologico(ps, { contra: { traco: dim.id } }, { motivacao: 0.4 }).ok
       };
@@ -10339,15 +10339,15 @@ N11.extincao 0.5: sumir desaparecer
     }
     if (p.perfis != null) {
       if (typeof p.perfis !== "object" || Array.isArray(p.perfis)) err("perfis.json", "-", "deve ser um objeto { id: perfil }");
-      else for (const [id, f2] of Object.entries(p.perfis)) {
-        if (!f2 || typeof f2.desejos !== "object" || Array.isArray(f2.desejos)) err("perfis.json", id, 'falta "desejos" (objeto desejo → 0–10)');
-        if (!f2?.ser || typeof f2.ser !== "object" || !Object.keys(f2.ser).length) err("perfis.json", id, 'falta "ser" (ao menos uma identidade)');
-        if (f2?.arco != null && !["positivo", "negativo", "plano"].includes(f2.arco)) err("perfis.json", id + ".arco", "deve ser positivo, negativo ou plano");
+      else for (const [id, f3] of Object.entries(p.perfis)) {
+        if (!f3 || typeof f3.desejos !== "object" || Array.isArray(f3.desejos)) err("perfis.json", id, 'falta "desejos" (objeto desejo → 0–10)');
+        if (!f3?.ser || typeof f3.ser !== "object" || !Object.keys(f3.ser).length) err("perfis.json", id, 'falta "ser" (ao menos uma identidade)');
+        if (f3?.arco != null && !["positivo", "negativo", "plano"].includes(f3.arco)) err("perfis.json", id + ".arco", "deve ser positivo, negativo ou plano");
       }
     }
     if (p.fontes != null) {
       if (typeof p.fontes !== "object" || Array.isArray(p.fontes)) err("fontes.json", "-", "deve ser um objeto { id: fonte }");
-      else for (const [id, f2] of Object.entries(p.fontes)) for (const m2 of validarFonte(f2)) err("fontes.json", id, m2);
+      else for (const [id, f3] of Object.entries(p.fontes)) for (const m2 of validarFonte(f3)) err("fontes.json", id, m2);
     }
     if (p.criterios != null) {
       if (typeof p.criterios !== "object" || Array.isArray(p.criterios)) err("criterios.json", "-", "deve ser um objeto { id: critério }");
@@ -10609,8 +10609,8 @@ N11.extincao 0.5: sumir desaparecer
   // engine/src/enredo-generico.js
   var PESO_FUNCAO = Object.freeze({ estabelecer: 0.9, apresentar: 0.9, desenvolver: 1, investigar: 1, complicar: 1.2, descobrir: 1.15, revelar: 1.3, confrontar: 1.4, descansar: 0.6, recuperar: 0.7, preparar: 0.85, reorientar: 0.85, contextualizar: 0.7, resolver: 1.35, transformar: 1.2 });
   var ABR = ["", "Naquela hora, ", "Sem pensar duas vezes, ", "Depois de um longo silêncio, ", "Ainda com a voz presa, ", "Quase sem querer, ", "De repente, ", "Por fim, "];
-  var comp = (nucleos) => (...a) => ABR.flatMap((ab) => nucleos.map((f2) => {
-    const t2 = f2(...a);
+  var comp = (nucleos) => (...a) => ABR.flatMap((ab) => nucleos.map((f3) => {
+    const t2 = f3(...a);
     return ab + t2;
   })).map((t2) => t2.replace(/^([a-zà-ú])/u, (m) => m.toUpperCase()));
   var DEV = {
@@ -10795,7 +10795,7 @@ N11.extincao 0.5: sumir desaparecer
 
   // engine/src/arcos-narrativos.js
   var FASES_ARCO = ["estabelecimento", "incidente", "comprometimento", "desenvolvimento", "complicacao", "escalada", "crise", "climax", "consequencia", "resolucao", "novoEquilibrio"];
-  var IFASE = Object.fromEntries(FASES_ARCO.map((f2, i) => [f2, i]));
+  var IFASE = Object.fromEntries(FASES_ARCO.map((f3, i) => [f3, i]));
 
   // engine/src/cadeia-narrativa.js
   var ETAPAS = Object.freeze(["gatilho", "percepcao", "avaliacao", "motivo", "objetivo", "conflito", "plano", "acao", "desfecho", "resultado", "consequencias", "reacao"]);
@@ -10940,7 +10940,7 @@ estudar de perto||peq fixo
 
   // engine/src/leitorseres.js
   var ADJS = /* @__PURE__ */ new Set();
-  for (const a of ADJETIVOS) for (const f2 of [a.m, a.f, a.m + "s", a.f + "s"]) ADJS.add(f2.split(" ")[0]);
+  for (const a of ADJETIVOS) for (const f3 of [a.m, a.f, a.m + "s", a.f + "s"]) ADJS.add(f3.split(" ")[0]);
 
   // engine/src/combinacoes.js
   var FUNC = {};
@@ -11153,7 +11153,7 @@ estudar de perto||peq fixo
     { frame: "testemunhar", compoe: [["ver", { estimulo: "mensagem" }], ["dizer", {}]], verbos: ["testemunhar", "atestar"], construcoes: ["agente + verbo + mensagem + a + destinatario"] }
   ];
   var LIB = /* @__PURE__ */ new Map();
-  for (const [nome, f2] of Object.entries(ABSTRATOS)) LIB.set(nome, { frame: nome, abstrato: true, verbos: [], ...f2 });
+  for (const [nome, f3] of Object.entries(ABSTRATOS)) LIB.set(nome, { frame: nome, abstrato: true, verbos: [], ...f3 });
   for (const [nome, pai, verbos, efeito, ajuste = {}] of CONCRETOS) LIB.set(nome, { frame: nome, pai, verbos: verbos.split("|"), ...efeito ? { efeitoSemantico: efeito } : {}, ...ajuste.papeis ? { papeis: ajuste.papeis } : {}, ...ajuste.construcoes ? { construcoes: ajuste.construcoes } : {} });
   for (const c2 of COMPOSTOS) LIB.set(c2.frame, { ...c2 });
 
@@ -12799,6 +12799,113 @@ estudar de perto||peq fixo
     { personagens: [{ nome: "Kai", genero: "m", papel: "protagonista" }, { nome: "Toji", genero: "m", papel: "antagonista" }, { nome: "Ren", genero: "m", papel: "aliado" }, { nome: "Gen", genero: "m", papel: "mentor" }], lugares: ["templo", "montanha"], objeto: "amuleto" }
   ]);
 
+  // engine/src/procedural/catalogo-entidades.js
+  var FAMILIAS_ENTIDADES = Object.freeze({ 16: "objetos", 17: "veiculos", 18: "criaturas", 19: "grupos", 20: "sobrenatural", 21: "tecnicas", 22: "mundoVivo" });
+  var FIOS_ENTIDADES = Object.freeze({
+    perda: { pagam: ["recuperarObjeto"], obrigatorio: false },
+    pacto: { pagam: ["cobrancaDoPacto"], obrigatorio: false },
+    recompensa: { pagam: ["perseguicaoDaOrganizacao", "negociacaoComOrganizacao"], obrigatorio: false }
+  });
+  var f = (id, familia, papeis, emocao, tensao, o = {}) => Object.freeze({
+    id,
+    familia,
+    nomeFamilia: FAMILIAS_ENTIDADES[familia],
+    papeis,
+    emocao,
+    tensao,
+    escala: "bloco",
+    efeitos: o.ef || [],
+    condicoes: o.cond || [],
+    efEnt: o.efEnt || [],
+    condEnt: o.condEnt || [],
+    apresenta: o.apresenta || null,
+    abre: o.abre || null,
+    fecha: o.fecha || [],
+    exigeFio: !!o.exigeFio,
+    vezes: o.vezes ?? null,
+    fanfic: false,
+    inicio: false,
+    fim: false,
+    motor: false,
+    tons: null,
+    entidades: true,
+    informativa: !!o.informativa
+  });
+  var AF = (a, b, d2) => ({ rel: [a, b, d2] });
+  var DONO = (l) => ({ dono: [l, "A"] });
+  var SIT = (l, s) => ({ situacao: [l, s] });
+  var CONH = (l) => ({ conhecida: l });
+  var CATALOGO_ENTIDADES = Object.freeze([
+    /* 16 · objetos */
+    f("descobertaDeObjeto", 16, "X", "curiosidade", 0, { apresenta: "X", condEnt: [{ desconhecida: "X" }], efEnt: [{ conhecer: "X" }] }),
+    f("obterObjeto", 16, "X", "determinacao", 0, { condEnt: [CONH("X"), { semDono: "X" }, { naoSituacao: ["X", ["quebrado"]] }], efEnt: [{ obter: ["A", "X"] }] }),
+    f("usarObjeto", 16, "X", "determinacao", 1, { condEnt: [DONO("X"), SIT("X", ["inteiro"])] }),
+    f("perderObjeto", 16, "X", "medo", 1, { condEnt: [DONO("X")], efEnt: [{ perder: "X" }], abre: "perda" }),
+    f("recuperarObjeto", 16, "X", "alivio", -1, { condEnt: [CONH("X"), { naoDono: ["X", "A"] }], efEnt: [{ obter: ["A", "X"] }], fecha: ["perda"], exigeFio: true }),
+    f("rouboDeObjeto", 16, "XB", "raiva", 2, { condEnt: [DONO("X")], efEnt: [{ roubar: ["B", "X"] }], abre: "perda" }),
+    f("objetoQuebrado", 16, "X", "tristeza", 1, { condEnt: [DONO("X"), SIT("X", ["inteiro"])], efEnt: [{ quebrar: "X" }] }),
+    f("repararObjeto", 16, "X", "esperanca", -1, { condEnt: [CONH("X"), SIT("X", ["quebrado"])], efEnt: [{ reparar: "X" }] }),
+    f("darObjeto", 16, "XO", "ternura", 0, { condEnt: [DONO("X")], efEnt: [{ dar: ["O", "X"] }], ef: [AF("A", "O", 1), AF("O", "A", 1)] }),
+    f("segredoDoObjeto", 16, "X", "curiosidade", 1, { condEnt: [CONH("X")], abre: "pressagio" }),
+    /* 17 · veículos e viagem */
+    f("embarque", 17, "V", "esperanca", 0, { apresenta: "V", condEnt: [{ naoDono: ["V", "A"] }, SIT("V", ["inteiro"])], efEnt: [{ embarcar: ["A", "V"] }] }),
+    f("navegacao", 17, "V", "curiosidade", 0, { condEnt: [DONO("V"), SIT("V", ["inteiro"])] }),
+    f("avaria", 17, "V", "medo", 1, { condEnt: [DONO("V"), SIT("V", ["inteiro"])], efEnt: [{ quebrar: "V" }] }),
+    f("consertoDoVeiculo", 17, "V", "esperanca", -1, { condEnt: [DONO("V"), SIT("V", ["avariado"])], efEnt: [{ reparar: "V" }] }),
+    f("abordagem", 17, "VB", "medo", 2, { condEnt: [DONO("V")] }),
+    f("naufragio", 17, "V", "tristeza", 2, { condEnt: [DONO("V"), SIT("V", ["inteiro", "avariado"])], efEnt: [{ afundar: "V" }], vezes: 1 }),
+    /* 18 · criaturas e espécies */
+    f("avistamentoDeCriatura", 18, "K", "curiosidade", 1, { apresenta: "K", condEnt: [{ desconhecida: "K" }], efEnt: [{ conhecer: "K" }] }),
+    f("ataqueDeCriatura", 18, "K", "medo", 2, { condEnt: [CONH("K"), SIT("K", ["selvagem", "hostil"])], efEnt: [{ enfurecer: "K" }] }),
+    f("fugaDaCriatura", 18, "K", "alivio", -1, { condEnt: [SIT("K", ["hostil"])], efEnt: [{ afastar: "K" }] }),
+    f("domarCriatura", 18, "K", "ternura", -1, { condEnt: [CONH("K"), SIT("K", ["selvagem", "hostil"])], efEnt: [{ domar: ["A", "K"] }] }),
+    f("criaturaAliada", 18, "K", "alegria", 0, { condEnt: [DONO("K"), SIT("K", ["domada"])] }),
+    f("cacadaDeCriatura", 18, "K", "determinacao", 1, { condEnt: [CONH("K"), SIT("K", ["selvagem", "hostil"])] }),
+    f("naturezaDaEspecie", 18, "Q", "curiosidade", 0, { apresenta: "Q", condEnt: [{ desconhecida: "Q" }], efEnt: [{ conhecer: "Q" }] }),
+    f("encontroComEspecie", 18, "QO", "curiosidade", 0, { condEnt: [CONH("Q")] }),
+    f("preconceito", 18, "Q", "raiva", 1, { condEnt: [CONH("Q")] }),
+    /* 19 · grupos e organizações */
+    f("apresentacaoDoGrupo", 19, "G", "curiosidade", 0, { apresenta: "G", condEnt: [{ desconhecida: "G" }], efEnt: [{ conhecer: "G" }] }),
+    f("entradaNoGrupo", 19, "G", "alegria", -1, { condEnt: [CONH("G"), { naoMembro: ["A", "G"] }, { naoSituacao: ["G", ["desfeito"]] }], efEnt: [{ afiliar: ["A", "G"] }] }),
+    f("reuniaoDoGrupo", 19, "G", "determinacao", 0, { condEnt: [{ membro: ["A", "G"] }], efEnt: [{ unir: "G" }] }),
+    f("conflitoNoGrupo", 19, "G", "raiva", 1, { condEnt: [{ membro: ["A", "G"] }, SIT("G", ["unido"])], efEnt: [{ dividir: "G" }] }),
+    f("saidaDoGrupo", 19, "G", "tristeza", 1, { condEnt: [{ membro: ["A", "G"] }], efEnt: [{ sair: ["A", "G"] }] }),
+    f("rivalidadeEntreGrupos", 19, "GR", "desconfianca", 1, { condEnt: [CONH("G"), CONH("R")] }),
+    f("ordemDaOrganizacao", 19, "R", "desconfianca", 1, { condEnt: [CONH("R")] }),
+    f("perseguicaoDaOrganizacao", 19, "R", "medo", 2, { condEnt: [{ procura: ["R", "A"] }] }),
+    f("recompensaPelaCabeca", 19, "R", "medo", 1, { condEnt: [CONH("R"), { naoProcura: ["R", "A"] }], efEnt: [{ procurar: ["R", "A"] }], abre: "recompensa" }),
+    f("infiltracaoNaOrganizacao", 19, "R", "determinacao", 1, { condEnt: [CONH("R")] }),
+    f("negociacaoComOrganizacao", 19, "R", "desconfianca", 0, { condEnt: [CONH("R")] }),
+    f("hierarquiaDaOrganizacao", 19, "R", "curiosidade", 0, { apresenta: "R", condEnt: [{ desconhecida: "R" }], efEnt: [{ conhecer: "R" }] }),
+    /* 20 · entidades e o sobrenatural */
+    f("manifestacaoDaEntidade", 20, "N", "medo", 2, { apresenta: "N", condEnt: [{ naoSituacao: ["N", ["selada", "manifesta"]] }], efEnt: [{ manifestar: "N" }] }),
+    f("pactoComEntidade", 20, "N", "determinacao", 1, { condEnt: [SIT("N", ["manifesta"]), { semPacto: "N" }], efEnt: [{ pacto: ["A", "N"] }], abre: "pacto" }),
+    f("cobrancaDoPacto", 20, "N", "medo", 2, { condEnt: [{ pacto: ["A", "N"] }], efEnt: [{ quitar: "N" }], fecha: ["pacto"], exigeFio: true }),
+    f("invocacao", 20, "N", "determinacao", 1, { condEnt: [CONH("N"), SIT("N", ["adormecida", "selada"])], efEnt: [{ manifestar: "N" }] }),
+    f("possessao", 20, "NO", "medo", 2, { condEnt: [SIT("N", ["manifesta"])] }),
+    f("selamento", 20, "N", "alivio", -2, { condEnt: [SIT("N", ["manifesta"])], efEnt: [{ selar: "N" }] }),
+    f("oferenda", 20, "N", "esperanca", 0, { apresenta: "N", condEnt: [{ naoSituacao: ["N", ["selada"]] }], efEnt: [{ conhecer: "N" }] }),
+    f("profecia", 20, "N", "curiosidade", 1, { apresenta: "N", condEnt: [{ naoSituacao: ["N", ["selada"]] }], efEnt: [{ conhecer: "N" }], abre: "pressagio" }),
+    /* 21 · poderes e técnicas */
+    f("aprenderTecnica", 21, "T", "determinacao", 0, { apresenta: "T", condEnt: [{ semDono: "T" }], efEnt: [{ aprender: ["A", "T"] }] }),
+    f("demonstracaoDeTecnica", 21, "T", "determinacao", 1, { apresenta: "T", condEnt: [DONO("T"), { naoSituacao: ["T", ["anulada"]] }], efEnt: [{ conhecer: "T" }] }),
+    f("evolucaoDaTecnica", 21, "T", "esperanca", 1, { condEnt: [DONO("T"), SIT("T", ["conhecida", "anulada"])], efEnt: [{ dominar: "T" }] }),
+    f("limiteDaTecnica", 21, "T", "vergonha", 1, { condEnt: [DONO("T"), CONH("T"), { naoSituacao: ["T", ["anulada"]] }] }),
+    f("tecnicaAnulada", 21, "TB", "medo", 2, { condEnt: [DONO("T"), CONH("T"), { naoSituacao: ["T", ["anulada"]] }], efEnt: [{ anular: "T" }] }),
+    /* 22 · mundo vivo: fenômenos, eventos, títulos e recursos */
+    f("tempestade", 22, "", "medo", 1),
+    f("desastre", 22, "", "medo", 2, { vezes: 1 }),
+    f("festival", 22, "E", "alegria", -1, { apresenta: "E", condEnt: [SIT("E", ["anunciado"])], efEnt: [{ anunciar: "E" }] }),
+    f("eventoPublico", 22, "E", "curiosidade", 1, { condEnt: [SIT("E", ["acontecendo"])], efEnt: [{ encerrar: "E" }] }),
+    f("guerraAoLonge", 22, "", "tristeza", 1, { vezes: 1, informativa: true }),
+    f("promocao", 22, "Y", "alegria", -1, { apresenta: "Y", condEnt: [SIT("Y", ["vago"])], efEnt: [{ titular: ["A", "Y"] }] }),
+    f("perdaDoTitulo", 22, "Y", "vergonha", 1, { condEnt: [DONO("Y")], efEnt: [{ destituir: "Y" }] }),
+    f("recompensa", 22, "M", "alegria", -1, { apresenta: "M", efEnt: [{ ganhar: ["A", "M"] }] }),
+    f("escassez", 22, "M", "medo", 1, { condEnt: [CONH("M")], efEnt: [{ gastar: "M" }] }),
+    f("comercio", 22, "M", "curiosidade", 0, { condEnt: [CONH("M"), { quantidade: ["M", ">=", 1] }], efEnt: [{ gastar: "M" }] })
+  ]);
+  var APRESENTACAO_DO_TIPO = Object.freeze({ objeto: "descobertaDeObjeto", veiculo: "embarque", criatura: "avistamentoDeCriatura", especie: "naturezaDaEspecie", grupo: "apresentacaoDoGrupo", organizacao: "hierarquiaDaOrganizacao", entidade: "manifestacaoDaEntidade", tecnica: "demonstracaoDeTecnica", evento: "festival", titulo: "promocao", recurso: "recompensa" });
+
   // engine/src/procedural/catalogo.js
   var FAMILIAS_PROCEDURAIS = Object.freeze({
     1: "estrutura",
@@ -12836,254 +12943,257 @@ estudar de perto||peq fixo
     tema: { pagam: ["licao", "escolhaMoral"], obrigatorio: false },
     treino: { pagam: ["prova", "competicao", "duelo", "luta"], obrigatorio: false },
     rivalidade: { pagam: ["duelo", "competicao", "alianca"], obrigatorio: false },
-    chamado: { pagam: ["objetivo", "recusa"], obrigatorio: false }
+    chamado: { pagam: ["objetivo", "recusa"], obrigatorio: false },
+    ...FIOS_ENTIDADES
   });
-  var f = (id, familia, papeis, emocao, tensao, o = {}) => Object.freeze({ id, familia, nomeFamilia: FAMILIAS_PROCEDURAIS[familia], papeis, emocao, tensao, escala: o.escala || (familia === 11 ? "arco" : "bloco"), efeitos: o.ef || [], condicoes: o.cond || [], abre: o.abre || null, fecha: o.fecha || [], exigeFio: !!o.exigeFio, vezes: o.vezes ?? null, fanfic: !!o.fanfic, inicio: !!o.inicio, fim: !!o.fim, motor: !!o.motor, tons: o.tons || null });
-  var AF = (a, b, d2) => ({ rel: [a, b, d2] });
+  var f2 = (id, familia, papeis, emocao, tensao, o = {}) => Object.freeze({ id, familia, nomeFamilia: FAMILIAS_PROCEDURAIS[familia], papeis, emocao, tensao, escala: o.escala || (familia === 11 ? "arco" : "bloco"), efeitos: o.ef || [], condicoes: o.cond || [], abre: o.abre || null, fecha: o.fecha || [], exigeFio: !!o.exigeFio, vezes: o.vezes ?? null, fanfic: !!o.fanfic, inicio: !!o.inicio, fim: !!o.fim, motor: !!o.motor, tons: o.tons || null });
+  var AF2 = (a, b, d2) => ({ rel: [a, b, d2] });
   var CATALOGO = Object.freeze([
     /* 1 · estrutura e moldura */
-    f("abertura", 1, "", "neutra", 0, { vezes: 1, inicio: true, motor: true }),
-    f("prologo", 1, "", "neutra", 1, { vezes: 1, inicio: true, abre: "pressagio" }),
-    f("estabelecimento", 1, "", "neutra", 0),
-    f("transicao", 1, "", "neutra", 0, { ef: [{ mover: ["A", "L2"] }], motor: true }),
-    f("passagemDeTempo", 1, "", "neutra", 0, { ef: [{ curar: "A" }] }),
-    f("elipse", 1, "", "neutra", 0),
-    f("flashback", 1, "", "tristeza", 0),
-    f("flashforward", 1, "", "medo", 1, { vezes: 1, abre: "pressagio" }),
-    f("corteParalelo", 1, "B", "neutra", 1),
-    f("trocaDePontoDeVista", 1, "O", "neutra", 0),
-    f("interludio", 1, "", "neutra", -1),
-    f("resumo", 1, "", "neutra", 0),
-    f("gancho", 1, "", "medo", 1),
-    f("retomada", 1, "", "neutra", 0),
-    f("epilogo", 1, "", "ternura", -1, { vezes: 1, fim: true }),
-    f("fecho", 1, "", "neutra", 0, { vezes: 1, fim: true, motor: true }),
+    f2("abertura", 1, "", "neutra", 0, { vezes: 1, inicio: true, motor: true }),
+    f2("prologo", 1, "", "neutra", 1, { vezes: 1, inicio: true, abre: "pressagio" }),
+    f2("estabelecimento", 1, "", "neutra", 0),
+    f2("transicao", 1, "", "neutra", 0, { ef: [{ mover: ["A", "L2"] }], motor: true }),
+    f2("passagemDeTempo", 1, "", "neutra", 0, { ef: [{ curar: "A" }] }),
+    f2("elipse", 1, "", "neutra", 0),
+    f2("flashback", 1, "", "tristeza", 0),
+    f2("flashforward", 1, "", "medo", 1, { vezes: 1, abre: "pressagio" }),
+    f2("corteParalelo", 1, "B", "neutra", 1),
+    f2("trocaDePontoDeVista", 1, "O", "neutra", 0),
+    f2("interludio", 1, "", "neutra", -1),
+    f2("resumo", 1, "", "neutra", 0),
+    f2("gancho", 1, "", "medo", 1),
+    f2("retomada", 1, "", "neutra", 0),
+    f2("epilogo", 1, "", "ternura", -1, { vezes: 1, fim: true }),
+    f2("fecho", 1, "", "neutra", 0, { vezes: 1, fim: true, motor: true }),
     /* 2 · mundo e ambiente */
-    f("lugar", 2, "", "curiosidade", 0),
-    f("atmosfera", 2, "", "neutra", 0),
-    f("clima", 2, "", "neutra", 0),
-    f("regraDoMundo", 2, "", "curiosidade", 0),
-    f("sistemaDePoder", 2, "", "curiosidade", 0, { vezes: 1 }),
-    f("lore", 2, "", "curiosidade", 0),
-    f("costume", 2, "", "curiosidade", 0),
-    f("hierarquia", 2, "", "desconfianca", 0),
-    f("tecnologia", 2, "", "curiosidade", 0),
-    f("criatura", 2, "", "medo", 1),
-    f("objetoImportante", 2, "", "determinacao", 0, { vezes: 1 }),
-    f("rota", 2, "", "determinacao", 0),
-    f("presagio", 2, "", "medo", 1, { abre: "pressagio" }),
+    f2("lugar", 2, "", "curiosidade", 0),
+    f2("atmosfera", 2, "", "neutra", 0),
+    f2("clima", 2, "", "neutra", 0),
+    f2("regraDoMundo", 2, "", "curiosidade", 0),
+    f2("sistemaDePoder", 2, "", "curiosidade", 0, { vezes: 1 }),
+    f2("lore", 2, "", "curiosidade", 0),
+    f2("costume", 2, "", "curiosidade", 0),
+    f2("hierarquia", 2, "", "desconfianca", 0),
+    f2("tecnologia", 2, "", "curiosidade", 0),
+    f2("criatura", 2, "", "medo", 1),
+    f2("objetoImportante", 2, "", "determinacao", 0, { vezes: 1 }),
+    f2("rota", 2, "", "determinacao", 0),
+    f2("presagio", 2, "", "medo", 1, { abre: "pressagio" }),
     /* 3 · personagem (P: de quem o bloco fala) */
-    f("apresentacao", 3, "P", "neutra", 0, { motor: true }),
-    f("retrato", 3, "P", "neutra", 0),
-    f("tracoEmAcao", 3, "P", "neutra", 0),
-    f("habito", 3, "P", "neutra", 0),
-    f("passado", 3, "P", "tristeza", 0),
-    f("desejo", 3, "P", "esperanca", 0),
-    f("medo", 3, "P", "medo", 0),
-    f("ferida", 3, "P", "tristeza", 0),
-    f("segredoPessoal", 3, "P", "culpa", 1, { abre: "segredo" }),
-    f("habilidade", 3, "P", "determinacao", 0),
-    f("limite", 3, "P", "vergonha", 0),
-    f("voz", 3, "P", "neutra", 0),
-    f("momentoDeHumanidade", 3, "P", "ternura", -1),
-    f("contradicao", 3, "P", "desconfianca", 0),
-    f("mudancaDePersonagem", 3, "P", "determinacao", 0),
-    f("autoimagem", 3, "P", "vergonha", 0),
+    f2("apresentacao", 3, "P", "neutra", 0, { motor: true }),
+    f2("retrato", 3, "P", "neutra", 0),
+    f2("tracoEmAcao", 3, "P", "neutra", 0),
+    f2("habito", 3, "P", "neutra", 0),
+    f2("passado", 3, "P", "tristeza", 0),
+    f2("desejo", 3, "P", "esperanca", 0),
+    f2("medo", 3, "P", "medo", 0),
+    f2("ferida", 3, "P", "tristeza", 0),
+    f2("segredoPessoal", 3, "P", "culpa", 1, { abre: "segredo" }),
+    f2("habilidade", 3, "P", "determinacao", 0),
+    f2("limite", 3, "P", "vergonha", 0),
+    f2("voz", 3, "P", "neutra", 0),
+    f2("momentoDeHumanidade", 3, "P", "ternura", -1),
+    f2("contradicao", 3, "P", "desconfianca", 0),
+    f2("mudancaDePersonagem", 3, "P", "determinacao", 0),
+    f2("autoimagem", 3, "P", "vergonha", 0),
     /* 4 · objetivo e motivação */
-    f("chamado", 4, "", "medo", 1, { vezes: 1, inicio: true, abre: "chamado" }),
-    f("recusa", 4, "", "medo", 0, { vezes: 1 }),
-    f("objetivo", 4, "", "determinacao", 0, { motor: true, ef: [{ emocao: ["A", "determinacao"] }] }),
-    f("motivo", 4, "", "determinacao", 0),
-    f("aposta", 4, "", "medo", 1),
-    f("prazo", 4, "", "medo", 1),
-    f("plano", 4, "", "determinacao", 0),
-    f("preparacao", 4, "", "determinacao", 0, { abre: "treino" }),
-    f("conselho", 4, "C", "esperanca", 0, { ef: [AF("A", "C", 1)] }),
-    f("recrutamento", 4, "O", "esperanca", 0, { ef: [AF("A", "O", 1), { fato: "aliados(A,O)" }] }),
-    f("promessa", 4, "", "determinacao", 0, { abre: "promessa" }),
-    f("mudancaDeObjetivo", 4, "", "determinacao", 1),
-    f("motivoRenovado", 4, "", "determinacao", 0),
+    f2("chamado", 4, "", "medo", 1, { vezes: 1, inicio: true, abre: "chamado" }),
+    f2("recusa", 4, "", "medo", 0, { vezes: 1 }),
+    f2("objetivo", 4, "", "determinacao", 0, { motor: true, ef: [{ emocao: ["A", "determinacao"] }] }),
+    f2("motivo", 4, "", "determinacao", 0),
+    f2("aposta", 4, "", "medo", 1),
+    f2("prazo", 4, "", "medo", 1),
+    f2("plano", 4, "", "determinacao", 0),
+    f2("preparacao", 4, "", "determinacao", 0, { abre: "treino" }),
+    f2("conselho", 4, "C", "esperanca", 0, { ef: [AF2("A", "C", 1)] }),
+    f2("recrutamento", 4, "O", "esperanca", 0, { ef: [AF2("A", "O", 1), { fato: "aliados(A,O)" }] }),
+    f2("promessa", 4, "", "determinacao", 0, { abre: "promessa" }),
+    f2("mudancaDeObjetivo", 4, "", "determinacao", 1),
+    f2("motivoRenovado", 4, "", "determinacao", 0),
     /* 5 · ação e conflito */
-    f("tentativa", 5, "", "determinacao", 0, { motor: true }),
-    f("obstaculo", 5, "", "raiva", 1, { motor: true }),
-    f("confronto", 5, "B", "raiva", 1, { motor: true, ef: [AF("A", "B", -1)] }),
-    f("luta", 5, "B", "raiva", 1, { fecha: ["treino"] }),
-    f("perseguicao", 5, "", "medo", 1),
-    f("fuga", 5, "", "medo", 1, { fecha: ["captura"], ef: [{ tirarFato: "capturado(A)" }] }),
-    f("infiltracao", 5, "", "medo", 1),
-    f("armadilha", 5, "", "medo", 1),
-    f("emboscada", 5, "", "medo", 1),
-    f("sabotagem", 5, "B", "determinacao", 1),
-    f("resgate", 5, "C", "determinacao", 1, { fecha: ["captura", "divida"], ef: [AF("C", "A", 1)] }),
-    f("cerco", 5, "", "medo", 1),
-    f("duelo", 5, "B", "determinacao", 1, { fecha: ["rivalidade", "treino"] }),
-    f("batalha", 5, "", "medo", 2),
-    f("usoDePoder", 5, "", "determinacao", 1),
-    f("despertar", 5, "", "determinacao", 1, { vezes: 1 }),
-    f("golpeFinal", 5, "B", "determinacao", 1),
-    f("retirada", 5, "", "vergonha", 0),
-    f("captura", 5, "", "medo", 2, { abre: "captura", ef: [{ fato: "capturado(A)" }] }),
-    f("interrogatorio", 5, "O", "desconfianca", 1),
-    f("negociacao", 5, "B", "desconfianca", 0),
-    f("competicao", 5, "", "determinacao", 1, { fecha: ["treino", "rivalidade"] }),
-    f("prova", 5, "", "determinacao", 1, { fecha: ["treino"] }),
-    f("enigma", 5, "", "curiosidade", 0),
+    f2("tentativa", 5, "", "determinacao", 0, { motor: true }),
+    f2("obstaculo", 5, "", "raiva", 1, { motor: true }),
+    f2("confronto", 5, "B", "raiva", 1, { motor: true, ef: [AF2("A", "B", -1)] }),
+    f2("luta", 5, "B", "raiva", 1, { fecha: ["treino"] }),
+    f2("perseguicao", 5, "", "medo", 1),
+    f2("fuga", 5, "", "medo", 1, { fecha: ["captura"], ef: [{ tirarFato: "capturado(A)" }] }),
+    f2("infiltracao", 5, "", "medo", 1),
+    f2("armadilha", 5, "", "medo", 1),
+    f2("emboscada", 5, "", "medo", 1),
+    f2("sabotagem", 5, "B", "determinacao", 1),
+    f2("resgate", 5, "C", "determinacao", 1, { fecha: ["captura", "divida"], ef: [AF2("C", "A", 1)] }),
+    f2("cerco", 5, "", "medo", 1),
+    f2("duelo", 5, "B", "determinacao", 1, { fecha: ["rivalidade", "treino"] }),
+    f2("batalha", 5, "", "medo", 2),
+    f2("usoDePoder", 5, "", "determinacao", 1),
+    f2("despertar", 5, "", "determinacao", 1, { vezes: 1 }),
+    f2("golpeFinal", 5, "B", "determinacao", 1),
+    f2("retirada", 5, "", "vergonha", 0),
+    f2("captura", 5, "", "medo", 2, { abre: "captura", ef: [{ fato: "capturado(A)" }] }),
+    f2("interrogatorio", 5, "O", "desconfianca", 1),
+    f2("negociacao", 5, "B", "desconfianca", 0),
+    f2("competicao", 5, "", "determinacao", 1, { fecha: ["treino", "rivalidade"] }),
+    f2("prova", 5, "", "determinacao", 1, { fecha: ["treino"] }),
+    f2("enigma", 5, "", "curiosidade", 0),
     /* 6 · desfechos */
-    f("sim", 6, "", "alivio", -1, { motor: true }),
-    f("simMas", 6, "", "desconfianca", 1, { motor: true }),
-    f("nao", 6, "", "raiva", 1, { motor: true }),
-    f("naoEPior", 6, "", "medo", 2, { motor: true, ef: [{ ferir: "A" }] }),
-    f("empate", 6, "", "desconfianca", 0),
-    f("vitoriaPirrica", 6, "", "tristeza", 1, { ef: [{ ferir: "A" }] }),
-    f("vitoriaAdiada", 6, "", "raiva", 1),
-    f("falhaReveladora", 6, "", "curiosidade", 0),
-    f("sucessoPorAcaso", 6, "", "alivio", 0),
-    f("intervencao", 6, "O", "alivio", 0, { ef: [AF("A", "O", 1)], abre: "divida" }),
+    f2("sim", 6, "", "alivio", -1, { motor: true }),
+    f2("simMas", 6, "", "desconfianca", 1, { motor: true }),
+    f2("nao", 6, "", "raiva", 1, { motor: true }),
+    f2("naoEPior", 6, "", "medo", 2, { motor: true, ef: [{ ferir: "A" }] }),
+    f2("empate", 6, "", "desconfianca", 0),
+    f2("vitoriaPirrica", 6, "", "tristeza", 1, { ef: [{ ferir: "A" }] }),
+    f2("vitoriaAdiada", 6, "", "raiva", 1),
+    f2("falhaReveladora", 6, "", "curiosidade", 0),
+    f2("sucessoPorAcaso", 6, "", "alivio", 0),
+    f2("intervencao", 6, "O", "alivio", 0, { ef: [AF2("A", "O", 1)], abre: "divida" }),
     /* 7 · interioridade e sequela */
-    f("reacao", 7, "", "neutra", 0, { motor: true }),
-    f("choque", 7, "", "medo", 0),
-    f("luto", 7, "", "tristeza", -1),
-    f("alivio", 7, "", "alivio", -1),
-    f("culpa", 7, "", "culpa", 0),
-    f("vergonha", 7, "", "vergonha", 0),
-    f("reflexao", 7, "", "neutra", -1),
-    f("dilema", 7, "", "desconfianca", 0, { motor: true }),
-    f("decisao", 7, "", "determinacao", 0, { motor: true }),
-    f("autoengano", 7, "", "esperanca", 0),
-    f("epifania", 7, "", "esperanca", 0),
-    f("sonho", 7, "", "medo", 0),
-    f("memoria", 7, "", "tristeza", 0),
-    f("conversaConsigo", 7, "", "neutra", 0),
-    f("criseDeIdentidade", 7, "", "vergonha", 1, { vezes: 1 }),
-    f("aceitacao", 7, "", "alivio", -1),
-    f("recaida", 7, "", "vergonha", 1),
+    f2("reacao", 7, "", "neutra", 0, { motor: true }),
+    f2("choque", 7, "", "medo", 0),
+    f2("luto", 7, "", "tristeza", -1),
+    f2("alivio", 7, "", "alivio", -1),
+    f2("culpa", 7, "", "culpa", 0),
+    f2("vergonha", 7, "", "vergonha", 0),
+    f2("reflexao", 7, "", "neutra", -1),
+    f2("dilema", 7, "", "desconfianca", 0, { motor: true }),
+    f2("decisao", 7, "", "determinacao", 0, { motor: true }),
+    f2("autoengano", 7, "", "esperanca", 0),
+    f2("epifania", 7, "", "esperanca", 0),
+    f2("sonho", 7, "", "medo", 0),
+    f2("memoria", 7, "", "tristeza", 0),
+    f2("conversaConsigo", 7, "", "neutra", 0),
+    f2("criseDeIdentidade", 7, "", "vergonha", 1, { vezes: 1 }),
+    f2("aceitacao", 7, "", "alivio", -1),
+    f2("recaida", 7, "", "vergonha", 1),
     /* 8 · relações e romance */
-    f("encontro", 8, "O", "curiosidade", 0),
-    f("primeiraImpressao", 8, "O", "desconfianca", 0),
-    f("atrito", 8, "O", "raiva", 1, { ef: [AF("A", "O", -1)] }),
-    f("alianca", 8, "O", "esperanca", 0, { ef: [AF("A", "O", 1), { fato: "aliados(A,O)" }], fecha: ["rivalidade"] }),
-    f("amizade", 8, "C", "ternura", -1, { ef: [AF("A", "C", 1), AF("C", "A", 1)] }),
-    f("rivalidade", 8, "O", "raiva", 1, { abre: "rivalidade" }),
-    f("mentoria", 8, "C", "esperanca", 0, { cond: [{ papelFicha: ["C", ["mentor", "aliado"]] }] }),
-    f("confiancaGanha", 8, "O", "esperanca", 0, { ef: [AF("A", "O", 1)] }),
-    f("confiancaQuebrada", 8, "O", "desconfianca", 1, { ef: [AF("A", "O", -2)], fecha: ["segredo"] }),
-    f("traicao", 8, "C", "tristeza", 2, { motor: true, vezes: 1, cond: [{ papelFicha: ["C", ["aliado"]] }], ef: [AF("A", "C", -3), { fato: "traiu(C,A)" }] }),
-    f("reconciliacao", 8, "O", "esperanca", -1, { motor: true, cond: [{ rel: ["A", "O", "<=", 0] }], ef: [AF("A", "O", 3)] }),
-    f("despedida", 8, "C", "tristeza", 0, { abre: "ausencia", ef: [{ fato: "longe(C)" }] }),
-    f("reencontro", 8, "C", "alegria", -1, { exigeFio: true, fecha: ["ausencia"], ef: [{ tirarFato: "longe(C)" }] }),
-    f("protecao", 8, "O", "determinacao", 1, { fecha: ["divida"], ef: [AF("O", "A", 1)] }),
-    f("sacrificioPorOutro", 8, "O", "tristeza", 1, { fecha: ["divida"], ef: [AF("O", "A", 2)] }),
-    f("perda", 8, "C", "tristeza", 2, { motor: true, vezes: 1, cond: [{ tensao: [">=", 6] }, { fase: ["agravamento", "crise"] }], ef: [{ matar: "C" }] }),
-    f("divida", 8, "O", "culpa", 0, { abre: "divida" }),
-    f("conflitoFamiliar", 8, "O", "raiva", 1, { ef: [AF("A", "O", -1)] }),
-    f("lacoDeGrupo", 8, "C", "alegria", -1, { ef: [AF("A", "C", 1)] }),
-    f("atracao", 8, "O", "ternura", 0, { abre: "romance", cond: [{ papelFicha: ["O", ["aliado", "mentor", "antagonista", "protagonista"]] }] }),
-    f("tensaoRomantica", 8, "O", "ternura", 1),
-    f("confissao", 8, "O", "esperanca", 1, { exigeFio: true, fecha: ["romance"], abre: "resposta" }),
-    f("rejeicao", 8, "O", "tristeza", 1, { exigeFio: true, fecha: ["resposta"], ef: [AF("A", "O", -1)] }),
-    f("ciume", 8, "O", "desconfianca", 1),
-    f("compromisso", 8, "O", "alegria", -1, { exigeFio: true, fecha: ["resposta"], vezes: 1, ef: [AF("A", "O", 2), { fato: "juntos(A,O)" }] }),
-    f("separacao", 8, "O", "tristeza", 1, { ef: [AF("A", "O", -2)] }),
+    f2("encontro", 8, "O", "curiosidade", 0),
+    f2("primeiraImpressao", 8, "O", "desconfianca", 0),
+    f2("atrito", 8, "O", "raiva", 1, { ef: [AF2("A", "O", -1)] }),
+    f2("alianca", 8, "O", "esperanca", 0, { ef: [AF2("A", "O", 1), { fato: "aliados(A,O)" }], fecha: ["rivalidade"] }),
+    f2("amizade", 8, "C", "ternura", -1, { ef: [AF2("A", "C", 1), AF2("C", "A", 1)] }),
+    f2("rivalidade", 8, "O", "raiva", 1, { abre: "rivalidade" }),
+    f2("mentoria", 8, "C", "esperanca", 0, { cond: [{ papelFicha: ["C", ["mentor", "aliado"]] }] }),
+    f2("confiancaGanha", 8, "O", "esperanca", 0, { ef: [AF2("A", "O", 1)] }),
+    f2("confiancaQuebrada", 8, "O", "desconfianca", 1, { ef: [AF2("A", "O", -2)], fecha: ["segredo"] }),
+    f2("traicao", 8, "C", "tristeza", 2, { motor: true, vezes: 1, cond: [{ papelFicha: ["C", ["aliado"]] }], ef: [AF2("A", "C", -3), { fato: "traiu(C,A)" }] }),
+    f2("reconciliacao", 8, "O", "esperanca", -1, { motor: true, cond: [{ rel: ["A", "O", "<=", 0] }], ef: [AF2("A", "O", 3)] }),
+    f2("despedida", 8, "C", "tristeza", 0, { abre: "ausencia", ef: [{ fato: "longe(C)" }] }),
+    f2("reencontro", 8, "C", "alegria", -1, { exigeFio: true, fecha: ["ausencia"], ef: [{ tirarFato: "longe(C)" }] }),
+    f2("protecao", 8, "O", "determinacao", 1, { fecha: ["divida"], ef: [AF2("O", "A", 1)] }),
+    f2("sacrificioPorOutro", 8, "O", "tristeza", 1, { fecha: ["divida"], ef: [AF2("O", "A", 2)] }),
+    f2("perda", 8, "C", "tristeza", 2, { motor: true, vezes: 1, cond: [{ tensao: [">=", 6] }, { fase: ["agravamento", "crise"] }], ef: [{ matar: "C" }] }),
+    f2("divida", 8, "O", "culpa", 0, { abre: "divida" }),
+    f2("conflitoFamiliar", 8, "O", "raiva", 1, { ef: [AF2("A", "O", -1)] }),
+    f2("lacoDeGrupo", 8, "C", "alegria", -1, { ef: [AF2("A", "C", 1)] }),
+    f2("atracao", 8, "O", "ternura", 0, { abre: "romance", cond: [{ papelFicha: ["O", ["aliado", "mentor", "antagonista", "protagonista"]] }] }),
+    f2("tensaoRomantica", 8, "O", "ternura", 1),
+    f2("confissao", 8, "O", "esperanca", 1, { exigeFio: true, fecha: ["romance"], abre: "resposta" }),
+    f2("rejeicao", 8, "O", "tristeza", 1, { exigeFio: true, fecha: ["resposta"], ef: [AF2("A", "O", -1)] }),
+    f2("ciume", 8, "O", "desconfianca", 1),
+    f2("compromisso", 8, "O", "alegria", -1, { exigeFio: true, fecha: ["resposta"], vezes: 1, ef: [AF2("A", "O", 2), { fato: "juntos(A,O)" }] }),
+    f2("separacao", 8, "O", "tristeza", 1, { ef: [AF2("A", "O", -2)] }),
     /* 9 · informação e mistério */
-    f("pista", 9, "", "curiosidade", 0, { abre: "pista" }),
-    f("pistaFalsa", 9, "", "curiosidade", 0, { abre: "pistaFalsa" }),
-    f("investigacao", 9, "", "curiosidade", 0),
-    f("deducao", 9, "", "determinacao", 0, { exigeFio: true, fecha: ["pista", "pistaFalsa"] }),
-    f("revelacao", 9, "", "medo", 1, { motor: true, fecha: ["segredo", "pressagio"] }),
-    f("reviravolta", 9, "", "medo", 2, { fecha: ["pistaFalsa", "pressagio"] }),
-    f("segredoGuardado", 9, "", "culpa", 1, { abre: "segredo" }),
-    f("mentira", 9, "O", "culpa", 1, { abre: "segredo" }),
-    f("descoberta", 9, "", "curiosidade", 0, { fecha: ["pressagio"] }),
-    f("prenuncio", 9, "", "medo", 0, { abre: "pressagio" }),
-    f("ironiaDramatica", 9, "B", "medo", 1),
-    f("boato", 9, "", "desconfianca", 0),
-    f("testemunho", 9, "O", "curiosidade", 0),
-    f("documento", 9, "", "curiosidade", 0),
-    f("malEntendido", 9, "O", "raiva", 1, { abre: "malentendido", ef: [AF("A", "O", -1)] }),
-    f("esclarecimento", 9, "O", "alivio", -1, { exigeFio: true, fecha: ["malentendido", "pistaFalsa"], ef: [AF("A", "O", 1)] }),
-    f("confissaoDeCulpa", 9, "O", "culpa", 1, { fecha: ["segredo"] }),
+    f2("pista", 9, "", "curiosidade", 0, { abre: "pista" }),
+    f2("pistaFalsa", 9, "", "curiosidade", 0, { abre: "pistaFalsa" }),
+    f2("investigacao", 9, "", "curiosidade", 0),
+    f2("deducao", 9, "", "determinacao", 0, { exigeFio: true, fecha: ["pista", "pistaFalsa"] }),
+    f2("revelacao", 9, "", "medo", 1, { motor: true, fecha: ["segredo", "pressagio"] }),
+    f2("reviravolta", 9, "", "medo", 2, { fecha: ["pistaFalsa", "pressagio"] }),
+    f2("segredoGuardado", 9, "", "culpa", 1, { abre: "segredo" }),
+    f2("mentira", 9, "O", "culpa", 1, { abre: "segredo" }),
+    f2("descoberta", 9, "", "curiosidade", 0, { fecha: ["pressagio"] }),
+    f2("prenuncio", 9, "", "medo", 0, { abre: "pressagio" }),
+    f2("ironiaDramatica", 9, "B", "medo", 1),
+    f2("boato", 9, "", "desconfianca", 0),
+    f2("testemunho", 9, "O", "curiosidade", 0),
+    f2("documento", 9, "", "curiosidade", 0),
+    f2("malEntendido", 9, "O", "raiva", 1, { abre: "malentendido", ef: [AF2("A", "O", -1)] }),
+    f2("esclarecimento", 9, "O", "alivio", -1, { exigeFio: true, fecha: ["malentendido", "pistaFalsa"], ef: [AF2("A", "O", 1)] }),
+    f2("confissaoDeCulpa", 9, "O", "culpa", 1, { fecha: ["segredo"] }),
     /* 10 · antagonismo e ameaça */
-    f("apresentacaoDoAntagonista", 10, "B", "medo", 1, { vezes: 1 }),
-    f("demonstracaoDeForca", 10, "B", "medo", 1),
-    f("ameaca", 10, "B", "medo", 1, { abre: "ameaca" }),
-    f("avancoDoPlano", 10, "B", "medo", 1),
-    f("vitoriaDoAntagonista", 10, "B", "vergonha", 2),
-    f("motivoDoAntagonista", 10, "B", "desconfianca", 0, { vezes: 1 }),
-    f("lacaio", 10, "B", "medo", 1),
-    f("ofertaTentadora", 10, "B", "desconfianca", 1),
-    f("acordo", 10, "B", "desconfianca", -1, { motor: true, vezes: 1, ef: [{ fato: "acordo(A,B)" }, AF("A", "B", 1)] }),
-    f("escaladaDaAmeaca", 10, "B", "medo", 2),
-    f("aproximacaoDoPerigo", 10, "", "medo", 1),
-    f("pontoDeVistaDoAntagonista", 10, "B", "neutra", 1),
+    f2("apresentacaoDoAntagonista", 10, "B", "medo", 1, { vezes: 1 }),
+    f2("demonstracaoDeForca", 10, "B", "medo", 1),
+    f2("ameaca", 10, "B", "medo", 1, { abre: "ameaca" }),
+    f2("avancoDoPlano", 10, "B", "medo", 1),
+    f2("vitoriaDoAntagonista", 10, "B", "vergonha", 2),
+    f2("motivoDoAntagonista", 10, "B", "desconfianca", 0, { vezes: 1 }),
+    f2("lacaio", 10, "B", "medo", 1),
+    f2("ofertaTentadora", 10, "B", "desconfianca", 1),
+    f2("acordo", 10, "B", "desconfianca", -1, { motor: true, vezes: 1, ef: [{ fato: "acordo(A,B)" }, AF2("A", "B", 1)] }),
+    f2("escaladaDaAmeaca", 10, "B", "medo", 2),
+    f2("aproximacaoDoPerigo", 10, "", "medo", 1),
+    f2("pontoDeVistaDoAntagonista", 10, "B", "neutra", 1),
     /* 11 · viradas da estrutura (escala do arco) */
-    f("incidenteIncitante", 11, "", "medo", 1, { vezes: 1 }),
-    f("primeiraVirada", 11, "", "determinacao", 1, { vezes: 1 }),
-    f("pontoMedio", 11, "", "curiosidade", 1, { vezes: 1 }),
-    f("falsaVitoria", 11, "", "alivio", -1, { vezes: 1 }),
-    f("falsaDerrota", 11, "", "esperanca", 1, { vezes: 1 }),
-    f("tudoPerdido", 11, "", "tristeza", 2, { vezes: 1 }),
-    f("crise", 11, "", "determinacao", 1, { motor: true, vezes: 1 }),
-    f("segundaVirada", 11, "", "esperanca", 1, { vezes: 1 }),
-    f("climax", 11, "", "determinacao", 2, { motor: true, vezes: 1, fecha: ["ameaca", "promessa"] }),
-    f("resolucao", 11, "", "alivio", -3, { motor: true, vezes: 1, fim: true }),
-    f("fimDeSubtrama", 11, "", "alivio", -1),
-    f("retorno", 11, "", "ternura", -1, { vezes: 1, fim: true }),
-    f("novoNormal", 11, "", "ternura", -1, { vezes: 1, fim: true }),
-    f("ganchoDeSequencia", 11, "", "curiosidade", 1, { vezes: 1, fim: true }),
+    f2("incidenteIncitante", 11, "", "medo", 1, { vezes: 1 }),
+    f2("primeiraVirada", 11, "", "determinacao", 1, { vezes: 1 }),
+    f2("pontoMedio", 11, "", "curiosidade", 1, { vezes: 1 }),
+    f2("falsaVitoria", 11, "", "alivio", -1, { vezes: 1 }),
+    f2("falsaDerrota", 11, "", "esperanca", 1, { vezes: 1 }),
+    f2("tudoPerdido", 11, "", "tristeza", 2, { vezes: 1 }),
+    f2("crise", 11, "", "determinacao", 1, { motor: true, vezes: 1 }),
+    f2("segundaVirada", 11, "", "esperanca", 1, { vezes: 1 }),
+    f2("climax", 11, "", "determinacao", 2, { motor: true, vezes: 1, fecha: ["ameaca", "promessa"] }),
+    f2("resolucao", 11, "", "alivio", -3, { motor: true, vezes: 1, fim: true }),
+    f2("fimDeSubtrama", 11, "", "alivio", -1),
+    f2("retorno", 11, "", "ternura", -1, { vezes: 1, fim: true }),
+    f2("novoNormal", 11, "", "ternura", -1, { vezes: 1, fim: true }),
+    f2("ganchoDeSequencia", 11, "", "curiosidade", 1, { vezes: 1, fim: true }),
     /* 12 · tom e ritmo */
-    f("alivioComico", 12, "", "alegria", -1),
-    f("humorDeSituacao", 12, "O", "alegria", -1),
-    f("respiro", 12, "", "neutra", -1, { ef: [{ curar: "A" }] }),
-    f("montagem", 12, "", "determinacao", 0),
-    f("treino", 12, "", "determinacao", 0, { abre: "treino" }),
-    f("celebracao", 12, "", "alegria", -1),
-    f("ritual", 12, "", "neutra", 0),
-    f("viagem", 12, "", "curiosidade", 0, { ef: [{ mover: ["A", "L2"] }] }),
-    f("suspense", 12, "", "medo", 1),
-    f("susto", 12, "", "medo", 1),
-    f("horrorRevelado", 12, "", "medo", 2, { fecha: ["pressagio"] }),
-    f("contemplacao", 12, "", "neutra", -1),
+    f2("alivioComico", 12, "", "alegria", -1),
+    f2("humorDeSituacao", 12, "O", "alegria", -1),
+    f2("respiro", 12, "", "neutra", -1, { ef: [{ curar: "A" }] }),
+    f2("montagem", 12, "", "determinacao", 0),
+    f2("treino", 12, "", "determinacao", 0, { abre: "treino" }),
+    f2("celebracao", 12, "", "alegria", -1),
+    f2("ritual", 12, "", "neutra", 0),
+    f2("viagem", 12, "", "curiosidade", 0, { ef: [{ mover: ["A", "L2"] }] }),
+    f2("suspense", 12, "", "medo", 1),
+    f2("susto", 12, "", "medo", 1),
+    f2("horrorRevelado", 12, "", "medo", 2, { fecha: ["pressagio"] }),
+    f2("contemplacao", 12, "", "neutra", -1),
     /* 13 · cotidiano e vida social */
-    f("conversa", 13, "O", "neutra", 0, { ef: [AF("A", "O", 1)] }),
-    f("refeicao", 13, "", "ternura", -1),
-    f("trabalho", 13, "", "neutra", 0),
-    f("aula", 13, "", "curiosidade", 0),
-    f("mercado", 13, "", "curiosidade", 0),
-    f("noticia", 13, "", "medo", 1),
-    f("carta", 13, "", "esperanca", 0),
-    f("visita", 13, "O", "curiosidade", 0),
-    f("fofoca", 13, "", "desconfianca", 0),
-    f("tarefa", 13, "", "neutra", -1),
-    f("descanso", 13, "", "alivio", -1, { ef: [{ curar: "A" }] }),
-    f("rotina", 13, "", "neutra", 0),
+    f2("conversa", 13, "O", "neutra", 0, { ef: [AF2("A", "O", 1)] }),
+    f2("refeicao", 13, "", "ternura", -1),
+    f2("trabalho", 13, "", "neutra", 0),
+    f2("aula", 13, "", "curiosidade", 0),
+    f2("mercado", 13, "", "curiosidade", 0),
+    f2("noticia", 13, "", "medo", 1),
+    f2("carta", 13, "", "esperanca", 0),
+    f2("visita", 13, "O", "curiosidade", 0),
+    f2("fofoca", 13, "", "desconfianca", 0),
+    f2("tarefa", 13, "", "neutra", -1),
+    f2("descanso", 13, "", "alivio", -1, { ef: [{ curar: "A" }] }),
+    f2("rotina", 13, "", "neutra", 0),
     /* 14 · fanfic, crossover e viagem entre mundos (só com viajante) */
-    f("chegada", 14, "", "medo", 1, { fanfic: true, vezes: 1, inicio: true }),
-    f("reencarnacao", 14, "", "medo", 1, { fanfic: true, vezes: 1, inicio: true }),
-    f("reconhecimentoDoCanone", 14, "", "curiosidade", 0, { fanfic: true, vezes: 1, abre: "canone" }),
-    f("pontoDeDivergencia", 14, "", "determinacao", 1, { fanfic: true, vezes: 1, exigeFio: true, fecha: ["canone"] }),
-    f("encontroComCanonico", 14, "O", "curiosidade", 0, { fanfic: true }),
-    f("cenaCanonica", 14, "", "curiosidade", 1, { fanfic: true, fecha: ["futuro"] }),
-    f("eventoAlterado", 14, "", "determinacao", 1, { fanfic: true, fecha: ["futuro"] }),
-    f("choqueDeRegras", 14, "", "desconfianca", 1, { fanfic: true }),
-    f("conhecimentoDoFuturo", 14, "", "determinacao", 0, { fanfic: true, abre: "futuro" }),
-    f("identidadeRevelada", 14, "O", "medo", 1, { fanfic: true, vezes: 1, fecha: ["segredo"] }),
-    f("poderDeOutroMundo", 14, "", "determinacao", 1, { fanfic: true }),
-    f("travessia", 14, "", "curiosidade", 1, { fanfic: true, ef: [{ mover: ["A", "L2"] }] }),
-    f("trocaDePapel", 14, "O", "curiosidade", 0, { fanfic: true, vezes: 1 }),
-    f("conserto", 14, "", "determinacao", 1, { fanfic: true, fecha: ["futuro"] }),
-    f("reacaoAoForasteiro", 14, "O", "desconfianca", 0, { fanfic: true }),
-    f("participacaoEspecial", 14, "", "alegria", 0, { fanfic: true }),
+    f2("chegada", 14, "", "medo", 1, { fanfic: true, vezes: 1, inicio: true }),
+    f2("reencarnacao", 14, "", "medo", 1, { fanfic: true, vezes: 1, inicio: true }),
+    f2("reconhecimentoDoCanone", 14, "", "curiosidade", 0, { fanfic: true, vezes: 1, abre: "canone" }),
+    f2("pontoDeDivergencia", 14, "", "determinacao", 1, { fanfic: true, vezes: 1, exigeFio: true, fecha: ["canone"] }),
+    f2("encontroComCanonico", 14, "O", "curiosidade", 0, { fanfic: true }),
+    f2("cenaCanonica", 14, "", "curiosidade", 1, { fanfic: true, fecha: ["futuro"] }),
+    f2("eventoAlterado", 14, "", "determinacao", 1, { fanfic: true, fecha: ["futuro"] }),
+    f2("choqueDeRegras", 14, "", "desconfianca", 1, { fanfic: true }),
+    f2("conhecimentoDoFuturo", 14, "", "determinacao", 0, { fanfic: true, abre: "futuro" }),
+    f2("identidadeRevelada", 14, "O", "medo", 1, { fanfic: true, vezes: 1, fecha: ["segredo"] }),
+    f2("poderDeOutroMundo", 14, "", "determinacao", 1, { fanfic: true }),
+    f2("travessia", 14, "", "curiosidade", 1, { fanfic: true, ef: [{ mover: ["A", "L2"] }] }),
+    f2("trocaDePapel", 14, "O", "curiosidade", 0, { fanfic: true, vezes: 1 }),
+    f2("conserto", 14, "", "determinacao", 1, { fanfic: true, fecha: ["futuro"] }),
+    f2("reacaoAoForasteiro", 14, "O", "desconfianca", 0, { fanfic: true }),
+    f2("participacaoEspecial", 14, "", "alegria", 0, { fanfic: true }),
     /* 15 · tema e moral */
-    f("escolhaMoral", 15, "", "desconfianca", 1, { fecha: ["tema"] }),
-    f("consequenciaMoral", 15, "", "culpa", 0),
-    f("temaEnunciado", 15, "O", "curiosidade", 0, { vezes: 1, abre: "tema" }),
-    f("contraste", 15, "", "neutra", 0),
-    f("simbolo", 15, "", "neutra", 0),
-    f("espelho", 15, "O", "desconfianca", 0),
-    f("licao", 15, "", "esperanca", -1, { vezes: 1, fecha: ["tema", "promessa"] }),
-    f("perguntaAberta", 15, "", "neutra", 0, { vezes: 1, fim: true })
+    f2("escolhaMoral", 15, "", "desconfianca", 1, { fecha: ["tema"] }),
+    f2("consequenciaMoral", 15, "", "culpa", 0),
+    f2("temaEnunciado", 15, "O", "curiosidade", 0, { vezes: 1, abre: "tema" }),
+    f2("contraste", 15, "", "neutra", 0),
+    f2("simbolo", 15, "", "neutra", 0),
+    f2("espelho", 15, "O", "desconfianca", 0),
+    f2("licao", 15, "", "esperanca", -1, { vezes: 1, fecha: ["tema", "promessa"] }),
+    f2("perguntaAberta", 15, "", "neutra", 0, { vezes: 1, fim: true })
   ]);
-  var POR_ID = Object.freeze(Object.fromEntries(CATALOGO.map((x) => [x.id, x])));
+  var CATALOGO_TOTAL = Object.freeze([...CATALOGO, ...CATALOGO_ENTIDADES]);
+  var FAMILIAS_TODAS = Object.freeze({ ...FAMILIAS_PROCEDURAIS, ...FAMILIAS_ENTIDADES });
+  var POR_ID = Object.freeze(Object.fromEntries(CATALOGO_TOTAL.map((x) => [x.id, x])));
 
   // engine/src/procedural/escalas.js
   var ESCALAS = Object.freeze({
@@ -13101,7 +13211,7 @@ estudar de perto||peq fixo
     interior: ["ambiente", "interior", "nucleo", "detalhe", "desdobramento", "ponte", "fecho"],
     pessoa: ["ambiente", "nucleo", "perfil", "desdobramento", "ponte", "fecho"]
   });
-  var ORDEM_DA_FAMILIA = Object.freeze({ 1: "ambiente", 2: "ambiente", 10: "ambiente", 12: "ambiente", 13: "ambiente", 3: "pessoa", 7: "interior" });
+  var ORDEM_DA_FAMILIA = Object.freeze({ 1: "ambiente", 2: "ambiente", 10: "ambiente", 12: "ambiente", 13: "ambiente", 3: "pessoa", 7: "interior", 17: "ambiente", 22: "ambiente" });
   var combinacoes = (l, k) => k === 0 ? [[]] : l.flatMap((x, i) => combinacoes(l.slice(i + 1), k - 1).map((c2) => [x, ...c2]));
   function moldesDe(familia, { ambiente = true, fecho = true } = {}) {
     const ordem = ORDENS[ORDEM_DA_FAMILIA[familia] || "padrao"];
@@ -15024,10 +15134,333 @@ estudar de perto||peq fixo
     ]
   });
 
+  // engine/src/procedural/nucleos-entidades-1.js
+  var NUCLEOS_ENTIDADES_1 = Object.freeze({
+    /* 16 · objetos */
+    descobertaDeObjeto: [
+      "Foi por acaso que {A} encontrou {X.o}, meio escondid{X:o|a} entre coisas esquecidas {L.do}. Bastou segurar uma vez para sentir que aquilo tinha história.",
+      "{A} viu {X.o} pela primeira vez no fundo de um baú velho. Não sabia ainda para que servia, mas não conseguiu tirar os olhos dali.",
+      "Ninguém {L.no} parecia dar valor {X.ao}. {A}, ao contrário, percebeu na hora que estava diante de algo raro."
+    ],
+    obterObjeto: [
+      "{A} estendeu a mão e pegou {X.o}. Pesava mais do que parecia, como se carregasse junto a responsabilidade de quem tivesse aquilo antes.",
+      "Depois de muito procurar, {X.o} enfim ficou com {A}. Guardou com cuidado, perto do corpo, onde ninguém pudesse tirar.",
+      "{A} pagou caro, mas conseguiu {X.o}. Agora era seu, e isso mudava o que podia fazer dali em diante."
+    ],
+    usarObjeto: [
+      "Na hora certa, {A} usou {X.o}. Funcionou do jeito que esperava, e por um instante tudo pareceu possível.",
+      "{A} tirou {X.o} do esconderijo e fez o que precisava ser feito. Quem viu não entendeu bem como tinha sido possível.",
+      "Sem {X.o}, {A} não teria conseguido. Com {X.o} na mão, o impossível ficou apenas difícil. Guardou de volta com cuidado, já pensando na próxima vez."
+    ],
+    perderObjeto: [
+      "{A} procurou nos bolsos, na bolsa, no chão. {X.o} tinha sumido, e a sensação de vazio foi imediata.",
+      "Na confusão, {X.o} escorregou das mãos de {A} e desapareceu {L.no}. Quando percebeu, já era tarde. Procurou até escurecer, sem sorte.",
+      "{A} só notou a falta {X.do} horas depois. Refez o caminho inteiro, mas não encontrou nem sinal."
+    ],
+    recuperarObjeto: [
+      "{A} reconheceu {X.o} de longe e correu até lá. Quando enfim segurou de novo, as mãos tremiam de alívio.",
+      "Depois de tudo, {X.o} voltou para {A}. Estava um pouco marcad{X:o|a}, mas inteir{X:o|a}, e isso era o que importava.",
+      "{A} não desistiu de procurar, e a teimosia valeu a pena: {X.o} estava ali, esperando para ser encontrad{X:o|a}."
+    ],
+    rouboDeObjeto: [
+      "{B} esperou o momento de distração e levou {X.o} das mãos de {A}. Quando {A} reagiu, {B} já estava longe.",
+      "Foi rápido demais. {B} arrancou {X.o} de {A} e sumiu, deixando para trás apenas um sorriso de deboche.",
+      "{A} acordou e {X.o} não estava mais lá. Não precisou pensar muito para saber quem tinha levado: {B}."
+    ],
+    objetoQuebrado: [
+      "Com um estalo seco, {X.o} se partiu nas mãos de {A}. Por um momento, ninguém disse nada.",
+      "{A} olhou para os pedaços {X.do} espalhados no chão e sentiu que algo mais tinha se quebrado junto.",
+      "O golpe atingiu {X.o} em cheio. Quando a poeira baixou, {A} viu que não tinha mais conserto fácil."
+    ],
+    repararObjeto: [
+      "{A} passou a noite inteira consertando {X.o}, peça por peça. De manhã, funcionava de novo, ainda que com cicatrizes.",
+      "Com paciência e as ferramentas certas, {A} devolveu {X.ao} a forma de antes. Não ficou perfeit{X:o|a}, mas ficou inteir{X:o|a}.",
+      "Alguém {L.no} sabia consertar {X.o}, e {A} pagou o que pediram sem discutir. Dois dias depois, recebeu de volta, quase como nov{X:o|a}."
+    ],
+    darObjeto: [
+      "{A} colocou {X.o} nas mãos de {O}. Não era fácil abrir mão, mas sabia que ali estaria em boas mãos.",
+      "Sem dizer muito, {A} deu {X.o} para {O}. {O} entendeu o tamanho do gesto e guardou com cuidado.",
+      "{A} decidiu que {X.o} faria mais falta a {O} do que a si mesm{A:o|a}, e entregou sem hesitar."
+    ],
+    segredoDoObjeto: [
+      "Olhando de perto, {A} percebeu marcas {X.no} que ninguém tinha notado. Havia ali um segredo esperando para ser lido.",
+      "{X.o} reagiu de um jeito estranho quando {A} chegou perto de certo lugar. Não era um objeto comum, e agora estava claro.",
+      "Alguém tinha escondido algo dentro {X.do}. {A} descobriu por acaso e passou a desconfiar de tudo o que sabia."
+    ],
+    /* 17 · veículos e viagem */
+    embarque: [
+      "{A} subiu a bordo {V.do} com o coração acelerado. Dali em diante, o caminho seria outro, e não havia volta.",
+      "O convés {V.do} rangeu sob os pés de {A}. Era a primeira vez que embarcava, e cada som parecia uma promessa.",
+      "{A} olhou {V.o} de cima a baixo antes de embarcar. Não era {V:o mais bonito|a mais bonita}, mas parecia firme."
+    ],
+    navegacao: [
+      "{V.o} cortava as ondas sem pressa, e {A} aprendia a ler o vento e as nuvens como quem aprende uma língua nova.",
+      "Dias de viagem a bordo {V.do} ensinaram a {A} que a paciência também é uma forma de coragem.",
+      "De pé na proa {V.do}, {A} via o horizonte se abrir. Em algum lugar adiante estava o que procurava."
+    ],
+    avaria: [
+      "Um barulho alto veio do fundo {V.do}, e logo a água começou a entrar. {A} correu para ver o tamanho do estrago.",
+      "{V.o} perdeu velocidade de repente, gemendo como um animal ferido. Alguma coisa importante tinha quebrado. {A} desceu para ver e não gostou do que encontrou.",
+      "O choque sacudiu {V.o} inteir{V:o|a}. Quando {A} conseguiu se levantar, viu rachaduras onde antes não havia nada."
+    ],
+    consertoDoVeiculo: [
+      "{A} passou horas remendando {V.o}, com as mãos sujas e a esperança limpa. No fim, {V.o} voltou a responder.",
+      "Com madeira nova e muita teimosia, {A} conseguiu deixar {V.o} pront{V:o|a} para seguir viagem. As mãos doíam, mas o orgulho compensava.",
+      "O conserto {V.do} não ficou bonito, mas ficou firme. Era o suficiente para continuar. {A} bateu de leve no casco, como quem agradece a um velho amigo."
+    ],
+    abordagem: [
+      "Ganchos voaram e prenderam {V.o}. Em segundos, {B} e sua gente estavam a bordo, e {A} teve de lutar no convés.",
+      "{B} encostou de lado e pulou para dentro {V.do} antes que alguém reagisse. A briga começou ali mesmo.",
+      "A abordagem foi rápida e barulhenta. {A} defendeu {V.o} com tudo o que tinha, sabendo que perder ali era perder tudo."
+    ],
+    naufragio: [
+      "{V.o} afundou devagar, e {A} assistiu sem poder fazer nada. Agarrado aos destroços, pensou em tudo o que ficava para trás.",
+      "Não houve como salvar {V.o}. Quando a última parte sumiu na água, {A} sentiu um silêncio pesado no peito.",
+      "O casco cedeu de vez, e {V.o} se foi. {A} sobreviveu, mas a viagem nunca mais seria a mesma."
+    ],
+    /* 18 · criaturas e espécies */
+    avistamentoDeCriatura: [
+      "{A} viu {K.o} de longe, entre as árvores. Era maior do que qualquer história tinha contado, e se movia sem fazer barulho.",
+      "Primeiro veio o cheiro, depois as pegadas, e só então {A} viu {K.o}. Ficou imóvel, sem saber se devia correr.",
+      "Ninguém {L.no} acreditava em {K}, até que {A} viu com os próprios olhos. A partir dali, nunca mais riu das histórias dos velhos."
+    ],
+    ataqueDeCriatura: [
+      "{K.o} avançou sem aviso, e {A} mal teve tempo de se jogar para o lado. O chão tremeu onde estava um segundo antes.",
+      "Um rugido encheu o ar, e {K.o} atacou. {A} sentiu o vento do golpe passar rente ao rosto.",
+      "{A} chegou perto demais, e {K.o} não perdoou. O ataque foi rápido, brutal e cheio de raiva."
+    ],
+    fugaDaCriatura: [
+      "{K.o} recuou, ferid{K:o|a} e assustad{K:o|a}, e sumiu na escuridão. {A} só voltou a respirar quando o silêncio voltou.",
+      "Depois de um último rugido, {K.o} deu as costas e foi embora. {A} sabia que talvez não fosse a última vez.",
+      "{A} acendeu o fogo e {K.o} se afastou, contrariad{K:o|a}. Por ora, o perigo tinha passado. Ninguém dormiu direito naquela noite."
+    ],
+    domarCriatura: [
+      "{A} estendeu a mão devagar, sem medo aparente. {K.o} hesitou, cheirou, e por fim deixou que tocasse.",
+      "Foram dias de paciência, comida e voz baixa. No fim, {K.o} passou a seguir {A} por onde fosse.",
+      "{A} não tentou vencer {K.o} pela força. Venceu pela calma, e ganhou um companheiro que ninguém esperava."
+    ],
+    criaturaAliada: [
+      "{K.o} se colocou na frente de {A} sem que ninguém pedisse. Havia lealdade naquele gesto, e {A} sentiu.",
+      "Com {K.o} ao lado, {A} andava mais tranquil{A:o|a}. Poucos se atreviam a chegar perto. Era uma companhia silenciosa, mas fiel.",
+      "{K.o} farejou o perigo antes de todos e avisou {A} com um grunhido baixo. Graças a isso, houve tempo de se esconder."
+    ],
+    cacadaDeCriatura: [
+      "{A} seguiu os rastros {K.do} por horas, mata adentro. Cada galho quebrado contava um pouco mais do caminho.",
+      "A caçada {K.do} exigiu tudo de {A}: silêncio, paciência e um pouco de sorte. Mais de uma vez, quase desistiu.",
+      "{A} armou a espera perto da água, onde {K.o} costumava beber. Agora era só aguentar a espera."
+    ],
+    naturezaDaEspecie: [
+      "Os mais velhos {L.do} sabiam muito sobre {Q.o}: de onde vinham, como viviam e por que tanta gente tinha medo deles.",
+      "{A} ouviu histórias sobre {Q.o} desde que chegou. Algumas eram verdade, outras pareciam inventadas por medo.",
+      "Pouca gente entendia de verdade {Q.o}. {A} quis entender, e o que descobriu era bem diferente do que diziam."
+    ],
+    encontroComEspecie: [
+      "{O} contou a {A} como era viver entre {Q.o}, com costumes que ninguém de fora conhecia. Cada detalhe desmentia uma história que {A} tinha ouvido.",
+      "{A} e {O} conversaram por horas sobre {Q.o}, sentados perto do fogo. Cada resposta trazia mais perguntas, e nenhuma delas era simples.",
+      "Foi {O} quem apresentou a {A} o mundo {Q.do}, com seus orgulhos, suas festas e suas feridas antigas. {A} ouviu em silêncio, sem interromper.",
+      "Conhecer {Q.o} de perto, pelas mãos de {O}, mudou o jeito como {A} via o mundo. Nada era tão simples quanto contavam {L.no}."
+    ],
+    preconceito: [
+      "{L} inteir{L:o|a} parecia ter uma opinião pronta sobre {Q.o}, e quase nenhuma era boa. {A} viu de perto o que isso fazia com as pessoas.",
+      "Bastou mencionar {Q.o} para o clima mudar na sala. {A} percebeu que ali havia um medo antigo, e injusto.",
+      "{A} ouviu insultos contra {Q.o} e não conseguiu ficar calad{A:o|a}. Aquilo custou caro, mas foi o certo."
+    ],
+    /* 19 · grupos e organizações */
+    apresentacaoDoGrupo: [
+      "{A} ouviu falar {G.do} antes de conhecer qualquer membro. Diziam que eram unidos como família e perigosos como tempestade.",
+      "Foi em {L} que {A} cruzou com {G.o} pela primeira vez. Bastou um olhar para entender que ali havia laços fortes.",
+      "Todo mundo {L.no} conhecia {G.o}. Alguns admiravam, outros temiam, mas ninguém ignorava. {A} logo entendeu por quê."
+    ],
+    entradaNoGrupo: [
+      "{A} foi aceit{A:o|a} {G.no} numa noite simples, com comida, risada e promessas que valiam mais do que papel.",
+      "Depois de provar o que valia, {A} ganhou um lugar {G.no}. Pela primeira vez em muito tempo, sentiu que pertencia.",
+      "Ninguém fez discurso. Apenas abriram espaço, e {A} passou a fazer parte {G.do}. Foi simples, e por isso mesmo inesquecível."
+    ],
+    reuniaoDoGrupo: [
+      "A gente {G.do} se reuniu em volta da mesa, e {A} ouviu cada um falar. No fim, todos sabiam o que fazer.",
+      "Na reunião {G.do}, as vozes se cruzaram, discordaram e enfim se acertaram. {A} saiu de lá mais confiante.",
+      "Era bom estar entre os seus. {A} olhou em volta e viu, em cada rosto {G.do}, um motivo para continuar."
+    ],
+    conflitoNoGrupo: [
+      "A discussão começou baixa e terminou aos gritos. Pela primeira vez, a gente {G.do} parecia dividida, e {A} estava no meio.",
+      "{A} viu a briga crescer dentro {G.do} e não soube de que lado ficar. Cada lado tinha um pouco de razão.",
+      "Uma decisão mal explicada bastou para rachar {G.o}. {A} sentiu o peso de ter ajudado a causar aquilo."
+    ],
+    saidaDoGrupo: [
+      "{A} juntou suas coisas em silêncio e deixou {G.o}. Doía, mas ficar doeria mais. Não olhou para trás até estar longe.",
+      "Ninguém tentou impedir quando {A} saiu {G.do}. Talvez fosse o que todos esperavam. Mesmo assim, a falta de uma despedida pesou.",
+      "{A} se despediu {G.do} com poucas palavras. Algumas portas só se fecham para que outras se abram."
+    ],
+    rivalidadeEntreGrupos: [
+      "Entre {G.o} e {R.o} havia uma rixa antiga, e {A} acabou no meio dela sem querer.",
+      "Bastava alguém {G.do} cruzar com alguém {R.do} para o ar ficar pesado. {A} aprendeu a ler os sinais.",
+      "{A} percebeu que a disputa entre {G.o} e {R.o} ia muito além do orgulho: havia contas antigas a acertar."
+    ],
+    ordemDaOrganizacao: [
+      "Um aviso {R.do} foi pregado em todas as paredes {L.do}. A partir dali, as regras eram outras, e {A} não gostou do que leu.",
+      "{R.o} deu uma ordem, e {L} inteir{L:o|a} obedeceu. {A} viu o medo nos olhos de quem cumpria.",
+      "A nova ordem {R.do} chegou com soldados e carimbos. {A} entendeu que ia ser mais difícil se mover dali em diante."
+    ],
+    perseguicaoDaOrganizacao: [
+      "A gente {R.do} estava em toda parte, procurando por {A}. Cada esquina podia esconder uma armadilha.",
+      "{A} viu o uniforme {R.do} no fim da rua e mudou de caminho. A caçada tinha começado de verdade.",
+      "Não havia descanso: {R.o} queria {A}, e não ia parar até conseguir. Dormir na mesma cama duas noites seguidas virou luxo."
+    ],
+    recompensaPelaCabeca: [
+      "O cartaz tinha o rosto de {A} e um número que fazia qualquer um pensar duas vezes. {R.o} queria {A}, viv{A:o|a} ou não.",
+      "{A} descobriu que {R.o} tinha posto um preço em sua cabeça. Dali em diante, todo estranho podia ser um caçador.",
+      "Quando viu a recompensa oferecida {R.pelo}, {A} riu de nervoso. Era muito dinheiro por uma pessoa só."
+    ],
+    infiltracaoNaOrganizacao: [
+      "{A} vestiu o uniforme {R.do} e entrou pela porta da frente. O coração batia tão alto que parecia que todos podiam ouvir.",
+      "Por dentro, {R.o} era ainda maior do que {A} imaginava. Cada corredor guardava um segredo. Bastava um passo errado para tudo ir por água abaixo.",
+      "Fingindo ser um dos seus, {A} passou dias dentro {R.do}, ouvindo e anotando tudo. Ninguém desconfiou, ou pelo menos ninguém disse nada."
+    ],
+    negociacaoComOrganizacao: [
+      "{A} sentou à mesa com a gente {R.do}. Cada palavra era medida, cada silêncio, uma ameaça.",
+      "Negociar com {R.o} era como andar na beira de um penhasco. {A} sabia que um passo errado custaria caro.",
+      "{A} ofereceu o que tinha, e {R.o} pediu mais. No fim, chegaram a um acordo que ninguém amava."
+    ],
+    hierarquiaDaOrganizacao: [
+      "{A} aprendeu depressa como funcionava {R.o}: quem mandava, quem obedecia e quem fingia obedecer. Era um jogo antigo, com regras que ninguém escrevia.",
+      "Por fora, {R.o} parecia uma coisa só. Por dentro, {A} descobriu camadas e mais camadas de poder.",
+      "Todo mundo {L.no} sabia o peso {R.do}. {A} ainda estava descobrindo até onde ia esse peso."
+    ]
+  });
+
+  // engine/src/procedural/nucleos-entidades-2.js
+  var NUCLEOS_ENTIDADES_2 = Object.freeze({
+    /* 20 · entidades e o sobrenatural */
+    manifestacaoDaEntidade: [
+      "O ar ficou frio de repente, e as velas se apagaram uma a uma. Então {N.o} se manifestou diante de {A}, e nada mais parecia real.",
+      "{A} sentiu antes de ver: uma presença enorme, antiga, que enchia {L} inteir{L:o|a}. Era {N.o}, e estava acordad{N:o|a}.",
+      "Primeiro um sussurro, depois uma sombra que não pertencia a ninguém. {N.o} tinha despertado, e {A} estava no caminho."
+    ],
+    pactoComEntidade: [
+      "{N.o} ofereceu poder, e {A} aceitou. O preço não foi dito em voz alta, e isso era o que mais assustava.",
+      "{A} selou o pacto com {N.o} com uma gota de sangue e uma promessa. Sentiu a força chegar, e algo partir.",
+      "Era loucura, e {A} sabia. Mesmo assim, fez o acordo com {N.o}, porque não havia outra saída."
+    ],
+    cobrancaDoPacto: [
+      "{N.o} voltou para cobrar o que era seu. {A} sempre soube que esse dia chegaria, mas não esperava que fosse tão cedo.",
+      "O preço do pacto veio sem aviso, e doeu. {N.o} não perdoava dívidas, e {A} pagou cada parte.",
+      "{A} acordou com a voz {N.do} dentro da cabeça, lembrando o acordo. Era hora de pagar."
+    ],
+    invocacao: [
+      "{A} desenhou os símbolos no chão e disse as palavras antigas. O silêncio que veio depois foi quebrado pela chegada {N.do}.",
+      "Com as mãos trêmulas, {A} chamou {N.o}. A resposta veio como um trovão dentro do peito.",
+      "{A} sabia que invocar {N.o} era perigoso, mas não havia mais ninguém a quem recorrer. Respirou fundo e começou."
+    ],
+    possessao: [
+      "Os olhos de {O} ficaram vazios, e a voz que saiu da boca não era a de sempre. {N.o} tinha tomado conta de {O}.",
+      "{A} viu {O} se mover de um jeito errado, como se alguém puxasse os fios. Era {N.o}, usando aquele corpo.",
+      "Por um momento, {O} sorriu de um jeito que não era seu. {A} soube na hora que {N.o} estava ali dentro."
+    ],
+    selamento: [
+      "{A} completou o selo no último segundo, e {N.o} foi puxad{N:o|a} de volta para onde veio. O silêncio depois foi quase doloroso.",
+      "Com o resto das forças, {A} prendeu {N.o}. Não era para sempre, mas era o bastante por agora.",
+      "As correntes de luz se fecharam em volta {N.do}, e {A} caiu de joelhos, exaust{A:o|a}, mas viv{A:o|a}."
+    ],
+    oferenda: [
+      "{A} deixou a oferenda no altar e esperou. Diziam que {N.o} gostava de quem respeitava os costumes antigos.",
+      "Comida, flores e uma vela acesa: era tudo o que {A} tinha para oferecer {N.ao}. Teria de bastar.",
+      "Os moradores {L.do} faziam oferendas {N.ao} há gerações. {A} entendeu que não era só superstição. Havia algo ali que respondia."
+    ],
+    profecia: [
+      "{N.o} falou em enigmas, mas uma frase ficou gravada na mente de {A}: alguém ia cair antes da lua cheia.",
+      "A profecia {N.do} era curta e cruel. {A} passou a noite tentando entender o que cada palavra queria dizer.",
+      "{A} ouviu a previsão {N.do} e sentiu o futuro ficar mais estreito, como um corredor sem saída."
+    ],
+    /* 21 · poderes e técnicas */
+    aprenderTecnica: [
+      "{A} repetiu o movimento mil vezes até o corpo lembrar sozinho. No fim do dia, {T.o} enfim respondeu.",
+      "Aprender {T.o} custou suor, quedas e um orgulho machucado. Mas {A} conseguiu, e ninguém podia tirar isso.",
+      "Foi numa tentativa qualquer, sem esperar nada, que {A} acertou {T.o} pela primeira vez. Ficou parad{A:o|a}, sem acreditar, e depois riu sozinh{A:o|a}."
+    ],
+    demonstracaoDeTecnica: [
+      "{A} usou {T.o} diante de todos, e o silêncio que veio depois disse mais do que qualquer aplauso.",
+      "Quem duvidava de {A} mudou de ideia ao ver {T.o} em ação. Não era truque: era força de verdade.",
+      "{A} respirou fundo e liberou {T.o}. O chão tremeu, e os curiosos recuaram alguns passos. Ninguém ousou comentar."
+    ],
+    evolucaoDaTecnica: [
+      "Algo mudou {T.no}: estava mais forte, mais preciso, mais de {A} do que nunca. O corpo inteiro sentia a diferença.",
+      "Depois de tanto treino, {A} levou {T.o} a um nível novo. A sensação foi de abrir uma porta que não sabia que existia.",
+      "{A} descobriu um jeito diferente de usar {T.o}, e o resultado surpreendeu até a si mesm{A:o|a}."
+    ],
+    limiteDaTecnica: [
+      "{A} forçou {T.o} além do limite e pagou o preço: as mãos tremiam e a visão ficou turva.",
+      "Por mais que tentasse, {T.o} não ia além daquilo. {A} encontrou o próprio limite, e doeu admitir.",
+      "{T.o} falhou no pior momento. {A} percebeu que ainda tinha muito a aprender. A lição veio dura, mas veio."
+    ],
+    tecnicaAnulada: [
+      "{B} anulou {T.o} como quem apaga uma vela. {A} ficou parad{A:o|a}, sem entender como tinha sido possível.",
+      "Pela primeira vez, {T.o} não funcionou. {B} sorriu, e {A} sentiu o medo de estar desarmad{A:o|a}.",
+      "{A} tentou de novo, e de novo, mas {T.o} não respondia. {B} tinha encontrado a fraqueza."
+    ],
+    /* 22 · mundo vivo */
+    tempestade: [
+      "O céu escureceu em minutos, e a tempestade caiu com fúria sobre {L}. {A} procurou abrigo enquanto o vento arrancava telhas.",
+      "Raios cortavam o céu e a chuva vinha de lado. {A} nunca tinha visto uma tempestade assim.",
+      "A tempestade durou a noite inteira. Quando amanheceu, {L} parecia outro lugar, e {A} também se sentia outr{A:o|a}."
+    ],
+    desastre: [
+      "Primeiro o chão tremeu, depois veio o barulho. Quando a poeira baixou, metade {L.do} estava em ruínas, e {A} ajudou como pôde.",
+      "O incêndio começou de madrugada e se espalhou depressa. {A} correu de casa em casa acordando quem ainda dormia.",
+      "Ninguém {L.no} estava preparado para aquilo. {A} viu o desastre levar casas, planos e certezas. Restou ajudar quem pudesse."
+    ],
+    festival: [
+      "As ruas {L.do} se encheram de cor, música e cheiro de comida: era {E.o}. Por um dia, {A} esqueceu os problemas.",
+      "{E.o} começou ao pôr do sol, com lanternas e tambores. {A} se deixou levar pela multidão.",
+      "Todo ano, {L} parava para {E.o}. {A} entendeu por que as pessoas esperavam tanto por aquele momento."
+    ],
+    eventoPublico: [
+      "{E.o} atraiu gente de todo canto, e {A} estava no meio da multidão quando tudo aconteceu.",
+      "No fim {E.do}, {L} inteir{L:o|a} comentava a mesma coisa. {A} sabia que aquele dia ia ser lembrado.",
+      "{A} assistiu {E.ao} até o fim, atent{A:o|a} a cada detalhe. Nem tudo o que viu foi o que parecia."
+    ],
+    guerraAoLonge: [
+      "As notícias de uma guerra distante chegavam aos pedaços. {A} ouvia os nomes dos lugares e pensava em quem vivia lá.",
+      "Longe dali, uma guerra mudava o mapa do mundo. {A} sentia os efeitos nos preços, nos rostos e nos silêncios.",
+      "Ninguém {L.no} lutava, mas todos sentiam a guerra ao longe. {A} sabia que, cedo ou tarde, ela chegaria mais perto."
+    ],
+    promocao: [
+      "{A} recebeu {Y.o} diante de todos. Era uma honra, e também um peso que ia carregar dali em diante.",
+      "Ninguém esperava que {A} chegasse {Y.ao} tão cedo. {A} também não, mas aceitou de cabeça erguida.",
+      "Com {Y.o}, vieram respeito, inveja e responsabilidades. {A} sentiu tudo isso de uma vez. Ninguém tinha avisado que pesava tanto."
+    ],
+    perdaDoTitulo: [
+      "{A} perdeu {Y.o} numa tarde fria, com poucas palavras e muitos olhares. Doeu mais do que esperava.",
+      "Tiraram {Y.o} de {A} sem cerimônia. O que antes era orgulho virou cicatriz. {A} engoliu a raiva e seguiu em frente.",
+      "Sem {Y.o}, {A} descobriu quem estava a seu lado de verdade. Eram menos do que imaginava, mas valiam mais."
+    ],
+    recompensa: [
+      "{A} recebeu {M.o} como pagamento pelo trabalho. Não era muito, mas era honesto, e fazia diferença.",
+      "Pela primeira vez em semanas, {A} tinha {M.o} suficiente para respirar. Guardou com cuidado. Sabia que não ia durar, mas ajudava.",
+      "A recompensa veio em {M}, e {A} contou duas vezes para ter certeza de que era real.",
+      "Depois de dias de trabalho duro, {A} recebeu {M.o} prometid{M:o|a}. Segurou com as duas mãos, como quem segura uma pequena vitória contra o mundo.",
+      "Ninguém esperava que {A} fosse recompensad{A:o|a}, muito menos com {M.o}. Foi um gesto simples, mas que mudou o humor do dia inteiro."
+    ],
+    escassez: [
+      "{M.o} estava acabando, e {A} fazia contas todas as noites. Cada escolha agora tinha um preço.",
+      "A falta {M.do} começou a pesar. {A} cortou o que podia e ainda assim não bastava.",
+      "Sem {M.o} suficiente, {A} teve de escolher entre o necessário e o urgente. Nenhuma das escolhas era boa.",
+      "Os dias foram passando e {M.o} foi sumindo junto. {A} começou a pular refeições e a contar cada coisa duas vezes antes de gastar.",
+      "Quando {M.o} chegou ao fim, {A} sentiu um aperto no estômago que não era só de fome. Era preciso encontrar outra saída, e depressa."
+    ],
+    comercio: [
+      "{A} trocou parte {M.do} por aquilo de que precisava, depois de muita conversa no mercado {L.do}.",
+      "Negociar não era o forte de {A}, mas com {M.o} na mão conseguiu um bom acordo.",
+      "{A} gastou {M.o} com cuidado, sabendo que cada moeda contava. No fim do dia, sobrou pouco, mas o suficiente para seguir.",
+      "No mercado {L.do}, {A} pechinchou por um bom tempo, oferecendo {M.o} aos poucos. No fim, saiu com o que precisava e um pouco de orgulho.",
+      "{A} sabia que {M.o} não ia durar para sempre, então escolheu bem com quem negociar. Cada troca foi pensada como uma jogada de xadrez."
+    ]
+  });
+
   // engine/src/procedural/nucleos.js
-  var base = { ...NUCLEOS_1, ...NUCLEOS_2, ...NUCLEOS_3, ...NUCLEOS_4, ...NUCLEOS_5 };
+  var base = { ...NUCLEOS_1, ...NUCLEOS_2, ...NUCLEOS_3, ...NUCLEOS_4, ...NUCLEOS_5, ...NUCLEOS_ENTIDADES_1, ...NUCLEOS_ENTIDADES_2 };
   var NUCLEOS = Object.freeze(Object.fromEntries(Object.entries(base).map(([k, v2]) => [k, Object.freeze([...v2, ...NUCLEOS_FREQUENTES[k] || []])])));
   var GRUPOS_DE_NUCLEOS = Object.freeze({ B03: NUCLEOS_1, B04: NUCLEOS_2, B05: NUCLEOS_3, B06: NUCLEOS_4, B07: NUCLEOS_5 });
+  var GRUPOS_DE_NUCLEOS_ENTIDADES = Object.freeze({ EN1: NUCLEOS_ENTIDADES_1, EN2: NUCLEOS_ENTIDADES_2 });
 
   // engine/src/procedural/nucleos-universo.js
   var NUCLEOS_UNIVERSO = Object.freeze({
@@ -15142,7 +15575,82 @@ estudar de perto||peq fixo
     ]
   });
 
+  // engine/src/procedural/movimentos-entidades.js
+  var DESDOBRAMENTO_ENTIDADES = Object.freeze({
+    16: [
+      "{A} passou os dedos pela superfície, sentindo cada marca do tempo.",
+      "Coisas pequenas às vezes carregam histórias grandes, e {A} começava a desconfiar disso.",
+      "Havia quem desse mais valor a objetos do que a pessoas, e {A} não queria ser assim.",
+      "{A} guardou aquilo perto do peito, como quem protege um segredo.",
+      "O peso nas mãos de {A} parecia maior do que o tamanho justificava.",
+      "Era só uma coisa, mas para {A} já significava muito mais.",
+      "{A} pensou em quantas mãos aquilo já tinha passado antes de chegar ali.",
+      "Ninguém em volta parecia entender a importância daquilo, e talvez fosse melhor assim."
+    ],
+    17: [
+      "O vento mudou de direção, e {A} sentiu que a viagem também mudava.",
+      "Cada rangido da madeira parecia contar uma história antiga.",
+      "{A} aprendeu a dormir com o balanço e a acordar com qualquer barulho estranho.",
+      "O horizonte não chegava nunca, mas cada dia ficava um pouco mais perto.",
+      "Viajar ensinava coisas que nenhum livro conseguia explicar.",
+      "{A} olhou para trás e já não viu terra, só água e céu.",
+      "Havia uma liberdade estranha em não ter chão firme debaixo dos pés.",
+      "O cheiro de sal e de madeira molhada já fazia parte de {A}."
+    ],
+    18: [
+      "A natureza tinha suas próprias regras, e {A} estava aprendendo a respeitá-las.",
+      "Havia mais inteligência naqueles olhos do que {A} gostaria de admitir.",
+      "{A} lembrou que, ali, os humanos eram visitantes, não donos.",
+      "Um silêncio estranho tomou conta do mato, como se tudo prendesse a respiração.",
+      "O medo e a admiração se misturavam no peito de {A}.",
+      "{A} percebeu que cada criatura tinha um motivo para agir como agia.",
+      "Era fácil chamar de monstro o que não se entendia.",
+      "Os rastros no chão contavam mais do que qualquer testemunha."
+    ],
+    19: [
+      "Pertencer a algo tinha um preço, e {A} começava a entender qual era.",
+      "Grupos eram feitos de pessoas, e pessoas falhavam, cada uma do seu jeito.",
+      "{A} reparou em quem falava alto e em quem só observava.",
+      "Havia regras escritas e regras que todo mundo apenas sabia.",
+      "Por trás de cada ordem, havia alguém que lucrava com ela.",
+      "{A} sentiu o peso dos olhares de quem decidia quem era de dentro e quem era de fora.",
+      "Lealdade era uma palavra bonita, mas difícil de praticar.",
+      "Em {L}, todos sabiam a que lado cada um pertencia."
+    ],
+    20: [
+      "Havia coisas no mundo que não cabiam em explicação nenhuma.",
+      "O frio que {A} sentia não vinha do vento.",
+      "{A} lembrou das histórias que contavam para assustar crianças, e já não achou graça.",
+      "O tempo pareceu andar mais devagar, como se o mundo hesitasse.",
+      "Certas portas, uma vez abertas, não se fecham mais.",
+      "{A} sentiu que estava sendo observad{A:o|a} por algo muito antigo.",
+      "O sagrado e o terrível às vezes moravam no mesmo lugar.",
+      "Nenhuma oração parecia suficiente diante daquilo."
+    ],
+    21: [
+      "O corpo de {A} lembrava o que a cabeça ainda tentava entender.",
+      "Poder sem controle era só outro jeito de se machucar.",
+      "{A} sentiu a energia correr pelos braços como água quente.",
+      "Cada treino deixava uma marca, por fora ou por dentro.",
+      "Havia sempre alguém mais forte, e {A} sabia disso.",
+      "O cansaço vinha junto com a força, como sombra.",
+      "{A} se perguntou até onde aquilo podia chegar.",
+      "Dominar algo assim exigia mais paciência do que talento."
+    ],
+    22: [
+      "O mundo seguia seu ritmo, indiferente aos planos de qualquer um.",
+      "Em {L}, as notícias corriam mais rápido do que as pessoas.",
+      "{A} percebeu que coisas grandes aconteciam longe e chegavam perto de qualquer jeito.",
+      "Havia dias em que a vida parecia uma festa, e dias em que parecia uma prova.",
+      "Os preços, os rostos e as conversas mudavam junto com o tempo.",
+      "{A} viu como um único acontecimento podia mudar o humor de um lugar inteiro.",
+      "Nada ficava parado por muito tempo, nem a sorte nem o azar.",
+      "O que valia hoje podia não valer nada amanhã."
+    ]
+  });
+
   // engine/src/procedural/montagem.js
+  var DESDOBRAMENTO_TODO = { ...DESDOBRAMENTO, ...DESDOBRAMENTO_ENTIDADES };
   var TONS_PROCEDURAIS = Object.freeze(Object.keys(AMBIENTE2));
 
   // engine/src/procedural/relacoes.js
@@ -15208,9 +15716,60 @@ estudar de perto||peq fixo
     ["alivioComico", "alivioComico", 0.1],
     ["susto", "alivioComico", 1.5],
     ["noticia", "choque", 2],
-    ["fofoca", "boato", 2]
+    ["fofoca", "boato", 2],
+    /* EN: entidades */
+    ["descobertaDeObjeto", "segredoDoObjeto", 2],
+    ["descobertaDeObjeto", "obterObjeto", 3],
+    ["perderObjeto", "investigacao", 2],
+    ["rouboDeObjeto", "perseguicao", 2],
+    ["objetoQuebrado", "repararObjeto", 2],
+    ["embarque", "navegacao", 3],
+    ["navegacao", "tempestade", 2],
+    ["tempestade", "avaria", 3],
+    ["avaria", "consertoDoVeiculo", 2],
+    ["avaria", "naufragio", 2],
+    ["tempestade", "naufragio", 1.5],
+    ["avistamentoDeCriatura", "ataqueDeCriatura", 3],
+    ["ataqueDeCriatura", "fugaDaCriatura", 3],
+    ["ataqueDeCriatura", "domarCriatura", 2],
+    ["domarCriatura", "criaturaAliada", 3],
+    ["naturezaDaEspecie", "preconceito", 2],
+    ["preconceito", "encontroComEspecie", 2],
+    ["apresentacaoDoGrupo", "entradaNoGrupo", 3],
+    ["entradaNoGrupo", "reuniaoDoGrupo", 2],
+    ["conflitoNoGrupo", "reuniaoDoGrupo", 2],
+    ["recompensaPelaCabeca", "perseguicaoDaOrganizacao", 3],
+    ["hierarquiaDaOrganizacao", "ordemDaOrganizacao", 2],
+    ["ordemDaOrganizacao", "infiltracaoNaOrganizacao", 2],
+    ["manifestacaoDaEntidade", "pactoComEntidade", 2],
+    ["manifestacaoDaEntidade", "selamento", 1.5],
+    ["pactoComEntidade", "cobrancaDoPacto", 2],
+    ["profecia", "prenuncio", 2],
+    ["possessao", "selamento", 2],
+    ["aprenderTecnica", "treino", 3],
+    ["treino", "evolucaoDaTecnica", 2],
+    ["demonstracaoDeTecnica", "limiteDaTecnica", 1.5],
+    ["festival", "celebracao", 2],
+    ["festival", "eventoPublico", 2],
+    ["recompensa", "comercio", 2],
+    ["escassez", "mercado", 2],
+    ["promocao", "celebracao", 2],
+    ["desastre", "luto", 2],
+    ["promocao", "perdaDoTitulo", 1.5],
+    ["obterObjeto", "usarObjeto", 2],
+    ["obterObjeto", "darObjeto", 1.5],
+    ["usarObjeto", "objetoQuebrado", 1.5],
+    ["recuperarObjeto", "darObjeto", 1.3],
+    ["entradaNoGrupo", "saidaDoGrupo", 1.3],
+    ["conflitoNoGrupo", "saidaDoGrupo", 2],
+    ["oferenda", "invocacao", 2],
+    ["profecia", "invocacao", 1.5],
+    ["selamento", "invocacao", 1.3],
+    ["cacadaDeCriatura", "ataqueDeCriatura", 2],
+    ["avistamentoDeCriatura", "cacadaDeCriatura", 2]
   ]);
   var COR2 = new Map(CORRELACOES.map(([a, b, p]) => [`${a}>${b}`, p]));
+  var TOM_FAMILIA_EN = {};
   var TOM_FAMILIA = Object.freeze({
     aventura: { 2: 1.5, 5: 1.4, 12: 1.2, 10: 1.2 },
     drama: { 7: 1.6, 8: 1.5, 15: 1.4, 13: 1.2 },
@@ -15219,9 +15778,53 @@ estudar de perto||peq fixo
     misterio: { 9: 2, 3: 1.2, 10: 1.2 },
     comedia: { 12: 1.5, 13: 1.6, 8: 1.3, 7: 0.7 }
   });
+  for (const [tom, fs] of Object.entries({ aventura: { 16: 1.3, 17: 1.5, 18: 1.4, 21: 1.4 }, drama: { 19: 1.3, 22: 1.2 }, terror: { 18: 1.5, 20: 1.8 }, romance: { 16: 1.2, 22: 1.2 }, misterio: { 16: 1.4, 20: 1.4, 19: 1.2 }, comedia: { 22: 1.3, 18: 1.1 } })) Object.assign(TOM_FAMILIA_EN[tom] = {}, fs);
   var VAGAS = Object.freeze({
-    acao: ["tentativa", "infiltracao", "investigacao", "perseguicao", "sabotagem", "competicao", "prova", "negociacao", "interrogatorio", "usoDePoder", "resgate", "fuga", "duelo", "luta"],
-    conflito: ["obstaculo", "armadilha", "emboscada", "enigma", "confronto", "luta", "cerco", "perseguicao", "batalha", "usoDePoder", "despertar"],
+    acao: [
+      "tentativa",
+      "infiltracao",
+      "investigacao",
+      "perseguicao",
+      "sabotagem",
+      "competicao",
+      "prova",
+      "negociacao",
+      "interrogatorio",
+      "usoDePoder",
+      "resgate",
+      "fuga",
+      "duelo",
+      "luta",
+      /* EN: */
+      "usarObjeto",
+      "cacadaDeCriatura",
+      "infiltracaoNaOrganizacao",
+      "negociacaoComOrganizacao",
+      "invocacao",
+      "demonstracaoDeTecnica",
+      "navegacao"
+    ],
+    conflito: [
+      "obstaculo",
+      "armadilha",
+      "emboscada",
+      "enigma",
+      "confronto",
+      "luta",
+      "cerco",
+      "perseguicao",
+      "batalha",
+      "usoDePoder",
+      "despertar",
+      /* EN: */
+      "ataqueDeCriatura",
+      "abordagem",
+      "perseguicaoDaOrganizacao",
+      "rouboDeObjeto",
+      "possessao",
+      "tecnicaAnulada",
+      "tempestade"
+    ],
     desfecho: { sim: ["sim", "sucessoPorAcaso"], simMas: ["simMas", "vitoriaPirrica", "empate"], nao: ["nao", "falhaReveladora", "vitoriaAdiada", "retirada"], naoEPior: ["naoEPior", "captura", "vitoriaDoAntagonista", "intervencao"] },
     reacao: { sim: ["reacao", "alivio", "reflexao"], simMas: ["reacao", "alivio", "reflexao"], nao: ["reacao", "vergonha", "culpa", "choque"], naoEPior: ["choque", "reacao", "culpa", "luto"] },
     dilema: ["dilema", "conversaConsigo", "reflexao", "autoengano"],
@@ -15230,11 +15833,76 @@ estudar de perto||peq fixo
   });
   var PROPRIAS_DE_VAGA = /* @__PURE__ */ new Set([5, 6, 11]);
   var SO_NO_ARCO = /* @__PURE__ */ new Set(["abertura", "prologo", "fecho", "epilogo", "chegada", "reencarnacao", "apresentacao", "objetivo", "chamado", "decisao", "reacao", "dilema", "perguntaAberta", "transicao"]);
-  var INTERLUDIOS = Object.freeze(CATALOGO.filter((f2) => !PROPRIAS_DE_VAGA.has(f2.familia) && !SO_NO_ARCO.has(f2.id) && !f2.fim).map((f2) => f2.id));
+  var INTERLUDIOS = Object.freeze(CATALOGO_TOTAL.filter((f3) => !PROPRIAS_DE_VAGA.has(f3.familia) && !SO_NO_ARCO.has(f3.id) && !f3.fim).map((f3) => f3.id));
+
+  // engine/src/procedural/entidades-narrativas.js
+  var TIPOS_ENTIDADE = Object.freeze({
+    personagem: { letra: null, nome: "personagem", presenca: "lugar", situacoes: ["vivo", "ferido", "morto"] },
+    lugar: { letra: "L", nome: "lugar", presenca: "mapa", situacoes: [] },
+    objeto: { letra: "X", nome: "objeto", presenca: "dono-ou-lugar", situacoes: ["inteiro", "quebrado", "perdido"] },
+    veiculo: { letra: "V", nome: "veículo", presenca: "dono-ou-lugar", situacoes: ["inteiro", "avariado", "afundado"] },
+    criatura: { letra: "K", nome: "criatura", presenca: "dono-ou-lugar", situacoes: ["selvagem", "hostil", "domada", "longe", "morta"] },
+    especie: { letra: "Q", nome: "espécie", presenca: "toda-parte", situacoes: [] },
+    grupo: { letra: "G", nome: "grupo", presenca: "lider-ou-lugar", situacoes: ["unido", "dividido", "desfeito"] },
+    organizacao: { letra: "R", nome: "organização", presenca: "toda-parte", situacoes: ["ativa", "enfraquecida"] },
+    entidade: { letra: "N", nome: "entidade sobrenatural", presenca: "lugar-ou-toda-parte", situacoes: ["adormecida", "manifesta", "selada"] },
+    tecnica: { letra: "T", nome: "técnica ou poder", presenca: "dono", situacoes: ["desconhecida", "conhecida", "dominada", "anulada"] },
+    evento: { letra: "E", nome: "evento", presenca: "lugar-ou-toda-parte", situacoes: ["anunciado", "acontecendo", "passado"] },
+    titulo: { letra: "Y", nome: "título ou cargo", presenca: "toda-parte", situacoes: ["vago", "ocupado"] },
+    recurso: { letra: "M", nome: "recurso", presenca: "toda-parte", situacoes: [] }
+  });
+  var LETRAS_ENTIDADE = Object.freeze(Object.fromEntries(Object.entries(TIPOS_ENTIDADE).filter(([t2, x]) => x.letra && t2 !== "lugar").map(([t2, x]) => [x.letra, t2])));
+  var REGRAS_CLASSIFICADOR = Object.freeze([
+    ["titulo", /\b(t[íi]tulo|cargo|posto|patente|ranking|l[íi]der d[eoa]|chefe d[eoa]|grau)\b/i],
+    ["lugar", /\b(continente|ilha|cidade|reino|port[õo]es|rota|regi[ãa]o|vila|pa[íi]s|mundo inferior|dimens[ãa]o|planeta|fortaleza|torre|templo|floresta|castelo|pris[ãa]o|base)\b/i],
+    ["veiculo", /\b(navio|barco|nave|arca|trem|carro|dirigível|ve[íi]culo|submarino|caravela|montaria|moto)\b/i],
+    ["entidade", /\b(deus|deusa|esp[íi]rito|dem[ôo]nio|maldi[çc][ãa]o|entidade|divindade|fantasma|anjo|kami|bijuu|besta com caudas?|ser primordial)\b/i],
+    ["organizacao", /\b(organiza[çc][ãa]o|ag[êe]ncia|governo|ex[ée]rcito|for[çc]a militar|escola|academia|guilda|igreja|institui[çc][ãa]o|empresa|conselho|tribunal|pol[íi]cia|ordem secreta|sociedade secreta|corpora[çc][ãa]o)\b/i],
+    ["grupo", /\b(piratas|bando|tripula[çc]|time|equipe|grupo|irmandade|gangue|esquadr[ãa]o|anci[ãa]os|nobres|imperadores|senhores da guerra|cl[ãa]|fam[íi]lia|descendentes|l[íi]deres|membros|guerreiros|cavaleiros)\b/i],
+    ["tecnica", /\b(t[ée]cnica|golpe|estilo de|despertar|kata|jutsu|feiti[çc]o|magia de|habilidade|modo|transforma[çc][ãa]o|ataque especial|forma|olho|rajada|onda de energia|esfera de chakra|esfera feita)\b/i],
+    ["evento", /\b(festival|torneio|cerim[ôo]nia|guerra|ataque naval|exame|elei[çc][ãa]o|ritual|batalha|invas[ãa]o|cúpula|reuni[ãa]o|prova|desafio|competi[çc][ãa]o|fase)\b/i],
+    ["criatura", /\b(criatura|monstro|fera|drag[ãa]o|besta|animal|ciborgues?|rob[ôo]s?|hollows?|tit[ãa]s?|youkai|yokai|kaiju)\b/i],
+    ["objeto", /\b(pedra|espada|anel|livro|mapa|fruta|arma|joia|cristal|amuleto|chave|artefato|objeto|caderno|tesouro|po[çc][ãa]o|item|selo|pergaminho|m[áa]scara|armadura|cajado|l[âa]mina|rel[íi]quia|esferas?|feij[ãa]o|dedos?|ins[íi]gnia)\b/i],
+    ["titulo", /\b(t[íi]tulo|cargo|posto|patente|ranking|classe|grau|n[íi]vel)\b/i],
+    ["especie", /\b(ra[çc]a|esp[ée]cie|povo)\b/i]
+  ]);
+  var PROIBICOES_DE_SITUACAO = Object.freeze({
+    usarObjeto: { X: ["quebrado", "perdido"] },
+    objetoQuebrado: { X: ["quebrado", "perdido"] },
+    darObjeto: { X: ["perdido"] },
+    perderObjeto: { X: ["perdido"] },
+    rouboDeObjeto: { X: ["perdido"] },
+    obterObjeto: { X: ["quebrado"] },
+    navegacao: { V: ["avariado", "afundado"] },
+    embarque: { V: ["avariado", "afundado"] },
+    abordagem: { V: ["afundado"] },
+    ataqueDeCriatura: { K: ["domada", "longe", "morta"] },
+    cacadaDeCriatura: { K: ["domada", "longe", "morta"] },
+    domarCriatura: { K: ["domada", "longe", "morta"] },
+    criaturaAliada: { K: ["selvagem", "hostil", "longe", "morta"] },
+    possessao: { N: ["selada", "adormecida"] },
+    pactoComEntidade: { N: ["selada", "adormecida"] },
+    cobrancaDoPacto: { N: [] },
+    profecia: { N: ["selada"] },
+    oferenda: { N: ["selada"] },
+    manifestacaoDaEntidade: { N: ["selada", "manifesta"] },
+    invocacao: { N: ["manifesta"] },
+    selamento: { N: ["selada", "adormecida"] },
+    demonstracaoDeTecnica: { T: ["anulada"] },
+    limiteDaTecnica: { T: ["anulada"] },
+    tecnicaAnulada: { T: ["anulada"] },
+    eventoPublico: { E: ["anunciado", "passado"] },
+    festival: { E: ["acontecendo", "passado"] },
+    promocao: { Y: ["ocupado"] },
+    entradaNoGrupo: { G: ["desfeito"] }
+  });
 
   // engine/src/procedural/universo.js
   var INFORMATIVAS = /* @__PURE__ */ new Set(["noticia", "boato", "carta", "documento", "memoria", "conhecimentoDoFuturo", "reconhecimentoDoCanone", "lore", "flashback", "prenuncio", "hierarquia", "rota", "pontoDeDivergencia", "eventoAlterado", "cenaCanonica", "regraDoMundo", "sistemaDePoder", "testemunho"]);
   var FUNCOES_INFORMATIVAS = Object.freeze([...INFORMATIVAS]);
+
+  // engine/src/procedural/planejador.js
+  var FUNCOES_DE_ENTIDADE = CATALOGO_ENTIDADES.map((f3) => f3.id);
 
   // engine/src/procedural/troca.js
   var CHAVES = Object.freeze({
@@ -15249,16 +15917,16 @@ estudar de perto||peq fixo
   });
 
   // engine/src/dados/universo-one-piece.js
-  var U_ONE_PIECE = { "franquia": { "id": "one-piece", "nome": "One Piece", "continuidades": [{ "id": "manga", "nome": "mangá", "canonicidade": "principal" }, { "id": "anime", "nome": "anime, com arcos e filmes próprios", "canonicidade": "secundaria" }, { "id": "netflix", "nome": "série da Netflix", "canonicidade": "secundaria", "semDivergenciaRegistrada": { "fonte": "wp-op", "nota": "a fonte só registra as temporadas" } }, { "id": "outros", "nome": "jogos e livros", "canonicidade": "secundaria", "semDivergenciaRegistrada": { "fonte": "wp-op", "nota": "a fonte só os lista" } }] }, "cosmologia": { "eras": [{ "id": "era-seculo-vazio", "nome": "O Século Vazio", "ancora": "antes-da-obra", "ordem": 1 }, { "id": "era-roger", "nome": "Era de Gol D. Roger", "ancora": "antes-da-obra", "ordem": 2 }, { "id": "era-infancia-de-luffy", "nome": "Infância de Luffy", "ancora": "antes-da-obra", "ordem": 3 }, { "id": "era-paraiso", "nome": "A primeira metade da Grand Line", "ancora": "obra", "ordem": 4 }, { "id": "era-novo-mundo", "nome": "O Novo Mundo", "ancora": "obra", "ordem": 5 }, { "id": "era-saga-final", "nome": "Saga final (em andamento)", "ancora": "depois-da-obra", "ordem": 6 }] }, "arcos": { "arcos": [{ "id": "saga-east-blue", "nome": "East Blue", "ordem": 1 }, { "id": "saga-alabasta", "nome": "Alabasta/Baroque Works", "ordem": 2 }, { "id": "saga-skypiea", "nome": "Sky Island", "ordem": 3 }, { "id": "saga-water-7", "nome": "Water 7", "ordem": 4 }, { "id": "saga-thriller-bark", "nome": "Thriller Bark", "ordem": 5 }, { "id": "saga-guerra-de-cupula", "nome": "Summit War", "ordem": 6 }, { "id": "saga-ilha-dos-tritoes", "nome": "Fish-Man Island / New World", "ordem": 7 }, { "id": "saga-dressrosa", "nome": "Dressrosa", "ordem": 8 }, { "id": "saga-whole-cake", "nome": "Whole Cake Island", "ordem": 9 }, { "id": "saga-wano", "nome": "Land of Wano", "ordem": 10 }, { "id": "saga-egghead-elbaph", "nome": "Egghead, then Elbaph", "ordem": 11 }] }, "eventos": { "eventos": [{ "id": "ev-seculo-vazio", "titulo": "o Século Vazio é apagado da história oficial", "ordem": 1, "era": "era-seculo-vazio", "participantes": ["imu"] }, { "id": "ev-roger-executado", "titulo": "Roger é executado em Loguetown e começa a Grande Era dos Piratas", "ordem": 2, "era": "era-roger", "arco": "saga-east-blue", "lugar": "loguetown", "participantes": ["gol-d-roger", "dragon"], "causas": ["ev-seculo-vazio"], "muda": [{ "personagem": "gol-d-roger", "campo": "vivo", "valor": false }] }, { "id": "ev-oden-morre", "titulo": "Kaido derruba Oden, condenado a ser fervido vivo; Orochi toma Wano", "ordem": 3, "era": "era-roger", "lugar": "wano", "participantes": ["kozuki-oden", "kaido", "kurozumi-orochi", "momonosuke"], "causas": ["ev-roger-executado"], "muda": [{ "personagem": "kozuki-oden", "campo": "vivo", "valor": false }] }, { "id": "ev-ginny", "titulo": "Ginny morre de complicações dos experimentos de Saturn; Kuma cuida da filha dela, Bonney", "ordem": 3.5, "era": "era-roger", "participantes": ["ginny", "saturn", "kuma", "jewelry-bonney"], "muda": [{ "personagem": "ginny", "campo": "vivo", "valor": false }] }, { "id": "ev-shanks-braco", "titulo": "Luffy come a Gomu Gomu; Shanks perde o braço salvando-o e lhe dá o chapéu", "ordem": 4, "era": "era-infancia-de-luffy", "lugar": "vila-moinho", "participantes": ["luffy", "shanks"], "causas": ["ev-roger-executado"], "muda": [{ "personagem": "luffy", "campo": "poder", "valor": "Gomu Gomu (Hito Hito, modelo Nika)" }] }, { "id": "ev-irmaos", "titulo": "com Dadan, Luffy vira irmão jurado de Ace e Sabo", "ordem": 5, "era": "era-infancia-de-luffy", "lugar": "reino-de-goa", "participantes": ["luffy", "ace", "sabo", "curly-dadan", "garp"], "causas": ["ev-shanks-braco"] }, { "id": "ev-alvida", "titulo": "Luffy vence Alvida com a Pistola de Borracha e liberta Coby, que vai para a Marinha", "ordem": 6, "era": "era-paraiso", "arco": "saga-east-blue", "lugar": "east-blue", "participantes": ["luffy", "coby", "alvida"], "causas": ["ev-irmaos"] }, { "id": "ev-zoro-entra", "titulo": "Luffy e Coby derrubam o capitão Morgan; Zoro é solto e entra no bando em troca das três espadas", "ordem": 7, "era": "era-paraiso", "arco": "saga-east-blue", "lugar": "cidade-da-base-da-marinha", "participantes": ["luffy", "coby", "zoro", "morgan", "helmeppo", "rika"], "causas": ["ev-alvida"] }, { "id": "ev-usopp-entra", "titulo": "Luffy vence Kuro; Kaya dá ao bando o Going Merry e Usopp entra", "ordem": 8, "era": "era-paraiso", "arco": "saga-east-blue", "lugar": "vila-syrup", "participantes": ["luffy", "usopp", "kuro", "kaya", "jango"], "causas": ["ev-zoro-entra"] }, { "id": "ev-mihawk-zoro", "titulo": "Mihawk vence Zoro num duelo; Zoro jura não perder outra vez antes de vencê-lo", "ordem": 8.5, "era": "era-paraiso", "arco": "saga-east-blue", "lugar": "baratie", "participantes": ["mihawk", "zoro", "luffy", "don-krieg"], "causas": ["ev-usopp-entra"] }, { "id": "ev-buggy-orange", "titulo": "em Orange Town, Luffy enfrenta Buggy e conhece Nami", "ordem": 7.5, "era": "era-paraiso", "arco": "saga-east-blue", "lugar": "orange-town", "participantes": ["luffy", "buggy", "nami", "zoro"], "causas": ["ev-zoro-entra"] }, { "id": "ev-baratie", "titulo": "no restaurante Baratie, Luffy conhece Sanji e Zeff e o bando enfrenta Don Krieg", "ordem": 8.7, "era": "era-paraiso", "arco": "saga-east-blue", "lugar": "baratie", "participantes": ["luffy", "sanji", "zeff", "don-krieg"], "causas": ["ev-usopp-entra"] }, { "id": "ev-loguetown", "titulo": "em Loguetown, Smoker e Tashigi tentam prender Luffy, e Buggy e Alvida armam uma emboscada", "ordem": 9.5, "era": "era-paraiso", "arco": "saga-east-blue", "lugar": "loguetown", "participantes": ["luffy", "smoker", "tashigi", "buggy", "alvida"], "causas": ["ev-nami-entra"] }, { "id": "ev-nami-entra", "titulo": "Luffy derrota Arlong e Nami entra oficialmente no bando", "ordem": 9, "era": "era-paraiso", "arco": "saga-east-blue", "lugar": "arlong-park", "participantes": ["luffy", "nami", "arlong", "nojiko", "genzo"], "causas": ["ev-mihawk-zoro"] }, { "id": "ev-ace-chega", "titulo": "Luffy reencontra Ace, que luta contra Smoker e segue um tempo com o bando atrás de Barba Negra", "ordem": 10.3, "era": "era-paraiso", "arco": "saga-alabasta", "lugar": "alabasta", "participantes": ["luffy", "ace", "smoker", "barba-negra"], "causas": ["ev-tripulacao-east-blue"] }, { "id": "ev-crocodile-1", "titulo": "Sanji tira o bando da jaula; Crocodile vence Luffy no primeiro duelo e Miss All-Sunday o salva", "ordem": 10.5, "era": "era-paraiso", "arco": "saga-alabasta", "lugar": "alabasta", "participantes": ["sanji", "crocodile", "luffy", "nico-robin", "mr-3"], "causas": ["ev-ace-chega"] }, { "id": "ev-mr-1", "titulo": "Zoro aprende a sentir o ritmo das coisas e corta o corpo de aço de Mr. 1", "ordem": 10.7, "era": "era-paraiso", "arco": "saga-alabasta", "lugar": "alabasta", "participantes": ["zoro", "mr-1"], "causas": ["ev-crocodile-1"] }, { "id": "ev-pell", "titulo": "Pell leva a bomba para o céu para salvar a capital", "ordem": 10.8, "era": "era-paraiso", "arco": "saga-alabasta", "lugar": "alabasta", "participantes": ["pell", "vivi", "koza"], "causas": ["ev-mr-1"] }, { "id": "ev-robin-entra", "titulo": "Miss All-Sunday se revela Nico Robin e convence o bando a aceitá-la como sétima tripulante", "ordem": 11.2, "era": "era-paraiso", "arco": "saga-alabasta", "lugar": "alabasta", "participantes": ["nico-robin", "luffy"], "causas": ["ev-alabasta"] }, { "id": "ev-bellamy", "titulo": "Luffy derruba Bellamy com um soco", "ordem": 11.5, "era": "era-paraiso", "arco": "saga-skypiea", "participantes": ["luffy", "bellamy"], "causas": ["ev-robin-entra"] }, { "id": "ev-satori", "titulo": "Luffy e Sanji vencem o sacerdote Satori", "ordem": 11.6, "era": "era-paraiso", "arco": "saga-skypiea", "lugar": "skypiea", "participantes": ["luffy", "sanji", "satori"], "causas": ["ev-bellamy"] }, { "id": "ev-shura", "titulo": "Wyper vence Shura; Zoro vence o guerreiro shandiano Braham", "ordem": 11.7, "era": "era-paraiso", "arco": "saga-skypiea", "lugar": "skypiea", "participantes": ["wyper", "shura", "zoro", "braham"], "causas": ["ev-satori"] }, { "id": "ev-ohm", "titulo": "Zoro vence o sacerdote Ohm", "ordem": 11.8, "era": "era-paraiso", "arco": "saga-skypiea", "lugar": "skypiea", "participantes": ["zoro", "ohm"], "causas": ["ev-shura"] }, { "id": "ev-blueno", "titulo": "o bando chega a Enies Lobby; Luffy vence Blueno com o Second Gear", "ordem": 12.3, "era": "era-paraiso", "arco": "saga-water-7", "lugar": "enies-lobby", "participantes": ["luffy", "blueno", "franky", "nico-robin"], "causas": ["ev-skypiea"] }, { "id": "ev-ohara", "titulo": "o passado de Robin: a Marinha destrói Ohara com um Buster Call e Robin foge com ajuda de Aokiji", "ordem": 12.5, "era": "era-paraiso", "arco": "saga-water-7", "lugar": "enies-lobby", "participantes": ["nico-robin", "nico-olvia", "saul", "aokiji"], "causas": ["ev-blueno"] }, { "id": "ev-robin-salva", "titulo": "Usopp atira em Spandam da torre e Franky solta as algemas de Robin", "ordem": 12.7, "era": "era-paraiso", "arco": "saga-water-7", "lugar": "enies-lobby", "participantes": ["usopp", "spandam", "franky", "nico-robin"], "causas": ["ev-ohara"] }, { "id": "ev-lucci", "titulo": "na Ponte da Hesitação, Luffy vence Rob Lucci enquanto o Buster Call começa", "ordem": 12.8, "era": "era-paraiso", "arco": "saga-water-7", "lugar": "enies-lobby", "participantes": ["luffy", "lucci"], "causas": ["ev-robin-salva"] }, { "id": "ev-merry", "titulo": "o Going Merry volta para resgatar o bando e depois é queimado e afunda", "ordem": 12.9, "era": "era-paraiso", "arco": "saga-water-7", "lugar": "enies-lobby", "participantes": ["luffy", "usopp", "sanji", "nico-robin"], "causas": ["ev-lucci"] }, { "id": "ev-anime-accino", "titulo": "no arco próprio do anime, a Família Accino prende o bando no gelo; Luffy vence Don Accino e o bando recupera as bandeiras", "ordem": 13.8, "era": "era-paraiso", "participantes": ["luffy", "franky", "nami", "sanji", "nico-robin", "don-accino", "puzzle"], "causas": ["ev-enies-lobby"], "cont": "anime" }, { "id": "ev-brook", "titulo": "na névoa, o bando acha Brook num navio e Luffy o convida", "ordem": 13.5, "era": "era-paraiso", "arco": "saga-thriller-bark", "lugar": "thriller-bark", "participantes": ["luffy", "brook"], "causas": ["ev-enies-lobby"] }, { "id": "ev-taralan", "titulo": "Brook ajuda Franky e Robin e vence o zumbi Taralan", "ordem": 13.6, "era": "era-paraiso", "arco": "saga-thriller-bark", "lugar": "thriller-bark", "participantes": ["brook", "franky", "nico-robin"], "causas": ["ev-brook"] }, { "id": "ev-ryuma", "titulo": "Zoro vence o zumbi espadachim Ryuma e Brook recupera a sombra", "ordem": 13.7, "era": "era-paraiso", "arco": "saga-thriller-bark", "lugar": "thriller-bark", "participantes": ["zoro", "ryuma", "brook"], "causas": ["ev-taralan"] }, { "id": "ev-kuma-zoro", "titulo": "Kuma arrasa Thriller Bark; Zoro se oferece no lugar de Luffy e Kuma passa a dor de Luffy para ele", "ordem": 14.3, "era": "era-paraiso", "arco": "saga-thriller-bark", "lugar": "thriller-bark", "participantes": ["kuma", "zoro", "luffy", "sanji"], "causas": ["ev-thriller-bark"] }, { "id": "ev-brook-entra", "titulo": "Brook pede para entrar e Luffy aceita; o bando parte de Thriller Bark", "ordem": 14.5, "era": "era-paraiso", "arco": "saga-thriller-bark", "lugar": "thriller-bark", "participantes": ["brook", "luffy"], "causas": ["ev-kuma-zoro"] }, { "id": "ev-magellan", "titulo": "Magellan envenena Luffy em Impel Down; Ivankov o cura com os hormônios", "ordem": 21.2, "era": "era-paraiso", "arco": "saga-guerra-de-cupula", "lugar": "impel-down", "participantes": ["magellan", "luffy", "ivankov", "buggy"], "causas": ["ev-impel-down"] }, { "id": "ev-shiryu", "titulo": "Barba Negra invade Impel Down, solta Shiryu e anula os poderes de Luffy", "ordem": 21.5, "era": "era-paraiso", "arco": "saga-guerra-de-cupula", "lugar": "impel-down", "participantes": ["barba-negra", "shiryu", "luffy", "magellan"], "causas": ["ev-magellan"] }, { "id": "ev-guerra-comeca", "titulo": "Ace chega ao cadafalso; Sengoku revela ao mundo quem é o pai dele e a frota de Barba Branca chega", "ordem": 21.8, "era": "era-paraiso", "arco": "saga-guerra-de-cupula", "lugar": "marineford", "participantes": ["ace", "sengoku", "barba-branca", "marco"], "causas": ["ev-shiryu"] }, { "id": "ev-tremor", "titulo": "Barba Negra toma os poderes de tremor de Barba Branca e anuncia uma nova era", "ordem": 22.3, "era": "era-paraiso", "arco": "saga-guerra-de-cupula", "lugar": "marineford", "participantes": ["barba-negra"], "causas": ["ev-marineford"] }, { "id": "ev-shanks-guerra", "titulo": "Shanks para Akainu e convence todos os lados a encerrar a guerra", "ordem": 22.5, "era": "era-paraiso", "arco": "saga-guerra-de-cupula", "lugar": "marineford", "participantes": ["shanks", "akainu", "sengoku"], "causas": ["ev-tremor"] }, { "id": "ev-reencontro", "titulo": "depois de dois anos, o bando se reencontra em Sabaody, onde impostores fingem ser eles", "ordem": 29, "era": "era-novo-mundo", "arco": "saga-ilha-dos-tritoes", "lugar": "sabaody", "participantes": ["luffy", "zoro", "nami", "usopp", "sanji", "chopper", "nico-robin", "franky", "brook"], "causas": ["ev-dois-anos"] }, { "id": "ev-profecia", "titulo": "Madame Shyarly prevê que Luffy vai destruir a Ilha dos Tritões", "ordem": 29.3, "era": "era-novo-mundo", "arco": "saga-ilha-dos-tritoes", "lugar": "ilha-dos-tritoes", "participantes": ["shyarly", "luffy"], "causas": ["ev-reencontro"] }, { "id": "ev-palacio", "titulo": "Hody Jones ataca o Palácio Ryugu e o inunda; Zoro luta com ele", "ordem": 29.5, "era": "era-novo-mundo", "arco": "saga-ilha-dos-tritoes", "lugar": "ilha-dos-tritoes", "participantes": ["hody-jones", "zoro", "neptune", "shirahoshi"], "causas": ["ev-profecia"] }, { "id": "ev-otohime", "titulo": "Hody confessa ter assassinado a rainha Otohime", "ordem": 29.7, "era": "era-novo-mundo", "arco": "saga-ilha-dos-tritoes", "lugar": "ilha-dos-tritoes", "participantes": ["hody-jones", "neptune", "fukaboshi"], "causas": ["ev-palacio"] }, { "id": "ev-noah", "titulo": "a arca Noah vai bater na ilha; Shirahoshi nada para desviá-la e os Reis do Mar a seguram", "ordem": 30.3, "era": "era-novo-mundo", "arco": "saga-ilha-dos-tritoes", "lugar": "ilha-dos-tritoes", "participantes": ["shirahoshi", "luffy", "hody-jones"], "causas": ["ev-ilha-dos-tritoes"] }, { "id": "ev-coliseu", "titulo": "Luffy entra no Coliseu Corrida disfarçado de Lucy", "ordem": 30.5, "era": "era-novo-mundo", "arco": "saga-dressrosa", "lugar": "dressrosa", "participantes": ["luffy", "rebecca", "bartolomeo", "cavendish"], "causas": ["ev-noah"] }, { "id": "ev-law-baleado", "titulo": "Doflamingo atira em Law na ponte de ferro diante do Coliseu", "ordem": 30.6, "era": "era-novo-mundo", "arco": "saga-dressrosa", "lugar": "dressrosa", "participantes": ["doflamingo", "law"], "causas": ["ev-coliseu"] }, { "id": "ev-sugar", "titulo": "o tiro de longe de Usopp atinge Sugar e a desmaia", "ordem": 30.7, "era": "era-novo-mundo", "arco": "saga-dressrosa", "lugar": "dressrosa", "participantes": ["usopp", "sugar", "kyros", "rebecca"], "causas": ["ev-law-baleado"] }, { "id": "ev-sabo-revelado", "titulo": "Lucy se revela Sabo, chefe de estado-maior do Exército Revolucionário", "ordem": 30.8, "era": "era-novo-mundo", "arco": "saga-dressrosa", "lugar": "dressrosa", "participantes": ["sabo", "luffy", "koala"], "causas": ["ev-sugar"] }, { "id": "ev-gaiola", "titulo": "Doflamingo ativa a Gaiola, fecha a ilha em fios e obriga o povo a lutar entre si", "ordem": 30.9, "era": "era-novo-mundo", "arco": "saga-dressrosa", "lugar": "dressrosa", "participantes": ["doflamingo", "luffy", "law", "fujitora"], "causas": ["ev-sabo-revelado"] }, { "id": "ev-noivado", "titulo": "o bando entra no território de Big Mom para resgatar Sanji, pressionado a um casamento político pelos Vinsmoke", "ordem": 31.3, "era": "era-novo-mundo", "arco": "saga-whole-cake", "lugar": "whole-cake", "participantes": ["luffy", "sanji", "nami", "chopper", "brook", "pedro", "vinsmoke-judge", "vinsmoke-reiju"], "causas": ["ev-dressrosa"] }, { "id": "ev-pudding", "titulo": "Pudding, noiva de Sanji, ajuda o grupo e depois revela o plano de matá-lo no casamento", "ordem": 31.4, "era": "era-novo-mundo", "arco": "saga-whole-cake", "lugar": "whole-cake", "participantes": ["pudding", "sanji", "big-mom"], "causas": ["ev-noivado"] }, { "id": "ev-jimbei-sai", "titulo": "Jimbei pede para deixar a tripulação de Big Mom e anuncia que vai entrar no Chapéu de Palha", "ordem": 31.5, "era": "era-novo-mundo", "arco": "saga-whole-cake", "lugar": "whole-cake", "participantes": ["jimbei", "big-mom", "luffy"], "causas": ["ev-pudding"] }, { "id": "ev-cha", "titulo": "Luffy, Bege e os Vinsmoke tentam matar Big Mom no chá; o plano falha e eles fogem do castelo que desaba", "ordem": 31.6, "era": "era-novo-mundo", "arco": "saga-whole-cake", "lugar": "whole-cake", "participantes": ["luffy", "capone-bege", "vinsmoke-judge", "big-mom", "sanji"], "causas": ["ev-jimbei-sai"] }, { "id": "ev-pedro", "titulo": "Pedro, dominado por Perospero, detona explosivos e solta o Thousand Sunny", "ordem": 31.7, "era": "era-novo-mundo", "arco": "saga-whole-cake", "lugar": "whole-cake", "participantes": ["pedro", "perospero"], "causas": ["ev-cha"], "muda": [{ "personagem": "pedro", "campo": "vivo", "valor": false }] }, { "id": "ev-tama", "titulo": "em Wano, Luffy salva O-Tama e descobre que Ace passou pela vila dela", "ordem": 32.6, "era": "era-novo-mundo", "arco": "saga-wano", "lugar": "wano", "participantes": ["luffy", "o-tama"], "causas": ["ev-whole-cake"] }, { "id": "ev-kaido-vence", "titulo": "Luffy enfrenta Kaido e perde", "ordem": 32.7, "era": "era-novo-mundo", "arco": "saga-wano", "lugar": "wano", "participantes": ["luffy", "kaido"], "causas": ["ev-tama"] }, { "id": "ev-udon", "titulo": "preso em Udon, Luffy vence as lutas de sumô de Queen, aprende o haki avançado e liberta os presos", "ordem": 32.8, "era": "era-novo-mundo", "arco": "saga-wano", "lugar": "wano", "participantes": ["luffy", "queen"], "causas": ["ev-kaido-vence"] }, { "id": "ev-hiyori", "titulo": "Komurasaki se revela Hiyori, irmã de Momonosuke; Yasuie é executado", "ordem": 32.85, "era": "era-novo-mundo", "arco": "saga-wano", "lugar": "wano", "participantes": ["kozuki-hiyori", "momonosuke", "yasuie", "kurozumi-orochi"], "causas": ["ev-udon"], "muda": [{ "personagem": "yasuie", "campo": "vivo", "valor": false }] }, { "id": "ev-alianca-imperadores", "titulo": "Kaido e Big Mom se aliam em Onigashima", "ordem": 32.9, "era": "era-novo-mundo", "arco": "saga-wano", "lugar": "wano", "participantes": ["kaido", "big-mom"], "causas": ["ev-hiyori"] }, { "id": "ev-chega-egghead", "titulo": "o bando chega a Egghead; Bonney reconhece no Pacifista da CP0 o pai, Kuma", "ordem": 39.3, "era": "era-novo-mundo", "arco": "saga-egghead-elbaph", "lugar": "egghead", "participantes": ["luffy", "jewelry-bonney", "kuma", "vegapunk"], "causas": ["ev-wano"] }, { "id": "ev-lucci-egghead", "titulo": "Lucci desobedece ordens para lutar com Luffy e os dois despertam suas formas", "ordem": 39.5, "era": "era-novo-mundo", "arco": "saga-egghead-elbaph", "lugar": "egghead", "participantes": ["lucci", "luffy"], "causas": ["ev-chega-egghead"] }, { "id": "ev-kizaru-g5", "titulo": "Luffy entra no Gear 5 e agarra Kizaru, que avançava sobre Vegapunk", "ordem": 39.7, "era": "era-novo-mundo", "arco": "saga-egghead-elbaph", "lugar": "egghead", "participantes": ["luffy", "kizaru", "vegapunk"], "causas": ["ev-lucci-egghead"] }, { "id": "ev-transmissao", "titulo": "a Marinha inicia o Buster Call e Vegapunk transmite uma mensagem ao mundo", "ordem": 39.9, "era": "era-novo-mundo", "arco": "saga-egghead-elbaph", "lugar": "egghead", "participantes": ["vegapunk", "luffy", "saturn"], "causas": ["ev-kizaru-g5"] }, { "id": "ev-tripulacao-east-blue", "titulo": "Luffy vence Buggy, Don Krieg e Arlong e recruta Zoro, Nami, Usopp e Sanji", "ordem": 10, "era": "era-paraiso", "arco": "saga-east-blue", "lugar": "arlong-park", "participantes": ["luffy", "zoro", "nami", "usopp", "sanji", "buggy", "don-krieg", "arlong"], "causas": ["ev-irmaos"] }, { "id": "ev-alabasta", "titulo": "Chopper entra; Luffy vence Crocodile em Alabasta e Robin entra", "ordem": 11, "era": "era-paraiso", "arco": "saga-alabasta", "lugar": "alabasta", "participantes": ["luffy", "chopper", "crocodile", "nico-robin", "vivi", "wapol"], "causas": ["ev-tripulacao-east-blue"] }, { "id": "ev-skypiea", "titulo": "em Skypiea, Luffy vence Eneru e acaba com a guerra pela terra", "ordem": 12, "era": "era-paraiso", "arco": "saga-skypiea", "lugar": "skypiea", "participantes": ["luffy", "eneru"], "causas": ["ev-alabasta"] }, { "id": "ev-enies-lobby", "titulo": "Franky entra; o bando resgata Robin e vence a CP9; Luffy descobre que Dragon é seu pai", "ordem": 13, "era": "era-paraiso", "arco": "saga-water-7", "lugar": "enies-lobby", "participantes": ["luffy", "franky", "nico-robin", "garp"], "causas": ["ev-skypiea"] }, { "id": "ev-thriller-bark", "titulo": "Luffy vence Gecko Moria e devolve a sombra de Brook, que entra no bando", "ordem": 14, "era": "era-paraiso", "arco": "saga-thriller-bark", "lugar": "thriller-bark", "participantes": ["luffy", "gecko-moria", "brook"], "causas": ["ev-enies-lobby"] }, { "id": "ev-sabaody", "titulo": "em Sabaody, um nobre mundial é agredido; Kizaru e Kuma espalham o bando", "ordem": 20, "era": "era-paraiso", "arco": "saga-guerra-de-cupula", "lugar": "sabaody", "participantes": ["luffy", "kizaru", "kuma", "rayleigh"], "causas": ["ev-thriller-bark"] }, { "id": "ev-impel-down", "titulo": "Luffy invade Impel Down para salvar Ace, que é levado para Marineford", "ordem": 21, "era": "era-paraiso", "arco": "saga-guerra-de-cupula", "lugar": "impel-down", "participantes": ["luffy", "ace", "crocodile", "jimbei", "boa-hancock"], "causas": ["ev-sabaody"] }, { "id": "ev-marineford", "titulo": "em Marineford, Ace morre salvando Luffy de Akainu; Barba Branca morre e Barba Negra toma o lugar dele entre os Imperadores", "ordem": 22, "era": "era-paraiso", "arco": "saga-guerra-de-cupula", "lugar": "marineford", "participantes": ["ace", "luffy", "akainu", "barba-branca", "barba-negra", "sengoku", "garp", "jimbei"], "causas": ["ev-impel-down"], "muda": [{ "personagem": "ace", "campo": "vivo", "valor": false }, { "personagem": "barba-branca", "campo": "vivo", "valor": false }, { "personagem": "barba-negra", "campo": "afiliacao", "valor": "quatro-imperadores" }] }, { "id": "ev-dois-anos", "titulo": "dois anos de treino: Luffy aprende haki com Rayleigh; o bando treina separado", "ordem": 23, "era": "era-paraiso", "arco": "saga-guerra-de-cupula", "participantes": ["luffy", "rayleigh"], "causas": ["ev-marineford"] }, { "id": "ev-ilha-dos-tritoes", "titulo": "na Ilha dos Tritões, Luffy vence Hody Jones; Jimbei promete entrar depois", "ordem": 30, "era": "era-novo-mundo", "arco": "saga-ilha-dos-tritoes", "lugar": "ilha-dos-tritoes", "participantes": ["luffy", "hody-jones", "jimbei"], "causas": ["ev-dois-anos"] }, { "id": "ev-dressrosa", "titulo": "Luffy vence Doflamingo; Sabo está vivo e ganha a Mera Mera; nasce a Grande Frota", "ordem": 31, "era": "era-novo-mundo", "arco": "saga-dressrosa", "lugar": "dressrosa", "participantes": ["luffy", "doflamingo", "sabo", "law", "fujitora", "jesus-burgess", "caesar-clown"], "causas": ["ev-ilha-dos-tritoes"], "muda": [{ "personagem": "sabo", "campo": "poder", "valor": "Mera Mera (desde Dressrosa)" }, { "personagem": "luffy", "campo": "afiliacao", "valor": "grande-frota" }] }, { "id": "ev-whole-cake", "titulo": "em Whole Cake, Luffy vence Katakuri na fuga; Jimbei entra no bando", "ordem": 32, "era": "era-novo-mundo", "arco": "saga-whole-cake", "lugar": "whole-cake", "participantes": ["luffy", "katakuri", "jimbei", "sanji", "big-mom", "vinsmoke-judge"], "causas": ["ev-dressrosa"], "muda": [{ "personagem": "jimbei", "campo": "afiliacao", "valor": "chapeu-de-palha" }] }, { "id": "ev-wano", "titulo": "em Wano, Luffy derrota Kaido com o Gear 5: a fruta é a Hito Hito, modelo Nika; Big Mom também cai; Momonosuke vira xogum e Orochi morre", "ordem": 33, "era": "era-novo-mundo", "arco": "saga-wano", "lugar": "wano", "participantes": ["luffy", "kaido", "big-mom", "momonosuke", "yamato", "kurozumi-orochi", "denjiro", "law", "zoro"], "causas": ["ev-whole-cake"], "muda": [{ "personagem": "kurozumi-orochi", "campo": "vivo", "valor": false }, { "personagem": "luffy", "campo": "poder", "valor": "Gear 5" }, { "personagem": "luffy", "campo": "afiliacao", "valor": "quatro-imperadores" }] }, { "id": "ev-reverie", "titulo": "na Reverie, os Cinco Anciões e Imu matam Cobra; Sabo é acusado do crime", "ordem": 32.5, "era": "era-novo-mundo", "arco": "saga-wano", "participantes": ["imu", "sabo"], "causas": ["ev-whole-cake"] }, { "id": "ev-egghead", "titulo": "em Egghead, Luffy protege Vegapunk da CP0; Saturn e Kizaru vêm eliminá-lo; a morte de Vegapunk é anunciada", "ordem": 40, "era": "era-novo-mundo", "arco": "saga-egghead-elbaph", "lugar": "egghead", "participantes": ["luffy", "vegapunk", "saturn", "kizaru", "jewelry-bonney", "kuma"], "causas": ["ev-wano"], "muda": [{ "personagem": "vegapunk", "campo": "vivo", "valor": false }] }, { "id": "ev-elbaph", "titulo": "o bando chega a Elbaph (em andamento)", "ordem": 41, "era": "era-novo-mundo", "arco": "saga-egghead-elbaph", "lugar": "elbaph", "participantes": ["luffy", "usopp"], "causas": ["ev-egghead"] }] }, "personagens": { "personagens": [{ "id": "luffy", "nome": "Monkey D. Luffy", "papel": "protagonista", "genero": "m", "origem": "vila-moinho" }, { "id": "zoro", "nome": "Roronoa Zoro", "papel": "aliado", "genero": "m" }, { "id": "nami", "nome": "Nami", "papel": "aliada", "genero": "f" }, { "id": "usopp", "nome": "Usopp", "papel": "aliado", "genero": "m" }, { "id": "sanji", "nome": "Sanji", "papel": "aliado", "genero": "m" }, { "id": "chopper", "nome": "Tony Tony Chopper", "papel": "aliado", "genero": "m" }, { "id": "nico-robin", "nome": "Nico Robin", "papel": "aliada", "genero": "f" }, { "id": "franky", "nome": "Franky", "papel": "aliado", "genero": "m" }, { "id": "brook", "nome": "Brook", "papel": "aliado", "genero": "m" }, { "id": "jimbei", "nome": "Jimbei", "papel": "aliado", "genero": "m" }, { "id": "gol-d-roger", "nome": "Gol D. Roger", "papel": "Rei dos Piratas", "genero": "m" }, { "id": "ace", "nome": "Portgas D. Ace", "papel": "irmão", "genero": "m" }, { "id": "sabo", "nome": "Sabo", "papel": "aliado", "genero": "m" }, { "id": "shanks", "nome": "Shanks", "papel": "mentor", "genero": "m" }, { "id": "barba-branca", "nome": "Edward Newgate (Barba Branca)", "papel": "imperador", "genero": "m" }, { "id": "barba-negra", "nome": "Marshall D. Teach (Barba Negra)", "papel": "vilão", "genero": "m" }, { "id": "mihawk", "nome": "Dracule Mihawk", "papel": "rival", "genero": "m" }, { "id": "sengoku", "nome": "Sengoku", "papel": "almirante de frota", "genero": "m" }, { "id": "aokiji", "nome": "Kuzan (Aokiji)", "papel": "almirante", "genero": "m" }, { "id": "kizaru", "nome": "Borsalino (Kizaru)", "papel": "almirante", "genero": "m" }, { "id": "akainu", "nome": "Sakazuki (Akainu)", "papel": "almirante", "genero": "m" }, { "id": "fujitora", "nome": "Issho (Fujitora)", "papel": "almirante", "genero": "m" }, { "id": "garp", "nome": "Monkey D. Garp", "papel": "herói da Marinha", "genero": "m" }, { "id": "dragon", "nome": "Monkey D. Dragon", "papel": "revolucionário", "genero": "m" }, { "id": "kuma", "nome": "Bartholomew Kuma", "papel": "senhor da guerra", "genero": "m" }, { "id": "doflamingo", "nome": "Donquixote Doflamingo", "papel": "vilão", "genero": "m" }, { "id": "buggy", "nome": "Buggy", "papel": "vilão", "genero": "m" }, { "id": "smoker", "nome": "Smoker", "papel": "rival", "genero": "m" }, { "id": "tashigi", "nome": "Tashigi", "papel": "marinheira", "genero": "f" }, { "id": "arlong", "nome": "Arlong", "papel": "vilão", "genero": "m" }, { "id": "shyarly", "nome": "Shyarly", "papel": "vidente", "genero": "f" }, { "id": "eneru", "nome": "Eneru", "papel": "vilão", "genero": "m" }, { "id": "wapol", "nome": "Wapol", "papel": "vilão", "genero": "m" }, { "id": "crocodile", "nome": "Crocodile", "papel": "vilão", "genero": "m" }, { "id": "vivi", "nome": "Nefertari Vivi", "papel": "aliada", "genero": "f" }, { "id": "vegapunk", "nome": "Vegapunk", "papel": "cientista", "genero": "m" }, { "id": "boa-hancock", "nome": "Boa Hancock", "papel": "aliada", "genero": "f" }, { "id": "caesar-clown", "nome": "Caesar Clown", "papel": "vilão", "genero": "m" }, { "id": "law", "nome": "Trafalgar Law", "papel": "aliado", "genero": "m" }, { "id": "big-mom", "nome": "Charlotte Linlin (Big Mom)", "papel": "vilã", "genero": "f" }, { "id": "kaido", "nome": "Kaido", "papel": "vilão", "genero": "m" }, { "id": "kurozumi-orochi", "nome": "Kurozumi Orochi", "papel": "vilão", "genero": "m" }, { "id": "kozuki-oden", "nome": "Kozuki Oden", "papel": "lenda", "genero": "m" }, { "id": "kozuki-hiyori", "nome": "Kozuki Hiyori", "papel": "aliada", "genero": "f" }, { "id": "momonosuke", "nome": "Kozuki Momonosuke", "papel": "aliado", "genero": "m" }, { "id": "yamato", "nome": "Yamato", "papel": "aliada", "genero": "f" }, { "id": "denjiro", "nome": "Denjiro", "papel": "aliado", "genero": "m" }, { "id": "ginny", "nome": "Ginny", "papel": "revolucionária", "genero": "f" }, { "id": "jewelry-bonney", "nome": "Jewelry Bonney", "papel": "aliada", "genero": "f" }, { "id": "saturn", "nome": "Jaygarcia Saturn", "papel": "vilão", "genero": "m" }, { "id": "imu", "nome": "Imu", "papel": "vilão", "genero": "m" }, { "id": "rayleigh", "nome": "Silvers Rayleigh", "papel": "mentor", "genero": "m" }, { "id": "hody-jones", "nome": "Hody Jones", "papel": "vilão", "genero": "m" }, { "id": "katakuri", "nome": "Charlotte Katakuri", "papel": "rival", "genero": "m" }, { "id": "gecko-moria", "nome": "Gecko Moria", "papel": "vilão", "genero": "m" }, { "id": "don-krieg", "nome": "Don Krieg", "papel": "vilão", "genero": "m" }, { "id": "curly-dadan", "nome": "Curly Dadan", "papel": "família", "genero": "f" }, { "id": "vinsmoke-judge", "nome": "Vinsmoke Judge", "papel": "antagonista", "genero": "m" }, { "id": "vinsmoke-reiju", "nome": "Vinsmoke Reiju", "papel": "aliada", "genero": "f" }, { "id": "nico-olvia", "nome": "Nico Olvia", "papel": "família", "genero": "f" }, { "id": "jesus-burgess", "nome": "Jesus Burgess", "papel": "vilão", "genero": "m" }, { "id": "coby", "nome": "Coby", "papel": "aliado", "genero": "m" }, { "id": "alvida", "nome": "Alvida", "papel": "vilã", "genero": "f" }, { "id": "morgan", "nome": "Morgan", "papel": "vilão", "genero": "m" }, { "id": "helmeppo", "nome": "Helmeppo", "papel": "rival", "genero": "m" }, { "id": "rika", "nome": "Rika", "papel": "aliada", "genero": "f" }, { "id": "kuro", "nome": "Kuro", "papel": "vilão", "genero": "m" }, { "id": "kaya", "nome": "Kaya", "papel": "aliada", "genero": "f" }, { "id": "jango", "nome": "Jango", "papel": "vilão", "genero": "m" }, { "id": "zeff", "nome": "Zeff", "papel": "mentor", "genero": "m" }, { "id": "nojiko", "nome": "Nojiko", "papel": "família", "genero": "m" }, { "id": "genzo", "nome": "Genzo", "papel": "aliado", "genero": "m" }, { "id": "mr-1", "nome": "Mr. 1", "papel": "vilão", "genero": "m" }, { "id": "mr-3", "nome": "Mr. 3", "papel": "vilão", "genero": "m" }, { "id": "koza", "nome": "Koza", "papel": "aliado", "genero": "m" }, { "id": "pell", "nome": "Pell", "papel": "aliado", "genero": "m" }, { "id": "bellamy", "nome": "Bellamy", "papel": "rival", "genero": "m" }, { "id": "satori", "nome": "Satori", "papel": "vilão", "genero": "m" }, { "id": "shura", "nome": "Shura", "papel": "vilão", "genero": "m" }, { "id": "ohm", "nome": "Ohm", "papel": "vilão", "genero": "m" }, { "id": "wyper", "nome": "Wyper", "papel": "aliado", "genero": "m" }, { "id": "braham", "nome": "Braham", "papel": "rival", "genero": "m" }, { "id": "lucci", "nome": "Rob Lucci", "papel": "vilão", "genero": "m" }, { "id": "blueno", "nome": "Blueno", "papel": "vilão", "genero": "m" }, { "id": "spandam", "nome": "Spandam", "papel": "vilão", "genero": "m" }, { "id": "saul", "nome": "Jaguar D. Saul", "papel": "aliado", "genero": "m" }, { "id": "don-accino", "nome": "Don Accino", "papel": "vilão", "genero": "m" }, { "id": "puzzle", "nome": "Puzzle", "papel": "aliado", "genero": "m" }, { "id": "ryuma", "nome": "Ryuma", "papel": "rival", "genero": "m" }, { "id": "magellan", "nome": "Magellan", "papel": "vilão", "genero": "m" }, { "id": "ivankov", "nome": "Emporio Ivankov", "papel": "aliado", "genero": "m" }, { "id": "shiryu", "nome": "Shiryu", "papel": "vilão", "genero": "m" }, { "id": "marco", "nome": "Marco", "papel": "aliado", "genero": "m" }, { "id": "neptune", "nome": "Neptune", "papel": "aliado", "genero": "m" }, { "id": "shirahoshi", "nome": "Shirahoshi", "papel": "aliada", "genero": "f" }, { "id": "fukaboshi", "nome": "Fukaboshi", "papel": "aliado", "genero": "m" }, { "id": "koala", "nome": "Koala", "papel": "aliada", "genero": "f" }, { "id": "rebecca", "nome": "Rebecca", "papel": "aliada", "genero": "f" }, { "id": "kyros", "nome": "Kyros", "papel": "aliado", "genero": "m" }, { "id": "cavendish", "nome": "Cavendish", "papel": "aliado", "genero": "m" }, { "id": "bartolomeo", "nome": "Bartolomeo", "papel": "aliado", "genero": "m" }, { "id": "sugar", "nome": "Sugar", "papel": "vilã", "genero": "f" }, { "id": "pedro", "nome": "Pedro", "papel": "aliado", "genero": "m" }, { "id": "pudding", "nome": "Charlotte Pudding", "papel": "antagonista", "genero": "f" }, { "id": "perospero", "nome": "Charlotte Perospero", "papel": "vilão", "genero": "m" }, { "id": "capone-bege", "nome": "Capone Bege", "papel": "aliado", "genero": "m" }, { "id": "o-tama", "nome": "O-Tama", "papel": "aliada", "genero": "f" }, { "id": "queen", "nome": "Queen", "papel": "vilão", "genero": "m" }, { "id": "yasuie", "nome": "Shimotsuki Yasuie", "papel": "aliado", "genero": "m" }] }, "lugares": { "lugares": [{ "id": "red-line", "nome": "Red Line", "tipo": "mar" }, { "id": "grand-line", "nome": "Grand Line", "tipo": "mar" }, { "id": "paraiso", "nome": "Paraíso (primeira metade da Grand Line)", "dentro": "grand-line", "tipo": "regiao" }, { "id": "novo-mundo", "nome": "Novo Mundo", "dentro": "grand-line", "tipo": "regiao" }, { "id": "calm-belt", "nome": "Calm Belt", "tipo": "mar" }, { "id": "east-blue", "nome": "East Blue", "tipo": "mar", "liga": ["reverse-mountain"] }, { "id": "north-blue", "nome": "North Blue", "tipo": "mar", "liga": ["reverse-mountain"] }, { "id": "west-blue", "nome": "West Blue", "tipo": "mar", "liga": ["reverse-mountain"] }, { "id": "south-blue", "nome": "South Blue", "tipo": "mar", "liga": ["reverse-mountain"] }, { "id": "reino-de-goa", "nome": "Reino de Goa", "dentro": "east-blue", "tipo": "regiao" }, { "id": "vila-moinho", "nome": "Vila Moinho", "dentro": "reino-de-goa", "tipo": "ilha", "liga": ["cidade-da-base-da-marinha"] }, { "id": "cidade-da-base-da-marinha", "nome": "cidade da base da Marinha", "dentro": "east-blue", "tipo": "ilha", "liga": ["orange-town"] }, { "id": "orange-town", "nome": "Orange Town", "dentro": "east-blue", "tipo": "ilha", "liga": ["vila-syrup"] }, { "id": "vila-syrup", "nome": "Vila Syrup", "dentro": "east-blue", "tipo": "ilha", "liga": ["baratie"] }, { "id": "baratie", "nome": "Baratie", "dentro": "east-blue", "tipo": "ilha", "liga": ["vila-cocoyasi"] }, { "id": "vila-cocoyasi", "nome": "Vila Cocoyasi", "dentro": "east-blue", "tipo": "ilha", "liga": ["arlong-park", "loguetown"] }, { "id": "arlong-park", "nome": "Arlong Park", "dentro": "east-blue", "tipo": "ilha" }, { "id": "loguetown", "nome": "Loguetown", "dentro": "east-blue", "tipo": "ilha", "liga": ["reverse-mountain"] }, { "id": "reverse-mountain", "nome": "Reverse Mountain", "dentro": "grand-line", "tipo": "passagem", "liga": ["whiskey-peak"] }, { "id": "whiskey-peak", "nome": "Whiskey Peak", "dentro": "paraiso", "tipo": "ilha", "liga": ["little-garden"] }, { "id": "little-garden", "nome": "Little Garden", "dentro": "paraiso", "tipo": "ilha", "liga": ["ilha-de-drum"] }, { "id": "ilha-de-drum", "nome": "Ilha de Drum", "dentro": "paraiso", "tipo": "ilha", "liga": ["alabasta"] }, { "id": "alabasta", "nome": "Alabasta", "dentro": "paraiso", "tipo": "ilha", "liga": ["jaya"] }, { "id": "jaya", "nome": "Jaya", "dentro": "paraiso", "tipo": "ilha", "liga": ["skypiea", "water-7"] }, { "id": "skypiea", "nome": "Skypiea", "dentro": "paraiso", "tipo": "ilha" }, { "id": "water-7", "nome": "Water 7", "dentro": "paraiso", "tipo": "ilha", "liga": ["enies-lobby", "thriller-bark"] }, { "id": "enies-lobby", "nome": "Enies Lobby", "dentro": "paraiso", "tipo": "ilha" }, { "id": "thriller-bark", "nome": "Thriller Bark", "dentro": "paraiso", "tipo": "ilha", "liga": ["sabaody"] }, { "id": "sabaody", "nome": "Arquipélago Sabaody", "dentro": "paraiso", "tipo": "ilha", "liga": ["impel-down", "ilha-dos-tritoes"] }, { "id": "impel-down", "nome": "Impel Down", "dentro": "paraiso", "tipo": "ilha", "liga": ["marineford"] }, { "id": "marineford", "nome": "Marineford", "dentro": "paraiso", "tipo": "ilha" }, { "id": "ilha-dos-tritoes", "nome": "Ilha dos Tritões", "dentro": "novo-mundo", "tipo": "ilha", "liga": ["punk-hazard"] }, { "id": "punk-hazard", "nome": "Punk Hazard", "dentro": "novo-mundo", "tipo": "ilha", "liga": ["dressrosa"] }, { "id": "dressrosa", "nome": "Dressrosa", "dentro": "novo-mundo", "tipo": "ilha", "liga": ["zou"] }, { "id": "zou", "nome": "Zou", "dentro": "novo-mundo", "tipo": "ilha", "liga": ["whole-cake"] }, { "id": "whole-cake", "nome": "Whole Cake Island", "dentro": "novo-mundo", "tipo": "ilha", "liga": ["wano"] }, { "id": "wano", "nome": "País de Wano", "dentro": "novo-mundo", "tipo": "ilha", "liga": ["egghead"] }, { "id": "egghead", "nome": "Egghead", "dentro": "novo-mundo", "tipo": "ilha", "liga": ["elbaph"] }, { "id": "elbaph", "nome": "Elbaph", "dentro": "novo-mundo", "tipo": "ilha" }] }, "organizacoes": { "organizacoes": [{ "id": "chapeu-de-palha", "nome": "Piratas do Chapéu de Palha" }, { "id": "grande-frota", "nome": "Grande Frota do Chapéu de Palha" }, { "id": "governo-mundial", "nome": "Governo Mundial" }, { "id": "marinha", "nome": "Marinha" }, { "id": "cipher-pol", "nome": "Cipher Pol" }, { "id": "exercito-revolucionario", "nome": "Exército Revolucionário" }, { "id": "sete-senhores", "nome": "Sete Senhores da Guerra do Mar" }, { "id": "quatro-imperadores", "nome": "Quatro Imperadores" }, { "id": "piratas-de-roger", "nome": "Piratas de Roger" }, { "id": "piratas-do-barba-branca", "nome": "Piratas do Barba Branca" }, { "id": "piratas-do-ruivo", "nome": "Piratas do Ruivo" }, { "id": "piratas-do-barba-negra", "nome": "Piratas do Barba Negra" }, { "id": "piratas-donquixote", "nome": "Piratas Donquixote" }, { "id": "baroque-works", "nome": "Baroque Works" }, { "id": "familia-kozuki", "nome": "família Kozuki" }, { "id": "piratas-das-feras", "nome": "Piratas das Feras" }, { "id": "piratas-big-mom", "nome": "Piratas da Big Mom" }, { "id": "germa", "nome": "Germa (família Vinsmoke)" }] }, "sistemas": { "sistemas": [{ "id": "fruta-e-haki", "nome": "frutas do diabo e haki", "regras": ["frutas do diabo dão poderes únicos; usuários não nadam", "haki é a vontade usada como arma e percepção", "algumas frutas são artificiais, criadas por Vegapunk"], "limites": ["água do mar e kairouseki enfraquecem usuários", "uma fruta por pessoa"] }] }, "regras": { "regras": [{ "id": "sobrenatural", "resposta": "sim: as Akuma no Mi dão poderes de transformação, e o Haki dá percepção e força de luta pela vontade" }, { "id": "fonte-do-poder", "resposta": "o Haki é inato; a fonte não diz de onde vêm as Akuma no Mi, só que são frutas misteriosas" }, { "id": "aquisicao", "resposta": "come-se a fruta (Luffy comeu a Gomu Gomu por acidente); o Haki é inato" }, { "id": "custo", "resposta": "quem come a fruta não consegue mais nadar e enfraquece na água" }, { "id": "limites", "resposta": "a água enfraquece os usuários de fruta; o Haki é uma das poucas formas de ferir certos usuários; a pedra do mar (kairōseki) aparece na fonte" }, { "id": "quem-pode", "resposta": "quem come uma fruta ganha o poder dela; tipos de fruta: Paramecia, Zoan e Logia; em Skypiea o Haki de observação se chama Mantra" }, { "id": "heranca", "resposta": "a fonte não dá herança de poder; há linhagens como a família Vinsmoke e a família Nefertari" }, { "id": "tecnologia", "resposta": "navios da Marinha e do governo, pedra do mar e um carpinteiro naval ciborgue" }, { "id": "morte", "resposta": "a fonte principal não detalha; a morte de Roger é o ponto de partida da era dos piratas" }, { "id": "tempo-e-dimensoes", "resposta": "a fonte só cobre o Planeta Azul; Eneru vai à Lua" }, { "id": "divindades", "resposta": 'a fonte não fala em deuses de verdade; Eneru se chama de "Deus" de Skypiea e leva o título ao pé da letra' }, { "id": "especies", "resposta": "anões, gigantes, sereianos, homens-peixe, tribos de braços e pernas longos, Minks, híbridos e raças artificiais; Chopper é uma rena, Brook um esqueleto" }] }, "entradas": { "entradas": [{ "id": "decimo-chapeu-de-palha", "nome": "entrar como novo tripulante em East Blue", "modos": ["insercao", "invocacao"], "quando": "ev-tripulacao-east-blue" }, { "id": "corpo-de-ace", "nome": "acordar como Ace antes de Marineford", "modos": ["transmigracao"], "quando": "ev-impel-down", "corpo": "ace" }, { "id": "irmao-de-dadan", "nome": "renascer na Vila Moinho junto de Luffy, Ace e Sabo", "modos": ["reencarnacao"], "quando": "ev-irmaos" }, { "id": "antes-de-marineford", "nome": "voltar para antes da execução de Ace", "modos": ["regressao"], "quando": "ev-impel-down" }] } };
+  var U_ONE_PIECE = { "franquia": { "id": "one-piece", "nome": "One Piece", "continuidades": [{ "id": "manga", "nome": "mangá", "canonicidade": "principal" }, { "id": "anime", "nome": "anime, com arcos e filmes próprios", "canonicidade": "secundaria" }, { "id": "netflix", "nome": "série da Netflix", "canonicidade": "secundaria", "semDivergenciaRegistrada": { "fonte": "wp-op", "nota": "a fonte só registra as temporadas" } }, { "id": "outros", "nome": "jogos e livros", "canonicidade": "secundaria", "semDivergenciaRegistrada": { "fonte": "wp-op", "nota": "a fonte só os lista" } }] }, "cosmologia": { "eras": [{ "id": "era-seculo-vazio", "nome": "O Século Vazio", "ancora": "antes-da-obra", "ordem": 1 }, { "id": "era-roger", "nome": "Era de Gol D. Roger", "ancora": "antes-da-obra", "ordem": 2 }, { "id": "era-infancia-de-luffy", "nome": "Infância de Luffy", "ancora": "antes-da-obra", "ordem": 3 }, { "id": "era-paraiso", "nome": "A primeira metade da Grand Line", "ancora": "obra", "ordem": 4 }, { "id": "era-novo-mundo", "nome": "O Novo Mundo", "ancora": "obra", "ordem": 5 }, { "id": "era-saga-final", "nome": "Saga final (em andamento)", "ancora": "depois-da-obra", "ordem": 6 }] }, "arcos": { "arcos": [{ "id": "saga-east-blue", "nome": "East Blue", "ordem": 1 }, { "id": "saga-alabasta", "nome": "Alabasta/Baroque Works", "ordem": 2 }, { "id": "saga-skypiea", "nome": "Sky Island", "ordem": 3 }, { "id": "saga-water-7", "nome": "Water 7", "ordem": 4 }, { "id": "saga-thriller-bark", "nome": "Thriller Bark", "ordem": 5 }, { "id": "saga-guerra-de-cupula", "nome": "Summit War", "ordem": 6 }, { "id": "saga-ilha-dos-tritoes", "nome": "Fish-Man Island / New World", "ordem": 7 }, { "id": "saga-dressrosa", "nome": "Dressrosa", "ordem": 8 }, { "id": "saga-whole-cake", "nome": "Whole Cake Island", "ordem": 9 }, { "id": "saga-wano", "nome": "Land of Wano", "ordem": 10 }, { "id": "saga-egghead-elbaph", "nome": "Egghead, then Elbaph", "ordem": 11 }] }, "eventos": { "eventos": [{ "id": "ev-seculo-vazio", "titulo": "o Século Vazio é apagado da história oficial", "ordem": 1, "era": "era-seculo-vazio", "participantes": ["imu"] }, { "id": "ev-roger-executado", "titulo": "Roger é executado em Loguetown e começa a Grande Era dos Piratas", "ordem": 2, "era": "era-roger", "arco": "saga-east-blue", "lugar": "loguetown", "participantes": ["gol-d-roger", "dragon"], "causas": ["ev-seculo-vazio"], "muda": [{ "personagem": "gol-d-roger", "campo": "vivo", "valor": false }] }, { "id": "ev-oden-morre", "titulo": "Kaido derruba Oden, condenado a ser fervido vivo; Orochi toma Wano", "ordem": 3, "era": "era-roger", "lugar": "wano", "participantes": ["kozuki-oden", "kaido", "kurozumi-orochi", "momonosuke"], "causas": ["ev-roger-executado"], "muda": [{ "personagem": "kozuki-oden", "campo": "vivo", "valor": false }] }, { "id": "ev-ginny", "titulo": "Ginny morre de complicações dos experimentos de Saturn; Kuma cuida da filha dela, Bonney", "ordem": 3.5, "era": "era-roger", "participantes": ["ginny", "saturn", "kuma", "jewelry-bonney"], "muda": [{ "personagem": "ginny", "campo": "vivo", "valor": false }] }, { "id": "ev-shanks-braco", "titulo": "Luffy come a Gomu Gomu; Shanks perde o braço salvando-o e lhe dá o chapéu", "ordem": 4, "era": "era-infancia-de-luffy", "lugar": "vila-moinho", "participantes": ["luffy", "shanks"], "causas": ["ev-roger-executado"], "muda": [{ "personagem": "luffy", "campo": "poder", "valor": "Gomu Gomu (Hito Hito, modelo Nika)" }] }, { "id": "ev-irmaos", "titulo": "com Dadan, Luffy vira irmão jurado de Ace e Sabo", "ordem": 5, "era": "era-infancia-de-luffy", "lugar": "reino-de-goa", "participantes": ["luffy", "ace", "sabo", "curly-dadan", "garp"], "causas": ["ev-shanks-braco"] }, { "id": "ev-alvida", "titulo": "Luffy vence Alvida com a Pistola de Borracha e liberta Coby, que vai para a Marinha", "ordem": 6, "era": "era-paraiso", "arco": "saga-east-blue", "lugar": "east-blue", "participantes": ["luffy", "coby", "alvida"], "causas": ["ev-irmaos"] }, { "id": "ev-zoro-entra", "titulo": "Luffy e Coby derrubam o capitão Morgan; Zoro é solto e entra no bando em troca das três espadas", "ordem": 7, "era": "era-paraiso", "arco": "saga-east-blue", "lugar": "cidade-da-base-da-marinha", "participantes": ["luffy", "coby", "zoro", "morgan", "helmeppo", "rika"], "causas": ["ev-alvida"] }, { "id": "ev-usopp-entra", "titulo": "Luffy vence Kuro; Kaya dá ao bando o Going Merry e Usopp entra", "ordem": 8, "era": "era-paraiso", "arco": "saga-east-blue", "lugar": "vila-syrup", "participantes": ["luffy", "usopp", "kuro", "kaya", "jango"], "causas": ["ev-zoro-entra"] }, { "id": "ev-mihawk-zoro", "titulo": "Mihawk vence Zoro num duelo; Zoro jura não perder outra vez antes de vencê-lo", "ordem": 8.5, "era": "era-paraiso", "arco": "saga-east-blue", "lugar": "baratie", "participantes": ["mihawk", "zoro", "luffy", "don-krieg"], "causas": ["ev-usopp-entra"] }, { "id": "ev-buggy-orange", "titulo": "em Orange Town, Luffy enfrenta Buggy e conhece Nami", "ordem": 7.5, "era": "era-paraiso", "arco": "saga-east-blue", "lugar": "orange-town", "participantes": ["luffy", "buggy", "nami", "zoro"], "causas": ["ev-zoro-entra"] }, { "id": "ev-baratie", "titulo": "no restaurante Baratie, Luffy conhece Sanji e Zeff e o bando enfrenta Don Krieg", "ordem": 8.7, "era": "era-paraiso", "arco": "saga-east-blue", "lugar": "baratie", "participantes": ["luffy", "sanji", "zeff", "don-krieg"], "causas": ["ev-usopp-entra"] }, { "id": "ev-loguetown", "titulo": "em Loguetown, Smoker e Tashigi tentam prender Luffy, e Buggy e Alvida armam uma emboscada", "ordem": 9.5, "era": "era-paraiso", "arco": "saga-east-blue", "lugar": "loguetown", "participantes": ["luffy", "smoker", "tashigi", "buggy", "alvida"], "causas": ["ev-nami-entra"] }, { "id": "ev-nami-entra", "titulo": "Luffy derrota Arlong e Nami entra oficialmente no bando", "ordem": 9, "era": "era-paraiso", "arco": "saga-east-blue", "lugar": "arlong-park", "participantes": ["luffy", "nami", "arlong", "nojiko", "genzo"], "causas": ["ev-mihawk-zoro"] }, { "id": "ev-ace-chega", "titulo": "Luffy reencontra Ace, que luta contra Smoker e segue um tempo com o bando atrás de Barba Negra", "ordem": 10.3, "era": "era-paraiso", "arco": "saga-alabasta", "lugar": "alabasta", "participantes": ["luffy", "ace", "smoker", "barba-negra"], "causas": ["ev-tripulacao-east-blue"] }, { "id": "ev-crocodile-1", "titulo": "Sanji tira o bando da jaula; Crocodile vence Luffy no primeiro duelo e Miss All-Sunday o salva", "ordem": 10.5, "era": "era-paraiso", "arco": "saga-alabasta", "lugar": "alabasta", "participantes": ["sanji", "crocodile", "luffy", "nico-robin", "mr-3"], "causas": ["ev-ace-chega"] }, { "id": "ev-mr-1", "titulo": "Zoro aprende a sentir o ritmo das coisas e corta o corpo de aço de Mr. 1", "ordem": 10.7, "era": "era-paraiso", "arco": "saga-alabasta", "lugar": "alabasta", "participantes": ["zoro", "mr-1"], "causas": ["ev-crocodile-1"] }, { "id": "ev-pell", "titulo": "Pell leva a bomba para o céu para salvar a capital", "ordem": 10.8, "era": "era-paraiso", "arco": "saga-alabasta", "lugar": "alabasta", "participantes": ["pell", "vivi", "koza"], "causas": ["ev-mr-1"] }, { "id": "ev-robin-entra", "titulo": "Miss All-Sunday se revela Nico Robin e convence o bando a aceitá-la como sétima tripulante", "ordem": 11.2, "era": "era-paraiso", "arco": "saga-alabasta", "lugar": "alabasta", "participantes": ["nico-robin", "luffy"], "causas": ["ev-alabasta"] }, { "id": "ev-bellamy", "titulo": "Luffy derruba Bellamy com um soco", "ordem": 11.5, "era": "era-paraiso", "arco": "saga-skypiea", "participantes": ["luffy", "bellamy"], "causas": ["ev-robin-entra"] }, { "id": "ev-satori", "titulo": "Luffy e Sanji vencem o sacerdote Satori", "ordem": 11.6, "era": "era-paraiso", "arco": "saga-skypiea", "lugar": "skypiea", "participantes": ["luffy", "sanji", "satori"], "causas": ["ev-bellamy"] }, { "id": "ev-shura", "titulo": "Wyper vence Shura; Zoro vence o guerreiro shandiano Braham", "ordem": 11.7, "era": "era-paraiso", "arco": "saga-skypiea", "lugar": "skypiea", "participantes": ["wyper", "shura", "zoro", "braham"], "causas": ["ev-satori"] }, { "id": "ev-ohm", "titulo": "Zoro vence o sacerdote Ohm", "ordem": 11.8, "era": "era-paraiso", "arco": "saga-skypiea", "lugar": "skypiea", "participantes": ["zoro", "ohm"], "causas": ["ev-shura"] }, { "id": "ev-blueno", "titulo": "o bando chega a Enies Lobby; Luffy vence Blueno com o Second Gear", "ordem": 12.3, "era": "era-paraiso", "arco": "saga-water-7", "lugar": "enies-lobby", "participantes": ["luffy", "blueno", "franky", "nico-robin"], "causas": ["ev-skypiea"] }, { "id": "ev-ohara", "titulo": "o passado de Robin: a Marinha destrói Ohara com um Buster Call e Robin foge com ajuda de Aokiji", "ordem": 12.5, "era": "era-paraiso", "arco": "saga-water-7", "lugar": "enies-lobby", "participantes": ["nico-robin", "nico-olvia", "saul", "aokiji"], "causas": ["ev-blueno"] }, { "id": "ev-robin-salva", "titulo": "Usopp atira em Spandam da torre e Franky solta as algemas de Robin", "ordem": 12.7, "era": "era-paraiso", "arco": "saga-water-7", "lugar": "enies-lobby", "participantes": ["usopp", "spandam", "franky", "nico-robin"], "causas": ["ev-ohara"] }, { "id": "ev-lucci", "titulo": "na Ponte da Hesitação, Luffy vence Rob Lucci enquanto o Buster Call começa", "ordem": 12.8, "era": "era-paraiso", "arco": "saga-water-7", "lugar": "enies-lobby", "participantes": ["luffy", "lucci"], "causas": ["ev-robin-salva"] }, { "id": "ev-merry", "titulo": "o Going Merry volta para resgatar o bando e depois é queimado e afunda", "ordem": 12.9, "era": "era-paraiso", "arco": "saga-water-7", "lugar": "enies-lobby", "participantes": ["luffy", "usopp", "sanji", "nico-robin"], "causas": ["ev-lucci"] }, { "id": "ev-anime-accino", "titulo": "no arco próprio do anime, a Família Accino prende o bando no gelo; Luffy vence Don Accino e o bando recupera as bandeiras", "ordem": 13.8, "era": "era-paraiso", "participantes": ["luffy", "franky", "nami", "sanji", "nico-robin", "don-accino", "puzzle"], "causas": ["ev-enies-lobby"], "cont": "anime" }, { "id": "ev-brook", "titulo": "na névoa, o bando acha Brook num navio e Luffy o convida", "ordem": 13.5, "era": "era-paraiso", "arco": "saga-thriller-bark", "lugar": "thriller-bark", "participantes": ["luffy", "brook"], "causas": ["ev-enies-lobby"] }, { "id": "ev-taralan", "titulo": "Brook ajuda Franky e Robin e vence o zumbi Taralan", "ordem": 13.6, "era": "era-paraiso", "arco": "saga-thriller-bark", "lugar": "thriller-bark", "participantes": ["brook", "franky", "nico-robin"], "causas": ["ev-brook"] }, { "id": "ev-ryuma", "titulo": "Zoro vence o zumbi espadachim Ryuma e Brook recupera a sombra", "ordem": 13.7, "era": "era-paraiso", "arco": "saga-thriller-bark", "lugar": "thriller-bark", "participantes": ["zoro", "ryuma", "brook"], "causas": ["ev-taralan"] }, { "id": "ev-kuma-zoro", "titulo": "Kuma arrasa Thriller Bark; Zoro se oferece no lugar de Luffy e Kuma passa a dor de Luffy para ele", "ordem": 14.3, "era": "era-paraiso", "arco": "saga-thriller-bark", "lugar": "thriller-bark", "participantes": ["kuma", "zoro", "luffy", "sanji"], "causas": ["ev-thriller-bark"] }, { "id": "ev-brook-entra", "titulo": "Brook pede para entrar e Luffy aceita; o bando parte de Thriller Bark", "ordem": 14.5, "era": "era-paraiso", "arco": "saga-thriller-bark", "lugar": "thriller-bark", "participantes": ["brook", "luffy"], "causas": ["ev-kuma-zoro"] }, { "id": "ev-magellan", "titulo": "Magellan envenena Luffy em Impel Down; Ivankov o cura com os hormônios", "ordem": 21.2, "era": "era-paraiso", "arco": "saga-guerra-de-cupula", "lugar": "impel-down", "participantes": ["magellan", "luffy", "ivankov", "buggy"], "causas": ["ev-impel-down"] }, { "id": "ev-shiryu", "titulo": "Barba Negra invade Impel Down, solta Shiryu e anula os poderes de Luffy", "ordem": 21.5, "era": "era-paraiso", "arco": "saga-guerra-de-cupula", "lugar": "impel-down", "participantes": ["barba-negra", "shiryu", "luffy", "magellan"], "causas": ["ev-magellan"] }, { "id": "ev-guerra-comeca", "titulo": "Ace chega ao cadafalso; Sengoku revela ao mundo quem é o pai dele e a frota de Barba Branca chega", "ordem": 21.8, "era": "era-paraiso", "arco": "saga-guerra-de-cupula", "lugar": "marineford", "participantes": ["ace", "sengoku", "barba-branca", "marco"], "causas": ["ev-shiryu"] }, { "id": "ev-tremor", "titulo": "Barba Negra toma os poderes de tremor de Barba Branca e anuncia uma nova era", "ordem": 22.3, "era": "era-paraiso", "arco": "saga-guerra-de-cupula", "lugar": "marineford", "participantes": ["barba-negra"], "causas": ["ev-marineford"] }, { "id": "ev-shanks-guerra", "titulo": "Shanks para Akainu e convence todos os lados a encerrar a guerra", "ordem": 22.5, "era": "era-paraiso", "arco": "saga-guerra-de-cupula", "lugar": "marineford", "participantes": ["shanks", "akainu", "sengoku"], "causas": ["ev-tremor"] }, { "id": "ev-reencontro", "titulo": "depois de dois anos, o bando se reencontra em Sabaody, onde impostores fingem ser eles", "ordem": 29, "era": "era-novo-mundo", "arco": "saga-ilha-dos-tritoes", "lugar": "sabaody", "participantes": ["luffy", "zoro", "nami", "usopp", "sanji", "chopper", "nico-robin", "franky", "brook"], "causas": ["ev-dois-anos"] }, { "id": "ev-profecia", "titulo": "Madame Shyarly prevê que Luffy vai destruir a Ilha dos Tritões", "ordem": 29.3, "era": "era-novo-mundo", "arco": "saga-ilha-dos-tritoes", "lugar": "ilha-dos-tritoes", "participantes": ["shyarly", "luffy"], "causas": ["ev-reencontro"] }, { "id": "ev-palacio", "titulo": "Hody Jones ataca o Palácio Ryugu e o inunda; Zoro luta com ele", "ordem": 29.5, "era": "era-novo-mundo", "arco": "saga-ilha-dos-tritoes", "lugar": "ilha-dos-tritoes", "participantes": ["hody-jones", "zoro", "neptune", "shirahoshi"], "causas": ["ev-profecia"] }, { "id": "ev-otohime", "titulo": "Hody confessa ter assassinado a rainha Otohime", "ordem": 29.7, "era": "era-novo-mundo", "arco": "saga-ilha-dos-tritoes", "lugar": "ilha-dos-tritoes", "participantes": ["hody-jones", "neptune", "fukaboshi"], "causas": ["ev-palacio"] }, { "id": "ev-noah", "titulo": "a arca Noah vai bater na ilha; Shirahoshi nada para desviá-la e os Reis do Mar a seguram", "ordem": 30.3, "era": "era-novo-mundo", "arco": "saga-ilha-dos-tritoes", "lugar": "ilha-dos-tritoes", "participantes": ["shirahoshi", "luffy", "hody-jones"], "causas": ["ev-ilha-dos-tritoes"] }, { "id": "ev-coliseu", "titulo": "Luffy entra no Coliseu Corrida disfarçado de Lucy", "ordem": 30.5, "era": "era-novo-mundo", "arco": "saga-dressrosa", "lugar": "dressrosa", "participantes": ["luffy", "rebecca", "bartolomeo", "cavendish"], "causas": ["ev-noah"] }, { "id": "ev-law-baleado", "titulo": "Doflamingo atira em Law na ponte de ferro diante do Coliseu", "ordem": 30.6, "era": "era-novo-mundo", "arco": "saga-dressrosa", "lugar": "dressrosa", "participantes": ["doflamingo", "law"], "causas": ["ev-coliseu"] }, { "id": "ev-sugar", "titulo": "o tiro de longe de Usopp atinge Sugar e a desmaia", "ordem": 30.7, "era": "era-novo-mundo", "arco": "saga-dressrosa", "lugar": "dressrosa", "participantes": ["usopp", "sugar", "kyros", "rebecca"], "causas": ["ev-law-baleado"] }, { "id": "ev-sabo-revelado", "titulo": "Lucy se revela Sabo, chefe de estado-maior do Exército Revolucionário", "ordem": 30.8, "era": "era-novo-mundo", "arco": "saga-dressrosa", "lugar": "dressrosa", "participantes": ["sabo", "luffy", "koala"], "causas": ["ev-sugar"] }, { "id": "ev-gaiola", "titulo": "Doflamingo ativa a Gaiola, fecha a ilha em fios e obriga o povo a lutar entre si", "ordem": 30.9, "era": "era-novo-mundo", "arco": "saga-dressrosa", "lugar": "dressrosa", "participantes": ["doflamingo", "luffy", "law", "fujitora"], "causas": ["ev-sabo-revelado"] }, { "id": "ev-noivado", "titulo": "o bando entra no território de Big Mom para resgatar Sanji, pressionado a um casamento político pelos Vinsmoke", "ordem": 31.3, "era": "era-novo-mundo", "arco": "saga-whole-cake", "lugar": "whole-cake", "participantes": ["luffy", "sanji", "nami", "chopper", "brook", "pedro", "vinsmoke-judge", "vinsmoke-reiju"], "causas": ["ev-dressrosa"] }, { "id": "ev-pudding", "titulo": "Pudding, noiva de Sanji, ajuda o grupo e depois revela o plano de matá-lo no casamento", "ordem": 31.4, "era": "era-novo-mundo", "arco": "saga-whole-cake", "lugar": "whole-cake", "participantes": ["pudding", "sanji", "big-mom"], "causas": ["ev-noivado"] }, { "id": "ev-jimbei-sai", "titulo": "Jimbei pede para deixar a tripulação de Big Mom e anuncia que vai entrar no Chapéu de Palha", "ordem": 31.5, "era": "era-novo-mundo", "arco": "saga-whole-cake", "lugar": "whole-cake", "participantes": ["jimbei", "big-mom", "luffy"], "causas": ["ev-pudding"] }, { "id": "ev-cha", "titulo": "Luffy, Bege e os Vinsmoke tentam matar Big Mom no chá; o plano falha e eles fogem do castelo que desaba", "ordem": 31.6, "era": "era-novo-mundo", "arco": "saga-whole-cake", "lugar": "whole-cake", "participantes": ["luffy", "capone-bege", "vinsmoke-judge", "big-mom", "sanji"], "causas": ["ev-jimbei-sai"] }, { "id": "ev-pedro", "titulo": "Pedro, dominado por Perospero, detona explosivos e solta o Thousand Sunny", "ordem": 31.7, "era": "era-novo-mundo", "arco": "saga-whole-cake", "lugar": "whole-cake", "participantes": ["pedro", "perospero"], "causas": ["ev-cha"], "muda": [{ "personagem": "pedro", "campo": "vivo", "valor": false }] }, { "id": "ev-tama", "titulo": "em Wano, Luffy salva O-Tama e descobre que Ace passou pela vila dela", "ordem": 32.6, "era": "era-novo-mundo", "arco": "saga-wano", "lugar": "wano", "participantes": ["luffy", "o-tama"], "causas": ["ev-whole-cake"] }, { "id": "ev-kaido-vence", "titulo": "Luffy enfrenta Kaido e perde", "ordem": 32.7, "era": "era-novo-mundo", "arco": "saga-wano", "lugar": "wano", "participantes": ["luffy", "kaido"], "causas": ["ev-tama"] }, { "id": "ev-udon", "titulo": "preso em Udon, Luffy vence as lutas de sumô de Queen, aprende o haki avançado e liberta os presos", "ordem": 32.8, "era": "era-novo-mundo", "arco": "saga-wano", "lugar": "wano", "participantes": ["luffy", "queen"], "causas": ["ev-kaido-vence"] }, { "id": "ev-hiyori", "titulo": "Komurasaki se revela Hiyori, irmã de Momonosuke; Yasuie é executado", "ordem": 32.85, "era": "era-novo-mundo", "arco": "saga-wano", "lugar": "wano", "participantes": ["kozuki-hiyori", "momonosuke", "yasuie", "kurozumi-orochi"], "causas": ["ev-udon"], "muda": [{ "personagem": "yasuie", "campo": "vivo", "valor": false }] }, { "id": "ev-alianca-imperadores", "titulo": "Kaido e Big Mom se aliam em Onigashima", "ordem": 32.9, "era": "era-novo-mundo", "arco": "saga-wano", "lugar": "wano", "participantes": ["kaido", "big-mom"], "causas": ["ev-hiyori"] }, { "id": "ev-chega-egghead", "titulo": "o bando chega a Egghead; Bonney reconhece no Pacifista da CP0 o pai, Kuma", "ordem": 39.3, "era": "era-novo-mundo", "arco": "saga-egghead-elbaph", "lugar": "egghead", "participantes": ["luffy", "jewelry-bonney", "kuma", "vegapunk"], "causas": ["ev-wano"] }, { "id": "ev-lucci-egghead", "titulo": "Lucci desobedece ordens para lutar com Luffy e os dois despertam suas formas", "ordem": 39.5, "era": "era-novo-mundo", "arco": "saga-egghead-elbaph", "lugar": "egghead", "participantes": ["lucci", "luffy"], "causas": ["ev-chega-egghead"] }, { "id": "ev-kizaru-g5", "titulo": "Luffy entra no Gear 5 e agarra Kizaru, que avançava sobre Vegapunk", "ordem": 39.7, "era": "era-novo-mundo", "arco": "saga-egghead-elbaph", "lugar": "egghead", "participantes": ["luffy", "kizaru", "vegapunk"], "causas": ["ev-lucci-egghead"] }, { "id": "ev-transmissao", "titulo": "a Marinha inicia o Buster Call e Vegapunk transmite uma mensagem ao mundo", "ordem": 39.9, "era": "era-novo-mundo", "arco": "saga-egghead-elbaph", "lugar": "egghead", "participantes": ["vegapunk", "luffy", "saturn"], "causas": ["ev-kizaru-g5"] }, { "id": "ev-tripulacao-east-blue", "titulo": "Luffy vence Buggy, Don Krieg e Arlong e recruta Zoro, Nami, Usopp e Sanji", "ordem": 10, "era": "era-paraiso", "arco": "saga-east-blue", "lugar": "arlong-park", "participantes": ["luffy", "zoro", "nami", "usopp", "sanji", "buggy", "don-krieg", "arlong"], "causas": ["ev-irmaos"] }, { "id": "ev-alabasta", "titulo": "Chopper entra; Luffy vence Crocodile em Alabasta e Robin entra", "ordem": 11, "era": "era-paraiso", "arco": "saga-alabasta", "lugar": "alabasta", "participantes": ["luffy", "chopper", "crocodile", "nico-robin", "vivi", "wapol"], "causas": ["ev-tripulacao-east-blue"] }, { "id": "ev-skypiea", "titulo": "em Skypiea, Luffy vence Eneru e acaba com a guerra pela terra", "ordem": 12, "era": "era-paraiso", "arco": "saga-skypiea", "lugar": "skypiea", "participantes": ["luffy", "eneru"], "causas": ["ev-alabasta"] }, { "id": "ev-enies-lobby", "titulo": "Franky entra; o bando resgata Robin e vence a CP9; Luffy descobre que Dragon é seu pai", "ordem": 13, "era": "era-paraiso", "arco": "saga-water-7", "lugar": "enies-lobby", "participantes": ["luffy", "franky", "nico-robin", "garp"], "causas": ["ev-skypiea"] }, { "id": "ev-thriller-bark", "titulo": "Luffy vence Gecko Moria e devolve a sombra de Brook, que entra no bando", "ordem": 14, "era": "era-paraiso", "arco": "saga-thriller-bark", "lugar": "thriller-bark", "participantes": ["luffy", "gecko-moria", "brook"], "causas": ["ev-enies-lobby"] }, { "id": "ev-sabaody", "titulo": "em Sabaody, um nobre mundial é agredido; Kizaru e Kuma espalham o bando", "ordem": 20, "era": "era-paraiso", "arco": "saga-guerra-de-cupula", "lugar": "sabaody", "participantes": ["luffy", "kizaru", "kuma", "rayleigh"], "causas": ["ev-thriller-bark"] }, { "id": "ev-impel-down", "titulo": "Luffy invade Impel Down para salvar Ace, que é levado para Marineford", "ordem": 21, "era": "era-paraiso", "arco": "saga-guerra-de-cupula", "lugar": "impel-down", "participantes": ["luffy", "ace", "crocodile", "jimbei", "boa-hancock"], "causas": ["ev-sabaody"] }, { "id": "ev-marineford", "titulo": "em Marineford, Ace morre salvando Luffy de Akainu; Barba Branca morre e Barba Negra toma o lugar dele entre os Imperadores", "ordem": 22, "era": "era-paraiso", "arco": "saga-guerra-de-cupula", "lugar": "marineford", "participantes": ["ace", "luffy", "akainu", "barba-branca", "barba-negra", "sengoku", "garp", "jimbei"], "causas": ["ev-impel-down"], "muda": [{ "personagem": "ace", "campo": "vivo", "valor": false }, { "personagem": "barba-branca", "campo": "vivo", "valor": false }, { "personagem": "barba-negra", "campo": "afiliacao", "valor": "quatro-imperadores" }] }, { "id": "ev-dois-anos", "titulo": "dois anos de treino: Luffy aprende haki com Rayleigh; o bando treina separado", "ordem": 23, "era": "era-paraiso", "arco": "saga-guerra-de-cupula", "participantes": ["luffy", "rayleigh"], "causas": ["ev-marineford"] }, { "id": "ev-ilha-dos-tritoes", "titulo": "na Ilha dos Tritões, Luffy vence Hody Jones; Jimbei promete entrar depois", "ordem": 30, "era": "era-novo-mundo", "arco": "saga-ilha-dos-tritoes", "lugar": "ilha-dos-tritoes", "participantes": ["luffy", "hody-jones", "jimbei"], "causas": ["ev-dois-anos"] }, { "id": "ev-dressrosa", "titulo": "Luffy vence Doflamingo; Sabo está vivo e ganha a Mera Mera; nasce a Grande Frota", "ordem": 31, "era": "era-novo-mundo", "arco": "saga-dressrosa", "lugar": "dressrosa", "participantes": ["luffy", "doflamingo", "sabo", "law", "fujitora", "jesus-burgess", "caesar-clown"], "causas": ["ev-ilha-dos-tritoes"], "muda": [{ "personagem": "sabo", "campo": "poder", "valor": "Mera Mera (desde Dressrosa)" }, { "personagem": "luffy", "campo": "afiliacao", "valor": "grande-frota" }] }, { "id": "ev-whole-cake", "titulo": "em Whole Cake, Luffy vence Katakuri na fuga; Jimbei entra no bando", "ordem": 32, "era": "era-novo-mundo", "arco": "saga-whole-cake", "lugar": "whole-cake", "participantes": ["luffy", "katakuri", "jimbei", "sanji", "big-mom", "vinsmoke-judge"], "causas": ["ev-dressrosa"], "muda": [{ "personagem": "jimbei", "campo": "afiliacao", "valor": "chapeu-de-palha" }] }, { "id": "ev-wano", "titulo": "em Wano, Luffy derrota Kaido com o Gear 5: a fruta é a Hito Hito, modelo Nika; Big Mom também cai; Momonosuke vira xogum e Orochi morre", "ordem": 33, "era": "era-novo-mundo", "arco": "saga-wano", "lugar": "wano", "participantes": ["luffy", "kaido", "big-mom", "momonosuke", "yamato", "kurozumi-orochi", "denjiro", "law", "zoro"], "causas": ["ev-whole-cake"], "muda": [{ "personagem": "kurozumi-orochi", "campo": "vivo", "valor": false }, { "personagem": "luffy", "campo": "poder", "valor": "Gear 5" }, { "personagem": "luffy", "campo": "afiliacao", "valor": "quatro-imperadores" }] }, { "id": "ev-reverie", "titulo": "na Reverie, os Cinco Anciões e Imu matam Cobra; Sabo é acusado do crime", "ordem": 32.5, "era": "era-novo-mundo", "arco": "saga-wano", "participantes": ["imu", "sabo"], "causas": ["ev-whole-cake"] }, { "id": "ev-egghead", "titulo": "em Egghead, Luffy protege Vegapunk da CP0; Saturn e Kizaru vêm eliminá-lo; a morte de Vegapunk é anunciada", "ordem": 40, "era": "era-novo-mundo", "arco": "saga-egghead-elbaph", "lugar": "egghead", "participantes": ["luffy", "vegapunk", "saturn", "kizaru", "jewelry-bonney", "kuma"], "causas": ["ev-wano"], "muda": [{ "personagem": "vegapunk", "campo": "vivo", "valor": false }] }, { "id": "ev-elbaph", "titulo": "o bando chega a Elbaph (em andamento)", "ordem": 41, "era": "era-novo-mundo", "arco": "saga-egghead-elbaph", "lugar": "elbaph", "participantes": ["luffy", "usopp"], "causas": ["ev-egghead"] }] }, "personagens": { "personagens": [{ "id": "luffy", "nome": "Monkey D. Luffy", "papel": "protagonista", "genero": "m", "origem": "vila-moinho", "especie": "humano", "afiliacoes": [{ "org": "chapeu-de-palha", "desde": "ev-alvida" }, { "org": "grande-frota", "desde": "ev-dressrosa" }], "poderes": [{ "nome": "Gomu Gomu (Hito Hito, modelo Nika)" }] }, { "id": "zoro", "nome": "Roronoa Zoro", "papel": "aliado", "genero": "m", "especie": "humano", "afiliacoes": [{ "org": "chapeu-de-palha", "desde": "ev-zoro-entra" }], "poderes": [{ "nome": "estilo de três espadas" }] }, { "id": "nami", "nome": "Nami", "papel": "aliada", "genero": "f", "especie": "humano", "afiliacoes": [{ "org": "chapeu-de-palha", "desde": "ev-nami-entra" }], "poderes": [{ "nome": "navegação" }] }, { "id": "usopp", "nome": "Usopp", "papel": "aliado", "genero": "m", "especie": "humano", "afiliacoes": [{ "org": "chapeu-de-palha", "desde": "ev-usopp-entra" }], "poderes": [{ "nome": "estilingue" }] }, { "id": "sanji", "nome": "Sanji", "papel": "aliado", "genero": "m", "especie": "humano", "afiliacoes": [{ "org": "chapeu-de-palha", "desde": "ev-baratie" }], "poderes": [{ "nome": "chutes" }] }, { "id": "chopper", "nome": "Tony Tony Chopper", "papel": "aliado", "genero": "m", "especie": "rena-humana", "afiliacoes": [{ "org": "chapeu-de-palha", "desde": "ev-alabasta" }], "poderes": [{ "nome": "Hito Hito (fruta humana)" }] }, { "id": "nico-robin", "nome": "Nico Robin", "papel": "aliada", "genero": "f", "especie": "humano", "afiliacoes": [{ "org": "chapeu-de-palha", "desde": "ev-robin-entra" }], "poderes": [{ "nome": "Hana Hana" }] }, { "id": "franky", "nome": "Franky", "papel": "aliado", "genero": "m", "especie": "ciborgue", "afiliacoes": [{ "org": "chapeu-de-palha", "desde": "ev-enies-lobby" }], "poderes": [{ "nome": "corpo ciborgue" }] }, { "id": "brook", "nome": "Brook", "papel": "aliado", "genero": "m", "especie": "esqueleto-vivo", "afiliacoes": [{ "org": "chapeu-de-palha", "desde": "ev-brook-entra" }], "poderes": [{ "nome": "Yomi Yomi (voltar da morte)" }] }, { "id": "jimbei", "nome": "Jimbei", "papel": "aliado", "genero": "m", "especie": "tritao", "afiliacoes": [{ "org": "chapeu-de-palha" }, { "org": "sete-senhores" }], "poderes": [{ "nome": "caratê dos tritões" }] }, { "id": "gol-d-roger", "nome": "Gol D. Roger", "papel": "Rei dos Piratas", "genero": "m", "especie": "humano", "afiliacoes": [{ "org": "piratas-de-roger" }] }, { "id": "ace", "nome": "Portgas D. Ace", "papel": "irmão", "genero": "m", "especie": "humano", "afiliacoes": [{ "org": "piratas-do-barba-branca" }], "poderes": [{ "nome": "Mera Mera" }] }, { "id": "sabo", "nome": "Sabo", "papel": "aliado", "genero": "m", "especie": "humano", "afiliacoes": [{ "org": "exercito-revolucionario" }], "poderes": [{ "nome": "Mera Mera (desde Dressrosa)" }] }, { "id": "shanks", "nome": "Shanks", "papel": "mentor", "genero": "m", "especie": "humano", "afiliacoes": [{ "org": "piratas-do-ruivo" }, { "org": "quatro-imperadores" }], "poderes": [{ "nome": "haki" }] }, { "id": "barba-branca", "nome": "Edward Newgate (Barba Branca)", "papel": "imperador", "genero": "m", "especie": "humano", "afiliacoes": [{ "org": "piratas-do-barba-branca" }, { "org": "quatro-imperadores" }], "poderes": [{ "nome": "Gura Gura" }] }, { "id": "barba-negra", "nome": "Marshall D. Teach (Barba Negra)", "papel": "vilão", "genero": "m", "especie": "humano", "afiliacoes": [{ "org": "piratas-do-barba-negra" }, { "org": "quatro-imperadores" }], "poderes": [{ "nome": "Yami Yami" }] }, { "id": "mihawk", "nome": "Dracule Mihawk", "papel": "rival", "genero": "m", "especie": "humano", "afiliacoes": [{ "org": "sete-senhores" }], "poderes": [{ "nome": "espada" }] }, { "id": "sengoku", "nome": "Sengoku", "papel": "almirante de frota", "genero": "m", "especie": "humano", "afiliacoes": [{ "org": "marinha" }] }, { "id": "aokiji", "nome": "Kuzan (Aokiji)", "papel": "almirante", "genero": "m", "especie": "humano", "afiliacoes": [{ "org": "marinha" }], "poderes": [{ "nome": "Hie Hie" }] }, { "id": "kizaru", "nome": "Borsalino (Kizaru)", "papel": "almirante", "genero": "m", "especie": "humano", "afiliacoes": [{ "org": "marinha" }], "poderes": [{ "nome": "Pika Pika" }] }, { "id": "akainu", "nome": "Sakazuki (Akainu)", "papel": "almirante", "genero": "m", "especie": "humano", "afiliacoes": [{ "org": "marinha" }], "poderes": [{ "nome": "Magu Magu" }] }, { "id": "fujitora", "nome": "Issho (Fujitora)", "papel": "almirante", "genero": "m", "especie": "humano", "afiliacoes": [{ "org": "marinha" }] }, { "id": "garp", "nome": "Monkey D. Garp", "papel": "herói da Marinha", "genero": "m", "especie": "humano", "afiliacoes": [{ "org": "marinha" }] }, { "id": "dragon", "nome": "Monkey D. Dragon", "papel": "revolucionário", "genero": "m", "especie": "humano", "afiliacoes": [{ "org": "exercito-revolucionario" }] }, { "id": "kuma", "nome": "Bartholomew Kuma", "papel": "senhor da guerra", "genero": "m", "especie": "humano", "afiliacoes": [{ "org": "sete-senhores" }, { "org": "exercito-revolucionario" }], "poderes": [{ "nome": "Nikyu Nikyu" }] }, { "id": "doflamingo", "nome": "Donquixote Doflamingo", "papel": "vilão", "genero": "m", "especie": "humano", "afiliacoes": [{ "org": "piratas-donquixote" }, { "org": "sete-senhores" }], "poderes": [{ "nome": "Ito Ito" }] }, { "id": "buggy", "nome": "Buggy", "papel": "vilão", "genero": "m", "especie": "humano", "poderes": [{ "nome": "Bara Bara" }] }, { "id": "smoker", "nome": "Smoker", "papel": "rival", "genero": "m", "especie": "humano", "afiliacoes": [{ "org": "marinha" }], "poderes": [{ "nome": "Moku Moku" }] }, { "id": "tashigi", "nome": "Tashigi", "papel": "marinheira", "genero": "f", "especie": "humano", "afiliacoes": [{ "org": "marinha" }] }, { "id": "arlong", "nome": "Arlong", "papel": "vilão", "genero": "m", "especie": "tritao" }, { "id": "shyarly", "nome": "Shyarly", "papel": "vidente", "genero": "f", "especie": "tritao" }, { "id": "eneru", "nome": "Eneru", "papel": "vilão", "genero": "m", "especie": "humano", "poderes": [{ "nome": "Goro Goro" }] }, { "id": "wapol", "nome": "Wapol", "papel": "vilão", "genero": "m", "especie": "humano", "poderes": [{ "nome": "Baku Baku" }] }, { "id": "crocodile", "nome": "Crocodile", "papel": "vilão", "genero": "m", "especie": "humano", "afiliacoes": [{ "org": "baroque-works" }, { "org": "sete-senhores" }] }, { "id": "vivi", "nome": "Nefertari Vivi", "papel": "aliada", "genero": "f", "especie": "humano", "afiliacoes": [{ "org": "baroque-works" }] }, { "id": "vegapunk", "nome": "Vegapunk", "papel": "cientista", "genero": "m", "especie": "humano", "afiliacoes": [{ "org": "governo-mundial" }], "poderes": [{ "nome": "frutas artificiais" }] }, { "id": "boa-hancock", "nome": "Boa Hancock", "papel": "aliada", "genero": "f", "especie": "humano", "afiliacoes": [{ "org": "sete-senhores" }] }, { "id": "caesar-clown", "nome": "Caesar Clown", "papel": "vilão", "genero": "m", "especie": "humano", "poderes": [{ "nome": "Gasu Gasu" }] }, { "id": "law", "nome": "Trafalgar Law", "papel": "aliado", "genero": "m", "especie": "humano", "afiliacoes": [{ "org": "sete-senhores" }] }, { "id": "big-mom", "nome": "Charlotte Linlin (Big Mom)", "papel": "vilã", "genero": "f", "especie": "humano", "afiliacoes": [{ "org": "piratas-big-mom" }, { "org": "quatro-imperadores" }] }, { "id": "kaido", "nome": "Kaido", "papel": "vilão", "genero": "m", "especie": "humano", "afiliacoes": [{ "org": "piratas-das-feras" }, { "org": "quatro-imperadores" }] }, { "id": "kurozumi-orochi", "nome": "Kurozumi Orochi", "papel": "vilão", "genero": "m", "especie": "humano", "poderes": [{ "nome": "Hebi Hebi, modelo Yamata no Orochi" }] }, { "id": "kozuki-oden", "nome": "Kozuki Oden", "papel": "lenda", "genero": "m", "especie": "humano", "afiliacoes": [{ "org": "familia-kozuki" }, { "org": "piratas-do-barba-branca" }, { "org": "piratas-de-roger" }], "poderes": [{ "nome": "espada" }] }, { "id": "kozuki-hiyori", "nome": "Kozuki Hiyori", "papel": "aliada", "genero": "f", "especie": "humano", "afiliacoes": [{ "org": "familia-kozuki" }] }, { "id": "momonosuke", "nome": "Kozuki Momonosuke", "papel": "aliado", "genero": "m", "especie": "humano", "afiliacoes": [{ "org": "familia-kozuki" }], "poderes": [{ "nome": "fruta artificial: Dragão Azul" }] }, { "id": "yamato", "nome": "Yamato", "papel": "aliada", "genero": "f", "especie": "humano", "poderes": [{ "nome": "Inu Inu, modelo Okuchi no Makami" }] }, { "id": "denjiro", "nome": "Denjiro", "papel": "aliado", "genero": "m", "especie": "humano", "afiliacoes": [{ "org": "familia-kozuki" }] }, { "id": "ginny", "nome": "Ginny", "papel": "revolucionária", "genero": "f", "especie": "humano", "afiliacoes": [{ "org": "exercito-revolucionario" }] }, { "id": "jewelry-bonney", "nome": "Jewelry Bonney", "papel": "aliada", "genero": "f", "especie": "humano" }, { "id": "saturn", "nome": "Jaygarcia Saturn", "papel": "vilão", "genero": "m", "especie": "humano", "afiliacoes": [{ "org": "governo-mundial" }] }, { "id": "imu", "nome": "Imu", "papel": "vilão", "genero": "m", "especie": "humano", "afiliacoes": [{ "org": "governo-mundial" }] }, { "id": "rayleigh", "nome": "Silvers Rayleigh", "papel": "mentor", "genero": "m", "especie": "humano", "afiliacoes": [{ "org": "piratas-de-roger" }], "poderes": [{ "nome": "haki" }] }, { "id": "hody-jones", "nome": "Hody Jones", "papel": "vilão", "genero": "m", "especie": "tritao" }, { "id": "katakuri", "nome": "Charlotte Katakuri", "papel": "rival", "genero": "m", "especie": "humano", "afiliacoes": [{ "org": "piratas-big-mom" }] }, { "id": "gecko-moria", "nome": "Gecko Moria", "papel": "vilão", "genero": "m", "especie": "humano", "afiliacoes": [{ "org": "sete-senhores" }] }, { "id": "don-krieg", "nome": "Don Krieg", "papel": "vilão", "genero": "m", "especie": "humano" }, { "id": "curly-dadan", "nome": "Curly Dadan", "papel": "família", "genero": "f", "especie": "humano" }, { "id": "vinsmoke-judge", "nome": "Vinsmoke Judge", "papel": "antagonista", "genero": "m", "especie": "humano", "afiliacoes": [{ "org": "germa" }] }, { "id": "vinsmoke-reiju", "nome": "Vinsmoke Reiju", "papel": "aliada", "genero": "f", "especie": "humano", "afiliacoes": [{ "org": "germa" }] }, { "id": "nico-olvia", "nome": "Nico Olvia", "papel": "família", "genero": "f", "especie": "humano" }, { "id": "jesus-burgess", "nome": "Jesus Burgess", "papel": "vilão", "genero": "m", "especie": "humano", "afiliacoes": [{ "org": "piratas-do-barba-negra" }] }, { "id": "coby", "nome": "Coby", "papel": "aliado", "genero": "m", "especie": "humano" }, { "id": "alvida", "nome": "Alvida", "papel": "vilã", "genero": "f", "especie": "humano" }, { "id": "morgan", "nome": "Morgan", "papel": "vilão", "genero": "m", "especie": "humano" }, { "id": "helmeppo", "nome": "Helmeppo", "papel": "rival", "genero": "m", "especie": "humano" }, { "id": "rika", "nome": "Rika", "papel": "aliada", "genero": "f", "especie": "humano" }, { "id": "kuro", "nome": "Kuro", "papel": "vilão", "genero": "m", "especie": "humano" }, { "id": "kaya", "nome": "Kaya", "papel": "aliada", "genero": "f", "especie": "humano" }, { "id": "jango", "nome": "Jango", "papel": "vilão", "genero": "m", "especie": "humano" }, { "id": "zeff", "nome": "Zeff", "papel": "mentor", "genero": "m", "especie": "humano" }, { "id": "nojiko", "nome": "Nojiko", "papel": "família", "genero": "m", "especie": "humano" }, { "id": "genzo", "nome": "Genzo", "papel": "aliado", "genero": "m", "especie": "humano" }, { "id": "mr-1", "nome": "Mr. 1", "papel": "vilão", "genero": "m", "especie": "humano" }, { "id": "mr-3", "nome": "Mr. 3", "papel": "vilão", "genero": "m", "especie": "humano" }, { "id": "koza", "nome": "Koza", "papel": "aliado", "genero": "m", "especie": "humano" }, { "id": "pell", "nome": "Pell", "papel": "aliado", "genero": "m", "especie": "humano" }, { "id": "bellamy", "nome": "Bellamy", "papel": "rival", "genero": "m", "especie": "humano" }, { "id": "satori", "nome": "Satori", "papel": "vilão", "genero": "m", "especie": "humano" }, { "id": "shura", "nome": "Shura", "papel": "vilão", "genero": "m", "especie": "humano" }, { "id": "ohm", "nome": "Ohm", "papel": "vilão", "genero": "m", "especie": "humano" }, { "id": "wyper", "nome": "Wyper", "papel": "aliado", "genero": "m", "especie": "humano" }, { "id": "braham", "nome": "Braham", "papel": "rival", "genero": "m", "especie": "humano" }, { "id": "lucci", "nome": "Rob Lucci", "papel": "vilão", "genero": "m", "especie": "humano" }, { "id": "blueno", "nome": "Blueno", "papel": "vilão", "genero": "m", "especie": "humano" }, { "id": "spandam", "nome": "Spandam", "papel": "vilão", "genero": "m", "especie": "humano" }, { "id": "saul", "nome": "Jaguar D. Saul", "papel": "aliado", "genero": "m", "especie": "humano" }, { "id": "don-accino", "nome": "Don Accino", "papel": "vilão", "genero": "m", "especie": "humano" }, { "id": "puzzle", "nome": "Puzzle", "papel": "aliado", "genero": "m", "especie": "humano" }, { "id": "ryuma", "nome": "Ryuma", "papel": "rival", "genero": "m", "especie": "humano" }, { "id": "magellan", "nome": "Magellan", "papel": "vilão", "genero": "m", "especie": "humano" }, { "id": "ivankov", "nome": "Emporio Ivankov", "papel": "aliado", "genero": "m", "especie": "humano" }, { "id": "shiryu", "nome": "Shiryu", "papel": "vilão", "genero": "m", "especie": "humano" }, { "id": "marco", "nome": "Marco", "papel": "aliado", "genero": "m", "especie": "humano" }, { "id": "neptune", "nome": "Neptune", "papel": "aliado", "genero": "m", "especie": "humano" }, { "id": "shirahoshi", "nome": "Shirahoshi", "papel": "aliada", "genero": "f", "especie": "humano" }, { "id": "fukaboshi", "nome": "Fukaboshi", "papel": "aliado", "genero": "m", "especie": "humano" }, { "id": "koala", "nome": "Koala", "papel": "aliada", "genero": "f", "especie": "humano" }, { "id": "rebecca", "nome": "Rebecca", "papel": "aliada", "genero": "f", "especie": "humano" }, { "id": "kyros", "nome": "Kyros", "papel": "aliado", "genero": "m", "especie": "humano" }, { "id": "cavendish", "nome": "Cavendish", "papel": "aliado", "genero": "m", "especie": "humano" }, { "id": "bartolomeo", "nome": "Bartolomeo", "papel": "aliado", "genero": "m", "especie": "humano" }, { "id": "sugar", "nome": "Sugar", "papel": "vilã", "genero": "f", "especie": "humano" }, { "id": "pedro", "nome": "Pedro", "papel": "aliado", "genero": "m", "especie": "humano" }, { "id": "pudding", "nome": "Charlotte Pudding", "papel": "antagonista", "genero": "f", "especie": "humano" }, { "id": "perospero", "nome": "Charlotte Perospero", "papel": "vilão", "genero": "m", "especie": "humano" }, { "id": "capone-bege", "nome": "Capone Bege", "papel": "aliado", "genero": "m", "especie": "humano" }, { "id": "o-tama", "nome": "O-Tama", "papel": "aliada", "genero": "f", "especie": "humano" }, { "id": "queen", "nome": "Queen", "papel": "vilão", "genero": "m", "especie": "humano" }, { "id": "yasuie", "nome": "Shimotsuki Yasuie", "papel": "aliado", "genero": "m", "especie": "humano" }] }, "lugares": { "lugares": [{ "id": "red-line", "nome": "Red Line", "tipo": "mar" }, { "id": "grand-line", "nome": "Grand Line", "tipo": "mar" }, { "id": "paraiso", "nome": "Paraíso (primeira metade da Grand Line)", "dentro": "grand-line", "tipo": "regiao" }, { "id": "novo-mundo", "nome": "Novo Mundo", "dentro": "grand-line", "tipo": "regiao" }, { "id": "calm-belt", "nome": "Calm Belt", "tipo": "mar" }, { "id": "east-blue", "nome": "East Blue", "tipo": "mar", "liga": ["reverse-mountain"] }, { "id": "north-blue", "nome": "North Blue", "tipo": "mar", "liga": ["reverse-mountain"] }, { "id": "west-blue", "nome": "West Blue", "tipo": "mar", "liga": ["reverse-mountain"] }, { "id": "south-blue", "nome": "South Blue", "tipo": "mar", "liga": ["reverse-mountain"] }, { "id": "reino-de-goa", "nome": "Reino de Goa", "dentro": "east-blue", "tipo": "regiao" }, { "id": "vila-moinho", "nome": "Vila Moinho", "dentro": "reino-de-goa", "tipo": "ilha", "liga": ["cidade-da-base-da-marinha"] }, { "id": "cidade-da-base-da-marinha", "nome": "cidade da base da Marinha", "dentro": "east-blue", "tipo": "ilha", "liga": ["orange-town"] }, { "id": "orange-town", "nome": "Orange Town", "dentro": "east-blue", "tipo": "ilha", "liga": ["vila-syrup"] }, { "id": "vila-syrup", "nome": "Vila Syrup", "dentro": "east-blue", "tipo": "ilha", "liga": ["baratie"] }, { "id": "baratie", "nome": "Baratie", "dentro": "east-blue", "tipo": "ilha", "liga": ["vila-cocoyasi"] }, { "id": "vila-cocoyasi", "nome": "Vila Cocoyasi", "dentro": "east-blue", "tipo": "ilha", "liga": ["arlong-park", "loguetown"] }, { "id": "arlong-park", "nome": "Arlong Park", "dentro": "east-blue", "tipo": "ilha" }, { "id": "loguetown", "nome": "Loguetown", "dentro": "east-blue", "tipo": "ilha", "liga": ["reverse-mountain"] }, { "id": "reverse-mountain", "nome": "Reverse Mountain", "dentro": "grand-line", "tipo": "passagem", "liga": ["whiskey-peak"] }, { "id": "whiskey-peak", "nome": "Whiskey Peak", "dentro": "paraiso", "tipo": "ilha", "liga": ["little-garden"] }, { "id": "little-garden", "nome": "Little Garden", "dentro": "paraiso", "tipo": "ilha", "liga": ["ilha-de-drum"] }, { "id": "ilha-de-drum", "nome": "Ilha de Drum", "dentro": "paraiso", "tipo": "ilha", "liga": ["alabasta"] }, { "id": "alabasta", "nome": "Alabasta", "dentro": "paraiso", "tipo": "ilha", "liga": ["jaya"] }, { "id": "jaya", "nome": "Jaya", "dentro": "paraiso", "tipo": "ilha", "liga": ["skypiea", "water-7"] }, { "id": "skypiea", "nome": "Skypiea", "dentro": "paraiso", "tipo": "ilha" }, { "id": "water-7", "nome": "Water 7", "dentro": "paraiso", "tipo": "ilha", "liga": ["enies-lobby", "thriller-bark"] }, { "id": "enies-lobby", "nome": "Enies Lobby", "dentro": "paraiso", "tipo": "ilha" }, { "id": "thriller-bark", "nome": "Thriller Bark", "dentro": "paraiso", "tipo": "ilha", "liga": ["sabaody"] }, { "id": "sabaody", "nome": "Arquipélago Sabaody", "dentro": "paraiso", "tipo": "ilha", "liga": ["impel-down", "ilha-dos-tritoes"] }, { "id": "impel-down", "nome": "Impel Down", "dentro": "paraiso", "tipo": "ilha", "liga": ["marineford"] }, { "id": "marineford", "nome": "Marineford", "dentro": "paraiso", "tipo": "ilha" }, { "id": "ilha-dos-tritoes", "nome": "Ilha dos Tritões", "dentro": "novo-mundo", "tipo": "ilha", "liga": ["punk-hazard"] }, { "id": "punk-hazard", "nome": "Punk Hazard", "dentro": "novo-mundo", "tipo": "ilha", "liga": ["dressrosa"] }, { "id": "dressrosa", "nome": "Dressrosa", "dentro": "novo-mundo", "tipo": "ilha", "liga": ["zou"] }, { "id": "zou", "nome": "Zou", "dentro": "novo-mundo", "tipo": "ilha", "liga": ["whole-cake"] }, { "id": "whole-cake", "nome": "Whole Cake Island", "dentro": "novo-mundo", "tipo": "ilha", "liga": ["wano"] }, { "id": "wano", "nome": "País de Wano", "dentro": "novo-mundo", "tipo": "ilha", "liga": ["egghead"] }, { "id": "egghead", "nome": "Egghead", "dentro": "novo-mundo", "tipo": "ilha", "liga": ["elbaph"] }, { "id": "elbaph", "nome": "Elbaph", "dentro": "novo-mundo", "tipo": "ilha" }] }, "organizacoes": { "organizacoes": [{ "id": "chapeu-de-palha", "nome": "Piratas do Chapéu de Palha", "lideres": ["luffy"] }, { "id": "grande-frota", "nome": "Grande Frota do Chapéu de Palha", "lideres": ["luffy"] }, { "id": "governo-mundial", "nome": "Governo Mundial", "lideres": ["imu"] }, { "id": "marinha", "nome": "Marinha", "lideres": ["sengoku"] }, { "id": "cipher-pol", "nome": "Cipher Pol" }, { "id": "exercito-revolucionario", "nome": "Exército Revolucionário", "lideres": ["dragon"] }, { "id": "sete-senhores", "nome": "Sete Senhores da Guerra do Mar" }, { "id": "quatro-imperadores", "nome": "Quatro Imperadores" }, { "id": "piratas-de-roger", "nome": "Piratas de Roger", "lideres": ["gol-d-roger"] }, { "id": "piratas-do-barba-branca", "nome": "Piratas do Barba Branca", "lideres": ["barba-branca"] }, { "id": "piratas-do-ruivo", "nome": "Piratas do Ruivo", "lideres": ["shanks"] }, { "id": "piratas-do-barba-negra", "nome": "Piratas do Barba Negra", "lideres": ["barba-negra"] }, { "id": "piratas-donquixote", "nome": "Piratas Donquixote", "lideres": ["doflamingo"] }, { "id": "baroque-works", "nome": "Baroque Works", "lideres": ["crocodile"] }, { "id": "familia-kozuki", "nome": "família Kozuki", "lideres": ["kozuki-oden"] }, { "id": "piratas-das-feras", "nome": "Piratas das Feras", "lideres": ["kaido"] }, { "id": "piratas-big-mom", "nome": "Piratas da Big Mom", "lideres": ["big-mom"] }, { "id": "germa", "nome": "Germa (família Vinsmoke)", "lideres": ["vinsmoke-judge"] }] }, "especies": { "especies": [{ "id": "humano", "nome": "humano" }, { "id": "tritao", "nome": "tritão" }, { "id": "gigante", "nome": "gigante" }, { "id": "mink", "nome": "mink" }, { "id": "rena-humana", "nome": "rena que comeu fruta (Chopper)" }, { "id": "esqueleto-vivo", "nome": "esqueleto vivo (Brook)" }, { "id": "ciborgue", "nome": "ciborgue" }] }, "glossario": { "termos": [{ "id": "fruta-do-diabo", "termo": "fruta do diabo", "def": "fruta que dá um poder e tira a capacidade de nadar" }, { "id": "haki-termo", "termo": "haki", "def": "força de vontade usada como poder" }, { "id": "grand-line", "termo": "Grand Line", "def": "a rota mais perigosa do mundo" }, { "id": "poneglyph", "termo": "Poneglyph", "def": "pedra com a história proibida" }, { "id": "yonko", "termo": "Quatro Imperadores", "def": "os quatro piratas mais poderosos" }, { "id": "shichibukai", "termo": "Sete Senhores da Guerra", "def": "piratas aliados ao Governo" }, { "id": "one-piece-tesouro", "termo": "One Piece", "def": "o tesouro do Rei dos Piratas" }, { "id": "logia", "termo": "Logia", "def": "tipo de fruta que vira um elemento" }, { "id": "paramecia", "termo": "Paramecia", "def": "tipo de fruta que dá um poder ao corpo ou ao ambiente" }, { "id": "zoan", "termo": "Zoan", "def": "tipo de fruta que transforma num animal" }, { "id": "kairoseki", "termo": "pedra do mar", "def": "pedra que anula os poderes das frutas" }, { "id": "buster-call", "termo": "Buster Call", "def": "ataque naval que arrasa uma ilha" }, { "id": "cp9", "termo": "CP9", "def": "agência secreta do Governo em Enies Lobby" }, { "id": "cp0", "termo": "CP0", "def": "a agência acima da CP9" }, { "id": "pacifista", "termo": "Pacifista", "def": "ciborgues de Vegapunk à imagem de Kuma" }, { "id": "governo-mundial", "termo": "Governo Mundial", "def": "o governo dos países ligados à Marinha" }, { "id": "marinha", "termo": "Marinha", "def": "a força militar do Governo Mundial" }, { "id": "exercito-revolucionario", "termo": "Exército Revolucionário", "def": "o exército de Dragon contra o Governo" }, { "id": "nobres-mundiais", "termo": "Nobres Mundiais", "def": "descendentes dos fundadores do Governo" }, { "id": "red-line", "termo": "Red Line", "def": "o continente que divide o mundo" }, { "id": "going-merry", "termo": "Going Merry", "def": "o primeiro navio do bando" }, { "id": "thousand-sunny", "termo": "Thousand Sunny", "def": "o navio que Franky constrói" }, { "id": "second-gear", "termo": "Second Gear", "def": "a técnica que acelera o sangue de Luffy" }, { "id": "gear-5", "termo": "Gear 5", "def": "o despertar da fruta de Luffy" }, { "id": "gaiola", "termo": "Gaiola", "def": "os fios de Doflamingo em volta de Dressrosa" }, { "id": "cinco-ancioes", "termo": "Cinco Anciões", "def": "os líderes por trás do Governo" }, { "id": "baroque-works", "termo": "Baroque Works", "def": "a organização secreta de Crocodile" }, { "id": "portoes-justica", "termo": "Portões da Justiça", "def": "os portões de Enies Lobby" }, { "id": "noah", "termo": "Noah", "def": "a arca da Ilha dos Tritões" }, { "id": "grande-frota", "termo": "Grande Frota do Chapéu de Palha", "def": "as sete tripulações aliadas a Luffy" }] }, "sistemas": { "sistemas": [{ "id": "fruta-e-haki", "nome": "frutas do diabo e haki", "regras": ["frutas do diabo dão poderes únicos; usuários não nadam", "haki é a vontade usada como arma e percepção", "algumas frutas são artificiais, criadas por Vegapunk"], "limites": ["água do mar e kairouseki enfraquecem usuários", "uma fruta por pessoa"] }] }, "regras": { "regras": [{ "id": "sobrenatural", "resposta": "sim: as Akuma no Mi dão poderes de transformação, e o Haki dá percepção e força de luta pela vontade" }, { "id": "fonte-do-poder", "resposta": "o Haki é inato; a fonte não diz de onde vêm as Akuma no Mi, só que são frutas misteriosas" }, { "id": "aquisicao", "resposta": "come-se a fruta (Luffy comeu a Gomu Gomu por acidente); o Haki é inato" }, { "id": "custo", "resposta": "quem come a fruta não consegue mais nadar e enfraquece na água" }, { "id": "limites", "resposta": "a água enfraquece os usuários de fruta; o Haki é uma das poucas formas de ferir certos usuários; a pedra do mar (kairōseki) aparece na fonte" }, { "id": "quem-pode", "resposta": "quem come uma fruta ganha o poder dela; tipos de fruta: Paramecia, Zoan e Logia; em Skypiea o Haki de observação se chama Mantra" }, { "id": "heranca", "resposta": "a fonte não dá herança de poder; há linhagens como a família Vinsmoke e a família Nefertari" }, { "id": "tecnologia", "resposta": "navios da Marinha e do governo, pedra do mar e um carpinteiro naval ciborgue" }, { "id": "morte", "resposta": "a fonte principal não detalha; a morte de Roger é o ponto de partida da era dos piratas" }, { "id": "tempo-e-dimensoes", "resposta": "a fonte só cobre o Planeta Azul; Eneru vai à Lua" }, { "id": "divindades", "resposta": 'a fonte não fala em deuses de verdade; Eneru se chama de "Deus" de Skypiea e leva o título ao pé da letra' }, { "id": "especies", "resposta": "anões, gigantes, sereianos, homens-peixe, tribos de braços e pernas longos, Minks, híbridos e raças artificiais; Chopper é uma rena, Brook um esqueleto" }] }, "entradas": { "entradas": [{ "id": "decimo-chapeu-de-palha", "nome": "entrar como novo tripulante em East Blue", "modos": ["insercao", "invocacao"], "quando": "ev-tripulacao-east-blue" }, { "id": "corpo-de-ace", "nome": "acordar como Ace antes de Marineford", "modos": ["transmigracao"], "quando": "ev-impel-down", "corpo": "ace" }, { "id": "irmao-de-dadan", "nome": "renascer na Vila Moinho junto de Luffy, Ace e Sabo", "modos": ["reencarnacao"], "quando": "ev-irmaos" }, { "id": "antes-de-marineford", "nome": "voltar para antes da execução de Ace", "modos": ["regressao"], "quando": "ev-impel-down" }] } };
 
   // engine/src/dados/universo-naruto.js
-  var U_NARUTO = { "franquia": { "id": "naruto", "nome": "Naruto e Boruto", "continuidades": [{ "id": "manga", "nome": "mangá (Naruto, Boruto e Two Blue Vortex)", "canonicidade": "principal" }, { "id": "anime", "nome": "anime (adaptação com episódios originais) e filmes", "canonicidade": "secundaria" }, { "id": "outros", "nome": "spin-off, livros e jogos", "canonicidade": "secundaria", "semDivergenciaRegistrada": { "fonte": "wp-naruto", "nota": "a fonte só os lista" } }] }, "cosmologia": { "eras": [{ "id": "era-kaguya", "nome": "Kaguya e a Árvore Divina", "ancora": "antes-da-obra", "ordem": 1 }, { "id": "era-indra-ashura", "nome": "Indra, Ashura e as reencarnações", "ancora": "antes-da-obra", "ordem": 2 }, { "id": "era-fundacao", "nome": "Fundação de Konoha e as guerras ninja", "ancora": "antes-da-obra", "ordem": 3 }, { "id": "era-parte-1", "nome": "Parte I", "ancora": "obra", "ordem": 4 }, { "id": "era-parte-2", "nome": "Parte II (Shippuden)", "ancora": "obra", "ordem": 5 }, { "id": "era-boruto", "nome": "Era de Boruto", "ancora": "depois-da-obra", "ordem": 6 }, { "id": "era-two-blue-vortex", "nome": "Two Blue Vortex", "ancora": "depois-da-obra", "ordem": 7 }] }, "arcos": { "arcos": [{ "id": "arco-time-7", "nome": "Formação do Time 7", "ordem": 1 }, { "id": "arco-exame-chunin", "nome": "Exame Chūnin e invasão de Orochimaru", "ordem": 2 }, { "id": "arco-partida-de-sasuke", "nome": "Partida de Sasuke", "ordem": 3 }, { "id": "arco-akatsuki", "nome": "Akatsuki e a morte de Itachi", "ordem": 4 }, { "id": "arco-pain", "nome": "Ataque de Pain", "ordem": 5 }, { "id": "arco-guerra", "nome": "Quarta Grande Guerra Ninja", "ordem": 6 }, { "id": "arco-epilogo", "nome": "Epílogo", "ordem": 7 }, { "id": "arco-otsutsuki", "nome": "Boruto: Ōtsutsuki", "ordem": 8 }, { "id": "arco-kara", "nome": "Boruto: Kara", "ordem": 9 }, { "id": "arco-onipotencia", "nome": "Boruto: Onipotência", "ordem": 10 }, { "id": "arco-two-blue-vortex", "nome": "Two Blue Vortex", "ordem": 11 }] }, "eventos": { "eventos": [{ "id": "ev-kaguya-chega", "titulo": "Kaguya chega com a Árvore Divina e come o fruto do chakra", "ordem": 1, "era": "era-kaguya", "participantes": ["kaguya-otsutsuki"] }, { "id": "ev-hagoromo-sela", "titulo": "Hagoromo vira o primeiro jinchūriki, sela o Dez Caudas e funda o ninshu", "ordem": 2, "era": "era-kaguya", "participantes": ["hagoromo-otsutsuki", "kaguya-otsutsuki"], "causas": ["ev-kaguya-chega"] }, { "id": "ev-fundacao-de-konoha", "titulo": "Hashirama e Madara fundam Konoha", "ordem": 10, "era": "era-fundacao", "lugar": "konoha", "participantes": ["hashirama-senju", "madara-uchiha"], "causas": ["ev-hagoromo-sela"] }, { "id": "ev-madara-derrotado", "titulo": "Hashirama vence Madara no Vale do Fim; Madara sobrevive em segredo", "ordem": 11, "era": "era-fundacao", "lugar": "vale-do-fim", "participantes": ["hashirama-senju", "madara-uchiha"], "causas": ["ev-fundacao-de-konoha"] }, { "id": "ev-hashirama-morre", "titulo": "Hashirama, o Primeiro Hokage, morre", "ordem": 11.5, "era": "era-fundacao", "participantes": ["hashirama-senju"], "causas": ["ev-madara-derrotado"], "muda": [{ "personagem": "hashirama-senju", "campo": "vivo", "valor": false }] }, { "id": "ev-tobirama-morre", "titulo": "Tobirama morre se sacrificando", "ordem": 12, "era": "era-fundacao", "participantes": ["tobirama-senju"], "causas": ["ev-hashirama-morre"], "muda": [{ "personagem": "tobirama-senju", "campo": "vivo", "valor": false }] }, { "id": "ev-kurama-selada", "titulo": "Minato e Kushina selam Kurama em Naruto recém-nascido e morrem", "ordem": 20, "era": "era-fundacao", "lugar": "konoha", "participantes": ["minato-namikaze", "kushina-uzumaki", "naruto-uzumaki", "kurama"], "muda": [{ "personagem": "minato-namikaze", "campo": "vivo", "valor": false }, { "personagem": "kushina-uzumaki", "campo": "vivo", "valor": false }] }, { "id": "ev-massacre-uchiha", "titulo": "Itachi massacra o clã Uchiha e poupa Sasuke", "ordem": 21, "era": "era-fundacao", "lugar": "konoha", "participantes": ["itachi-uchiha", "sasuke-uchiha"], "causas": ["ev-kurama-selada"] }, { "id": "ev-time-7-formado", "titulo": "Naruto entra no Time 7 com Sasuke e Sakura, sob Kakashi", "ordem": 30, "era": "era-parte-1", "arco": "arco-time-7", "lugar": "konoha", "participantes": ["naruto-uzumaki", "sasuke-uchiha", "sakura-haruno", "kakashi-hatake"], "causas": ["ev-kurama-selada"] }, { "id": "ev-zabuza-e-haku", "titulo": "no País das Ondas, o Time 7 enfrenta Zabuza e Haku, que morrem", "ordem": 31, "era": "era-parte-1", "arco": "arco-time-7", "lugar": "pais-das-ondas", "participantes": ["zabuza-momochi", "haku", "naruto-uzumaki", "sasuke-uchiha", "kakashi-hatake"], "causas": ["ev-time-7-formado"], "muda": [{ "personagem": "zabuza-momochi", "campo": "vivo", "valor": false }, { "personagem": "haku", "campo": "vivo", "valor": false }] }, { "id": "ev-invasao-de-orochimaru", "titulo": "Orochimaru invade Konoha no Exame Chūnin; o Terceiro Hokage se sacrifica para detê-lo", "ordem": 32, "era": "era-parte-1", "arco": "arco-exame-chunin", "lugar": "konoha", "participantes": ["orochimaru", "hiruzen-sarutobi", "gaara", "naruto-uzumaki"], "causas": ["ev-time-7-formado"], "muda": [{ "personagem": "hiruzen-sarutobi", "campo": "vivo", "valor": false }] }, { "id": "ev-tsunade-hokage", "titulo": "Tsunade vira a Quinta Hokage", "ordem": 33, "era": "era-parte-1", "arco": "arco-exame-chunin", "participantes": ["tsunade-senju", "jiraiya", "naruto-uzumaki"], "causas": ["ev-invasao-de-orochimaru"] }, { "id": "ev-sasuke-parte", "titulo": "Sasuke parte para buscar poder com Orochimaru; Naruto vai treinar com Jiraiya", "ordem": 34, "era": "era-parte-1", "arco": "arco-partida-de-sasuke", "lugar": "vale-do-fim", "participantes": ["sasuke-uchiha", "naruto-uzumaki", "jiraiya", "orochimaru"], "causas": ["ev-invasao-de-orochimaru"], "muda": [{ "personagem": "sasuke-uchiha", "campo": "afiliacao", "valor": "konoha-org", "sai": true }, { "personagem": "sasuke-uchiha", "campo": "afiliacao", "valor": "otogakure-org" }] }, { "id": "ev-gaara-resgatado", "titulo": "a Akatsuki captura Gaara; ele morre e é revivido por Chiyo", "ordem": 40, "era": "era-parte-2", "arco": "arco-akatsuki", "lugar": "suna", "participantes": ["gaara", "deidara", "sasori", "naruto-uzumaki", "kakashi-hatake", "sakura-haruno"], "causas": ["ev-sasuke-parte"], "muda": [{ "personagem": "sasori", "campo": "vivo", "valor": false }] }, { "id": "ev-asuma-morre", "titulo": "Hidan mata Asuma; Shikamaru vence Hidan e Kakashi mata Kakuzu", "ordem": 41, "era": "era-parte-2", "arco": "arco-akatsuki", "participantes": ["asuma-sarutobi", "hidan", "kakuzu", "shikamaru-nara", "kakashi-hatake"], "causas": ["ev-gaara-resgatado"], "muda": [{ "personagem": "asuma-sarutobi", "campo": "vivo", "valor": false }, { "personagem": "kakuzu", "campo": "vivo", "valor": false }] }, { "id": "ev-deidara-morre", "titulo": "Deidara morre explodindo a si mesmo contra Sasuke", "ordem": 42, "era": "era-parte-2", "arco": "arco-akatsuki", "participantes": ["deidara", "sasuke-uchiha"], "causas": ["ev-gaara-resgatado"], "muda": [{ "personagem": "deidara", "campo": "vivo", "valor": false }] }, { "id": "ev-itachi-morre", "titulo": "Itachi morre de doença no meio da luta com Sasuke, que entra na Akatsuki", "ordem": 43, "era": "era-parte-2", "arco": "arco-akatsuki", "participantes": ["itachi-uchiha", "sasuke-uchiha", "obito-uchiha"], "causas": ["ev-deidara-morre"], "muda": [{ "personagem": "itachi-uchiha", "campo": "vivo", "valor": false }, { "personagem": "sasuke-uchiha", "campo": "afiliacao", "valor": "akatsuki" }] }, { "id": "ev-jiraiya-morre", "titulo": "Nagato mata Jiraiya em Amegakure", "ordem": 50, "era": "era-parte-2", "arco": "arco-pain", "lugar": "ame", "participantes": ["jiraiya", "nagato"], "causas": ["ev-itachi-morre"], "muda": [{ "personagem": "jiraiya", "campo": "vivo", "valor": false }] }, { "id": "ev-pain-ataca-konoha", "titulo": "Pain arrasa Konoha; Naruto o vence e o redime; Nagato revive os mortos e morre", "ordem": 51, "era": "era-parte-2", "arco": "arco-pain", "lugar": "konoha", "participantes": ["nagato", "konan", "naruto-uzumaki", "hinata-hyuga", "kakashi-hatake"], "causas": ["ev-jiraiya-morre"], "muda": [{ "personagem": "nagato", "campo": "vivo", "valor": false }] }, { "id": "ev-danzo-morre", "titulo": "Danzō perde para Sasuke e tira a própria vida", "ordem": 52, "era": "era-parte-2", "arco": "arco-pain", "participantes": ["danzo-shimura", "sasuke-uchiha"], "causas": ["ev-pain-ataca-konoha"], "muda": [{ "personagem": "danzo-shimura", "campo": "vivo", "valor": false }] }, { "id": "ev-konan-morre", "titulo": "Obito mata Konan", "ordem": 53, "era": "era-parte-2", "arco": "arco-guerra", "participantes": ["konan", "obito-uchiha"], "causas": ["ev-pain-ataca-konoha"], "muda": [{ "personagem": "konan", "campo": "vivo", "valor": false }] }, { "id": "ev-guerra-declarada", "titulo": "Tobi, fingindo ser Madara, declara a Quarta Grande Guerra Ninja", "ordem": 54, "era": "era-parte-2", "arco": "arco-guerra", "participantes": ["obito-uchiha", "naruto-uzumaki", "killer-bee"], "causas": ["ev-pain-ataca-konoha"] }, { "id": "ev-neji-morre", "titulo": "Neji morre protegendo Naruto e Hinata", "ordem": 55, "era": "era-parte-2", "arco": "arco-guerra", "participantes": ["neji-hyuga", "naruto-uzumaki", "hinata-hyuga"], "causas": ["ev-guerra-declarada"], "muda": [{ "personagem": "neji-hyuga", "campo": "vivo", "valor": false }] }, { "id": "ev-reanimacao-de-kabuto", "titulo": "Kabuto reanima os Hokage e Madara; Itachi se liberta e ajuda a vencê-lo", "ordem": 56, "era": "era-parte-2", "arco": "arco-guerra", "participantes": ["kabuto-yakushi", "sasuke-uchiha", "madara-uchiha", "hashirama-senju", "tobirama-senju", "minato-namikaze", "hiruzen-sarutobi"], "causas": ["ev-guerra-declarada"] }, { "id": "ev-kaguya-selada", "titulo": "Kaguya renasce em Madara; Naruto e Sasuke a selam; Obito morre ajudando e Madara morre depois", "ordem": 57, "era": "era-parte-2", "arco": "arco-guerra", "participantes": ["kaguya-otsutsuki", "madara-uchiha", "obito-uchiha", "naruto-uzumaki", "sasuke-uchiha", "kakashi-hatake", "sakura-haruno", "zetsu-negro"], "causas": ["ev-reanimacao-de-kabuto"], "muda": [{ "personagem": "obito-uchiha", "campo": "vivo", "valor": false }, { "personagem": "madara-uchiha", "campo": "vivo", "valor": false }, { "personagem": "kaguya-otsutsuki", "campo": "papel", "valor": "selada" }] }, { "id": "ev-naruto-vs-sasuke", "titulo": "Naruto e Sasuke lutam no Vale do Fim; Sasuke admite a derrota", "ordem": 58, "era": "era-parte-2", "arco": "arco-guerra", "lugar": "vale-do-fim", "participantes": ["naruto-uzumaki", "sasuke-uchiha"], "causas": ["ev-kaguya-selada"] }, { "id": "ev-iruka", "titulo": "Mizuki engana Naruto para roubar um pergaminho, e Iruka revela que a Nove-Caudas está selada nele", "ordem": 29.5, "era": "era-parte-1", "arco": "arco-time-7", "lugar": "konoha", "participantes": ["naruto-uzumaki", "iruka", "mizuki"], "causas": ["ev-kurama-selada"] }, { "id": "ev-sinos", "titulo": "Kakashi aplica o teste dos sinos e aprova o Time 7 quando Sasuke e Sakura dividem a comida com Naruto", "ordem": 30.2, "era": "era-parte-1", "arco": "arco-time-7", "lugar": "konoha", "participantes": ["kakashi-hatake", "naruto-uzumaki", "sasuke-uchiha", "sakura-haruno"], "causas": ["ev-time-7-formado"] }, { "id": "ev-sharingan-sasuke", "titulo": "Sasuke desperta o Sharingan e recebe um golpe destinado a Naruto, que, furioso, usa o chakra da Nove-Caudas", "ordem": 30.6, "era": "era-parte-1", "arco": "arco-time-7", "lugar": "pais-das-ondas", "participantes": ["sasuke-uchiha", "naruto-uzumaki", "haku"], "causas": ["ev-sinos"] }, { "id": "ev-ponte-naruto", "titulo": "Zabuza mata Gato antes de morrer, o Time 7 enterra Zabuza e Haku, e a ponte ganha o nome de Naruto", "ordem": 31.2, "era": "era-parte-1", "arco": "arco-time-7", "lugar": "pais-das-ondas", "participantes": ["naruto-uzumaki", "gato", "tazuna"], "causas": ["ev-zabuza-e-haku"], "muda": [{ "personagem": "gato", "campo": "vivo", "valor": false }] }, { "id": "ev-primeira-fase", "titulo": "na primeira fase do Exame Chūnin, Ibiki revela que a décima pergunta testa a determinação, e Naruto passa sem responder nada", "ordem": 31.5, "era": "era-parte-1", "arco": "arco-exame-chunin", "lugar": "konoha", "participantes": ["ibiki", "naruto-uzumaki"], "causas": ["ev-ponte-naruto"] }, { "id": "ev-selo-amaldicoado", "titulo": "na Floresta da Morte, Orochimaru disfarçado deixa uma marca em Sasuke", "ordem": 31.7, "era": "era-parte-1", "arco": "arco-exame-chunin", "lugar": "floresta-da-morte", "participantes": ["orochimaru", "sasuke-uchiha", "naruto-uzumaki", "sakura-haruno"], "causas": ["ev-primeira-fase"] }, { "id": "ev-gaara-chuva", "titulo": "Gaara mata uma equipe de genins da Chuva diante do Time 8", "ordem": 31.8, "era": "era-parte-1", "arco": "arco-exame-chunin", "lugar": "floresta-da-morte", "participantes": ["gaara", "hinata-hyuga", "kiba-inuzuka", "shino-aburame"], "causas": ["ev-primeira-fase"] }, { "id": "ev-anime-konohamaru", "titulo": "num episódio só do anime, a turma de Konohamaru faz uma reportagem com entrevistas antes da segunda fase", "ordem": 31.6, "era": "era-parte-1", "participantes": ["konohamaru-sarutobi", "naruto-uzumaki"], "causas": ["ev-primeira-fase"], "cont": "anime" }, { "id": "ev-itachi-konoha", "titulo": "Itachi e Kisame atacam Naruto, o Tsukuyomi derruba Sasuke, e Jiraiya expulsa os dois", "ordem": 32.5, "era": "era-parte-1", "arco": "arco-partida-de-sasuke", "participantes": ["itachi-uchiha", "kisame-hoshigaki", "naruto-uzumaki", "sasuke-uchiha", "jiraiya"], "causas": ["ev-invasao-de-orochimaru"] }, { "id": "ev-rasengan", "titulo": "Naruto vence Kabuto com o Rasengan completo, e Tsunade o protege de Orochimaru", "ordem": 32.8, "era": "era-parte-1", "arco": "arco-exame-chunin", "participantes": ["naruto-uzumaki", "kabuto-yakushi", "tsunade-senju", "orochimaru"], "causas": ["ev-itachi-konoha"] }, { "id": "ev-telhado", "titulo": "Naruto e Sasuke lutam no telhado do hospital até Kakashi separar os dois", "ordem": 33.5, "era": "era-parte-1", "arco": "arco-partida-de-sasuke", "lugar": "konoha", "participantes": ["naruto-uzumaki", "sasuke-uchiha", "kakashi-hatake"], "causas": ["ev-tsunade-hokage"] }, { "id": "ev-quarteto-som", "titulo": "o Quarteto do Som enfraquece Sasuke, que desacorda Sakura e vai embora", "ordem": 33.7, "era": "era-parte-1", "arco": "arco-partida-de-sasuke", "lugar": "konoha", "participantes": ["sasuke-uchiha", "sakura-haruno", "jirobo", "kidomaru", "sakon", "tayuya"], "causas": ["ev-telhado"] }, { "id": "ev-esquadrao-resgate", "titulo": "Shikamaru forma o esquadrão de resgate de Sasuke com Naruto, Neji, Choji e Kiba; Choji toma as três pílulas e vence Jirobo", "ordem": 33.8, "era": "era-parte-1", "arco": "arco-partida-de-sasuke", "participantes": ["shikamaru-nara", "naruto-uzumaki", "neji-hyuga", "choji-akimichi", "kiba-inuzuka", "jirobo"], "causas": ["ev-quarteto-som"] }, { "id": "ev-kimimaro", "titulo": "os irmãos da Areia chegam; Kankuro mata Sakon e Ukon, Temari vence Tayuya, e Gaara enterra Kimimaro, que morre", "ordem": 33.9, "era": "era-parte-1", "arco": "arco-partida-de-sasuke", "participantes": ["gaara", "kankuro", "temari", "kimimaro", "sakon", "tayuya", "rock-lee"], "causas": ["ev-esquadrao-resgate"], "muda": [{ "personagem": "kimimaro", "campo": "vivo", "valor": false }, { "personagem": "sakon", "campo": "vivo", "valor": false }] }, { "id": "ev-sasori-luta", "titulo": "Sakura e Chiyo enfrentam Sasori, neto de Chiyo, e Sakura destrói o Terceiro Kazekage dele", "ordem": 39.8, "era": "era-parte-2", "arco": "arco-akatsuki", "lugar": "suna", "participantes": ["sakura-haruno", "chiyo", "sasori"], "causas": ["ev-sasuke-parte"] }, { "id": "ev-chiyo-morre", "titulo": "Chiyo dá a vida para reviver Gaara", "ordem": 40.5, "era": "era-parte-2", "arco": "arco-akatsuki", "lugar": "suna", "participantes": ["chiyo", "gaara", "naruto-uzumaki"], "causas": ["ev-gaara-resgatado"], "muda": [{ "personagem": "chiyo", "campo": "vivo", "valor": false }] }, { "id": "ev-modo-sabio", "titulo": "em Myoboku, Fukasaku ensina o Modo Sábio a Naruto", "ordem": 50.5, "era": "era-parte-2", "arco": "arco-pain", "lugar": "monte-myoboku", "participantes": ["naruto-uzumaki", "fukasaku"], "causas": ["ev-jiraiya-morre"] }, { "id": "ev-kakashi-cai", "titulo": "Kakashi enfrenta o Caminho Asura de Pain, usa o Kamui para salvar Choji e cai", "ordem": 50.7, "era": "era-parte-2", "arco": "arco-pain", "lugar": "konoha", "participantes": ["kakashi-hatake", "nagato", "choji-akimichi"], "causas": ["ev-modo-sabio"] }, { "id": "ev-hinata-confessa", "titulo": "Hinata declara seu amor a Naruto e é atingida por Pain; Naruto perde o controle, e Minato aparece na mente dele revelando ser seu pai", "ordem": 50.9, "era": "era-parte-2", "arco": "arco-pain", "lugar": "konoha", "participantes": ["hinata-hyuga", "naruto-uzumaki", "nagato"], "causas": ["ev-kakashi-cai"] }, { "id": "ev-lua-cai", "titulo": "dois anos depois da guerra, a lua começa a cair por causa de Toneri", "ordem": 59.2, "era": "era-parte-2", "arco": "arco-epilogo", "participantes": ["toneri", "kakashi-hatake"], "causas": ["ev-naruto-vs-sasuke"], "cont": "anime" }, { "id": "ev-hanabi", "titulo": "Toneri tenta levar Hinata, leva Hanabi no lugar dela, e Kakashi manda Naruto, Hinata, Sakura, Sai e Shikamaru resgatá-la", "ordem": 59.3, "era": "era-parte-2", "arco": "arco-epilogo", "lugar": "konoha", "participantes": ["toneri", "hinata-hyuga", "hanabi", "naruto-uzumaki", "sakura-haruno", "sai", "shikamaru-nara"], "causas": ["ev-lua-cai"], "cont": "anime" }, { "id": "ev-tenseigan", "titulo": "o grupo destrói o Tenseigan, Naruto salva Hinata, e a lua para", "ordem": 59.4, "era": "era-parte-2", "arco": "arco-epilogo", "participantes": ["naruto-uzumaki", "hinata-hyuga", "sakura-haruno", "sai", "shikamaru-nara"], "causas": ["ev-hanabi"], "cont": "anime" }, { "id": "ev-toneri", "titulo": "na lua, Naruto vence Toneri com um soco, poupa a vida dele, e Toneri fica na lua para se redimir", "ordem": 59.5, "era": "era-parte-2", "arco": "arco-epilogo", "participantes": ["naruto-uzumaki", "toneri"], "causas": ["ev-tenseigan"], "cont": "anime" }, { "id": "ev-cachecol", "titulo": "Naruto conta que o cachecol foi presente da mãe; ele e Hinata se declaram, e os créditos mostram o casamento", "ordem": 59.6, "era": "era-parte-2", "arco": "arco-epilogo", "lugar": "konoha", "participantes": ["naruto-uzumaki", "hinata-hyuga"], "causas": ["ev-toneri"], "cont": "anime" }, { "id": "ev-chunin-boruto", "titulo": "Boruto treina com Sasuke e entra no Exame Chūnin com Sarada e Mitsuki, mas é desclassificado por usar engenhocas", "ordem": 69.5, "era": "era-boruto", "arco": "arco-otsutsuki", "lugar": "konoha", "participantes": ["boruto-uzumaki", "sasuke-uchiha", "sarada-uchiha", "mitsuki"], "causas": ["ev-naruto-hokage"] }, { "id": "ev-tento", "titulo": "Boruto vira justiceiro, protege Tento dos bandidos Mujina, e a marca de Momoshiki sela o chakra dele", "ordem": 70.3, "era": "era-boruto", "arco": "arco-otsutsuki", "participantes": ["boruto-uzumaki", "tento"], "causas": ["ev-momoshiki"] }, { "id": "ev-kara-descoberta", "titulo": "Sasuke descobre a Kara, organização que caça quem tem marcas", "ordem": 70.4, "era": "era-boruto", "arco": "arco-otsutsuki", "participantes": ["sasuke-uchiha"], "causas": ["ev-tento"] }, { "id": "ev-mugino", "titulo": "Mugino morre para os outros fugirem, o time de Konohamaru vence Ao, e o selo de Boruto absorve a técnica de Koji", "ordem": 70.5, "era": "era-boruto", "arco": "arco-otsutsuki", "participantes": ["mugino", "konohamaru-sarutobi", "ao", "boruto-uzumaki", "koji"], "causas": ["ev-kara-descoberta"], "muda": [{ "personagem": "mugino", "campo": "vivo", "valor": false }] }, { "id": "ev-delta", "titulo": "Koji e Delta se infiltram na vila; Naruto vence Delta", "ordem": 71.2, "era": "era-boruto", "arco": "arco-kara", "lugar": "konoha", "participantes": ["koji", "delta", "naruto-uzumaki", "kawaki"], "causas": ["ev-kawaki-adotado"] }, { "id": "ev-jigen-sela", "titulo": "Jigen ataca Konoha, sela Naruto num caixão em outra dimensão e fere Sasuke; Isshiki se revela dentro dele", "ordem": 71.4, "era": "era-boruto", "arco": "arco-kara", "lugar": "konoha", "participantes": ["jigen", "naruto-uzumaki", "sasuke-uchiha", "isshiki-otsutsuki"], "causas": ["ev-delta"] }, { "id": "ev-boro", "titulo": "Momoshiki toma o corpo de Boruto e mata Boro; Amado se mostra aliado de Koji", "ordem": 71.6, "era": "era-boruto", "arco": "arco-kara", "participantes": ["boruto-uzumaki", "boro", "amado"], "causas": ["ev-jigen-sela"], "muda": [{ "personagem": "boro", "campo": "vivo", "valor": false }] }, { "id": "ev-baryon", "titulo": "Naruto e Kurama usam o Modo Bárion e se sacrificam para deter Isshiki; Kurama morre", "ordem": 71.9, "era": "era-boruto", "arco": "arco-kara", "lugar": "konoha", "participantes": ["naruto-uzumaki", "kurama", "isshiki-otsutsuki"], "causas": ["ev-boro"] }, { "id": "ev-rinnegan", "titulo": "Momoshiki, no controle de Boruto, destrói o Rinnegan de Sasuke, e Boruto retoma o controle", "ordem": 72.2, "era": "era-boruto", "arco": "arco-kara", "participantes": ["boruto-uzumaki", "sasuke-uchiha"], "causas": ["ev-isshiki-morre"] }, { "id": "ev-code-recruta", "titulo": "Code recruta Eida e Daemon; Eida tem o Senrigan e encanta as pessoas", "ordem": 72.5, "era": "era-boruto", "arco": "arco-onipotencia", "participantes": ["code", "eida", "daemon"], "causas": ["ev-isshiki-morre"] }, { "id": "ev-kawaki-capturado", "titulo": "Kawaki deixa a vila e é capturado por Code; Boruto chega e manifesta o Byakugan de Momoshiki", "ordem": 72.6, "era": "era-boruto", "arco": "arco-onipotencia", "participantes": ["kawaki", "code", "boruto-uzumaki"], "causas": ["ev-code-recruta"] }, { "id": "ev-daemon", "titulo": "Code captura Amado, mas Daemon vence Code, que jura vingança", "ordem": 72.8, "era": "era-boruto", "arco": "arco-onipotencia", "participantes": ["code", "amado", "daemon"], "causas": ["ev-kawaki-capturado"] }, { "id": "ev-eida-deserta", "titulo": "Eida e Daemon passam para Konoha; Amado conta que Delta é clone da filha dele; Code parte a Dez-Caudas em monstros", "ordem": 72.9, "era": "era-boruto", "arco": "arco-onipotencia", "lugar": "konoha", "participantes": ["eida", "daemon", "amado", "delta", "code"], "causas": ["ev-daemon"] }, { "id": "ev-himawari", "titulo": "Jura e Hidari vão atrás de Himawari, que carrega o renascimento de Kurama e usa o Modo Bijū", "ordem": 81.3, "era": "era-two-blue-vortex", "arco": "arco-two-blue-vortex", "lugar": "konoha", "participantes": ["jura", "hidari", "himawari-uzumaki"], "causas": ["ev-clones-da-arvore"] }, { "id": "ev-jura-fere", "titulo": "Jura fere Boruto gravemente; Boruto lembra do treino com Koji e do Jippō, e Gaara é atacado no País do Vento", "ordem": 81.5, "era": "era-two-blue-vortex", "arco": "arco-two-blue-vortex", "participantes": ["jura", "boruto-uzumaki", "gaara"], "causas": ["ev-himawari"] }, { "id": "ev-matsuri", "titulo": "Konohamaru e os ninjas da Areia enfrentam os clones Ryu e Matsuri, e Konohamaru precisa trair Matsuri", "ordem": 81.7, "era": "era-two-blue-vortex", "arco": "arco-two-blue-vortex", "lugar": "suna", "participantes": ["konohamaru-sarutobi", "ryu", "matsuri"], "causas": ["ev-jura-fere"] }, { "id": "ev-ohirume", "titulo": "Sarada desperta o Mangekyō Sharingan e cria Ōhirume; Boruto e Kawaki se unem contra Jura até Delta tirar os dois de lá", "ordem": 81.9, "era": "era-two-blue-vortex", "arco": "arco-two-blue-vortex", "participantes": ["sarada-uchiha", "boruto-uzumaki", "kawaki", "jura", "delta"], "causas": ["ev-matsuri"] }, { "id": "ev-naruto-hokage", "titulo": "Kakashi vira o Sexto Hokage; Naruto casa com Hinata e vira o Sétimo", "ordem": 60, "era": "era-parte-2", "arco": "arco-epilogo", "lugar": "konoha", "participantes": ["kakashi-hatake", "naruto-uzumaki", "hinata-hyuga"], "causas": ["ev-naruto-vs-sasuke"] }, { "id": "ev-momoshiki", "titulo": "Momoshiki e Kinshiki sequestram Naruto para reviver a Árvore Divina; Boruto e Sasuke o salvam; Momoshiki marca Boruto", "ordem": 70, "era": "era-boruto", "arco": "arco-otsutsuki", "participantes": ["momoshiki-otsutsuki", "kinshiki-otsutsuki", "naruto-uzumaki", "boruto-uzumaki", "sasuke-uchiha"], "causas": ["ev-naruto-hokage"], "muda": [{ "personagem": "momoshiki-otsutsuki", "campo": "vivo", "valor": false }, { "personagem": "kinshiki-otsutsuki", "campo": "vivo", "valor": false }, { "personagem": "boruto-uzumaki", "campo": "poder", "valor": "Karma" }] }, { "id": "ev-kawaki-adotado", "titulo": "Kara caça os portadores de Karma; Naruto adota Kawaki", "ordem": 71, "era": "era-boruto", "arco": "arco-kara", "participantes": ["kawaki", "naruto-uzumaki", "boruto-uzumaki", "jigen"], "causas": ["ev-momoshiki"] }, { "id": "ev-isshiki-morre", "titulo": "Isshiki, no corpo de Jigen, luta contra Naruto e morre", "ordem": 72, "era": "era-boruto", "arco": "arco-kara", "participantes": ["isshiki-otsutsuki", "jigen", "naruto-uzumaki", "sasuke-uchiha", "kawaki"], "causas": ["ev-kawaki-adotado"], "muda": [{ "personagem": "isshiki-otsutsuki", "campo": "vivo", "valor": false }, { "personagem": "jigen", "campo": "vivo", "valor": false }] }, { "id": "ev-onipotencia", "titulo": "Kawaki some com Naruto e Hinata; a Onipotência de Eida troca as memórias e Boruto vira o culpado", "ordem": 73, "era": "era-boruto", "arco": "arco-onipotencia", "participantes": ["kawaki", "eida", "boruto-uzumaki", "sarada-uchiha", "naruto-uzumaki", "hinata-hyuga"], "causas": ["ev-isshiki-morre"], "muda": [{ "personagem": "boruto-uzumaki", "campo": "afiliacao", "valor": "konoha-org", "sai": true }] }, { "id": "ev-code-ataca", "titulo": "três anos depois, Code ataca Konoha e prende Sasuke numa árvore; Boruto ganha Kashin Koji como mestre", "ordem": 80, "era": "era-two-blue-vortex", "arco": "arco-two-blue-vortex", "participantes": ["code", "boruto-uzumaki", "sasuke-uchiha"], "causas": ["ev-onipotencia"] }, { "id": "ev-clones-da-arvore", "titulo": "Jura e Hidari, clones da Árvore Divina, chegam procurando Naruto", "ordem": 81, "era": "era-two-blue-vortex", "arco": "arco-two-blue-vortex", "participantes": ["boruto-uzumaki", "sarada-uchiha", "shikamaru-nara"], "causas": ["ev-code-ataca"] }] }, "personagens": { "personagens": [{ "id": "naruto-uzumaki", "nome": "Naruto Uzumaki", "papel": "protagonista", "genero": "m", "origem": "konoha" }, { "id": "sasuke-uchiha", "nome": "Sasuke Uchiha", "papel": "rival", "genero": "m", "origem": "konoha" }, { "id": "sakura-haruno", "nome": "Sakura Haruno", "papel": "aliada", "genero": "f" }, { "id": "kakashi-hatake", "nome": "Kakashi Hatake", "papel": "mentor", "genero": "m" }, { "id": "sai", "nome": "Sai", "papel": "aliado", "genero": "m" }, { "id": "hinata-hyuga", "nome": "Hinata Hyūga", "papel": "aliada", "genero": "f" }, { "id": "kiba-inuzuka", "nome": "Kiba Inuzuka", "papel": "aliado", "genero": "m" }, { "id": "shino-aburame", "nome": "Shino Aburame", "papel": "aliado", "genero": "m" }, { "id": "asuma-sarutobi", "nome": "Asuma Sarutobi", "papel": "mentor", "genero": "m" }, { "id": "shikamaru-nara", "nome": "Shikamaru Nara", "papel": "aliado", "genero": "m" }, { "id": "choji-akimichi", "nome": "Chōji Akimichi", "papel": "aliado", "genero": "m" }, { "id": "rock-lee", "nome": "Rock Lee", "papel": "aliado", "genero": "m" }, { "id": "neji-hyuga", "nome": "Neji Hyūga", "papel": "aliado", "genero": "m" }, { "id": "gaara", "nome": "Gaara", "papel": "aliado", "genero": "m", "origem": "suna" }, { "id": "kankuro", "nome": "Kankurō", "papel": "aliado", "genero": "m" }, { "id": "temari", "nome": "Temari", "papel": "aliada", "genero": "f" }, { "id": "boruto-uzumaki", "nome": "Boruto Uzumaki", "papel": "protagonista", "genero": "m" }, { "id": "sarada-uchiha", "nome": "Sarada Uchiha", "papel": "aliada", "genero": "f" }, { "id": "mitsuki", "nome": "Mitsuki", "papel": "aliado", "genero": "m" }, { "id": "konohamaru-sarutobi", "nome": "Konohamaru Sarutobi", "papel": "mentor", "genero": "m" }, { "id": "kawaki", "nome": "Kawaki", "papel": "rival", "genero": "m" }, { "id": "zabuza-momochi", "nome": "Zabuza Momochi", "papel": "antagonista", "genero": "m", "origem": "kiri" }, { "id": "haku", "nome": "Haku", "papel": "antagonista", "genero": "m" }, { "id": "orochimaru", "nome": "Orochimaru", "papel": "vilão", "genero": "m" }, { "id": "kabuto-yakushi", "nome": "Kabuto Yakushi", "papel": "vilão", "genero": "m" }, { "id": "obito-uchiha", "nome": "Obito Uchiha (Tobi)", "papel": "vilão", "genero": "m" }, { "id": "zetsu-negro", "nome": "Zetsu Negro", "papel": "vilão", "genero": "m" }, { "id": "kisame-hoshigaki", "nome": "Kisame Hoshigaki", "papel": "vilão", "genero": "m" }, { "id": "konan", "nome": "Konan", "papel": "vilã", "genero": "f" }, { "id": "nagato", "nome": "Nagato (Pain)", "papel": "vilão", "genero": "m" }, { "id": "itachi-uchiha", "nome": "Itachi Uchiha", "papel": "antagonista", "genero": "m" }, { "id": "deidara", "nome": "Deidara", "papel": "vilão", "genero": "m" }, { "id": "sasori", "nome": "Sasori", "papel": "vilão", "genero": "m" }, { "id": "hidan", "nome": "Hidan", "papel": "vilão", "genero": "m" }, { "id": "kakuzu", "nome": "Kakuzu", "papel": "vilão", "genero": "m" }, { "id": "hiruzen-sarutobi", "nome": "Hiruzen Sarutobi", "papel": "Hokage", "genero": "m" }, { "id": "minato-namikaze", "nome": "Minato Namikaze", "papel": "Hokage", "genero": "m" }, { "id": "kushina-uzumaki", "nome": "Kushina Uzumaki", "papel": "família", "genero": "f" }, { "id": "tsunade-senju", "nome": "Tsunade Senju", "papel": "Hokage", "genero": "f" }, { "id": "hashirama-senju", "nome": "Hashirama Senju", "papel": "Hokage", "genero": "m" }, { "id": "tobirama-senju", "nome": "Tobirama Senju", "papel": "Hokage", "genero": "m" }, { "id": "danzo-shimura", "nome": "Danzō Shimura", "papel": "antagonista", "genero": "m" }, { "id": "jiraiya", "nome": "Jiraiya", "papel": "mentor", "genero": "m" }, { "id": "madara-uchiha", "nome": "Madara Uchiha", "papel": "vilão", "genero": "m" }, { "id": "kaguya-otsutsuki", "nome": "Kaguya Ōtsutsuki", "papel": "vilã", "genero": "f" }, { "id": "hagoromo-otsutsuki", "nome": "Hagoromo Ōtsutsuki (Sábio dos Seis Caminhos)", "papel": "sábio", "genero": "m" }, { "id": "momoshiki-otsutsuki", "nome": "Momoshiki Ōtsutsuki", "papel": "vilão", "genero": "m" }, { "id": "kinshiki-otsutsuki", "nome": "Kinshiki Ōtsutsuki", "papel": "vilão", "genero": "m" }, { "id": "isshiki-otsutsuki", "nome": "Isshiki Ōtsutsuki", "papel": "vilão", "genero": "m" }, { "id": "jigen", "nome": "Jigen", "papel": "vilão", "genero": "m" }, { "id": "code", "nome": "Code", "papel": "vilão", "genero": "m" }, { "id": "amado", "nome": "Amado", "papel": "cientista", "genero": "m" }, { "id": "eida", "nome": "Eida", "papel": "neutra", "genero": "f" }, { "id": "kurama", "nome": "Kurama (Nove Caudas)", "papel": "besta", "genero": "m" }, { "id": "killer-bee", "nome": "Killer Bee", "papel": "aliado", "genero": "m" }, { "id": "himawari-uzumaki", "nome": "Himawari Uzumaki", "papel": "família", "genero": "f" }, { "id": "iruka", "nome": "Iruka Umino", "papel": "mentor", "genero": "m" }, { "id": "mizuki", "nome": "Mizuki", "papel": "vilão", "genero": "m" }, { "id": "gato", "nome": "Gato", "papel": "vilão", "genero": "m" }, { "id": "tazuna", "nome": "Tazuna", "papel": "neutro", "genero": "m" }, { "id": "ibiki", "nome": "Ibiki Morino", "papel": "examinador", "genero": "m" }, { "id": "jirobo", "nome": "Jirobo", "papel": "vilão", "genero": "m" }, { "id": "kidomaru", "nome": "Kidomaru", "papel": "vilão", "genero": "m" }, { "id": "sakon", "nome": "Sakon e Ukon", "papel": "vilão", "genero": "m" }, { "id": "tayuya", "nome": "Tayuya", "papel": "vilã", "genero": "f" }, { "id": "kimimaro", "nome": "Kimimaro", "papel": "vilão", "genero": "m" }, { "id": "chiyo", "nome": "Chiyo", "papel": "aliada", "genero": "f" }, { "id": "fukasaku", "nome": "Fukasaku", "papel": "mentor", "genero": "m" }, { "id": "toneri", "nome": "Toneri Ōtsutsuki", "papel": "vilão", "genero": "m" }, { "id": "hanabi", "nome": "Hanabi Hyūga", "papel": "família", "genero": "f" }, { "id": "tento", "nome": "Tento", "papel": "neutro", "genero": "m" }, { "id": "mugino", "nome": "Mugino", "papel": "aliado", "genero": "m" }, { "id": "ao", "nome": "Ao", "papel": "vilão", "genero": "m" }, { "id": "koji", "nome": "Koji Kashin", "papel": "neutro", "genero": "m" }, { "id": "delta", "nome": "Delta", "papel": "vilã", "genero": "f" }, { "id": "boro", "nome": "Boro", "papel": "vilão", "genero": "m" }, { "id": "daemon", "nome": "Daemon", "papel": "neutro", "genero": "m" }, { "id": "jura", "nome": "Jura", "papel": "vilão", "genero": "m" }, { "id": "hidari", "nome": "Hidari", "papel": "vilão", "genero": "m" }, { "id": "ryu", "nome": "Ryu", "papel": "vilão", "genero": "m" }, { "id": "matsuri", "nome": "Matsuri", "papel": "vilã", "genero": "f" }] }, "lugares": { "lugares": [{ "id": "floresta-da-morte", "nome": "Floresta da Morte" }, { "id": "monte-myoboku", "nome": "Monte Myōboku" }, { "id": "pais-do-fogo", "nome": "País do Fogo" }, { "id": "konoha", "nome": "Konohagakure (Vila da Folha)", "dentro": "pais-do-fogo" }, { "id": "suna", "nome": "Sunagakure (Vila da Areia)" }, { "id": "kiri", "nome": "Kirigakure (Vila da Névoa)" }, { "id": "kumo", "nome": "Kumogakure (Vila da Nuvem)" }, { "id": "iwa", "nome": "Iwagakure (Vila da Pedra)" }, { "id": "ame", "nome": "Amegakure (Vila da Chuva)" }, { "id": "oto", "nome": "Otogakure (Vila do Som)" }, { "id": "vale-do-fim", "nome": "Vale do Fim" }, { "id": "pais-das-ondas", "nome": "País das Ondas" }] }, "organizacoes": { "organizacoes": [{ "id": "konoha-org", "nome": "Konoha (ninjas da Folha)" }, { "id": "time-7", "nome": "Time 7" }, { "id": "akatsuki", "nome": "Akatsuki" }, { "id": "sunagakure-org", "nome": "Sunagakure" }, { "id": "kumogakure-org", "nome": "Kumogakure" }, { "id": "kirigakure-org", "nome": "Kirigakure" }, { "id": "iwagakure-org", "nome": "Iwagakure" }, { "id": "otogakure-org", "nome": "Otogakure" }, { "id": "cla-uchiha", "nome": "clã Uchiha" }, { "id": "cla-hyuga", "nome": "clã Hyūga" }, { "id": "raiz", "nome": "Raiz (Fundação)" }, { "id": "kara", "nome": "Kara" }, { "id": "cla-otsutsuki", "nome": "clã Ōtsutsuki" }, { "id": "sannin", "nome": "os três Sannin" }, { "id": "time-konohamaru", "nome": "Time Konohamaru" }] }, "sistemas": { "sistemas": [{ "id": "chakra", "nome": "chakra", "regras": ["ninjutsu, genjutsu e taijutsu", "naturezas: fogo, vento, relâmpago, terra e água; combinações como madeira e lava", "kekkei genkai passam pelo sangue (Sharingan, Byakugan, Rinnegan)", "modo sábio usa a energia da natureza", "as Oito Portas soltam a força do corpo a um custo enorme", "o Selo de Reanimação traz mortos de volta como servos"], "limites": ["chakra se esgota", "técnicas proibidas cobram vida"] }] }, "regras": { "regras": [{ "id": "sobrenatural", "resposta": "sim: jutsus movidos a chakra; olhos especiais como o Sharingan dão poderes" }, { "id": "fonte-do-poder", "resposta": "o chakra, uma energia; as bestas com caudas guardam enormes quantidades dele" }, { "id": "aquisicao", "resposta": "treino (Naruto com Jiraiya) e subida de patente pelos exames chūnin; o Sharingan vem de herança" }, { "id": "custo", "resposta": "a fonte não dá um custo geral; vários personagens dão a vida para selar ou proteger (Minato, o Terceiro Hokage, Obito)" }, { "id": "limites", "resposta": "as técnicas pedem selos de mão complexos; tirar a besta com caudas mata o hospedeiro" }, { "id": "quem-pode", "resposta": "ninjas; os hospedeiros das bestas com caudas são os jinchūriki" }, { "id": "heranca", "resposta": "sim: o Sharingan pertence ao clã Uchiha, e a herança genética de Sasuke é o motivo de Orochimaru querê-lo; a rivalidade de Indra e Ashura se repete nos reencarnados" }, { "id": "tecnologia", "resposta": "época indefinida com alguns elementos modernos, como lojas de conveniência; armas de projétil e veículos ficam de fora" }, { "id": "morte", "resposta": "as mortes costumam ser definitivas, mas há ninjas reanimados nas forças da Akatsuki" }, { "id": "tempo-e-dimensoes", "resposta": "a fonte não descreve viagem no tempo; o clã Ōtsutsuki vem de fora e é ligado à lua" }, { "id": "divindades", "resposta": "a fonte não fala em deuses; técnicas levam nomes de divindades xintoístas, e Kaguya Ōtsutsuki é uma princesa antiga que tenta dominar a humanidade" }, { "id": "especies", "resposta": "o clã Ōtsutsuki, praticamente alienígena; as bestas com caudas" }] }, "entradas": { "entradas": [{ "id": "irmao-de-naruto", "nome": "renascer em Konoha na noite do ataque da Kurama", "modos": ["reencarnacao", "insercao"], "quando": "ev-kurama-selada" }, { "id": "corpo-de-shisui-ou-itachi", "nome": "acordar no corpo de Itachi antes do massacre", "modos": ["transmigracao"], "quando": "ev-massacre-uchiha", "corpo": "itachi-uchiha" }, { "id": "quarto-membro-do-time-7", "nome": "entrar como quarto aluno do Time 7", "modos": ["insercao", "invocacao"], "quando": "ev-time-7-formado" }, { "id": "antes-de-pain", "nome": "voltar para antes da morte de Jiraiya", "modos": ["regressao"], "quando": "ev-jiraiya-morre" }] } };
+  var U_NARUTO = { "franquia": { "id": "naruto", "nome": "Naruto e Boruto", "continuidades": [{ "id": "manga", "nome": "mangá (Naruto, Boruto e Two Blue Vortex)", "canonicidade": "principal" }, { "id": "anime", "nome": "anime (adaptação com episódios originais) e filmes", "canonicidade": "secundaria" }, { "id": "outros", "nome": "spin-off, livros e jogos", "canonicidade": "secundaria", "semDivergenciaRegistrada": { "fonte": "wp-naruto", "nota": "a fonte só os lista" } }] }, "cosmologia": { "eras": [{ "id": "era-kaguya", "nome": "Kaguya e a Árvore Divina", "ancora": "antes-da-obra", "ordem": 1 }, { "id": "era-indra-ashura", "nome": "Indra, Ashura e as reencarnações", "ancora": "antes-da-obra", "ordem": 2 }, { "id": "era-fundacao", "nome": "Fundação de Konoha e as guerras ninja", "ancora": "antes-da-obra", "ordem": 3 }, { "id": "era-parte-1", "nome": "Parte I", "ancora": "obra", "ordem": 4 }, { "id": "era-parte-2", "nome": "Parte II (Shippuden)", "ancora": "obra", "ordem": 5 }, { "id": "era-boruto", "nome": "Era de Boruto", "ancora": "depois-da-obra", "ordem": 6 }, { "id": "era-two-blue-vortex", "nome": "Two Blue Vortex", "ancora": "depois-da-obra", "ordem": 7 }] }, "arcos": { "arcos": [{ "id": "arco-time-7", "nome": "Formação do Time 7", "ordem": 1 }, { "id": "arco-exame-chunin", "nome": "Exame Chūnin e invasão de Orochimaru", "ordem": 2 }, { "id": "arco-partida-de-sasuke", "nome": "Partida de Sasuke", "ordem": 3 }, { "id": "arco-akatsuki", "nome": "Akatsuki e a morte de Itachi", "ordem": 4 }, { "id": "arco-pain", "nome": "Ataque de Pain", "ordem": 5 }, { "id": "arco-guerra", "nome": "Quarta Grande Guerra Ninja", "ordem": 6 }, { "id": "arco-epilogo", "nome": "Epílogo", "ordem": 7 }, { "id": "arco-otsutsuki", "nome": "Boruto: Ōtsutsuki", "ordem": 8 }, { "id": "arco-kara", "nome": "Boruto: Kara", "ordem": 9 }, { "id": "arco-onipotencia", "nome": "Boruto: Onipotência", "ordem": 10 }, { "id": "arco-two-blue-vortex", "nome": "Two Blue Vortex", "ordem": 11 }] }, "eventos": { "eventos": [{ "id": "ev-kaguya-chega", "titulo": "Kaguya chega com a Árvore Divina e come o fruto do chakra", "ordem": 1, "era": "era-kaguya", "participantes": ["kaguya-otsutsuki"] }, { "id": "ev-hagoromo-sela", "titulo": "Hagoromo vira o primeiro jinchūriki, sela o Dez Caudas e funda o ninshu", "ordem": 2, "era": "era-kaguya", "participantes": ["hagoromo-otsutsuki", "kaguya-otsutsuki"], "causas": ["ev-kaguya-chega"] }, { "id": "ev-fundacao-de-konoha", "titulo": "Hashirama e Madara fundam Konoha", "ordem": 10, "era": "era-fundacao", "lugar": "konoha", "participantes": ["hashirama-senju", "madara-uchiha"], "causas": ["ev-hagoromo-sela"] }, { "id": "ev-madara-derrotado", "titulo": "Hashirama vence Madara no Vale do Fim; Madara sobrevive em segredo", "ordem": 11, "era": "era-fundacao", "lugar": "vale-do-fim", "participantes": ["hashirama-senju", "madara-uchiha"], "causas": ["ev-fundacao-de-konoha"] }, { "id": "ev-hashirama-morre", "titulo": "Hashirama, o Primeiro Hokage, morre", "ordem": 11.5, "era": "era-fundacao", "participantes": ["hashirama-senju"], "causas": ["ev-madara-derrotado"], "muda": [{ "personagem": "hashirama-senju", "campo": "vivo", "valor": false }] }, { "id": "ev-tobirama-morre", "titulo": "Tobirama morre se sacrificando", "ordem": 12, "era": "era-fundacao", "participantes": ["tobirama-senju"], "causas": ["ev-hashirama-morre"], "muda": [{ "personagem": "tobirama-senju", "campo": "vivo", "valor": false }] }, { "id": "ev-kurama-selada", "titulo": "Minato e Kushina selam Kurama em Naruto recém-nascido e morrem", "ordem": 20, "era": "era-fundacao", "lugar": "konoha", "participantes": ["minato-namikaze", "kushina-uzumaki", "naruto-uzumaki", "kurama"], "muda": [{ "personagem": "minato-namikaze", "campo": "vivo", "valor": false }, { "personagem": "kushina-uzumaki", "campo": "vivo", "valor": false }] }, { "id": "ev-massacre-uchiha", "titulo": "Itachi massacra o clã Uchiha e poupa Sasuke", "ordem": 21, "era": "era-fundacao", "lugar": "konoha", "participantes": ["itachi-uchiha", "sasuke-uchiha"], "causas": ["ev-kurama-selada"] }, { "id": "ev-time-7-formado", "titulo": "Naruto entra no Time 7 com Sasuke e Sakura, sob Kakashi", "ordem": 30, "era": "era-parte-1", "arco": "arco-time-7", "lugar": "konoha", "participantes": ["naruto-uzumaki", "sasuke-uchiha", "sakura-haruno", "kakashi-hatake"], "causas": ["ev-kurama-selada"] }, { "id": "ev-zabuza-e-haku", "titulo": "no País das Ondas, o Time 7 enfrenta Zabuza e Haku, que morrem", "ordem": 31, "era": "era-parte-1", "arco": "arco-time-7", "lugar": "pais-das-ondas", "participantes": ["zabuza-momochi", "haku", "naruto-uzumaki", "sasuke-uchiha", "kakashi-hatake"], "causas": ["ev-time-7-formado"], "muda": [{ "personagem": "zabuza-momochi", "campo": "vivo", "valor": false }, { "personagem": "haku", "campo": "vivo", "valor": false }] }, { "id": "ev-invasao-de-orochimaru", "titulo": "Orochimaru invade Konoha no Exame Chūnin; o Terceiro Hokage se sacrifica para detê-lo", "ordem": 32, "era": "era-parte-1", "arco": "arco-exame-chunin", "lugar": "konoha", "participantes": ["orochimaru", "hiruzen-sarutobi", "gaara", "naruto-uzumaki"], "causas": ["ev-time-7-formado"], "muda": [{ "personagem": "hiruzen-sarutobi", "campo": "vivo", "valor": false }] }, { "id": "ev-tsunade-hokage", "titulo": "Tsunade vira a Quinta Hokage", "ordem": 33, "era": "era-parte-1", "arco": "arco-exame-chunin", "participantes": ["tsunade-senju", "jiraiya", "naruto-uzumaki"], "causas": ["ev-invasao-de-orochimaru"] }, { "id": "ev-sasuke-parte", "titulo": "Sasuke parte para buscar poder com Orochimaru; Naruto vai treinar com Jiraiya", "ordem": 34, "era": "era-parte-1", "arco": "arco-partida-de-sasuke", "lugar": "vale-do-fim", "participantes": ["sasuke-uchiha", "naruto-uzumaki", "jiraiya", "orochimaru"], "causas": ["ev-invasao-de-orochimaru"], "muda": [{ "personagem": "sasuke-uchiha", "campo": "afiliacao", "valor": "konoha-org", "sai": true }, { "personagem": "sasuke-uchiha", "campo": "afiliacao", "valor": "otogakure-org" }] }, { "id": "ev-gaara-resgatado", "titulo": "a Akatsuki captura Gaara; ele morre e é revivido por Chiyo", "ordem": 40, "era": "era-parte-2", "arco": "arco-akatsuki", "lugar": "suna", "participantes": ["gaara", "deidara", "sasori", "naruto-uzumaki", "kakashi-hatake", "sakura-haruno"], "causas": ["ev-sasuke-parte"], "muda": [{ "personagem": "sasori", "campo": "vivo", "valor": false }] }, { "id": "ev-asuma-morre", "titulo": "Hidan mata Asuma; Shikamaru vence Hidan e Kakashi mata Kakuzu", "ordem": 41, "era": "era-parte-2", "arco": "arco-akatsuki", "participantes": ["asuma-sarutobi", "hidan", "kakuzu", "shikamaru-nara", "kakashi-hatake"], "causas": ["ev-gaara-resgatado"], "muda": [{ "personagem": "asuma-sarutobi", "campo": "vivo", "valor": false }, { "personagem": "kakuzu", "campo": "vivo", "valor": false }] }, { "id": "ev-deidara-morre", "titulo": "Deidara morre explodindo a si mesmo contra Sasuke", "ordem": 42, "era": "era-parte-2", "arco": "arco-akatsuki", "participantes": ["deidara", "sasuke-uchiha"], "causas": ["ev-gaara-resgatado"], "muda": [{ "personagem": "deidara", "campo": "vivo", "valor": false }] }, { "id": "ev-itachi-morre", "titulo": "Itachi morre de doença no meio da luta com Sasuke, que entra na Akatsuki", "ordem": 43, "era": "era-parte-2", "arco": "arco-akatsuki", "participantes": ["itachi-uchiha", "sasuke-uchiha", "obito-uchiha"], "causas": ["ev-deidara-morre"], "muda": [{ "personagem": "itachi-uchiha", "campo": "vivo", "valor": false }, { "personagem": "sasuke-uchiha", "campo": "afiliacao", "valor": "akatsuki" }] }, { "id": "ev-jiraiya-morre", "titulo": "Nagato mata Jiraiya em Amegakure", "ordem": 50, "era": "era-parte-2", "arco": "arco-pain", "lugar": "ame", "participantes": ["jiraiya", "nagato"], "causas": ["ev-itachi-morre"], "muda": [{ "personagem": "jiraiya", "campo": "vivo", "valor": false }] }, { "id": "ev-pain-ataca-konoha", "titulo": "Pain arrasa Konoha; Naruto o vence e o redime; Nagato revive os mortos e morre", "ordem": 51, "era": "era-parte-2", "arco": "arco-pain", "lugar": "konoha", "participantes": ["nagato", "konan", "naruto-uzumaki", "hinata-hyuga", "kakashi-hatake"], "causas": ["ev-jiraiya-morre"], "muda": [{ "personagem": "nagato", "campo": "vivo", "valor": false }] }, { "id": "ev-danzo-morre", "titulo": "Danzō perde para Sasuke e tira a própria vida", "ordem": 52, "era": "era-parte-2", "arco": "arco-pain", "participantes": ["danzo-shimura", "sasuke-uchiha"], "causas": ["ev-pain-ataca-konoha"], "muda": [{ "personagem": "danzo-shimura", "campo": "vivo", "valor": false }] }, { "id": "ev-konan-morre", "titulo": "Obito mata Konan", "ordem": 53, "era": "era-parte-2", "arco": "arco-guerra", "participantes": ["konan", "obito-uchiha"], "causas": ["ev-pain-ataca-konoha"], "muda": [{ "personagem": "konan", "campo": "vivo", "valor": false }] }, { "id": "ev-guerra-declarada", "titulo": "Tobi, fingindo ser Madara, declara a Quarta Grande Guerra Ninja", "ordem": 54, "era": "era-parte-2", "arco": "arco-guerra", "participantes": ["obito-uchiha", "naruto-uzumaki", "killer-bee"], "causas": ["ev-pain-ataca-konoha"] }, { "id": "ev-neji-morre", "titulo": "Neji morre protegendo Naruto e Hinata", "ordem": 55, "era": "era-parte-2", "arco": "arco-guerra", "participantes": ["neji-hyuga", "naruto-uzumaki", "hinata-hyuga"], "causas": ["ev-guerra-declarada"], "muda": [{ "personagem": "neji-hyuga", "campo": "vivo", "valor": false }] }, { "id": "ev-reanimacao-de-kabuto", "titulo": "Kabuto reanima os Hokage e Madara; Itachi se liberta e ajuda a vencê-lo", "ordem": 56, "era": "era-parte-2", "arco": "arco-guerra", "participantes": ["kabuto-yakushi", "sasuke-uchiha", "madara-uchiha", "hashirama-senju", "tobirama-senju", "minato-namikaze", "hiruzen-sarutobi"], "causas": ["ev-guerra-declarada"] }, { "id": "ev-kaguya-selada", "titulo": "Kaguya renasce em Madara; Naruto e Sasuke a selam; Obito morre ajudando e Madara morre depois", "ordem": 57, "era": "era-parte-2", "arco": "arco-guerra", "participantes": ["kaguya-otsutsuki", "madara-uchiha", "obito-uchiha", "naruto-uzumaki", "sasuke-uchiha", "kakashi-hatake", "sakura-haruno", "zetsu-negro"], "causas": ["ev-reanimacao-de-kabuto"], "muda": [{ "personagem": "obito-uchiha", "campo": "vivo", "valor": false }, { "personagem": "madara-uchiha", "campo": "vivo", "valor": false }, { "personagem": "kaguya-otsutsuki", "campo": "papel", "valor": "selada" }] }, { "id": "ev-naruto-vs-sasuke", "titulo": "Naruto e Sasuke lutam no Vale do Fim; Sasuke admite a derrota", "ordem": 58, "era": "era-parte-2", "arco": "arco-guerra", "lugar": "vale-do-fim", "participantes": ["naruto-uzumaki", "sasuke-uchiha"], "causas": ["ev-kaguya-selada"] }, { "id": "ev-iruka", "titulo": "Mizuki engana Naruto para roubar um pergaminho, e Iruka revela que a Nove-Caudas está selada nele", "ordem": 29.5, "era": "era-parte-1", "arco": "arco-time-7", "lugar": "konoha", "participantes": ["naruto-uzumaki", "iruka", "mizuki"], "causas": ["ev-kurama-selada"] }, { "id": "ev-sinos", "titulo": "Kakashi aplica o teste dos sinos e aprova o Time 7 quando Sasuke e Sakura dividem a comida com Naruto", "ordem": 30.2, "era": "era-parte-1", "arco": "arco-time-7", "lugar": "konoha", "participantes": ["kakashi-hatake", "naruto-uzumaki", "sasuke-uchiha", "sakura-haruno"], "causas": ["ev-time-7-formado"] }, { "id": "ev-sharingan-sasuke", "titulo": "Sasuke desperta o Sharingan e recebe um golpe destinado a Naruto, que, furioso, usa o chakra da Nove-Caudas", "ordem": 30.6, "era": "era-parte-1", "arco": "arco-time-7", "lugar": "pais-das-ondas", "participantes": ["sasuke-uchiha", "naruto-uzumaki", "haku"], "causas": ["ev-sinos"] }, { "id": "ev-ponte-naruto", "titulo": "Zabuza mata Gato antes de morrer, o Time 7 enterra Zabuza e Haku, e a ponte ganha o nome de Naruto", "ordem": 31.2, "era": "era-parte-1", "arco": "arco-time-7", "lugar": "pais-das-ondas", "participantes": ["naruto-uzumaki", "gato", "tazuna"], "causas": ["ev-zabuza-e-haku"], "muda": [{ "personagem": "gato", "campo": "vivo", "valor": false }] }, { "id": "ev-primeira-fase", "titulo": "na primeira fase do Exame Chūnin, Ibiki revela que a décima pergunta testa a determinação, e Naruto passa sem responder nada", "ordem": 31.5, "era": "era-parte-1", "arco": "arco-exame-chunin", "lugar": "konoha", "participantes": ["ibiki", "naruto-uzumaki"], "causas": ["ev-ponte-naruto"] }, { "id": "ev-selo-amaldicoado", "titulo": "na Floresta da Morte, Orochimaru disfarçado deixa uma marca em Sasuke", "ordem": 31.7, "era": "era-parte-1", "arco": "arco-exame-chunin", "lugar": "floresta-da-morte", "participantes": ["orochimaru", "sasuke-uchiha", "naruto-uzumaki", "sakura-haruno"], "causas": ["ev-primeira-fase"] }, { "id": "ev-gaara-chuva", "titulo": "Gaara mata uma equipe de genins da Chuva diante do Time 8", "ordem": 31.8, "era": "era-parte-1", "arco": "arco-exame-chunin", "lugar": "floresta-da-morte", "participantes": ["gaara", "hinata-hyuga", "kiba-inuzuka", "shino-aburame"], "causas": ["ev-primeira-fase"] }, { "id": "ev-anime-konohamaru", "titulo": "num episódio só do anime, a turma de Konohamaru faz uma reportagem com entrevistas antes da segunda fase", "ordem": 31.6, "era": "era-parte-1", "participantes": ["konohamaru-sarutobi", "naruto-uzumaki"], "causas": ["ev-primeira-fase"], "cont": "anime" }, { "id": "ev-itachi-konoha", "titulo": "Itachi e Kisame atacam Naruto, o Tsukuyomi derruba Sasuke, e Jiraiya expulsa os dois", "ordem": 32.5, "era": "era-parte-1", "arco": "arco-partida-de-sasuke", "participantes": ["itachi-uchiha", "kisame-hoshigaki", "naruto-uzumaki", "sasuke-uchiha", "jiraiya"], "causas": ["ev-invasao-de-orochimaru"] }, { "id": "ev-rasengan", "titulo": "Naruto vence Kabuto com o Rasengan completo, e Tsunade o protege de Orochimaru", "ordem": 32.8, "era": "era-parte-1", "arco": "arco-exame-chunin", "participantes": ["naruto-uzumaki", "kabuto-yakushi", "tsunade-senju", "orochimaru"], "causas": ["ev-itachi-konoha"] }, { "id": "ev-telhado", "titulo": "Naruto e Sasuke lutam no telhado do hospital até Kakashi separar os dois", "ordem": 33.5, "era": "era-parte-1", "arco": "arco-partida-de-sasuke", "lugar": "konoha", "participantes": ["naruto-uzumaki", "sasuke-uchiha", "kakashi-hatake"], "causas": ["ev-tsunade-hokage"] }, { "id": "ev-quarteto-som", "titulo": "o Quarteto do Som enfraquece Sasuke, que desacorda Sakura e vai embora", "ordem": 33.7, "era": "era-parte-1", "arco": "arco-partida-de-sasuke", "lugar": "konoha", "participantes": ["sasuke-uchiha", "sakura-haruno", "jirobo", "kidomaru", "sakon", "tayuya"], "causas": ["ev-telhado"] }, { "id": "ev-esquadrao-resgate", "titulo": "Shikamaru forma o esquadrão de resgate de Sasuke com Naruto, Neji, Choji e Kiba; Choji toma as três pílulas e vence Jirobo", "ordem": 33.8, "era": "era-parte-1", "arco": "arco-partida-de-sasuke", "participantes": ["shikamaru-nara", "naruto-uzumaki", "neji-hyuga", "choji-akimichi", "kiba-inuzuka", "jirobo"], "causas": ["ev-quarteto-som"] }, { "id": "ev-kimimaro", "titulo": "os irmãos da Areia chegam; Kankuro mata Sakon e Ukon, Temari vence Tayuya, e Gaara enterra Kimimaro, que morre", "ordem": 33.9, "era": "era-parte-1", "arco": "arco-partida-de-sasuke", "participantes": ["gaara", "kankuro", "temari", "kimimaro", "sakon", "tayuya", "rock-lee"], "causas": ["ev-esquadrao-resgate"], "muda": [{ "personagem": "kimimaro", "campo": "vivo", "valor": false }, { "personagem": "sakon", "campo": "vivo", "valor": false }] }, { "id": "ev-sasori-luta", "titulo": "Sakura e Chiyo enfrentam Sasori, neto de Chiyo, e Sakura destrói o Terceiro Kazekage dele", "ordem": 39.8, "era": "era-parte-2", "arco": "arco-akatsuki", "lugar": "suna", "participantes": ["sakura-haruno", "chiyo", "sasori"], "causas": ["ev-sasuke-parte"] }, { "id": "ev-chiyo-morre", "titulo": "Chiyo dá a vida para reviver Gaara", "ordem": 40.5, "era": "era-parte-2", "arco": "arco-akatsuki", "lugar": "suna", "participantes": ["chiyo", "gaara", "naruto-uzumaki"], "causas": ["ev-gaara-resgatado"], "muda": [{ "personagem": "chiyo", "campo": "vivo", "valor": false }] }, { "id": "ev-modo-sabio", "titulo": "em Myoboku, Fukasaku ensina o Modo Sábio a Naruto", "ordem": 50.5, "era": "era-parte-2", "arco": "arco-pain", "lugar": "monte-myoboku", "participantes": ["naruto-uzumaki", "fukasaku"], "causas": ["ev-jiraiya-morre"] }, { "id": "ev-kakashi-cai", "titulo": "Kakashi enfrenta o Caminho Asura de Pain, usa o Kamui para salvar Choji e cai", "ordem": 50.7, "era": "era-parte-2", "arco": "arco-pain", "lugar": "konoha", "participantes": ["kakashi-hatake", "nagato", "choji-akimichi"], "causas": ["ev-modo-sabio"] }, { "id": "ev-hinata-confessa", "titulo": "Hinata declara seu amor a Naruto e é atingida por Pain; Naruto perde o controle, e Minato aparece na mente dele revelando ser seu pai", "ordem": 50.9, "era": "era-parte-2", "arco": "arco-pain", "lugar": "konoha", "participantes": ["hinata-hyuga", "naruto-uzumaki", "nagato"], "causas": ["ev-kakashi-cai"] }, { "id": "ev-lua-cai", "titulo": "dois anos depois da guerra, a lua começa a cair por causa de Toneri", "ordem": 59.2, "era": "era-parte-2", "arco": "arco-epilogo", "participantes": ["toneri", "kakashi-hatake"], "causas": ["ev-naruto-vs-sasuke"], "cont": "anime" }, { "id": "ev-hanabi", "titulo": "Toneri tenta levar Hinata, leva Hanabi no lugar dela, e Kakashi manda Naruto, Hinata, Sakura, Sai e Shikamaru resgatá-la", "ordem": 59.3, "era": "era-parte-2", "arco": "arco-epilogo", "lugar": "konoha", "participantes": ["toneri", "hinata-hyuga", "hanabi", "naruto-uzumaki", "sakura-haruno", "sai", "shikamaru-nara"], "causas": ["ev-lua-cai"], "cont": "anime" }, { "id": "ev-tenseigan", "titulo": "o grupo destrói o Tenseigan, Naruto salva Hinata, e a lua para", "ordem": 59.4, "era": "era-parte-2", "arco": "arco-epilogo", "participantes": ["naruto-uzumaki", "hinata-hyuga", "sakura-haruno", "sai", "shikamaru-nara"], "causas": ["ev-hanabi"], "cont": "anime" }, { "id": "ev-toneri", "titulo": "na lua, Naruto vence Toneri com um soco, poupa a vida dele, e Toneri fica na lua para se redimir", "ordem": 59.5, "era": "era-parte-2", "arco": "arco-epilogo", "participantes": ["naruto-uzumaki", "toneri"], "causas": ["ev-tenseigan"], "cont": "anime" }, { "id": "ev-cachecol", "titulo": "Naruto conta que o cachecol foi presente da mãe; ele e Hinata se declaram, e os créditos mostram o casamento", "ordem": 59.6, "era": "era-parte-2", "arco": "arco-epilogo", "lugar": "konoha", "participantes": ["naruto-uzumaki", "hinata-hyuga"], "causas": ["ev-toneri"], "cont": "anime" }, { "id": "ev-chunin-boruto", "titulo": "Boruto treina com Sasuke e entra no Exame Chūnin com Sarada e Mitsuki, mas é desclassificado por usar engenhocas", "ordem": 69.5, "era": "era-boruto", "arco": "arco-otsutsuki", "lugar": "konoha", "participantes": ["boruto-uzumaki", "sasuke-uchiha", "sarada-uchiha", "mitsuki"], "causas": ["ev-naruto-hokage"] }, { "id": "ev-tento", "titulo": "Boruto vira justiceiro, protege Tento dos bandidos Mujina, e a marca de Momoshiki sela o chakra dele", "ordem": 70.3, "era": "era-boruto", "arco": "arco-otsutsuki", "participantes": ["boruto-uzumaki", "tento"], "causas": ["ev-momoshiki"] }, { "id": "ev-kara-descoberta", "titulo": "Sasuke descobre a Kara, organização que caça quem tem marcas", "ordem": 70.4, "era": "era-boruto", "arco": "arco-otsutsuki", "participantes": ["sasuke-uchiha"], "causas": ["ev-tento"] }, { "id": "ev-mugino", "titulo": "Mugino morre para os outros fugirem, o time de Konohamaru vence Ao, e o selo de Boruto absorve a técnica de Koji", "ordem": 70.5, "era": "era-boruto", "arco": "arco-otsutsuki", "participantes": ["mugino", "konohamaru-sarutobi", "ao", "boruto-uzumaki", "koji"], "causas": ["ev-kara-descoberta"], "muda": [{ "personagem": "mugino", "campo": "vivo", "valor": false }] }, { "id": "ev-delta", "titulo": "Koji e Delta se infiltram na vila; Naruto vence Delta", "ordem": 71.2, "era": "era-boruto", "arco": "arco-kara", "lugar": "konoha", "participantes": ["koji", "delta", "naruto-uzumaki", "kawaki"], "causas": ["ev-kawaki-adotado"] }, { "id": "ev-jigen-sela", "titulo": "Jigen ataca Konoha, sela Naruto num caixão em outra dimensão e fere Sasuke; Isshiki se revela dentro dele", "ordem": 71.4, "era": "era-boruto", "arco": "arco-kara", "lugar": "konoha", "participantes": ["jigen", "naruto-uzumaki", "sasuke-uchiha", "isshiki-otsutsuki"], "causas": ["ev-delta"] }, { "id": "ev-boro", "titulo": "Momoshiki toma o corpo de Boruto e mata Boro; Amado se mostra aliado de Koji", "ordem": 71.6, "era": "era-boruto", "arco": "arco-kara", "participantes": ["boruto-uzumaki", "boro", "amado"], "causas": ["ev-jigen-sela"], "muda": [{ "personagem": "boro", "campo": "vivo", "valor": false }] }, { "id": "ev-baryon", "titulo": "Naruto e Kurama usam o Modo Bárion e se sacrificam para deter Isshiki; Kurama morre", "ordem": 71.9, "era": "era-boruto", "arco": "arco-kara", "lugar": "konoha", "participantes": ["naruto-uzumaki", "kurama", "isshiki-otsutsuki"], "causas": ["ev-boro"] }, { "id": "ev-rinnegan", "titulo": "Momoshiki, no controle de Boruto, destrói o Rinnegan de Sasuke, e Boruto retoma o controle", "ordem": 72.2, "era": "era-boruto", "arco": "arco-kara", "participantes": ["boruto-uzumaki", "sasuke-uchiha"], "causas": ["ev-isshiki-morre"] }, { "id": "ev-code-recruta", "titulo": "Code recruta Eida e Daemon; Eida tem o Senrigan e encanta as pessoas", "ordem": 72.5, "era": "era-boruto", "arco": "arco-onipotencia", "participantes": ["code", "eida", "daemon"], "causas": ["ev-isshiki-morre"] }, { "id": "ev-kawaki-capturado", "titulo": "Kawaki deixa a vila e é capturado por Code; Boruto chega e manifesta o Byakugan de Momoshiki", "ordem": 72.6, "era": "era-boruto", "arco": "arco-onipotencia", "participantes": ["kawaki", "code", "boruto-uzumaki"], "causas": ["ev-code-recruta"] }, { "id": "ev-daemon", "titulo": "Code captura Amado, mas Daemon vence Code, que jura vingança", "ordem": 72.8, "era": "era-boruto", "arco": "arco-onipotencia", "participantes": ["code", "amado", "daemon"], "causas": ["ev-kawaki-capturado"] }, { "id": "ev-eida-deserta", "titulo": "Eida e Daemon passam para Konoha; Amado conta que Delta é clone da filha dele; Code parte a Dez-Caudas em monstros", "ordem": 72.9, "era": "era-boruto", "arco": "arco-onipotencia", "lugar": "konoha", "participantes": ["eida", "daemon", "amado", "delta", "code"], "causas": ["ev-daemon"] }, { "id": "ev-himawari", "titulo": "Jura e Hidari vão atrás de Himawari, que carrega o renascimento de Kurama e usa o Modo Bijū", "ordem": 81.3, "era": "era-two-blue-vortex", "arco": "arco-two-blue-vortex", "lugar": "konoha", "participantes": ["jura", "hidari", "himawari-uzumaki"], "causas": ["ev-clones-da-arvore"] }, { "id": "ev-jura-fere", "titulo": "Jura fere Boruto gravemente; Boruto lembra do treino com Koji e do Jippō, e Gaara é atacado no País do Vento", "ordem": 81.5, "era": "era-two-blue-vortex", "arco": "arco-two-blue-vortex", "participantes": ["jura", "boruto-uzumaki", "gaara"], "causas": ["ev-himawari"] }, { "id": "ev-matsuri", "titulo": "Konohamaru e os ninjas da Areia enfrentam os clones Ryu e Matsuri, e Konohamaru precisa trair Matsuri", "ordem": 81.7, "era": "era-two-blue-vortex", "arco": "arco-two-blue-vortex", "lugar": "suna", "participantes": ["konohamaru-sarutobi", "ryu", "matsuri"], "causas": ["ev-jura-fere"] }, { "id": "ev-ohirume", "titulo": "Sarada desperta o Mangekyō Sharingan e cria Ōhirume; Boruto e Kawaki se unem contra Jura até Delta tirar os dois de lá", "ordem": 81.9, "era": "era-two-blue-vortex", "arco": "arco-two-blue-vortex", "participantes": ["sarada-uchiha", "boruto-uzumaki", "kawaki", "jura", "delta"], "causas": ["ev-matsuri"] }, { "id": "ev-naruto-hokage", "titulo": "Kakashi vira o Sexto Hokage; Naruto casa com Hinata e vira o Sétimo", "ordem": 60, "era": "era-parte-2", "arco": "arco-epilogo", "lugar": "konoha", "participantes": ["kakashi-hatake", "naruto-uzumaki", "hinata-hyuga"], "causas": ["ev-naruto-vs-sasuke"] }, { "id": "ev-momoshiki", "titulo": "Momoshiki e Kinshiki sequestram Naruto para reviver a Árvore Divina; Boruto e Sasuke o salvam; Momoshiki marca Boruto", "ordem": 70, "era": "era-boruto", "arco": "arco-otsutsuki", "participantes": ["momoshiki-otsutsuki", "kinshiki-otsutsuki", "naruto-uzumaki", "boruto-uzumaki", "sasuke-uchiha"], "causas": ["ev-naruto-hokage"], "muda": [{ "personagem": "momoshiki-otsutsuki", "campo": "vivo", "valor": false }, { "personagem": "kinshiki-otsutsuki", "campo": "vivo", "valor": false }, { "personagem": "boruto-uzumaki", "campo": "poder", "valor": "Karma" }] }, { "id": "ev-kawaki-adotado", "titulo": "Kara caça os portadores de Karma; Naruto adota Kawaki", "ordem": 71, "era": "era-boruto", "arco": "arco-kara", "participantes": ["kawaki", "naruto-uzumaki", "boruto-uzumaki", "jigen"], "causas": ["ev-momoshiki"] }, { "id": "ev-isshiki-morre", "titulo": "Isshiki, no corpo de Jigen, luta contra Naruto e morre", "ordem": 72, "era": "era-boruto", "arco": "arco-kara", "participantes": ["isshiki-otsutsuki", "jigen", "naruto-uzumaki", "sasuke-uchiha", "kawaki"], "causas": ["ev-kawaki-adotado"], "muda": [{ "personagem": "isshiki-otsutsuki", "campo": "vivo", "valor": false }, { "personagem": "jigen", "campo": "vivo", "valor": false }] }, { "id": "ev-onipotencia", "titulo": "Kawaki some com Naruto e Hinata; a Onipotência de Eida troca as memórias e Boruto vira o culpado", "ordem": 73, "era": "era-boruto", "arco": "arco-onipotencia", "participantes": ["kawaki", "eida", "boruto-uzumaki", "sarada-uchiha", "naruto-uzumaki", "hinata-hyuga"], "causas": ["ev-isshiki-morre"], "muda": [{ "personagem": "boruto-uzumaki", "campo": "afiliacao", "valor": "konoha-org", "sai": true }] }, { "id": "ev-code-ataca", "titulo": "três anos depois, Code ataca Konoha e prende Sasuke numa árvore; Boruto ganha Kashin Koji como mestre", "ordem": 80, "era": "era-two-blue-vortex", "arco": "arco-two-blue-vortex", "participantes": ["code", "boruto-uzumaki", "sasuke-uchiha"], "causas": ["ev-onipotencia"] }, { "id": "ev-clones-da-arvore", "titulo": "Jura e Hidari, clones da Árvore Divina, chegam procurando Naruto", "ordem": 81, "era": "era-two-blue-vortex", "arco": "arco-two-blue-vortex", "participantes": ["boruto-uzumaki", "sarada-uchiha", "shikamaru-nara"], "causas": ["ev-code-ataca"] }] }, "personagens": { "personagens": [{ "id": "naruto-uzumaki", "nome": "Naruto Uzumaki", "papel": "protagonista", "genero": "m", "origem": "konoha", "especie": "humano", "afiliacoes": [{ "org": "konoha-org" }, { "org": "time-7" }], "poderes": [{ "nome": "Rasengan" }] }, { "id": "sasuke-uchiha", "nome": "Sasuke Uchiha", "papel": "rival", "genero": "m", "origem": "konoha", "especie": "humano", "afiliacoes": [{ "org": "konoha-org" }, { "org": "time-7" }, { "org": "cla-uchiha" }], "poderes": [{ "nome": "Sharingan" }] }, { "id": "sakura-haruno", "nome": "Sakura Haruno", "papel": "aliada", "genero": "f", "especie": "humano", "afiliacoes": [{ "org": "konoha-org" }, { "org": "time-7" }], "poderes": [{ "nome": "ninjutsu médico" }] }, { "id": "kakashi-hatake", "nome": "Kakashi Hatake", "papel": "mentor", "genero": "m", "especie": "humano", "afiliacoes": [{ "org": "konoha-org" }, { "org": "time-7" }], "poderes": [{ "nome": "Raikiri (Lâmina Relâmpago)" }] }, { "id": "sai", "nome": "Sai", "papel": "aliado", "genero": "m", "especie": "humano", "afiliacoes": [{ "org": "raiz" }, { "org": "konoha-org" }], "poderes": [{ "nome": "criaturas de tinta" }] }, { "id": "hinata-hyuga", "nome": "Hinata Hyūga", "papel": "aliada", "genero": "f", "especie": "humano", "afiliacoes": [{ "org": "konoha-org" }, { "org": "cla-hyuga" }], "poderes": [{ "nome": "Punho Suave" }] }, { "id": "kiba-inuzuka", "nome": "Kiba Inuzuka", "papel": "aliado", "genero": "m", "especie": "humano", "afiliacoes": [{ "org": "konoha-org" }], "poderes": [{ "nome": "garras" }] }, { "id": "shino-aburame", "nome": "Shino Aburame", "papel": "aliado", "genero": "m", "especie": "humano", "afiliacoes": [{ "org": "konoha-org" }], "poderes": [{ "nome": "insetos kikaichū" }] }, { "id": "asuma-sarutobi", "nome": "Asuma Sarutobi", "papel": "mentor", "genero": "m", "especie": "humano", "afiliacoes": [{ "org": "konoha-org" }], "poderes": [{ "nome": "lâminas de vento" }] }, { "id": "shikamaru-nara", "nome": "Shikamaru Nara", "papel": "aliado", "genero": "m", "especie": "humano", "afiliacoes": [{ "org": "konoha-org" }], "poderes": [{ "nome": "possessão da sombra" }] }, { "id": "choji-akimichi", "nome": "Chōji Akimichi", "papel": "aliado", "genero": "m", "especie": "humano", "afiliacoes": [{ "org": "konoha-org" }], "poderes": [{ "nome": "expansão" }] }, { "id": "rock-lee", "nome": "Rock Lee", "papel": "aliado", "genero": "m", "especie": "humano", "afiliacoes": [{ "org": "konoha-org" }], "poderes": [{ "nome": "taijutsu" }] }, { "id": "neji-hyuga", "nome": "Neji Hyūga", "papel": "aliado", "genero": "m", "especie": "humano", "afiliacoes": [{ "org": "konoha-org" }, { "org": "cla-hyuga" }], "poderes": [{ "nome": "Punho Suave" }] }, { "id": "gaara", "nome": "Gaara", "papel": "aliado", "genero": "m", "origem": "suna", "especie": "humano", "afiliacoes": [{ "org": "sunagakure-org" }], "poderes": [{ "nome": "areia" }] }, { "id": "kankuro", "nome": "Kankurō", "papel": "aliado", "genero": "m", "especie": "humano", "afiliacoes": [{ "org": "sunagakure-org" }], "poderes": [{ "nome": "marionetes" }] }, { "id": "temari", "nome": "Temari", "papel": "aliada", "genero": "f", "especie": "humano", "afiliacoes": [{ "org": "sunagakure-org" }], "poderes": [{ "nome": "leque de vento" }] }, { "id": "boruto-uzumaki", "nome": "Boruto Uzumaki", "papel": "protagonista", "genero": "m", "especie": "humano", "afiliacoes": [{ "org": "konoha-org" }, { "org": "time-konohamaru" }], "poderes": [{ "nome": "Karma" }] }, { "id": "sarada-uchiha", "nome": "Sarada Uchiha", "papel": "aliada", "genero": "f", "especie": "humano", "afiliacoes": [{ "org": "konoha-org" }, { "org": "time-konohamaru" }], "poderes": [{ "nome": "Sharingan" }] }, { "id": "mitsuki", "nome": "Mitsuki", "papel": "aliado", "genero": "m", "especie": "humano", "afiliacoes": [{ "org": "time-konohamaru" }], "poderes": [{ "nome": "membros elásticos" }] }, { "id": "konohamaru-sarutobi", "nome": "Konohamaru Sarutobi", "papel": "mentor", "genero": "m", "especie": "humano", "afiliacoes": [{ "org": "konoha-org" }, { "org": "time-konohamaru" }], "poderes": [{ "nome": "Rasengan" }] }, { "id": "kawaki", "nome": "Kawaki", "papel": "rival", "genero": "m", "especie": "humano", "afiliacoes": [{ "org": "kara" }], "poderes": [{ "nome": "Karma" }] }, { "id": "zabuza-momochi", "nome": "Zabuza Momochi", "papel": "antagonista", "genero": "m", "origem": "kiri", "especie": "humano", "afiliacoes": [{ "org": "kirigakure-org" }], "poderes": [{ "nome": "Kubikiribōchō" }] }, { "id": "haku", "nome": "Haku", "papel": "antagonista", "genero": "m", "especie": "humano", "poderes": [{ "nome": "estilo gelo" }] }, { "id": "orochimaru", "nome": "Orochimaru", "papel": "vilão", "genero": "m", "especie": "humano", "afiliacoes": [{ "org": "sannin" }, { "org": "otogakure-org" }], "poderes": [{ "nome": "Selo Amaldiçoado" }] }, { "id": "kabuto-yakushi", "nome": "Kabuto Yakushi", "papel": "vilão", "genero": "m", "especie": "humano", "afiliacoes": [{ "org": "otogakure-org" }], "poderes": [{ "nome": "ninjutsu médico" }] }, { "id": "obito-uchiha", "nome": "Obito Uchiha (Tobi)", "papel": "vilão", "genero": "m", "especie": "humano", "afiliacoes": [{ "org": "akatsuki" }, { "org": "cla-uchiha" }], "poderes": [{ "nome": "Kamui" }] }, { "id": "zetsu-negro", "nome": "Zetsu Negro", "papel": "vilão", "genero": "m", "especie": "zetsu", "afiliacoes": [{ "org": "akatsuki" }], "poderes": [{ "nome": "fundir-se ao chão" }] }, { "id": "kisame-hoshigaki", "nome": "Kisame Hoshigaki", "papel": "vilão", "genero": "m", "especie": "humano", "afiliacoes": [{ "org": "akatsuki" }], "poderes": [{ "nome": "Samehada" }] }, { "id": "konan", "nome": "Konan", "papel": "vilã", "genero": "f", "especie": "humano", "afiliacoes": [{ "org": "akatsuki" }], "poderes": [{ "nome": "técnicas de papel" }] }, { "id": "nagato", "nome": "Nagato (Pain)", "papel": "vilão", "genero": "m", "especie": "humano", "afiliacoes": [{ "org": "akatsuki" }], "poderes": [{ "nome": "Seis Caminhos de Pain" }] }, { "id": "itachi-uchiha", "nome": "Itachi Uchiha", "papel": "antagonista", "genero": "m", "especie": "humano", "afiliacoes": [{ "org": "konoha-org" }, { "org": "akatsuki" }, { "org": "cla-uchiha" }], "poderes": [{ "nome": "Sharingan" }] }, { "id": "deidara", "nome": "Deidara", "papel": "vilão", "genero": "m", "especie": "humano", "afiliacoes": [{ "org": "akatsuki" }], "poderes": [{ "nome": "argila explosiva" }] }, { "id": "sasori", "nome": "Sasori", "papel": "vilão", "genero": "m", "especie": "humano", "afiliacoes": [{ "org": "akatsuki" }], "poderes": [{ "nome": "marionetes humanas" }] }, { "id": "hidan", "nome": "Hidan", "papel": "vilão", "genero": "m", "especie": "humano", "afiliacoes": [{ "org": "akatsuki" }], "poderes": [{ "nome": "imortalidade" }] }, { "id": "kakuzu", "nome": "Kakuzu", "papel": "vilão", "genero": "m", "especie": "humano", "afiliacoes": [{ "org": "akatsuki" }], "poderes": [{ "nome": "corpo de linhas" }] }, { "id": "hiruzen-sarutobi", "nome": "Hiruzen Sarutobi", "papel": "Hokage", "genero": "m", "especie": "humano", "afiliacoes": [{ "org": "konoha-org" }], "poderes": [{ "nome": "invocação de Enma" }] }, { "id": "minato-namikaze", "nome": "Minato Namikaze", "papel": "Hokage", "genero": "m", "especie": "humano", "afiliacoes": [{ "org": "konoha-org" }], "poderes": [{ "nome": "Deus Trovão Voador" }] }, { "id": "kushina-uzumaki", "nome": "Kushina Uzumaki", "papel": "família", "genero": "f", "especie": "humano", "afiliacoes": [{ "org": "konoha-org" }] }, { "id": "tsunade-senju", "nome": "Tsunade Senju", "papel": "Hokage", "genero": "f", "especie": "humano", "afiliacoes": [{ "org": "konoha-org" }, { "org": "sannin" }], "poderes": [{ "nome": "ninjutsu médico" }] }, { "id": "hashirama-senju", "nome": "Hashirama Senju", "papel": "Hokage", "genero": "m", "especie": "humano", "afiliacoes": [{ "org": "konoha-org" }], "poderes": [{ "nome": "estilo madeira" }] }, { "id": "tobirama-senju", "nome": "Tobirama Senju", "papel": "Hokage", "genero": "m", "especie": "humano", "afiliacoes": [{ "org": "konoha-org" }], "poderes": [{ "nome": "Deus Trovão Voador" }] }, { "id": "danzo-shimura", "nome": "Danzō Shimura", "papel": "antagonista", "genero": "m", "especie": "humano", "afiliacoes": [{ "org": "raiz" }], "poderes": [{ "nome": "Sharingan de Shisui" }] }, { "id": "jiraiya", "nome": "Jiraiya", "papel": "mentor", "genero": "m", "especie": "humano", "afiliacoes": [{ "org": "konoha-org" }, { "org": "sannin" }], "poderes": [{ "nome": "invocação de sapos" }] }, { "id": "madara-uchiha", "nome": "Madara Uchiha", "papel": "vilão", "genero": "m", "especie": "humano", "afiliacoes": [{ "org": "cla-uchiha" }], "poderes": [{ "nome": "Mangekyō Sharingan Eterno" }] }, { "id": "kaguya-otsutsuki", "nome": "Kaguya Ōtsutsuki", "papel": "vilã", "genero": "f", "especie": "otsutsuki", "afiliacoes": [{ "org": "cla-otsutsuki" }], "poderes": [{ "nome": "Sharingan do Renascimento" }] }, { "id": "hagoromo-otsutsuki", "nome": "Hagoromo Ōtsutsuki (Sábio dos Seis Caminhos)", "papel": "sábio", "genero": "m", "especie": "otsutsuki", "afiliacoes": [{ "org": "cla-otsutsuki" }], "poderes": [{ "nome": "ninshu" }] }, { "id": "momoshiki-otsutsuki", "nome": "Momoshiki Ōtsutsuki", "papel": "vilão", "genero": "m", "especie": "otsutsuki", "afiliacoes": [{ "org": "cla-otsutsuki" }], "poderes": [{ "nome": "absorver ninjutsu" }] }, { "id": "kinshiki-otsutsuki", "nome": "Kinshiki Ōtsutsuki", "papel": "vilão", "genero": "m", "especie": "otsutsuki", "afiliacoes": [{ "org": "cla-otsutsuki" }] }, { "id": "isshiki-otsutsuki", "nome": "Isshiki Ōtsutsuki", "papel": "vilão", "genero": "m", "especie": "otsutsuki", "afiliacoes": [{ "org": "cla-otsutsuki" }, { "org": "kara" }], "poderes": [{ "nome": "Sukunahikona" }] }, { "id": "jigen", "nome": "Jigen", "papel": "vilão", "genero": "m", "especie": "humano", "afiliacoes": [{ "org": "kara" }], "poderes": [{ "nome": "Karma" }] }, { "id": "code", "nome": "Code", "papel": "vilão", "genero": "m", "especie": "ciborgue-de-kara", "afiliacoes": [{ "org": "kara" }], "poderes": [{ "nome": "Karma Branco" }] }, { "id": "amado", "nome": "Amado", "papel": "cientista", "genero": "m", "especie": "humano", "afiliacoes": [{ "org": "kara" }], "poderes": [{ "nome": "ciborgues" }] }, { "id": "eida", "nome": "Eida", "papel": "neutra", "genero": "f", "especie": "ciborgue-de-kara", "afiliacoes": [{ "org": "kara" }], "poderes": [{ "nome": "Onipotência" }] }, { "id": "kurama", "nome": "Kurama (Nove Caudas)", "papel": "besta", "genero": "m", "especie": "besta-com-caudas", "poderes": [{ "nome": "chakra das nove caudas" }] }, { "id": "killer-bee", "nome": "Killer Bee", "papel": "aliado", "genero": "m", "especie": "humano", "afiliacoes": [{ "org": "kumogakure-org" }], "poderes": [{ "nome": "Oito Caudas (Gyūki)" }] }, { "id": "himawari-uzumaki", "nome": "Himawari Uzumaki", "papel": "família", "genero": "f", "especie": "humano", "afiliacoes": [{ "org": "konoha-org" }], "poderes": [{ "nome": "Byakugan" }] }, { "id": "iruka", "nome": "Iruka Umino", "papel": "mentor", "genero": "m", "especie": "humano" }, { "id": "mizuki", "nome": "Mizuki", "papel": "vilão", "genero": "m", "especie": "humano" }, { "id": "gato", "nome": "Gato", "papel": "vilão", "genero": "m", "especie": "humano" }, { "id": "tazuna", "nome": "Tazuna", "papel": "neutro", "genero": "m", "especie": "humano" }, { "id": "ibiki", "nome": "Ibiki Morino", "papel": "examinador", "genero": "m", "especie": "humano" }, { "id": "jirobo", "nome": "Jirobo", "papel": "vilão", "genero": "m", "especie": "humano" }, { "id": "kidomaru", "nome": "Kidomaru", "papel": "vilão", "genero": "m", "especie": "humano" }, { "id": "sakon", "nome": "Sakon e Ukon", "papel": "vilão", "genero": "m", "especie": "humano" }, { "id": "tayuya", "nome": "Tayuya", "papel": "vilã", "genero": "f", "especie": "humano" }, { "id": "kimimaro", "nome": "Kimimaro", "papel": "vilão", "genero": "m", "especie": "humano" }, { "id": "chiyo", "nome": "Chiyo", "papel": "aliada", "genero": "f", "especie": "humano" }, { "id": "fukasaku", "nome": "Fukasaku", "papel": "mentor", "genero": "m", "especie": "humano" }, { "id": "toneri", "nome": "Toneri Ōtsutsuki", "papel": "vilão", "genero": "m", "especie": "humano" }, { "id": "hanabi", "nome": "Hanabi Hyūga", "papel": "família", "genero": "f", "especie": "humano" }, { "id": "tento", "nome": "Tento", "papel": "neutro", "genero": "m", "especie": "humano" }, { "id": "mugino", "nome": "Mugino", "papel": "aliado", "genero": "m", "especie": "humano" }, { "id": "ao", "nome": "Ao", "papel": "vilão", "genero": "m", "especie": "humano" }, { "id": "koji", "nome": "Koji Kashin", "papel": "neutro", "genero": "m", "especie": "humano" }, { "id": "delta", "nome": "Delta", "papel": "vilã", "genero": "f", "especie": "humano" }, { "id": "boro", "nome": "Boro", "papel": "vilão", "genero": "m", "especie": "humano" }, { "id": "daemon", "nome": "Daemon", "papel": "neutro", "genero": "m", "especie": "humano" }, { "id": "jura", "nome": "Jura", "papel": "vilão", "genero": "m", "especie": "humano" }, { "id": "hidari", "nome": "Hidari", "papel": "vilão", "genero": "m", "especie": "humano" }, { "id": "ryu", "nome": "Ryu", "papel": "vilão", "genero": "m", "especie": "humano" }, { "id": "matsuri", "nome": "Matsuri", "papel": "vilã", "genero": "f", "especie": "humano" }] }, "lugares": { "lugares": [{ "id": "floresta-da-morte", "nome": "Floresta da Morte" }, { "id": "monte-myoboku", "nome": "Monte Myōboku" }, { "id": "pais-do-fogo", "nome": "País do Fogo" }, { "id": "konoha", "nome": "Konohagakure (Vila da Folha)", "dentro": "pais-do-fogo" }, { "id": "suna", "nome": "Sunagakure (Vila da Areia)" }, { "id": "kiri", "nome": "Kirigakure (Vila da Névoa)" }, { "id": "kumo", "nome": "Kumogakure (Vila da Nuvem)" }, { "id": "iwa", "nome": "Iwagakure (Vila da Pedra)" }, { "id": "ame", "nome": "Amegakure (Vila da Chuva)" }, { "id": "oto", "nome": "Otogakure (Vila do Som)" }, { "id": "vale-do-fim", "nome": "Vale do Fim" }, { "id": "pais-das-ondas", "nome": "País das Ondas" }] }, "organizacoes": { "organizacoes": [{ "id": "konoha-org", "nome": "Konoha (ninjas da Folha)", "lideres": ["hiruzen-sarutobi"], "sede": "konoha" }, { "id": "time-7", "nome": "Time 7", "lideres": ["kakashi-hatake"], "sede": "konoha" }, { "id": "akatsuki", "nome": "Akatsuki", "lideres": ["nagato"], "sede": "ame" }, { "id": "sunagakure-org", "nome": "Sunagakure", "lideres": ["gaara"], "sede": "suna" }, { "id": "kumogakure-org", "nome": "Kumogakure", "lideres": ["a-raikage"], "sede": "kumo" }, { "id": "kirigakure-org", "nome": "Kirigakure", "lideres": ["mei-terumi"], "sede": "kiri" }, { "id": "iwagakure-org", "nome": "Iwagakure", "lideres": ["onoki"], "sede": "iwa" }, { "id": "otogakure-org", "nome": "Otogakure", "lideres": ["orochimaru"], "sede": "oto" }, { "id": "cla-uchiha", "nome": "clã Uchiha", "sede": "konoha" }, { "id": "cla-hyuga", "nome": "clã Hyūga", "sede": "konoha" }, { "id": "raiz", "nome": "Raiz (Fundação)", "lideres": ["danzo-shimura"], "sede": "konoha" }, { "id": "kara", "nome": "Kara", "lideres": ["jigen"] }, { "id": "cla-otsutsuki", "nome": "clã Ōtsutsuki", "lideres": ["kaguya-otsutsuki"] }, { "id": "sannin", "nome": "os três Sannin" }, { "id": "time-konohamaru", "nome": "Time Konohamaru", "lideres": ["konohamaru-sarutobi"], "sede": "konoha" }] }, "especies": { "especies": [{ "id": "humano", "nome": "humano" }, { "id": "besta-com-caudas", "nome": "besta com caudas" }, { "id": "otsutsuki", "nome": "Ōtsutsuki" }, { "id": "zetsu", "nome": "Zetsu" }, { "id": "ciborgue-de-kara", "nome": "ciborgue de Kara" }, { "id": "invocacao", "nome": "animal de invocação" }] }, "glossario": { "termos": [{ "id": "chakra", "termo": "chakra", "def": "energia física e espiritual dos ninjas" }, { "id": "jinchuriki", "termo": "jinchūriki", "def": "hospedeiro de uma besta com caudas" }, { "id": "kage", "termo": "Kage", "def": "líder de uma grande vila" }, { "id": "hokage", "termo": "Hokage", "def": "líder de Konoha" }, { "id": "sharingan", "termo": "Sharingan", "def": "o olho dos Uchiha" }, { "id": "rinnegan", "termo": "Rinnegan", "def": "olho do Sábio dos Seis Caminhos" }, { "id": "byakugan", "termo": "Byakugan", "def": "olho do clã Hyūga" }, { "id": "rasengan", "termo": "Rasengan", "def": "a esfera de chakra que Naruto aprende" }, { "id": "kekkei-genkai", "termo": "kekkei genkai", "def": "habilidade passada pelo sangue" }, { "id": "ninshu", "termo": "ninshu", "def": "a doutrina de Hagoromo que deu origem ao ninjutsu" }, { "id": "teste-sinos", "termo": "teste dos sinos", "def": "a prova de Kakashi para o Time 7" }, { "id": "mangekyo", "termo": "Mangekyō Sharingan", "def": "a forma avançada do Sharingan" }, { "id": "rasen-shuriken", "termo": "Rasen-Shuriken", "def": "o Rasengan de vento de Naruto" }, { "id": "modo-sabio", "termo": "Modo Sábio", "def": "o uso da energia natural aprendido em Myoboku" }, { "id": "energia-natural", "termo": "energia natural", "def": "a força que o Modo Sábio reúne" }, { "id": "floresta-morte", "termo": "Floresta da Morte", "def": "a segunda fase do Exame Chūnin" }, { "id": "selo-maldicao", "termo": "Selo Amaldiçoado", "def": "a marca que Orochimaru deixa em Sasuke" }, { "id": "quarteto-som", "termo": "Quarteto do Som", "def": "os guardas de Orochimaru" }, { "id": "tres-pilulas", "termo": "três pílulas", "def": "o que Choji toma contra Jirobo" }, { "id": "tsukuyomi", "termo": "Tsukuyomi", "def": "a ilusão de Itachi" }, { "id": "kamui", "termo": "Kamui", "def": "a técnica de Kakashi" }, { "id": "caminhos-pain", "termo": "Seis Caminhos de Pain", "def": "os corpos controlados por Nagato" }, { "id": "tenseigan", "termo": "Tenseigan", "def": "o olho que Toneri quer" }, { "id": "karma", "termo": "Karma", "def": "a marca que deixa um Ōtsutsuki renascer no hospedeiro" }, { "id": "modo-barion", "termo": "Modo Bárion", "def": "o poder que custa a vida de Kurama" }, { "id": "onipotencia", "termo": "Onipotência", "def": "o poder de Eida que reescreve as memórias" }, { "id": "shinju", "termo": "Shinju", "def": "os seres da Árvore Divina" }, { "id": "exame-chunin-t", "termo": "Exame Chūnin", "def": "a prova de promoção dos genins" }, { "id": "esquadrao-resgate", "termo": "esquadrão de resgate de Sasuke", "def": "o grupo de Shikamaru" }, { "id": "dez-caudas", "termo": "Dez-Caudas", "def": "a fera que Code parte em monstros" }] }, "sistemas": { "sistemas": [{ "id": "chakra", "nome": "chakra", "regras": ["ninjutsu, genjutsu e taijutsu", "naturezas: fogo, vento, relâmpago, terra e água; combinações como madeira e lava", "kekkei genkai passam pelo sangue (Sharingan, Byakugan, Rinnegan)", "modo sábio usa a energia da natureza", "as Oito Portas soltam a força do corpo a um custo enorme", "o Selo de Reanimação traz mortos de volta como servos"], "limites": ["chakra se esgota", "técnicas proibidas cobram vida"] }] }, "regras": { "regras": [{ "id": "sobrenatural", "resposta": "sim: jutsus movidos a chakra; olhos especiais como o Sharingan dão poderes" }, { "id": "fonte-do-poder", "resposta": "o chakra, uma energia; as bestas com caudas guardam enormes quantidades dele" }, { "id": "aquisicao", "resposta": "treino (Naruto com Jiraiya) e subida de patente pelos exames chūnin; o Sharingan vem de herança" }, { "id": "custo", "resposta": "a fonte não dá um custo geral; vários personagens dão a vida para selar ou proteger (Minato, o Terceiro Hokage, Obito)" }, { "id": "limites", "resposta": "as técnicas pedem selos de mão complexos; tirar a besta com caudas mata o hospedeiro" }, { "id": "quem-pode", "resposta": "ninjas; os hospedeiros das bestas com caudas são os jinchūriki" }, { "id": "heranca", "resposta": "sim: o Sharingan pertence ao clã Uchiha, e a herança genética de Sasuke é o motivo de Orochimaru querê-lo; a rivalidade de Indra e Ashura se repete nos reencarnados" }, { "id": "tecnologia", "resposta": "época indefinida com alguns elementos modernos, como lojas de conveniência; armas de projétil e veículos ficam de fora" }, { "id": "morte", "resposta": "as mortes costumam ser definitivas, mas há ninjas reanimados nas forças da Akatsuki" }, { "id": "tempo-e-dimensoes", "resposta": "a fonte não descreve viagem no tempo; o clã Ōtsutsuki vem de fora e é ligado à lua" }, { "id": "divindades", "resposta": "a fonte não fala em deuses; técnicas levam nomes de divindades xintoístas, e Kaguya Ōtsutsuki é uma princesa antiga que tenta dominar a humanidade" }, { "id": "especies", "resposta": "o clã Ōtsutsuki, praticamente alienígena; as bestas com caudas" }] }, "entradas": { "entradas": [{ "id": "irmao-de-naruto", "nome": "renascer em Konoha na noite do ataque da Kurama", "modos": ["reencarnacao", "insercao"], "quando": "ev-kurama-selada" }, { "id": "corpo-de-shisui-ou-itachi", "nome": "acordar no corpo de Itachi antes do massacre", "modos": ["transmigracao"], "quando": "ev-massacre-uchiha", "corpo": "itachi-uchiha" }, { "id": "quarto-membro-do-time-7", "nome": "entrar como quarto aluno do Time 7", "modos": ["insercao", "invocacao"], "quando": "ev-time-7-formado" }, { "id": "antes-de-pain", "nome": "voltar para antes da morte de Jiraiya", "modos": ["regressao"], "quando": "ev-jiraiya-morre" }] } };
 
   // engine/src/dados/universo-jujutsu-kaisen.js
-  var U_JUJUTSU_KAISEN = { "franquia": { "id": "jujutsu-kaisen", "nome": "Jujutsu Kaisen", "continuidades": [{ "id": "manga", "nome": "mangá (Jujutsu Kaisen 0, série principal e Modulo)", "canonicidade": "principal" }, { "id": "anime", "nome": "anime e filme (adaptação do mangá)", "canonicidade": "secundaria", "semDivergenciaRegistrada": { "fonte": "wp-jjk-t1", "nota": "as páginas das temporadas resumem os episódios sem registrar mudanças em relação ao mangá" } }, { "id": "novels", "nome": "romances leves (histórias paralelas)", "canonicidade": "secundaria" }] }, "cosmologia": { "eras": [{ "id": "era-heian", "nome": "Era Heian, a era de ouro do jujutsu", "ancora": "antes-da-obra", "ordem": 1 }, { "id": "era-antiga", "nome": "Séculos seguintes (Edo e Meiji)", "ancora": "antes-da-obra", "ordem": 2 }, { "id": "era-passado-recente", "nome": "Juventude de Gojo e Geto (2006–2007)", "ancora": "antes-da-obra", "ordem": 3 }, { "id": "era-jjk0", "nome": "Ano de Yuta (2017)", "ancora": "antes-da-obra", "ordem": 4 }, { "id": "era-obra", "nome": "A história principal (2018)", "ancora": "obra", "ordem": 5 }, { "id": "era-epilogo", "nome": "Depois de Shinjuku", "ancora": "depois-da-obra", "ordem": 6 }] }, "arcos": { "arcos": [{ "id": "arco-jjk0", "nome": "Jujutsu Kaisen 0", "ordem": 0 }, { "id": "arco-sukuna", "nome": "Ryomen Sukuna", "ordem": 1 }, { "id": "arco-utero", "nome": "Fearsome Womb", "ordem": 2 }, { "id": "arco-peixe-jovem", "nome": "Young Fish and Reverse Punishment", "ordem": 3 }, { "id": "arco-intercambio", "nome": "Kyoto Sister-School Goodwill Event", "ordem": 4 }, { "id": "arco-obediencia", "nome": "The Origin of Obedience", "ordem": 5 }, { "id": "arco-inventario", "nome": "Hidden Inventory / Premature Death", "ordem": 6 }, { "id": "arco-shibuya", "nome": "Shibuya Incident", "ordem": 7 }, { "id": "arco-preparacao", "nome": "Perfect Preparation", "ordem": 8 }, { "id": "arco-abate", "nome": "Culling Game", "ordem": 9 }, { "id": "arco-shinjuku", "nome": "Inhuman Makyo Shinjuku Showdown", "ordem": 10 }, { "id": "arco-epilogo", "nome": "From Now On", "ordem": 11 }] }, "eventos": { "eventos": [{ "id": "ev-sukuna-heian", "titulo": "Sukuna, o Rei das Maldições, domina a era Heian; seus dedos se tornam relíquias amaldiçoadas", "ordem": 1, "era": "era-heian", "participantes": ["ryomen-sukuna"] }, { "id": "ev-sukuna-devora-gemeo", "titulo": "ainda no ventre, Sukuna devora o irmão gêmeo, cuja alma renasce na linhagem de Yuji", "ordem": 0.5, "era": "era-heian", "participantes": ["ryomen-sukuna"] }, { "id": "ev-kenjaku-pinturas", "titulo": "Kenjaku, no corpo de Noritoshi Kamo da era Meiji, cria as Pinturas da Morte", "ordem": 2, "era": "era-antiga", "participantes": ["kenjaku"] }, { "id": "ev-missao-riko", "titulo": "Gojo e Geto, ainda alunos, escoltam Riko Amanai, o Recipiente do Plasma Estelar", "ordem": 3, "era": "era-passado-recente", "arco": "arco-inventario", "lugar": "okinawa", "participantes": ["satoru-gojo", "suguru-geto", "riko-amanai", "misato-kuroi"] }, { "id": "ev-toji-mata-riko", "titulo": "Toji Fushiguro mata Riko Amanai e derrota Gojo; Gojo desperta a técnica reversa e mata Toji", "ordem": 4, "era": "era-passado-recente", "arco": "arco-inventario", "participantes": ["toji-fushiguro", "satoru-gojo", "riko-amanai", "misato-kuroi"], "causas": ["ev-missao-riko"], "muda": [{ "personagem": "riko-amanai", "campo": "vivo", "valor": false }, { "personagem": "misato-kuroi", "campo": "vivo", "valor": false }, { "personagem": "toji-fushiguro", "campo": "vivo", "valor": false }] }, { "id": "ev-haibara-morre", "titulo": "Yu Haibara morre numa missão (2007)", "ordem": 5, "era": "era-passado-recente", "arco": "arco-inventario", "participantes": ["yu-haibara"], "muda": [{ "personagem": "yu-haibara", "campo": "vivo", "valor": false }] }, { "id": "ev-geto-deserta", "titulo": "Geto massacra uma vila de não feiticeiros e abandona o jujutsu", "ordem": 6, "era": "era-passado-recente", "arco": "arco-inventario", "participantes": ["suguru-geto"], "causas": ["ev-toji-mata-riko", "ev-haibara-morre"], "muda": [{ "personagem": "suguru-geto", "campo": "afiliacao", "valor": "escola-toquio", "sai": true }, { "personagem": "suguru-geto", "campo": "afiliacao", "valor": "seita-de-geto" }] }, { "id": "ev-yuta-chega", "titulo": "Yuta Okkotsu, assombrado pelo espírito de Rika, entra na escola de Tóquio", "ordem": 7, "era": "era-jjk0", "arco": "arco-jjk0", "lugar": "escola-toquio", "participantes": ["yuta-okkotsu", "rika-orimoto", "satoru-gojo"] }, { "id": "ev-noite-dos-cem-demonios", "titulo": "na véspera de Natal, Geto ataca Tóquio e Quioto; Yuta o vence, Rika é libertada e Gojo mata Geto", "ordem": 8, "era": "era-jjk0", "arco": "arco-jjk0", "lugar": "toquio", "participantes": ["suguru-geto", "yuta-okkotsu", "rika-orimoto", "satoru-gojo"], "causas": ["ev-yuta-chega", "ev-geto-deserta"], "muda": [{ "personagem": "suguru-geto", "campo": "vivo", "valor": false }, { "personagem": "rika-orimoto", "campo": "vivo", "valor": false }] }, { "id": "ev-kenjaku-toma-corpo-de-geto", "titulo": "Kenjaku toma o corpo morto de Geto", "ordem": 8.5, "era": "era-jjk0", "participantes": ["kenjaku"], "causas": ["ev-noite-dos-cem-demonios"] }, { "id": "ev-yuji-come-dedo", "titulo": "Yuji engole um dedo de Sukuna para salvar Megumi e vira o recipiente dele", "ordem": 10, "era": "era-obra", "arco": "arco-sukuna", "lugar": "sendai", "participantes": ["yuji-itadori", "megumi-fushiguro", "ryomen-sukuna"], "muda": [{ "personagem": "yuji-itadori", "campo": "poder", "valor": "Santuário (herdado de Sukuna)" }] }, { "id": "ev-gojo-adia-execucao", "titulo": "Gojo leva Yuji para Tóquio e adia a execução até ele comer os vinte dedos", "ordem": 11, "era": "era-obra", "arco": "arco-sukuna", "lugar": "escola-toquio", "participantes": ["satoru-gojo", "yuji-itadori"], "causas": ["ev-yuji-come-dedo"], "muda": [{ "personagem": "yuji-itadori", "campo": "afiliacao", "valor": "escola-toquio" }] }, { "id": "ev-roppongi", "titulo": "Yuji, Megumi e Nobara enfrentam uma maldição em Roppongi", "ordem": 12, "era": "era-obra", "arco": "arco-sukuna", "lugar": "roppongi", "participantes": ["yuji-itadori", "megumi-fushiguro", "nobara-kugisaki"], "causas": ["ev-gojo-adia-execucao"] }, { "id": "ev-yuji-morre-e-volta", "titulo": "Yuji morre contra um útero amaldiçoado e é revivido por Sukuna", "ordem": 13, "era": "era-obra", "arco": "arco-utero", "participantes": ["yuji-itadori", "ryomen-sukuna"], "causas": ["ev-roppongi"] }, { "id": "ev-jogo-ataca-gojo", "titulo": "Jogo enfrenta Gojo e é humilhado pelo domínio dele", "ordem": 14, "era": "era-obra", "arco": "arco-utero", "participantes": ["jogo", "satoru-gojo", "yuji-itadori"] }, { "id": "ev-cinema-mutados", "titulo": "Mahito transforma pessoas num cinema; Yuji conhece Junpei", "ordem": 15, "era": "era-obra", "arco": "arco-peixe-jovem", "participantes": ["mahito", "junpei-yoshino", "yuji-itadori"] }, { "id": "ev-junpei-morre", "titulo": "Mahito manipula Junpei e o mata na frente de Yuji", "ordem": 16, "era": "era-obra", "arco": "arco-peixe-jovem", "participantes": ["mahito", "junpei-yoshino", "yuji-itadori", "kento-nanami"], "causas": ["ev-cinema-mutados"], "muda": [{ "personagem": "junpei-yoshino", "campo": "vivo", "valor": false }] }, { "id": "ev-todo-e-yuji", "titulo": "no intercâmbio com Quioto, Todo enfrenta Yuji e vira seu aliado", "ordem": 17, "era": "era-obra", "arco": "arco-intercambio", "lugar": "escola-toquio", "participantes": ["aoi-todo", "yuji-itadori"] }, { "id": "ev-ataque-ao-intercambio", "titulo": "maldições invadem o intercâmbio; Yuji acerta o Black Flash e Mahito foge", "ordem": 18, "era": "era-obra", "arco": "arco-intercambio", "lugar": "escola-toquio", "participantes": ["yuji-itadori", "aoi-todo", "mahito", "hanami"], "causas": ["ev-todo-e-yuji"] }, { "id": "ev-eso-kechizu-atacam", "titulo": "as Pinturas da Morte Eso e Kechizu atacam Yuji e Nobara", "ordem": 19, "era": "era-obra", "arco": "arco-obediencia", "participantes": ["eso", "kechizu", "yuji-itadori", "nobara-kugisaki"] }, { "id": "ev-eso-kechizu-morrem", "titulo": "Yuji e Nobara matam Eso e Kechizu", "ordem": 20, "era": "era-obra", "arco": "arco-obediencia", "participantes": ["eso", "kechizu", "yuji-itadori", "nobara-kugisaki"], "causas": ["ev-eso-kechizu-atacam"], "muda": [{ "personagem": "eso", "campo": "vivo", "valor": false }, { "personagem": "kechizu", "campo": "vivo", "valor": false }] }, { "id": "ev-mechamaru-exposto", "titulo": "Mechamaru é exposto como espião da facção de maldições e é morto por Mahito", "ordem": 21, "era": "era-obra", "arco": "arco-inventario", "participantes": ["kokichi-muta", "mahito"], "muda": [{ "personagem": "kokichi-muta", "campo": "vivo", "valor": false }] }, { "id": "ev-plano-de-shibuya", "titulo": "a facção marca o ataque a Shibuya para 31 de outubro", "ordem": 22, "era": "era-obra", "arco": "arco-shibuya", "participantes": ["kenjaku", "mahito", "jogo"], "causas": ["ev-mechamaru-exposto"] }, { "id": "ev-gojo-selado", "titulo": "em Shibuya, no Halloween, Gojo é selado no Reino-Prisão pelo falso Geto", "ordem": 23, "era": "era-obra", "arco": "arco-shibuya", "lugar": "shibuya", "participantes": ["satoru-gojo", "kenjaku"], "causas": ["ev-plano-de-shibuya"], "muda": [{ "personagem": "satoru-gojo", "campo": "papel", "valor": "selado" }] }, { "id": "ev-hanami-exorcizada", "titulo": "Gojo destrói Hanami antes de ser selado", "ordem": 22.9, "era": "era-obra", "arco": "arco-shibuya", "lugar": "shibuya", "participantes": ["satoru-gojo", "hanami"], "causas": ["ev-plano-de-shibuya"], "muda": [{ "personagem": "hanami", "campo": "vivo", "valor": false }] }, { "id": "ev-toji-volta", "titulo": "a alma de Toji volta num corpo emprestado e exorciza Dagon", "ordem": 24, "era": "era-obra", "arco": "arco-shibuya", "lugar": "shibuya", "participantes": ["toji-fushiguro", "dagon", "megumi-fushiguro"], "causas": ["ev-dagon-exorcizado"], "muda": [{ "personagem": "toji-fushiguro", "campo": "vivo", "valor": true }, { "personagem": "dagon", "campo": "vivo", "valor": false }] }, { "id": "ev-dagon-exorcizado", "titulo": "Naobito, Maki e Megumi enfrentam Dagon dentro do domínio dele", "ordem": 23.95, "era": "era-obra", "arco": "arco-shibuya", "lugar": "shibuya", "participantes": ["naobito-zenin", "maki-zenin", "megumi-fushiguro", "dagon"], "causas": ["ev-plano-de-shibuya"] }, { "id": "ev-choso-poupa-yuji", "titulo": "Choso vence Yuji, mas o poupa ao perceber que são irmãos", "ordem": 25, "era": "era-obra", "arco": "arco-shibuya", "lugar": "shibuya", "participantes": ["choso", "yuji-itadori"] }, { "id": "ev-toji-se-mata", "titulo": "Toji reconhece o filho e tira a própria vida", "ordem": 25.5, "era": "era-obra", "arco": "arco-shibuya", "lugar": "shibuya", "participantes": ["toji-fushiguro", "megumi-fushiguro"], "causas": ["ev-toji-volta"], "muda": [{ "personagem": "toji-fushiguro", "campo": "vivo", "valor": false }] }, { "id": "ev-sukuna-assume-shibuya", "titulo": "Jogo faz Yuji engolir dez dedos; Sukuna assume o corpo, mata Jogo e devasta Shibuya", "ordem": 26, "era": "era-obra", "arco": "arco-shibuya", "lugar": "shibuya", "participantes": ["jogo", "ryomen-sukuna", "yuji-itadori", "mimiko-hasaba", "nanako-hasaba"], "causas": ["ev-gojo-selado"], "muda": [{ "personagem": "nanako-hasaba", "campo": "vivo", "valor": false }, { "personagem": "mimiko-hasaba", "campo": "vivo", "valor": false }] }, { "id": "ev-jogo-morre", "titulo": "Sukuna mata Jogo", "ordem": 26.1, "era": "era-obra", "arco": "arco-shibuya", "lugar": "shibuya", "participantes": ["ryomen-sukuna", "jogo"], "causas": ["ev-sukuna-assume-shibuya"], "muda": [{ "personagem": "jogo", "campo": "vivo", "valor": false }] }, { "id": "ev-nanami-morre", "titulo": "Nanami, queimado por Jogo, é morto por Mahito diante de Yuji", "ordem": 27, "era": "era-obra", "arco": "arco-shibuya", "lugar": "shibuya", "participantes": ["kento-nanami", "mahito", "yuji-itadori"], "causas": ["ev-sukuna-assume-shibuya"], "muda": [{ "personagem": "kento-nanami", "campo": "vivo", "valor": false }] }, { "id": "ev-nobara-ferida", "titulo": "Mahito toca Nobara, que cai gravemente ferida", "ordem": 28, "era": "era-obra", "arco": "arco-shibuya", "lugar": "shibuya", "participantes": ["mahito", "nobara-kugisaki", "yuji-itadori"], "causas": ["ev-nanami-morre"], "muda": [{ "personagem": "nobara-kugisaki", "campo": "papel", "valor": "fora de combate" }] }, { "id": "ev-yuji-vence-mahito", "titulo": "Yuji, com a ajuda de Todo, derrota Mahito", "ordem": 29, "era": "era-obra", "arco": "arco-shibuya", "lugar": "shibuya", "participantes": ["yuji-itadori", "aoi-todo", "mahito"], "causas": ["ev-nobara-ferida"] }, { "id": "ev-kenjaku-revelado", "titulo": "Kenjaku absorve Mahito, revela quem é e desperta feiticeiros por todo o Japão", "ordem": 30, "era": "era-obra", "arco": "arco-shibuya", "lugar": "shibuya", "participantes": ["kenjaku", "mahito", "choso"], "causas": ["ev-yuji-vence-mahito"], "muda": [{ "personagem": "mahito", "campo": "vivo", "valor": false }] }, { "id": "ev-execucao-reinstaurada", "titulo": "os superiores reinstauram a execução de Yuji e põem Yuta como carrasco; Gojo é exilado", "ordem": 31, "era": "era-obra", "arco": "arco-preparacao", "participantes": ["yuji-itadori", "yuta-okkotsu"], "causas": ["ev-kenjaku-revelado"] }, { "id": "ev-yaga-executado", "titulo": "Gakuganji executa Yaga depois de Shibuya", "ordem": 32, "era": "era-obra", "arco": "arco-preparacao", "participantes": ["masamichi-yaga", "yoshinobu-gakuganji"], "causas": ["ev-kenjaku-revelado"], "muda": [{ "personagem": "masamichi-yaga", "campo": "vivo", "valor": false }] }, { "id": "ev-maki-massacra-zenin", "titulo": "Mai morre forjando uma espada para Maki; Maki massacra o clã Zen'in e mata Ogi", "ordem": 33, "era": "era-obra", "arco": "arco-preparacao", "lugar": "mansao-zenin", "participantes": ["maki-zenin", "mai-zenin", "ogi-zenin", "naoya-zenin"], "causas": ["ev-execucao-reinstaurada"], "muda": [{ "personagem": "mai-zenin", "campo": "vivo", "valor": false }, { "personagem": "ogi-zenin", "campo": "vivo", "valor": false }, { "personagem": "naoya-zenin", "campo": "vivo", "valor": false }, { "personagem": "maki-zenin", "campo": "afiliacao", "valor": "cla-zenin", "sai": true }, { "personagem": "megumi-fushiguro", "campo": "afiliacao", "valor": "cla-zenin" }] }, { "id": "ev-jogo-do-abate-comeca", "titulo": "começa o Jogo do Abate; Tengen revela o plano de Kenjaku de fundir a população japonesa", "ordem": 34, "era": "era-obra", "arco": "arco-abate", "participantes": ["tengen", "kenjaku", "yuji-itadori", "yuta-okkotsu"], "causas": ["ev-kenjaku-revelado"] }, { "id": "ev-higuruma-julgamento", "titulo": "Yuji enfrenta o tribunal de Higuruma na colônia de Tóquio nº 1", "ordem": 35, "era": "era-obra", "arco": "arco-abate", "lugar": "colonia-toquio-1", "participantes": ["yuji-itadori", "hiromi-higuruma"], "causas": ["ev-jogo-do-abate-comeca"] }, { "id": "ev-hakari-vence-kashimo", "titulo": "Hakari vence Charles e Kashimo", "ordem": 36, "era": "era-obra", "arco": "arco-abate", "participantes": ["kinji-hakari", "hajime-kashimo", "charles-bernard"], "causas": ["ev-jogo-do-abate-comeca"] }, { "id": "ev-ataque-americano", "titulo": "Kenjaku negocia com os Estados Unidos; soldados atacam a escola e são vencidos", "ordem": 37, "era": "era-obra", "arco": "arco-abate", "lugar": "escola-toquio", "participantes": ["kenjaku"], "causas": ["ev-jogo-do-abate-comeca"] }, { "id": "ev-sukuna-toma-megumi", "titulo": "Sukuna passa para o corpo de Megumi", "ordem": 38, "era": "era-obra", "arco": "arco-abate", "participantes": ["ryomen-sukuna", "megumi-fushiguro", "yuji-itadori"], "causas": ["ev-jogo-do-abate-comeca"] }, { "id": "ev-tsumiki-morre", "titulo": "Sukuna, no corpo de Megumi, mata Tsumiki, que estava possuída por Yorozu", "ordem": 39, "era": "era-obra", "arco": "arco-abate", "participantes": ["ryomen-sukuna", "tsumiki-fushiguro", "yorozu", "megumi-fushiguro"], "causas": ["ev-sukuna-toma-megumi"], "muda": [{ "personagem": "tsumiki-fushiguro", "campo": "vivo", "valor": false }, { "personagem": "yorozu", "campo": "vivo", "valor": false }] }, { "id": "ev-gojo-libertado", "titulo": "Gojo é libertado do Reino-Prisão; a luta final é marcada para 24 de dezembro", "ordem": 40, "era": "era-obra", "arco": "arco-shinjuku", "participantes": ["satoru-gojo"], "causas": ["ev-gojo-selado"], "muda": [{ "personagem": "satoru-gojo", "campo": "papel", "valor": "livre" }] }, { "id": "ev-gojo-morre", "titulo": "Gojo vence a disputa de domínios, mas é cortado ao meio por Sukuna e morre", "ordem": 41, "era": "era-obra", "arco": "arco-shinjuku", "lugar": "shinjuku", "participantes": ["satoru-gojo", "ryomen-sukuna"], "causas": ["ev-gojo-libertado"], "muda": [{ "personagem": "satoru-gojo", "campo": "vivo", "valor": false }] }, { "id": "ev-kenjaku-morre", "titulo": "Takaba segura Kenjaku e Yuta o decapita; antes, Kenjaku põe Sukuna no comando do jogo", "ordem": 42, "era": "era-obra", "arco": "arco-shinjuku", "lugar": "shinjuku", "participantes": ["kenjaku", "fumihiko-takaba", "yuta-okkotsu"], "causas": ["ev-gojo-morre"], "muda": [{ "personagem": "kenjaku", "campo": "vivo", "valor": false }] }, { "id": "ev-choso-morre", "titulo": "Choso morre protegendo Yuji da Chama Divina", "ordem": 43, "era": "era-obra", "arco": "arco-shinjuku", "lugar": "shinjuku", "participantes": ["choso", "yuji-itadori", "ryomen-sukuna"], "causas": ["ev-kenjaku-morre"], "muda": [{ "personagem": "choso", "campo": "vivo", "valor": false }] }, { "id": "ev-sukuna-cai", "titulo": "Yuji separa a alma de Megumi da de Sukuna, que se desfaz", "ordem": 44, "era": "era-obra", "arco": "arco-shinjuku", "lugar": "shinjuku", "participantes": ["yuji-itadori", "megumi-fushiguro", "ryomen-sukuna", "nobara-kugisaki"], "causas": ["ev-choso-morre"], "muda": [{ "personagem": "ryomen-sukuna", "campo": "vivo", "valor": false }] }, { "id": "ev-epilogo", "titulo": "epílogos com Yuko, Uraume, Nobara e Panda; resta um último dedo de Sukuna", "ordem": 45, "era": "era-epilogo", "arco": "arco-epilogo", "participantes": ["yuji-itadori", "nobara-kugisaki", "panda", "yuko-ozawa"], "causas": ["ev-sukuna-cai"] }, { "id": "ev-modulo", "titulo": "décadas depois, os netos de Yuta e Maki vivem a chegada dos simurianos", "ordem": 46, "era": "era-epilogo", "participantes": ["yuka-okkotsu", "tsurugi-okkotsu", "dabura-karaba"] }, { "id": "ev-rika-resgata", "titulo": "na primeira missão com Maki, Yuta invoca Rika por vontade própria para salvar os dois", "ordem": 7.2, "era": "era-jjk0", "arco": "arco-jjk0", "participantes": ["yuta-okkotsu", "rika-orimoto", "maki-zenin"], "causas": ["ev-yuta-chega"] }, { "id": "ev-geto-recruta", "titulo": "Geto tenta recrutar Yuta, que recusa quando Geto insulta os amigos; Geto declara guerra para matar Yuta e tomar Rika", "ordem": 7.5, "era": "era-jjk0", "arco": "arco-jjk0", "lugar": "escola-toquio", "participantes": ["suguru-geto", "yuta-okkotsu"], "causas": ["ev-rika-resgata"] }, { "id": "ev-yuta-entrega", "titulo": "Geto derruba todos; só Yuta fica de pé e se oferece a Rika, o que fere Geto gravemente", "ordem": 7.8, "era": "era-jjk0", "arco": "arco-jjk0", "lugar": "escola-toquio", "participantes": ["yuta-okkotsu", "rika-orimoto", "suguru-geto", "maki-zenin", "toge-inumaki", "panda"], "causas": ["ev-geto-recruta"] }, { "id": "ev-rika-parte", "titulo": "Gojo conta que foi Yuta quem amaldiçoou Rika sem saber; Yuta desfaz a maldição e ela parte em paz", "ordem": 8.5, "era": "era-jjk0", "arco": "arco-jjk0", "lugar": "escola-toquio", "participantes": ["yuta-okkotsu", "satoru-gojo"], "causas": ["ev-noite-dos-cem-demonios"] }, { "id": "ev-megumi-busca", "titulo": "Megumi vem buscar um dedo de Sukuna", "ordem": 9.5, "era": "era-obra", "arco": "arco-sukuna", "lugar": "sendai", "participantes": ["megumi-fushiguro", "yuji-itadori"] }, { "id": "ev-gojo-proposta", "titulo": "Gojo vence Sukuna e propõe que Yuji coma os vinte dedos para destruí-lo; Yuji aceita e entra na escola de Tóquio", "ordem": 10.5, "era": "era-obra", "arco": "arco-sukuna", "lugar": "escola-toquio", "participantes": ["satoru-gojo", "yuji-itadori", "ryomen-sukuna"], "causas": ["ev-yuji-come-dedo"] }, { "id": "ev-nobara-chega", "titulo": "Nobara entra no grupo vencendo uma maldição que fazia um menino de refém", "ordem": 11.5, "era": "era-obra", "arco": "arco-sukuna", "lugar": "roppongi", "participantes": ["nobara-kugisaki", "yuji-itadori", "megumi-fushiguro", "satoru-gojo"], "causas": ["ev-gojo-proposta"] }, { "id": "ev-mao-perdida", "titulo": "no centro de detenção, Yuji perde a mão para uma maldição de grau especial e Sukuna assume", "ordem": 12.5, "era": "era-obra", "arco": "arco-utero", "participantes": ["yuji-itadori", "ryomen-sukuna"], "causas": ["ev-roppongi"] }, { "id": "ev-sukuna-megumi", "titulo": "Sukuna arranca o coração de Yuji e vence Megumi", "ordem": 12.8, "era": "era-obra", "arco": "arco-utero", "participantes": ["ryomen-sukuna", "megumi-fushiguro", "yuji-itadori"], "causas": ["ev-mao-perdida"] }, { "id": "ev-gojo-esconde", "titulo": "Gojo esconde que Yuji voltou à vida", "ordem": 13.5, "era": "era-obra", "arco": "arco-utero", "lugar": "escola-toquio", "participantes": ["satoru-gojo", "yuji-itadori", "shoko-ieiri"], "causas": ["ev-yuji-morre-e-volta"] }, { "id": "ev-hanami-foge", "titulo": "Gojo vence Jogo com a Expansão de Domínio, mas Hanami foge com a cabeça de Jogo", "ordem": 14.5, "era": "era-obra", "arco": "arco-utero", "participantes": ["satoru-gojo", "jogo", "hanami"], "causas": ["ev-jogo-ataca-gojo"] }, { "id": "ev-junpei-pede", "titulo": "Junpei Yoshino procura Mahito depois que os que o perseguiam morrem; Yuji e Nanami investigam", "ordem": 15.2, "era": "era-obra", "arco": "arco-peixe-jovem", "participantes": ["junpei-yoshino", "mahito", "yuji-itadori", "kento-nanami"], "causas": ["ev-cinema-mutados"] }, { "id": "ev-nanami-hora-extra", "titulo": "passado o horário de trabalho, Nanami luta com toda a força", "ordem": 15.4, "era": "era-obra", "arco": "arco-peixe-jovem", "participantes": ["kento-nanami", "mahito"], "causas": ["ev-junpei-pede"] }, { "id": "ev-mae-de-junpei", "titulo": "a mãe de Junpei é morta, e Mahito o manipula para atrair Yuji à escola", "ordem": 15.6, "era": "era-obra", "arco": "arco-peixe-jovem", "participantes": ["junpei-yoshino", "nagi-yoshino", "mahito"], "causas": ["ev-nanami-hora-extra"], "muda": [{ "personagem": "nagi-yoshino", "campo": "vivo", "valor": false }] }, { "id": "ev-dominio-mahito", "titulo": "Nanami fica preso no domínio de Mahito, e Sukuna fere Mahito", "ordem": 16.5, "era": "era-obra", "arco": "arco-peixe-jovem", "participantes": ["kento-nanami", "mahito", "ryomen-sukuna", "yuji-itadori"], "causas": ["ev-junpei-morre"] }, { "id": "ev-panda-mechamaru", "titulo": "Panda vence Mechamaru, o boneco controlado por Kokichi Muta", "ordem": 17.5, "era": "era-obra", "arco": "arco-intercambio", "lugar": "escola-quioto", "participantes": ["panda", "kokichi-muta"], "causas": ["ev-todo-e-yuji"] }, { "id": "ev-maki-bala", "titulo": "Maki vence Miwa, Mai atira em Nobara, e Maki pega a bala de Mai com a mão", "ordem": 17.7, "era": "era-obra", "arco": "arco-intercambio", "lugar": "escola-quioto", "participantes": ["maki-zenin", "kasumi-miwa", "mai-zenin", "nobara-kugisaki"], "causas": ["ev-todo-e-yuji"] }, { "id": "ev-black-flash", "titulo": "Yuji usa o Black Flash, o Boogie Woogie de Todo e os golpes de Yuji vencem Hanami, e Gojo destrói a barreira", "ordem": 18.5, "era": "era-obra", "arco": "arco-intercambio", "lugar": "escola-quioto", "participantes": ["yuji-itadori", "aoi-todo", "hanami", "satoru-gojo"], "causas": ["ev-ataque-ao-intercambio"] }, { "id": "ev-beisebol", "titulo": "Mahito revela que roubou seis dedos da escola de Tóquio, e Gojo troca o resto do evento por um jogo de beisebol", "ordem": 18.8, "era": "era-obra", "arco": "arco-intercambio", "participantes": ["mahito", "satoru-gojo"], "causas": ["ev-black-flash"] }, { "id": "ev-escola-megumi", "titulo": "Megumi, Nobara e Yuji investigam mortes ligadas à antiga escola de Megumi, e Tsumiki pode ser a próxima", "ordem": 19.2, "era": "era-obra", "arco": "arco-obediencia", "participantes": ["megumi-fushiguro", "nobara-kugisaki", "yuji-itadori", "tsumiki-fushiguro"], "causas": ["ev-beisebol"] }, { "id": "ev-jardim-quimera", "titulo": "Megumi usa pela primeira vez o Jardim das Sombras Quiméricas, exorciza uma maldição de grau especial e recupera um dedo", "ordem": 19.5, "era": "era-obra", "arco": "arco-obediencia", "participantes": ["megumi-fushiguro"], "causas": ["ev-escola-megumi"] }, { "id": "ev-promocao", "titulo": "Sukuna engole o dedo trazido por Megumi, e Todo e Mei Mei indicam vários alunos para promoção", "ordem": 20.5, "era": "era-obra", "arco": "arco-obediencia", "lugar": "escola-toquio", "participantes": ["ryomen-sukuna", "aoi-todo", "mei-mei", "yuji-itadori"], "causas": ["ev-eso-kechizu-morrem"] }, { "id": "ev-yuta-finge", "titulo": "Yuta, como carrasco, parece matar Yuji, mas depois revela que fingiu; Choso vence Naoya", "ordem": 31.5, "era": "era-obra", "arco": "arco-preparacao", "participantes": ["yuta-okkotsu", "yuji-itadori", "choso", "naoya-zenin"], "causas": ["ev-execucao-reinstaurada"] }, { "id": "ev-tengen-conta", "titulo": "Tengen conta que Kenjaku está por trás do Jogo do Abate; o grupo se divide, e Yuji e Megumi vão recrutar Hakari", "ordem": 32.5, "era": "era-obra", "arco": "arco-preparacao", "participantes": ["tengen", "yuji-itadori", "megumi-fushiguro", "kinji-hakari"], "causas": ["ev-yuta-finge"] }, { "id": "ev-uraume-fim", "titulo": "com a morte de Sukuna, Uraume tira a própria vida", "ordem": 44.5, "era": "era-epilogo", "arco": "arco-epilogo", "lugar": "shinjuku", "participantes": ["uraume"], "causas": ["ev-sukuna-cai"], "muda": [{ "personagem": "uraume", "campo": "vivo", "valor": false }] }, { "id": "ev-higuruma-vive", "titulo": "Higuruma sobrevive à batalha de Shinjuku", "ordem": 44.7, "era": "era-epilogo", "arco": "arco-epilogo", "lugar": "shinjuku", "participantes": ["hiromi-higuruma"], "causas": ["ev-sukuna-cai"] }, { "id": "ev-yuta-gojo", "titulo": "depois da morte de Satoru, Yuta assume a chefia do clã Gojo até 2035", "ordem": 46, "era": "era-epilogo", "arco": "arco-epilogo", "participantes": ["yuta-okkotsu"], "causas": ["ev-gojo-morre"] }, { "id": "ev-yuji-68", "titulo": "sessenta e oito anos depois, Yuji é tido como o feiticeiro mais forte da humanidade e ninguém sabe onde está", "ordem": 47, "era": "era-epilogo", "arco": "arco-epilogo", "participantes": ["yuji-itadori"], "causas": ["ev-epilogo"] }, { "id": "ev-novel-mahito", "titulo": "num conto do primeiro romance, um velho cego consegue ver Mahito tramando", "ordem": 15.8, "era": "era-obra", "participantes": ["mahito"], "causas": ["ev-cinema-mutados"], "cont": "novels" }, { "id": "ev-novel-olheiro", "titulo": "num conto do segundo romance, um caça-talentos que aborda Nobara na rua é um usuário de Fala Amaldiçoada com segundas intenções", "ordem": 19.8, "era": "era-obra", "participantes": ["nobara-kugisaki"], "causas": ["ev-nobara-chega"], "cont": "novels" }] }, "personagens": { "personagens": [{ "id": "yuji-itadori", "nome": "Yuji Itadori", "papel": "protagonista", "genero": "m", "origem": "sendai", "estreia": "ev-yuji-come-dedo" }, { "id": "megumi-fushiguro", "nome": "Megumi Fushiguro", "papel": "protagonista", "genero": "m" }, { "id": "nobara-kugisaki", "nome": "Nobara Kugisaki", "papel": "protagonista", "genero": "f" }, { "id": "satoru-gojo", "nome": "Satoru Gojo", "papel": "mentor", "genero": "m" }, { "id": "maki-zenin", "nome": "Maki Zen'in", "papel": "aliada", "genero": "f" }, { "id": "toge-inumaki", "nome": "Toge Inumaki", "papel": "aliado", "genero": "m" }, { "id": "panda", "nome": "Panda", "papel": "aliado", "genero": "m" }, { "id": "yuta-okkotsu", "nome": "Yuta Okkotsu", "papel": "aliado", "genero": "m" }, { "id": "kinji-hakari", "nome": "Kinji Hakari", "papel": "aliado", "genero": "m" }, { "id": "shoko-ieiri", "nome": "Shoko Ieiri", "papel": "médica", "genero": "f" }, { "id": "kento-nanami", "nome": "Kento Nanami", "papel": "mentor", "genero": "m" }, { "id": "masamichi-yaga", "nome": "Masamichi Yaga", "papel": "diretor", "genero": "m" }, { "id": "aoi-todo", "nome": "Aoi Todo", "papel": "aliado", "genero": "m" }, { "id": "mai-zenin", "nome": "Mai Zen'in", "papel": "aliada", "genero": "f" }, { "id": "kasumi-miwa", "nome": "Kasumi Miwa", "papel": "aliada", "genero": "f" }, { "id": "kokichi-muta", "nome": "Kokichi Muta (Mechamaru)", "papel": "traidor", "genero": "m" }, { "id": "yoshinobu-gakuganji", "nome": "Yoshinobu Gakuganji", "papel": "diretor", "genero": "m" }, { "id": "mei-mei", "nome": "Mei Mei", "papel": "mercenária", "genero": "f" }, { "id": "yu-haibara", "nome": "Yu Haibara", "papel": "aluno", "genero": "m" }, { "id": "tengen", "nome": "Tengen", "papel": "guardião", "genero": "m" }, { "id": "naobito-zenin", "nome": "Naobito Zen'in", "papel": "chefe de clã", "genero": "m" }, { "id": "naoya-zenin", "nome": "Naoya Zen'in", "papel": "rival", "genero": "m" }, { "id": "ogi-zenin", "nome": "Ogi Zen'in", "papel": "antagonista", "genero": "m" }, { "id": "toji-fushiguro", "nome": "Toji Fushiguro", "papel": "antagonista", "genero": "m" }, { "id": "ryomen-sukuna", "nome": "Ryomen Sukuna", "papel": "vilão", "genero": "m" }, { "id": "kenjaku", "nome": "Kenjaku", "papel": "vilão", "genero": "m" }, { "id": "mahito", "nome": "Mahito", "papel": "vilão", "genero": "m" }, { "id": "jogo", "nome": "Jogo", "papel": "vilão", "genero": "m" }, { "id": "dagon", "nome": "Dagon", "papel": "vilão", "genero": "m" }, { "id": "hanami", "nome": "Hanami", "papel": "vilão", "genero": "m" }, { "id": "uraume", "nome": "Uraume", "papel": "vilão", "genero": "f" }, { "id": "suguru-geto", "nome": "Suguru Geto", "papel": "antagonista", "genero": "m" }, { "id": "nanako-hasaba", "nome": "Nanako Hasaba", "papel": "antagonista", "genero": "f" }, { "id": "mimiko-hasaba", "nome": "Mimiko Hasaba", "papel": "antagonista", "genero": "f" }, { "id": "junpei-yoshino", "nome": "Junpei Yoshino", "papel": "amigo", "genero": "m" }, { "id": "rika-orimoto", "nome": "Rika Orimoto", "papel": "espírito vingativo", "genero": "f" }, { "id": "hajime-kashimo", "nome": "Hajime Kashimo", "papel": "rival", "genero": "m" }, { "id": "yorozu", "nome": "Yorozu", "papel": "vilã", "genero": "f" }, { "id": "tsumiki-fushiguro", "nome": "Tsumiki Fushiguro", "papel": "família", "genero": "f" }, { "id": "hiromi-higuruma", "nome": "Hiromi Higuruma", "papel": "rival que vira aliado", "genero": "m" }, { "id": "fumihiko-takaba", "nome": "Fumihiko Takaba", "papel": "aliado", "genero": "m" }, { "id": "charles-bernard", "nome": "Charles Bernard", "papel": "rival", "genero": "m" }, { "id": "choso", "nome": "Choso", "papel": "rival que vira aliado", "genero": "m" }, { "id": "eso", "nome": "Eso", "papel": "antagonista", "genero": "m" }, { "id": "kechizu", "nome": "Kechizu", "papel": "antagonista", "genero": "m" }, { "id": "riko-amanai", "nome": "Riko Amanai", "papel": "protegida", "genero": "f" }, { "id": "misato-kuroi", "nome": "Misato Kuroi", "papel": "guardiã", "genero": "f" }, { "id": "yuko-ozawa", "nome": "Yuko Ozawa", "papel": "colega", "genero": "f" }, { "id": "yuka-okkotsu", "nome": "Yuka Okkotsu", "papel": "descendente", "genero": "f" }, { "id": "tsurugi-okkotsu", "nome": "Tsurugi Okkotsu", "papel": "descendente", "genero": "m" }, { "id": "dabura-karaba", "nome": "Dabura Karaba", "papel": "campeão", "genero": "m" }, { "id": "nagi-yoshino", "nome": "Nagi Yoshino", "papel": "neutra" }] }, "lugares": { "lugares": [{ "id": "japao", "nome": "Japão" }, { "id": "toquio", "nome": "Tóquio", "dentro": "japao" }, { "id": "escola-toquio", "nome": "Escola Técnica de Jujutsu da Metrópole de Tóquio", "dentro": "toquio" }, { "id": "quioto", "nome": "Quioto", "dentro": "japao" }, { "id": "escola-quioto", "nome": "Escola Técnica de Jujutsu de Quioto", "dentro": "quioto" }, { "id": "shibuya", "nome": "Shibuya", "dentro": "toquio" }, { "id": "shinjuku", "nome": "Shinjuku", "dentro": "toquio" }, { "id": "sendai", "nome": "Sendai", "dentro": "japao" }, { "id": "roppongi", "nome": "Roppongi", "dentro": "toquio" }, { "id": "colonia-toquio-1", "nome": "Colônia Tóquio nº 1 (Jogo do Abate)", "dentro": "toquio" }, { "id": "mansao-zenin", "nome": "residência do clã Zen'in", "dentro": "quioto" }, { "id": "okinawa", "nome": "Okinawa", "dentro": "japao" }] }, "organizacoes": { "organizacoes": [{ "id": "escola-toquio", "nome": "Escola de Jujutsu de Tóquio" }, { "id": "escola-quioto", "nome": "Escola de Jujutsu de Quioto" }, { "id": "sede-jujutsu", "nome": "Sede do Jujutsu (os superiores)" }, { "id": "cla-gojo", "nome": "clã Gojo" }, { "id": "cla-zenin", "nome": "clã Zen'in" }, { "id": "cla-kamo", "nome": "clã Kamo" }, { "id": "faccao-de-maldicoes", "nome": "facção de maldições de Kenjaku" }, { "id": "seita-de-geto", "nome": "seguidores de Geto (usuários de maldição)" }, { "id": "jogadores-do-abate", "nome": "jogadores do Jogo do Abate" }, { "id": "pinturas-da-morte", "nome": "irmãos Pinturas da Morte" }, { "id": "faccao-q", "nome": "Q" }, { "id": "simurianos", "nome": "simurianos (Modulo)" }] }, "sistemas": { "sistemas": [{ "id": "energia-amaldicoada", "nome": "energia amaldiçoada", "regras": ["nasce das emoções negativas", "feiticeiros a controlam; técnicas inatas costumam passar pelo sangue", "a expansão de domínio fecha um espaço onde a técnica acerta sempre", "domínio aberto troca o fechamento por alcance", "voto vinculante: aceitar uma restrição dá mais poder", "restrição celestial: troca imposta no nascimento (corpo por energia, ou energia por corpo)", "técnica reversa: energia positiva que cura", "Black Flash: golpe em que a energia atinge no mesmo instante do impacto, com força multiplicada"], "limites": ["sem energia, a técnica para", "a técnica reversa é rara e difícil", "domínios se anulam quando colidem; vence o mais refinado"] }] }, "regras": { "regras": [{ "id": "sobrenatural", "resposta": "sim: energia amaldiçoada, técnicas amaldiçoadas, expansões de domínio e a Restrição Celestial" }, { "id": "fonte-do-poder", "resposta": "a energia amaldiçoada nasce das emoções negativas e corre pelo corpo de todo ser vivo" }, { "id": "aquisicao", "resposta": "feiticeiros aprendem a controlar o próprio fluxo de energia; os mais fortes a refinam em técnicas; alguns nascem com a Restrição Celestial" }, { "id": "custo", "resposta": "a Restrição Celestial troca a saúde do corpo por força física ou energia; a energia que vaza sem controle dá origem a maldições" }, { "id": "limites", "resposta": "a expansão de domínio fechada prende o alvo e garante o acerto; a aberta alcança mais longe sem área fechada; a fonte não descreve outros limites gerais" }, { "id": "quem-pode", "resposta": "os feiticeiros controlam a energia; a maioria das pessoas não consegue e a deixa vazar; há usuários de maldições, como Suguru Geto" }, { "id": "heranca", "resposta": "algumas técnicas passam pelo sangue das famílias; a Restrição Celestial vem de nascença" }, { "id": "tecnologia", "resposta": "o Japão de hoje (Tóquio, Shibuya, Quioto); a fonte não fala em tecnologia própria do jujutsu" }, { "id": "morte", "resposta": "a morte costuma ser definitiva (Gojo morre; Sukuna se desfaz); Kenjaku usa o cadáver de Geto, o que é possessão e não ressurreição; Tengen é imortal; a fonte não descreve vida após a morte" }, { "id": "tempo-e-dimensoes", "resposta": "a fonte não descreve viagem no tempo nem outros mundos; as expansões de domínio criam espaços fechados" }, { "id": "divindades", "resposta": "a fonte não fala em deuses; Sukuna é um feiticeiro antigo" }, { "id": "especies", "resposta": "espíritos amaldiçoados inteligentes, muitas vezes com forma de criaturas do folclore (onryō, yūrei, yōkai); em Modulo, os simurianos" }] }, "entradas": { "entradas": [{ "id": "corpo-de-gojo-crianca", "nome": "acordar no corpo de Satoru Gojo criança, antes da missão de Riko", "modos": ["transmigracao"], "quando": "ev-missao-riko", "corpo": "satoru-gojo" }, { "id": "renascer-na-era-heian", "nome": "renascer na era Heian, contemporâneo de Sukuna", "modos": ["reencarnacao"], "quando": "ev-sukuna-heian" }, { "id": "aluno-do-primeiro-ano", "nome": "entrar como aluno novo da escola de Tóquio no ano de Yuji", "modos": ["insercao", "invocacao"], "quando": "ev-gojo-adia-execucao" }, { "id": "voltar-antes-de-shibuya", "nome": "voltar no tempo para antes de 31 de outubro", "modos": ["regressao"], "quando": "ev-plano-de-shibuya" }, { "id": "no-lugar-de-yuji", "nome": "acordar como Yuji antes de engolir o dedo", "modos": ["transmigracao", "troca-de-corpo"], "quando": "ev-yuji-come-dedo", "corpo": "yuji-itadori" }] } };
+  var U_JUJUTSU_KAISEN = { "franquia": { "id": "jujutsu-kaisen", "nome": "Jujutsu Kaisen", "continuidades": [{ "id": "manga", "nome": "mangá (Jujutsu Kaisen 0, série principal e Modulo)", "canonicidade": "principal" }, { "id": "anime", "nome": "anime e filme (adaptação do mangá)", "canonicidade": "secundaria", "semDivergenciaRegistrada": { "fonte": "wp-jjk-t1", "nota": "as páginas das temporadas resumem os episódios sem registrar mudanças em relação ao mangá" } }, { "id": "novels", "nome": "romances leves (histórias paralelas)", "canonicidade": "secundaria" }] }, "cosmologia": { "eras": [{ "id": "era-heian", "nome": "Era Heian, a era de ouro do jujutsu", "ancora": "antes-da-obra", "ordem": 1 }, { "id": "era-antiga", "nome": "Séculos seguintes (Edo e Meiji)", "ancora": "antes-da-obra", "ordem": 2 }, { "id": "era-passado-recente", "nome": "Juventude de Gojo e Geto (2006–2007)", "ancora": "antes-da-obra", "ordem": 3 }, { "id": "era-jjk0", "nome": "Ano de Yuta (2017)", "ancora": "antes-da-obra", "ordem": 4 }, { "id": "era-obra", "nome": "A história principal (2018)", "ancora": "obra", "ordem": 5 }, { "id": "era-epilogo", "nome": "Depois de Shinjuku", "ancora": "depois-da-obra", "ordem": 6 }] }, "arcos": { "arcos": [{ "id": "arco-jjk0", "nome": "Jujutsu Kaisen 0", "ordem": 0 }, { "id": "arco-sukuna", "nome": "Ryomen Sukuna", "ordem": 1 }, { "id": "arco-utero", "nome": "Fearsome Womb", "ordem": 2 }, { "id": "arco-peixe-jovem", "nome": "Young Fish and Reverse Punishment", "ordem": 3 }, { "id": "arco-intercambio", "nome": "Kyoto Sister-School Goodwill Event", "ordem": 4 }, { "id": "arco-obediencia", "nome": "The Origin of Obedience", "ordem": 5 }, { "id": "arco-inventario", "nome": "Hidden Inventory / Premature Death", "ordem": 6 }, { "id": "arco-shibuya", "nome": "Shibuya Incident", "ordem": 7 }, { "id": "arco-preparacao", "nome": "Perfect Preparation", "ordem": 8 }, { "id": "arco-abate", "nome": "Culling Game", "ordem": 9 }, { "id": "arco-shinjuku", "nome": "Inhuman Makyo Shinjuku Showdown", "ordem": 10 }, { "id": "arco-epilogo", "nome": "From Now On", "ordem": 11 }] }, "eventos": { "eventos": [{ "id": "ev-sukuna-heian", "titulo": "Sukuna, o Rei das Maldições, domina a era Heian; seus dedos se tornam relíquias amaldiçoadas", "ordem": 1, "era": "era-heian", "participantes": ["ryomen-sukuna"] }, { "id": "ev-sukuna-devora-gemeo", "titulo": "ainda no ventre, Sukuna devora o irmão gêmeo, cuja alma renasce na linhagem de Yuji", "ordem": 0.5, "era": "era-heian", "participantes": ["ryomen-sukuna"] }, { "id": "ev-kenjaku-pinturas", "titulo": "Kenjaku, no corpo de Noritoshi Kamo da era Meiji, cria as Pinturas da Morte", "ordem": 2, "era": "era-antiga", "participantes": ["kenjaku"] }, { "id": "ev-missao-riko", "titulo": "Gojo e Geto, ainda alunos, escoltam Riko Amanai, o Recipiente do Plasma Estelar", "ordem": 3, "era": "era-passado-recente", "arco": "arco-inventario", "lugar": "okinawa", "participantes": ["satoru-gojo", "suguru-geto", "riko-amanai", "misato-kuroi"] }, { "id": "ev-toji-mata-riko", "titulo": "Toji Fushiguro mata Riko Amanai e derrota Gojo; Gojo desperta a técnica reversa e mata Toji", "ordem": 4, "era": "era-passado-recente", "arco": "arco-inventario", "participantes": ["toji-fushiguro", "satoru-gojo", "riko-amanai", "misato-kuroi"], "causas": ["ev-missao-riko"], "muda": [{ "personagem": "riko-amanai", "campo": "vivo", "valor": false }, { "personagem": "misato-kuroi", "campo": "vivo", "valor": false }, { "personagem": "toji-fushiguro", "campo": "vivo", "valor": false }] }, { "id": "ev-haibara-morre", "titulo": "Yu Haibara morre numa missão (2007)", "ordem": 5, "era": "era-passado-recente", "arco": "arco-inventario", "participantes": ["yu-haibara"], "muda": [{ "personagem": "yu-haibara", "campo": "vivo", "valor": false }] }, { "id": "ev-geto-deserta", "titulo": "Geto massacra uma vila de não feiticeiros e abandona o jujutsu", "ordem": 6, "era": "era-passado-recente", "arco": "arco-inventario", "participantes": ["suguru-geto"], "causas": ["ev-toji-mata-riko", "ev-haibara-morre"], "muda": [{ "personagem": "suguru-geto", "campo": "afiliacao", "valor": "escola-toquio", "sai": true }, { "personagem": "suguru-geto", "campo": "afiliacao", "valor": "seita-de-geto" }] }, { "id": "ev-yuta-chega", "titulo": "Yuta Okkotsu, assombrado pelo espírito de Rika, entra na escola de Tóquio", "ordem": 7, "era": "era-jjk0", "arco": "arco-jjk0", "lugar": "escola-toquio", "participantes": ["yuta-okkotsu", "rika-orimoto", "satoru-gojo"] }, { "id": "ev-noite-dos-cem-demonios", "titulo": "na véspera de Natal, Geto ataca Tóquio e Quioto; Yuta o vence, Rika é libertada e Gojo mata Geto", "ordem": 8, "era": "era-jjk0", "arco": "arco-jjk0", "lugar": "toquio", "participantes": ["suguru-geto", "yuta-okkotsu", "rika-orimoto", "satoru-gojo"], "causas": ["ev-yuta-chega", "ev-geto-deserta"], "muda": [{ "personagem": "suguru-geto", "campo": "vivo", "valor": false }, { "personagem": "rika-orimoto", "campo": "vivo", "valor": false }] }, { "id": "ev-kenjaku-toma-corpo-de-geto", "titulo": "Kenjaku toma o corpo morto de Geto", "ordem": 8.5, "era": "era-jjk0", "participantes": ["kenjaku"], "causas": ["ev-noite-dos-cem-demonios"] }, { "id": "ev-yuji-come-dedo", "titulo": "Yuji engole um dedo de Sukuna para salvar Megumi e vira o recipiente dele", "ordem": 10, "era": "era-obra", "arco": "arco-sukuna", "lugar": "sendai", "participantes": ["yuji-itadori", "megumi-fushiguro", "ryomen-sukuna"], "muda": [{ "personagem": "yuji-itadori", "campo": "poder", "valor": "Santuário (herdado de Sukuna)" }] }, { "id": "ev-gojo-adia-execucao", "titulo": "Gojo leva Yuji para Tóquio e adia a execução até ele comer os vinte dedos", "ordem": 11, "era": "era-obra", "arco": "arco-sukuna", "lugar": "escola-toquio", "participantes": ["satoru-gojo", "yuji-itadori"], "causas": ["ev-yuji-come-dedo"], "muda": [{ "personagem": "yuji-itadori", "campo": "afiliacao", "valor": "escola-toquio" }] }, { "id": "ev-roppongi", "titulo": "Yuji, Megumi e Nobara enfrentam uma maldição em Roppongi", "ordem": 12, "era": "era-obra", "arco": "arco-sukuna", "lugar": "roppongi", "participantes": ["yuji-itadori", "megumi-fushiguro", "nobara-kugisaki"], "causas": ["ev-gojo-adia-execucao"] }, { "id": "ev-yuji-morre-e-volta", "titulo": "Yuji morre contra um útero amaldiçoado e é revivido por Sukuna", "ordem": 13, "era": "era-obra", "arco": "arco-utero", "participantes": ["yuji-itadori", "ryomen-sukuna"], "causas": ["ev-roppongi"] }, { "id": "ev-jogo-ataca-gojo", "titulo": "Jogo enfrenta Gojo e é humilhado pelo domínio dele", "ordem": 14, "era": "era-obra", "arco": "arco-utero", "participantes": ["jogo", "satoru-gojo", "yuji-itadori"] }, { "id": "ev-cinema-mutados", "titulo": "Mahito transforma pessoas num cinema; Yuji conhece Junpei", "ordem": 15, "era": "era-obra", "arco": "arco-peixe-jovem", "participantes": ["mahito", "junpei-yoshino", "yuji-itadori"] }, { "id": "ev-junpei-morre", "titulo": "Mahito manipula Junpei e o mata na frente de Yuji", "ordem": 16, "era": "era-obra", "arco": "arco-peixe-jovem", "participantes": ["mahito", "junpei-yoshino", "yuji-itadori", "kento-nanami"], "causas": ["ev-cinema-mutados"], "muda": [{ "personagem": "junpei-yoshino", "campo": "vivo", "valor": false }] }, { "id": "ev-todo-e-yuji", "titulo": "no intercâmbio com Quioto, Todo enfrenta Yuji e vira seu aliado", "ordem": 17, "era": "era-obra", "arco": "arco-intercambio", "lugar": "escola-toquio", "participantes": ["aoi-todo", "yuji-itadori"] }, { "id": "ev-ataque-ao-intercambio", "titulo": "maldições invadem o intercâmbio; Yuji acerta o Black Flash e Mahito foge", "ordem": 18, "era": "era-obra", "arco": "arco-intercambio", "lugar": "escola-toquio", "participantes": ["yuji-itadori", "aoi-todo", "mahito", "hanami"], "causas": ["ev-todo-e-yuji"] }, { "id": "ev-eso-kechizu-atacam", "titulo": "as Pinturas da Morte Eso e Kechizu atacam Yuji e Nobara", "ordem": 19, "era": "era-obra", "arco": "arco-obediencia", "participantes": ["eso", "kechizu", "yuji-itadori", "nobara-kugisaki"] }, { "id": "ev-eso-kechizu-morrem", "titulo": "Yuji e Nobara matam Eso e Kechizu", "ordem": 20, "era": "era-obra", "arco": "arco-obediencia", "participantes": ["eso", "kechizu", "yuji-itadori", "nobara-kugisaki"], "causas": ["ev-eso-kechizu-atacam"], "muda": [{ "personagem": "eso", "campo": "vivo", "valor": false }, { "personagem": "kechizu", "campo": "vivo", "valor": false }] }, { "id": "ev-mechamaru-exposto", "titulo": "Mechamaru é exposto como espião da facção de maldições e é morto por Mahito", "ordem": 21, "era": "era-obra", "arco": "arco-inventario", "participantes": ["kokichi-muta", "mahito"], "muda": [{ "personagem": "kokichi-muta", "campo": "vivo", "valor": false }] }, { "id": "ev-plano-de-shibuya", "titulo": "a facção marca o ataque a Shibuya para 31 de outubro", "ordem": 22, "era": "era-obra", "arco": "arco-shibuya", "participantes": ["kenjaku", "mahito", "jogo"], "causas": ["ev-mechamaru-exposto"] }, { "id": "ev-gojo-selado", "titulo": "em Shibuya, no Halloween, Gojo é selado no Reino-Prisão pelo falso Geto", "ordem": 23, "era": "era-obra", "arco": "arco-shibuya", "lugar": "shibuya", "participantes": ["satoru-gojo", "kenjaku"], "causas": ["ev-plano-de-shibuya"], "muda": [{ "personagem": "satoru-gojo", "campo": "papel", "valor": "selado" }] }, { "id": "ev-hanami-exorcizada", "titulo": "Gojo destrói Hanami antes de ser selado", "ordem": 22.9, "era": "era-obra", "arco": "arco-shibuya", "lugar": "shibuya", "participantes": ["satoru-gojo", "hanami"], "causas": ["ev-plano-de-shibuya"], "muda": [{ "personagem": "hanami", "campo": "vivo", "valor": false }] }, { "id": "ev-toji-volta", "titulo": "a alma de Toji volta num corpo emprestado e exorciza Dagon", "ordem": 24, "era": "era-obra", "arco": "arco-shibuya", "lugar": "shibuya", "participantes": ["toji-fushiguro", "dagon", "megumi-fushiguro"], "causas": ["ev-dagon-exorcizado"], "muda": [{ "personagem": "toji-fushiguro", "campo": "vivo", "valor": true }, { "personagem": "dagon", "campo": "vivo", "valor": false }] }, { "id": "ev-dagon-exorcizado", "titulo": "Naobito, Maki e Megumi enfrentam Dagon dentro do domínio dele", "ordem": 23.95, "era": "era-obra", "arco": "arco-shibuya", "lugar": "shibuya", "participantes": ["naobito-zenin", "maki-zenin", "megumi-fushiguro", "dagon"], "causas": ["ev-plano-de-shibuya"] }, { "id": "ev-choso-poupa-yuji", "titulo": "Choso vence Yuji, mas o poupa ao perceber que são irmãos", "ordem": 25, "era": "era-obra", "arco": "arco-shibuya", "lugar": "shibuya", "participantes": ["choso", "yuji-itadori"] }, { "id": "ev-toji-se-mata", "titulo": "Toji reconhece o filho e tira a própria vida", "ordem": 25.5, "era": "era-obra", "arco": "arco-shibuya", "lugar": "shibuya", "participantes": ["toji-fushiguro", "megumi-fushiguro"], "causas": ["ev-toji-volta"], "muda": [{ "personagem": "toji-fushiguro", "campo": "vivo", "valor": false }] }, { "id": "ev-sukuna-assume-shibuya", "titulo": "Jogo faz Yuji engolir dez dedos; Sukuna assume o corpo, mata Jogo e devasta Shibuya", "ordem": 26, "era": "era-obra", "arco": "arco-shibuya", "lugar": "shibuya", "participantes": ["jogo", "ryomen-sukuna", "yuji-itadori", "mimiko-hasaba", "nanako-hasaba"], "causas": ["ev-gojo-selado"], "muda": [{ "personagem": "nanako-hasaba", "campo": "vivo", "valor": false }, { "personagem": "mimiko-hasaba", "campo": "vivo", "valor": false }] }, { "id": "ev-jogo-morre", "titulo": "Sukuna mata Jogo", "ordem": 26.1, "era": "era-obra", "arco": "arco-shibuya", "lugar": "shibuya", "participantes": ["ryomen-sukuna", "jogo"], "causas": ["ev-sukuna-assume-shibuya"], "muda": [{ "personagem": "jogo", "campo": "vivo", "valor": false }] }, { "id": "ev-nanami-morre", "titulo": "Nanami, queimado por Jogo, é morto por Mahito diante de Yuji", "ordem": 27, "era": "era-obra", "arco": "arco-shibuya", "lugar": "shibuya", "participantes": ["kento-nanami", "mahito", "yuji-itadori"], "causas": ["ev-sukuna-assume-shibuya"], "muda": [{ "personagem": "kento-nanami", "campo": "vivo", "valor": false }] }, { "id": "ev-nobara-ferida", "titulo": "Mahito toca Nobara, que cai gravemente ferida", "ordem": 28, "era": "era-obra", "arco": "arco-shibuya", "lugar": "shibuya", "participantes": ["mahito", "nobara-kugisaki", "yuji-itadori"], "causas": ["ev-nanami-morre"], "muda": [{ "personagem": "nobara-kugisaki", "campo": "papel", "valor": "fora de combate" }] }, { "id": "ev-yuji-vence-mahito", "titulo": "Yuji, com a ajuda de Todo, derrota Mahito", "ordem": 29, "era": "era-obra", "arco": "arco-shibuya", "lugar": "shibuya", "participantes": ["yuji-itadori", "aoi-todo", "mahito"], "causas": ["ev-nobara-ferida"] }, { "id": "ev-kenjaku-revelado", "titulo": "Kenjaku absorve Mahito, revela quem é e desperta feiticeiros por todo o Japão", "ordem": 30, "era": "era-obra", "arco": "arco-shibuya", "lugar": "shibuya", "participantes": ["kenjaku", "mahito", "choso"], "causas": ["ev-yuji-vence-mahito"], "muda": [{ "personagem": "mahito", "campo": "vivo", "valor": false }] }, { "id": "ev-execucao-reinstaurada", "titulo": "os superiores reinstauram a execução de Yuji e põem Yuta como carrasco; Gojo é exilado", "ordem": 31, "era": "era-obra", "arco": "arco-preparacao", "participantes": ["yuji-itadori", "yuta-okkotsu"], "causas": ["ev-kenjaku-revelado"] }, { "id": "ev-yaga-executado", "titulo": "Gakuganji executa Yaga depois de Shibuya", "ordem": 32, "era": "era-obra", "arco": "arco-preparacao", "participantes": ["masamichi-yaga", "yoshinobu-gakuganji"], "causas": ["ev-kenjaku-revelado"], "muda": [{ "personagem": "masamichi-yaga", "campo": "vivo", "valor": false }] }, { "id": "ev-maki-massacra-zenin", "titulo": "Mai morre forjando uma espada para Maki; Maki massacra o clã Zen'in e mata Ogi", "ordem": 33, "era": "era-obra", "arco": "arco-preparacao", "lugar": "mansao-zenin", "participantes": ["maki-zenin", "mai-zenin", "ogi-zenin", "naoya-zenin"], "causas": ["ev-execucao-reinstaurada"], "muda": [{ "personagem": "mai-zenin", "campo": "vivo", "valor": false }, { "personagem": "ogi-zenin", "campo": "vivo", "valor": false }, { "personagem": "naoya-zenin", "campo": "vivo", "valor": false }, { "personagem": "maki-zenin", "campo": "afiliacao", "valor": "cla-zenin", "sai": true }, { "personagem": "megumi-fushiguro", "campo": "afiliacao", "valor": "cla-zenin" }] }, { "id": "ev-jogo-do-abate-comeca", "titulo": "começa o Jogo do Abate; Tengen revela o plano de Kenjaku de fundir a população japonesa", "ordem": 34, "era": "era-obra", "arco": "arco-abate", "participantes": ["tengen", "kenjaku", "yuji-itadori", "yuta-okkotsu"], "causas": ["ev-kenjaku-revelado"] }, { "id": "ev-higuruma-julgamento", "titulo": "Yuji enfrenta o tribunal de Higuruma na colônia de Tóquio nº 1", "ordem": 35, "era": "era-obra", "arco": "arco-abate", "lugar": "colonia-toquio-1", "participantes": ["yuji-itadori", "hiromi-higuruma"], "causas": ["ev-jogo-do-abate-comeca"] }, { "id": "ev-hakari-vence-kashimo", "titulo": "Hakari vence Charles e Kashimo", "ordem": 36, "era": "era-obra", "arco": "arco-abate", "participantes": ["kinji-hakari", "hajime-kashimo", "charles-bernard"], "causas": ["ev-jogo-do-abate-comeca"] }, { "id": "ev-ataque-americano", "titulo": "Kenjaku negocia com os Estados Unidos; soldados atacam a escola e são vencidos", "ordem": 37, "era": "era-obra", "arco": "arco-abate", "lugar": "escola-toquio", "participantes": ["kenjaku"], "causas": ["ev-jogo-do-abate-comeca"] }, { "id": "ev-sukuna-toma-megumi", "titulo": "Sukuna passa para o corpo de Megumi", "ordem": 38, "era": "era-obra", "arco": "arco-abate", "participantes": ["ryomen-sukuna", "megumi-fushiguro", "yuji-itadori"], "causas": ["ev-jogo-do-abate-comeca"] }, { "id": "ev-tsumiki-morre", "titulo": "Sukuna, no corpo de Megumi, mata Tsumiki, que estava possuída por Yorozu", "ordem": 39, "era": "era-obra", "arco": "arco-abate", "participantes": ["ryomen-sukuna", "tsumiki-fushiguro", "yorozu", "megumi-fushiguro"], "causas": ["ev-sukuna-toma-megumi"], "muda": [{ "personagem": "tsumiki-fushiguro", "campo": "vivo", "valor": false }, { "personagem": "yorozu", "campo": "vivo", "valor": false }] }, { "id": "ev-gojo-libertado", "titulo": "Gojo é libertado do Reino-Prisão; a luta final é marcada para 24 de dezembro", "ordem": 40, "era": "era-obra", "arco": "arco-shinjuku", "participantes": ["satoru-gojo"], "causas": ["ev-gojo-selado"], "muda": [{ "personagem": "satoru-gojo", "campo": "papel", "valor": "livre" }] }, { "id": "ev-gojo-morre", "titulo": "Gojo vence a disputa de domínios, mas é cortado ao meio por Sukuna e morre", "ordem": 41, "era": "era-obra", "arco": "arco-shinjuku", "lugar": "shinjuku", "participantes": ["satoru-gojo", "ryomen-sukuna"], "causas": ["ev-gojo-libertado"], "muda": [{ "personagem": "satoru-gojo", "campo": "vivo", "valor": false }] }, { "id": "ev-kenjaku-morre", "titulo": "Takaba segura Kenjaku e Yuta o decapita; antes, Kenjaku põe Sukuna no comando do jogo", "ordem": 42, "era": "era-obra", "arco": "arco-shinjuku", "lugar": "shinjuku", "participantes": ["kenjaku", "fumihiko-takaba", "yuta-okkotsu"], "causas": ["ev-gojo-morre"], "muda": [{ "personagem": "kenjaku", "campo": "vivo", "valor": false }] }, { "id": "ev-choso-morre", "titulo": "Choso morre protegendo Yuji da Chama Divina", "ordem": 43, "era": "era-obra", "arco": "arco-shinjuku", "lugar": "shinjuku", "participantes": ["choso", "yuji-itadori", "ryomen-sukuna"], "causas": ["ev-kenjaku-morre"], "muda": [{ "personagem": "choso", "campo": "vivo", "valor": false }] }, { "id": "ev-sukuna-cai", "titulo": "Yuji separa a alma de Megumi da de Sukuna, que se desfaz", "ordem": 44, "era": "era-obra", "arco": "arco-shinjuku", "lugar": "shinjuku", "participantes": ["yuji-itadori", "megumi-fushiguro", "ryomen-sukuna", "nobara-kugisaki"], "causas": ["ev-choso-morre"], "muda": [{ "personagem": "ryomen-sukuna", "campo": "vivo", "valor": false }] }, { "id": "ev-epilogo", "titulo": "epílogos com Yuko, Uraume, Nobara e Panda; resta um último dedo de Sukuna", "ordem": 45, "era": "era-epilogo", "arco": "arco-epilogo", "participantes": ["yuji-itadori", "nobara-kugisaki", "panda", "yuko-ozawa"], "causas": ["ev-sukuna-cai"] }, { "id": "ev-modulo", "titulo": "décadas depois, os netos de Yuta e Maki vivem a chegada dos simurianos", "ordem": 46, "era": "era-epilogo", "participantes": ["yuka-okkotsu", "tsurugi-okkotsu", "dabura-karaba"] }, { "id": "ev-rika-resgata", "titulo": "na primeira missão com Maki, Yuta invoca Rika por vontade própria para salvar os dois", "ordem": 7.2, "era": "era-jjk0", "arco": "arco-jjk0", "participantes": ["yuta-okkotsu", "rika-orimoto", "maki-zenin"], "causas": ["ev-yuta-chega"] }, { "id": "ev-geto-recruta", "titulo": "Geto tenta recrutar Yuta, que recusa quando Geto insulta os amigos; Geto declara guerra para matar Yuta e tomar Rika", "ordem": 7.5, "era": "era-jjk0", "arco": "arco-jjk0", "lugar": "escola-toquio", "participantes": ["suguru-geto", "yuta-okkotsu"], "causas": ["ev-rika-resgata"] }, { "id": "ev-yuta-entrega", "titulo": "Geto derruba todos; só Yuta fica de pé e se oferece a Rika, o que fere Geto gravemente", "ordem": 7.8, "era": "era-jjk0", "arco": "arco-jjk0", "lugar": "escola-toquio", "participantes": ["yuta-okkotsu", "rika-orimoto", "suguru-geto", "maki-zenin", "toge-inumaki", "panda"], "causas": ["ev-geto-recruta"] }, { "id": "ev-rika-parte", "titulo": "Gojo conta que foi Yuta quem amaldiçoou Rika sem saber; Yuta desfaz a maldição e ela parte em paz", "ordem": 8.5, "era": "era-jjk0", "arco": "arco-jjk0", "lugar": "escola-toquio", "participantes": ["yuta-okkotsu", "satoru-gojo"], "causas": ["ev-noite-dos-cem-demonios"] }, { "id": "ev-megumi-busca", "titulo": "Megumi vem buscar um dedo de Sukuna", "ordem": 9.5, "era": "era-obra", "arco": "arco-sukuna", "lugar": "sendai", "participantes": ["megumi-fushiguro", "yuji-itadori"] }, { "id": "ev-gojo-proposta", "titulo": "Gojo vence Sukuna e propõe que Yuji coma os vinte dedos para destruí-lo; Yuji aceita e entra na escola de Tóquio", "ordem": 10.5, "era": "era-obra", "arco": "arco-sukuna", "lugar": "escola-toquio", "participantes": ["satoru-gojo", "yuji-itadori", "ryomen-sukuna"], "causas": ["ev-yuji-come-dedo"] }, { "id": "ev-nobara-chega", "titulo": "Nobara entra no grupo vencendo uma maldição que fazia um menino de refém", "ordem": 11.5, "era": "era-obra", "arco": "arco-sukuna", "lugar": "roppongi", "participantes": ["nobara-kugisaki", "yuji-itadori", "megumi-fushiguro", "satoru-gojo"], "causas": ["ev-gojo-proposta"] }, { "id": "ev-mao-perdida", "titulo": "no centro de detenção, Yuji perde a mão para uma maldição de grau especial e Sukuna assume", "ordem": 12.5, "era": "era-obra", "arco": "arco-utero", "participantes": ["yuji-itadori", "ryomen-sukuna"], "causas": ["ev-roppongi"] }, { "id": "ev-sukuna-megumi", "titulo": "Sukuna arranca o coração de Yuji e vence Megumi", "ordem": 12.8, "era": "era-obra", "arco": "arco-utero", "participantes": ["ryomen-sukuna", "megumi-fushiguro", "yuji-itadori"], "causas": ["ev-mao-perdida"] }, { "id": "ev-gojo-esconde", "titulo": "Gojo esconde que Yuji voltou à vida", "ordem": 13.5, "era": "era-obra", "arco": "arco-utero", "lugar": "escola-toquio", "participantes": ["satoru-gojo", "yuji-itadori", "shoko-ieiri"], "causas": ["ev-yuji-morre-e-volta"] }, { "id": "ev-hanami-foge", "titulo": "Gojo vence Jogo com a Expansão de Domínio, mas Hanami foge com a cabeça de Jogo", "ordem": 14.5, "era": "era-obra", "arco": "arco-utero", "participantes": ["satoru-gojo", "jogo", "hanami"], "causas": ["ev-jogo-ataca-gojo"] }, { "id": "ev-junpei-pede", "titulo": "Junpei Yoshino procura Mahito depois que os que o perseguiam morrem; Yuji e Nanami investigam", "ordem": 15.2, "era": "era-obra", "arco": "arco-peixe-jovem", "participantes": ["junpei-yoshino", "mahito", "yuji-itadori", "kento-nanami"], "causas": ["ev-cinema-mutados"] }, { "id": "ev-nanami-hora-extra", "titulo": "passado o horário de trabalho, Nanami luta com toda a força", "ordem": 15.4, "era": "era-obra", "arco": "arco-peixe-jovem", "participantes": ["kento-nanami", "mahito"], "causas": ["ev-junpei-pede"] }, { "id": "ev-mae-de-junpei", "titulo": "a mãe de Junpei é morta, e Mahito o manipula para atrair Yuji à escola", "ordem": 15.6, "era": "era-obra", "arco": "arco-peixe-jovem", "participantes": ["junpei-yoshino", "nagi-yoshino", "mahito"], "causas": ["ev-nanami-hora-extra"], "muda": [{ "personagem": "nagi-yoshino", "campo": "vivo", "valor": false }] }, { "id": "ev-dominio-mahito", "titulo": "Nanami fica preso no domínio de Mahito, e Sukuna fere Mahito", "ordem": 16.5, "era": "era-obra", "arco": "arco-peixe-jovem", "participantes": ["kento-nanami", "mahito", "ryomen-sukuna", "yuji-itadori"], "causas": ["ev-junpei-morre"] }, { "id": "ev-panda-mechamaru", "titulo": "Panda vence Mechamaru, o boneco controlado por Kokichi Muta", "ordem": 17.5, "era": "era-obra", "arco": "arco-intercambio", "lugar": "escola-quioto", "participantes": ["panda", "kokichi-muta"], "causas": ["ev-todo-e-yuji"] }, { "id": "ev-maki-bala", "titulo": "Maki vence Miwa, Mai atira em Nobara, e Maki pega a bala de Mai com a mão", "ordem": 17.7, "era": "era-obra", "arco": "arco-intercambio", "lugar": "escola-quioto", "participantes": ["maki-zenin", "kasumi-miwa", "mai-zenin", "nobara-kugisaki"], "causas": ["ev-todo-e-yuji"] }, { "id": "ev-black-flash", "titulo": "Yuji usa o Black Flash, o Boogie Woogie de Todo e os golpes de Yuji vencem Hanami, e Gojo destrói a barreira", "ordem": 18.5, "era": "era-obra", "arco": "arco-intercambio", "lugar": "escola-quioto", "participantes": ["yuji-itadori", "aoi-todo", "hanami", "satoru-gojo"], "causas": ["ev-ataque-ao-intercambio"] }, { "id": "ev-beisebol", "titulo": "Mahito revela que roubou seis dedos da escola de Tóquio, e Gojo troca o resto do evento por um jogo de beisebol", "ordem": 18.8, "era": "era-obra", "arco": "arco-intercambio", "participantes": ["mahito", "satoru-gojo"], "causas": ["ev-black-flash"] }, { "id": "ev-escola-megumi", "titulo": "Megumi, Nobara e Yuji investigam mortes ligadas à antiga escola de Megumi, e Tsumiki pode ser a próxima", "ordem": 19.2, "era": "era-obra", "arco": "arco-obediencia", "participantes": ["megumi-fushiguro", "nobara-kugisaki", "yuji-itadori", "tsumiki-fushiguro"], "causas": ["ev-beisebol"] }, { "id": "ev-jardim-quimera", "titulo": "Megumi usa pela primeira vez o Jardim das Sombras Quiméricas, exorciza uma maldição de grau especial e recupera um dedo", "ordem": 19.5, "era": "era-obra", "arco": "arco-obediencia", "participantes": ["megumi-fushiguro"], "causas": ["ev-escola-megumi"] }, { "id": "ev-promocao", "titulo": "Sukuna engole o dedo trazido por Megumi, e Todo e Mei Mei indicam vários alunos para promoção", "ordem": 20.5, "era": "era-obra", "arco": "arco-obediencia", "lugar": "escola-toquio", "participantes": ["ryomen-sukuna", "aoi-todo", "mei-mei", "yuji-itadori"], "causas": ["ev-eso-kechizu-morrem"] }, { "id": "ev-yuta-finge", "titulo": "Yuta, como carrasco, parece matar Yuji, mas depois revela que fingiu; Choso vence Naoya", "ordem": 31.5, "era": "era-obra", "arco": "arco-preparacao", "participantes": ["yuta-okkotsu", "yuji-itadori", "choso", "naoya-zenin"], "causas": ["ev-execucao-reinstaurada"] }, { "id": "ev-tengen-conta", "titulo": "Tengen conta que Kenjaku está por trás do Jogo do Abate; o grupo se divide, e Yuji e Megumi vão recrutar Hakari", "ordem": 32.5, "era": "era-obra", "arco": "arco-preparacao", "participantes": ["tengen", "yuji-itadori", "megumi-fushiguro", "kinji-hakari"], "causas": ["ev-yuta-finge"] }, { "id": "ev-uraume-fim", "titulo": "com a morte de Sukuna, Uraume tira a própria vida", "ordem": 44.5, "era": "era-epilogo", "arco": "arco-epilogo", "lugar": "shinjuku", "participantes": ["uraume"], "causas": ["ev-sukuna-cai"], "muda": [{ "personagem": "uraume", "campo": "vivo", "valor": false }] }, { "id": "ev-higuruma-vive", "titulo": "Higuruma sobrevive à batalha de Shinjuku", "ordem": 44.7, "era": "era-epilogo", "arco": "arco-epilogo", "lugar": "shinjuku", "participantes": ["hiromi-higuruma"], "causas": ["ev-sukuna-cai"] }, { "id": "ev-yuta-gojo", "titulo": "depois da morte de Satoru, Yuta assume a chefia do clã Gojo até 2035", "ordem": 46, "era": "era-epilogo", "arco": "arco-epilogo", "participantes": ["yuta-okkotsu"], "causas": ["ev-gojo-morre"] }, { "id": "ev-yuji-68", "titulo": "sessenta e oito anos depois, Yuji é tido como o feiticeiro mais forte da humanidade e ninguém sabe onde está", "ordem": 47, "era": "era-epilogo", "arco": "arco-epilogo", "participantes": ["yuji-itadori"], "causas": ["ev-epilogo"] }, { "id": "ev-novel-mahito", "titulo": "num conto do primeiro romance, um velho cego consegue ver Mahito tramando", "ordem": 15.8, "era": "era-obra", "participantes": ["mahito"], "causas": ["ev-cinema-mutados"], "cont": "novels" }, { "id": "ev-novel-olheiro", "titulo": "num conto do segundo romance, um caça-talentos que aborda Nobara na rua é um usuário de Fala Amaldiçoada com segundas intenções", "ordem": 19.8, "era": "era-obra", "participantes": ["nobara-kugisaki"], "causas": ["ev-nobara-chega"], "cont": "novels" }] }, "personagens": { "personagens": [{ "id": "yuji-itadori", "nome": "Yuji Itadori", "papel": "protagonista", "genero": "m", "origem": "sendai", "estreia": "ev-yuji-come-dedo", "especie": "humano", "afiliacoes": [{ "org": "escola-toquio" }], "poderes": [{ "nome": "Manipulação do Sangue" }] }, { "id": "megumi-fushiguro", "nome": "Megumi Fushiguro", "papel": "protagonista", "genero": "m", "especie": "humano", "afiliacoes": [{ "org": "escola-toquio" }, { "org": "cla-zenin", "desde": "ev-maki-massacra-zenin" }], "poderes": [{ "nome": "Técnica das Dez Sombras" }] }, { "id": "nobara-kugisaki", "nome": "Nobara Kugisaki", "papel": "protagonista", "genero": "f", "especie": "humano", "afiliacoes": [{ "org": "escola-toquio" }], "poderes": [{ "nome": "Técnica do Boneco de Palha" }] }, { "id": "satoru-gojo", "nome": "Satoru Gojo", "papel": "mentor", "genero": "m", "especie": "humano", "afiliacoes": [{ "org": "escola-toquio" }, { "org": "cla-gojo" }], "poderes": [{ "nome": "Seis Olhos" }] }, { "id": "maki-zenin", "nome": "Maki Zen'in", "papel": "aliada", "genero": "f", "especie": "humano", "afiliacoes": [{ "org": "escola-toquio" }, { "org": "cla-zenin", "ate": "ev-maki-massacra-zenin" }], "poderes": [{ "nome": "Restrição Celestial (sem energia amaldiçoada)" }] }, { "id": "toge-inumaki", "nome": "Toge Inumaki", "papel": "aliado", "genero": "m", "especie": "humano", "afiliacoes": [{ "org": "escola-toquio" }], "poderes": [{ "nome": "Fala Amaldiçoada" }] }, { "id": "panda", "nome": "Panda", "papel": "aliado", "genero": "m", "especie": "cadaver-amaldicoado", "afiliacoes": [{ "org": "escola-toquio" }], "poderes": [{ "nome": "três núcleos intercambiáveis" }] }, { "id": "yuta-okkotsu", "nome": "Yuta Okkotsu", "papel": "aliado", "genero": "m", "especie": "humano", "afiliacoes": [{ "org": "escola-toquio" }], "poderes": [{ "nome": "Cópia" }] }, { "id": "kinji-hakari", "nome": "Kinji Hakari", "papel": "aliado", "genero": "m", "especie": "humano", "afiliacoes": [{ "org": "escola-toquio" }], "poderes": [{ "nome": "Aposta da Morte Ociosa" }] }, { "id": "shoko-ieiri", "nome": "Shoko Ieiri", "papel": "médica", "genero": "f", "especie": "humano", "afiliacoes": [{ "org": "escola-toquio" }], "poderes": [{ "nome": "Técnica Reversa" }] }, { "id": "kento-nanami", "nome": "Kento Nanami", "papel": "mentor", "genero": "m", "especie": "humano", "afiliacoes": [{ "org": "escola-toquio" }], "poderes": [{ "nome": "Técnica da Proporção" }] }, { "id": "masamichi-yaga", "nome": "Masamichi Yaga", "papel": "diretor", "genero": "m", "especie": "humano", "afiliacoes": [{ "org": "escola-toquio" }], "poderes": [{ "nome": "Cadáver Amaldiçoado" }] }, { "id": "aoi-todo", "nome": "Aoi Todo", "papel": "aliado", "genero": "m", "especie": "humano", "afiliacoes": [{ "org": "escola-quioto" }], "poderes": [{ "nome": "Boogie Woogie" }] }, { "id": "mai-zenin", "nome": "Mai Zen'in", "papel": "aliada", "genero": "f", "especie": "humano", "afiliacoes": [{ "org": "escola-quioto" }, { "org": "cla-zenin" }], "poderes": [{ "nome": "Construção" }] }, { "id": "kasumi-miwa", "nome": "Kasumi Miwa", "papel": "aliada", "genero": "f", "especie": "humano", "afiliacoes": [{ "org": "escola-quioto" }], "poderes": [{ "nome": "Domínio Simples" }] }, { "id": "kokichi-muta", "nome": "Kokichi Muta (Mechamaru)", "papel": "traidor", "genero": "m", "especie": "humano", "afiliacoes": [{ "org": "escola-quioto" }], "poderes": [{ "nome": "Manipulação de Marionetes" }] }, { "id": "yoshinobu-gakuganji", "nome": "Yoshinobu Gakuganji", "papel": "diretor", "genero": "m", "especie": "humano", "afiliacoes": [{ "org": "escola-quioto" }], "poderes": [{ "nome": "amplificação de energia pela guitarra" }] }, { "id": "mei-mei", "nome": "Mei Mei", "papel": "mercenária", "genero": "f", "especie": "humano", "poderes": [{ "nome": "Manipulação de Corvos Negros" }] }, { "id": "yu-haibara", "nome": "Yu Haibara", "papel": "aluno", "genero": "m", "especie": "humano", "afiliacoes": [{ "org": "escola-toquio" }] }, { "id": "tengen", "nome": "Tengen", "papel": "guardião", "genero": "m", "especie": "humano", "afiliacoes": [{ "org": "sede-jujutsu" }], "poderes": [{ "nome": "imortalidade" }] }, { "id": "naobito-zenin", "nome": "Naobito Zen'in", "papel": "chefe de clã", "genero": "m", "especie": "humano", "afiliacoes": [{ "org": "cla-zenin" }], "poderes": [{ "nome": "Feitiçaria de Projeção" }] }, { "id": "naoya-zenin", "nome": "Naoya Zen'in", "papel": "rival", "genero": "m", "especie": "humano", "afiliacoes": [{ "org": "cla-zenin" }], "poderes": [{ "nome": "Feitiçaria de Projeção" }] }, { "id": "ogi-zenin", "nome": "Ogi Zen'in", "papel": "antagonista", "genero": "m", "especie": "humano", "afiliacoes": [{ "org": "cla-zenin" }], "poderes": [{ "nome": "Coragem Ardente" }] }, { "id": "toji-fushiguro", "nome": "Toji Fushiguro", "papel": "antagonista", "genero": "m", "especie": "humano", "poderes": [{ "nome": "Restrição Celestial" }] }, { "id": "ryomen-sukuna", "nome": "Ryomen Sukuna", "papel": "vilão", "genero": "m", "especie": "espirito-amaldicoado", "poderes": [{ "nome": "Santuário" }] }, { "id": "kenjaku", "nome": "Kenjaku", "papel": "vilão", "genero": "m", "especie": "humano", "afiliacoes": [{ "org": "faccao-de-maldicoes" }], "poderes": [{ "nome": "transferência de cérebro" }] }, { "id": "mahito", "nome": "Mahito", "papel": "vilão", "genero": "m", "especie": "espirito-amaldicoado", "afiliacoes": [{ "org": "faccao-de-maldicoes" }], "poderes": [{ "nome": "Transfiguração Ociosa" }] }, { "id": "jogo", "nome": "Jogo", "papel": "vilão", "genero": "m", "especie": "espirito-amaldicoado", "afiliacoes": [{ "org": "faccao-de-maldicoes" }], "poderes": [{ "nome": "Máximo: Meteoro" }] }, { "id": "dagon", "nome": "Dagon", "papel": "vilão", "genero": "m", "especie": "espirito-amaldicoado", "afiliacoes": [{ "org": "faccao-de-maldicoes" }], "poderes": [{ "nome": "Horizonte do Skandha Cativante" }] }, { "id": "hanami", "nome": "Hanami", "papel": "vilão", "genero": "m", "especie": "espirito-amaldicoado", "afiliacoes": [{ "org": "faccao-de-maldicoes" }], "poderes": [{ "nome": "Mar Brilhante de Galhos Crescentes" }] }, { "id": "uraume", "nome": "Uraume", "papel": "vilão", "genero": "f", "especie": "humano", "poderes": [{ "nome": "Formação de Gelo" }] }, { "id": "suguru-geto", "nome": "Suguru Geto", "papel": "antagonista", "genero": "m", "especie": "humano", "afiliacoes": [{ "org": "escola-toquio", "ate": "ev-geto-deserta" }, { "org": "seita-de-geto", "desde": "ev-geto-deserta" }], "poderes": [{ "nome": "Manipulação de Espíritos Amaldiçoados" }] }, { "id": "nanako-hasaba", "nome": "Nanako Hasaba", "papel": "antagonista", "genero": "f", "especie": "humano", "afiliacoes": [{ "org": "seita-de-geto" }], "poderes": [{ "nome": "manipulação por fotos" }] }, { "id": "mimiko-hasaba", "nome": "Mimiko Hasaba", "papel": "antagonista", "genero": "f", "especie": "humano", "afiliacoes": [{ "org": "seita-de-geto" }], "poderes": [{ "nome": "técnica do boneco amaldiçoado" }] }, { "id": "junpei-yoshino", "nome": "Junpei Yoshino", "papel": "amigo", "genero": "m", "especie": "humano", "poderes": [{ "nome": "shikigami água-viva" }] }, { "id": "rika-orimoto", "nome": "Rika Orimoto", "papel": "espírito vingativo", "genero": "f", "especie": "espirito-amaldicoado" }, { "id": "hajime-kashimo", "nome": "Hajime Kashimo", "papel": "rival", "genero": "m", "especie": "humano", "afiliacoes": [{ "org": "jogadores-do-abate" }], "poderes": [{ "nome": "Âmbar da Besta Mítica" }] }, { "id": "yorozu", "nome": "Yorozu", "papel": "vilã", "genero": "f", "especie": "humano", "afiliacoes": [{ "org": "jogadores-do-abate" }], "poderes": [{ "nome": "Construção" }] }, { "id": "tsumiki-fushiguro", "nome": "Tsumiki Fushiguro", "papel": "família", "genero": "f", "especie": "humano" }, { "id": "hiromi-higuruma", "nome": "Hiromi Higuruma", "papel": "rival que vira aliado", "genero": "m", "especie": "humano", "afiliacoes": [{ "org": "jogadores-do-abate" }], "poderes": [{ "nome": "Sentença Mortal" }] }, { "id": "fumihiko-takaba", "nome": "Fumihiko Takaba", "papel": "aliado", "genero": "m", "especie": "humano", "afiliacoes": [{ "org": "jogadores-do-abate" }], "poderes": [{ "nome": "Comediante" }] }, { "id": "charles-bernard", "nome": "Charles Bernard", "papel": "rival", "genero": "m", "especie": "humano", "afiliacoes": [{ "org": "jogadores-do-abate" }], "poderes": [{ "nome": "G Warstaff" }] }, { "id": "choso", "nome": "Choso", "papel": "rival que vira aliado", "genero": "m", "especie": "hibrido-amaldicoado", "afiliacoes": [{ "org": "pinturas-da-morte" }], "poderes": [{ "nome": "Manipulação do Sangue" }] }, { "id": "eso", "nome": "Eso", "papel": "antagonista", "genero": "m", "especie": "hibrido-amaldicoado", "afiliacoes": [{ "org": "pinturas-da-morte" }], "poderes": [{ "nome": "Técnica da Podridão" }] }, { "id": "kechizu", "nome": "Kechizu", "papel": "antagonista", "genero": "m", "especie": "hibrido-amaldicoado", "afiliacoes": [{ "org": "pinturas-da-morte" }] }, { "id": "riko-amanai", "nome": "Riko Amanai", "papel": "protegida", "genero": "f", "especie": "humano" }, { "id": "misato-kuroi", "nome": "Misato Kuroi", "papel": "guardiã", "genero": "f", "especie": "humano" }, { "id": "yuko-ozawa", "nome": "Yuko Ozawa", "papel": "colega", "genero": "f", "especie": "humano" }, { "id": "yuka-okkotsu", "nome": "Yuka Okkotsu", "papel": "descendente", "genero": "f", "especie": "humano", "poderes": [{ "nome": "Técnica das Dez Sombras" }] }, { "id": "tsurugi-okkotsu", "nome": "Tsurugi Okkotsu", "papel": "descendente", "genero": "m", "especie": "humano", "poderes": [{ "nome": "Estilo da Sombra: Domínio Simples" }] }, { "id": "dabura-karaba", "nome": "Dabura Karaba", "papel": "campeão", "genero": "m", "especie": "simuriano", "afiliacoes": [{ "org": "simurianos" }], "poderes": [{ "nome": "Luz" }] }, { "id": "nagi-yoshino", "nome": "Nagi Yoshino", "papel": "neutra", "especie": "humano" }] }, "lugares": { "lugares": [{ "id": "japao", "nome": "Japão" }, { "id": "toquio", "nome": "Tóquio", "dentro": "japao" }, { "id": "escola-toquio", "nome": "Escola Técnica de Jujutsu da Metrópole de Tóquio", "dentro": "toquio" }, { "id": "quioto", "nome": "Quioto", "dentro": "japao" }, { "id": "escola-quioto", "nome": "Escola Técnica de Jujutsu de Quioto", "dentro": "quioto" }, { "id": "shibuya", "nome": "Shibuya", "dentro": "toquio" }, { "id": "shinjuku", "nome": "Shinjuku", "dentro": "toquio" }, { "id": "sendai", "nome": "Sendai", "dentro": "japao" }, { "id": "roppongi", "nome": "Roppongi", "dentro": "toquio" }, { "id": "colonia-toquio-1", "nome": "Colônia Tóquio nº 1 (Jogo do Abate)", "dentro": "toquio" }, { "id": "mansao-zenin", "nome": "residência do clã Zen'in", "dentro": "quioto" }, { "id": "okinawa", "nome": "Okinawa", "dentro": "japao" }] }, "organizacoes": { "organizacoes": [{ "id": "escola-toquio", "nome": "Escola de Jujutsu de Tóquio", "lideres": ["masamichi-yaga"], "sede": "escola-toquio" }, { "id": "escola-quioto", "nome": "Escola de Jujutsu de Quioto", "lideres": ["yoshinobu-gakuganji"], "sede": "escola-quioto" }, { "id": "sede-jujutsu", "nome": "Sede do Jujutsu (os superiores)" }, { "id": "cla-gojo", "nome": "clã Gojo", "lideres": ["satoru-gojo"] }, { "id": "cla-zenin", "nome": "clã Zen'in", "lideres": ["naobito-zenin"], "sede": "mansao-zenin" }, { "id": "cla-kamo", "nome": "clã Kamo" }, { "id": "faccao-de-maldicoes", "nome": "facção de maldições de Kenjaku", "lideres": ["kenjaku"] }, { "id": "seita-de-geto", "nome": "seguidores de Geto (usuários de maldição)", "lideres": ["suguru-geto"] }, { "id": "jogadores-do-abate", "nome": "jogadores do Jogo do Abate" }, { "id": "pinturas-da-morte", "nome": "irmãos Pinturas da Morte", "lideres": ["choso"] }, { "id": "faccao-q", "nome": "Q" }, { "id": "simurianos", "nome": "simurianos (Modulo)" }] }, "especies": { "especies": [{ "id": "humano", "nome": "humano" }, { "id": "espirito-amaldicoado", "nome": "espírito amaldiçoado (maldição)" }, { "id": "hibrido-amaldicoado", "nome": "híbrido de maldição e humano (Pintura da Morte)" }, { "id": "cadaver-amaldicoado", "nome": "cadáver amaldiçoado" }, { "id": "simuriano", "nome": "simuriano" }, { "id": "shikigami", "nome": "shikigami" }] }, "glossario": { "termos": [{ "id": "energia-amaldicoada", "termo": "energia amaldiçoada", "def": "energia que nasce das emoções negativas" }, { "id": "maldicao", "termo": "maldição", "def": "ser formado pelo acúmulo de energia negativa" }, { "id": "feiticeiro", "termo": "feiticeiro jujutsu", "def": "quem controla a energia amaldiçoada" }, { "id": "tecnica-inata", "termo": "técnica amaldiçoada", "def": "técnica inata de um feiticeiro" }, { "id": "expansao-de-dominio", "termo": "expansão de domínio", "def": "espaço fechado onde a técnica acerta sempre" }, { "id": "voto-vinculante", "termo": "voto vinculante", "def": "restrição que aumenta o poder" }, { "id": "restricao-celestial", "termo": "restrição celestial", "def": "troca imposta no nascimento" }, { "id": "tecnica-reversa", "termo": "técnica reversa", "def": "energia positiva que cura" }, { "id": "black-flash", "termo": "Black Flash", "def": "golpe com energia no instante do impacto" }, { "id": "usuario-de-maldicao", "termo": "usuário de maldição", "def": "feiticeiro que usa o poder contra as regras" }, { "id": "dedo-sukuna", "termo": "dedo de Sukuna", "def": "um dos vinte dedos que guardam o poder de Sukuna" }, { "id": "recipiente", "termo": "recipiente", "def": "quem abriga Sukuna, como Yuji" }, { "id": "grau-especial", "termo": "grau especial", "def": "a categoria mais alta de maldições e feiticeiros" }, { "id": "utero-amaldicoado", "termo": "útero amaldiçoado", "def": "a maldição do centro de detenção" }, { "id": "evento-intercambio", "termo": "evento de intercâmbio", "def": "a competição entre as escolas de Tóquio e Quioto" }, { "id": "boogie-woogie", "termo": "Boogie Woogie", "def": "a técnica de troca de lugar de Todo" }, { "id": "jardim-sombras", "termo": "Jardim das Sombras Quiméricas", "def": "o domínio de Megumi" }, { "id": "pinturas-morte", "termo": "Pinturas da Morte", "def": "os irmãos híbridos de maldição e humano" }, { "id": "mechamaru", "termo": "Mechamaru", "def": "o boneco de Kokichi Muta" }, { "id": "jogo-abate", "termo": "Jogo do Abate", "def": "o jogo de sobrevivência de Kenjaku" }, { "id": "colonia", "termo": "colônia", "def": "cada área cercada do Jogo do Abate" }, { "id": "pontos", "termo": "pontos", "def": "o que os jogadores ganham matando e trocam por regras" }, { "id": "tribunal", "termo": "domínio do tribunal", "def": "o domínio de Higuruma" }, { "id": "copia", "termo": "Cópia", "def": "a técnica de Yuta" }, { "id": "clube-luta", "termo": "clube de luta", "def": "o ringue ilegal de Hakari" }, { "id": "execucao-yuji", "termo": "execução de Yuji", "def": "a sentença reinstaurada pelos superiores" }, { "id": "cla-gojo", "termo": "clã Gojo", "def": "o clã que Yuta passa a chefiar" }, { "id": "cla-zenin", "termo": "clã Zen'in", "def": "o clã que Maki destrói" }, { "id": "simurianos", "termo": "simurianos", "def": "a raça alienígena que chega à Terra em 2086" }, { "id": "rika-maldicao", "termo": "maldição de Rika", "def": "o laço que Yuta criou sem saber" }] }, "sistemas": { "sistemas": [{ "id": "energia-amaldicoada", "nome": "energia amaldiçoada", "regras": ["nasce das emoções negativas", "feiticeiros a controlam; técnicas inatas costumam passar pelo sangue", "a expansão de domínio fecha um espaço onde a técnica acerta sempre", "domínio aberto troca o fechamento por alcance", "voto vinculante: aceitar uma restrição dá mais poder", "restrição celestial: troca imposta no nascimento (corpo por energia, ou energia por corpo)", "técnica reversa: energia positiva que cura", "Black Flash: golpe em que a energia atinge no mesmo instante do impacto, com força multiplicada"], "limites": ["sem energia, a técnica para", "a técnica reversa é rara e difícil", "domínios se anulam quando colidem; vence o mais refinado"] }] }, "regras": { "regras": [{ "id": "sobrenatural", "resposta": "sim: energia amaldiçoada, técnicas amaldiçoadas, expansões de domínio e a Restrição Celestial" }, { "id": "fonte-do-poder", "resposta": "a energia amaldiçoada nasce das emoções negativas e corre pelo corpo de todo ser vivo" }, { "id": "aquisicao", "resposta": "feiticeiros aprendem a controlar o próprio fluxo de energia; os mais fortes a refinam em técnicas; alguns nascem com a Restrição Celestial" }, { "id": "custo", "resposta": "a Restrição Celestial troca a saúde do corpo por força física ou energia; a energia que vaza sem controle dá origem a maldições" }, { "id": "limites", "resposta": "a expansão de domínio fechada prende o alvo e garante o acerto; a aberta alcança mais longe sem área fechada; a fonte não descreve outros limites gerais" }, { "id": "quem-pode", "resposta": "os feiticeiros controlam a energia; a maioria das pessoas não consegue e a deixa vazar; há usuários de maldições, como Suguru Geto" }, { "id": "heranca", "resposta": "algumas técnicas passam pelo sangue das famílias; a Restrição Celestial vem de nascença" }, { "id": "tecnologia", "resposta": "o Japão de hoje (Tóquio, Shibuya, Quioto); a fonte não fala em tecnologia própria do jujutsu" }, { "id": "morte", "resposta": "a morte costuma ser definitiva (Gojo morre; Sukuna se desfaz); Kenjaku usa o cadáver de Geto, o que é possessão e não ressurreição; Tengen é imortal; a fonte não descreve vida após a morte" }, { "id": "tempo-e-dimensoes", "resposta": "a fonte não descreve viagem no tempo nem outros mundos; as expansões de domínio criam espaços fechados" }, { "id": "divindades", "resposta": "a fonte não fala em deuses; Sukuna é um feiticeiro antigo" }, { "id": "especies", "resposta": "espíritos amaldiçoados inteligentes, muitas vezes com forma de criaturas do folclore (onryō, yūrei, yōkai); em Modulo, os simurianos" }] }, "entradas": { "entradas": [{ "id": "corpo-de-gojo-crianca", "nome": "acordar no corpo de Satoru Gojo criança, antes da missão de Riko", "modos": ["transmigracao"], "quando": "ev-missao-riko", "corpo": "satoru-gojo" }, { "id": "renascer-na-era-heian", "nome": "renascer na era Heian, contemporâneo de Sukuna", "modos": ["reencarnacao"], "quando": "ev-sukuna-heian" }, { "id": "aluno-do-primeiro-ano", "nome": "entrar como aluno novo da escola de Tóquio no ano de Yuji", "modos": ["insercao", "invocacao"], "quando": "ev-gojo-adia-execucao" }, { "id": "voltar-antes-de-shibuya", "nome": "voltar no tempo para antes de 31 de outubro", "modos": ["regressao"], "quando": "ev-plano-de-shibuya" }, { "id": "no-lugar-de-yuji", "nome": "acordar como Yuji antes de engolir o dedo", "modos": ["transmigracao", "troca-de-corpo"], "quando": "ev-yuji-come-dedo", "corpo": "yuji-itadori" }] } };
 
   // engine/src/dados/universo-bleach.js
-  var U_BLEACH = { "franquia": { "id": "bleach", "nome": "Bleach", "continuidades": [{ "id": "manga", "nome": "mangá e romances", "canonicidade": "principal" }, { "id": "anime", "nome": "anime (com arcos próprios, como os Bount)", "canonicidade": "secundaria" }, { "id": "live", "nome": "filme com atores, musicais e jogos", "canonicidade": "secundaria", "semDivergenciaRegistrada": { "fonte": "wp-bleach", "nota": "a fonte só os lista" } }] }, "cosmologia": { "eras": [{ "id": "era-rei-das-almas", "nome": "O Rei das Almas e a divisão dos mundos", "ancora": "antes-da-obra", "ordem": 1 }, { "id": "era-mil-anos", "nome": "Guerra de mil anos atrás", "ancora": "antes-da-obra", "ordem": 2 }, { "id": "era-visored", "nome": "Experimentos de Aizen (cem anos antes)", "ancora": "antes-da-obra", "ordem": 3 }, { "id": "era-substituto", "nome": "Shinigami substituto", "ancora": "obra", "ordem": 4 }, { "id": "era-soul-society-e-aizen", "nome": "Soul Society, Hueco Mundo e Aizen", "ancora": "obra", "ordem": 5 }, { "id": "era-fullbring-e-guerra", "nome": "Fullbring e a Guerra Sangrenta de Mil Anos", "ancora": "obra", "ordem": 6 }, { "id": "era-epilogo", "nome": "Dez anos depois", "ancora": "depois-da-obra", "ordem": 7 }] }, "arcos": { "arcos": [{ "id": "arco-substituto", "nome": "Substitute Soul Reaper", "ordem": 1 }, { "id": "arco-resgate-de-rukia", "nome": "Rescue of Rukia", "ordem": 2 }, { "id": "arco-traicao-de-aizen", "nome": "Aizen's betrayal", "ordem": 3 }, { "id": "arco-hueco-mundo", "nome": "Hueco Mundo and Las Noches", "ordem": 4 }, { "id": "arco-fullbring", "nome": "Fullbring arc", "ordem": 5 }, { "id": "arco-guerra-de-mil-anos", "nome": "Thousand-Year Blood War", "ordem": 6 }, { "id": "arco-epilogo", "nome": "Epilogue", "ordem": 7 }] }, "eventos": { "eventos": [{ "id": "ev-yhwach-nasce", "titulo": "Yhwach nasce do Rei das Almas", "ordem": 1, "era": "era-rei-das-almas", "participantes": ["yhwach"] }, { "id": "ev-yamamoto-vence-yhwach", "titulo": "há mil anos, Yamamoto derrota a primeira guarda de Yhwach", "ordem": 2, "era": "era-mil-anos", "participantes": ["genryusai-yamamoto", "yhwach"], "causas": ["ev-yhwach-nasce"] }, { "id": "ev-visored-criados", "titulo": "Aizen hollowfica capitães e tenentes; eles fogem com Urahara e viram os Visored", "ordem": 3, "era": "era-visored", "participantes": ["sosuke-aizen", "shinji-hirako", "hiyori-sarugaki", "lisa-yadomaru", "kensei-muguruma", "hachigen-ushoda", "kisuke-urahara"], "muda": [{ "personagem": "shinji-hirako", "campo": "afiliacao", "valor": "visored-grupo" }] }, { "id": "ev-masaki-morre", "titulo": "Masaki morre protegendo Ichigo criança do hollow Grand Fisher", "ordem": 4, "era": "era-visored", "lugar": "karakura", "participantes": ["masaki-kurosaki", "ichigo-kurosaki"], "muda": [{ "personagem": "masaki-kurosaki", "campo": "vivo", "valor": false }] }, { "id": "ev-ichigo-recebe-poderes", "titulo": "Ichigo recebe os poderes de Rukia e passa a proteger Karakura com Orihime, Chad e Uryū", "ordem": 10, "era": "era-substituto", "arco": "arco-substituto", "lugar": "karakura", "participantes": ["ichigo-kurosaki", "rukia-kuchiki", "orihime-inoue", "chad", "uryu-ishida"], "causas": ["ev-masaki-morre"] }, { "id": "ev-rukia-condenada", "titulo": "a Soul Society leva Rukia e a condena à morte", "ordem": 11, "era": "era-soul-society-e-aizen", "arco": "arco-resgate-de-rukia", "lugar": "karakura", "participantes": ["rukia-kuchiki", "byakuya-kuchiki", "renji-abarai", "ichigo-kurosaki"], "causas": ["ev-ichigo-recebe-poderes"] }, { "id": "ev-invasao-da-soul-society", "titulo": "Ichigo treina com Urahara e invade a Soul Society com os amigos", "ordem": 12, "era": "era-soul-society-e-aizen", "arco": "arco-resgate-de-rukia", "lugar": "seireitei", "participantes": ["ichigo-kurosaki", "kisuke-urahara", "yoruichi-shihoin", "orihime-inoue", "chad", "uryu-ishida", "ganju-shiba", "kenpachi-zaraki"], "causas": ["ev-rukia-condenada"] }, { "id": "ev-aizen-trai", "titulo": "Aizen forja a própria morte, revela que queria o Hōgyoku e foge para Hueco Mundo com Gin e Tōsen", "ordem": 13, "era": "era-soul-society-e-aizen", "arco": "arco-traicao-de-aizen", "lugar": "seireitei", "participantes": ["sosuke-aizen", "gin-ichimaru", "kaname-tosen", "rukia-kuchiki", "byakuya-kuchiki", "momo-hinamori"], "causas": ["ev-invasao-da-soul-society"], "muda": [{ "personagem": "sosuke-aizen", "campo": "lugar", "valor": "las-noches" }] }, { "id": "ev-orihime-levada", "titulo": "Ulquiorra leva Orihime para Hueco Mundo", "ordem": 20, "era": "era-soul-society-e-aizen", "arco": "arco-hueco-mundo", "participantes": ["ulquiorra", "orihime-inoue"], "causas": ["ev-aizen-trai"] }, { "id": "ev-resgate-em-las-noches", "titulo": "Ichigo invade Las Noches e traz Orihime de volta", "ordem": 21, "era": "era-soul-society-e-aizen", "arco": "arco-hueco-mundo", "lugar": "las-noches", "participantes": ["ichigo-kurosaki", "ulquiorra", "orihime-inoue", "uryu-ishida", "chad", "grimmjow"], "causas": ["ev-orihime-levada"], "muda": [{ "personagem": "ulquiorra", "campo": "vivo", "valor": false }] }, { "id": "ev-batalha-de-karakura-falsa", "titulo": "na Karakura falsa, os capitães e os Visored enfrentam a Espada; Hachi e Suì-Fēng vencem Barragan", "ordem": 22, "era": "era-soul-society-e-aizen", "arco": "arco-hueco-mundo", "lugar": "falsa-karakura", "participantes": ["sosuke-aizen", "genryusai-yamamoto", "shinji-hirako", "barragan", "coyote-starrk", "sui-feng", "hachigen-ushoda"], "causas": ["ev-resgate-em-las-noches"], "muda": [{ "personagem": "barragan", "campo": "vivo", "valor": false }] }, { "id": "ev-gin-trai-aizen", "titulo": "Gin tenta matar Aizen e morre", "ordem": 23, "era": "era-soul-society-e-aizen", "arco": "arco-hueco-mundo", "participantes": ["gin-ichimaru", "sosuke-aizen", "rangiku-matsumoto"], "causas": ["ev-batalha-de-karakura-falsa"], "muda": [{ "personagem": "gin-ichimaru", "campo": "vivo", "valor": false }] }, { "id": "ev-tosen-morre", "titulo": "Tōsen se hollowfica e morre", "ordem": 22.5, "era": "era-soul-society-e-aizen", "arco": "arco-hueco-mundo", "participantes": ["kaname-tosen", "sajin-komamura", "shuhei-hisagi"], "causas": ["ev-batalha-de-karakura-falsa"], "muda": [{ "personagem": "kaname-tosen", "campo": "vivo", "valor": false }] }, { "id": "ev-aizen-derrotado", "titulo": "Ichigo vence Aizen abrindo mão dos poderes de shinigami; Aizen é selado", "ordem": 24, "era": "era-soul-society-e-aizen", "arco": "arco-hueco-mundo", "participantes": ["ichigo-kurosaki", "sosuke-aizen", "kisuke-urahara"], "causas": ["ev-gin-trai-aizen"], "muda": [{ "personagem": "ichigo-kurosaki", "campo": "poder", "valor": "Zangetsu", "sai": true }, { "personagem": "sosuke-aizen", "campo": "papel", "valor": "selado" }] }, { "id": "ev-xcution", "titulo": "Ginjō e a Xcution tiram o fullbring de Ichigo; ele descobre a traição, vence Ginjō e recupera o lugar de shinigami", "ordem": 30, "era": "era-fullbring-e-guerra", "arco": "arco-fullbring", "lugar": "karakura", "participantes": ["kugo-ginjo", "ichigo-kurosaki", "rukia-kuchiki"], "causas": ["ev-tsukishima-cai"], "muda": [{ "personagem": "kugo-ginjo", "campo": "vivo", "valor": false }, { "personagem": "ichigo-kurosaki", "campo": "poder", "valor": "Zangetsu" }] }, { "id": "ev-sasakibe-morre", "titulo": "Driscoll Berci mata Sasakibe na primeira invasão do Wandenreich", "ordem": 40, "era": "era-fullbring-e-guerra", "arco": "arco-guerra-de-mil-anos", "lugar": "seireitei", "participantes": ["driscoll-berci", "chojiro-sasakibe"], "causas": ["ev-xcution"], "muda": [{ "personagem": "chojiro-sasakibe", "campo": "vivo", "valor": false }] }, { "id": "ev-yamamoto-morre", "titulo": "o Wandenreich invade a Soul Society e Yhwach mata Yamamoto", "ordem": 41, "era": "era-fullbring-e-guerra", "arco": "arco-guerra-de-mil-anos", "lugar": "seireitei", "participantes": ["yhwach", "genryusai-yamamoto", "driscoll-berci"], "causas": ["ev-sasakibe-morre"], "muda": [{ "personagem": "genryusai-yamamoto", "campo": "vivo", "valor": false }, { "personagem": "driscoll-berci", "campo": "vivo", "valor": false }, { "personagem": "shunsui-kyoraku", "campo": "papel", "valor": "capitão-comandante" }] }, { "id": "ev-unohana-morre", "titulo": "Unohana luta com Zaraki para despertá-lo e morre", "ordem": 42, "era": "era-fullbring-e-guerra", "arco": "arco-guerra-de-mil-anos", "lugar": "seireitei", "participantes": ["retsu-unohana", "kenpachi-zaraki"], "causas": ["ev-yamamoto-morre"], "muda": [{ "personagem": "retsu-unohana", "campo": "vivo", "valor": false }, { "personagem": "isane-kotetsu", "campo": "papel", "valor": "capitã" }] }, { "id": "ev-uryu-com-yhwach", "titulo": "Uryū passa para o lado de Yhwach como herdeiro", "ordem": 43, "era": "era-fullbring-e-guerra", "arco": "arco-guerra-de-mil-anos", "participantes": ["uryu-ishida", "yhwach"], "causas": ["ev-yamamoto-morre"], "muda": [{ "personagem": "uryu-ishida", "campo": "afiliacao", "valor": "wandenreich-org" }] }, { "id": "ev-yhwach-cai", "titulo": "Ichigo, com os aliados e Aizen libertado, derrota Yhwach", "ordem": 44, "era": "era-fullbring-e-guerra", "arco": "arco-guerra-de-mil-anos", "participantes": ["ichigo-kurosaki", "yhwach", "sosuke-aizen", "uryu-ishida", "renji-abarai", "orihime-inoue", "jugram-haschwalth"], "causas": ["ev-uryu-com-yhwach"], "muda": [{ "personagem": "yhwach", "campo": "vivo", "valor": false }, { "personagem": "jugram-haschwalth", "campo": "vivo", "valor": false }, { "personagem": "uryu-ishida", "campo": "afiliacao", "valor": "wandenreich-org", "sai": true }] }, { "id": "ev-acidwire", "titulo": "Ichigo descobre que o irmão de Orihime virou o hollow Acidwire e manda o espírito dele para a Soul Society", "ordem": 10.1, "era": "era-substituto", "arco": "arco-substituto", "lugar": "karakura", "participantes": ["ichigo-kurosaki", "orihime-inoue"], "causas": ["ev-ichigo-recebe-poderes"] }, { "id": "ev-kon", "titulo": "uma alma modificada toma o corpo de Ichigo e acaba num leão de pelúcia chamado Kon", "ordem": 10.2, "era": "era-substituto", "arco": "arco-substituto", "lugar": "karakura", "participantes": ["kon", "ichigo-kurosaki", "rukia-kuchiki", "kisuke-urahara"], "causas": ["ev-ichigo-recebe-poderes"] }, { "id": "ev-grand-fisher", "titulo": "no túmulo da mãe, Ichigo enfrenta o Grand Fisher, o hollow que a matou, e o vence com raiva", "ordem": 10.3, "era": "era-substituto", "arco": "arco-substituto", "lugar": "karakura", "participantes": ["ichigo-kurosaki", "karin-kurosaki", "yuzu-kurosaki"], "causas": ["ev-kon"] }, { "id": "ev-uryu-desafio", "titulo": "Uryū, um quincy, desafia Ichigo a caçar hollows; a disputa atrai centenas deles, e Chad e Orihime despertam seus poderes", "ordem": 10.5, "era": "era-substituto", "arco": "arco-substituto", "lugar": "karakura", "participantes": ["uryu-ishida", "ichigo-kurosaki", "chad", "orihime-inoue"], "causas": ["ev-grand-fisher"] }, { "id": "ev-zangetsu", "titulo": "depois de Byakuya vencê-lo, Ichigo quase vira hollow no treino de Urahara, conhece Zangetsu e libera o shikai", "ordem": 11.5, "era": "era-soul-society-e-aizen", "arco": "arco-substituto", "lugar": "karakura", "participantes": ["ichigo-kurosaki", "byakuya-kuchiki", "kisuke-urahara", "zangetsu"], "causas": ["ev-rukia-condenada"] }, { "id": "ev-bankai-yoruichi", "titulo": "Yoruichi tira Ichigo de perto de Byakuya e começa a treiná-lo para o bankai", "ordem": 12.2, "era": "era-soul-society-e-aizen", "arco": "arco-resgate-de-rukia", "lugar": "seireitei", "participantes": ["yoruichi-shihoin", "ichigo-kurosaki"], "causas": ["ev-invasao-da-soul-society"] }, { "id": "ev-mayuri", "titulo": "Uryū vence a paralisia de Mayuri tirando a luva sanrei, e Mayuri foge em forma líquida", "ordem": 12.3, "era": "era-soul-society-e-aizen", "arco": "arco-resgate-de-rukia", "lugar": "seireitei", "participantes": ["uryu-ishida", "mayuri-kurotsuchi"], "causas": ["ev-invasao-da-soul-society"] }, { "id": "ev-renji-bankai", "titulo": "Renji enfrenta Byakuya com o bankai, mas a zanpakutō se quebra e ele cai", "ordem": 12.4, "era": "era-soul-society-e-aizen", "arco": "arco-resgate-de-rukia", "lugar": "seireitei", "participantes": ["renji-abarai", "byakuya-kuchiki"], "causas": ["ev-invasao-da-soul-society"] }, { "id": "ev-hitsugaya-gin", "titulo": "Hitsugaya enfrenta Gin pela morte de Aizen até Matsumoto intervir", "ordem": 12.5, "era": "era-soul-society-e-aizen", "arco": "arco-traicao-de-aizen", "lugar": "seireitei", "participantes": ["toshiro-hitsugaya", "gin-ichimaru", "rangiku-matsumoto", "momo-hinamori"], "causas": ["ev-invasao-da-soul-society"] }, { "id": "ev-sokyoku", "titulo": "Ichigo para o Sōkyoku, Kyōraku e Ukitake o destroem, e Ichigo vence três tenentes", "ordem": 12.6, "era": "era-soul-society-e-aizen", "arco": "arco-resgate-de-rukia", "lugar": "seireitei", "participantes": ["ichigo-kurosaki", "shunsui-kyoraku", "ukitake", "rukia-kuchiki"], "causas": ["ev-renji-bankai"] }, { "id": "ev-ichigo-byakuya", "titulo": "Ichigo contém o hollow interior e vence Byakuya, que admite que Ichigo o convenceu a poupar Rukia", "ordem": 12.8, "era": "era-soul-society-e-aizen", "arco": "arco-resgate-de-rukia", "lugar": "seireitei", "participantes": ["ichigo-kurosaki", "byakuya-kuchiki"], "causas": ["ev-sokyoku"] }, { "id": "ev-central46", "titulo": "Hitsugaya e Matsumoto acham os membros da Central 46 mortos, e Aizen trespassa Hinamori e vence Hitsugaya", "ordem": 12.9, "era": "era-soul-society-e-aizen", "arco": "arco-traicao-de-aizen", "lugar": "seireitei", "participantes": ["toshiro-hitsugaya", "rangiku-matsumoto", "sosuke-aizen", "momo-hinamori"], "causas": ["ev-ichigo-byakuya"] }, { "id": "ev-komamura", "titulo": "Aizen luta com Ichigo e Renji e vence Komamura antes de revelar o plano do Hōgyoku", "ordem": 13.05, "era": "era-soul-society-e-aizen", "arco": "arco-traicao-de-aizen", "lugar": "seireitei", "participantes": ["sosuke-aizen", "ichigo-kurosaki", "renji-abarai", "sajin-komamura"], "causas": ["ev-central46"] }, { "id": "ev-rukia-fica", "titulo": "de volta ao mundo humano, os amigos partem, e Rukia decide ficar na Soul Society", "ordem": 13.3, "era": "era-soul-society-e-aizen", "arco": "arco-traicao-de-aizen", "lugar": "seireitei", "participantes": ["rukia-kuchiki", "ichigo-kurosaki"], "causas": ["ev-aizen-trai"] }, { "id": "ev-anime-bount", "titulo": "no arco original do anime, Ichigo e os aliados enfrentam os Bount, seres que comem almas, liderados por Jin Kariya; Ugaki morre num desabamento, e Uryū abre a passagem para a Soul Society", "ordem": 13.5, "era": "era-soul-society-e-aizen", "participantes": ["ichigo-kurosaki", "uryu-ishida", "jin-kariya", "ugaki", "yoshino-soma"], "causas": ["ev-rukia-fica"], "muda": [{ "personagem": "ugaki", "campo": "vivo", "valor": false }, { "personagem": "yoshino-soma", "campo": "vivo", "valor": false }], "cont": "anime" }, { "id": "ev-fullbring", "titulo": "dezessete meses depois de Aizen, Ginjō explica o Fullbring, e Ichigo o desperta usando o distintivo de substituto", "ordem": 29.2, "era": "era-fullbring-e-guerra", "arco": "arco-fullbring", "lugar": "karakura", "participantes": ["kugo-ginjo", "ichigo-kurosaki", "chad", "riruka-dokugamine", "giriko-kutsuzawa"], "causas": ["ev-aizen-derrotado"] }, { "id": "ev-tsukishima-lava", "titulo": "Tsukishima, fundador da Xcution, implanta lembranças falsas nos amigos e nas irmãs de Ichigo", "ordem": 29.4, "era": "era-fullbring-e-guerra", "arco": "arco-fullbring", "lugar": "karakura", "participantes": ["shukuro-tsukishima", "orihime-inoue", "chad", "karin-kurosaki", "yuzu-kurosaki"], "causas": ["ev-fullbring"] }, { "id": "ev-ginjo-revela", "titulo": "Ginjō se revela o verdadeiro agressor de Uryū e rouba o Fullbring de Ichigo", "ordem": 29.6, "era": "era-fullbring-e-guerra", "arco": "arco-fullbring", "lugar": "karakura", "participantes": ["kugo-ginjo", "uryu-ishida", "ichigo-kurosaki"], "causas": ["ev-tsukishima-lava"] }, { "id": "ev-rukia-espada", "titulo": "Rukia atravessa Ichigo com uma espada que devolve os poderes de shinigami, e o Getsuga Tenshō corta a mansão de Tsukishima ao meio", "ordem": 29.7, "era": "era-fullbring-e-guerra", "arco": "arco-fullbring", "lugar": "karakura", "participantes": ["rukia-kuchiki", "ichigo-kurosaki"], "causas": ["ev-ginjo-revela"] }, { "id": "ev-tsukishima-cai", "titulo": "Byakuya derrota Tsukishima com o bankai", "ordem": 29.8, "era": "era-fullbring-e-guerra", "arco": "arco-fullbring", "lugar": "karakura", "participantes": ["byakuya-kuchiki", "shukuro-tsukishima"], "causas": ["ev-rukia-espada"], "muda": [{ "personagem": "shukuro-tsukishima", "campo": "vivo", "valor": false }] }, { "id": "ev-ukitake-rei", "titulo": "na segunda invasão do Wandenreich, Ukitake sacrifica o corpo para reviver o Rei das Almas", "ordem": 43.5, "era": "era-fullbring-e-guerra", "arco": "arco-guerra-de-mil-anos", "participantes": ["ukitake"], "causas": ["ev-uryu-com-yhwach"], "muda": [{ "personagem": "ukitake", "campo": "vivo", "valor": false }] }, { "id": "ev-ichika-cadete", "titulo": "dez anos depois, Ichika é cadete shinigami, e Rukia é capitã do 13º Esquadrão", "ordem": 50.5, "era": "era-epilogo", "arco": "arco-epilogo", "participantes": ["ichika-abarai", "rukia-kuchiki", "renji-abarai"], "causas": ["ev-filhos"] }, { "id": "ev-kensei-rose", "titulo": "Kensei e Rose aparecem curados, dez anos depois da derrota de Yhwach", "ordem": 50.6, "era": "era-epilogo", "arco": "arco-epilogo", "participantes": ["kensei-muguruma", "rose"], "causas": ["ev-yhwach-cai"] }, { "id": "ev-kazui", "titulo": "Kazui, filho de Ichigo e Orihime, cresce aventureiro", "ordem": 50.7, "era": "era-epilogo", "arco": "arco-epilogo", "participantes": ["kazui-kurosaki", "ichigo-kurosaki", "orihime-inoue"], "causas": ["ev-filhos"] }, { "id": "ev-filhos", "titulo": "Rukia comanda o 13º Esquadrão; nascem Ichika e Kazui", "ordem": 50, "era": "era-epilogo", "arco": "arco-epilogo", "participantes": ["rukia-kuchiki", "renji-abarai", "ichika-abarai", "ichigo-kurosaki", "orihime-inoue", "kazui-kurosaki"], "causas": ["ev-yhwach-cai"] }, { "id": "ev-inferno", "titulo": "no funeral de Ukitake, descobre-se que capitães mortos são mandados ao Inferno; feras do Inferno atacam", "ordem": 51, "era": "era-epilogo", "arco": "arco-epilogo", "participantes": ["ichigo-kurosaki", "renji-abarai"], "causas": ["ev-filhos"] }] }, "personagens": { "personagens": [{ "id": "ichigo-kurosaki", "nome": "Ichigo Kurosaki", "papel": "protagonista", "genero": "m", "origem": "karakura" }, { "id": "rukia-kuchiki", "nome": "Rukia Kuchiki", "papel": "aliada", "genero": "f" }, { "id": "orihime-inoue", "nome": "Orihime Inoue", "papel": "aliada", "genero": "f", "origem": "karakura" }, { "id": "renji-abarai", "nome": "Renji Abarai", "papel": "aliado", "genero": "m" }, { "id": "uryu-ishida", "nome": "Uryū Ishida", "papel": "rival", "genero": "m", "origem": "karakura" }, { "id": "chad", "nome": "Yasutora Sado (Chad)", "papel": "aliado", "genero": "m", "origem": "karakura" }, { "id": "kisuke-urahara", "nome": "Kisuke Urahara", "papel": "mentor", "genero": "m" }, { "id": "yoruichi-shihoin", "nome": "Yoruichi Shihōin", "papel": "mentora", "genero": "f" }, { "id": "sosuke-aizen", "nome": "Sōsuke Aizen", "papel": "vilão", "genero": "m" }, { "id": "gin-ichimaru", "nome": "Gin Ichimaru", "papel": "antagonista", "genero": "m" }, { "id": "kaname-tosen", "nome": "Kaname Tōsen", "papel": "antagonista", "genero": "m" }, { "id": "genryusai-yamamoto", "nome": "Genryūsai Yamamoto", "papel": "capitão-comandante", "genero": "m" }, { "id": "shunsui-kyoraku", "nome": "Shunsui Kyōraku", "papel": "capitão", "genero": "m" }, { "id": "chojiro-sasakibe", "nome": "Chōjirō Sasakibe", "papel": "tenente", "genero": "m" }, { "id": "sui-feng", "nome": "Suì-Fēng", "papel": "capitã", "genero": "f" }, { "id": "retsu-unohana", "nome": "Retsu Unohana", "papel": "capitã", "genero": "f" }, { "id": "isane-kotetsu", "nome": "Isane Kotetsu", "papel": "tenente", "genero": "f" }, { "id": "shinji-hirako", "nome": "Shinji Hirako", "papel": "aliado", "genero": "m" }, { "id": "momo-hinamori", "nome": "Momo Hinamori", "papel": "tenente", "genero": "f" }, { "id": "byakuya-kuchiki", "nome": "Byakuya Kuchiki", "papel": "capitão", "genero": "m" }, { "id": "sajin-komamura", "nome": "Sajin Komamura", "papel": "capitão", "genero": "m" }, { "id": "shuhei-hisagi", "nome": "Shūhei Hisagi", "papel": "tenente", "genero": "m" }, { "id": "toshiro-hitsugaya", "nome": "Tōshirō Hitsugaya", "papel": "capitão", "genero": "m" }, { "id": "rangiku-matsumoto", "nome": "Rangiku Matsumoto", "papel": "tenente", "genero": "f" }, { "id": "kenpachi-zaraki", "nome": "Kenpachi Zaraki", "papel": "capitão", "genero": "m" }, { "id": "hiyori-sarugaki", "nome": "Hiyori Sarugaki", "papel": "aliada", "genero": "f" }, { "id": "lisa-yadomaru", "nome": "Lisa Yadōmaru", "papel": "aliada", "genero": "f" }, { "id": "kensei-muguruma", "nome": "Kensei Muguruma", "papel": "aliado", "genero": "m" }, { "id": "hachigen-ushoda", "nome": "Hachigen Ushōda", "papel": "aliado", "genero": "m" }, { "id": "kon", "nome": "Kon", "papel": "aliado", "genero": "m" }, { "id": "karin-kurosaki", "nome": "Karin Kurosaki", "papel": "família", "genero": "f" }, { "id": "yuzu-kurosaki", "nome": "Yuzu Kurosaki", "papel": "família", "genero": "f" }, { "id": "masaki-kurosaki", "nome": "Masaki Kurosaki", "papel": "família", "genero": "f" }, { "id": "kazui-kurosaki", "nome": "Kazui Kurosaki", "papel": "família", "genero": "m" }, { "id": "ganju-shiba", "nome": "Ganju Shiba", "papel": "aliado", "genero": "m" }, { "id": "ichika-abarai", "nome": "Ichika Abarai", "papel": "família", "genero": "f" }, { "id": "ulquiorra", "nome": "Ulquiorra Cifer", "papel": "vilão", "genero": "m" }, { "id": "coyote-starrk", "nome": "Coyote Starrk", "papel": "vilão", "genero": "m" }, { "id": "barragan", "nome": "Barragan", "papel": "vilão", "genero": "m" }, { "id": "grimmjow", "nome": "Grimmjow Jaegerjaquez", "papel": "rival", "genero": "m" }, { "id": "kugo-ginjo", "nome": "Kūgo Ginjō", "papel": "vilão", "genero": "m" }, { "id": "shukuro-tsukishima", "nome": "Shūkurō Tsukishima", "papel": "vilão", "genero": "m" }, { "id": "riruka-dokugamine", "nome": "Riruka Dokugamine", "papel": "neutra", "genero": "f" }, { "id": "yhwach", "nome": "Yhwach", "papel": "vilão", "genero": "m" }, { "id": "jugram-haschwalth", "nome": "Jugram Haschwalth", "papel": "vilão", "genero": "m" }, { "id": "driscoll-berci", "nome": "Driscoll Berci", "papel": "vilão", "genero": "m" }, { "id": "jin-kariya", "nome": "Jin Kariya", "papel": "vilão", "genero": "m" }, { "id": "ugaki", "nome": "Ugaki", "papel": "vilão", "genero": "m" }, { "id": "yoshino-soma", "nome": "Yoshino Sōma", "papel": "vilã", "genero": "f" }, { "id": "giriko-kutsuzawa", "nome": "Giriko Kutsuzawa", "papel": "vilão", "genero": "m" }, { "id": "mayuri-kurotsuchi", "nome": "Mayuri Kurotsuchi", "papel": "capitão", "genero": "m" }, { "id": "ukitake", "nome": "Jūshirō Ukitake", "papel": "capitão", "genero": "m" }, { "id": "rose", "nome": "Rōjūrō Otoribashi (Rose)", "papel": "aliado", "genero": "m" }, { "id": "zangetsu", "nome": "Zangetsu", "papel": "espírito", "genero": "m" }] }, "lugares": { "lugares": [{ "id": "karakura", "nome": "cidade de Karakura" }, { "id": "clinica-kurosaki", "nome": "Clínica Kurosaki", "dentro": "karakura" }, { "id": "loja-urahara", "nome": "Loja Urahara", "dentro": "karakura" }, { "id": "seireitei", "nome": "Seireitei", "dentro": "soul-society-lugar" }, { "id": "soul-society-lugar", "nome": "Soul Society" }, { "id": "rukongai", "nome": "Rukongai", "dentro": "soul-society-lugar" }, { "id": "las-noches", "nome": "Las Noches", "dentro": "hueco-mundo-lugar" }, { "id": "hueco-mundo-lugar", "nome": "Hueco Mundo" }, { "id": "falsa-karakura", "nome": "Karakura falsa" }, { "id": "wandenreich", "nome": "Wandenreich (Silbern)" }] }, "organizacoes": { "organizacoes": [{ "id": "gotei-13", "nome": "Gotei 13" }, { "id": "esquadrao-6", "nome": "Sexto Esquadrão" }, { "id": "esquadrao-11", "nome": "Décimo Primeiro Esquadrão" }, { "id": "esquadrao-13", "nome": "Décimo Terceiro Esquadrão" }, { "id": "espada", "nome": "Espada" }, { "id": "visored-grupo", "nome": "Visored" }, { "id": "xcution", "nome": "Xcution" }, { "id": "wandenreich-org", "nome": "Wandenreich" }, { "id": "sternritter", "nome": "Sternritter" }, { "id": "cla-kuchiki", "nome": "clã Kuchiki" }, { "id": "cla-shiba", "nome": "clã Shiba" }, { "id": "loja-urahara-org", "nome": "Loja Urahara" }] }, "sistemas": { "sistemas": [{ "id": "reiatsu", "nome": "reiatsu e zanpakutō", "regras": ["cada zanpakutō tem um espírito e um nome", "shikai é a primeira liberação; bankai, a segunda", "arrancars liberam a ressurreição", "quincys absorvem energia do ambiente", "kidō são feitiços numerados"], "limites": ["o bankai leva anos para dominar", "um bankai roubado não volta sem que o dono o retome"] }] }, "regras": { "regras": [{ "id": "sobrenatural", "resposta": "sim: poderes de shinigami, percepção espiritual, poderes de hollow, a energia espiritual dos quincys e os fullbrings" }, { "id": "fonte-do-poder", "resposta": "a fonte só diz em parte: os poderes de Rukia passam para Ichigo, e o Hōgyoku é o artefato que Aizen busca" }, { "id": "aquisicao", "resposta": "transferência (Rukia para Ichigo), treino com Urahara para despertar poderes inatos, o fullbring, e experimentos de Aizen que dão traços de hollow aos vizards" }, { "id": "custo", "resposta": "Ichigo perde todos os poderes de shinigami para vencer Aizen; virar hollow e ferimentos graves são riscos" }, { "id": "limites", "resposta": "a fonte não dá limites gerais; Rukia precisa de um corpo humano temporário enquanto se recupera" }, { "id": "quem-pode", "resposta": "shinigamis, shinigamis substitutos, quincys, fullbringers, arrancars e vizards; pessoas comuns não, e algumas só percebem espíritos" }, { "id": "heranca", "resposta": "Kazui, filho de Ichigo, herda as habilidades espirituais do pai" }, { "id": "tecnologia", "resposta": "cenário moderno, com carros e escola; a fonte não descreve a tecnologia da Soul Society" }, { "id": "morte", "resposta": "há vida após a morte: as almas vão para a Soul Society, os hollows são almas perdidas e o funeral das almas manda capitães mortos para o Inferno" }, { "id": "tempo-e-dimensoes", "resposta": "vários mundos: Soul Society, Hueco Mundo, o Palácio do Rei das Almas, o Inferno e o mundo dos vivos; a fonte não fala em viagem no tempo" }, { "id": "divindades", "resposta": "o Rei das Almas governa a Soul Society; Aizen chega perto do divino; a fonte não diz se são deuses" }, { "id": "especies", "resposta": "hollows, arrancars, quincys, vizards, fullbringers e as feras do Inferno" }] }, "entradas": { "entradas": [{ "id": "irmao-de-ichigo", "nome": "renascer como filho da família Kurosaki", "modos": ["reencarnacao", "insercao"], "quando": "ev-masaki-morre" }, { "id": "corpo-de-ichigo", "nome": "acordar como Ichigo na noite em que Rukia aparece", "modos": ["transmigracao"], "quando": "ev-ichigo-recebe-poderes", "corpo": "ichigo-kurosaki" }, { "id": "shinigami-novo", "nome": "entrar como shinigami recém-formado do Gotei 13", "modos": ["insercao", "invocacao"], "quando": "ev-rukia-condenada" }, { "id": "antes-da-traicao", "nome": "voltar para antes da traição de Aizen", "modos": ["regressao"], "quando": "ev-aizen-trai" }] } };
+  var U_BLEACH = { "franquia": { "id": "bleach", "nome": "Bleach", "continuidades": [{ "id": "manga", "nome": "mangá e romances", "canonicidade": "principal" }, { "id": "anime", "nome": "anime (com arcos próprios, como os Bount)", "canonicidade": "secundaria" }, { "id": "live", "nome": "filme com atores, musicais e jogos", "canonicidade": "secundaria", "semDivergenciaRegistrada": { "fonte": "wp-bleach", "nota": "a fonte só os lista" } }] }, "cosmologia": { "eras": [{ "id": "era-rei-das-almas", "nome": "O Rei das Almas e a divisão dos mundos", "ancora": "antes-da-obra", "ordem": 1 }, { "id": "era-mil-anos", "nome": "Guerra de mil anos atrás", "ancora": "antes-da-obra", "ordem": 2 }, { "id": "era-visored", "nome": "Experimentos de Aizen (cem anos antes)", "ancora": "antes-da-obra", "ordem": 3 }, { "id": "era-substituto", "nome": "Shinigami substituto", "ancora": "obra", "ordem": 4 }, { "id": "era-soul-society-e-aizen", "nome": "Soul Society, Hueco Mundo e Aizen", "ancora": "obra", "ordem": 5 }, { "id": "era-fullbring-e-guerra", "nome": "Fullbring e a Guerra Sangrenta de Mil Anos", "ancora": "obra", "ordem": 6 }, { "id": "era-epilogo", "nome": "Dez anos depois", "ancora": "depois-da-obra", "ordem": 7 }] }, "arcos": { "arcos": [{ "id": "arco-substituto", "nome": "Substitute Soul Reaper", "ordem": 1 }, { "id": "arco-resgate-de-rukia", "nome": "Rescue of Rukia", "ordem": 2 }, { "id": "arco-traicao-de-aizen", "nome": "Aizen's betrayal", "ordem": 3 }, { "id": "arco-hueco-mundo", "nome": "Hueco Mundo and Las Noches", "ordem": 4 }, { "id": "arco-fullbring", "nome": "Fullbring arc", "ordem": 5 }, { "id": "arco-guerra-de-mil-anos", "nome": "Thousand-Year Blood War", "ordem": 6 }, { "id": "arco-epilogo", "nome": "Epilogue", "ordem": 7 }] }, "eventos": { "eventos": [{ "id": "ev-yhwach-nasce", "titulo": "Yhwach nasce do Rei das Almas", "ordem": 1, "era": "era-rei-das-almas", "participantes": ["yhwach"] }, { "id": "ev-yamamoto-vence-yhwach", "titulo": "há mil anos, Yamamoto derrota a primeira guarda de Yhwach", "ordem": 2, "era": "era-mil-anos", "participantes": ["genryusai-yamamoto", "yhwach"], "causas": ["ev-yhwach-nasce"] }, { "id": "ev-visored-criados", "titulo": "Aizen hollowfica capitães e tenentes; eles fogem com Urahara e viram os Visored", "ordem": 3, "era": "era-visored", "participantes": ["sosuke-aizen", "shinji-hirako", "hiyori-sarugaki", "lisa-yadomaru", "kensei-muguruma", "hachigen-ushoda", "kisuke-urahara"], "muda": [{ "personagem": "shinji-hirako", "campo": "afiliacao", "valor": "visored-grupo" }] }, { "id": "ev-masaki-morre", "titulo": "Masaki morre protegendo Ichigo criança do hollow Grand Fisher", "ordem": 4, "era": "era-visored", "lugar": "karakura", "participantes": ["masaki-kurosaki", "ichigo-kurosaki"], "muda": [{ "personagem": "masaki-kurosaki", "campo": "vivo", "valor": false }] }, { "id": "ev-ichigo-recebe-poderes", "titulo": "Ichigo recebe os poderes de Rukia e passa a proteger Karakura com Orihime, Chad e Uryū", "ordem": 10, "era": "era-substituto", "arco": "arco-substituto", "lugar": "karakura", "participantes": ["ichigo-kurosaki", "rukia-kuchiki", "orihime-inoue", "chad", "uryu-ishida"], "causas": ["ev-masaki-morre"] }, { "id": "ev-rukia-condenada", "titulo": "a Soul Society leva Rukia e a condena à morte", "ordem": 11, "era": "era-soul-society-e-aizen", "arco": "arco-resgate-de-rukia", "lugar": "karakura", "participantes": ["rukia-kuchiki", "byakuya-kuchiki", "renji-abarai", "ichigo-kurosaki"], "causas": ["ev-ichigo-recebe-poderes"] }, { "id": "ev-invasao-da-soul-society", "titulo": "Ichigo treina com Urahara e invade a Soul Society com os amigos", "ordem": 12, "era": "era-soul-society-e-aizen", "arco": "arco-resgate-de-rukia", "lugar": "seireitei", "participantes": ["ichigo-kurosaki", "kisuke-urahara", "yoruichi-shihoin", "orihime-inoue", "chad", "uryu-ishida", "ganju-shiba", "kenpachi-zaraki"], "causas": ["ev-rukia-condenada"] }, { "id": "ev-aizen-trai", "titulo": "Aizen forja a própria morte, revela que queria o Hōgyoku e foge para Hueco Mundo com Gin e Tōsen", "ordem": 13, "era": "era-soul-society-e-aizen", "arco": "arco-traicao-de-aizen", "lugar": "seireitei", "participantes": ["sosuke-aizen", "gin-ichimaru", "kaname-tosen", "rukia-kuchiki", "byakuya-kuchiki", "momo-hinamori"], "causas": ["ev-invasao-da-soul-society"], "muda": [{ "personagem": "sosuke-aizen", "campo": "lugar", "valor": "las-noches" }] }, { "id": "ev-orihime-levada", "titulo": "Ulquiorra leva Orihime para Hueco Mundo", "ordem": 20, "era": "era-soul-society-e-aizen", "arco": "arco-hueco-mundo", "participantes": ["ulquiorra", "orihime-inoue"], "causas": ["ev-aizen-trai"] }, { "id": "ev-resgate-em-las-noches", "titulo": "Ichigo invade Las Noches e traz Orihime de volta", "ordem": 21, "era": "era-soul-society-e-aizen", "arco": "arco-hueco-mundo", "lugar": "las-noches", "participantes": ["ichigo-kurosaki", "ulquiorra", "orihime-inoue", "uryu-ishida", "chad", "grimmjow"], "causas": ["ev-orihime-levada"], "muda": [{ "personagem": "ulquiorra", "campo": "vivo", "valor": false }] }, { "id": "ev-batalha-de-karakura-falsa", "titulo": "na Karakura falsa, os capitães e os Visored enfrentam a Espada; Hachi e Suì-Fēng vencem Barragan", "ordem": 22, "era": "era-soul-society-e-aizen", "arco": "arco-hueco-mundo", "lugar": "falsa-karakura", "participantes": ["sosuke-aizen", "genryusai-yamamoto", "shinji-hirako", "barragan", "coyote-starrk", "sui-feng", "hachigen-ushoda"], "causas": ["ev-resgate-em-las-noches"], "muda": [{ "personagem": "barragan", "campo": "vivo", "valor": false }] }, { "id": "ev-gin-trai-aizen", "titulo": "Gin tenta matar Aizen e morre", "ordem": 23, "era": "era-soul-society-e-aizen", "arco": "arco-hueco-mundo", "participantes": ["gin-ichimaru", "sosuke-aizen", "rangiku-matsumoto"], "causas": ["ev-batalha-de-karakura-falsa"], "muda": [{ "personagem": "gin-ichimaru", "campo": "vivo", "valor": false }] }, { "id": "ev-tosen-morre", "titulo": "Tōsen se hollowfica e morre", "ordem": 22.5, "era": "era-soul-society-e-aizen", "arco": "arco-hueco-mundo", "participantes": ["kaname-tosen", "sajin-komamura", "shuhei-hisagi"], "causas": ["ev-batalha-de-karakura-falsa"], "muda": [{ "personagem": "kaname-tosen", "campo": "vivo", "valor": false }] }, { "id": "ev-aizen-derrotado", "titulo": "Ichigo vence Aizen abrindo mão dos poderes de shinigami; Aizen é selado", "ordem": 24, "era": "era-soul-society-e-aizen", "arco": "arco-hueco-mundo", "participantes": ["ichigo-kurosaki", "sosuke-aizen", "kisuke-urahara"], "causas": ["ev-gin-trai-aizen"], "muda": [{ "personagem": "ichigo-kurosaki", "campo": "poder", "valor": "Zangetsu", "sai": true }, { "personagem": "sosuke-aizen", "campo": "papel", "valor": "selado" }] }, { "id": "ev-xcution", "titulo": "Ginjō e a Xcution tiram o fullbring de Ichigo; ele descobre a traição, vence Ginjō e recupera o lugar de shinigami", "ordem": 30, "era": "era-fullbring-e-guerra", "arco": "arco-fullbring", "lugar": "karakura", "participantes": ["kugo-ginjo", "ichigo-kurosaki", "rukia-kuchiki"], "causas": ["ev-tsukishima-cai"], "muda": [{ "personagem": "kugo-ginjo", "campo": "vivo", "valor": false }, { "personagem": "ichigo-kurosaki", "campo": "poder", "valor": "Zangetsu" }] }, { "id": "ev-sasakibe-morre", "titulo": "Driscoll Berci mata Sasakibe na primeira invasão do Wandenreich", "ordem": 40, "era": "era-fullbring-e-guerra", "arco": "arco-guerra-de-mil-anos", "lugar": "seireitei", "participantes": ["driscoll-berci", "chojiro-sasakibe"], "causas": ["ev-xcution"], "muda": [{ "personagem": "chojiro-sasakibe", "campo": "vivo", "valor": false }] }, { "id": "ev-yamamoto-morre", "titulo": "o Wandenreich invade a Soul Society e Yhwach mata Yamamoto", "ordem": 41, "era": "era-fullbring-e-guerra", "arco": "arco-guerra-de-mil-anos", "lugar": "seireitei", "participantes": ["yhwach", "genryusai-yamamoto", "driscoll-berci"], "causas": ["ev-sasakibe-morre"], "muda": [{ "personagem": "genryusai-yamamoto", "campo": "vivo", "valor": false }, { "personagem": "driscoll-berci", "campo": "vivo", "valor": false }, { "personagem": "shunsui-kyoraku", "campo": "papel", "valor": "capitão-comandante" }] }, { "id": "ev-unohana-morre", "titulo": "Unohana luta com Zaraki para despertá-lo e morre", "ordem": 42, "era": "era-fullbring-e-guerra", "arco": "arco-guerra-de-mil-anos", "lugar": "seireitei", "participantes": ["retsu-unohana", "kenpachi-zaraki"], "causas": ["ev-yamamoto-morre"], "muda": [{ "personagem": "retsu-unohana", "campo": "vivo", "valor": false }, { "personagem": "isane-kotetsu", "campo": "papel", "valor": "capitã" }] }, { "id": "ev-uryu-com-yhwach", "titulo": "Uryū passa para o lado de Yhwach como herdeiro", "ordem": 43, "era": "era-fullbring-e-guerra", "arco": "arco-guerra-de-mil-anos", "participantes": ["uryu-ishida", "yhwach"], "causas": ["ev-yamamoto-morre"], "muda": [{ "personagem": "uryu-ishida", "campo": "afiliacao", "valor": "wandenreich-org" }] }, { "id": "ev-yhwach-cai", "titulo": "Ichigo, com os aliados e Aizen libertado, derrota Yhwach", "ordem": 44, "era": "era-fullbring-e-guerra", "arco": "arco-guerra-de-mil-anos", "participantes": ["ichigo-kurosaki", "yhwach", "sosuke-aizen", "uryu-ishida", "renji-abarai", "orihime-inoue", "jugram-haschwalth"], "causas": ["ev-uryu-com-yhwach"], "muda": [{ "personagem": "yhwach", "campo": "vivo", "valor": false }, { "personagem": "jugram-haschwalth", "campo": "vivo", "valor": false }, { "personagem": "uryu-ishida", "campo": "afiliacao", "valor": "wandenreich-org", "sai": true }] }, { "id": "ev-acidwire", "titulo": "Ichigo descobre que o irmão de Orihime virou o hollow Acidwire e manda o espírito dele para a Soul Society", "ordem": 10.1, "era": "era-substituto", "arco": "arco-substituto", "lugar": "karakura", "participantes": ["ichigo-kurosaki", "orihime-inoue"], "causas": ["ev-ichigo-recebe-poderes"] }, { "id": "ev-kon", "titulo": "uma alma modificada toma o corpo de Ichigo e acaba num leão de pelúcia chamado Kon", "ordem": 10.2, "era": "era-substituto", "arco": "arco-substituto", "lugar": "karakura", "participantes": ["kon", "ichigo-kurosaki", "rukia-kuchiki", "kisuke-urahara"], "causas": ["ev-ichigo-recebe-poderes"] }, { "id": "ev-grand-fisher", "titulo": "no túmulo da mãe, Ichigo enfrenta o Grand Fisher, o hollow que a matou, e o vence com raiva", "ordem": 10.3, "era": "era-substituto", "arco": "arco-substituto", "lugar": "karakura", "participantes": ["ichigo-kurosaki", "karin-kurosaki", "yuzu-kurosaki"], "causas": ["ev-kon"] }, { "id": "ev-uryu-desafio", "titulo": "Uryū, um quincy, desafia Ichigo a caçar hollows; a disputa atrai centenas deles, e Chad e Orihime despertam seus poderes", "ordem": 10.5, "era": "era-substituto", "arco": "arco-substituto", "lugar": "karakura", "participantes": ["uryu-ishida", "ichigo-kurosaki", "chad", "orihime-inoue"], "causas": ["ev-grand-fisher"] }, { "id": "ev-zangetsu", "titulo": "depois de Byakuya vencê-lo, Ichigo quase vira hollow no treino de Urahara, conhece Zangetsu e libera o shikai", "ordem": 11.5, "era": "era-soul-society-e-aizen", "arco": "arco-substituto", "lugar": "karakura", "participantes": ["ichigo-kurosaki", "byakuya-kuchiki", "kisuke-urahara", "zangetsu"], "causas": ["ev-rukia-condenada"] }, { "id": "ev-bankai-yoruichi", "titulo": "Yoruichi tira Ichigo de perto de Byakuya e começa a treiná-lo para o bankai", "ordem": 12.2, "era": "era-soul-society-e-aizen", "arco": "arco-resgate-de-rukia", "lugar": "seireitei", "participantes": ["yoruichi-shihoin", "ichigo-kurosaki"], "causas": ["ev-invasao-da-soul-society"] }, { "id": "ev-mayuri", "titulo": "Uryū vence a paralisia de Mayuri tirando a luva sanrei, e Mayuri foge em forma líquida", "ordem": 12.3, "era": "era-soul-society-e-aizen", "arco": "arco-resgate-de-rukia", "lugar": "seireitei", "participantes": ["uryu-ishida", "mayuri-kurotsuchi"], "causas": ["ev-invasao-da-soul-society"] }, { "id": "ev-renji-bankai", "titulo": "Renji enfrenta Byakuya com o bankai, mas a zanpakutō se quebra e ele cai", "ordem": 12.4, "era": "era-soul-society-e-aizen", "arco": "arco-resgate-de-rukia", "lugar": "seireitei", "participantes": ["renji-abarai", "byakuya-kuchiki"], "causas": ["ev-invasao-da-soul-society"] }, { "id": "ev-hitsugaya-gin", "titulo": "Hitsugaya enfrenta Gin pela morte de Aizen até Matsumoto intervir", "ordem": 12.5, "era": "era-soul-society-e-aizen", "arco": "arco-traicao-de-aizen", "lugar": "seireitei", "participantes": ["toshiro-hitsugaya", "gin-ichimaru", "rangiku-matsumoto", "momo-hinamori"], "causas": ["ev-invasao-da-soul-society"] }, { "id": "ev-sokyoku", "titulo": "Ichigo para o Sōkyoku, Kyōraku e Ukitake o destroem, e Ichigo vence três tenentes", "ordem": 12.6, "era": "era-soul-society-e-aizen", "arco": "arco-resgate-de-rukia", "lugar": "seireitei", "participantes": ["ichigo-kurosaki", "shunsui-kyoraku", "ukitake", "rukia-kuchiki"], "causas": ["ev-renji-bankai"] }, { "id": "ev-ichigo-byakuya", "titulo": "Ichigo contém o hollow interior e vence Byakuya, que admite que Ichigo o convenceu a poupar Rukia", "ordem": 12.8, "era": "era-soul-society-e-aizen", "arco": "arco-resgate-de-rukia", "lugar": "seireitei", "participantes": ["ichigo-kurosaki", "byakuya-kuchiki"], "causas": ["ev-sokyoku"] }, { "id": "ev-central46", "titulo": "Hitsugaya e Matsumoto acham os membros da Central 46 mortos, e Aizen trespassa Hinamori e vence Hitsugaya", "ordem": 12.9, "era": "era-soul-society-e-aizen", "arco": "arco-traicao-de-aizen", "lugar": "seireitei", "participantes": ["toshiro-hitsugaya", "rangiku-matsumoto", "sosuke-aizen", "momo-hinamori"], "causas": ["ev-ichigo-byakuya"] }, { "id": "ev-komamura", "titulo": "Aizen luta com Ichigo e Renji e vence Komamura antes de revelar o plano do Hōgyoku", "ordem": 13.05, "era": "era-soul-society-e-aizen", "arco": "arco-traicao-de-aizen", "lugar": "seireitei", "participantes": ["sosuke-aizen", "ichigo-kurosaki", "renji-abarai", "sajin-komamura"], "causas": ["ev-central46"] }, { "id": "ev-rukia-fica", "titulo": "de volta ao mundo humano, os amigos partem, e Rukia decide ficar na Soul Society", "ordem": 13.3, "era": "era-soul-society-e-aizen", "arco": "arco-traicao-de-aizen", "lugar": "seireitei", "participantes": ["rukia-kuchiki", "ichigo-kurosaki"], "causas": ["ev-aizen-trai"] }, { "id": "ev-anime-bount", "titulo": "no arco original do anime, Ichigo e os aliados enfrentam os Bount, seres que comem almas, liderados por Jin Kariya; Ugaki morre num desabamento, e Uryū abre a passagem para a Soul Society", "ordem": 13.5, "era": "era-soul-society-e-aizen", "participantes": ["ichigo-kurosaki", "uryu-ishida", "jin-kariya", "ugaki", "yoshino-soma"], "causas": ["ev-rukia-fica"], "muda": [{ "personagem": "ugaki", "campo": "vivo", "valor": false }, { "personagem": "yoshino-soma", "campo": "vivo", "valor": false }], "cont": "anime" }, { "id": "ev-fullbring", "titulo": "dezessete meses depois de Aizen, Ginjō explica o Fullbring, e Ichigo o desperta usando o distintivo de substituto", "ordem": 29.2, "era": "era-fullbring-e-guerra", "arco": "arco-fullbring", "lugar": "karakura", "participantes": ["kugo-ginjo", "ichigo-kurosaki", "chad", "riruka-dokugamine", "giriko-kutsuzawa"], "causas": ["ev-aizen-derrotado"] }, { "id": "ev-tsukishima-lava", "titulo": "Tsukishima, fundador da Xcution, implanta lembranças falsas nos amigos e nas irmãs de Ichigo", "ordem": 29.4, "era": "era-fullbring-e-guerra", "arco": "arco-fullbring", "lugar": "karakura", "participantes": ["shukuro-tsukishima", "orihime-inoue", "chad", "karin-kurosaki", "yuzu-kurosaki"], "causas": ["ev-fullbring"] }, { "id": "ev-ginjo-revela", "titulo": "Ginjō se revela o verdadeiro agressor de Uryū e rouba o Fullbring de Ichigo", "ordem": 29.6, "era": "era-fullbring-e-guerra", "arco": "arco-fullbring", "lugar": "karakura", "participantes": ["kugo-ginjo", "uryu-ishida", "ichigo-kurosaki"], "causas": ["ev-tsukishima-lava"] }, { "id": "ev-rukia-espada", "titulo": "Rukia atravessa Ichigo com uma espada que devolve os poderes de shinigami, e o Getsuga Tenshō corta a mansão de Tsukishima ao meio", "ordem": 29.7, "era": "era-fullbring-e-guerra", "arco": "arco-fullbring", "lugar": "karakura", "participantes": ["rukia-kuchiki", "ichigo-kurosaki"], "causas": ["ev-ginjo-revela"] }, { "id": "ev-tsukishima-cai", "titulo": "Byakuya derrota Tsukishima com o bankai", "ordem": 29.8, "era": "era-fullbring-e-guerra", "arco": "arco-fullbring", "lugar": "karakura", "participantes": ["byakuya-kuchiki", "shukuro-tsukishima"], "causas": ["ev-rukia-espada"], "muda": [{ "personagem": "shukuro-tsukishima", "campo": "vivo", "valor": false }] }, { "id": "ev-ukitake-rei", "titulo": "na segunda invasão do Wandenreich, Ukitake sacrifica o corpo para reviver o Rei das Almas", "ordem": 43.5, "era": "era-fullbring-e-guerra", "arco": "arco-guerra-de-mil-anos", "participantes": ["ukitake"], "causas": ["ev-uryu-com-yhwach"], "muda": [{ "personagem": "ukitake", "campo": "vivo", "valor": false }] }, { "id": "ev-ichika-cadete", "titulo": "dez anos depois, Ichika é cadete shinigami, e Rukia é capitã do 13º Esquadrão", "ordem": 50.5, "era": "era-epilogo", "arco": "arco-epilogo", "participantes": ["ichika-abarai", "rukia-kuchiki", "renji-abarai"], "causas": ["ev-filhos"] }, { "id": "ev-kensei-rose", "titulo": "Kensei e Rose aparecem curados, dez anos depois da derrota de Yhwach", "ordem": 50.6, "era": "era-epilogo", "arco": "arco-epilogo", "participantes": ["kensei-muguruma", "rose"], "causas": ["ev-yhwach-cai"] }, { "id": "ev-kazui", "titulo": "Kazui, filho de Ichigo e Orihime, cresce aventureiro", "ordem": 50.7, "era": "era-epilogo", "arco": "arco-epilogo", "participantes": ["kazui-kurosaki", "ichigo-kurosaki", "orihime-inoue"], "causas": ["ev-filhos"] }, { "id": "ev-filhos", "titulo": "Rukia comanda o 13º Esquadrão; nascem Ichika e Kazui", "ordem": 50, "era": "era-epilogo", "arco": "arco-epilogo", "participantes": ["rukia-kuchiki", "renji-abarai", "ichika-abarai", "ichigo-kurosaki", "orihime-inoue", "kazui-kurosaki"], "causas": ["ev-yhwach-cai"] }, { "id": "ev-inferno", "titulo": "no funeral de Ukitake, descobre-se que capitães mortos são mandados ao Inferno; feras do Inferno atacam", "ordem": 51, "era": "era-epilogo", "arco": "arco-epilogo", "participantes": ["ichigo-kurosaki", "renji-abarai"], "causas": ["ev-filhos"] }] }, "personagens": { "personagens": [{ "id": "ichigo-kurosaki", "nome": "Ichigo Kurosaki", "papel": "protagonista", "genero": "m", "origem": "karakura", "especie": "humano", "afiliacoes": [{ "org": "gotei-13" }], "poderes": [{ "nome": "Zangetsu" }] }, { "id": "rukia-kuchiki", "nome": "Rukia Kuchiki", "papel": "aliada", "genero": "f", "especie": "shinigami", "afiliacoes": [{ "org": "gotei-13" }, { "org": "esquadrao-13" }, { "org": "cla-kuchiki" }], "poderes": [{ "nome": "Sode no Shirayuki" }] }, { "id": "orihime-inoue", "nome": "Orihime Inoue", "papel": "aliada", "genero": "f", "origem": "karakura", "especie": "humano", "poderes": [{ "nome": "poder de rejeitar a realidade" }] }, { "id": "renji-abarai", "nome": "Renji Abarai", "papel": "aliado", "genero": "m", "especie": "shinigami", "afiliacoes": [{ "org": "gotei-13" }, { "org": "esquadrao-6" }], "poderes": [{ "nome": "Zabimaru" }] }, { "id": "uryu-ishida", "nome": "Uryū Ishida", "papel": "rival", "genero": "m", "origem": "karakura", "especie": "quincy", "poderes": [{ "nome": "arco espiritual" }] }, { "id": "chad", "nome": "Yasutora Sado (Chad)", "papel": "aliado", "genero": "m", "origem": "karakura", "especie": "humano", "poderes": [{ "nome": "armadura do braço" }] }, { "id": "kisuke-urahara", "nome": "Kisuke Urahara", "papel": "mentor", "genero": "m", "especie": "shinigami", "afiliacoes": [{ "org": "loja-urahara-org" }], "poderes": [{ "nome": "Benihime" }] }, { "id": "yoruichi-shihoin", "nome": "Yoruichi Shihōin", "papel": "mentora", "genero": "f", "especie": "shinigami", "afiliacoes": [{ "org": "loja-urahara-org" }], "poderes": [{ "nome": "shunpo" }] }, { "id": "sosuke-aizen", "nome": "Sōsuke Aizen", "papel": "vilão", "genero": "m", "especie": "shinigami", "afiliacoes": [{ "org": "gotei-13", "ate": "ev-aizen-trai" }, { "org": "espada", "desde": "ev-aizen-trai" }], "poderes": [{ "nome": "Kyōka Suigetsu" }] }, { "id": "gin-ichimaru", "nome": "Gin Ichimaru", "papel": "antagonista", "genero": "m", "especie": "shinigami", "afiliacoes": [{ "org": "gotei-13", "ate": "ev-aizen-trai" }, { "org": "espada", "desde": "ev-aizen-trai" }], "poderes": [{ "nome": "Shinsō" }] }, { "id": "kaname-tosen", "nome": "Kaname Tōsen", "papel": "antagonista", "genero": "m", "especie": "shinigami", "afiliacoes": [{ "org": "gotei-13", "ate": "ev-aizen-trai" }, { "org": "espada", "desde": "ev-aizen-trai" }], "poderes": [{ "nome": "Suzumushi" }] }, { "id": "genryusai-yamamoto", "nome": "Genryūsai Yamamoto", "papel": "capitão-comandante", "genero": "m", "especie": "shinigami", "afiliacoes": [{ "org": "gotei-13" }], "poderes": [{ "nome": "Ryūjin Jakka" }] }, { "id": "shunsui-kyoraku", "nome": "Shunsui Kyōraku", "papel": "capitão", "genero": "m", "especie": "shinigami", "afiliacoes": [{ "org": "gotei-13" }], "poderes": [{ "nome": "Katen Kyōkotsu" }] }, { "id": "chojiro-sasakibe", "nome": "Chōjirō Sasakibe", "papel": "tenente", "genero": "m", "especie": "shinigami", "afiliacoes": [{ "org": "gotei-13" }], "poderes": [{ "nome": "Gonryōmaru" }] }, { "id": "sui-feng", "nome": "Suì-Fēng", "papel": "capitã", "genero": "f", "especie": "shinigami", "afiliacoes": [{ "org": "gotei-13" }], "poderes": [{ "nome": "Suzumebachi" }] }, { "id": "retsu-unohana", "nome": "Retsu Unohana", "papel": "capitã", "genero": "f", "especie": "shinigami", "afiliacoes": [{ "org": "gotei-13" }], "poderes": [{ "nome": "Minazuki" }] }, { "id": "isane-kotetsu", "nome": "Isane Kotetsu", "papel": "tenente", "genero": "f", "especie": "shinigami", "afiliacoes": [{ "org": "gotei-13" }], "poderes": [{ "nome": "Itegumo" }] }, { "id": "shinji-hirako", "nome": "Shinji Hirako", "papel": "aliado", "genero": "m", "especie": "visored", "afiliacoes": [{ "org": "visored-grupo" }], "poderes": [{ "nome": "Sakanade" }] }, { "id": "momo-hinamori", "nome": "Momo Hinamori", "papel": "tenente", "genero": "f", "especie": "shinigami", "afiliacoes": [{ "org": "gotei-13" }], "poderes": [{ "nome": "Tobiume" }] }, { "id": "byakuya-kuchiki", "nome": "Byakuya Kuchiki", "papel": "capitão", "genero": "m", "especie": "shinigami", "afiliacoes": [{ "org": "gotei-13" }, { "org": "esquadrao-6" }, { "org": "cla-kuchiki" }], "poderes": [{ "nome": "Senbonzakura" }] }, { "id": "sajin-komamura", "nome": "Sajin Komamura", "papel": "capitão", "genero": "m", "especie": "shinigami", "afiliacoes": [{ "org": "gotei-13" }], "poderes": [{ "nome": "Tenken" }] }, { "id": "shuhei-hisagi", "nome": "Shūhei Hisagi", "papel": "tenente", "genero": "m", "especie": "shinigami", "afiliacoes": [{ "org": "gotei-13" }], "poderes": [{ "nome": "Kazeshini" }] }, { "id": "toshiro-hitsugaya", "nome": "Tōshirō Hitsugaya", "papel": "capitão", "genero": "m", "especie": "shinigami", "afiliacoes": [{ "org": "gotei-13" }], "poderes": [{ "nome": "Hyōrinmaru" }] }, { "id": "rangiku-matsumoto", "nome": "Rangiku Matsumoto", "papel": "tenente", "genero": "f", "especie": "shinigami", "afiliacoes": [{ "org": "gotei-13" }], "poderes": [{ "nome": "Haineko" }] }, { "id": "kenpachi-zaraki", "nome": "Kenpachi Zaraki", "papel": "capitão", "genero": "m", "especie": "shinigami", "afiliacoes": [{ "org": "gotei-13" }, { "org": "esquadrao-11" }] }, { "id": "hiyori-sarugaki", "nome": "Hiyori Sarugaki", "papel": "aliada", "genero": "f", "especie": "visored", "afiliacoes": [{ "org": "visored-grupo" }], "poderes": [{ "nome": "Kubikiri Orochi" }] }, { "id": "lisa-yadomaru", "nome": "Lisa Yadōmaru", "papel": "aliada", "genero": "f", "especie": "visored", "afiliacoes": [{ "org": "visored-grupo" }], "poderes": [{ "nome": "Haguro Tonbo" }] }, { "id": "kensei-muguruma", "nome": "Kensei Muguruma", "papel": "aliado", "genero": "m", "especie": "visored", "afiliacoes": [{ "org": "visored-grupo" }], "poderes": [{ "nome": "Tachikaze" }] }, { "id": "hachigen-ushoda", "nome": "Hachigen Ushōda", "papel": "aliado", "genero": "m", "especie": "visored", "afiliacoes": [{ "org": "visored-grupo" }], "poderes": [{ "nome": "kidō" }] }, { "id": "kon", "nome": "Kon", "papel": "aliado", "genero": "m", "especie": "alma-modificada", "afiliacoes": [{ "org": "loja-urahara-org" }], "poderes": [{ "nome": "pernas fortes" }] }, { "id": "karin-kurosaki", "nome": "Karin Kurosaki", "papel": "família", "genero": "f", "especie": "humano", "poderes": [{ "nome": "vê espíritos" }] }, { "id": "yuzu-kurosaki", "nome": "Yuzu Kurosaki", "papel": "família", "genero": "f", "especie": "humano" }, { "id": "masaki-kurosaki", "nome": "Masaki Kurosaki", "papel": "família", "genero": "f", "especie": "quincy" }, { "id": "kazui-kurosaki", "nome": "Kazui Kurosaki", "papel": "família", "genero": "m", "especie": "humano" }, { "id": "ganju-shiba", "nome": "Ganju Shiba", "papel": "aliado", "genero": "m", "especie": "shinigami", "afiliacoes": [{ "org": "cla-shiba" }] }, { "id": "ichika-abarai", "nome": "Ichika Abarai", "papel": "família", "genero": "f", "especie": "shinigami" }, { "id": "ulquiorra", "nome": "Ulquiorra Cifer", "papel": "vilão", "genero": "m", "especie": "arrancar", "afiliacoes": [{ "org": "espada" }] }, { "id": "coyote-starrk", "nome": "Coyote Starrk", "papel": "vilão", "genero": "m", "especie": "arrancar", "afiliacoes": [{ "org": "espada" }] }, { "id": "barragan", "nome": "Barragan", "papel": "vilão", "genero": "m", "especie": "arrancar", "afiliacoes": [{ "org": "espada" }] }, { "id": "grimmjow", "nome": "Grimmjow Jaegerjaquez", "papel": "rival", "genero": "m", "especie": "arrancar", "afiliacoes": [{ "org": "espada" }] }, { "id": "kugo-ginjo", "nome": "Kūgo Ginjō", "papel": "vilão", "genero": "m", "especie": "fullbringer", "afiliacoes": [{ "org": "xcution" }], "poderes": [{ "nome": "Cruz do Patíbulo" }] }, { "id": "shukuro-tsukishima", "nome": "Shūkurō Tsukishima", "papel": "vilão", "genero": "m", "especie": "fullbringer", "afiliacoes": [{ "org": "xcution" }], "poderes": [{ "nome": "Livro do Fim" }] }, { "id": "riruka-dokugamine", "nome": "Riruka Dokugamine", "papel": "neutra", "genero": "f", "especie": "fullbringer", "afiliacoes": [{ "org": "xcution" }], "poderes": [{ "nome": "Casa de Bonecas" }] }, { "id": "yhwach", "nome": "Yhwach", "papel": "vilão", "genero": "m", "especie": "quincy", "afiliacoes": [{ "org": "wandenreich-org" }], "poderes": [{ "nome": "Todo-Poderoso" }] }, { "id": "jugram-haschwalth", "nome": "Jugram Haschwalth", "papel": "vilão", "genero": "m", "especie": "quincy", "afiliacoes": [{ "org": "wandenreich-org" }, { "org": "sternritter" }], "poderes": [{ "nome": "O Equilíbrio" }] }, { "id": "driscoll-berci", "nome": "Driscoll Berci", "papel": "vilão", "genero": "m", "especie": "quincy", "afiliacoes": [{ "org": "sternritter" }], "poderes": [{ "nome": "O Massacre" }] }, { "id": "jin-kariya", "nome": "Jin Kariya", "papel": "vilão", "genero": "m", "especie": "humano" }, { "id": "ugaki", "nome": "Ugaki", "papel": "vilão", "genero": "m", "especie": "humano" }, { "id": "yoshino-soma", "nome": "Yoshino Sōma", "papel": "vilã", "genero": "f", "especie": "humano" }, { "id": "giriko-kutsuzawa", "nome": "Giriko Kutsuzawa", "papel": "vilão", "genero": "m", "especie": "humano" }, { "id": "mayuri-kurotsuchi", "nome": "Mayuri Kurotsuchi", "papel": "capitão", "genero": "m", "especie": "humano" }, { "id": "ukitake", "nome": "Jūshirō Ukitake", "papel": "capitão", "genero": "m", "especie": "humano" }, { "id": "rose", "nome": "Rōjūrō Otoribashi (Rose)", "papel": "aliado", "genero": "m", "especie": "humano" }, { "id": "zangetsu", "nome": "Zangetsu", "papel": "espírito", "genero": "m", "especie": "humano" }] }, "lugares": { "lugares": [{ "id": "karakura", "nome": "cidade de Karakura" }, { "id": "clinica-kurosaki", "nome": "Clínica Kurosaki", "dentro": "karakura" }, { "id": "loja-urahara", "nome": "Loja Urahara", "dentro": "karakura" }, { "id": "seireitei", "nome": "Seireitei", "dentro": "soul-society-lugar" }, { "id": "soul-society-lugar", "nome": "Soul Society" }, { "id": "rukongai", "nome": "Rukongai", "dentro": "soul-society-lugar" }, { "id": "las-noches", "nome": "Las Noches", "dentro": "hueco-mundo-lugar" }, { "id": "hueco-mundo-lugar", "nome": "Hueco Mundo" }, { "id": "falsa-karakura", "nome": "Karakura falsa" }, { "id": "wandenreich", "nome": "Wandenreich (Silbern)" }] }, "organizacoes": { "organizacoes": [{ "id": "gotei-13", "nome": "Gotei 13", "lideres": ["genryusai-yamamoto"], "sede": "seireitei" }, { "id": "esquadrao-6", "nome": "Sexto Esquadrão", "lideres": ["byakuya-kuchiki"], "sede": "seireitei" }, { "id": "esquadrao-11", "nome": "Décimo Primeiro Esquadrão", "lideres": ["kenpachi-zaraki"], "sede": "seireitei" }, { "id": "esquadrao-13", "nome": "Décimo Terceiro Esquadrão", "sede": "seireitei" }, { "id": "espada", "nome": "Espada", "lideres": ["sosuke-aizen"], "sede": "las-noches" }, { "id": "visored-grupo", "nome": "Visored", "lideres": ["shinji-hirako"], "sede": "karakura" }, { "id": "xcution", "nome": "Xcution", "lideres": ["kugo-ginjo"] }, { "id": "wandenreich-org", "nome": "Wandenreich", "lideres": ["yhwach"], "sede": "wandenreich" }, { "id": "sternritter", "nome": "Sternritter", "lideres": ["jugram-haschwalth"], "sede": "wandenreich" }, { "id": "cla-kuchiki", "nome": "clã Kuchiki", "sede": "seireitei" }, { "id": "cla-shiba", "nome": "clã Shiba", "lideres": ["kukaku-shiba"] }, { "id": "loja-urahara-org", "nome": "Loja Urahara", "lideres": ["kisuke-urahara"], "sede": "loja-urahara" }] }, "especies": { "especies": [{ "id": "humano", "nome": "humano" }, { "id": "shinigami", "nome": "shinigami" }, { "id": "hollow", "nome": "hollow" }, { "id": "arrancar", "nome": "arrancar" }, { "id": "quincy", "nome": "quincy" }, { "id": "visored", "nome": "visored" }, { "id": "fullbringer", "nome": "fullbringer" }, { "id": "alma-modificada", "nome": "alma modificada" }, { "id": "espirito-de-zanpakuto", "nome": "espírito de zanpakutō" }, { "id": "bount", "nome": "bount" }, { "id": "deus-caido", "nome": "deus caído" }] }, "glossario": { "termos": [{ "id": "zanpakuto", "termo": "zanpakutō", "def": "espada com alma de um shinigami" }, { "id": "shikai", "termo": "shikai", "def": "primeira liberação" }, { "id": "bankai", "termo": "bankai", "def": "segunda liberação" }, { "id": "hollow-termo", "termo": "hollow", "def": "alma corrompida" }, { "id": "arrancar-termo", "termo": "arrancar", "def": "hollow sem máscara" }, { "id": "espada-termo", "termo": "Espada", "def": "os dez arrancars mais fortes" }, { "id": "reiatsu-termo", "termo": "reiatsu", "def": "pressão espiritual" }, { "id": "kido", "termo": "kidō", "def": "feitiços numerados" }, { "id": "quincy-termo", "termo": "quincy", "def": "caçador de hollows" }, { "id": "gotei", "termo": "Gotei 13", "def": "os treze esquadrões" }, { "id": "hollow", "termo": "hollow", "def": "alma corrompida que caça outras almas" }, { "id": "quincy-t", "termo": "quincy", "def": "humano que caça hollows com arco de energia" }, { "id": "karakura-t", "termo": "Karakura", "def": "a cidade de Ichigo" }, { "id": "seireitei-t", "termo": "Seireitei", "def": "o centro da Soul Society" }, { "id": "sokyoku-t", "termo": "Sōkyoku", "def": "a arma de execução de Rukia" }, { "id": "alma-modificada", "termo": "alma modificada", "def": "como Kon" }, { "id": "fullbring-t", "termo": "Fullbring", "def": "o poder dos humanos da Xcution" }, { "id": "xcution-t", "termo": "Xcution", "def": "o grupo de Ginjō" }, { "id": "distintivo", "termo": "distintivo de shinigami substituto", "def": "o objeto que Ichigo usa para despertar o Fullbring" }, { "id": "getsuga", "termo": "Getsuga Tenshō", "def": "o golpe de Zangetsu" }, { "id": "tensa-zangetsu", "termo": "Tensa Zangetsu", "def": "o bankai de Ichigo" }, { "id": "hollow-interior", "termo": "hollow interior", "def": "o lado hollow de Ichigo" }, { "id": "menos", "termo": "Menos Grande", "def": "hollow gigante" }, { "id": "bount-t", "termo": "Bount", "def": "os comedores de almas do arco original do anime" }, { "id": "bitto", "termo": "bitto", "def": "os insetos que comem almas criados por Kariya" }, { "id": "wandenreich", "termo": "Wandenreich", "def": "o império quincy de Yhwach" }, { "id": "rei-almas", "termo": "Rei das Almas", "def": "o ser que sustenta os mundos" }, { "id": "primeiro-substituto", "termo": "primeiro shinigami substituto", "def": "o que Ginjō foi" }, { "id": "luva-sanrei", "termo": "luva sanrei", "def": "o treino que Uryū tira para vencer Mayuri" }, { "id": "central-46", "termo": "Central 46", "def": "a autoridade da Soul Society que condenou Tessai à prisão e impediu Yamamoto de investigar os Kasumiōji" }] }, "sistemas": { "sistemas": [{ "id": "reiatsu", "nome": "reiatsu e zanpakutō", "regras": ["cada zanpakutō tem um espírito e um nome", "shikai é a primeira liberação; bankai, a segunda", "arrancars liberam a ressurreição", "quincys absorvem energia do ambiente", "kidō são feitiços numerados"], "limites": ["o bankai leva anos para dominar", "um bankai roubado não volta sem que o dono o retome"] }] }, "regras": { "regras": [{ "id": "sobrenatural", "resposta": "sim: poderes de shinigami, percepção espiritual, poderes de hollow, a energia espiritual dos quincys e os fullbrings" }, { "id": "fonte-do-poder", "resposta": "a fonte só diz em parte: os poderes de Rukia passam para Ichigo, e o Hōgyoku é o artefato que Aizen busca" }, { "id": "aquisicao", "resposta": "transferência (Rukia para Ichigo), treino com Urahara para despertar poderes inatos, o fullbring, e experimentos de Aizen que dão traços de hollow aos vizards" }, { "id": "custo", "resposta": "Ichigo perde todos os poderes de shinigami para vencer Aizen; virar hollow e ferimentos graves são riscos" }, { "id": "limites", "resposta": "a fonte não dá limites gerais; Rukia precisa de um corpo humano temporário enquanto se recupera" }, { "id": "quem-pode", "resposta": "shinigamis, shinigamis substitutos, quincys, fullbringers, arrancars e vizards; pessoas comuns não, e algumas só percebem espíritos" }, { "id": "heranca", "resposta": "Kazui, filho de Ichigo, herda as habilidades espirituais do pai" }, { "id": "tecnologia", "resposta": "cenário moderno, com carros e escola; a fonte não descreve a tecnologia da Soul Society" }, { "id": "morte", "resposta": "há vida após a morte: as almas vão para a Soul Society, os hollows são almas perdidas e o funeral das almas manda capitães mortos para o Inferno" }, { "id": "tempo-e-dimensoes", "resposta": "vários mundos: Soul Society, Hueco Mundo, o Palácio do Rei das Almas, o Inferno e o mundo dos vivos; a fonte não fala em viagem no tempo" }, { "id": "divindades", "resposta": "o Rei das Almas governa a Soul Society; Aizen chega perto do divino; a fonte não diz se são deuses" }, { "id": "especies", "resposta": "hollows, arrancars, quincys, vizards, fullbringers e as feras do Inferno" }] }, "entradas": { "entradas": [{ "id": "irmao-de-ichigo", "nome": "renascer como filho da família Kurosaki", "modos": ["reencarnacao", "insercao"], "quando": "ev-masaki-morre" }, { "id": "corpo-de-ichigo", "nome": "acordar como Ichigo na noite em que Rukia aparece", "modos": ["transmigracao"], "quando": "ev-ichigo-recebe-poderes", "corpo": "ichigo-kurosaki" }, { "id": "shinigami-novo", "nome": "entrar como shinigami recém-formado do Gotei 13", "modos": ["insercao", "invocacao"], "quando": "ev-rukia-condenada" }, { "id": "antes-da-traicao", "nome": "voltar para antes da traição de Aizen", "modos": ["regressao"], "quando": "ev-aizen-trai" }] } };
 
   // engine/src/dados/universos-procedurais.js
   var UNIVERSOS_PROCEDURAIS = Object.freeze({ "one-piece": U_ONE_PIECE, "naruto": U_NARUTO, "jujutsu-kaisen": U_JUJUTSU_KAISEN, "bleach": U_BLEACH });
@@ -15272,8 +15940,8 @@ estudar de perto||peq fixo
   function pessoaDoNarrador(frases, pres) {
     let primeira = 0;
     let narr = 0;
-    frases.forEach((f2, i) => {
-      if (f2.tipo !== "narracao") return;
+    frases.forEach((f3, i) => {
+      if (f3.tipo !== "narracao") return;
       narr++;
       if (pres[i].primeiraPessoa > 0) primeira++;
     });
@@ -15289,7 +15957,7 @@ estudar de perto||peq fixo
     const ident = identificarPersonagens(base2, opcoes.personagens || []);
     const personagens = ident.mapa;
     for (const [k, v2] of detectarPersonagens(base2, opcoes.personagens || [])) if (!personagens.has(k)) personagens.set(k, v2);
-    const pres = base2.map((f2) => preprocessar(f2, personagens));
+    const pres = base2.map((f3) => preprocessar(f3, personagens));
     const narrador = { pessoa: opcoes.pessoa || pessoaDoNarrador(base2, pres) };
     const mundo = opcoes.mundo === false ? null : reconhecerMundo(base2, ident, narrador);
     const extras = Array.isArray(opcoes.termosExtras) ? opcoes.termosExtras.filter((x) => x && x.chave && x.termo) : [];
@@ -15311,8 +15979,8 @@ estudar de perto||peq fixo
       anterior: null,
       depoisDeQuebra: true
     };
-    const frases = base2.map((f2, i) => {
-      const brutos = registro.executar(f2, pres[i], ctx);
+    const frases = base2.map((f3, i) => {
+      const brutos = registro.executar(f3, pres[i], ctx);
       if (brutos.interiorizar?.modo === 2 && brutos.interiorizar.score >= limiar && brutos.avaliar) {
         brutos.avaliar = { ...brutos.avaliar, score: brutos.avaliar.score * 0.5, pistas: [...brutos.avaliar.pistas, "(atenuado: juízo da personagem no indireto livre)"] };
         if (brutos.descrever) brutos.descrever = { ...brutos.descrever, score: brutos.descrever.score * 0.7, pistas: [...brutos.descrever.pistas, "(atenuado: dentro do pensamento)"] };
@@ -15328,11 +15996,11 @@ estudar de perto||peq fixo
         const r = ligadas.has(nome) && brutos[nome] ? brutos[nome] : funcaoVazia();
         funcoes[nome] = { ...r, ativo: r.score >= (limiares[nome] ?? limiar) };
       }
-      const lex = f2.tipo === "quebra" || f2.tipo === "titulo" ? { porSub: {}, achados: [] } : casar(f2.texto, extras);
+      const lex = f3.tipo === "quebra" || f3.tipo === "titulo" ? { porSub: {}, achados: [] } : casar(f3.texto, extras);
       votarPorEntidades(lex, mundo ? mundo.mencoesPorFrase[i] : []);
-      aplicarBiblioteca(funcoes, lex, f2, pres[i], limiar, limiares, ligadas);
-      falaLivre(funcoes, f2, pres[i], narrador, limiar);
-      reforcoPorTerceiroNivel(funcoes, lex, f2, limiar, limiares, ligadas, mundo ? mundo.mencoesPorFrase[i] : []);
+      aplicarBiblioteca(funcoes, lex, f3, pres[i], limiar, limiares, ligadas);
+      falaLivre(funcoes, f3, pres[i], narrador, limiar);
+      reforcoPorTerceiroNivel(funcoes, lex, f3, limiar, limiares, ligadas, mundo ? mundo.mencoesPorFrase[i] : []);
       const foc = funcoes.focalizar;
       if (foc.quem && (foc.ativo || !ctx.focoAtual)) {
         ctx.focoAtual = foc.quem;
@@ -15355,8 +16023,8 @@ estudar de perto||peq fixo
         intr.modo = null;
       }
       const ordenadas = FUNCOES.map((n) => [n, funcoes[n].score]).sort((a, b) => b[1] - a[1]);
-      let dominante = ordenadas[0][1] > 0 ? ordenadas[0][0] : f2.tipo === "dialogo" ? "representar" : "representar";
-      if (f2.tipo === "quebra" || f2.tipo === "titulo") dominante = funcoes.focalizar.marcado ? "focalizar" : "estruturar";
+      let dominante = ordenadas[0][1] > 0 ? ordenadas[0][0] : f3.tipo === "dialogo" ? "representar" : "representar";
+      if (f3.tipo === "quebra" || f3.tipo === "titulo") dominante = funcoes.focalizar.marcado ? "focalizar" : "estruturar";
       const confianca = Math.max(0, ordenadas[0][1] - ordenadas[1][1]);
       for (const n of FUNCOES) if (!funcoes[n].ativo) funcoes[n].subtipo = null;
       for (const n of FUNCOES) {
@@ -15369,12 +16037,12 @@ estudar de perto||peq fixo
       }
       const frase = {
         indice: i,
-        texto: f2.texto,
-        inicio: f2.inicio,
-        fim: f2.fim,
-        paragrafo: f2.paragrafo,
-        tipo: f2.tipo,
-        ...f2.italicos ? { italicos: f2.italicos } : {},
+        texto: f3.texto,
+        inicio: f3.inicio,
+        fim: f3.fim,
+        paragrafo: f3.paragrafo,
+        tipo: f3.tipo,
+        ...f3.italicos ? { italicos: f3.italicos } : {},
         funcoes,
         termos: lex.achados.filter((a) => !a.entidade).slice(0, 12).map((a) => ({ chave: a.chave, termo: a.termo })),
         ...lex.n3 && lex.n3.length ? { narrativa: [...new Set(lex.n3.map((x) => x.chave3))] } : {},
@@ -15382,7 +16050,7 @@ estudar de perto||peq fixo
         dominante,
         confianca: Math.round(confianca * 100) / 100
       };
-      if (f2.tipo === "narracao" && pres[i].nomes.length) {
+      if (f3.tipo === "narracao" && pres[i].nomes.length) {
         ctx.ultimoNome = pres[i].nomes[0].nome;
         for (const n of [...pres[i].nomes].reverse()) {
           const g = ident.genero.get(n.nome);
@@ -15391,9 +16059,9 @@ estudar de perto||peq fixo
         const g0 = ident.genero.get(pres[i].nomes[0].nome);
         if (g0) ctx.ultimoPorGenero[g0] = pres[i].nomes[0].nome;
       }
-      if (f2.tipo === "quebra") ctx.focoAtual = narrador.pessoa === 1 ? "narrador" : ctx.focoAtual;
-      ctx.depoisDeQuebra = f2.tipo === "quebra" || f2.tipo === "titulo" ? true : ctx.depoisDeQuebra && f2.tipo !== "narracao";
-      ctx.anterior = f2;
+      if (f3.tipo === "quebra") ctx.focoAtual = narrador.pessoa === 1 ? "narrador" : ctx.focoAtual;
+      ctx.depoisDeQuebra = f3.tipo === "quebra" || f3.tipo === "titulo" ? true : ctx.depoisDeQuebra && f3.tipo !== "narracao";
+      ctx.anterior = f3;
       return frase;
     });
     preencherFocoDaCena(frases);
@@ -15411,11 +16079,11 @@ estudar de perto||peq fixo
       mundo: mundo ? { entidades: mundo.entidades, porCategoria: mundo.porCategoria, relacoes: mundo.relacoes } : null,
       estatisticas: estatisticas(frases, transicoes)
     };
-    const narr = frases.filter((f2) => f2.tipo === "narracao").length || 1;
+    const narr = frases.filter((f3) => f3.tipo === "narracao").length || 1;
     const maxMenc = Math.max(1, ...resultado.elenco.map((p) => p.mencoes));
     for (const p of resultado.elenco) {
       p.noFoco = resultado.estatisticas.focalizadores[p.nome] || 0;
-      p.naMente = frases.filter((f2) => f2.funcoes.interiorizar.quem === p.nome).length;
+      p.naMente = frases.filter((f3) => f3.funcoes.interiorizar.quem === p.nome).length;
       p.papel = p.tipo !== "personagem" ? null : (p.noFoco / narr >= 0.3 || p.mencoes === maxMenc) && p.mencoes >= 2 ? "principal" : p.mencoes >= 3 || p.falas >= 2 ? "secundário" : "figurante";
       const fi = mundo && mundo.entidades.find((e) => e.categoria === "personagem" && e.nome === p.nome);
       if (fi) {
@@ -15426,7 +16094,7 @@ estudar de perto||peq fixo
     }
     if (opcoes.eventos !== false && mundo) {
       resultado.eventos = extrairEventos(frases, ident, mundo, narrador);
-      for (const f2 of frases) f2.eventos = [];
+      for (const f3 of frases) f3.eventos = [];
       for (const e of resultado.eventos.eventos) frases[e.frase].eventos.push(e.id);
       for (const p of resultado.elenco) {
         const meus = resultado.eventos.eventos.filter((e) => e.agente === p.nome && !e.relatado);
@@ -15446,27 +16114,27 @@ estudar de perto||peq fixo
   }
   function marcarItalicos(frases, faixas) {
     if (!faixas.length) return;
-    for (const f2 of frases) {
+    for (const f3 of frases) {
       const trechos = [];
       for (const [a, b] of faixas) {
-        const ini = Math.max(a, f2.inicio);
-        const fim = Math.min(b, f2.fim);
-        if (fim > ini) trechos.push(f2.texto.slice(ini - f2.inicio, fim - f2.inicio));
+        const ini = Math.max(a, f3.inicio);
+        const fim = Math.min(b, f3.fim);
+        if (fim > ini) trechos.push(f3.texto.slice(ini - f3.inicio, fim - f3.inicio));
       }
-      if (trechos.length) f2.italicos = trechos;
+      if (trechos.length) f3.italicos = trechos;
     }
   }
   function preencherFocoDaCena(frases) {
     let inicio = 0;
     const fechar = (fim) => {
-      const primeira = frases.slice(inicio, fim).find((f2) => f2.funcoes.focalizar.quem);
+      const primeira = frases.slice(inicio, fim).find((f3) => f3.funcoes.focalizar.quem);
       if (!primeira) return;
       for (let k = inicio; k < fim && !frases[k].funcoes.focalizar.quem; k++) {
         if (frases[k].tipo !== "quebra") frases[k].funcoes.focalizar.quem = primeira.funcoes.focalizar.quem;
       }
     };
-    frases.forEach((f2, i) => {
-      if (f2.tipo === "quebra" || f2.tipo === "titulo") {
+    frases.forEach((f3, i) => {
+      if (f3.tipo === "quebra" || f3.tipo === "titulo") {
         fechar(i);
         inicio = i + 1;
       }
@@ -15474,9 +16142,9 @@ estudar de perto||peq fixo
     fechar(frases.length);
   }
   function valorDe(frase, nome) {
-    const f2 = frase.funcoes[nome];
-    if (nome === "focalizar" || nome === "interiorizar") return f2.quem || null;
-    return Boolean(f2.ativo);
+    const f3 = frase.funcoes[nome];
+    if (nome === "focalizar" || nome === "interiorizar") return f3.quem || null;
+    return Boolean(f3.ativo);
   }
   function calcularTransicoes(frases) {
     const porFuncao = {};
@@ -15485,11 +16153,11 @@ estudar de perto||peq fixo
       let anterior;
       let antesDaUltimaMudanca;
       let temAntesDaMudanca = false;
-      frases.forEach((f2, i) => {
-        f2.transicoes = f2.transicoes || {};
-        const v2 = valorDe(f2, nome);
+      frases.forEach((f3, i) => {
+        f3.transicoes = f3.transicoes || {};
+        const v2 = valorDe(f3, nome);
         if (i === 0) {
-          f2.transicoes[nome] = "mantem";
+          f3.transicoes[nome] = "mantem";
           anterior = v2;
           return;
         }
@@ -15497,7 +16165,7 @@ estudar de perto||peq fixo
         if (v2 === anterior) tipo = "mantem";
         else if (temAntesDaMudanca && v2 === antesDaUltimaMudanca) tipo = "alterna";
         else tipo = "muda";
-        f2.transicoes[nome] = tipo;
+        f3.transicoes[nome] = tipo;
         if (tipo !== "mantem") {
           porFuncao[nome].push({ de: i - 1, para: i, tipo, antes: anterior, depois: v2 });
           antesDaUltimaMudanca = anterior;
@@ -15518,12 +16186,12 @@ estudar de perto||peq fixo
     }
     const focalizadores = {};
     const modos = { 1: 0, 2: 0, 3: 0 };
-    for (const f2 of frases) {
-      for (const n of FUNCOES) if (f2.funcoes[n].ativo) ativas[n]++;
-      dominantes[f2.dominante]++;
-      const q = f2.funcoes.focalizar.quem;
+    for (const f3 of frases) {
+      for (const n of FUNCOES) if (f3.funcoes[n].ativo) ativas[n]++;
+      dominantes[f3.dominante]++;
+      const q = f3.funcoes.focalizar.quem;
       if (q) focalizadores[q] = (focalizadores[q] || 0) + 1;
-      const m = f2.funcoes.interiorizar.modo;
+      const m = f3.funcoes.interiorizar.modo;
       if (m) modos[m]++;
     }
     const foco = transicoes.focalizar || [];
@@ -15541,23 +16209,23 @@ estudar de perto||peq fixo
     return {
       fonte,
       versaoMotor: resultado.versao,
-      frases: resultado.frases.map((f2) => ({
-        texto: f2.texto,
-        funcoes: FUNCOES.filter((n) => f2.funcoes[n].ativo),
-        dominante: f2.dominante,
-        focalizador: f2.funcoes.focalizar.quem || null,
-        interiorizado: f2.funcoes.interiorizar.quem || null,
-        modo: f2.funcoes.interiorizar.modo || null,
-        ...f2.corrigida ? { corrigida: true } : {}
+      frases: resultado.frases.map((f3) => ({
+        texto: f3.texto,
+        funcoes: FUNCOES.filter((n) => f3.funcoes[n].ativo),
+        dominante: f3.dominante,
+        focalizador: f3.funcoes.focalizar.quem || null,
+        interiorizado: f3.funcoes.interiorizar.quem || null,
+        modo: f3.funcoes.interiorizar.modo || null,
+        ...f3.corrigida ? { corrigida: true } : {}
       }))
     };
   }
   function promptParaIA(resultado, indices) {
     const linhas = indices.map((i) => {
-      const f2 = resultado.frases[i];
+      const f3 = resultado.frases[i];
       const ctxAnt = resultado.frases[i - 1]?.texto || "";
       return `#${i} [contexto: "${ctxAnt.slice(0, 160)}"]
-"${f2.texto}"`;
+"${f3.texto}"`;
     });
     return [
       "Você é um narratólogo. Para cada frase de ficção abaixo, diga quais destas 8 funções do narrador ela cumpre:",
@@ -15574,7 +16242,7 @@ estudar de perto||peq fixo
   async function refinarComIA(resultado, chamarLLM, opcoes = {}) {
     const limiar = opcoes.limiar ?? 0.2;
     const max = opcoes.maxFrases ?? 40;
-    const indices = resultado.frases.filter((f2) => f2.tipo === "narracao" && f2.confianca < limiar).slice(0, max).map((f2) => f2.indice);
+    const indices = resultado.frases.filter((f3) => f3.tipo === "narracao" && f3.confianca < limiar).slice(0, max).map((f3) => f3.indice);
     if (!indices.length) return { resultado, revisadas: 0 };
     const resposta = await chamarLLM(promptParaIA(resultado, indices));
     const json = String(resposta).match(/\[[\s\S]*\]/);
@@ -15582,18 +16250,18 @@ estudar de perto||peq fixo
     const itens = JSON.parse(json[0]);
     let revisadas = 0;
     for (const it of itens) {
-      const f2 = resultado.frases[it.i];
-      if (!f2 || !Array.isArray(it.funcoes)) continue;
+      const f3 = resultado.frases[it.i];
+      if (!f3 || !Array.isArray(it.funcoes)) continue;
       for (const n of FUNCOES) {
         const ativo = it.funcoes.includes(n);
-        f2.funcoes[n].ativo = ativo;
-        if (ativo) f2.funcoes[n].score = Math.max(f2.funcoes[n].score, 0.6);
+        f3.funcoes[n].ativo = ativo;
+        if (ativo) f3.funcoes[n].score = Math.max(f3.funcoes[n].score, 0.6);
       }
-      if (FUNCOES.includes(it.dominante)) f2.dominante = it.dominante;
-      if (it.focalizador !== void 0) f2.funcoes.focalizar.quem = it.focalizador || f2.funcoes.focalizar.quem;
-      f2.funcoes.interiorizar.quem = it.interiorizado || null;
-      f2.funcoes.interiorizar.modo = it.modo || null;
-      f2.fonte = "ia";
+      if (FUNCOES.includes(it.dominante)) f3.dominante = it.dominante;
+      if (it.focalizador !== void 0) f3.funcoes.focalizar.quem = it.focalizador || f3.funcoes.focalizar.quem;
+      f3.funcoes.interiorizar.quem = it.interiorizado || null;
+      f3.funcoes.interiorizar.modo = it.modo || null;
+      f3.fonte = "ia";
       revisadas++;
     }
     resultado.transicoes = calcularTransicoes(resultado.frases);
@@ -15618,9 +16286,9 @@ estudar de perto||peq fixo
       lex.achados.push({ chave: ch, termo: m.nome, peso: 0.3, tipo: "e", entidade: true });
     }
   }
-  function falaLivre(funcoes, f2, pre, narrador, limiar) {
-    if (f2.tipo !== "narracao" || narrador.pessoa !== 3 || f2.italicos?.length) return;
-    if (!u(/\b(eu|me|mim|comigo|meu|minha|meus|minhas|você|vocês|te|teu|tua|contigo)\b/i).test(f2.texto)) return;
+  function falaLivre(funcoes, f3, pre, narrador, limiar) {
+    if (f3.tipo !== "narracao" || narrador.pessoa !== 3 || f3.italicos?.length) return;
+    if (!u(/\b(eu|me|mim|comigo|meu|minha|meus|minhas|você|vocês|te|teu|tua|contigo)\b/i).test(f3.texto)) return;
     const r = funcoes.representar;
     r.score = Math.max(r.score, 0.55);
     r.ativo = r.score >= limiar;
@@ -15633,7 +16301,7 @@ estudar de perto||peq fixo
   }
   function marcarRepeticoes(frases) {
     const sinal2 = (t2) => new Set(t2.toLowerCase().match(/[a-zà-ÿ]{4,}/g) || []);
-    const conj = frases.map((f2) => f2.tipo === "narracao" ? sinal2(f2.texto) : /* @__PURE__ */ new Set());
+    const conj = frases.map((f3) => f3.tipo === "narracao" ? sinal2(f3.texto) : /* @__PURE__ */ new Set());
     for (let i = 0; i < frases.length; i++) {
       if (conj[i].size < 4) continue;
       for (let j = 0; j < i - 2; j++) {
@@ -15664,10 +16332,10 @@ estudar de perto||peq fixo
   };
   var LIGA_ESTADO = u(/\b(estava|estavam|está|estão|ficou|ficaram|ficava|sentia|sentiu|sentiam|parecia|pareciam|andava|tomad[oa]s? de|chei[oa]s? de|de)\s+(\p{L}+\s+)?$/iu);
   var PERGUNTA_A_SI = u(/\b(perguntou-se|perguntava-se|se perguntou|se perguntava|questionou-se|se questionava|indagou-se|se indagava)\b/i);
-  function reforcoPorTerceiroNivel(funcoes, lex, f2, limiar, limiares, ligadas, mencoes = []) {
-    if (f2.tipo !== "narracao" || !ligadas.has("interiorizar")) return;
+  function reforcoPorTerceiroNivel(funcoes, lex, f3, limiar, limiares, ligadas, mencoes = []) {
+    if (f3.tipo !== "narracao" || !ligadas.has("interiorizar")) return;
     const n3 = lex.n3 || [];
-    const toks = [...f2.texto.matchAll(/[\p{L}]+(?:-[\p{L}]+)*/gu)];
+    const toks = [...f3.texto.matchAll(/[\p{L}]+(?:-[\p{L}]+)*/gu)];
     const it = funcoes.interiorizar;
     const acende = (sub2, termo, pos, score) => {
       if (!it.ativo) {
@@ -15678,25 +16346,25 @@ estudar de perto||peq fixo
       }
       it.pistas = [...it.pistas || [], `interior pelo léxico: ${termo}`];
       if (!it.quem && pos != null && toks[pos]) {
-        const ini = f2.inicio + toks[pos].index;
+        const ini = f3.inicio + toks[pos].index;
         const m = mencoes.find((x) => (x.categoria === "personagem" || x.categoria === "criatura") && x.fim <= ini);
         if (m) it.quem = m.nome;
       }
     };
-    const estado2 = n3.find((x) => /^interiorizar\.(emocao|corpo)\./.test(x.chave3) && (x.classe !== "verbo" || x.participio) && toks[x.pos] && LIGA_ESTADO.test(f2.texto.slice(0, toks[x.pos].index)));
+    const estado2 = n3.find((x) => /^interiorizar\.(emocao|corpo)\./.test(x.chave3) && (x.classe !== "verbo" || x.participio) && toks[x.pos] && LIGA_ESTADO.test(f3.texto.slice(0, toks[x.pos].index)));
     if (estado2) {
       acende(estado2.chave3.split(".")[1], estado2.termo, estado2.pos, 0.5);
       return;
     }
-    const ehNome = (x) => toks[x.pos] && mencoes.some((m) => m.categoria === "personagem" && m.ini <= f2.inicio + toks[x.pos].index && m.fim >= f2.inicio + toks[x.pos].index + toks[x.pos][0].length);
+    const ehNome = (x) => toks[x.pos] && mencoes.some((m) => m.categoria === "personagem" && m.ini <= f3.inicio + toks[x.pos].index && m.fim >= f3.inicio + toks[x.pos].index + toks[x.pos][0].length);
     const verbo = n3.find((x) => x.forte && x.chave3.startsWith("interiorizar.") && !x.chave3.startsWith("interiorizar.emocao.") && x.classe === "verbo" && !x.participio && !ehNome(x));
-    if (verbo && !/(^|[^\p{L}])vocês?(?![\p{L}])/iu.test(f2.texto.slice(0, toks[verbo.pos] ? toks[verbo.pos].index : 0))) {
+    if (verbo && !/(^|[^\p{L}])vocês?(?![\p{L}])/iu.test(f3.texto.slice(0, toks[verbo.pos] ? toks[verbo.pos].index : 0))) {
       acende(verbo.chave3.split(".")[1], verbo.termo, verbo.pos, 0.45);
       return;
     }
-    if (PERGUNTA_A_SI.test(f2.texto)) acende("duvida", "pergunta a si mesmo", 0, 0.5);
+    if (PERGUNTA_A_SI.test(f3.texto)) acende("duvida", "pergunta a si mesmo", 0, 0.5);
   }
-  function aplicarBiblioteca(funcoes, lex, f2, pre, limiar, limiares, ligadas) {
+  function aplicarBiblioteca(funcoes, lex, f3, pre, limiar, limiares, ligadas) {
     const porFuncao = {};
     const forca = {};
     for (const a of lex.achados) {
@@ -15711,13 +16379,13 @@ estudar de perto||peq fixo
       const nAchados = lex.achados.filter((x) => x.chave.startsWith(nome + ".") && x.tipo !== "x").length;
       const soma3 = nome === "descrever" && nAchados < 2 ? 0 : forca[nome] || 0;
       const indiretoLivre = funcoes.interiorizar.ativo && funcoes.interiorizar.modo === 2;
-      const pode2 = (f2.tipo === "narracao" || f2.tipo === "dialogo" && nome === "representar") && nome !== "focalizar" && nome !== "estruturar" && !(nome === "avaliar" && indiretoLivre);
+      const pode2 = (f3.tipo === "narracao" || f3.tipo === "dialogo" && nome === "representar") && nome !== "focalizar" && nome !== "estruturar" && !(nome === "avaliar" && indiretoLivre);
       if (pode2 && soma3 > 0 && fn.score > 0.12) {
         fn.score = 1 - (1 - fn.score) * Math.exp(-0.22 * Math.min(soma3, 3));
         fn.ativo = fn.score >= (limiares[nome] ?? limiar);
       }
       const loc = lex.achados.filter((a) => a.chave.startsWith(nome + ".") && a.tipo === "l" && (nome !== "estruturar" || a.pos <= 1 || a.chave === "estruturar.prolepse")).reduce((s, a) => s + a.peso, 0);
-      if (f2.tipo === "narracao" && loc >= 1.2 && !(nome === "avaliar" && indiretoLivre)) {
+      if (f3.tipo === "narracao" && loc >= 1.2 && !(nome === "avaliar" && indiretoLivre)) {
         const base2 = 1 - Math.exp(-0.4 * Math.min(loc, 4));
         if (base2 > fn.score) {
           fn.score = base2;
@@ -15729,14 +16397,14 @@ estudar de perto||peq fixo
       const ordem = Object.entries(subs).sort((a, b) => b[1] - a[1]);
       if (ordem.length) sub2 = ordem[0][0];
       if (nome === "representar") {
-        if (f2.tipo === "dialogo") sub2 = "fala_direta";
+        if (f3.tipo === "dialogo") sub2 = "fala_direta";
         else if (!sub2 || sub2 === "fala_direta" && !subs.fala_relatada) sub2 = subs.fala_relatada ? "fala_relatada" : sub2 === "fala_direta" ? "fala_relatada" : sub2 || "acao";
       }
       if (nome === "estruturar" && fn.marca) {
         sub2 = { quebra: "quebra", titulo: "titulo", analepse: "analepse", prolepse: "prolepse" }[fn.marca] || (fn.marca === "transicao" ? subs.transicao_espaco ? "transicao_espaco" : subs.paralela ? "paralela" : "elipse" : sub2);
       }
-      if (nome === "focalizar" && f2.tipo === "titulo" && fn.quem) sub2 = "cabecalho";
-      if (nome === "interiorizar" && pre.pergunta && f2.tipo === "narracao" && !subs.memoria) sub2 = "duvida";
+      if (nome === "focalizar" && f3.tipo === "titulo" && fn.quem) sub2 = "cabecalho";
+      if (nome === "interiorizar" && pre.pergunta && f3.tipo === "narracao" && !subs.memoria) sub2 = "duvida";
       if (!sub2) {
         for (const [pista, s] of PISTA_SUBTIPO[nome] || []) if ((fn.pistas || []).some((p) => p.includes(pista))) {
           sub2 = s;
@@ -15750,13 +16418,13 @@ estudar de perto||peq fixo
   }
   function marcarGanchos(frases) {
     for (let i = 0; i < frases.length; i++) {
-      const f2 = frases[i];
+      const f3 = frases[i];
       const prox = frases[i + 1];
       const fimDeCena = !prox || prox.tipo === "quebra" || prox.tipo === "titulo";
-      if (!fimDeCena || f2.tipo !== "narracao") continue;
-      const tenso = /(\.\.\.|…|!)["”»]?$/.test(f2.texto) || u(/\b(de repente|foi quando|até que|e então|então,? (a|o) )/i).test(f2.texto);
+      if (!fimDeCena || f3.tipo !== "narracao") continue;
+      const tenso = /(\.\.\.|…|!)["”»]?$/.test(f3.texto) || u(/\b(de repente|foi quando|até que|e então|então,? (a|o) )/i).test(f3.texto);
       if (!tenso) continue;
-      const e = f2.funcoes.estruturar;
+      const e = f3.funcoes.estruturar;
       e.score = Math.max(e.score, 0.5);
       e.ativo = true;
       e.subtipo = "gancho";
@@ -15767,18 +16435,18 @@ estudar de perto||peq fixo
     const out = [];
     let ini = 0;
     const fechar = (fim) => {
-      const fr = frases.slice(ini, fim).filter((f2) => f2.tipo === "narracao" || f2.tipo === "dialogo");
+      const fr = frases.slice(ini, fim).filter((f3) => f3.tipo === "narracao" || f3.tipo === "dialogo");
       if (!fr.length) return;
-      const mentes = new Set(fr.map((f2) => f2.funcoes.interiorizar.quem).filter(Boolean));
-      const focos = new Set(fr.filter((f2) => f2.tipo === "narracao").map((f2) => f2.funcoes.focalizar.quem).filter(Boolean));
-      const marcas = fr.filter((f2) => f2.funcoes.focalizar.ativo).length;
+      const mentes = new Set(fr.map((f3) => f3.funcoes.interiorizar.quem).filter(Boolean));
+      const focos = new Set(fr.filter((f3) => f3.tipo === "narracao").map((f3) => f3.funcoes.focalizar.quem).filter(Boolean));
+      const marcas = fr.filter((f3) => f3.funcoes.focalizar.ativo).length;
       let regime;
       if (mentes.size >= 2) regime = "zero";
       else if (focos.size >= 2) regime = "interna variável";
       else if (!mentes.size && !marcas) regime = "externa";
       else regime = "interna fixa";
       const cont = {};
-      for (const f2 of fr) for (const c2 of f2.narrativa || []) cont[c2] = (cont[c2] || 0) + 1;
+      for (const f3 of fr) for (const c2 of f3.narrativa || []) cont[c2] = (cont[c2] || 0) + 1;
       const top = (prefixo) => Object.entries(cont).filter(([k]) => k.startsWith(prefixo)).sort((a, b) => b[1] - a[1]).map(([k, v2]) => ({ chave: k, nome: nome3(k), vezes: v2 }));
       const pontos = ATMOSFERAS.map((a) => ({ nome: a.nome, p: a.sinais.reduce((s, x) => s + Object.entries(cont).filter(([k]) => k.endsWith("." + x)).reduce((t2, [, v2]) => t2 + v2, 0), 0) })).sort((a, b) => b.p - a.p);
       const perfil = {
@@ -15790,8 +16458,8 @@ estudar de perto||peq fixo
       };
       out.push({ inicio: fr[0].indice, fim: fr[fr.length - 1].indice, regime, focalizadores: [...focos], mentes: [...mentes], perfil });
     };
-    frases.forEach((f2, i) => {
-      if (f2.tipo === "quebra") {
+    frases.forEach((f3, i) => {
+      if (f3.tipo === "quebra") {
         fechar(i);
         ini = i + 1;
       }
@@ -15997,10 +16665,10 @@ estudar de perto||peq fixo
     r.push(".mn-frase{border-radius:2px;transition:background-color .15s,outline-color .15s;cursor:pointer;-webkit-box-decoration-break:clone;box-decoration-break:clone}");
     r.push(".mn-frase:hover{outline:1px solid rgba(0,0,0,.35)}");
     r.push(".mn-frase.mn-sel{outline:2px solid #212529!important;outline-offset:1px}");
-    for (const f2 of FUNCOES) {
-      const c2 = CORES[f2];
-      r.push(`.mn-modo-dominante .mn-frase[data-dom="${f2}"]{background-color:${c2.claro}}`);
-      r.push(`.mn-modo-f-${f2} .mn-frase[data-ativas~="${f2}"]{background-color:${c2.claro};box-shadow:inset 0 -2px 0 ${c2.forte}}`);
+    for (const f3 of FUNCOES) {
+      const c2 = CORES[f3];
+      r.push(`.mn-modo-dominante .mn-frase[data-dom="${f3}"]{background-color:${c2.claro}}`);
+      r.push(`.mn-modo-f-${f3} .mn-frase[data-ativas~="${f3}"]{background-color:${c2.claro};box-shadow:inset 0 -2px 0 ${c2.forte}}`);
     }
     for (let i = 0; i < nPersonagens; i++) {
       r.push(`.mn-modo-foco .mn-frase[data-foco="${i}"]{background-color:${corPersonagem(i)}22;box-shadow:inset 0 -2px 0 ${corPersonagem(i)}}`);
@@ -16160,7 +16828,7 @@ canvas{display:block;cursor:crosshair}
     ["dominante", "Função dominante"],
     ["foco", "Foco (quem vê)"],
     ["mente", "Mente (quem pensa)"],
-    ...FUNCOES.map((f2) => [`f-${f2}`, `Só ${CORES[f2].nome.toLowerCase()}`])
+    ...FUNCOES.map((f3) => [`f-${f3}`, `Só ${CORES[f3].nome.toLowerCase()}`])
   ];
   function h(tag, attrs = {}, ...filhos) {
     const el = document.createElement(tag);
@@ -16172,7 +16840,7 @@ canvas{display:block;cursor:crosshair}
       else if (k in el && typeof v2 !== "string") el[k] = v2;
       else el.setAttribute(k, v2 === true ? "" : v2);
     }
-    for (const f2 of filhos.flat()) if (f2 != null && f2 !== false) el.append(f2 instanceof Node ? f2 : String(f2));
+    for (const f3 of filhos.flat()) if (f3 != null && f3 !== false) el.append(f3 instanceof Node ? f3 : String(f3));
     return el;
   }
   function textoDeVarios(raizes, ignorar) {
@@ -16279,26 +16947,26 @@ canvas{display:block;cursor:crosshair}
     function ordenarPersonagens() {
       const st = estado2.resultado.estatisticas.focalizadores;
       const nomes = new Set(Object.keys(st).sort((a, b) => st[b] - st[a]));
-      for (const f2 of estado2.resultado.frases) if (f2.funcoes.interiorizar.quem) nomes.add(f2.funcoes.interiorizar.quem);
+      for (const f3 of estado2.resultado.frases) if (f3.funcoes.interiorizar.quem) nomes.add(f3.funcoes.interiorizar.quem);
       estado2.personagens = [...nomes];
     }
     function marcarSpans() {
       const idx = (n) => n ? estado2.personagens.indexOf(n) : -1;
-      for (const f2 of estado2.resultado.frases) {
-        const spans = estado2.spans.get(f2.indice) || [];
-        const ativas = FUNCOES.filter((n) => f2.funcoes[n].ativo).join(" ");
+      for (const f3 of estado2.resultado.frases) {
+        const spans = estado2.spans.get(f3.indice) || [];
+        const ativas = FUNCOES.filter((n) => f3.funcoes[n].ativo).join(" ");
         spans.forEach((s, k) => {
-          s.dataset.dom = f2.dominante;
+          s.dataset.dom = f3.dominante;
           s.dataset.ativas = ativas;
-          const iF = idx(f2.funcoes.focalizar.quem);
+          const iF = idx(f3.funcoes.focalizar.quem);
           if (iF >= 0) s.dataset.foco = String(iF);
           else delete s.dataset.foco;
-          const iM = idx(f2.funcoes.interiorizar.quem);
+          const iM = idx(f3.funcoes.interiorizar.quem);
           if (iM >= 0) s.dataset.mente = String(iM);
           else delete s.dataset.mente;
-          if (f2.funcoes.interiorizar.modo) s.dataset.modo = String(f2.funcoes.interiorizar.modo);
+          if (f3.funcoes.interiorizar.modo) s.dataset.modo = String(f3.funcoes.interiorizar.modo);
           else delete s.dataset.modo;
-          s.dataset.tfoco = f2.transicoes.focalizar;
+          s.dataset.tfoco = f3.transicoes.focalizar;
           if (k === 0) s.dataset.primeiro = "";
           else delete s.dataset.primeiro;
         });
@@ -16316,36 +16984,36 @@ canvas{display:block;cursor:crosshair}
     function aplicarCorrecoesSalvas() {
       const corr = lerCorrecoes(chaveDaPagina());
       let n = 0;
-      for (const f2 of estado2.resultado.frases) {
-        const c2 = corr[chaveDaFrase(f2.texto)];
+      for (const f3 of estado2.resultado.frases) {
+        const c2 = corr[chaveDaFrase(f3.texto)];
         if (c2) {
-          aplicarCorrecao(f2, c2);
+          aplicarCorrecao(f3, c2);
           n++;
         }
       }
       if (n) recalcular();
     }
-    function aplicarCorrecao(f2, c2) {
+    function aplicarCorrecao(f3, c2) {
       for (const n of FUNCOES) {
-        f2.funcoes[n].ativo = c2.funcoes.includes(n);
-        if (f2.funcoes[n].ativo) f2.funcoes[n].score = Math.max(f2.funcoes[n].score, 0.6);
+        f3.funcoes[n].ativo = c2.funcoes.includes(n);
+        if (f3.funcoes[n].ativo) f3.funcoes[n].score = Math.max(f3.funcoes[n].score, 0.6);
       }
-      f2.dominante = c2.dominante;
-      f2.funcoes.focalizar.quem = c2.focalizador || null;
-      f2.funcoes.interiorizar.quem = c2.interiorizado || null;
-      f2.funcoes.interiorizar.modo = c2.modo || null;
-      f2.corrigida = true;
+      f3.dominante = c2.dominante;
+      f3.funcoes.focalizar.quem = c2.focalizador || null;
+      f3.funcoes.interiorizar.quem = c2.interiorizado || null;
+      f3.funcoes.interiorizar.modo = c2.modo || null;
+      f3.corrigida = true;
     }
     function recalcular() {
       const r = estado2.resultado;
       r.transicoes = calcularTransicoes(r.frases);
       r.estatisticas = estatisticas(r.frases, r.transicoes);
     }
-    function salvarCorrecao(f2, c2) {
-      aplicarCorrecao(f2, c2);
+    function salvarCorrecao(f3, c2) {
+      aplicarCorrecao(f3, c2);
       recalcular();
       const todas = lerCorrecoes(chaveDaPagina());
-      todas[chaveDaFrase(f2.texto)] = c2;
+      todas[chaveDaFrase(f3.texto)] = c2;
       salvarCorrecoes(chaveDaPagina(), todas);
       ordenarPersonagens();
       marcarSpans();
@@ -16354,7 +17022,7 @@ canvas{display:block;cursor:crosshair}
     function exportar() {
       const r = estado2.resultado;
       const g = paraGabarito(r, win.location.href);
-      g.texto = r.frases.map((f2) => f2.texto).join("\n");
+      g.texto = r.frases.map((f3) => f3.texto).join("\n");
       g.personagens = estado2.config.personagens;
       g.anotador = 'userscript Motor narrativo (frases com "corrigida": true foram revisadas à mão)';
       const nome = `anotacao-${(win.location.pathname.split("/").filter(Boolean).join("-") || "pagina").slice(0, 60)}.json`;
@@ -16394,21 +17062,21 @@ canvas{display:block;cursor:crosshair}
       desenharDetalhe();
       desenharPartitura();
     }
-    function textoDaDica(f2) {
+    function textoDaDica(f3) {
       const linhas = [];
-      linhas.push(`${CORES[f2.dominante].nome}${f2.corrigida ? " · corrigida" : ""}${f2.fonte === "ia" ? " · IA" : ""}`);
-      const ativas = FUNCOES.filter((n) => f2.funcoes[n].ativo).map((n) => `${CORES[n].nome}${f2.funcoes[n].subtipo && TAXONOMIA[n]?.subtipos[f2.funcoes[n].subtipo] ? " (" + TAXONOMIA[n].subtipos[f2.funcoes[n].subtipo].nome.toLowerCase() + ")" : ""} ${Math.round(f2.funcoes[n].score * 100)}%`);
+      linhas.push(`${CORES[f3.dominante].nome}${f3.corrigida ? " · corrigida" : ""}${f3.fonte === "ia" ? " · IA" : ""}`);
+      const ativas = FUNCOES.filter((n) => f3.funcoes[n].ativo).map((n) => `${CORES[n].nome}${f3.funcoes[n].subtipo && TAXONOMIA[n]?.subtipos[f3.funcoes[n].subtipo] ? " (" + TAXONOMIA[n].subtipos[f3.funcoes[n].subtipo].nome.toLowerCase() + ")" : ""} ${Math.round(f3.funcoes[n].score * 100)}%`);
       if (ativas.length) linhas.push(ativas.join(" · "));
-      const foc = f2.funcoes.focalizar;
-      if (foc.quem) linhas.push(`Foco: ${foc.quem}${foc.marcado ? " (marcado)" : ""}${f2.transicoes.focalizar !== "mantem" ? ` — ${f2.transicoes.focalizar}` : ""}`);
-      const m = f2.funcoes.interiorizar;
+      const foc = f3.funcoes.focalizar;
+      if (foc.quem) linhas.push(`Foco: ${foc.quem}${foc.marcado ? " (marcado)" : ""}${f3.transicoes.focalizar !== "mantem" ? ` — ${f3.transicoes.focalizar}` : ""}`);
+      const m = f3.funcoes.interiorizar;
       if (m.quem || m.modo) linhas.push(`Mente: ${m.quem || "?"} · modo ${m.modo}`);
       return linhas;
     }
     function mostrarDica(alvo, x, y) {
-      const f2 = estado2.resultado?.frases[Number(alvo.dataset.i)];
-      if (!f2) return;
-      dica.replaceChildren(...textoDaDica(f2).map((l, k) => {
+      const f3 = estado2.resultado?.frases[Number(alvo.dataset.i)];
+      if (!f3) return;
+      dica.replaceChildren(...textoDaDica(f3).map((l, k) => {
         const d2 = h("div", { class: k ? "p" : "" });
         if (k === 0) d2.append(h("b", {}, l));
         else d2.textContent = l;
@@ -16474,11 +17142,11 @@ canvas{display:block;cursor:crosshair}
         "div",
         { class: "secao" },
         h("h2", {}, "Funções"),
-        h("div", { class: "legenda" }, FUNCOES.map((f2) => h("span", {
+        h("div", { class: "legenda" }, FUNCOES.map((f3) => h("span", {
           class: "chip",
-          title: `Mostrar só ${CORES[f2].nome.toLowerCase()}`,
-          onclick: () => definirModo(estado2.modoGrifo === `f-${f2}` ? "dominante" : `f-${f2}`)
-        }, h("i", { class: "cor", style: { background: CORES[f2].forte } }), `${CORES[f2].nome} · ${st.ativas[f2]}`)))
+          title: `Mostrar só ${CORES[f3].nome.toLowerCase()}`,
+          onclick: () => definirModo(estado2.modoGrifo === `f-${f3}` ? "dominante" : `f-${f3}`)
+        }, h("i", { class: "cor", style: { background: CORES[f3].forte } }), `${CORES[f3].nome} · ${st.ativas[f3]}`)))
       ));
       corpo.append(h(
         "div",
@@ -16492,9 +17160,9 @@ canvas{display:block;cursor:crosshair}
           h("div", { class: "numero" }, h("b", {}, String(st.alternanciasDeFoco)), h("span", {}, "alternâncias A→B→A"))
         ),
         h("div", { style: { margin: "8px 0 3px", fontSize: "11px", color: "#868e96" } }, "Função dominante ao longo do texto"),
-        h("div", { class: "barra" }, FUNCOES.filter((f2) => st.dominantes[f2]).map((f2) => h("i", {
-          title: `${CORES[f2].nome}: ${st.dominantes[f2]}`,
-          style: { width: `${100 * st.dominantes[f2] / st.totalFrases}%`, background: CORES[f2].forte }
+        h("div", { class: "barra" }, FUNCOES.filter((f3) => st.dominantes[f3]).map((f3) => h("i", {
+          title: `${CORES[f3].nome}: ${st.dominantes[f3]}`,
+          style: { width: `${100 * st.dominantes[f3] / st.totalFrases}%`, background: CORES[f3].forte }
         }))),
         estado2.personagens.length ? h(
           "div",
@@ -16514,7 +17182,7 @@ canvas{display:block;cursor:crosshair}
       ));
       const canvas = h("canvas", {});
       const pista = h("div", { class: "pista" }, canvas);
-      const linhas = [...FUNCOES.map((f2) => CORES[f2].nome), "Foco", "Mente"];
+      const linhas = [...FUNCOES.map((f3) => CORES[f3].nome), "Foco", "Mente"];
       corpo.append(h(
         "div",
         { class: "secao" },
@@ -16544,17 +17212,17 @@ canvas{display:block;cursor:crosshair}
         const previa = h("div", { class: "previa" });
         let par = -1;
         let p = null;
-        for (const f2 of r.frases) {
-          if (f2.paragrafo !== par) {
+        for (const f3 of r.frases) {
+          if (f3.paragrafo !== par) {
             p = h("p");
             previa.append(p);
-            par = f2.paragrafo;
+            par = f3.paragrafo;
           }
           const s = h("span", { class: "mn-frase" });
-          s.dataset.i = String(f2.indice);
-          s.textContent = f2.texto;
+          s.dataset.i = String(f3.indice);
+          s.textContent = f3.texto;
           p.append(s, " ");
-          estado2.spans.set(f2.indice, [s]);
+          estado2.spans.set(f3.indice, [s]);
         }
         corpo.append(h("div", { class: "secao" }, h("h2", {}, "Pré-visualização do campo de escrita"), previa));
         marcarSpans();
@@ -16608,8 +17276,8 @@ canvas{display:block;cursor:crosshair}
       if (!c2) return;
       c2.scale(dpr, dpr);
       c2.clearRect(0, 0, fr.length * larg, nLinhas * alt);
-      fr.forEach((f2, i) => {
-        const t2 = f2.transicoes.focalizar;
+      fr.forEach((f3, i) => {
+        const t2 = f3.transicoes.focalizar;
         if (t2 === "muda" && i > 0 && fr[i - 1].funcoes.focalizar.quem) {
           c2.fillStyle = "rgba(201,42,42,.28)";
           c2.fillRect(i * larg, 0, Math.max(1, larg / 3), nLinhas * alt);
@@ -16620,24 +17288,24 @@ canvas{display:block;cursor:crosshair}
       });
       FUNCOES.forEach((n, linha) => {
         const cor = CORES[n].forte;
-        fr.forEach((f2, i) => {
-          const fn = f2.funcoes[n];
+        fr.forEach((f3, i) => {
+          const fn = f3.funcoes[n];
           if (!fn.ativo) return;
-          c2.globalAlpha = f2.dominante === n ? 1 : 0.35 + 0.4 * fn.score;
+          c2.globalAlpha = f3.dominante === n ? 1 : 0.35 + 0.4 * fn.score;
           c2.fillStyle = cor;
           c2.fillRect(i * larg + 0.5, linha * alt + 3, Math.max(1, larg - 1), alt - 6);
         });
       });
       c2.globalAlpha = 1;
       const idx = (q) => estado2.personagens.indexOf(q);
-      fr.forEach((f2, i) => {
-        const q = f2.funcoes.focalizar.quem;
+      fr.forEach((f3, i) => {
+        const q = f3.funcoes.focalizar.quem;
         if (q) {
           c2.fillStyle = corPersonagem(idx(q));
-          c2.globalAlpha = f2.funcoes.focalizar.marcado ? 1 : 0.45;
+          c2.globalAlpha = f3.funcoes.focalizar.marcado ? 1 : 0.45;
           c2.fillRect(i * larg, 8 * alt + 3, larg, alt - 6);
         }
-        const m = f2.funcoes.interiorizar;
+        const m = f3.funcoes.interiorizar;
         if (m.quem && m.modo) {
           c2.globalAlpha = 1;
           c2.fillStyle = corPersonagem(Math.max(0, idx(m.quem)));
@@ -16661,11 +17329,11 @@ canvas{display:block;cursor:crosshair}
         refDetalhe.append(h("h2", {}, "Frase"), h("div", { class: "pistas" }, "Passe o mouse sobre o texto para ver as etiquetas; clique para abrir aqui."));
         return;
       }
-      const f2 = r.frases[i];
+      const f3 = r.frases[i];
       const tabela = h("table", {}, FUNCOES.map((n) => {
-        const fn = f2.funcoes[n];
+        const fn = f3.funcoes[n];
         const extra = n === "focalizar" && fn.quem ? ` · ${fn.quem}${fn.marcado ? " (marcado)" : " (herdado)"}` : n === "interiorizar" && fn.modo ? ` · ${fn.quem || "?"} · modo ${fn.modo}` : "";
-        const tr = f2.transicoes[n] !== "mantem" ? ` · ${f2.transicoes[n]}` : "";
+        const tr = f3.transicoes[n] !== "mantem" ? ` · ${f3.transicoes[n]}` : "";
         return h(
           "tr",
           {},
@@ -16689,18 +17357,18 @@ canvas{display:block;cursor:crosshair}
           linha("C1", ops.length ? ops.map((o) => `${o.n} ${o.nome}`).join(" · ") + ` · tensão ${Math.round(p.tensao * 100)}%` : "∅")
         );
       }
-      const sel = h("select", {}, FUNCOES.map((n) => h("option", { value: n, selected: n === f2.dominante }, CORES[n].nome)));
+      const sel = h("select", {}, FUNCOES.map((n) => h("option", { value: n, selected: n === f3.dominante }, CORES[n].nome)));
       const caixas = FUNCOES.map((n) => {
-        const cb = h("input", { type: "checkbox", checked: f2.funcoes[n].ativo });
+        const cb = h("input", { type: "checkbox", checked: f3.funcoes[n].ativo });
         return [n, cb, h("label", {}, cb, ` ${CORES[n].nome}`)];
       });
       const lista5 = `mn-pers-${Math.random().toString(36).slice(2)}`;
       const dl = h("datalist", { id: lista5 }, [...estado2.personagens, "narrador"].map((p) => h("option", { value: p })));
-      const foco = h("input", { type: "text", value: f2.funcoes.focalizar.quem || "", placeholder: "ninguém", list: lista5, style: { width: "120px" } });
-      const mente = h("input", { type: "text", value: f2.funcoes.interiorizar.quem || "", placeholder: "ninguém", list: lista5, style: { width: "120px" } });
-      const modo = h("select", {}, [["", "—"], ["1", "1 psiconarração"], ["2", "2 indireto livre"], ["3", "3 citado"]].map(([v2, t2]) => h("option", { value: v2, selected: String(f2.funcoes.interiorizar.modo || "") === v2 }, t2)));
+      const foco = h("input", { type: "text", value: f3.funcoes.focalizar.quem || "", placeholder: "ninguém", list: lista5, style: { width: "120px" } });
+      const mente = h("input", { type: "text", value: f3.funcoes.interiorizar.quem || "", placeholder: "ninguém", list: lista5, style: { width: "120px" } });
+      const modo = h("select", {}, [["", "—"], ["1", "1 psiconarração"], ["2", "2 indireto livre"], ["3", "3 citado"]].map(([v2, t2]) => h("option", { value: v2, selected: String(f3.funcoes.interiorizar.modo || "") === v2 }, t2)));
       const salvar = h("button", { class: "botao primario", type: "button", onclick: () => {
-        salvarCorrecao(f2, {
+        salvarCorrecao(f3, {
           funcoes: caixas.filter(([, cb]) => cb.checked).map(([n]) => n),
           dominante: sel.value,
           focalizador: foco.value.trim() || null,
@@ -16710,11 +17378,11 @@ canvas{display:block;cursor:crosshair}
         selecionar2(i);
       } }, "Salvar correção");
       refDetalhe.append(
-        h("h2", {}, `Frase ${i + 1} de ${r.frases.length}${f2.corrigida ? " · corrigida" : ""}`),
+        h("h2", {}, `Frase ${i + 1} de ${r.frases.length}${f3.corrigida ? " · corrigida" : ""}`),
         h(
           "div",
           { class: "detalhe" },
-          h("p", { class: "texto" }, f2.texto),
+          h("p", { class: "texto" }, f3.texto),
           tabela,
           camadasDaFrase(r, i),
           h(

@@ -1,0 +1,92 @@
+{
+ "formato": "en-ponto-de-partida/1",
+ "data": "2026-12-30",
+ "origem": "código e cânone da v5.100.0 (cópia publicada)",
+ "fichaProcedural": [
+  "personagens",
+  "lugares",
+  "objeto (um só)"
+ ],
+ "funcoes": 226,
+ "familias": 15,
+ "funcoesQueFalamDeCoisas": [
+  {
+   "id": "clima",
+   "papeis": "A"
+  },
+  {
+   "id": "sistemaDePoder",
+   "papeis": "A"
+  },
+  {
+   "id": "hierarquia",
+   "papeis": "A"
+  },
+  {
+   "id": "tecnologia",
+   "papeis": "A"
+  },
+  {
+   "id": "criatura",
+   "papeis": "A"
+  },
+  {
+   "id": "objetoImportante",
+   "papeis": "A"
+  },
+  {
+   "id": "celebracao",
+   "papeis": "A"
+  },
+  {
+   "id": "ritual",
+   "papeis": "A"
+  },
+  {
+   "id": "mercado",
+   "papeis": "A"
+  }
+ ],
+ "papeisNasFuncoes": [
+  "A",
+  "B",
+  "O",
+  "P",
+  "C"
+ ],
+ "variaveis": [
+  "A",
+  "P",
+  "B",
+  "C",
+  "O",
+  "L",
+  "L2",
+  "X"
+ ],
+ "efeitosDoEstado": [
+  "rel",
+  "fato",
+  "tirarFato",
+  "saber",
+  "ferir",
+  "curar",
+  "matar",
+  "emocao",
+  "tensao",
+  "mover",
+  "dar",
+  "perder",
+  "segredo"
+ ],
+ "estadoDeCoisas": "só objeto.com (quem tem o único objeto)",
+ "canone": {
+  "franquias": 147,
+  "organizacoes": 828,
+  "especies": 1617,
+  "itens": 3,
+  "glossario": 4448
+ },
+ "universo": "organização só como palavra ({org}); espécies, itens, termos do glossário e poderes dos personagens não entravam na história",
+ "verificador": "lugares e personagens; nenhuma coisa"
+}

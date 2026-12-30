@@ -696,6 +696,10 @@ entidade
 - Fantasma, robô e dragão existem nos dados e nos testes, mas não aparecem no piloto, que só tem o universo Jujutsu.
 - Fome e sono das pessoas existem como atributos, mas o enredo ainda não os move.
 
+## v5.101.0 · Entidades narrativas
+
+13 tipos de entidade com estado e presença, 60 funções novas em 7 famílias, entrada por texto no site e na linha de comando, entidades do cânone no universo. Manual em docs/desenvolvimento/MANUAL_ENTIDADES.md e relatório em docs/desenvolvimento/RELATORIO_FINAL_EN.md.
+
 ## v5.100.0 · Universo coerente
 
 O motor procedural escreve dentro de um universo do cânone (atlas, rotas, presença, marcos, regras e verificador de coerência). Manual em docs/desenvolvimento/MANUAL_UNIVERSO.md e relatório em docs/desenvolvimento/RELATORIO_FINAL_UC.md.

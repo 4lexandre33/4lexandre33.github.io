@@ -4,16 +4,16 @@ Gerado por `tools/procedural/relatorios-uc.mjs`. Cada história varia entrada, a
 
 | franquia | histórias | com erro | com violação | chegaram ao destino | blocos por história | blocos recusados pelo verificador | histórias com marco mudado |
 |---|---|---|---|---|---|---|---|
-| one-piece | 300 | 0 | 0 | 300 | 62.4 | 0 | 300 |
-| naruto | 60 | 0 | 0 | 60 | 60 | 0 | 60 |
-| jujutsu-kaisen | 60 | 0 | 0 | 60 | 57.4 | 0 | 60 |
-| bleach | 60 | 0 | 0 | 60 | 58.2 | 0 | 60 |
+| one-piece | 300 | 0 | 0 | 300 | 69.8 | 862 | 300 |
+| naruto | 60 | 0 | 0 | 60 | 68.4 | 202 | 60 |
+| jujutsu-kaisen | 60 | 0 | 0 | 60 | 65.2 | 2 | 60 |
+| bleach | 60 | 0 | 0 | 60 | 65.9 | 0 | 60 |
 
 ## Motivos das recusas do verificador (antes de o bloco entrar)
 
-- one-piece: nenhuma
-- naruto: nenhuma
-- jujutsu-kaisen: nenhuma
+- one-piece: entidade fora de cena (862)
+- naruto: entidade fora de cena (202)
+- jujutsu-kaisen: lugar fora do alcance (2)
 - bleach: nenhuma
 
 ## Rotas por entrada

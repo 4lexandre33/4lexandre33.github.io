@@ -1,4 +1,4 @@
-# Relatório final — Motor narrativo v5.100.0
+# Relatório final — Motor narrativo v5.101.0
 
 Cada número abaixo vem com o comando que o reproduz e o arquivo onde ele está registrado. Este arquivo é gerado por `node tools/desenvolvimento/gerar-relatorio-final.mjs`, e `--verificar` confere que ele bate com os arquivos de estado.
 
@@ -6,8 +6,8 @@ Cada número abaixo vem com o comando que o reproduz e o arquivo onde ele está 
 
 | número | valor | comando | fonte |
 |---|---|---|---|
-| tarefas concluídas | 1088 / 1092 | `node tools/desenvolvimento/calcular-progresso.mjs` | docs/desenvolvimento/GRAFO_TAREFAS.json |
-| requisitos satisfeitos | 321 / 323 (99.4%) | `node tools/desenvolvimento/calcular-progresso.mjs` | docs/desenvolvimento/ESTADO_IMPLEMENTACAO.json |
+| tarefas concluídas | 1113 / 1117 | `node tools/desenvolvimento/calcular-progresso.mjs` | docs/desenvolvimento/GRAFO_TAREFAS.json |
+| requisitos satisfeitos | 332 / 334 (99.4%) | `node tools/desenvolvimento/calcular-progresso.mjs` | docs/desenvolvimento/ESTADO_IMPLEMENTACAO.json |
 | conclusão integral | não | `node tools/desenvolvimento/verificar-conclusao.mjs` | saída do comando |
 
 ## Texto e qualidade

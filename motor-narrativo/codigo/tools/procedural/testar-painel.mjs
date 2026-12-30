@@ -20,3 +20,11 @@ await new Promise((r) => setTimeout(r, 1500));
 console.log(await p2.evaluate(() => [document.getElementById('prOut').innerText.slice(0, 200), document.getElementById('prRes').innerText, document.querySelectorAll('#prOut p').length, document.querySelectorAll('#prEntrada option').length, [...document.querySelectorAll('#prOut p.cenaEv')].slice(-2).map((x) => x.textContent.slice(0, 90))]), erros2);
 await p2.evaluate(() => document.getElementById('procedural').scrollIntoView()); await p2.screenshot({ path: '/tmp/ck/site-procedural-universo.png' });
 await b2.close();
+/* EN-F01: o painel com entidades */
+const b3 = await puppeteer.launch({ executablePath: process.env.CHROME || '/usr/bin/google-chrome', args: ['--no-sandbox'] });
+const p3 = await b3.newPage(); const erros3 = []; p3.on('pageerror', (e) => erros3.push(e.message)); await p3.setViewport({ width: 1280, height: 900 });
+await p3.goto('file:///home/claude/motor-narrativo/site/index.html', { waitUntil: 'networkidle0' });
+await p3.evaluate(() => { document.getElementById('prEntidades').value = 'objeto: espada antiga @ vila\nnavio: Corvo Negro\ncriatura: lobo de prata @ floresta\ngrupo: Irmandade da Lua [líder: Ren]\norganização: Guarda Real\nentidade: Deus do Lago @ templo\nfestival: Festival das Lanternas\nrecurso: moedas de ouro'; document.getElementById('prRastro').checked = true; document.getElementById('prGo').click(); });
+await new Promise((r) => setTimeout(r, 1500));
+console.log(await p3.evaluate(() => [document.getElementById('prRes').innerText, [...document.querySelectorAll('#prOut p.cenaEv')].filter((x) => x.textContent.includes('entidades:')).length]), erros3);
+await p3.evaluate(() => document.getElementById('procedural').scrollIntoView()); await p3.screenshot({ path: '/tmp/ck/site-procedural-entidades.png' }); await b3.close();

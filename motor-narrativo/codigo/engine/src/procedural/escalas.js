@@ -34,7 +34,7 @@ export const ORDENS = Object.freeze({
   interior: ['ambiente', 'interior', 'nucleo', 'detalhe', 'desdobramento', 'ponte', 'fecho'],
   pessoa: ['ambiente', 'nucleo', 'perfil', 'desdobramento', 'ponte', 'fecho'],
 });
-export const ORDEM_DA_FAMILIA = Object.freeze({ 1: 'ambiente', 2: 'ambiente', 10: 'ambiente', 12: 'ambiente', 13: 'ambiente', 3: 'pessoa', 7: 'interior' });
+export const ORDEM_DA_FAMILIA = Object.freeze({ 1: 'ambiente', 2: 'ambiente', 10: 'ambiente', 12: 'ambiente', 13: 'ambiente', 3: 'pessoa', 7: 'interior', 17: 'ambiente', 22: 'ambiente' });
 const combinacoes = (l, k) => (k === 0 ? [[]] : l.flatMap((x, i) => combinacoes(l.slice(i + 1), k - 1).map((c) => [x, ...c])));
 /**
  * Moldes de uma família: o núcleo e 3 ou 4 camadas de apoio. O ambiente só entra no começo de cena e o fecho só no fim

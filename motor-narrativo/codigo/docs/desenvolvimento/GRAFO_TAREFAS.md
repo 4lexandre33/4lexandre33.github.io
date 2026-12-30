@@ -2,13 +2,13 @@
 
 Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/desenvolvimento/gerar-grafo-markdown.mjs`. Não edite à mão: mude o grafo com as ferramentas abaixo e gere de novo.
 
-- **Versão do motor:** 5.100.0
+- **Versão do motor:** 5.101.0
 - **Versão do grafo:** 1
-- **Grafo gerado em:** 2026-12-30T17:05:05.399Z
-- **Tarefas:** 1092 (796 macrotarefas, 259 subtarefas, 37 correções de defeito)
-- **Concluídas:** 1065 de 1069
-- **Requisitos:** 313, satisfeitos 311 (99,4%)
-- **Por estado:** concluida 1065 · dispensada 1 · falhou 3
+- **Grafo gerado em:** 2026-12-30T19:36:47.790Z
+- **Tarefas:** 1117 (821 macrotarefas, 259 subtarefas, 37 correções de defeito)
+- **Concluídas:** 1113 de 1117
+- **Requisitos:** 334, satisfeitos 332 (99,4%)
+- **Por estado:** concluida 1113 · dispensada 1 · falhou 3
 
 ## Como usar (Claude Code)
 
@@ -72,6 +72,13 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 | [x] | [CE-G](#fase-ce-g) | — | 3 | 3 |
 | [x] | [CE-H](#fase-ce-h) | — | 5 | 5 |
 | [x] | [CE-M](#fase-ce-m) | — | 2 | 2 |
+| [x] | [EN-A](#fase-en-a) | — | 2 | 2 |
+| [x] | [EN-B](#fase-en-b) | — | 4 | 4 |
+| [x] | [EN-C](#fase-en-c) | — | 3 | 3 |
+| [x] | [EN-D](#fase-en-d) | — | 8 | 8 |
+| [x] | [EN-E](#fase-en-e) | — | 3 | 3 |
+| [x] | [EN-F](#fase-en-f) | — | 1 | 1 |
+| [x] | [EN-G](#fase-en-g) | — | 4 | 4 |
 | [x] | [KB](#fase-kb) | — | 10 | 10 |
 | [x] | [MN-A](#fase-mn-a) | PROGRAMA MN · LINHA DE BASE E INTEGRAÇÃO (P0) | 7 | 7 |
 | [x] | [MN-B](#fase-mn-b) | PROGRAMA MN · PERSISTÊNCIA RECUPERÁVEL (P0) | 10 | 10 |
@@ -18464,6 +18471,941 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **refPrompt:** M02
 - **origem:** pedido
 - **onda:** 2
+- **legado:** []
+
+
+## Fase EN-A
+
+**EN-A** — 2 de 2 tarefas concluídas.
+
+### [x] EN-A01 · Análise: o que existe hoje para cada tipo de coisa (ficha, cânone, estado, variável, funções, presença, verificador, site)
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `EN-A01`
+- **Tipo:** macrotarefa
+- **Fase:** EN-A
+- **Tarefa-mãe:** —
+- **Categoria:** Análise e tipos de entidade
+- **Prioridade:** P0
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 3
+- **Descrição:** Análise e tipos de entidade: Análise: o que existe hoje para cada tipo de coisa (ficha, cânone, estado, variável, funções, presença, verificador, site). Aceite mínimo: o documento mede a matriz de tipos × capacidades no ponto de partida (só personagens, lugares e um objeto na ficha; organização só como palavra) e liga cada lacuna a uma tarefa.
+- **Dependências:** —
+- **Subtarefas:** —
+- **Requisitos:** `REQ-EN-A`, `REQ-EN-CR-04`
+- **Arquivos afetados:** `docs/desenvolvimento`, `engine/src/procedural/entidades-narrativas.js`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] o documento mede a matriz de tipos × capacidades no ponto de partida (só personagens, lugares e um objeto na ficha; organização só como palavra) e liga cada lacuna a uma tarefa
+  - [x] Definição de concluído: teste positivo e negativo, nada mudado no escritor anterior, textos de controle do piloto e do escritor anterior inalterados
+- **Testes obrigatórios:**
+  - [x] `tests/en/analise.test.js › EN-A01 o documento mede a matriz de tipos × capacidades no ponto de partida (só personagens, lugares e um objeto na ficha; organização só como palavra) e liga cada lacuna a uma tarefa`
+- **Riscos:**
+  - texto do bloco fora da faixa ou incoerente com o estado: validador, testes em massa e rastro
+- **Migração:** —
+- **Rollback:** reverter o commit; sem entidades na ficha o motor procedural escreve como antes
+- **Evidências:**
+  - [x] teste: `tests/en/analise.test.js › EN-A01 o documento mede a matriz de tipos × capacidades no ponto de partida (só personagens, lugares e um objeto na ficha; organização só como palavra) e liga cada lacuna a uma tarefa` (2026-12-30)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - docs/desenvolvimento/ANALISE_ENTIDADES.md (tools/procedural/relatorios-en.mjs) contra fontes/en-ponto-de-partida.json: ficha com personagens, lugares e um objeto; 226 funções com papéis só de pessoa; organização só como {org}; 828 organizações, 1.617 espécies, 3 itens e 4.448 termos no cânone sem uso na história
+- **programa:** EN
+- **refPrompt:** A01
+- **origem:** pedido
+- **onda:** 1
+- **legado:** []
+
+### [x] EN-A02 · Tipos de entidade: personagem, lugar, objeto, veículo, criatura, espécie, grupo, organização, entidade sobrenatural, técnica, evento, título e recurso
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `EN-A02`
+- **Tipo:** macrotarefa
+- **Fase:** EN-A
+- **Tarefa-mãe:** —
+- **Categoria:** Análise e tipos de entidade
+- **Prioridade:** P0
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 3
+- **Descrição:** Análise e tipos de entidade: Tipos de entidade: personagem, lugar, objeto, veículo, criatura, espécie, grupo, organização, entidade sobrenatural, técnica, evento, título e recurso. Aceite mínimo: os 13 tipos têm papel (letra da variável), regra de presença e situações possíveis, e o validador recusa tipo desconhecido.
+- **Dependências:** `EN-A01` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-EN-A`, `REQ-EN-CR-01`
+- **Arquivos afetados:** `docs/desenvolvimento`, `engine/src/procedural/entidades-narrativas.js`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] os 13 tipos têm papel (letra da variável), regra de presença e situações possíveis, e o validador recusa tipo desconhecido
+  - [x] Definição de concluído: teste positivo e negativo, nada mudado no escritor anterior, textos de controle do piloto e do escritor anterior inalterados
+- **Testes obrigatórios:**
+  - [x] `tests/en/analise.test.js › EN-A02 os 13 tipos têm papel (letra da variável), regra de presença e situações possíveis, e o validador recusa tipo desconhecido`
+- **Riscos:**
+  - texto do bloco fora da faixa ou incoerente com o estado: validador, testes em massa e rastro
+- **Migração:** —
+- **Rollback:** reverter o commit; sem entidades na ficha o motor procedural escreve como antes
+- **Evidências:**
+  - [x] teste: `tests/en/analise.test.js › EN-A02 os 13 tipos têm papel (letra da variável), regra de presença e situações possíveis, e o validador recusa tipo desconhecido` (2026-12-30)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - procedural/entidades-narrativas.js TIPOS_ENTIDADE: 13 tipos com letra (X V K Q G R N T E Y M), presença e situações; tipoDe aceita sinônimos
+- **programa:** EN
+- **refPrompt:** A02
+- **origem:** pedido
+- **onda:** 2
+- **legado:** []
+
+
+## Fase EN-B
+
+**EN-B** — 4 de 4 tarefas concluídas.
+
+### [x] EN-B01 · Registro de entidades a partir da ficha (tipo, nome, gênero, plural, lugar, dono, líder, descrição)
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `EN-B01`
+- **Tipo:** macrotarefa
+- **Fase:** EN-B
+- **Tarefa-mãe:** —
+- **Categoria:** Registro, estado e presença das entidades
+- **Prioridade:** P0
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 3
+- **Descrição:** Registro, estado e presença das entidades: Registro de entidades a partir da ficha (tipo, nome, gênero, plural, lugar, dono, líder, descrição). Aceite mínimo: a ficha aceita entidades de todos os tipos, com gênero e plural deduzidos quando faltam, e recusa entidade sem nome, de tipo desconhecido ou com dono que não existe.
+- **Dependências:** `EN-A02` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-EN-B`, `REQ-EN-CR-01`
+- **Arquivos afetados:** `engine/src/procedural/entidades-narrativas.js`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] a ficha aceita entidades de todos os tipos, com gênero e plural deduzidos quando faltam, e recusa entidade sem nome, de tipo desconhecido ou com dono que não existe
+  - [x] Definição de concluído: teste positivo e negativo, nada mudado no escritor anterior, textos de controle do piloto e do escritor anterior inalterados
+- **Testes obrigatórios:**
+  - [x] `tests/en/registro.test.js › EN-B01 a ficha aceita entidades de todos os tipos, com gênero e plural deduzidos quando faltam, e recusa entidade sem nome, de tipo desconhecido ou com dono que não existe`
+- **Riscos:**
+  - texto do bloco fora da faixa ou incoerente com o estado: validador, testes em massa e rastro
+- **Migração:** —
+- **Rollback:** reverter o commit; sem entidades na ficha o motor procedural escreve como antes
+- **Evidências:**
+  - [x] teste: `tests/en/registro.test.js › EN-B01 a ficha aceita entidades de todos os tipos, com gênero e plural deduzidos quando faltam, e recusa entidade sem nome, de tipo desconhecido ou com dono que não existe` (2026-12-30)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - registrarEntidades: tipo, nome, gênero e plural deduzidos, lugar, dono, líder, situação, quantidade; recusa sem nome, tipo desconhecido, dono, líder ou lugar inexistente
+- **programa:** EN
+- **refPrompt:** B01
+- **origem:** pedido
+- **onda:** 3
+- **legado:** []
+
+### [x] EN-B02 · Entidades em texto, uma por linha (para o site e a linha de comando)
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `EN-B02`
+- **Tipo:** macrotarefa
+- **Fase:** EN-B
+- **Tarefa-mãe:** —
+- **Categoria:** Registro, estado e presença das entidades
+- **Prioridade:** P0
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 3
+- **Descrição:** Registro, estado e presença das entidades: Entidades em texto, uma por linha (para o site e a linha de comando). Aceite mínimo: lerEntidadesTexto lê "tipo: nome @ lugar (dono)" com acentos e sinônimos dos tipos, e aponta a linha que não entendeu.
+- **Dependências:** `EN-B01` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-EN-B`, `REQ-EN-CR-01`
+- **Arquivos afetados:** `engine/src/procedural/entidades-narrativas.js`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] lerEntidadesTexto lê "tipo: nome @ lugar (dono)" com acentos e sinônimos dos tipos, e aponta a linha que não entendeu
+  - [x] Definição de concluído: teste positivo e negativo, nada mudado no escritor anterior, textos de controle do piloto e do escritor anterior inalterados
+- **Testes obrigatórios:**
+  - [x] `tests/en/registro.test.js › EN-B02 lerEntidadesTexto lê "tipo: nome @ lugar (dono)" com acentos e sinônimos dos tipos, e aponta a linha que não entendeu`
+- **Riscos:**
+  - texto do bloco fora da faixa ou incoerente com o estado: validador, testes em massa e rastro
+- **Migração:** —
+- **Rollback:** reverter o commit; sem entidades na ficha o motor procedural escreve como antes
+- **Evidências:**
+  - [x] teste: `tests/en/registro.test.js › EN-B02 lerEntidadesTexto lê "tipo: nome @ lugar (dono)" com acentos e sinônimos dos tipos, e aponta a linha que não entendeu` (2026-12-30)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - lerEntidadesTexto: "tipo: nome @ lugar (dono) [líder: x] [situação]", com acento e sinônimo, erro com o número da linha
+- **programa:** EN
+- **refPrompt:** B02
+- **origem:** pedido
+- **onda:** 4
+- **legado:** []
+
+### [x] EN-B03 · Estado das entidades na história: lugar, dono, situação, membros, quem conhece; efeitos e condições próprios
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `EN-B03`
+- **Tipo:** macrotarefa
+- **Fase:** EN-B
+- **Tarefa-mãe:** —
+- **Categoria:** Registro, estado e presença das entidades
+- **Prioridade:** P0
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 3
+- **Descrição:** Registro, estado e presença das entidades: Estado das entidades na história: lugar, dono, situação, membros, quem conhece; efeitos e condições próprios. Aceite mínimo: os efeitos obter, perder, roubar, dar, quebrar, reparar, domar, embarcar, afiliar, sair, manifestar, selar, pacto, aprender, titular, ganhar e gastar mudam o estado sem tocar no recebido, e as condições leem o estado.
+- **Dependências:** `EN-B01` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-EN-B`, `REQ-EN-CR-03`
+- **Arquivos afetados:** `engine/src/procedural/entidades-narrativas.js`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] os efeitos obter, perder, roubar, dar, quebrar, reparar, domar, embarcar, afiliar, sair, manifestar, selar, pacto, aprender, titular, ganhar e gastar mudam o estado sem tocar no recebido, e as condições leem o estado
+  - [x] Definição de concluído: teste positivo e negativo, nada mudado no escritor anterior, textos de controle do piloto e do escritor anterior inalterados
+- **Testes obrigatórios:**
+  - [x] `tests/en/registro.test.js › EN-B03 os efeitos obter, perder, roubar, dar, quebrar, reparar, domar, embarcar, afiliar, sair, manifestar, selar, pacto, aprender, titular, ganhar e gastar mudam o estado sem tocar no recebido, e as condições leem o estado`
+- **Riscos:**
+  - texto do bloco fora da faixa ou incoerente com o estado: validador, testes em massa e rastro
+- **Migração:** —
+- **Rollback:** reverter o commit; sem entidades na ficha o motor procedural escreve como antes
+- **Evidências:**
+  - [x] teste: `tests/en/registro.test.js › EN-B03 os efeitos obter, perder, roubar, dar, quebrar, reparar, domar, embarcar, afiliar, sair, manifestar, selar, pacto, aprender, titular, ganhar e gastar mudam o estado sem tocar no recebido, e as condições leem o estado` (2026-12-30)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - aplicarEfeitosEntidade (31 efeitos) e condicaoEntidade (14 condições), puros
+- **programa:** EN
+- **refPrompt:** B03
+- **origem:** pedido
+- **onda:** 4
+- **legado:** []
+
+### [x] EN-B04 · Presença por tipo: pelo lugar, pelo dono, pelo líder ou em toda parte
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `EN-B04`
+- **Tipo:** macrotarefa
+- **Fase:** EN-B
+- **Tarefa-mãe:** —
+- **Categoria:** Registro, estado e presença das entidades
+- **Prioridade:** P0
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 3
+- **Descrição:** Registro, estado e presença das entidades: Presença por tipo: pelo lugar, pelo dono, pelo líder ou em toda parte. Aceite mínimo: um objeto com dono só está onde o dono está, uma criatura domada acompanha o foco, uma organização sem sede está em toda parte e um grupo está onde o líder está.
+- **Dependências:** `EN-B03` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-EN-B`, `REQ-EN-CR-03`
+- **Arquivos afetados:** `engine/src/procedural/entidades-narrativas.js`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] um objeto com dono só está onde o dono está, uma criatura domada acompanha o foco, uma organização sem sede está em toda parte e um grupo está onde o líder está
+  - [x] Definição de concluído: teste positivo e negativo, nada mudado no escritor anterior, textos de controle do piloto e do escritor anterior inalterados
+- **Testes obrigatórios:**
+  - [x] `tests/en/registro.test.js › EN-B04 um objeto com dono só está onde o dono está, uma criatura domada acompanha o foco, uma organização sem sede está em toda parte e um grupo está onde o líder está`
+- **Riscos:**
+  - texto do bloco fora da faixa ou incoerente com o estado: validador, testes em massa e rastro
+- **Migração:** —
+- **Rollback:** reverter o commit; sem entidades na ficha o motor procedural escreve como antes
+- **Evidências:**
+  - [x] teste: `tests/en/registro.test.js › EN-B04 um objeto com dono só está onde o dono está, uma criatura domada acompanha o foco, uma organização sem sede está em toda parte e um grupo está onde o líder está` (2026-12-30)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - entidadePresente: dono, lugar (com as regiões do universo), líder, toda parte; distante só em funções de informação
+- **programa:** EN
+- **refPrompt:** B04
+- **origem:** pedido
+- **onda:** 5
+- **legado:** []
+
+
+## Fase EN-C
+
+**EN-C** — 3 de 3 tarefas concluídas.
+
+### [x] EN-C01 · Classificador dos termos do glossário do cânone em tipos de entidade
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `EN-C01`
+- **Tipo:** macrotarefa
+- **Fase:** EN-C
+- **Tarefa-mãe:** —
+- **Categoria:** Entidades do cânone e linguagem de variáveis
+- **Prioridade:** P0
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 3
+- **Descrição:** Entidades do cânone e linguagem de variáveis: Classificador dos termos do glossário do cânone em tipos de entidade. Aceite mínimo: os termos do glossário das 147 franquias são classificados por regras escritas (navio → veículo, agência → organização, técnica → técnica...) com taxa medida, e One Piece tem pelo menos um veículo, um objeto, uma técnica e uma organização.
+- **Dependências:** `EN-A02` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-EN-C`, `REQ-EN-CR-04`
+- **Arquivos afetados:** `engine/src/procedural/entidades-narrativas.js`, `engine/src/procedural/universo.js`, `engine/src/procedural/escalas.js`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] os termos do glossário das 147 franquias são classificados por regras escritas (navio → veículo, agência → organização, técnica → técnica...) com taxa medida, e One Piece tem pelo menos um veículo, um objeto, uma técnica e uma organização
+  - [x] Definição de concluído: teste positivo e negativo, nada mudado no escritor anterior, textos de controle do piloto e do escritor anterior inalterados
+- **Testes obrigatórios:**
+  - [x] `tests/en/canone.test.js › EN-C01 os termos do glossário das 147 franquias são classificados por regras escritas (navio → veículo, agência → organização, técnica → técnica...) com taxa medida, e One Piece tem pelo menos um veículo, um objeto, uma técnica e uma organização`
+- **Riscos:**
+  - texto do bloco fora da faixa ou incoerente com o estado: validador, testes em massa e rastro
+- **Migração:** —
+- **Rollback:** reverter o commit; sem entidades na ficha o motor procedural escreve como antes
+- **Evidências:**
+  - [x] teste: `tests/en/canone.test.js › EN-C01 os termos do glossário das 147 franquias são classificados por regras escritas (navio → veículo, agência → organização, técnica → técnica...) com taxa medida, e One Piece tem pelo menos um veículo, um objeto, uma técnica e uma organização` (2026-12-30)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - classificarTermo: 12 regras, a palavra que aparece primeiro no núcleo da definição vence; 84,4% de acerto em 77 termos rotulados (fontes/en-glossario-rotulado.json)
+- **programa:** EN
+- **refPrompt:** C01
+- **origem:** pedido
+- **onda:** 3
+- **legado:** []
+
+### [x] EN-C02 · O universo traz as entidades do cânone com presença coerente
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `EN-C02`
+- **Tipo:** macrotarefa
+- **Fase:** EN-C
+- **Tarefa-mãe:** —
+- **Categoria:** Entidades do cânone e linguagem de variáveis
+- **Prioridade:** P0
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 3
+- **Descrição:** Entidades do cânone e linguagem de variáveis: O universo traz as entidades do cânone com presença coerente. Aceite mínimo: prepararUniverso devolve organizações (com sede e líderes), espécies do elenco, técnicas dos personagens do elenco, o poder do protagonista e os termos classificados, cada um com regra de presença.
+- **Dependências:** `EN-C01` (concluída), `EN-B04` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-EN-C`, `REQ-EN-CR-01`
+- **Arquivos afetados:** `engine/src/procedural/entidades-narrativas.js`, `engine/src/procedural/universo.js`, `engine/src/procedural/escalas.js`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] prepararUniverso devolve organizações (com sede e líderes), espécies do elenco, técnicas dos personagens do elenco, o poder do protagonista e os termos classificados, cada um com regra de presença
+  - [x] Definição de concluído: teste positivo e negativo, nada mudado no escritor anterior, textos de controle do piloto e do escritor anterior inalterados
+- **Testes obrigatórios:**
+  - [x] `tests/en/canone.test.js › EN-C02 prepararUniverso devolve organizações (com sede e líderes), espécies do elenco, técnicas dos personagens do elenco, o poder do protagonista e os termos classificados, cada um com regra de presença`
+- **Riscos:**
+  - texto do bloco fora da faixa ou incoerente com o estado: validador, testes em massa e rastro
+- **Migração:** —
+- **Rollback:** reverter o commit; sem entidades na ficha o motor procedural escreve como antes
+- **Evidências:**
+  - [x] teste: `tests/en/canone.test.js › EN-C02 prepararUniverso devolve organizações (com sede e líderes), espécies do elenco, técnicas dos personagens do elenco, o poder do protagonista e os termos classificados, cada um com regra de presença` (2026-12-30)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - prepararUniverso: poder do protagonista, técnicas do elenco, grupos e organizações das afiliações válidas na época (afiliações com data no lote de One Piece), espécies, termos classificados como distantes, aviso de poder repetido
+- **programa:** EN
+- **refPrompt:** C02
+- **origem:** pedido
+- **onda:** 6
+- **legado:** []
+
+### [x] EN-C03 · Variáveis de entidade na linguagem dos blocos, com concordância e plural
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `EN-C03`
+- **Tipo:** macrotarefa
+- **Fase:** EN-C
+- **Tarefa-mãe:** —
+- **Categoria:** Entidades do cânone e linguagem de variáveis
+- **Prioridade:** P0
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 3
+- **Descrição:** Entidades do cânone e linguagem de variáveis: Variáveis de entidade na linguagem dos blocos, com concordância e plural. Aceite mínimo: as letras X, V, K, Q, G, R, N, T, E, Y e M resolvem com artigo, contração e plural ("os Piratas", "da Marinha"), e o validador aceita só as letras dos papéis da função.
+- **Dependências:** `EN-A02` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-EN-C`, `REQ-EN-CR-04`
+- **Arquivos afetados:** `engine/src/procedural/entidades-narrativas.js`, `engine/src/procedural/universo.js`, `engine/src/procedural/escalas.js`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] as letras X, V, K, Q, G, R, N, T, E, Y e M resolvem com artigo, contração e plural ("os Piratas", "da Marinha"), e o validador aceita só as letras dos papéis da função
+  - [x] Definição de concluído: teste positivo e negativo, nada mudado no escritor anterior, textos de controle do piloto e do escritor anterior inalterados
+- **Testes obrigatórios:**
+  - [x] `tests/en/canone.test.js › EN-C03 as letras X, V, K, Q, G, R, N, T, E, Y e M resolvem com artigo, contração e plural ("os Piratas", "da Marinha"), e o validador aceita só as letras dos papéis da função`
+- **Riscos:**
+  - texto do bloco fora da faixa ou incoerente com o estado: validador, testes em massa e rastro
+- **Migração:** —
+- **Rollback:** reverter o commit; sem entidades na ficha o motor procedural escreve como antes
+- **Evidências:**
+  - [x] teste: `tests/en/canone.test.js › EN-C03 as letras X, V, K, Q, G, R, N, T, E, Y e M resolvem com artigo, contração e plural ("os Piratas", "da Marinha"), e o validador aceita só as letras dos papéis da função` (2026-12-30)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - letras de entidade com artigo, contração e plural pela linguagem dos blocos; validador aceita só as letras dos papéis
+- **programa:** EN
+- **refPrompt:** C03
+- **origem:** pedido
+- **onda:** 3
+- **legado:** []
+
+
+## Fase EN-D
+
+**EN-D** — 8 de 8 tarefas concluídas.
+
+### [x] EN-D01 · Funções de objetos: descobrir, obter, usar, perder, recuperar, roubo, quebrar, reparar, dar e segredo do objeto
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `EN-D01`
+- **Tipo:** macrotarefa
+- **Fase:** EN-D
+- **Tarefa-mãe:** —
+- **Categoria:** Funções novas por tipo de entidade
+- **Prioridade:** P0
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 4
+- **Descrição:** Funções novas por tipo de entidade: Funções de objetos: descobrir, obter, usar, perder, recuperar, roubo, quebrar, reparar, dar e segredo do objeto. Aceite mínimo: as 10 funções da família estão no catálogo com papéis, efeitos e condições, cada uma com pelo menos 3 núcleos, e a família tem desdobramento próprio.
+- **Dependências:** `EN-B03` (concluída), `EN-C03` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-EN-D`, `REQ-EN-CR-02`
+- **Arquivos afetados:** `engine/src/procedural/catalogo-entidades.js`, `engine/src/procedural/nucleos-entidades-1.js`, `engine/src/procedural/nucleos-entidades-2.js`, `engine/src/procedural/movimentos-entidades.js`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] as 10 funções da família estão no catálogo com papéis, efeitos e condições, cada uma com pelo menos 3 núcleos, e a família tem desdobramento próprio
+  - [x] Definição de concluído: teste positivo e negativo, nada mudado no escritor anterior, textos de controle do piloto e do escritor anterior inalterados
+- **Testes obrigatórios:**
+  - [x] `tests/en/funcoes.test.js › EN-D01 as 10 funções da família estão no catálogo com papéis, efeitos e condições, cada uma com pelo menos 3 núcleos, e a família tem desdobramento próprio`
+- **Riscos:**
+  - texto do bloco fora da faixa ou incoerente com o estado: validador, testes em massa e rastro
+- **Migração:** —
+- **Rollback:** reverter o commit; sem entidades na ficha o motor procedural escreve como antes
+- **Evidências:**
+  - [x] teste: `tests/en/funcoes.test.js › EN-D01 as 10 funções da família estão no catálogo com papéis, efeitos e condições, cada uma com pelo menos 3 núcleos, e a família tem desdobramento próprio` (2026-12-30)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - catalogo-entidades.js família 16 (10 funções), nucleos-entidades-1.js, desdobramento em movimentos-entidades.js
+- **programa:** EN
+- **refPrompt:** D01
+- **origem:** pedido
+- **onda:** 5
+- **legado:** []
+
+### [x] EN-D02 · Funções de veículos: embarque, navegação, avaria, conserto, abordagem e naufrágio
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `EN-D02`
+- **Tipo:** macrotarefa
+- **Fase:** EN-D
+- **Tarefa-mãe:** —
+- **Categoria:** Funções novas por tipo de entidade
+- **Prioridade:** P0
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 4
+- **Descrição:** Funções novas por tipo de entidade: Funções de veículos: embarque, navegação, avaria, conserto, abordagem e naufrágio. Aceite mínimo: as 6 funções da família estão no catálogo com papéis, efeitos e condições, cada uma com pelo menos 3 núcleos, e a família tem desdobramento próprio.
+- **Dependências:** `EN-B03` (concluída), `EN-C03` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-EN-D`, `REQ-EN-CR-02`
+- **Arquivos afetados:** `engine/src/procedural/catalogo-entidades.js`, `engine/src/procedural/nucleos-entidades-1.js`, `engine/src/procedural/nucleos-entidades-2.js`, `engine/src/procedural/movimentos-entidades.js`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] as 6 funções da família estão no catálogo com papéis, efeitos e condições, cada uma com pelo menos 3 núcleos, e a família tem desdobramento próprio
+  - [x] Definição de concluído: teste positivo e negativo, nada mudado no escritor anterior, textos de controle do piloto e do escritor anterior inalterados
+- **Testes obrigatórios:**
+  - [x] `tests/en/funcoes.test.js › EN-D02 as 6 funções da família estão no catálogo com papéis, efeitos e condições, cada uma com pelo menos 3 núcleos, e a família tem desdobramento próprio`
+- **Riscos:**
+  - texto do bloco fora da faixa ou incoerente com o estado: validador, testes em massa e rastro
+- **Migração:** —
+- **Rollback:** reverter o commit; sem entidades na ficha o motor procedural escreve como antes
+- **Evidências:**
+  - [x] teste: `tests/en/funcoes.test.js › EN-D02 as 6 funções da família estão no catálogo com papéis, efeitos e condições, cada uma com pelo menos 3 núcleos, e a família tem desdobramento próprio` (2026-12-30)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - família 17 (6 funções)
+- **programa:** EN
+- **refPrompt:** D02
+- **origem:** pedido
+- **onda:** 5
+- **legado:** []
+
+### [x] EN-D03 · Funções de criaturas e espécies: avistamento, ataque, fuga, domar, criatura aliada, caçada, natureza da espécie, encontro com a espécie e preconceito
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `EN-D03`
+- **Tipo:** macrotarefa
+- **Fase:** EN-D
+- **Tarefa-mãe:** —
+- **Categoria:** Funções novas por tipo de entidade
+- **Prioridade:** P0
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 4
+- **Descrição:** Funções novas por tipo de entidade: Funções de criaturas e espécies: avistamento, ataque, fuga, domar, criatura aliada, caçada, natureza da espécie, encontro com a espécie e preconceito. Aceite mínimo: as 9 funções da família estão no catálogo com papéis, efeitos e condições, cada uma com pelo menos 3 núcleos, e a família tem desdobramento próprio.
+- **Dependências:** `EN-B03` (concluída), `EN-C03` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-EN-D`, `REQ-EN-CR-02`
+- **Arquivos afetados:** `engine/src/procedural/catalogo-entidades.js`, `engine/src/procedural/nucleos-entidades-1.js`, `engine/src/procedural/nucleos-entidades-2.js`, `engine/src/procedural/movimentos-entidades.js`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] as 9 funções da família estão no catálogo com papéis, efeitos e condições, cada uma com pelo menos 3 núcleos, e a família tem desdobramento próprio
+  - [x] Definição de concluído: teste positivo e negativo, nada mudado no escritor anterior, textos de controle do piloto e do escritor anterior inalterados
+- **Testes obrigatórios:**
+  - [x] `tests/en/funcoes.test.js › EN-D03 as 9 funções da família estão no catálogo com papéis, efeitos e condições, cada uma com pelo menos 3 núcleos, e a família tem desdobramento próprio`
+- **Riscos:**
+  - texto do bloco fora da faixa ou incoerente com o estado: validador, testes em massa e rastro
+- **Migração:** —
+- **Rollback:** reverter o commit; sem entidades na ficha o motor procedural escreve como antes
+- **Evidências:**
+  - [x] teste: `tests/en/funcoes.test.js › EN-D03 as 9 funções da família estão no catálogo com papéis, efeitos e condições, cada uma com pelo menos 3 núcleos, e a família tem desdobramento próprio` (2026-12-30)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - família 18 (9 funções)
+- **programa:** EN
+- **refPrompt:** D03
+- **origem:** pedido
+- **onda:** 5
+- **legado:** []
+
+### [x] EN-D04 · Funções de grupos e organizações: apresentação, entrada, reunião, conflito interno, saída, rivalidade, ordem, perseguição, recompensa, infiltração, negociação e hierarquia
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `EN-D04`
+- **Tipo:** macrotarefa
+- **Fase:** EN-D
+- **Tarefa-mãe:** —
+- **Categoria:** Funções novas por tipo de entidade
+- **Prioridade:** P0
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 4
+- **Descrição:** Funções novas por tipo de entidade: Funções de grupos e organizações: apresentação, entrada, reunião, conflito interno, saída, rivalidade, ordem, perseguição, recompensa, infiltração, negociação e hierarquia. Aceite mínimo: as 12 funções da família estão no catálogo com papéis, efeitos e condições, cada uma com pelo menos 3 núcleos, e a família tem desdobramento próprio.
+- **Dependências:** `EN-B03` (concluída), `EN-C03` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-EN-D`, `REQ-EN-CR-02`
+- **Arquivos afetados:** `engine/src/procedural/catalogo-entidades.js`, `engine/src/procedural/nucleos-entidades-1.js`, `engine/src/procedural/nucleos-entidades-2.js`, `engine/src/procedural/movimentos-entidades.js`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] as 12 funções da família estão no catálogo com papéis, efeitos e condições, cada uma com pelo menos 3 núcleos, e a família tem desdobramento próprio
+  - [x] Definição de concluído: teste positivo e negativo, nada mudado no escritor anterior, textos de controle do piloto e do escritor anterior inalterados
+- **Testes obrigatórios:**
+  - [x] `tests/en/funcoes.test.js › EN-D04 as 12 funções da família estão no catálogo com papéis, efeitos e condições, cada uma com pelo menos 3 núcleos, e a família tem desdobramento próprio`
+- **Riscos:**
+  - texto do bloco fora da faixa ou incoerente com o estado: validador, testes em massa e rastro
+- **Migração:** —
+- **Rollback:** reverter o commit; sem entidades na ficha o motor procedural escreve como antes
+- **Evidências:**
+  - [x] teste: `tests/en/funcoes.test.js › EN-D04 as 12 funções da família estão no catálogo com papéis, efeitos e condições, cada uma com pelo menos 3 núcleos, e a família tem desdobramento próprio` (2026-12-30)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - família 19 (12 funções)
+- **programa:** EN
+- **refPrompt:** D04
+- **origem:** pedido
+- **onda:** 5
+- **legado:** []
+
+### [x] EN-D05 · Funções de entidades sobrenaturais: manifestação, pacto, cobrança do pacto, invocação, possessão, selamento, oferenda e profecia
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `EN-D05`
+- **Tipo:** macrotarefa
+- **Fase:** EN-D
+- **Tarefa-mãe:** —
+- **Categoria:** Funções novas por tipo de entidade
+- **Prioridade:** P0
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 4
+- **Descrição:** Funções novas por tipo de entidade: Funções de entidades sobrenaturais: manifestação, pacto, cobrança do pacto, invocação, possessão, selamento, oferenda e profecia. Aceite mínimo: as 8 funções da família estão no catálogo com papéis, efeitos e condições, cada uma com pelo menos 3 núcleos, e a família tem desdobramento próprio.
+- **Dependências:** `EN-B03` (concluída), `EN-C03` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-EN-D`, `REQ-EN-CR-02`
+- **Arquivos afetados:** `engine/src/procedural/catalogo-entidades.js`, `engine/src/procedural/nucleos-entidades-1.js`, `engine/src/procedural/nucleos-entidades-2.js`, `engine/src/procedural/movimentos-entidades.js`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] as 8 funções da família estão no catálogo com papéis, efeitos e condições, cada uma com pelo menos 3 núcleos, e a família tem desdobramento próprio
+  - [x] Definição de concluído: teste positivo e negativo, nada mudado no escritor anterior, textos de controle do piloto e do escritor anterior inalterados
+- **Testes obrigatórios:**
+  - [x] `tests/en/funcoes.test.js › EN-D05 as 8 funções da família estão no catálogo com papéis, efeitos e condições, cada uma com pelo menos 3 núcleos, e a família tem desdobramento próprio`
+- **Riscos:**
+  - texto do bloco fora da faixa ou incoerente com o estado: validador, testes em massa e rastro
+- **Migração:** —
+- **Rollback:** reverter o commit; sem entidades na ficha o motor procedural escreve como antes
+- **Evidências:**
+  - [x] teste: `tests/en/funcoes.test.js › EN-D05 as 8 funções da família estão no catálogo com papéis, efeitos e condições, cada uma com pelo menos 3 núcleos, e a família tem desdobramento próprio` (2026-12-30)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - família 20 (8 funções), nucleos-entidades-2.js
+- **programa:** EN
+- **refPrompt:** D05
+- **origem:** pedido
+- **onda:** 5
+- **legado:** []
+
+### [x] EN-D06 · Funções de poderes e técnicas: aprender, demonstrar, evoluir, limite e técnica anulada
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `EN-D06`
+- **Tipo:** macrotarefa
+- **Fase:** EN-D
+- **Tarefa-mãe:** —
+- **Categoria:** Funções novas por tipo de entidade
+- **Prioridade:** P0
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 4
+- **Descrição:** Funções novas por tipo de entidade: Funções de poderes e técnicas: aprender, demonstrar, evoluir, limite e técnica anulada. Aceite mínimo: as 5 funções da família estão no catálogo com papéis, efeitos e condições, cada uma com pelo menos 3 núcleos, e a família tem desdobramento próprio.
+- **Dependências:** `EN-B03` (concluída), `EN-C03` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-EN-D`, `REQ-EN-CR-02`
+- **Arquivos afetados:** `engine/src/procedural/catalogo-entidades.js`, `engine/src/procedural/nucleos-entidades-1.js`, `engine/src/procedural/nucleos-entidades-2.js`, `engine/src/procedural/movimentos-entidades.js`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] as 5 funções da família estão no catálogo com papéis, efeitos e condições, cada uma com pelo menos 3 núcleos, e a família tem desdobramento próprio
+  - [x] Definição de concluído: teste positivo e negativo, nada mudado no escritor anterior, textos de controle do piloto e do escritor anterior inalterados
+- **Testes obrigatórios:**
+  - [x] `tests/en/funcoes.test.js › EN-D06 as 5 funções da família estão no catálogo com papéis, efeitos e condições, cada uma com pelo menos 3 núcleos, e a família tem desdobramento próprio`
+- **Riscos:**
+  - texto do bloco fora da faixa ou incoerente com o estado: validador, testes em massa e rastro
+- **Migração:** —
+- **Rollback:** reverter o commit; sem entidades na ficha o motor procedural escreve como antes
+- **Evidências:**
+  - [x] teste: `tests/en/funcoes.test.js › EN-D06 as 5 funções da família estão no catálogo com papéis, efeitos e condições, cada uma com pelo menos 3 núcleos, e a família tem desdobramento próprio` (2026-12-30)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - família 21 (5 funções)
+- **programa:** EN
+- **refPrompt:** D06
+- **origem:** pedido
+- **onda:** 5
+- **legado:** []
+
+### [x] EN-D07 · Funções do mundo vivo: tempestade, desastre, festival, evento público, guerra ao longe, promoção, perda do título, recompensa, escassez e comércio
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `EN-D07`
+- **Tipo:** macrotarefa
+- **Fase:** EN-D
+- **Tarefa-mãe:** —
+- **Categoria:** Funções novas por tipo de entidade
+- **Prioridade:** P0
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 4
+- **Descrição:** Funções novas por tipo de entidade: Funções do mundo vivo: tempestade, desastre, festival, evento público, guerra ao longe, promoção, perda do título, recompensa, escassez e comércio. Aceite mínimo: as 10 funções da família estão no catálogo com papéis, efeitos e condições, cada uma com pelo menos 3 núcleos, e a família tem desdobramento próprio.
+- **Dependências:** `EN-B03` (concluída), `EN-C03` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-EN-D`, `REQ-EN-CR-02`
+- **Arquivos afetados:** `engine/src/procedural/catalogo-entidades.js`, `engine/src/procedural/nucleos-entidades-1.js`, `engine/src/procedural/nucleos-entidades-2.js`, `engine/src/procedural/movimentos-entidades.js`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] as 10 funções da família estão no catálogo com papéis, efeitos e condições, cada uma com pelo menos 3 núcleos, e a família tem desdobramento próprio
+  - [x] Definição de concluído: teste positivo e negativo, nada mudado no escritor anterior, textos de controle do piloto e do escritor anterior inalterados
+- **Testes obrigatórios:**
+  - [x] `tests/en/funcoes.test.js › EN-D07 as 10 funções da família estão no catálogo com papéis, efeitos e condições, cada uma com pelo menos 3 núcleos, e a família tem desdobramento próprio`
+- **Riscos:**
+  - texto do bloco fora da faixa ou incoerente com o estado: validador, testes em massa e rastro
+- **Migração:** —
+- **Rollback:** reverter o commit; sem entidades na ficha o motor procedural escreve como antes
+- **Evidências:**
+  - [x] teste: `tests/en/funcoes.test.js › EN-D07 as 10 funções da família estão no catálogo com papéis, efeitos e condições, cada uma com pelo menos 3 núcleos, e a família tem desdobramento próprio` (2026-12-30)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - família 22 (10 funções)
+- **programa:** EN
+- **refPrompt:** D07
+- **origem:** pedido
+- **onda:** 5
+- **legado:** []
+
+### [x] EN-D08 · Pelo menos 1.000 blocos por função nova
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `EN-D08`
+- **Tipo:** macrotarefa
+- **Fase:** EN-D
+- **Tarefa-mãe:** —
+- **Categoria:** Funções novas por tipo de entidade
+- **Prioridade:** P0
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 4
+- **Descrição:** Funções novas por tipo de entidade: Pelo menos 1.000 blocos por função nova. Aceite mínimo: as 60 funções novas têm, cada uma, pelo menos 1.000 combinações distintas de 70 a 150 palavras com os elencos e entidades de medida.
+- **Dependências:** `EN-D01` (concluída), `EN-D02` (concluída), `EN-D03` (concluída), `EN-D04` (concluída), `EN-D05` (concluída), `EN-D06` (concluída), `EN-D07` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-EN-D`, `REQ-EN-CR-02`
+- **Arquivos afetados:** `engine/src/procedural/catalogo-entidades.js`, `engine/src/procedural/nucleos-entidades-1.js`, `engine/src/procedural/nucleos-entidades-2.js`, `engine/src/procedural/movimentos-entidades.js`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] as 60 funções novas têm, cada uma, pelo menos 1.000 combinações distintas de 70 a 150 palavras com os elencos e entidades de medida
+  - [x] Definição de concluído: teste positivo e negativo, nada mudado no escritor anterior, textos de controle do piloto e do escritor anterior inalterados
+- **Testes obrigatórios:**
+  - [x] `tests/en/funcoes.test.js › EN-D08 as 60 funções novas têm, cada uma, pelo menos 1.000 combinações distintas de 70 a 150 palavras com os elencos e entidades de medida`
+- **Riscos:**
+  - texto do bloco fora da faixa ou incoerente com o estado: validador, testes em massa e rastro
+- **Migração:** —
+- **Rollback:** reverter o commit; sem entidades na ficha o motor procedural escreve como antes
+- **Evidências:**
+  - [x] teste: `tests/en/funcoes.test.js › EN-D08 as 60 funções novas têm, cada uma, pelo menos 1.000 combinações distintas de 70 a 150 palavras com os elencos e entidades de medida` (2026-12-30)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - FUNCOES_DE_ENTIDADE.md: a menor das 60 tem mais de 1.000 blocos no meio da sequência com nomes curtos e longos
+- **programa:** EN
+- **refPrompt:** D08
+- **origem:** pedido
+- **onda:** 6
+- **legado:** []
+
+
+## Fase EN-E
+
+**EN-E** — 3 de 3 tarefas concluídas.
+
+### [x] EN-E01 · Relações das famílias novas: afinidade, correlações, tom, vagas, interlúdios e fios novos
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `EN-E01`
+- **Tipo:** macrotarefa
+- **Fase:** EN-E
+- **Tarefa-mãe:** —
+- **Categoria:** Relações, planejador e verificador
+- **Prioridade:** P0
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 4
+- **Descrição:** Relações, planejador e verificador: Relações das famílias novas: afinidade, correlações, tom, vagas, interlúdios e fios novos. Aceite mínimo: toda função nova tem entrada e saída no grafo, as de conflito entram nas vagas de ação e conflito, e os fios perda, pacto e recompensa têm pagamento.
+- **Dependências:** `EN-D08` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-EN-E`, `REQ-EN-CR-04`
+- **Arquivos afetados:** `engine/src/procedural/relacoes.js`, `engine/src/procedural/planejador.js`, `engine/src/procedural/universo.js`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] toda função nova tem entrada e saída no grafo, as de conflito entram nas vagas de ação e conflito, e os fios perda, pacto e recompensa têm pagamento
+  - [x] Definição de concluído: teste positivo e negativo, nada mudado no escritor anterior, textos de controle do piloto e do escritor anterior inalterados
+- **Testes obrigatórios:**
+  - [x] `tests/en/planejador.test.js › EN-E01 toda função nova tem entrada e saída no grafo, as de conflito entram nas vagas de ação e conflito, e os fios perda, pacto e recompensa têm pagamento`
+- **Riscos:**
+  - texto do bloco fora da faixa ou incoerente com o estado: validador, testes em massa e rastro
+- **Migração:** —
+- **Rollback:** reverter o commit; sem entidades na ficha o motor procedural escreve como antes
+- **Evidências:**
+  - [x] teste: `tests/en/planejador.test.js › EN-E01 toda função nova tem entrada e saída no grafo, as de conflito entram nas vagas de ação e conflito, e os fios perda, pacto e recompensa têm pagamento` (2026-12-30)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - relacoes.js: afinidade e tom das famílias 16 a 22, 40 correlações novas, vagas de ação e conflito, interlúdios; fios perda, pacto e recompensa
+- **programa:** EN
+- **refPrompt:** E01
+- **origem:** pedido
+- **onda:** 7
+- **legado:** []
+
+### [x] EN-E02 · Planejador com entidades: vinculação, efeitos, apresentação e rastro; sem entidades, o texto é o mesmo
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `EN-E02`
+- **Tipo:** macrotarefa
+- **Fase:** EN-E
+- **Tarefa-mãe:** —
+- **Categoria:** Relações, planejador e verificador
+- **Prioridade:** P0
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 4
+- **Descrição:** Relações, planejador e verificador: Planejador com entidades: vinculação, efeitos, apresentação e rastro; sem entidades, o texto é o mesmo. Aceite mínimo: escreverProcedural com entidades vincula cada letra a uma entidade presente, aplica os efeitos, apresenta as entidades e registra no rastro; sem entidades, os hashes são os de antes.
+- **Dependências:** `EN-E01` (concluída), `EN-B04` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-EN-E`, `REQ-EN-CR-03`
+- **Arquivos afetados:** `engine/src/procedural/relacoes.js`, `engine/src/procedural/planejador.js`, `engine/src/procedural/universo.js`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] escreverProcedural com entidades vincula cada letra a uma entidade presente, aplica os efeitos, apresenta as entidades e registra no rastro; sem entidades, os hashes são os de antes
+  - [x] Definição de concluído: teste positivo e negativo, nada mudado no escritor anterior, textos de controle do piloto e do escritor anterior inalterados
+- **Testes obrigatórios:**
+  - [x] `tests/en/planejador.test.js › EN-E02 escreverProcedural com entidades vincula cada letra a uma entidade presente, aplica os efeitos, apresenta as entidades e registra no rastro; sem entidades, os hashes são os de antes`
+- **Riscos:**
+  - texto do bloco fora da faixa ou incoerente com o estado: validador, testes em massa e rastro
+- **Migração:** —
+- **Rollback:** reverter o commit; sem entidades na ficha o motor procedural escreve como antes
+- **Evidências:**
+  - [x] teste: `tests/en/planejador.test.js › EN-E02 escreverProcedural com entidades vincula cada letra a uma entidade presente, aplica os efeitos, apresenta as entidades e registra no rastro; sem entidades, os hashes são os de antes` (2026-12-30)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - planejador.js: registro, vinculação por letra com presença e condições, efeitos, apresentação no começo e na chegada, um interlúdio de entidade por sequência; sem entidades os hashes são os da v5.100.0 (fontes/en-ab-antes.json)
+- **programa:** EN
+- **refPrompt:** E02
+- **origem:** pedido
+- **onda:** 8
+- **legado:** []
+
+### [x] EN-E03 · Verificador e auditoria de entidades: presença e situação
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `EN-E03`
+- **Tipo:** macrotarefa
+- **Fase:** EN-E
+- **Tarefa-mãe:** —
+- **Categoria:** Relações, planejador e verificador
+- **Prioridade:** P0
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 4
+- **Descrição:** Relações, planejador e verificador: Verificador e auditoria de entidades: presença e situação. Aceite mínimo: nenhum bloco usa objeto perdido ou quebrado como se estivesse inteiro, criatura domada não ataca, entidade selada não age e nenhuma entidade aparece longe de onde está.
+- **Dependências:** `EN-E02` (concluída), `EN-C02` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-EN-E`, `REQ-EN-CR-03`
+- **Arquivos afetados:** `engine/src/procedural/relacoes.js`, `engine/src/procedural/planejador.js`, `engine/src/procedural/universo.js`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] nenhum bloco usa objeto perdido ou quebrado como se estivesse inteiro, criatura domada não ataca, entidade selada não age e nenhuma entidade aparece longe de onde está
+  - [x] Definição de concluído: teste positivo e negativo, nada mudado no escritor anterior, textos de controle do piloto e do escritor anterior inalterados
+- **Testes obrigatórios:**
+  - [x] `tests/en/planejador.test.js › EN-E03 nenhum bloco usa objeto perdido ou quebrado como se estivesse inteiro, criatura domada não ataca, entidade selada não age e nenhuma entidade aparece longe de onde está`
+- **Riscos:**
+  - texto do bloco fora da faixa ou incoerente com o estado: validador, testes em massa e rastro
+- **Migração:** —
+- **Rollback:** reverter o commit; sem entidades na ficha o motor procedural escreve como antes
+- **Evidências:**
+  - [x] teste: `tests/en/planejador.test.js › EN-E03 nenhum bloco usa objeto perdido ou quebrado como se estivesse inteiro, criatura domada não ataca, entidade selada não age e nenhuma entidade aparece longe de onde está` (2026-12-30)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - conferirEntidades por bloco (só nomes próprios; nome de entidade vinculada é menção) e auditarEntidades (presença, apresentação, situação, dono, citação)
+- **programa:** EN
+- **refPrompt:** E03
+- **origem:** pedido
+- **onda:** 9
+- **legado:** []
+
+
+## Fase EN-F
+
+**EN-F** — 1 de 1 tarefas concluídas.
+
+### [x] EN-F01 · API, linha de comando, painel do site e documento de funções atualizado
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `EN-F01`
+- **Tipo:** macrotarefa
+- **Fase:** EN-F
+- **Tarefa-mãe:** —
+- **Categoria:** Integração na aplicação
+- **Prioridade:** P1
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 3
+- **Descrição:** Integração na aplicação: API, linha de comando, painel do site e documento de funções atualizado. Aceite mínimo: o motor exporta o registro e as funções novas, a linha de comando aceita --entidades, o site tem o editor de entidades, o documento de funções ganha as famílias novas e o teste do site continua idêntico.
+- **Dependências:** `EN-E03` (concluída), `EN-B02` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-EN-F`
+- **Arquivos afetados:** `engine/src/index-mn.js`, `site/index.template.html`, `tools/procedural`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] o motor exporta o registro e as funções novas, a linha de comando aceita --entidades, o site tem o editor de entidades, o documento de funções ganha as famílias novas e o teste do site continua idêntico
+  - [x] Definição de concluído: teste positivo e negativo, nada mudado no escritor anterior, textos de controle do piloto e do escritor anterior inalterados
+- **Testes obrigatórios:**
+  - [x] `tests/en/integracao.test.js › EN-F01 o motor exporta o registro e as funções novas, a linha de comando aceita --entidades, o site tem o editor de entidades, o documento de funções ganha as famílias novas e o teste do site continua idêntico`
+- **Riscos:**
+  - pode mexer no site: o teste do site precisa continuar idêntico
+- **Migração:** —
+- **Rollback:** reverter o commit; sem entidades na ficha o motor procedural escreve como antes
+- **Evidências:**
+  - [x] teste: `tests/en/integracao.test.js › EN-F01 o motor exporta o registro e as funções novas, a linha de comando aceita --entidades, o site tem o editor de entidades, o documento de funções ganha as famílias novas e o teste do site continua idêntico` (2026-12-30)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - index-mn.js; --entidades na linha de comando; editor de entidades no painel procedural; seções 16 a 22 no documento de funções (cópia em fontes/doc-funcoes-familias-16-22.md); testar-site com 3 IDÊNTICA
+- **programa:** EN
+- **refPrompt:** F01
+- **origem:** pedido
+- **onda:** 10
+- **legado:** []
+
+
+## Fase EN-G
+
+**EN-G** — 4 de 4 tarefas concluídas.
+
+### [x] EN-G01 · Teste em massa com entidades da ficha e do cânone
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `EN-G01`
+- **Tipo:** macrotarefa
+- **Fase:** EN-G
+- **Tarefa-mãe:** —
+- **Categoria:** Verificação e entrega
+- **Prioridade:** P0
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 3
+- **Descrição:** Verificação e entrega: Teste em massa com entidades da ficha e do cânone. Aceite mínimo: em 300 histórias com entidades de todos os tipos (ficha e One Piece) nenhum erro, nenhum bloco fora da faixa, nenhuma variável crua e nenhuma violação de entidade.
+- **Dependências:** `EN-F01` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-EN-G`, `REQ-EN-CR-03`
+- **Arquivos afetados:** `tests/en`, `docs`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] em 300 histórias com entidades de todos os tipos (ficha e One Piece) nenhum erro, nenhum bloco fora da faixa, nenhuma variável crua e nenhuma violação de entidade
+  - [x] Definição de concluído: teste positivo e negativo, nada mudado no escritor anterior, textos de controle do piloto e do escritor anterior inalterados
+- **Testes obrigatórios:**
+  - [x] `tests/en/verificacao.test.js › EN-G01 em 300 histórias com entidades de todos os tipos (ficha e One Piece) nenhum erro, nenhum bloco fora da faixa, nenhuma variável crua e nenhuma violação de entidade`
+- **Riscos:**
+  - texto do bloco fora da faixa ou incoerente com o estado: validador, testes em massa e rastro
+- **Migração:** —
+- **Rollback:** reverter o commit; sem entidades na ficha o motor procedural escreve como antes
+- **Evidências:**
+  - [x] teste: `tests/en/verificacao.test.js › EN-G01 em 300 histórias com entidades de todos os tipos (ficha e One Piece) nenhum erro, nenhum bloco fora da faixa, nenhuma variável crua e nenhuma violação de entidade` (2026-12-30)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - RELATORIO_FINAL_EN.md: 300 histórias com entidades e 60 de One Piece, nenhum erro nem violação
+- **programa:** EN
+- **refPrompt:** G01
+- **origem:** pedido
+- **onda:** 11
+- **legado:** []
+
+### [x] EN-G02 · Cobertura: todas as funções novas aparecem
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `EN-G02`
+- **Tipo:** macrotarefa
+- **Fase:** EN-G
+- **Tarefa-mãe:** —
+- **Categoria:** Verificação e entrega
+- **Prioridade:** P0
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 3
+- **Descrição:** Verificação e entrega: Cobertura: todas as funções novas aparecem. Aceite mínimo: em 400 sementes com entidades, cada uma das 60 funções novas aparece pelo menos uma vez.
+- **Dependências:** `EN-G01` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-EN-G`, `REQ-EN-CR-02`
+- **Arquivos afetados:** `tests/en`, `docs`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] em 400 sementes com entidades, cada uma das 60 funções novas aparece pelo menos uma vez
+  - [x] Definição de concluído: teste positivo e negativo, nada mudado no escritor anterior, textos de controle do piloto e do escritor anterior inalterados
+- **Testes obrigatórios:**
+  - [x] `tests/en/verificacao.test.js › EN-G02 em 400 sementes com entidades, cada uma das 60 funções novas aparece pelo menos uma vez`
+- **Riscos:**
+  - texto do bloco fora da faixa ou incoerente com o estado: validador, testes em massa e rastro
+- **Migração:** —
+- **Rollback:** reverter o commit; sem entidades na ficha o motor procedural escreve como antes
+- **Evidências:**
+  - [x] teste: `tests/en/verificacao.test.js › EN-G02 em 400 sementes com entidades, cada uma das 60 funções novas aparece pelo menos uma vez` (2026-12-30)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - 400 sementes: as 60 funções novas aparecem
+- **programa:** EN
+- **refPrompt:** G02
+- **origem:** pedido
+- **onda:** 12
+- **legado:** []
+
+### [x] EN-G03 · A/B e qualidade com e sem entidades
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `EN-G03`
+- **Tipo:** macrotarefa
+- **Fase:** EN-G
+- **Tarefa-mãe:** —
+- **Categoria:** Verificação e entrega
+- **Prioridade:** P0
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 3
+- **Descrição:** Verificação e entrega: A/B e qualidade com e sem entidades. Aceite mínimo: sem entidades o texto do procedural é o mesmo da versão anterior, e o relatório compara as réguas com e sem entidades nas mesmas sementes.
+- **Dependências:** `EN-G01` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-EN-G`, `REQ-EN-CR-04`
+- **Arquivos afetados:** `tests/en`, `docs`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] sem entidades o texto do procedural é o mesmo da versão anterior, e o relatório compara as réguas com e sem entidades nas mesmas sementes
+  - [x] Definição de concluído: teste positivo e negativo, nada mudado no escritor anterior, textos de controle do piloto e do escritor anterior inalterados
+- **Testes obrigatórios:**
+  - [x] `tests/en/verificacao.test.js › EN-G03 sem entidades o texto do procedural é o mesmo da versão anterior, e o relatório compara as réguas com e sem entidades nas mesmas sementes`
+- **Riscos:**
+  - texto do bloco fora da faixa ou incoerente com o estado: validador, testes em massa e rastro
+- **Migração:** —
+- **Rollback:** reverter o commit; sem entidades na ficha o motor procedural escreve como antes
+- **Evidências:**
+  - [x] teste: `tests/en/verificacao.test.js › EN-G03 sem entidades o texto do procedural é o mesmo da versão anterior, e o relatório compara as réguas com e sem entidades nas mesmas sementes` (2026-12-30)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - COMPARACAO_ENTIDADES.md (réguas com e sem entidades); sem entidades o texto é o da v5.100.0
+- **programa:** EN
+- **refPrompt:** G03
+- **origem:** pedido
+- **onda:** 12
+- **legado:** []
+
+### [x] EN-G04 · Manual, relatório final e pilotos inalterados
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `EN-G04`
+- **Tipo:** macrotarefa
+- **Fase:** EN-G
+- **Tarefa-mãe:** —
+- **Categoria:** Verificação e entrega
+- **Prioridade:** P0
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 3
+- **Descrição:** Verificação e entrega: Manual, relatório final e pilotos inalterados. Aceite mínimo: manual e relatório final saem dos dados, os pilotos e o escritor anterior continuam com os mesmos hashes, e as 25 tarefas estão concluídas.
+- **Dependências:** `EN-G02` (concluída), `EN-G03` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-EN-G`
+- **Arquivos afetados:** `tests/en`, `docs`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] manual e relatório final saem dos dados, os pilotos e o escritor anterior continuam com os mesmos hashes, e as 25 tarefas estão concluídas
+  - [x] Definição de concluído: teste positivo e negativo, nada mudado no escritor anterior, textos de controle do piloto e do escritor anterior inalterados
+- **Testes obrigatórios:**
+  - [x] `tests/en/verificacao.test.js › EN-G04 manual e relatório final saem dos dados, os pilotos e o escritor anterior continuam com os mesmos hashes, e as 25 tarefas estão concluídas`
+- **Riscos:**
+  - texto do bloco fora da faixa ou incoerente com o estado: validador, testes em massa e rastro
+- **Migração:** —
+- **Rollback:** reverter o commit; sem entidades na ficha o motor procedural escreve como antes
+- **Evidências:**
+  - [x] teste: `tests/en/verificacao.test.js › EN-G04 manual e relatório final saem dos dados, os pilotos e o escritor anterior continuam com os mesmos hashes, e as 25 tarefas estão concluídas` (2026-12-30)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - manual e relatório pelos dados; pilotos com os mesmos hashes; 25 de 25 tarefas
+- **programa:** EN
+- **refPrompt:** G04
+- **origem:** pedido
+- **onda:** 13
 - **legado:** []
 
 
@@ -39689,7 +40631,7 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **legado:** []
 
 
-# Requisitos (323)
+# Requisitos (334)
 
 Um requisito está satisfeito quando todas as tarefas que o cobrem estão concluídas.
 
@@ -40339,6 +41281,28 @@ Um requisito está satisfeito quando todas as tarefas que o cobrem estão conclu
   - tarefas: `UC-B03` ✓, `UC-C03` ✓, `UC-C04` ✓, `UC-C05` ✓, `UC-C06` ✓, `UC-D03` ✓, `UC-D05` ✓
 - [x] **REQ-UC-CR-04** (pedido do dono 2026-12-30 · critérios) Usar todos os recursos da aplicação e analisar como ter o máximo de coerência — obrigatório
   - tarefas: `UC-A01` ✓, `UC-F02` ✓, `UC-F03` ✓
+- [x] **REQ-EN-A** (pedido do dono 2026-12-30 · A) Análise e tipos de entidade (P0) — obrigatório
+  - tarefas: `EN-A01` ✓, `EN-A02` ✓
+- [x] **REQ-EN-B** (pedido do dono 2026-12-30 · B) Registro, estado e presença das entidades (P0) — obrigatório
+  - tarefas: `EN-B01` ✓, `EN-B02` ✓, `EN-B03` ✓, `EN-B04` ✓
+- [x] **REQ-EN-C** (pedido do dono 2026-12-30 · C) Entidades do cânone e linguagem de variáveis (P0) — obrigatório
+  - tarefas: `EN-C01` ✓, `EN-C02` ✓, `EN-C03` ✓
+- [x] **REQ-EN-D** (pedido do dono 2026-12-30 · D) Funções novas por tipo de entidade (P0) — obrigatório
+  - tarefas: `EN-D01` ✓, `EN-D02` ✓, `EN-D03` ✓, `EN-D04` ✓, `EN-D05` ✓, `EN-D06` ✓, `EN-D07` ✓, `EN-D08` ✓
+- [x] **REQ-EN-E** (pedido do dono 2026-12-30 · E) Relações, planejador e verificador (P0) — obrigatório
+  - tarefas: `EN-E01` ✓, `EN-E02` ✓, `EN-E03` ✓
+- [x] **REQ-EN-F** (pedido do dono 2026-12-30 · F) Integração na aplicação (P1) — obrigatório
+  - tarefas: `EN-F01` ✓
+- [x] **REQ-EN-G** (pedido do dono 2026-12-30 · G) Verificação e entrega (P0) — obrigatório
+  - tarefas: `EN-G01` ✓, `EN-G02` ✓, `EN-G03` ✓, `EN-G04` ✓
+- [x] **REQ-EN-CR-01** (pedido do dono 2026-12-30 · critérios) Entrada de personagens, lugares, objetos, criaturas, grupos, entidades e organizações (de tudo) — obrigatório
+  - tarefas: `EN-A02` ✓, `EN-B01` ✓, `EN-B02` ✓, `EN-C02` ✓
+- [x] **REQ-EN-CR-02** (pedido do dono 2026-12-30 · critérios) Funções de outras coisas além de personagens e lugares — obrigatório
+  - tarefas: `EN-D01` ✓, `EN-D02` ✓, `EN-D03` ✓, `EN-D04` ✓, `EN-D05` ✓, `EN-D06` ✓, `EN-D07` ✓, `EN-D08` ✓, `EN-G02` ✓
+- [x] **REQ-EN-CR-03** (pedido do dono 2026-12-30 · critérios) Coerência das entidades na história (estado, presença, situação) — obrigatório
+  - tarefas: `EN-B03` ✓, `EN-B04` ✓, `EN-E02` ✓, `EN-E03` ✓, `EN-G01` ✓
+- [x] **REQ-EN-CR-04** (pedido do dono 2026-12-30 · critérios) Verificar, analisar e ajustar, vendo todas as possibilidades — obrigatório
+  - tarefas: `EN-A01` ✓, `EN-C01` ✓, `EN-C03` ✓, `EN-E01` ✓, `EN-G03` ✓
 
 # Invariantes do sistema
 
@@ -43356,6 +44320,56 @@ Um requisito está satisfeito quando todas as tarefas que o cobrem estão conclu
   - COMPARACAO_UNIVERSO.md com as réguas com e sem universo; sem viajante, os hashes do texto são os da v5.99.0 (fontes/uc-ab-antes.json); com viajante, só as contrações e o que elas mexem na escolha das camadas
 - [x] `UC-F04` Manual, relatório final e pilotos inalterados
   - manual e relatório final pelos dados; pilotos e escritor anterior com os mesmos hashes; 23 de 23 tarefas
+- [x] `EN-A01` Análise: o que existe hoje para cada tipo de coisa (ficha, cânone, estado, variável, funções, presença, verificador, site)
+  - docs/desenvolvimento/ANALISE_ENTIDADES.md (tools/procedural/relatorios-en.mjs) contra fontes/en-ponto-de-partida.json: ficha com personagens, lugares e um objeto; 226 funções com papéis só de pessoa; organização só como {org}; 828 organizações, 1.617 espécies, 3 itens e 4.448 termos no cânone sem uso na história
+- [x] `EN-A02` Tipos de entidade: personagem, lugar, objeto, veículo, criatura, espécie, grupo, organização, entidade sobrenatural, técnica, evento, título e recurso
+  - procedural/entidades-narrativas.js TIPOS_ENTIDADE: 13 tipos com letra (X V K Q G R N T E Y M), presença e situações; tipoDe aceita sinônimos
+- [x] `EN-B01` Registro de entidades a partir da ficha (tipo, nome, gênero, plural, lugar, dono, líder, descrição)
+  - registrarEntidades: tipo, nome, gênero e plural deduzidos, lugar, dono, líder, situação, quantidade; recusa sem nome, tipo desconhecido, dono, líder ou lugar inexistente
+- [x] `EN-B02` Entidades em texto, uma por linha (para o site e a linha de comando)
+  - lerEntidadesTexto: "tipo: nome @ lugar (dono) [líder: x] [situação]", com acento e sinônimo, erro com o número da linha
+- [x] `EN-B03` Estado das entidades na história: lugar, dono, situação, membros, quem conhece; efeitos e condições próprios
+  - aplicarEfeitosEntidade (31 efeitos) e condicaoEntidade (14 condições), puros
+- [x] `EN-B04` Presença por tipo: pelo lugar, pelo dono, pelo líder ou em toda parte
+  - entidadePresente: dono, lugar (com as regiões do universo), líder, toda parte; distante só em funções de informação
+- [x] `EN-C01` Classificador dos termos do glossário do cânone em tipos de entidade
+  - classificarTermo: 12 regras, a palavra que aparece primeiro no núcleo da definição vence; 84,4% de acerto em 77 termos rotulados (fontes/en-glossario-rotulado.json)
+- [x] `EN-C02` O universo traz as entidades do cânone com presença coerente
+  - prepararUniverso: poder do protagonista, técnicas do elenco, grupos e organizações das afiliações válidas na época (afiliações com data no lote de One Piece), espécies, termos classificados como distantes, aviso de poder repetido
+- [x] `EN-C03` Variáveis de entidade na linguagem dos blocos, com concordância e plural
+  - letras de entidade com artigo, contração e plural pela linguagem dos blocos; validador aceita só as letras dos papéis
+- [x] `EN-D01` Funções de objetos: descobrir, obter, usar, perder, recuperar, roubo, quebrar, reparar, dar e segredo do objeto
+  - catalogo-entidades.js família 16 (10 funções), nucleos-entidades-1.js, desdobramento em movimentos-entidades.js
+- [x] `EN-D02` Funções de veículos: embarque, navegação, avaria, conserto, abordagem e naufrágio
+  - família 17 (6 funções)
+- [x] `EN-D03` Funções de criaturas e espécies: avistamento, ataque, fuga, domar, criatura aliada, caçada, natureza da espécie, encontro com a espécie e preconceito
+  - família 18 (9 funções)
+- [x] `EN-D04` Funções de grupos e organizações: apresentação, entrada, reunião, conflito interno, saída, rivalidade, ordem, perseguição, recompensa, infiltração, negociação e hierarquia
+  - família 19 (12 funções)
+- [x] `EN-D05` Funções de entidades sobrenaturais: manifestação, pacto, cobrança do pacto, invocação, possessão, selamento, oferenda e profecia
+  - família 20 (8 funções), nucleos-entidades-2.js
+- [x] `EN-D06` Funções de poderes e técnicas: aprender, demonstrar, evoluir, limite e técnica anulada
+  - família 21 (5 funções)
+- [x] `EN-D07` Funções do mundo vivo: tempestade, desastre, festival, evento público, guerra ao longe, promoção, perda do título, recompensa, escassez e comércio
+  - família 22 (10 funções)
+- [x] `EN-D08` Pelo menos 1.000 blocos por função nova
+  - FUNCOES_DE_ENTIDADE.md: a menor das 60 tem mais de 1.000 blocos no meio da sequência com nomes curtos e longos
+- [x] `EN-E01` Relações das famílias novas: afinidade, correlações, tom, vagas, interlúdios e fios novos
+  - relacoes.js: afinidade e tom das famílias 16 a 22, 40 correlações novas, vagas de ação e conflito, interlúdios; fios perda, pacto e recompensa
+- [x] `EN-E02` Planejador com entidades: vinculação, efeitos, apresentação e rastro; sem entidades, o texto é o mesmo
+  - planejador.js: registro, vinculação por letra com presença e condições, efeitos, apresentação no começo e na chegada, um interlúdio de entidade por sequência; sem entidades os hashes são os da v5.100.0 (fontes/en-ab-antes.json)
+- [x] `EN-E03` Verificador e auditoria de entidades: presença e situação
+  - conferirEntidades por bloco (só nomes próprios; nome de entidade vinculada é menção) e auditarEntidades (presença, apresentação, situação, dono, citação)
+- [x] `EN-F01` API, linha de comando, painel do site e documento de funções atualizado
+  - index-mn.js; --entidades na linha de comando; editor de entidades no painel procedural; seções 16 a 22 no documento de funções (cópia em fontes/doc-funcoes-familias-16-22.md); testar-site com 3 IDÊNTICA
+- [x] `EN-G01` Teste em massa com entidades da ficha e do cânone
+  - RELATORIO_FINAL_EN.md: 300 histórias com entidades e 60 de One Piece, nenhum erro nem violação
+- [x] `EN-G02` Cobertura: todas as funções novas aparecem
+  - 400 sementes: as 60 funções novas aparecem
+- [x] `EN-G03` A/B e qualidade com e sem entidades
+  - COMPARACAO_ENTIDADES.md (réguas com e sem entidades); sem entidades o texto é o da v5.100.0
+- [x] `EN-G04` Manual, relatório final e pilotos inalterados
+  - manual e relatório pelos dados; pilotos com os mesmos hashes; 25 de 25 tarefas
 
 ## Conclusões com evidência, por data
 
@@ -44682,6 +45696,31 @@ Um requisito está satisfeito quando todas as tarefas que o cobrem estão conclu
 - [x] `BP-G02` — teste: `tests/bp/verificacao.test.js › BP-G02 em 400 sementes com todos os gêneros e com e sem fanfic, cada uma das 226 funções aparece pelo menos uma vez`
 - [x] `BP-G03` — teste: `tests/bp/verificacao.test.js › BP-G03 relatório com as réguas de qualidade e o reuso entre histórias dos três escritores, dito o que melhora e o que piora`
 - [x] `BP-G04` — teste: `tests/bp/verificacao.test.js › BP-G04 os textos de controle do piloto e do escritor anterior continuam iguais, o manual e o relatório saem dos dados e as tarefas do programa estão concluídas`
+- [x] `EN-A01` — teste: `tests/en/analise.test.js › EN-A01 o documento mede a matriz de tipos × capacidades no ponto de partida (só personagens, lugares e um objeto na ficha; organização só como palavra) e liga cada lacuna a uma tarefa`
+- [x] `EN-A02` — teste: `tests/en/analise.test.js › EN-A02 os 13 tipos têm papel (letra da variável), regra de presença e situações possíveis, e o validador recusa tipo desconhecido`
+- [x] `EN-B01` — teste: `tests/en/registro.test.js › EN-B01 a ficha aceita entidades de todos os tipos, com gênero e plural deduzidos quando faltam, e recusa entidade sem nome, de tipo desconhecido ou com dono que não existe`
+- [x] `EN-B02` — teste: `tests/en/registro.test.js › EN-B02 lerEntidadesTexto lê "tipo: nome @ lugar (dono)" com acentos e sinônimos dos tipos, e aponta a linha que não entendeu`
+- [x] `EN-B03` — teste: `tests/en/registro.test.js › EN-B03 os efeitos obter, perder, roubar, dar, quebrar, reparar, domar, embarcar, afiliar, sair, manifestar, selar, pacto, aprender, titular, ganhar e gastar mudam o estado sem tocar no recebido, e as condições leem o estado`
+- [x] `EN-B04` — teste: `tests/en/registro.test.js › EN-B04 um objeto com dono só está onde o dono está, uma criatura domada acompanha o foco, uma organização sem sede está em toda parte e um grupo está onde o líder está`
+- [x] `EN-C01` — teste: `tests/en/canone.test.js › EN-C01 os termos do glossário das 147 franquias são classificados por regras escritas (navio → veículo, agência → organização, técnica → técnica...) com taxa medida, e One Piece tem pelo menos um veículo, um objeto, uma técnica e uma organização`
+- [x] `EN-C02` — teste: `tests/en/canone.test.js › EN-C02 prepararUniverso devolve organizações (com sede e líderes), espécies do elenco, técnicas dos personagens do elenco, o poder do protagonista e os termos classificados, cada um com regra de presença`
+- [x] `EN-C03` — teste: `tests/en/canone.test.js › EN-C03 as letras X, V, K, Q, G, R, N, T, E, Y e M resolvem com artigo, contração e plural ("os Piratas", "da Marinha"), e o validador aceita só as letras dos papéis da função`
+- [x] `EN-D01` — teste: `tests/en/funcoes.test.js › EN-D01 as 10 funções da família estão no catálogo com papéis, efeitos e condições, cada uma com pelo menos 3 núcleos, e a família tem desdobramento próprio`
+- [x] `EN-D02` — teste: `tests/en/funcoes.test.js › EN-D02 as 6 funções da família estão no catálogo com papéis, efeitos e condições, cada uma com pelo menos 3 núcleos, e a família tem desdobramento próprio`
+- [x] `EN-D03` — teste: `tests/en/funcoes.test.js › EN-D03 as 9 funções da família estão no catálogo com papéis, efeitos e condições, cada uma com pelo menos 3 núcleos, e a família tem desdobramento próprio`
+- [x] `EN-D04` — teste: `tests/en/funcoes.test.js › EN-D04 as 12 funções da família estão no catálogo com papéis, efeitos e condições, cada uma com pelo menos 3 núcleos, e a família tem desdobramento próprio`
+- [x] `EN-D05` — teste: `tests/en/funcoes.test.js › EN-D05 as 8 funções da família estão no catálogo com papéis, efeitos e condições, cada uma com pelo menos 3 núcleos, e a família tem desdobramento próprio`
+- [x] `EN-D06` — teste: `tests/en/funcoes.test.js › EN-D06 as 5 funções da família estão no catálogo com papéis, efeitos e condições, cada uma com pelo menos 3 núcleos, e a família tem desdobramento próprio`
+- [x] `EN-D07` — teste: `tests/en/funcoes.test.js › EN-D07 as 10 funções da família estão no catálogo com papéis, efeitos e condições, cada uma com pelo menos 3 núcleos, e a família tem desdobramento próprio`
+- [x] `EN-D08` — teste: `tests/en/funcoes.test.js › EN-D08 as 60 funções novas têm, cada uma, pelo menos 1.000 combinações distintas de 70 a 150 palavras com os elencos e entidades de medida`
+- [x] `EN-E01` — teste: `tests/en/planejador.test.js › EN-E01 toda função nova tem entrada e saída no grafo, as de conflito entram nas vagas de ação e conflito, e os fios perda, pacto e recompensa têm pagamento`
+- [x] `EN-E02` — teste: `tests/en/planejador.test.js › EN-E02 escreverProcedural com entidades vincula cada letra a uma entidade presente, aplica os efeitos, apresenta as entidades e registra no rastro; sem entidades, os hashes são os de antes`
+- [x] `EN-E03` — teste: `tests/en/planejador.test.js › EN-E03 nenhum bloco usa objeto perdido ou quebrado como se estivesse inteiro, criatura domada não ataca, entidade selada não age e nenhuma entidade aparece longe de onde está`
+- [x] `EN-F01` — teste: `tests/en/integracao.test.js › EN-F01 o motor exporta o registro e as funções novas, a linha de comando aceita --entidades, o site tem o editor de entidades, o documento de funções ganha as famílias novas e o teste do site continua idêntico`
+- [x] `EN-G01` — teste: `tests/en/verificacao.test.js › EN-G01 em 300 histórias com entidades de todos os tipos (ficha e One Piece) nenhum erro, nenhum bloco fora da faixa, nenhuma variável crua e nenhuma violação de entidade`
+- [x] `EN-G02` — teste: `tests/en/verificacao.test.js › EN-G02 em 400 sementes com entidades, cada uma das 60 funções novas aparece pelo menos uma vez`
+- [x] `EN-G03` — teste: `tests/en/verificacao.test.js › EN-G03 sem entidades o texto do procedural é o mesmo da versão anterior, e o relatório compara as réguas com e sem entidades nas mesmas sementes`
+- [x] `EN-G04` — teste: `tests/en/verificacao.test.js › EN-G04 manual e relatório final saem dos dados, os pilotos e o escritor anterior continuam com os mesmos hashes, e as 25 tarefas estão concluídas`
 - [x] `UC-A01` — teste: `tests/uc/analise.test.js › UC-A01 o documento lista cada recurso usado, cada lacuna de dados medida (lugares sem mar, personagens sem lugar, eventos sem lugar) e a tarefa que a resolve`
 - [x] `UC-B01` — teste: `tests/uc/dados.test.js › UC-B01 toda ilha usada pela história tem mar (dentro de East Blue, Paraíso ou Novo Mundo), os quatro mares e a Grand Line existem, e toda afirmação tem fonte`
 - [x] `UC-B02` — teste: `tests/uc/dados.test.js › UC-B02 cada ilha do atlas alcança a seguinte do caminho canônico, os quatro mares só se ligam à Grand Line pela Reverse Mountain, e o validador recusa liga para lugar inexistente`

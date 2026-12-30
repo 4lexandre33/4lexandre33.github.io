@@ -17,9 +17,11 @@ export function compactar(F) {
     cosmologia: { eras: (F.cosmologia?.eras || []).map((e) => so(e, ['id', 'nome', 'ancora', 'ordem'])) },
     arcos: { arcos: (F.arcos?.arcos || []).map((a) => so(a, ['id', 'nome', 'ordem'])) },
     eventos: { eventos: (F.eventos?.eventos || []).map((e) => so(e, ['id', 'titulo', 'ordem', 'era', 'arco', 'lugar', 'participantes', 'causas', 'muda', 'cont'])) },
-    personagens: { personagens: (F.personagens?.personagens || []).filter((p) => naHistoria.has(p.id)).map((p) => so(p, ['id', 'nome', 'papel', 'genero', 'origem', 'estreia'])) },
+    personagens: { personagens: (F.personagens?.personagens || []).filter((p) => naHistoria.has(p.id)).map((p) => ({ ...so(p, ['id', 'nome', 'papel', 'genero', 'origem', 'estreia', 'especie']), ...(p.afiliacoes?.length ? { afiliacoes: p.afiliacoes.map((a) => so(a, ['org', 'desde', 'ate'])) } : {}), ...(p.poderes?.length ? { poderes: p.poderes.slice(0, 1).map((x) => so(x, ['nome', 'desde'])) } : {}) })) },
     lugares: { lugares: (F.lugares?.lugares || []).map((l) => so(l, ['id', 'nome', 'dentro', 'tipo', 'liga'])) },
-    organizacoes: { organizacoes: (F.organizacoes?.organizacoes || []).map((o) => so(o, ['id', 'nome'])) },
+    organizacoes: { organizacoes: (F.organizacoes?.organizacoes || []).map((o) => so(o, ['id', 'nome', 'lideres', 'sede'])) },
+    especies: { especies: (F.especies?.especies || []).slice(0, 40).map((e) => so(e, ['id', 'nome'])) },
+    glossario: { termos: (F.glossario?.termos || []).map((t) => so(t, ['id', 'termo', 'def'])) }, /* EN-C02: entidades do cânone */
     sistemas: { sistemas: (F.sistemas?.sistemas || []).map((s) => so(s, ['id', 'nome', 'regras', 'limites'])) },
     regras: { regras: (F.regras?.regras || []).map((r) => so(r, ['id', 'resposta'])) },
     entradas: { entradas: (F.entradas?.entradas || []).map((e) => so(e, ['id', 'nome', 'modos', 'quando', 'corpo'])) },

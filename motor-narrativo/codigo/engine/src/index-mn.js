@@ -106,3 +106,7 @@ export { NUCLEOS_UNIVERSO } from './procedural/nucleos-universo.js';
 export { VALORES_UNIVERSO } from './procedural/escalas.js';
 export { preencherMovimento } from './procedural/montagem.js';
 export { UNIVERSOS_PROCEDURAIS } from './dados/universos-procedurais.js';
+// programa EN (v5.101): entidades narrativas no motor procedural
+export { TIPOS_ENTIDADE, LETRAS_ENTIDADE, tipoDe as tipoDeEntidade, registrarEntidades, lerEntidadesTexto, entidadePresente, condicaoEntidade, aplicarEfeitosEntidade, classificarTermo, REGRAS_CLASSIFICADOR, auditarEntidades, PROIBICOES_DE_SITUACAO } from './procedural/entidades-narrativas.js';
+export { CATALOGO_ENTIDADES, FAMILIAS_ENTIDADES, FIOS_ENTIDADES, APRESENTACAO_DO_TIPO } from './procedural/catalogo-entidades.js';
+export { CATALOGO_TOTAL as CATALOGO_PROCEDURAL_TOTAL, FAMILIAS_TODAS as FAMILIAS_PROCEDURAIS_TODAS } from './procedural/catalogo.js';

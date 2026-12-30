@@ -1,9 +1,9 @@
 {
- "gerado": "2026-12-30T17:58:07.071Z",
+ "gerado": "2026-12-30T20:24:54.044Z",
  "totais": {
-  "modulos": 313,
-  "linhas": 38205,
-  "kb": 3799,
+  "modulos": 318,
+  "linhas": 39081,
+  "kb": 3908,
   "obraKB": 10.3,
   "naGeracao": 111,
   "foraDaGeracao": [
@@ -161,10 +161,13 @@
    "preprocessar.js",
    "previa-impacto.js",
    "previsao-transmigrado.js",
+   "procedural/catalogo-entidades.js",
    "procedural/catalogo.js",
+   "procedural/entidades-narrativas.js",
    "procedural/escalas.js",
    "procedural/memoria.js",
    "procedural/montagem.js",
+   "procedural/movimentos-entidades.js",
    "procedural/movimentos.js",
    "procedural/nucleos-1.js",
    "procedural/nucleos-2.js",
@@ -172,6 +175,8 @@
    "procedural/nucleos-4.js",
    "procedural/nucleos-5.js",
    "procedural/nucleos-6.js",
+   "procedural/nucleos-entidades-1.js",
+   "procedural/nucleos-entidades-2.js",
    "procedural/nucleos-universo.js",
    "procedural/nucleos.js",
    "procedural/planejador.js",
@@ -1775,7 +1780,7 @@
   },
   "dados/universo-bleach.js": {
    "linhas": 3,
-   "kb": 24.6,
+   "kb": 31.8,
    "exportacoes": 1,
    "imports": [],
    "importadoPor": [
@@ -1788,7 +1793,7 @@
   },
   "dados/universo-jujutsu-kaisen.js": {
    "linhas": 3,
-   "kb": 33,
+   "kb": 41,
    "exportacoes": 1,
    "imports": [],
    "importadoPor": [
@@ -1801,7 +1806,7 @@
   },
   "dados/universo-naruto.js": {
    "linhas": 3,
-   "kb": 33.3,
+   "kb": 42.2,
    "exportacoes": 1,
    "imports": [],
    "importadoPor": [
@@ -1814,7 +1819,7 @@
   },
   "dados/universo-one-piece.js": {
    "linhas": 3,
-   "kb": 37.1,
+   "kb": 45.9,
    "exportacoes": 1,
    "imports": [],
    "importadoPor": [
@@ -2751,8 +2756,8 @@
    "exposto": true
   },
   "index-mn.js": {
-   "linhas": 109,
-   "kb": 10.8,
+   "linhas": 113,
+   "kb": 11.4,
    "exportacoes": 0,
    "imports": [
     "contratos-mn.js",
@@ -2860,7 +2865,10 @@
     "procedural/nucleos-universo.js",
     "procedural/escalas.js",
     "procedural/montagem.js",
-    "dados/universos-procedurais.js"
+    "dados/universos-procedurais.js",
+    "procedural/entidades-narrativas.js",
+    "procedural/catalogo-entidades.js",
+    "procedural/catalogo.js"
    ],
    "importadoPor": [
     "index.js"
@@ -4671,12 +4679,31 @@
    "naGeracao": false,
    "exposto": true
   },
-  "procedural/catalogo.js": {
-   "linhas": 283,
-   "kb": 17,
-   "exportacoes": 5,
+  "procedural/catalogo-entidades.js": {
+   "linhas": 96,
+   "kb": 9.6,
+   "exportacoes": 4,
    "imports": [],
    "importadoPor": [
+    "index-mn.js",
+    "procedural/catalogo.js",
+    "procedural/entidades-narrativas.js",
+    "procedural/planejador.js"
+   ],
+   "responsabilidade": "Motor procedural — EN-D01 a EN-D07: as 60 funções de entidades (famílias 16 a 22), além das 226 do documento.",
+   "mencoesTeste": 0,
+   "naGeracao": false,
+   "exposto": true
+  },
+  "procedural/catalogo.js": {
+   "linhas": 290,
+   "kb": 17.6,
+   "exportacoes": 7,
+   "imports": [
+    "procedural/catalogo-entidades.js"
+   ],
+   "importadoPor": [
+    "index-mn.js",
     "index-mn.js",
     "procedural/montagem.js",
     "procedural/planejador.js",
@@ -4688,9 +4715,27 @@
    "naGeracao": false,
    "exposto": true
   },
+  "procedural/entidades-narrativas.js": {
+   "linhas": 247,
+   "kb": 22.7,
+   "exportacoes": 14,
+   "imports": [
+    "procedural/blocos/estado.js",
+    "procedural/catalogo-entidades.js"
+   ],
+   "importadoPor": [
+    "index-mn.js",
+    "procedural/planejador.js",
+    "procedural/universo.js"
+   ],
+   "responsabilidade": "Motor procedural — programa EN: entidades narrativas além de personagens e lugares.",
+   "mencoesTeste": 0,
+   "naGeracao": false,
+   "exposto": true
+  },
   "procedural/escalas.js": {
    "linhas": 89,
-   "kb": 6.4,
+   "kb": 6.5,
    "exportacoes": 13,
    "imports": [
     "procedural/blocos/esquema.js"
@@ -4722,8 +4767,8 @@
    "exposto": true
   },
   "procedural/montagem.js": {
-   "linhas": 83,
-   "kb": 5.7,
+   "linhas": 85,
+   "kb": 5.8,
    "exportacoes": 8,
    "imports": [
     "procedural/escalas.js",
@@ -4733,6 +4778,7 @@
     "procedural/blocos/variaveis.js",
     "procedural/morfologia.js",
     "procedural/nucleos-universo.js",
+    "procedural/movimentos-entidades.js",
     "procedural/contagem.js",
     "procedural/blocos/esquema.js"
    ],
@@ -4742,6 +4788,19 @@
     "procedural/planejador.js"
    ],
    "responsabilidade": "Motor procedural — BP-B01 e BP-B08: monta um bloco composto e conta quantos blocos distintos cada função tem.",
+   "mencoesTeste": 0,
+   "naGeracao": false,
+   "exposto": true
+  },
+  "procedural/movimentos-entidades.js": {
+   "linhas": 77,
+   "kb": 4.2,
+   "exportacoes": 1,
+   "imports": [],
+   "importadoPor": [
+    "procedural/montagem.js"
+   ],
+   "responsabilidade": "Motor procedural — EN-D01 a EN-D07: desdobramento das famílias 16 a 22 (a camada que focaliza o que o núcleo abriu).",
    "mencoesTeste": 0,
    "naGeracao": false,
    "exposto": true
@@ -4838,6 +4897,32 @@
    "naGeracao": false,
    "exposto": true
   },
+  "procedural/nucleos-entidades-1.js": {
+   "linhas": 200,
+   "kb": 14.6,
+   "exportacoes": 1,
+   "imports": [],
+   "importadoPor": [
+    "procedural/nucleos.js"
+   ],
+   "responsabilidade": "Motor procedural — EN-D01 a EN-D04: núcleos das famílias 16 (objetos), 17 (veículos), 18 (criaturas e espécies) e",
+   "mencoesTeste": 0,
+   "naGeracao": false,
+   "exposto": true
+  },
+  "procedural/nucleos-entidades-2.js": {
+   "linhas": 131,
+   "kb": 9.4,
+   "exportacoes": 1,
+   "imports": [],
+   "importadoPor": [
+    "procedural/nucleos.js"
+   ],
+   "responsabilidade": "Motor procedural — EN-D05 a EN-D07: núcleos das famílias 20 (entidades e o sobrenatural), 21 (poderes e técnicas) e",
+   "mencoesTeste": 0,
+   "naGeracao": false,
+   "exposto": true
+  },
   "procedural/nucleos-universo.js": {
    "linhas": 119,
    "kb": 8.7,
@@ -4853,16 +4938,18 @@
    "exposto": true
   },
   "procedural/nucleos.js": {
-   "linhas": 11,
-   "kb": 0.8,
-   "exportacoes": 2,
+   "linhas": 14,
+   "kb": 1.1,
+   "exportacoes": 3,
    "imports": [
     "procedural/nucleos-1.js",
     "procedural/nucleos-2.js",
     "procedural/nucleos-3.js",
     "procedural/nucleos-4.js",
     "procedural/nucleos-5.js",
-    "procedural/nucleos-6.js"
+    "procedural/nucleos-6.js",
+    "procedural/nucleos-entidades-1.js",
+    "procedural/nucleos-entidades-2.js"
    ],
    "importadoPor": [
     "procedural/montagem.js"
@@ -4873,8 +4960,8 @@
    "exposto": true
   },
   "procedural/planejador.js": {
-   "linhas": 279,
-   "kb": 25.9,
+   "linhas": 349,
+   "kb": 33.5,
    "exportacoes": 1,
    "imports": [
     "procedural/catalogo.js",
@@ -4889,7 +4976,10 @@
     "procedural/contagem.js",
     "procedural/morfologia.js",
     "procedural/universo.js",
-    "procedural/blocos/estado.js"
+    "procedural/blocos/estado.js",
+    "procedural/entidades-narrativas.js",
+    "procedural/catalogo-entidades.js",
+    "procedural/universo.js"
    ],
    "importadoPor": [
     "index-mn.js"
@@ -4900,8 +4990,8 @@
    "exposto": true
   },
   "procedural/relacoes.js": {
-   "linhas": 86,
-   "kb": 7,
+   "linhas": 100,
+   "kb": 10,
    "exportacoes": 9,
    "imports": [
     "procedural/catalogo.js"
@@ -4934,14 +5024,16 @@
    "exposto": true
   },
   "procedural/universo.js": {
-   "linhas": 226,
-   "kb": 20.9,
+   "linhas": 251,
+   "kb": 24,
    "exportacoes": 10,
    "imports": [
-    "procedural/canone-base.js"
+    "procedural/canone-base.js",
+    "procedural/entidades-narrativas.js"
    ],
    "importadoPor": [
     "index-mn.js",
+    "procedural/planejador.js",
     "procedural/planejador.js"
    ],
    "responsabilidade": "Motor procedural — programa UC: o universo de uma franquia da base canônica dentro da história procedural.",

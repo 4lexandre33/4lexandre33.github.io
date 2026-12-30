@@ -2,6 +2,16 @@
 
 O estado autoritativo é `GRAFO_TAREFAS.json` e `REQUISITOS.json`, com dois programas: o legado (especificação mestra v6, 417 tarefas e 206 requisitos, concluído) e o programa MN (motor procedural local, desde 2026-12-24). Os números saem de `tools/desenvolvimento/calcular-progresso.mjs` (campo `porPrograma`); progresso é contado por **requisito satisfeito**, não por tarefa marcada. A reconciliação do legado (o que cada requisito tem de unidade, integração, efeito na geração e pendência) está em `docs/desenvolvimento/mn/RECONCILIACAO_LEGADO.md`.
 
+## Incremento 202 · 2026-12-30 · v5.101.0 · programa EN concluído (25/25): entidades narrativas no motor procedural
+
+- Pedido do dono em 2026-12-30: ver se o motor tem entrada de personagens, lugares, objetos, criaturas, grupos, entidades e organizações, se faltam funções de outras coisas, analisar, adicionar e ajustar. Grafo em docs/desenvolvimento/fontes/Grafo-Entidades-Narrativas.json (tools/procedural/gerar-fonte-grafo-en.mjs), importador tools/desenvolvimento/definicao-en.mjs.
+- Ponto de partida (ANALISE_ENTIDADES.md): ficha com personagens, lugares e um objeto; funções com papéis só de pessoa; organização só como palavra no universo.
+- 13 tipos de entidade (procedural/entidades-narrativas.js): personagem, lugar, objeto, veículo, criatura, espécie, grupo, organização, entidade sobrenatural, técnica, evento, título e recurso, com letra de variável, presença, situações, efeitos e condições. Entrada pela ficha, por texto ("tipo: nome @ lugar (dono) [situação]") e pelo cânone.
+- 60 funções novas em 7 famílias (catalogo-entidades.js, nucleos-entidades-1 e 2, movimentos-entidades.js), cada uma com mais de 1.000 blocos; relações, vagas e três fios novos (perda, pacto, recompensa). O catálogo do documento continua com 226; POR_ID tem 286.
+- Planejador: registro, vinculação por letra, apresentação no começo e na chegada a cada lugar, um interlúdio de entidade por sequência, verificador e auditoria. Sem entidades, o texto é o mesmo da v5.100.0.
+- Universo: poder do protagonista, técnicas do elenco, grupos e organizações das afiliações válidas na época (afiliações do bando de Luffy com data no lote), espécies, termos do glossário classificados (84,4% de acerto em 77 termos rotulados), aviso de poder repetido.
+- Medidas (RELATORIO_FINAL_EN.md): 300 histórias com entidades e 60 em One Piece sem erro nem violação; as 60 funções aparecem em 400 sementes. Réguas: 49,9 com entidades e 57,4 sem; com universo 38,6 e sem 43,8 (era 42,1 antes das entidades).
+
 ## Incremento 201 · 2026-12-30 · v5.100.0 · programa UC concluído (23/23): universo coerente no motor procedural
 
 - Pedido do dono em 2026-12-30: fanfic (reencarnação em One Piece) feita pelo motor procedural com plot, arcos, blocos e variáveis, sem IA externa, só com os recursos da aplicação, e com o máximo de coerência (nada de ilha do North Blue enquanto o personagem está no East Blue). Grafo em docs/desenvolvimento/fontes/Grafo-Universo-Coerente.json (tools/procedural/gerar-fonte-grafo-uc.mjs), importador tools/desenvolvimento/definicao-uc.mjs.

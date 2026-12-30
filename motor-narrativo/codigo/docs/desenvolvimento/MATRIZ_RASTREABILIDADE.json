@@ -12210,9 +12210,15 @@
    "UC-A01"
   ],
   "estados": [
-   "pendente"
+   "concluida"
   ],
-  "evidencias": []
+  "evidencias": [
+   {
+    "tipo": "teste",
+    "ref": "tests/uc/analise.test.js › UC-A01 o documento lista cada recurso usado, cada lacuna de dados medida (lugares sem mar, personagens sem lugar, eventos sem lugar) e a tarefa que a resolve",
+    "data": "2026-12-30"
+   }
+  ]
  },
  {
   "requisito": "REQ-UC-B",
@@ -12224,12 +12230,33 @@
    "UC-B04"
   ],
   "estados": [
-   "pendente",
-   "pendente",
-   "pendente",
-   "pendente"
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida"
   ],
-  "evidencias": []
+  "evidencias": [
+   {
+    "tipo": "teste",
+    "ref": "tests/uc/dados.test.js › UC-B01 toda ilha usada pela história tem mar (dentro de East Blue, Paraíso ou Novo Mundo), os quatro mares e a Grand Line existem, e toda afirmação tem fonte",
+    "data": "2026-12-30"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/uc/dados.test.js › UC-B02 cada ilha do atlas alcança a seguinte do caminho canônico, os quatro mares só se ligam à Grand Line pela Reverse Mountain, e o validador recusa liga para lugar inexistente",
+    "data": "2026-12-30"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/uc/dados.test.js › UC-B03 Zoro, Buggy, Usopp, Sanji, Smoker, Arlong e os irmãos de Luffy têm um evento com lugar que os situa, com fonte",
+    "data": "2026-12-30"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/uc/dados.test.js › UC-B04 o pacote compacto sai do cânone por um gerador, fica abaixo de 60 KB e traz lugares, rotas, eventos, personagens, regras e entradas",
+    "data": "2026-12-30"
+   }
+  ]
  },
  {
   "requisito": "REQ-UC-C",
@@ -12244,15 +12271,51 @@
    "UC-C07"
   ],
   "estados": [
-   "pendente",
-   "pendente",
-   "pendente",
-   "pendente",
-   "pendente",
-   "pendente",
-   "pendente"
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida"
   ],
-  "evidencias": []
+  "evidencias": [
+   {
+    "tipo": "teste",
+    "ref": "tests/uc/universo.test.js › UC-C01 prepararUniverso com a entrada irmao-de-dadan começa na era da infância de Luffy, no Reino de Goa (East Blue), com Ace, Sabo, Dadan e Garp vivos e por perto",
+    "data": "2026-12-30"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/uc/universo.test.js › UC-C02 o itinerário de Vila Moinho até Alabasta passa por Loguetown e pela Reverse Mountain, e não existe caminho que leve do East Blue ao North Blue sem a Reverse Mountain",
+    "data": "2026-12-30"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/uc/universo.test.js › UC-C03 cada personagem do elenco tem lugar no ponto de corte (Crocodile em Alabasta, Arlong em Arlong Park), e o elenco traz quem está no lugar inicial e o antagonista do arco",
+    "data": "2026-12-30"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/uc/universo.test.js › UC-C04 depois da divergência num marco, todo marco que depende dele (pelas causas) fica invalidado e nunca volta como lembrança, notícia ou marco seguinte",
+    "data": "2026-12-30"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/uc/universo.test.js › UC-C05 as notícias só trazem acontecimentos já ocorridos no ponto de corte e em outro lugar, e a lembrança da obra fala só de marcos futuros ainda válidos",
+    "data": "2026-12-30"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/uc/universo.test.js › UC-C06 com uma fruta do diabo na ficha, nenhum bloco mostra o protagonista nadando ou mergulhando, e o poder aparece pelo nome do sistema",
+    "data": "2026-12-30"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/uc/universo.test.js › UC-C07 as variáveis do universo resolvem com dados do cânone e o validador de movimentos as aceita",
+    "data": "2026-12-30"
+   }
+  ]
  },
  {
   "requisito": "REQ-UC-D",
@@ -12266,14 +12329,45 @@
    "UC-D06"
   ],
   "estados": [
-   "pendente",
-   "pendente",
-   "pendente",
-   "pendente",
-   "pendente",
-   "pendente"
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida"
   ],
-  "evidencias": []
+  "evidencias": [
+   {
+    "tipo": "teste",
+    "ref": "tests/uc/planejador.test.js › UC-D01 escreverProcedural com universo usa o elenco e o itinerário do cânone, e sem universo continua lendo só a ficha",
+    "data": "2026-12-30"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/uc/planejador.test.js › UC-D02 cada transição avança um passo do itinerário, e o clímax só acontece depois de chegar ao lugar do antagonista",
+    "data": "2026-12-30"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/uc/planejador.test.js › UC-D03 nenhum personagem age num bloco sem estar no lugar atual ou viajar com o protagonista",
+    "data": "2026-12-30"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/uc/planejador.test.js › UC-D04 as funções de fanfic, poder, viagem, notícia e divergência têm núcleos que citam o mundo, o poder, a organização e o marco, e eles entram com peso maior",
+    "data": "2026-12-30"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/uc/planejador.test.js › UC-D05 um bloco que cita lugar fora do alcance, personagem ausente, regra quebrada ou marco invalidado é recusado e trocado, com o motivo no rastro",
+    "data": "2026-12-30"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/uc/planejador.test.js › UC-D06 nenhum bloco tem \"em o\", \"de o\", \"por o\" ou \"a o\" antes de valor, e a contagem de blocos continua igual à soma dos movimentos",
+    "data": "2026-12-30"
+   }
+  ]
  },
  {
   "requisito": "REQ-UC-E",
@@ -12282,9 +12376,15 @@
    "UC-E01"
   ],
   "estados": [
-   "pendente"
+   "concluida"
   ],
-  "evidencias": []
+  "evidencias": [
+   {
+    "tipo": "teste",
+    "ref": "tests/uc/integracao.test.js › UC-E01 o motor exporta prepararUniverso, a linha de comando lê qualquer franquia, o site escreve One Piece pela entrada escolhida e o teste do site continua idêntico",
+    "data": "2026-12-30"
+   }
+  ]
  },
  {
   "requisito": "REQ-UC-F",
@@ -12296,12 +12396,33 @@
    "UC-F04"
   ],
   "estados": [
-   "pendente",
-   "pendente",
-   "pendente",
-   "pendente"
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida"
   ],
-  "evidencias": []
+  "evidencias": [
+   {
+    "tipo": "teste",
+    "ref": "tests/uc/verificacao.test.js › UC-F01 em 300 sementes com entradas de One Piece: zero lugar fora da rota, zero personagem fora do lugar, zero regra quebrada, zero marco invalidado citado, zero erro",
+    "data": "2026-12-30"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/uc/verificacao.test.js › UC-F02 Naruto e Jujutsu Kaisen escrevem pelo cânone sem erro e sem violação de presença",
+    "data": "2026-12-30"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/uc/verificacao.test.js › UC-F03 o relatório compara as réguas com e sem universo nas mesmas sementes e mostra a diferença; sem universo o texto só muda nas contrações",
+    "data": "2026-12-30"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/uc/verificacao.test.js › UC-F04 manual e relatório final saem dos dados, os pilotos e o escritor anterior continuam com os mesmos hashes, e as 23 tarefas estão concluídas",
+    "data": "2026-12-30"
+   }
+  ]
  },
  {
   "requisito": "REQ-UC-CR-01",
@@ -12313,12 +12434,33 @@
    "UC-E01"
   ],
   "estados": [
-   "pendente",
-   "pendente",
-   "pendente",
-   "pendente"
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida"
   ],
-  "evidencias": []
+  "evidencias": [
+   {
+    "tipo": "teste",
+    "ref": "tests/uc/universo.test.js › UC-C01 prepararUniverso com a entrada irmao-de-dadan começa na era da infância de Luffy, no Reino de Goa (East Blue), com Ace, Sabo, Dadan e Garp vivos e por perto",
+    "data": "2026-12-30"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/uc/planejador.test.js › UC-D01 escreverProcedural com universo usa o elenco e o itinerário do cânone, e sem universo continua lendo só a ficha",
+    "data": "2026-12-30"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/uc/planejador.test.js › UC-D04 as funções de fanfic, poder, viagem, notícia e divergência têm núcleos que citam o mundo, o poder, a organização e o marco, e eles entram com peso maior",
+    "data": "2026-12-30"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/uc/integracao.test.js › UC-E01 o motor exporta prepararUniverso, a linha de comando lê qualquer franquia, o site escreve One Piece pela entrada escolhida e o teste do site continua idêntico",
+    "data": "2026-12-30"
+   }
+  ]
  },
  {
   "requisito": "REQ-UC-CR-02",
@@ -12331,13 +12473,39 @@
    "UC-F01"
   ],
   "estados": [
-   "pendente",
-   "pendente",
-   "pendente",
-   "pendente",
-   "pendente"
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida"
   ],
-  "evidencias": []
+  "evidencias": [
+   {
+    "tipo": "teste",
+    "ref": "tests/uc/dados.test.js › UC-B01 toda ilha usada pela história tem mar (dentro de East Blue, Paraíso ou Novo Mundo), os quatro mares e a Grand Line existem, e toda afirmação tem fonte",
+    "data": "2026-12-30"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/uc/dados.test.js › UC-B02 cada ilha do atlas alcança a seguinte do caminho canônico, os quatro mares só se ligam à Grand Line pela Reverse Mountain, e o validador recusa liga para lugar inexistente",
+    "data": "2026-12-30"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/uc/universo.test.js › UC-C02 o itinerário de Vila Moinho até Alabasta passa por Loguetown e pela Reverse Mountain, e não existe caminho que leve do East Blue ao North Blue sem a Reverse Mountain",
+    "data": "2026-12-30"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/uc/planejador.test.js › UC-D02 cada transição avança um passo do itinerário, e o clímax só acontece depois de chegar ao lugar do antagonista",
+    "data": "2026-12-30"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/uc/verificacao.test.js › UC-F01 em 300 sementes com entradas de One Piece: zero lugar fora da rota, zero personagem fora do lugar, zero regra quebrada, zero marco invalidado citado, zero erro",
+    "data": "2026-12-30"
+   }
+  ]
  },
  {
   "requisito": "REQ-UC-CR-03",
@@ -12352,6 +12520,143 @@
    "UC-D05"
   ],
   "estados": [
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida"
+  ],
+  "evidencias": [
+   {
+    "tipo": "teste",
+    "ref": "tests/uc/dados.test.js › UC-B03 Zoro, Buggy, Usopp, Sanji, Smoker, Arlong e os irmãos de Luffy têm um evento com lugar que os situa, com fonte",
+    "data": "2026-12-30"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/uc/universo.test.js › UC-C03 cada personagem do elenco tem lugar no ponto de corte (Crocodile em Alabasta, Arlong em Arlong Park), e o elenco traz quem está no lugar inicial e o antagonista do arco",
+    "data": "2026-12-30"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/uc/universo.test.js › UC-C04 depois da divergência num marco, todo marco que depende dele (pelas causas) fica invalidado e nunca volta como lembrança, notícia ou marco seguinte",
+    "data": "2026-12-30"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/uc/universo.test.js › UC-C05 as notícias só trazem acontecimentos já ocorridos no ponto de corte e em outro lugar, e a lembrança da obra fala só de marcos futuros ainda válidos",
+    "data": "2026-12-30"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/uc/universo.test.js › UC-C06 com uma fruta do diabo na ficha, nenhum bloco mostra o protagonista nadando ou mergulhando, e o poder aparece pelo nome do sistema",
+    "data": "2026-12-30"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/uc/planejador.test.js › UC-D03 nenhum personagem age num bloco sem estar no lugar atual ou viajar com o protagonista",
+    "data": "2026-12-30"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/uc/planejador.test.js › UC-D05 um bloco que cita lugar fora do alcance, personagem ausente, regra quebrada ou marco invalidado é recusado e trocado, com o motivo no rastro",
+    "data": "2026-12-30"
+   }
+  ]
+ },
+ {
+  "requisito": "REQ-UC-CR-04",
+  "titulo": "Usar todos os recursos da aplicação e analisar como ter o máximo de coerência",
+  "tarefas": [
+   "UC-A01",
+   "UC-F02",
+   "UC-F03"
+  ],
+  "estados": [
+   "concluida",
+   "concluida",
+   "concluida"
+  ],
+  "evidencias": [
+   {
+    "tipo": "teste",
+    "ref": "tests/uc/analise.test.js › UC-A01 o documento lista cada recurso usado, cada lacuna de dados medida (lugares sem mar, personagens sem lugar, eventos sem lugar) e a tarefa que a resolve",
+    "data": "2026-12-30"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/uc/verificacao.test.js › UC-F02 Naruto e Jujutsu Kaisen escrevem pelo cânone sem erro e sem violação de presença",
+    "data": "2026-12-30"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/uc/verificacao.test.js › UC-F03 o relatório compara as réguas com e sem universo nas mesmas sementes e mostra a diferença; sem universo o texto só muda nas contrações",
+    "data": "2026-12-30"
+   }
+  ]
+ },
+ {
+  "requisito": "REQ-EN-A",
+  "titulo": "Análise e tipos de entidade (P0)",
+  "tarefas": [
+   "EN-A01",
+   "EN-A02"
+  ],
+  "estados": [
+   "pendente",
+   "pendente"
+  ],
+  "evidencias": []
+ },
+ {
+  "requisito": "REQ-EN-B",
+  "titulo": "Registro, estado e presença das entidades (P0)",
+  "tarefas": [
+   "EN-B01",
+   "EN-B02",
+   "EN-B03",
+   "EN-B04"
+  ],
+  "estados": [
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente"
+  ],
+  "evidencias": []
+ },
+ {
+  "requisito": "REQ-EN-C",
+  "titulo": "Entidades do cânone e linguagem de variáveis (P0)",
+  "tarefas": [
+   "EN-C01",
+   "EN-C02",
+   "EN-C03"
+  ],
+  "estados": [
+   "pendente",
+   "pendente",
+   "pendente"
+  ],
+  "evidencias": []
+ },
+ {
+  "requisito": "REQ-EN-D",
+  "titulo": "Funções novas por tipo de entidade (P0)",
+  "tarefas": [
+   "EN-D01",
+   "EN-D02",
+   "EN-D03",
+   "EN-D04",
+   "EN-D05",
+   "EN-D06",
+   "EN-D07",
+   "EN-D08"
+  ],
+  "estados": [
+   "pendente",
    "pendente",
    "pendente",
    "pendente",
@@ -12363,14 +12668,124 @@
   "evidencias": []
  },
  {
-  "requisito": "REQ-UC-CR-04",
-  "titulo": "Usar todos os recursos da aplicação e analisar como ter o máximo de coerência",
+  "requisito": "REQ-EN-E",
+  "titulo": "Relações, planejador e verificador (P0)",
   "tarefas": [
-   "UC-A01",
-   "UC-F02",
-   "UC-F03"
+   "EN-E01",
+   "EN-E02",
+   "EN-E03"
   ],
   "estados": [
+   "pendente",
+   "pendente",
+   "pendente"
+  ],
+  "evidencias": []
+ },
+ {
+  "requisito": "REQ-EN-F",
+  "titulo": "Integração na aplicação (P1)",
+  "tarefas": [
+   "EN-F01"
+  ],
+  "estados": [
+   "pendente"
+  ],
+  "evidencias": []
+ },
+ {
+  "requisito": "REQ-EN-G",
+  "titulo": "Verificação e entrega (P0)",
+  "tarefas": [
+   "EN-G01",
+   "EN-G02",
+   "EN-G03",
+   "EN-G04"
+  ],
+  "estados": [
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente"
+  ],
+  "evidencias": []
+ },
+ {
+  "requisito": "REQ-EN-CR-01",
+  "titulo": "Entrada de personagens, lugares, objetos, criaturas, grupos, entidades e organizações (de tudo)",
+  "tarefas": [
+   "EN-A02",
+   "EN-B01",
+   "EN-B02",
+   "EN-C02"
+  ],
+  "estados": [
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente"
+  ],
+  "evidencias": []
+ },
+ {
+  "requisito": "REQ-EN-CR-02",
+  "titulo": "Funções de outras coisas além de personagens e lugares",
+  "tarefas": [
+   "EN-D01",
+   "EN-D02",
+   "EN-D03",
+   "EN-D04",
+   "EN-D05",
+   "EN-D06",
+   "EN-D07",
+   "EN-D08",
+   "EN-G02"
+  ],
+  "estados": [
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente"
+  ],
+  "evidencias": []
+ },
+ {
+  "requisito": "REQ-EN-CR-03",
+  "titulo": "Coerência das entidades na história (estado, presença, situação)",
+  "tarefas": [
+   "EN-B03",
+   "EN-B04",
+   "EN-E02",
+   "EN-E03",
+   "EN-G01"
+  ],
+  "estados": [
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente"
+  ],
+  "evidencias": []
+ },
+ {
+  "requisito": "REQ-EN-CR-04",
+  "titulo": "Verificar, analisar e ajustar, vendo todas as possibilidades",
+  "tarefas": [
+   "EN-A01",
+   "EN-C01",
+   "EN-C03",
+   "EN-E01",
+   "EN-G03"
+  ],
+  "estados": [
+   "pendente",
+   "pendente",
    "pendente",
    "pendente",
    "pendente"

@@ -4,16 +4,16 @@ Gerado por `tools/procedural/relatorios-uc.mjs`. Mesmas 8 sementes, mesmo elenco
 
 | medida | sem universo | com universo |
 |---|---|---|
-| nota geral | 43.8 | 42.1 |
+| nota geral | 43.8 | 38.6 |
 | trechos de 4 palavras repetidos | 3 | 0 |
 | trechos de 3 palavras repetidos | 6 | 0 |
-| variedade de vocabulário | 78 | 77 |
-| tamanho médio das frases | 90 | 91 |
+| variedade de vocabulário | 78 | 76 |
+| tamanho médio das frases | 90 | 90 |
 | variação no tamanho das frases | 0 | 0 |
-| frases começando igual | 61 | 39 |
-| palavras ecoando em frases vizinhas | 92 | 95 |
+| frases começando igual | 61 | 25 |
+| palavras ecoando em frases vizinhas | 92 | 81 |
 | nomes próprios repetidos | 100 | 98 |
-| peso das 10 palavras mais usadas | 57 | 62 |
+| peso das 10 palavras mais usadas | 57 | 57 |
 
 As réguas medem o texto (repetição, variedade, ritmo), não a coerência com o cânone. A coerência é medida à parte, em COERENCIA_UNIVERSO.md.
 

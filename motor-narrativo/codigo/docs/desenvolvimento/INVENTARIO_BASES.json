@@ -322,7 +322,7 @@
   },
   {
    "arquivo": "engine/src/dados/universo-bleach.js",
-   "bytes": 25355,
+   "bytes": 32772,
    "linhas": 2,
    "origem": "gerado de canone/franquias/bleach por tools/procedural/gerar-universos-site.mjs (UC-B04)",
    "licenca": "próprio (fatos de enredo com fonte, escritos com palavras próprias)",
@@ -336,7 +336,7 @@
   },
   {
    "arquivo": "engine/src/dados/universo-jujutsu-kaisen.js",
-   "bytes": 34074,
+   "bytes": 42416,
    "linhas": 2,
    "origem": "gerado de canone/franquias/jujutsu-kaisen por tools/procedural/gerar-universos-site.mjs (UC-B04)",
    "licenca": "próprio (fatos de enredo com fonte, escritos com palavras próprias)",
@@ -350,7 +350,7 @@
   },
   {
    "arquivo": "engine/src/dados/universo-naruto.js",
-   "bytes": 34263,
+   "bytes": 43440,
    "linhas": 2,
    "origem": "gerado de canone/franquias/naruto por tools/procedural/gerar-universos-site.mjs (UC-B04)",
    "licenca": "próprio (fatos de enredo com fonte, escritos com palavras próprias)",
@@ -364,7 +364,7 @@
   },
   {
    "arquivo": "engine/src/dados/universo-one-piece.js",
-   "bytes": 38138,
+   "bytes": 47202,
    "linhas": 2,
    "origem": "gerado de canone/franquias/one-piece por tools/procedural/gerar-universos-site.mjs (UC-B04)",
    "licenca": "próprio (fatos de enredo com fonte, escritos com palavras próprias)",
@@ -472,6 +472,6 @@
    "usadaNoMotor": true
   }
  ],
- "totalBytes": 25092641,
+ "totalBytes": 25126641,
  "problemas": []
 }

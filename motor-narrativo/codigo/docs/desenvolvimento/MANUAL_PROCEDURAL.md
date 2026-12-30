@@ -6,7 +6,7 @@ Gerado por `tools/procedural/relatorios-bp.mjs manual`. Não edite à mão.
 
 1. **Arco**: abertura, apresentações (todos os personagens), chamado ou incidente, objetivo; depois as viradas (primeira virada, ponto médio, falsa vitória ou falsa derrota, tudo perdido, crise, segunda virada, clímax, resolução) sobre a escalada de desfechos do motor anterior. Com viajante entre mundos, entram chegada ou reencarnação e o reconhecimento do cânone.
 2. **Sequência**: cada tentativa tem ação, conflito e desfecho; reação, dilema e decisão (pelo deliberador). A ordem é conferida pelo verificador de cena e sequela.
-3. **Interlúdio**: entre as sequências, funções escolhidas pelo grafo (164 funções; afinidade entre famílias, 62 correlações, gosto do tom), pelos fios abertos e pela memória.
+3. **Interlúdio**: entre as sequências, funções escolhidas pelo grafo (224 funções; afinidade entre famílias, 111 correlações, gosto do tom), pelos fios abertos e pela memória.
 4. **Bloco**: núcleo da função + 3 ou 4 camadas de apoio, escolhidas pela memória. O ambiente entra no começo de cena; o fecho, no fim de uma parte.
 5. **Fios**: preparações abrem fios; os obrigatórios são pagos antes do clímax, pelo personagem que os abriu.
 
@@ -32,6 +32,9 @@ Gerado por `tools/procedural/relatorios-bp.mjs manual`. Não edite à mão.
 | treino | prova, competicao, duelo, luta | não |
 | rivalidade | duelo, competicao, alianca | não |
 | chamado | objetivo, recusa | não |
+| perda | recuperarObjeto | não |
+| pacto | cobrancaDoPacto | não |
+| recompensa | perseguicaoDaOrganizacao, negociacaoComOrganizacao | não |
 
 ## Memória e modos
 

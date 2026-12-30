@@ -12,6 +12,7 @@
  * Recebe a franquia já carregada (objeto com os módulos do cânone): nada aqui lê arquivo. Tudo é puro.
  */
 import { listaDe, estadoNoPonto, eventosDaContinuidade } from '../canone-base.js';
+import { classificarTermo } from './entidades-narrativas.js';
 
 const INFORMATIVAS = new Set(['noticia', 'boato', 'carta', 'documento', 'memoria', 'conhecimentoDoFuturo', 'reconhecimentoDoCanone', 'lore', 'flashback', 'prenuncio', 'hierarquia', 'rota', 'pontoDeDivergencia', 'eventoAlterado', 'cenaCanonica', 'regraDoMundo', 'sistemaDePoder', 'testemunho']);
 export const FUNCOES_INFORMATIVAS = Object.freeze([...INFORMATIVAS]);
@@ -136,7 +137,31 @@ export function prepararUniverso(F, opcoes = {}) {
   const comArt = (n) => (!n ? null : /^(o|a|os|as) /i.test(n) ? n : `${/^(piratas|sete|quatro|tr[eê]s)\b/i.test(n) ? 'os' : /a$|^(marinha|guarda|ordem|escola|fam[ií]lia|liga|igreja|sociedade|organiza)/i.test(n.split(' ')[0]) ? 'a' : 'o'} ${n}`);
   const eras = F.cosmologia?.eras || []; const era = eras.find((e) => e.id === estado.era);
   const mundo = F.franquia.nome || F.franquia.titulo || F.franquia.id;
+  /* EN-C02: entidades do cânone, cada uma com a regra de presença do seu tipo */
+  const nomesElenco = new Map(elenco.filter((p) => p.canon).map((p) => [p.canon, p.nome]));
+  const entidades = []; const nomeUsado = new Set(elenco.map((p) => p.nome));
+  const add = (e) => { if (!e.nome || nomeUsado.has(e.nome) || entidades.length >= (opcoes.maxEntidades ?? 14)) return; nomeUsado.add(e.nome); entidades.push({ origem: 'canone', ...e }); };
+  if (poder) add({ tipo: 'tecnica', nome: poder.replace(/^(a|o|as|os) /i, ''), dono: nomeProt });
+  for (const p of elenco.filter((x) => x.canon)) for (const po of (pers.get(p.canon)?.poderes || []).slice(0, 1)) { const nomePoder = String(po.nome || po).replace(/\s*\([^)]*\)/g, '').trim(); if (nomePoder && nomePoder.length < 40) add({ tipo: 'tecnica', nome: nomePoder, dono: p.nome }); }
+  /* afiliações válidas na época do corte (estadoNoPonto filtra por desde/até); antes da obra, o grupo do protagonista da obra ainda não existe */
+  const antesDaObra = (F.cosmologia?.eras || []).find((x) => x.id === estado.era)?.ancora === 'antes-da-obra';
+  const relevantesOrg = new Set(elenco.filter((p) => p.canon).flatMap((p) => estado.personagens[p.canon]?.afiliacoes || []));
+  for (const o of orgs.filter((x) => relevantesOrg.has(x.id) || x === org).slice(0, 5)) {
+    const lider = (o.lideres || []).map((l) => nomesElenco.get(l)).find(Boolean);
+    const ehGrupo = /^(piratas|bando|tripula|time|equipe|fam[ií]lia|cl[ãa]|grupo|irmandade|grande frota|frota|quatro|sete|cinco|tr[eê]s)\b/i.test(o.nome);
+    const doProtagonistaDaObra = (o.lideres || []).some((l) => /protagonista/i.test(pers.get(l)?.papel || ''));
+    if (ehGrupo && antesDaObra && doProtagonistaDaObra) continue;
+    const lideres = (o.lideres || []).map((l) => nomeCurto(pers.get(l)?.nome || l)); const sede = o.sede ? (atlas.por.get(o.sede)?.nome || o.sede) : null;
+    if (ehGrupo) add({ tipo: 'grupo', nome: o.nome, lideres, ...(lider ? { lider } : { distante: true }) }); else add({ tipo: 'organizacao', nome: o.nome, lideres, sede });
+  }
+  const especiesElenco = new Set(elenco.filter((p) => p.canon).map((p) => pers.get(p.canon)?.especie).filter((x) => x && !/^humano/.test(x)));
+  for (const e of listaDe(F, 'especies').filter((x) => especiesElenco.has(x.id)).slice(0, 2)) add({ tipo: 'especie', nome: e.nome });
+  for (const t of listaDe(F, 'glossario')) { const tipo = classificarTermo(t); if (['objeto', 'veiculo', 'criatura', 'entidade', 'evento', 'titulo'].includes(tipo)) add({ tipo, nome: t.termo, distante: true, descricao: t.def }); }
+  /* EN-C02: aviso quando o poder do protagonista já pertence a alguém do elenco (o cânone pode proibir: "uma fruta por pessoa") */
+  const raiz = (x) => String(x || '').toLowerCase().replace(/^(a|o) /, '').split(/\s+/).slice(0, 2).join(' ');
+  const avisos = []; if (poder) for (const e of entidades.filter((x) => x.tipo === 'tecnica' && x.dono !== nomeProt)) if (raiz(e.nome) === raiz(poder)) avisos.push(`o poder "${poder}" já é de ${e.dono} no cânone${/uma (fruta|técnica|poder) por pessoa/i.test(textoRegras) ? ' (o cânone diz: uma por pessoa)' : ''}`);
   return Object.freeze({
+    entidades, avisos,
     formato: 'universo-procedural/1', franquia: F.franquia.id, mundo, modo, entrada: entrada?.id || null, apos, ordemCorte, era: era ? era.nome : estado.era,
     inicio, destino: destinoReal, caminho, itinerario, rotasImplicitas: !atlas.temRotas, arco: arcoAlvo ? { id: arcoAlvo.id, nome: arcoAlvo.nome } : null, antagonista,
     elenco, local: Object.fromEntries(elenco.filter((p) => p.canon).map((p) => [p.canon, p.lugar])),

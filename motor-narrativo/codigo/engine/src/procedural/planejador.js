@@ -20,6 +20,10 @@ import { contarPalavrasCorpo } from '../contagem.js';
 import { artigo, contrairPrep } from '../morfologia.js';
 import { valoresDoUniverso, conferirBloco, invalidarMarcos, lugarDoItinerario } from './universo.js';
 import { fatoVinculado } from '../blocos/estado.js';
+import { registrarEntidades, entidadePresente, condicaoEntidade, aplicarEfeitosEntidade, ctxEntidade, LETRAS_ENTIDADE } from './entidades-narrativas.js';
+import { APRESENTACAO_DO_TIPO, CATALOGO_ENTIDADES } from './catalogo-entidades.js';
+const FUNCOES_DE_ENTIDADE = CATALOGO_ENTIDADES.map((f) => f.id);
+import { FUNCOES_INFORMATIVAS } from './universo.js';
 
 const rndDe = (semente) => { let h = 0x811c9dc5; for (const ch of String(semente)) { h ^= ch.charCodeAt(0); h = Math.imul(h, 0x01000193) >>> 0; } let a = h || 1; return () => { a = (Math.imul(a ^ (a >>> 15), 0x2c1b3c6d) + 0x6d2b79f5) >>> 0; a ^= a >>> 12; return (a >>> 0) / 4294967296; }; };
 const lim = (n, a, b) => Math.max(a, Math.min(b, n));
@@ -58,6 +62,13 @@ export function escreverProcedural(ficha0 = {}, opcoes = {}) {
   const proximoLugar = U ? (S) => Math.min(ultimo, S.lugar + 1) : proximoLugarCircular; /* UC-D02: a rota não volta ao começo */
   const infoDe = new Map(); if (U) for (const id of E.ordem) infoDe.set(id, U.elenco.find((p) => p.nome === E.pessoas[id].nome));
   let invalidos = []; let marcoAtual = null; const recusasUniverso = [];
+  /* EN-E02: entidades (objetos, veículos, criaturas, espécies, grupos, organizações, entidades, técnicas, eventos, títulos, recursos) */
+  const listaEnt = [...(opcoes.entidades || ficha0.entidades || []), ...(U?.entidades || [])];
+  const reg = registrarEntidades(listaEnt, { pessoas: E.ordem.map((id) => E.pessoas[id].nome), lugares: U ? [] : E.lugares.map((l) => l.nome) });
+  if (reg.erros.length) return { erro: 'entidades: ' + reg.erros.join('; '), texto: '', blocos: [] };
+  let ENT = Object.freeze(Object.fromEntries(reg.entidades.map((e) => [e.id, e]))); const comEntidades = reg.entidades.length > 0;
+  let apresentando = false; const semBloco = []; const usosEntidade = {}; const nomeDe = (id) => E.pessoas[id]?.nome || null;
+  const INFORMATIVA = new Set(FUNCOES_INFORMATIVAS);
   const tom = tomDe(ficha.tom || opcoes.tom); const fanfic = U ? (opcoes.fanfic && typeof opcoes.fanfic === 'object' ? opcoes.fanfic : true) : (opcoes.fanfic ?? ficha.fanfic ?? false); const viajante = !!fanfic;
   const temperatura = opcoes.modo === 'deterministico' ? 0 : Number.isFinite(opcoes.temperatura) ? Math.max(0, opcoes.temperatura) : 1;
   const semente = String(ficha.semente ?? '1'); const rnd = rndDe('procedural|' + semente);
@@ -78,9 +89,16 @@ export function escreverProcedural(ficha0 = {}, opcoes = {}) {
     return !!info.lugar && cadeiaLugar(lugarId()).includes(info.lugar);
   };
   const presentesNomes = () => E.ordem.filter((id) => E.pessoas[id].vivo && presente(id)).map((id) => E.pessoas[id].nome);
+  const ctxPresenca = () => { const aqui = E.lugares[E.lugar]?.nome; const cad = U ? cadeiaLugar(lugarId()).map((id) => U.lugares[id]?.nome).filter(Boolean) : [aqui]; return { lugar: aqui, cadeia: cad, presentes: presentesNomes(), foco: E.pessoas[E.protagonista].nome }; };
+  const entPresente = (id) => entidadePresente(ENT[id], ctxPresenca());
+  /* condição de entidade com só parte das letras vinculadas: as que citam letras ainda livres ficam para depois */
+  const letrasDe = (c) => { const v = Object.values(c)[0]; return (Array.isArray(v) ? v : [v]).filter((x) => typeof x === 'string' && /^[A-Z]$/.test(x)); };
+  const condEntParcial = (cs, v) => (cs || []).every((c) => !letrasDe(c).every((l) => v[l]) || condicaoEntidade(c, ENT, v, nomeDe));
   function vincular(f, forcar = {}) {
+    if (f.entidades && !comEntidades) return null; /* EN: sem entidades na história, as funções de entidade não entram */
     const v = { A: E.protagonista }; const usados = new Set([E.protagonista]);
     for (const papel of f.papeis.split('')) {
+      if (LETRAS_ENTIDADE[papel]) continue; /* entidades depois das pessoas */
       if (papel === 'P') { v.P = forcar.P || E.protagonista; if (!presente(v.P)) return null; continue; }
       let l = vivos().filter((id) => !usados.has(id) && apresentado(id) && presente(id));
       if (papel === 'B') l = l.filter((id) => E.pessoas[id].papel === 'antagonista');
@@ -91,11 +109,20 @@ export function escreverProcedural(ficha0 = {}, opcoes = {}) {
       const id = papel === 'O' && !forcar.O && l.length > 1 ? l[escolherPonderado(l.map((x) => 1 / (1 + (mem.historico.filter((h) => h.O === x).length))), rnd, temperatura)] : l[0];
       v[papel] = id; usados.add(id);
     }
-    return condicoesValem(f.condicoes, E, v) ? v : null;
+    for (const papel of f.papeis.split('').filter((x) => LETRAS_ENTIDADE[x])) {
+      const tipo = LETRAS_ENTIDADE[papel];
+      let l = Object.values(ENT).filter((e) => e.tipo === tipo && entPresente(e.id) && (e.conhecida || f.apresenta === papel)).map((e) => e.id);
+      if (forcar[papel]) l = l.filter((id) => id === forcar[papel]);
+      l = l.filter((id) => condEntParcial(f.condEnt, { ...v, [papel]: id }));
+      if (!l.length) return null;
+      v[papel] = l.length > 1 ? l[escolherPonderado(l.map((id) => 1 / (1 + (usosEntidade[id] || 0))), rnd, temperatura)] : l[0];
+    }
+    return condicoesValem(f.condicoes, E, v) && condEntParcial(f.condEnt, v) ? v : null;
   }
   function ctxDe(v) {
-    const papeis = {}; for (const [p, id] of Object.entries(v)) papeis[p] = pessoaCtx(E.pessoas[id]);
+    const papeis = {}; for (const [p, id] of Object.entries(v)) if (!LETRAS_ENTIDADE[p]) papeis[p] = pessoaCtx(E.pessoas[id]);
     papeis.L = nomeCtx(E.lugares[E.lugar]); papeis.L2 = nomeCtx(E.lugares[proximoLugar(E)]); papeis.X = nomeCtx(E.objeto, 'objeto');
+    for (const [p, id] of Object.entries(v)) if (LETRAS_ENTIDADE[p]) papeis[p] = ctxEntidade(ENT[id]); /* EN-C03 */
     const valores = valoresDe(E, tom, fanfic, presente);
     if (U) { /* UC-C05 e UC-C07 */
       const ant = E.antagonista ? E.pessoas[E.antagonista] : null; const vu = valoresDoUniverso(U, { lugarIdx: E.lugar, invalidos, antagonistaNome: ant?.nome, variante: blocos.length });
@@ -104,7 +131,7 @@ export function escreverProcedural(ficha0 = {}, opcoes = {}) {
     }
     return { papeis, valores };
   }
-  function emitir(id, { forcar = {}, vaga = 'interlúdio', motivo = '' } = {}) {
+  function emitir(id, { forcar = {}, vaga = 'interlúdio', motivo = '', tolerante = false } = {}) {
     const f = POR_ID[id]; if (!f) { erros.push(`função desconhecida: ${id}`); return null; }
     if (f.vezes != null && (mem.usosFuncao[id] || 0) >= f.vezes) return null;
     if (f.fanfic && !viajante) return null;
@@ -135,19 +162,28 @@ export function escreverProcedural(ficha0 = {}, opcoes = {}) {
         if (mem.usosMovimento[esc[camada].id]) (esc.repetidos = esc.repetidos || []).push({ id: esc[camada].id, forcado: !temNovo });
       }
       let b; try { b = montarBloco(id, esc, ctx); } catch (e) { erros.push(`${id}: ${e.message}`); return null; }
+      if (b.cabe && comEntidades) { /* EN-E03: entidade citada tem de estar vinculada ou presente (menção por valor não conta) */
+        const motivos = conferirEntidades(id, f, b.texto, v, [...mencoesDe(ctx), ...nomesVinculados(v)]);
+        if (motivos.length) { recusas.push(...motivos); b.movimentos.forEach((m) => tentados.add(m)); continue; }
+      }
       if (b.cabe && U) { /* UC-D05: verificador de coerência */
-        const motivos = conferirBloco(U, { funcao: id, texto: b.texto, lugarIdx: E.lugar, presentes: presentesNomes(), invalidos, protagonistaTemPoder: !!U.poder, mencoes: mencoesDe(ctx) });
+        const motivos = conferirBloco(U, { funcao: id, texto: b.texto, lugarIdx: E.lugar, presentes: presentesNomes(), invalidos, protagonistaTemPoder: !!U.poder, mencoes: [...mencoesDe(ctx), ...nomesVinculados(v)] });
         if (motivos.length) { recusas.push(...motivos); b.movimentos.forEach((m) => tentados.add(m)); continue; }
       }
       if (b.cabe) bloco = { ...b, repetidos: esc.repetidos || [] }; else b.movimentos.forEach((m) => tentados.add(m));
     }
-    if (!bloco) { if (recusas.length) { recusasUniverso.push({ funcao: id, motivos: recusas }); return null; } erros.push(`${id}: nenhuma combinação coube na faixa`); return null; }
+    if (!bloco) { if (recusas.length) { recusasUniverso.push({ funcao: id, motivos: recusas }); return null; } if (tolerante) { semBloco.push(id); return null; } erros.push(`${id}: nenhuma combinação coube na faixa`); return null; }
     if (recusas.length) recusasUniverso.push({ funcao: id, motivos: recusas });
     const lugarAntes = lugarId(); const presentesAntes = U ? presentesNomes() : null; const marcoDoBloco = marcoAtual;
     if (U && ['pontoDeDivergencia', 'eventoAlterado', 'conserto'].includes(id) && marcoDoBloco) invalidos = invalidarMarcos(U, marcoDoBloco, invalidos); /* UC-C04 */
     const condicoes = f.condicoes.map((c) => ({ condicao: JSON.stringify(c), valor: avaliarCondicao(c, E, v) }));
+    const entAntes = Object.fromEntries(Object.entries(v).filter(([p]) => LETRAS_ENTIDADE[p]).map(([p, eid]) => [p, { id: eid, nome: ENT[eid].nome, tipo: ENT[eid].tipo, situacao: ENT[eid].situacao, dono: ENT[eid].dono, conhecida: ENT[eid].conhecida, presente: entPresente(eid) }]));
+    const lugarNomeAntes = E.lugares[E.lugar]?.nome; const entPresentesAntes = comEntidades ? Object.values(ENT).filter((e) => entPresente(e.id)).map((e) => e.nome) : null;
     const ef = [...f.efeitos]; if (f.emocao !== 'neutra') ef.push({ emocao: ['A', f.emocao] });
-    const { estado, mudancas } = aplicarEfeitos(E, ef, v, { lugarDe: proximoLugar });
+    const vPessoas = Object.fromEntries(Object.entries(v).filter(([p]) => !LETRAS_ENTIDADE[p]));
+    const { estado, mudancas } = aplicarEfeitos(E, ef, vPessoas, { lugarDe: proximoLugar });
+    let mudEnt = []; if (f.efEnt?.length) { const r2 = aplicarEfeitosEntidade(ENT, f.efEnt, v, nomeDe, { lugar: lugarNomeAntes }); ENT = r2.entidades; mudEnt = r2.mudancas; }
+    for (const p of Object.keys(entAntes)) usosEntidade[v[p]] = (usosEntidade[v[p]] || 0) + 1;
     E = Object.freeze({ ...estado, tensao: Math.max(0, estado.tensao + f.tensao), usadas: [...estado.usadas, id] });
     const fechou = [];
     for (const tipo of f.fecha) { const i = mem.fios.findIndex((x) => x.tipo === tipo); if (i >= 0) { fechou.push(mem.fios[i]); fiosFechados.push({ ...mem.fios[i], por: id, ordem: blocos.length + 1 }); mem.fios.splice(i, 1); } }
@@ -159,17 +195,39 @@ export function escreverProcedural(ficha0 = {}, opcoes = {}) {
     mem.historico.push({ id, O: v.O });
     const ent = {
       ordem: blocos.length + 1, funcao: id, familia: f.familia, nomeFamilia: f.nomeFamilia, escala: vaga === 'arco' ? 'arco' : vaga === 'interlúdio' ? 'bloco' : 'sequencia', vaga, motivo,
-      papeis: Object.fromEntries(Object.entries(v).map(([p, x]) => [p, E.pessoas[x].nome])), vinc: v, molde: bloco.molde, movimentos: bloco.movimentos, palavras: bloco.palavras, texto: bloco.texto,
+      papeis: Object.fromEntries(Object.entries(v).filter(([p]) => !LETRAS_ENTIDADE[p]).map(([p, x]) => [p, E.pessoas[x].nome])), vinc: v,
+      ...(comEntidades ? { entidades: entAntes, efeitosEntidades: mudEnt, recusasEntidade: recusas.filter((x) => x.startsWith('entidade fora de cena')), entidadesPresentes: entPresentesAntes, mencoes: [...mencoesDe(ctx), ...nomesVinculados(v)].filter((m) => bloco.texto.includes(m)) } : {}), molde: bloco.molde, movimentos: bloco.movimentos, palavras: bloco.palavras, texto: bloco.texto,
       tentativasDeMontagem: kFinal + 1, condicoes, repetidos: bloco.repetidos, efeitos: mudancas, fioAberto: abriu ? abriu.tipo : null, fiosFechados: fechou.map((x) => x.tipo), tentativa: E.tentativa, fase: E.fase, de: anterior?.funcao || null,
-      ...(U ? { universo: { lugar: lugarAntes, zona: U.zonaDe[lugarAntes], presentes: presentesAntes, marco: marcoDoBloco, invalidos: invalidosAntes, mencoes: mencoesDe(ctx).filter((m) => bloco.texto.includes(m) || bloco.texto.includes(m[0].toLocaleUpperCase('pt-BR') + m.slice(1))), recusas } } : {}),
+      ...(U ? { universo: { lugar: lugarAntes, zona: U.zonaDe[lugarAntes], presentes: presentesAntes, marco: marcoDoBloco, invalidos: invalidosAntes, mencoes: [...mencoesDe(ctx), ...nomesVinculados(v)].filter((m) => bloco.texto.includes(m) || bloco.texto.includes(m[0].toLocaleUpperCase('pt-BR') + m.slice(1))), recusas } } : {}),
     };
-    blocos.push(ent); anterior = ent; return ent;
+    blocos.push(ent); anterior = ent;
+    if (comEntidades && MOVER.has(id) && lugarNomeAntes !== E.lugares[E.lugar]?.nome && !apresentando) { apresentando = true; apresentarEntidades(2); apresentando = false; }
+    return ent;
+  }
+  /* nome de entidade vinculada é menção dela, não de quem aparece dentro do nome ("Piratas do Barba Branca", "Mera Mera no Mi") */
+  const nomesVinculados = (v) => Object.entries(v).filter(([p]) => LETRAS_ENTIDADE[p]).map(([, id]) => ENT[id]?.nome).filter(Boolean);
+  /* só nomes próprios (com maiúscula): "relógio" ou "elfos" numa frase genérica não são a entidade */
+  function conferirEntidades(fid, f, texto0, v, mencoes) {
+    if (INFORMATIVA.has(fid) || f.informativa) return [];
+    let texto = String(texto0); for (const m of [...mencoes].sort((a, b) => b.length - a.length)) texto = texto.split(m).join(' · ');
+    const vinc = new Set(Object.values(v)); const out = [];
+    for (const e of Object.values(ENT)) if (!vinc.has(e.id) && e.nome.length >= 3 && /^\p{Lu}/u.test(e.nome) && new RegExp(`(^|[^\\p{L}])${e.nome.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?=$|[^\\p{L}])`, 'iu').test(texto) && !entPresente(e.id)) out.push(`entidade fora de cena: ${e.nome}`);
+    return out;
+  }
+  /* EN-E02: as entidades que estão na cena e ainda não entraram na história são apresentadas, cada uma pela função do seu tipo */
+  function apresentarEntidades(max) {
+    if (!comEntidades) return;
+    const naoVistas = Object.values(ENT).filter((e) => !e.conhecida && !e.distante && entPresente(e.id)); const ordem = [...naoVistas.filter((e) => e.origem === 'ficha'), ...naoVistas.filter((e) => e.origem !== 'ficha')];
+    for (const e of ordem.slice(0, max)) {
+      const fid = e.tipo === 'tecnica' ? (e.dono === E.pessoas[E.protagonista].nome ? 'demonstracaoDeTecnica' : e.dono ? null : 'aprenderTecnica') : APRESENTACAO_DO_TIPO[e.tipo];
+      const l = fid && POR_ID[fid].apresenta; if (l && ENT[e.id] && !ENT[e.id].conhecida) arco(fid, { forcar: { [l]: e.id }, motivo: `entidade: apresenta ${e.nome} (${e.tipo})` });
+    }
   }
   const progresso = () => Math.min(1, (E.tentativa || 0) / n);
   function escolherDe(lista, vaga, extra = () => 1) {
     const cands = lista.filter((id) => { const f = POR_ID[id]; return f && !(f.vezes != null && (mem.usosFuncao[id] || 0) >= f.vezes) && !(f.fanfic && !viajante) && vincular(f) && (!f.exigeFio || fiosQuePaga(id, mem.fios).length); });
     if (!cands.length) return null;
-    const pesos = cands.map((id) => pesoTransicao(anterior?.funcao || 'abertura', id, { tom, abertos: mem.fios, progresso: progresso(), usos: mem.usosFuncao, fanfic: viajante }) * extra(id) * (id === anterior?.funcao ? 0.05 : 1) || 0.01);
+    const pesos = cands.map((id) => pesoTransicao(anterior?.funcao || 'abertura', id, { tom, abertos: mem.fios, progresso: progresso(), usos: mem.usosFuncao, fanfic: viajante }) * extra(id) * (POR_ID[id].entidades ? (opcoes.pesoEntidades ?? 3) / 2 : 1) * (id === anterior?.funcao ? 0.05 : 1) || 0.01);
     const id = cands[escolherPonderado(pesos, rnd, temperatura)];
     const pq = fiosQuePaga(id, mem.fios).map((x) => x.tipo);
     return emitir(id, { vaga, motivo: `${vaga}: ${cands.length} candidatas${pq.length ? '; paga o fio ' + pq.join(', ') : ''}` });
@@ -177,7 +235,7 @@ export function escreverProcedural(ficha0 = {}, opcoes = {}) {
   function interludios(k) {
     for (let i = 0; i < k; i++) {
       const prev = anterior?.funcao || 'abertura';
-      const cands = INTERLUDIOS.map((id) => [id, pesoTransicao(prev, id, { tom, abertos: mem.fios, progresso: progresso(), usos: mem.usosFuncao, fanfic: viajante, ultimaFamilia: anterior?.familia })]).filter(([id, p]) => p > 0 && vincular(POR_ID[id]));
+      const cands = INTERLUDIOS.map((id) => [id, pesoTransicao(prev, id, { tom, abertos: mem.fios, progresso: progresso(), usos: mem.usosFuncao, fanfic: viajante, ultimaFamilia: anterior?.familia }) * (POR_ID[id].entidades ? (opcoes.pesoEntidades ?? 3) : 1)]).filter(([id, p]) => p > 0 && vincular(POR_ID[id]));
       const okAbre = (id) => { const t = POR_ID[id].abre; if (!t || !FIOS[t]?.obrigatorio) return true; return FIOS[t].pagam.some((pg) => POR_ID[pg] && (!POR_ID[pg].vezes || !(mem.usosFuncao[pg] >= POR_ID[pg].vezes))); };
       const lista = cands.filter(([id]) => okAbre(id) && !(progresso() >= 0.8 && FIOS[POR_ID[id].abre]?.obrigatorio));
       if (!lista.length) return;
@@ -185,6 +243,15 @@ export function escreverProcedural(ficha0 = {}, opcoes = {}) {
       const pq = fiosQuePaga(id, mem.fios).map((x) => x.tipo);
       emitir(id, { vaga: 'interlúdio', motivo: `grafo: depois de ${prev} (afinidade ${afinidade(POR_ID[prev]?.familia ?? 1, POR_ID[id].familia)}, correlação ${correlacao(prev, id)})${pq.length ? '; paga o fio ' + pq.join(', ') : ''}` });
     }
+  }
+  /* EN-E02: um interlúdio só entre as funções de entidade que cabem agora (estado, presença e fios) */
+  function interludioDeEntidade() {
+    const prev = anterior?.funcao || 'abertura';
+    const lista = FUNCOES_DE_ENTIDADE.map((id) => [id, pesoTransicao(prev, id, { tom, abertos: mem.fios, progresso: progresso(), usos: mem.usosFuncao, fanfic: viajante, ultimaFamilia: anterior?.familia })]).filter(([id, p]) => p > 0 && vincular(POR_ID[id]));
+    if (!lista.length) return null;
+    const [id] = lista[escolherPonderado(lista.map((x) => x[1] + 0.05), rnd, temperatura)];
+    const pq = fiosQuePaga(id, mem.fios).map((x) => x.tipo);
+    return emitir(id, { vaga: 'interlúdio', tolerante: true, motivo: `entidade: depois de ${prev}, ${lista.length} candidatas${pq.length ? '; paga o fio ' + pq.join(', ') : ''}` }); /* interlúdio opcional: sem bloco que caiba, a história segue */
   }
   function pagarFios() {
     for (let volta = 0; volta < 4; volta++) {
@@ -218,6 +285,7 @@ export function escreverProcedural(ficha0 = {}, opcoes = {}) {
   if (E.antagonista && presente(E.antagonista) && sorte(0.5)) arco('apresentacaoDoAntagonista');
   else if (U && E.antagonista && !presente(E.antagonista)) arco(sorte(0.5) ? 'boato' : 'noticia', { motivo: 'universo: o antagonista está longe e chega por notícia' });
   if (viajante) arco('reconhecimentoDoCanone');
+  apresentarEntidades(opcoes.maxApresentacoes ?? 6);
   arco(sorte(0.5) ? 'chamado' : 'incidenteIncitante');
   if (sorte(0.3)) arco('recusa');
   arco('objetivo');
@@ -266,6 +334,7 @@ export function escreverProcedural(ficha0 = {}, opcoes = {}) {
     if (!s.ok) erros.push('cena e sequela: ' + s.motivo);
     objetivoChave = 'decisão: ' + d.escolha;
     interludios(1 + escolherPonderado(Array.from({ length: Math.max(1, opcoes.densidade ?? 2) }, () => 1), rnd, temperatura));
+    if (comEntidades) for (let k = 0; k < (opcoes.blocosDeEntidade ?? 1); k++) interludioDeEntidade(); /* EN-E02: as entidades avançam a cada sequência */
   }
   const texto = blocos.map((b) => b.texto).join('\n\n');
   const usados = blocos.flatMap((b) => b.movimentos);
@@ -273,6 +342,7 @@ export function escreverProcedural(ficha0 = {}, opcoes = {}) {
     texto, blocos, palavras: contarPalavrasCorpo(texto), escalada, deliberacoes, cenaSequela: cs.sequencia(), recusasCenaSequela: cs.recusas(),
     fios: { abertos: mem.fios.map((x) => ({ tipo: x.tipo, de: x.de })), fechados: fiosFechados.map((x) => ({ tipo: x.tipo, de: x.de, por: x.por })), encerrados: fiosEncerrados.map((x) => ({ tipo: x.tipo, de: x.de, motivo: x.motivo })) },
     memoria: atualizarMemoriaEntreHistorias(memEntre, usados), erros, estadoFinal: E, semente, temperatura, modo: temperatura === 0 ? 'deterministico' : 'probabilistico', tom, fanfic: viajante,
+    entidades: comEntidades ? Object.values(ENT) : null, semBloco,
     universo: U ? { franquia: U.franquia, mundo: U.mundo, entrada: U.entrada, modo: U.modo, era: U.era, itinerario: U.itinerario.map((id) => U.lugares[id].nome), destino: U.lugares[U.destino].nome, chegouAoDestino: E.lugar === ultimo, antagonista: E.antagonista ? E.pessoas[E.antagonista].nome : null, invalidados: invalidos, recusas: recusasUniverso } : null,
   };
 }
