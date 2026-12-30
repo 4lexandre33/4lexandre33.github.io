@@ -93,3 +93,10 @@ export { criarEstadoBlocos, avaliarCondicao as avaliarCondicaoBloco, aplicarEfei
 export { BIBLIOTECA_BLOCOS, FAMILIAS_DA_BIBLIOTECA } from './blocos/biblioteca.js'; // BL-B01..B06
 export { escreverComBlocos, vinculacoes as vinculacoesDoBloco, prepararBloco, medirBloco, FICHAS_DE_MEDIDA } from './blocos/motor.js'; // BL-C03..C07, BL-D01
 export { FORMATO_TROCA_BLOCOS, instrucoesParaClaude, importarBlocos } from './blocos/troca.js'; // BL-D03
+export { CATALOGO as CATALOGO_PROCEDURAL, POR_ID as FUNCAO_PROCEDURAL, FIOS as FIOS_PROCEDURAIS, FAMILIAS_PROCEDURAIS, EMOCOES_PROCEDURAIS } from './procedural/catalogo.js'; // BP-A03, BP-C02
+export { ESCALAS, CAMADAS as CAMADAS_PROCEDURAIS, moldesDe, contarNaFaixa, validarMovimento } from './procedural/escalas.js'; // BP-A02, BP-B01
+export { reservasDe, montarBloco as montarBlocoComposto, contarBlocos as contarBlocosCompostos, TONS_PROCEDURAIS } from './procedural/montagem.js'; // BP-B08
+export { CORRELACOES, VAGAS as VAGAS_PROCEDURAIS, INTERLUDIOS, pesoTransicao, grafoDeRelacoes } from './procedural/relacoes.js'; // BP-C01..C03
+export { escolherPonderado, lerMemoriaEntreHistorias, atualizarMemoriaEntreHistorias, FORMATO_MEMORIA } from './procedural/memoria.js'; // BP-D01..D03
+export { escreverProcedural } from './procedural/planejador.js'; // BP-E01..E03, BP-F01
+export { instrucoesMovimentos, importarMovimentos, FORMATO_TROCA_MOVIMENTOS } from './procedural/troca.js'; // BP-F02

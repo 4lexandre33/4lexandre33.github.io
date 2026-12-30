@@ -1060,3 +1060,29 @@ Módulos fora do caminho da geração (usados pela análise de texto do site, pe
 | BL-E02 | Coerência: mortos não agem, condições valem na hora do bloco e o gênero concorda | undefined | concluida |
 | BL-E03 | Qualidade medida com as réguas do motor e comparação honesta com o escritor anterior | undefined | concluida |
 | BL-E04 | Entrega: textos de controle do piloto, manual do autor de blocos, relatório final e suíte | undefined | concluida |
+| BP-A01 | Análise do motor de blocos e do que falta para a história procedural | undefined | concluida |
+| BP-A02 | Escalas e camadas: arco, sequência, bloco, movimento e variável; camadas do bloco ligadas às funções do narrador | undefined | concluida |
+| BP-A03 | Catálogo das 226 funções no código: família, escala, papéis, emoção, tensão, efeitos e fios | undefined | concluida |
+| BP-B01 | Bloco composto: moldes de ordem por família, movimentos com variantes e contagem exata de combinações na faixa | undefined | concluida |
+| BP-B02 | Movimentos compartilhados: interior por emoção, desdobramento por família, fecho por tensão e ambiente por tom | undefined | concluida |
+| BP-B03 | Núcleos das famílias 1 a 3: estrutura, mundo e personagem | undefined | concluida |
+| BP-B04 | Núcleos das famílias 4 a 6: objetivo, ação e desfechos | undefined | concluida |
+| BP-B05 | Núcleos das famílias 7 e 8: interioridade e relações | undefined | concluida |
+| BP-B06 | Núcleos das famílias 9 a 11: informação, antagonismo e viradas | undefined | concluida |
+| BP-B07 | Núcleos das famílias 12 a 15: ritmo, cotidiano, fanfic e tema | undefined | concluida |
+| BP-B08 | Pelo menos 1.000 blocos distintos por função | undefined | concluida |
+| BP-C01 | Grafo de relações entre funções: afinidade entre famílias e correlações com peso | undefined | concluida |
+| BP-C02 | Fios abertos: preparação e pagamento (pista e dedução, pressentimento e revelação, dívida e resgate...) | undefined | concluida |
+| BP-C03 | Ramificações pelo estado: condições e efeitos do catálogo decidem o que pode vir depois | undefined | concluida |
+| BP-D01 | Memória da história: fatos, fios, quem já apareceu, funções e movimentos usados | undefined | concluida |
+| BP-D02 | Memória entre histórias, em JSON, que afasta os movimentos já usados | undefined | concluida |
+| BP-D03 | Modos determinístico e probabilístico, com temperatura | undefined | concluida |
+| BP-E01 | Planejador de arco: viradas da estrutura sobre a escalada do motor anterior | undefined | concluida |
+| BP-E02 | Planejador de sequência: cena e sequela com funções escolhidas pelo grafo, pelo estado, pela memória e pelos fios | undefined | concluida |
+| BP-E03 | escreverProcedural: a história inteira montada só com blocos, com rastro | undefined | concluida |
+| BP-F01 | API no motor, painel no site e linha de comando | undefined | concluida |
+| BP-F02 | Troca com o Claude para escrever movimentos novos, com importador que valida | undefined | concluida |
+| BP-G01 | Teste em massa: 200 sementes, elencos variados, gêneros e fanfic | undefined | concluida |
+| BP-G02 | Cobertura: as 226 funções aparecem nas histórias | undefined | concluida |
+| BP-G03 | Qualidade e reuso medidos contra os dois escritores anteriores | undefined | concluida |
+| BP-G04 | Entrega: pilotos, manual, relatório final e suíte | undefined | concluida |

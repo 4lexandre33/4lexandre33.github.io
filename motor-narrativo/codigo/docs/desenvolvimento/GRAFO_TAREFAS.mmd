@@ -1047,6 +1047,32 @@ flowchart TD
   BL_E02["BL-E02<br/>Coerência: mortos não agem, condições valem na h"]:::ok
   BL_E03["BL-E03<br/>Qualidade medida com as réguas do motor e compar"]:::ok
   BL_E04["BL-E04<br/>Entrega: textos de controle do piloto, manual do"]:::ok
+  BP_A01["BP-A01<br/>Análise do motor de blocos e do que falta para a"]:::ok
+  BP_A02["BP-A02<br/>Escalas e camadas: arco, sequência, bloco, movim"]:::ok
+  BP_A03["BP-A03<br/>Catálogo das 226 funções no código: família, esc"]:::ok
+  BP_B01["BP-B01<br/>Bloco composto: moldes de ordem por família, mov"]:::ok
+  BP_B02["BP-B02<br/>Movimentos compartilhados: interior por emoção, "]:::ok
+  BP_B03["BP-B03<br/>Núcleos das famílias 1 a 3: estrutura, mundo e p"]:::ok
+  BP_B04["BP-B04<br/>Núcleos das famílias 4 a 6: objetivo, ação e des"]:::ok
+  BP_B05["BP-B05<br/>Núcleos das famílias 7 e 8: interioridade e rela"]:::ok
+  BP_B06["BP-B06<br/>Núcleos das famílias 9 a 11: informação, antagon"]:::ok
+  BP_B07["BP-B07<br/>Núcleos das famílias 12 a 15: ritmo, cotidiano, "]:::ok
+  BP_B08["BP-B08<br/>Pelo menos 1.000 blocos distintos por função"]:::ok
+  BP_C01["BP-C01<br/>Grafo de relações entre funções: afinidade entre"]:::ok
+  BP_C02["BP-C02<br/>Fios abertos: preparação e pagamento (pista e de"]:::ok
+  BP_C03["BP-C03<br/>Ramificações pelo estado: condições e efeitos do"]:::ok
+  BP_D01["BP-D01<br/>Memória da história: fatos, fios, quem já aparec"]:::ok
+  BP_D02["BP-D02<br/>Memória entre histórias, em JSON, que afasta os "]:::ok
+  BP_D03["BP-D03<br/>Modos determinístico e probabilístico, com tempe"]:::ok
+  BP_E01["BP-E01<br/>Planejador de arco: viradas da estrutura sobre a"]:::ok
+  BP_E02["BP-E02<br/>Planejador de sequência: cena e sequela com funç"]:::ok
+  BP_E03["BP-E03<br/>escreverProcedural: a história inteira montada s"]:::ok
+  BP_F01["BP-F01<br/>API no motor, painel no site e linha de comando"]:::ok
+  BP_F02["BP-F02<br/>Troca com o Claude para escrever movimentos novo"]:::ok
+  BP_G01["BP-G01<br/>Teste em massa: 200 sementes, elencos variados, "]:::ok
+  BP_G02["BP-G02<br/>Cobertura: as 226 funções aparecem nas histórias"]:::ok
+  BP_G03["BP-G03<br/>Qualidade e reuso medidos contra os dois escrito"]:::ok
+  BP_G04["BP-G04<br/>Entrega: pilotos, manual, relatório final e suít"]:::ok
   P00_A --> P00_B
   P00_A --> P00_C
   P00_C --> P00_D
@@ -4309,3 +4335,48 @@ flowchart TD
   BL_E01 --> BL_E04
   BL_E02 --> BL_E04
   BL_E03 --> BL_E04
+  BP_A01 --> BP_A02
+  BP_A02 --> BP_A03
+  BP_A02 --> BP_B01
+  BP_B01 --> BP_B02
+  BP_A03 --> BP_B03
+  BP_B01 --> BP_B03
+  BP_A03 --> BP_B04
+  BP_B01 --> BP_B04
+  BP_A03 --> BP_B05
+  BP_B01 --> BP_B05
+  BP_A03 --> BP_B06
+  BP_B01 --> BP_B06
+  BP_A03 --> BP_B07
+  BP_B01 --> BP_B07
+  BP_B02 --> BP_B08
+  BP_B03 --> BP_B08
+  BP_B04 --> BP_B08
+  BP_B05 --> BP_B08
+  BP_B06 --> BP_B08
+  BP_B07 --> BP_B08
+  BP_A03 --> BP_C01
+  BP_C01 --> BP_C02
+  BP_C01 --> BP_C03
+  BP_A02 --> BP_D01
+  BP_D01 --> BP_D02
+  BP_D01 --> BP_D03
+  BP_C01 --> BP_E01
+  BP_C02 --> BP_E01
+  BP_E01 --> BP_E02
+  BP_C03 --> BP_E02
+  BP_D01 --> BP_E02
+  BP_E02 --> BP_E03
+  BP_B08 --> BP_E03
+  BP_D02 --> BP_E03
+  BP_D03 --> BP_E03
+  BP_E03 --> BP_F01
+  BP_B01 --> BP_F02
+  BP_E03 --> BP_G01
+  BP_E03 --> BP_G02
+  BP_E03 --> BP_G03
+  BP_F01 --> BP_G04
+  BP_F02 --> BP_G04
+  BP_G01 --> BP_G04
+  BP_G02 --> BP_G04
+  BP_G03 --> BP_G04

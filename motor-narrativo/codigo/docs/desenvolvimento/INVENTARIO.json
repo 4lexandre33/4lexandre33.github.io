@@ -1,9 +1,9 @@
 {
- "gerado": "2026-12-29T17:34:58.242Z",
+ "gerado": "2026-12-30T14:26:42.771Z",
  "totais": {
-  "modulos": 291,
-  "linhas": 34996,
-  "kb": 3416,
+  "modulos": 306,
+  "linhas": 37767,
+  "kb": 3633,
   "obraKB": 10.3,
   "naGeracao": 111,
   "foraDaGeracao": [
@@ -156,6 +156,21 @@
    "preprocessar.js",
    "previa-impacto.js",
    "previsao-transmigrado.js",
+   "procedural/catalogo.js",
+   "procedural/escalas.js",
+   "procedural/memoria.js",
+   "procedural/montagem.js",
+   "procedural/movimentos.js",
+   "procedural/nucleos-1.js",
+   "procedural/nucleos-2.js",
+   "procedural/nucleos-3.js",
+   "procedural/nucleos-4.js",
+   "procedural/nucleos-5.js",
+   "procedural/nucleos-6.js",
+   "procedural/nucleos.js",
+   "procedural/planejador.js",
+   "procedural/relacoes.js",
+   "procedural/troca.js",
    "progressao-poder.js",
    "projecao-custo.js",
    "projecoes-incrementais.js",
@@ -661,7 +676,7 @@
   },
   "blocos/biblioteca-cena.js": {
    "linhas": 93,
-   "kb": 15.2,
+   "kb": 15.3,
    "exportacoes": 1,
    "imports": [],
    "importadoPor": [
@@ -713,7 +728,7 @@
   },
   "blocos/biblioteca-viradas.js": {
    "linhas": 103,
-   "kb": 17.5,
+   "kb": 17.6,
    "exportacoes": 1,
    "imports": [],
    "importadoPor": [
@@ -779,7 +794,7 @@
   "blocos/motor.js": {
    "linhas": 215,
    "kb": 17.5,
-   "exportacoes": 5,
+   "exportacoes": 6,
    "imports": [
     "blocos/esquema.js",
     "blocos/variaveis.js",
@@ -795,7 +810,7 @@
     "index-mn.js"
    ],
    "responsabilidade": "Motor de blocos — BL-C03 a BL-C07: vinculação, seleção, faixa de palavras, dramaturgia e rastro.",
-   "mencoesTeste": 0,
+   "mencoesTeste": 1,
    "naGeracao": false,
    "exposto": true
   },
@@ -2659,8 +2674,8 @@
    "exposto": true
   },
   "index-mn.js": {
-   "linhas": 96,
-   "kb": 9.3,
+   "linhas": 103,
+   "kb": 10.3,
    "exportacoes": 0,
    "imports": [
     "contratos-mn.js",
@@ -2756,7 +2771,14 @@
     "blocos/estado.js",
     "blocos/biblioteca.js",
     "blocos/motor.js",
-    "blocos/troca.js"
+    "blocos/troca.js",
+    "procedural/catalogo.js",
+    "procedural/escalas.js",
+    "procedural/montagem.js",
+    "procedural/relacoes.js",
+    "procedural/memoria.js",
+    "procedural/planejador.js",
+    "procedural/troca.js"
    ],
    "importadoPor": [
     "index.js"
@@ -4563,6 +4585,248 @@
     "index-mn.js"
    ],
    "responsabilidade": "Motor narrativo — MN-E07: a lembrança da vida anterior (o que o transmigrado leu ou viu da obra) é separada da",
+   "mencoesTeste": 0,
+   "naGeracao": false,
+   "exposto": true
+  },
+  "procedural/catalogo.js": {
+   "linhas": 283,
+   "kb": 17,
+   "exportacoes": 5,
+   "imports": [],
+   "importadoPor": [
+    "index-mn.js",
+    "procedural/montagem.js",
+    "procedural/planejador.js",
+    "procedural/relacoes.js",
+    "procedural/troca.js"
+   ],
+   "responsabilidade": "Motor procedural — BP-A03: o catálogo das 226 funções do documento \"Funções de bloco para qualquer narrativa\".",
+   "mencoesTeste": 1,
+   "naGeracao": false,
+   "exposto": true
+  },
+  "procedural/escalas.js": {
+   "linhas": 87,
+   "kb": 6.1,
+   "exportacoes": 12,
+   "imports": [
+    "procedural/blocos/esquema.js"
+   ],
+   "importadoPor": [
+    "index-mn.js",
+    "procedural/montagem.js",
+    "procedural/planejador.js",
+    "procedural/troca.js"
+   ],
+   "responsabilidade": "Motor procedural — BP-A02 e BP-B01: escalas, camadas e o bloco composto.",
+   "mencoesTeste": 0,
+   "naGeracao": false,
+   "exposto": true
+  },
+  "procedural/memoria.js": {
+   "linhas": 38,
+   "kb": 2.7,
+   "exportacoes": 6,
+   "imports": [],
+   "importadoPor": [
+    "index-mn.js",
+    "procedural/planejador.js"
+   ],
+   "responsabilidade": "Motor procedural — BP-D01 a BP-D03: memória e modos de escolha.",
+   "mencoesTeste": 0,
+   "naGeracao": false,
+   "exposto": true
+  },
+  "procedural/montagem.js": {
+   "linhas": 70,
+   "kb": 4.7,
+   "exportacoes": 7,
+   "imports": [
+    "procedural/escalas.js",
+    "procedural/movimentos.js",
+    "procedural/nucleos.js",
+    "procedural/catalogo.js",
+    "procedural/blocos/variaveis.js",
+    "procedural/contagem.js",
+    "procedural/blocos/esquema.js"
+   ],
+   "importadoPor": [
+    "index-mn.js",
+    "procedural/planejador.js"
+   ],
+   "responsabilidade": "Motor procedural — BP-B01 e BP-B08: monta um bloco composto e conta quantos blocos distintos cada função tem.",
+   "mencoesTeste": 0,
+   "naGeracao": false,
+   "exposto": true
+  },
+  "procedural/movimentos.js": {
+   "linhas": 676,
+   "kb": 42.4,
+   "exportacoes": 8,
+   "imports": [],
+   "importadoPor": [
+    "procedural/montagem.js",
+    "procedural/troca.js"
+   ],
+   "responsabilidade": "Motor procedural — BP-B02: movimentos compartilhados, escritos para o motor.",
+   "mencoesTeste": 0,
+   "naGeracao": false,
+   "exposto": true
+  },
+  "procedural/nucleos-1.js": {
+   "linhas": 229,
+   "kb": 21.2,
+   "exportacoes": 1,
+   "imports": [],
+   "importadoPor": [
+    "procedural/nucleos.js"
+   ],
+   "responsabilidade": "Motor procedural — BP-B03: núcleos das famílias 1 a 3 (estrutura, mundo, personagem), escritos para o motor.",
+   "mencoesTeste": 0,
+   "naGeracao": false,
+   "exposto": true
+  },
+  "procedural/nucleos-2.js": {
+   "linhas": 239,
+   "kb": 21.7,
+   "exportacoes": 1,
+   "imports": [],
+   "importadoPor": [
+    "procedural/nucleos.js"
+   ],
+   "responsabilidade": "Motor procedural — BP-B04: núcleos das famílias 4 a 6 (objetivo, ação, desfechos), escritos para o motor.",
+   "mencoesTeste": 0,
+   "naGeracao": false,
+   "exposto": true
+  },
+  "procedural/nucleos-3.js": {
+   "linhas": 219,
+   "kb": 19.6,
+   "exportacoes": 1,
+   "imports": [],
+   "importadoPor": [
+    "procedural/nucleos.js"
+   ],
+   "responsabilidade": "Motor procedural — BP-B05: núcleos das famílias 7 e 8 (interioridade, relações e romance), escritos para o motor.",
+   "mencoesTeste": 0,
+   "naGeracao": false,
+   "exposto": true
+  },
+  "procedural/nucleos-4.js": {
+   "linhas": 219,
+   "kb": 19.2,
+   "exportacoes": 1,
+   "imports": [],
+   "importadoPor": [
+    "procedural/nucleos.js"
+   ],
+   "responsabilidade": "Motor procedural — BP-B06: núcleos das famílias 9 a 11 (informação, antagonismo, viradas), escritos para o motor.",
+   "mencoesTeste": 0,
+   "naGeracao": false,
+   "exposto": true
+  },
+  "procedural/nucleos-5.js": {
+   "linhas": 244,
+   "kb": 21.5,
+   "exportacoes": 1,
+   "imports": [],
+   "importadoPor": [
+    "procedural/nucleos.js"
+   ],
+   "responsabilidade": "Motor procedural — BP-B07: núcleos das famílias 12 a 15 (ritmo, cotidiano, fanfic, tema), escritos para o motor.",
+   "mencoesTeste": 0,
+   "naGeracao": false,
+   "exposto": true
+  },
+  "procedural/nucleos-6.js": {
+   "linhas": 86,
+   "kb": 8.3,
+   "exportacoes": 1,
+   "imports": [],
+   "importadoPor": [
+    "procedural/nucleos.js"
+   ],
+   "responsabilidade": "Motor procedural — núcleos a mais para as funções que entram em toda tentativa (sequência), escritos para o motor.",
+   "mencoesTeste": 0,
+   "naGeracao": false,
+   "exposto": true
+  },
+  "procedural/nucleos.js": {
+   "linhas": 11,
+   "kb": 0.8,
+   "exportacoes": 2,
+   "imports": [
+    "procedural/nucleos-1.js",
+    "procedural/nucleos-2.js",
+    "procedural/nucleos-3.js",
+    "procedural/nucleos-4.js",
+    "procedural/nucleos-5.js",
+    "procedural/nucleos-6.js"
+   ],
+   "importadoPor": [
+    "procedural/montagem.js"
+   ],
+   "responsabilidade": "Motor procedural — os núcleos das 226 funções, juntos (BP-B03 a BP-B07), com os núcleos a mais das funções frequentes.",
+   "mencoesTeste": 0,
+   "naGeracao": false,
+   "exposto": true
+  },
+  "procedural/planejador.js": {
+   "linhas": 226,
+   "kb": 19.7,
+   "exportacoes": 1,
+   "imports": [
+    "procedural/catalogo.js",
+    "procedural/montagem.js",
+    "procedural/escalas.js",
+    "procedural/relacoes.js",
+    "procedural/memoria.js",
+    "procedural/blocos/estado.js",
+    "procedural/blocos/variaveis.js",
+    "procedural/dramaturgia.js",
+    "procedural/blocos/motor.js",
+    "procedural/contagem.js",
+    "procedural/morfologia.js"
+   ],
+   "importadoPor": [
+    "index-mn.js"
+   ],
+   "responsabilidade": "Motor procedural — BP-E01 a BP-E03: a história montada só com blocos compostos.",
+   "mencoesTeste": 0,
+   "naGeracao": false,
+   "exposto": true
+  },
+  "procedural/relacoes.js": {
+   "linhas": 86,
+   "kb": 7,
+   "exportacoes": 9,
+   "imports": [
+    "procedural/catalogo.js"
+   ],
+   "importadoPor": [
+    "index-mn.js",
+    "procedural/planejador.js"
+   ],
+   "responsabilidade": "Motor procedural — BP-C01 a BP-C03: relações, correlações, fios e ramificações entre as 226 funções.",
+   "mencoesTeste": 0,
+   "naGeracao": false,
+   "exposto": true
+  },
+  "procedural/troca.js": {
+   "linhas": 51,
+   "kb": 4.1,
+   "exportacoes": 4,
+   "imports": [
+    "procedural/escalas.js",
+    "procedural/catalogo.js",
+    "procedural/movimentos.js",
+    "procedural/blocos/variaveis.js"
+   ],
+   "importadoPor": [
+    "index-mn.js"
+   ],
+   "responsabilidade": "Motor procedural — BP-F02: troca com o Claude para escrever movimentos novos.",
    "mencoesTeste": 0,
    "naGeracao": false,
    "exposto": true

@@ -80,7 +80,7 @@ export function prepararBloco(b, E, vinc) {
 
 const TRACOS = ['prudencia', 'risco', 'impulsividade', 'honestidade', 'empatia', 'lealdade', 'orgulho', 'ambicao', 'inteligencia', 'disciplina', 'paciencia', 'adaptabilidade', 'criatividade', 'sociabilidade'];
 /** BL-C06: a decisão da sequela sai do deliberador do motor anterior, com as opções que o estado permite. */
-function decidir(E, t, semente, anterior = null) {
+export function decidir(E, t, semente, anterior = null) {
   const prot = E.pessoas[E.protagonista]; const r = rndDe(`${semente}|tracos|${prot.nome}`); const ruido = rndDe(`${semente}|decisao|${t.tentativa}`);
   const tracos = Object.fromEntries(TRACOS.map((k) => [k, Math.round((0.25 + r() * 0.5) * 100) / 100]));
   const aliado = E.ordem.find((id) => E.pessoas[id].vivo && ['aliado', 'mentor'].includes(E.pessoas[id].papel) && relDe(E, E.protagonista, id) >= 1);

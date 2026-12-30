@@ -1,6 +1,6 @@
 {
  "versao": 1,
- "gerado": "2026-12-29T17:02:23.081Z",
+ "gerado": "2026-12-30T13:41:02.871Z",
  "estados": [
   "pendente",
   "pronta",
@@ -54080,6 +54080,1284 @@
    "invariantes": [],
    "requisitos": [
     "REQ-BL-E"
+   ]
+  },
+  {
+   "id": "BP-A01",
+   "programa": "BP",
+   "refPrompt": "A01",
+   "fase": "BP-A",
+   "titulo": "Análise do motor de blocos e do que falta para a história procedural",
+   "descricao": "Análise, escalas e catálogo: Análise do motor de blocos e do que falta para a história procedural. Aceite mínimo: o documento de análise mede o ponto de partida (23 de 226 funções, reuso entre histórias, roteiro fixo, sem memória entre histórias) e liga cada lacuna a uma tarefa do grafo.",
+   "categoria": "Análise, escalas e catálogo",
+   "tipo": "macrotarefa",
+   "origem": "pedido",
+   "prioridade": "P0",
+   "onda": 1,
+   "legado": [],
+   "dependencias": [],
+   "subtarefas": [],
+   "criteriosAceitacao": [
+    "o documento de análise mede o ponto de partida (23 de 226 funções, reuso entre histórias, roteiro fixo, sem memória entre histórias) e liga cada lacuna a uma tarefa do grafo",
+    "Definição de concluído: teste positivo e negativo, nada mudado no escritor anterior, textos de controle do piloto e do escritor anterior inalterados"
+   ],
+   "testesObrigatorios": [
+    "tests/bp/analise.test.js › BP-A01 o documento de análise mede o ponto de partida (23 de 226 funções, reuso entre histórias, roteiro fixo, sem memória entre histórias) e liga cada lacuna a uma tarefa do grafo"
+   ],
+   "arquivosAfetados": [
+    "engine/src/procedural/escalas.js",
+    "engine/src/procedural/catalogo.js",
+    "docs/desenvolvimento"
+   ],
+   "riscos": [
+    "texto do bloco fora da faixa ou incoerente com o estado: validador, testes em massa e rastro"
+   ],
+   "migracao": null,
+   "rollback": "reverter o commit; o motor procedural é separado e os escritores anteriores não dependem dele",
+   "estimativaComplexidade": 3,
+   "notas": "docs/desenvolvimento/ANALISE_BLOCOS_PROCEDURAIS.md, gerado por tools/procedural/relatorios-bp.mjs: ponto de partida medido (23 de 226 funções, 96 blocos inteiros, reuso de parágrafos entre histórias, roteiro fixo, sem memória entre histórias), cada lacuna ligada a uma tarefa e a decisão de combinar camadas em vez de escrever 226 mil blocos inteiros",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/bp/analise.test.js › BP-A01 o documento de análise mede o ponto de partida (23 de 226 funções, reuso entre histórias, roteiro fixo, sem memória entre histórias) e liga cada lacuna a uma tarefa do grafo",
+     "data": "2026-12-30"
+    }
+   ],
+   "invariantes": [],
+   "requisitos": [
+    "REQ-BP-A",
+    "REQ-BP-CR-06"
+   ]
+  },
+  {
+   "id": "BP-A02",
+   "programa": "BP",
+   "refPrompt": "A02",
+   "fase": "BP-A",
+   "titulo": "Escalas e camadas: arco, sequência, bloco, movimento e variável; camadas do bloco ligadas às funções do narrador",
+   "descricao": "Análise, escalas e catálogo: Escalas e camadas: arco, sequência, bloco, movimento e variável; camadas do bloco ligadas às funções do narrador. Aceite mínimo: cada escala tem contrato e conferência própria, e cada movimento declara a camada do narrador que ocupa.",
+   "categoria": "Análise, escalas e catálogo",
+   "tipo": "macrotarefa",
+   "origem": "pedido",
+   "prioridade": "P0",
+   "onda": 2,
+   "legado": [],
+   "dependencias": [
+    "BP-A01"
+   ],
+   "subtarefas": [],
+   "criteriosAceitacao": [
+    "cada escala tem contrato e conferência própria, e cada movimento declara a camada do narrador que ocupa",
+    "Definição de concluído: teste positivo e negativo, nada mudado no escritor anterior, textos de controle do piloto e do escritor anterior inalterados"
+   ],
+   "testesObrigatorios": [
+    "tests/bp/analise.test.js › BP-A02 cada escala tem contrato e conferência própria, e cada movimento declara a camada do narrador que ocupa"
+   ],
+   "arquivosAfetados": [
+    "engine/src/procedural/escalas.js",
+    "engine/src/procedural/catalogo.js",
+    "docs/desenvolvimento"
+   ],
+   "riscos": [
+    "texto do bloco fora da faixa ou incoerente com o estado: validador, testes em massa e rastro"
+   ],
+   "migracao": null,
+   "rollback": "reverter o commit; o motor procedural é separado e os escritores anteriores não dependem dele",
+   "estimativaComplexidade": 3,
+   "notas": "engine/src/procedural/escalas.js: escalas arco, sequência, bloco, movimento e variável; camadas ambiente, núcleo, desdobramento, interior, perfil, detalhe, ponte e fecho, cada uma com a função do narrador que ocupa; moldes de 3 ou 4 camadas de apoio",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/bp/analise.test.js › BP-A02 cada escala tem contrato e conferência própria, e cada movimento declara a camada do narrador que ocupa",
+     "data": "2026-12-30"
+    }
+   ],
+   "invariantes": [],
+   "requisitos": [
+    "REQ-BP-A",
+    "REQ-BP-CR-02"
+   ]
+  },
+  {
+   "id": "BP-A03",
+   "programa": "BP",
+   "refPrompt": "A03",
+   "fase": "BP-A",
+   "titulo": "Catálogo das 226 funções no código: família, escala, papéis, emoção, tensão, efeitos e fios",
+   "descricao": "Análise, escalas e catálogo: Catálogo das 226 funções no código: família, escala, papéis, emoção, tensão, efeitos e fios. Aceite mínimo: as 226 funções do documento estão no catálogo com id único, família, papéis, emoção e efeito, e as 23 do motor de blocos batem com as do catálogo.",
+   "categoria": "Análise, escalas e catálogo",
+   "tipo": "macrotarefa",
+   "origem": "pedido",
+   "prioridade": "P0",
+   "onda": 3,
+   "legado": [],
+   "dependencias": [
+    "BP-A02"
+   ],
+   "subtarefas": [],
+   "criteriosAceitacao": [
+    "as 226 funções do documento estão no catálogo com id único, família, papéis, emoção e efeito, e as 23 do motor de blocos batem com as do catálogo",
+    "Definição de concluído: teste positivo e negativo, nada mudado no escritor anterior, textos de controle do piloto e do escritor anterior inalterados"
+   ],
+   "testesObrigatorios": [
+    "tests/bp/analise.test.js › BP-A03 as 226 funções do documento estão no catálogo com id único, família, papéis, emoção e efeito, e as 23 do motor de blocos batem com as do catálogo"
+   ],
+   "arquivosAfetados": [
+    "engine/src/procedural/escalas.js",
+    "engine/src/procedural/catalogo.js",
+    "docs/desenvolvimento"
+   ],
+   "riscos": [
+    "texto do bloco fora da faixa ou incoerente com o estado: validador, testes em massa e rastro"
+   ],
+   "migracao": null,
+   "rollback": "reverter o commit; o motor procedural é separado e os escritores anteriores não dependem dele",
+   "estimativaComplexidade": 3,
+   "notas": "engine/src/procedural/catalogo.js: as 226 funções em 15 famílias, com papéis (A, P, B, C, O), emoção, tensão, efeitos, fios e limites; as 23 do motor de blocos marcadas e iguais",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/bp/analise.test.js › BP-A03 as 226 funções do documento estão no catálogo com id único, família, papéis, emoção e efeito, e as 23 do motor de blocos batem com as do catálogo",
+     "data": "2026-12-30"
+    }
+   ],
+   "invariantes": [],
+   "requisitos": [
+    "REQ-BP-A"
+   ]
+  },
+  {
+   "id": "BP-B01",
+   "programa": "BP",
+   "refPrompt": "B01",
+   "fase": "BP-B",
+   "titulo": "Bloco composto: moldes de ordem por família, movimentos com variantes e contagem exata de combinações na faixa",
+   "descricao": "Gramática de movimentos e 1.000 blocos por função: Bloco composto: moldes de ordem por família, movimentos com variantes e contagem exata de combinações na faixa. Aceite mínimo: o validador recusa movimento sem camada, variável sem papel ou molde sem núcleo, e a contagem de blocos na faixa é exata, feita pela soma das palavras de cada movimento.",
+   "categoria": "Gramática de movimentos e 1.000 blocos por função",
+   "tipo": "macrotarefa",
+   "origem": "pedido",
+   "prioridade": "P0",
+   "onda": 3,
+   "legado": [],
+   "dependencias": [
+    "BP-A02"
+   ],
+   "subtarefas": [],
+   "criteriosAceitacao": [
+    "o validador recusa movimento sem camada, variável sem papel ou molde sem núcleo, e a contagem de blocos na faixa é exata, feita pela soma das palavras de cada movimento",
+    "Definição de concluído: teste positivo e negativo, nada mudado no escritor anterior, textos de controle do piloto e do escritor anterior inalterados"
+   ],
+   "testesObrigatorios": [
+    "tests/bp/movimentos.test.js › BP-B01 o validador recusa movimento sem camada, variável sem papel ou molde sem núcleo, e a contagem de blocos na faixa é exata, feita pela soma das palavras de cada movimento"
+   ],
+   "arquivosAfetados": [
+    "engine/src/procedural/movimentos.js",
+    "engine/src/procedural/nucleos-*.js"
+   ],
+   "riscos": [
+    "texto do bloco fora da faixa ou incoerente com o estado: validador, testes em massa e rastro"
+   ],
+   "migracao": null,
+   "rollback": "reverter o commit; o motor procedural é separado e os escritores anteriores não dependem dele",
+   "estimativaComplexidade": 4,
+   "notas": "validarMovimento e contarNaFaixa (convolução das palavras de cada movimento); a referência variada ao foco troca só nome de uma palavra por pronome, para a soma continuar exata",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/bp/movimentos.test.js › BP-B01 o validador recusa movimento sem camada, variável sem papel ou molde sem núcleo, e a contagem de blocos na faixa é exata, feita pela soma das palavras de cada movimento",
+     "data": "2026-12-30"
+    }
+   ],
+   "invariantes": [],
+   "requisitos": [
+    "REQ-BP-B",
+    "REQ-BP-CR-02"
+   ]
+  },
+  {
+   "id": "BP-B02",
+   "programa": "BP",
+   "refPrompt": "B02",
+   "fase": "BP-B",
+   "titulo": "Movimentos compartilhados: interior por emoção, desdobramento por família, fecho por tensão e ambiente por tom",
+   "descricao": "Gramática de movimentos e 1.000 blocos por função: Movimentos compartilhados: interior por emoção, desdobramento por família, fecho por tensão e ambiente por tom. Aceite mínimo: cada emoção, família, sentido de tensão e tom tem pelo menos 6 variantes, todas sem papéis além do foco, do lugar e do objeto.",
+   "categoria": "Gramática de movimentos e 1.000 blocos por função",
+   "tipo": "macrotarefa",
+   "origem": "pedido",
+   "prioridade": "P0",
+   "onda": 4,
+   "legado": [],
+   "dependencias": [
+    "BP-B01"
+   ],
+   "subtarefas": [],
+   "criteriosAceitacao": [
+    "cada emoção, família, sentido de tensão e tom tem pelo menos 6 variantes, todas sem papéis além do foco, do lugar e do objeto",
+    "Definição de concluído: teste positivo e negativo, nada mudado no escritor anterior, textos de controle do piloto e do escritor anterior inalterados"
+   ],
+   "testesObrigatorios": [
+    "tests/bp/movimentos.test.js › BP-B02 cada emoção, família, sentido de tensão e tom tem pelo menos 6 variantes, todas sem papéis além do foco, do lugar e do objeto"
+   ],
+   "arquivosAfetados": [
+    "engine/src/procedural/movimentos.js",
+    "engine/src/procedural/nucleos-*.js"
+   ],
+   "riscos": [
+    "texto do bloco fora da faixa ou incoerente com o estado: validador, testes em massa e rastro"
+   ],
+   "migracao": null,
+   "rollback": "reverter o commit; o motor procedural é separado e os escritores anteriores não dependem dele",
+   "estimativaComplexidade": 4,
+   "notas": "engine/src/procedural/movimentos.js: ambiente 12 por tom, detalhe 14 por tom mais 20 comuns, desdobramento 8 a 12 por família, interior 10 por emoção, perfil 8, ponte 20 e fecho 14 por sentido da tensão",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/bp/movimentos.test.js › BP-B02 cada emoção, família, sentido de tensão e tom tem pelo menos 6 variantes, todas sem papéis além do foco, do lugar e do objeto",
+     "data": "2026-12-30"
+    }
+   ],
+   "invariantes": [],
+   "requisitos": [
+    "REQ-BP-B"
+   ]
+  },
+  {
+   "id": "BP-B03",
+   "programa": "BP",
+   "refPrompt": "B03",
+   "fase": "BP-B",
+   "titulo": "Núcleos das famílias 1 a 3: estrutura, mundo e personagem",
+   "descricao": "Gramática de movimentos e 1.000 blocos por função: Núcleos das famílias 1 a 3: estrutura, mundo e personagem. Aceite mínimo: cada função do grupo tem pelo menos 3 núcleos escritos para o motor, com os papéis do catálogo, e os blocos montados com eles ficam na faixa de palavras com qualquer elenco de medida.",
+   "categoria": "Gramática de movimentos e 1.000 blocos por função",
+   "tipo": "macrotarefa",
+   "origem": "pedido",
+   "prioridade": "P0",
+   "onda": 4,
+   "legado": [],
+   "dependencias": [
+    "BP-A03",
+    "BP-B01"
+   ],
+   "subtarefas": [],
+   "criteriosAceitacao": [
+    "cada função do grupo tem pelo menos 3 núcleos escritos para o motor, com os papéis do catálogo, e os blocos montados com eles ficam na faixa de palavras com qualquer elenco de medida",
+    "Definição de concluído: teste positivo e negativo, nada mudado no escritor anterior, textos de controle do piloto e do escritor anterior inalterados"
+   ],
+   "testesObrigatorios": [
+    "tests/bp/movimentos.test.js › BP-B03 cada função do grupo tem pelo menos 3 núcleos escritos para o motor, com os papéis do catálogo, e os blocos montados com eles ficam na faixa de palavras com qualquer elenco de medida"
+   ],
+   "arquivosAfetados": [
+    "engine/src/procedural/movimentos.js",
+    "engine/src/procedural/nucleos-*.js"
+   ],
+   "riscos": [
+    "texto do bloco fora da faixa ou incoerente com o estado: validador, testes em massa e rastro"
+   ],
+   "migracao": null,
+   "rollback": "reverter o commit; o motor procedural é separado e os escritores anteriores não dependem dele",
+   "estimativaComplexidade": 4,
+   "notas": "nucleos-1.js: 45 funções (estrutura, mundo, personagem), 3 núcleos cada, mais 5 a mais para estabelecimento, transição e apresentação",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/bp/movimentos.test.js › BP-B03 cada função do grupo tem pelo menos 3 núcleos escritos para o motor, com os papéis do catálogo, e os blocos montados com eles ficam na faixa de palavras com qualquer elenco de medida",
+     "data": "2026-12-30"
+    }
+   ],
+   "invariantes": [],
+   "requisitos": [
+    "REQ-BP-B"
+   ]
+  },
+  {
+   "id": "BP-B04",
+   "programa": "BP",
+   "refPrompt": "B04",
+   "fase": "BP-B",
+   "titulo": "Núcleos das famílias 4 a 6: objetivo, ação e desfechos",
+   "descricao": "Gramática de movimentos e 1.000 blocos por função: Núcleos das famílias 4 a 6: objetivo, ação e desfechos. Aceite mínimo: cada função do grupo tem pelo menos 3 núcleos escritos para o motor, com os papéis do catálogo, e os blocos montados com eles ficam na faixa de palavras com qualquer elenco de medida.",
+   "categoria": "Gramática de movimentos e 1.000 blocos por função",
+   "tipo": "macrotarefa",
+   "origem": "pedido",
+   "prioridade": "P0",
+   "onda": 4,
+   "legado": [],
+   "dependencias": [
+    "BP-A03",
+    "BP-B01"
+   ],
+   "subtarefas": [],
+   "criteriosAceitacao": [
+    "cada função do grupo tem pelo menos 3 núcleos escritos para o motor, com os papéis do catálogo, e os blocos montados com eles ficam na faixa de palavras com qualquer elenco de medida",
+    "Definição de concluído: teste positivo e negativo, nada mudado no escritor anterior, textos de controle do piloto e do escritor anterior inalterados"
+   ],
+   "testesObrigatorios": [
+    "tests/bp/movimentos.test.js › BP-B04 cada função do grupo tem pelo menos 3 núcleos escritos para o motor, com os papéis do catálogo, e os blocos montados com eles ficam na faixa de palavras com qualquer elenco de medida"
+   ],
+   "arquivosAfetados": [
+    "engine/src/procedural/movimentos.js",
+    "engine/src/procedural/nucleos-*.js"
+   ],
+   "riscos": [
+    "texto do bloco fora da faixa ou incoerente com o estado: validador, testes em massa e rastro"
+   ],
+   "migracao": null,
+   "rollback": "reverter o commit; o motor procedural é separado e os escritores anteriores não dependem dele",
+   "estimativaComplexidade": 4,
+   "notas": "nucleos-2.js: 47 funções (objetivo, ação, desfechos), 3 núcleos cada, mais 5 a mais para tentativa, obstáculo e os quatro desfechos",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/bp/movimentos.test.js › BP-B04 cada função do grupo tem pelo menos 3 núcleos escritos para o motor, com os papéis do catálogo, e os blocos montados com eles ficam na faixa de palavras com qualquer elenco de medida",
+     "data": "2026-12-30"
+    }
+   ],
+   "invariantes": [],
+   "requisitos": [
+    "REQ-BP-B"
+   ]
+  },
+  {
+   "id": "BP-B05",
+   "programa": "BP",
+   "refPrompt": "B05",
+   "fase": "BP-B",
+   "titulo": "Núcleos das famílias 7 e 8: interioridade e relações",
+   "descricao": "Gramática de movimentos e 1.000 blocos por função: Núcleos das famílias 7 e 8: interioridade e relações. Aceite mínimo: cada função do grupo tem pelo menos 3 núcleos escritos para o motor, com os papéis do catálogo, e os blocos montados com eles ficam na faixa de palavras com qualquer elenco de medida.",
+   "categoria": "Gramática de movimentos e 1.000 blocos por função",
+   "tipo": "macrotarefa",
+   "origem": "pedido",
+   "prioridade": "P0",
+   "onda": 4,
+   "legado": [],
+   "dependencias": [
+    "BP-A03",
+    "BP-B01"
+   ],
+   "subtarefas": [],
+   "criteriosAceitacao": [
+    "cada função do grupo tem pelo menos 3 núcleos escritos para o motor, com os papéis do catálogo, e os blocos montados com eles ficam na faixa de palavras com qualquer elenco de medida",
+    "Definição de concluído: teste positivo e negativo, nada mudado no escritor anterior, textos de controle do piloto e do escritor anterior inalterados"
+   ],
+   "testesObrigatorios": [
+    "tests/bp/movimentos.test.js › BP-B05 cada função do grupo tem pelo menos 3 núcleos escritos para o motor, com os papéis do catálogo, e os blocos montados com eles ficam na faixa de palavras com qualquer elenco de medida"
+   ],
+   "arquivosAfetados": [
+    "engine/src/procedural/movimentos.js",
+    "engine/src/procedural/nucleos-*.js"
+   ],
+   "riscos": [
+    "texto do bloco fora da faixa ou incoerente com o estado: validador, testes em massa e rastro"
+   ],
+   "migracao": null,
+   "rollback": "reverter o commit; o motor procedural é separado e os escritores anteriores não dependem dele",
+   "estimativaComplexidade": 4,
+   "notas": "nucleos-3.js: 43 funções (interioridade, relações e romance), 3 núcleos cada, mais 5 a mais para reação, dilema e decisão; plurais de par com {A&O:...|...}",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/bp/movimentos.test.js › BP-B05 cada função do grupo tem pelo menos 3 núcleos escritos para o motor, com os papéis do catálogo, e os blocos montados com eles ficam na faixa de palavras com qualquer elenco de medida",
+     "data": "2026-12-30"
+    }
+   ],
+   "invariantes": [],
+   "requisitos": [
+    "REQ-BP-B"
+   ]
+  },
+  {
+   "id": "BP-B06",
+   "programa": "BP",
+   "refPrompt": "B06",
+   "fase": "BP-B",
+   "titulo": "Núcleos das famílias 9 a 11: informação, antagonismo e viradas",
+   "descricao": "Gramática de movimentos e 1.000 blocos por função: Núcleos das famílias 9 a 11: informação, antagonismo e viradas. Aceite mínimo: cada função do grupo tem pelo menos 3 núcleos escritos para o motor, com os papéis do catálogo, e os blocos montados com eles ficam na faixa de palavras com qualquer elenco de medida.",
+   "categoria": "Gramática de movimentos e 1.000 blocos por função",
+   "tipo": "macrotarefa",
+   "origem": "pedido",
+   "prioridade": "P0",
+   "onda": 4,
+   "legado": [],
+   "dependencias": [
+    "BP-A03",
+    "BP-B01"
+   ],
+   "subtarefas": [],
+   "criteriosAceitacao": [
+    "cada função do grupo tem pelo menos 3 núcleos escritos para o motor, com os papéis do catálogo, e os blocos montados com eles ficam na faixa de palavras com qualquer elenco de medida",
+    "Definição de concluído: teste positivo e negativo, nada mudado no escritor anterior, textos de controle do piloto e do escritor anterior inalterados"
+   ],
+   "testesObrigatorios": [
+    "tests/bp/movimentos.test.js › BP-B06 cada função do grupo tem pelo menos 3 núcleos escritos para o motor, com os papéis do catálogo, e os blocos montados com eles ficam na faixa de palavras com qualquer elenco de medida"
+   ],
+   "arquivosAfetados": [
+    "engine/src/procedural/movimentos.js",
+    "engine/src/procedural/nucleos-*.js"
+   ],
+   "riscos": [
+    "texto do bloco fora da faixa ou incoerente com o estado: validador, testes em massa e rastro"
+   ],
+   "migracao": null,
+   "rollback": "reverter o commit; o motor procedural é separado e os escritores anteriores não dependem dele",
+   "estimativaComplexidade": 4,
+   "notas": "nucleos-4.js: 43 funções (informação, antagonismo, viradas), 3 núcleos cada",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/bp/movimentos.test.js › BP-B06 cada função do grupo tem pelo menos 3 núcleos escritos para o motor, com os papéis do catálogo, e os blocos montados com eles ficam na faixa de palavras com qualquer elenco de medida",
+     "data": "2026-12-30"
+    }
+   ],
+   "invariantes": [],
+   "requisitos": [
+    "REQ-BP-B"
+   ]
+  },
+  {
+   "id": "BP-B07",
+   "programa": "BP",
+   "refPrompt": "B07",
+   "fase": "BP-B",
+   "titulo": "Núcleos das famílias 12 a 15: ritmo, cotidiano, fanfic e tema",
+   "descricao": "Gramática de movimentos e 1.000 blocos por função: Núcleos das famílias 12 a 15: ritmo, cotidiano, fanfic e tema. Aceite mínimo: cada função do grupo tem pelo menos 3 núcleos escritos para o motor, com os papéis do catálogo, e os blocos montados com eles ficam na faixa de palavras com qualquer elenco de medida.",
+   "categoria": "Gramática de movimentos e 1.000 blocos por função",
+   "tipo": "macrotarefa",
+   "origem": "pedido",
+   "prioridade": "P0",
+   "onda": 4,
+   "legado": [],
+   "dependencias": [
+    "BP-A03",
+    "BP-B01"
+   ],
+   "subtarefas": [],
+   "criteriosAceitacao": [
+    "cada função do grupo tem pelo menos 3 núcleos escritos para o motor, com os papéis do catálogo, e os blocos montados com eles ficam na faixa de palavras com qualquer elenco de medida",
+    "Definição de concluído: teste positivo e negativo, nada mudado no escritor anterior, textos de controle do piloto e do escritor anterior inalterados"
+   ],
+   "testesObrigatorios": [
+    "tests/bp/movimentos.test.js › BP-B07 cada função do grupo tem pelo menos 3 núcleos escritos para o motor, com os papéis do catálogo, e os blocos montados com eles ficam na faixa de palavras com qualquer elenco de medida"
+   ],
+   "arquivosAfetados": [
+    "engine/src/procedural/movimentos.js",
+    "engine/src/procedural/nucleos-*.js"
+   ],
+   "riscos": [
+    "texto do bloco fora da faixa ou incoerente com o estado: validador, testes em massa e rastro"
+   ],
+   "migracao": null,
+   "rollback": "reverter o commit; o motor procedural é separado e os escritores anteriores não dependem dele",
+   "estimativaComplexidade": 4,
+   "notas": "nucleos-5.js: 48 funções (ritmo, cotidiano, fanfic, tema), 3 núcleos cada",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/bp/movimentos.test.js › BP-B07 cada função do grupo tem pelo menos 3 núcleos escritos para o motor, com os papéis do catálogo, e os blocos montados com eles ficam na faixa de palavras com qualquer elenco de medida",
+     "data": "2026-12-30"
+    }
+   ],
+   "invariantes": [],
+   "requisitos": [
+    "REQ-BP-B"
+   ]
+  },
+  {
+   "id": "BP-B08",
+   "programa": "BP",
+   "refPrompt": "B08",
+   "fase": "BP-B",
+   "titulo": "Pelo menos 1.000 blocos distintos por função",
+   "descricao": "Gramática de movimentos e 1.000 blocos por função: Pelo menos 1.000 blocos distintos por função. Aceite mínimo: as 226 funções têm, cada uma, pelo menos 1.000 combinações distintas dentro da faixa de 70 a 150 palavras com os quatro elencos de medida.",
+   "categoria": "Gramática de movimentos e 1.000 blocos por função",
+   "tipo": "macrotarefa",
+   "origem": "pedido",
+   "prioridade": "P0",
+   "onda": 5,
+   "legado": [],
+   "dependencias": [
+    "BP-B02",
+    "BP-B03",
+    "BP-B04",
+    "BP-B05",
+    "BP-B06",
+    "BP-B07"
+   ],
+   "subtarefas": [],
+   "criteriosAceitacao": [
+    "as 226 funções têm, cada uma, pelo menos 1.000 combinações distintas dentro da faixa de 70 a 150 palavras com os quatro elencos de medida",
+    "Definição de concluído: teste positivo e negativo, nada mudado no escritor anterior, textos de controle do piloto e do escritor anterior inalterados"
+   ],
+   "testesObrigatorios": [
+    "tests/bp/movimentos.test.js › BP-B08 as 226 funções têm, cada uma, pelo menos 1.000 combinações distintas dentro da faixa de 70 a 150 palavras com os quatro elencos de medida"
+   ],
+   "arquivosAfetados": [
+    "engine/src/procedural/movimentos.js",
+    "engine/src/procedural/nucleos-*.js"
+   ],
+   "riscos": [
+    "texto do bloco fora da faixa ou incoerente com o estado: validador, testes em massa e rastro"
+   ],
+   "migracao": null,
+   "rollback": "reverter o commit; o motor procedural é separado e os escritores anteriores não dependem dele",
+   "estimativaComplexidade": 4,
+   "notas": "BLOCOS_POR_FUNCAO.md: no caso mais restrito (meio da sequência, sem ambiente nem fecho), a função com menos tem mais de 1.000 blocos distintos na faixa de 70 a 150 palavras, com os quatro elencos e os seis tons; nenhuma abaixo de 1.000",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/bp/movimentos.test.js › BP-B08 as 226 funções têm, cada uma, pelo menos 1.000 combinações distintas dentro da faixa de 70 a 150 palavras com os quatro elencos de medida",
+     "data": "2026-12-30"
+    }
+   ],
+   "invariantes": [],
+   "requisitos": [
+    "REQ-BP-B",
+    "REQ-BP-CR-01"
+   ]
+  },
+  {
+   "id": "BP-C01",
+   "programa": "BP",
+   "refPrompt": "C01",
+   "fase": "BP-C",
+   "titulo": "Grafo de relações entre funções: afinidade entre famílias e correlações com peso",
+   "descricao": "Relações, correlações, fios e ramificações: Grafo de relações entre funções: afinidade entre famílias e correlações com peso. Aceite mínimo: toda função tem entrada e saída no grafo, e os pesos de transição saem da afinidade e das correlações declaradas.",
+   "categoria": "Relações, correlações, fios e ramificações",
+   "tipo": "macrotarefa",
+   "origem": "pedido",
+   "prioridade": "P0",
+   "onda": 4,
+   "legado": [],
+   "dependencias": [
+    "BP-A03"
+   ],
+   "subtarefas": [],
+   "criteriosAceitacao": [
+    "toda função tem entrada e saída no grafo, e os pesos de transição saem da afinidade e das correlações declaradas",
+    "Definição de concluído: teste positivo e negativo, nada mudado no escritor anterior, textos de controle do piloto e do escritor anterior inalterados"
+   ],
+   "testesObrigatorios": [
+    "tests/bp/relacoes.test.js › BP-C01 toda função tem entrada e saída no grafo, e os pesos de transição saem da afinidade e das correlações declaradas"
+   ],
+   "arquivosAfetados": [
+    "engine/src/procedural/relacoes.js"
+   ],
+   "riscos": [
+    "texto do bloco fora da faixa ou incoerente com o estado: validador, testes em massa e rastro"
+   ],
+   "migracao": null,
+   "rollback": "reverter o commit; o motor procedural é separado e os escritores anteriores não dependem dele",
+   "estimativaComplexidade": 3,
+   "notas": "engine/src/procedural/relacoes.js: afinidade entre famílias, 66 correlações com peso, gosto do tom por família, vagas da sequência e interlúdios; toda função de interlúdio tem entrada e saída",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/bp/relacoes.test.js › BP-C01 toda função tem entrada e saída no grafo, e os pesos de transição saem da afinidade e das correlações declaradas",
+     "data": "2026-12-30"
+    }
+   ],
+   "invariantes": [],
+   "requisitos": [
+    "REQ-BP-C",
+    "REQ-BP-CR-03"
+   ]
+  },
+  {
+   "id": "BP-C02",
+   "programa": "BP",
+   "refPrompt": "C02",
+   "fase": "BP-C",
+   "titulo": "Fios abertos: preparação e pagamento (pista e dedução, pressentimento e revelação, dívida e resgate...)",
+   "descricao": "Relações, correlações, fios e ramificações: Fios abertos: preparação e pagamento (pista e dedução, pressentimento e revelação, dívida e resgate...). Aceite mínimo: toda preparação abre um fio com os pagamentos possíveis, e nenhuma história termina com fio obrigatório aberto.",
+   "categoria": "Relações, correlações, fios e ramificações",
+   "tipo": "macrotarefa",
+   "origem": "pedido",
+   "prioridade": "P0",
+   "onda": 5,
+   "legado": [],
+   "dependencias": [
+    "BP-C01"
+   ],
+   "subtarefas": [],
+   "criteriosAceitacao": [
+    "toda preparação abre um fio com os pagamentos possíveis, e nenhuma história termina com fio obrigatório aberto",
+    "Definição de concluído: teste positivo e negativo, nada mudado no escritor anterior, textos de controle do piloto e do escritor anterior inalterados"
+   ],
+   "testesObrigatorios": [
+    "tests/bp/relacoes.test.js › BP-C02 toda preparação abre um fio com os pagamentos possíveis, e nenhuma história termina com fio obrigatório aberto"
+   ],
+   "arquivosAfetados": [
+    "engine/src/procedural/relacoes.js"
+   ],
+   "riscos": [
+    "texto do bloco fora da faixa ou incoerente com o estado: validador, testes em massa e rastro"
+   ],
+   "migracao": null,
+   "rollback": "reverter o commit; o motor procedural é separado e os escritores anteriores não dependem dele",
+   "estimativaComplexidade": 3,
+   "notas": "18 tipos de fio (pista, segredo, mal-entendido, romance, resposta, futuro, cânone, captura e outros), obrigatórios pagos antes do clímax pelo mesmo personagem; nenhum aberto no fim em 120 histórias",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/bp/relacoes.test.js › BP-C02 toda preparação abre um fio com os pagamentos possíveis, e nenhuma história termina com fio obrigatório aberto",
+     "data": "2026-12-30"
+    }
+   ],
+   "invariantes": [],
+   "requisitos": [
+    "REQ-BP-C",
+    "REQ-BP-CR-03"
+   ]
+  },
+  {
+   "id": "BP-C03",
+   "programa": "BP",
+   "refPrompt": "C03",
+   "fase": "BP-C",
+   "titulo": "Ramificações pelo estado: condições e efeitos do catálogo decidem o que pode vir depois",
+   "descricao": "Relações, correlações, fios e ramificações: Ramificações pelo estado: condições e efeitos do catálogo decidem o que pode vir depois. Aceite mínimo: uma função só entra com as condições dela verdadeiras, e os efeitos mudam as funções possíveis em seguida.",
+   "categoria": "Relações, correlações, fios e ramificações",
+   "tipo": "macrotarefa",
+   "origem": "pedido",
+   "prioridade": "P0",
+   "onda": 5,
+   "legado": [],
+   "dependencias": [
+    "BP-C01"
+   ],
+   "subtarefas": [],
+   "criteriosAceitacao": [
+    "uma função só entra com as condições dela verdadeiras, e os efeitos mudam as funções possíveis em seguida",
+    "Definição de concluído: teste positivo e negativo, nada mudado no escritor anterior, textos de controle do piloto e do escritor anterior inalterados"
+   ],
+   "testesObrigatorios": [
+    "tests/bp/relacoes.test.js › BP-C03 uma função só entra com as condições dela verdadeiras, e os efeitos mudam as funções possíveis em seguida"
+   ],
+   "arquivosAfetados": [
+    "engine/src/procedural/relacoes.js"
+   ],
+   "riscos": [
+    "texto do bloco fora da faixa ou incoerente com o estado: validador, testes em massa e rastro"
+   ],
+   "migracao": null,
+   "rollback": "reverter o commit; o motor procedural é separado e os escritores anteriores não dependem dele",
+   "estimativaComplexidade": 3,
+   "notas": "condições do catálogo avaliadas na hora (registradas no rastro); dedução só depois de pista, reencontro só depois de despedida, compromisso ou rejeição só depois de confissão",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/bp/relacoes.test.js › BP-C03 uma função só entra com as condições dela verdadeiras, e os efeitos mudam as funções possíveis em seguida",
+     "data": "2026-12-30"
+    }
+   ],
+   "invariantes": [],
+   "requisitos": [
+    "REQ-BP-C",
+    "REQ-BP-CR-03"
+   ]
+  },
+  {
+   "id": "BP-D01",
+   "programa": "BP",
+   "refPrompt": "D01",
+   "fase": "BP-D",
+   "titulo": "Memória da história: fatos, fios, quem já apareceu, funções e movimentos usados",
+   "descricao": "Memória e modos de escolha: Memória da história: fatos, fios, quem já apareceu, funções e movimentos usados. Aceite mínimo: nenhum movimento se repete na mesma história enquanto houver outro, e ninguém age antes de ser apresentado.",
+   "categoria": "Memória e modos de escolha",
+   "tipo": "macrotarefa",
+   "origem": "pedido",
+   "prioridade": "P0",
+   "onda": 3,
+   "legado": [],
+   "dependencias": [
+    "BP-A02"
+   ],
+   "subtarefas": [],
+   "criteriosAceitacao": [
+    "nenhum movimento se repete na mesma história enquanto houver outro, e ninguém age antes de ser apresentado",
+    "Definição de concluído: teste positivo e negativo, nada mudado no escritor anterior, textos de controle do piloto e do escritor anterior inalterados"
+   ],
+   "testesObrigatorios": [
+    "tests/bp/memoria.test.js › BP-D01 nenhum movimento se repete na mesma história enquanto houver outro, e ninguém age antes de ser apresentado"
+   ],
+   "arquivosAfetados": [
+    "engine/src/procedural/memoria.js"
+   ],
+   "riscos": [
+    "texto do bloco fora da faixa ou incoerente com o estado: validador, testes em massa e rastro"
+   ],
+   "migracao": null,
+   "rollback": "reverter o commit; o motor procedural é separado e os escritores anteriores não dependem dele",
+   "estimativaComplexidade": 3,
+   "notas": "memória da história: movimento já usado só volta quando não sobra outro que caiba (registrado como forçado); ninguém age antes de ser apresentado; memória de trechos de 4 palavras afasta repetição",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/bp/memoria.test.js › BP-D01 nenhum movimento se repete na mesma história enquanto houver outro, e ninguém age antes de ser apresentado",
+     "data": "2026-12-30"
+    }
+   ],
+   "invariantes": [],
+   "requisitos": [
+    "REQ-BP-D",
+    "REQ-BP-CR-05"
+   ]
+  },
+  {
+   "id": "BP-D02",
+   "programa": "BP",
+   "refPrompt": "D02",
+   "fase": "BP-D",
+   "titulo": "Memória entre histórias, em JSON, que afasta os movimentos já usados",
+   "descricao": "Memória e modos de escolha: Memória entre histórias, em JSON, que afasta os movimentos já usados. Aceite mínimo: com a memória entre histórias, o reuso de movimentos entre duas histórias cai em relação ao reuso sem ela, e a memória volta em JSON.",
+   "categoria": "Memória e modos de escolha",
+   "tipo": "macrotarefa",
+   "origem": "pedido",
+   "prioridade": "P0",
+   "onda": 4,
+   "legado": [],
+   "dependencias": [
+    "BP-D01"
+   ],
+   "subtarefas": [],
+   "criteriosAceitacao": [
+    "com a memória entre histórias, o reuso de movimentos entre duas histórias cai em relação ao reuso sem ela, e a memória volta em JSON",
+    "Definição de concluído: teste positivo e negativo, nada mudado no escritor anterior, textos de controle do piloto e do escritor anterior inalterados"
+   ],
+   "testesObrigatorios": [
+    "tests/bp/memoria.test.js › BP-D02 com a memória entre histórias, o reuso de movimentos entre duas histórias cai em relação ao reuso sem ela, e a memória volta em JSON"
+   ],
+   "arquivosAfetados": [
+    "engine/src/procedural/memoria.js"
+   ],
+   "riscos": [
+    "texto do bloco fora da faixa ou incoerente com o estado: validador, testes em massa e rastro"
+   ],
+   "migracao": null,
+   "rollback": "reverter o commit; o motor procedural é separado e os escritores anteriores não dependem dele",
+   "estimativaComplexidade": 3,
+   "notas": "memória entre histórias em JSON (memoria-procedural/1): o reuso de movimentos entre duas histórias cai com ela",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/bp/memoria.test.js › BP-D02 com a memória entre histórias, o reuso de movimentos entre duas histórias cai em relação ao reuso sem ela, e a memória volta em JSON",
+     "data": "2026-12-30"
+    }
+   ],
+   "invariantes": [],
+   "requisitos": [
+    "REQ-BP-D",
+    "REQ-BP-CR-05"
+   ]
+  },
+  {
+   "id": "BP-D03",
+   "programa": "BP",
+   "refPrompt": "D03",
+   "fase": "BP-D",
+   "titulo": "Modos determinístico e probabilístico, com temperatura",
+   "descricao": "Memória e modos de escolha: Modos determinístico e probabilístico, com temperatura. Aceite mínimo: temperatura 0 escolhe sempre o maior peso, a mesma semente dá o mesmo texto e, em muitas sementes, a frequência das escolhas segue os pesos.",
+   "categoria": "Memória e modos de escolha",
+   "tipo": "macrotarefa",
+   "origem": "pedido",
+   "prioridade": "P0",
+   "onda": 4,
+   "legado": [],
+   "dependencias": [
+    "BP-D01"
+   ],
+   "subtarefas": [],
+   "criteriosAceitacao": [
+    "temperatura 0 escolhe sempre o maior peso, a mesma semente dá o mesmo texto e, em muitas sementes, a frequência das escolhas segue os pesos",
+    "Definição de concluído: teste positivo e negativo, nada mudado no escritor anterior, textos de controle do piloto e do escritor anterior inalterados"
+   ],
+   "testesObrigatorios": [
+    "tests/bp/memoria.test.js › BP-D03 temperatura 0 escolhe sempre o maior peso, a mesma semente dá o mesmo texto e, em muitas sementes, a frequência das escolhas segue os pesos"
+   ],
+   "arquivosAfetados": [
+    "engine/src/procedural/memoria.js"
+   ],
+   "riscos": [
+    "texto do bloco fora da faixa ou incoerente com o estado: validador, testes em massa e rastro"
+   ],
+   "migracao": null,
+   "rollback": "reverter o commit; o motor procedural é separado e os escritores anteriores não dependem dele",
+   "estimativaComplexidade": 3,
+   "notas": "escolherPonderado: temperatura 0 determinística, sorteio ponderado por semente acima de 0; frequências seguem os pesos em 20 mil sorteios",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/bp/memoria.test.js › BP-D03 temperatura 0 escolhe sempre o maior peso, a mesma semente dá o mesmo texto e, em muitas sementes, a frequência das escolhas segue os pesos",
+     "data": "2026-12-30"
+    }
+   ],
+   "invariantes": [],
+   "requisitos": [
+    "REQ-BP-D",
+    "REQ-BP-CR-05"
+   ]
+  },
+  {
+   "id": "BP-E01",
+   "programa": "BP",
+   "refPrompt": "E01",
+   "fase": "BP-E",
+   "titulo": "Planejador de arco: viradas da estrutura sobre a escalada do motor anterior",
+   "descricao": "Planejador procedural: Planejador de arco: viradas da estrutura sobre a escalada do motor anterior. Aceite mínimo: o arco passa pelas viradas em ordem, com o clímax decidido pelo destino da ficha.",
+   "categoria": "Planejador procedural",
+   "tipo": "macrotarefa",
+   "origem": "pedido",
+   "prioridade": "P0",
+   "onda": 6,
+   "legado": [],
+   "dependencias": [
+    "BP-C01",
+    "BP-C02"
+   ],
+   "subtarefas": [],
+   "criteriosAceitacao": [
+    "o arco passa pelas viradas em ordem, com o clímax decidido pelo destino da ficha",
+    "Definição de concluído: teste positivo e negativo, nada mudado no escritor anterior, textos de controle do piloto e do escritor anterior inalterados"
+   ],
+   "testesObrigatorios": [
+    "tests/bp/planejador.test.js › BP-E01 o arco passa pelas viradas em ordem, com o clímax decidido pelo destino da ficha"
+   ],
+   "arquivosAfetados": [
+    "engine/src/procedural/planejador.js"
+   ],
+   "riscos": [
+    "texto do bloco fora da faixa ou incoerente com o estado: validador, testes em massa e rastro"
+   ],
+   "migracao": null,
+   "rollback": "reverter o commit; o motor procedural é separado e os escritores anteriores não dependem dele",
+   "estimativaComplexidade": 4,
+   "notas": "arco: abertura (prólogo e chegada opcionais), apresentações, chamado ou incidente, objetivo, primeira virada, ponto médio, tudo perdido, crise, segunda virada, clímax pelo destino, resolução e fecho",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/bp/planejador.test.js › BP-E01 o arco passa pelas viradas em ordem, com o clímax decidido pelo destino da ficha",
+     "data": "2026-12-30"
+    }
+   ],
+   "invariantes": [],
+   "requisitos": [
+    "REQ-BP-E",
+    "REQ-BP-CR-04"
+   ]
+  },
+  {
+   "id": "BP-E02",
+   "programa": "BP",
+   "refPrompt": "E02",
+   "fase": "BP-E",
+   "titulo": "Planejador de sequência: cena e sequela com funções escolhidas pelo grafo, pelo estado, pela memória e pelos fios",
+   "descricao": "Planejador procedural: Planejador de sequência: cena e sequela com funções escolhidas pelo grafo, pelo estado, pela memória e pelos fios. Aceite mínimo: cada tentativa é cena e sequela, e as funções entre elas saem do grafo com o motivo anotado.",
+   "categoria": "Planejador procedural",
+   "tipo": "macrotarefa",
+   "origem": "pedido",
+   "prioridade": "P0",
+   "onda": 7,
+   "legado": [],
+   "dependencias": [
+    "BP-E01",
+    "BP-C03",
+    "BP-D01"
+   ],
+   "subtarefas": [],
+   "criteriosAceitacao": [
+    "cada tentativa é cena e sequela, e as funções entre elas saem do grafo com o motivo anotado",
+    "Definição de concluído: teste positivo e negativo, nada mudado no escritor anterior, textos de controle do piloto e do escritor anterior inalterados"
+   ],
+   "testesObrigatorios": [
+    "tests/bp/planejador.test.js › BP-E02 cada tentativa é cena e sequela, e as funções entre elas saem do grafo com o motivo anotado"
+   ],
+   "arquivosAfetados": [
+    "engine/src/procedural/planejador.js"
+   ],
+   "riscos": [
+    "texto do bloco fora da faixa ou incoerente com o estado: validador, testes em massa e rastro"
+   ],
+   "migracao": null,
+   "rollback": "reverter o commit; o motor procedural é separado e os escritores anteriores não dependem dele",
+   "estimativaComplexidade": 4,
+   "notas": "cada tentativa passa pelo verificador de cena e sequela; interlúdios com motivo do grafo (afinidade, correlação, fio pago); decisões pelo deliberador",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/bp/planejador.test.js › BP-E02 cada tentativa é cena e sequela, e as funções entre elas saem do grafo com o motivo anotado",
+     "data": "2026-12-30"
+    }
+   ],
+   "invariantes": [],
+   "requisitos": [
+    "REQ-BP-E",
+    "REQ-BP-CR-04"
+   ]
+  },
+  {
+   "id": "BP-E03",
+   "programa": "BP",
+   "refPrompt": "E03",
+   "fase": "BP-E",
+   "titulo": "escreverProcedural: a história inteira montada só com blocos, com rastro",
+   "descricao": "Planejador procedural: escreverProcedural: a história inteira montada só com blocos, com rastro. Aceite mínimo: escreverProcedural escreve a partir da ficha do site, com rastro de escala, família, função, movimentos e motivo de cada bloco.",
+   "categoria": "Planejador procedural",
+   "tipo": "macrotarefa",
+   "origem": "pedido",
+   "prioridade": "P0",
+   "onda": 8,
+   "legado": [],
+   "dependencias": [
+    "BP-E02",
+    "BP-B08",
+    "BP-D02",
+    "BP-D03"
+   ],
+   "subtarefas": [],
+   "criteriosAceitacao": [
+    "escreverProcedural escreve a partir da ficha do site, com rastro de escala, família, função, movimentos e motivo de cada bloco",
+    "Definição de concluído: teste positivo e negativo, nada mudado no escritor anterior, textos de controle do piloto e do escritor anterior inalterados"
+   ],
+   "testesObrigatorios": [
+    "tests/bp/planejador.test.js › BP-E03 escreverProcedural escreve a partir da ficha do site, com rastro de escala, família, função, movimentos e motivo de cada bloco"
+   ],
+   "arquivosAfetados": [
+    "engine/src/procedural/planejador.js"
+   ],
+   "riscos": [
+    "texto do bloco fora da faixa ou incoerente com o estado: validador, testes em massa e rastro"
+   ],
+   "migracao": null,
+   "rollback": "reverter o commit; o motor procedural é separado e os escritores anteriores não dependem dele",
+   "estimativaComplexidade": 4,
+   "notas": "escreverProcedural(ficha, opcoes) com rastro de escala, família, função, vaga, motivo, papéis, molde, movimentos, palavras, condições, efeitos e fios",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/bp/planejador.test.js › BP-E03 escreverProcedural escreve a partir da ficha do site, com rastro de escala, família, função, movimentos e motivo de cada bloco",
+     "data": "2026-12-30"
+    }
+   ],
+   "invariantes": [],
+   "requisitos": [
+    "REQ-BP-E",
+    "REQ-BP-CR-04"
+   ]
+  },
+  {
+   "id": "BP-F01",
+   "programa": "BP",
+   "refPrompt": "F01",
+   "fase": "BP-F",
+   "titulo": "API no motor, painel no site e linha de comando",
+   "descricao": "Integração na aplicação: API no motor, painel no site e linha de comando. Aceite mínimo: o motor exporta escreverProcedural, o site tem o modo procedural com temperatura e memória, e o teste do site continua idêntico.",
+   "categoria": "Integração na aplicação",
+   "tipo": "macrotarefa",
+   "origem": "pedido",
+   "prioridade": "P1",
+   "onda": 9,
+   "legado": [],
+   "dependencias": [
+    "BP-E03"
+   ],
+   "subtarefas": [],
+   "criteriosAceitacao": [
+    "o motor exporta escreverProcedural, o site tem o modo procedural com temperatura e memória, e o teste do site continua idêntico",
+    "Definição de concluído: teste positivo e negativo, nada mudado no escritor anterior, textos de controle do piloto e do escritor anterior inalterados"
+   ],
+   "testesObrigatorios": [
+    "tests/bp/integracao.test.js › BP-F01 o motor exporta escreverProcedural, o site tem o modo procedural com temperatura e memória, e o teste do site continua idêntico"
+   ],
+   "arquivosAfetados": [
+    "engine/src/index-mn.js",
+    "site/index.template.html",
+    "tools/procedural"
+   ],
+   "riscos": [
+    "pode mexer no site: o teste do site precisa continuar idêntico"
+   ],
+   "migracao": null,
+   "rollback": "reverter o commit; o motor procedural é separado e os escritores anteriores não dependem dele",
+   "estimativaComplexidade": 3,
+   "notas": "exportado em index-mn.js; seção Motor procedural no site (tom, temperatura, viajante, memória entre histórias no navegador, rastro), conferida no Chrome; testar-site com 3 IDÊNTICA; tools/procedural/escrever.mjs",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/bp/integracao.test.js › BP-F01 o motor exporta escreverProcedural, o site tem o modo procedural com temperatura e memória, e o teste do site continua idêntico",
+     "data": "2026-12-30"
+    }
+   ],
+   "invariantes": [],
+   "requisitos": [
+    "REQ-BP-F"
+   ]
+  },
+  {
+   "id": "BP-F02",
+   "programa": "BP",
+   "refPrompt": "F02",
+   "fase": "BP-F",
+   "titulo": "Troca com o Claude para escrever movimentos novos, com importador que valida",
+   "descricao": "Integração na aplicação: Troca com o Claude para escrever movimentos novos, com importador que valida. Aceite mínimo: as instruções saem do esquema e o importador aceita movimento válido e recusa o que foge das regras, com o motivo.",
+   "categoria": "Integração na aplicação",
+   "tipo": "macrotarefa",
+   "origem": "pedido",
+   "prioridade": "P1",
+   "onda": 4,
+   "legado": [],
+   "dependencias": [
+    "BP-B01"
+   ],
+   "subtarefas": [],
+   "criteriosAceitacao": [
+    "as instruções saem do esquema e o importador aceita movimento válido e recusa o que foge das regras, com o motivo",
+    "Definição de concluído: teste positivo e negativo, nada mudado no escritor anterior, textos de controle do piloto e do escritor anterior inalterados"
+   ],
+   "testesObrigatorios": [
+    "tests/bp/integracao.test.js › BP-F02 as instruções saem do esquema e o importador aceita movimento válido e recusa o que foge das regras, com o motivo"
+   ],
+   "arquivosAfetados": [
+    "engine/src/index-mn.js",
+    "site/index.template.html",
+    "tools/procedural"
+   ],
+   "riscos": [
+    "pode mexer no site: o teste do site precisa continuar idêntico"
+   ],
+   "migracao": null,
+   "rollback": "reverter o commit; o motor procedural é separado e os escritores anteriores não dependem dele",
+   "estimativaComplexidade": 3,
+   "notas": "engine/src/procedural/troca.js: instrucoesMovimentos sai dos dados; importarMovimentos recusa camada, chave, papel, variável e fim de frase errados; os aceitos entram por opcoes.movimentos",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/bp/integracao.test.js › BP-F02 as instruções saem do esquema e o importador aceita movimento válido e recusa o que foge das regras, com o motivo",
+     "data": "2026-12-30"
+    }
+   ],
+   "invariantes": [],
+   "requisitos": [
+    "REQ-BP-F"
+   ]
+  },
+  {
+   "id": "BP-G01",
+   "programa": "BP",
+   "refPrompt": "G01",
+   "fase": "BP-G",
+   "titulo": "Teste em massa: 200 sementes, elencos variados, gêneros e fanfic",
+   "descricao": "Verificação e entrega: Teste em massa: 200 sementes, elencos variados, gêneros e fanfic. Aceite mínimo: em 200 sementes nenhum erro, nenhum bloco fora da faixa, nenhuma variável crua, nenhum morto agindo e nenhum fio obrigatório aberto.",
+   "categoria": "Verificação e entrega",
+   "tipo": "macrotarefa",
+   "origem": "pedido",
+   "prioridade": "P0",
+   "onda": 9,
+   "legado": [],
+   "dependencias": [
+    "BP-E03"
+   ],
+   "subtarefas": [],
+   "criteriosAceitacao": [
+    "em 200 sementes nenhum erro, nenhum bloco fora da faixa, nenhuma variável crua, nenhum morto agindo e nenhum fio obrigatório aberto",
+    "Definição de concluído: teste positivo e negativo, nada mudado no escritor anterior, textos de controle do piloto e do escritor anterior inalterados"
+   ],
+   "testesObrigatorios": [
+    "tests/bp/verificacao.test.js › BP-G01 em 200 sementes nenhum erro, nenhum bloco fora da faixa, nenhuma variável crua, nenhum morto agindo e nenhum fio obrigatório aberto"
+   ],
+   "arquivosAfetados": [
+    "tests/bp",
+    "docs"
+   ],
+   "riscos": [
+    "texto do bloco fora da faixa ou incoerente com o estado: validador, testes em massa e rastro"
+   ],
+   "migracao": null,
+   "rollback": "reverter o commit; o motor procedural é separado e os escritores anteriores não dependem dele",
+   "estimativaComplexidade": 3,
+   "notas": "200 sementes, seis elencos, seis tons, com e sem viajante: nenhum erro, todos os blocos de 70 a 150 palavras, nenhuma variável crua, nenhum morto agindo, nenhum fio obrigatório aberto",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/bp/verificacao.test.js › BP-G01 em 200 sementes nenhum erro, nenhum bloco fora da faixa, nenhuma variável crua, nenhum morto agindo e nenhum fio obrigatório aberto",
+     "data": "2026-12-30"
+    }
+   ],
+   "invariantes": [],
+   "requisitos": [
+    "REQ-BP-G",
+    "REQ-BP-CR-04"
+   ]
+  },
+  {
+   "id": "BP-G02",
+   "programa": "BP",
+   "refPrompt": "G02",
+   "fase": "BP-G",
+   "titulo": "Cobertura: as 226 funções aparecem nas histórias",
+   "descricao": "Verificação e entrega: Cobertura: as 226 funções aparecem nas histórias. Aceite mínimo: em 400 sementes com todos os gêneros e com e sem fanfic, cada uma das 226 funções aparece pelo menos uma vez.",
+   "categoria": "Verificação e entrega",
+   "tipo": "macrotarefa",
+   "origem": "pedido",
+   "prioridade": "P0",
+   "onda": 9,
+   "legado": [],
+   "dependencias": [
+    "BP-E03"
+   ],
+   "subtarefas": [],
+   "criteriosAceitacao": [
+    "em 400 sementes com todos os gêneros e com e sem fanfic, cada uma das 226 funções aparece pelo menos uma vez",
+    "Definição de concluído: teste positivo e negativo, nada mudado no escritor anterior, textos de controle do piloto e do escritor anterior inalterados"
+   ],
+   "testesObrigatorios": [
+    "tests/bp/verificacao.test.js › BP-G02 em 400 sementes com todos os gêneros e com e sem fanfic, cada uma das 226 funções aparece pelo menos uma vez"
+   ],
+   "arquivosAfetados": [
+    "tests/bp",
+    "docs"
+   ],
+   "riscos": [
+    "texto do bloco fora da faixa ou incoerente com o estado: validador, testes em massa e rastro"
+   ],
+   "migracao": null,
+   "rollback": "reverter o commit; o motor procedural é separado e os escritores anteriores não dependem dele",
+   "estimativaComplexidade": 3,
+   "notas": "400 sementes: as 226 funções aparecem pelo menos uma vez",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/bp/verificacao.test.js › BP-G02 em 400 sementes com todos os gêneros e com e sem fanfic, cada uma das 226 funções aparece pelo menos uma vez",
+     "data": "2026-12-30"
+    }
+   ],
+   "invariantes": [],
+   "requisitos": [
+    "REQ-BP-G",
+    "REQ-BP-CR-01"
+   ]
+  },
+  {
+   "id": "BP-G03",
+   "programa": "BP",
+   "refPrompt": "G03",
+   "fase": "BP-G",
+   "titulo": "Qualidade e reuso medidos contra os dois escritores anteriores",
+   "descricao": "Verificação e entrega: Qualidade e reuso medidos contra os dois escritores anteriores. Aceite mínimo: relatório com as réguas de qualidade e o reuso entre histórias dos três escritores, dito o que melhora e o que piora.",
+   "categoria": "Verificação e entrega",
+   "tipo": "macrotarefa",
+   "origem": "pedido",
+   "prioridade": "P0",
+   "onda": 9,
+   "legado": [],
+   "dependencias": [
+    "BP-E03"
+   ],
+   "subtarefas": [],
+   "criteriosAceitacao": [
+    "relatório com as réguas de qualidade e o reuso entre histórias dos três escritores, dito o que melhora e o que piora",
+    "Definição de concluído: teste positivo e negativo, nada mudado no escritor anterior, textos de controle do piloto e do escritor anterior inalterados"
+   ],
+   "testesObrigatorios": [
+    "tests/bp/verificacao.test.js › BP-G03 relatório com as réguas de qualidade e o reuso entre histórias dos três escritores, dito o que melhora e o que piora"
+   ],
+   "arquivosAfetados": [
+    "tests/bp",
+    "docs"
+   ],
+   "riscos": [
+    "texto do bloco fora da faixa ou incoerente com o estado: validador, testes em massa e rastro"
+   ],
+   "migracao": null,
+   "rollback": "reverter o commit; o motor procedural é separado e os escritores anteriores não dependem dele",
+   "estimativaComplexidade": 3,
+   "notas": "COMPARACAO_PROCEDURAL.md: nota das réguas 48.6 (procedural) × 84.7 (blocos) × 55.9 (anterior); melhora a variedade entre histórias (0% de parágrafos repetidos) e a cobertura; piora a repetição de trechos dentro da história",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/bp/verificacao.test.js › BP-G03 relatório com as réguas de qualidade e o reuso entre histórias dos três escritores, dito o que melhora e o que piora",
+     "data": "2026-12-30"
+    }
+   ],
+   "invariantes": [],
+   "requisitos": [
+    "REQ-BP-G",
+    "REQ-BP-CR-06"
+   ]
+  },
+  {
+   "id": "BP-G04",
+   "programa": "BP",
+   "refPrompt": "G04",
+   "fase": "BP-G",
+   "titulo": "Entrega: pilotos, manual, relatório final e suíte",
+   "descricao": "Verificação e entrega: Entrega: pilotos, manual, relatório final e suíte. Aceite mínimo: os textos de controle do piloto e do escritor anterior continuam iguais, o manual e o relatório saem dos dados e as tarefas do programa estão concluídas.",
+   "categoria": "Verificação e entrega",
+   "tipo": "macrotarefa",
+   "origem": "pedido",
+   "prioridade": "P0",
+   "onda": 10,
+   "legado": [],
+   "dependencias": [
+    "BP-F01",
+    "BP-F02",
+    "BP-G01",
+    "BP-G02",
+    "BP-G03"
+   ],
+   "subtarefas": [],
+   "criteriosAceitacao": [
+    "os textos de controle do piloto e do escritor anterior continuam iguais, o manual e o relatório saem dos dados e as tarefas do programa estão concluídas",
+    "Definição de concluído: teste positivo e negativo, nada mudado no escritor anterior, textos de controle do piloto e do escritor anterior inalterados"
+   ],
+   "testesObrigatorios": [
+    "tests/bp/verificacao.test.js › BP-G04 os textos de controle do piloto e do escritor anterior continuam iguais, o manual e o relatório saem dos dados e as tarefas do programa estão concluídas"
+   ],
+   "arquivosAfetados": [
+    "tests/bp",
+    "docs"
+   ],
+   "riscos": [
+    "texto do bloco fora da faixa ou incoerente com o estado: validador, testes em massa e rastro"
+   ],
+   "migracao": null,
+   "rollback": "reverter o commit; o motor procedural é separado e os escritores anteriores não dependem dele",
+   "estimativaComplexidade": 3,
+   "notas": "pilotos e escritor anterior iguais; manual, contagem e relatório final gerados pelos dados; 26 de 26 tarefas",
+   "estado": "concluida",
+   "evidencias": [
+    {
+     "tipo": "teste",
+     "ref": "tests/bp/verificacao.test.js › BP-G04 os textos de controle do piloto e do escritor anterior continuam iguais, o manual e o relatório saem dos dados e as tarefas do programa estão concluídas",
+     "data": "2026-12-30"
+    }
+   ],
+   "invariantes": [],
+   "requisitos": [
+    "REQ-BP-G"
    ]
   }
  ]

@@ -15,7 +15,7 @@ const reabre = {}; for (const [mn, ls] of Object.entries(LEGADO)) for (const l o
 const cacheArq = new Map(); const rodaGerador = (arq) => { if (!cacheArq.has(arq)) cacheArq.set(arq, existsSync(R0 + arq) && /\b(escreverObra|gerarObra|gerarLote|retomarObra)\(/.test(readFileSync(R0 + arq, 'utf8'))); return cacheArq.get(arq); };
 const familia = (id) => { const t = por.get(id); return t ? [t, ...(t.subtarefas || []).flatMap(familia)] : []; };
 const linhas = [];
-for (const r of R.filter((x) => !x.id.startsWith('REQ-MN') && !x.id.startsWith('REQ-CA') && !x.id.startsWith('REQ-CB') && !x.id.startsWith('REQ-CC') && !x.id.startsWith('REQ-CD') && !x.id.startsWith('REQ-CE') && !x.id.startsWith('REQ-BL') && x.id !== 'REQ-SEC-155')) { /* só o legado: os programas MN, CA, CB, CC e CD têm critérios próprios */
+for (const r of R.filter((x) => !x.id.startsWith('REQ-MN') && !x.id.startsWith('REQ-CA') && !x.id.startsWith('REQ-CB') && !x.id.startsWith('REQ-CC') && !x.id.startsWith('REQ-CD') && !x.id.startsWith('REQ-CE') && !x.id.startsWith('REQ-BL') && !x.id.startsWith('REQ-BP') && x.id !== 'REQ-SEC-155')) { /* só o legado: os programas MN, CA, CB, CC e CD têm critérios próprios */
   const ts = [...new Map(r.tarefas.flatMap(familia).map((t) => [t.id, t])).values()];
   const evs = ts.flatMap((t) => (t.evidencias || []).map((e) => e.ref.split(' › ')[0].trim()));
   const integ = [...new Set(evs.filter(rodaGerador))], unid = [...new Set(evs.filter((a) => !rodaGerador(a)))];

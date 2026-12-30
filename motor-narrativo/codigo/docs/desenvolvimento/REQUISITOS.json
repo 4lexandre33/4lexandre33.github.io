@@ -3470,6 +3470,152 @@
     "BL-D02"
    ],
    "obrigatorio": true
+  },
+  {
+   "id": "REQ-BP-A",
+   "origem": "pedido do dono 2026-12-30 · A",
+   "titulo": "Análise, escalas e catálogo (P0)",
+   "tarefas": [
+    "BP-A01",
+    "BP-A02",
+    "BP-A03"
+   ],
+   "obrigatorio": true
+  },
+  {
+   "id": "REQ-BP-B",
+   "origem": "pedido do dono 2026-12-30 · B",
+   "titulo": "Gramática de movimentos e 1.000 blocos por função (P0)",
+   "tarefas": [
+    "BP-B01",
+    "BP-B02",
+    "BP-B03",
+    "BP-B04",
+    "BP-B05",
+    "BP-B06",
+    "BP-B07",
+    "BP-B08"
+   ],
+   "obrigatorio": true
+  },
+  {
+   "id": "REQ-BP-C",
+   "origem": "pedido do dono 2026-12-30 · C",
+   "titulo": "Relações, correlações, fios e ramificações (P0)",
+   "tarefas": [
+    "BP-C01",
+    "BP-C02",
+    "BP-C03"
+   ],
+   "obrigatorio": true
+  },
+  {
+   "id": "REQ-BP-D",
+   "origem": "pedido do dono 2026-12-30 · D",
+   "titulo": "Memória e modos de escolha (P0)",
+   "tarefas": [
+    "BP-D01",
+    "BP-D02",
+    "BP-D03"
+   ],
+   "obrigatorio": true
+  },
+  {
+   "id": "REQ-BP-E",
+   "origem": "pedido do dono 2026-12-30 · E",
+   "titulo": "Planejador procedural (P0)",
+   "tarefas": [
+    "BP-E01",
+    "BP-E02",
+    "BP-E03"
+   ],
+   "obrigatorio": true
+  },
+  {
+   "id": "REQ-BP-F",
+   "origem": "pedido do dono 2026-12-30 · F",
+   "titulo": "Integração na aplicação (P1)",
+   "tarefas": [
+    "BP-F01",
+    "BP-F02"
+   ],
+   "obrigatorio": true
+  },
+  {
+   "id": "REQ-BP-G",
+   "origem": "pedido do dono 2026-12-30 · G",
+   "titulo": "Verificação e entrega (P0)",
+   "tarefas": [
+    "BP-G01",
+    "BP-G02",
+    "BP-G03",
+    "BP-G04"
+   ],
+   "obrigatorio": true
+  },
+  {
+   "id": "REQ-BP-CR-01",
+   "origem": "pedido do dono 2026-12-30 · critérios",
+   "titulo": "Pelo menos 1.000 blocos de cada função",
+   "tarefas": [
+    "BP-B08",
+    "BP-G02"
+   ],
+   "obrigatorio": true
+  },
+  {
+   "id": "REQ-BP-CR-02",
+   "origem": "pedido do dono 2026-12-30 · critérios",
+   "titulo": "Níveis, camadas e escalas nos blocos",
+   "tarefas": [
+    "BP-A02",
+    "BP-B01"
+   ],
+   "obrigatorio": true
+  },
+  {
+   "id": "REQ-BP-CR-03",
+   "origem": "pedido do dono 2026-12-30 · critérios",
+   "titulo": "Relações, correlações e ramificações entre funções",
+   "tarefas": [
+    "BP-C01",
+    "BP-C02",
+    "BP-C03"
+   ],
+   "obrigatorio": true
+  },
+  {
+   "id": "REQ-BP-CR-04",
+   "origem": "pedido do dono 2026-12-30 · critérios",
+   "titulo": "O sistema faz a história de forma procedural a partir dos blocos",
+   "tarefas": [
+    "BP-E01",
+    "BP-E02",
+    "BP-E03",
+    "BP-G01"
+   ],
+   "obrigatorio": true
+  },
+  {
+   "id": "REQ-BP-CR-05",
+   "origem": "pedido do dono 2026-12-30 · critérios",
+   "titulo": "Memória; determinístico e probabilístico",
+   "tarefas": [
+    "BP-D01",
+    "BP-D02",
+    "BP-D03"
+   ],
+   "obrigatorio": true
+  },
+  {
+   "id": "REQ-BP-CR-06",
+   "origem": "pedido do dono 2026-12-30 · critérios",
+   "titulo": "Analisar e ver como melhorar para permitir isso",
+   "tarefas": [
+    "BP-A01",
+    "BP-G03"
+   ],
+   "obrigatorio": true
   }
  ]
 }

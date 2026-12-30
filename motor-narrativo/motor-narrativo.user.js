@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Motor narrativo — funções do narrador
 // @namespace    motor-narrativo
-// @version      5.98.0
+// @version      5.99.0
 // @description  Marca, frase a frase, as 8 funções do narrador (representar, expor, enunciar, descrever, interiorizar, estruturar, focalizar, avaliar) e mostra onde o foco muda, se mantém ou alterna.
 // @match        https://archiveofourown.org/*
 // @match        https://www.spiritfanfics.com/*
@@ -96,10 +96,10 @@
     "atribuir": { presente: "atribuo atribuis atribui atribuímos atribuís atribuem", perfeito: "atribuí atribuíste atribuiu atribuímos atribuístes atribuíram" }
   };
   var PREFIXADOS = [["ter", ["manter", "deter", "conter", "obter", "reter", "entreter", "abster"]], ["pôr", ["propor", "compor", "dispor", "expor", "impor", "opor", "repor", "supor"]], ["ver", ["prever", "rever"]], ["fazer", ["desfazer", "refazer", "satisfazer"]], ["vir", ["convir", "intervir", "provir"]], ["dizer", ["contradizer", "desdizer"]]];
-  for (const [base, ds] of PREFIXADOS) for (const d2 of ds) {
-    const pre = d2.slice(0, d2.length - (base === "pôr" ? 3 : base.length));
-    IRR[d2] = Object.fromEntries(Object.entries(IRR[base]).map(([k, v2]) => [k, v2.split(" ").map((w) => pre + w).join(" ")]));
-    if (base === "ter" || base === "vir") IRR[d2].presente = IRR[d2].presente.split(" ").map((w, i) => i === 1 ? w.replace(/ens$/, "éns") : i === 2 ? w.replace(/em$/, "ém") : w).join(" ");
+  for (const [base2, ds] of PREFIXADOS) for (const d2 of ds) {
+    const pre = d2.slice(0, d2.length - (base2 === "pôr" ? 3 : base2.length));
+    IRR[d2] = Object.fromEntries(Object.entries(IRR[base2]).map(([k, v2]) => [k, v2.split(" ").map((w) => pre + w).join(" ")]));
+    if (base2 === "ter" || base2 === "vir") IRR[d2].presente = IRR[d2].presente.split(" ").map((w, i) => i === 1 ? w.replace(/ens$/, "éns") : i === 2 ? w.replace(/em$/, "ém") : w).join(" ");
   }
   var tipoConj = (lema) => lema === "pôr" || /por$/.test(lema) && IRR[lema] ? "er" : lema.slice(-2);
   var raiz = (lema) => lema.slice(0, -2);
@@ -174,27 +174,27 @@
     for (const t2 of ["presente", "perfeito", "imperfeito", "mais-que-perfeito", "futuro do pretérito", "subjuntivo presente", "subjuntivo imperfeito", "gerúndio", "particípio"]) {
       const ps = ["gerúndio", "particípio"].includes(t2) ? [null] : [2, 5, 0, 3, 1];
       for (const p of ps) {
-        const f = formaSimples(lema, t2, p ?? 2);
-        if (f && !INDICE.has(f)) INDICE.set(f, { lema, tempo: t2, pessoa: p });
+        const f2 = formaSimples(lema, t2, p ?? 2);
+        if (f2 && !INDICE.has(f2)) INDICE.set(f2, { lema, tempo: t2, pessoa: p });
       }
     }
     if (!INDICE.has(lema)) INDICE.set(lema, { lema, tempo: "infinitivo", pessoa: null });
   }
   for (const l of Object.keys(IRR)) indexar(l);
   function lematizar(forma2) {
-    const f = String(forma2 || "").toLowerCase();
-    if (CACHE_LEMA.has(f)) return CACHE_LEMA.get(f);
-    let r = INDICE?.get(f) || null;
+    const f2 = String(forma2 || "").toLowerCase();
+    if (CACHE_LEMA.has(f2)) return CACHE_LEMA.get(f2);
+    let r = INDICE?.get(f2) || null;
     if (!r) {
       const tenta2 = [[/(ou)$/, "ar", "perfeito", 2], [/(aram)$/, "ar", "perfeito", 5], [/(ava)$/, "ar", "imperfeito", 2], [/(avam)$/, "ar", "imperfeito", 5], [/(eu)$/, "er", "perfeito", 2], [/(iu)$/, "ir", "perfeito", 2], [/(eram)$/, "er", "perfeito", 5], [/(iram)$/, "ir", "perfeito", 5], [/(ando)$/, "ar", "gerúndio", null], [/(endo)$/, "er", "gerúndio", null], [/(indo)$/, "ir", "gerúndio", null]];
-      for (const [re2, c2, t2, p] of tenta2) if (re2.test(f) && f.length > 4) {
-        let rz = f.replace(re2, "");
+      for (const [re2, c2, t2, p] of tenta2) if (re2.test(f2) && f2.length > 4) {
+        let rz = f2.replace(re2, "");
         if (c2 === "ar") rz = rz.replace(/qu$/, "c").replace(/gu$/, "g");
         r = { lema: rz + c2, tempo: t2, pessoa: p, adivinhado: true };
         break;
       }
     }
-    CACHE_LEMA.set(f, r);
+    CACHE_LEMA.set(f2, r);
     return r;
   }
 
@@ -582,8 +582,8 @@ gelado/gelada|met ped agua
 `;
   var ADJETIVOS = ADJ_TXT.trim().split("\n").map((l) => {
     const [formas2, cl] = l.split("|");
-    const [m, f] = formas2.split("/");
-    return { m, f: f || m, cl: cl.split(" ") };
+    const [m, f2] = formas2.split("/");
+    return { m, f: f2 || m, cl: cl.split(" ") };
   });
   var VERBOS_TXT = `
 pegar||peq
@@ -747,10 +747,10 @@ pousar|pardal libélula corvo vespa
     GEN_ADJ.set(a.f, "f");
   }
   for (const par of "vazio/vazia fraco/fraca quieto/quieta cheio/cheia aberto/aberta fechado/fechada escuro/escura frio/fria molhado/molhada seco/seca velho/velha novo/nova pesado/pesada silencioso/silenciosa calmo/calma sujo/suja limpo/limpa cansado/cansada sozinho/sozinha parado/parada apagado/apagada aceso/acesa quente/quente branco/branca preto/preta vermelho/vermelha amarelo/amarela cinzento/cinzenta torto/torta úmido/úmida largo/larga estreito/estreita baixo/baixa alto/alta pequeno/pequena tranquilo/tranquila assustado/assustada preocupado/preocupada ferido/ferida morto/morta vivo/viva".split(" ")) {
-    const [m, f] = par.split("/");
-    if (m !== f) {
+    const [m, f2] = par.split("/");
+    if (m !== f2) {
       GEN_ADJ.set(m, "m");
-      GEN_ADJ.set(f, "f");
+      GEN_ADJ.set(f2, "f");
     }
   }
   var GEN_NOME = /* @__PURE__ */ new Map();
@@ -766,7 +766,7 @@ pousar|pardal libélula corvo vespa
   // engine/src/qualidade.js
   var VAZIAS = new Set("a o as os um uma uns umas de da do das dos em na no nas nos por pela pelo pelas pelos para pra com sem sob sobre entre até e ou mas que se como quando onde porque pois já não nem mais menos muito pouco tão também só ainda então lá ali aqui aí ele ela eles elas eu tu você vocês nós me te lhe lhes nos vos seu sua seus suas meu minha meus minhas teu tua dele dela deles delas isso isto aquilo esse essa este esta aquele aquela era foi ser estar estava está tinha ter há havia é são ao aos à às num numa".split(" "));
   function frasesDe(texto) {
-    return String(texto).replace(/\r/g, "").split(/(?<=[.!?…])\s+(?![—–]\s*\p{Ll})|\n+/u).map((f) => f.replace(/^[\s—–-]+/, "").trim()).filter((f) => /\p{L}/u.test(f));
+    return String(texto).replace(/\r/g, "").split(/(?<=[.!?…])\s+(?![—–]\s*\p{Ll})|\n+/u).map((f2) => f2.replace(/^[\s—–-]+/, "").trim()).filter((f2) => /\p{L}/u.test(f2));
   }
 
   // engine/src/intencoes.js
@@ -788,12 +788,12 @@ pousar|pardal libélula corvo vespa
     const nomesRe = nomes.length ? new RegExp(`(?<![\\p{L}])(${nomes.map((n2) => n2.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|")})(?![\\p{L}])`, "u") : /(?<=\s|^)(\p{Lu}\p{Ll}{2,})(?![\p{L}])/u;
     const abertos = [], todos = [];
     let ultimoDono = null;
-    fs.forEach((f, i) => {
-      const dn = f.match(nomesRe);
+    fs.forEach((f2, i) => {
+      const dn = f2.match(nomesRe);
       if (dn) ultimoDono = dn[1];
       for (const [re2, estado2] of DESFECHOS) {
-        if (!re2.test(f)) continue;
-        const k = chaves(f);
+        if (!re2.test(f2)) continue;
+        const k = chaves(f2);
         let alvo = null;
         for (let j = abertos.length - 1; j >= 0 && !alvo; j--) {
           const a = abertos[j];
@@ -806,22 +806,22 @@ pousar|pardal libélula corvo vespa
         }
         if (alvo) {
           alvo.estado = estado2;
-          alvo.desfecho = { frase: i, texto: f };
+          alvo.desfecho = { frase: i, texto: f2 };
           if (!["suspenso"].includes(estado2)) abertos.splice(abertos.indexOf(alvo), 1);
         }
         break;
       }
       INTENCAO.lastIndex = 0;
       let m;
-      while (m = INTENCAO.exec(f)) {
-        const dono2 = (f.slice(0, m.index).match(nomesRe) || [])[1] || ultimoDono;
+      while (m = INTENCAO.exec(f2)) {
+        const dono2 = (f2.slice(0, m.index).match(nomesRe) || [])[1] || ultimoDono;
         const objeto = (m[2] + m[3]).split(/\s[—–]\s/)[0].replace(/[,;:]\s*$/, "").trim();
-        const it = { frase: i, dono: dono2, marca: m[1], objeto, chaves: chaves(objeto), estado: "aberto", texto: f };
+        const it = { frase: i, dono: dono2, marca: m[1], objeto, chaves: chaves(objeto), estado: "aberto", texto: f2 };
         if (!it.chaves.length) continue;
         todos.push(it);
         abertos.push(it);
       }
-      const kk = chaves(f);
+      const kk = chaves(f2);
       for (const a of abertos) if (a.frase < i && a.chaves.some((x) => kk.includes(x))) a.ultimaMencao = i;
     });
     const n = fs.length;
@@ -863,8 +863,8 @@ pousar|pardal libélula corvo vespa
     ["arregalou os olhos|ficou de boca aberta|piscou duas vezes", "surpresa"],
     ["torceu o nariz|fez careta de nojo", "aversao"]
   ];
-  var MOSTRADAS_RX = MOSTRADAS.map(([s, f]) => [R(s), f]);
-  var FAM_RX = Object.entries(FAMILIAS).map(([f, d2]) => [f, R(d2.nomes), d2.v]);
+  var MOSTRADAS_RX = MOSTRADAS.map(([s, f2]) => [R(s), f2]);
+  var FAM_RX = Object.entries(FAMILIAS).map(([f2, d2]) => [f2, R(d2.nomes), d2.v]);
   var NEGA = /(^|[^\p{L}])(não|nem|sem|nunca|jamais|nenhum\p{L}*)(\s+\p{L}+){0,3}\s*$/iu;
   var FINGE = /(fingiu|fingia|disfarç\p{L}*|escondeu o que|tentou não demonstrar|por fora|como se não|engoliu a)/iu;
   var INTENSO = /(muito|imens\p{L}*|profund\p{L}*|enorme|terrível|violent\p{L}*|tomad[oa] de|cheio de|cheia de)/iu;
@@ -911,26 +911,26 @@ pousar|pardal libélula corvo vespa
     const canon = /* @__PURE__ */ new Map();
     for (const n of nomes) {
       const fs = String(n).split("|").filter(Boolean);
-      for (const f of fs) canon.set(f.toLowerCase(), fs[0]);
+      for (const f2 of fs) canon.set(f2.toLowerCase(), fs[0]);
     }
     const NOME_RX = canon.size ? new RegExp(`(^|[^\\p{L}])(${[...canon.keys()].sort((a, b) => b.length - a.length).map((x) => x.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|")})(?![\\p{L}])`, "giu") : null;
     const frases = separar(texto);
     let trecho = 0, nesteTrecho = 0, ultimoSujeito = null;
     const sujeito = [];
     const ocorrencias = [], motivos = {}, gatilhos = [], oposicao = [], obstaculos = [], necessidade = [];
-    frases.forEach((f, i) => {
-      if (/^Cap[íi]tulo\b/i.test(f) || nesteTrecho >= 40) {
+    frases.forEach((f2, i) => {
+      if (/^Cap[íi]tulo\b/i.test(f2) || nesteTrecho >= 40) {
         trecho++;
         nesteTrecho = 0;
       }
       nesteTrecho++;
-      const nomesF = NOME_RX ? [...f.matchAll(NOME_RX)].map((m) => canon.get(m[2].toLowerCase())) : [];
+      const nomesF = NOME_RX ? [...f2.matchAll(NOME_RX)].map((m) => canon.get(m[2].toLowerCase())) : [];
       if (nomesF.length) ultimoSujeito = nomesF[0];
       sujeito[i] = ultimoSujeito;
       const quemDe = (pos) => {
         if (!NOME_RX) return ultimoSujeito;
         let melhor = null, d2 = 1e9;
-        for (const m of f.matchAll(NOME_RX)) {
+        for (const m of f2.matchAll(NOME_RX)) {
           const dd = Math.abs(m.index - pos);
           if (dd < d2) {
             d2 = dd;
@@ -940,45 +940,45 @@ pousar|pardal libélula corvo vespa
         return melhor || ultimoSujeito;
       };
       const achou = (familia, pos, sinal2, trechoTxt) => {
-        const antes = f.slice(Math.max(0, pos - 30), pos);
+        const antes = f2.slice(Math.max(0, pos - 30), pos);
         const negada = NEGA.test(antes);
-        const escondida = FINGE.test(f);
-        const intensidade = INTENSO.test(f.slice(Math.max(0, pos - 25), pos + 25)) ? 3 : FRACO.test(f.slice(Math.max(0, pos - 25), pos + 25)) ? 1 : 2;
-        const cm = f.match(CAUSA);
+        const escondida = FINGE.test(f2);
+        const intensidade = INTENSO.test(f2.slice(Math.max(0, pos - 25), pos + 25)) ? 3 : FRACO.test(f2.slice(Math.max(0, pos - 25), pos + 25)) ? 1 : 2;
+        const cm = f2.match(CAUSA);
         const v2 = FAMILIAS[familia]?.v ?? 0;
-        ocorrencias.push({ frase: i, trecho, quem: quemDe(pos), familia, sinal: sinal2, negada, escondida, intensidade, valencia: negada ? 0 : v2, causa: cm ? cm[2].trim() : null, texto: trechoTxt, contexto: f.length > 160 ? f.slice(0, 157) + "…" : f });
+        ocorrencias.push({ frase: i, trecho, quem: quemDe(pos), familia, sinal: sinal2, negada, escondida, intensidade, valencia: negada ? 0 : v2, causa: cm ? cm[2].trim() : null, texto: trechoTxt, contexto: f2.length > 160 ? f2.slice(0, 157) + "…" : f2 });
       };
-      for (const [fam2, rx] of FAM_RX) for (const m of f.matchAll(rx)) achou(fam2, m.index, "nomeada", m[2]);
-      for (const [rx, fam2] of MOSTRADAS_RX) for (const m of f.matchAll(rx)) achou(fam2, m.index, "mostrada", m[2]);
+      for (const [fam2, rx] of FAM_RX) for (const m of f2.matchAll(rx)) achou(fam2, m.index, "nomeada", m[2]);
+      for (const [rx, fam2] of MOSTRADAS_RX) for (const m of f2.matchAll(rx)) achou(fam2, m.index, "mostrada", m[2]);
       for (const [k, rx] of MOTIVOS_RX) {
         rx.lastIndex = 0;
-        if (rx.test(f)) {
+        if (rx.test(f2)) {
           (motivos[k] || (motivos[k] = [])).push(i);
         }
       }
       for (const [k, rx] of GATILHO_RX) {
         rx.lastIndex = 0;
-        if (rx.test(f)) gatilhos.push({ frase: i, tipo: k, origem: k === "acaso" ? "acaso" : "externo", contexto: f.slice(0, 140) });
+        if (rx.test(f2)) gatilhos.push({ frase: i, tipo: k, origem: k === "acaso" ? "acaso" : "externo", contexto: f2.slice(0, 140) });
       }
       OPOSICAO_RX.lastIndex = 0;
-      if (OPOSICAO_RX.test(f)) oposicao.push({ frase: i, quem: nomesF[0] || null, contexto: f.slice(0, 140) });
+      if (OPOSICAO_RX.test(f2)) oposicao.push({ frase: i, quem: nomesF[0] || null, contexto: f2.slice(0, 140) });
       for (const [k, rx] of OBSTACULO_RX) {
         rx.lastIndex = 0;
-        if (rx.test(f)) obstaculos.push({ frase: i, classe: k, contexto: f.slice(0, 140) });
+        if (rx.test(f2)) obstaculos.push({ frase: i, classe: k, contexto: f2.slice(0, 140) });
       }
       NECESSIDADE_RX.lastIndex = 0;
-      if (NECESSIDADE_RX.test(f)) necessidade.push({ frase: i, quem: nomesF[0] || ultimoSujeito, contexto: f.slice(0, 160) });
+      if (NECESSIDADE_RX.test(f2)) necessidade.push({ frase: i, quem: nomesF[0] || ultimoSujeito, contexto: f2.slice(0, 160) });
     });
     const INF = [[R("não conseguiu|falhou|fracassou|em vão|perdeu a chance|deu tudo errado"), "decepcao", -1], [R("conseguiu|finalmente|deu certo|venceu|alcançou")]];
-    frases.forEach((f, i) => {
+    frases.forEach((f2, i) => {
       for (const [rx, fam2] of INF) {
         if (!fam2) continue;
         rx.lastIndex = 0;
-        if (rx.test(f) && !ocorrencias.some((o) => Math.abs(o.frase - i) <= 2)) ocorrencias.push({ frase: i, trecho: null, quem: sujeito[i] || null, familia: fam2, sinal: "inferida", negada: false, escondida: false, intensidade: 1, valencia: FAMILIAS[fam2].v, causa: f.slice(0, 80), texto: "", contexto: f.slice(0, 140) });
+        if (rx.test(f2) && !ocorrencias.some((o) => Math.abs(o.frase - i) <= 2)) ocorrencias.push({ frase: i, trecho: null, quem: sujeito[i] || null, familia: fam2, sinal: "inferida", negada: false, escondida: false, intensidade: 1, valencia: FAMILIAS[fam2].v, causa: f2.slice(0, 80), texto: "", contexto: f2.slice(0, 140) });
       }
       const rxOk = INF[1][0];
       rxOk.lastIndex = 0;
-      if (rxOk.test(f) && !/não conseguiu|não deu certo|entendeu finalmente|finalmente entend/i.test(f) && !ocorrencias.some((o) => Math.abs(o.frase - i) <= 2)) ocorrencias.push({ frase: i, trecho: null, quem: sujeito[i] || null, familia: "alegria", sinal: "inferida", negada: false, escondida: false, intensidade: 1, valencia: 1, causa: f.slice(0, 80), texto: "", contexto: f.slice(0, 140) });
+      if (rxOk.test(f2) && !/não conseguiu|não deu certo|entendeu finalmente|finalmente entend/i.test(f2) && !ocorrencias.some((o) => Math.abs(o.frase - i) <= 2)) ocorrencias.push({ frase: i, trecho: null, quem: sujeito[i] || null, familia: "alegria", sinal: "inferida", negada: false, escondida: false, intensidade: 1, valencia: 1, causa: f2.slice(0, 80), texto: "", contexto: f2.slice(0, 140) });
     });
     ocorrencias.sort((a, b) => a.frase - b.frase);
     const porPersonagem = {};
@@ -1033,7 +1033,7 @@ pousar|pardal libélula corvo vespa
     "focalizar",
     "avaliar"
   ]);
-  var VERSAO = "5.98.0";
+  var VERSAO = "5.99.0";
   var LIMIAR_PADRAO = 0.35;
   function funcaoVazia() {
     return { score: 0, ativo: false, pistas: [] };
@@ -1328,12 +1328,12 @@ pousar|pardal libélula corvo vespa
     if (p.length < 3 || NAO_VERBO.has(p)) return null;
     if (PERFEITO_IRREGULAR.has(p)) return "perfeito";
     if (IMPERFEITO_IRREGULAR.has(p)) return "imperfeito";
-    const base = p.replace(/-(se|me|te|lhe|lhes|nos|o|a|os|as)$/, "");
-    if (/(aria|eria|iria|ariam|eriam|iriam)$/.test(base)) return "futuro_pret";
-    if (/(ava|avam|áva|ávamos)$/.test(base)) return "imperfeito";
-    if (/[^aeiou](ia|iam)$/.test(base) && base.length > 4) return "imperfeito";
-    if (/(ou|eu|iu|aram|eram|iram|ôs)$/.test(base) && base.length > 3) return "perfeito";
-    if (/(ara|era|ira)$/.test(base) && base.length > 5) return "mais_que_perfeito";
+    const base2 = p.replace(/-(se|me|te|lhe|lhes|nos|o|a|os|as)$/, "");
+    if (/(aria|eria|iria|ariam|eriam|iriam)$/.test(base2)) return "futuro_pret";
+    if (/(ava|avam|áva|ávamos)$/.test(base2)) return "imperfeito";
+    if (/[^aeiou](ia|iam)$/.test(base2) && base2.length > 4) return "imperfeito";
+    if (/(ou|eu|iu|aram|eram|iram|ôs)$/.test(base2) && base2.length > 3) return "perfeito";
+    if (/(ara|era|ira)$/.test(base2) && base2.length > 5) return "mais_que_perfeito";
     return null;
   }
   function contarTempos(lista5, personagens) {
@@ -1351,22 +1351,22 @@ pousar|pardal libélula corvo vespa
     for (const entrada of nomesDoUsuario) {
       const formas2 = String(entrada).split("|").map((s) => s.trim()).filter(Boolean);
       if (!formas2.length) continue;
-      for (const f of formas2) canonico.set(f.toLowerCase(), formas2[0]);
+      for (const f2 of formas2) canonico.set(f2.toLowerCase(), formas2[0]);
     }
     const total = /* @__PURE__ */ new Map();
     const foraDoInicio = /* @__PURE__ */ new Set();
-    for (const f of frases) {
-      if (f.tipo === "quebra") continue;
-      if (f.tipo === "titulo") {
+    for (const f2 of frases) {
+      if (f2.tipo === "quebra") continue;
+      if (f2.tipo === "titulo") {
         for (const re2 of POV_CABECALHO) {
-          const m = f.texto.match(re2);
+          const m = f2.texto.match(re2);
           if (m) {
             for (const w of m[1].split(/\s+/)) if (!canonico.has(w.toLowerCase())) canonico.set(w.toLowerCase(), m[1].split(/\s+/)[0]);
           }
         }
         continue;
       }
-      const ws = palavras(f.texto);
+      const ws = palavras(f2.texto);
       ws.forEach((w, i) => {
         if (!/^[A-ZÀ-Ý][a-zà-ÿ]/.test(w)) return;
         if (STOPWORDS_NOMES.has(w)) return;
@@ -1698,17 +1698,17 @@ pousar|pardal libélula corvo vespa
       const r = reg(formas2[0]);
       r.dado = true;
       r.pessoa += 10;
-      for (const f of formas2) {
-        ligar(f, formas2[0]);
-        for (const p of f.split(/\s+/)) if (p.length > 2 && /^\p{Lu}/u.test(p)) ligar(p, formas2[0]);
+      for (const f2 of formas2) {
+        ligar(f2, formas2[0]);
+        for (const p of f2.split(/\s+/)) if (p.length > 2 && /^\p{Lu}/u.test(p)) ligar(p, formas2[0]);
       }
     }
     const canon = (w) => apelido.get(w.toLowerCase()) || null;
-    frases.forEach((f, iFrase) => {
-      if (f.tipo === "quebra") return;
-      if (f.tipo === "titulo") {
+    frases.forEach((f2, iFrase) => {
+      if (f2.tipo === "quebra") return;
+      if (f2.tipo === "titulo") {
         for (const re2 of POV_CABECALHO) {
-          const m = f.texto.match(re2);
+          const m = f2.texto.match(re2);
           if (m) {
             const nome = canon(m[1]) || m[1].split(/\s+/)[0];
             const r = reg(nome);
@@ -1720,7 +1720,7 @@ pousar|pardal libélula corvo vespa
         }
         return;
       }
-      const ws = palavrasCom(f.texto);
+      const ws = palavrasCom(f2.texto);
       for (let i = 0; i < ws.length; i++) {
         let w = ws[i];
         let suf = null;
@@ -1772,7 +1772,7 @@ pousar|pardal libélula corvo vespa
           r.pessoa += 1;
           r.sujeito++;
         }
-        if (f.tipo === "dialogo" && (/^[,!?]/.test(f.texto.slice(f.texto.indexOf(w) + w.length).trim()) || /,\s*$/.test(f.texto.slice(0, f.texto.indexOf(w))))) r.pessoa += 1.5;
+        if (f2.tipo === "dialogo" && (/^[,!?]/.test(f2.texto.slice(f2.texto.indexOf(w) + w.length).trim()) || /,\s*$/.test(f2.texto.slice(0, f2.texto.indexOf(w))))) r.pessoa += 1.5;
         if (PREP_LUGAR.has(ant)) r.lugar += 2;
         if (NOME_LUGAR.has(ant) || ant === "de" && NOME_LUGAR.has(ant2)) r.lugar += 3;
         if (ant === "a" || ant === "da" || ant === "na" || ant === "pela") r.g.f += 1;
@@ -1811,7 +1811,7 @@ pousar|pardal libélula corvo vespa
       }
     });
     const minusculas = /* @__PURE__ */ new Set();
-    for (const f of frases) for (const w of String(f.texto || "").match(/(?<![\p{L}])\p{Ll}[\p{L}-]*/gu) || []) minusculas.add(w);
+    for (const f2 of frases) for (const w of String(f2.texto || "").match(/(?<![\p{L}])\p{Ll}[\p{L}-]*/gu) || []) minusculas.add(w);
     const lista5 = [];
     for (const r of C2.values()) {
       if (!r.dado && !r.meio && !r.nome.includes(" ") && minusculas.has(r.nome.toLowerCase())) continue;
@@ -1909,7 +1909,7 @@ pousar|pardal libélula corvo vespa
     else {
       const m = l.match(/^(.*)(ar|er|ir|or)$/);
       if (!m) out = [l];
-      else if (m[2] === "or") out = IRREGULARES["pôr"].split(" ").map((f) => m[1].slice(0, -1) + f.replace("pôr", "por"));
+      else if (m[2] === "or") out = IRREGULARES["pôr"].split(" ").map((f2) => m[1].slice(0, -1) + f2.replace("pôr", "por"));
       else {
         const [, raiz3, t2] = m;
         out = SUFIXOS[t2].map((s) => raiz3 + s);
@@ -2103,7 +2103,7 @@ pousar|pardal libélula corvo vespa
   function irregulares() {
     if (IRREG) return IRREG;
     IRREG = /* @__PURE__ */ new Map();
-    for (const [lema, s] of Object.entries(IRREGULARES)) for (const f of s.split(" ")) if (!IRREG.has(f)) IRREG.set(f, lema);
+    for (const [lema, s] of Object.entries(IRREGULARES)) for (const f2 of s.split(" ")) if (!IRREG.has(f2)) IRREG.set(f2, lema);
     return IRREG;
   }
   var VERB = [];
@@ -2137,9 +2137,9 @@ pousar|pardal libélula corvo vespa
   function tenta(w, regras, filtro) {
     for (const [suf, troca] of regras) {
       if (!w.endsWith(suf) || w.length - suf.length < 2) continue;
-      const base = w.slice(0, -suf.length);
+      const base2 = w.slice(0, -suf.length);
       for (const t2 of troca) {
-        const cand = base + t2;
+        const cand = base2 + t2;
         const e = LEX.get(cand);
         if (e && filtro(e)) return { lema: cand, e };
       }
@@ -2296,10 +2296,10 @@ pousar|pardal libélula corvo vespa
     for (let L3 = Math.min(MAX_SFX, w.length - 1); L3 >= 0; L3--) {
       const rs = SFX.get(L3 ? w.slice(-L3) : "");
       if (!rs) continue;
-      const base = w.slice(0, w.length - L3);
+      const base2 = w.slice(0, w.length - L3);
       for (const r of rs) {
         if (exigeCross && !r.cross) continue;
-        const stem = base + r.strip;
+        const stem = base2 + r.strip;
         if (r.cond && !r.cond.test(stem)) continue;
         const e = LEX.get(stem);
         if (e && e.f && e.f.includes(r.flag)) out.push({ lema: stem, e, flag: r.flag });
@@ -2339,14 +2339,14 @@ pousar|pardal libélula corvo vespa
   var IRREG_POS14 = IRREG_POS.filter((_, j) => j !== 3);
   var posDe = (lista5) => lista5.length === 15 ? IRREG_POS : lista5.length === 14 ? IRREG_POS14 : null;
   function tempoEPessoa(forma2, lema) {
-    const f = String(forma2).toLowerCase().replace(/-.*$/, "");
-    if (f === lema) return { tempo: "infinitivo", pessoa: null };
+    const f2 = String(forma2).toLowerCase().replace(/-.*$/, "");
+    if (f2 === lema) return { tempo: "infinitivo", pessoa: null };
     const irr = IRREGULARES[lema];
     if (irr) {
       const lista5 = irr.split(" ");
       const POS = posDe(lista5);
       if (POS) {
-        const ks = lista5.map((x, j) => x === f ? j : -1).filter((j) => j >= 0 && POS[j]);
+        const ks = lista5.map((x, j) => x === f2 ? j : -1).filter((j) => j >= 0 && POS[j]);
         const k = ks.find((j) => POS[j][1] === 2) ?? ks[0] ?? -1;
         if (k >= 0) {
           const [tempo, i] = POS[k];
@@ -2363,11 +2363,11 @@ pousar|pardal libélula corvo vespa
       const ordem = lista5.length === 6 ? [2, 5, 0, 3, 1, 4] : [0];
       for (const i of ordem) {
         const suf = lista5[i];
-        if (!f.endsWith(suf)) continue;
-        if (raizes(f.slice(0, f.length - suf.length)).includes(raiz3)) return { tempo, pessoa: lista5.length === 6 ? lista5[0] === lista5[2] && i === 2 ? "1ª ou 3ª do singular" : PESSOAS[i] : null, i };
+        if (!f2.endsWith(suf)) continue;
+        if (raizes(f2.slice(0, f2.length - suf.length)).includes(raiz3)) return { tempo, pessoa: lista5.length === 6 ? lista5[0] === lista5[2] && i === 2 ? "1ª ou 3ª do singular" : PESSOAS[i] : null, i };
       }
     }
-    if (/(ada|ados|adas|ida|idos|idas)$/.test(f)) return { tempo: "particípio", pessoa: null };
+    if (/(ada|ados|adas|ida|idos|idas)$/.test(f2)) return { tempo: "particípio", pessoa: null };
     return null;
   }
   function conjugar2(lema, tempo, i = 2) {
@@ -2460,11 +2460,11 @@ pousar|pardal libélula corvo vespa
   var SEM_ACENTO = { á: "a", ê: "e", ô: "o", â: "a" };
   var tira = (s) => s.replace(/[áêôâ]$/, (c2) => SEM_ACENTO[c2]);
   var FUNCAO_PRON = (c2) => /^(lhe|lhes)$/.test(c2) ? "objeto indireto" : /^(l|n)?[oa]s?$/.test(c2) ? "objeto direto" : /^(se|me|te|nos|vos)$/.test(c2) ? "reflexivo ou objeto" : "objeto direto e indireto juntos";
-  function verboDe(base) {
-    const as = analisesDaForma(base).filter((a2) => a2.e.c === "V" && (a2.flag === null || CONJ.has(a2.flag) || a2.flag >= ""));
+  function verboDe(base2) {
+    const as = analisesDaForma(base2).filter((a2) => a2.e.c === "V" && (a2.flag === null || CONJ.has(a2.flag) || a2.flag >= ""));
     if (!as.length) return null;
-    const a = escolher(base, as);
-    const r = descrever(base, a, as);
+    const a = escolher(base2, as);
+    const r = descrever(base2, a, as);
     return r.classe === "verbo" ? r : null;
   }
   function analisarComPronome(w) {
@@ -2583,7 +2583,7 @@ pousar|pardal libélula corvo vespa
     return w;
   }
   var PAR_GENERO = { o: "a", os: "as", um: "uma", uns: "umas", do: "da", dos: "das", no: "na", nos: "nas", pelo: "pela", pelos: "pelas", ao: "à", aos: "às", este: "esta", estes: "estas", esse: "essa", esses: "essas", aquele: "aquela", aqueles: "aquelas", seu: "sua", seus: "suas", meu: "minha", meus: "minhas", teu: "tua", teus: "tuas", nosso: "nossa", nossos: "nossas", dele: "dele", num: "numa", dum: "duma" };
-  var GENERO_INV = Object.fromEntries(Object.entries(PAR_GENERO).flatMap(([m, f]) => [[m, f], [f, m]]));
+  var GENERO_INV = Object.fromEntries(Object.entries(PAR_GENERO).flatMap(([m, f2]) => [[m, f2], [f2, m]]));
   function generoDe(palavra) {
     const a = analisarPalavra(palavra);
     if (!a) return null;
@@ -3497,7 +3497,7 @@ pousar|pardal libélula corvo vespa
       const peso = e.peso ?? 1;
       for (const v2 of lista(e.v)) {
         nTermos++;
-        for (const f of formas(v2)) add2(palavras3, f, { chave: chave2, peso, termo: v2, verbo: true });
+        for (const f2 of formas(v2)) add2(palavras3, f2, { chave: chave2, peso, termo: v2, verbo: true });
       }
       for (const p of lista(e.p)) {
         nTermos++;
@@ -3508,7 +3508,7 @@ pousar|pardal libélula corvo vespa
         const specs = l.trim().split(/\s+/).map(especificar);
         const item = { chave: chave2, peso: Math.max(1, peso) * 1.2, specs, termo: l };
         if (specs[0].qualquer) locucoesAbertas.push(item);
-        else for (const f of specs[0].set) add2(locucoes, f, item);
+        else for (const f2 of specs[0].set) add2(locucoes, f2, item);
       }
     }
     indice = { palavras: palavras3, locucoes, locucoesAbertas, nTermos, nFormas: palavras3.size };
@@ -3649,9 +3649,9 @@ pousar|pardal libélula corvo vespa
     for (const [sem, s] of Object.entries(ADVERBIOS)) for (const w of lista2(s)) if (!adv.has(w)) adv.set(w, sem);
     const verbo = /* @__PURE__ */ new Map();
     for (const [ch, e] of Object.entries(BIBLIOTECA)) {
-      for (const v2 of lista2(e.v)) for (const f of formas(v2)) if (!verbo.has(f)) verbo.set(f, SEM_VERBO[ch] || ch.split(".")[1]);
+      for (const v2 of lista2(e.v)) for (const f2 of formas(v2)) if (!verbo.has(f2)) verbo.set(f2, SEM_VERBO[ch] || ch.split(".")[1]);
     }
-    for (const v2 of COMUNS) for (const f of formas(v2)) if (!verbo.has(f)) verbo.set(f, "ação");
+    for (const v2 of COMUNS) for (const f2 of formas(v2)) if (!verbo.has(f2)) verbo.set(f2, "ação");
     const adj = /* @__PURE__ */ new Map();
     const addAdj = (s, sem) => {
       for (const w of lista2(s)) if (!adj.has(w)) adj.set(w, sem);
@@ -3668,11 +3668,11 @@ pousar|pardal libélula corvo vespa
       for (const [sub2, s] of Object.entries(c2.subtipos)) {
         for (const p of lista2(s.p)) {
           if (p.includes("_")) continue;
-          for (const f of [p, ...plural2(p)]) if (!subst.has(f)) subst.set(f, `${cat}.${sub2}`);
+          for (const f2 of [p, ...plural2(p)]) if (!subst.has(f2)) subst.set(f2, `${cat}.${sub2}`);
         }
       }
     }
-    for (const p of lista2(PESSOAS_COMUNS)) for (const f of [p, ...plural2(p)]) if (!subst.has(f)) subst.set(f, "personagem.sem_nome");
+    for (const p of lista2(PESSOAS_COMUNS)) for (const f2 of [p, ...plural2(p)]) if (!subst.has(f2)) subst.set(f2, "personagem.sem_nome");
     for (const p of lista2(COLETIVOS)) if (!subst.has(p)) subst.set(p, "personagem.coletivo");
     IDX = { fech, adv, verbo, adj, subst };
     return IDX;
@@ -3783,7 +3783,7 @@ pousar|pardal libélula corvo vespa
             if (!multi.has(toks[0])) multi.set(toks[0], []);
             multi.get(toks[0]).push({ toks, cat, sub: sub2, lema: toks.join(" ") });
           } else {
-            for (const f of [p, ...plural2(p)]) if (!um.has(f)) um.set(f, { cat, sub: sub2, lema: p });
+            for (const f2 of [p, ...plural2(p)]) if (!um.has(f2)) um.set(f2, { cat, sub: sub2, lema: p });
           }
         }
       }
@@ -3791,7 +3791,7 @@ pousar|pardal libélula corvo vespa
     const pessoas = /* @__PURE__ */ new Set();
     for (const p of lista3(PESSOAS_COMUNS)) {
       pessoas.add(p);
-      for (const f of plural2(p)) pessoas.add(f);
+      for (const f2 of plural2(p)) pessoas.add(f2);
     }
     const coletivos = new Set(lista3(COLETIVOS));
     IDX2 = { um, multi, pessoas, coletivos };
@@ -3818,12 +3818,12 @@ pousar|pardal libélula corvo vespa
       nomeados.set(p.nome.toLowerCase(), p);
       for (const a of p.apelidos) nomeados.set(a.toLowerCase(), p);
     }
-    frases.forEach((f, iF) => {
+    frases.forEach((f2, iF) => {
       const ms = [];
       mencoesPorFrase.push(ms);
-      if (f.tipo === "quebra") return;
-      const toks = tokensComPos(f.texto);
-      const anat = anatomia(f.texto, ident.mapa);
+      if (f2.tipo === "quebra") return;
+      const toks = tokensComPos(f2.texto);
+      const anat = anatomia(f2.texto, ident.mapa);
       const adjDe = (k) => {
         const out = [];
         for (const d2 of [k + 1, k + 2, k - 1]) {
@@ -3836,9 +3836,9 @@ pousar|pardal libélula corvo vespa
         const fi = ficha(cat, sub2, nome);
         fi.mencoes++;
         if (fi.frases[fi.frases.length - 1] !== iF) fi.frases.push(iF);
-        fi.formas.add(f.texto.slice(toks[k].ini, toks[k + len - 1].fim));
+        fi.formas.add(f2.texto.slice(toks[k].ini, toks[k + len - 1].fim));
         for (const a of adjDe(k + len - 1)) fi.atributos.set(a, (fi.atributos.get(a) || 0) + 1);
-        ms.push({ id: fi.id, nome, categoria: cat, subtipo: sub2, ini: f.inicio + toks[k].ini, fim: f.inicio + toks[k + len - 1].fim });
+        ms.push({ id: fi.id, nome, categoria: cat, subtipo: sub2, ini: f2.inicio + toks[k].ini, fim: f2.inicio + toks[k + len - 1].fim });
       };
       for (let k = 0; k < toks.length; k++) {
         const { t: t2, w } = toks[k];
@@ -3860,7 +3860,7 @@ pousar|pardal libélula corvo vespa
           k += len - 1;
           continue;
         }
-        const aposto = toks[k - 2] && nomeados.has(toks[k - 2].w) && /,\s*$/.test(f.texto.slice(toks[k - 2].fim, toks[k - 1].ini + 0) + ",") && f.texto.slice(toks[k - 2].fim, toks[k - 1].ini).includes(",");
+        const aposto = toks[k - 2] && nomeados.has(toks[k - 2].w) && /,\s*$/.test(f2.texto.slice(toks[k - 2].fim, toks[k - 1].ini + 0) + ",") && f2.texto.slice(toks[k - 2].fim, toks[k - 1].ini).includes(",");
         if (aposto && I.pessoas.has(w)) {
           const p = nomeados.get(toks[k - 2].w);
           if (p.tipo === "personagem") {
@@ -3919,7 +3919,7 @@ pousar|pardal libélula corvo vespa
     });
     if (narrador && narrador.pessoa === 1) {
       const fi = ficha("personagem", "narrador", "narrador");
-      fi.mencoes = frases.filter((f) => f.tipo === "narracao").length;
+      fi.mencoes = frases.filter((f2) => f2.tipo === "narracao").length;
     }
     const rel2 = /* @__PURE__ */ new Map();
     const somaRel = (a, b, tipo) => {
@@ -3929,15 +3929,15 @@ pousar|pardal libélula corvo vespa
       if (!rel2.has(k)) rel2.set(k, { tipo, a: x, b: y, vezes: 0 });
       rel2.get(k).vezes++;
     };
-    const falante = (f) => {
-      const m = f.texto.match(/[—–-]\s*([a-zà-ÿ]+)\s+([A-ZÀ-Ý][\wÀ-ÿ'-]*)/);
+    const falante = (f2) => {
+      const m = f2.texto.match(/[—–-]\s*([a-zà-ÿ]+)\s+([A-ZÀ-Ý][\wÀ-ÿ'-]*)/);
       if (m && FALA.has(m[1].toLowerCase()) && nomeados.has(m[2].toLowerCase())) return nomeados.get(m[2].toLowerCase()).nome;
       return null;
     };
     let cena = /* @__PURE__ */ new Set();
     let ultimaFala = null;
-    frases.forEach((f, i) => {
-      if (f.tipo === "quebra") {
+    frases.forEach((f2, i) => {
+      if (f2.tipo === "quebra") {
         const arr2 = [...cena];
         for (let x = 0; x < arr2.length; x++) for (let y = x + 1; y < arr2.length; y++) somaRel(arr2[x], arr2[y], "aparecem juntos");
         cena = /* @__PURE__ */ new Set();
@@ -3945,8 +3945,8 @@ pousar|pardal libélula corvo vespa
         return;
       }
       for (const m of mencoesPorFrase[i]) if (m.categoria === "personagem" && m.subtipo === "nomeado") cena.add(m.nome);
-      if (f.tipo === "dialogo") {
-        const q = falante(f);
+      if (f2.tipo === "dialogo") {
+        const q = falante(f2);
         if (q && ultimaFala && ultimaFala.q !== q && i - ultimaFala.i <= 3) somaRel(q, ultimaFala.q, "conversam");
         if (q) ultimaFala = { q, i };
       }
@@ -3954,17 +3954,17 @@ pousar|pardal libélula corvo vespa
       for (let k = 0; k < ms.length - 1; k++) {
         const a = ms[k];
         const b = ms[k + 1];
-        if (a.categoria === "objeto" && b.categoria === "personagem" && /^\s*d[eoa]s?\s*$/.test(f.texto.slice(a.fim - f.inicio, b.ini - f.inicio))) somaRel(b.nome, a.nome, "possui");
-        if (a.categoria === "personagem" && b.categoria === "lugar" && /\s(em|no|na|nos|nas|para o|para a|até o|até a)\s/.test(f.texto.slice(a.fim - f.inicio, b.ini - f.inicio))) somaRel(a.nome, b.nome, "está em");
+        if (a.categoria === "objeto" && b.categoria === "personagem" && /^\s*d[eoa]s?\s*$/.test(f2.texto.slice(a.fim - f2.inicio, b.ini - f2.inicio))) somaRel(b.nome, a.nome, "possui");
+        if (a.categoria === "personagem" && b.categoria === "lugar" && /\s(em|no|na|nos|nas|para o|para a|até o|até a)\s/.test(f2.texto.slice(a.fim - f2.inicio, b.ini - f2.inicio))) somaRel(a.nome, b.nome, "está em");
       }
     });
     const arr = [...cena];
     for (let x = 0; x < arr.length; x++) for (let y = x + 1; y < arr.length; y++) somaRel(arr[x], arr[y], "aparecem juntos");
-    const entidades = [...fichas.values()].map((f) => ({
-      ...f,
-      atributos: [...f.atributos.entries()].sort((a, b) => b[1] - a[1]).slice(0, 6).map(([a]) => a),
-      formas: [...f.formas].slice(0, 6),
-      primeira: f.frases[0] ?? null
+    const entidades = [...fichas.values()].map((f2) => ({
+      ...f2,
+      atributos: [...f2.atributos.entries()].sort((a, b) => b[1] - a[1]).slice(0, 6).map(([a]) => a),
+      formas: [...f2.formas].slice(0, 6),
+      primeira: f2.frases[0] ?? null
     })).sort((a, b) => b.mencoes - a.mencoes);
     const porCategoria = {};
     for (const e of entidades) porCategoria[e.categoria] = (porCategoria[e.categoria] || 0) + 1;
@@ -4138,8 +4138,8 @@ pousar|pardal libélula corvo vespa
       if (x === lema || /\s/.test(x)) continue;
       const a = analisarPalavra(x);
       if (!a || a.classe !== "verbo" || GENERICOS.has(a.lema)) continue;
-      const f = flexionarComo(forma2, x.replace(/-se$/, ""));
-      if (f && !out.includes(f)) out.push(f);
+      const f2 = flexionarComo(forma2, x.replace(/-se$/, ""));
+      if (f2 && !out.includes(f2)) out.push(f2);
       if (out.length >= n) break;
     }
     return out;
@@ -4152,8 +4152,8 @@ pousar|pardal libélula corvo vespa
     const out = [];
     for (const x of [...rel2.S || [], ...rel2.V || []]) {
       if (/\s/.test(x) || x === (a && a.lema)) continue;
-      const f = flexionarComo(forma2, x.replace(/-se$/, ""));
-      if (f && !out.includes(f) && f !== forma2) out.push(f);
+      const f2 = flexionarComo(forma2, x.replace(/-se$/, ""));
+      if (f2 && !out.includes(f2) && f2 !== forma2) out.push(f2);
       if (out.length >= n) break;
     }
     return out;
@@ -4165,23 +4165,23 @@ pousar|pardal libélula corvo vespa
     const fr = r.frases;
     const out = [];
     const add2 = (s) => out.push(s);
-    const narr = (f) => f && f.tipo === "narracao";
-    fr.forEach((f, i) => {
-      if (!narr(f)) return;
-      const t2 = f.texto;
+    const narr = (f2) => f2 && f2.tipo === "narracao";
+    fr.forEach((f2, i) => {
+      if (!narr(f2)) return;
+      const t2 = f2.texto;
       const mF = t2.match(FILTRO);
-      if (mF && f.funcoes.focalizar.quem) {
+      if (mF && f2.funcoes.focalizar.quem) {
         add2({
           i,
           regra: "filtro",
           funcao: "focalizar",
           titulo: "Tire o filtro de percepção",
-          detalhe: "O leitor já está nos olhos de " + f.funcoes.focalizar.quem + ". Mostrar direto o que foi percebido aproxima a cena.",
+          detalhe: "O leitor já está nos olhos de " + f2.funcoes.focalizar.quem + ". Mostrar direto o que foi percebido aproxima a cena.",
           troca: { de: t2, para: maiuscula(mF.groups.resto) }
         });
       }
       const mP = t2.match(PENSOU_QUE);
-      if (mP && f.funcoes.interiorizar.modo === 1) {
+      if (mP && f2.funcoes.interiorizar.modo === 1) {
         add2({
           i,
           regra: "indireto-livre",
@@ -4202,8 +4202,8 @@ pousar|pardal libélula corvo vespa
           troca: { de: t2, para: maiuscula(mQ.groups.resto) + "?" }
         });
       }
-      const emo = (f.termos || []).find((x) => x.chave === "interiorizar.emocao" && MOSTRAR_EMOCAO[x.termo]);
-      const temCorpo = [fr[i - 1], f, fr[i + 1]].some((x) => x && (x.termos || []).some((y) => y.chave === "representar.gesto" || y.chave === "interiorizar.corpo"));
+      const emo = (f2.termos || []).find((x) => x.chave === "interiorizar.emocao" && MOSTRAR_EMOCAO[x.termo]);
+      const temCorpo = [fr[i - 1], f2, fr[i + 1]].some((x) => x && (x.termos || []).some((y) => y.chave === "representar.gesto" || y.chave === "interiorizar.corpo"));
       if (emo && !temCorpo && /\b(sentiu|sentia|estava|ficou|com)\b/i.test(t2)) {
         add2({
           i,
@@ -4259,12 +4259,12 @@ pousar|pardal libélula corvo vespa
       }
     });
     let seq = [];
-    fr.forEach((f, i) => {
-      if (f.tipo !== "dialogo") {
+    fr.forEach((f2, i) => {
+      if (f2.tipo !== "dialogo") {
         seq = [];
         return;
       }
-      const v2 = (f.texto.toLowerCase().match(/[—–-]\s*([a-zà-ÿ]+)/g) || []).map((x) => x.replace(/[—–-]\s*/, "")).find((w) => FALA.has(w));
+      const v2 = (f2.texto.toLowerCase().match(/[—–-]\s*([a-zà-ÿ]+)/g) || []).map((x) => x.replace(/[—–-]\s*/, "")).find((w) => FALA.has(w));
       if (v2 && !["disse", "perguntou", "respondeu", "falou"].includes(v2)) seq.push(i);
       else seq = [];
       if (seq.length === 3) add2({
@@ -4278,9 +4278,9 @@ pousar|pardal libélula corvo vespa
     for (const c2 of r.cenas || []) {
       const sc = fr.slice(c2.inicio, c2.fim + 1).filter(narr);
       if (sc.length < 4) continue;
-      const temSub = (fn, subs) => sc.some((f) => f.funcoes[fn].ativo && subs.includes(f.funcoes[fn].subtipo));
+      const temSub = (fn, subs) => sc.some((f2) => f2.funcoes[fn].ativo && subs.includes(f2.funcoes[fn].subtipo));
       const abre2 = sc.slice(0, 3);
-      const orientado = abre2.some((f) => ["orientacao", "elipse", "transicao_espaco", "paralela", "analepse"].includes(f.funcoes.estruturar.subtipo) || ["topografia", "cronografia"].includes(f.funcoes.descrever.subtipo));
+      const orientado = abre2.some((f2) => ["orientacao", "elipse", "transicao_espaco", "paralela", "analepse"].includes(f2.funcoes.estruturar.subtipo) || ["topografia", "cronografia"].includes(f2.funcoes.descrever.subtipo));
       if (!orientado) add2({
         i: sc[0].indice,
         regra: "orientacao",
@@ -4288,7 +4288,7 @@ pousar|pardal libélula corvo vespa
         titulo: "A cena começa sem dizer onde nem quando",
         detalhe: "Uma frase de orientação (lugar, hora, quem está) nas primeiras linhas evita que o leitor se perca."
       });
-      const desc = sc.filter((f) => f.funcoes.descrever.ativo);
+      const desc = sc.filter((f2) => f2.funcoes.descrever.ativo);
       const sentidos = c2.perfil && c2.perfil.sentidos || [];
       const soVisao = sentidos.length && sentidos.every((x) => /\.(visao|cor|luz)$/.test(x.chave)) && sentidos.reduce((t2, x) => t2 + x.vezes, 0) >= 3;
       if (!soVisao && desc.length >= 3 && !temSub("descrever", ["sensorial", "atmosfera"])) add2({
@@ -4316,9 +4316,9 @@ pousar|pardal libélula corvo vespa
       });
     }
     const visto = /* @__PURE__ */ new Map();
-    fr.forEach((f, i) => {
-      if (!narr(f)) return;
-      for (const w of new Set((f.texto.toLowerCase().match(/[a-zà-ÿ]{5,}/g) || []).filter((w2) => !STOP.has(w2)))) {
+    fr.forEach((f2, i) => {
+      if (!narr(f2)) return;
+      for (const w of new Set((f2.texto.toLowerCase().match(/[a-zà-ÿ]{5,}/g) || []).filter((w2) => !STOP.has(w2)))) {
         const arr = (visto.get(w) || []).filter((j) => i - j <= 2);
         arr.push(i);
         visto.set(w, arr);
@@ -4340,9 +4340,9 @@ pousar|pardal libélula corvo vespa
     });
     if (relacoesCarregadas()) {
       let feitas = 0;
-      fr.forEach((f, i) => {
-        if (!narr(f) || feitas >= 12) return;
-        const toks = [...f.texto.matchAll(/[\p{L}]+(?:-[\p{L}]+)*/gu)];
+      fr.forEach((f2, i) => {
+        if (!narr(f2) || feitas >= 12) return;
+        const toks = [...f2.texto.matchAll(/[\p{L}]+(?:-[\p{L}]+)*/gu)];
         for (let k = 0; k < toks.length && feitas < 12; k++) {
           const t2 = toks[k][0];
           const a = analisarPalavra(t2);
@@ -4359,7 +4359,7 @@ pousar|pardal libélula corvo vespa
                 detalhe: `Um verbo mais específico mostra o jeito da ação: ${ops.join(", ")}.`,
                 opcoes: ops,
                 palavra: t2,
-                troca: { de: f.texto, para: f.texto.slice(0, toks[k].index) + casarCaixa(t2, ops[0]) + f.texto.slice(toks[k].index + t2.length) }
+                troca: { de: f2.texto, para: f2.texto.slice(0, toks[k].index) + casarCaixa(t2, ops[0]) + f2.texto.slice(toks[k].index + t2.length) }
               });
             }
           }
@@ -4389,10 +4389,10 @@ pousar|pardal libélula corvo vespa
     }
     if (relacoesCarregadas()) {
       const nomesMap = new Map((r.personagens || []).map((p) => [p.toLowerCase(), p]));
-      const tempos = fr.map((f) => {
-        if (!narr(f) || f.funcoes.interiorizar.ativo || f.funcoes.expor.ativo && f.funcoes.expor.subtipo === "regra_mundo") return null;
+      const tempos = fr.map((f2) => {
+        if (!narr(f2) || f2.funcoes.interiorizar.ativo || f2.funcoes.expor.ativo && f2.funcoes.expor.subtipo === "regra_mundo") return null;
         let pas = 0, pre = 0;
-        for (const x of anatomia(f.texto, nomesMap)) {
+        for (const x of anatomia(f2.texto, nomesMap)) {
           if (x.classe !== "verbo") continue;
           const tr = x.tracos || (analisarPalavra(x.t) || {}).traços;
           if (!tr || !tr.pessoa || !/3ª/.test(tr.pessoa)) continue;
@@ -4403,20 +4403,20 @@ pousar|pardal libélula corvo vespa
       });
       const cont = { passado: 0, presente: 0 };
       for (const t2 of tempos) if (t2) cont[t2]++;
-      const base = cont.passado >= cont.presente ? "passado" : "presente";
-      if (cont[base] >= 4) {
+      const base2 = cont.passado >= cont.presente ? "passado" : "presente";
+      if (cont[base2] >= 4) {
         let n = 0;
         tempos.forEach((t2, i) => {
-          if (t2 && t2 !== base && n < 4) {
+          if (t2 && t2 !== base2 && n < 4) {
             n++;
-            add2({ i, regra: "tempo-verbal", funcao: "estruturar", titulo: `A narração passou para o ${t2}`, detalhe: `O texto é narrado no ${base}; aqui os verbos estão no ${t2}. Se não for de propósito (presente histórico, um comentário do narrador), volte para o ${base}.` });
+            add2({ i, regra: "tempo-verbal", funcao: "estruturar", titulo: `A narração passou para o ${t2}`, detalhe: `O texto é narrado no ${base2}; aqui os verbos estão no ${t2}. Se não for de propósito (presente histórico, um comentário do narrador), volte para o ${base2}.` });
           }
         });
       }
     }
     {
       let corrida = [];
-      const tam = (f) => (f.texto.match(/[\p{L}]+/gu) || []).length;
+      const tam = (f2) => (f2.texto.match(/[\p{L}]+/gu) || []).length;
       const fecha2 = () => {
         if (corrida.length >= 4) {
           const ts = corrida.map(tam);
@@ -4432,14 +4432,14 @@ pousar|pardal libélula corvo vespa
         }
         corrida = [];
       };
-      fr.forEach((f) => {
-        if (!narr(f)) {
+      fr.forEach((f2) => {
+        if (!narr(f2)) {
           fecha2();
           return;
         }
-        const t2 = tam(f);
+        const t2 = tam(f2);
         if (corrida.length && Math.abs(t2 - tam(corrida[corrida.length - 1])) > Math.max(5, t2 * 0.4)) fecha2();
-        corrida.push(f);
+        corrida.push(f2);
       });
       fecha2();
     }
@@ -4458,7 +4458,7 @@ pousar|pardal libélula corvo vespa
       for (const e of ev.eventos) {
         if (!e.nucleo || !["vida", "comunicacao", "conflito"].includes(e.tipo) || !["morte", "revelacao", "ferimento", "vitoria"].includes(e.subtipo)) continue;
         const depois = fr.slice(e.frase + 1, e.frase + 4);
-        if (depois.length && !depois.some((f) => f.funcoes.interiorizar.ativo || f.tipo === "dialogo")) add2({
+        if (depois.length && !depois.some((f2) => f2.funcoes.interiorizar.ativo || f2.tipo === "dialogo")) add2({
           i: e.frase,
           regra: "sem-reacao",
           funcao: "interiorizar",
@@ -4642,9 +4642,9 @@ pousar|pardal libélula corvo vespa
           const l = lema.replace(/-se$/, "");
           const m = l.match(/^(.*)(ar|er|ir)$/);
           const extra = m ? REG[m[2]].map((x) => m[1] + x) : [];
-          for (const f of [...formas(lema), ...extra]) {
-            if (f.length < 3) continue;
-            if (!verbo.has(f)) verbo.set(f, { chave: `${tipo}.${sub2}`, lema: lema.replace(/-se$/, "") });
+          for (const f2 of [...formas(lema), ...extra]) {
+            if (f2.length < 3) continue;
+            if (!verbo.has(f2)) verbo.set(f2, { chave: `${tipo}.${sub2}`, lema: lema.replace(/-se$/, "") });
           }
         }
       }
@@ -4681,17 +4681,17 @@ pousar|pardal libélula corvo vespa
     let ultimoPorGenero = { m: null, f: null };
     const posicoes = /* @__PURE__ */ new Map();
     const historicoPos = [];
-    frases.forEach((f, iF) => {
-      if (f.tipo === "quebra" || f.tipo === "titulo") {
+    frases.forEach((f2, iF) => {
+      if (f2.tipo === "quebra" || f2.tipo === "titulo") {
         cena++;
         lugarDaCena = null;
         ultimoAgente = null;
         return;
       }
-      const texto = f.texto;
+      const texto = f2.texto;
       const toks = tokens2(texto);
-      const ments = (mundo ? mundo.mencoesPorFrase[iF] : []).map((m) => ({ ...m, a: m.ini - f.inicio, b: m.fim - f.inicio }));
-      const falas = trechosDeFala(texto, f.tipo);
+      const ments = (mundo ? mundo.mencoesPorFrase[iF] : []).map((m) => ({ ...m, a: m.ini - f2.inicio, b: m.fim - f2.inicio }));
+      const falas = trechosDeFala(texto, f2.tipo);
       const naFala = (pos) => falas.some(([a, b]) => pos >= a && pos < b);
       const lugarNaFrase = ments.find((m) => m.categoria === "lugar" && !PARTE.has(m.nome) && !naFala(m.a));
       if (lugarNaFrase) lugarDaCena = lugarNaFrase.nome;
@@ -4700,7 +4700,7 @@ pousar|pardal libélula corvo vespa
       const habito = RE_HABITO.test(texto);
       const antesTxt = RE_ANTES.test(texto);
       const depoisTxt = RE_DEPOIS.test(texto);
-      const dentroLembranca = f.funcoes && f.funcoes.expor && f.funcoes.expor.ativo && f.funcoes.expor.subtipo === "antecedente";
+      const dentroLembranca = f2.funcoes && f2.funcoes.expor && f2.funcoes.expor.ativo && f2.funcoes.expor.subtipo === "antecedente";
       const daFrase = [];
       for (let k = 0; k < toks.length; k++) {
         const { t: t2, w, ini } = toks[k];
@@ -4772,8 +4772,8 @@ pousar|pardal libélula corvo vespa
           id: eventos.length,
           frase: iF,
           cena,
-          ini: f.inicio + ini,
-          fim: f.inicio + toks[k].fim,
+          ini: f2.inicio + ini,
+          fim: f2.inicio + toks[k].fim,
           verbo: aux ? `${toks[k - 1].t} ${t2}` : t2,
           lema: hit.lema,
           tipo,
@@ -4845,11 +4845,11 @@ pousar|pardal libélula corvo vespa
       }
       for (const m of ments) if (m.categoria === "personagem" && m.subtipo === "nomeado" && !naFala(m.a)) ultimoNomeado = m.nome;
       const primeiroNome = ments.find((m) => m.categoria === "personagem" && !naFala(m.a));
-      if (primeiroNome && f.tipo === "narracao") ultimoAgente = primeiroNome.nome;
+      if (primeiroNome && f2.tipo === "narracao") ultimoAgente = primeiroNome.nome;
       daFrase.sort((a, b) => a.ini - b.ini);
       const pq = texto.match(RE_PORQUE);
       if (pq) {
-        const corte = f.inicio + pq.index;
+        const corte = f2.inicio + pq.index;
         const efeito = daFrase.filter((e) => e.ini < corte).pop();
         const causa = daFrase.find((e) => e.ini > corte);
         if (efeito && causa) {
@@ -4858,7 +4858,7 @@ pousar|pardal libélula corvo vespa
       }
       const fez = texto.match(RE_FEZ);
       if (fez) {
-        const corte = f.inicio + fez.index;
+        const corte = f2.inicio + fez.index;
         const causa = daFrase.filter((e) => e.ini < corte).pop();
         const efeito = daFrase.find((e) => e.ini > corte);
         if (efeito && causa) causa._efeito = efeito;
@@ -4901,8 +4901,8 @@ pousar|pardal libélula corvo vespa
       }
     }
     for (const e of eventos) {
-      const f = frases[e.frase];
-      const gancho = f.funcoes && f.funcoes.estruturar && f.funcoes.estruturar.ativo && /gancho|ruptura/.test(f.funcoes.estruturar.subtipo || "");
+      const f2 = frases[e.frase];
+      const gancho = f2.funcoes && f2.funcoes.estruturar && f2.funcoes.estruturar.ativo && /gancho|ruptura/.test(f2.funcoes.estruturar.subtipo || "");
       e.nucleo = e.modo === "aconteceu" && !e.relatado && e.frequencia === "singular" && (NUCLEO.has(`${e.tipo}.${e.subtipo}`) || e.nominal || gancho || e.causas.length > 0 || e.efeitos.length > 0);
     }
     const cenas2 = [];
@@ -5316,7 +5316,7 @@ pousar|pardal libélula corvo vespa
   function nomePapel(n, papel) {
     return FAMILIAS2[n]?.papeis[papel] || papel;
   }
-  var TOTAL_PAPEIS = Object.values(FAMILIAS2).reduce((s, f) => s + Object.keys(f.papeis).length, 0);
+  var TOTAL_PAPEIS = Object.values(FAMILIAS2).reduce((s, f2) => s + Object.keys(f2.papeis).length, 0);
   var VERBOS_OPERACAO = `
 N1.referencia 0.55: existir haver viver morar habitar residir permanecer jazer repousar situar-se localizar-se estender-se manter-se habitar
 N1.status 0.5: governar reinar comandar liderar chefiar presidir administrar dirigir
@@ -6123,10 +6123,10 @@ N11.extincao 0.5: sumir desaparecer
       for (const v0 of m[3].trim().split(/\s+/)) {
         const v2 = v0.replace(/-se$/, "");
         for (const [tempo, p] of [["perfeito", 2], ["imperfeito", 2], ["presente", 2]]) {
-          const f = conjugar2(v2, tempo, p);
-          if (!f) continue;
+          const f2 = conjugar2(v2, tempo, p);
+          if (!f2) continue;
           const nomes = [rnd.escolher(BANCO.nomes), rnd.escolher(BANCO.nomes)];
-          itens.push({ texto: `${nomes[0]} ${f} ${rnd() < 0.5 ? nomes[1] : "o " + rnd.escolher(BANCO.objetos)}.`, chave: `${m[1]}.${m[2]}`, mascarar: nomes });
+          itens.push({ texto: `${nomes[0]} ${f2} ${rnd() < 0.5 ? nomes[1] : "o " + rnd.escolher(BANCO.objetos)}.`, chave: `${m[1]}.${m[2]}`, mascarar: nomes });
         }
       }
     }
@@ -6161,8 +6161,8 @@ N11.extincao 0.5: sumir desaparecer
     const sims = [];
     for (const it of banco) {
       let s = 0;
-      for (const [f, x] of q) {
-        const y = it.norma.get(f);
+      for (const [f2, x] of q) {
+        const y = it.norma.get(f2);
         if (y) s += x * y;
       }
       if (s > 0) sims.push([s, it]);
@@ -6280,9 +6280,9 @@ N11.extincao 0.5: sumir desaparecer
           const s2 = analisarPalavra(v2)?.sentido;
           return !campo || !s2 || s2 === campo;
         };
-        for (const [lst, f] of [[r.S, 0.8]]) for (const v2 of (lst || []).filter(mesmoCampo)) for (const e of LEMAS.get(v2) || []) {
+        for (const [lst, f2] of [[r.S, 0.8]]) for (const v2 of (lst || []).filter(mesmoCampo)) for (const e of LEMAS.get(v2) || []) {
           const k = `${e.n}.${e.papel}`;
-          const w = e.peso * f;
+          const w = e.peso * f2;
           if (!best.has(k) || best.get(k).peso < w) best.set(k, { ...e, peso: w, via: v2 });
         }
         out = [...best.values()].sort((a, b) => b.peso - a.peso).slice(0, 2);
@@ -6386,12 +6386,12 @@ N11.extincao 0.5: sumir desaparecer
     return w;
   }
   var estadoAntes = (depois) => OPOSTOS[depois.replace(/a(s?)$/, "o$1").replace(/s$/, "")] || null;
-  function falanteDe(f) {
-    const m = f.texto.match(/[—–]\s*(?:\p{L}+\s+)?(disse|perguntou|respondeu|gritou|sussurrou|murmurou|falou|exclamou|retrucou|ameaçou|prometeu|confessou|mentiu|ordenou|pediu|declarou|implorou|rosnou|riu|suspirou)\s+([\p{Lu}][\p{L}'-]*|ele|ela)/u);
+  function falanteDe(f2) {
+    const m = f2.texto.match(/[—–]\s*(?:\p{L}+\s+)?(disse|perguntou|respondeu|gritou|sussurrou|murmurou|falou|exclamou|retrucou|ameaçou|prometeu|confessou|mentiu|ordenou|pediu|declarou|implorou|rosnou|riu|suspirou)\s+([\p{Lu}][\p{L}'-]*|ele|ela)/u);
     return m ? m[2] : null;
   }
-  function falaPura(f) {
-    let t2 = f.texto.replace(/^\s*[—–-]\s*/, "");
+  function falaPura(f2) {
+    let t2 = f2.texto.replace(/^\s*[—–-]\s*/, "");
     const k = t2.search(/\s[—–]\s/);
     if (k > 0) t2 = t2.slice(0, k);
     return t2.trim();
@@ -6414,7 +6414,7 @@ N11.extincao 0.5: sumir desaparecer
   var ATMO_VERBO = u(/\b(passavam|caíam|subia|escondia|aumentava|pesava|brilhavam|estava|estavam|era|eram|cobria|cobriam|trazia|caía|caiu|começou a cair|brilhava|brilhavam|iluminava|soprava|sopravam|passava|mudou de direção|cruzou o céu|enchiam|tingia|pairava|vinha|vinham|batia|tomou conta|não parava|aquecia|se acendiam|custavam|rangia|grasnou|nasceu|se punha|voavam|cheirava|sumiu|continuava|chegou)\b/i);
   var EMOCAO_INTERIOR = u(/\b(?:(?:uma onda|um arrepio|uma pontada|um aperto|um calafrio) de (?:medo|raiva|alívio|esperança|culpa|saudade|tristeza|angústia|mágoa|pavor|desespero|ciúme|insegurança|orgulho|ternura|paz|coragem|calma|alegria|vergonha|ódio|nervosismo|ansiedade|emoção|emoções|lágrimas|dor)\s+(?:atravessou|tomou conta de|invadiu|percorreu|subiu por)|(?:tentou|tentava|tentaram) (?:disfarçar|esconder|controlar|conter|engolir) (?:o|a|os|as|seu|sua|seus|suas) (?:medo|raiva|alívio|esperança|culpa|saudade|tristeza|angústia|mágoa|pavor|desespero|ciúme|insegurança|orgulho|ternura|paz|coragem|calma|alegria|vergonha|ódio|nervosismo|ansiedade|emoção|emoções|lágrimas|dor))\b/gi);
   var GESTO_SOMATICO = u(/\b(?:(?:as mãos|os joelhos|as pernas|a voz|o queixo|os lábios|o corpo|os dedos)\s+(?:tremiam|tremia|tremeram|tremeu|falharam|falhou|cederam|vacilaram)|(?:o coração|o peito|a garganta|o estômago)\s+(?:disparou|disparava|apertou|apertava|acelerou|fechou|afundou|gelou|deu um salto)|soltou o ar|soltou um suspiro|prendeu a respiração|respirou fundo|cerrou os punhos|baixou os olhos|desviou o olhar|mordeu o lábio|engoliu em seco|endireitou os ombros|levantou a cabeça|fechou os olhos|sorriu sem vontade|sorriu de leve|riu sem perceber|a respiração falhou|os olhos se encheram de lágrimas)\b/gi);
-  function candidatos(f, info) {
+  function candidatos(f2, info) {
     const c2 = /* @__PURE__ */ new Map();
     const add2 = (n, papel, s, pista, extra = {}) => {
       if (s <= 0) return;
@@ -6429,14 +6429,14 @@ N11.extincao 0.5: sumir desaparecer
         }
       }
     };
-    const texto = f.texto;
-    if (f.tipo === "quebra" || f.tipo === "titulo") return c2;
+    const texto = f2.texto;
+    if (f2.tipo === "quebra" || f2.tipo === "titulo") return c2;
     const toks = tokens3(texto);
     const low = texto.toLowerCase();
-    const perguntaNaFala = f.tipo === "dialogo" && /\?\s*$/.test(falaPura(f));
+    const perguntaNaFala = f2.tipo === "dialogo" && /\?\s*$/.test(falaPura(f2));
     const fatorFala = 1;
-    const vozNarrador = f.tipo === "narracao" && u(/^\s*(confesso|admito|acho|sei|juro|acredito|reconheço|confesso que|não sei)\b/i).test(texto);
-    const fimFala = f.tipo === "dialogo" ? (() => {
+    const vozNarrador = f2.tipo === "narracao" && u(/^\s*(confesso|admito|acho|sei|juro|acredito|reconheço|confesso que|não sei)\b/i).test(texto);
+    const fimFala = f2.tipo === "dialogo" ? (() => {
       const k = texto.slice(2).search(/\s[—–]\s/);
       return k >= 0 ? k + 2 : texto.length;
     })() : 0;
@@ -6463,7 +6463,7 @@ N11.extincao 0.5: sumir desaparecer
       if (DETERMINANTES.has(ant1) && !(tempo && /(ia|iam|ava|avam|ou|eu|iu|aram|eram|iram)$/.test(tk.t.toLowerCase()))) continue;
       if (lemas.includes(tk.t.toLowerCase()) && !/^(ao|sem|após)$/.test(ant1)) continue;
       const sub2 = emSubordinada(texto, tk.ini);
-      if (f.tipo === "narracao" && /^(confesso|admito|conto|juro|prometo|revelo|confessei|admiti)$/i.test(tk.t)) continue;
+      if (f2.tipo === "narracao" && /^(confesso|admito|conto|juro|prometo|revelo|confessei|admiti)$/i.test(tk.t)) continue;
       const auxAntes = /^(foi|foram|fora|é|são|era|eram|tinha|tinham|havia|haviam|tem|têm|sido|ter|ser|estava|estavam|ficou|ficaram)$/.test(ant1);
       const ehPart = /(ad|id)[oa]s?$/.test(tk.t.toLowerCase()) && (!auxAntes || /^(estava|estavam|ficou|ficaram|está|estão|tinha|tinham)$/.test(ant1) && !/(ad|id)[oa]s?$/.test(ant1) && /^(estava|estavam|está|estão)$/.test(ant1));
       if (ehPart) continue;
@@ -6615,12 +6615,12 @@ N11.extincao 0.5: sumir desaparecer
     if (u(/\b(assinaram|assinou|selaram|selou|firmaram|firmou|fizeram as pazes|apertaram as mãos)\b/i).test(texto) && u(/\b(tratado|acordo|paz|pacto|trégua|aliança|contrato|mãos)\b/i).test(texto)) add2("N7", "acordo", 0.76, "acordo firmado");
     if (u(/\b(como recompensa|em recompensa|como prêmio|em troca|recompensou|premiou)\b/i).test(texto)) add2("N8", "recompensa", 0.76, "recompensa");
     if (u(/\b(de propósito|propositalmente|falsificad|forjad|adulterad|era falso|era falsa)/i).test(texto)) add2("N9", "mentira", 0.62, "falsidade deliberada");
-    if (f.tipo === "dialogo" && u(/\b(fui eu|era eu|eu (matei|menti|roubei|traí|escondi|fiz isso)|a verdade é|confesso|tenho que (te |lhe )?contar)\b/i).test(texto.slice(0, fimFala))) add2("N5", "segredo", 0.76, "confissão na fala");
+    if (f2.tipo === "dialogo" && u(/\b(fui eu|era eu|eu (matei|menti|roubei|traí|escondi|fiz isso)|a verdade é|confesso|tenho que (te |lhe )?contar)\b/i).test(texto.slice(0, fimFala))) add2("N5", "segredo", 0.76, "confissão na fala");
     for (const [re2, n, papel, peso, nome] of EXPRESSOES) if (re2.test(texto)) add2(n, papel, peso, `expressão: ${nome}`);
     if (CONCESSIVA.test(texto) && (/\b(não|nunca|nem)\b/i.test(texto) || RX.falha.test(texto))) add2("N4", "obstaculo", 0.68, "por mais que… não");
     if (u(/\b(separava|separavam|bloqueava|bloqueavam|isolava|isolavam|barrava|barravam)\b/i).test(texto)) add2("N4", "barramento", 0.66, "algo se interpõe");
-    if (u(/\b(tinha|tinham|tenho|temos|tive) (que|de) \p{L}+r\b|\b(precisava|precisavam|precisava de)\b/i).test(texto) && f.tipo === "narracao" && !/\?\s*$/.test(texto)) add2("N3", "objetivo", 0.6, "tinha que / precisava");
-    if (f.tipo === "dialogo" && u(/\b(é você|foi você|era você|(o|a) (traidor|traidora|culpado|culpada|assassino|assassina) é)\b/i).test(texto.slice(0, fimFala))) add2("N5", "identificacao", 0.7, "acusação na fala");
+    if (u(/\b(tinha|tinham|tenho|temos|tive) (que|de) \p{L}+r\b|\b(precisava|precisavam|precisava de)\b/i).test(texto) && f2.tipo === "narracao" && !/\?\s*$/.test(texto)) add2("N3", "objetivo", 0.6, "tinha que / precisava");
+    if (f2.tipo === "dialogo" && u(/\b(é você|foi você|era você|(o|a) (traidor|traidora|culpado|culpada|assassino|assassina) é)\b/i).test(texto.slice(0, fimFala))) add2("N5", "identificacao", 0.7, "acusação na fala");
     nominais(texto, toks, add2);
     const semVerboForte = ![...c2.values()].some((x) => x.n !== "N1" && x.score >= 0.5);
     if (RX.est.test(texto)) add2("N1", "referencia", 0.66, "havia / existia / vivia");
@@ -6631,12 +6631,12 @@ N11.extincao 0.5: sumir desaparecer
     if (info.regras.length && semVerboForte) add2("N1", "regra", 0.58, "regra do mundo");
     if (info.estados.length && semVerboForte && RX.copula.test(texto)) add2("N1", "referencia", 0.5, "estado vigente");
     const maxRegra = Math.max(0, ...[...c2.values()].map((x) => x.score));
-    if (maxRegra < 0.4 && f.tipo === "narracao" && f.dominante === "representar" && !f.funcoes?.interiorizar?.ativo && !vozNarrador && !/\?\s*$/.test(texto) && toks.length >= 3) {
+    if (maxRegra < 0.4 && f2.tipo === "narracao" && f2.dominante === "representar" && !f2.funcoes?.interiorizar?.ativo && !vozNarrador && !/\?\s*$/.test(texto) && toks.length >= 3) {
       const L3 = lerSentido(texto);
       if (L3 && L3.confianca >= 0.4 && L3.semelhanca >= SEM_MIN) add2(L3.n, L3.papel, 0.3 + 0.3 * L3.confianca, `protótipos (${Math.round(L3.confianca * 100)}%): parecida com "${L3.vizinhos[0].texto}"`, { prototipo: true });
     }
-    if (f.tipo === "dialogo") {
-      const fala2 = falaPura(f);
+    if (f2.tipo === "dialogo") {
+      const fala2 = falaPura(f2);
       if (u(/\b(vou te|vou lhe|vai pagar|vai se arrepender|se você|se der mais|ou eu|você vai morrer|eu te mato)\b/i).test(fala2)) add2("N2", "ameaca", 0.62, "ameaça na fala");
       else if (u(/\b(prometo|juro)\b/i).test(fala2)) add2("N3", "intencao", 0.5, "promessa na fala");
     }
@@ -6740,25 +6740,25 @@ N11.extincao 0.5: sumir desaparecer
     if (o === "O.E5" && (a.mundo === "grupo.instituicao" || OBJ_CENARIO.get(a.lema) === "O.E6")) o = "O.E6";
     return { lema: a.lema, o };
   };
-  function mencoesLexicais(f, menc) {
-    if (f.tipo === "quebra" || f.tipo === "titulo") return [];
+  function mencoesLexicais(f2, menc) {
+    if (f2.tipo === "quebra" || f2.tipo === "titulo") return [];
     const out = [];
     const ocupado = (ini, fim) => menc.some((m) => m.ini < fim && m.fim > ini) || out.some((m) => m.ini < fim && m.fim > ini);
-    const toks = tokens3(f.texto);
+    const toks = tokens3(f2.texto);
     for (let k = 0; k < toks.length; k++) {
       const tk = toks[k];
-      const ini = f.inicio + tk.ini, fim = f.inicio + tk.fim;
+      const ini = f2.inicio + tk.ini, fim = f2.inicio + tk.fim;
       if (ocupado(ini, fim)) continue;
       const ant = (toks[k - 1]?.t || "").toLowerCase();
-      if (/^[\p{Lu}]/u.test(tk.t) && dentroDeItalico(f.texto, tk.ini)) continue;
+      if (/^[\p{Lu}]/u.test(tk.t) && dentroDeItalico(f2.texto, tk.ini)) continue;
       if (/^[\p{Lu}]/u.test(tk.t) && k > 1 && /^d[eoa]s?$/i.test(toks[k - 1].t) && /^[\p{Lu}]/u.test(toks[k - 2].t)) continue;
-      if (/^[\p{Lu}]/u.test(tk.t) && (k === 0 || /[.!?…—:]\s*$/.test(f.texto.slice(0, tk.ini))) && !NOMES_NO_MEIO.has(tk.t)) {
+      if (/^[\p{Lu}]/u.test(tk.t) && (k === 0 || /[.!?…—:]\s*$/.test(f2.texto.slice(0, tk.ini))) && !NOMES_NO_MEIO.has(tk.t)) {
         const lw = tk.t.toLowerCase();
         if (NAO_NOME.has(tk.t) || /^(\d|um|dois|três|quatro|cinco|seis|sete|oito|nove|dez|vinte|trinta|cem|mil|sessenta|setenta|oitenta|noventa|quarenta|cinquenta)/i.test(lw)) continue;
         if (lexicoCarregado() && analisarPalavra(lw) && !/próprio/.test(analisarPalavra(lw).classe || "")) continue;
         if (lemasDe(lw).length || tempoDe(lw)) continue;
         const prox = toks[k + 1]?.t || "";
-        if (!(tempoDe(prox) || lemasDe(prox).length || /^,$/.test(f.texto[tk.fim]))) continue;
+        if (!(tempoDe(prox) || lemasDe(prox).length || /^,$/.test(f2.texto[tk.fim]))) continue;
       }
       if (/^[\p{Lu}]/u.test(tk.t) && !NAO_NOME.has(tk.t) && (k > 0 || toks.length > 1)) {
         let j = k;
@@ -6775,7 +6775,7 @@ N11.extincao 0.5: sumir desaparecer
         const cab = tipoLexical(tk.t.toLowerCase());
         const comArt = /^(o|a|os|as|um|uma|do|da|no|na|ao|à|pelo|pela)$/.test(ant);
         const o = lugar || /^lugar/.test(lex?.mundo || "") ? "O.E4" : comArt && cab ? cab.o : "O.E1";
-        out.push({ nome, categoria: o === "O.E1" ? "personagem" : "lugar", subtipo: "novo", o, id: "N:" + nome, ini, fim: f.inicio + toks[j].fim });
+        out.push({ nome, categoria: o === "O.E1" ? "personagem" : "lugar", subtipo: "novo", o, id: "N:" + nome, ini, fim: f2.inicio + toks[j].fim });
         k = j;
         continue;
       }
@@ -6796,17 +6796,17 @@ N11.extincao 0.5: sumir desaparecer
     if (/^(ele|ela|eles|elas|não|nunca|então|depois|naquela|naquele|quando|mas|e|se|já|desde|até|quantos|quantas|que|qual|quem|onde|como|três|dois|duas|um|uma|mil|cem|horas|dias|anos|ninguém|alguém|nada|tudo|talvez|sem|por|para|com|em|de|ao|à)$/i.test(w.split(/\s/)[0])) return null;
     return w.split(/\s+/).slice(0, 5).join(" ");
   }
-  function estadosDa(f, menc) {
+  function estadosDa(f2, menc) {
     const out = [];
-    const toks = tokens3(f.texto);
+    const toks = tokens3(f2.texto);
     for (const [cod2, raizes] of Object.entries(ESTADOS_TIPO)) {
       const rs = raizes.split(" ");
       for (const tk of toks) {
         const w = tk.t.toLowerCase();
         if (rs.some((r) => r.length <= 4 ? w === r || w === r + "s" || w === r + "a" || w === r + "o" || w === r + "as" || w === r + "os" : w.startsWith(r))) {
-          if (cod2 !== "O.S2" && !RX.copula.test(f.texto) && !/\b(ficou|ficaram|tornou-se|caiu|jazia|mantinha-se|parecia|pareciam|estava|estavam)\b/i.test(f.texto)) continue;
-          const portador = menc.filter((m) => m.ini - f.inicio <= tk.ini).slice(-1)[0] || null;
-          const nome = portador ? portador.nome : sujeitoTexto(f.texto) || menc[0]?.nome || null;
+          if (cod2 !== "O.S2" && !RX.copula.test(f2.texto) && !/\b(ficou|ficaram|tornou-se|caiu|jazia|mantinha-se|parecia|pareciam|estava|estavam)\b/i.test(f2.texto)) continue;
+          const portador = menc.filter((m) => m.ini - f2.inicio <= tk.ini).slice(-1)[0] || null;
+          const nome = portador ? portador.nome : sujeitoTexto(f2.texto) || menc[0]?.nome || null;
           out.push({ codigo: cod2, valor: w, portador: nome, portadorId: portador ? portador.id : null });
           break;
         }
@@ -6814,37 +6814,37 @@ N11.extincao 0.5: sumir desaparecer
     }
     return out;
   }
-  function relacoesDa(f, menc) {
+  function relacoesDa(f2, menc) {
     const out = [];
-    const ap = f.texto.match(/([\p{Lu}][\p{L}'-]+(?:\s[\p{Lu}][\p{L}'-]+)?),\s+(?:o|a)\s+([^,.;]{3,45}),/u);
+    const ap = f2.texto.match(/([\p{Lu}][\p{L}'-]+(?:\s[\p{Lu}][\p{L}'-]+)?),\s+(?:o|a)\s+([^,.;]{3,45}),/u);
     if (ap) out.push({ codigo: "O.R1", marca: "aposto", a: ap[1], b: ap[2].trim(), aId: null, bId: null });
-    const tem = RX_LIG.test(f.texto) || /\b(pertenc|comand|lider|obedec|represent|simboliz|signific|possu|ligava|ligavam|conectava|jurisdi)/i.test(f.texto);
+    const tem = RX_LIG.test(f2.texto) || /\b(pertenc|comand|lider|obedec|represent|simboliz|signific|possu|ligava|ligavam|conectava|jurisdi)/i.test(f2.texto);
     if (!tem) return out;
     for (const [cod2, re2] of PADROES_RELACAO) {
-      const m = u(re2).exec(f.texto);
+      const m = u(re2).exec(f2.texto);
       if (!m) continue;
       if (cod2 === "O.R8" && menc.length < 2 && !/separad|entre/i.test(m[0])) continue;
       const a = menc[0] || null;
       const b = menc.find((x) => x.nome !== a?.nome) || null;
-      const aNome = a?.nome || sujeitoTexto(f.texto);
+      const aNome = a?.nome || sujeitoTexto(f2.texto);
       if (!aNome) continue;
       out.push({ codigo: cod2, marca: m[0], a: aNome, b: b?.nome || null, aId: a?.id || null, bId: b?.id || null });
     }
     return out;
   }
-  function regrasDa(f) {
+  function regrasDa(f2) {
     const out = [];
-    if (f.tipo === "quebra" || f.tipo === "titulo") return out;
+    if (f2.tipo === "quebra" || f2.tipo === "titulo") return out;
     for (const [cod2, re2] of PADROES_REGRA) {
-      const m = u(re2).exec(f.texto);
+      const m = u(re2).exec(f2.texto);
       if (!m) continue;
-      if (f.tipo === "dialogo" && cod2 !== "O.G6") continue;
+      if (f2.tipo === "dialogo" && cod2 !== "O.G6") continue;
       out.push({ codigo: cod2, marca: m[0] });
     }
     return out;
   }
-  function discursoDa(f, sits, contexto) {
-    const fn = f.funcoes || {};
+  function discursoDa(f2, sits, contexto) {
+    const fn = f2.funcoes || {};
     const out = { ativas: [] };
     for (const nome of Object.keys(FUNCAO_PARA_D)) {
       const x = fn[nome];
@@ -6853,11 +6853,11 @@ N11.extincao 0.5: sumir desaparecer
       out.ativas.push({ funcao: nome, d: FUNCAO_PARA_D[nome], sub: sub3 });
     }
     const rep = fn.representar || {};
-    const fala2 = f.tipo === "dialogo" || rep.ativo && ["fala_direta", "fala_relatada", "fala_livre"].includes(rep.subtipo);
-    let d2 = FUNCAO_PARA_D[f.dominante] || "D1";
+    const fala2 = f2.tipo === "dialogo" || rep.ativo && ["fala_direta", "fala_relatada", "fala_livre"].includes(rep.subtipo);
+    let d2 = FUNCAO_PARA_D[f2.dominante] || "D1";
     let sub2 = null;
-    let dominante = f.dominante;
-    if ((d2 === "D7" || d2 === "D8") && f.tipo === "narracao") {
+    let dominante = f2.dominante;
+    if ((d2 === "D7" || d2 === "D8") && f2.tipo === "narracao") {
       const cont = Object.keys(FUNCAO_PARA_D).filter((n) => !["focalizar", "estruturar"].includes(n) && fn[n]?.ativo).sort((a, b) => fn[b].score - fn[a].score)[0];
       if (cont) {
         dominante = cont;
@@ -6866,14 +6866,14 @@ N11.extincao 0.5: sumir desaparecer
         dominante = "representar";
         d2 = "D1";
       }
-      out.controle = FUNCAO_PARA_D[f.dominante];
+      out.controle = FUNCAO_PARA_D[f2.dominante];
     }
     if (fala2) {
       d2 = "D5";
-      if (f.tipo === "dialogo") {
-        const t2 = falaPura(f);
+      if (f2.tipo === "dialogo") {
+        const t2 = falaPura(f2);
         sub2 = atoDeFala(t2);
-        const verboFala = (f.texto.match(/[—–]\s*(\p{L}+)\s+[\p{Lu}]/u) || [])[1] || "";
+        const verboFala = (f2.texto.match(/[—–]\s*(\p{L}+)\s+[\p{Lu}]/u) || [])[1] || "";
         if (/^(ordenou|mandou|exigiu|implorou|suplicou|pediu)$/.test(verboFala)) sub2 = "D5.3";
         else if (/^(perguntou|indagou)$/.test(verboFala)) sub2 = "D5.2";
         else if (/^(prometeu|jurou|ameaçou)$/.test(verboFala)) sub2 = "D5.4";
@@ -6881,11 +6881,11 @@ N11.extincao 0.5: sumir desaparecer
         out.modo = "direto";
         out.fala = t2;
       } else {
-        sub2 = atoRelatado(f.texto);
+        sub2 = atoRelatado(f2.texto);
         out.modo = rep.subtipo === "fala_livre" ? "indireto livre" : "indireto";
       }
       out.enunciador = contexto.falante || null;
-    } else if (/\b(conversaram|discutiram|falaram|negociaram|trocaram palavras)\b/i.test(f.texto) && !fn.interiorizar?.ativo) {
+    } else if (/\b(conversaram|discutiram|falaram|negociaram|trocaram palavras)\b/i.test(f2.texto) && !fn.interiorizar?.ativo) {
       d2 = "D5";
       sub2 = "D5.1";
       out.modo = "narrativizado";
@@ -6898,16 +6898,16 @@ N11.extincao 0.5: sumir desaparecer
         sub2 = tipos.has("PRO") ? "D1.5" : muda && tipos.has("EVE") ? "D1.4" : tipos.has("ACA") ? "D1.2" : tipos.has("EVE") ? "D1.1" : tipos.has("EST") ? "D1.3" : sub2 || "D1.2";
       }
       if (d2 === "D3") {
-        if (u(/\b(porque|pois|já que|uma vez que|visto que|por causa d)/i).test(f.texto)) sub2 = "D3.4a";
-        else if (u(/\b(é preciso|era preciso|deve-se|devia-se|basta|primeiro,|para isso)/i).test(f.texto)) sub2 = "D3.4b";
-        else if (u(/^\s*(se|caso)\b|\b(a menos que|desde que|contanto que)\b/i).test(f.texto)) sub2 = "D3.4c";
-        else if (u(/\b(para que|a fim de que|com o objetivo de)\b/i).test(f.texto)) sub2 = "D3.4d";
+        if (u(/\b(porque|pois|já que|uma vez que|visto que|por causa d)/i).test(f2.texto)) sub2 = "D3.4a";
+        else if (u(/\b(é preciso|era preciso|deve-se|devia-se|basta|primeiro,|para isso)/i).test(f2.texto)) sub2 = "D3.4b";
+        else if (u(/^\s*(se|caso)\b|\b(a menos que|desde que|contanto que)\b/i).test(f2.texto)) sub2 = "D3.4c";
+        else if (u(/\b(para que|a fim de que|com o objetivo de)\b/i).test(f2.texto)) sub2 = "D3.4d";
         else sub2 = sub2 || "D3.1";
       }
       if (d2 === "D4") {
         if (!sub2) sub2 = "D4.2";
-        if (u(/\b(planejou|planejava|traçou um plano|calculou|primeiro .{2,40} depois)\b/i).test(f.texto)) sub2 = "D4.10";
-        else if (u(/\b(pretendia|tinha a intenção|tencionava|estava decidid[oa] a|ia +\p{L}+r)\b/i).test(f.texto) && sub2 === "D4.7") sub2 = "D4.8";
+        if (u(/\b(planejou|planejava|traçou um plano|calculou|primeiro .{2,40} depois)\b/i).test(f2.texto)) sub2 = "D4.10";
+        else if (u(/\b(pretendia|tinha a intenção|tencionava|estava decidid[oa] a|ia +\p{L}+r)\b/i).test(f2.texto) && sub2 === "D4.7") sub2 = "D4.8";
         if (fn.focalizar?.ativo && fn.focalizar.subtipo === "percepcao" && !fn.interiorizar?.subtipo) sub2 = "D4.1";
       }
       if (d2 === "D6" && !sub2) sub2 = dominante === "enunciar" ? "D6.5" : "D6.1";
@@ -6915,11 +6915,11 @@ N11.extincao 0.5: sumir desaparecer
       if (d2 === "D7" && !sub2) sub2 = "D7.1";
       if (d2 === "D8" && !sub2) sub2 = "D8.3";
     }
-    if (!fala2 && f.tipo === "narracao" && ANTES.test(f.texto) && /\b(fora|foram|tinha|tinham|havia|haviam|\p{L}+ara|\p{L}+era|\p{L}+ira)\b/u.test(f.texto) && !fn.interiorizar?.ativo) {
+    if (!fala2 && f2.tipo === "narracao" && ANTES.test(f2.texto) && /\b(fora|foram|tinha|tinham|havia|haviam|\p{L}+ara|\p{L}+era|\p{L}+ira)\b/u.test(f2.texto) && !fn.interiorizar?.ativo) {
       d2 = "D3";
       sub2 = "D3.2";
     }
-    if (f.tipo === "quebra" || f.tipo === "titulo") {
+    if (f2.tipo === "quebra" || f2.tipo === "titulo") {
       d2 = "D8";
       sub2 = "D8.3";
     }
@@ -6932,9 +6932,9 @@ N11.extincao 0.5: sumir desaparecer
     const est = fn.estruturar || {};
     out.tempo = {
       ordem: sits.some((s) => s.ordem === "antes") || est.subtipo === "analepse" ? "analepse" : sits.some((s) => s.ordem === "depois") || est.subtipo === "prolepse" ? "prolepse" : "cronológica",
-      ritmo: est.ativo && est.subtipo === "elipse" ? "elipse" : rep.subtipo === "habito" || sits.some((s) => s.habitual) ? "iterativo" : rep.subtipo === "sumario" || u(/\b(durante (anos|meses|semanas|dias)|anos se passaram|meses depois|com o passar)\b/i).test(f.texto) ? "sumário" : ["D2", "D3", "D6"].includes(d2) && !sits.some((s) => s.tipo === "ACA" || s.tipo === "EVE") ? "pausa" : "cena"
+      ritmo: est.ativo && est.subtipo === "elipse" ? "elipse" : rep.subtipo === "habito" || sits.some((s) => s.habitual) ? "iterativo" : rep.subtipo === "sumario" || u(/\b(durante (anos|meses|semanas|dias)|anos se passaram|meses depois|com o passar)\b/i).test(f2.texto) ? "sumário" : ["D2", "D3", "D6"].includes(d2) && !sits.some((s) => s.tipo === "ACA" || s.tipo === "EVE") ? "pausa" : "cena"
     };
-    out.distancia = f.tipo === "dialogo" ? "mimese (mínima)" : fn.interiorizar?.ativo && fn.interiorizar.modo === 2 ? "indireto livre (média)" : out.modo === "indireto" || out.modo === "narrativizado" || out.tempo.ritmo === "sumário" ? "diegese (máxima)" : "narração (média-alta)";
+    out.distancia = f2.tipo === "dialogo" ? "mimese (mínima)" : fn.interiorizar?.ativo && fn.interiorizar.modo === 2 ? "indireto livre (média)" : out.modo === "indireto" || out.modo === "narrativizado" || out.tempo.ritmo === "sumário" ? "diegese (máxima)" : "narração (média-alta)";
     if (est.ativo && ["quebra", "titulo", "transicao_espaco", "paralela", "moldura", "gancho"].includes(est.subtipo)) out.discursiva = est.subtipo;
     return out;
   }
@@ -6949,18 +6949,18 @@ N11.extincao 0.5: sumir desaparecer
       if (!LEMAS.has(v2)) LEMAS.set(v2, []);
       const lst = LEMAS.get(v2);
       if (!lst.some((x) => x.n === n && x.papel === papel)) lst.push({ n, papel, peso: Number(peso) });
-      for (const f of [v2, ...formas(v2)]) {
-        if (!FORMAS.has(f)) FORMAS.set(f, /* @__PURE__ */ new Set());
-        FORMAS.get(f).add(v2);
+      for (const f2 of [v2, ...formas(v2)]) {
+        if (!FORMAS.has(f2)) FORMAS.set(f2, /* @__PURE__ */ new Set());
+        FORMAS.get(f2).add(v2);
       }
     }
   }
-  for (const [f, ls] of FORMAS) {
-    const k = semAcento2(f);
+  for (const [f2, ls] of FORMAS) {
+    const k = semAcento2(f2);
     if (!FORMAS_SA.has(k)) FORMAS_SA.set(k, /* @__PURE__ */ new Set());
     for (const l of ls) FORMAS_SA.get(k).add(l);
   }
-  for (const v2 of VERBOS_CAUSA) for (const f of [v2, ...formas(v2)]) FORMAS_CAUSA.set(f, v2);
+  for (const v2 of VERBOS_CAUSA) for (const f2 of [v2, ...formas(v2)]) FORMAS_CAUSA.set(f2, v2);
   for (const o of ["O.E7", "O.E6", "O.E5", "O.E4", "O.E3", "O.E2"]) for (const w of CENARIO[o].split(" ")) if (!OBJ_CENARIO.has(w)) OBJ_CENARIO.set(w, o);
   function calcularCamadas(resultado) {
     const frases = resultado.frases || [];
@@ -6972,7 +6972,7 @@ N11.extincao 0.5: sumir desaparecer
     ]);
     const idPorNome = new Map(entidades.map((e) => [e.nome, e.id]));
     NOMES_NO_MEIO.clear();
-    for (const f of frases) for (const tk of tokens3(f.texto).slice(1)) if (/^[\p{Lu}]/u.test(tk.t) && !/[.!?…—:]\s*$/.test(f.texto.slice(0, tk.ini))) NOMES_NO_MEIO.add(tk.t);
+    for (const f2 of frases) for (const tk of tokens3(f2.texto).slice(1)) if (/^[\p{Lu}]/u.test(tk.t) && !/[.!?…—:]\s*$/.test(f2.texto.slice(0, tk.ini))) NOMES_NO_MEIO.add(tk.t);
     for (const e of entidades) NOMES_NO_MEIO.add(e.nome.split(" ")[0]);
     const elementos = [];
     const vetados = [];
@@ -7001,9 +7001,9 @@ N11.extincao 0.5: sumir desaparecer
     const regras = [];
     let ultimoAgente = null;
     let falanteAnterior = null;
-    const infos = frases.map((f, i) => {
-      const menc0 = (f.entidades || []).map((m) => ({ ...m, id: idPorNome.get(m.nome) || m.nome })).filter((m) => m.categoria !== "tempo" && m.categoria !== "evento");
-      const lexs = mencoesLexicais(f, f.entidades || []);
+    const infos = frases.map((f2, i) => {
+      const menc0 = (f2.entidades || []).map((m) => ({ ...m, id: idPorNome.get(m.nome) || m.nome })).filter((m) => m.categoria !== "tempo" && m.categoria !== "evento");
+      const lexs = mencoesLexicais(f2, f2.entidades || []);
       for (const m of lexs) {
         let el = elPorId.get(m.id) || elementos.find((e) => e.nome.toLowerCase() === m.nome.toLowerCase());
         if (!el) {
@@ -7021,12 +7021,12 @@ N11.extincao 0.5: sumir desaparecer
       }
       const menc = [...menc0, ...lexs].sort((a, b) => a.ini - b.ini);
       const eventos = evs.filter((e) => e.frase === i);
-      const estados = f.tipo === "narracao" ? estadosDa(f, menc) : [];
-      const rels = f.tipo !== "quebra" ? relacoesDa(f, menc) : [];
-      const rgs = regrasDa(f);
+      const estados = f2.tipo === "narracao" ? estadosDa(f2, menc) : [];
+      const rels = f2.tipo !== "quebra" ? relacoesDa(f2, menc) : [];
+      const rgs = regrasDa(f2);
       let falante = null;
-      if (f.tipo === "dialogo") {
-        falante = falanteDe(f);
+      if (f2.tipo === "dialogo") {
+        falante = falanteDe(f2);
         if (falante === "ele" || falante === "ela") falante = ultimoAgente;
         if (!falante) falante = falanteAnterior && frases[i - 2]?.tipo === "dialogo" ? null : null;
         if (falante) falanteAnterior = falante;
@@ -7038,28 +7038,28 @@ N11.extincao 0.5: sumir desaparecer
     const situacoes = [];
     const sitPorFrase = frases.map(() => []);
     const ultimoEstado = /* @__PURE__ */ new Map();
-    frases.forEach((f, i) => {
+    frases.forEach((f2, i) => {
       const info = infos[i];
-      const dur = RX_DUR.test(f.texto);
+      const dur = RX_DUR.test(f2.texto);
       for (let e of info.eventos) {
         if (["encontrar", "achar"].includes(e.lema) && /-se$/.test(e.verbo)) continue;
         const tempo = tempoDe(e.verbo);
         {
-          const pv = f.inicio + Math.max(0, f.texto.indexOf(e.verbo));
+          const pv = f2.inicio + Math.max(0, f2.texto.indexOf(e.verbo));
           const antesV = info.menc.filter((m) => m.fim <= pv).slice(-1)[0];
-          if (antesV && !nomesSeres.has(antesV.nome) && pv - antesV.fim <= 25 && e.agente && !f.texto.slice(antesV.fim - f.inicio, pv - f.inicio).includes(e.agente)) e = { ...e, agente: null };
+          if (antesV && !nomesSeres.has(antesV.nome) && pv - antesV.fim <= 25 && e.agente && !f2.texto.slice(antesV.fim - f2.inicio, pv - f2.inicio).includes(e.agente)) e = { ...e, agente: null };
         }
         if (!e.agente) {
-          const pos = f.texto.indexOf(e.verbo);
-          const suj = info.menc.filter((m) => m.ini - f.inicio < pos && nomesSeres.has(m.nome)).slice(-1)[0];
-          const sujT = !suj && pos > 0 ? sujeitoTexto(f.texto.slice(0, pos)) : null;
+          const pos = f2.texto.indexOf(e.verbo);
+          const suj = info.menc.filter((m) => m.ini - f2.inicio < pos && nomesSeres.has(m.nome)).slice(-1)[0];
+          const sujT = !suj && pos > 0 ? sujeitoTexto(f2.texto.slice(0, pos)) : null;
           if (suj) e.agente = suj.nome;
-          else if (sujT && (SER_COMUM.test(sujT) || /^[\p{Lu}][\p{Ll}'-]+$/u.test(sujT) && !/^\s*(O|A|Os|As)\s/.test(f.texto))) e.agente = sujT;
+          else if (sujT && (SER_COMUM.test(sujT) || /^[\p{Lu}][\p{Ll}'-]+$/u.test(sujT) && !/^\s*(O|A|Os|As)\s/.test(f2.texto))) e.agente = sujT;
         }
         const agenteSer = e.agente && (nomesSeres.has(e.agente) || SER_COMUM.test(e.agente) || /^[\p{Lu}]/u.test(e.agente));
         let tipo = e.frequencia === "habitual" || ESTATIVOS.has(e.lema) ? "EST" : dur || tempo === "imperfeito" && ["mundo", "vida"].includes(e.tipo) ? "PRO" : agenteSer && !INVOLUNTARIO.has(e.lema) ? "ACA" : "EVE";
         const muda = ["mundo", "vida", "poder"].includes(e.tipo) || ["perda", "ganho", "troca", "criacao", "manipulacao", "ruptura", "aproximacao"].includes(e.subtipo);
-        const posV = f.inicio + Math.max(0, f.texto.indexOf(e.verbo));
+        const posV = f2.inicio + Math.max(0, f2.texto.indexOf(e.verbo));
         const quem = e.alvo || info.menc.find((m) => m.ini > posV && !nomesSeres.has(m.nome))?.nome || e.agente || info.menc[0]?.nome || null;
         const sit = {
           id: situacoes.length,
@@ -7071,7 +7071,7 @@ N11.extincao 0.5: sumir desaparecer
           verbo: e.verbo,
           agente: e.agente,
           alvo: e.alvo,
-          lugar: e.lugar && f.texto.includes(e.lugar) ? e.lugar : null,
+          lugar: e.lugar && f2.texto.includes(e.lugar) ? e.lugar : null,
           lugarDaCena: e.lugar,
           quando: e.quando,
           ordem: e.ordem,
@@ -7092,10 +7092,10 @@ N11.extincao 0.5: sumir desaparecer
         situacoes.push(sit);
         sitPorFrase[i].push(sit.id);
       }
-      if (f.tipo === "narracao" && !info.eventos.length) {
-        const m = f.texto.match(u(/\b(repousava|repousavam|repousa|repousam|jazia|jaziam|jaz|permanecia|permaneciam|permanece|vigora|vigorava|vigoram|existia|existiam|existe|habitava|habitavam|habita|morava|moravam|mora|vivia|viviam|vive|mantinha-se|mantinham-se|mantém-se|ficava|ficavam)\b/i));
+      if (f2.tipo === "narracao" && !info.eventos.length) {
+        const m = f2.texto.match(u(/\b(repousava|repousavam|repousa|repousam|jazia|jaziam|jaz|permanecia|permaneciam|permanece|vigora|vigorava|vigoram|existia|existiam|existe|habitava|habitavam|habita|morava|moravam|mora|vivia|viviam|vive|mantinha-se|mantinham-se|mantém-se|ficava|ficavam)\b/i));
         if (m) {
-          const quem = sujeitoTexto(f.texto) || info.menc[0]?.nome || null;
+          const quem = sujeitoTexto(f2.texto) || info.menc[0]?.nome || null;
           const sit = { id: situacoes.length, frase: i, tipo: "EST", tipoNome: "Estado", subtipo: /vigor/i.test(m[0]) ? "O.G3" : "O.S1", valor: m[0], participantes: quem ? [quem] : [], descricao: `${quem || "—"} · ${m[0]}`, ordem: "agora", virtual: false, relatado: false };
           sit.subtipoNome = ONTOLOGIA[sit.subtipo].nome;
           sit.validacao = { realidade: true, tempo: true, independencia: true, cenico: sit.participantes.length > 0 };
@@ -7103,19 +7103,19 @@ N11.extincao 0.5: sumir desaparecer
           sitPorFrase[i].push(sit.id);
         }
       }
-      if (f.tipo === "narracao") {
+      if (f2.tipo === "narracao") {
         let feitos = 0;
         const jaVerbos = new Set(info.eventos.map((e) => e.verbo.toLowerCase()));
-        for (const tk of tokens3(f.texto)) {
+        for (const tk of tokens3(f2.texto)) {
           if (feitos >= 3 || jaVerbos.has(tk.t.toLowerCase())) continue;
-          if (sitPorFrase[i].length && !/^(e|mas|depois|então)$/i.test(tokens3(f.texto.slice(0, tk.ini)).slice(-1)[0]?.t || "") && !/,\s*$/.test(f.texto.slice(0, tk.ini))) continue;
+          if (sitPorFrase[i].length && !/^(e|mas|depois|então)$/i.test(tokens3(f2.texto.slice(0, tk.ini)).slice(-1)[0]?.t || "") && !/,\s*$/.test(f2.texto.slice(0, tk.ini))) continue;
           const tm = tempoDe(tk.t) || (/(ía|íam)$/.test(tk.t) ? "imperfeito" : null);
           if (!tm || !["perfeito", "imperfeito"].includes(tm) || /^(era|eram|estava|estavam|tinha|tinham|havia|ia|iam|foi|foram)$/i.test(tk.t)) continue;
-          if (tm === "imperfeito" && !RX_DUR.test(f.texto)) continue;
+          if (tm === "imperfeito" && !RX_DUR.test(f2.texto)) continue;
           const an = lexicoCarregado() ? analisarPalavra(tk.t) : null;
           const lema = an?.lema || tk.t.toLowerCase().replace(/(ou|ava|avam|aram)$/, "ar").replace(/(eu|eram)$/, "er").replace(/(iu|iram)$/, "ir").replace(/ia(m)?$/, "er");
-          const suj = info.menc.filter((m) => m.ini - f.inicio < tk.ini && nomesSeres.has(m.nome)).slice(-1)[0]?.nome || sujeitoTexto(f.texto.slice(0, tk.ini));
-          const ser = suj && (nomesSeres.has(suj) || SER_COMUM.test(suj) || /^[\p{Lu}][\p{Ll}'-]+$/u.test(suj) && !/^\s*(O|A|Os|As)\s/.test(f.texto));
+          const suj = info.menc.filter((m) => m.ini - f2.inicio < tk.ini && nomesSeres.has(m.nome)).slice(-1)[0]?.nome || sujeitoTexto(f2.texto.slice(0, tk.ini));
+          const ser = suj && (nomesSeres.has(suj) || SER_COMUM.test(suj) || /^[\p{Lu}][\p{Ll}'-]+$/u.test(suj) && !/^\s*(O|A|Os|As)\s/.test(f2.texto));
           const tipo = tm === "imperfeito" ? "PRO" : ser && !INVOLUNTARIO.has(lema) ? "ACA" : "EVE";
           const sit = { id: situacoes.length, frase: i, tipo, tipoNome: TIPOS_SITUACAO[tipo].nome, subtipo: "verbo", lema, verbo: tk.t, agente: ser ? suj : null, alvo: null, participantes: suj ? [suj] : [], descricao: `${suj || "—"} · ${lema}`, ordem: "agora", modo: "aconteceu", virtual: false, relatado: false };
           sit.validacao = { realidade: true, tempo: true, independencia: true, cenico: sit.participantes.length > 0 };
@@ -7124,13 +7124,13 @@ N11.extincao 0.5: sumir desaparecer
           feitos++;
         }
       }
-      if (f.tipo === "narracao") {
-        const pm = f.texto.match(/\b(foi|foram)\s+(\p{L}+?)(ad[oa]s?|id[oa]s?)\b/u);
-        if (pm && !info.eventos.some((e) => f.texto.indexOf(e.verbo) >= pm.index)) {
+      if (f2.tipo === "narracao") {
+        const pm = f2.texto.match(/\b(foi|foram)\s+(\p{L}+?)(ad[oa]s?|id[oa]s?)\b/u);
+        if (pm && !info.eventos.some((e) => f2.texto.indexOf(e.verbo) >= pm.index)) {
           const raiz3 = pm[2];
           const lema = pm[3].startsWith("a") ? raiz3 + "ar" : LEMAS.has(raiz3 + "ir") || /(ir|uir)$/.test(raiz3 + "ir") && !LEMAS.has(raiz3 + "er") ? raiz3 + "ir" : raiz3 + "er";
-          const quem = sujeitoTexto(f.texto) || info.menc[0]?.nome || null;
-          const por = f.texto.slice(pm.index).match(/\bpel[oa]s?\s+([\p{L}'-]+)/u);
+          const quem = sujeitoTexto(f2.texto) || info.menc[0]?.nome || null;
+          const por = f2.texto.slice(pm.index).match(/\bpel[oa]s?\s+([\p{L}'-]+)/u);
           const sit = {
             id: situacoes.length,
             frase: i,
@@ -7189,7 +7189,7 @@ N11.extincao 0.5: sumir desaparecer
           descricao: `${r.a || "—"} ${r.marca} ${r.b || ""}`.trim(),
           ordem: "agora",
           virtual: false,
-          relatado: f.tipo === "dialogo"
+          relatado: f2.tipo === "dialogo"
         };
         sit.validacao = { realidade: true, tempo: true, independencia: true, cenico: sit.participantes.length > 0 };
         situacoes.push(sit);
@@ -7201,11 +7201,11 @@ N11.extincao 0.5: sumir desaparecer
         }
       }
       for (const g of info.regras) {
-        regras.push({ codigo: g.codigo, nome: ONTOLOGIA[g.codigo].nome, frase: i, marca: g.marca, texto: f.texto, elementos: info.menc.map((m) => m.nome) });
+        regras.push({ codigo: g.codigo, nome: ONTOLOGIA[g.codigo].nome, frase: i, marca: g.marca, texto: f2.texto, elementos: info.menc.map((m) => m.nome) });
       }
     });
-    const listas = frases.map((f, i) => candidatos(f, infos[i]));
-    const quebras = frases.map((f) => f.tipo === "quebra" || f.tipo === "titulo");
+    const listas = frases.map((f2, i) => candidatos(f2, infos[i]));
+    const quebras = frases.map((f2) => f2.tipo === "quebra" || f2.tipo === "titulo");
     const trilha = viterbi(listas, quebras);
     const operacoes = [];
     const opPorFrase = frases.map(() => ({ principal: null, secundarias: [] }));
@@ -7252,7 +7252,7 @@ N11.extincao 0.5: sumir desaparecer
       }
       return null;
     }
-    frases.forEach((f, i) => {
+    frases.forEach((f2, i) => {
       const c2 = listas[i];
       const esc = trilha[i];
       const mk = (x, principal) => {
@@ -7282,7 +7282,7 @@ N11.extincao 0.5: sumir desaparecer
         opPorFrase[i].secundarias.push(mk(x, false));
       }
     });
-    frases.forEach((f, i) => {
+    frases.forEach((f2, i) => {
       for (const op2 of [opPorFrase[i].principal, ...opPorFrase[i].secundarias].filter(Boolean)) {
         if (!op2.lema || !op2.agente) continue;
         const st = sitPorFrase[i].map((id) => situacoes[id]).find((x) => x.lema === op2.lema);
@@ -7298,7 +7298,7 @@ N11.extincao 0.5: sumir desaparecer
     });
     let perNaCena = 0;
     let resDesde = true;
-    frases.forEach((f, i) => {
+    frases.forEach((f2, i) => {
       if (quebras[i]) {
         perNaCena = 0;
         resDesde = true;
@@ -7337,7 +7337,7 @@ N11.extincao 0.5: sumir desaparecer
     let t2 = 0;
     const abertas = () => questoes.filter((q) => !q.desfecho);
     const ligacoes = [];
-    frases.forEach((f, i) => {
+    frases.forEach((f2, i) => {
       const ops = [opPorFrase[i].principal, ...opPorFrase[i].secundarias].filter(Boolean);
       for (const op2 of ops) {
         const quem = op2.agente || op2.portador || "alguém";
@@ -7346,8 +7346,8 @@ N11.extincao 0.5: sumir desaparecer
           questoes.push({ id: questoes.length, abre: i, op: op2.id, tipo: op2.n === "N9" ? "epistêmica" : op2.n === "N10" ? "escolha" : "mundo", pergunta, participantes: [op2.agente, op2.alvo, op2.portador].filter(Boolean), desfecho: null, fecha: null, custos: [] });
           op2.abre = questoes.length - 1;
         }
-        const comMeta = op2.meta || ["busca", "fuga", "perseguicao", "plano", "objetivo", "intencao"].includes(op2.papel) || RX.rumo.test(f.texto);
-        if (op2.n === "N3" && op2.principal && f.tipo === "narracao" && comMeta) {
+        const comMeta = op2.meta || ["busca", "fuga", "perseguicao", "plano", "objetivo", "intencao"].includes(op2.papel) || RX.rumo.test(f2.texto);
+        if (op2.n === "N3" && op2.principal && f2.tipo === "narracao" && comMeta) {
           const meta = op2.meta ? op2.meta.replace(/^(para|a fim de|de modo a)\s+/i, "") : op2.alvo ? `${op2.lema || "chegar a"} ${op2.alvo}` : op2.papelNome.toLowerCase();
           trajetorias.push({ id: trajetorias.length, agente: op2.agente, meta, inicio: i, op: op2.id, papel: op2.papel, oposicoes: [], desfecho: null, fim: null });
           const motivo = [...abertas()].reverse().find((x) => x.tipo === "mundo" && x.resposta == null);
@@ -7386,7 +7386,7 @@ N11.extincao 0.5: sumir desaparecer
             ligacoes.push({ de: i, para: q.abre, tipo: "revela o encoberto" });
           }
           const k = op2.agente || "leitor";
-          const m = f.texto.match(/\bque\s+(.{3,80}?)[.!?…]?$/i);
+          const m = f2.texto.match(/\bque\s+(.{3,80}?)[.!?…]?$/i);
           (conhecimento[k] || (conhecimento[k] = [])).push({ frase: i, info: m ? m[1] : op2.alvo || op2.verbo || "", via: "REV", papel: op2.papel, corrige: op2.papel === "desmistificacao" });
         }
         if (op2.n === "N9") {
@@ -7456,7 +7456,7 @@ N11.extincao 0.5: sumir desaparecer
     {
       let presentes = /* @__PURE__ */ new Set();
       let lugarCena = null;
-      frases.forEach((f, i) => {
+      frases.forEach((f2, i) => {
         if (quebras[i]) {
           presentes = /* @__PURE__ */ new Set();
           lugarCena = null;
@@ -7496,7 +7496,7 @@ N11.extincao 0.5: sumir desaparecer
         const fim = cs.length ? cs[cs.length - 1] : 0;
         cenasC1.push({ cena: cenasC1.length, frases: [a, b], operacoes: ops.map((o) => o.sigla), inicio: sinal2(inicio), fim: sinal2(fim), virada: cs.length >= 2 && inicio !== fim, tensaoMax: Math.max(0, ...tensao.slice(a, b + 1)) });
       };
-      frases.forEach((f, i) => {
+      frases.forEach((f2, i) => {
         if (quebras[i]) {
           if (i > ini) fechar(ini, i - 1);
           ini = i + 1;
@@ -7507,7 +7507,7 @@ N11.extincao 0.5: sumir desaparecer
     const ritmo = [];
     for (const c2 of cenasC1) if (c2.frases[1] - c2.frases[0] >= 5 && !c2.virada) ritmo.push({ tipo: "cena sem virada", frase: c2.frases[0], gravidade: "dica", mensagem: `A cena das frases ${c2.frases[0] + 1}–${c2.frases[1] + 1} termina com o mesmo valor com que começou (${c2.inicio} → ${c2.fim}). Uma cena costuma virar: algo melhora ou piora.` });
     for (const tr of trajetorias) if (tr.desfecho === "alcançada" && !tr.oposicoes.length && tr.fim - tr.inicio <= 2) ritmo.push({ tipo: "resolução fácil", frase: tr.fim, gravidade: "dica", mensagem: `${tr.agente || "A personagem"} conseguiu "${tr.meta}" sem nenhum obstáculo no caminho.` });
-    const narrs = frases.filter((f) => f.tipo === "narracao").length;
+    const narrs = frases.filter((f2) => f2.tipo === "narracao").length;
     const pp = operacoes.find((o) => o.n === "N2" && o.principal);
     if (narrs >= 12 && pp && pp.frase / frases.length > 0.3) ritmo.push({ tipo: "início lento", frase: 0, gravidade: "dica", mensagem: `A primeira perturbação só aparece na frase ${pp.frase + 1} (${Math.round(pp.frase / frases.length * 100)}% do texto).` });
     if (narrs >= 12 && !pp) ritmo.push({ tipo: "sem perturbação", frase: 0, gravidade: "dica", mensagem: "Nada desestabiliza a situação inicial: falta um gatilho." });
@@ -7537,21 +7537,21 @@ N11.extincao 0.5: sumir desaparecer
     for (const t3 of tchekhov) ritmo.push({ tipo: "Tchekhov", frase: t3.frase, gravidade: "dica", mensagem: `${t3.elemento} é apresentado com destaque e não volta a ter papel na história.` });
     const cenaDe = [];
     let cena = 0;
-    frases.forEach((f, i) => {
+    frases.forEach((f2, i) => {
       if (quebras[i] && i > 0) cena++;
       cenaDe.push(cena);
     });
     const mentesPorCena = /* @__PURE__ */ new Map();
-    frases.forEach((f, i) => {
-      const q = f.funcoes?.interiorizar?.ativo ? f.funcoes.interiorizar.quem : null;
+    frases.forEach((f2, i) => {
+      const q = f2.funcoes?.interiorizar?.ativo ? f2.funcoes.interiorizar.quem : null;
       if (q && q !== "narrador") {
         if (!mentesPorCena.has(cenaDe[i])) mentesPorCena.set(cenaDe[i], /* @__PURE__ */ new Set());
         mentesPorCena.get(cenaDe[i]).add(q);
       }
     });
     const focosPorCena = /* @__PURE__ */ new Map();
-    const porFrase = frases.map((f, i) => {
-      const foc = f.funcoes?.focalizar || {};
+    const porFrase = frases.map((f2, i) => {
+      const foc = f2.funcoes?.focalizar || {};
       const mentes = mentesPorCena.get(cenaDe[i]) || /* @__PURE__ */ new Set();
       const grau = resultado.narrador?.pessoa === 1 ? "interna" : mentes.size >= 2 ? "zero" : foc.quem && foc.quem !== "narrador" ? "interna" : "externa";
       if (foc.quem) {
@@ -7559,7 +7559,7 @@ N11.extincao 0.5: sumir desaparecer
         focosPorCena.get(cenaDe[i]).add(foc.quem);
       }
       const sits = sitPorFrase[i].map((id) => situacoes[id]);
-      const c5 = discursoDa(f, sits, { grau, falante: infos[i].falante });
+      const c5 = discursoDa(f2, sits, { grau, falante: infos[i].falante });
       const ops = opPorFrase[i];
       return {
         indice: i,
@@ -7590,9 +7590,9 @@ N11.extincao 0.5: sumir desaparecer
     }
     for (const e of evs) for (const c2 of e.causas || []) ligacoes.push({ de: e.frase, para: evs[c2].frase, tipo: "causa" });
     const pars = /* @__PURE__ */ new Map();
-    frases.forEach((f, i) => {
-      if (!pars.has(f.paragrafo)) pars.set(f.paragrafo, []);
-      pars.get(f.paragrafo).push(i);
+    frases.forEach((f2, i) => {
+      if (!pars.has(f2.paragrafo)) pars.set(f2.paragrafo, []);
+      pars.get(f2.paragrafo).push(i);
     });
     const paragrafos3 = [];
     let anterior = null;
@@ -7665,7 +7665,7 @@ N11.extincao 0.5: sumir desaparecer
     coerencia.sort((a, b) => a.frase - b.frase);
     const nos = [];
     const arestas = [];
-    frases.forEach((f, i) => {
+    frases.forEach((f2, i) => {
       if (quebras[i]) return;
       nos.push({ id: `f${i}`, camada: 5, rotulo: porFrase[i].c5.sub || porFrase[i].c5.d });
       for (const s of porFrase[i].c4) {
@@ -7748,10 +7748,10 @@ N11.extincao 0.5: sumir desaparecer
     const antesMarca = {}, tituloArco = {};
     {
       let pendente = null, arcoPend = false;
-      frases.forEach((f, i) => {
+      frases.forEach((f2, i) => {
         if (marca(i)) {
-          pendente = f.tipo;
-          if (f.tipo === "titulo" && TITULO_ARCO.test(f.texto)) arcoPend = true;
+          pendente = f2.tipo;
+          if (f2.tipo === "titulo" && TITULO_ARCO.test(f2.texto)) arcoPend = true;
           return;
         }
         if (pendente) {
@@ -8106,16 +8106,16 @@ N11.extincao 0.5: sumir desaparecer
       [/\b(desapareceu|desaparecido|sumiu|sumido|se perdeu|perdeu)\b/i, "perda", "perder"]
     ];
     const posseDita = [];
-    frases.forEach((f, i) => {
-      if (f.tipo === "quebra" || f.tipo === "titulo" || f.tipo === "dialogo") return;
+    frases.forEach((f2, i) => {
+      if (f2.tipo === "quebra" || f2.tipo === "titulo" || f2.tipo === "dialogo") return;
       const objs = objetosDa(i);
       if (!objs.length) return;
-      const t2 = f.texto;
+      const t2 = f2.texto;
       for (const [re2, subtipo, lema] of POSSE2) {
         const m = t2.match(re2);
         if (!m) continue;
         if (evs.some((e) => e.frase === i && e.tipo === "posse" && e.subtipo === subtipo)) break;
-        const seres = (f.entidades || []).filter((x) => SERES.has(x.categoria) || SERES.has(cat.get(norm(x.nome))));
+        const seres = (f2.entidades || []).filter((x) => SERES.has(x.categoria) || SERES.has(cat.get(norm(x.nome))));
         const antes = seres.filter((x) => t2.indexOf(x.nome) < m.index);
         const depois = seres.filter((x) => t2.indexOf(x.nome) > m.index);
         const agente = lema === "perder" && /desaparec|sumi/.test(m[1]) ? null : antes[0]?.nome || null;
@@ -8277,9 +8277,9 @@ N11.extincao 0.5: sumir desaparecer
     const ligacoes = [];
     const atos = [];
     const evs = resultado.eventos?.eventos || [];
-    (resultado.frases || []).forEach((f, i) => {
-      if (f.tipo === "quebra" || f.tipo === "titulo") return;
-      const t2 = f.texto;
+    (resultado.frases || []).forEach((f2, i) => {
+      if (f2.tipo === "quebra" || f2.tipo === "titulo") return;
+      const t2 = f2.texto;
       for (const [forma2, nome] of mapa) {
         const re2 = new RegExp(`(^|[^\\p{L}])(${forma2.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")})(?![\\p{L}])`, "iu");
         const m = t2.match(re2);
@@ -8409,8 +8409,8 @@ N11.extincao 0.5: sumir desaparecer
     }
   };
   var pct = (x) => `${Math.round(lim(x) * 100)}%`;
-  function estenderCriterios(extra = {}, base = CRITERIOS) {
-    const out = { ...base };
+  function estenderCriterios(extra = {}, base2 = CRITERIOS) {
+    const out = { ...base2 };
     for (const [id, c2] of Object.entries(extra || {})) {
       if (!c2 || typeof c2 !== "object" || !c2.entrada || typeof c2.entrada !== "string") throw new Error(`critério ${id}: falta "entrada" (o campo da opção que ele lê)`);
       out[id] = Object.freeze({ nome: c2.nome || id, definicao: c2.definicao || "", peso: num(c2.peso, 0.7), tracos: { ...c2.tracos || {} }, entrada: c2.entrada, inverter: !!c2.inverter, alto: c2.alto || `${c2.nome || id}: a favor`, baixo: c2.baixo || `${c2.nome || id}: contra` });
@@ -8422,7 +8422,7 @@ N11.extincao 0.5: sumir desaparecer
     const out = {};
     for (const [id, c2] of Object.entries(criterios)) {
       let w = c2.peso;
-      for (const [k, f] of Object.entries(c2.tracos || {})) w *= 1 + f * (lim(num(t2[k], 0.5)) - 0.5) * 2;
+      for (const [k, f2] of Object.entries(c2.tracos || {})) w *= 1 + f2 * (lim(num(t2[k], 0.5)) - 0.5) * 2;
       out[id] = r3(Math.max(0.05, w));
     }
     return out;
@@ -8610,7 +8610,7 @@ N11.extincao 0.5: sumir desaparecer
     if (!FAMILIAS3.includes(o.familia)) e.push(`${o.id}: família desconhecida ${o.familia}`);
     if (!["primitivo", "composto", "parametrizado", "especializado"].includes(o.categoria)) e.push(`${o.id}: categoria ${o.categoria}`);
     for (const c2 of o.pre || []) if (!CONDICOES.has(c2.tipo)) e.push(`${o.id}: condição ${c2.tipo}`);
-    for (const f of [...o.efe || [], ...o.falha || []]) if (!EFEITOS.has(f.tipo)) e.push(`${o.id}: efeito ${f.tipo}`);
+    for (const f2 of [...o.efe || [], ...o.falha || []]) if (!EFEITOS.has(f2.tipo)) e.push(`${o.id}: efeito ${f2.tipo}`);
     const usados = JSON.stringify([o.pre, o.efe, o.falha]).match(/"\$(\w+)"/g)?.map((x) => x.slice(2, -1)) || [];
     for (const u2 of new Set(usados)) if (!o.papeis[u2]) e.push(`${o.id}: papel ${u2} usado e não declarado`);
     if (!(o.probabilidade >= 0 && o.probabilidade <= 1) || !(o.risco >= 0 && o.risco <= 1)) e.push(`${o.id}: risco/probabilidade fora de [0,1]`);
@@ -8747,7 +8747,7 @@ N11.extincao 0.5: sumir desaparecer
       if (!modo || modo === "o") return sn(x, "o");
       if (["um", "de", "em", "a", "por", "nu", "seu"].includes(modo)) return sn(x, modo);
       return modo + " " + sn(x, "o");
-    }).replace(/~(?:(\w+):)?([^|~]*)\|([^~]*)~/g, (_, slot, sg, pl) => (slot ? valores[slot] : Object.values(valores)[0])?.p ? pl : sg).replace(/\^(\w+):([^|^]*)\|([^^]*)\^/g, (_, slot, m, f) => valores[slot]?.g === "f" ? f : m).replace(/(^|\s)(por|de|em) (o|a|os|as)(?=\s)/g, (_, e, p, art) => e + CONTR[p][art]).replace(/\s+/g, " ").trim();
+    }).replace(/~(?:(\w+):)?([^|~]*)\|([^~]*)~/g, (_, slot, sg, pl) => (slot ? valores[slot] : Object.values(valores)[0])?.p ? pl : sg).replace(/\^(\w+):([^|^]*)\|([^^]*)\^/g, (_, slot, m, f2) => valores[slot]?.g === "f" ? f2 : m).replace(/(^|\s)(por|de|em) (o|a|os|as)(?=\s)/g, (_, e, p, art) => e + CONTR[p][art]).replace(/\s+/g, " ").trim();
   }
   var CONTR = { por: { o: "pelo", a: "pela", os: "pelos", as: "pelas" }, de: { o: "do", a: "da", os: "dos", as: "das" }, em: { o: "no", a: "na", os: "nos", as: "nas" } };
   function criarCatalogo(nome, esquemas, { listas = VOCAB, extras = [] } = {}) {
@@ -8759,7 +8759,7 @@ N11.extincao 0.5: sumir desaparecer
         return l;
       });
       let n = 1;
-      for (const f of fontes) n *= f.length;
+      for (const f2 of fontes) n *= f2.length;
       for (const x of extras) n *= x.valores.length;
       return { ...e, slots, fontes, n };
     });
@@ -8787,12 +8787,12 @@ N11.extincao 0.5: sumir desaparecer
       const valores = {};
       const usados = /* @__PURE__ */ new Set();
       e.slots.forEach((s, k) => {
-        const f = e.fontes[k];
-        let j = r % f.length;
-        r = Math.floor(r / f.length);
-        let v2 = f[j];
+        const f2 = e.fontes[k];
+        let j = r % f2.length;
+        r = Math.floor(r / f2.length);
+        let v2 = f2[j];
         let guard = 0;
-        while (usados.has(v2.w) && guard++ < f.length) v2 = f[++j % f.length];
+        while (usados.has(v2.w) && guard++ < f2.length) v2 = f2[++j % f2.length];
         usados.add(v2.w);
         valores[s] = v2;
       });
@@ -8964,8 +8964,8 @@ N11.extincao 0.5: sumir desaparecer
     const fichas = Object.fromEntries((pacote?.personagens || []).map((x) => [x.id, x]));
     const declarou = !!pacote?.perfis;
     for (const [id, p] of Object.entries(P5 || {})) {
-      const f = doPacote[id] || fichas[id]?.perfil || p.perfil || (declarou ? null : gerarPerfil({ ...fichas[id], ...p, papel: p.papel || fichas[id]?.papel }));
-      if (f) out[id] = f;
+      const f2 = doPacote[id] || fichas[id]?.perfil || p.perfil || (declarou ? null : gerarPerfil({ ...fichas[id], ...p, papel: p.papel || fichas[id]?.papel }));
+      if (f2) out[id] = f2;
     }
     return out;
   }
@@ -9033,9 +9033,9 @@ N11.extincao 0.5: sumir desaparecer
     };
     function pesoDe(g) {
       const s = serDe(g);
-      const base = s ? importancia(g.dono || "G", s.desejos) : 0.5;
+      const base2 = s ? importancia(g.dono || "G", s.desejos) : 0.5;
       const altura = { curto: 0.6, medio: 0.8, longo: 1 }[g.escala] || 0.6;
-      return +(base * 0.6 + altura * 0.4).toFixed(2);
+      return +(base2 * 0.6 + altura * 0.4).toFixed(2);
     }
     function dilema(abertos) {
       const porSer = /* @__PURE__ */ new Map();
@@ -9061,9 +9061,9 @@ N11.extincao 0.5: sumir desaparecer
     function escolhaPelaCrenca(id, S) {
       const p = perfil(id);
       if (!p) return null;
-      const f = crenca[id];
-      if (f >= 6) return esc([`${S} recusou a ajuda antes mesmo de pensar: ${p.mentira}, e ele vivia por isso.`, `Era mais fácil fazer sozinho. Sempre tinha sido — ${p.mentira}.`, `${S} quase pediu ajuda; a velha certeza de que ${p.mentira} falou mais alto.`], "crencaF");
-      if (f >= 3) return esc([`${S} hesitou antes de aceitar a ajuda; a velha certeza de que ${p.mentira} já não soava tão firme.`, `Pela primeira vez, ${S} considerou que talvez estivesse errado sobre isso de que ${p.mentira}.`], "crencaM");
+      const f2 = crenca[id];
+      if (f2 >= 6) return esc([`${S} recusou a ajuda antes mesmo de pensar: ${p.mentira}, e ele vivia por isso.`, `Era mais fácil fazer sozinho. Sempre tinha sido — ${p.mentira}.`, `${S} quase pediu ajuda; a velha certeza de que ${p.mentira} falou mais alto.`], "crencaF");
+      if (f2 >= 3) return esc([`${S} hesitou antes de aceitar a ajuda; a velha certeza de que ${p.mentira} já não soava tão firme.`, `Pela primeira vez, ${S} considerou que talvez estivesse errado sobre isso de que ${p.mentira}.`], "crencaM");
       return esc([`${S} aceitou a ajuda sem pensar duas vezes, e só depois percebeu o quanto isso era novo.`, `Já não lembrava direito por que tinha achado, um dia, que ${p.mentira}.`], "crencaB");
     }
     function revelacao(id, S) {
@@ -9678,57 +9678,57 @@ N11.extincao 0.5: sumir desaparecer
   });
   var fala = (acao) => String(acao).replace(/_/g, " ").replace(/ G$/, " o protagonista");
   var topo = (o = {}) => Object.entries(o).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))[0] || [null, 0];
-  var maior = (rel2 = {}, f) => {
+  var maior = (rel2 = {}, f2) => {
     let m = [null, 0];
     for (const [b, r] of Object.entries(rel2).sort((x, y) => x[0].localeCompare(y[0]))) {
-      const v2 = f(r);
+      const v2 = f2(r);
       if (v2 > m[1]) m = [b, v2];
     }
     return m;
   };
-  function validarFonte(f) {
+  function validarFonte(f2) {
     const e = [];
-    if (!f || typeof f !== "object") return ["deve ser um objeto"];
-    if (!Array.isArray(f.gatilhos) || !f.gatilhos.length) e.push('falta "gatilhos" (lista de sinais)');
-    else for (const g of f.gatilhos) if (!SINAIS[g]) e.push(`gatilho desconhecido "${g}"`);
-    if (f.intensidade != null && !(f.intensidade > 0 && f.intensidade <= 1)) e.push('"intensidade" deve estar entre 0 e 1');
-    if (f.decaimento != null && !(f.decaimento >= 0 && f.decaimento <= 1)) e.push('"decaimento" deve estar entre 0 e 1');
+    if (!f2 || typeof f2 !== "object") return ["deve ser um objeto"];
+    if (!Array.isArray(f2.gatilhos) || !f2.gatilhos.length) e.push('falta "gatilhos" (lista de sinais)');
+    else for (const g of f2.gatilhos) if (!SINAIS[g]) e.push(`gatilho desconhecido "${g}"`);
+    if (f2.intensidade != null && !(f2.intensidade > 0 && f2.intensidade <= 1)) e.push('"intensidade" deve estar entre 0 e 1');
+    if (f2.decaimento != null && !(f2.decaimento >= 0 && f2.decaimento <= 1)) e.push('"decaimento" deve estar entre 0 e 1');
     return e;
   }
-  function intensidadeBase(f, tracos = {}) {
+  function intensidadeBase(f2, tracos = {}) {
     const fin = (x, d2) => typeof x === "number" && Number.isFinite(x) ? x : d2;
-    let v2 = fin(f.intensidade, 0);
-    for (const [k, w] of Object.entries(f.tracos || {})) v2 *= 1 + fin(w, 0) * (Math.max(0, Math.min(1, fin(tracos[k], 0.5))) - 0.5) * 2;
+    let v2 = fin(f2.intensidade, 0);
+    for (const [k, w] of Object.entries(f2.tracos || {})) v2 *= 1 + fin(w, 0) * (Math.max(0, Math.min(1, fin(tracos[k], 0.5))) - 0.5) * 2;
     return lim2(v2);
   }
   function criarFontesAgente(fontes = FONTES, E2 = { at: {}, n: 0 }) {
     const at = E2.at;
     return {
       atualizar(c2, cap3) {
-        for (const [id, f] of Object.entries(fontes)) {
+        for (const [id, f2] of Object.entries(fontes)) {
           let melhor = [0, null];
-          const base = intensidadeBase(f, c2.tracos);
-          const pg = f.porCategoria ? {} : null;
-          for (const g of f.gatilhos) {
+          const base2 = intensidadeBase(f2, c2.tracos);
+          const pg = f2.porCategoria ? {} : null;
+          for (const g of f2.gatilhos) {
             const [v2, txt] = SINAIS[g](c2);
             if (v2 > melhor[0]) melhor = [v2, txt];
-            if (pg && v2 > 0.05) pg[g] = [r32(Math.min(1, base * v2)), txt];
+            if (pg && v2 > 0.05) pg[g] = [r32(Math.min(1, base2 * v2)), txt];
           }
-          const alvo = r32(Math.min(1, base * melhor[0]));
+          const alvo = r32(Math.min(1, base2 * melhor[0]));
           const x = at[id];
           if (alvo > 0.05 && (!x || alvo >= x.i)) {
             if (!x || x.i < 0.05) E2.n++;
             at[id] = { i: alvo, gatilho: melhor[1], desde: x && x.i >= 0.05 ? x.desde : cap3, ultimo: cap3, ...pg ? { pg } : {} };
           } else if (x) {
-            x.i = r32(x.i * (1 - f.decaimento));
-            if (x.pg) for (const g of Object.keys(x.pg)) x.pg[g][0] = r32(x.pg[g][0] * (1 - f.decaimento));
+            x.i = r32(x.i * (1 - f2.decaimento));
+            if (x.pg) for (const g of Object.keys(x.pg)) x.pg[g][0] = r32(x.pg[g][0] * (1 - f2.decaimento));
             if (x.i < 0.02) delete at[id];
           }
         }
       },
       satisfazer(categoria, cap3) {
         const apagadas = [];
-        for (const [id, f] of Object.entries(fontes)) if (at[id] && f.satisfazem.includes(categoria)) {
+        for (const [id, f2] of Object.entries(fontes)) if (at[id] && f2.satisfazem.includes(categoria)) {
           at[id].i = r32(at[id].i * 0.4);
           if (at[id].pg) for (const g of Object.keys(at[id].pg)) at[id].pg[g][0] = r32(at[id].pg[g][0] * 0.4);
           at[id].satisfeita = cap3;
@@ -9740,19 +9740,19 @@ N11.extincao 0.5: sumir desaparecer
         let m = null;
         for (const [id, x] of Object.entries(at)) {
           if (excluir.includes(id)) continue;
-          const f = fontes[id];
+          const f2 = fontes[id];
           let i = x.i;
           let gat = x.gatilho;
-          if (f.porCategoria) {
-            const g = f.porCategoria[categoria];
+          if (f2.porCategoria) {
+            const g = f2.porCategoria[categoria];
             const sub2 = g && x.pg?.[g];
             if (sub2) {
               i = sub2[0];
               gat = sub2[1];
             } else i *= 0.25;
           }
-          const v2 = i * (f.categorias.includes(categoria) || meta && f.movesMetas ? 1 : 0.25);
-          if (!m || v2 > m.v || v2 === m.v && id < m.fonte) m = { fonte: id, v: v2, gatilho: gat, intensidade: i, deliberada: f.deliberada };
+          const v2 = i * (f2.categorias.includes(categoria) || meta && f2.movesMetas ? 1 : 0.25);
+          if (!m || v2 > m.v || v2 === m.v && id < m.fonte) m = { fonte: id, v: v2, gatilho: gat, intensidade: i, deliberada: f2.deliberada };
         }
         return m && m.v > 0 ? { fonte: m.fonte, nome: fontes[m.fonte].nome, gatilho: m.gatilho, intensidade: m.intensidade, deliberada: m.deliberada } : { fonte: "impulso", nome: fontes.impulso?.nome || "impulso", gatilho: "sem motivo maior: agiu no impulso", intensidade: 0, deliberada: false };
       },
@@ -9762,8 +9762,8 @@ N11.extincao 0.5: sumir desaparecer
       /** A ativação de uma fonte: { fonte, nome, intensidade, gatilho, deliberada } ou null. */
       ler(id) {
         const x = at[id];
-        const f = fontes[id];
-        return x && f ? { fonte: id, nome: f.nome, intensidade: x.i, gatilho: x.gatilho, deliberada: f.deliberada } : null;
+        const f2 = fontes[id];
+        return x && f2 ? { fonte: id, nome: f2.nome, intensidade: x.i, gatilho: x.gatilho, deliberada: f2.deliberada } : null;
       },
       ativacoes: () => E2.n,
       estado: () => E2
@@ -9797,36 +9797,36 @@ N11.extincao 0.5: sumir desaparecer
   var clamp = (x, a = -1, b = 1) => Math.max(a, Math.min(b, x));
   function criarPsique(perfil = {}, { nome = "personagem" } = {}) {
     var _a, _b, _c;
-    const base = {}, desvio = {}, ultimo = {};
+    const base2 = {}, desvio = {}, ultimo = {};
     const registro = [];
     for (const c2 of Object.keys(CAMADAS_PSIQUE)) {
-      base[c2] = { ...perfil.base?.[c2] || {} };
+      base2[c2] = { ...perfil.base?.[c2] || {} };
       desvio[c2] = {};
       ultimo[c2] = {};
     }
-    Object.assign(base.personalidade, Object.fromEntries(TRACOS_PSIQUE.map((t2) => [t2, perfil.tracos?.[t2] ?? 0.5])));
-    Object.assign(base.valores, perfil.valores || {});
-    Object.assign(base.temperamento, { reatividade: 0.5, energia: 0.5, ...perfil.temperamento || {} });
-    Object.assign(base.vieses, Object.fromEntries(VIESES.map((v2) => [v2, perfil.vieses?.[v2] ?? 0.3])));
-    (_a = base.autocontrole).reserva ?? (_a.reserva = 1);
-    (_b = base.estadoPsicologico).estresse ?? (_b.estresse = 0);
-    (_c = base.humor).valencia ?? (_c.valencia = 0);
+    Object.assign(base2.personalidade, Object.fromEntries(TRACOS_PSIQUE.map((t2) => [t2, perfil.tracos?.[t2] ?? 0.5])));
+    Object.assign(base2.valores, perfil.valores || {});
+    Object.assign(base2.temperamento, { reatividade: 0.5, energia: 0.5, ...perfil.temperamento || {} });
+    Object.assign(base2.vieses, Object.fromEntries(VIESES.map((v2) => [v2, perfil.vieses?.[v2] ?? 0.3])));
+    (_a = base2.autocontrole).reserva ?? (_a.reserva = 1);
+    (_b = base2.estadoPsicologico).estresse ?? (_b.estresse = 0);
+    (_c = base2.humor).valencia ?? (_c.valencia = 0);
     function ler(camada, chave2, cap3) {
       const C2 = CAMADAS_PSIQUE[camada];
-      const b = base[camada][chave2] ?? 0;
+      const b = base2[camada][chave2] ?? 0;
       const d2 = desvio[camada][chave2] ?? 0;
       if (!d2) return +b.toFixed(4);
       const t2 = Math.max(0, cap3 - (ultimo[camada][chave2] ?? cap3));
-      const f = C2.meiaVida === Infinity ? 1 : 0.5 ** (t2 / C2.meiaVida);
-      return +(b + d2 * f).toFixed(4);
+      const f2 = C2.meiaVida === Infinity ? 1 : 0.5 ** (t2 / C2.meiaVida);
+      return +(b + d2 * f2).toFixed(4);
     }
     function estimular(camada, chave2, delta, cap3, motivo = null) {
       const C2 = CAMADAS_PSIQUE[camada];
       if (!C2) throw new Error(`camada desconhecida: ${camada}`);
-      const atual = ler(camada, chave2, cap3) - (base[camada][chave2] ?? 0);
+      const atual = ler(camada, chave2, cap3) - (base2[camada][chave2] ?? 0);
       const novo = atual + delta * C2.taxa;
       if (C2.meiaVida === Infinity) {
-        base[camada][chave2] = +clamp((base[camada][chave2] ?? 0) + delta * C2.taxa, -1, 1.5).toFixed(4);
+        base2[camada][chave2] = +clamp((base2[camada][chave2] ?? 0) + delta * C2.taxa, -1, 1.5).toFixed(4);
         desvio[camada][chave2] = 0;
       } else {
         desvio[camada][chave2] = +novo.toFixed(4);
@@ -9847,7 +9847,7 @@ N11.extincao 0.5: sumir desaparecer
       estimular("memoriaEmocional", motivo || emocao, intensidade * val, cap3, motivo);
     }
     const traco = (t2, cap3) => ler("personalidade", t2, cap3);
-    const estado2 = (cap3) => Object.fromEntries(Object.keys(CAMADAS_PSIQUE).map((c2) => [c2, Object.fromEntries([.../* @__PURE__ */ new Set([...Object.keys(base[c2]), ...Object.keys(desvio[c2])])].map((k) => [k, ler(c2, k, cap3)]))]));
+    const estado2 = (cap3) => Object.fromEntries(Object.keys(CAMADAS_PSIQUE).map((c2) => [c2, Object.fromEntries([.../* @__PURE__ */ new Set([...Object.keys(base2[c2]), ...Object.keys(desvio[c2])])].map((k) => [k, ler(c2, k, cap3)]))]));
     return { nome, ler, estimular, sentir, traco, estado: estado2, get registro() {
       return registro;
     } };
@@ -9857,9 +9857,9 @@ N11.extincao 0.5: sumir desaparecer
     if (!t2) return { ok: true, motivo: "a ação não contraria traço" };
     const forca = Math.abs(psi.traco(t2, cap3) - 0.5) * 2;
     if (forca < 0.4) return { ok: true, motivo: `${t2} é um traço fraco nesta pessoa (${forca.toFixed(2)}): agir contra não é sair do personagem` };
-    const f = contexto.fonte;
-    const fi = f && f.intensidade > 0 ? f.intensidade : 0;
-    const fonteExp = f && fi ? [[f.deliberada === false ? `${f.nome || f.fonte} (${f.gatilho || "sem gatilho"})` : `motivação: ${f.nome || f.fonte} (${f.gatilho || "sem gatilho"})`, f.deliberada === false ? Math.min(1, fi * (1.15 - psi.ler("autocontrole", "reserva", cap3) * 0.3)) : fi * 0.9]] : [];
+    const f2 = contexto.fonte;
+    const fi = f2 && f2.intensidade > 0 ? f2.intensidade : 0;
+    const fonteExp = f2 && fi ? [[f2.deliberada === false ? `${f2.nome || f2.fonte} (${f2.gatilho || "sem gatilho"})` : `motivação: ${f2.nome || f2.fonte} (${f2.gatilho || "sem gatilho"})`, f2.deliberada === false ? Math.min(1, fi * (1.15 - psi.ler("autocontrole", "reserva", cap3) * 0.3)) : fi * 0.9]] : [];
     const explicacao = [...fonteExp, ["motivação", contexto.motivacao || 0], ["emoção do momento", (contexto.emocao || 0) * (1 - psi.ler("autocontrole", "reserva", cap3) * 0.5)], ["pressão social", (contexto.pressao || 0) * psi.traco("sociabilidade", cap3)]].sort((a, b) => b[1] - a[1]);
     const peso = explicacao[0][1] + explicacao.slice(1).reduce((s, x) => s + x[1] * 0.3, 0);
     if (peso >= forca * 0.8) return { ok: true, motivo: `contraria ${t2} (${forca.toFixed(2)}), explicado por ${explicacao[0][0]} (${explicacao[0][1].toFixed(2)})` };
@@ -9953,8 +9953,8 @@ N11.extincao 0.5: sumir desaparecer
     const fin = (x, d2) => typeof x === "number" && Number.isFinite(x) ? x : d2;
     const e = estimativa || { s: 0, f: 0 };
     const p0 = Math.max(0, Math.min(1, fin(prior, 0.5)));
-    const s = Math.max(0, fin(e.s, 0)), f = Math.max(0, fin(e.f, 0));
-    return Math.max(0, Math.min(0.97, (p0 * 2 + s) / (2 + s + f) + 0.04 * Math.min(4, Math.max(0, fin(pratica, 0)))));
+    const s = Math.max(0, fin(e.s, 0)), f2 = Math.max(0, fin(e.f, 0));
+    return Math.max(0, Math.min(0.97, (p0 * 2 + s) / (2 + s + f2) + 0.04 * Math.min(4, Math.max(0, fin(pratica, 0)))));
   }
   function personalidadeDe(p, perfil = p?.perfil ?? null) {
     const t2 = Object.fromEntries(TRACOS.map((k) => [k, 0.5]));
@@ -9990,11 +9990,11 @@ N11.extincao 0.5: sumir desaparecer
   var FORMAL_BASE = { formal: 0.9, severo: 0.7, frio: 0.55, calmo: 0.6, seco: 0.45, debochado: 0.15 };
   function perfilVoz(p, tr = personalidadeDe(p)) {
     const irono = (p.tracos || []).some((x) => /irônic|debochad/.test(x));
-    const base = FORMAL_BASE[p.voz] ?? 0.5;
+    const base2 = FORMAL_BASE[p.voz] ?? 0.5;
     const tipo = irono && p.voz !== "debochado" ? "ironica" : p.voz || "seco";
     const exprs = (EXPRESSOES3[tipo] || EXPRESSOES3.seco).slice(0, 3);
     return {
-      formalidade: +Math.max(0, Math.min(1, base + 0.15 * (tr.disciplina - 0.5) - 0.1 * (tr.impulsividade - 0.5))).toFixed(2),
+      formalidade: +Math.max(0, Math.min(1, base2 + 0.15 * (tr.disciplina - 0.5) - 0.1 * (tr.impulsividade - 0.5))).toFixed(2),
       extensao: +(0.3 + 0.5 * tr.sociabilidade + 0.2 * tr.inteligencia).toFixed(2),
       complexidade: +tr.inteligencia.toFixed(2),
       objetividade: +(1 - 0.5 * tr.sociabilidade).toFixed(2),
@@ -10098,9 +10098,9 @@ N11.extincao 0.5: sumir desaparecer
     if (pil.plano !== void 0 || misterios.length) v1.cronologia = { ...v1.cronologia || {}, ...pil.plano !== void 0 ? { plano: pil.plano } : {}, ...misterios.length ? { misterio: misterios[0] } : {} };
     const comCena = marcos.filter((m) => m.cenaDoPlano);
     if (comCena.length) v1["eventos-canonicos"] = comCena.map((m) => ({ id: m.id, descricao: m.descricao, cap: m.janela?.cap, cena: m.cenaDoPlano, ...m.politica === "obrigatorio" ? { obrigatorio: true } : {} }));
-    const lista5 = Array.isArray(fontes) ? fontes : Object.entries(fontes || {}).map(([id, f]) => ({ id, ...f }));
-    const deSinais = lista5.filter((f) => Array.isArray(f?.gatilhos));
-    if (deSinais.length) v1.fontes = Array.isArray(fontes) ? Object.fromEntries(deSinais.map((f) => [f.id, f])) : fontes;
+    const lista5 = Array.isArray(fontes) ? fontes : Object.entries(fontes || {}).map(([id, f2]) => ({ id, ...f2 }));
+    const deSinais = lista5.filter((f2) => Array.isArray(f2?.gatilhos));
+    if (deSinais.length) v1.fontes = Array.isArray(fontes) ? Object.fromEntries(deSinais.map((f2) => [f2.id, f2])) : fontes;
     return v1;
   }
 
@@ -10278,7 +10278,7 @@ N11.extincao 0.5: sumir desaparecer
       const tr = { ...neutroTracos(), [dim.id]: x };
       const ps = criarPsique({ tracos: { [dim.id]: x } });
       return {
-        decisao: [pesosDoAgente({ tracos: tr }), Object.fromEntries(Object.entries(FONTES).map(([k, f]) => [k, intensidadeBase(f, tr)])), fontesDe(ctxFontes({ tracos: tr, necessidades: { fisica: 0.6, material: 0.6, social: 0.6, intelectual: 0.6 }, abalo: 1, rel: { Y: { medo: 5, afeto: 5, ressentimento: 5, lealdade: 5 } }, padroes: { tradicao: 8 } }))],
+        decisao: [pesosDoAgente({ tracos: tr }), Object.fromEntries(Object.entries(FONTES).map(([k, f2]) => [k, intensidadeBase(f2, tr)])), fontesDe(ctxFontes({ tracos: tr, necessidades: { fisica: 0.6, material: 0.6, social: 0.6, intelectual: 0.6 }, abalo: 1, rel: { Y: { medo: 5, afeto: 5, ressentimento: 5, lealdade: 5 } }, padroes: { tradicao: 8 } }))],
         fala: perfilVoz({ nome: "x", papel: "aliado", tracos: [] }, tr),
         emocao: criticoPsicologico(ps, { contra: { traco: dim.id } }, { motivacao: 0.4 }).ok
       };
@@ -10339,15 +10339,15 @@ N11.extincao 0.5: sumir desaparecer
     }
     if (p.perfis != null) {
       if (typeof p.perfis !== "object" || Array.isArray(p.perfis)) err("perfis.json", "-", "deve ser um objeto { id: perfil }");
-      else for (const [id, f] of Object.entries(p.perfis)) {
-        if (!f || typeof f.desejos !== "object" || Array.isArray(f.desejos)) err("perfis.json", id, 'falta "desejos" (objeto desejo → 0–10)');
-        if (!f?.ser || typeof f.ser !== "object" || !Object.keys(f.ser).length) err("perfis.json", id, 'falta "ser" (ao menos uma identidade)');
-        if (f?.arco != null && !["positivo", "negativo", "plano"].includes(f.arco)) err("perfis.json", id + ".arco", "deve ser positivo, negativo ou plano");
+      else for (const [id, f2] of Object.entries(p.perfis)) {
+        if (!f2 || typeof f2.desejos !== "object" || Array.isArray(f2.desejos)) err("perfis.json", id, 'falta "desejos" (objeto desejo → 0–10)');
+        if (!f2?.ser || typeof f2.ser !== "object" || !Object.keys(f2.ser).length) err("perfis.json", id, 'falta "ser" (ao menos uma identidade)');
+        if (f2?.arco != null && !["positivo", "negativo", "plano"].includes(f2.arco)) err("perfis.json", id + ".arco", "deve ser positivo, negativo ou plano");
       }
     }
     if (p.fontes != null) {
       if (typeof p.fontes !== "object" || Array.isArray(p.fontes)) err("fontes.json", "-", "deve ser um objeto { id: fonte }");
-      else for (const [id, f] of Object.entries(p.fontes)) for (const m2 of validarFonte(f)) err("fontes.json", id, m2);
+      else for (const [id, f2] of Object.entries(p.fontes)) for (const m2 of validarFonte(f2)) err("fontes.json", id, m2);
     }
     if (p.criterios != null) {
       if (typeof p.criterios !== "object" || Array.isArray(p.criterios)) err("criterios.json", "-", "deve ser um objeto { id: critério }");
@@ -10562,15 +10562,15 @@ N11.extincao 0.5: sumir desaparecer
     const melhores = vistos.sort((a, b) => b.novidade - a.novidade).slice(0, n).map((s) => ({ ...s, lugar: (U.lugares || []).find((l) => l.amb.includes(s.amb))?.nome, resumo: resumir(s, P5) }));
     return { situacoes: melhores, invalidas, tentativas: Math.min(tentativas, invalidas + vistos.length) };
   }
-  function analogia(base, { P: P5, U, historico = [], rnd = Math.random } = {}) {
+  function analogia(base2, { P: P5, U, historico = [], rnd = Math.random } = {}) {
     const papel = (id) => P5[id]?.papel;
     const cands = (id, fora) => Object.keys(P5).filter((k) => k !== id && !fora.includes(k) && papel(k) === papel(id) && P5[k].vivo !== false);
     const pick2 = (xs) => xs[Math.floor(rnd() * xs.length)];
     for (let t2 = 0; t2 < 20; t2++) {
-      const ag = cands(base.agente, []).length && rnd() < 0.5 ? pick2(cands(base.agente, [])) : base.agente;
-      const al = base.alvo ? cands(base.alvo, [ag]).length ? pick2(cands(base.alvo, [ag])) : base.alvo : null;
-      if (ag === base.agente && al === base.alvo) continue;
-      const s = { ...base, agente: ag, alvo: al, origem: "analogia", base: resumir(base, P5) };
+      const ag = cands(base2.agente, []).length && rnd() < 0.5 ? pick2(cands(base2.agente, [])) : base2.agente;
+      const al = base2.alvo ? cands(base2.alvo, [ag]).length ? pick2(cands(base2.alvo, [ag])) : base2.alvo : null;
+      if (ag === base2.agente && al === base2.alvo) continue;
+      const s = { ...base2, agente: ag, alvo: al, origem: "analogia", base: resumir(base2, P5) };
       if (!validarSituacao(s, { P: P5, U, historico }).length) return { ...s, novidade: novidade(s, historico, { P: P5, U }), resumo: resumir(s, P5) };
     }
     return null;
@@ -10609,8 +10609,8 @@ N11.extincao 0.5: sumir desaparecer
   // engine/src/enredo-generico.js
   var PESO_FUNCAO = Object.freeze({ estabelecer: 0.9, apresentar: 0.9, desenvolver: 1, investigar: 1, complicar: 1.2, descobrir: 1.15, revelar: 1.3, confrontar: 1.4, descansar: 0.6, recuperar: 0.7, preparar: 0.85, reorientar: 0.85, contextualizar: 0.7, resolver: 1.35, transformar: 1.2 });
   var ABR = ["", "Naquela hora, ", "Sem pensar duas vezes, ", "Depois de um longo silêncio, ", "Ainda com a voz presa, ", "Quase sem querer, ", "De repente, ", "Por fim, "];
-  var comp = (nucleos) => (...a) => ABR.flatMap((ab) => nucleos.map((f) => {
-    const t2 = f(...a);
+  var comp = (nucleos) => (...a) => ABR.flatMap((ab) => nucleos.map((f2) => {
+    const t2 = f2(...a);
     return ab + t2;
   })).map((t2) => t2.replace(/^([a-zà-ú])/u, (m) => m.toUpperCase()));
   var DEV = {
@@ -10795,7 +10795,7 @@ N11.extincao 0.5: sumir desaparecer
 
   // engine/src/arcos-narrativos.js
   var FASES_ARCO = ["estabelecimento", "incidente", "comprometimento", "desenvolvimento", "complicacao", "escalada", "crise", "climax", "consequencia", "resolucao", "novoEquilibrio"];
-  var IFASE = Object.fromEntries(FASES_ARCO.map((f, i) => [f, i]));
+  var IFASE = Object.fromEntries(FASES_ARCO.map((f2, i) => [f2, i]));
 
   // engine/src/cadeia-narrativa.js
   var ETAPAS = Object.freeze(["gatilho", "percepcao", "avaliacao", "motivo", "objetivo", "conflito", "plano", "acao", "desfecho", "resultado", "consequencias", "reacao"]);
@@ -10940,7 +10940,7 @@ estudar de perto||peq fixo
 
   // engine/src/leitorseres.js
   var ADJS = /* @__PURE__ */ new Set();
-  for (const a of ADJETIVOS) for (const f of [a.m, a.f, a.m + "s", a.f + "s"]) ADJS.add(f.split(" ")[0]);
+  for (const a of ADJETIVOS) for (const f2 of [a.m, a.f, a.m + "s", a.f + "s"]) ADJS.add(f2.split(" ")[0]);
 
   // engine/src/combinacoes.js
   var FUNC = {};
@@ -11153,7 +11153,7 @@ estudar de perto||peq fixo
     { frame: "testemunhar", compoe: [["ver", { estimulo: "mensagem" }], ["dizer", {}]], verbos: ["testemunhar", "atestar"], construcoes: ["agente + verbo + mensagem + a + destinatario"] }
   ];
   var LIB = /* @__PURE__ */ new Map();
-  for (const [nome, f] of Object.entries(ABSTRATOS)) LIB.set(nome, { frame: nome, abstrato: true, verbos: [], ...f });
+  for (const [nome, f2] of Object.entries(ABSTRATOS)) LIB.set(nome, { frame: nome, abstrato: true, verbos: [], ...f2 });
   for (const [nome, pai, verbos, efeito, ajuste = {}] of CONCRETOS) LIB.set(nome, { frame: nome, pai, verbos: verbos.split("|"), ...efeito ? { efeitoSemantico: efeito } : {}, ...ajuste.papeis ? { papeis: ajuste.papeis } : {}, ...ajuste.construcoes ? { construcoes: ajuste.construcoes } : {} });
   for (const c2 of COMPOSTOS) LIB.set(c2.frame, { ...c2 });
 
@@ -11362,14 +11362,14 @@ estudar de perto||peq fixo
   var ACAO_DA_CONSEQ = { "uma pista nova": "investigar", "uma dívida com alguém": "negociar", "um ferimento": "cuidar", "uma aliança frágil": "negociar", "um segredo exposto": "esconder", "uma suspeita a mais": "investigar", "um inimigo que lembra": "proteger", "uma promessa feita": "proteger" };
   var INVERSO = { investigar: "esconder", esconder: "investigar", perceber: "esconder", proteger: "atravessar", atravessar: "proteger", cuidar: "proteger", negociar: "negociar", treinar: "treinar" };
   var OPOSTO = { protagonista: ["antagonista", "rival"], antagonista: ["protagonista", "aliado"], aliado: ["antagonista", "rival"], rival: ["protagonista", "aliado"], mentor: ["antagonista"] };
-  function aceitar(s, base, operador2, ctx) {
+  function aceitar(s, base2, operador2, ctx) {
     const { P: P5 = {}, U = {}, historico = [] } = ctx;
-    const h2 = [...historico, base];
+    const h2 = [...historico, base2];
     const prob = validarSituacao(s, { P: P5, U, historico: h2 });
     if (prob.length) return null;
     const nov = novidade(s, h2, { P: P5, U });
     if (!(nov > 0)) return null;
-    return { ...s, operador: operador2, base: resumir(base, P5), novidade: nov, resumo: resumir(s, P5) };
+    return { ...s, operador: operador2, base: resumir(base2, P5), novidade: nov, resumo: resumir(s, P5) };
   }
   var limpar = (s) => {
     if (!s) return null;
@@ -11386,9 +11386,9 @@ estudar de perto||peq fixo
     return a;
   };
   var vivos = (P5) => Object.keys(P5).filter((k) => P5[k].vivo !== false);
-  function primeiro(cands, base, op2, ctx) {
+  function primeiro(cands, base2, op2, ctx) {
     for (const s of cands) {
-      const r = aceitar(s, base, op2, ctx);
+      const r = aceitar(s, base2, op2, ctx);
       if (r) return r;
     }
     return null;
@@ -12799,6 +12799,2337 @@ estudar de perto||peq fixo
     { personagens: [{ nome: "Kai", genero: "m", papel: "protagonista" }, { nome: "Toji", genero: "m", papel: "antagonista" }, { nome: "Ren", genero: "m", papel: "aliado" }, { nome: "Gen", genero: "m", papel: "mentor" }], lugares: ["templo", "montanha"], objeto: "amuleto" }
   ]);
 
+  // engine/src/procedural/catalogo.js
+  var FAMILIAS_PROCEDURAIS = Object.freeze({
+    1: "estrutura",
+    2: "mundo",
+    3: "personagem",
+    4: "objetivo",
+    5: "acao",
+    6: "desfecho",
+    7: "interior",
+    8: "relacoes",
+    9: "informacao",
+    10: "antagonismo",
+    11: "viradas",
+    12: "ritmo",
+    13: "cotidiano",
+    14: "fanfic",
+    15: "tema"
+  });
+  var EMOCOES_PROCEDURAIS = Object.freeze(["medo", "raiva", "alivio", "culpa", "esperanca", "tristeza", "determinacao", "vergonha", "desconfianca", "alegria", "ternura", "curiosidade", "neutra"]);
+  var FIOS = Object.freeze({
+    pista: { pagam: ["deducao"], obrigatorio: true },
+    pistaFalsa: { pagam: ["reviravolta", "esclarecimento", "deducao"], obrigatorio: false },
+    pressagio: { pagam: ["revelacao", "reviravolta", "horrorRevelado", "descoberta"], obrigatorio: false },
+    segredo: { pagam: ["revelacao", "confissaoDeCulpa", "identidadeRevelada", "confiancaQuebrada"], obrigatorio: true },
+    malentendido: { pagam: ["esclarecimento"], obrigatorio: true },
+    divida: { pagam: ["protecao", "resgate", "sacrificioPorOutro"], obrigatorio: false },
+    romance: { pagam: ["confissao"], obrigatorio: true },
+    resposta: { pagam: ["compromisso", "rejeicao"], obrigatorio: true },
+    ameaca: { pagam: ["climax"], obrigatorio: false },
+    promessa: { pagam: ["licao", "motivoRenovado", "climax"], obrigatorio: false },
+    futuro: { pagam: ["eventoAlterado", "conserto", "cenaCanonica"], obrigatorio: true },
+    canone: { pagam: ["pontoDeDivergencia"], obrigatorio: true },
+    captura: { pagam: ["resgate", "fuga"], obrigatorio: true },
+    ausencia: { pagam: ["reencontro"], obrigatorio: false },
+    tema: { pagam: ["licao", "escolhaMoral"], obrigatorio: false },
+    treino: { pagam: ["prova", "competicao", "duelo", "luta"], obrigatorio: false },
+    rivalidade: { pagam: ["duelo", "competicao", "alianca"], obrigatorio: false },
+    chamado: { pagam: ["objetivo", "recusa"], obrigatorio: false }
+  });
+  var f = (id, familia, papeis, emocao, tensao, o = {}) => Object.freeze({ id, familia, nomeFamilia: FAMILIAS_PROCEDURAIS[familia], papeis, emocao, tensao, escala: o.escala || (familia === 11 ? "arco" : "bloco"), efeitos: o.ef || [], condicoes: o.cond || [], abre: o.abre || null, fecha: o.fecha || [], exigeFio: !!o.exigeFio, vezes: o.vezes ?? null, fanfic: !!o.fanfic, inicio: !!o.inicio, fim: !!o.fim, motor: !!o.motor, tons: o.tons || null });
+  var AF = (a, b, d2) => ({ rel: [a, b, d2] });
+  var CATALOGO = Object.freeze([
+    /* 1 · estrutura e moldura */
+    f("abertura", 1, "", "neutra", 0, { vezes: 1, inicio: true, motor: true }),
+    f("prologo", 1, "", "neutra", 1, { vezes: 1, inicio: true, abre: "pressagio" }),
+    f("estabelecimento", 1, "", "neutra", 0),
+    f("transicao", 1, "", "neutra", 0, { ef: [{ mover: ["A", "L2"] }], motor: true }),
+    f("passagemDeTempo", 1, "", "neutra", 0, { ef: [{ curar: "A" }] }),
+    f("elipse", 1, "", "neutra", 0),
+    f("flashback", 1, "", "tristeza", 0),
+    f("flashforward", 1, "", "medo", 1, { vezes: 1, abre: "pressagio" }),
+    f("corteParalelo", 1, "B", "neutra", 1),
+    f("trocaDePontoDeVista", 1, "O", "neutra", 0),
+    f("interludio", 1, "", "neutra", -1),
+    f("resumo", 1, "", "neutra", 0),
+    f("gancho", 1, "", "medo", 1),
+    f("retomada", 1, "", "neutra", 0),
+    f("epilogo", 1, "", "ternura", -1, { vezes: 1, fim: true }),
+    f("fecho", 1, "", "neutra", 0, { vezes: 1, fim: true, motor: true }),
+    /* 2 · mundo e ambiente */
+    f("lugar", 2, "", "curiosidade", 0),
+    f("atmosfera", 2, "", "neutra", 0),
+    f("clima", 2, "", "neutra", 0),
+    f("regraDoMundo", 2, "", "curiosidade", 0),
+    f("sistemaDePoder", 2, "", "curiosidade", 0, { vezes: 1 }),
+    f("lore", 2, "", "curiosidade", 0),
+    f("costume", 2, "", "curiosidade", 0),
+    f("hierarquia", 2, "", "desconfianca", 0),
+    f("tecnologia", 2, "", "curiosidade", 0),
+    f("criatura", 2, "", "medo", 1),
+    f("objetoImportante", 2, "", "determinacao", 0, { vezes: 1 }),
+    f("rota", 2, "", "determinacao", 0),
+    f("presagio", 2, "", "medo", 1, { abre: "pressagio" }),
+    /* 3 · personagem (P: de quem o bloco fala) */
+    f("apresentacao", 3, "P", "neutra", 0, { motor: true }),
+    f("retrato", 3, "P", "neutra", 0),
+    f("tracoEmAcao", 3, "P", "neutra", 0),
+    f("habito", 3, "P", "neutra", 0),
+    f("passado", 3, "P", "tristeza", 0),
+    f("desejo", 3, "P", "esperanca", 0),
+    f("medo", 3, "P", "medo", 0),
+    f("ferida", 3, "P", "tristeza", 0),
+    f("segredoPessoal", 3, "P", "culpa", 1, { abre: "segredo" }),
+    f("habilidade", 3, "P", "determinacao", 0),
+    f("limite", 3, "P", "vergonha", 0),
+    f("voz", 3, "P", "neutra", 0),
+    f("momentoDeHumanidade", 3, "P", "ternura", -1),
+    f("contradicao", 3, "P", "desconfianca", 0),
+    f("mudancaDePersonagem", 3, "P", "determinacao", 0),
+    f("autoimagem", 3, "P", "vergonha", 0),
+    /* 4 · objetivo e motivação */
+    f("chamado", 4, "", "medo", 1, { vezes: 1, inicio: true, abre: "chamado" }),
+    f("recusa", 4, "", "medo", 0, { vezes: 1 }),
+    f("objetivo", 4, "", "determinacao", 0, { motor: true, ef: [{ emocao: ["A", "determinacao"] }] }),
+    f("motivo", 4, "", "determinacao", 0),
+    f("aposta", 4, "", "medo", 1),
+    f("prazo", 4, "", "medo", 1),
+    f("plano", 4, "", "determinacao", 0),
+    f("preparacao", 4, "", "determinacao", 0, { abre: "treino" }),
+    f("conselho", 4, "C", "esperanca", 0, { ef: [AF("A", "C", 1)] }),
+    f("recrutamento", 4, "O", "esperanca", 0, { ef: [AF("A", "O", 1), { fato: "aliados(A,O)" }] }),
+    f("promessa", 4, "", "determinacao", 0, { abre: "promessa" }),
+    f("mudancaDeObjetivo", 4, "", "determinacao", 1),
+    f("motivoRenovado", 4, "", "determinacao", 0),
+    /* 5 · ação e conflito */
+    f("tentativa", 5, "", "determinacao", 0, { motor: true }),
+    f("obstaculo", 5, "", "raiva", 1, { motor: true }),
+    f("confronto", 5, "B", "raiva", 1, { motor: true, ef: [AF("A", "B", -1)] }),
+    f("luta", 5, "B", "raiva", 1, { fecha: ["treino"] }),
+    f("perseguicao", 5, "", "medo", 1),
+    f("fuga", 5, "", "medo", 1, { fecha: ["captura"], ef: [{ tirarFato: "capturado(A)" }] }),
+    f("infiltracao", 5, "", "medo", 1),
+    f("armadilha", 5, "", "medo", 1),
+    f("emboscada", 5, "", "medo", 1),
+    f("sabotagem", 5, "B", "determinacao", 1),
+    f("resgate", 5, "C", "determinacao", 1, { fecha: ["captura", "divida"], ef: [AF("C", "A", 1)] }),
+    f("cerco", 5, "", "medo", 1),
+    f("duelo", 5, "B", "determinacao", 1, { fecha: ["rivalidade", "treino"] }),
+    f("batalha", 5, "", "medo", 2),
+    f("usoDePoder", 5, "", "determinacao", 1),
+    f("despertar", 5, "", "determinacao", 1, { vezes: 1 }),
+    f("golpeFinal", 5, "B", "determinacao", 1),
+    f("retirada", 5, "", "vergonha", 0),
+    f("captura", 5, "", "medo", 2, { abre: "captura", ef: [{ fato: "capturado(A)" }] }),
+    f("interrogatorio", 5, "O", "desconfianca", 1),
+    f("negociacao", 5, "B", "desconfianca", 0),
+    f("competicao", 5, "", "determinacao", 1, { fecha: ["treino", "rivalidade"] }),
+    f("prova", 5, "", "determinacao", 1, { fecha: ["treino"] }),
+    f("enigma", 5, "", "curiosidade", 0),
+    /* 6 · desfechos */
+    f("sim", 6, "", "alivio", -1, { motor: true }),
+    f("simMas", 6, "", "desconfianca", 1, { motor: true }),
+    f("nao", 6, "", "raiva", 1, { motor: true }),
+    f("naoEPior", 6, "", "medo", 2, { motor: true, ef: [{ ferir: "A" }] }),
+    f("empate", 6, "", "desconfianca", 0),
+    f("vitoriaPirrica", 6, "", "tristeza", 1, { ef: [{ ferir: "A" }] }),
+    f("vitoriaAdiada", 6, "", "raiva", 1),
+    f("falhaReveladora", 6, "", "curiosidade", 0),
+    f("sucessoPorAcaso", 6, "", "alivio", 0),
+    f("intervencao", 6, "O", "alivio", 0, { ef: [AF("A", "O", 1)], abre: "divida" }),
+    /* 7 · interioridade e sequela */
+    f("reacao", 7, "", "neutra", 0, { motor: true }),
+    f("choque", 7, "", "medo", 0),
+    f("luto", 7, "", "tristeza", -1),
+    f("alivio", 7, "", "alivio", -1),
+    f("culpa", 7, "", "culpa", 0),
+    f("vergonha", 7, "", "vergonha", 0),
+    f("reflexao", 7, "", "neutra", -1),
+    f("dilema", 7, "", "desconfianca", 0, { motor: true }),
+    f("decisao", 7, "", "determinacao", 0, { motor: true }),
+    f("autoengano", 7, "", "esperanca", 0),
+    f("epifania", 7, "", "esperanca", 0),
+    f("sonho", 7, "", "medo", 0),
+    f("memoria", 7, "", "tristeza", 0),
+    f("conversaConsigo", 7, "", "neutra", 0),
+    f("criseDeIdentidade", 7, "", "vergonha", 1, { vezes: 1 }),
+    f("aceitacao", 7, "", "alivio", -1),
+    f("recaida", 7, "", "vergonha", 1),
+    /* 8 · relações e romance */
+    f("encontro", 8, "O", "curiosidade", 0),
+    f("primeiraImpressao", 8, "O", "desconfianca", 0),
+    f("atrito", 8, "O", "raiva", 1, { ef: [AF("A", "O", -1)] }),
+    f("alianca", 8, "O", "esperanca", 0, { ef: [AF("A", "O", 1), { fato: "aliados(A,O)" }], fecha: ["rivalidade"] }),
+    f("amizade", 8, "C", "ternura", -1, { ef: [AF("A", "C", 1), AF("C", "A", 1)] }),
+    f("rivalidade", 8, "O", "raiva", 1, { abre: "rivalidade" }),
+    f("mentoria", 8, "C", "esperanca", 0, { cond: [{ papelFicha: ["C", ["mentor", "aliado"]] }] }),
+    f("confiancaGanha", 8, "O", "esperanca", 0, { ef: [AF("A", "O", 1)] }),
+    f("confiancaQuebrada", 8, "O", "desconfianca", 1, { ef: [AF("A", "O", -2)], fecha: ["segredo"] }),
+    f("traicao", 8, "C", "tristeza", 2, { motor: true, vezes: 1, cond: [{ papelFicha: ["C", ["aliado"]] }], ef: [AF("A", "C", -3), { fato: "traiu(C,A)" }] }),
+    f("reconciliacao", 8, "O", "esperanca", -1, { motor: true, cond: [{ rel: ["A", "O", "<=", 0] }], ef: [AF("A", "O", 3)] }),
+    f("despedida", 8, "C", "tristeza", 0, { abre: "ausencia", ef: [{ fato: "longe(C)" }] }),
+    f("reencontro", 8, "C", "alegria", -1, { exigeFio: true, fecha: ["ausencia"], ef: [{ tirarFato: "longe(C)" }] }),
+    f("protecao", 8, "O", "determinacao", 1, { fecha: ["divida"], ef: [AF("O", "A", 1)] }),
+    f("sacrificioPorOutro", 8, "O", "tristeza", 1, { fecha: ["divida"], ef: [AF("O", "A", 2)] }),
+    f("perda", 8, "C", "tristeza", 2, { motor: true, vezes: 1, cond: [{ tensao: [">=", 6] }, { fase: ["agravamento", "crise"] }], ef: [{ matar: "C" }] }),
+    f("divida", 8, "O", "culpa", 0, { abre: "divida" }),
+    f("conflitoFamiliar", 8, "O", "raiva", 1, { ef: [AF("A", "O", -1)] }),
+    f("lacoDeGrupo", 8, "C", "alegria", -1, { ef: [AF("A", "C", 1)] }),
+    f("atracao", 8, "O", "ternura", 0, { abre: "romance", cond: [{ papelFicha: ["O", ["aliado", "mentor", "antagonista", "protagonista"]] }] }),
+    f("tensaoRomantica", 8, "O", "ternura", 1),
+    f("confissao", 8, "O", "esperanca", 1, { exigeFio: true, fecha: ["romance"], abre: "resposta" }),
+    f("rejeicao", 8, "O", "tristeza", 1, { exigeFio: true, fecha: ["resposta"], ef: [AF("A", "O", -1)] }),
+    f("ciume", 8, "O", "desconfianca", 1),
+    f("compromisso", 8, "O", "alegria", -1, { exigeFio: true, fecha: ["resposta"], vezes: 1, ef: [AF("A", "O", 2), { fato: "juntos(A,O)" }] }),
+    f("separacao", 8, "O", "tristeza", 1, { ef: [AF("A", "O", -2)] }),
+    /* 9 · informação e mistério */
+    f("pista", 9, "", "curiosidade", 0, { abre: "pista" }),
+    f("pistaFalsa", 9, "", "curiosidade", 0, { abre: "pistaFalsa" }),
+    f("investigacao", 9, "", "curiosidade", 0),
+    f("deducao", 9, "", "determinacao", 0, { exigeFio: true, fecha: ["pista", "pistaFalsa"] }),
+    f("revelacao", 9, "", "medo", 1, { motor: true, fecha: ["segredo", "pressagio"] }),
+    f("reviravolta", 9, "", "medo", 2, { fecha: ["pistaFalsa", "pressagio"] }),
+    f("segredoGuardado", 9, "", "culpa", 1, { abre: "segredo" }),
+    f("mentira", 9, "O", "culpa", 1, { abre: "segredo" }),
+    f("descoberta", 9, "", "curiosidade", 0, { fecha: ["pressagio"] }),
+    f("prenuncio", 9, "", "medo", 0, { abre: "pressagio" }),
+    f("ironiaDramatica", 9, "B", "medo", 1),
+    f("boato", 9, "", "desconfianca", 0),
+    f("testemunho", 9, "O", "curiosidade", 0),
+    f("documento", 9, "", "curiosidade", 0),
+    f("malEntendido", 9, "O", "raiva", 1, { abre: "malentendido", ef: [AF("A", "O", -1)] }),
+    f("esclarecimento", 9, "O", "alivio", -1, { exigeFio: true, fecha: ["malentendido", "pistaFalsa"], ef: [AF("A", "O", 1)] }),
+    f("confissaoDeCulpa", 9, "O", "culpa", 1, { fecha: ["segredo"] }),
+    /* 10 · antagonismo e ameaça */
+    f("apresentacaoDoAntagonista", 10, "B", "medo", 1, { vezes: 1 }),
+    f("demonstracaoDeForca", 10, "B", "medo", 1),
+    f("ameaca", 10, "B", "medo", 1, { abre: "ameaca" }),
+    f("avancoDoPlano", 10, "B", "medo", 1),
+    f("vitoriaDoAntagonista", 10, "B", "vergonha", 2),
+    f("motivoDoAntagonista", 10, "B", "desconfianca", 0, { vezes: 1 }),
+    f("lacaio", 10, "B", "medo", 1),
+    f("ofertaTentadora", 10, "B", "desconfianca", 1),
+    f("acordo", 10, "B", "desconfianca", -1, { motor: true, vezes: 1, ef: [{ fato: "acordo(A,B)" }, AF("A", "B", 1)] }),
+    f("escaladaDaAmeaca", 10, "B", "medo", 2),
+    f("aproximacaoDoPerigo", 10, "", "medo", 1),
+    f("pontoDeVistaDoAntagonista", 10, "B", "neutra", 1),
+    /* 11 · viradas da estrutura (escala do arco) */
+    f("incidenteIncitante", 11, "", "medo", 1, { vezes: 1 }),
+    f("primeiraVirada", 11, "", "determinacao", 1, { vezes: 1 }),
+    f("pontoMedio", 11, "", "curiosidade", 1, { vezes: 1 }),
+    f("falsaVitoria", 11, "", "alivio", -1, { vezes: 1 }),
+    f("falsaDerrota", 11, "", "esperanca", 1, { vezes: 1 }),
+    f("tudoPerdido", 11, "", "tristeza", 2, { vezes: 1 }),
+    f("crise", 11, "", "determinacao", 1, { motor: true, vezes: 1 }),
+    f("segundaVirada", 11, "", "esperanca", 1, { vezes: 1 }),
+    f("climax", 11, "", "determinacao", 2, { motor: true, vezes: 1, fecha: ["ameaca", "promessa"] }),
+    f("resolucao", 11, "", "alivio", -3, { motor: true, vezes: 1, fim: true }),
+    f("fimDeSubtrama", 11, "", "alivio", -1),
+    f("retorno", 11, "", "ternura", -1, { vezes: 1, fim: true }),
+    f("novoNormal", 11, "", "ternura", -1, { vezes: 1, fim: true }),
+    f("ganchoDeSequencia", 11, "", "curiosidade", 1, { vezes: 1, fim: true }),
+    /* 12 · tom e ritmo */
+    f("alivioComico", 12, "", "alegria", -1),
+    f("humorDeSituacao", 12, "O", "alegria", -1),
+    f("respiro", 12, "", "neutra", -1, { ef: [{ curar: "A" }] }),
+    f("montagem", 12, "", "determinacao", 0),
+    f("treino", 12, "", "determinacao", 0, { abre: "treino" }),
+    f("celebracao", 12, "", "alegria", -1),
+    f("ritual", 12, "", "neutra", 0),
+    f("viagem", 12, "", "curiosidade", 0, { ef: [{ mover: ["A", "L2"] }] }),
+    f("suspense", 12, "", "medo", 1),
+    f("susto", 12, "", "medo", 1),
+    f("horrorRevelado", 12, "", "medo", 2, { fecha: ["pressagio"] }),
+    f("contemplacao", 12, "", "neutra", -1),
+    /* 13 · cotidiano e vida social */
+    f("conversa", 13, "O", "neutra", 0, { ef: [AF("A", "O", 1)] }),
+    f("refeicao", 13, "", "ternura", -1),
+    f("trabalho", 13, "", "neutra", 0),
+    f("aula", 13, "", "curiosidade", 0),
+    f("mercado", 13, "", "curiosidade", 0),
+    f("noticia", 13, "", "medo", 1),
+    f("carta", 13, "", "esperanca", 0),
+    f("visita", 13, "O", "curiosidade", 0),
+    f("fofoca", 13, "", "desconfianca", 0),
+    f("tarefa", 13, "", "neutra", -1),
+    f("descanso", 13, "", "alivio", -1, { ef: [{ curar: "A" }] }),
+    f("rotina", 13, "", "neutra", 0),
+    /* 14 · fanfic, crossover e viagem entre mundos (só com viajante) */
+    f("chegada", 14, "", "medo", 1, { fanfic: true, vezes: 1, inicio: true }),
+    f("reencarnacao", 14, "", "medo", 1, { fanfic: true, vezes: 1, inicio: true }),
+    f("reconhecimentoDoCanone", 14, "", "curiosidade", 0, { fanfic: true, vezes: 1, abre: "canone" }),
+    f("pontoDeDivergencia", 14, "", "determinacao", 1, { fanfic: true, vezes: 1, exigeFio: true, fecha: ["canone"] }),
+    f("encontroComCanonico", 14, "O", "curiosidade", 0, { fanfic: true }),
+    f("cenaCanonica", 14, "", "curiosidade", 1, { fanfic: true, fecha: ["futuro"] }),
+    f("eventoAlterado", 14, "", "determinacao", 1, { fanfic: true, fecha: ["futuro"] }),
+    f("choqueDeRegras", 14, "", "desconfianca", 1, { fanfic: true }),
+    f("conhecimentoDoFuturo", 14, "", "determinacao", 0, { fanfic: true, abre: "futuro" }),
+    f("identidadeRevelada", 14, "O", "medo", 1, { fanfic: true, vezes: 1, fecha: ["segredo"] }),
+    f("poderDeOutroMundo", 14, "", "determinacao", 1, { fanfic: true }),
+    f("travessia", 14, "", "curiosidade", 1, { fanfic: true, ef: [{ mover: ["A", "L2"] }] }),
+    f("trocaDePapel", 14, "O", "curiosidade", 0, { fanfic: true, vezes: 1 }),
+    f("conserto", 14, "", "determinacao", 1, { fanfic: true, fecha: ["futuro"] }),
+    f("reacaoAoForasteiro", 14, "O", "desconfianca", 0, { fanfic: true }),
+    f("participacaoEspecial", 14, "", "alegria", 0, { fanfic: true }),
+    /* 15 · tema e moral */
+    f("escolhaMoral", 15, "", "desconfianca", 1, { fecha: ["tema"] }),
+    f("consequenciaMoral", 15, "", "culpa", 0),
+    f("temaEnunciado", 15, "O", "curiosidade", 0, { vezes: 1, abre: "tema" }),
+    f("contraste", 15, "", "neutra", 0),
+    f("simbolo", 15, "", "neutra", 0),
+    f("espelho", 15, "O", "desconfianca", 0),
+    f("licao", 15, "", "esperanca", -1, { vezes: 1, fecha: ["tema", "promessa"] }),
+    f("perguntaAberta", 15, "", "neutra", 0, { vezes: 1, fim: true })
+  ]);
+  var POR_ID = Object.freeze(Object.fromEntries(CATALOGO.map((x) => [x.id, x])));
+
+  // engine/src/procedural/escalas.js
+  var ESCALAS = Object.freeze({
+    arco: "as viradas da estrutura sobre a escalada de desfechos",
+    sequencia: "cena (objetivo, ação, desfecho) e sequela (reação, dilema, decisão)",
+    bloco: "um parágrafo de 70 a 150 palavras com uma função do catálogo",
+    movimento: "uma ou duas frases com uma camada do narrador",
+    variavel: "nome, pronome, artigo ou valor da situação"
+  });
+  var CAMADAS2 = Object.freeze({ ambiente: "descrever", nucleo: "representar", desdobramento: "focalizar", interior: "interiorizar", perfil: "expor", detalhe: "representar", ponte: "estruturar", fecho: "avaliar" });
+  var NARRADOR_DO_NUCLEO = Object.freeze({ 1: "estruturar", 2: "descrever", 3: "expor", 4: "interiorizar", 5: "representar", 6: "representar", 7: "interiorizar", 8: "enunciar", 9: "expor", 10: "representar", 11: "representar", 12: "focalizar", 13: "representar", 14: "representar", 15: "avaliar" });
+  var ORDENS = Object.freeze({
+    padrao: ["ambiente", "nucleo", "detalhe", "desdobramento", "interior", "ponte", "fecho"],
+    ambiente: ["ambiente", "nucleo", "desdobramento", "detalhe", "interior", "ponte", "fecho"],
+    interior: ["ambiente", "interior", "nucleo", "detalhe", "desdobramento", "ponte", "fecho"],
+    pessoa: ["ambiente", "nucleo", "perfil", "desdobramento", "ponte", "fecho"]
+  });
+  var ORDEM_DA_FAMILIA = Object.freeze({ 1: "ambiente", 2: "ambiente", 10: "ambiente", 12: "ambiente", 13: "ambiente", 3: "pessoa", 7: "interior" });
+  var combinacoes = (l, k) => k === 0 ? [[]] : l.flatMap((x, i) => combinacoes(l.slice(i + 1), k - 1).map((c2) => [x, ...c2]));
+  function moldesDe(familia, { ambiente = true, fecho = true } = {}) {
+    const ordem = ORDENS[ORDEM_DA_FAMILIA[familia] || "padrao"];
+    const obrig = familia === 3 ? ["perfil"] : [];
+    const apoio = ordem.filter((c2) => c2 !== "nucleo" && !obrig.includes(c2) && (ambiente || familia === 3 || c2 !== "ambiente") && (fecho || c2 !== "fecho"));
+    const out = [];
+    for (const k of [3, 4]) for (const comb of combinacoes(apoio, k - obrig.length)) {
+      const set2 = /* @__PURE__ */ new Set(["nucleo", ...obrig, ...comb]);
+      out.push(ordem.filter((c2) => set2.has(c2)));
+    }
+    return out;
+  }
+  var MOLDES = Object.freeze(Object.fromEntries(Array.from({ length: 15 }, (_, i) => [i + 1, moldesDe(i + 1)])));
+  var VALORES_PROCEDURAIS = Object.freeze(["objetivo", "aposta", "motivo", "perigo", "emocao", "decisao", "segredo", "origem", "universo"]);
+
+  // engine/src/procedural/movimentos.js
+  var AMBIENTE2 = Object.freeze({
+    aventura: [
+      "O vento corria solto {L.no}, trazendo cheiro de terra, de fumaça e de caminhos que ninguém ali tinha percorrido ainda.",
+      "A luz da manhã batia forte {L.no}, e cada sombra parecia esconder uma passagem, um atalho ou uma promessa.",
+      "Havia movimento por toda parte {L.no}: gente indo e vindo, vozes altas, o barulho de quem tem pressa.",
+      "O céu estava limpo sobre {L.o}, desses que convidam a partir sem olhar para trás.",
+      "O chão {L.do} guardava marcas de muitos passos, de gente que tinha chegado ali com sonhos parecidos.",
+      "Ao longe, além {L.do}, as montanhas pareciam mais perto do que estavam, como se chamassem alguém pelo nome.",
+      "O dia estava quente {L.no}, e o ar tremia sobre as pedras como se o mundo inteiro estivesse esperando.",
+      "As bandeiras {L.do} estalavam ao vento, coloridas e gastas pelo tempo.",
+      "Um cheiro de pão quente e de cavalo cansado se misturava no ar {L.do}.",
+      "O sol se punha atrás {L.do}, tingindo tudo de dourado e de promessa.",
+      "Havia mercadores gritando preços, crianças correndo e cães latindo por toda parte {L.no}.",
+      "A trilha que saía {L.do} se perdia entre árvores altas e escuras."
+    ],
+    drama: [
+      "A luz entrava torta {L.no}, deixando tudo com cara de lembrança antiga.",
+      "Fazia silêncio {L.no}, um silêncio cheio de coisas que ninguém tinha coragem de dizer.",
+      "As paredes {L.do} pareciam guardar conversas antigas, promessas feitas e quebradas em voz baixa.",
+      "O fim de tarde pintava {L.o} de laranja e cinza, a hora em que as saudades costumam aparecer.",
+      "Chovia fino {L.no}, uma chuva que não molhava muito, mas também não ia embora.",
+      "Havia uma xícara esquecida sobre a mesa, ainda morna, como se alguém tivesse saído às pressas.",
+      "O relógio {L.do} parecia andar mais devagar naquele dia, cada segundo pesando um pouco mais.",
+      "As cortinas {L.do} estavam fechadas havia dias, e ninguém se lembrava de abri-las.",
+      "Um vaso de flores murchas esperava na mesa, como se alguém ainda fosse voltar.",
+      "O vento fazia a janela bater de leve, num ritmo cansado e insistente.",
+      "A casa cheirava a café velho e a coisas guardadas há tempo demais.",
+      "Lá fora, a rua seguia sua vida, alheia a tudo o que acontecia ali dentro."
+    ],
+    terror: [
+      "A escuridão chegava cedo {L.no}, e com ela um frio que não vinha só do tempo.",
+      "Nada se mexia {L.no}, e era justamente isso que dava medo: o silêncio de quem está à espreita.",
+      "Um cheiro de coisa velha e úmida pairava sobre {L.o}, desses que grudam na roupa e na memória.",
+      "As sombras {L.do} pareciam mais compridas do que deviam, esticadas na direção errada.",
+      "Em algum lugar, uma porta bateu sozinha, e o eco demorou demais para sumir.",
+      "A luz tremia como se fosse apagar a qualquer momento, e ninguém queria descobrir o que viria depois.",
+      "Havia marcas no chão {L.do} que ninguém sabia explicar, e todos fingiam não ver.",
+      "O vento assobiava pelas frestas {L.do}, como se alguém sussurrasse lá fora.",
+      "Gotas pingavam em algum lugar, num ritmo lento demais para ser natural.",
+      "Os quadros na parede pareciam acompanhar quem passava com os olhos.",
+      "A lua mal aparecia entre as nuvens, e o pouco que mostrava era pior que a escuridão.",
+      "O chão rangia a cada passo, mesmo onde ninguém tinha pisado."
+    ],
+    romance: [
+      "Havia uma luz macia {L.no}, dessas que deixam tudo um pouco mais bonito do que de fato é.",
+      "O cheiro de chuva chegava devagar {L.no}, misturado ao de flores que ninguém tinha plantado de propósito.",
+      "O fim de tarde se espalhava sobre {L.o} como um segredo dividido em voz baixa.",
+      "Uma música tocava longe, baixinha, sem que ninguém soubesse de onde vinha.",
+      "O vento mexia nas cortinas {L.do}, como se quisesse entrar na conversa.",
+      "As primeiras estrelas apareciam sobre {L.o}, tímidas, uma de cada vez.",
+      "Havia flores na janela, e alguém tinha deixado um bilhete dobrado ao lado delas.",
+      "O café da esquina tinha mesas na calçada e um cheiro bom de bolo saindo do forno.",
+      "A praça estava quase vazia, só com os passarinhos e o barulho da fonte.",
+      "Luzes pequenas enfeitavam as janelas {L.do}, acesas antes mesmo de escurecer.",
+      "A brisa trazia o cheiro do mar, ou de algo parecido com o mar.",
+      "O céu estava cor-de-rosa, daquele jeito que só fica por alguns minutos."
+    ],
+    misterio: [
+      "Tudo parecia em ordem {L.no}, e era justamente essa ordem perfeita demais que incomodava.",
+      "A névoa cobria {L.o} pela metade, deixando ver só o bastante para levantar perguntas.",
+      "Havia um detalhe fora do lugar {L.no}, pequeno o bastante para passar despercebido por quase todos.",
+      "As janelas {L.do} estavam fechadas, mas uma delas tinha o trinco solto.",
+      "O relógio da parede tinha parado numa hora estranha, e ninguém sabia dizer desde quando.",
+      "Os papéis espalhados sobre a mesa contavam uma história pela metade.",
+      "O lugar tinha aquele silêncio de quem acabou de esconder alguma coisa às pressas.",
+      "Havia pegadas na poeira, e elas não iam para lugar nenhum.",
+      "Um cheiro de tabaco pairava {L.no}, embora ninguém ali fumasse.",
+      "A luz do abajur deixava metade da sala no escuro.",
+      "A porta dos fundos estava destrancada, e ninguém soube dizer por quê.",
+      "Sobre a lareira, um porta-retrato estava virado para baixo."
+    ],
+    comedia: [
+      "Nada funcionava direito {L.no}: a porta emperrava, a cadeira rangia e o gato olhava todo mundo com desdém.",
+      "Havia uma bagunça organizada {L.no}, dessas que só faziam sentido para quem morava ali.",
+      "Alguém tinha pendurado uma placa torta na entrada {L.do}, e ninguém se dava ao trabalho de endireitar.",
+      "O cheiro de comida queimada vinha de algum lugar, como sempre acontecia nos piores momentos.",
+      "Um cachorro atravessou {L.o} carregando um sapato que claramente não era dele.",
+      "O dia estava bonito demais para dar errado, o que, ali, era sempre um mau sinal.",
+      "As pessoas {L.do} falavam todas ao mesmo tempo, e ninguém parecia se importar com isso.",
+      "Uma galinha tinha invadido {L.o} e se recusava terminantemente a sair.",
+      "O letreiro da loja ao lado piscava, com uma letra queimada que mudava tudo.",
+      "Alguém ensaiava trompete na casa vizinha, e ensaiava muito mal.",
+      "A fila da padaria dava a volta no quarteirão, como sempre nos piores dias.",
+      "O vento levou o chapéu de alguém, e meia rua correu atrás dele."
+    ]
+  });
+  var DESDOBRAMENTO = Object.freeze({
+    1: [
+      "Aquilo marcou um antes e um depois, embora ninguém soubesse disso ainda.",
+      "Era o tipo de momento que só depois se entende como começo de alguma coisa.",
+      "O tempo seguiu seu curso, indiferente, levando junto o que não podia ficar.",
+      "Ninguém ali imaginava o quanto aquele instante ia pesar mais adiante.",
+      "Era como virar uma página e sentir, antes de ler, que a história ia mudar.",
+      "O que tinha acontecido ficou para trás, mas deixou um rastro difícil de apagar.",
+      "Cada detalhe daquele momento ia voltar, mais tarde, com outro sentido.",
+      "O mundo continuava girando, mas para {A} alguma coisa tinha mudado de lugar."
+    ],
+    2: [
+      "Era um lugar que parecia ter vontade própria, e que não se deixava conhecer de uma vez.",
+      "Quem vivia ali aprendia cedo a respeitar aquelas regras, mesmo sem entender todas.",
+      "Havia muita história escondida naquele chão, mais do que qualquer um conseguiria contar.",
+      "Para quem chegava de fora, tudo aquilo parecia estranho; para quem era dali, era só a vida.",
+      "Cada canto guardava uma lição, e algumas custavam caro para ser aprendidas.",
+      "O mundo ali tinha seu próprio jeito de cobrar de quem não prestava atenção.",
+      "Era impossível olhar para aquilo e não sentir que havia algo maior por trás.",
+      "Os mais velhos diziam que aquilo sempre tinha sido assim, e que sempre seria."
+    ],
+    3: [
+      "Quem prestasse atenção perceberia que havia muito mais em {P} do que se via de primeira.",
+      "Era um detalhe pequeno, mas dizia mais sobre {P} do que qualquer discurso.",
+      "As pessoas que conheciam {P} de verdade sabiam que aquilo não era tudo.",
+      "Havia em {P} uma mistura difícil de explicar, de força e de cansaço ao mesmo tempo.",
+      "Era assim que {P} tinha aprendido a sobreviver, e não era fácil mudar.",
+      "Por trás daquilo, {P} guardava coisas que ainda não estava pront{P:o|a} para mostrar.",
+      "Talvez nem {P} soubesse o quanto aquilo {P:o|a} definia.",
+      "Era impossível conviver com {P} por muito tempo sem notar isso."
+    ],
+    4: [
+      "Não era uma decisão fácil, mas era a única que fazia sentido naquele momento.",
+      "O caminho à frente era longo, e {A} sabia que ia custar caro.",
+      "Havia medo, claro, mas havia também uma vontade teimosa de seguir em frente.",
+      "Cada passo dali em diante teria um preço, e {A} estava dispost{A:o|a} a pagar.",
+      "Era como acender uma lanterna num lugar escuro: não mostrava tudo, mas mostrava por onde começar.",
+      "Voltar atrás já não era uma opção que {A} conseguisse levar a sério.",
+      "Tudo o que importava agora era não perder de vista o que estava em jogo.",
+      "Algumas escolhas mudam o resto da vida, e {A} sentiu que aquela era uma delas."
+    ],
+    5: [
+      "Tudo aconteceu mais rápido do que {A} conseguia pensar, e o corpo agiu antes da cabeça.",
+      "Cada segundo parecia esticado, cheio de barulho, poeira e decisões apressadas.",
+      "Não havia espaço para hesitar; quem parasse para pensar ficaria para trás.",
+      "O coração batia tão forte que {A} mal ouvia o que acontecia em volta.",
+      "Por um instante, tudo pareceu possível, e no seguinte, tudo pareceu perdido.",
+      "As mãos tremiam, mas não paravam, como se tivessem vontade própria.",
+      "O mundo inteiro se resumiu àquele momento, àquele lugar, àquele risco.",
+      "Não era bonito nem heroico; era só a vontade desesperada de não falhar.",
+      "O ar ficou pesado de poeira e de pressa, e cada movimento parecia decisivo.",
+      "Havia barulho por toda parte, mas {A} só ouvia a própria respiração.",
+      "O corpo doía, mas não havia tempo para sentir dor.",
+      "Era agir ou perder tudo, e {A} escolheu agir."
+    ],
+    6: [
+      "Por um tempo, ninguém disse nada, como se o silêncio precisasse confirmar o que tinha acontecido.",
+      "Era difícil saber se aquilo era um fim ou só o começo de outro problema.",
+      "O resultado estava ali, concreto, e não havia como desfazer.",
+      "Demorou para a ficha cair, e quando caiu, veio com um peso inesperado.",
+      "Cada um ali entendeu aquilo de um jeito, mas ninguém saiu igual.",
+      "Havia uma lição escondida no que tinha acontecido, embora ainda fosse cedo para ver.",
+      "As consequências iam aparecer aos poucos, como ondas depois de uma pedra na água.",
+      "Ninguém sabia ainda o que aquilo ia custar, ou o que ia render.",
+      "O resultado pesava mais do que qualquer previsão.",
+      "Nada voltaria a ser exatamente como era antes daquilo.",
+      "Havia um silêncio estranho depois, como se o mundo estivesse digerindo o que tinha acontecido.",
+      "O preço, bom ou ruim, ainda ia aparecer por inteiro."
+    ],
+    7: [
+      "Os pensamentos iam e vinham sem ordem, como folhas levadas pelo vento.",
+      "Era difícil separar o que sentia do que achava que devia sentir.",
+      "Por dentro, tudo estava fora do lugar, mesmo que por fora ninguém percebesse.",
+      "Havia perguntas demais e respostas de menos, e todas pareciam urgentes.",
+      "Era o tipo de coisa que não se resolve numa noite, nem em muitas.",
+      "Algumas verdades só aparecem quando se para de fugir delas.",
+      "{A} sabia que precisava lidar com aquilo, mas não sabia por onde começar.",
+      "O tempo parecia andar diferente quando a cabeça estava tão cheia.",
+      "{A} se pegou repetindo a mesma pergunta, sem chegar a lugar nenhum.",
+      "O coração e a cabeça diziam coisas diferentes, e os dois falavam alto.",
+      "Era como estar dentro de uma sala sem portas, procurando uma saída.",
+      "Algumas coisas só se entendem com o tempo, e o tempo não tinha pressa."
+    ],
+    8: [
+      "Alguma coisa naquela relação mudou ali, ainda que fosse difícil dizer o quê.",
+      "Laços assim não se fazem nem se desfazem de uma vez; vão se moldando devagar.",
+      "Havia palavras que ficaram por dizer, e elas pesavam tanto quanto as ditas.",
+      "Era difícil saber onde terminava a confiança e onde começava a dúvida.",
+      "As pessoas que importam são justamente as que mais conseguem machucar.",
+      "Dali em diante, aquela relação nunca mais seria exatamente igual.",
+      "Às vezes um gesto pequeno diz mais do que uma conversa inteira.",
+      "{A} percebeu que não conhecia aquela pessoa tão bem quanto achava.",
+      "Às vezes, o que fica sem dizer pesa mais do que o que se diz.",
+      "Era difícil saber se aquilo aproximava ou afastava.",
+      "Laços assim têm suas próprias regras, e ninguém as ensina.",
+      "{A} percebeu que se importava mais do que admitiria."
+    ],
+    9: [
+      "Era uma peça a mais num quebra-cabeça que ainda estava longe de se completar.",
+      "Toda verdade tem um preço, e aquela não seria diferente.",
+      "Havia mais coisa escondida ali, e {A} começava a sentir o formato dela.",
+      "Saber aquilo mudava tudo, mas ainda não dizia o que fazer.",
+      "Algumas informações chegam cedo demais; outras, tarde demais.",
+      "O difícil não era descobrir, mas decidir o que fazer com o que se descobria.",
+      "Cada resposta trazia junto duas perguntas novas.",
+      "{A} guardou aquilo com cuidado, como quem guarda uma faca de dois gumes.",
+      "Cada descoberta tinha um gosto diferente: umas doces, outras amargas.",
+      "{A} sentiu que estava cada vez mais perto de alguma coisa grande.",
+      "Havia uma lógica escondida, e ela começava a aparecer.",
+      "Nada ali era por acaso, e {A} sabia disso."
+    ],
+    10: [
+      "Do outro lado, a paciência era uma arma tão afiada quanto qualquer outra.",
+      "A ameaça não precisava se mostrar inteira para ser sentida.",
+      "Era o tipo de poder que não grita, porque não precisa.",
+      "Cada movimento ali estava calculado, e nada era por acaso.",
+      "Quem se opunha sabia esperar, e esperar era justamente o que dava medo.",
+      "Não havia pressa do outro lado, só a certeza de que o tempo estava a seu favor.",
+      "Havia uma lógica fria naquilo tudo, e era isso que tornava tudo mais perigoso.",
+      "O perigo crescia em silêncio, como raiz que racha a pedra devagar."
+    ],
+    11: [
+      "Era um daqueles momentos em que a história inteira muda de direção.",
+      "Nada do que tinha vindo antes parecia igual depois daquilo.",
+      "O peso de tudo o que tinha acontecido parecia caber naquele instante.",
+      "Era como se o mundo prendesse a respiração, esperando o próximo passo.",
+      "Não havia mais volta; a partir dali, só o caminho em frente.",
+      "Tudo o que {A} tinha vivido até ali levava àquele ponto.",
+      "Era o fim de uma parte da história e o começo de outra, mais difícil.",
+      "Algumas viradas a gente só reconhece quando já passou por elas.",
+      "Havia uma sensação de destino no ar, pesada e inevitável.",
+      "Era o tipo de instante que divide a vida em antes e depois.",
+      "Tudo parecia convergir para aquele ponto.",
+      "{A} sentiu que a história inteira tinha mudado de rumo."
+    ],
+    12: [
+      "Por um momento, tudo pareceu mais leve, como se o mundo desse uma trégua.",
+      "O ritmo das coisas mudou, e com ele mudou também o jeito de respirar.",
+      "Havia nisso uma beleza estranha, difícil de explicar a quem não estivesse ali.",
+      "Era um daqueles momentos que ficam guardados sem que se saiba por quê.",
+      "O tempo pareceu andar diferente, mais lento ou mais rápido, conforme o coração.",
+      "Mesmo no meio de tudo, havia espaço para aquilo, e era bom que houvesse.",
+      "Cada detalhe ganhou um peso novo, como se o mundo estivesse mais nítido.",
+      "{A} sentiu que precisava daquilo mais do que tinha percebido."
+    ],
+    13: [
+      "Eram coisas pequenas, mas eram elas que seguravam os dias de pé.",
+      "Havia conforto naquela rotina, mesmo quando tudo em volta parecia instável.",
+      "Ninguém ali achava aquilo especial, e era justamente por isso que era.",
+      "Os dias comuns também contam histórias, para quem sabe prestar atenção.",
+      "Era fácil esquecer, naqueles momentos, que o mundo lá fora era tão complicado.",
+      "{A} percebeu que sentiria falta daquilo, se um dia perdesse.",
+      "Era a vida acontecendo devagar, sem pressa e sem anúncio.",
+      "Às vezes, o que mais importa passa despercebido no meio do dia."
+    ],
+    14: [
+      "As regras daquele mundo não eram as que {A} conhecia, e cada diferença podia custar caro.",
+      "Saber como a história deveria seguir era uma vantagem, mas também um peso.",
+      "Havia algo vertiginoso em estar ali, entre o que se lembrava e o que de fato acontecia.",
+      "Cada escolha diferente abria um caminho que nenhuma memória podia prever.",
+      "Às vezes {A} esquecia que aquilo era real, e o mundo tratava de lembrar.",
+      "Era impossível estar ali e continuar sendo exatamente quem era antes.",
+      "O que vinha de {origem} não se encaixava direito em {universo}, e isso mudava tudo.",
+      "Entre o que sabia e o que vivia, {A} tentava encontrar um lugar para ficar."
+    ],
+    15: [
+      "Havia uma pergunta escondida naquilo tudo, e ela não ia embora tão cedo.",
+      "Nem sempre o certo e o fácil caminham juntos, e {A} sentia isso na pele.",
+      "Era o tipo de coisa que se carrega por muito tempo depois de acontecer.",
+      "Algumas escolhas dizem mais sobre quem as faz do que sobre o mundo.",
+      "O que parecia simples ganhou camadas que ninguém tinha previsto.",
+      "Talvez não houvesse resposta certa, só respostas com preços diferentes.",
+      "Era um daqueles momentos que separam quem se é de quem se queria ser.",
+      "{A} entendeu que aquilo ia voltar, de um jeito ou de outro."
+    ]
+  });
+  var INTERIOR2 = Object.freeze({
+    medo: [
+      "{A} sentiu o medo subir devagar, frio, apertando o peito como uma mão fechada.",
+      "O medo chegou sem pedir licença, e {A} precisou de toda a força para não recuar.",
+      "Cada músculo do corpo {A.dele} gritava para fugir, mas {A.ele} ficou.",
+      "Havia um gosto de metal na boca, o gosto do medo que {A} conhecia bem.",
+      "As mãos {A.dele} suavam, e {A.ele} as escondeu para ninguém perceber.",
+      "{A} respirou fundo, contando até três, tentando convencer o corpo de que estava tudo bem.",
+      "{A} quis gritar, mas a voz não saiu.",
+      "Um frio subiu pelos braços {A.dele}, e {A.ele} se abraçou sem perceber.",
+      "{A} tentou se convencer de que era bobagem, e não conseguiu.",
+      "O medo tinha cheiro e gosto, e {A} conhecia os dois."
+    ],
+    raiva: [
+      "A raiva subiu quente pela garganta, e {A} precisou apertar os punhos para não explodir.",
+      "{A} sentiu o sangue ferver, uma fúria antiga que achava ter deixado para trás.",
+      "Havia uma raiva fria em {A}, dessas que não gritam, mas também não esquecem.",
+      "O maxilar {A.dele} travou, e por um instante {A.ele} não confiou na própria voz.",
+      "{A} teve vontade de quebrar alguma coisa, qualquer coisa, só para a raiva ter onde ir.",
+      "A injustiça daquilo queimava por dentro de {A}, sem dar trégua.",
+      "{A} respirou fundo, contando até dez, e mesmo assim a raiva não passou.",
+      "Havia uma vontade enorme de revidar, e {A} lutou contra ela.",
+      "Os punhos {A.dele} se fecharam sozinhos.",
+      "{A} engoliu as palavras duras que queriam sair."
+    ],
+    alivio: [
+      "{A} soltou o ar que nem sabia que estava prendendo, e os ombros enfim desceram.",
+      "O alívio veio de uma vez, tão forte que as pernas {A.dele} quase cederam.",
+      "Por um momento, {A} só ficou parad{A:o|a}, deixando o peso sair do corpo.",
+      "Havia uma leveza nova no peito {A.dele}, frágil, mas real.",
+      "{A} riu baixinho, sem motivo, só porque o medo tinha ido embora.",
+      "Foi como acordar de um pesadelo e perceber, aos poucos, que tinha acabado.",
+      "{A} fechou os olhos e agradeceu, sem saber bem a quem.",
+      "O corpo {A.dele} amoleceu, como se enfim tivesse permissão para descansar.",
+      "{A} sentiu vontade de rir e de chorar ao mesmo tempo.",
+      "Era como tirar uma pedra enorme do peito."
+    ],
+    culpa: [
+      "A culpa pesava nos ombros {A.dele} como uma mochila cheia de pedras.",
+      "{A} não conseguia parar de pensar no que podia ter feito diferente.",
+      "Havia uma voz dentro {A.dele} repetindo, sem parar, que a culpa era sua.",
+      "{A} desviou o olhar, incapaz de encarar o que tinha causado.",
+      "Cada lembrança do erro voltava mais nítida, mais cruel.",
+      "{A} sabia que pedir desculpas não ia desfazer nada, e isso doía mais ainda.",
+      "{A} não conseguia olhar ninguém nos olhos.",
+      "A lembrança do erro doía como ferida aberta.",
+      "{A} se perguntou, mais uma vez, se podia ter evitado.",
+      "Havia um peso no estômago {A.dele} que nada conseguia tirar."
+    ],
+    esperanca: [
+      "Uma esperança pequena acendeu em {A}, como uma vela num quarto escuro.",
+      "{A} sentiu, pela primeira vez em muito tempo, que talvez desse certo.",
+      "Havia algo novo no peito {A.dele}, frágil e teimoso, que se parecia muito com esperança.",
+      "{A} se pegou sorrindo sem perceber, e não fez nenhum esforço para parar.",
+      "O futuro, de repente, parecia um pouco menos fechado.",
+      "{A} guardou aquela esperança com cuidado, como quem protege uma chama do vento.",
+      "{A} se permitiu, por um instante, imaginar um final feliz.",
+      "Uma luz pequena acendeu em algum canto {A.dele}.",
+      "{A} sentiu que, talvez, ainda houvesse saída.",
+      "Pela primeira vez, o amanhã não parecia tão assustador."
+    ],
+    tristeza: [
+      "A tristeza chegou devagar e se acomodou em {A} como quem pretende ficar.",
+      "{A} sentiu um nó na garganta que nenhuma palavra conseguia desfazer.",
+      "Os olhos {A.dele} arderam, mas {A.ele} não deixou as lágrimas caírem ali.",
+      "Havia um vazio novo em {A}, do tamanho exato do que tinha perdido.",
+      "{A} ficou em silêncio por muito tempo, sem forças nem para pensar.",
+      "Tudo em volta parecia ter perdido um pouco da cor.",
+      "{A} sentiu os olhos encherem e não fez nada para impedir.",
+      "A tristeza pesava nos ombros, nos passos, na voz.",
+      "{A} queria ficar sozinh{A:o|a} e, ao mesmo tempo, não queria.",
+      "Tudo lembrava o que tinha perdido."
+    ],
+    determinacao: [
+      "{A} cerrou os dentes e decidiu que não ia parar, não agora.",
+      "Havia uma firmeza nova no olhar {A.dele}, dessas que não se negociam.",
+      "{A} sentiu a determinação se espalhar pelo corpo como calor depois do frio.",
+      "Pela primeira vez, {A} não teve dúvida sobre o que precisava fazer.",
+      "{A} ajeitou os ombros, respirou fundo e olhou para a frente.",
+      "O medo ainda estava lá, mas já não mandava em {A}.",
+      "{A} sabia o que precisava fazer, e isso bastava.",
+      "Nada ia fazer {A} desistir agora.",
+      "{A} sentiu a força voltar, devagar, mas firme.",
+      "Havia uma calma nova na decisão, dessas que não se abalam."
+    ],
+    vergonha: [
+      "{A} sentiu o rosto queimar e quis desaparecer dali.",
+      "A vergonha veio quente e rápida, e {A} baixou os olhos sem querer.",
+      "{A} desejou, com toda a força, que ninguém tivesse visto aquilo.",
+      "Havia uma vontade enorme de se esconder, de sumir, de ser outra pessoa.",
+      "{A} riu sem graça, tentando disfarçar o que sentia.",
+      "Cada olhar em volta parecia um julgamento, mesmo os que não eram.",
+      "{A} quis se esconder num buraco e nunca mais sair.",
+      "O rosto {A.dele} ficou vermelho até as orelhas.",
+      "{A} evitou todos os olhares que pôde.",
+      "Era difícil fingir que nada tinha acontecido."
+    ],
+    desconfianca: [
+      "{A} estreitou os olhos, sem saber em quem confiar.",
+      "Alguma coisa ali não se encaixava, e {A} não conseguia ignorar.",
+      "Uma desconfiança silenciosa se instalou em {A}, atenta a cada detalhe.",
+      "{A} guardou o que sentia para si, observando mais do que falando.",
+      "Havia perguntas que {A} preferiu não fazer em voz alta, ainda.",
+      "{A} sentiu que estava sendo testad{A:o|a}, ou enganad{A:o|a}, ou as duas coisas.",
+      "{A} ficou atent{A:o|a} a cada palavra, a cada gesto.",
+      "Algo não estava certo, e {A} não ia deixar passar.",
+      "{A} preferiu esperar para ver antes de confiar.",
+      "Cada sorriso em volta parecia esconder alguma coisa."
+    ],
+    alegria: [
+      "{A} sentiu uma alegria simples, dessas que não pedem explicação.",
+      "O riso veio fácil, e {A} percebeu o quanto sentia falta dele.",
+      "Havia um calor bom no peito {A.dele}, como sol depois de muitos dias de chuva.",
+      "{A} quis guardar aquele momento para sempre, do jeito que estava.",
+      "Por um instante, todos os problemas pareceram pequenos.",
+      "{A} se sentiu leve, quase boba, e não se importou nem um pouco.",
+      "{A} sentiu vontade de dançar, ali mesmo, sem vergonha.",
+      "O riso veio fácil, leve, sem esforço nenhum.",
+      "{A} se sentiu viv{A:o|a} de um jeito que já tinha esquecido.",
+      "Tudo parecia mais bonito naquele momento."
+    ],
+    ternura: [
+      "{A} sentiu uma ternura inesperada, que desarmou qualquer defesa.",
+      "Havia carinho naquele momento, um carinho quieto, que não precisava de palavras.",
+      "{A} sorriu de um jeito que raramente deixava alguém ver.",
+      "Alguma coisa se derreteu por dentro {A.dele}, devagar, sem pressa.",
+      "{A} percebeu que se importava mais do que admitiria em voz alta.",
+      "Era bom, simplesmente bom, e {A} deixou que fosse.",
+      "{A} sentiu o peito aquecer de um jeito suave.",
+      "Havia um carinho quieto naquele instante.",
+      "{A} sorriu de leve, sem conseguir evitar.",
+      "Era bom estar ali, simplesmente estar."
+    ],
+    curiosidade: [
+      "{A} sentiu a curiosidade acender, mais forte que a prudência.",
+      "Havia ali uma pergunta que {A} não conseguia deixar de lado.",
+      "{A} se inclinou para a frente sem perceber, querendo saber mais.",
+      "Cada detalhe chamava a atenção {A.dele}, como uma porta entreaberta.",
+      "{A} sabia que era arriscado, mas precisava entender.",
+      "A vontade de descobrir era maior do que qualquer medo.",
+      "{A} não conseguia parar de pensar naquilo.",
+      "Cada resposta trazia vontade de saber mais.",
+      "{A} sentiu aquele formigamento de quem está perto de descobrir algo.",
+      "Os olhos {A.dele} brilharam de interesse."
+    ],
+    neutra: [
+      "{A} observou tudo em silêncio, tentando entender o que aquilo significava.",
+      "{A} guardou cada detalhe na memória, sem saber ainda para quê.",
+      "Por fora, {A} parecia calm{A:o|a}; por dentro, tudo se reorganizava.",
+      "{A} respirou devagar e deixou o momento assentar.",
+      "Não era fácil saber o que sentir, e {A} não tentou forçar.",
+      "{A} sabia que ia pensar naquilo muitas vezes ainda.",
+      "{A} deixou o momento passar sem pressa.",
+      "{A} prestou atenção em tudo, sem dizer nada.",
+      "Era difícil dizer o que {A} sentia, até para {A.ele} mesm{A:o|a}.",
+      "{A} guardou aquilo para pensar depois."
+    ]
+  });
+  var DETALHE = Object.freeze({
+    aventura: [
+      "{A} ajeitou a bolsa no ombro e conferiu, pela terceira vez, se não tinha esquecido nada.",
+      "O vento bagunçou o cabelo {A.dele}, e {A.ele} nem se deu ao trabalho de arrumar.",
+      "Havia poeira nas botas {A.dele} e um corte pequeno na mão que já nem doía.",
+      "{A} apertou o cinto, respirou fundo e sentiu o cheiro de terra molhada.",
+      "Uma gota de suor escorreu pela testa {A.dele}, apesar do vento frio.",
+      "{A} olhou para o horizonte por um instante, como quem mede a distância de um sonho.",
+      "As mãos {A.dele} estavam firmes, mais firmes do que {A.ele} se sentia por dentro.",
+      "Ao longe, um pássaro gritou, e {A} levantou os olhos por reflexo.",
+      "{A} prendeu a respiração e deu mais um passo, testando o chão.",
+      "O estômago {A.dele} roncou, lembrando que não comia desde cedo.",
+      "{A} limpou o suor da testa com a manga e seguiu em frente.",
+      "Uma pedra rolou sob o pé {A.dele}, e {A.ele} quase perdeu o equilíbrio.",
+      "{A} tocou no bolso, conferindo se ainda estava lá o que mais importava.",
+      "{A} assobiou baixinho, um velho hábito para espantar o medo."
+    ],
+    drama: [
+      "{A} passou a mão pelo rosto, cansad{A:o|a}, e deixou o olhar se perder na janela.",
+      "Havia uma xícara esfriando ao lado {A.dele}, esquecida havia muito tempo.",
+      "{A} mexeu num fio solto da manga, sem perceber o que fazia.",
+      "O silêncio da casa parecia maior do que ela, e {A} sentia isso nos ossos.",
+      "{A} segurou o choro por um segundo, depois deixou de tentar.",
+      "Uma fotografia antiga estava virada sobre a mesa, e {A} evitou olhar para ela.",
+      "{A} sentou na beira da cama e ficou ali, sem forças para levantar.",
+      "Os dedos {A.dele} tamborilavam na mesa, num ritmo nervoso e sem música.",
+      "{A} fechou os olhos por um instante, como quem pede um pouco de trégua.",
+      "Os ombros {A.dele} pesavam, como se carregassem anos em vez de dias.",
+      "{A} encostou a testa no vidro frio da janela.",
+      "Um suspiro escapou {A.dele} antes que pudesse segurar.",
+      "{A} ajeitou a roupa sem necessidade, só para ter o que fazer com as mãos.",
+      "{A} abriu a boca para dizer algo e desistiu no meio."
+    ],
+    terror: [
+      "{A} sentiu os pelos da nuca se arrepiarem, sem motivo aparente.",
+      "A respiração {A.dele} formava pequenas nuvens no ar gelado.",
+      "{A} olhou por cima do ombro, {A:certo|certa} de que alguém estava ali, e não viu ninguém.",
+      "Um estalo veio do teto, e {A} prendeu a respiração até o som parar.",
+      "As mãos {A.dele} estavam geladas, e {A.ele} as esfregou sem conseguir esquentá-las.",
+      "{A} contou os passos em voz baixa, como fazia quando era criança e tinha medo.",
+      "A lanterna piscou duas vezes, e {A} bateu nela com força até a luz voltar.",
+      "{A} sentiu um cheiro estranho, doce e podre ao mesmo tempo, que não sabia de onde vinha.",
+      "{A} engoliu em seco, sentindo a garganta apertada.",
+      "Um arrepio subiu pela espinha {A.dele} e não quis ir embora.",
+      "{A} segurou o fôlego, ouvindo o próprio coração bater nos ouvidos.",
+      "As pernas {A.dele} tremiam, e {A.ele} precisou se apoiar na parede.",
+      "{A} sentiu um sopro frio no pescoço, vindo de lugar nenhum.",
+      "{A} apertou a lanterna com tanta força que os dedos doeram."
+    ],
+    romance: [
+      "{A} ajeitou o cabelo sem perceber, como fazia quando estava nervos{A:o|a}.",
+      "O coração {A.dele} batia rápido demais, e {A.ele} torceu para que ninguém percebesse.",
+      "{A} sorriu sozinh{A:o|a}, lembrando de alguma coisa que não contou a ninguém.",
+      "Havia um perfume no ar, suave, que fez {A} fechar os olhos por um instante.",
+      "{A} mordeu o lábio, segurando uma palavra que quase escapou.",
+      "As bochechas {A.dele} esquentaram, e {A.ele} fingiu que era o calor da tarde.",
+      "{A} brincou com um anel no dedo, girando-o devagar.",
+      "Por um instante, {A} esqueceu o que ia dizer, e o silêncio ficou doce em vez de estranho.",
+      "{A} sentiu um frio bom na barriga e tentou disfarçar.",
+      "{A} prendeu o cabelo atrás da orelha, devagar, sem perceber.",
+      "Um sorriso bobo apareceu no rosto {A.dele}, e {A.ele} não conseguiu apagá-lo.",
+      "{A} olhou para baixo, de repente interessad{A:o|a} demais nos próprios sapatos.",
+      "{A} sentiu as mãos suarem e as escondeu nos bolsos.",
+      "O peito {A.dele} ficou apertado, de um jeito estranho e agradável."
+    ],
+    misterio: [
+      "{A} anotou mais uma coisa no caderno, sublinhando duas vezes.",
+      "Os olhos {A.dele} passearam pelo lugar, demorando em cada detalhe fora do comum.",
+      "{A} passou o dedo sobre a mesa e examinou a poeira com atenção.",
+      "Havia uma marca na parede que não estava ali da última vez, e {A} reparou.",
+      "{A} franziu a testa, juntando peças que ainda não se encaixavam.",
+      "Um papel amassado no chão chamou a atenção {A.dele}, e {A.ele} o guardou no bolso.",
+      "{A} ficou em silêncio, ouvindo mais do que falando, como sempre fazia.",
+      "O relógio marcava uma hora que não fazia sentido, e {A} não esqueceu disso.",
+      "{A} cruzou os braços, pensativ{A:o|a}, sem tirar os olhos do que via.",
+      "{A} repetiu baixinho o que tinha ouvido, procurando o detalhe que faltava.",
+      "{A} tirou do bolso um papel dobrado e conferiu uma anotação antiga.",
+      "{A} inclinou a cabeça, como fazia quando algo não batia.",
+      "{A} esfregou o queixo, juntando pistas em silêncio.",
+      "{A} olhou para o relógio e anotou a hora exata."
+    ],
+    comedia: [
+      "{A} tentou parecer sério, mas uma risada escapou antes que pudesse segurar.",
+      "Havia uma mancha de molho na roupa {A.dele}, e ninguém teve coragem de avisar.",
+      "{A} tropeçou num degrau que, jurava, não estava ali antes.",
+      "O estômago {A.dele} roncou alto no pior momento possível.",
+      "{A} coçou a cabeça, olhando para a confusão como quem olha para um quebra-cabeça sem peças.",
+      "Um gato passou pelos pés {A.dele} com ar de quem era dono do lugar.",
+      "{A} suspirou, dramaticamente, para ninguém em particular.",
+      "Alguém derrubou alguma coisa ao fundo, e {A} nem se deu ao trabalho de olhar.",
+      "{A} revirou os olhos com tanta força que quase viu o próprio cérebro.",
+      "{A} tentou sair de fininho e esbarrou numa pilha de panelas.",
+      "{A} fez uma careta que ninguém viu, felizmente.",
+      "{A} contou até dez, depois até vinte, e mesmo assim não adiantou.",
+      "{A} ajeitou a roupa amarrotada, sem muito sucesso.",
+      "{A} sorriu amarelo, do jeito que fazia quando tudo dava errado."
+    ]
+  });
+  var DETALHE_COMUM = Object.freeze([
+    "{A} passou a mão pelo rosto, como quem tenta acordar de vez.",
+    "{A} ficou parad{A:o|a} por um segundo, ouvindo o próprio silêncio.",
+    "Os olhos {A.dele} se demoraram num ponto qualquer, sem ver nada.",
+    "{A} apertou os lábios, segurando o que não queria dizer.",
+    "{A} mexeu nos dedos, um por um, sem perceber.",
+    "Um cansaço antigo pesou nos ombros {A.dele} por um instante.",
+    "{A} endireitou as costas, como quem se prepara para o que vem.",
+    "{A} deixou escapar um suspiro curto, quase sem som.",
+    "{A} cruzou os braços, depois descruzou, sem saber o que fazer com eles.",
+    "A garganta {A.dele} ficou seca de repente.",
+    "{A} passou a língua nos lábios e engoliu em seco.",
+    "{A} ajeitou a gola da roupa, num gesto automático.",
+    "{A} balançou a cabeça devagar, ainda tentando entender.",
+    "As mãos {A.dele} encontraram os bolsos, à procura de nada.",
+    "{A} piscou algumas vezes, como quem afasta uma lembrança.",
+    "{A} olhou para baixo por um momento, depois de volta para a frente.",
+    "{A} sentiu o coração dar um pulo e voltar ao lugar.",
+    "{A} mordeu a parte de dentro da bochecha, pensativ{A:o|a}.",
+    "Um meio sorriso apareceu e sumiu no rosto {A.dele}.",
+    "{A} esfregou as mãos uma na outra, mais por nervoso que por frio."
+  ]);
+  var PERFIL = Object.freeze([
+    "Quem convivia com {P} aprendia a ler os silêncios {P.dele}, que diziam mais do que as palavras.",
+    "Havia em {P} um jeito de olhar que parecia medir tudo e todos, sem pressa e sem desculpas.",
+    "{P} raramente pedia ajuda, e quando pedia, era porque já tinha tentado tudo sozinh{P:o|a}.",
+    "Por fora, {P} parecia simples; por dentro, guardava camadas que pouca gente chegava a ver.",
+    "As pessoas costumavam subestimar {P}, e quase sempre se arrependiam disso mais tarde.",
+    "{P} tinha opiniões firmes sobre quase tudo, mas mudava de ideia quando alguém {P.o} convencia de verdade.",
+    "Era difícil dizer se {P} estava feliz ou triste; {P.ele} tinha aprendido cedo a esconder as duas coisas.",
+    "Quem ganhava a confiança de {P} ganhava junto uma lealdade difícil de encontrar."
+  ]);
+  var PONTE = Object.freeze({
+    sobe: [
+      "Cada minuto que passava deixava tudo um pouco mais perigoso, e {A} sentia isso na pele.",
+      "Havia algo errado no ar, uma tensão que crescia sem ninguém saber de onde vinha.",
+      "O que parecia simples ficava mais complicado a cada passo, como um nó que aperta quando se puxa.",
+      "Quanto mais {A} avançava, mais claro ficava que nada ia sair como planejado.",
+      "As peças se moviam depressa demais, e não havia tempo para pensar em todas.",
+      "Era como andar sobre gelo fino, ouvindo-o rachar a cada passo.",
+      "A sensação de estar sendo observad{A:o|a} não abandonava {A} nem por um segundo.",
+      "Cada escolha parecia abrir duas portas novas, e as duas davam para lugares escuros.",
+      "O perigo já não era uma possibilidade distante; tinha nome, rosto e pressa.",
+      "Tudo indicava que o pior ainda estava por chegar, e {A} se preparava como podia.",
+      "O cerco se fechava devagar, sem barulho, e só quem prestava atenção percebia.",
+      "Ninguém dizia em voz alta, mas todos sentiam que alguma coisa estava para estourar.",
+      "A pressão aumentava, e {A} sentia que bastava um erro para tudo desabar.",
+      "Os sinais de perigo se acumulavam, um em cima do outro, e não havia como ignorar.",
+      "O tempo parecia correr mais rápido justamente quando {A} mais precisava dele.",
+      "Uma inquietação crescia por dentro, dessas que avisam antes que a cabeça entenda.",
+      "Tudo ficava mais apertado, mais urgente, mais difícil de controlar.",
+      "Havia uma ameaça rondando, e ela parecia saber exatamente onde {A} estava.",
+      "Cada passo trazia um risco novo, e voltar já não era opção.",
+      "A sensação era de que o chão podia sumir a qualquer momento."
+    ],
+    desce: [
+      "Por um instante, as coisas pareceram mais leves, como se o mundo tivesse soltado o ar.",
+      "Havia uma calma nova ali, frágil, mas que {A} decidiu aproveitar enquanto durasse.",
+      "A tensão foi se desfazendo aos poucos, como neblina que o sol vai desmanchando.",
+      "Pela primeira vez em muito tempo, ninguém tinha pressa de nada.",
+      "{A} sentiu os ombros relaxarem, devagar, sem pedir permissão.",
+      "O peso que vinha carregando ficou um pouco menor, e isso já era muito.",
+      "Até o silêncio parecia diferente, menos ameaçador, mais gentil.",
+      "Era bom lembrar que nem tudo precisava ser luta o tempo inteiro.",
+      "As coisas pareciam, enfim, começar a se ajeitar, ainda que devagar.",
+      "Havia espaço, agora, para respirar e pensar com um pouco mais de calma.",
+      "O mundo não estava consertado, mas estava, pelo menos, quieto.",
+      "Por um momento, até a esperança pareceu uma ideia razoável.",
+      "Um pouco de paz voltou, tímida, como quem pede licença para entrar.",
+      "O coração {A.dele} desacelerou aos poucos, enfim convencido de que podia.",
+      "Havia tempo, agora, para cuidar das feridas e das ideias.",
+      "O perigo parecia distante, e {A} deixou-se acreditar nisso por um momento.",
+      "As coisas não estavam resolvidas, mas estavam calmas, e isso bastava.",
+      "A respiração ficou mais longa, o olhar mais tranquilo, o corpo mais leve.",
+      "Era o tipo de trégua que se aproveita sem fazer perguntas.",
+      "Nada pedia pressa, e {A} aprendeu a gostar disso."
+    ],
+    estavel: [
+      "Nada tinha mudado por fora, mas por dentro {A} sentia que algo tinha saído do lugar.",
+      "Era difícil saber se aquilo era bom ou ruim, e talvez fosse as duas coisas.",
+      "O dia seguia seu ritmo, e {A} seguia junto, tentando entender para onde ia.",
+      "Havia perguntas no ar, e nenhuma delas tinha pressa de ser respondida.",
+      "As coisas continuavam como estavam, mas com um peso diferente.",
+      "Ninguém parecia notar, mas {A} notava, e guardava cada detalhe.",
+      "Tudo parecia normal, e era justamente essa normalidade que deixava {A} atent{A:o|a}.",
+      "O tempo passava, como sempre passa, levando junto as certezas mais frágeis.",
+      "Era um daqueles momentos que só ganham sentido muito tempo depois.",
+      "{A} sabia que aquilo ainda ia voltar, de um jeito ou de outro.",
+      "Havia um equilíbrio estranho ali, desses que não duram muito.",
+      "O caminho seguia, e cada passo dizia um pouco mais sobre quem {A} era.",
+      "Algo tinha mudado, embora fosse difícil dizer exatamente o quê.",
+      "{A} guardou aquilo para pensar depois, quando houvesse tempo.",
+      "As coisas seguiram, sem grandes sobressaltos, mas também sem respostas.",
+      "Era só mais um passo num caminho que ainda parecia longo.",
+      "Ninguém sabia ainda o que aquilo ia significar mais adiante.",
+      "Havia uma calma tensa no ar, dessas que antecedem decisões.",
+      "O mundo continuava girando, e {A} tentava acompanhar o ritmo.",
+      "Cada detalhe parecia pequeno, mas {A} desconfiava de detalhes pequenos."
+    ]
+  });
+  var FECHO = Object.freeze({
+    sobe: [
+      "E aquilo era só o começo.",
+      "O pior, ninguém duvidava, ainda estava por vir.",
+      "A partir dali, nada ia ser simples.",
+      "E, em algum lugar, alguém já se preparava para o próximo passo.",
+      "O perigo tinha chegado mais perto, e não ia recuar.",
+      "Havia uma tempestade se formando, e todos podiam sentir.",
+      "O relógio corria, e cada minuto contava.",
+      "E a calma, se é que existia, não ia durar muito.",
+      "O que vinha a seguir ia exigir muito mais.",
+      "A sombra daquilo ia acompanhar todos por um bom tempo.",
+      "Ninguém conseguiria dormir tranquilo naquela noite.",
+      "E as coisas, dali em diante, só iam se complicar.",
+      "Algo tinha se movido no tabuleiro, e não a favor deles.",
+      "O tempo de esperar tinha acabado."
+    ],
+    desce: [
+      "Por enquanto, era o bastante.",
+      "Pela primeira vez em muito tempo, havia espaço para respirar.",
+      "O resto podia esperar até amanhã.",
+      "E, naquele momento, isso bastava.",
+      "A tempestade, pelo menos por ora, tinha passado.",
+      "Havia paz ali, frágil, mas verdadeira.",
+      "O mundo pareceu um pouco mais gentil depois disso.",
+      "Era um pequeno descanso no meio do caminho, e todos sabiam aproveitar.",
+      "A noite chegou mansa, pela primeira vez em muito tempo.",
+      "Ninguém pediu mais nada ao dia, e o dia não pediu mais nada a ninguém.",
+      "Por um momento, tudo pareceu no lugar certo.",
+      "Até o vento parecia ter decidido descansar.",
+      "O silêncio que veio depois era bom, desses que curam.",
+      "O resto podia esperar, e pela primeira vez esperar não doía."
+    ],
+    estavel: [
+      "E a vida seguiu, como sempre segue.",
+      "O que viria depois ainda era uma pergunta sem resposta.",
+      "Nada estava resolvido, mas algo tinha mudado de lugar.",
+      "O dia continuou, indiferente, e com ele a história.",
+      "Era cedo para saber o que aquilo significava.",
+      "Ainda havia muito caminho pela frente.",
+      "E o tempo, como sempre, tratou de seguir em frente.",
+      "Cada coisa, agora, esperava a sua hora.",
+      "A história, como sempre, seguiu seu curso.",
+      "Restava saber o que cada um faria com aquilo.",
+      "O caminho continuava, e não havia atalhos.",
+      "Cada passo levava a outro, e o próximo ainda era incerto.",
+      "O dia terminou como começou: cheio de perguntas.",
+      "Havia tempo, ainda, mas não muito."
+    ]
+  });
+
+  // engine/src/procedural/nucleos-1.js
+  var NUCLEOS_1 = Object.freeze({
+    abertura: [
+      "Tudo começou {L.no}, num dia que parecia igual a todos os outros. As pessoas cuidavam das próprias vidas, e ninguém percebia que {X.o} já mudava o rumo das coisas.",
+      "Antes de tudo mudar, {L.o} era um lugar onde quase nada acontecia. {A} conhecia cada rua, cada rosto, cada barulho, e achava que conhecia também o próprio futuro.",
+      "Quem chegasse {L.ao} naquela época não veria nada de especial. Mas havia uma história esperando para começar, e ela tinha a ver com {A} e com {X.o}."
+    ],
+    prologo: [
+      "Muito antes de {A} nascer, alguém escondeu {X.o} num lugar que ninguém deveria encontrar. Aquela escolha, feita às pressas numa noite sem lua, ia cobrar seu preço anos depois.",
+      "Havia uma história que os velhos contavam baixinho, sobre {X.o} e sobre quem tinha pago caro por ele. Quase ninguém acreditava. Quase ninguém sabia que era verdade.",
+      "Numa época que já ninguém lembrava direito, um acordo foi quebrado {L.no}. Ninguém viu, ninguém contou, mas as consequências ficaram esperando, quietas, pela hora certa."
+    ],
+    estabelecimento: [
+      "A cena se abriu {L.no}, num fim de tarde em que tudo parecia suspenso. {A} chegou devagar, reparando em quem estava ali e em quem faltava.",
+      "{L.o} estava diferente naquele dia, e {A} percebeu assim que entrou. As mesmas paredes, as mesmas vozes, mas uma tensão nova pairando no ar.",
+      "Era manhã cedo quando {A} chegou {L.ao}. Poucas pessoas já estavam de pé, e cada uma parecia guardar um motivo para estar ali tão cedo."
+    ],
+    transicao: [
+      "O caminho até {L2.o} levou mais tempo do que {A} esperava. A paisagem mudava devagar, e com ela mudava também alguma coisa por dentro.",
+      "{A} deixou {L.o} antes do amanhecer, sem se despedir de ninguém. A estrada até {L2.o} era conhecida só de histórias, e as histórias não falavam bem dela.",
+      "Foram dias de viagem até {L2.o}, entre poeira, cansaço e silêncio. {A} repassou mil vezes o que tinha acontecido e o que ainda podia acontecer."
+    ],
+    passagemDeTempo: [
+      "Os dias viraram semanas sem que {A} percebesse direito. As feridas fecharam, as conversas mudaram de assunto, e a vida voltou a ter um ritmo próprio.",
+      "Passou-se um mês inteiro. {A} aprendeu a dormir de novo, a comer sem pressa, a fingir que tudo estava bem, mesmo sabendo que não estava.",
+      "A estação mudou {L.no}, e com ela mudou a rotina. {A} contava o tempo pelas pequenas coisas: as folhas caindo, as noites mais longas, a saudade maior."
+    ],
+    elipse: [
+      "O que aconteceu naquela noite ficou entre {A} e as paredes. Na manhã seguinte, ninguém tocou no assunto, e era melhor assim.",
+      "Não vale a pena contar cada passo do caminho. Basta dizer que {A} chegou, cansad{A:o|a}, mas inteir{A:o|a}, e que o pior ainda estava por vir.",
+      "As horas seguintes foram iguais umas às outras: esperar, ouvir, esperar de novo. Quando enfim algo mudou, {A} já tinha perdido a noção do tempo."
+    ],
+    flashback: [
+      "{A} lembrou de repente de uma tarde antiga, quando ainda era criança e tudo parecia simples. Alguém {A.o} segurava pela mão e prometia que nada de mal ia acontecer.",
+      "A memória voltou inteira, como se tivesse acontecido ontem. {A} estava {L.no}, anos antes, ouvindo uma conversa que não devia ter ouvido.",
+      "Muito tempo atrás, {A} tinha feito uma escolha que nunca contou a ninguém. Agora, de repente, aquela escolha voltava com todo o seu peso."
+    ],
+    flashforward: [
+      "Mais tarde, quando tudo tivesse terminado, {A} ia lembrar daquele momento como o último em que ainda tinha escolha. Mas, naquela hora, não fazia ideia disso.",
+      "Ninguém sabia ainda, mas {X.o} ia mudar de mãos três vezes antes do fim. E, em cada uma delas, alguém ia pagar um preço alto.",
+      "Dali a pouco tempo, {L.o} ia estar em chamas. Naquela noite, porém, tudo ainda parecia calmo, e {A} dormiu sem imaginar o que vinha."
+    ],
+    corteParalelo: [
+      "Enquanto isso, longe dali, {B} recebia notícias que mudavam seus planos. Sorriu devagar, do jeito de quem vê uma oportunidade onde os outros veem problema.",
+      "Ao mesmo tempo, em outro canto, {B} preparava o próximo passo. Não tinha pressa; sabia que {A} ia cometer um erro, cedo ou tarde.",
+      "Naquela mesma hora, {B} examinava um mapa à luz fraca de uma vela. Cada marca no papel era um passo a menos entre {B.ele} e {X.o}."
+    ],
+    trocaDePontoDeVista: [
+      "Para {O}, as coisas pareciam bem diferentes. Via {A} de longe, sem entender direito o que movia aquela teimosia, mas admirando-a mesmo sem querer.",
+      "{O} acompanhava tudo em silêncio, guardando as próprias opiniões. Do lugar {O.dele}, os erros de {A} eram óbvios, e as qualidades também.",
+      "Se alguém perguntasse a {O}, a história seria outra. {O} tinha visto coisas que {A} não viu, e sabia de outras que {A} nem imaginava."
+    ],
+    interludio: [
+      "Longe das grandes decisões, a vida seguia em pequenos gestos. Alguém varria a calçada, alguém cantava baixinho, e por um momento ninguém pensava em perigo.",
+      "Houve um intervalo, um daqueles momentos em que nada importante acontece. {A} aproveitou para ficar quiet{A:o|a}, só ouvindo o mundo.",
+      "Entre um capítulo e outro da vida, há sempre um espaço vazio. Foi nesse espaço que {A} se permitiu, por um instante, não ser ninguém."
+    ],
+    resumo: [
+      "Nos dias seguintes, muita coisa aconteceu: alianças se desfizeram, notícias chegaram, planos mudaram de forma. {A} acompanhou tudo de perto, tentando não perder o fio.",
+      "Em poucas semanas, {A} aprendeu mais do que em anos. Conheceu gente nova, perdeu algumas certezas e descobriu onde estavam os verdadeiros perigos.",
+      "O resto daquela fase pode ser contado em poucas palavras: tentativas, recuos, pequenas vitórias e derrotas maiores. Tudo isso deixou {A} mais forte e mais cansad{A:o|a}."
+    ],
+    gancho: [
+      "Foi então que {A} ouviu passos atrás de si. Passos que não deviam estar ali, vindos de onde ninguém deveria estar.",
+      "Quando {A} abriu a porta, a última coisa que esperava encontrar era aquilo. E, depois daquilo, nada mais podia continuar como antes.",
+      "Antes que {A} pudesse reagir, uma voz conhecida disse seu nome no escuro. Uma voz que {A} tinha certeza de nunca mais ouvir."
+    ],
+    retomada: [
+      "Fazia tempo que {A} não pensava naquilo, mas agora era impossível evitar. Tudo o que tinha ficado para trás voltava a pedir resposta.",
+      "Para entender o que veio depois, é preciso lembrar onde as coisas estavam: {A} queria {objetivo}, e o tempo estava acabando.",
+      "Depois de tantos desvios, a história voltava ao ponto de partida. {A} estava de novo {L.no}, com as mesmas perguntas e menos ilusões."
+    ],
+    epilogo: [
+      "Anos depois, {L.o} já não era o mesmo. Novas casas, novos rostos, e quase ninguém lembrava do que tinha acontecido ali, a não ser {A}.",
+      "Muito tempo se passou desde aqueles dias. {A} envelheceu, mudou de hábitos, aprendeu a rir de coisas que antes doíam. Mas nunca esqueceu.",
+      "Quando contavam aquela história às crianças, já não usavam nomes verdadeiros. Mas {A} sabia que cada palavra tinha um pedaço de verdade."
+    ],
+    fecho: [
+      "E assim terminou aquela história, sem fanfarra, do jeito que as coisas importantes costumam terminar. {A} olhou para {L.o} uma última vez e seguiu em frente.",
+      "A noite caiu sobre {L.o}, e com ela um silêncio diferente, menos pesado. {A} fechou os olhos e, pela primeira vez em muito tempo, dormiu em paz.",
+      "Tudo o que tinha começado {L.no} terminava ali, de um jeito que ninguém tinha previsto. E, de algum modo, {A} sentiu que estava certo assim."
+    ],
+    lugar: [
+      "{L.o} era maior do que parecia de longe. Havia ruas que se cruzavam sem lógica, praças escondidas e cantos onde a luz quase não chegava.",
+      "Ninguém sabia ao certo quem tinha construído {L.o}, mas todos concordavam que não tinha sido feito para gente comum. Cada pedra parecia ter uma história.",
+      "{L.o} tinha cheiro de coisa antiga e de comida feita no fogo. As pessoas ali falavam baixo e olhavam para estranhos com uma curiosidade cautelosa."
+    ],
+    atmosfera: [
+      "Havia alguma coisa no ar {L.do} que deixava todos inquietos. Ninguém sabia dar nome, mas todos sentiam, como se o lugar inteiro estivesse esperando.",
+      "O clima {L.do} era de festa, mas uma festa nervosa, cheia de risos altos demais. Era o tipo de alegria que esconde medo.",
+      "{L.o} parecia respirar devagar, como um animal adormecido. Era bonito e calmo, mas ninguém se esquecia de que animais adormecidos acordam."
+    ],
+    clima: [
+      "Uma tempestade se aproximava de {L.o}, escurecendo o céu antes da hora. O vento trazia areia, folhas e o cheiro de chuva pesada.",
+      "O calor {L.do} era sufocante, desses que tiram a vontade de pensar. Até os cachorros se escondiam nas sombras, esperando a noite chegar.",
+      "O frio chegou de repente {L.ao}, cobrindo tudo de branco em poucas horas. Quem não estava preparado ia sofrer, e muitos não estavam."
+    ],
+    regraDoMundo: [
+      "Ali havia uma regra que ninguém quebrava: quem pedia ajuda ficava devendo, e toda dívida era cobrada. {A} aprendeu isso do jeito difícil.",
+      "Naquele mundo, nada era de graça. Cada poder tinha um custo, cada favor tinha um preço, e cada promessa quebrada deixava marca.",
+      "Existia uma lei antiga {L.no}, que proibia mexer {X.no} sem permissão. Ninguém lembrava quem tinha feito a lei, mas todos tinham medo de quebrá-la."
+    ],
+    sistemaDePoder: [
+      "O poder ali vinha de dentro, mas não era infinito. Quem usava demais pagava com o próprio corpo, e alguns pagavam com a vida.",
+      "Havia uma energia que corria por tudo, e poucos sabiam usá-la. Para isso, era preciso treino, disciplina e uma vontade que não se quebrasse.",
+      "Os poderes daquele mundo seguiam regras rígidas: cada técnica tinha um limite, cada limite tinha um preço, e ninguém escapava das regras por muito tempo."
+    ],
+    lore: [
+      "Contavam que, muito antes de qualquer cidade existir, uma guerra terrível tinha acontecido ali. {X.o} teria sido a causa e também o fim daquela guerra.",
+      "As lendas falavam de um tempo em que deuses andavam entre as pessoas. Quando foram embora, deixaram {X.o} como lembrança e como aviso.",
+      "Segundo a história mais antiga {L.do}, o primeiro morador fez um pacto com algo que vivia na terra. O pacto ainda valia, e ninguém sabia como desfazê-lo."
+    ],
+    costume: [
+      "Havia um costume {L.no}: ninguém comia antes de oferecer um pedaço ao vizinho. Quem esquecia era visto com desconfiança por semanas.",
+      "Uma vez por ano, as pessoas {L.do} apagavam todas as luzes e esperavam em silêncio até o amanhecer. Ninguém lembrava por quê, mas ninguém ousava parar.",
+      "Ali, cumprimentar alguém com a mão esquerda era uma ofensa grave. {A} descobriu isso tarde demais, sob o olhar gelado de todos."
+    ],
+    hierarquia: [
+      "Quem mandava {L.no} não era quem parecia mandar. Por trás dos chefes visíveis havia outros, mais quietos e muito mais perigosos.",
+      "Havia uma ordem clara ali: os de cima decidiam, os do meio obedeciam e os de baixo pagavam a conta. {A} sabia muito bem onde estava.",
+      "Subir naquela hierarquia exigia mais do que talento: exigia alianças, sacrifícios e uma boa dose de esquecimento moral."
+    ],
+    tecnologia: [
+      "Havia máquinas {L.no} que ninguém mais sabia construir, só consertar. Cada peça quebrada era um pequeno desastre, e as peças quebravam cada vez mais.",
+      "As pessoas ali usavam objetos estranhos no dia a dia, coisas que para {A} pareciam mágica. Para elas, era só o jeito normal de viver.",
+      "O equipamento era velho, remendado, mas funcionava. {A} aprendeu rápido que, ali, saber consertar valia mais do que saber lutar."
+    ],
+    criatura: [
+      "A criatura apareceu na beira da estrada, enorme e silenciosa. Não atacou, apenas olhou, e aquele olhar disse mais do que qualquer rugido.",
+      "Diziam que algo vivia na floresta perto {L.do}, algo que caçava à noite e nunca deixava rastros. {A} achava que era só história, até ver as marcas.",
+      "O animal era pequeno, quase bonito, e por isso mesmo {A} demorou a perceber o perigo. Quando percebeu, já estava cercad{A:o|a}."
+    ],
+    objetoImportante: [
+      "{X.o} parecia comum à primeira vista, mas quem o segurava sentia um peso estranho, maior do que o do metal. Era isso que todos queriam.",
+      "Muita gente já tinha morrido por causa {X.do}. {A} olhou para ele e se perguntou se valia mesmo tanto, ou se o valor estava só no medo dos outros.",
+      "Ninguém sabia exatamente o que {X.o} fazia, mas todos tinham certeza de que fazia algo. E certezas assim são perigosas."
+    ],
+    rota: [
+      "O caminho até {L2.o} passava por três lugares que ninguém recomendava: um rio traiçoeiro, uma floresta escura e uma cidade sem lei.",
+      "{A} estudou o mapa por horas, traçando e apagando caminhos. Nenhum era seguro, mas alguns eram menos perigosos que outros.",
+      "Havia duas rotas até {L2.o}: uma rápida e arriscada, outra longa e quase segura. O tempo decidia por {A}, e o tempo dizia pressa."
+    ],
+    presagio: [
+      "Naquela manhã, os pássaros não cantaram {L.no}. Os mais velhos fecharam as janelas e rezaram baixinho, porque sabiam o que aquilo significava.",
+      "O céu ficou vermelho ao entardecer, um vermelho estranho que ninguém lembrava de ter visto antes. Algumas pessoas choraram sem saber por quê.",
+      "Um corvo pousou na janela {A.dele} e ficou ali, imóvel, por tempo demais. {A} tentou rir daquilo, mas o riso não saiu."
+    ],
+    apresentacao: [
+      "{P} tinha um jeito próprio de entrar nos lugares, como se pedisse desculpas e, ao mesmo tempo, não se importasse com o que pensavam. Era difícil não reparar em {P}, mesmo quando {P.ele} tentava passar despercebid{P:o|a}.",
+      "Quem conhecia {P} costumava dizer que {P.ele} via o mundo de um jeito diferente. Falava pouco, observava muito e guardava para si as conclusões mais importantes, até a hora certa de usá-las.",
+      "{P} não era alguém que se esquecia fácil. Tinha uma teimosia antiga, uma risada rara e uma maneira de olhar que parecia medir cada pessoa, cada palavra e cada intenção escondida."
+    ],
+    retrato: [
+      "{P} vestia sempre roupas simples, gastas nos cotovelos, mas limpas e bem cuidadas. Tinha o hábito de mexer nas mãos quando ficava nervos{P:o|a}, e quem prestava atenção percebia isso logo.",
+      "Havia em {P} um cansaço que não combinava com a idade, como se carregasse mais anos do que tinha vivido. Os olhos, porém, ainda brilhavam quando alguma coisa {P.o} interessava de verdade.",
+      "{P} andava com pressa, sempre olhando para o chão, como quem procura algo perdido. Quando levantava o rosto, tinha um sorriso inesperado, que desarmava quem estava por perto."
+    ],
+    tracoEmAcao: [
+      "Quando alguém deixou cair as compras na rua, {P} foi a única pessoa a parar para ajudar. Fez isso sem dizer nada, sem esperar agradecimento, como se fosse a coisa mais natural do mundo.",
+      "{P} discutiu por meia hora com um vendedor por causa de um troco errado. Não era pelo dinheiro: era pelo princípio, e {P} não abria mão de princípios por nada.",
+      "Diante do problema, enquanto todos falavam ao mesmo tempo, {P} ficou em silêncio, pensando. Quando enfim falou, foi para dar a única solução que fazia sentido."
+    ],
+    habito: [
+      "Toda manhã, {P} acordava antes do sol e preparava um chá forte, sempre na mesma caneca rachada. Era um ritual pequeno, mas sem ele o dia parecia começar torto.",
+      "{P} tinha a mania de contar os passos quando estava nervos{P:o|a}. Ninguém sabia de onde vinha aquilo, e {P} preferia não explicar.",
+      "Antes de dormir, {P} sempre conferia três vezes se a porta estava trancada. Era um hábito antigo, nascido de uma noite que {P.ele} nunca conseguiu esquecer."
+    ],
+    passado: [
+      "{P} tinha crescido longe dali, numa casa onde as palavras eram raras e os silêncios, pesados. Aprendeu cedo a se virar sozinh{P:o|a}, porque ninguém mais ia fazer isso por {P.ele}.",
+      "Houve um tempo em que {P} era outra pessoa, mais alegre, mais confiante. Algo aconteceu naquela época, algo de que {P.ele} nunca falava, mas que tinha deixado marcas fundas.",
+      "A família de {P} tinha perdido tudo quando {P.ele} ainda era jovem. Desde então, {P} carregava a vontade teimosa de reconstruir o que tinha sido tirado."
+    ],
+    desejo: [
+      "No fundo, o que {P} mais queria não tinha nada a ver com glória ou riqueza. Queria só um lugar para chamar de seu, onde pudesse descansar sem medo.",
+      "{P} sonhava, em segredo, com o dia em que seria vist{P:o|a} de verdade, não pelo que fazia, mas por quem era. Esse desejo movia mais do que {P.ele} admitia.",
+      "Havia uma coisa que {P} desejava acima de tudo: ser perdoad{P:o|a} por alguém que talvez nunca mais pudesse perdoar. Esse desejo sem saída {P.o} acompanhava em silêncio."
+    ],
+    medo: [
+      "O maior medo de {P} não era morrer, mas falhar com quem confiava {P.com}. Esse medo aparecia nas horas mais calmas, quando nada mais ocupava a cabeça.",
+      "{P} tinha pavor de lugares fechados, desde uma noite antiga que nunca contou a ninguém. Bastava uma porta trancada para o coração disparar.",
+      "O que mais assustava {P} era ficar sozinh{P:o|a}, sem ninguém que lembrasse seu nome. Por isso, mesmo cansad{P:o|a}, nunca recusava uma companhia."
+    ],
+    ferida: [
+      "Havia uma ferida antiga em {P}, dessas que não aparecem por fora. Ela doía nos momentos mais inesperados e guiava escolhas que {P.ele} nem percebia estar fazendo.",
+      "{P} nunca tinha superado a perda de alguém muito querido. Fingia que sim, ria nas horas certas, mas carregava aquela ausência como uma pedra no bolso.",
+      "Alguém em quem {P} confiava muito tinha {P.o} abandonado uma vez. Desde então, {P} desconfiava de toda gentileza, esperando o momento em que ela ia acabar."
+    ],
+    segredoPessoal: [
+      "{P} guardava um segredo que, se viesse à tona, mudaria a forma como todos {P.o} viam. Às vezes, quase contava. Na hora, as palavras sempre fugiam.",
+      "Havia uma coisa que {P} tinha feito e que ninguém sabia. Uma escolha errada, feita por medo, que ainda pesava em cada noite mal dormida.",
+      "{P} não era exatamente quem dizia ser. Por trás do nome e da história que contava, havia outra verdade, bem guardada e perigosa."
+    ],
+    habilidade: [
+      "{P} tinha um talento raro para perceber mentiras. Bastava um olhar, uma pausa estranha, e {P.ele} já sabia que alguma coisa não estava certa.",
+      "Poucas pessoas eram tão rápidas quanto {P} quando o perigo apertava. Pensava, decidia e agia num instante, enquanto os outros ainda tentavam entender.",
+      "{P} sabia fazer coisas com as mãos que pareciam mágica: consertar o que estava quebrado, abrir o que estava trancado, construir o que ninguém imaginava."
+    ],
+    limite: [
+      "{P} tinha um ponto fraco que tentava esconder: travava diante de autoridade. Bastava alguém levantar a voz para {P.ele} perder toda a coragem.",
+      "Por mais que tentasse, {P} não conseguia mentir bem. O rosto entregava tudo, e isso já tinha custado caro mais de uma vez.",
+      "O corpo de {P} não acompanhava a vontade. Cansava rápido, machucava fácil, e cada esforço grande cobrava dias de descanso."
+    ],
+    voz: [
+      "{P} falava sempre baixo, quase sussurrando, e por isso as pessoas se calavam para ouvir. Tinha o hábito de terminar as frases com uma pergunta, como quem testa o outro.",
+      "Quando {P} abria a boca, todo mundo sabia que vinha alguma ironia. Tinha um humor seco, rápido, que às vezes feria sem querer.",
+      "{P} misturava palavras antigas com gírias novas, um jeito de falar só seu. Quem convivia com {P.ele} acabava, sem perceber, falando igual."
+    ],
+    momentoDeHumanidade: [
+      "No meio de tudo, {P} parou para dividir a última comida com um cachorro magro que {P.o} seguia. Ninguém viu, e {P} preferiu assim.",
+      "{P} ficou acordad{P:o|a} a noite inteira ao lado de alguém doente, sem que ninguém pedisse. De manhã, fingiu que tinha dormido bem.",
+      "Por um instante, a máscara de {P} caiu, e todos viram o medo que {P.ele} escondia. Foi breve, mas bastou para que ficasse mais fácil gostar de {P.ele}."
+    ],
+    contradicao: [
+      "{P} dizia que não se importava com ninguém, mas foi a primeira pessoa a correr quando alguém pediu socorro. As palavras diziam uma coisa; os gestos, outra.",
+      "Apesar de jurar que nunca mais voltaria ali, {P} sempre encontrava um motivo para passar perto. Era uma contradição que {P.ele} mesm{P:o|a} não sabia explicar.",
+      "{P} pregava a calma, mas explodia nas horas mais erradas. Sabia disso, e era justamente isso que mais {P.o} irritava em si mesm{P:o|a}."
+    ],
+    mudancaDePersonagem: [
+      "Quem conhecia {P} de antes mal {P.o} reconheceria agora. A pessoa insegura tinha dado lugar a alguém que olhava nos olhos e não pedia desculpas por existir.",
+      "{P} já não reagia como antes. Onde antes havia raiva, agora havia paciência; onde havia medo, agora havia uma calma difícil de abalar.",
+      "Alguma coisa em {P} tinha mudado para sempre. Não era melhor nem pior; era diferente, e {P.ele} estava aprendendo a conviver com isso."
+    ],
+    autoimagem: [
+      "{P} se via como alguém comum, sem nada de especial, e acreditava nisso com todas as forças. Era uma crença que {P.o} protegia e, ao mesmo tempo, {P.o} prendia.",
+      "No espelho, {P} só enxergava defeitos: o que não tinha feito, o que tinha feito errado, o que nunca seria. Os outros viam outra coisa, mas {P} não acreditava.",
+      "{P} se achava forte demais para precisar de ajuda. Era uma ideia confortável, mas que mais cedo ou mais tarde ia ser posta à prova."
+    ]
+  });
+
+  // engine/src/procedural/nucleos-2.js
+  var NUCLEOS_2 = Object.freeze({
+    chamado: [
+      "A notícia chegou de manhã, trazida por alguém que corria sem fôlego: {X.o} tinha sumido, e com ele qualquer chance de paz. Todos olharam para {A}, e {A} entendeu que não podia fingir que não era com {A.ele}.",
+      "Uma carta sem assinatura apareceu debaixo da porta {A.dele}, com uma única frase e um pedido de socorro. {A} leu três vezes, e na terceira já sabia que sua vida tranquila tinha acabado.",
+      "Foi um grito no meio da noite que tirou {A} da cama. Lá fora, {L.o} estava em alvoroço, e alguém precisava fazer alguma coisa antes que fosse tarde demais."
+    ],
+    recusa: [
+      "{A} disse não. Disse alto, com firmeza, e depois passou a noite inteira tentando se convencer de que tinha feito a coisa certa. Não conseguiu.",
+      "A primeira reação de {A} foi fugir daquilo. Inventou desculpas, falou de responsabilidades, lembrou de todos os motivos para ficar onde estava. Nenhum deles parecia suficiente.",
+      "{A} virou as costas e foi embora, jurando que não era problema {A.dele}. Mas, a cada passo, o peso daquela escolha ficava maior."
+    ],
+    objetivo: [
+      "Naquela noite, {A} tomou uma decisão: precisava {objetivo}. Não era uma decisão bonita, cheia de certeza; era cansada, feita no escuro, entre um pensamento ruim e outro.",
+      "Tudo ficou claro de repente. {A} ia {objetivo}, custasse o que custasse, porque o que estava em jogo era {aposta}.",
+      "{A} escreveu num pedaço de papel o que precisava fazer: {objetivo}. Depois dobrou o papel, guardou no bolso e prometeu a si mesm{A:o|a} que não ia esquecer."
+    ],
+    motivo: [
+      "{A} fazia aquilo {motivo}. Não era coragem, nem vontade de ser herói; era só a incapacidade de ficar parad{A:o|a} vendo tudo desmoronar.",
+      "Se alguém perguntasse por que {A} estava ali, a resposta seria simples: {motivo}. Por trás da resposta simples, porém, havia uma história inteira.",
+      "Havia muitos motivos para desistir, mas só um para continuar, e era mais forte que todos os outros juntos: {motivo}."
+    ],
+    aposta: [
+      "Se {A} falhasse, não seria só uma derrota pessoal. Estava em jogo {aposta}, e {A} sabia que não ia conseguir conviver com essa perda.",
+      "O preço do fracasso era alto demais para pensar com calma. {A} repetia para si mesm{A:o|a} o que estava em jogo, {aposta}, até a frase perder o sentido.",
+      "Ninguém precisou explicar o tamanho do risco. Todos sabiam que, se aquilo desse errado, iam perder {aposta}, e talvez muito mais."
+    ],
+    prazo: [
+      "Havia um prazo, e ele estava acabando: até a próxima lua cheia, ou tudo estaria perdido. {A} começou a contar os dias como quem conta os próprios batimentos.",
+      "O tempo virou inimigo. Cada hora que passava deixava menos espaço para errar, e {A} sentia o relógio correr mais rápido do que devia.",
+      "Disseram a {A} que tinha três dias. Três dias para {objetivo}, ou nunca mais haveria outra chance."
+    ],
+    plano: [
+      "{A} passou a noite desenhando o plano no chão com um pedaço de carvão: os caminhos, os horários, os pontos fracos. Riscou, corrigiu, riscou de novo, até que fizesse sentido.",
+      "O plano era simples, quase ingênuo: entrar, pegar o que precisava e sair antes que alguém percebesse. {A} sabia que planos simples costumam ser os mais difíceis.",
+      "{A} repassou o plano em voz alta, passo por passo, procurando falhas. Encontrou várias, consertou algumas e aceitou que o resto ficaria por conta da sorte."
+    ],
+    preparacao: [
+      "Os dias de preparação foram longos e cansativos. {A} juntou provisões, consertou o que estava quebrado e treinou até as mãos sangrarem.",
+      "{A} reuniu tudo o que podia precisar: corda, comida, um mapa velho e uma faca que tinha sido do avô. Não era muito, mas era o que havia.",
+      "Antes de partir, {A} precisava estar pront{A:o|a}. Passou horas praticando, estudando e conversando com quem conhecia o caminho."
+    ],
+    conselho: [
+      "{C} ouviu tudo em silêncio e, quando {A} terminou, disse só uma coisa: que a pressa ia ser sua pior inimiga. {A} não gostou do conselho, mas guardou cada palavra.",
+      "— Não confie em quem sorri demais — disse {C}, sem tirar os olhos do fogo. {A} riu, achando exagero, mas mais tarde ia lembrar daquilo com clareza.",
+      "{C} contou uma história antiga, sobre alguém que tinha tentado o mesmo e falhado por orgulho. {A} entendeu que a história era um aviso, e que o aviso era para {A.ele}."
+    ],
+    recrutamento: [
+      "{A} foi procurar {O} sabendo que ia ouvir um não. Ouviu, de fato, mas insistiu, explicou, implorou, até que {O} suspirou e aceitou ir junto.",
+      "Convencer {O} foi mais fácil do que {A} esperava. Bastou falar do que estava em jogo, e {O} já estava pegando as coisas para partir.",
+      "{O} tinha mil motivos para recusar, e disse todos em voz alta. Mas, no fim, apertou a mão de {A} e prometeu estar ao seu lado até o fim."
+    ],
+    promessa: [
+      "{A} prometeu, diante de todos, que voltaria com {X.o} ou não voltaria. Era uma promessa pesada demais, mas uma vez dita, não havia como desdizer.",
+      "Diante de um túmulo simples, {A} jurou que ia terminar o que outra pessoa tinha começado. Disse as palavras baixinho, mas com uma firmeza que surpreendeu a si mesm{A:o|a}.",
+      "{A} fez uma promessa a si mesm{A:o|a}: não ia desistir, não importava o que acontecesse. Escreveu isso na palma da mão, para não esquecer."
+    ],
+    mudancaDeObjetivo: [
+      "De repente, o objetivo antigo já não fazia sentido. {A} percebeu que estava lutando pela coisa errada, e que o que importava de verdade era outra coisa.",
+      "O que antes parecia tudo virou um detalhe. Agora, {A} precisava {objetivo}, e esse novo desafio era muito maior que o anterior.",
+      "{A} entendeu, com um aperto no peito, que tinha sido enganad{A:o|a} desde o começo. O caminho certo levava a outro lugar, e era preciso recomeçar."
+    ],
+    motivoRenovado: [
+      "Quando estava quase desistindo, {A} lembrou do motivo de ter começado: {motivo}. A lembrança não tirou o cansaço, mas deu força para dar mais um passo.",
+      "{A} olhou para o que trazia no bolso, uma lembrança simples de alguém querido, e soube que não podia parar. Não por si, mas por quem esperava.",
+      "Uma frase antiga voltou à cabeça de {A}, dita por alguém que acreditava {A.nele}. Aquilo bastou para que {A} se levantasse mais uma vez."
+    ],
+    tentativa: [
+      "{A} começou pelo caminho mais simples, o que qualquer pessoa sensata escolheria. Estudou {L.o} com cuidado, esperou a hora certa e se moveu devagar, prestando atenção a cada ruído.",
+      "Não houve plano elaborado dessa vez. {A} simplesmente foi, atravessando {L.o} sem olhar para os lados, com a decisão firme de quem já pensou demais.",
+      "{A} avançou passo a passo, rente às sombras, contando mentalmente o que tinha ensaiado. Por alguns instantes, pareceu que ia dar certo."
+    ],
+    obstaculo: [
+      "Foi então que tudo mudou: um ruído, um passo fora do lugar, uma porta que devia estar aberta e não estava. Havia {perigo}, e {A} tinha caminhado direto para dentro.",
+      "O caminho que {A} tinha estudado simplesmente não existia mais. Alguém tinha mudado as coisas de lugar, e cada passo revelava uma nova dificuldade.",
+      "O tempo acabou antes da hora. {A} ouviu vozes se aproximando e percebeu que tinha calculado mal: o que devia levar minutos estava levando muito mais."
+    ],
+    confronto: [
+      "{B} estava esperando, como se soubesse a hora exata em que {A} ia chegar. — Você demorou — disse, com uma calma que doía mais do que qualquer grito.",
+      "{A} e {B} ficaram frente a frente, sem ninguém para interferir. Foi {B} quem falou primeiro, com palavras escolhidas para ferir, e cada uma acertou o alvo.",
+      "— Saia do meu caminho — disse {A}, e a própria voz soou mais firme do que se sentia. {B} riu baixo, como quem ouve uma criança pedir a lua."
+    ],
+    luta: [
+      "{B} atacou primeiro, rápido demais para ser visto direito. {A} desviou por instinto, sentiu o vento do golpe passar perto do rosto e respondeu com tudo o que tinha.",
+      "A luta entre {A} e {B} foi curta e brutal. Não havia técnica bonita nem palavras de efeito, só a vontade desesperada de não cair.",
+      "Cada golpe de {B} parecia mais pesado que o anterior. {A} recuava, tropeçava, levantava de novo, procurando uma brecha que parecia nunca chegar."
+    ],
+    perseguicao: [
+      "{A} correu sem olhar para trás, ouvindo os passos cada vez mais perto. Virou uma esquina, outra, outra, até perder a noção de onde estava.",
+      "A perseguição atravessou {L.o} inteir{L:o|a}: telhados, becos, mercados lotados. {A} derrubava o que encontrava pelo caminho, tentando ganhar alguns segundos.",
+      "Alguém estava seguindo {A}, e não se preocupava em esconder. {A} apertou o passo, depois correu, e o perseguidor correu também."
+    ],
+    fuga: [
+      "{A} encontrou uma brecha e não pensou duas vezes. Escorregou por ela, rasgou a roupa, arranhou as mãos e saiu do outro lado, ofegante, mas livre.",
+      "A saída estava vigiada, mas a janela não. {A} pulou sem medir a altura, caiu mal, levantou mancando e sumiu na escuridão antes que alguém desse o alarme.",
+      "Foi preciso esperar a troca da guarda, contar os segundos e correr no momento exato. {A} só voltou a respirar quando já estava bem longe dali."
+    ],
+    infiltracao: [
+      "{A} entrou pela porta dos fundos, misturad{A:o|a} aos empregados, com a cabeça baixa e o coração disparado. Ninguém {A.o} parou. Ainda.",
+      "Disfarçad{A:o|a} com roupas emprestadas, {A} atravessou o salão como se pertencesse àquele lugar. Cada olhar em sua direção era um pequeno susto.",
+      "O caminho para dentro passava por um túnel estreito e úmido, onde mal cabia uma pessoa. {A} rastejou por ele, rezando para não encontrar ninguém do outro lado."
+    ],
+    armadilha: [
+      "O chão cedeu sob os pés de {A} sem aviso. Era uma armadilha, preparada com cuidado, e {A} tinha caído direitinho, como alguém tinha previsto.",
+      "Tarde demais, {A} percebeu que tudo tinha sido fácil demais. As portas se fecharam ao mesmo tempo, e o silêncio que veio depois foi pior que qualquer grito.",
+      "A isca era boa, e {A} mordeu sem pensar. Quando entendeu o que estava acontecendo, já estava cercad{A:o|a}, sem nenhuma saída à vista."
+    ],
+    emboscada: [
+      "Eles vieram de todos os lados ao mesmo tempo, saindo das sombras como se tivessem brotado do chão. {A} mal teve tempo de entender antes de ter de reagir.",
+      "A estrada estava silenciosa demais, e {A} percebeu tarde. O primeiro ataque veio do alto, o segundo de trás, e não houve tempo para pensar.",
+      "Alguém tinha avisado onde {A} estaria, e a emboscada estava pronta. Em poucos segundos, tudo virou caos, gritos e poeira."
+    ],
+    sabotagem: [
+      "{A} entrou no lugar onde {B} guardava seus planos e, com cuidado, mudou uma única peça. Era pouco, quase nada, mas ia fazer tudo desmoronar na hora certa.",
+      "Um fio cortado, uma ordem trocada, uma mensagem que nunca chegou: {A} sabotou o plano de {B} sem que ninguém percebesse. Por enquanto.",
+      "{A} sabia que não podia vencer {B} de frente, então decidiu atacar por dentro. Passou dias minando cada passo do outro lado, em silêncio."
+    ],
+    resgate: [
+      "{A} chegou bem na hora em que {C} estava cercad{C:o|a}. Não pensou: avançou, puxou {C} pelo braço e correu, sem olhar para trás.",
+      "Para tirar {C} dali, {A} precisou arriscar tudo. Quando enfim conseguiu, os dois estavam ferid{A&C:os|as}, mas viv{A&C:os|as}, e isso era o que importava.",
+      "{C} estava pres{C:o|a} havia dias, e {A} não ia deixar que continuasse assim. Entrou, enfrentou quem estava no caminho e saiu com {C} nos ombros."
+    ],
+    cerco: [
+      "{L.o} estava cercad{L:o|a}. Ninguém entrava, ninguém saía, e a comida começava a faltar. {A} contava os dias, sabendo que a paciência do outro lado era maior.",
+      "Os muros aguentavam, mas por quanto tempo? Lá fora, o inimigo esperava, e cada noite era mais longa e mais fria que a anterior.",
+      "O cerco apertava aos poucos. Primeiro cortaram a água, depois as estradas, e agora só restava resistir e torcer para que alguém viesse."
+    ],
+    duelo: [
+      "{A} e {B} se encararam no centro do círculo, cada um com suas armas e suas razões. As regras eram claras: só um sairia vencedor.",
+      "O duelo começou com um gesto de cortesia, quase elegante. Depois disso, não houve mais cortesia nenhuma, só a disputa feroz entre {A} e {B}.",
+      "Era um contra um, como tinham combinado. {B} sorriu antes do primeiro golpe, e {A} entendeu que aquele sorriso era parte da luta."
+    ],
+    batalha: [
+      "A batalha começou com um grito e virou um mar de barulho, poeira e confusão. {A} perdeu a noção de quem estava do seu lado e de quem não estava.",
+      "Eram muitos contra muitos, e ninguém tinha certeza de nada. {A} lutava para sobreviver, golpe após golpe, enquanto o mundo desabava em volta.",
+      "Do alto, a batalha parecia uma dança caótica. De dentro, era só medo, cansaço e a vontade desesperada de ver o sol nascer de novo."
+    ],
+    usoDePoder: [
+      "{A} chamou o poder que tinha dentro de si e sentiu ele responder, quente e selvagem. Funcionou, mas cobrou o preço na hora: uma dor aguda atrás dos olhos.",
+      "O poder veio de uma vez, mais forte do que {A} esperava. Por um instante, tudo ficou possível; no instante seguinte, as pernas {A.dele} cederam de cansaço.",
+      "{A} sabia que usar aquilo tinha um custo, mas não havia escolha. Fechou os olhos, concentrou-se e deixou a força sair, sabendo que ia pagar depois."
+    ],
+    despertar: [
+      "No limite, quando tudo parecia perdido, alguma coisa nova despertou em {A}. Uma força que nunca tinha sentido, vinda de algum lugar muito fundo.",
+      "{A} sentiu um calor estranho subir pelo corpo, e de repente o mundo ficou mais nítido, mais lento, mais claro. Era um poder novo, e era {A.dele}.",
+      "Foi o desespero que acordou aquilo. {A} gritou, e o grito virou outra coisa, algo que ninguém ali, nem {A}, sabia que existia."
+    ],
+    golpeFinal: [
+      "{A} viu a brecha, mínima, e não hesitou. O golpe saiu certo, preciso, e {B} caiu sem entender o que tinha acontecido.",
+      "Tudo se resumiu a um único movimento. {A} reuniu o que restava de força e acertou {B} no momento exato, e a luta terminou ali.",
+      "O último golpe não foi o mais forte, mas foi o mais certo. {B} cambaleou, tentou se firmar e não conseguiu."
+    ],
+    retirada: [
+      "{A} entendeu que não ia vencer aquela luta e escolheu recuar. Não era covardia, repetia para si mesm{A:o|a}; era sobrevivência. Haveria outra chance, e {A} jurou estar pront{A:o|a} para ela.",
+      "A ordem foi clara: recuar, agora, antes que fosse tarde. {A} obedeceu com raiva, olhando para trás a cada passo. Haveria outra chance, e {A} jurou estar pront{A:o|a} para ela.",
+      "Recuar doía mais do que qualquer ferida. Mas {A} sabia que ficar significava perder tudo, e preferiu perder só aquela batalha. Haveria outra chance, e {A} jurou estar pront{A:o|a} para ela."
+    ],
+    captura: [
+      "Eles pegaram {A} antes que pudesse reagir. Amarraram suas mãos, cobriram seus olhos e {A.o} levaram para um lugar que {A.ele} não conseguiu reconhecer.",
+      "{A} acordou numa cela fria, com a cabeça doendo e as mãos presas. Não lembrava como tinha chegado ali, só do golpe que veio por trás.",
+      "A captura foi rápida e silenciosa. Quando {A} percebeu, já estava pres{A:o|a}, sem armas, sem saída e sem ninguém que soubesse onde procurar."
+    ],
+    interrogatorio: [
+      "{A} sentou diante de {O} e fez a pergunta pela terceira vez, mais devagar. {O} desviou o olhar, mas o tremor nas mãos dizia mais do que qualquer resposta.",
+      "O interrogatório durou horas. {A} perguntava, {O} mentia, e cada mentira trazia, sem querer, um pedaço da verdade.",
+      "— Quem mandou você? — perguntou {A}. {O} ficou em silêncio por muito tempo, até que, enfim, disse um nome que mudou tudo."
+    ],
+    negociacao: [
+      "{A} e {B} sentaram frente a frente, cada um tentando adivinhar o que o outro queria de verdade. A conversa foi longa, cheia de pausas e ameaças veladas.",
+      "{B} fez uma proposta, e {A} respondeu com outra. Foram e voltaram muitas vezes, até que nenhum dos lados conseguisse mais disfarçar o cansaço.",
+      "Negociar com {B} era como andar sobre gelo fino. {A} escolhia cada palavra com cuidado, sabendo que um erro podia custar caro."
+    ],
+    competicao: [
+      "O torneio começou ao meio-dia, diante de uma plateia barulhenta. {A} olhou para os adversários e percebeu que todos eram mais experientes.",
+      "Era só um jogo, diziam, mas ninguém ali jogava por diversão. {A} entrou na disputa sabendo que cada ponto valia mais do que parecia.",
+      "A corrida foi apertada até o último instante. {A} sentia os pulmões queimando, as pernas pedindo para parar, e não parou."
+    ],
+    prova: [
+      "A prova era simples de explicar e terrível de cumprir. {A} respirou fundo, ouviu as instruções e começou, sob o olhar atento de quem ia julgar.",
+      "Para ser aceit{A:o|a}, {A} precisava provar seu valor. O teste não media força, mas caráter, e {A} não sabia se ia passar.",
+      "Todos os olhos estavam em {A} quando a prova começou. Um erro e tudo estaria perdido; um acerto e uma porta nova se abriria."
+    ],
+    enigma: [
+      "A porta tinha uma inscrição antiga, uma charada que ninguém tinha conseguido resolver. {A} leu, releu e ficou em silêncio, pensando.",
+      "Para seguir em frente, era preciso resolver o quebra-cabeça. {A} tentou uma vez, errou, tentou de novo, até perceber o detalhe que mudava tudo.",
+      "O enigma era simples demais, e justamente por isso ninguém tinha acertado. {A} entendeu de repente, e riu da própria demora."
+    ],
+    sim: [
+      "E deu certo. Não do jeito perfeito que {A} tinha imaginado, com tudo no lugar e ninguém se ferindo, mas deu certo, e isso bastava por enquanto.",
+      "Quando a poeira baixou, {A} ainda estava de pé, e o caminho à frente estava livre. Tinha conseguido, contra todas as previsões.",
+      "Funcionou. {A} demorou alguns segundos para acreditar, e só quando estava longe o bastante permitiu que o coração desacelerasse."
+    ],
+    simMas: [
+      "Conseguiu, mas o preço veio logo. {A} mal teve tempo de sentir alívio antes de perceber o que tinha deixado para trás: uma pista, um rastro, uma testemunha.",
+      "Deu certo, mas não do jeito esperado. Cada porta aberta deixava outra entreaberta atrás, e alguém agora sabia onde {A} estava.",
+      "A vitória veio, mas trouxe junto um problema novo, maior que o anterior. {A} olhou para o que tinha conquistado e não conseguiu comemorar."
+    ],
+    nao: [
+      "Não deu. Num momento tudo parecia sob controle; no seguinte, {A} estava recuando de mãos vazias, com a sensação amarga de ter chegado perto demais.",
+      "Foi por pouco, tão pouco que {A} chegou a sentir o gosto da vitória antes de ela escapar. Faltou um segundo, um passo, uma decisão.",
+      "A tentativa terminou antes do que devia. {A} chegou ao ponto onde tudo devia se resolver e encontrou só ausência."
+    ],
+    naoEPior: [
+      "Não só deu errado como deu errado do pior jeito possível. {A} perdeu o que tinha ido buscar e, de quebra, saiu ferid{A:o|a}, sem saber direito como.",
+      "Foi pior do que qualquer previsão. Em poucos instantes, a tentativa virou fuga, e a fuga virou pesadelo, deixando rastros por toda parte.",
+      "O desastre foi completo: além de falhar, {A} entregou ao outro lado uma vantagem que ainda não tinham. Agora era preciso consertar o estrago."
+    ],
+    empate: [
+      "Ninguém venceu, ninguém perdeu. {A} e o outro lado recuaram ao mesmo tempo, exaustos, cada um esperando que o outro cedesse primeiro.",
+      "Terminou sem vencedor. {A} saiu dali sem o que queria, mas também sem ter perdido nada, o que, naquelas circunstâncias, era quase uma vitória.",
+      "A disputa acabou num impasse. Os dois lados se mediram em silêncio, sabendo que aquilo não tinha terminado, só tinha sido adiado."
+    ],
+    vitoriaPirrica: [
+      "{A} venceu, mas o preço foi tão alto que a vitória parecia derrota. Olhou em volta e contou as perdas, e as perdas eram maiores que o ganho.",
+      "Ganhou, sim, mas saiu dali quebrad{A:o|a}. Cada passo doía, cada lembrança pesava, e a conquista parecia pequena demais para tanto sacrifício.",
+      "Foi uma vitória que ninguém quis comemorar. {A} conseguiu o que queria, mas perdeu no caminho coisas que nenhuma vitória ia devolver."
+    ],
+    vitoriaAdiada: [
+      "Bem no momento decisivo, algo interrompeu tudo: um alarme, uma chegada inesperada, uma explosão ao longe. A vitória ficou suspensa, sem dono.",
+      "{A} estava a um passo de conseguir quando o mundo se meteu no caminho. Teve de recuar, com a conquista escapando por entre os dedos.",
+      "Não houve fim, só uma pausa forçada. {A} sabia que ia ter de voltar ali, e que da próxima vez seria ainda mais difícil."
+    ],
+    falhaReveladora: [
+      "Falhou, mas, no meio do fracasso, viu algo que mudava tudo. Um detalhe, uma marca, um nome: o erro tinha mostrado o caminho certo.",
+      "A tentativa deu errado, e foi justamente por isso que {A} descobriu a verdade. Se tivesse dado certo, nunca teria visto o que estava escondido.",
+      "{A} saiu dali derrotad{A:o|a}, mas com uma informação preciosa. Às vezes, perder ensina mais do que ganhar."
+    ],
+    sucessoPorAcaso: [
+      "Deu certo, e não foi por mérito. Um tropeço, um acaso, uma porta deixada aberta por descuido: a sorte resolveu o que o plano não resolveria.",
+      "{A} sabia que tinha errado em quase tudo, mas mesmo assim conseguiu. A vitória veio torta, por caminhos que ninguém teria previsto.",
+      "Foi pura sorte, e {A} sabia disso. Comemorou em silêncio, já preocupad{A:o|a} com a próxima vez, quando a sorte talvez não aparecesse."
+    ],
+    intervencao: [
+      "Quando tudo parecia perdido, {O} apareceu do nada e mudou o rumo das coisas. {A} nem teve tempo de agradecer; só de entender que agora devia algo a {O}.",
+      "Foi {O} quem salvou a situação, chegando no último segundo. {A} olhou para {O} sem acreditar, e {O} apenas deu de ombros, como se fosse nada.",
+      "Uma ajuda inesperada veio de onde ninguém esperava: {O}, que até ali parecia distante, decidiu agir. E isso mudou tudo."
+    ]
+  });
+
+  // engine/src/procedural/nucleos-3.js
+  var NUCLEOS_3 = Object.freeze({
+    reacao: [
+      "Mais tarde, longe de tudo, {A} deixou o corpo cair num canto e ficou um bom tempo olhando para o nada. Repassou cada momento do que tinha acontecido, como se precisasse confirmar que tinha sido real.",
+      "A primeira coisa que {A} fez foi sentar no chão e esperar as mãos pararem de tremer. Depois veio o resto: as perguntas, as lembranças, o peso de tudo.",
+      "{A} ficou em silêncio por muito tempo, sem conseguir dizer nada. Quando enfim falou, foi só para si mesm{A:o|a}, uma frase curta que resumia tudo o que sentia."
+    ],
+    choque: [
+      "{A} ficou parad{A:o|a}, sem conseguir se mexer, como se o corpo tivesse esquecido como funcionar. As palavras que tinha ouvido ecoavam sem fazer sentido.",
+      "Por alguns segundos, o mundo inteiro ficou em silêncio para {A}. Não conseguia acreditar, não conseguia entender, não conseguia nem respirar direito.",
+      "{A} repetiu a frase em voz baixa, uma, duas, três vezes, esperando que mudasse de sentido. Não mudou."
+    ],
+    luto: [
+      "Os dias seguintes foram cinzentos para {A}. Comia sem fome, dormia sem descanso e, às vezes, esquecia por um instante a perda, só para lembrar de novo, mais forte.",
+      "{A} guardou as coisas de quem tinha partido numa caixa, mas não teve coragem de fechá-la. Cada objeto era uma lembrança que doía e consolava ao mesmo tempo.",
+      "O luto veio em ondas: algumas pequenas, quase suportáveis; outras enormes, que derrubavam {A} no meio de uma tarde comum."
+    ],
+    alivio: [
+      "{A} soltou o ar devagar, sentindo os ombros descerem pela primeira vez em dias. Tinha acabado, pelo menos aquela parte, e isso era tudo o que importava agora.",
+      "O alívio veio de repente, tão forte que {A} precisou se sentar. Riu sem motivo, chorou sem motivo, e não se importou com quem estivesse olhando.",
+      "Pela primeira vez em muito tempo, {A} conseguiu dormir a noite inteira. Acordou leve, estranhando a falta do peso que carregava havia tanto tempo."
+    ],
+    culpa: [
+      "{A} não conseguia parar de pensar que a culpa era sua. Se tivesse sido mais rápid{A:o|a}, mais atent{A:o|a}, mais corajos{A:o|a}, talvez tudo fosse diferente.",
+      "A culpa acompanhava {A} como uma sombra. Aparecia nas horas calmas, no meio de uma conversa qualquer, lembrando o que tinha sido feito.",
+      "{A} pediu desculpas em voz baixa, para ninguém, para todos. Sabia que não adiantava, mas precisava dizer."
+    ],
+    vergonha: [
+      "{A} evitou todo mundo por dias, com vergonha de encarar quem tinha visto aquilo. Cada olhar parecia um julgamento, mesmo os que não eram.",
+      "A vergonha queimava por dentro de {A}, mais forte que qualquer ferida. Queria sumir, mudar de nome, começar de novo em outro lugar.",
+      "{A} riu sem graça quando alguém tocou no assunto, e mudou de conversa rápido demais. Todos perceberam, e ninguém insistiu."
+    ],
+    reflexao: [
+      "Naquela noite, {A} pensou com calma em tudo o que tinha acontecido. Separou os erros dos acertos, o que dependia de si do que não dependia, e tirou algumas conclusões.",
+      "{A} sentou à beira da janela e deixou os pensamentos correrem. Aos poucos, as coisas começaram a fazer sentido, uma por uma.",
+      "Havia uma lição ali, e {A} queria entendê-la antes de seguir. Pensou, repensou, e chegou a uma conclusão que não era confortável, mas era verdadeira."
+    ],
+    dilema: [
+      "O problema era que não havia escolha boa. {A} podia insistir no caminho que já conhecia ou tentar algo novo, sem saber onde ia dar.",
+      "{A} sabia o que queria fazer; o difícil era saber se devia. Uma parte gritava para seguir em frente, outra pedia cautela, e as duas tinham razão.",
+      "Cada alternativa tinha um preço, e cada preço parecia alto demais. {A} passou a noite pesando os dois lados, como se fosse possível encontrar a resposta certa à força de pensar."
+    ],
+    decisao: [
+      "No fim, {A} decidiu: ia {decisao}. Não era uma escolha perfeita, mas era a sua, e havia algum conforto nisso.",
+      "{A} acordou com a decisão já tomada, como se o sono tivesse resolvido o que a vigília não conseguiu. Ia {decisao}, e não havia mais o que discutir.",
+      "Depois de muito pensar, {A} escolheu {decisao}. Disse em voz alta, para tornar real, e sentiu o peso da escolha assentar nos ombros."
+    ],
+    autoengano: [
+      "{A} repetia para si mesm{A:o|a} que estava tudo bem, que tinha sido o melhor, que não havia outra saída. Quase acreditava. Quase.",
+      "Era mais fácil fingir que não tinha visto, e {A} escolheu o mais fácil. Guardou a verdade num canto escuro da cabeça e trancou a porta.",
+      "{A} se convenceu de que a culpa era dos outros, das circunstâncias, do azar. Era uma mentira confortável, e por isso mesmo perigosa."
+    ],
+    epifania: [
+      "De repente, tudo fez sentido. {A} parou no meio do caminho, com a resposta brilhando na cabeça, tão óbvia que era difícil acreditar que não tinha visto antes.",
+      "Foi uma frase qualquer, dita sem querer, que abriu os olhos de {A}. Num instante, as peças soltas se encaixaram e o quadro inteiro apareceu.",
+      "{A} entendeu, enfim, o que estava errado desde o começo. Não era o plano, não era a sorte: era o jeito como {A.ele} olhava para tudo."
+    ],
+    sonho: [
+      "Naquela noite, {A} sonhou com {L.o} em chamas e com uma voz chamando seu nome. Acordou suando, com a sensação de que não tinha sido só um sonho.",
+      "{A} sonhou que caminhava por um corredor sem fim, com portas que se abriam para lugares do passado. Em uma delas, alguém {A.o} esperava.",
+      "O pesadelo voltou, o mesmo de sempre, mas dessa vez com um detalhe novo. {A} acordou com esse detalhe na cabeça, e não conseguiu mais dormir."
+    ],
+    memoria: [
+      "Um cheiro qualquer trouxe de volta uma lembrança que {A} achava ter esquecido. Por um instante, voltou a ser criança, num lugar que já não existia mais.",
+      "A música que tocava ao longe era a mesma de anos atrás. {A} parou, de repente presa no passado, e precisou de um tempo para voltar.",
+      "{A} viu um rosto parecido com outro, de muito tempo atrás, e o coração apertou. A memória veio inteira, com tudo o que tinha de bom e de ruim."
+    ],
+    conversaConsigo: [
+      "— Você consegue — disse {A} para si mesm{A:o|a}, em voz baixa, olhando para as próprias mãos. Não sabia se acreditava, mas precisava dizer.",
+      "{A} escreveu uma carta que nunca ia mandar, contando tudo o que sentia. Quando terminou, rasgou o papel, mas se sentiu um pouco mais leve.",
+      "Sozinh{A:o|a} no escuro, {A} conversou consigo mesm{A:o|a} como quem conversa com um velho amigo. Fez perguntas difíceis e deu respostas honestas."
+    ],
+    criseDeIdentidade: [
+      "{A} olhou no espelho e não soube mais quem estava vendo. Tudo o que acreditava sobre si mesm{A:o|a} tinha desabado, e não havia nada no lugar.",
+      "Se tudo o que {A} pensava ser era mentira, então quem era, de verdade? A pergunta não deixava {A} dormir, nem comer, nem pensar em outra coisa.",
+      "{A} sentiu que estava vivendo a vida de outra pessoa. As escolhas, os sonhos, as certezas: nada parecia mais seu."
+    ],
+    aceitacao: [
+      "Aos poucos, {A} aceitou o que não podia mudar. Não foi fácil nem rápido, mas um dia acordou e percebeu que a dor já não mandava em tudo.",
+      "{A} parou de lutar contra aquilo e, curiosamente, se sentiu mais forte. Aceitar não era desistir; era escolher onde colocar as forças.",
+      "Havia coisas que não tinham conserto, e {A} finalmente entendeu isso. Guardou o que doía num lugar seguro e seguiu em frente."
+    ],
+    recaida: [
+      "Bastou um momento de fraqueza para {A} voltar ao velho hábito que achava ter vencido. Odiou-se por isso, e o ódio só piorou as coisas.",
+      "O medo antigo voltou, inteiro, como se nunca tivesse ido embora. {A} sentiu todo o progresso desmoronar em poucos minutos.",
+      "{A} jurou que não ia mais fazer aquilo, e fez de novo. A recaída doeu mais que a primeira vez, porque agora sabia o preço."
+    ],
+    encontro: [
+      "{A} conheceu {O} do jeito mais estranho possível: {A&O:os dois|as duas} tentando pegar a mesma coisa ao mesmo tempo. Trocaram um olhar desconfiado, depois um meio sorriso.",
+      "Foi numa tarde qualquer que {O} cruzou o caminho de {A}. Ninguém imaginaria, naquela hora, o quanto aquele encontro ia mudar as coisas.",
+      "{O} apareceu de repente, perguntando o caminho. {A} respondeu, e a conversa, que devia durar um minuto, durou a tarde inteira."
+    ],
+    primeiraImpressao: [
+      "A primeira impressão que {A} teve de {O} não foi boa. Achou {O.o} arrogante, distante, cheio de si, e não fez questão de esconder.",
+      "{A} olhou para {O} e pensou que já conhecia aquele tipo de pessoa. Estava enganad{A:o|a}, mas ainda ia levar um tempo para descobrir isso.",
+      "Algo em {O} chamou a atenção de {A} logo de cara: um jeito calmo, quase triste, que não combinava com o resto. {A} guardou aquela impressão sem saber por quê."
+    ],
+    atrito: [
+      "{A} e {O} discutiram por uma bobagem, e a bobagem virou briga. No fim, {A&O:nenhum dos dois|nenhuma das duas} lembrava direito como tinha começado, só que estava com raiva.",
+      "Era impossível {A} e {O} concordarem em qualquer coisa. Cada ideia {A&O:de um era recebida com uma careta do outro|de uma era recebida com uma careta da outra}, e o clima ficava pesado.",
+      "{O} disse uma coisa que acertou {A} num lugar sensível. {A} respondeu à altura, e por alguns dias {A&O:os dois|as duas} mal se olharam."
+    ],
+    alianca: [
+      "{A} e {O} não eram {A&O:amigos|amigas}, e talvez nunca fossem. Mas tinham um inimigo em comum, e isso bastou para apertarem as mãos.",
+      "A aliança entre {A} e {O} começou com desconfiança e regras claras. Cada um sabia o que ganhava e o que podia perder.",
+      "{O} propôs juntar forças, e {A} aceitou depois de pensar muito. Sozinhos, {A&O:nenhum dos dois|nenhuma das duas} tinha chance; {A&O:juntos|juntas}, talvez."
+    ],
+    amizade: [
+      "Em algum momento, sem que {A&C:nenhum dos dois|nenhuma das duas} percebesse, {A} e {C} viraram {A&C:amigos|amigas} de verdade. Agora, {A&C:um sabia o que o outro|uma sabia o que a outra} ia dizer antes mesmo de abrir a boca.",
+      "{C} ficou ao lado de {A} numa noite difícil, sem perguntar nada, só estando ali. Foi nessa noite que a amizade {A&C:entre os dois|entre as duas} deixou de ser só conveniência.",
+      "Rir junto, brigar junto, passar fome junto: foi assim que {A} e {C} construíram algo que {A&C:nenhum dos dois|nenhuma das duas} sabia nomear, mas que {A&C:ambos|ambas} protegiam."
+    ],
+    rivalidade: [
+      "{O} era tudo o que {A} queria ser, e isso irritava profundamente. Cada vitória de {O} era uma derrota para {A}, e {A&O:os dois|as duas} sabiam disso.",
+      "A rivalidade entre {A} e {O} começou pequena, por causa de uma disputa boba. Com o tempo, virou uma guerra silenciosa que ninguém sabia como parar.",
+      "{A} e {O} queriam a mesma coisa, e só um podia ter. Isso bastou para que cada encontro {A&O:entre os dois|entre as duas} virasse uma disputa."
+    ],
+    mentoria: [
+      "{C} começou a ensinar {A} sem dizer que estava ensinando. Uma pergunta aqui, uma correção ali, e aos poucos {A} percebeu o quanto tinha aprendido.",
+      "— De novo — disse {C}, pela vigésima vez. {A} quis desistir, mas tentou mais uma vez, e dessa vez saiu certo.",
+      "{C} via em {A} algo que {A} ainda não via em si. Por isso exigia tanto, cobrava tanto, e nunca, nunca deixava desistir."
+    ],
+    confiancaGanha: [
+      "{O} arriscou a própria pele para proteger {A}, sem pensar duas vezes. Depois disso, {A} nunca mais olhou para {O} com desconfiança.",
+      "Foi um gesto pequeno, mas significativo: {O} guardou um segredo de {A} quando seria fácil contá-lo. A confiança veio daí.",
+      "{A} decidiu confiar em {O}, mesmo sem ter certeza. {O} percebeu o tamanho daquele gesto e prometeu, em silêncio, não decepcionar."
+    ],
+    confiancaQuebrada: [
+      "{A} descobriu que {O} tinha mentido, e a descoberta doeu mais do que a mentira em si. Tudo o que tinham vivido {A&O:juntos|juntas} ganhou outra cor.",
+      "Uma única palavra de {O}, dita na hora errada, bastou para quebrar o que tinha levado meses para construir. {A} olhou para {O} como se fosse um estranho.",
+      "A confiança entre {A} e {O} rachou sem barulho. Ninguém gritou, ninguém brigou, mas algo se perdeu, e talvez não voltasse."
+    ],
+    traicao: [
+      "{A} descobriu da pior maneira: entrando na armadilha que {C} tinha ajudado a preparar. Os detalhes que só {A&C:os dois|as duas} conheciam estavam lá, usados contra {A}.",
+      "A suspeita virou certeza numa noite sem lua. {A} viu {C} conversando com alguém que não devia estar ali e entendeu tudo antes mesmo de ouvir as palavras.",
+      "{C} virou as costas para {A} no momento em que {A} mais precisava. Não houve explicação, só o silêncio e o peso enorme da traição."
+    ],
+    reconciliacao: [
+      "Foi {A} quem procurou {O}, depois de muitos dias de silêncio. Tinha ensaiado um discurso inteiro, mas tudo o que conseguiu dizer foi que sentia falta.",
+      "{O} apareceu na porta numa noite de chuva, de cabeça baixa, sem pedir para entrar. {A} olhou por um longo tempo e, sem uma palavra, abriu espaço.",
+      "{A} e {O} conversaram até tarde, dizendo enfim tudo o que tinham guardado. Não resolveram tudo, mas, quando se despediram, já não eram {A&O:estranhos|estranhas}."
+    ],
+    despedida: [
+      "{C} partiu numa manhã fria, com uma bolsa nas costas e um aceno rápido. {A} ficou olhando até {C} sumir na curva da estrada.",
+      "Não houve abraço longo nem palavras bonitas. {C} disse que voltaria, {A} disse que ia esperar, e {A&C:os dois|as duas} sabiam que nada era garantido.",
+      "{A} acompanhou {C} até a saída {L.do}, em silêncio. Na hora de se separarem, trocaram um olhar que dizia mais do que qualquer despedida."
+    ],
+    reencontro: [
+      "{C} voltou quando ninguém mais esperava, mais magr{C:o|a}, mais cansad{C:o|a}, mas inteir{C:o|a}. {A} correu e {C.o} abraçou antes de dizer qualquer coisa.",
+      "Depois de tanto tempo longe, {A} e {C} se olharam como se não acreditassem. Depois riram, {A&C:os dois|as duas} ao mesmo tempo, e tudo voltou a fazer sentido.",
+      "O reencontro com {C} foi estranho no começo, cheio de silêncios. Mas bastou uma piada antiga para que a distância desaparecesse."
+    ],
+    protecao: [
+      "{O} se pôs entre {A} e o perigo, sem hesitar. Foi rápido, quase instintivo, e só depois {A} entendeu o que aquilo tinha custado.",
+      "Quando o ataque veio, {O} empurrou {A} para longe e recebeu o golpe no lugar. Ficou de pé, mesmo ferid{O:o|a}, e não arredou o pé.",
+      "{O} jurou que ninguém ia tocar em {A} enquanto {O.ele} estivesse ali. E cumpriu, mesmo quando custou caro."
+    ],
+    sacrificioPorOutro: [
+      "{O} abriu mão do que mais queria para que {A} pudesse seguir. Fez isso sem drama, quase sorrindo, e {A} demorou a entender o tamanho do gesto.",
+      "Para salvar {A}, {O} entregou a única coisa que tinha de valor. Não pediu nada em troca, e nunca tocou no assunto depois.",
+      "{O} ficou para trás para que {A} pudesse escapar. Era uma escolha que não tinha volta, e {O} a fez sem hesitar."
+    ],
+    perda: [
+      "Aconteceu rápido demais para que alguém pudesse impedir. {C} se pôs entre {A} e o perigo, como sempre tinha feito, e dessa vez não houve como sair ile{C:so|sa}.",
+      "{A} chegou a tempo de segurar {C} e de ouvir as últimas palavras, ditas num fôlego curto. Depois, mais nada, só o silêncio enorme.",
+      "O mundo continuou fazendo barulho em volta, mas para {A} tudo tinha parado. {C} tinha partido, e uma parte de {A} tinha ido junto."
+    ],
+    divida: [
+      "{A} ficou devendo a {O} um favor enorme, desses que não se pagam com dinheiro. {O} não cobrou nada, mas a dívida ficou ali, pesando.",
+      "— Você me deve uma — disse {O}, meio brincando, meio sério. {A} sabia que, um dia, {O} ia cobrar, e que ia ter de pagar.",
+      "Graças a {O}, {A} estava viv{A:o|a}. Era uma dívida que {A} jurou pagar, nem que levasse a vida inteira."
+    ],
+    conflitoFamiliar: [
+      "A briga com {O} começou por causa de um assunto antigo, desses que ninguém na família queria tocar. Em minutos, vieram à tona mágoas de anos.",
+      "{O} acusou {A} de ter abandonado todos quando mais precisavam. {A} quis se defender, mas no fundo sabia que havia verdade naquilo.",
+      "Os segredos da família vieram à tona numa noite de discussão. {A} e {O} disseram coisas que não podiam ser desditas."
+    ],
+    lacoDeGrupo: [
+      "Naquela noite, em volta do fogo, {A}, {C} e os outros riram {A&C:juntos|juntas} pela primeira vez. Foi ali que deixaram de ser um bando e viraram um grupo.",
+      "Depois de tudo o que passaram, {A} e {C} sabiam que podiam contar {A&C:um com o outro|uma com a outra}. Era uma certeza silenciosa, mais forte que qualquer promessa.",
+      "Cada um tinha seus defeitos e suas manias, mas {A&C:juntos|juntas} funcionavam. {A} olhou para {C} e para os outros e sentiu, enfim, que tinha um lugar."
+    ],
+    atracao: [
+      "{A} se pegou olhando para {O} mais tempo do que devia. Desviou o olhar rápido, com o rosto quente, esperando que ninguém tivesse percebido.",
+      "Havia algo em {O} que mexia com {A} de um jeito novo. Talvez o sorriso, talvez o jeito de falar; {A} não sabia, e isso {A.o} incomodava.",
+      "De repente, {A} começou a reparar em detalhes de {O} que antes passavam despercebidos. E não conseguia mais parar."
+    ],
+    tensaoRomantica: [
+      "{A} e {O} ficaram {A&O:sozinhos|sozinhas} por um instante, perto demais, em silêncio. {A&O:Nenhum dos dois|Nenhuma das duas} disse nada, e o silêncio disse tudo.",
+      "As mãos quase se tocaram, e {A} recuou como se tivesse levado um choque. {O} fingiu não perceber, mas sorriu de canto.",
+      "Havia uma tensão no ar entre {A} e {O}, dessas que todos em volta percebiam, menos {A&O:os dois|as duas}. Ou fingiam não perceber."
+    ],
+    confissao: [
+      "{A} respirou fundo e disse, de uma vez, o que vinha guardando havia tanto tempo. {O} ficou em silêncio, e cada segundo daquele silêncio parecia uma eternidade.",
+      "As palavras saíram tortas, atropeladas, nada parecidas com o que {A} tinha ensaiado. Mas eram verdadeiras, e {O} percebeu isso.",
+      "{A} não aguentou mais esconder e contou a {O} o que sentia. Depois ficou ali, de coração exposto, esperando a resposta."
+    ],
+    rejeicao: [
+      "{O} baixou os olhos e disse que não sentia o mesmo. Disse com cuidado, com carinho até, mas a resposta doeu do mesmo jeito.",
+      "A resposta de {O} foi um não, gentil e definitivo. {A} sorriu, fingiu que estava tudo bem e foi embora antes que a voz falhasse.",
+      "{O} disse que não podia, que não era o momento, que havia coisas demais em jogo. {A} entendeu as palavras, mas o coração demorou a aceitar."
+    ],
+    ciume: [
+      "{A} viu {O} rindo com outra pessoa e sentiu algo apertar no peito. Sabia que não tinha direito àquilo, mas o ciúme não pedia licença.",
+      "O ciúme veio sem aviso, quente e irracional. {A} passou o resto do dia de mau humor, sem admitir, nem para si, o motivo.",
+      "{A} percebeu que {O} estava diferente, mais distante, e imaginou mil razões, todas ruins. O ciúme fez o resto."
+    ],
+    compromisso: [
+      "{A} e {O} decidiram, enfim, ficar {A&O:juntos|juntas} de verdade. Não houve festa nem anúncio; só um acordo silencioso, selado num olhar.",
+      "Depois de tudo o que passaram, {A} e {O} escolheram {A&O:um ao outro|uma à outra}. Sabiam que não seria fácil, mas preferiam o difícil {A&O:juntos|juntas} ao fácil {A&O:sozinhos|sozinhas}.",
+      "{O} pegou a mão de {A} e não soltou mais. Foi assim, sem grandes palavras, que {A&O:os dois|as duas} assumiram o que todo mundo já sabia."
+    ],
+    separacao: [
+      "{A} e {O} se afastaram aos poucos, sem uma briga grande, sem um motivo claro. Um dia, simplesmente perceberam que já não se procuravam mais.",
+      "A separação foi dolorosa e inevitável. {A} e {O} disseram adeus sabendo que ainda se importavam, mas que {A&O:juntos|juntas} só se machucavam.",
+      "{O} disse que precisava de distância, e {A} não teve forças para discordar. Ficou olhando a porta se fechar, sem saber se ia se abrir de novo."
+    ]
+  });
+
+  // engine/src/procedural/nucleos-4.js
+  var NUCLEOS_4 = Object.freeze({
+    pista: [
+      "{A} encontrou uma marca estranha no chão, pequena, fácil de ignorar. Ninguém mais tinha reparado, mas {A} sentiu que aquilo era importante.",
+      "No meio da conversa, alguém deixou escapar um detalhe que não combinava com o resto. {A} guardou aquilo com cuidado, sem demonstrar interesse.",
+      "Havia um pedaço de tecido preso na janela, de uma cor que ninguém ali usava. {A} o pegou, examinou e guardou no bolso."
+    ],
+    pistaFalsa: [
+      "Tudo apontava para uma única pessoa, e {A} quase acreditou. As provas estavam todas lá, arrumadas demais, como se alguém quisesse que fossem encontradas. E {A} estava prestes a cair nela.",
+      "{A} seguiu o rastro com entusiasmo, convencid{A:o|a} de que estava perto da verdade. Não sabia que o rastro tinha sido deixado de propósito. E {A} estava prestes a cair nela.",
+      "O bilhete parecia a resposta que {A} procurava. Era claro, direto, conveniente. Conveniente demais. E {A} estava prestes a cair nela."
+    ],
+    investigacao: [
+      "{A} passou o dia fazendo perguntas, examinando cantos esquecidos, juntando pedaços de informação. Cada resposta trazia duas perguntas novas. Aos poucos, um padrão começava a aparecer.",
+      "Com paciência, {A} revirou cada gaveta, cada papel, cada lembrança dos que estavam ali. Aos poucos, um desenho começava a aparecer.",
+      "{A} decidiu investigar sozinh{A:o|a}, sem contar a ninguém. Visitou lugares, ouviu conversas e anotou tudo num caderno que nunca largava. Aos poucos, um padrão começava a aparecer."
+    ],
+    deducao: [
+      "{A} espalhou as pistas sobre a mesa e olhou para elas em silêncio. De repente, as peças se encaixaram, e a resposta apareceu, clara e assustadora.",
+      "Juntando o que tinha descoberto, {A} chegou a uma conclusão que ninguém queria ouvir. Mas os fatos não deixavam outra saída.",
+      "— Não pode ter sido de outro jeito — disse {A}, em voz alta, refazendo o caminho do raciocínio. Cada passo levava ao mesmo lugar."
+    ],
+    revelacao: [
+      "A verdade apareceu do jeito mais banal possível, numa frase dita sem querer. {A} ouviu e, por um instante, achou que tinha entendido errado. Não tinha.",
+      "Descobriu ali que {segredo}. De repente, tudo fez sentido: as portas trancadas na hora certa, os passos antecipados, a sensação de estar sendo observad{A:o|a}.",
+      "Quando a verdade veio à tona, ninguém conseguiu dizer nada. {A} olhou em volta e viu nos rostos o mesmo choque que sentia."
+    ],
+    reviravolta: [
+      "Tudo o que {A} acreditava estava errado. A pessoa em quem mais confiava, o plano que parecia perfeito, a história inteira: nada era o que parecia.",
+      "Num instante, o mundo virou do avesso. O inimigo era aliado, o aliado era inimigo, e {A} já não sabia em quem acreditar.",
+      "A revelação mudou o sentido de cada cena anterior. {A} relembrou tudo e percebeu, com um arrepio, que os sinais estavam lá desde o começo."
+    ],
+    segredoGuardado: [
+      "{A} decidiu não contar a ninguém o que tinha descoberto. Era perigoso demais, e havia gente que sairia ferida se a verdade viesse à tona.",
+      "Aquele segredo ia ficar com {A}, pelo menos por enquanto. Guardou a informação como quem guarda uma faca: com cuidado, sabendo que podia cortar.",
+      "{A} jurou silêncio, mesmo sabendo que um dia aquele segredo ia cobrar seu preço. Por ora, era melhor assim."
+    ],
+    mentira: [
+      "{A} olhou para {O} e mentiu, sem hesitar. Foi uma mentira pequena, quase gentil, mas abriu uma porta que ia ser difícil de fechar.",
+      "{O} perguntou diretamente, e {A} desviou com uma meia verdade. {O} pareceu acreditar, e isso doeu mais do que se tivesse desconfiado.",
+      "Para proteger {O}, {A} inventou uma história. Era bem contada, coerente, convincente, e completamente falsa."
+    ],
+    descoberta: [
+      "Atrás da parede falsa havia uma sala que ninguém sabia existir. {A} entrou devagar, com a lanterna tremendo nas mãos, e encontrou o que nunca esperava.",
+      "{A} achou por acaso o que tanta gente tinha procurado em vão. Estava ali, escondido à vista de todos, esperando alguém prestar atenção.",
+      "No fundo do baú, embrulhado em panos velhos, estava algo que mudava tudo. {A} segurou aquilo com cuidado, como quem segura um segredo."
+    ],
+    prenuncio: [
+      "Alguém comentou, sem dar importância, que as coisas boas nunca duravam muito por ali. {A} riu da frase, sem saber o quanto ela ia pesar depois.",
+      "Havia um detalhe na história de {X.o} que ninguém levava a sério: o aviso de que voltaria para quem o tivesse perdido. Ninguém levava a sério, ainda.",
+      "Na parede, alguém tinha riscado uma frase quase apagada pelo tempo. {A} leu sem entender, e seguiu em frente, mas a frase ficou na memória."
+    ],
+    ironiaDramatica: [
+      "{A} sorriu, tranquil{A:o|a}, sem saber que {B} já sabia de tudo. Cada passo que dava, achando-se segur{A:o|a}, levava direto ao que {B} tinha preparado.",
+      "Enquanto {A} comemorava a pequena vitória, {B} preparava a resposta, paciente e certeir{B:o|a}. {A} não fazia ideia do que vinha.",
+      "{A} confiou justamente na pessoa errada, e contou a ela os próprios planos. Do outro lado, {B} sorriu ao ouvir cada detalhe."
+    ],
+    boato: [
+      "Corria um boato {L.no}: alguém tinha visto {X.o} longe dali, nas mãos de gente perigosa. Ninguém sabia se era verdade, mas todos repetiam.",
+      "Diziam pelas esquinas que uma coisa terrível estava para acontecer. {A} não sabia em que acreditar, mas o boato deixava todos nervosos.",
+      "O boato chegou aos ouvidos de {A} por três pessoas diferentes, cada uma com uma versão. Em comum, só o medo."
+    ],
+    testemunho: [
+      "{O} contou o que tinha visto naquela noite, com a voz trêmula e os olhos baixos. Cada detalhe parecia custar um esforço enorme.",
+      "Segundo {O}, havia mais alguém ali, alguém que ninguém tinha mencionado ainda. {A} anotou tudo, sentindo que aquilo mudava a história.",
+      "{O} jurou ter visto tudo de perto, mas a história tinha furos. {A} ouviu com atenção, separando o que parecia verdade do que parecia medo."
+    ],
+    documento: [
+      "O diário estava escondido debaixo de uma tábua solta. {A} folheou as páginas amareladas e encontrou, na última, uma confissão escrita às pressas.",
+      "A carta era antiga, com a tinta já desbotada, mas ainda dava para ler. E o que dizia mudava o que {A} achava que sabia.",
+      "Entre os papéis da gaveta havia um mapa com marcas feitas à mão. {A} reconheceu um dos lugares e sentiu o coração acelerar."
+    ],
+    malEntendido: [
+      "{A} ouviu só metade da conversa e tirou a conclusão errada. Quando confrontou {O}, já estava convencid{A:o|a} da traição que nunca aconteceu.",
+      "{O} disse uma coisa, {A} entendeu outra, e a confusão cresceu como bola de neve. Em pouco tempo, {A&O:nenhum dos dois falava mais com o outro|nenhuma das duas falava mais com a outra}.",
+      "Uma mensagem chegou incompleta, e {A} preencheu os vazios com o pior. A partir dali, cada gesto de {O} parecia confirmar o engano."
+    ],
+    esclarecimento: [
+      "Bastou uma conversa franca para tudo se desfazer. {A} e {O} riram, {A&O:aliviados e um pouco envergonhados|aliviadas e um pouco envergonhadas}, de quanto tempo tinham perdido.",
+      "{O} explicou o que tinha acontecido de verdade, e {A} sentiu o rosto queimar. Tinha imaginado o pior, e o pior nunca tinha existido.",
+      "O mal-entendido se desfez de repente, quando a peça que faltava apareceu. {A} pediu desculpas a {O}, e {O} aceitou com um meio sorriso."
+    ],
+    confissaoDeCulpa: [
+      "{O} não aguentou mais e confessou tudo: o que tinha feito, por que tinha feito, quem tinha ajudado. Cada palavra parecia arrancada à força.",
+      "— Fui eu — disse {O}, olhando para o chão. {A} demorou a reagir, porque de todas as respostas possíveis, aquela era a que menos esperava.",
+      "A confissão de {O} veio depois de muito silêncio e muitas lágrimas. {A} ouviu tudo sem interromper, sem saber se sentia raiva ou pena."
+    ],
+    apresentacaoDoAntagonista: [
+      "{B} tinha a voz calma de quem nunca precisou gritar para ser obedecid{B:o|a}. Poucos sabiam de onde tinha vindo, e os que sabiam preferiam não falar.",
+      "Quando {B} entrava num lugar, as conversas morriam. Não por medo do que fazia, mas do que podia fazer, e todos sabiam que podia muito.",
+      "{B} não fazia o mal por prazer, ou pelo menos não só por prazer. Tinha um objetivo, e qualquer coisa no caminho era apenas um obstáculo a remover."
+    ],
+    demonstracaoDeForca: [
+      "{B} mostrou do que era capaz numa única noite: o que levou anos para ser construído caiu em poucas horas. Ninguém duvidou mais de seu poder.",
+      "Com um gesto simples, {B} fez o impossível parecer fácil. Quem assistiu entendeu, naquele instante, que enfrentá-l{B:o|a} seria loucura.",
+      "{B} não precisou levantar a voz. Bastou mostrar o que tinha feito com quem tentou impedi-l{B:o|a}, e todos recuaram em silêncio."
+    ],
+    ameaca: [
+      "O recado de {B} chegou curto e claro: se {A} não desistisse, quem pagaria seriam os outros. Não havia assinatura, mas não precisava.",
+      "— Você tem até o amanhecer — disse {B}, sem pressa. — Depois disso, não vou mais ser gentil.",
+      "{B} olhou para {A} e sorriu, e aquele sorriso era uma ameaça mais clara que qualquer palavra. {A} entendeu o recado."
+    ],
+    avancoDoPlano: [
+      "Longe dali, {B} deu mais um passo rumo ao que queria. Mais uma peça no lugar, mais um obstáculo removido, mais perto do fim.",
+      "Enquanto {A} se ocupava com problemas menores, {B} avançava sem ser notad{B:o|a}. Cada dia perdido era um dia ganho do outro lado.",
+      "{B} conquistou mais um aliado, mais um território, mais uma vantagem. O plano seguia exatamente como tinha previsto."
+    ],
+    vitoriaDoAntagonista: [
+      "{B} venceu aquela rodada sem nem precisar se esforçar muito. Bastou um movimento, uma palavra, uma vantagem que {A} não tinha visto.",
+      "O golpe de {B} foi certeiro, e {A} só percebeu quando já era tarde. Tudo o que tinha conquistado escorreu por entre os dedos.",
+      "Naquela noite, {B} brindou sozinh{B:o|a} à própria vitória. Do outro lado, {A} contava as perdas e tentava entender onde tinha errado."
+    ],
+    motivoDoAntagonista: [
+      "Por trás de tudo, {B} tinha uma razão que poucos conheciam. Havia perdido alguém, muito tempo antes, e jurou que ninguém mais passaria pelo mesmo.",
+      "{B} acreditava, de verdade, que estava fazendo o certo. Era isso que tornava tudo mais perigoso: não havia dúvida no seu olhar.",
+      "A história de {B} começava com uma injustiça antiga, dessas que deixam marcas fundas. O que fazia agora era só a cobrança, atrasada e cruel."
+    ],
+    lacaio: [
+      "Quem apareceu não foi {B}, mas alguém a seu serviço: um homem grande, silencioso, que obedecia sem perguntar. Era o recado de {B} em forma de gente.",
+      "{B} mandou um de seus seguidores para resolver o problema. Era menos perigoso que o chefe, mas não tinha nenhum limite.",
+      "Os servos de {B} chegaram primeiro, espalhando medo por onde passavam. Eram só a vanguarda, e todos sabiam disso."
+    ],
+    ofertaTentadora: [
+      "{B} fez uma proposta que parecia boa demais: {A} teria tudo o que sempre quis, bastava desistir. Por um instante, {A} quase aceitou.",
+      "— Junte-se a mim — disse {B}, estendendo a mão. — Você sabe que estou certo. Sempre soube. {A} hesitou mais do que gostaria.",
+      "A oferta de {B} era generosa, quase gentil. E justamente por isso {A} sabia que escondia um preço terrível."
+    ],
+    acordo: [
+      "O encontro aconteceu num lugar neutro, longe de olhares curiosos. {A} e {B} chegaram a um trato frágil, sustentado mais pela necessidade que pela confiança.",
+      "{B} ouviu a proposta com interesse e fez suas exigências. Negociaram por horas, e no fim cada um cedeu uma parte do que queria.",
+      "Contra todas as previsões, {A} e {B} apertaram as mãos. Não era paz, nem amizade; era uma trégua, e qualquer deslize podia desfazê-la."
+    ],
+    escaladaDaAmeaca: [
+      "O que antes era um problema virou uma ameaça. {B} tinha mais gente, mais recursos e menos paciência, e isso ficava claro a cada dia.",
+      "A cada falha de {A}, {B} ficava mais forte. Agora já não se tratava de impedir um plano, mas de sobreviver a ele.",
+      "{B} subiu o tom: o que antes eram avisos agora eram ataques. A guerra silenciosa tinha deixado de ser silenciosa."
+    ],
+    aproximacaoDoPerigo: [
+      "Alguma coisa vinha chegando, e ninguém ainda conseguia ver. Os animais fugiam, o vento mudava, e o silêncio ficava mais pesado a cada hora.",
+      "Ao longe, uma fumaça escura subia contra o céu, cada vez mais perto. {A} olhou para aquilo e soube que não havia mais muito tempo.",
+      "Os sinais estavam por toda parte: portas arrombadas, rastros estranhos, gente sumindo. O perigo se aproximava sem pressa."
+    ],
+    pontoDeVistaDoAntagonista: [
+      "Do seu lado, {B} observava {A} com uma paciência quase carinhosa. Sabia de cada passo, de cada dúvida, de cada fraqueza. O resto era só uma questão de tempo.",
+      "{B} não odiava {A}; na verdade, até {A.o} respeitava. Mas respeito não mudava nada: {A} estava no caminho, e precisava sair. O resto era só uma questão de tempo.",
+      "Para {B}, tudo aquilo era um jogo de paciência. E {B} era muito, muito paciente. O resto era só uma questão de tempo."
+    ],
+    incidenteIncitante: [
+      "Foi naquela noite que tudo começou de verdade: {X.o} desapareceu, e com ele a paz {L.do}. Nada mais ia ser como antes.",
+      "Um único acontecimento bastou para virar a vida de {A} do avesso. Ninguém podia prever, mas, depois dele, não havia como voltar.",
+      "O fato que mudou tudo aconteceu numa manhã comum, sem aviso. {A} estava ali por acaso, e o acaso decidiu o resto."
+    ],
+    primeiraVirada: [
+      "{A} cruzou o ponto sem volta. Até ali, ainda podia desistir; dali em diante, não. E {A} sabia disso enquanto dava o passo.",
+      "Não havia mais como fingir que aquilo não era com {A}. Entrou de vez no conflito, de olhos abertos, sabendo o que podia custar.",
+      "A partir daquele momento, a vida antiga de {A} ficou para trás. O que vinha pela frente era desconhecido, perigoso e inevitável."
+    ],
+    pontoMedio: [
+      "No meio do caminho, {A} descobriu algo que mudou o jogo inteiro. O objetivo continuava o mesmo, mas a forma de alcançá-lo era outra.",
+      "Foi ali, no ponto mais distante do começo e do fim, que {A} entendeu o que realmente estava em jogo. E era muito maior do que imaginava.",
+      "Uma vitória inesperada deu a {A} uma vantagem nova, mas também atraiu atenção indesejada. A partir dali, ninguém mais {A.o} subestimaria."
+    ],
+    falsaVitoria: [
+      "Parecia que tinha acabado. {A} comemorou, descansou, baixou a guarda. Era exatamente o que o outro lado estava esperando.",
+      "Por alguns dias, tudo pareceu resolvido. {A} chegou a fazer planos para depois, sem saber que o pior ainda estava por vir.",
+      "A vitória parecia completa, e {A} acreditou nela. Mais tarde, ia lembrar daquele alívio como o último momento de inocência."
+    ],
+    falsaDerrota: [
+      "Tudo parecia perdido, mas havia algo que {A} ainda não tinha visto. Uma saída pequena, escondida no meio do desastre.",
+      "Quando todos achavam que tinha acabado, {A} percebeu um detalhe que mudava tudo. A derrota tinha uma brecha, e a brecha era suficiente.",
+      "Aquilo que parecia o fim era só um desvio. {A} levantou do chão com uma ideia nova, ainda frágil, mas viva."
+    ],
+    tudoPerdido: [
+      "Foi o pior momento de todos. {A} perdeu o que tinha, quem amava e a esperança que restava, tudo de uma vez, numa única noite.",
+      "Não havia mais nada a fazer, nenhum plano, nenhuma saída. {A} sentou no chão, cercad{A:o|a} de ruínas, e deixou de lutar por um instante.",
+      "Tudo o que podia dar errado deu. {A} olhou em volta e não encontrou nada em que se segurar."
+    ],
+    crise: [
+      "Foi naquela noite que {A} chegou ao fundo. Pensou seriamente em desistir, em ir embora, em esquecer tudo. Mas uma pergunta não ia embora: quem faria aquilo, se não fosse {A.ele}?",
+      "Havia uma crença que {A} carregava desde sempre, e ela começou a rachar ali. Do outro lado da dor, havia uma leveza nova.",
+      "Sozinh{A:o|a} no escuro, {A} encarou o próprio medo de frente. Não venceu, mas parou de fugir, e isso bastou para levantar quando o dia nasceu."
+    ],
+    segundaVirada: [
+      "A ideia veio de onde ninguém esperava, e com ela uma última chance. {A} sabia que era arriscado, mas também sabia que era a única saída.",
+      "Uma ajuda inesperada, uma lembrança, uma peça que faltava: foi isso que deu a {A} o plano final. Não havia mais tempo para dúvidas.",
+      "{A} entendeu, enfim, como vencer. Não era com força, era com o que tinha aprendido no caminho, e agora estava pront{A:o|a}."
+    ],
+    climax: [
+      "Tudo o que tinha acontecido até ali levava àquele instante. {A} encarou o último obstáculo, com tudo o que estava em jogo, {aposta}, pesando nos ombros.",
+      "Quando chegou a hora, não houve aviso. {A} deu o passo que faltava, e o mundo inteiro pareceu prender a respiração.",
+      "Foi o confronto final, o momento em que tudo seria decidido. {A} reuniu cada pedaço de força que restava e avançou."
+    ],
+    resolucao: [
+      "Nos dias que se seguiram, a poeira foi baixando aos poucos. {A} olhou para o que tinha restado e entendeu que, de algum modo, tinha valido a pena.",
+      "Quando tudo terminou, {L.o} já não era o mesmo, e {A} também não. Havia perdas, havia ganhos, e havia, sobretudo, um silêncio novo.",
+      "As consequências do que tinha acontecido foram aparecendo devagar. {A} lidou com cada uma, uma por vez, até que a vida voltasse a ter forma."
+    ],
+    fimDeSubtrama: [
+      "Uma das pontas soltas finalmente se resolveu. {A} soube da notícia com alívio, uma preocupação a menos num mundo cheio delas.",
+      "Aquela história paralela, que parecia ter ficado esquecida, chegou ao fim de um jeito inesperado. {A} sorriu ao saber.",
+      "Alguém que tinha ficado para trás voltou a dar notícias, e a notícia era boa. Era o fim de uma espera longa."
+    ],
+    retorno: [
+      "{A} voltou para casa, mas já não era a mesma pessoa que tinha partido. As ruas pareciam menores, os rostos, mais frágeis. Havia muito a contar, e pouca vontade de contar.",
+      "A volta {L.ao} foi estranha. Tudo estava no mesmo lugar, mas {A} via cada coisa com outros olhos. Havia muito a contar, e pouca vontade de contar.",
+      "Quando {A} chegou, as pessoas não {A.o} reconheceram de imediato. Depois, quando reconheceram, ninguém soube direito o que dizer. Havia muito a contar, e pouca vontade de contar."
+    ],
+    novoNormal: [
+      "A vida encontrou um novo ritmo. {A} acordava, trabalhava, conversava, como antes, mas tudo tinha um peso diferente, mais leve e mais fundo. Era uma vida simples, e era suficiente.",
+      "Com o tempo, o extraordinário virou rotina. {A} aprendeu a viver com o que tinha mudado, e descobriu que era possível ser feliz assim. Era uma vida simples, e era suficiente.",
+      "Os dias voltaram a ser comuns, e {A} aprendeu a gostar disso. Depois de tudo, a calma era um presente. Era uma vida simples, e era suficiente."
+    ],
+    ganchoDeSequencia: [
+      "Mas, longe dali, alguém encontrou algo que não devia. E, com isso, uma nova história começou a se formar. Ninguém percebeu, mas o vento tinha mudado de direção.",
+      "Naquela noite, {A} recebeu uma carta sem remetente. Dentro, uma única frase: isso ainda não acabou. Ninguém percebeu, mas o vento tinha mudado de direção.",
+      "Tudo parecia resolvido, até que {A} viu, ao longe, um sinal que conhecia bem demais. A paz, ao que tudo indicava, seria breve. Ninguém percebeu, mas o vento tinha mudado de direção."
+    ]
+  });
+
+  // engine/src/procedural/nucleos-5.js
+  var NUCLEOS_5 = Object.freeze({
+    alivioComico: [
+      "No meio de toda a tensão, {A} tropeçou no próprio pé e caiu sentad{A:o|a} numa poça de lama. Por um segundo, ninguém disse nada; depois, todos riram, inclusive {A}.",
+      "Um bode apareceu do nada e comeu metade do mapa antes que alguém pudesse impedir. {A} ficou olhando, sem saber se chorava ou ria, e acabou rindo.",
+      "{A} tentou fazer um discurso inspirador, mas a voz falhou na pior hora e saiu um guincho ridículo. O momento solene virou piada, e talvez fosse melhor assim."
+    ],
+    humorDeSituacao: [
+      "{A} e {O} tinham planos completamente opostos para o mesmo problema, e insistiram neles ao mesmo tempo. O resultado foi um desastre tão grande que só restou rir.",
+      "{O} levava tudo a sério demais, e {A} não levava nada a sério. Juntos, eram uma comédia ambulante que ninguém por perto conseguia ignorar.",
+      "Cada vez que {A} tentava explicar a situação, {O} entendia uma coisa diferente. Depois da quarta tentativa, {A&O:os dois|as duas} desistiram e caíram na gargalhada."
+    ],
+    respiro: [
+      "Por um dia inteiro, ninguém falou de perigo. {A} dormiu até tarde, comeu sem pressa e passou a tarde olhando as nuvens, como se o mundo pudesse esperar.",
+      "{A} encontrou um canto tranquilo e ficou ali, sem fazer nada, só respirando. Era a primeira vez em muito tempo que o corpo não pedia para correr.",
+      "A tarde foi calma, quase preguiçosa. {A} aproveitou para cuidar das feridas, consertar o que estava quebrado e não pensar em nada importante."
+    ],
+    montagem: [
+      "Os dias seguintes passaram em pedaços: {A} treinando ao amanhecer, estudando à tarde, caindo de cansaço à noite. Aos poucos, os pedaços viraram progresso.",
+      "Houve semanas de esforço que se misturam na memória: mãos calejadas, livros abertos, conversas até tarde. No fim, {A} já não era a mesma pessoa.",
+      "Cada dia trazia uma pequena conquista e uma pequena derrota. {A} juntou todas, uma a uma, até ter algo parecido com confiança."
+    ],
+    treino: [
+      "{A} repetiu o movimento cem vezes, depois mais cem. Os braços doíam, as pernas tremiam, mas cada repetição saía um pouco melhor que a anterior.",
+      "O treino começava antes do sol e terminava depois dele. {A} errava, caía, levantava e tentava de novo, até o corpo aprender sozinho.",
+      "Pela primeira vez, {A} acertou o que vinha tentando havia dias. Ficou parad{A:o|a}, sem acreditar, e depois repetiu só para ter certeza."
+    ],
+    celebracao: [
+      "Naquela noite houve festa {L.no}: música, comida, risadas altas. Por algumas horas, todos esqueceram o que tinham passado e só celebraram estar vivos.",
+      "Alguém trouxe uma garrafa guardada para ocasiões especiais, e aquela era uma. {A} brindou com os outros, rindo de coisas que nem eram tão engraçadas.",
+      "A celebração foi simples, mas sincera. {A} olhou em volta e percebeu que aqueles rostos tinham se tornado sua família."
+    ],
+    ritual: [
+      "A cerimônia aconteceu ao pôr do sol, como mandava a tradição. Todos ficaram em silêncio enquanto as palavras antigas eram ditas, e {A} sentiu o peso de cada uma.",
+      "O ritual era longo e cheio de gestos que {A} não entendia, mas que todos ali repetiam com reverência. No fim, algo tinha mudado oficialmente.",
+      "Velas foram acesas, nomes foram ditos, juramentos foram feitos. {A} participou de tudo, sabendo que aquele momento ia ficar na memória."
+    ],
+    viagem: [
+      "A estrada até {L2.o} serpenteava entre colinas e vales, e cada curva trazia uma paisagem nova. {A} caminhava devagar, guardando cada detalhe.",
+      "Foram dias de viagem, de noites frias e manhãs cheias de névoa. {A} conheceu gente pelo caminho, dividiu comida e ouviu histórias de lugares distantes.",
+      "O caminho até {L2.o} era longo, mas {A} não tinha pressa. Pela primeira vez, a viagem importava tanto quanto o destino."
+    ],
+    suspense: [
+      "Nada acontecia, e era isso que assustava. {A} esperava, atent{A:o|a} a cada ruído, sabendo que alguma coisa estava para acontecer a qualquer momento.",
+      "O silêncio foi ficando mais pesado a cada minuto. {A} prendeu a respiração, ouvindo, esperando, sem saber exatamente o quê.",
+      "Cada passo de {A} ecoava alto demais. Havia algo ali, escondido, observando, e {A} sentia isso na nuca."
+    ],
+    susto: [
+      "De repente, algo se moveu no escuro, rápido demais para ser visto. {A} gritou antes de conseguir se controlar, e o grito ecoou por todo lado.",
+      "A porta se abriu com um estrondo, e {A} pulou para trás com o coração na boca. Por um segundo, achou que era o fim.",
+      "Uma mão tocou o ombro de {A} no escuro. {A} se virou de um salto, pront{A:o|a} para lutar, e encontrou só o vazio."
+    ],
+    horrorRevelado: [
+      "Quando a luz enfim iluminou aquilo, {A} desejou que tivesse continuado escuro. O que estava ali era pior do que qualquer pesadelo.",
+      "O perigo mostrou o rosto, e era um rosto que ninguém deveria ver. {A} ficou paralisad{A:o|a}, sem conseguir desviar os olhos.",
+      "Agora {A} sabia o que estava enfrentando, e saber era muito pior do que imaginar."
+    ],
+    contemplacao: [
+      "{A} parou no alto da colina e olhou para {L.o} lá embaixo. Por um momento, tudo pareceu pequeno, distante e estranhamente bonito.",
+      "O pôr do sol pintou o céu de cores que {A} não sabia nomear. Ficou ali, em silêncio, até a última luz ir embora.",
+      "Havia uma paz rara naquele instante, e {A} não quis estragá-la com palavras. Só olhou, respirou e deixou o mundo ser."
+    ],
+    conversa: [
+      "{A} e {O} conversaram sobre coisas pequenas: comida, lembranças, gente que tinham conhecido. Era um jeito de não falar do que importava, e funcionava.",
+      "{O} contou uma história engraçada da infância, e {A} riu de verdade pela primeira vez em dias. A conversa seguiu leve até tarde da noite.",
+      "Sentados na varanda, {A} e {O} falaram de tudo e de nada. Em algum momento, {O} disse uma coisa que {A} nunca mais esqueceu."
+    ],
+    refeicao: [
+      "A mesa estava simples, mas farta: pão, sopa e uma conversa que ia e vinha. {A} comeu devagar, sentindo pela primeira vez em muito tempo o gosto da comida.",
+      "Cozinhar junto virou um ritual. {A} cortava os legumes, alguém mexia a panela, e o cheiro tomava conta da casa inteira.",
+      "Dividir a última refeição antes da partida foi mais difícil do que parecia. Todos comeram em silêncio, sabendo o que aquilo significava."
+    ],
+    trabalho: [
+      "{A} passou o dia inteiro no trabalho, fazendo as mesmas tarefas de sempre. Era cansativo, repetitivo, mas trazia uma estranha sensação de segurança. E o dia, assim, passou sem que {A} percebesse.",
+      "O serviço daquele dia foi pesado. {A} terminou com as costas doendo e as mãos sujas, mas com o pagamento garantido. E o dia, assim, passou sem que {A} percebesse.",
+      "No trabalho, ninguém sabia o que {A} estava passando. Lá, {A} era só mais um rosto, e isso, às vezes, era um alívio. E o dia, assim, passou sem que {A} percebesse."
+    ],
+    aula: [
+      "A aula daquele dia foi diferente. O professor falou de algo que {A} nunca tinha ouvido, e {A} saiu dali com mais perguntas do que respostas.",
+      "{A} sentou no fundo da sala, como sempre, tentando não chamar atenção. Mas, quando chamaram seu nome, todos os olhares se viraram.",
+      "Entre uma lição e outra, {A} aprendeu mais com os colegas do que com os livros. Algumas lições, porém, doíam mais que outras."
+    ],
+    mercado: [
+      "O mercado estava lotado e barulhento, cheio de cores, cheiros e vozes. {A} andou entre as barracas, pechinchando e observando tudo. Os pregões se misturavam com o cheiro de fruta madura.",
+      "{A} precisava de algumas coisas para a viagem e foi até a feira. Encontrou o que queria, e também algo que não esperava. Os pregões se misturavam com o cheiro de fruta madura.",
+      "Entre as bancas do mercado, {A} ouviu uma conversa que não era para ouvir. Fingiu examinar uma fruta e prestou atenção em cada palavra. Os pregões se misturavam com o cheiro de fruta madura."
+    ],
+    noticia: [
+      "A notícia chegou de repente, trazida por um mensageiro sem fôlego. Em poucos minutos, todos {L.no} sabiam, e ninguém sabia o que fazer.",
+      "{A} soube da notícia por acaso, numa conversa de esquina. Demorou para entender o que significava, e quando entendeu, o chão sumiu.",
+      "As notícias de longe eram cada vez piores. {A} ouviu tudo em silêncio, contando nos dedos quanto tempo ainda restava."
+    ],
+    carta: [
+      "A carta chegou numa manhã chuvosa, com a letra que {A} conhecia bem. Abriu com as mãos tremendo e leu de uma vez, depois leu de novo.",
+      "{A} passou a noite escrevendo uma carta que talvez nunca chegasse ao destino. Colocou nela tudo o que não tinha coragem de dizer.",
+      "Entre as correspondências do dia, havia um envelope sem remetente. Dentro, uma única linha que fez {A} perder o sono."
+    ],
+    visita: [
+      "{O} apareceu na porta sem avisar, com um sorriso sem graça e um pacote nas mãos. {A} demorou a reagir, mas acabou deixando {O} entrar.",
+      "A visita de {O} foi inesperada e, no começo, desconfortável. Mas, com o passar das horas, {A&O:os dois|as duas} relaxaram e a conversa fluiu.",
+      "{O} veio de longe só para ver {A}. Não disse por quê, mas não precisava: estava escrito na expressão cansada e aliviada."
+    ],
+    fofoca: [
+      "Todo mundo {L.no} já sabia da história, e cada um contava de um jeito. {A} ouviu as versões, divertid{A:o|a} e preocupad{A:o|a} ao mesmo tempo. Cada versão era um pouco pior que a anterior.",
+      "A fofoca do dia era sobre alguém que {A} conhecia bem. {A} tentou defender, mas ninguém parecia interessado na verdade. Cada versão era um pouco pior que a anterior.",
+      "Nas esquinas, as pessoas cochichavam e paravam quando {A} se aproximava. Não era difícil adivinhar o assunto. Cada versão era um pouco pior que a anterior."
+    ],
+    tarefa: [
+      "{A} passou a manhã consertando o telhado, uma telha de cada vez. Era um trabalho simples, e havia conforto naquela simplicidade. Era um jeito de pensar sem precisar pensar.",
+      "Lavar, varrer, arrumar: {A} fez tudo devagar, com a cabeça longe. As mãos ocupadas ajudavam a cabeça a descansar. Era um jeito de pensar sem precisar pensar.",
+      "Havia muito a fazer, e {A} não reclamou. Cada tarefa terminada era um pequeno controle num mundo que parecia sem controle nenhum. Era um jeito de pensar sem precisar pensar."
+    ],
+    descanso: [
+      "{A} dormiu por quase um dia inteiro, um sono pesado, sem sonhos. Acordou com fome, com dor, mas com a cabeça mais clara.",
+      "Um banho quente, roupas limpas e uma cama de verdade: para {A}, aquilo era quase um milagre depois de tanto tempo na estrada.",
+      "{A} não fez nada o dia todo, e não se sentiu culpad{A:o|a} por isso. O corpo precisava, e pela primeira vez {A} obedeceu."
+    ],
+    rotina: [
+      "Os dias de {A} seguiam sempre o mesmo ritmo: acordar cedo, trabalhar, voltar para casa ao anoitecer. Nada de especial, e era assim que {A} gostava.",
+      "Havia uma ordem nas coisas {L.no}, e {A} fazia parte dela. Cada manhã igual à outra, cada noite igual à anterior.",
+      "A rotina de {A} era previsível como o nascer do sol. Ninguém imaginava, ainda, que estava prestes a acabar."
+    ],
+    chegada: [
+      "{A} abriu os olhos num lugar que não conhecia, com um céu de outra cor e um ar de outro cheiro. Lembrava de {origem}, mas aquilo, com certeza, era {universo}.",
+      "Num instante, {A} estava em {origem}; no seguinte, estava ali, caíd{A:o|a} no chão de {L.o}, sem entender como. O mundo em volta não era o seu.",
+      "A luz forte se apagou, e {A} se viu em {universo}. Tudo parecia familiar e estranho ao mesmo tempo, como um sonho que já tinha sonhado."
+    ],
+    reencarnacao: [
+      "{A} acordou num corpo que não era o seu, com mãos menores e uma voz estranha. A última lembrança era de {origem}, e de uma dor que agora parecia distante.",
+      "Morrer tinha sido rápido. Acordar, não: {A} demorou dias para aceitar que estava vivendo outra vida, em {universo}, com um nome que não era o seu.",
+      "As memórias de {origem} ainda estavam lá, inteiras, mas o rosto no espelho era outro. {A} tinha renascido, e não sabia por quê."
+    ],
+    reconhecimentoDoCanone: [
+      "Foi um nome dito por acaso que fez tudo se encaixar: {A} estava dentro de uma história que conhecia de cor. E sabia exatamente o que ia acontecer.",
+      "{A} reconheceu o lugar, as pessoas, a época. Era {universo}, no ponto exato antes de tudo dar errado, e só {A} sabia disso.",
+      "O coração disparou quando {A} entendeu onde estava. Conhecia aquela história, conhecia o fim dela, e o fim não era bom."
+    ],
+    pontoDeDivergencia: [
+      "{A} tomou uma decisão que, na história original, nunca tinha sido tomada. Foi um gesto pequeno, mas a partir dali nada seguiria como deveria.",
+      "Naquele instante, a história se dividiu em duas: a que {A} conhecia e a que estava vivendo. E {A} escolheu, conscientemente, a segunda.",
+      "{A} interferiu onde não devia, e o mundo respondeu. O que devia acontecer não aconteceu, e uma nova linha do tempo começou."
+    ],
+    encontroComCanonico: [
+      "{A} ficou frente a frente com {O}, alguém que conhecia de histórias, e quase não conseguiu falar. Era real, de carne e osso, e não sabia quem {A} era.",
+      "{O} olhou para {A} com desconfiança, como se olha para um estranho. {A} teve de se segurar para não chamar {O} por um apelido que só os fãs conheciam.",
+      "Conhecer {O} de verdade foi diferente do que {A} imaginava. Mais humano, mais cansado, mais complicado do que qualquer história tinha mostrado."
+    ],
+    cenaCanonica: [
+      "Aconteceu exatamente como {A} lembrava: as mesmas palavras, os mesmos gestos, o mesmo final. Ver de perto, porém, era muito mais intenso.",
+      "{A} assistiu ao momento famoso acontecer diante dos olhos, sem interferir. Era estranho viver uma cena que já conhecia de cor.",
+      "Tudo seguiu o roteiro que {A} conhecia, e mesmo assim doeu. Saber o que vinha não tornava mais fácil ver acontecer."
+    ],
+    eventoAlterado: [
+      "Na história original, aquilo terminava em tragédia. Mas {A} estava ali, e dessa vez terminou diferente, para o bem ou para o mal.",
+      "{A} mudou um detalhe, e o detalhe mudou tudo. O que devia acontecer não aconteceu, e ninguém além de {A} sabia o tamanho daquilo.",
+      "O evento que todos os fãs conheciam saiu torto, irreconhecível. {A} olhou para o resultado e se perguntou se tinha feito certo."
+    ],
+    choqueDeRegras: [
+      "{A} tentou usar o que sabia fazer em {origem}, mas ali não funcionou do mesmo jeito. As regras de {universo} eram outras, e cobravam caro de quem não as respeitava.",
+      "O poder que {A} trazia de {origem} respondeu fraco, distorcido, como se o mundo o rejeitasse. Ali, cada coisa tinha seu preço próprio.",
+      "Nada do que {A} aprendeu antes valia ali sem ajuste. Cada regra de {universo} parecia feita para lembrar que {A} era de fora."
+    ],
+    conhecimentoDoFuturo: [
+      "{A} sabia o que ia acontecer na semana seguinte, e decidiu usar isso. Era uma vantagem enorme, e também um risco enorme.",
+      "Ninguém entendeu como {A} sabia daquilo, mas {A} sabia. Avisou na hora certa, e a desgraça que viria foi evitada, pelo menos por enquanto.",
+      "Conhecer o futuro era como andar com um mapa num lugar que muda de forma. {A} confiava no mapa, mas cada passo podia apagá-lo."
+    ],
+    identidadeRevelada: [
+      "{O} descobriu de onde {A} tinha vindo, e a descoberta mudou tudo {A&O:entre os dois|entre as duas}. {A} tentou explicar, mas como explicar o impossível?",
+      "— Você não é daqui, é? — perguntou {O}, olhando fundo nos olhos de {A}. {A} poderia ter mentido, mas não quis.",
+      "O segredo de {A} veio à tona de uma vez, diante de {O}. Por um instante, ninguém disse nada; depois vieram as perguntas."
+    ],
+    poderDeOutroMundo: [
+      "{A} descobriu que trazia de {origem} algo que ninguém em {universo} tinha. Era um poder estranho, sem nome ali, e muito cobiçado.",
+      "Uma habilidade que em {origem} parecia comum se revelou rara e poderosa ali. {A} precisou aprender a usá-la de novo, com outras regras.",
+      "O poder despertou de um jeito que ninguém em {universo} reconhecia. Era de outro lugar, e todos perceberam."
+    ],
+    travessia: [
+      "A passagem se abriu num clarão, e {A} atravessou sem pensar duas vezes. Do outro lado, havia outro mundo, e outras regras esperando.",
+      "{A} cruzou a fronteira entre os mundos e sentiu o corpo inteiro protestar. Quando abriu os olhos, estava em {L2.o}.",
+      "Atravessar era perigoso, e {A} sabia disso. Mas ficar era pior, e por isso deu o passo."
+    ],
+    trocaDePapel: [
+      "Naquela versão da história, {O} ocupava um lugar que não era o seu, e {A} ocupava outro. Tudo parecia ao contrário, e mesmo assim fazia sentido.",
+      "{A} percebeu que estava vivendo o papel que, na história original, era de {O}. Cada escolha agora carregava um peso diferente.",
+      "Os papéis estavam trocados: quem devia proteger precisava ser protegido, quem devia liderar seguia. {A} e {O} tiveram de aprender tudo de novo."
+    ],
+    conserto: [
+      "Na história que {A} conhecia, alguém morria ali. Dessa vez, {A} chegou antes, fez o que precisava ser feito, e ninguém morreu.",
+      "{A} se recusou a deixar a tragédia acontecer de novo. Mudou o que podia mudar, e o final triste ficou só na memória.",
+      "Consertar o que deu errado no original custou caro, mas {A} não se arrependeu. Ver aquela pessoa viva valia qualquer preço."
+    ],
+    reacaoAoForasteiro: [
+      "{O} olhou para {A} com uma mistura de medo e curiosidade, como se olha para algo que não deveria existir. Os outros mantinham distância.",
+      "Em {universo}, um estranho como {A} chamava atenção. {O} foi {O:o primeiro|a primeira} a se aproximar, cheio de perguntas que {A} não sabia responder.",
+      "Nem todos receberam {A} bem. {O} deixou claro que não confiava em gente de fora, e que ia ficar de olho."
+    ],
+    participacaoEspecial: [
+      "Por um instante, {A} jurou ter visto um rosto conhecido de outra história, passando na multidão. Quando olhou de novo, já tinha sumido.",
+      "Um viajante estranho cruzou o caminho de {A}, falou coisas sem sentido e foi embora. Só mais tarde {A} entendeu de onde ele tinha vindo.",
+      "No meio da confusão, alguém de outro mundo apareceu, ajudou sem explicar nada e desapareceu do mesmo jeito."
+    ],
+    escolhaMoral: [
+      "{A} podia escolher o caminho fácil, e ninguém jamais saberia. Ou podia escolher o certo, e pagar caro por isso. Ficou muito tempo parad{A:o|a}, decidindo.",
+      "De um lado, a vantagem; do outro, a consciência. {A} sabia que, qualquer que fosse a escolha, ia carregar aquilo para sempre.",
+      "Seria tão simples deixar acontecer, virar as costas, fingir que não viu. {A} olhou para aquilo e decidiu que não podia."
+    ],
+    consequenciaMoral: [
+      "A escolha que {A} tinha feito antes voltou, como sempre voltam as escolhas. Desta vez, cobrando um preço que {A} não esperava pagar.",
+      "O que {A} tinha feito, de bom ou de ruim, deixou marca. Agora, as consequências apareciam uma por uma, e não havia como fugir.",
+      "Alguém se lembrou da gentileza de {A}, e a gentileza voltou na hora certa. Nem sempre o bem é recompensado, mas daquela vez foi."
+    ],
+    temaEnunciado: [
+      "{O} disse, quase sem pensar, que ninguém se salva sozinho. {A} ouviu sem dar importância, sem saber que aquela frase resumia toda a história.",
+      "— O que você faria se ninguém estivesse olhando? — perguntou {O}. {A} não soube responder, e a pergunta ficou ali, esperando.",
+      "{O} comentou que as pessoas mostram quem são de verdade quando perdem. {A} discordou na hora, mas a frase não saiu da cabeça."
+    ],
+    contraste: [
+      "De um lado, a festa, com música e risos; do outro, a casa escura, onde alguém chorava sozinho. {A} passou entre os dois mundos e sentiu o peso da diferença.",
+      "Enquanto uns tinham tudo e reclamavam, outros não tinham nada e agradeciam. {A} olhou para os dois e pensou muito no que via.",
+      "A mesma situação, vivida por duas pessoas diferentes, levava a caminhos opostos. {A} observou e entendeu algo que nenhum livro ensinava."
+    ],
+    simbolo: [
+      "{X.o} apareceu de novo, como sempre aparecia nos momentos importantes. {A} já não o via como objeto, mas como lembrança de tudo o que tinha passado.",
+      "Havia uma árvore {L.no} que estava ali desde sempre. Toda vez que {A} passava por ela, algo dentro se reorganizava.",
+      "A mesma canção voltou a tocar, mas agora significava outra coisa. {A} percebeu o quanto tinha mudado desde a primeira vez que ouviu."
+    ],
+    espelho: [
+      "{O} era o que {A} poderia ter sido, se tivesse feito outras escolhas. Olhar para {O} era como olhar para um caminho não tomado.",
+      "Havia algo em {O} que lembrava {A} demais: o mesmo orgulho, a mesma ferida, a mesma teimosia. Só que {O} tinha deixado aquilo vencer.",
+      "{A} viu em {O} um aviso do que podia acontecer se não tomasse cuidado. Não gostou do que viu, e por isso mesmo prestou atenção."
+    ],
+    licao: [
+      "Diante da mesma situação de antes, {A} agiu diferente. Não por acaso, mas porque tinha aprendido, a duras penas, o que realmente importava.",
+      "{A} entendeu, enfim, o que tanta gente tinha tentado ensinar. E, dessa vez, não precisou que ninguém dissesse nada.",
+      "O que antes parecia fraqueza agora era força. {A} aplicou a lição sem hesitar, e o resultado provou que tinha mudado."
+    ],
+    perguntaAberta: [
+      "Talvez {A} tivesse feito a coisa certa. Talvez não. A resposta, se existia, ficava longe demais para qualquer um alcançar. E cada um teria de encontrar a própria resposta.",
+      "Ninguém soube dizer se tinha valido a pena. {A} carregou essa pergunta pelo resto da vida, sem nunca encontrar uma resposta definitiva. E cada um teria de encontrar a própria resposta.",
+      "A história terminava, mas a dúvida continuava. E talvez fosse justamente a dúvida o que ela tinha de mais verdadeiro. E cada um teria de encontrar a própria resposta."
+    ]
+  });
+
+  // engine/src/procedural/nucleos-6.js
+  var NUCLEOS_FREQUENTES = Object.freeze({
+    decisao: [
+      "{A} passou a noite inteira pesando cada caminho e, quando o dia clareou, já sabia: ia {decisao}. Não havia alívio na escolha, só a certeza teimosa de que era preciso.",
+      "A decisão veio no meio de uma frase qualquer, como se estivesse esperando a hora certa: {A} ia {decisao}. Disse aquilo em voz baixa e sentiu o corpo inteiro concordar.",
+      "{A} riscou as outras possibilidades uma por uma, até sobrar só uma: {decisao}. Era arriscado, era cansativo, mas era o que fazia sentido.",
+      "Não foi coragem que decidiu por {A}, foi cansaço de esperar. Ia {decisao}, e qualquer coisa seria melhor do que ficar parad{A:o|a} mais um dia.",
+      "{A} olhou para o que restava, pensou em quem dependia {A.dele} e escolheu: ia {decisao}. Guardou a dúvida num canto e se levantou."
+    ],
+    dilema: [
+      "Cada caminho cobrava um preço diferente, e {A} não sabia qual estava dispost{A:o|a} a pagar. Seguir era arriscar tudo; parar era perder o pouco que tinha conquistado.",
+      "{A} ficou dividid{A:o|a} entre o que queria e o que devia. Uma escolha protegia os outros; a outra protegia o que {A.ele} acreditava, e as duas doíam.",
+      "Havia uma saída segura e outra certa, e elas não eram a mesma. {A} sabia disso, e era justamente isso que tornava tudo tão difícil.",
+      "Pedir ajuda significava expor quem não tinha nada com aquilo; seguir sozinh{A:o|a} significava carregar tudo nas costas. {A} pesou as duas coisas até a cabeça doer.",
+      "{A} podia confiar no instinto ou no plano, e os dois apontavam para lados opostos. Por horas, nenhum dos dois venceu a discussão."
+    ],
+    reacao: [
+      "Quando o barulho passou, {A} percebeu que estava tremendo. Sentou onde dava, respirou fundo e deixou o corpo entender, devagar, o que a cabeça já sabia.",
+      "{A} levou um tempo para conseguir falar. Primeiro veio um silêncio pesado, depois uma risada nervosa, e só então as lágrimas, que {A.ele} não tentou esconder.",
+      "O que tinha acontecido voltava em pedaços: um som, uma imagem, uma frase. {A} juntou os pedaços em silêncio, tentando entender o que sentia.",
+      "{A} lavou o rosto com água fria, como se isso pudesse apagar o que tinha visto. Não apagou, mas ajudou a respirar.",
+      "Por muito tempo, {A} ficou olhando para as próprias mãos, sem pensar em nada. Depois, aos poucos, os pensamentos voltaram, todos ao mesmo tempo."
+    ],
+    tentativa: [
+      "{A} esperou a troca da guarda, contou os passos e entrou no momento exato. Cada movimento tinha sido ensaiado, mas nenhum ensaio preparava para o barulho do próprio coração.",
+      "Dessa vez, {A} escolheu o caminho mais longo, o que ninguém vigiava. Demorou mais, cansou mais, mas avançou sem ser vist{A:o|a}.",
+      "{A} apostou na surpresa e foi direto ao ponto, sem rodeios. Por alguns segundos, ninguém entendeu o que estava acontecendo, e esses segundos eram tudo o que {A} tinha.",
+      "Com o plano repassado mil vezes na cabeça, {A} deu o primeiro passo. O resto aconteceu rápido, quase sem pensar, como se o corpo soubesse o caminho.",
+      "{A} se misturou à multidão e foi se aproximando devagar, sem chamar atenção. Cada metro conquistado parecia uma pequena vitória."
+    ],
+    obstaculo: [
+      "Uma porta que devia estar aberta estava trancada, e não havia chave. {A} parou, olhou em volta e percebeu que tinha poucos minutos para encontrar outro caminho.",
+      "Alguém apareceu onde não devia, e {A} teve de se esconder às pressas. O plano inteiro dependia de não ser vist{A:o|a}, e agora tudo estava por um fio.",
+      "O chão cedeu, a corda rompeu, a passagem estava bloqueada: tudo deu errado ao mesmo tempo. {A} respirou fundo e tentou pensar mais rápido que o desastre.",
+      "Havia mais gente ali do que {A} tinha previsto. Cada rosto novo era um risco, e {A} precisou mudar de rota no meio do caminho.",
+      "Uma tempestade caiu de repente, apagando rastros e caminhos. {A} ficou sem referência, no escuro, com o tempo correndo contra."
+    ],
+    sim: [
+      "Conseguiu. Por um momento, {A} nem acreditou; depois, aos poucos, o peso foi saindo dos ombros, e um sorriso cansado apareceu sem pedir licença.",
+      "Tudo saiu como devia, e talvez melhor. {A} olhou para o resultado com uma alegria contida, de quem sabe que ainda falta muito.",
+      "A vitória veio limpa, sem custo inesperado. {A} guardou aquele momento com cuidado, sabendo que momentos assim eram raros.",
+      "Deu certo, e {A} quase riu de alívio. Cada risco tinha valido a pena, pelo menos daquela vez.",
+      "Quando tudo terminou, {A} estava inteir{A:o|a} e com o que tinha ido buscar. Era um passo pequeno, mas na direção certa."
+    ],
+    simMas: [
+      "Conseguiu, mas alguém viu. {A} percebeu tarde demais o olhar que acompanhava seus passos, e soube que aquilo ia ter consequências.",
+      "Deu certo, só que custou mais do que devia: tempo, forças e um pouco da confiança de quem estava por perto.",
+      "O objetivo foi alcançado, mas no caminho {A} perdeu algo que não esperava perder. A vitória ficou com gosto amargo.",
+      "Funcionou, e ao mesmo tempo abriu um problema novo. {A} olhou para o que tinha feito e entendeu que a história tinha ficado mais complicada.",
+      "{A} venceu aquela etapa, mas deixou rastros por toda parte. Cedo ou tarde, alguém ia segui-los."
+    ],
+    nao: [
+      "Não deu certo. {A} fez tudo como tinha planejado, e mesmo assim o plano desmoronou. Restou recuar e tentar entender o que tinha falhado.",
+      "A tentativa morreu no meio do caminho, sem drama, sem glória. {A} voltou de mãos vazias, com a cabeça cheia de perguntas.",
+      "Por pouco não deu, e por pouco não foi suficiente. {A} ficou parad{A:o|a}, olhando para o lugar onde a vitória quase tinha estado.",
+      "O plano falhou num detalhe que ninguém tinha previsto. {A} recuou com raiva, guardando o detalhe para não esquecer.",
+      "Não houve saída: {A} precisou desistir antes que fosse tarde. Era uma derrota, mas não seria a última tentativa."
+    ],
+    naoEPior: [
+      "Tudo deu errado, e de quebra {A} saiu ferid{A:o|a}. Na fuga, perdeu o que tinha e ganhou um inimigo a mais.",
+      "A falha foi completa e ainda abriu uma ferida nova: agora o outro lado sabia exatamente o que {A} pretendia.",
+      "Não só não deu certo como piorou tudo. {A} olhou para o estrago e entendeu que a próxima tentativa ia ser muito mais difícil.",
+      "O desastre veio em cadeia: um erro puxou outro, e outro, até que {A} precisou fugir sem olhar para trás.",
+      "{A} perdeu a chance, perdeu o rumo e quase perdeu a vida. Escapou por pouco, com a certeza de que tinha piorado as coisas."
+    ],
+    estabelecimento: [
+      "A tarde caía devagar quando {A} chegou {L.ao}. As lojas fechavam, as vozes diminuíam, e cada sombra parecia esconder alguma coisa.",
+      "Era hora do almoço {L.no}, e o lugar estava cheio de gente distraída. {A} se misturou a ela, atent{A:o|a} a cada rosto.",
+      "A chuva tinha acabado de parar quando {A} entrou {L.no}. O chão ainda brilhava, e havia um cheiro de terra molhada no ar.",
+      "{L.o} estava quase vazi{L:o|a} naquela noite. {A} reparou em quem estava ali e em quem não estava, e não gostou do que viu.",
+      "O dia começava {L.no}, e com ele o barulho de sempre. {A} chegou cedo, antes que a multidão tomasse conta de tudo."
+    ],
+    transicao: [
+      "A viagem até {L2.o} foi longa e silenciosa. {A} aproveitou o caminho para pôr as ideias em ordem, sem muito sucesso.",
+      "{A} seguiu para {L2.o} pela estrada velha, a que ninguém mais usava. Pelo menos ali não haveria olhos curiosos.",
+      "Quando enfim chegou a {L2.o}, {A} estava exaust{A:o|a}, com os pés doendo e a cabeça cheia de dúvidas.",
+      "O caminho até {L2.o} passou por lugares que {A} nunca tinha visto. Cada paisagem nova parecia dizer que não havia mais volta.",
+      "{A} deixou {L.o} para trás e foi em direção a {L2.o}, sem olhar para trás. O que tinha de ficar, ficou."
+    ],
+    apresentacao: [
+      "{P} tinha a mania de observar antes de falar, e falava pouco. Quando enfim dizia alguma coisa, todos prestavam atenção, porque raramente era em vão.",
+      "Havia em {P} uma mistura rara de calma e inquietação, como um lago com correnteza por baixo. Quem se aproximava sentia isso, mesmo sem saber explicar.",
+      "{P} carregava o peso de muitas histórias, mas sorria como quem não carrega nada. Era um sorriso bonito, e um pouco triste também."
+    ]
+  });
+
+  // engine/src/procedural/nucleos.js
+  var base = { ...NUCLEOS_1, ...NUCLEOS_2, ...NUCLEOS_3, ...NUCLEOS_4, ...NUCLEOS_5 };
+  var NUCLEOS = Object.freeze(Object.fromEntries(Object.entries(base).map(([k, v2]) => [k, Object.freeze([...v2, ...NUCLEOS_FREQUENTES[k] || []])])));
+  var GRUPOS_DE_NUCLEOS = Object.freeze({ B03: NUCLEOS_1, B04: NUCLEOS_2, B05: NUCLEOS_3, B06: NUCLEOS_4, B07: NUCLEOS_5 });
+
+  // engine/src/procedural/montagem.js
+  var TONS_PROCEDURAIS = Object.freeze(Object.keys(AMBIENTE2));
+
+  // engine/src/procedural/relacoes.js
+  var CORRELACOES = Object.freeze([
+    ["encontro", "primeiraImpressao", 4],
+    ["primeiraImpressao", "atrito", 2],
+    ["atrito", "conversa", 2],
+    ["conversa", "amizade", 2],
+    ["atracao", "tensaoRomantica", 4],
+    ["tensaoRomantica", "ciume", 2],
+    ["tensaoRomantica", "confissao", 3],
+    ["ciume", "malEntendido", 2],
+    ["pista", "investigacao", 3],
+    ["investigacao", "pista", 3],
+    ["pistaFalsa", "investigacao", 2],
+    ["testemunho", "pista", 2],
+    ["documento", "pista", 2],
+    ["boato", "investigacao", 2],
+    ["lore", "sistemaDePoder", 2],
+    ["regraDoMundo", "costume", 2],
+    ["lugar", "atmosfera", 2],
+    ["clima", "atmosfera", 2],
+    ["criatura", "medo", 2],
+    ["presagio", "suspense", 3],
+    ["suspense", "susto", 3],
+    ["prenuncio", "sonho", 2],
+    ["aproximacaoDoPerigo", "suspense", 3],
+    ["apresentacaoDoAntagonista", "demonstracaoDeForca", 3],
+    ["demonstracaoDeForca", "ameaca", 2],
+    ["ameaca", "prazo", 3],
+    ["lacaio", "avancoDoPlano", 2],
+    ["corteParalelo", "avancoDoPlano", 3],
+    ["plano", "preparacao", 3],
+    ["preparacao", "treino", 3],
+    ["treino", "montagem", 2],
+    ["conselho", "mentoria", 2],
+    ["recrutamento", "lacoDeGrupo", 2],
+    ["memoria", "flashback", 3],
+    ["flashback", "ferida", 2],
+    ["passado", "ferida", 2],
+    ["culpa", "conversaConsigo", 2],
+    ["luto", "aceitacao", 2],
+    ["epifania", "mudancaDeObjetivo", 2],
+    ["despedida", "passagemDeTempo", 2],
+    ["passagemDeTempo", "carta", 2],
+    ["carta", "reencontro", 2],
+    ["visita", "conversa", 2],
+    ["refeicao", "conversa", 2],
+    ["celebracao", "humorDeSituacao", 2],
+    ["divida", "protecao", 2],
+    ["temaEnunciado", "contraste", 2],
+    ["espelho", "escolhaMoral", 2],
+    ["escolhaMoral", "consequenciaMoral", 3],
+    ["chegada", "reacaoAoForasteiro", 3],
+    ["chegada", "reconhecimentoDoCanone", 4],
+    ["reencarnacao", "reconhecimentoDoCanone", 4],
+    ["reconhecimentoDoCanone", "encontroComCanonico", 3],
+    ["encontroComCanonico", "conhecimentoDoFuturo", 2],
+    ["conhecimentoDoFuturo", "cenaCanonica", 2],
+    ["choqueDeRegras", "poderDeOutroMundo", 2],
+    ["identidadeRevelada", "confiancaQuebrada", 2],
+    ["respiro", "contemplacao", 2],
+    ["alivioComico", "alivioComico", 0.1],
+    ["susto", "alivioComico", 1.5],
+    ["noticia", "choque", 2],
+    ["fofoca", "boato", 2]
+  ]);
+  var COR2 = new Map(CORRELACOES.map(([a, b, p]) => [`${a}>${b}`, p]));
+  var TOM_FAMILIA = Object.freeze({
+    aventura: { 2: 1.5, 5: 1.4, 12: 1.2, 10: 1.2 },
+    drama: { 7: 1.6, 8: 1.5, 15: 1.4, 13: 1.2 },
+    terror: { 12: 1.6, 10: 1.5, 2: 1.3, 9: 1.2, 13: 0.6 },
+    romance: { 8: 1.9, 13: 1.4, 7: 1.3, 10: 0.7 },
+    misterio: { 9: 2, 3: 1.2, 10: 1.2 },
+    comedia: { 12: 1.5, 13: 1.6, 8: 1.3, 7: 0.7 }
+  });
+  var VAGAS = Object.freeze({
+    acao: ["tentativa", "infiltracao", "investigacao", "perseguicao", "sabotagem", "competicao", "prova", "negociacao", "interrogatorio", "usoDePoder", "resgate", "fuga", "duelo", "luta"],
+    conflito: ["obstaculo", "armadilha", "emboscada", "enigma", "confronto", "luta", "cerco", "perseguicao", "batalha", "usoDePoder", "despertar"],
+    desfecho: { sim: ["sim", "sucessoPorAcaso"], simMas: ["simMas", "vitoriaPirrica", "empate"], nao: ["nao", "falhaReveladora", "vitoriaAdiada", "retirada"], naoEPior: ["naoEPior", "captura", "vitoriaDoAntagonista", "intervencao"] },
+    reacao: { sim: ["reacao", "alivio", "reflexao"], simMas: ["reacao", "alivio", "reflexao"], nao: ["reacao", "vergonha", "culpa", "choque"], naoEPior: ["choque", "reacao", "culpa", "luto"] },
+    dilema: ["dilema", "conversaConsigo", "reflexao", "autoengano"],
+    decisao: ["decisao"],
+    climaxConflito: ["golpeFinal", "duelo", "luta", "batalha", "usoDePoder"]
+  });
+  var PROPRIAS_DE_VAGA = /* @__PURE__ */ new Set([5, 6, 11]);
+  var SO_NO_ARCO = /* @__PURE__ */ new Set(["abertura", "prologo", "fecho", "epilogo", "chegada", "reencarnacao", "apresentacao", "objetivo", "chamado", "decisao", "reacao", "dilema", "perguntaAberta", "transicao"]);
+  var INTERLUDIOS = Object.freeze(CATALOGO.filter((f2) => !PROPRIAS_DE_VAGA.has(f2.familia) && !SO_NO_ARCO.has(f2.id) && !f2.fim).map((f2) => f2.id));
+
+  // engine/src/procedural/troca.js
+  var CHAVES = Object.freeze({
+    nucleo: Object.keys(POR_ID),
+    ambiente: Object.keys(AMBIENTE2),
+    detalhe: [...Object.keys(AMBIENTE2), "comum"],
+    desdobramento: Object.keys(FAMILIAS_PROCEDURAIS),
+    interior: EMOCOES_PROCEDURAIS,
+    perfil: ["p"],
+    ponte: Object.keys(PONTE),
+    fecho: Object.keys(PONTE)
+  });
+
   // engine/src/index.js
   function registroPadrao() {
     const r = criarRegistro();
@@ -12808,8 +15139,8 @@ estudar de perto||peq fixo
   function pessoaDoNarrador(frases, pres) {
     let primeira = 0;
     let narr = 0;
-    frases.forEach((f, i) => {
-      if (f.tipo !== "narracao") return;
+    frases.forEach((f2, i) => {
+      if (f2.tipo !== "narracao") return;
       narr++;
       if (pres[i].primeiraPessoa > 0) primeira++;
     });
@@ -12820,14 +15151,14 @@ estudar de perto||peq fixo
     const limiares = opcoes.limiares || {};
     const ligadas = new Set(opcoes.funcoes || FUNCOES);
     const registro = opcoes.registro || registroPadrao();
-    const base = segmentar(String(texto || ""));
-    marcarItalicos(base, opcoes.italicos || []);
-    const ident = identificarPersonagens(base, opcoes.personagens || []);
+    const base2 = segmentar(String(texto || ""));
+    marcarItalicos(base2, opcoes.italicos || []);
+    const ident = identificarPersonagens(base2, opcoes.personagens || []);
     const personagens = ident.mapa;
-    for (const [k, v2] of detectarPersonagens(base, opcoes.personagens || [])) if (!personagens.has(k)) personagens.set(k, v2);
-    const pres = base.map((f) => preprocessar(f, personagens));
-    const narrador = { pessoa: opcoes.pessoa || pessoaDoNarrador(base, pres) };
-    const mundo = opcoes.mundo === false ? null : reconhecerMundo(base, ident, narrador);
+    for (const [k, v2] of detectarPersonagens(base2, opcoes.personagens || [])) if (!personagens.has(k)) personagens.set(k, v2);
+    const pres = base2.map((f2) => preprocessar(f2, personagens));
+    const narrador = { pessoa: opcoes.pessoa || pessoaDoNarrador(base2, pres) };
+    const mundo = opcoes.mundo === false ? null : reconhecerMundo(base2, ident, narrador);
     const extras = Array.isArray(opcoes.termosExtras) ? opcoes.termosExtras.filter((x) => x && x.chave && x.termo) : [];
     const ctx = {
       personagens,
@@ -12847,8 +15178,8 @@ estudar de perto||peq fixo
       anterior: null,
       depoisDeQuebra: true
     };
-    const frases = base.map((f, i) => {
-      const brutos = registro.executar(f, pres[i], ctx);
+    const frases = base2.map((f2, i) => {
+      const brutos = registro.executar(f2, pres[i], ctx);
       if (brutos.interiorizar?.modo === 2 && brutos.interiorizar.score >= limiar && brutos.avaliar) {
         brutos.avaliar = { ...brutos.avaliar, score: brutos.avaliar.score * 0.5, pistas: [...brutos.avaliar.pistas, "(atenuado: juízo da personagem no indireto livre)"] };
         if (brutos.descrever) brutos.descrever = { ...brutos.descrever, score: brutos.descrever.score * 0.7, pistas: [...brutos.descrever.pistas, "(atenuado: dentro do pensamento)"] };
@@ -12864,11 +15195,11 @@ estudar de perto||peq fixo
         const r = ligadas.has(nome) && brutos[nome] ? brutos[nome] : funcaoVazia();
         funcoes[nome] = { ...r, ativo: r.score >= (limiares[nome] ?? limiar) };
       }
-      const lex = f.tipo === "quebra" || f.tipo === "titulo" ? { porSub: {}, achados: [] } : casar(f.texto, extras);
+      const lex = f2.tipo === "quebra" || f2.tipo === "titulo" ? { porSub: {}, achados: [] } : casar(f2.texto, extras);
       votarPorEntidades(lex, mundo ? mundo.mencoesPorFrase[i] : []);
-      aplicarBiblioteca(funcoes, lex, f, pres[i], limiar, limiares, ligadas);
-      falaLivre(funcoes, f, pres[i], narrador, limiar);
-      reforcoPorTerceiroNivel(funcoes, lex, f, limiar, limiares, ligadas, mundo ? mundo.mencoesPorFrase[i] : []);
+      aplicarBiblioteca(funcoes, lex, f2, pres[i], limiar, limiares, ligadas);
+      falaLivre(funcoes, f2, pres[i], narrador, limiar);
+      reforcoPorTerceiroNivel(funcoes, lex, f2, limiar, limiares, ligadas, mundo ? mundo.mencoesPorFrase[i] : []);
       const foc = funcoes.focalizar;
       if (foc.quem && (foc.ativo || !ctx.focoAtual)) {
         ctx.focoAtual = foc.quem;
@@ -12891,8 +15222,8 @@ estudar de perto||peq fixo
         intr.modo = null;
       }
       const ordenadas = FUNCOES.map((n) => [n, funcoes[n].score]).sort((a, b) => b[1] - a[1]);
-      let dominante = ordenadas[0][1] > 0 ? ordenadas[0][0] : f.tipo === "dialogo" ? "representar" : "representar";
-      if (f.tipo === "quebra" || f.tipo === "titulo") dominante = funcoes.focalizar.marcado ? "focalizar" : "estruturar";
+      let dominante = ordenadas[0][1] > 0 ? ordenadas[0][0] : f2.tipo === "dialogo" ? "representar" : "representar";
+      if (f2.tipo === "quebra" || f2.tipo === "titulo") dominante = funcoes.focalizar.marcado ? "focalizar" : "estruturar";
       const confianca = Math.max(0, ordenadas[0][1] - ordenadas[1][1]);
       for (const n of FUNCOES) if (!funcoes[n].ativo) funcoes[n].subtipo = null;
       for (const n of FUNCOES) {
@@ -12905,12 +15236,12 @@ estudar de perto||peq fixo
       }
       const frase = {
         indice: i,
-        texto: f.texto,
-        inicio: f.inicio,
-        fim: f.fim,
-        paragrafo: f.paragrafo,
-        tipo: f.tipo,
-        ...f.italicos ? { italicos: f.italicos } : {},
+        texto: f2.texto,
+        inicio: f2.inicio,
+        fim: f2.fim,
+        paragrafo: f2.paragrafo,
+        tipo: f2.tipo,
+        ...f2.italicos ? { italicos: f2.italicos } : {},
         funcoes,
         termos: lex.achados.filter((a) => !a.entidade).slice(0, 12).map((a) => ({ chave: a.chave, termo: a.termo })),
         ...lex.n3 && lex.n3.length ? { narrativa: [...new Set(lex.n3.map((x) => x.chave3))] } : {},
@@ -12918,7 +15249,7 @@ estudar de perto||peq fixo
         dominante,
         confianca: Math.round(confianca * 100) / 100
       };
-      if (f.tipo === "narracao" && pres[i].nomes.length) {
+      if (f2.tipo === "narracao" && pres[i].nomes.length) {
         ctx.ultimoNome = pres[i].nomes[0].nome;
         for (const n of [...pres[i].nomes].reverse()) {
           const g = ident.genero.get(n.nome);
@@ -12927,9 +15258,9 @@ estudar de perto||peq fixo
         const g0 = ident.genero.get(pres[i].nomes[0].nome);
         if (g0) ctx.ultimoPorGenero[g0] = pres[i].nomes[0].nome;
       }
-      if (f.tipo === "quebra") ctx.focoAtual = narrador.pessoa === 1 ? "narrador" : ctx.focoAtual;
-      ctx.depoisDeQuebra = f.tipo === "quebra" || f.tipo === "titulo" ? true : ctx.depoisDeQuebra && f.tipo !== "narracao";
-      ctx.anterior = f;
+      if (f2.tipo === "quebra") ctx.focoAtual = narrador.pessoa === 1 ? "narrador" : ctx.focoAtual;
+      ctx.depoisDeQuebra = f2.tipo === "quebra" || f2.tipo === "titulo" ? true : ctx.depoisDeQuebra && f2.tipo !== "narracao";
+      ctx.anterior = f2;
       return frase;
     });
     preencherFocoDaCena(frases);
@@ -12947,11 +15278,11 @@ estudar de perto||peq fixo
       mundo: mundo ? { entidades: mundo.entidades, porCategoria: mundo.porCategoria, relacoes: mundo.relacoes } : null,
       estatisticas: estatisticas(frases, transicoes)
     };
-    const narr = frases.filter((f) => f.tipo === "narracao").length || 1;
+    const narr = frases.filter((f2) => f2.tipo === "narracao").length || 1;
     const maxMenc = Math.max(1, ...resultado.elenco.map((p) => p.mencoes));
     for (const p of resultado.elenco) {
       p.noFoco = resultado.estatisticas.focalizadores[p.nome] || 0;
-      p.naMente = frases.filter((f) => f.funcoes.interiorizar.quem === p.nome).length;
+      p.naMente = frases.filter((f2) => f2.funcoes.interiorizar.quem === p.nome).length;
       p.papel = p.tipo !== "personagem" ? null : (p.noFoco / narr >= 0.3 || p.mencoes === maxMenc) && p.mencoes >= 2 ? "principal" : p.mencoes >= 3 || p.falas >= 2 ? "secundário" : "figurante";
       const fi = mundo && mundo.entidades.find((e) => e.categoria === "personagem" && e.nome === p.nome);
       if (fi) {
@@ -12962,7 +15293,7 @@ estudar de perto||peq fixo
     }
     if (opcoes.eventos !== false && mundo) {
       resultado.eventos = extrairEventos(frases, ident, mundo, narrador);
-      for (const f of frases) f.eventos = [];
+      for (const f2 of frases) f2.eventos = [];
       for (const e of resultado.eventos.eventos) frases[e.frase].eventos.push(e.id);
       for (const p of resultado.elenco) {
         const meus = resultado.eventos.eventos.filter((e) => e.agente === p.nome && !e.relatado);
@@ -12982,27 +15313,27 @@ estudar de perto||peq fixo
   }
   function marcarItalicos(frases, faixas) {
     if (!faixas.length) return;
-    for (const f of frases) {
+    for (const f2 of frases) {
       const trechos = [];
       for (const [a, b] of faixas) {
-        const ini = Math.max(a, f.inicio);
-        const fim = Math.min(b, f.fim);
-        if (fim > ini) trechos.push(f.texto.slice(ini - f.inicio, fim - f.inicio));
+        const ini = Math.max(a, f2.inicio);
+        const fim = Math.min(b, f2.fim);
+        if (fim > ini) trechos.push(f2.texto.slice(ini - f2.inicio, fim - f2.inicio));
       }
-      if (trechos.length) f.italicos = trechos;
+      if (trechos.length) f2.italicos = trechos;
     }
   }
   function preencherFocoDaCena(frases) {
     let inicio = 0;
     const fechar = (fim) => {
-      const primeira = frases.slice(inicio, fim).find((f) => f.funcoes.focalizar.quem);
+      const primeira = frases.slice(inicio, fim).find((f2) => f2.funcoes.focalizar.quem);
       if (!primeira) return;
       for (let k = inicio; k < fim && !frases[k].funcoes.focalizar.quem; k++) {
         if (frases[k].tipo !== "quebra") frases[k].funcoes.focalizar.quem = primeira.funcoes.focalizar.quem;
       }
     };
-    frases.forEach((f, i) => {
-      if (f.tipo === "quebra" || f.tipo === "titulo") {
+    frases.forEach((f2, i) => {
+      if (f2.tipo === "quebra" || f2.tipo === "titulo") {
         fechar(i);
         inicio = i + 1;
       }
@@ -13010,9 +15341,9 @@ estudar de perto||peq fixo
     fechar(frases.length);
   }
   function valorDe(frase, nome) {
-    const f = frase.funcoes[nome];
-    if (nome === "focalizar" || nome === "interiorizar") return f.quem || null;
-    return Boolean(f.ativo);
+    const f2 = frase.funcoes[nome];
+    if (nome === "focalizar" || nome === "interiorizar") return f2.quem || null;
+    return Boolean(f2.ativo);
   }
   function calcularTransicoes(frases) {
     const porFuncao = {};
@@ -13021,11 +15352,11 @@ estudar de perto||peq fixo
       let anterior;
       let antesDaUltimaMudanca;
       let temAntesDaMudanca = false;
-      frases.forEach((f, i) => {
-        f.transicoes = f.transicoes || {};
-        const v2 = valorDe(f, nome);
+      frases.forEach((f2, i) => {
+        f2.transicoes = f2.transicoes || {};
+        const v2 = valorDe(f2, nome);
         if (i === 0) {
-          f.transicoes[nome] = "mantem";
+          f2.transicoes[nome] = "mantem";
           anterior = v2;
           return;
         }
@@ -13033,7 +15364,7 @@ estudar de perto||peq fixo
         if (v2 === anterior) tipo = "mantem";
         else if (temAntesDaMudanca && v2 === antesDaUltimaMudanca) tipo = "alterna";
         else tipo = "muda";
-        f.transicoes[nome] = tipo;
+        f2.transicoes[nome] = tipo;
         if (tipo !== "mantem") {
           porFuncao[nome].push({ de: i - 1, para: i, tipo, antes: anterior, depois: v2 });
           antesDaUltimaMudanca = anterior;
@@ -13054,12 +15385,12 @@ estudar de perto||peq fixo
     }
     const focalizadores = {};
     const modos = { 1: 0, 2: 0, 3: 0 };
-    for (const f of frases) {
-      for (const n of FUNCOES) if (f.funcoes[n].ativo) ativas[n]++;
-      dominantes[f.dominante]++;
-      const q = f.funcoes.focalizar.quem;
+    for (const f2 of frases) {
+      for (const n of FUNCOES) if (f2.funcoes[n].ativo) ativas[n]++;
+      dominantes[f2.dominante]++;
+      const q = f2.funcoes.focalizar.quem;
       if (q) focalizadores[q] = (focalizadores[q] || 0) + 1;
-      const m = f.funcoes.interiorizar.modo;
+      const m = f2.funcoes.interiorizar.modo;
       if (m) modos[m]++;
     }
     const foco = transicoes.focalizar || [];
@@ -13077,23 +15408,23 @@ estudar de perto||peq fixo
     return {
       fonte,
       versaoMotor: resultado.versao,
-      frases: resultado.frases.map((f) => ({
-        texto: f.texto,
-        funcoes: FUNCOES.filter((n) => f.funcoes[n].ativo),
-        dominante: f.dominante,
-        focalizador: f.funcoes.focalizar.quem || null,
-        interiorizado: f.funcoes.interiorizar.quem || null,
-        modo: f.funcoes.interiorizar.modo || null,
-        ...f.corrigida ? { corrigida: true } : {}
+      frases: resultado.frases.map((f2) => ({
+        texto: f2.texto,
+        funcoes: FUNCOES.filter((n) => f2.funcoes[n].ativo),
+        dominante: f2.dominante,
+        focalizador: f2.funcoes.focalizar.quem || null,
+        interiorizado: f2.funcoes.interiorizar.quem || null,
+        modo: f2.funcoes.interiorizar.modo || null,
+        ...f2.corrigida ? { corrigida: true } : {}
       }))
     };
   }
   function promptParaIA(resultado, indices) {
     const linhas = indices.map((i) => {
-      const f = resultado.frases[i];
+      const f2 = resultado.frases[i];
       const ctxAnt = resultado.frases[i - 1]?.texto || "";
       return `#${i} [contexto: "${ctxAnt.slice(0, 160)}"]
-"${f.texto}"`;
+"${f2.texto}"`;
     });
     return [
       "Você é um narratólogo. Para cada frase de ficção abaixo, diga quais destas 8 funções do narrador ela cumpre:",
@@ -13110,7 +15441,7 @@ estudar de perto||peq fixo
   async function refinarComIA(resultado, chamarLLM, opcoes = {}) {
     const limiar = opcoes.limiar ?? 0.2;
     const max = opcoes.maxFrases ?? 40;
-    const indices = resultado.frases.filter((f) => f.tipo === "narracao" && f.confianca < limiar).slice(0, max).map((f) => f.indice);
+    const indices = resultado.frases.filter((f2) => f2.tipo === "narracao" && f2.confianca < limiar).slice(0, max).map((f2) => f2.indice);
     if (!indices.length) return { resultado, revisadas: 0 };
     const resposta = await chamarLLM(promptParaIA(resultado, indices));
     const json = String(resposta).match(/\[[\s\S]*\]/);
@@ -13118,18 +15449,18 @@ estudar de perto||peq fixo
     const itens = JSON.parse(json[0]);
     let revisadas = 0;
     for (const it of itens) {
-      const f = resultado.frases[it.i];
-      if (!f || !Array.isArray(it.funcoes)) continue;
+      const f2 = resultado.frases[it.i];
+      if (!f2 || !Array.isArray(it.funcoes)) continue;
       for (const n of FUNCOES) {
         const ativo = it.funcoes.includes(n);
-        f.funcoes[n].ativo = ativo;
-        if (ativo) f.funcoes[n].score = Math.max(f.funcoes[n].score, 0.6);
+        f2.funcoes[n].ativo = ativo;
+        if (ativo) f2.funcoes[n].score = Math.max(f2.funcoes[n].score, 0.6);
       }
-      if (FUNCOES.includes(it.dominante)) f.dominante = it.dominante;
-      if (it.focalizador !== void 0) f.funcoes.focalizar.quem = it.focalizador || f.funcoes.focalizar.quem;
-      f.funcoes.interiorizar.quem = it.interiorizado || null;
-      f.funcoes.interiorizar.modo = it.modo || null;
-      f.fonte = "ia";
+      if (FUNCOES.includes(it.dominante)) f2.dominante = it.dominante;
+      if (it.focalizador !== void 0) f2.funcoes.focalizar.quem = it.focalizador || f2.funcoes.focalizar.quem;
+      f2.funcoes.interiorizar.quem = it.interiorizado || null;
+      f2.funcoes.interiorizar.modo = it.modo || null;
+      f2.fonte = "ia";
       revisadas++;
     }
     resultado.transicoes = calcularTransicoes(resultado.frases);
@@ -13154,9 +15485,9 @@ estudar de perto||peq fixo
       lex.achados.push({ chave: ch, termo: m.nome, peso: 0.3, tipo: "e", entidade: true });
     }
   }
-  function falaLivre(funcoes, f, pre, narrador, limiar) {
-    if (f.tipo !== "narracao" || narrador.pessoa !== 3 || f.italicos?.length) return;
-    if (!u(/\b(eu|me|mim|comigo|meu|minha|meus|minhas|você|vocês|te|teu|tua|contigo)\b/i).test(f.texto)) return;
+  function falaLivre(funcoes, f2, pre, narrador, limiar) {
+    if (f2.tipo !== "narracao" || narrador.pessoa !== 3 || f2.italicos?.length) return;
+    if (!u(/\b(eu|me|mim|comigo|meu|minha|meus|minhas|você|vocês|te|teu|tua|contigo)\b/i).test(f2.texto)) return;
     const r = funcoes.representar;
     r.score = Math.max(r.score, 0.55);
     r.ativo = r.score >= limiar;
@@ -13169,7 +15500,7 @@ estudar de perto||peq fixo
   }
   function marcarRepeticoes(frases) {
     const sinal2 = (t2) => new Set(t2.toLowerCase().match(/[a-zà-ÿ]{4,}/g) || []);
-    const conj = frases.map((f) => f.tipo === "narracao" ? sinal2(f.texto) : /* @__PURE__ */ new Set());
+    const conj = frases.map((f2) => f2.tipo === "narracao" ? sinal2(f2.texto) : /* @__PURE__ */ new Set());
     for (let i = 0; i < frases.length; i++) {
       if (conj[i].size < 4) continue;
       for (let j = 0; j < i - 2; j++) {
@@ -13200,10 +15531,10 @@ estudar de perto||peq fixo
   };
   var LIGA_ESTADO = u(/\b(estava|estavam|está|estão|ficou|ficaram|ficava|sentia|sentiu|sentiam|parecia|pareciam|andava|tomad[oa]s? de|chei[oa]s? de|de)\s+(\p{L}+\s+)?$/iu);
   var PERGUNTA_A_SI = u(/\b(perguntou-se|perguntava-se|se perguntou|se perguntava|questionou-se|se questionava|indagou-se|se indagava)\b/i);
-  function reforcoPorTerceiroNivel(funcoes, lex, f, limiar, limiares, ligadas, mencoes = []) {
-    if (f.tipo !== "narracao" || !ligadas.has("interiorizar")) return;
+  function reforcoPorTerceiroNivel(funcoes, lex, f2, limiar, limiares, ligadas, mencoes = []) {
+    if (f2.tipo !== "narracao" || !ligadas.has("interiorizar")) return;
     const n3 = lex.n3 || [];
-    const toks = [...f.texto.matchAll(/[\p{L}]+(?:-[\p{L}]+)*/gu)];
+    const toks = [...f2.texto.matchAll(/[\p{L}]+(?:-[\p{L}]+)*/gu)];
     const it = funcoes.interiorizar;
     const acende = (sub2, termo, pos, score) => {
       if (!it.ativo) {
@@ -13214,25 +15545,25 @@ estudar de perto||peq fixo
       }
       it.pistas = [...it.pistas || [], `interior pelo léxico: ${termo}`];
       if (!it.quem && pos != null && toks[pos]) {
-        const ini = f.inicio + toks[pos].index;
+        const ini = f2.inicio + toks[pos].index;
         const m = mencoes.find((x) => (x.categoria === "personagem" || x.categoria === "criatura") && x.fim <= ini);
         if (m) it.quem = m.nome;
       }
     };
-    const estado2 = n3.find((x) => /^interiorizar\.(emocao|corpo)\./.test(x.chave3) && (x.classe !== "verbo" || x.participio) && toks[x.pos] && LIGA_ESTADO.test(f.texto.slice(0, toks[x.pos].index)));
+    const estado2 = n3.find((x) => /^interiorizar\.(emocao|corpo)\./.test(x.chave3) && (x.classe !== "verbo" || x.participio) && toks[x.pos] && LIGA_ESTADO.test(f2.texto.slice(0, toks[x.pos].index)));
     if (estado2) {
       acende(estado2.chave3.split(".")[1], estado2.termo, estado2.pos, 0.5);
       return;
     }
-    const ehNome = (x) => toks[x.pos] && mencoes.some((m) => m.categoria === "personagem" && m.ini <= f.inicio + toks[x.pos].index && m.fim >= f.inicio + toks[x.pos].index + toks[x.pos][0].length);
+    const ehNome = (x) => toks[x.pos] && mencoes.some((m) => m.categoria === "personagem" && m.ini <= f2.inicio + toks[x.pos].index && m.fim >= f2.inicio + toks[x.pos].index + toks[x.pos][0].length);
     const verbo = n3.find((x) => x.forte && x.chave3.startsWith("interiorizar.") && !x.chave3.startsWith("interiorizar.emocao.") && x.classe === "verbo" && !x.participio && !ehNome(x));
-    if (verbo && !/(^|[^\p{L}])vocês?(?![\p{L}])/iu.test(f.texto.slice(0, toks[verbo.pos] ? toks[verbo.pos].index : 0))) {
+    if (verbo && !/(^|[^\p{L}])vocês?(?![\p{L}])/iu.test(f2.texto.slice(0, toks[verbo.pos] ? toks[verbo.pos].index : 0))) {
       acende(verbo.chave3.split(".")[1], verbo.termo, verbo.pos, 0.45);
       return;
     }
-    if (PERGUNTA_A_SI.test(f.texto)) acende("duvida", "pergunta a si mesmo", 0, 0.5);
+    if (PERGUNTA_A_SI.test(f2.texto)) acende("duvida", "pergunta a si mesmo", 0, 0.5);
   }
-  function aplicarBiblioteca(funcoes, lex, f, pre, limiar, limiares, ligadas) {
+  function aplicarBiblioteca(funcoes, lex, f2, pre, limiar, limiares, ligadas) {
     const porFuncao = {};
     const forca = {};
     for (const a of lex.achados) {
@@ -13247,16 +15578,16 @@ estudar de perto||peq fixo
       const nAchados = lex.achados.filter((x) => x.chave.startsWith(nome + ".") && x.tipo !== "x").length;
       const soma3 = nome === "descrever" && nAchados < 2 ? 0 : forca[nome] || 0;
       const indiretoLivre = funcoes.interiorizar.ativo && funcoes.interiorizar.modo === 2;
-      const pode2 = (f.tipo === "narracao" || f.tipo === "dialogo" && nome === "representar") && nome !== "focalizar" && nome !== "estruturar" && !(nome === "avaliar" && indiretoLivre);
+      const pode2 = (f2.tipo === "narracao" || f2.tipo === "dialogo" && nome === "representar") && nome !== "focalizar" && nome !== "estruturar" && !(nome === "avaliar" && indiretoLivre);
       if (pode2 && soma3 > 0 && fn.score > 0.12) {
         fn.score = 1 - (1 - fn.score) * Math.exp(-0.22 * Math.min(soma3, 3));
         fn.ativo = fn.score >= (limiares[nome] ?? limiar);
       }
       const loc = lex.achados.filter((a) => a.chave.startsWith(nome + ".") && a.tipo === "l" && (nome !== "estruturar" || a.pos <= 1 || a.chave === "estruturar.prolepse")).reduce((s, a) => s + a.peso, 0);
-      if (f.tipo === "narracao" && loc >= 1.2 && !(nome === "avaliar" && indiretoLivre)) {
-        const base = 1 - Math.exp(-0.4 * Math.min(loc, 4));
-        if (base > fn.score) {
-          fn.score = base;
+      if (f2.tipo === "narracao" && loc >= 1.2 && !(nome === "avaliar" && indiretoLivre)) {
+        const base2 = 1 - Math.exp(-0.4 * Math.min(loc, 4));
+        if (base2 > fn.score) {
+          fn.score = base2;
           fn.pistas = [...fn.pistas || [], "locução da biblioteca"];
           fn.ativo = fn.score >= (limiares[nome] ?? limiar);
         }
@@ -13265,14 +15596,14 @@ estudar de perto||peq fixo
       const ordem = Object.entries(subs).sort((a, b) => b[1] - a[1]);
       if (ordem.length) sub2 = ordem[0][0];
       if (nome === "representar") {
-        if (f.tipo === "dialogo") sub2 = "fala_direta";
+        if (f2.tipo === "dialogo") sub2 = "fala_direta";
         else if (!sub2 || sub2 === "fala_direta" && !subs.fala_relatada) sub2 = subs.fala_relatada ? "fala_relatada" : sub2 === "fala_direta" ? "fala_relatada" : sub2 || "acao";
       }
       if (nome === "estruturar" && fn.marca) {
         sub2 = { quebra: "quebra", titulo: "titulo", analepse: "analepse", prolepse: "prolepse" }[fn.marca] || (fn.marca === "transicao" ? subs.transicao_espaco ? "transicao_espaco" : subs.paralela ? "paralela" : "elipse" : sub2);
       }
-      if (nome === "focalizar" && f.tipo === "titulo" && fn.quem) sub2 = "cabecalho";
-      if (nome === "interiorizar" && pre.pergunta && f.tipo === "narracao" && !subs.memoria) sub2 = "duvida";
+      if (nome === "focalizar" && f2.tipo === "titulo" && fn.quem) sub2 = "cabecalho";
+      if (nome === "interiorizar" && pre.pergunta && f2.tipo === "narracao" && !subs.memoria) sub2 = "duvida";
       if (!sub2) {
         for (const [pista, s] of PISTA_SUBTIPO[nome] || []) if ((fn.pistas || []).some((p) => p.includes(pista))) {
           sub2 = s;
@@ -13286,13 +15617,13 @@ estudar de perto||peq fixo
   }
   function marcarGanchos(frases) {
     for (let i = 0; i < frases.length; i++) {
-      const f = frases[i];
+      const f2 = frases[i];
       const prox = frases[i + 1];
       const fimDeCena = !prox || prox.tipo === "quebra" || prox.tipo === "titulo";
-      if (!fimDeCena || f.tipo !== "narracao") continue;
-      const tenso = /(\.\.\.|…|!)["”»]?$/.test(f.texto) || u(/\b(de repente|foi quando|até que|e então|então,? (a|o) )/i).test(f.texto);
+      if (!fimDeCena || f2.tipo !== "narracao") continue;
+      const tenso = /(\.\.\.|…|!)["”»]?$/.test(f2.texto) || u(/\b(de repente|foi quando|até que|e então|então,? (a|o) )/i).test(f2.texto);
       if (!tenso) continue;
-      const e = f.funcoes.estruturar;
+      const e = f2.funcoes.estruturar;
       e.score = Math.max(e.score, 0.5);
       e.ativo = true;
       e.subtipo = "gancho";
@@ -13303,18 +15634,18 @@ estudar de perto||peq fixo
     const out = [];
     let ini = 0;
     const fechar = (fim) => {
-      const fr = frases.slice(ini, fim).filter((f) => f.tipo === "narracao" || f.tipo === "dialogo");
+      const fr = frases.slice(ini, fim).filter((f2) => f2.tipo === "narracao" || f2.tipo === "dialogo");
       if (!fr.length) return;
-      const mentes = new Set(fr.map((f) => f.funcoes.interiorizar.quem).filter(Boolean));
-      const focos = new Set(fr.filter((f) => f.tipo === "narracao").map((f) => f.funcoes.focalizar.quem).filter(Boolean));
-      const marcas = fr.filter((f) => f.funcoes.focalizar.ativo).length;
+      const mentes = new Set(fr.map((f2) => f2.funcoes.interiorizar.quem).filter(Boolean));
+      const focos = new Set(fr.filter((f2) => f2.tipo === "narracao").map((f2) => f2.funcoes.focalizar.quem).filter(Boolean));
+      const marcas = fr.filter((f2) => f2.funcoes.focalizar.ativo).length;
       let regime;
       if (mentes.size >= 2) regime = "zero";
       else if (focos.size >= 2) regime = "interna variável";
       else if (!mentes.size && !marcas) regime = "externa";
       else regime = "interna fixa";
       const cont = {};
-      for (const f of fr) for (const c2 of f.narrativa || []) cont[c2] = (cont[c2] || 0) + 1;
+      for (const f2 of fr) for (const c2 of f2.narrativa || []) cont[c2] = (cont[c2] || 0) + 1;
       const top = (prefixo) => Object.entries(cont).filter(([k]) => k.startsWith(prefixo)).sort((a, b) => b[1] - a[1]).map(([k, v2]) => ({ chave: k, nome: nome3(k), vezes: v2 }));
       const pontos = ATMOSFERAS.map((a) => ({ nome: a.nome, p: a.sinais.reduce((s, x) => s + Object.entries(cont).filter(([k]) => k.endsWith("." + x)).reduce((t2, [, v2]) => t2 + v2, 0), 0) })).sort((a, b) => b.p - a.p);
       const perfil = {
@@ -13326,8 +15657,8 @@ estudar de perto||peq fixo
       };
       out.push({ inicio: fr[0].indice, fim: fr[fr.length - 1].indice, regime, focalizadores: [...focos], mentes: [...mentes], perfil });
     };
-    frases.forEach((f, i) => {
-      if (f.tipo === "quebra") {
+    frases.forEach((f2, i) => {
+      if (f2.tipo === "quebra") {
         fechar(i);
         ini = i + 1;
       }
@@ -13533,10 +15864,10 @@ estudar de perto||peq fixo
     r.push(".mn-frase{border-radius:2px;transition:background-color .15s,outline-color .15s;cursor:pointer;-webkit-box-decoration-break:clone;box-decoration-break:clone}");
     r.push(".mn-frase:hover{outline:1px solid rgba(0,0,0,.35)}");
     r.push(".mn-frase.mn-sel{outline:2px solid #212529!important;outline-offset:1px}");
-    for (const f of FUNCOES) {
-      const c2 = CORES[f];
-      r.push(`.mn-modo-dominante .mn-frase[data-dom="${f}"]{background-color:${c2.claro}}`);
-      r.push(`.mn-modo-f-${f} .mn-frase[data-ativas~="${f}"]{background-color:${c2.claro};box-shadow:inset 0 -2px 0 ${c2.forte}}`);
+    for (const f2 of FUNCOES) {
+      const c2 = CORES[f2];
+      r.push(`.mn-modo-dominante .mn-frase[data-dom="${f2}"]{background-color:${c2.claro}}`);
+      r.push(`.mn-modo-f-${f2} .mn-frase[data-ativas~="${f2}"]{background-color:${c2.claro};box-shadow:inset 0 -2px 0 ${c2.forte}}`);
     }
     for (let i = 0; i < nPersonagens; i++) {
       r.push(`.mn-modo-foco .mn-frase[data-foco="${i}"]{background-color:${corPersonagem(i)}22;box-shadow:inset 0 -2px 0 ${corPersonagem(i)}}`);
@@ -13696,7 +16027,7 @@ canvas{display:block;cursor:crosshair}
     ["dominante", "Função dominante"],
     ["foco", "Foco (quem vê)"],
     ["mente", "Mente (quem pensa)"],
-    ...FUNCOES.map((f) => [`f-${f}`, `Só ${CORES[f].nome.toLowerCase()}`])
+    ...FUNCOES.map((f2) => [`f-${f2}`, `Só ${CORES[f2].nome.toLowerCase()}`])
   ];
   function h(tag, attrs = {}, ...filhos) {
     const el = document.createElement(tag);
@@ -13708,7 +16039,7 @@ canvas{display:block;cursor:crosshair}
       else if (k in el && typeof v2 !== "string") el[k] = v2;
       else el.setAttribute(k, v2 === true ? "" : v2);
     }
-    for (const f of filhos.flat()) if (f != null && f !== false) el.append(f instanceof Node ? f : String(f));
+    for (const f2 of filhos.flat()) if (f2 != null && f2 !== false) el.append(f2 instanceof Node ? f2 : String(f2));
     return el;
   }
   function textoDeVarios(raizes, ignorar) {
@@ -13815,26 +16146,26 @@ canvas{display:block;cursor:crosshair}
     function ordenarPersonagens() {
       const st = estado2.resultado.estatisticas.focalizadores;
       const nomes = new Set(Object.keys(st).sort((a, b) => st[b] - st[a]));
-      for (const f of estado2.resultado.frases) if (f.funcoes.interiorizar.quem) nomes.add(f.funcoes.interiorizar.quem);
+      for (const f2 of estado2.resultado.frases) if (f2.funcoes.interiorizar.quem) nomes.add(f2.funcoes.interiorizar.quem);
       estado2.personagens = [...nomes];
     }
     function marcarSpans() {
       const idx = (n) => n ? estado2.personagens.indexOf(n) : -1;
-      for (const f of estado2.resultado.frases) {
-        const spans = estado2.spans.get(f.indice) || [];
-        const ativas = FUNCOES.filter((n) => f.funcoes[n].ativo).join(" ");
+      for (const f2 of estado2.resultado.frases) {
+        const spans = estado2.spans.get(f2.indice) || [];
+        const ativas = FUNCOES.filter((n) => f2.funcoes[n].ativo).join(" ");
         spans.forEach((s, k) => {
-          s.dataset.dom = f.dominante;
+          s.dataset.dom = f2.dominante;
           s.dataset.ativas = ativas;
-          const iF = idx(f.funcoes.focalizar.quem);
+          const iF = idx(f2.funcoes.focalizar.quem);
           if (iF >= 0) s.dataset.foco = String(iF);
           else delete s.dataset.foco;
-          const iM = idx(f.funcoes.interiorizar.quem);
+          const iM = idx(f2.funcoes.interiorizar.quem);
           if (iM >= 0) s.dataset.mente = String(iM);
           else delete s.dataset.mente;
-          if (f.funcoes.interiorizar.modo) s.dataset.modo = String(f.funcoes.interiorizar.modo);
+          if (f2.funcoes.interiorizar.modo) s.dataset.modo = String(f2.funcoes.interiorizar.modo);
           else delete s.dataset.modo;
-          s.dataset.tfoco = f.transicoes.focalizar;
+          s.dataset.tfoco = f2.transicoes.focalizar;
           if (k === 0) s.dataset.primeiro = "";
           else delete s.dataset.primeiro;
         });
@@ -13852,36 +16183,36 @@ canvas{display:block;cursor:crosshair}
     function aplicarCorrecoesSalvas() {
       const corr = lerCorrecoes(chaveDaPagina());
       let n = 0;
-      for (const f of estado2.resultado.frases) {
-        const c2 = corr[chaveDaFrase(f.texto)];
+      for (const f2 of estado2.resultado.frases) {
+        const c2 = corr[chaveDaFrase(f2.texto)];
         if (c2) {
-          aplicarCorrecao(f, c2);
+          aplicarCorrecao(f2, c2);
           n++;
         }
       }
       if (n) recalcular();
     }
-    function aplicarCorrecao(f, c2) {
+    function aplicarCorrecao(f2, c2) {
       for (const n of FUNCOES) {
-        f.funcoes[n].ativo = c2.funcoes.includes(n);
-        if (f.funcoes[n].ativo) f.funcoes[n].score = Math.max(f.funcoes[n].score, 0.6);
+        f2.funcoes[n].ativo = c2.funcoes.includes(n);
+        if (f2.funcoes[n].ativo) f2.funcoes[n].score = Math.max(f2.funcoes[n].score, 0.6);
       }
-      f.dominante = c2.dominante;
-      f.funcoes.focalizar.quem = c2.focalizador || null;
-      f.funcoes.interiorizar.quem = c2.interiorizado || null;
-      f.funcoes.interiorizar.modo = c2.modo || null;
-      f.corrigida = true;
+      f2.dominante = c2.dominante;
+      f2.funcoes.focalizar.quem = c2.focalizador || null;
+      f2.funcoes.interiorizar.quem = c2.interiorizado || null;
+      f2.funcoes.interiorizar.modo = c2.modo || null;
+      f2.corrigida = true;
     }
     function recalcular() {
       const r = estado2.resultado;
       r.transicoes = calcularTransicoes(r.frases);
       r.estatisticas = estatisticas(r.frases, r.transicoes);
     }
-    function salvarCorrecao(f, c2) {
-      aplicarCorrecao(f, c2);
+    function salvarCorrecao(f2, c2) {
+      aplicarCorrecao(f2, c2);
       recalcular();
       const todas = lerCorrecoes(chaveDaPagina());
-      todas[chaveDaFrase(f.texto)] = c2;
+      todas[chaveDaFrase(f2.texto)] = c2;
       salvarCorrecoes(chaveDaPagina(), todas);
       ordenarPersonagens();
       marcarSpans();
@@ -13890,7 +16221,7 @@ canvas{display:block;cursor:crosshair}
     function exportar() {
       const r = estado2.resultado;
       const g = paraGabarito(r, win.location.href);
-      g.texto = r.frases.map((f) => f.texto).join("\n");
+      g.texto = r.frases.map((f2) => f2.texto).join("\n");
       g.personagens = estado2.config.personagens;
       g.anotador = 'userscript Motor narrativo (frases com "corrigida": true foram revisadas à mão)';
       const nome = `anotacao-${(win.location.pathname.split("/").filter(Boolean).join("-") || "pagina").slice(0, 60)}.json`;
@@ -13930,21 +16261,21 @@ canvas{display:block;cursor:crosshair}
       desenharDetalhe();
       desenharPartitura();
     }
-    function textoDaDica(f) {
+    function textoDaDica(f2) {
       const linhas = [];
-      linhas.push(`${CORES[f.dominante].nome}${f.corrigida ? " · corrigida" : ""}${f.fonte === "ia" ? " · IA" : ""}`);
-      const ativas = FUNCOES.filter((n) => f.funcoes[n].ativo).map((n) => `${CORES[n].nome}${f.funcoes[n].subtipo && TAXONOMIA[n]?.subtipos[f.funcoes[n].subtipo] ? " (" + TAXONOMIA[n].subtipos[f.funcoes[n].subtipo].nome.toLowerCase() + ")" : ""} ${Math.round(f.funcoes[n].score * 100)}%`);
+      linhas.push(`${CORES[f2.dominante].nome}${f2.corrigida ? " · corrigida" : ""}${f2.fonte === "ia" ? " · IA" : ""}`);
+      const ativas = FUNCOES.filter((n) => f2.funcoes[n].ativo).map((n) => `${CORES[n].nome}${f2.funcoes[n].subtipo && TAXONOMIA[n]?.subtipos[f2.funcoes[n].subtipo] ? " (" + TAXONOMIA[n].subtipos[f2.funcoes[n].subtipo].nome.toLowerCase() + ")" : ""} ${Math.round(f2.funcoes[n].score * 100)}%`);
       if (ativas.length) linhas.push(ativas.join(" · "));
-      const foc = f.funcoes.focalizar;
-      if (foc.quem) linhas.push(`Foco: ${foc.quem}${foc.marcado ? " (marcado)" : ""}${f.transicoes.focalizar !== "mantem" ? ` — ${f.transicoes.focalizar}` : ""}`);
-      const m = f.funcoes.interiorizar;
+      const foc = f2.funcoes.focalizar;
+      if (foc.quem) linhas.push(`Foco: ${foc.quem}${foc.marcado ? " (marcado)" : ""}${f2.transicoes.focalizar !== "mantem" ? ` — ${f2.transicoes.focalizar}` : ""}`);
+      const m = f2.funcoes.interiorizar;
       if (m.quem || m.modo) linhas.push(`Mente: ${m.quem || "?"} · modo ${m.modo}`);
       return linhas;
     }
     function mostrarDica(alvo, x, y) {
-      const f = estado2.resultado?.frases[Number(alvo.dataset.i)];
-      if (!f) return;
-      dica.replaceChildren(...textoDaDica(f).map((l, k) => {
+      const f2 = estado2.resultado?.frases[Number(alvo.dataset.i)];
+      if (!f2) return;
+      dica.replaceChildren(...textoDaDica(f2).map((l, k) => {
         const d2 = h("div", { class: k ? "p" : "" });
         if (k === 0) d2.append(h("b", {}, l));
         else d2.textContent = l;
@@ -14010,11 +16341,11 @@ canvas{display:block;cursor:crosshair}
         "div",
         { class: "secao" },
         h("h2", {}, "Funções"),
-        h("div", { class: "legenda" }, FUNCOES.map((f) => h("span", {
+        h("div", { class: "legenda" }, FUNCOES.map((f2) => h("span", {
           class: "chip",
-          title: `Mostrar só ${CORES[f].nome.toLowerCase()}`,
-          onclick: () => definirModo(estado2.modoGrifo === `f-${f}` ? "dominante" : `f-${f}`)
-        }, h("i", { class: "cor", style: { background: CORES[f].forte } }), `${CORES[f].nome} · ${st.ativas[f]}`)))
+          title: `Mostrar só ${CORES[f2].nome.toLowerCase()}`,
+          onclick: () => definirModo(estado2.modoGrifo === `f-${f2}` ? "dominante" : `f-${f2}`)
+        }, h("i", { class: "cor", style: { background: CORES[f2].forte } }), `${CORES[f2].nome} · ${st.ativas[f2]}`)))
       ));
       corpo.append(h(
         "div",
@@ -14028,9 +16359,9 @@ canvas{display:block;cursor:crosshair}
           h("div", { class: "numero" }, h("b", {}, String(st.alternanciasDeFoco)), h("span", {}, "alternâncias A→B→A"))
         ),
         h("div", { style: { margin: "8px 0 3px", fontSize: "11px", color: "#868e96" } }, "Função dominante ao longo do texto"),
-        h("div", { class: "barra" }, FUNCOES.filter((f) => st.dominantes[f]).map((f) => h("i", {
-          title: `${CORES[f].nome}: ${st.dominantes[f]}`,
-          style: { width: `${100 * st.dominantes[f] / st.totalFrases}%`, background: CORES[f].forte }
+        h("div", { class: "barra" }, FUNCOES.filter((f2) => st.dominantes[f2]).map((f2) => h("i", {
+          title: `${CORES[f2].nome}: ${st.dominantes[f2]}`,
+          style: { width: `${100 * st.dominantes[f2] / st.totalFrases}%`, background: CORES[f2].forte }
         }))),
         estado2.personagens.length ? h(
           "div",
@@ -14050,7 +16381,7 @@ canvas{display:block;cursor:crosshair}
       ));
       const canvas = h("canvas", {});
       const pista = h("div", { class: "pista" }, canvas);
-      const linhas = [...FUNCOES.map((f) => CORES[f].nome), "Foco", "Mente"];
+      const linhas = [...FUNCOES.map((f2) => CORES[f2].nome), "Foco", "Mente"];
       corpo.append(h(
         "div",
         { class: "secao" },
@@ -14080,17 +16411,17 @@ canvas{display:block;cursor:crosshair}
         const previa = h("div", { class: "previa" });
         let par = -1;
         let p = null;
-        for (const f of r.frases) {
-          if (f.paragrafo !== par) {
+        for (const f2 of r.frases) {
+          if (f2.paragrafo !== par) {
             p = h("p");
             previa.append(p);
-            par = f.paragrafo;
+            par = f2.paragrafo;
           }
           const s = h("span", { class: "mn-frase" });
-          s.dataset.i = String(f.indice);
-          s.textContent = f.texto;
+          s.dataset.i = String(f2.indice);
+          s.textContent = f2.texto;
           p.append(s, " ");
-          estado2.spans.set(f.indice, [s]);
+          estado2.spans.set(f2.indice, [s]);
         }
         corpo.append(h("div", { class: "secao" }, h("h2", {}, "Pré-visualização do campo de escrita"), previa));
         marcarSpans();
@@ -14144,8 +16475,8 @@ canvas{display:block;cursor:crosshair}
       if (!c2) return;
       c2.scale(dpr, dpr);
       c2.clearRect(0, 0, fr.length * larg, nLinhas * alt);
-      fr.forEach((f, i) => {
-        const t2 = f.transicoes.focalizar;
+      fr.forEach((f2, i) => {
+        const t2 = f2.transicoes.focalizar;
         if (t2 === "muda" && i > 0 && fr[i - 1].funcoes.focalizar.quem) {
           c2.fillStyle = "rgba(201,42,42,.28)";
           c2.fillRect(i * larg, 0, Math.max(1, larg / 3), nLinhas * alt);
@@ -14156,24 +16487,24 @@ canvas{display:block;cursor:crosshair}
       });
       FUNCOES.forEach((n, linha) => {
         const cor = CORES[n].forte;
-        fr.forEach((f, i) => {
-          const fn = f.funcoes[n];
+        fr.forEach((f2, i) => {
+          const fn = f2.funcoes[n];
           if (!fn.ativo) return;
-          c2.globalAlpha = f.dominante === n ? 1 : 0.35 + 0.4 * fn.score;
+          c2.globalAlpha = f2.dominante === n ? 1 : 0.35 + 0.4 * fn.score;
           c2.fillStyle = cor;
           c2.fillRect(i * larg + 0.5, linha * alt + 3, Math.max(1, larg - 1), alt - 6);
         });
       });
       c2.globalAlpha = 1;
       const idx = (q) => estado2.personagens.indexOf(q);
-      fr.forEach((f, i) => {
-        const q = f.funcoes.focalizar.quem;
+      fr.forEach((f2, i) => {
+        const q = f2.funcoes.focalizar.quem;
         if (q) {
           c2.fillStyle = corPersonagem(idx(q));
-          c2.globalAlpha = f.funcoes.focalizar.marcado ? 1 : 0.45;
+          c2.globalAlpha = f2.funcoes.focalizar.marcado ? 1 : 0.45;
           c2.fillRect(i * larg, 8 * alt + 3, larg, alt - 6);
         }
-        const m = f.funcoes.interiorizar;
+        const m = f2.funcoes.interiorizar;
         if (m.quem && m.modo) {
           c2.globalAlpha = 1;
           c2.fillStyle = corPersonagem(Math.max(0, idx(m.quem)));
@@ -14197,11 +16528,11 @@ canvas{display:block;cursor:crosshair}
         refDetalhe.append(h("h2", {}, "Frase"), h("div", { class: "pistas" }, "Passe o mouse sobre o texto para ver as etiquetas; clique para abrir aqui."));
         return;
       }
-      const f = r.frases[i];
+      const f2 = r.frases[i];
       const tabela = h("table", {}, FUNCOES.map((n) => {
-        const fn = f.funcoes[n];
+        const fn = f2.funcoes[n];
         const extra = n === "focalizar" && fn.quem ? ` · ${fn.quem}${fn.marcado ? " (marcado)" : " (herdado)"}` : n === "interiorizar" && fn.modo ? ` · ${fn.quem || "?"} · modo ${fn.modo}` : "";
-        const tr = f.transicoes[n] !== "mantem" ? ` · ${f.transicoes[n]}` : "";
+        const tr = f2.transicoes[n] !== "mantem" ? ` · ${f2.transicoes[n]}` : "";
         return h(
           "tr",
           {},
@@ -14225,18 +16556,18 @@ canvas{display:block;cursor:crosshair}
           linha("C1", ops.length ? ops.map((o) => `${o.n} ${o.nome}`).join(" · ") + ` · tensão ${Math.round(p.tensao * 100)}%` : "∅")
         );
       }
-      const sel = h("select", {}, FUNCOES.map((n) => h("option", { value: n, selected: n === f.dominante }, CORES[n].nome)));
+      const sel = h("select", {}, FUNCOES.map((n) => h("option", { value: n, selected: n === f2.dominante }, CORES[n].nome)));
       const caixas = FUNCOES.map((n) => {
-        const cb = h("input", { type: "checkbox", checked: f.funcoes[n].ativo });
+        const cb = h("input", { type: "checkbox", checked: f2.funcoes[n].ativo });
         return [n, cb, h("label", {}, cb, ` ${CORES[n].nome}`)];
       });
       const lista5 = `mn-pers-${Math.random().toString(36).slice(2)}`;
       const dl = h("datalist", { id: lista5 }, [...estado2.personagens, "narrador"].map((p) => h("option", { value: p })));
-      const foco = h("input", { type: "text", value: f.funcoes.focalizar.quem || "", placeholder: "ninguém", list: lista5, style: { width: "120px" } });
-      const mente = h("input", { type: "text", value: f.funcoes.interiorizar.quem || "", placeholder: "ninguém", list: lista5, style: { width: "120px" } });
-      const modo = h("select", {}, [["", "—"], ["1", "1 psiconarração"], ["2", "2 indireto livre"], ["3", "3 citado"]].map(([v2, t2]) => h("option", { value: v2, selected: String(f.funcoes.interiorizar.modo || "") === v2 }, t2)));
+      const foco = h("input", { type: "text", value: f2.funcoes.focalizar.quem || "", placeholder: "ninguém", list: lista5, style: { width: "120px" } });
+      const mente = h("input", { type: "text", value: f2.funcoes.interiorizar.quem || "", placeholder: "ninguém", list: lista5, style: { width: "120px" } });
+      const modo = h("select", {}, [["", "—"], ["1", "1 psiconarração"], ["2", "2 indireto livre"], ["3", "3 citado"]].map(([v2, t2]) => h("option", { value: v2, selected: String(f2.funcoes.interiorizar.modo || "") === v2 }, t2)));
       const salvar = h("button", { class: "botao primario", type: "button", onclick: () => {
-        salvarCorrecao(f, {
+        salvarCorrecao(f2, {
           funcoes: caixas.filter(([, cb]) => cb.checked).map(([n]) => n),
           dominante: sel.value,
           focalizador: foco.value.trim() || null,
@@ -14246,11 +16577,11 @@ canvas{display:block;cursor:crosshair}
         selecionar2(i);
       } }, "Salvar correção");
       refDetalhe.append(
-        h("h2", {}, `Frase ${i + 1} de ${r.frases.length}${f.corrigida ? " · corrigida" : ""}`),
+        h("h2", {}, `Frase ${i + 1} de ${r.frases.length}${f2.corrigida ? " · corrigida" : ""}`),
         h(
           "div",
           { class: "detalhe" },
-          h("p", { class: "texto" }, f.texto),
+          h("p", { class: "texto" }, f2.texto),
           tabela,
           camadasDaFrase(r, i),
           h(

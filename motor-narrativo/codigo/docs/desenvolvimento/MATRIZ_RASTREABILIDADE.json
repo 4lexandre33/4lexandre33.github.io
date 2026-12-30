@@ -11394,11 +11394,27 @@
    "BL-A03"
   ],
   "estados": [
-   "pendente",
-   "pendente",
-   "pendente"
+   "concluida",
+   "concluida",
+   "concluida"
   ],
-  "evidencias": []
+  "evidencias": [
+   {
+    "tipo": "teste",
+    "ref": "tests/bl/contrato.test.js › BL-A01 o validador recusa bloco sem função, com faixa de palavras inválida, variável sem papel declarado, efeito ou condição de tipo desconhecido e conexão para função que não existe",
+    "data": "2026-12-29"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/bl/contrato.test.js › BL-A02 cada função tem família, lugar na cena e sequela e função do narrador dominante, e cada desfecho da escalada do motor tem uma função de bloco",
+    "data": "2026-12-29"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/bl/contrato.test.js › BL-A03 nome, pronomes, artigos e contrações saem certos no masculino e no feminino, e variável desconhecida é erro, nunca texto cru",
+    "data": "2026-12-29"
+   }
+  ]
  },
  {
   "requisito": "REQ-BL-B",
@@ -11412,14 +11428,45 @@
    "BL-B06"
   ],
   "estados": [
-   "pendente",
-   "pendente",
-   "pendente",
-   "pendente",
-   "pendente",
-   "pendente"
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida"
   ],
-  "evidencias": []
+  "evidencias": [
+   {
+    "tipo": "teste",
+    "ref": "tests/bl/biblioteca.test.js › BL-B01 todos os blocos das funções da família escritos para o motor, cada um dentro da própria faixa de palavras com qualquer elenco de teste, com condições, efeitos e conexões",
+    "data": "2026-12-29"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/bl/biblioteca.test.js › BL-B02 todos os blocos das funções da família escritos para o motor, cada um dentro da própria faixa de palavras com qualquer elenco de teste, com condições, efeitos e conexões",
+    "data": "2026-12-29"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/bl/biblioteca.test.js › BL-B03 todos os blocos das funções da família escritos para o motor, cada um dentro da própria faixa de palavras com qualquer elenco de teste, com condições, efeitos e conexões",
+    "data": "2026-12-29"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/bl/biblioteca.test.js › BL-B04 todos os blocos das funções da família escritos para o motor, cada um dentro da própria faixa de palavras com qualquer elenco de teste, com condições, efeitos e conexões",
+    "data": "2026-12-29"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/bl/biblioteca.test.js › BL-B05 todos os blocos das funções da família escritos para o motor, cada um dentro da própria faixa de palavras com qualquer elenco de teste, com condições, efeitos e conexões",
+    "data": "2026-12-29"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/bl/biblioteca.test.js › BL-B06 toda função tem bloco, todo bloco é alcançável a partir da abertura e chega a um fecho, e toda ramificação aponta para uma função com bloco",
+    "data": "2026-12-29"
+   }
+  ]
  },
  {
   "requisito": "REQ-BL-C",
@@ -11434,15 +11481,51 @@
    "BL-C07"
   ],
   "estados": [
-   "pendente",
-   "pendente",
-   "pendente",
-   "pendente",
-   "pendente",
-   "pendente",
-   "pendente"
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida"
   ],
-  "evidencias": []
+  "evidencias": [
+   {
+    "tipo": "teste",
+    "ref": "tests/bl/motor.test.js › BL-C01 o estado sai da mesma ficha do Escrever a história e cada passo devolve um estado novo sem mudar o anterior",
+    "data": "2026-12-29"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/bl/motor.test.js › BL-C02 um bloco só entra com as condições verdadeiras no estado, e os efeitos dele mudam o estado que decide os blocos seguintes",
+    "data": "2026-12-29"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/bl/motor.test.js › BL-C03 os papéis respeitam as restrições do bloco, o vínculo com o bloco anterior é mantido e morto nunca recebe papel de quem age",
+    "data": "2026-12-29"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/bl/motor.test.js › BL-C04 a mesma ficha e a mesma semente dão o mesmo texto, sementes diferentes dão textos diferentes e nenhum bloco se repete enquanto houver outro possível",
+    "data": "2026-12-29"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/bl/motor.test.js › BL-C05 todo bloco do texto final fica entre o mínimo e o máximo de palavras dele, contados como o motor conta",
+    "data": "2026-12-29"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/bl/motor.test.js › BL-C06 a sequência passa pelo verificador de cena e sequela sem recusa, os desfechos seguem a escalada e cada decisão vem do deliberador com explicação",
+    "data": "2026-12-29"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/bl/motor.test.js › BL-C07 cada bloco do texto traz a função, as condições que o liberaram, os efeitos que aplicou e o bloco que o causou",
+    "data": "2026-12-29"
+   }
+  ]
  },
  {
   "requisito": "REQ-BL-D",
@@ -11454,12 +11537,33 @@
    "BL-D04"
   ],
   "estados": [
-   "pendente",
-   "pendente",
-   "pendente",
-   "pendente"
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida"
   ],
-  "evidencias": []
+  "evidencias": [
+   {
+    "tipo": "teste",
+    "ref": "tests/bl/integracao.test.js › BL-D01 escreverComBlocos sai do pacote do motor e escreve a partir da ficha do site sem tocar no escritor anterior",
+    "data": "2026-12-29"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/bl/integracao.test.js › BL-D02 o site tem o botão de escrever com blocos, mostra os blocos com função e palavras e o teste do site continua idêntico",
+    "data": "2026-12-29"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/bl/integracao.test.js › BL-D03 as instruções saem dos dados do esquema e o importador aceita bloco válido e recusa bloco fora das regras, com o motivo",
+    "data": "2026-12-29"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/bl/integracao.test.js › BL-D04 o relatório lista cada função com os blocos, as faixas de palavras medidas e as conexões, gerado pelos dados",
+    "data": "2026-12-29"
+   }
+  ]
  },
  {
   "requisito": "REQ-BL-E",
@@ -11471,12 +11575,33 @@
    "BL-E04"
   ],
   "estados": [
-   "pendente",
-   "pendente",
-   "pendente",
-   "pendente"
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida"
   ],
-  "evidencias": []
+  "evidencias": [
+   {
+    "tipo": "teste",
+    "ref": "tests/bl/verificacao.test.js › BL-E01 em 200 sementes com elencos de nomes curtos e longos, masculinos e femininos, nenhum bloco sai da faixa e nenhuma variável fica sem preencher",
+    "data": "2026-12-29"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/bl/verificacao.test.js › BL-E02 em 200 sementes nenhuma condição falsa, nenhum morto agindo, nenhum efeito sem registro e nenhuma concordância errada de pronome",
+    "data": "2026-12-29"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/bl/verificacao.test.js › BL-E03 relatório com as medidas dos dois escritores na mesma ficha, dito o que melhora e o que piora",
+    "data": "2026-12-29"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/bl/verificacao.test.js › BL-E04 os textos de controle do piloto continuam iguais, o manual e o relatório saem dos dados e as tarefas do programa estão concluídas",
+    "data": "2026-12-29"
+   }
+  ]
  },
  {
   "requisito": "REQ-BL-CR-01",
@@ -11487,11 +11612,27 @@
    "BL-A03"
   ],
   "estados": [
-   "pendente",
-   "pendente",
-   "pendente"
+   "concluida",
+   "concluida",
+   "concluida"
   ],
-  "evidencias": []
+  "evidencias": [
+   {
+    "tipo": "teste",
+    "ref": "tests/bl/contrato.test.js › BL-A01 o validador recusa bloco sem função, com faixa de palavras inválida, variável sem papel declarado, efeito ou condição de tipo desconhecido e conexão para função que não existe",
+    "data": "2026-12-29"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/bl/contrato.test.js › BL-A02 cada função tem família, lugar na cena e sequela e função do narrador dominante, e cada desfecho da escalada do motor tem uma função de bloco",
+    "data": "2026-12-29"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/bl/contrato.test.js › BL-A03 nome, pronomes, artigos e contrações saem certos no masculino e no feminino, e variável desconhecida é erro, nunca texto cru",
+    "data": "2026-12-29"
+   }
+  ]
  },
  {
   "requisito": "REQ-BL-CR-02",
@@ -11501,10 +11642,21 @@
    "BL-E01"
   ],
   "estados": [
-   "pendente",
-   "pendente"
+   "concluida",
+   "concluida"
   ],
-  "evidencias": []
+  "evidencias": [
+   {
+    "tipo": "teste",
+    "ref": "tests/bl/motor.test.js › BL-C05 todo bloco do texto final fica entre o mínimo e o máximo de palavras dele, contados como o motor conta",
+    "data": "2026-12-29"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/bl/verificacao.test.js › BL-E01 em 200 sementes com elencos de nomes curtos e longos, masculinos e femininos, nenhum bloco sai da faixa e nenhuma variável fica sem preencher",
+    "data": "2026-12-29"
+   }
+  ]
  },
  {
   "requisito": "REQ-BL-CR-03",
@@ -11519,15 +11671,51 @@
    "BL-D03"
   ],
   "estados": [
-   "pendente",
-   "pendente",
-   "pendente",
-   "pendente",
-   "pendente",
-   "pendente",
-   "pendente"
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida"
   ],
-  "evidencias": []
+  "evidencias": [
+   {
+    "tipo": "teste",
+    "ref": "tests/bl/biblioteca.test.js › BL-B01 todos os blocos das funções da família escritos para o motor, cada um dentro da própria faixa de palavras com qualquer elenco de teste, com condições, efeitos e conexões",
+    "data": "2026-12-29"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/bl/biblioteca.test.js › BL-B02 todos os blocos das funções da família escritos para o motor, cada um dentro da própria faixa de palavras com qualquer elenco de teste, com condições, efeitos e conexões",
+    "data": "2026-12-29"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/bl/biblioteca.test.js › BL-B03 todos os blocos das funções da família escritos para o motor, cada um dentro da própria faixa de palavras com qualquer elenco de teste, com condições, efeitos e conexões",
+    "data": "2026-12-29"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/bl/biblioteca.test.js › BL-B04 todos os blocos das funções da família escritos para o motor, cada um dentro da própria faixa de palavras com qualquer elenco de teste, com condições, efeitos e conexões",
+    "data": "2026-12-29"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/bl/biblioteca.test.js › BL-B05 todos os blocos das funções da família escritos para o motor, cada um dentro da própria faixa de palavras com qualquer elenco de teste, com condições, efeitos e conexões",
+    "data": "2026-12-29"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/bl/biblioteca.test.js › BL-B06 toda função tem bloco, todo bloco é alcançável a partir da abertura e chega a um fecho, e toda ramificação aponta para uma função com bloco",
+    "data": "2026-12-29"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/bl/integracao.test.js › BL-D03 as instruções saem dos dados do esquema e o importador aceita bloco válido e recusa bloco fora das regras, com o motivo",
+    "data": "2026-12-29"
+   }
+  ]
  },
  {
   "requisito": "REQ-BL-CR-04",
@@ -11538,11 +11726,27 @@
    "BL-E02"
   ],
   "estados": [
-   "pendente",
-   "pendente",
-   "pendente"
+   "concluida",
+   "concluida",
+   "concluida"
   ],
-  "evidencias": []
+  "evidencias": [
+   {
+    "tipo": "teste",
+    "ref": "tests/bl/motor.test.js › BL-C02 um bloco só entra com as condições verdadeiras no estado, e os efeitos dele mudam o estado que decide os blocos seguintes",
+    "data": "2026-12-29"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/bl/motor.test.js › BL-C07 cada bloco do texto traz a função, as condições que o liberaram, os efeitos que aplicou e o bloco que o causou",
+    "data": "2026-12-29"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/bl/verificacao.test.js › BL-E02 em 200 sementes nenhuma condição falsa, nenhum morto agindo, nenhum efeito sem registro e nenhuma concordância errada de pronome",
+    "data": "2026-12-29"
+   }
+  ]
  },
  {
   "requisito": "REQ-BL-CR-05",
@@ -11553,7 +11757,224 @@
    "BL-D02"
   ],
   "estados": [
+   "concluida",
+   "concluida",
+   "concluida"
+  ],
+  "evidencias": [
+   {
+    "tipo": "teste",
+    "ref": "tests/bl/motor.test.js › BL-C06 a sequência passa pelo verificador de cena e sequela sem recusa, os desfechos seguem a escalada e cada decisão vem do deliberador com explicação",
+    "data": "2026-12-29"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/bl/integracao.test.js › BL-D01 escreverComBlocos sai do pacote do motor e escreve a partir da ficha do site sem tocar no escritor anterior",
+    "data": "2026-12-29"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/bl/integracao.test.js › BL-D02 o site tem o botão de escrever com blocos, mostra os blocos com função e palavras e o teste do site continua idêntico",
+    "data": "2026-12-29"
+   }
+  ]
+ },
+ {
+  "requisito": "REQ-BP-A",
+  "titulo": "Análise, escalas e catálogo (P0)",
+  "tarefas": [
+   "BP-A01",
+   "BP-A02",
+   "BP-A03"
+  ],
+  "estados": [
    "pendente",
+   "pendente",
+   "pendente"
+  ],
+  "evidencias": []
+ },
+ {
+  "requisito": "REQ-BP-B",
+  "titulo": "Gramática de movimentos e 1.000 blocos por função (P0)",
+  "tarefas": [
+   "BP-B01",
+   "BP-B02",
+   "BP-B03",
+   "BP-B04",
+   "BP-B05",
+   "BP-B06",
+   "BP-B07",
+   "BP-B08"
+  ],
+  "estados": [
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente"
+  ],
+  "evidencias": []
+ },
+ {
+  "requisito": "REQ-BP-C",
+  "titulo": "Relações, correlações, fios e ramificações (P0)",
+  "tarefas": [
+   "BP-C01",
+   "BP-C02",
+   "BP-C03"
+  ],
+  "estados": [
+   "pendente",
+   "pendente",
+   "pendente"
+  ],
+  "evidencias": []
+ },
+ {
+  "requisito": "REQ-BP-D",
+  "titulo": "Memória e modos de escolha (P0)",
+  "tarefas": [
+   "BP-D01",
+   "BP-D02",
+   "BP-D03"
+  ],
+  "estados": [
+   "pendente",
+   "pendente",
+   "pendente"
+  ],
+  "evidencias": []
+ },
+ {
+  "requisito": "REQ-BP-E",
+  "titulo": "Planejador procedural (P0)",
+  "tarefas": [
+   "BP-E01",
+   "BP-E02",
+   "BP-E03"
+  ],
+  "estados": [
+   "pendente",
+   "pendente",
+   "pendente"
+  ],
+  "evidencias": []
+ },
+ {
+  "requisito": "REQ-BP-F",
+  "titulo": "Integração na aplicação (P1)",
+  "tarefas": [
+   "BP-F01",
+   "BP-F02"
+  ],
+  "estados": [
+   "pendente",
+   "pendente"
+  ],
+  "evidencias": []
+ },
+ {
+  "requisito": "REQ-BP-G",
+  "titulo": "Verificação e entrega (P0)",
+  "tarefas": [
+   "BP-G01",
+   "BP-G02",
+   "BP-G03",
+   "BP-G04"
+  ],
+  "estados": [
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente"
+  ],
+  "evidencias": []
+ },
+ {
+  "requisito": "REQ-BP-CR-01",
+  "titulo": "Pelo menos 1.000 blocos de cada função",
+  "tarefas": [
+   "BP-B08",
+   "BP-G02"
+  ],
+  "estados": [
+   "pendente",
+   "pendente"
+  ],
+  "evidencias": []
+ },
+ {
+  "requisito": "REQ-BP-CR-02",
+  "titulo": "Níveis, camadas e escalas nos blocos",
+  "tarefas": [
+   "BP-A02",
+   "BP-B01"
+  ],
+  "estados": [
+   "pendente",
+   "pendente"
+  ],
+  "evidencias": []
+ },
+ {
+  "requisito": "REQ-BP-CR-03",
+  "titulo": "Relações, correlações e ramificações entre funções",
+  "tarefas": [
+   "BP-C01",
+   "BP-C02",
+   "BP-C03"
+  ],
+  "estados": [
+   "pendente",
+   "pendente",
+   "pendente"
+  ],
+  "evidencias": []
+ },
+ {
+  "requisito": "REQ-BP-CR-04",
+  "titulo": "O sistema faz a história de forma procedural a partir dos blocos",
+  "tarefas": [
+   "BP-E01",
+   "BP-E02",
+   "BP-E03",
+   "BP-G01"
+  ],
+  "estados": [
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente"
+  ],
+  "evidencias": []
+ },
+ {
+  "requisito": "REQ-BP-CR-05",
+  "titulo": "Memória; determinístico e probabilístico",
+  "tarefas": [
+   "BP-D01",
+   "BP-D02",
+   "BP-D03"
+  ],
+  "estados": [
+   "pendente",
+   "pendente",
+   "pendente"
+  ],
+  "evidencias": []
+ },
+ {
+  "requisito": "REQ-BP-CR-06",
+  "titulo": "Analisar e ver como melhorar para permitir isso",
+  "tarefas": [
+   "BP-A01",
+   "BP-G03"
+  ],
+  "estados": [
    "pendente",
    "pendente"
   ],

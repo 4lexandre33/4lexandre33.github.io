@@ -1,0 +1,322 @@
+{
+ "formato": "grafo-pedido/1",
+ "namespace": "BP",
+ "pedido": "Pedido do dono em 2026-12-30: pelo menos 1.000 blocos de cada função das 226 do documento \"Funções de bloco para qualquer narrativa\", com níveis, camadas e escalas; relações, correlações e ramificações; o sistema fazendo a história de forma procedural a partir dos blocos, com variáveis internas que se alteram e memória; determinístico e probabilístico; analisar como fazer, ver o que melhorar para permitir isso, grafo de tarefas completo, aplicado.",
+ "fases": {
+  "A": {
+   "titulo": "Análise, escalas e catálogo",
+   "prioridade": "P0",
+   "areas": "procedural/escalas.js, procedural/catalogo.js, docs/desenvolvimento"
+  },
+  "B": {
+   "titulo": "Gramática de movimentos e 1.000 blocos por função",
+   "prioridade": "P0",
+   "areas": "procedural/movimentos.js, procedural/nucleos-*.js"
+  },
+  "C": {
+   "titulo": "Relações, correlações, fios e ramificações",
+   "prioridade": "P0",
+   "areas": "procedural/relacoes.js"
+  },
+  "D": {
+   "titulo": "Memória e modos de escolha",
+   "prioridade": "P0",
+   "areas": "procedural/memoria.js"
+  },
+  "E": {
+   "titulo": "Planejador procedural",
+   "prioridade": "P0",
+   "areas": "procedural/planejador.js"
+  },
+  "F": {
+   "titulo": "Integração na aplicação",
+   "prioridade": "P1",
+   "areas": "index-mn.js, site/index.template.html, tools/procedural"
+  },
+  "G": {
+   "titulo": "Verificação e entrega",
+   "prioridade": "P0",
+   "areas": "tests/bp, docs"
+  }
+ },
+ "tarefas": [
+  {
+   "id": "A01",
+   "fase": "A",
+   "prioridade": "P0",
+   "dependencias": [],
+   "tarefa": "Análise do motor de blocos e do que falta para a história procedural",
+   "aceite": "o documento de análise mede o ponto de partida (23 de 226 funções, reuso entre histórias, roteiro fixo, sem memória entre histórias) e liga cada lacuna a uma tarefa do grafo"
+  },
+  {
+   "id": "A02",
+   "fase": "A",
+   "prioridade": "P0",
+   "dependencias": [
+    "A01"
+   ],
+   "tarefa": "Escalas e camadas: arco, sequência, bloco, movimento e variável; camadas do bloco ligadas às funções do narrador",
+   "aceite": "cada escala tem contrato e conferência própria, e cada movimento declara a camada do narrador que ocupa"
+  },
+  {
+   "id": "A03",
+   "fase": "A",
+   "prioridade": "P0",
+   "dependencias": [
+    "A02"
+   ],
+   "tarefa": "Catálogo das 226 funções no código: família, escala, papéis, emoção, tensão, efeitos e fios",
+   "aceite": "as 226 funções do documento estão no catálogo com id único, família, papéis, emoção e efeito, e as 23 do motor de blocos batem com as do catálogo"
+  },
+  {
+   "id": "B01",
+   "fase": "B",
+   "prioridade": "P0",
+   "dependencias": [
+    "A02"
+   ],
+   "tarefa": "Bloco composto: moldes de ordem por família, movimentos com variantes e contagem exata de combinações na faixa",
+   "aceite": "o validador recusa movimento sem camada, variável sem papel ou molde sem núcleo, e a contagem de blocos na faixa é exata, feita pela soma das palavras de cada movimento"
+  },
+  {
+   "id": "B02",
+   "fase": "B",
+   "prioridade": "P0",
+   "dependencias": [
+    "B01"
+   ],
+   "tarefa": "Movimentos compartilhados: interior por emoção, desdobramento por família, fecho por tensão e ambiente por tom",
+   "aceite": "cada emoção, família, sentido de tensão e tom tem pelo menos 6 variantes, todas sem papéis além do foco, do lugar e do objeto"
+  },
+  {
+   "id": "B03",
+   "fase": "B",
+   "prioridade": "P0",
+   "dependencias": [
+    "A03",
+    "B01"
+   ],
+   "tarefa": "Núcleos das famílias 1 a 3: estrutura, mundo e personagem",
+   "aceite": "cada função do grupo tem pelo menos 3 núcleos escritos para o motor, com os papéis do catálogo, e os blocos montados com eles ficam na faixa de palavras com qualquer elenco de medida"
+  },
+  {
+   "id": "B04",
+   "fase": "B",
+   "prioridade": "P0",
+   "dependencias": [
+    "A03",
+    "B01"
+   ],
+   "tarefa": "Núcleos das famílias 4 a 6: objetivo, ação e desfechos",
+   "aceite": "cada função do grupo tem pelo menos 3 núcleos escritos para o motor, com os papéis do catálogo, e os blocos montados com eles ficam na faixa de palavras com qualquer elenco de medida"
+  },
+  {
+   "id": "B05",
+   "fase": "B",
+   "prioridade": "P0",
+   "dependencias": [
+    "A03",
+    "B01"
+   ],
+   "tarefa": "Núcleos das famílias 7 e 8: interioridade e relações",
+   "aceite": "cada função do grupo tem pelo menos 3 núcleos escritos para o motor, com os papéis do catálogo, e os blocos montados com eles ficam na faixa de palavras com qualquer elenco de medida"
+  },
+  {
+   "id": "B06",
+   "fase": "B",
+   "prioridade": "P0",
+   "dependencias": [
+    "A03",
+    "B01"
+   ],
+   "tarefa": "Núcleos das famílias 9 a 11: informação, antagonismo e viradas",
+   "aceite": "cada função do grupo tem pelo menos 3 núcleos escritos para o motor, com os papéis do catálogo, e os blocos montados com eles ficam na faixa de palavras com qualquer elenco de medida"
+  },
+  {
+   "id": "B07",
+   "fase": "B",
+   "prioridade": "P0",
+   "dependencias": [
+    "A03",
+    "B01"
+   ],
+   "tarefa": "Núcleos das famílias 12 a 15: ritmo, cotidiano, fanfic e tema",
+   "aceite": "cada função do grupo tem pelo menos 3 núcleos escritos para o motor, com os papéis do catálogo, e os blocos montados com eles ficam na faixa de palavras com qualquer elenco de medida"
+  },
+  {
+   "id": "B08",
+   "fase": "B",
+   "prioridade": "P0",
+   "dependencias": [
+    "B02",
+    "B03",
+    "B04",
+    "B05",
+    "B06",
+    "B07"
+   ],
+   "tarefa": "Pelo menos 1.000 blocos distintos por função",
+   "aceite": "as 226 funções têm, cada uma, pelo menos 1.000 combinações distintas dentro da faixa de 70 a 150 palavras com os quatro elencos de medida"
+  },
+  {
+   "id": "C01",
+   "fase": "C",
+   "prioridade": "P0",
+   "dependencias": [
+    "A03"
+   ],
+   "tarefa": "Grafo de relações entre funções: afinidade entre famílias e correlações com peso",
+   "aceite": "toda função tem entrada e saída no grafo, e os pesos de transição saem da afinidade e das correlações declaradas"
+  },
+  {
+   "id": "C02",
+   "fase": "C",
+   "prioridade": "P0",
+   "dependencias": [
+    "C01"
+   ],
+   "tarefa": "Fios abertos: preparação e pagamento (pista e dedução, pressentimento e revelação, dívida e resgate...)",
+   "aceite": "toda preparação abre um fio com os pagamentos possíveis, e nenhuma história termina com fio obrigatório aberto"
+  },
+  {
+   "id": "C03",
+   "fase": "C",
+   "prioridade": "P0",
+   "dependencias": [
+    "C01"
+   ],
+   "tarefa": "Ramificações pelo estado: condições e efeitos do catálogo decidem o que pode vir depois",
+   "aceite": "uma função só entra com as condições dela verdadeiras, e os efeitos mudam as funções possíveis em seguida"
+  },
+  {
+   "id": "D01",
+   "fase": "D",
+   "prioridade": "P0",
+   "dependencias": [
+    "A02"
+   ],
+   "tarefa": "Memória da história: fatos, fios, quem já apareceu, funções e movimentos usados",
+   "aceite": "nenhum movimento se repete na mesma história enquanto houver outro, e ninguém age antes de ser apresentado"
+  },
+  {
+   "id": "D02",
+   "fase": "D",
+   "prioridade": "P0",
+   "dependencias": [
+    "D01"
+   ],
+   "tarefa": "Memória entre histórias, em JSON, que afasta os movimentos já usados",
+   "aceite": "com a memória entre histórias, o reuso de movimentos entre duas histórias cai em relação ao reuso sem ela, e a memória volta em JSON"
+  },
+  {
+   "id": "D03",
+   "fase": "D",
+   "prioridade": "P0",
+   "dependencias": [
+    "D01"
+   ],
+   "tarefa": "Modos determinístico e probabilístico, com temperatura",
+   "aceite": "temperatura 0 escolhe sempre o maior peso, a mesma semente dá o mesmo texto e, em muitas sementes, a frequência das escolhas segue os pesos"
+  },
+  {
+   "id": "E01",
+   "fase": "E",
+   "prioridade": "P0",
+   "dependencias": [
+    "C01",
+    "C02"
+   ],
+   "tarefa": "Planejador de arco: viradas da estrutura sobre a escalada do motor anterior",
+   "aceite": "o arco passa pelas viradas em ordem, com o clímax decidido pelo destino da ficha"
+  },
+  {
+   "id": "E02",
+   "fase": "E",
+   "prioridade": "P0",
+   "dependencias": [
+    "E01",
+    "C03",
+    "D01"
+   ],
+   "tarefa": "Planejador de sequência: cena e sequela com funções escolhidas pelo grafo, pelo estado, pela memória e pelos fios",
+   "aceite": "cada tentativa é cena e sequela, e as funções entre elas saem do grafo com o motivo anotado"
+  },
+  {
+   "id": "E03",
+   "fase": "E",
+   "prioridade": "P0",
+   "dependencias": [
+    "E02",
+    "B08",
+    "D02",
+    "D03"
+   ],
+   "tarefa": "escreverProcedural: a história inteira montada só com blocos, com rastro",
+   "aceite": "escreverProcedural escreve a partir da ficha do site, com rastro de escala, família, função, movimentos e motivo de cada bloco"
+  },
+  {
+   "id": "F01",
+   "fase": "F",
+   "prioridade": "P1",
+   "dependencias": [
+    "E03"
+   ],
+   "tarefa": "API no motor, painel no site e linha de comando",
+   "aceite": "o motor exporta escreverProcedural, o site tem o modo procedural com temperatura e memória, e o teste do site continua idêntico"
+  },
+  {
+   "id": "F02",
+   "fase": "F",
+   "prioridade": "P1",
+   "dependencias": [
+    "B01"
+   ],
+   "tarefa": "Troca com o Claude para escrever movimentos novos, com importador que valida",
+   "aceite": "as instruções saem do esquema e o importador aceita movimento válido e recusa o que foge das regras, com o motivo"
+  },
+  {
+   "id": "G01",
+   "fase": "G",
+   "prioridade": "P0",
+   "dependencias": [
+    "E03"
+   ],
+   "tarefa": "Teste em massa: 200 sementes, elencos variados, gêneros e fanfic",
+   "aceite": "em 200 sementes nenhum erro, nenhum bloco fora da faixa, nenhuma variável crua, nenhum morto agindo e nenhum fio obrigatório aberto"
+  },
+  {
+   "id": "G02",
+   "fase": "G",
+   "prioridade": "P0",
+   "dependencias": [
+    "E03"
+   ],
+   "tarefa": "Cobertura: as 226 funções aparecem nas histórias",
+   "aceite": "em 400 sementes com todos os gêneros e com e sem fanfic, cada uma das 226 funções aparece pelo menos uma vez"
+  },
+  {
+   "id": "G03",
+   "fase": "G",
+   "prioridade": "P0",
+   "dependencias": [
+    "E03"
+   ],
+   "tarefa": "Qualidade e reuso medidos contra os dois escritores anteriores",
+   "aceite": "relatório com as réguas de qualidade e o reuso entre histórias dos três escritores, dito o que melhora e o que piora"
+  },
+  {
+   "id": "G04",
+   "fase": "G",
+   "prioridade": "P0",
+   "dependencias": [
+    "F01",
+    "F02",
+    "G01",
+    "G02",
+    "G03"
+   ],
+   "tarefa": "Entrega: pilotos, manual, relatório final e suíte",
+   "aceite": "os textos de controle do piloto e do escritor anterior continuam iguais, o manual e o relatório saem dos dados e as tarefas do programa estão concluídas"
+  }
+ ]
+}

@@ -4,6 +4,10 @@
 
 Às vezes o motor escrevia frases certinhas na gramática e estranhas no sentido: alguém "tateando os telhados", alguém que desistia de um gesto porque "os telhados pingaram", alguém que "pisava no tapete sem que ninguém mandasse". Agora essas frases são barradas antes de entrar no livro, e o motor escreve outra no lugar. A avaliação automática não mudou de forma clara, porque ela mede a forma do texto, e o problema aqui era de sentido.
 
+## 2026-12-30 · v5.99.0 · Motor procedural
+
+Um terceiro escritor monta a história inteira sozinho a partir de blocos. São 226 funções, cada uma com milhares de blocos possíveis feitos de camadas (o núcleo da função mais gestos, ambiente, interior, ponte e fecho). Ele escolhe o que vem depois por relações entre funções, abre e fecha fios (uma pista pede uma dedução, um mal-entendido pede um esclarecimento) e lembra o que já usou, dentro da história e entre histórias. No site, a seção "Motor procedural" usa a mesma ficha de "Escrever a história".
+
 ## 2026-12-29 · v5.98.0 · Motor de blocos
 
 Um segundo escritor entrou no motor. Ele monta a história com blocos de 70 a 150 palavras escritos pelo Claude, cada um com uma função (abertura, tentativa, obstáculo, desfecho, reação, dilema, decisão, virada) e variáveis que mudam com a situação. Um bloco só entra quando as condições dele valem, e o que ele faz muda os blocos seguintes. No site, a seção "Motor de blocos" usa a mesma ficha de "Escrever a história".

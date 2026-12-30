@@ -2,6 +2,15 @@
 
 O estado autoritativo é `GRAFO_TAREFAS.json` e `REQUISITOS.json`, com dois programas: o legado (especificação mestra v6, 417 tarefas e 206 requisitos, concluído) e o programa MN (motor procedural local, desde 2026-12-24). Os números saem de `tools/desenvolvimento/calcular-progresso.mjs` (campo `porPrograma`); progresso é contado por **requisito satisfeito**, não por tarefa marcada. A reconciliação do legado (o que cada requisito tem de unidade, integração, efeito na geração e pendência) está em `docs/desenvolvimento/mn/RECONCILIACAO_LEGADO.md`.
 
+## Incremento 200 · 2026-12-30 · v5.99.0 · programa BP concluído (26/26): blocos procedurais
+
+- Pedido do dono em 2026-12-30: pelo menos 1.000 blocos de cada uma das 226 funções do documento "Funções de bloco para qualquer narrativa", com níveis, camadas e escalas; relações, correlações e ramificações; a história feita de forma procedural a partir dos blocos, com variáveis, memória e escolha determinística ou probabilística. Grafo em docs/desenvolvimento/fontes/Grafo-Blocos-Procedurais.json (tools/procedural/gerar-fonte-grafo-bp.mjs), importador tools/desenvolvimento/definicao-bp.mjs.
+- Decisão (ANALISE_BLOCOS_PROCEDURAIS.md): em vez de 226 mil blocos inteiros, cada bloco é o núcleo da função com 3 ou 4 camadas de apoio (ambiente, gesto, desdobramento, interior, perfil, ponte, fecho). Código em engine/src/procedural/: catalogo.js (226 funções), escalas.js, movimentos.js, nucleos-1 a 6.js, montagem.js, relacoes.js, memoria.js, planejador.js (escreverProcedural), troca.js.
+- Contagem exata (BLOCOS_POR_FUNCAO.md): no caso mais restrito, a função com menos blocos tem 29.145. combinações distintas de 70 a 150 palavras; nenhuma abaixo de 1.000.
+- Relações: afinidade entre famílias, correlações com peso, gosto do tom; fios de preparação e pagamento, os obrigatórios pagos antes do clímax; memória da história (movimentos, trechos de 4 palavras, apresentados) e entre histórias (JSON); temperatura 0 determinística.
+- Testes: 200 sementes sem erro nem bloco fora da faixa; 400 sementes cobrem as 226 funções. Repetição de movimentos dentro da história: 3.9%. Movimentos repetidos entre duas histórias: 65.9% sem memória e 59.1% com ela.
+- Comparação (COMPARACAO_PROCEDURAL.md): nota das réguas 48.6 (procedural), 84.7 (motor de blocos), 55.9 (escritor anterior). O procedural ganha em variedade entre histórias (nenhum parágrafo repetido) e em cobertura; perde em trechos repetidos dentro da história e em frases que começam igual.
+
 ## Incremento 199 · 2026-12-29 · v5.98.0 · programa BL concluído (24/24): o motor de blocos
 
 - Pedido do dono em 2026-12-29: blocos de texto com função, como templates com variáveis que mudam com a situação, o efeito e a consequência; mínimo e máximo de palavras por bloco (de 70 a 150); blocos, ramificações, conexões e vinculações escritos pelo Claude; um outro motor integrado na aplicação, com os recursos do motor anterior. Grafo em docs/desenvolvimento/fontes/Grafo-Motor-Blocos.json (tools/blocos/gerar-fonte-grafo-bl.mjs), importador tools/desenvolvimento/definicao-bl.mjs.
