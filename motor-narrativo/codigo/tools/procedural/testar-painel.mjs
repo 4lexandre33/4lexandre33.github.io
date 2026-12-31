@@ -28,3 +28,11 @@ await p3.evaluate(() => { document.getElementById('prEntidades').value = 'objeto
 await new Promise((r) => setTimeout(r, 1500));
 console.log(await p3.evaluate(() => [document.getElementById('prRes').innerText, [...document.querySelectorAll('#prOut p.cenaEv')].filter((x) => x.textContent.includes('entidades:')).length]), erros3);
 await p3.evaluate(() => document.getElementById('procedural').scrollIntoView()); await p3.screenshot({ path: '/tmp/ck/site-procedural-entidades.png' }); await b3.close();
+/* VA-E02: o painel com a ficha preenchida pela aplicação */
+const b4 = await puppeteer.launch({ executablePath: process.env.CHROME || '/usr/bin/google-chrome', args: ['--no-sandbox'] });
+const p4 = await b4.newPage(); const erros4 = []; p4.on('pageerror', (e) => erros4.push(e.message)); await p4.setViewport({ width: 1280, height: 900 });
+await p4.goto('file:///home/claude/motor-narrativo/site/index.html', { waitUntil: 'networkidle0' });
+await p4.evaluate(() => { document.getElementById('prAuto').checked = true; document.getElementById('prAmbientacao').value = 'ficcaoCientifica'; document.getElementById('prGo').click(); });
+await new Promise((r) => setTimeout(r, 1500));
+console.log(await p4.evaluate(() => [document.getElementById('prRes').innerText, document.querySelectorAll('#prOut p').length, document.querySelectorAll('#prOut p')[0]?.textContent.slice(0, 160)]), erros4);
+await p4.evaluate(() => document.getElementById('procedural').scrollIntoView()); await p4.screenshot({ path: '/tmp/ck/site-procedural-auto.png' }); await b4.close();

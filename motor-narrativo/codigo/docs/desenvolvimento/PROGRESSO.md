@@ -2,6 +2,15 @@
 
 O estado autoritativo é `GRAFO_TAREFAS.json` e `REQUISITOS.json`, com dois programas: o legado (especificação mestra v6, 417 tarefas e 206 requisitos, concluído) e o programa MN (motor procedural local, desde 2026-12-24). Os números saem de `tools/desenvolvimento/calcular-progresso.mjs` (campo `porPrograma`); progresso é contado por **requisito satisfeito**, não por tarefa marcada. A reconciliação do legado (o que cada requisito tem de unidade, integração, efeito na geração e pendência) está em `docs/desenvolvimento/mn/RECONCILIACAO_LEGADO.md`.
 
+## Incremento 203 · 2026-12-31 · v5.102.0 · programa VA concluído (22/22): variáveis preenchidas pela aplicação e blocos versáteis
+
+- Pedidos do dono em 2026-12-31: as variáveis dos blocos devem ser preenchidas pela própria aplicação, sem o usuário, de forma determinística e coerente (probabilidade só dentro da coerência); os blocos e funções devem servir a qualquer história, com adjetivos, advérbios, substantivos e locuções verbais de acordo com o contexto. Grafo em docs/desenvolvimento/fontes/Grafo-Variaveis-Automaticas.json (tools/procedural/gerar-fonte-grafo-va.mjs), importador tools/desenvolvimento/definicao-va.mjs.
+- Ponto de partida (ANALISE_VARIAVEIS.md, medido na v5.101): ficha vazia recusada, entidades só declaradas, aposta, motivo e perigo fixos por tom, objeto padrão fixo, 19 palavras de época nos textos genéricos.
+- Ambientações (procedural/ambientacoes.js): fantasia, moderno, sobrenatural e ficção científica, com época, nomes, lugares por papel e coisas por tipo.
+- Autopreenchimento (procedural/autopreenchimento.js): elenco, rota de lugares, objeto central (também entidade) e entidades coerentes com lugares e ambientação; valores por variantes que o estado permite; verificador de valores e de época. Age sem elenco, com ambientação pedida ou com auto: true; ficha completa sem ambientação sai igual à v5.101 (36 de 36 hashes).
+- Léxico contextual (procedural/lexico-contextual.js): variáveis {~categoria} com artigo, contração e concordância; substantivos pela ambientação, adjetivos, advérbios e locuções pelo tom, pela semente do bloco. Palavras de época dos movimentos e núcleos viraram variáveis (a forma padrão é a palavra antiga); detalhes e pontes léxicos novos (movimentos-lexicos.js).
+- Medidas (RELATORIO_FINAL_VA.md): 300 histórias geradas do zero sem erro nem violação; léxico corta a repetição de quadrigramas de 0,0486 para 0,0274 e as recusas por época de 713 para 0; 100 elencos distintos em 100 sementes; nenhum nome de franquia nos textos genéricos.
+
 ## Incremento 202 · 2026-12-30 · v5.101.0 · programa EN concluído (25/25): entidades narrativas no motor procedural
 
 - Pedido do dono em 2026-12-30: ver se o motor tem entrada de personagens, lugares, objetos, criaturas, grupos, entidades e organizações, se faltam funções de outras coisas, analisar, adicionar e ajustar. Grafo em docs/desenvolvimento/fontes/Grafo-Entidades-Narrativas.json (tools/procedural/gerar-fonte-grafo-en.mjs), importador tools/desenvolvimento/definicao-en.mjs.

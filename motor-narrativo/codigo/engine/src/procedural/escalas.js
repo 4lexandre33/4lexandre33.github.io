@@ -1,3 +1,4 @@
+import { lexicasDe } from './lexico-contextual.js';
 /**
  * Motor procedural — BP-A02 e BP-B01: escalas, camadas e o bloco composto.
  *
@@ -66,7 +67,9 @@ export function validarMovimento(texto, { camada, papeis = ['A'], onde = '', uni
   else {
     if (!/[.!?…]["”]?$/.test(texto.trim())) err.push(`${onde}: movimento precisa terminar em fim de frase`);
     const ok = new Set([...papeis, 'L', 'L2', 'X']);
-    for (const v of variaveisDe(texto)) {
+    const lex = lexicasDe(texto); err.push(...lex.erros.map((e) => `${onde}: ${e}`)); /* VA-B06 */
+    for (const u of lex.usadas) if (u.letra && !ok.has(u.letra)) err.push(`${onde}: {~${u.cat}/${u.letra}} usa o papel ${u.letra}, que esta camada não pode usar`);
+    for (const v of variaveisDe(texto).filter((x) => !x.startsWith('~'))) {
       const ps = papeisDe(v);
       if (ps.length) { for (const p of ps) if (!ok.has(p)) err.push(`${onde}: variável {${v}} usa o papel ${p}, que esta camada não pode usar`); }
       else if (!VALORES_PROCEDURAIS.includes(v) && !(universo && VALORES_UNIVERSO.includes(v))) err.push(`${onde}: variável desconhecida {${v}}`);

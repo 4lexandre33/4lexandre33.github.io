@@ -1,0 +1,32 @@
+{
+ "formato": "va-ab-antes/1",
+ "origem": "escreverProcedural da v5.101.0 (cópia publicada): FICHA_PADRAO de relatorios-bp e fichaEN(s, true) de relatorios-en, sementes 1 a 12",
+ "ficha": {
+  "1": "eb2f4b36397c6aaa",
+  "2": "2b5753d48bfa0d30",
+  "3": "7e5a79d18dededb2",
+  "4": "c18032e214bc8c45",
+  "5": "9cd5f22e85fef3e2",
+  "6": "494ba19f6f7a4713",
+  "7": "5e4fdd883d8cd264",
+  "8": "a10a817f3ce1b650",
+  "9": "a5785faadd309aef",
+  "10": "96f3a570bad6cf49",
+  "11": "8d225163b1d44c70",
+  "12": "87dce0e73d2879b9"
+ },
+ "entidades": {
+  "1": "bfb0967c44f9d646",
+  "2": "543898d037f03438",
+  "3": "9979889fdaefaacc",
+  "4": "d75877a1cda1e224",
+  "5": "48b7395c8526a315",
+  "6": "e7acb91a70c76a39",
+  "7": "9ed733218fe13de7",
+  "8": "cf0d5f052dcf78b0",
+  "9": "609927e8f988f433",
+  "10": "41879ec0548dd8e5",
+  "11": "d6c69acf1ae0e88e",
+  "12": "524c50ff29a9fab5"
+ }
+}

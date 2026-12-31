@@ -11,6 +11,8 @@ import { preencher } from '../blocos/variaveis.js';
 import { contrairPrep } from '../morfologia.js';
 import { NUCLEOS_UNIVERSO } from './nucleos-universo.js';
 import { DESDOBRAMENTO_ENTIDADES } from './movimentos-entidades.js';
+import { resolverLexico } from './lexico-contextual.js';
+import { DETALHE_LEXICO, PONTE_LEXICO } from './movimentos-lexicos.js';
 const DESDOBRAMENTO_TODO = { ...DESDOBRAMENTO, ...DESDOBRAMENTO_ENTIDADES }; /* EN: famílias 16 a 22 */
 import { contarPalavrasCorpo } from '../contagem.js';
 import { FAIXA_PADRAO } from '../blocos/esquema.js';
@@ -18,7 +20,7 @@ import { FAIXA_PADRAO } from '../blocos/esquema.js';
 export const TONS_PROCEDURAIS = Object.freeze(Object.keys(AMBIENTE));
 export const tomDe = (t) => (AMBIENTE[t] ? t : 'aventura');
 /** As reservas de cada camada para uma função, com o id de cada movimento (camada:chave:índice). */
-export function reservasDe(funcao, { tom = 'aventura', emocao = null, extra = null, universo = false } = {}) {
+export function reservasDe(funcao, { tom = 'aventura', emocao = null, extra = null, universo = false, lexico = false } = {}) {
   const f = POR_ID[funcao]; if (!f) throw new Error(`função desconhecida: ${funcao}`);
   const emo = emocao && INTERIOR[emocao] ? emocao : (INTERIOR[f.emocao] ? f.emocao : 'neutra');
   const sent = SENTIDO_DA_TENSAO(f.tensao); const t = tomDe(tom);
@@ -26,7 +28,7 @@ export function reservasDe(funcao, { tom = 'aventura', emocao = null, extra = nu
   const lista = (camada, chave, arr) => [...arr.map((texto, i) => ({ id: `${camada}:${chave}:${i}`, camada, texto })), ...mais(camada, chave)];
   return {
     ambiente: lista('ambiente', t, AMBIENTE[t]), nucleo: [...lista('nucleo', funcao, NUCLEOS[funcao] || []), ...(universo ? (NUCLEOS_UNIVERSO[funcao] || []).map((texto, i) => ({ id: `nucleo:${funcao}:u${i}`, camada: 'nucleo', texto, universo: true })) : [])],
-    desdobramento: lista('desdobramento', f.familia, DESDOBRAMENTO_TODO[f.familia]), interior: lista('interior', emo, INTERIOR[emo]), perfil: lista('perfil', 'p', PERFIL), detalhe: [...lista('detalhe', t, DETALHE[t]), ...lista('detalhe', 'comum', DETALHE_COMUM)], ponte: lista('ponte', sent, PONTE[sent]), fecho: lista('fecho', sent, FECHO[sent]),
+    desdobramento: lista('desdobramento', f.familia, DESDOBRAMENTO_TODO[f.familia]), interior: lista('interior', emo, INTERIOR[emo]), perfil: lista('perfil', 'p', PERFIL), detalhe: [...lista('detalhe', t, DETALHE[t]), ...lista('detalhe', 'comum', DETALHE_COMUM), ...(lexico ? lista('detalhe', 'lex', DETALHE_LEXICO) : [])], ponte: [...lista('ponte', sent, PONTE[sent]), ...(lexico ? lista('ponte', 'lex-' + sent, PONTE_LEXICO[sent]) : [])], fecho: lista('fecho', sent, FECHO[sent]),
   };
 }
 /**
@@ -35,7 +37,7 @@ export function reservasDe(funcao, { tom = 'aventura', emocao = null, extra = nu
  * das palavras de cada movimento continua exata.
  */
 export function preencherMovimento(texto, ctx) {
-  const t = String(texto).replace(/(^|[^\p{L}])(em|de|por|a) \{([a-z]+)\}/gu, (m, antes, prep, v) => {
+  const t = resolverLexico(texto, ctx).replace( /* VA-B06: as variáveis léxicas primeiro, pela semente do bloco *//(^|[^\p{L}])(em|de|por|a) \{([a-z]+)\}/gu, (m, antes, prep, v) => {
     const val = ctx.valores?.[v]; return typeof val === 'string' && /^(o|a|os|as) /.test(val) ? antes + contrairPrep(prep, val) : m;
   });
   return preencher(t, ctx);

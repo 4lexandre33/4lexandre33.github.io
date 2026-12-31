@@ -110,3 +110,8 @@ export { UNIVERSOS_PROCEDURAIS } from './dados/universos-procedurais.js';
 export { TIPOS_ENTIDADE, LETRAS_ENTIDADE, tipoDe as tipoDeEntidade, registrarEntidades, lerEntidadesTexto, entidadePresente, condicaoEntidade, aplicarEfeitosEntidade, classificarTermo, REGRAS_CLASSIFICADOR, auditarEntidades, PROIBICOES_DE_SITUACAO } from './procedural/entidades-narrativas.js';
 export { CATALOGO_ENTIDADES, FAMILIAS_ENTIDADES, FIOS_ENTIDADES, APRESENTACAO_DO_TIPO } from './procedural/catalogo-entidades.js';
 export { CATALOGO_TOTAL as CATALOGO_PROCEDURAL_TOTAL, FAMILIAS_TODAS as FAMILIAS_PROCEDURAIS_TODAS } from './procedural/catalogo.js';
+// programa VA (v5.102): variáveis preenchidas pela aplicação, léxico contextual e blocos versáteis
+export { AMBIENTACOES, ambientacaoDe } from './procedural/ambientacoes.js';
+export { LEXICO, CATEGORIAS_LEXICAS, opcoesLexicas, resolverLexico, lexicasDe } from './procedural/lexico-contextual.js';
+export { gerarFichaAutomatica, valoresCoerentes, conferirValores, temAnacronismoVA, ANACRONISMOS_VA } from './procedural/autopreenchimento.js';
+export { DETALHE_LEXICO, PONTE_LEXICO } from './procedural/movimentos-lexicos.js';

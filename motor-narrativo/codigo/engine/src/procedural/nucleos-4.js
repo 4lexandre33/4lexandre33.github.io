@@ -13,7 +13,7 @@ export const NUCLEOS_4 = Object.freeze({
   investigacao: [
     '{A} passou o dia fazendo perguntas, examinando cantos esquecidos, juntando pedaços de informação. Cada resposta trazia duas perguntas novas. Aos poucos, um padrão começava a aparecer.',
     'Com paciência, {A} revirou cada gaveta, cada papel, cada lembrança dos que estavam ali. Aos poucos, um desenho começava a aparecer.',
-    '{A} decidiu investigar sozinh{A:o|a}, sem contar a ninguém. Visitou lugares, ouviu conversas e anotou tudo num caderno que nunca largava. Aos poucos, um padrão começava a aparecer.',
+    '{A} decidiu investigar sozinh{A:o|a}, sem contar a ninguém. Visitou lugares, ouviu conversas e anotou tudo {~registro.num} que nunca largava. Aos poucos, um padrão começava a aparecer.',
   ],
   deducao: [
     '{A} espalhou as pistas sobre a mesa e olhou para elas em silêncio. De repente, as peças se encaixaram, e a resposta apareceu, clara e assustadora.',
@@ -73,7 +73,7 @@ export const NUCLEOS_4 = Object.freeze({
   malEntendido: [
     '{A} ouviu só metade da conversa e tirou a conclusão errada. Quando confrontou {O}, já estava convencid{A:o|a} da traição que nunca aconteceu.',
     '{O} disse uma coisa, {A} entendeu outra, e a confusão cresceu como bola de neve. Em pouco tempo, {A&O:nenhum dos dois falava mais com o outro|nenhuma das duas falava mais com a outra}.',
-    'Uma mensagem chegou incompleta, e {A} preencheu os vazios com o pior. A partir dali, cada gesto de {O} parecia confirmar o engano.',
+    '{~mensagem.um} chegou {~@:incompleto|incompleta}, e {A} preencheu os vazios com o pior. A partir dali, cada gesto de {O} parecia confirmar o engano.',
   ],
   esclarecimento: [
     'Bastou uma conversa franca para tudo se desfazer. {A} e {O} riram, {A&O:aliviados e um pouco envergonhados|aliviadas e um pouco envergonhadas}, de quanto tempo tinham perdido.',

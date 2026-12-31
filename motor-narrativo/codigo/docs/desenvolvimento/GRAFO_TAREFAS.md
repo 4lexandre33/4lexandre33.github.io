@@ -2,10 +2,10 @@
 
 Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/desenvolvimento/gerar-grafo-markdown.mjs`. Não edite à mão: mude o grafo com as ferramentas abaixo e gere de novo.
 
-- **Versão do motor:** 5.101.0
+- **Versão do motor:** 5.102.0
 - **Versão do grafo:** 1
-- **Grafo gerado em:** 2026-12-30T19:36:47.790Z
-- **Tarefas:** 1117 (821 macrotarefas, 259 subtarefas, 37 correções de defeito)
+- **Grafo gerado em:** 2026-12-31T12:12:21.537Z
+- **Tarefas:** 1139 (843 macrotarefas, 259 subtarefas, 37 correções de defeito)
 - **Concluídas:** 1113 de 1117
 - **Requisitos:** 334, satisfeitos 332 (99,4%)
 - **Por estado:** concluida 1113 · dispensada 1 · falhou 3
@@ -124,6 +124,12 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 | [x] | [UC-D](#fase-uc-d) | — | 6 | 6 |
 | [x] | [UC-E](#fase-uc-e) | — | 1 | 1 |
 | [x] | [UC-F](#fase-uc-f) | — | 4 | 4 |
+| [x] | [VA-A](#fase-va-a) | — | 2 | 2 |
+| [x] | [VA-B](#fase-va-b) | — | 7 | 7 |
+| [x] | [VA-C](#fase-va-c) | — | 5 | 5 |
+| [x] | [VA-D](#fase-va-d) | — | 2 | 2 |
+| [x] | [VA-E](#fase-va-e) | — | 2 | 2 |
+| [x] | [VA-F](#fase-va-f) | — | 4 | 4 |
 
 ## Próximas tarefas prontas
 
@@ -40631,7 +40637,829 @@ Arquivo gerado de `docs/desenvolvimento/GRAFO_TAREFAS.json` por `node tools/dese
 - **legado:** []
 
 
-# Requisitos (334)
+## Fase VA-A
+
+**VA-A** — 2 de 2 tarefas concluídas.
+
+### [x] VA-A01 · Análise: cada variável dos blocos, quem a preenche hoje (usuário, cânone, aplicação), como escolhe e que coerência confere
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `VA-A01`
+- **Tipo:** macrotarefa
+- **Fase:** VA-A
+- **Tarefa-mãe:** —
+- **Categoria:** Análise e procedência
+- **Prioridade:** P0
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 3
+- **Descrição:** Análise e procedência: Análise: cada variável dos blocos, quem a preenche hoje (usuário, cânone, aplicação), como escolhe e que coerência confere. Aceite mínimo: o documento lista todas as variáveis (pessoas, lugares, entidades e valores) com a fonte e a regra de cada uma no ponto de partida (ficha vazia recusada, entidades só declaradas, valores fixos por tom, objeto padrão fixo) e liga cada lacuna a uma tarefa.
+- **Dependências:** —
+- **Subtarefas:** —
+- **Requisitos:** `REQ-VA-A`, `REQ-VA-CR-04`
+- **Arquivos afetados:** `docs/desenvolvimento`, `engine/src/procedural/planejador.js`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] o documento lista todas as variáveis (pessoas, lugares, entidades e valores) com a fonte e a regra de cada uma no ponto de partida (ficha vazia recusada, entidades só declaradas, valores fixos por tom, objeto padrão fixo) e liga cada lacuna a uma tarefa
+  - [x] Definição de concluído: teste positivo e negativo, nada mudado no escritor anterior, textos de controle do piloto e do escritor anterior inalterados
+- **Testes obrigatórios:**
+  - [x] `tests/va/analise.test.js › VA-A01 o documento lista todas as variáveis (pessoas, lugares, entidades e valores) com a fonte e a regra de cada uma no ponto de partida (ficha vazia recusada, entidades só declaradas, valores fixos por tom, objeto padrão fixo) e liga cada lacuna a uma tarefa`
+- **Riscos:**
+  - texto do bloco fora da faixa ou incoerente com o estado: validador, testes em massa e rastro
+- **Migração:** —
+- **Rollback:** reverter o commit; auto:false reproduz o comportamento anterior
+- **Evidências:**
+  - [x] teste: `tests/va/analise.test.js › VA-A01 o documento lista todas as variáveis (pessoas, lugares, entidades e valores) com a fonte e a regra de cada uma no ponto de partida (ficha vazia recusada, entidades só declaradas, valores fixos por tom, objeto padrão fixo) e liga cada lacuna a uma tarefa` (2026-12-31)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - docs/desenvolvimento/ANALISE_VARIAVEIS.md (tools/procedural/relatorios-va.mjs) contra fontes/va-ponto-de-partida.json (v5.101): ficha vazia recusada, entidades só declaradas, aposta, motivo e perigo fixos por tom, objeto padrão amuleto, 19 palavras de época em 1.539 textos; cada lacuna ligada a uma tarefa
+- **programa:** VA
+- **refPrompt:** A01
+- **origem:** pedido
+- **onda:** 1
+- **legado:** []
+
+### [x] VA-A02 · Procedência de cada variável no rastro (ficha, cânone, gerado, estado)
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `VA-A02`
+- **Tipo:** macrotarefa
+- **Fase:** VA-A
+- **Tarefa-mãe:** —
+- **Categoria:** Análise e procedência
+- **Prioridade:** P0
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 3
+- **Descrição:** Análise e procedência: Procedência de cada variável no rastro (ficha, cânone, gerado, estado). Aceite mínimo: cada bloco registra de onde veio cada pessoa, lugar, entidade e valor que usou, e nenhuma variável fica sem procedência.
+- **Dependências:** `VA-A01` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-VA-A`, `REQ-VA-CR-04`
+- **Arquivos afetados:** `docs/desenvolvimento`, `engine/src/procedural/planejador.js`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] cada bloco registra de onde veio cada pessoa, lugar, entidade e valor que usou, e nenhuma variável fica sem procedência
+  - [x] Definição de concluído: teste positivo e negativo, nada mudado no escritor anterior, textos de controle do piloto e do escritor anterior inalterados
+- **Testes obrigatórios:**
+  - [x] `tests/va/analise.test.js › VA-A02 cada bloco registra de onde veio cada pessoa, lugar, entidade e valor que usou, e nenhuma variável fica sem procedência`
+- **Riscos:**
+  - texto do bloco fora da faixa ou incoerente com o estado: validador, testes em massa e rastro
+- **Migração:** —
+- **Rollback:** reverter o commit; auto:false reproduz o comportamento anterior
+- **Evidências:**
+  - [x] teste: `tests/va/analise.test.js › VA-A02 cada bloco registra de onde veio cada pessoa, lugar, entidade e valor que usou, e nenhuma variável fica sem procedência` (2026-12-31)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - planejador.js procedenciaDe: cada bloco traz procedencia por letra (ficha, cânone, gerado) e por valor (estado, cânone, ficha, padrão)
+- **programa:** VA
+- **refPrompt:** A02
+- **origem:** pedido
+- **onda:** 2
+- **legado:** []
+
+
+## Fase VA-B
+
+**VA-B** — 7 de 7 tarefas concluídas.
+
+### [x] VA-B01 · Ambientações: fantasia, moderno, sobrenatural e ficção científica, com época, nomes, lugares e coisas de cada uma
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `VA-B01`
+- **Tipo:** macrotarefa
+- **Fase:** VA-B
+- **Tarefa-mãe:** —
+- **Categoria:** Ambientação e geração automática
+- **Prioridade:** P0
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 4
+- **Descrição:** Ambientação e geração automática: Ambientações: fantasia, moderno, sobrenatural e ficção científica, com época, nomes, lugares e coisas de cada uma. Aceite mínimo: cada ambientação tem época, gerador de nomes por gênero, tipos de lugar e listas de objetos, veículos, criaturas, espécies, grupos, organizações, entidades, técnicas, eventos, títulos e recursos escritas com palavras próprias, e a ambientação sai da ficha ou do tom.
+- **Dependências:** `VA-A01` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-VA-B`, `REQ-VA-CR-01`
+- **Arquivos afetados:** `engine/src/procedural/autopreenchimento.js`, `engine/src/procedural/ambientacoes.js`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] cada ambientação tem época, gerador de nomes por gênero, tipos de lugar e listas de objetos, veículos, criaturas, espécies, grupos, organizações, entidades, técnicas, eventos, títulos e recursos escritas com palavras próprias, e a ambientação sai da ficha ou do tom
+  - [x] Definição de concluído: teste positivo e negativo, nada mudado no escritor anterior, textos de controle do piloto e do escritor anterior inalterados
+- **Testes obrigatórios:**
+  - [x] `tests/va/geracao.test.js › VA-B01 cada ambientação tem época, gerador de nomes por gênero, tipos de lugar e listas de objetos, veículos, criaturas, espécies, grupos, organizações, entidades, técnicas, eventos, títulos e recursos escritas com palavras próprias, e a ambientação sai da ficha ou do tom`
+- **Riscos:**
+  - texto do bloco fora da faixa ou incoerente com o estado: validador, testes em massa e rastro
+- **Migração:** —
+- **Rollback:** reverter o commit; auto:false reproduz o comportamento anterior
+- **Evidências:**
+  - [x] teste: `tests/va/geracao.test.js › VA-B01 cada ambientação tem época, gerador de nomes por gênero, tipos de lugar e listas de objetos, veículos, criaturas, espécies, grupos, organizações, entidades, técnicas, eventos, títulos e recursos escritas com palavras próprias, e a ambientação sai da ficha ou do tom` (2026-12-31)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - procedural/ambientacoes.js: fantasia (medieval), moderno e sobrenatural (atual), ficção científica (futurista); nomes por sílabas ou listas próprias, lugares por papel, coisas por tipo de entidade; ambientacaoDe pela ficha ou pelo tom
+- **programa:** VA
+- **refPrompt:** B01
+- **origem:** pedido
+- **onda:** 2
+- **legado:** []
+
+### [x] VA-B02 · Nomes procedurais determinísticos por ambientação, com gênero e sem repetir
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `VA-B02`
+- **Tipo:** macrotarefa
+- **Fase:** VA-B
+- **Tarefa-mãe:** —
+- **Categoria:** Ambientação e geração automática
+- **Prioridade:** P0
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 4
+- **Descrição:** Ambientação e geração automática: Nomes procedurais determinísticos por ambientação, com gênero e sem repetir. Aceite mínimo: a mesma semente dá os mesmos nomes, sementes diferentes dão nomes diferentes, o gênero do nome bate com o pedido e nenhum nome se repete na mesma história.
+- **Dependências:** `VA-B01` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-VA-B`, `REQ-VA-CR-01`
+- **Arquivos afetados:** `engine/src/procedural/autopreenchimento.js`, `engine/src/procedural/ambientacoes.js`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] a mesma semente dá os mesmos nomes, sementes diferentes dão nomes diferentes, o gênero do nome bate com o pedido e nenhum nome se repete na mesma história
+  - [x] Definição de concluído: teste positivo e negativo, nada mudado no escritor anterior, textos de controle do piloto e do escritor anterior inalterados
+- **Testes obrigatórios:**
+  - [x] `tests/va/geracao.test.js › VA-B02 a mesma semente dá os mesmos nomes, sementes diferentes dão nomes diferentes, o gênero do nome bate com o pedido e nenhum nome se repete na mesma história`
+- **Riscos:**
+  - texto do bloco fora da faixa ou incoerente com o estado: validador, testes em massa e rastro
+- **Migração:** —
+- **Rollback:** reverter o commit; auto:false reproduz o comportamento anterior
+- **Evidências:**
+  - [x] teste: `tests/va/geracao.test.js › VA-B02 a mesma semente dá os mesmos nomes, sementes diferentes dão nomes diferentes, o gênero do nome bate com o pedido e nenhum nome se repete na mesma história` (2026-12-31)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - autopreenchimento.js nomePessoa/nomeLugar com gerarNome (criatividade.js) pela semente; recusa palavra comum e sílaba ou consoante repetida (lista fixa, sem depender de dicionário carregado)
+- **programa:** VA
+- **refPrompt:** B02
+- **origem:** pedido
+- **onda:** 3
+- **legado:** []
+
+### [x] VA-B03 · Elenco, lugares e objeto central automáticos quando a ficha não traz
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `VA-B03`
+- **Tipo:** macrotarefa
+- **Fase:** VA-B
+- **Tarefa-mãe:** —
+- **Categoria:** Ambientação e geração automática
+- **Prioridade:** P0
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 4
+- **Descrição:** Ambientação e geração automática: Elenco, lugares e objeto central automáticos quando a ficha não traz. Aceite mínimo: com a ficha vazia sai protagonista, antagonista, aliado e mentor, três a quatro lugares com papel (habitado, selvagem, sagrado, passagem) e um objeto central com dono ou lugar; o que a ficha traz é mantido.
+- **Dependências:** `VA-B02` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-VA-B`, `REQ-VA-CR-01`
+- **Arquivos afetados:** `engine/src/procedural/autopreenchimento.js`, `engine/src/procedural/ambientacoes.js`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] com a ficha vazia sai protagonista, antagonista, aliado e mentor, três a quatro lugares com papel (habitado, selvagem, sagrado, passagem) e um objeto central com dono ou lugar; o que a ficha traz é mantido
+  - [x] Definição de concluído: teste positivo e negativo, nada mudado no escritor anterior, textos de controle do piloto e do escritor anterior inalterados
+- **Testes obrigatórios:**
+  - [x] `tests/va/geracao.test.js › VA-B03 com a ficha vazia sai protagonista, antagonista, aliado e mentor, três a quatro lugares com papel (habitado, selvagem, sagrado, passagem) e um objeto central com dono ou lugar; o que a ficha traz é mantido`
+- **Riscos:**
+  - texto do bloco fora da faixa ou incoerente com o estado: validador, testes em massa e rastro
+- **Migração:** —
+- **Rollback:** reverter o commit; auto:false reproduz o comportamento anterior
+- **Evidências:**
+  - [x] teste: `tests/va/geracao.test.js › VA-B03 com a ficha vazia sai protagonista, antagonista, aliado e mentor, três a quatro lugares com papel (habitado, selvagem, sagrado, passagem) e um objeto central com dono ou lugar; o que a ficha traz é mantido` (2026-12-31)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - gerarFichaAutomatica: elenco de quatro papéis, rota de 3 a 4 lugares pelos papéis (ROTAS), objeto central da ambientação; só age sem elenco, com ambientação pedida ou com auto: true; ficha completa volta igual
+- **programa:** VA
+- **refPrompt:** B03
+- **origem:** pedido
+- **onda:** 4
+- **legado:** []
+
+### [x] VA-B04 · Entidades automáticas coerentes com a ambientação e com os lugares
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `VA-B04`
+- **Tipo:** macrotarefa
+- **Fase:** VA-B
+- **Tarefa-mãe:** —
+- **Categoria:** Ambientação e geração automática
+- **Prioridade:** P0
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 4
+- **Descrição:** Ambientação e geração automática: Entidades automáticas coerentes com a ambientação e com os lugares. Aceite mínimo: as entidades geradas têm tipo permitido pela ambientação, criatura em lugar selvagem, entidade em lugar sagrado, grupo com líder do elenco, técnica com dono, e passam pelo registro sem erro.
+- **Dependências:** `VA-B03` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-VA-B`, `REQ-VA-CR-01`
+- **Arquivos afetados:** `engine/src/procedural/autopreenchimento.js`, `engine/src/procedural/ambientacoes.js`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] as entidades geradas têm tipo permitido pela ambientação, criatura em lugar selvagem, entidade em lugar sagrado, grupo com líder do elenco, técnica com dono, e passam pelo registro sem erro
+  - [x] Definição de concluído: teste positivo e negativo, nada mudado no escritor anterior, textos de controle do piloto e do escritor anterior inalterados
+- **Testes obrigatórios:**
+  - [x] `tests/va/geracao.test.js › VA-B04 as entidades geradas têm tipo permitido pela ambientação, criatura em lugar selvagem, entidade em lugar sagrado, grupo com líder do elenco, técnica com dono, e passam pelo registro sem erro`
+- **Riscos:**
+  - texto do bloco fora da faixa ou incoerente com o estado: validador, testes em massa e rastro
+- **Migração:** —
+- **Rollback:** reverter o commit; auto:false reproduz o comportamento anterior
+- **Evidências:**
+  - [x] teste: `tests/va/geracao.test.js › VA-B04 as entidades geradas têm tipo permitido pela ambientação, criatura em lugar selvagem, entidade em lugar sagrado, grupo com líder do elenco, técnica com dono, e passam pelo registro sem erro` (2026-12-31)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - gerarEntidades: criatura no lugar selvagem, entidade no sagrado, técnica só com poder e com dono, grupo com líder aliado, evento onde se vive, veículo, título, organização; objeto central também vira entidade
+- **programa:** VA
+- **refPrompt:** B04
+- **origem:** pedido
+- **onda:** 5
+- **legado:** []
+
+### [x] VA-B05 · Léxico contextual: substantivos, adjetivos, advérbios e locuções verbais por ambientação, tom e registro
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `VA-B05`
+- **Tipo:** macrotarefa
+- **Fase:** VA-B
+- **Tarefa-mãe:** —
+- **Categoria:** Ambientação e geração automática
+- **Prioridade:** P0
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 4
+- **Descrição:** Ambientação e geração automática: Léxico contextual: substantivos, adjetivos, advérbios e locuções verbais por ambientação, tom e registro. Aceite mínimo: cada categoria do léxico tem formas para as quatro ambientações e os seis tons, com gênero e número nos substantivos e nos adjetivos, escritas com palavras próprias, e o léxico não cita nenhuma obra.
+- **Dependências:** `VA-B01` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-VA-B`, `REQ-VA-CR-05`
+- **Arquivos afetados:** `engine/src/procedural/autopreenchimento.js`, `engine/src/procedural/ambientacoes.js`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] cada categoria do léxico tem formas para as quatro ambientações e os seis tons, com gênero e número nos substantivos e nos adjetivos, escritas com palavras próprias, e o léxico não cita nenhuma obra
+  - [x] Definição de concluído: teste positivo e negativo, nada mudado no escritor anterior, textos de controle do piloto e do escritor anterior inalterados
+- **Testes obrigatórios:**
+  - [x] `tests/va/geracao.test.js › VA-B05 cada categoria do léxico tem formas para as quatro ambientações e os seis tons, com gênero e número nos substantivos e nos adjetivos, escritas com palavras próprias, e o léxico não cita nenhuma obra`
+- **Riscos:**
+  - texto do bloco fora da faixa ou incoerente com o estado: validador, testes em massa e rastro
+- **Migração:** —
+- **Rollback:** reverter o commit; auto:false reproduz o comportamento anterior
+- **Evidências:**
+  - [x] teste: `tests/va/geracao.test.js › VA-B05 cada categoria do léxico tem formas para as quatro ambientações e os seis tons, com gênero e número nos substantivos e nos adjetivos, escritas com palavras próprias, e o léxico não cita nenhuma obra` (2026-12-31)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - procedural/lexico-contextual.js LEXICO: substantivos por ambientação (20 categorias), adjetivos com masculino e feminino, advérbios e locuções verbais pelos seis tons; forma padrão = a palavra antiga
+- **programa:** VA
+- **refPrompt:** B05
+- **origem:** pedido
+- **onda:** 3
+- **legado:** []
+
+### [x] VA-B06 · Variáveis léxicas na linguagem dos blocos ({~categoria}), com artigo, contração e concordância, escolhidas pela semente e com a contagem exata
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `VA-B06`
+- **Tipo:** macrotarefa
+- **Fase:** VA-B
+- **Tarefa-mãe:** —
+- **Categoria:** Ambientação e geração automática
+- **Prioridade:** P0
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 4
+- **Descrição:** Ambientação e geração automática: Variáveis léxicas na linguagem dos blocos ({~categoria}), com artigo, contração e concordância, escolhidas pela semente e com a contagem exata. Aceite mínimo: os movimentos aceitam {~categoria} com as formas de artigo e contração, a palavra escolhida é a mesma na contagem e na montagem, e o validador recusa categoria desconhecida.
+- **Dependências:** `VA-B05` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-VA-B`, `REQ-VA-CR-05`
+- **Arquivos afetados:** `engine/src/procedural/autopreenchimento.js`, `engine/src/procedural/ambientacoes.js`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] os movimentos aceitam {~categoria} com as formas de artigo e contração, a palavra escolhida é a mesma na contagem e na montagem, e o validador recusa categoria desconhecida
+  - [x] Definição de concluído: teste positivo e negativo, nada mudado no escritor anterior, textos de controle do piloto e do escritor anterior inalterados
+- **Testes obrigatórios:**
+  - [x] `tests/va/geracao.test.js › VA-B06 os movimentos aceitam {~categoria} com as formas de artigo e contração, a palavra escolhida é a mesma na contagem e na montagem, e o validador recusa categoria desconhecida`
+- **Riscos:**
+  - texto do bloco fora da faixa ou incoerente com o estado: validador, testes em massa e rastro
+- **Migração:** —
+- **Rollback:** reverter o commit; auto:false reproduz o comportamento anterior
+- **Evidências:**
+  - [x] teste: `tests/va/geracao.test.js › VA-B06 os movimentos aceitam {~categoria} com as formas de artigo e contração, a palavra escolhida é a mesma na contagem e na montagem, e o validador recusa categoria desconhecida` (2026-12-31)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - resolverLexico: {~cat}, .o .um .num .no .do .ao .pelo .para, {~cat/A} concordando com a letra, {~@:m|f}; chamado em preencherMovimento (mesma palavra na contagem e na montagem); validarMovimento recusa categoria e forma desconhecidas
+- **programa:** VA
+- **refPrompt:** B06
+- **origem:** pedido
+- **onda:** 4
+- **legado:** []
+
+### [x] VA-B07 · Blocos versáteis: palavras de época e de lugar dos movimentos genéricos passam a ser variáveis léxicas; auditoria de versatilidade
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `VA-B07`
+- **Tipo:** macrotarefa
+- **Fase:** VA-B
+- **Tarefa-mãe:** —
+- **Categoria:** Ambientação e geração automática
+- **Prioridade:** P0
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 4
+- **Descrição:** Ambientação e geração automática: Blocos versáteis: palavras de época e de lugar dos movimentos genéricos passam a ser variáveis léxicas; auditoria de versatilidade. Aceite mínimo: nenhum movimento genérico cita nome de obra, personagem ou lugar de franquia, e as palavras que dependem da época saem do léxico, de modo que o mesmo bloco serve à fantasia, ao moderno, ao sobrenatural e à ficção científica.
+- **Dependências:** `VA-B06` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-VA-B`, `REQ-VA-CR-05`
+- **Arquivos afetados:** `engine/src/procedural/autopreenchimento.js`, `engine/src/procedural/ambientacoes.js`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] nenhum movimento genérico cita nome de obra, personagem ou lugar de franquia, e as palavras que dependem da época saem do léxico, de modo que o mesmo bloco serve à fantasia, ao moderno, ao sobrenatural e à ficção científica
+  - [x] Definição de concluído: teste positivo e negativo, nada mudado no escritor anterior, textos de controle do piloto e do escritor anterior inalterados
+- **Testes obrigatórios:**
+  - [x] `tests/va/geracao.test.js › VA-B07 nenhum movimento genérico cita nome de obra, personagem ou lugar de franquia, e as palavras que dependem da época saem do léxico, de modo que o mesmo bloco serve à fantasia, ao moderno, ao sobrenatural e à ficção científica`
+- **Riscos:**
+  - texto do bloco fora da faixa ou incoerente com o estado: validador, testes em massa e rastro
+- **Migração:** —
+- **Rollback:** reverter o commit; auto:false reproduz o comportamento anterior
+- **Evidências:**
+  - [x] teste: `tests/va/geracao.test.js › VA-B07 nenhum movimento genérico cita nome de obra, personagem ou lugar de franquia, e as palavras que dependem da época saem do léxico, de modo que o mesmo bloco serve à fantasia, ao moderno, ao sobrenatural e à ficção científica` (2026-12-31)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - movimentos e núcleos com palavras de época passaram a variáveis léxicas (cheiro de pão e cavalo, relógio, café da esquina, fotografia, vidro da janela, caderno, mensagem, garrafa, calçada); movimentos-lexicos.js com detalhes e pontes léxicos (só com contexto léxico); auditoria de versatilidade: 0 nomes de franquia em 2.604 textos
+- **programa:** VA
+- **refPrompt:** B07
+- **origem:** pedido
+- **onda:** 5
+- **legado:** []
+
+
+## Fase VA-C
+
+**VA-C** — 5 de 5 tarefas concluídas.
+
+### [x] VA-C01 · Valores derivados do estado da história: objetivo, aposta, perigo, segredo, motivo e decisão
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `VA-C01`
+- **Tipo:** macrotarefa
+- **Fase:** VA-C
+- **Tarefa-mãe:** —
+- **Categoria:** Valores coerentes
+- **Prioridade:** P0
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 4
+- **Descrição:** Valores coerentes: Valores derivados do estado da história: objetivo, aposta, perigo, segredo, motivo e decisão. Aceite mínimo: cada valor tem várias formas escolhidas pela semente entre as que o estado permite (objeto com quem está, perdido ou quebrado; criatura hostil por perto; organização caçando; pacto aberto).
+- **Dependências:** `VA-B04` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-VA-C`, `REQ-VA-CR-02`
+- **Arquivos afetados:** `engine/src/procedural/autopreenchimento.js`, `engine/src/procedural/planejador.js`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] cada valor tem várias formas escolhidas pela semente entre as que o estado permite (objeto com quem está, perdido ou quebrado; criatura hostil por perto; organização caçando; pacto aberto)
+  - [x] Definição de concluído: teste positivo e negativo, nada mudado no escritor anterior, textos de controle do piloto e do escritor anterior inalterados
+- **Testes obrigatórios:**
+  - [x] `tests/va/valores.test.js › VA-C01 cada valor tem várias formas escolhidas pela semente entre as que o estado permite (objeto com quem está, perdido ou quebrado; criatura hostil por perto; organização caçando; pacto aberto)`
+- **Riscos:**
+  - texto do bloco fora da faixa ou incoerente com o estado: validador, testes em massa e rastro
+- **Migração:** —
+- **Rollback:** reverter o commit; auto:false reproduz o comportamento anterior
+- **Evidências:**
+  - [x] teste: `tests/va/valores.test.js › VA-C01 cada valor tem várias formas escolhidas pela semente entre as que o estado permite (objeto com quem está, perdido ou quebrado; criatura hostil por perto; organização caçando; pacto aberto)` (2026-12-31)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - valoresCoerentes: variantes de aposta, motivo e perigo por tom e pelo estado (objeto com alguém, perdido ou quebrado; criatura hostil por perto; organização ativa; entidade manifesta; pacto), escolhidas pela semente depois do filtro
+- **programa:** VA
+- **refPrompt:** C01
+- **origem:** pedido
+- **onda:** 6
+- **legado:** []
+
+### [x] VA-C02 · Regras de coerência dos valores e verificador
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `VA-C02`
+- **Tipo:** macrotarefa
+- **Fase:** VA-C
+- **Tarefa-mãe:** —
+- **Categoria:** Valores coerentes
+- **Prioridade:** P0
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 4
+- **Descrição:** Valores coerentes: Regras de coerência dos valores e verificador. Aceite mínimo: nenhum valor cita morto como vivo, ausente como presente, objeto perdido como em mãos, criatura domada como ameaça ou entidade selada como desperta, e conferirValores aponta o valor errado.
+- **Dependências:** `VA-C01` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-VA-C`, `REQ-VA-CR-02`
+- **Arquivos afetados:** `engine/src/procedural/autopreenchimento.js`, `engine/src/procedural/planejador.js`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] nenhum valor cita morto como vivo, ausente como presente, objeto perdido como em mãos, criatura domada como ameaça ou entidade selada como desperta, e conferirValores aponta o valor errado
+  - [x] Definição de concluído: teste positivo e negativo, nada mudado no escritor anterior, textos de controle do piloto e do escritor anterior inalterados
+- **Testes obrigatórios:**
+  - [x] `tests/va/valores.test.js › VA-C02 nenhum valor cita morto como vivo, ausente como presente, objeto perdido como em mãos, criatura domada como ameaça ou entidade selada como desperta, e conferirValores aponta o valor errado`
+- **Riscos:**
+  - texto do bloco fora da faixa ou incoerente com o estado: validador, testes em massa e rastro
+- **Migração:** —
+- **Rollback:** reverter o commit; auto:false reproduz o comportamento anterior
+- **Evidências:**
+  - [x] teste: `tests/va/valores.test.js › VA-C02 nenhum valor cita morto como vivo, ausente como presente, objeto perdido como em mãos, criatura domada como ameaça ou entidade selada como desperta, e conferirValores aponta o valor errado` (2026-12-31)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - conferirValores: vazio, variável sobrando, fora da época, morto, ausente, criatura domada, entidade selada, objeto perdido; conferido no estado de antes de cada bloco; 0 problemas em 300 histórias
+- **programa:** VA
+- **refPrompt:** C02
+- **origem:** pedido
+- **onda:** 7
+- **legado:** []
+
+### [x] VA-C03 · O objeto das funções antigas ({X}) segue o objeto central da história
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `VA-C03`
+- **Tipo:** macrotarefa
+- **Fase:** VA-C
+- **Tarefa-mãe:** —
+- **Categoria:** Valores coerentes
+- **Prioridade:** P0
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 4
+- **Descrição:** Valores coerentes: O objeto das funções antigas ({X}) segue o objeto central da história. Aceite mínimo: com preenchimento automático, {X} em qualquer função é o objeto central, e o objetivo acompanha o estado dele.
+- **Dependências:** `VA-C01` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-VA-C`, `REQ-VA-CR-02`
+- **Arquivos afetados:** `engine/src/procedural/autopreenchimento.js`, `engine/src/procedural/planejador.js`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] com preenchimento automático, {X} em qualquer função é o objeto central, e o objetivo acompanha o estado dele
+  - [x] Definição de concluído: teste positivo e negativo, nada mudado no escritor anterior, textos de controle do piloto e do escritor anterior inalterados
+- **Testes obrigatórios:**
+  - [x] `tests/va/valores.test.js › VA-C03 com preenchimento automático, {X} em qualquer função é o objeto central, e o objetivo acompanha o estado dele`
+- **Riscos:**
+  - texto do bloco fora da faixa ou incoerente com o estado: validador, testes em massa e rastro
+- **Migração:** —
+- **Rollback:** reverter o commit; auto:false reproduz o comportamento anterior
+- **Evidências:**
+  - [x] teste: `tests/va/valores.test.js › VA-C03 com preenchimento automático, {X} em qualquer função é o objeto central, e o objetivo acompanha o estado dele` (2026-12-31)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - o objeto central gerado é o {X} antigo e também entidade de tipo objeto (dono: o antagonista); funções de entidade com X o vinculam; o objetivo segue com quem ele está
+- **programa:** VA
+- **refPrompt:** C03
+- **origem:** pedido
+- **onda:** 7
+- **legado:** []
+
+### [x] VA-C04 · Verificador de anacronismo pela época da ambientação
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `VA-C04`
+- **Tipo:** macrotarefa
+- **Fase:** VA-C
+- **Tarefa-mãe:** —
+- **Categoria:** Valores coerentes
+- **Prioridade:** P0
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 4
+- **Descrição:** Valores coerentes: Verificador de anacronismo pela época da ambientação. Aceite mínimo: numa história de fantasia nenhum bloco cita coisa de época moderna (celular, carro, televisão...), e o bloco recusado é trocado.
+- **Dependências:** `VA-B01` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-VA-C`, `REQ-VA-CR-02`
+- **Arquivos afetados:** `engine/src/procedural/autopreenchimento.js`, `engine/src/procedural/planejador.js`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] numa história de fantasia nenhum bloco cita coisa de época moderna (celular, carro, televisão...), e o bloco recusado é trocado
+  - [x] Definição de concluído: teste positivo e negativo, nada mudado no escritor anterior, textos de controle do piloto e do escritor anterior inalterados
+- **Testes obrigatórios:**
+  - [x] `tests/va/valores.test.js › VA-C04 numa história de fantasia nenhum bloco cita coisa de época moderna (celular, carro, televisão...), e o bloco recusado é trocado`
+- **Riscos:**
+  - texto do bloco fora da faixa ou incoerente com o estado: validador, testes em massa e rastro
+- **Migração:** —
+- **Rollback:** reverter o commit; auto:false reproduz o comportamento anterior
+- **Evidências:**
+  - [x] teste: `tests/va/valores.test.js › VA-C04 numa história de fantasia nenhum bloco cita coisa de época moderna (celular, carro, televisão...), e o bloco recusado é trocado` (2026-12-31)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - ANACRONISMOS_VA (medieval, atual) e recusa no laço de montagem: bloco com palavra fora da época é trocado; sem o léxico, 713 blocos recusados em 32 histórias, com o léxico 0
+- **programa:** VA
+- **refPrompt:** C04
+- **origem:** pedido
+- **onda:** 3
+- **legado:** []
+
+### [x] VA-C05 · Coerência do léxico: a palavra escolhida combina com a ambientação, o tom, o lugar e o estado
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `VA-C05`
+- **Tipo:** macrotarefa
+- **Fase:** VA-C
+- **Tarefa-mãe:** —
+- **Categoria:** Valores coerentes
+- **Prioridade:** P0
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 4
+- **Descrição:** Valores coerentes: Coerência do léxico: a palavra escolhida combina com a ambientação, o tom, o lugar e o estado. Aceite mínimo: em cada ambientação, as palavras léxicas dos blocos pertencem a ela (nenhuma tocha na ficção científica, nenhum celular na fantasia), o registro acompanha o tom e o adjetivo concorda com o substantivo.
+- **Dependências:** `VA-B06` (concluída), `VA-C04` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-VA-C`, `REQ-VA-CR-05`
+- **Arquivos afetados:** `engine/src/procedural/autopreenchimento.js`, `engine/src/procedural/planejador.js`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] em cada ambientação, as palavras léxicas dos blocos pertencem a ela (nenhuma tocha na ficção científica, nenhum celular na fantasia), o registro acompanha o tom e o adjetivo concorda com o substantivo
+  - [x] Definição de concluído: teste positivo e negativo, nada mudado no escritor anterior, textos de controle do piloto e do escritor anterior inalterados
+- **Testes obrigatórios:**
+  - [x] `tests/va/valores.test.js › VA-C05 em cada ambientação, as palavras léxicas dos blocos pertencem a ela (nenhuma tocha na ficção científica, nenhum celular na fantasia), o registro acompanha o tom e o adjetivo concorda com o substantivo`
+- **Riscos:**
+  - texto do bloco fora da faixa ou incoerente com o estado: validador, testes em massa e rastro
+- **Migração:** —
+- **Rollback:** reverter o commit; auto:false reproduz o comportamento anterior
+- **Evidências:**
+  - [x] teste: `tests/va/valores.test.js › VA-C05 em cada ambientação, as palavras léxicas dos blocos pertencem a ela (nenhuma tocha na ficção científica, nenhum celular na fantasia), o registro acompanha o tom e o adjetivo concorda com o substantivo` (2026-12-31)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - opcoesLexicas pela ambientação (substantivos) e pelo tom (adjetivos, advérbios, locuções); medirMassaVA confere que nenhuma palavra exclusiva de outra ambientação aparece: 0 em 300 histórias
+- **programa:** VA
+- **refPrompt:** C05
+- **origem:** pedido
+- **onda:** 5
+- **legado:** []
+
+
+## Fase VA-D
+
+**VA-D** — 2 de 2 tarefas concluídas.
+
+### [x] VA-D01 · Tudo pela semente: geração e escolha; sorteio só entre opções coerentes
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `VA-D01`
+- **Tipo:** macrotarefa
+- **Fase:** VA-D
+- **Tarefa-mãe:** —
+- **Categoria:** Determinismo e probabilidade
+- **Prioridade:** P0
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 3
+- **Descrição:** Determinismo e probabilidade: Tudo pela semente: geração e escolha; sorteio só entre opções coerentes. Aceite mínimo: a mesma semente dá a mesma ficha gerada e o mesmo texto, temperatura 0 escolhe sempre a opção mais provável, e todo sorteio acontece depois do filtro de coerência.
+- **Dependências:** `VA-B03` (concluída), `VA-C01` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-VA-D`, `REQ-VA-CR-03`
+- **Arquivos afetados:** `engine/src/procedural/autopreenchimento.js`, `engine/src/procedural/planejador.js`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] a mesma semente dá a mesma ficha gerada e o mesmo texto, temperatura 0 escolhe sempre a opção mais provável, e todo sorteio acontece depois do filtro de coerência
+  - [x] Definição de concluído: teste positivo e negativo, nada mudado no escritor anterior, textos de controle do piloto e do escritor anterior inalterados
+- **Testes obrigatórios:**
+  - [x] `tests/va/semente.test.js › VA-D01 a mesma semente dá a mesma ficha gerada e o mesmo texto, temperatura 0 escolhe sempre a opção mais provável, e todo sorteio acontece depois do filtro de coerência`
+- **Riscos:**
+  - texto do bloco fora da faixa ou incoerente com o estado: validador, testes em massa e rastro
+- **Migração:** —
+- **Rollback:** reverter o commit; auto:false reproduz o comportamento anterior
+- **Evidências:**
+  - [x] teste: `tests/va/semente.test.js › VA-D01 a mesma semente dá a mesma ficha gerada e o mesmo texto, temperatura 0 escolhe sempre a opção mais provável, e todo sorteio acontece depois do filtro de coerência` (2026-12-31)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - toda escolha usa rndDe(semente) ou hash(chave do bloco): a mesma semente dá a mesma ficha e o mesmo texto; temperatura 0 determinística; o sorteio dos valores e das palavras acontece sobre as opções já filtradas
+- **programa:** VA
+- **refPrompt:** D01
+- **origem:** pedido
+- **onda:** 7
+- **legado:** []
+
+### [x] VA-D02 · Variedade entre sementes
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `VA-D02`
+- **Tipo:** macrotarefa
+- **Fase:** VA-D
+- **Tarefa-mãe:** —
+- **Categoria:** Determinismo e probabilidade
+- **Prioridade:** P0
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 3
+- **Descrição:** Determinismo e probabilidade: Variedade entre sementes. Aceite mínimo: em 100 sementes com a ficha vazia, os elencos, os lugares e as entidades variam (pelo menos 90 elencos distintos).
+- **Dependências:** `VA-D01` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-VA-D`, `REQ-VA-CR-03`
+- **Arquivos afetados:** `engine/src/procedural/autopreenchimento.js`, `engine/src/procedural/planejador.js`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] em 100 sementes com a ficha vazia, os elencos, os lugares e as entidades variam (pelo menos 90 elencos distintos)
+  - [x] Definição de concluído: teste positivo e negativo, nada mudado no escritor anterior, textos de controle do piloto e do escritor anterior inalterados
+- **Testes obrigatórios:**
+  - [x] `tests/va/semente.test.js › VA-D02 em 100 sementes com a ficha vazia, os elencos, os lugares e as entidades variam (pelo menos 90 elencos distintos)`
+- **Riscos:**
+  - texto do bloco fora da faixa ou incoerente com o estado: validador, testes em massa e rastro
+- **Migração:** —
+- **Rollback:** reverter o commit; auto:false reproduz o comportamento anterior
+- **Evidências:**
+  - [x] teste: `tests/va/semente.test.js › VA-D02 em 100 sementes com a ficha vazia, os elencos, os lugares e as entidades variam (pelo menos 90 elencos distintos)` (2026-12-31)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - medirVariedadeVA: em 100 sementes de fantasia, 100 elencos, 100 rotas e 100 conjuntos de entidades distintos
+- **programa:** VA
+- **refPrompt:** D02
+- **origem:** pedido
+- **onda:** 8
+- **legado:** []
+
+
+## Fase VA-E
+
+**VA-E** — 2 de 2 tarefas concluídas.
+
+### [x] VA-E01 · escreverProcedural com ficha vazia ou parcial; opção para desligar; a ficha gerada volta ao usuário
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `VA-E01`
+- **Tipo:** macrotarefa
+- **Fase:** VA-E
+- **Tarefa-mãe:** —
+- **Categoria:** Integração na aplicação
+- **Prioridade:** P1
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 3
+- **Descrição:** Integração na aplicação: escreverProcedural com ficha vazia ou parcial; opção para desligar; a ficha gerada volta ao usuário. Aceite mínimo: escreverProcedural({}) escreve a história inteira, o que foi gerado volta em r.gerado, auto:false reproduz o comportamento anterior e entidades: [] desliga só as entidades.
+- **Dependências:** `VA-D01` (concluída), `VA-A02` (concluída), `VA-C02` (concluída), `VA-C03` (concluída), `VA-C04` (concluída), `VA-C05` (concluída), `VA-B07` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-VA-E`, `REQ-VA-CR-01`
+- **Arquivos afetados:** `engine/src/index-mn.js`, `site/index.template.html`, `tools/procedural`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] escreverProcedural({}) escreve a história inteira, o que foi gerado volta em r.gerado, auto:false reproduz o comportamento anterior e entidades: [] desliga só as entidades
+  - [x] Definição de concluído: teste positivo e negativo, nada mudado no escritor anterior, textos de controle do piloto e do escritor anterior inalterados
+- **Testes obrigatórios:**
+  - [x] `tests/va/integracao.test.js › VA-E01 escreverProcedural({}) escreve a história inteira, o que foi gerado volta em r.gerado, auto:false reproduz o comportamento anterior e entidades: [] desliga só as entidades`
+- **Riscos:**
+  - pode mexer no site: o teste do site precisa continuar idêntico
+- **Migração:** —
+- **Rollback:** reverter o commit; auto:false reproduz o comportamento anterior
+- **Evidências:**
+  - [x] teste: `tests/va/integracao.test.js › VA-E01 escreverProcedural({}) escreve a história inteira, o que foi gerado volta em r.gerado, auto:false reproduz o comportamento anterior e entidades: [] desliga só as entidades` (2026-12-31)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - escreverProcedural: opcoes.auto (false desliga, true preenche ficha parcial), opcoes.ambientacao, entidades: [] desliga só as entidades, lexico: false só para o A/B; r.gerado com a ficha, os campos e a procedência
+- **programa:** VA
+- **refPrompt:** E01
+- **origem:** pedido
+- **onda:** 8
+- **legado:** []
+
+### [x] VA-E02 · Site e linha de comando: deixar a aplicação preencher
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `VA-E02`
+- **Tipo:** macrotarefa
+- **Fase:** VA-E
+- **Tarefa-mãe:** —
+- **Categoria:** Integração na aplicação
+- **Prioridade:** P1
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 3
+- **Descrição:** Integração na aplicação: Site e linha de comando: deixar a aplicação preencher. Aceite mínimo: o site escreve com a ficha vazia e mostra a ficha gerada, a linha de comando aceita --auto e --ambientacao, e o teste do site continua idêntico.
+- **Dependências:** `VA-E01` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-VA-E`, `REQ-VA-CR-01`
+- **Arquivos afetados:** `engine/src/index-mn.js`, `site/index.template.html`, `tools/procedural`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] o site escreve com a ficha vazia e mostra a ficha gerada, a linha de comando aceita --auto e --ambientacao, e o teste do site continua idêntico
+  - [x] Definição de concluído: teste positivo e negativo, nada mudado no escritor anterior, textos de controle do piloto e do escritor anterior inalterados
+- **Testes obrigatórios:**
+  - [x] `tests/va/integracao.test.js › VA-E02 o site escreve com a ficha vazia e mostra a ficha gerada, a linha de comando aceita --auto e --ambientacao, e o teste do site continua idêntico`
+- **Riscos:**
+  - pode mexer no site: o teste do site precisa continuar idêntico
+- **Migração:** —
+- **Rollback:** reverter o commit; auto:false reproduz o comportamento anterior
+- **Evidências:**
+  - [x] teste: `tests/va/integracao.test.js › VA-E02 o site escreve com a ficha vazia e mostra a ficha gerada, a linha de comando aceita --auto e --ambientacao, e o teste do site continua idêntico` (2026-12-31)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - site: caixa “deixar a aplicação preencher” e escolha de ambientação no painel procedural, ficha gerada mostrada no resultado; tools/procedural/escrever.mjs --auto --ambientacao
+- **programa:** VA
+- **refPrompt:** E02
+- **origem:** pedido
+- **onda:** 9
+- **legado:** []
+
+
+## Fase VA-F
+
+**VA-F** — 4 de 4 tarefas concluídas.
+
+### [x] VA-F01 · Teste em massa com a ficha vazia nas quatro ambientações
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `VA-F01`
+- **Tipo:** macrotarefa
+- **Fase:** VA-F
+- **Tarefa-mãe:** —
+- **Categoria:** Verificação e entrega
+- **Prioridade:** P0
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 3
+- **Descrição:** Verificação e entrega: Teste em massa com a ficha vazia nas quatro ambientações. Aceite mínimo: em 300 histórias geradas do zero: nenhum erro, nenhuma variável crua, nenhum bloco fora da faixa, nenhuma violação de entidade, de valor, de anacronismo ou de léxico.
+- **Dependências:** `VA-E01` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-VA-F`, `REQ-VA-CR-02`
+- **Arquivos afetados:** `tests/va`, `docs`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] em 300 histórias geradas do zero: nenhum erro, nenhuma variável crua, nenhum bloco fora da faixa, nenhuma violação de entidade, de valor, de anacronismo ou de léxico
+  - [x] Definição de concluído: teste positivo e negativo, nada mudado no escritor anterior, textos de controle do piloto e do escritor anterior inalterados
+- **Testes obrigatórios:**
+  - [x] `tests/va/verificacao.test.js › VA-F01 em 300 histórias geradas do zero: nenhum erro, nenhuma variável crua, nenhum bloco fora da faixa, nenhuma violação de entidade, de valor, de anacronismo ou de léxico`
+- **Riscos:**
+  - texto do bloco fora da faixa ou incoerente com o estado: validador, testes em massa e rastro
+- **Migração:** —
+- **Rollback:** reverter o commit; auto:false reproduz o comportamento anterior
+- **Evidências:**
+  - [x] teste: `tests/va/verificacao.test.js › VA-F01 em 300 histórias geradas do zero: nenhum erro, nenhuma variável crua, nenhum bloco fora da faixa, nenhuma violação de entidade, de valor, de anacronismo ou de léxico` (2026-12-31)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - medirMassaVA: 300 histórias (75 por ambientação), 18.632 blocos, 0 erros, 0 variáveis cruas, 0 fora da faixa, 0 violações de entidade, de valor, de época e de léxico
+- **programa:** VA
+- **refPrompt:** F01
+- **origem:** pedido
+- **onda:** 9
+- **legado:** []
+
+### [x] VA-F02 · Determinismo e variedade medidos
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `VA-F02`
+- **Tipo:** macrotarefa
+- **Fase:** VA-F
+- **Tarefa-mãe:** —
+- **Categoria:** Verificação e entrega
+- **Prioridade:** P0
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 3
+- **Descrição:** Verificação e entrega: Determinismo e variedade medidos. Aceite mínimo: o relatório mostra que a mesma semente repete a história e que sementes diferentes mudam elenco, lugares e entidades.
+- **Dependências:** `VA-D02` (concluída), `VA-F01` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-VA-F`, `REQ-VA-CR-03`
+- **Arquivos afetados:** `tests/va`, `docs`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] o relatório mostra que a mesma semente repete a história e que sementes diferentes mudam elenco, lugares e entidades
+  - [x] Definição de concluído: teste positivo e negativo, nada mudado no escritor anterior, textos de controle do piloto e do escritor anterior inalterados
+- **Testes obrigatórios:**
+  - [x] `tests/va/verificacao.test.js › VA-F02 o relatório mostra que a mesma semente repete a história e que sementes diferentes mudam elenco, lugares e entidades`
+- **Riscos:**
+  - texto do bloco fora da faixa ou incoerente com o estado: validador, testes em massa e rastro
+- **Migração:** —
+- **Rollback:** reverter o commit; auto:false reproduz o comportamento anterior
+- **Evidências:**
+  - [x] teste: `tests/va/verificacao.test.js › VA-F02 o relatório mostra que a mesma semente repete a história e que sementes diferentes mudam elenco, lugares e entidades` (2026-12-31)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - COMPARACAO_VARIAVEIS.md: a mesma semente repete o texto (10 de 10) e 100 sementes dão 100 elencos distintos
+- **programa:** VA
+- **refPrompt:** F02
+- **origem:** pedido
+- **onda:** 10
+- **legado:** []
+
+### [x] VA-F03 · A/B e qualidade: automático contra ficha manual; auto:false igual ao anterior
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `VA-F03`
+- **Tipo:** macrotarefa
+- **Fase:** VA-F
+- **Tarefa-mãe:** —
+- **Categoria:** Verificação e entrega
+- **Prioridade:** P0
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 3
+- **Descrição:** Verificação e entrega: A/B e qualidade: automático contra ficha manual; auto:false igual ao anterior. Aceite mínimo: o relatório compara as réguas da ficha gerada e da ficha manual nas mesmas sementes, e com auto:false os hashes são os da versão anterior.
+- **Dependências:** `VA-F01` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-VA-F`, `REQ-VA-CR-04`
+- **Arquivos afetados:** `tests/va`, `docs`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] o relatório compara as réguas da ficha gerada e da ficha manual nas mesmas sementes, e com auto:false os hashes são os da versão anterior
+  - [x] Definição de concluído: teste positivo e negativo, nada mudado no escritor anterior, textos de controle do piloto e do escritor anterior inalterados
+- **Testes obrigatórios:**
+  - [x] `tests/va/verificacao.test.js › VA-F03 o relatório compara as réguas da ficha gerada e da ficha manual nas mesmas sementes, e com auto:false os hashes são os da versão anterior`
+- **Riscos:**
+  - texto do bloco fora da faixa ou incoerente com o estado: validador, testes em massa e rastro
+- **Migração:** —
+- **Rollback:** reverter o commit; auto:false reproduz o comportamento anterior
+- **Evidências:**
+  - [x] teste: `tests/va/verificacao.test.js › VA-F03 o relatório compara as réguas da ficha gerada e da ficha manual nas mesmas sementes, e com auto:false os hashes são os da versão anterior` (2026-12-31)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - A/B nas mesmas sementes: léxico reduz repetição de quadrigramas 0,0486 → 0,0274 e recusas por época 713 → 0, e sobe a nota das réguas na mesma ficha; auto:false e fichas completas: 36 de 36 hashes iguais aos da v5.101 (fontes/va-ab-antes.json)
+- **programa:** VA
+- **refPrompt:** F03
+- **origem:** pedido
+- **onda:** 10
+- **legado:** []
+
+### [x] VA-F04 · Manual, relatório final e pilotos inalterados
+
+- [x] **Concluída** — estado: `concluida`
+- **ID:** `VA-F04`
+- **Tipo:** macrotarefa
+- **Fase:** VA-F
+- **Tarefa-mãe:** —
+- **Categoria:** Verificação e entrega
+- **Prioridade:** P0
+- **Classificação na auditoria:** —
+- **Complexidade estimada:** 3
+- **Descrição:** Verificação e entrega: Manual, relatório final e pilotos inalterados. Aceite mínimo: manual e relatório final saem dos dados, os pilotos e o escritor anterior continuam com os mesmos hashes, e as 22 tarefas estão concluídas.
+- **Dependências:** `VA-F02` (concluída), `VA-F03` (concluída), `VA-E02` (concluída)
+- **Subtarefas:** —
+- **Requisitos:** `REQ-VA-F`
+- **Arquivos afetados:** `tests/va`, `docs`
+- **Invariantes:** —
+- **Critérios de aceitação:**
+  - [x] manual e relatório final saem dos dados, os pilotos e o escritor anterior continuam com os mesmos hashes, e as 22 tarefas estão concluídas
+  - [x] Definição de concluído: teste positivo e negativo, nada mudado no escritor anterior, textos de controle do piloto e do escritor anterior inalterados
+- **Testes obrigatórios:**
+  - [x] `tests/va/verificacao.test.js › VA-F04 manual e relatório final saem dos dados, os pilotos e o escritor anterior continuam com os mesmos hashes, e as 22 tarefas estão concluídas`
+- **Riscos:**
+  - texto do bloco fora da faixa ou incoerente com o estado: validador, testes em massa e rastro
+- **Migração:** —
+- **Rollback:** reverter o commit; auto:false reproduz o comportamento anterior
+- **Evidências:**
+  - [x] teste: `tests/va/verificacao.test.js › VA-F04 manual e relatório final saem dos dados, os pilotos e o escritor anterior continuam com os mesmos hashes, e as 22 tarefas estão concluídas` (2026-12-31)
+- **Notas (correções, alterações, reaberturas, auditoria):**
+  - MANUAL_VARIAVEIS.md e RELATORIO_FINAL_VA.md gerados pelos dados; pilotos jujutsu 7e9a7f316c27 e ilhas-de-sal 6e65cb8ef11e e escritor anterior 3a3849aaf92b inalterados
+- **programa:** VA
+- **refPrompt:** F04
+- **origem:** pedido
+- **onda:** 11
+- **legado:** []
+
+
+# Requisitos (345)
 
 Um requisito está satisfeito quando todas as tarefas que o cobrem estão concluídas.
 
@@ -41303,6 +42131,28 @@ Um requisito está satisfeito quando todas as tarefas que o cobrem estão conclu
   - tarefas: `EN-B03` ✓, `EN-B04` ✓, `EN-E02` ✓, `EN-E03` ✓, `EN-G01` ✓
 - [x] **REQ-EN-CR-04** (pedido do dono 2026-12-30 · critérios) Verificar, analisar e ajustar, vendo todas as possibilidades — obrigatório
   - tarefas: `EN-A01` ✓, `EN-C01` ✓, `EN-C03` ✓, `EN-E01` ✓, `EN-G03` ✓
+- [x] **REQ-VA-A** (pedido do dono 2026-12-30 · A) Análise e procedência (P0) — obrigatório
+  - tarefas: `VA-A01` ✓, `VA-A02` ✓
+- [x] **REQ-VA-B** (pedido do dono 2026-12-30 · B) Ambientação e geração automática (P0) — obrigatório
+  - tarefas: `VA-B01` ✓, `VA-B02` ✓, `VA-B03` ✓, `VA-B04` ✓, `VA-B05` ✓, `VA-B06` ✓, `VA-B07` ✓
+- [x] **REQ-VA-C** (pedido do dono 2026-12-30 · C) Valores coerentes (P0) — obrigatório
+  - tarefas: `VA-C01` ✓, `VA-C02` ✓, `VA-C03` ✓, `VA-C04` ✓, `VA-C05` ✓
+- [x] **REQ-VA-D** (pedido do dono 2026-12-30 · D) Determinismo e probabilidade (P0) — obrigatório
+  - tarefas: `VA-D01` ✓, `VA-D02` ✓
+- [x] **REQ-VA-E** (pedido do dono 2026-12-30 · E) Integração na aplicação (P1) — obrigatório
+  - tarefas: `VA-E01` ✓, `VA-E02` ✓
+- [x] **REQ-VA-F** (pedido do dono 2026-12-30 · F) Verificação e entrega (P0) — obrigatório
+  - tarefas: `VA-F01` ✓, `VA-F02` ✓, `VA-F03` ✓, `VA-F04` ✓
+- [x] **REQ-VA-CR-01** (pedido do dono 2026-12-30 · critérios) Variáveis preenchidas pela própria aplicação, sem precisar do usuário — obrigatório
+  - tarefas: `VA-B01` ✓, `VA-B02` ✓, `VA-B03` ✓, `VA-B04` ✓, `VA-E01` ✓, `VA-E02` ✓
+- [x] **REQ-VA-CR-02** (pedido do dono 2026-12-30 · critérios) Preenchimento coerente: só o que faz sentido no estado da história — obrigatório
+  - tarefas: `VA-C01` ✓, `VA-C02` ✓, `VA-C03` ✓, `VA-C04` ✓, `VA-F01` ✓
+- [x] **REQ-VA-CR-03** (pedido do dono 2026-12-30 · critérios) Determinístico, com probabilidade dentro da coerência — obrigatório
+  - tarefas: `VA-D01` ✓, `VA-D02` ✓, `VA-F02` ✓
+- [x] **REQ-VA-CR-04** (pedido do dono 2026-12-30 · critérios) Verificar e ajustar o que existe — obrigatório
+  - tarefas: `VA-A01` ✓, `VA-A02` ✓, `VA-F03` ✓
+- [x] **REQ-VA-CR-05** (pedido do dono 2026-12-30 · critérios) Blocos versáteis para qualquer história, com adjetivos, advérbios, substantivos e locuções pelo contexto — obrigatório
+  - tarefas: `VA-B05` ✓, `VA-B06` ✓, `VA-B07` ✓, `VA-C05` ✓
 
 # Invariantes do sistema
 
@@ -44370,6 +45220,50 @@ Um requisito está satisfeito quando todas as tarefas que o cobrem estão conclu
   - COMPARACAO_ENTIDADES.md (réguas com e sem entidades); sem entidades o texto é o da v5.100.0
 - [x] `EN-G04` Manual, relatório final e pilotos inalterados
   - manual e relatório pelos dados; pilotos com os mesmos hashes; 25 de 25 tarefas
+- [x] `VA-A01` Análise: cada variável dos blocos, quem a preenche hoje (usuário, cânone, aplicação), como escolhe e que coerência confere
+  - docs/desenvolvimento/ANALISE_VARIAVEIS.md (tools/procedural/relatorios-va.mjs) contra fontes/va-ponto-de-partida.json (v5.101): ficha vazia recusada, entidades só declaradas, aposta, motivo e perigo fixos por tom, objeto padrão amuleto, 19 palavras de época em 1.539 textos; cada lacuna ligada a uma tarefa
+- [x] `VA-A02` Procedência de cada variável no rastro (ficha, cânone, gerado, estado)
+  - planejador.js procedenciaDe: cada bloco traz procedencia por letra (ficha, cânone, gerado) e por valor (estado, cânone, ficha, padrão)
+- [x] `VA-B01` Ambientações: fantasia, moderno, sobrenatural e ficção científica, com época, nomes, lugares e coisas de cada uma
+  - procedural/ambientacoes.js: fantasia (medieval), moderno e sobrenatural (atual), ficção científica (futurista); nomes por sílabas ou listas próprias, lugares por papel, coisas por tipo de entidade; ambientacaoDe pela ficha ou pelo tom
+- [x] `VA-B02` Nomes procedurais determinísticos por ambientação, com gênero e sem repetir
+  - autopreenchimento.js nomePessoa/nomeLugar com gerarNome (criatividade.js) pela semente; recusa palavra comum e sílaba ou consoante repetida (lista fixa, sem depender de dicionário carregado)
+- [x] `VA-B03` Elenco, lugares e objeto central automáticos quando a ficha não traz
+  - gerarFichaAutomatica: elenco de quatro papéis, rota de 3 a 4 lugares pelos papéis (ROTAS), objeto central da ambientação; só age sem elenco, com ambientação pedida ou com auto: true; ficha completa volta igual
+- [x] `VA-B04` Entidades automáticas coerentes com a ambientação e com os lugares
+  - gerarEntidades: criatura no lugar selvagem, entidade no sagrado, técnica só com poder e com dono, grupo com líder aliado, evento onde se vive, veículo, título, organização; objeto central também vira entidade
+- [x] `VA-B05` Léxico contextual: substantivos, adjetivos, advérbios e locuções verbais por ambientação, tom e registro
+  - procedural/lexico-contextual.js LEXICO: substantivos por ambientação (20 categorias), adjetivos com masculino e feminino, advérbios e locuções verbais pelos seis tons; forma padrão = a palavra antiga
+- [x] `VA-B06` Variáveis léxicas na linguagem dos blocos ({~categoria}), com artigo, contração e concordância, escolhidas pela semente e com a contagem exata
+  - resolverLexico: {~cat}, .o .um .num .no .do .ao .pelo .para, {~cat/A} concordando com a letra, {~@:m|f}; chamado em preencherMovimento (mesma palavra na contagem e na montagem); validarMovimento recusa categoria e forma desconhecidas
+- [x] `VA-B07` Blocos versáteis: palavras de época e de lugar dos movimentos genéricos passam a ser variáveis léxicas; auditoria de versatilidade
+  - movimentos e núcleos com palavras de época passaram a variáveis léxicas (cheiro de pão e cavalo, relógio, café da esquina, fotografia, vidro da janela, caderno, mensagem, garrafa, calçada); movimentos-lexicos.js com detalhes e pontes léxicos (só com contexto léxico); auditoria de versatilidade: 0 nomes de franquia em 2.604 textos
+- [x] `VA-C01` Valores derivados do estado da história: objetivo, aposta, perigo, segredo, motivo e decisão
+  - valoresCoerentes: variantes de aposta, motivo e perigo por tom e pelo estado (objeto com alguém, perdido ou quebrado; criatura hostil por perto; organização ativa; entidade manifesta; pacto), escolhidas pela semente depois do filtro
+- [x] `VA-C02` Regras de coerência dos valores e verificador
+  - conferirValores: vazio, variável sobrando, fora da época, morto, ausente, criatura domada, entidade selada, objeto perdido; conferido no estado de antes de cada bloco; 0 problemas em 300 histórias
+- [x] `VA-C03` O objeto das funções antigas ({X}) segue o objeto central da história
+  - o objeto central gerado é o {X} antigo e também entidade de tipo objeto (dono: o antagonista); funções de entidade com X o vinculam; o objetivo segue com quem ele está
+- [x] `VA-C04` Verificador de anacronismo pela época da ambientação
+  - ANACRONISMOS_VA (medieval, atual) e recusa no laço de montagem: bloco com palavra fora da época é trocado; sem o léxico, 713 blocos recusados em 32 histórias, com o léxico 0
+- [x] `VA-C05` Coerência do léxico: a palavra escolhida combina com a ambientação, o tom, o lugar e o estado
+  - opcoesLexicas pela ambientação (substantivos) e pelo tom (adjetivos, advérbios, locuções); medirMassaVA confere que nenhuma palavra exclusiva de outra ambientação aparece: 0 em 300 histórias
+- [x] `VA-D01` Tudo pela semente: geração e escolha; sorteio só entre opções coerentes
+  - toda escolha usa rndDe(semente) ou hash(chave do bloco): a mesma semente dá a mesma ficha e o mesmo texto; temperatura 0 determinística; o sorteio dos valores e das palavras acontece sobre as opções já filtradas
+- [x] `VA-D02` Variedade entre sementes
+  - medirVariedadeVA: em 100 sementes de fantasia, 100 elencos, 100 rotas e 100 conjuntos de entidades distintos
+- [x] `VA-E01` escreverProcedural com ficha vazia ou parcial; opção para desligar; a ficha gerada volta ao usuário
+  - escreverProcedural: opcoes.auto (false desliga, true preenche ficha parcial), opcoes.ambientacao, entidades: [] desliga só as entidades, lexico: false só para o A/B; r.gerado com a ficha, os campos e a procedência
+- [x] `VA-E02` Site e linha de comando: deixar a aplicação preencher
+  - site: caixa “deixar a aplicação preencher” e escolha de ambientação no painel procedural, ficha gerada mostrada no resultado; tools/procedural/escrever.mjs --auto --ambientacao
+- [x] `VA-F01` Teste em massa com a ficha vazia nas quatro ambientações
+  - medirMassaVA: 300 histórias (75 por ambientação), 18.632 blocos, 0 erros, 0 variáveis cruas, 0 fora da faixa, 0 violações de entidade, de valor, de época e de léxico
+- [x] `VA-F02` Determinismo e variedade medidos
+  - COMPARACAO_VARIAVEIS.md: a mesma semente repete o texto (10 de 10) e 100 sementes dão 100 elencos distintos
+- [x] `VA-F03` A/B e qualidade: automático contra ficha manual; auto:false igual ao anterior
+  - A/B nas mesmas sementes: léxico reduz repetição de quadrigramas 0,0486 → 0,0274 e recusas por época 713 → 0, e sobe a nota das réguas na mesma ficha; auto:false e fichas completas: 36 de 36 hashes iguais aos da v5.101 (fontes/va-ab-antes.json)
+- [x] `VA-F04` Manual, relatório final e pilotos inalterados
+  - MANUAL_VARIAVEIS.md e RELATORIO_FINAL_VA.md gerados pelos dados; pilotos jujutsu 7e9a7f316c27 e ilhas-de-sal 6e65cb8ef11e e escritor anterior 3a3849aaf92b inalterados
 
 ## Conclusões com evidência, por data
 
@@ -45744,6 +46638,31 @@ Um requisito está satisfeito quando todas as tarefas que o cobrem estão conclu
 - [x] `UC-F02` — teste: `tests/uc/verificacao.test.js › UC-F02 Naruto e Jujutsu Kaisen escrevem pelo cânone sem erro e sem violação de presença`
 - [x] `UC-F03` — teste: `tests/uc/verificacao.test.js › UC-F03 o relatório compara as réguas com e sem universo nas mesmas sementes e mostra a diferença; sem universo o texto só muda nas contrações`
 - [x] `UC-F04` — teste: `tests/uc/verificacao.test.js › UC-F04 manual e relatório final saem dos dados, os pilotos e o escritor anterior continuam com os mesmos hashes, e as 23 tarefas estão concluídas`
+
+### 2026-12-31
+
+- [x] `VA-A01` — teste: `tests/va/analise.test.js › VA-A01 o documento lista todas as variáveis (pessoas, lugares, entidades e valores) com a fonte e a regra de cada uma no ponto de partida (ficha vazia recusada, entidades só declaradas, valores fixos por tom, objeto padrão fixo) e liga cada lacuna a uma tarefa`
+- [x] `VA-A02` — teste: `tests/va/analise.test.js › VA-A02 cada bloco registra de onde veio cada pessoa, lugar, entidade e valor que usou, e nenhuma variável fica sem procedência`
+- [x] `VA-B01` — teste: `tests/va/geracao.test.js › VA-B01 cada ambientação tem época, gerador de nomes por gênero, tipos de lugar e listas de objetos, veículos, criaturas, espécies, grupos, organizações, entidades, técnicas, eventos, títulos e recursos escritas com palavras próprias, e a ambientação sai da ficha ou do tom`
+- [x] `VA-B02` — teste: `tests/va/geracao.test.js › VA-B02 a mesma semente dá os mesmos nomes, sementes diferentes dão nomes diferentes, o gênero do nome bate com o pedido e nenhum nome se repete na mesma história`
+- [x] `VA-B03` — teste: `tests/va/geracao.test.js › VA-B03 com a ficha vazia sai protagonista, antagonista, aliado e mentor, três a quatro lugares com papel (habitado, selvagem, sagrado, passagem) e um objeto central com dono ou lugar; o que a ficha traz é mantido`
+- [x] `VA-B04` — teste: `tests/va/geracao.test.js › VA-B04 as entidades geradas têm tipo permitido pela ambientação, criatura em lugar selvagem, entidade em lugar sagrado, grupo com líder do elenco, técnica com dono, e passam pelo registro sem erro`
+- [x] `VA-B05` — teste: `tests/va/geracao.test.js › VA-B05 cada categoria do léxico tem formas para as quatro ambientações e os seis tons, com gênero e número nos substantivos e nos adjetivos, escritas com palavras próprias, e o léxico não cita nenhuma obra`
+- [x] `VA-B06` — teste: `tests/va/geracao.test.js › VA-B06 os movimentos aceitam {~categoria} com as formas de artigo e contração, a palavra escolhida é a mesma na contagem e na montagem, e o validador recusa categoria desconhecida`
+- [x] `VA-B07` — teste: `tests/va/geracao.test.js › VA-B07 nenhum movimento genérico cita nome de obra, personagem ou lugar de franquia, e as palavras que dependem da época saem do léxico, de modo que o mesmo bloco serve à fantasia, ao moderno, ao sobrenatural e à ficção científica`
+- [x] `VA-C01` — teste: `tests/va/valores.test.js › VA-C01 cada valor tem várias formas escolhidas pela semente entre as que o estado permite (objeto com quem está, perdido ou quebrado; criatura hostil por perto; organização caçando; pacto aberto)`
+- [x] `VA-C02` — teste: `tests/va/valores.test.js › VA-C02 nenhum valor cita morto como vivo, ausente como presente, objeto perdido como em mãos, criatura domada como ameaça ou entidade selada como desperta, e conferirValores aponta o valor errado`
+- [x] `VA-C03` — teste: `tests/va/valores.test.js › VA-C03 com preenchimento automático, {X} em qualquer função é o objeto central, e o objetivo acompanha o estado dele`
+- [x] `VA-C04` — teste: `tests/va/valores.test.js › VA-C04 numa história de fantasia nenhum bloco cita coisa de época moderna (celular, carro, televisão...), e o bloco recusado é trocado`
+- [x] `VA-C05` — teste: `tests/va/valores.test.js › VA-C05 em cada ambientação, as palavras léxicas dos blocos pertencem a ela (nenhuma tocha na ficção científica, nenhum celular na fantasia), o registro acompanha o tom e o adjetivo concorda com o substantivo`
+- [x] `VA-D01` — teste: `tests/va/semente.test.js › VA-D01 a mesma semente dá a mesma ficha gerada e o mesmo texto, temperatura 0 escolhe sempre a opção mais provável, e todo sorteio acontece depois do filtro de coerência`
+- [x] `VA-D02` — teste: `tests/va/semente.test.js › VA-D02 em 100 sementes com a ficha vazia, os elencos, os lugares e as entidades variam (pelo menos 90 elencos distintos)`
+- [x] `VA-E01` — teste: `tests/va/integracao.test.js › VA-E01 escreverProcedural({}) escreve a história inteira, o que foi gerado volta em r.gerado, auto:false reproduz o comportamento anterior e entidades: [] desliga só as entidades`
+- [x] `VA-E02` — teste: `tests/va/integracao.test.js › VA-E02 o site escreve com a ficha vazia e mostra a ficha gerada, a linha de comando aceita --auto e --ambientacao, e o teste do site continua idêntico`
+- [x] `VA-F01` — teste: `tests/va/verificacao.test.js › VA-F01 em 300 histórias geradas do zero: nenhum erro, nenhuma variável crua, nenhum bloco fora da faixa, nenhuma violação de entidade, de valor, de anacronismo ou de léxico`
+- [x] `VA-F02` — teste: `tests/va/verificacao.test.js › VA-F02 o relatório mostra que a mesma semente repete a história e que sementes diferentes mudam elenco, lugares e entidades`
+- [x] `VA-F03` — teste: `tests/va/verificacao.test.js › VA-F03 o relatório compara as réguas da ficha gerada e da ficha manual nas mesmas sementes, e com auto:false os hashes são os da versão anterior`
+- [x] `VA-F04` — teste: `tests/va/verificacao.test.js › VA-F04 manual e relatório final saem dos dados, os pilotos e o escritor anterior continuam com os mesmos hashes, e as 22 tarefas estão concluídas`
 
 ## Reavaliações do grafo (texto integral de PROGRESSO.md)
 

@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Motor narrativo — funções do narrador
 // @namespace    motor-narrativo
-// @version      5.101.0
+// @version      5.102.0
 // @description  Marca, frase a frase, as 8 funções do narrador (representar, expor, enunciar, descrever, interiorizar, estruturar, focalizar, avaliar) e mostra onde o foco muda, se mantém ou alterna.
 // @match        https://archiveofourown.org/*
 // @match        https://www.spiritfanfics.com/*
@@ -1033,7 +1033,7 @@ pousar|pardal libélula corvo vespa
     "focalizar",
     "avaliar"
   ]);
-  var VERSAO = "5.101.0";
+  var VERSAO = "5.102.0";
   var LIMIAR_PADRAO = 0.35;
   function funcaoVazia() {
     return { score: 0, ativo: false, pistas: [] };
@@ -4127,11 +4127,11 @@ pousar|pardal libélula corvo vespa
     const rel2 = relacoesDe(lema);
     if (!rel2) return [];
     const out = [];
-    const S = rel2.S || [], E2 = rel2.E || [];
-    const ambos = S.filter((x) => E2.includes(x));
+    const S2 = rel2.S || [], E2 = rel2.E || [];
+    const ambos = S2.filter((x) => E2.includes(x));
     const mist = [];
-    for (let k = 0; k < Math.max(S.length, E2.length); k++) {
-      if (S[k]) mist.push(S[k]);
+    for (let k = 0; k < Math.max(S2.length, E2.length); k++) {
+      if (S2[k]) mist.push(S2[k]);
       if (E2[k]) mist.push(E2[k]);
     }
     for (const x of [...ambos, ...mist]) {
@@ -6091,8 +6091,8 @@ N11.extincao 0.5: sumir desaparecer
         const a = analisarPalavra(low);
         if (a && a.sentido) add2("s:" + a.sentido, 0.6);
         if (a && /verbo/.test(a.classe || "") && relacoesCarregadas()) {
-          const S = relacoesDe(a.lema)?.S;
-          if (S && S[0]) add2("r:" + radical(S[0]), 0.4);
+          const S2 = relacoesDe(a.lema)?.S;
+          if (S2 && S2[0]) add2("r:" + radical(S2[0]), 0.4);
         }
       }
     });
@@ -8716,9 +8716,9 @@ N11.extincao 0.5: sumir desaparecer
     return (art ? art + " " : "") + x.w;
   }
   var sub = (lista5, nomes) => {
-    const S = new Set(nomes.split(";").map((x) => x.trim()));
-    const r = VOCAB[lista5].filter((x) => S.has(x.w));
-    if (r.length !== S.size) throw new Error("subconjunto com palavra fora da lista: " + [...S].filter((w) => !r.some((x) => x.w === w)).join(", "));
+    const S2 = new Set(nomes.split(";").map((x) => x.trim()));
+    const r = VOCAB[lista5].filter((x) => S2.has(x.w));
+    if (r.length !== S2.size) throw new Error("subconjunto com palavra fora da lista: " + [...S2].filter((w) => !r.some((x) => x.w === w)).join(", "));
     return r;
   };
   Object.assign(VOCAB, {
@@ -9058,23 +9058,23 @@ N11.extincao 0.5: sumir desaparecer
       crenca[id] = Math.max(0, Math.min(10, crenca[id] + d2));
       return crenca[id];
     }
-    function escolhaPelaCrenca(id, S) {
+    function escolhaPelaCrenca(id, S2) {
       const p = perfil(id);
       if (!p) return null;
       const f3 = crenca[id];
-      if (f3 >= 6) return esc([`${S} recusou a ajuda antes mesmo de pensar: ${p.mentira}, e ele vivia por isso.`, `Era mais fácil fazer sozinho. Sempre tinha sido — ${p.mentira}.`, `${S} quase pediu ajuda; a velha certeza de que ${p.mentira} falou mais alto.`], "crencaF");
-      if (f3 >= 3) return esc([`${S} hesitou antes de aceitar a ajuda; a velha certeza de que ${p.mentira} já não soava tão firme.`, `Pela primeira vez, ${S} considerou que talvez estivesse errado sobre isso de que ${p.mentira}.`], "crencaM");
-      return esc([`${S} aceitou a ajuda sem pensar duas vezes, e só depois percebeu o quanto isso era novo.`, `Já não lembrava direito por que tinha achado, um dia, que ${p.mentira}.`], "crencaB");
+      if (f3 >= 6) return esc([`${S2} recusou a ajuda antes mesmo de pensar: ${p.mentira}, e ele vivia por isso.`, `Era mais fácil fazer sozinho. Sempre tinha sido — ${p.mentira}.`, `${S2} quase pediu ajuda; a velha certeza de que ${p.mentira} falou mais alto.`], "crencaF");
+      if (f3 >= 3) return esc([`${S2} hesitou antes de aceitar a ajuda; a velha certeza de que ${p.mentira} já não soava tão firme.`, `Pela primeira vez, ${S2} considerou que talvez estivesse errado sobre isso de que ${p.mentira}.`], "crencaM");
+      return esc([`${S2} aceitou a ajuda sem pensar duas vezes, e só depois percebeu o quanto isso era novo.`, `Já não lembrava direito por que tinha achado, um dia, que ${p.mentira}.`], "crencaB");
     }
-    function revelacao(id, S) {
+    function revelacao(id, S2) {
       const p = perfil(id);
       if (!p) return null;
-      return `${S} entendeu, de repente e sem drama, que estava errado havia muito tempo: não era verdade que ${p.mentira}. ${p.ferida.charAt(0).toUpperCase() + p.ferida.slice(1)}, mas aquilo tinha ficado na outra vida.`;
+      return `${S2} entendeu, de repente e sem drama, que estava errado havia muito tempo: não era verdade que ${p.mentira}. ${p.ferida.charAt(0).toUpperCase() + p.ferida.slice(1)}, mas aquilo tinha ficado na outra vida.`;
     }
-    function lerFerida(o, S, nomeO) {
+    function lerFerida(o, S2, nomeO) {
       const p = perfil(o);
       if (!p) return null;
-      return esc([`${S} desconfiou que ${nomeO} acreditava, lá no fundo, que ${p.mentira}.`, `Havia alguma coisa em ${nomeO} que ${S} começava a entender: ${p.ferida}.`], "lerF");
+      return esc([`${S2} desconfiou que ${nomeO} acreditava, lá no fundo, que ${p.mentira}.`, `Havia alguma coisa em ${nomeO} que ${S2} começava a entender: ${p.ferida}.`], "lerF");
     }
     const resumo = () => ({ perfis: Object.fromEntries(Object.entries(perfis).map(([k, p]) => [k, { desejos: p.desejos, ser: Object.values(p.ser), padroes: p.padroes, ferida: p.ferida, mentira: p.mentira, necessidade: p.necessidade, arco: p.arco, crencaFinal: crenca[k] }])) });
     return exporEstado({ registrarPerfil, perfil, cadeia, serDe, pesoDe, dilema, crencaMuda, crenca: (id) => crenca[id], escolhaPelaCrenca, revelacao, lerFerida, resumo }, { crenca, extras }, {});
@@ -9334,8 +9334,8 @@ N11.extincao 0.5: sumir desaparecer
     C(36, "perder quem se ama", "{pessoa} vê {parente} partir sem poder fazer nada", "interno")
   ];
   var partes = (nomes) => {
-    const S = new Set(nomes.split(";").map((x) => x.trim()));
-    return VOCAB.parte.filter((x) => S.has(x.w));
+    const S2 = new Set(nomes.split(";").map((x) => x.trim()));
+    return VOCAB.parte.filter((x) => S2.has(x.w));
   };
   var LISTAS_EMO = { ...VOCAB, pTremor: partes("mãos; dedos; joelhos; pernas; voz; lábios; queixo; ombros; pálpebras"), pCalor: partes("rosto; testa; pescoço; nuca; peito"), pAperto: partes("peito; garganta; estômago; coração; ventre; punhos; maxilar"), pPeso: partes("ombros; costas; pernas; pálpebras; peito"), pVivo: partes("coração; peito; respiração; olhos; mãos"), pFrio: partes("mãos; dedos; nuca; estômago; costas; pernas") };
   var E = (fam, gens) => gens.map(([gen, l], k) => ({ id: `${fam}.${k}`, gen, listas: { parte: l }, meta: { familia: fam } }));
@@ -13195,6 +13195,46 @@ estudar de perto||peq fixo
   var FAMILIAS_TODAS = Object.freeze({ ...FAMILIAS_PROCEDURAIS, ...FAMILIAS_ENTIDADES });
   var POR_ID = Object.freeze(Object.fromEntries(CATALOGO_TOTAL.map((x) => [x.id, x])));
 
+  // engine/src/procedural/lexico-contextual.js
+  var S = (s, g = "m", p = false) => ({ s, g, p });
+  var J = (m, f3) => ({ m, f: f3 || m });
+  var LEXICO = Object.freeze({
+    /* substantivos por ambientação */
+    marcadorTempo: { classe: "sub", padrao: [S("relógio")], fantasia: [S("relógio de sol"), S("sino da torre"), S("relógio da torre")], moderno: [S("relógio"), S("relógio da parede"), S("celular")], sobrenatural: [S("relógio da parede"), S("relógio de corda"), S("pêndulo")], ficcaoCientifica: [S("cronômetro do painel"), S("contador da estação"), S("relógio de bordo")] },
+    relogioParede: { classe: "sub", padrao: [S("relógio da parede")], fantasia: [S("relógio da torre"), S("ampulheta da sala", "f")], moderno: [S("relógio da parede"), S("relógio da cozinha")], sobrenatural: [S("relógio de pêndulo"), S("relógio da parede")], ficcaoCientifica: [S("relógio de bordo"), S("cronômetro do painel")] },
+    tempoCorrendo: { classe: "sub", padrao: [S("relógio")], fantasia: [S("tempo"), S("dia")], moderno: [S("relógio"), S("tempo")], sobrenatural: [S("relógio"), S("tempo")], ficcaoCientifica: [S("contador"), S("tempo")] },
+    imagemAntiga: { classe: "sub", padrao: [S("fotografia antiga", "f")], fantasia: [S("retrato antigo"), S("pintura antiga", "f")], moderno: [S("fotografia antiga", "f"), S("foto antiga", "f")], sobrenatural: [S("fotografia amarelada", "f"), S("retrato antigo")], ficcaoCientifica: [S("holograma antigo"), S("imagem de arquivo", "f")] },
+    fonteDeLuz: { classe: "sub", padrao: [S("vela", "f")], fantasia: [S("vela", "f"), S("tocha", "f"), S("lamparina", "f")], moderno: [S("abajur"), S("lâmpada", "f"), S("luz do corredor", "f")], sobrenatural: [S("vela", "f"), S("lanterna", "f"), S("lâmpada que piscava", "f")], ficcaoCientifica: [S("luz de emergência", "f"), S("painel aceso"), S("feixe azul")] },
+    imagem: { classe: "sub", padrao: [S("fotografia", "f")], fantasia: [S("retrato pintado"), S("desenho a carvão"), S("miniatura")], moderno: [S("fotografia", "f"), S("foto", "f"), S("foto no celular", "f")], sobrenatural: [S("fotografia amarelada", "f"), S("retrato da família"), S("foto rasgada", "f")], ficcaoCientifica: [S("holograma"), S("imagem de arquivo", "f"), S("registro visual")] },
+    janela: { classe: "sub", padrao: [S("vidro")], fantasia: [S("postigo"), S("vitral"), S("batente de madeira")], moderno: [S("vidro"), S("vidraça", "f")], sobrenatural: [S("vidro embaçado"), S("vidraça", "f"), S("vidro rachado")], ficcaoCientifica: [S("visor"), S("vidro")] },
+    mensagem: { classe: "sub", padrao: [S("mensagem", "f")], fantasia: [S("carta", "f"), S("bilhete"), S("pergaminho")], moderno: [S("mensagem", "f"), S("mensagem no celular", "f"), S("bilhete")], sobrenatural: [S("bilhete"), S("carta", "f"), S("mensagem", "f")], ficcaoCientifica: [S("transmissão", "f"), S("mensagem cifrada", "f"), S("sinal")] },
+    montaria: { classe: "sub", padrao: [S("cavalo cansado")], fantasia: [S("cavalo cansado"), S("mula suada", "f"), S("feno molhado")], moderno: [S("motor quente"), S("ônibus velho"), S("gasolina", "f")], sobrenatural: [S("terra molhada", "f"), S("carro velho"), S("cachorro molhado")], ficcaoCientifica: [S("óleo queimado"), S("propulsor quente"), S("metal aquecido")] },
+    via: { classe: "sub", padrao: [S("calçada", "f")], fantasia: [S("praça", "f"), S("rua de pedra", "f"), S("soleira", "f")], moderno: [S("calçada", "f"), S("esquina", "f"), S("avenida", "f")], sobrenatural: [S("rua deserta", "f"), S("calçada", "f"), S("estrada", "f")], ficcaoCientifica: [S("passarela", "f"), S("corredor metálico"), S("plataforma", "f")] },
+    letreiro: { classe: "sub", padrao: [S("letreiro")], fantasia: [S("tabuleta", "f"), S("placa de madeira", "f"), S("estandarte")], moderno: [S("letreiro"), S("luminoso"), S("outdoor")], sobrenatural: [S("letreiro"), S("placa", "f"), S("anúncio")], ficcaoCientifica: [S("painel de anúncios"), S("letreiro holográfico"), S("aviso luminoso")] },
+    recipiente: { classe: "sub", padrao: [S("garrafa", "f")], fantasia: [S("cântaro"), S("odre"), S("caneca", "f")], moderno: [S("garrafa", "f"), S("lata", "f"), S("copo")], sobrenatural: [S("garrafa", "f"), S("pote"), S("xícara", "f")], ficcaoCientifica: [S("frasco"), S("cápsula", "f"), S("cilindro")] },
+    comida: { classe: "sub", padrao: [S("pão quente")], fantasia: [S("pão quente"), S("ensopado"), S("queijo de cabra")], moderno: [S("café coado"), S("pão na chapa"), S("bolo de fubá")], sobrenatural: [S("café requentado"), S("sopa rala", "f"), S("pão velho")], ficcaoCientifica: [S("ração concentrada", "f"), S("caldo sintético"), S("pão de algas")] },
+    cafe: { classe: "sub", padrao: [S("café")], fantasia: [S("taverna", "f"), S("estalagem", "f"), S("mercado")], moderno: [S("café"), S("padaria", "f"), S("lanchonete", "f")], sobrenatural: [S("bar da estrada"), S("padaria", "f"), S("café")], ficcaoCientifica: [S("refeitório"), S("cantina", "f"), S("bar orbital")] },
+    somDeFundo: { classe: "sub", padrao: [S("sino distante")], fantasia: [S("sino distante"), S("martelo do ferreiro"), S("canto dos galos")], moderno: [S("barulho do trânsito"), S("rádio do vizinho"), S("latido distante")], sobrenatural: [S("latido distante"), S("rangido das tábuas"), S("vento nas frestas")], ficcaoCientifica: [S("zumbido das máquinas"), S("alarme distante"), S("ronco dos motores")] },
+    autoridade: { classe: "sub", padrao: [S("guarda", "m")], fantasia: [S("guarda"), S("soldados do rei", "m", true), S("arauto")], moderno: [S("polícia", "f"), S("segurança"), S("fiscal")], sobrenatural: [S("delegado"), S("padre"), S("polícia", "f")], ficcaoCientifica: [S("patrulha", "f"), S("drone de vigia"), S("oficial de bordo")] },
+    roupa: { classe: "sub", padrao: [S("casaco")], fantasia: [S("capa", "f"), S("túnica", "f"), S("manto")], moderno: [S("casaco"), S("jaqueta", "f"), S("moletom")], sobrenatural: [S("casaco escuro"), S("xale"), S("capa de chuva", "f")], ficcaoCientifica: [S("traje de voo"), S("macacão"), S("capa térmica", "f")] },
+    arma: { classe: "sub", padrao: [S("faca", "f")], fantasia: [S("espada", "f"), S("adaga", "f"), S("lança", "f")], moderno: [S("faca", "f"), S("taco"), S("canivete")], sobrenatural: [S("faca de cozinha", "f"), S("machado"), S("crucifixo")], ficcaoCientifica: [S("pistola de plasma", "f"), S("lâmina de energia", "f"), S("atordoador")] },
+    registro: { classe: "sub", padrao: [S("caderno")], fantasia: [S("pergaminho"), S("diário de couro"), S("livro de registros")], moderno: [S("caderno"), S("bloco de notas"), S("celular")], sobrenatural: [S("diário"), S("caderno"), S("livro velho")], ficcaoCientifica: [S("tablet"), S("registro de bordo"), S("terminal")] },
+    cheiro: { classe: "sub", padrao: [S("fumaça de lenha", "f")], fantasia: [S("fumaça de lenha", "f"), S("cheiro de feno"), S("cheiro de cera")], moderno: [S("cheiro de café"), S("cheiro de asfalto molhado"), S("perfume barato")], sobrenatural: [S("cheiro de mofo"), S("cheiro de terra molhada"), S("cheiro de vela queimada")], ficcaoCientifica: [S("cheiro de ozônio"), S("cheiro de metal quente"), S("ar reciclado")] },
+    /* adjetivos pelo tom (concordam com a letra indicada) */
+    climaDoLugar: { classe: "adj", padrao: [J("silencioso", "silenciosa")], aventura: [J("vivo", "viva"), J("agitado", "agitada"), J("barulhento", "barulhenta")], drama: [J("silencioso", "silenciosa"), J("pesado", "pesada"), J("vazio", "vazia")], terror: [J("sombrio", "sombria"), J("opressivo", "opressiva"), J("frio", "fria")], romance: [J("acolhedor", "acolhedora"), J("morno", "morna"), J("tranquilo", "tranquila")], misterio: [J("estranho", "estranha"), J("quieto demais", "quieta demais"), J("cheio de sombras", "cheia de sombras")], comedia: [J("caótico", "caótica"), J("barulhento", "barulhenta"), J("animado", "animada")] },
+    estadoDeAnimo: { classe: "adj", padrao: [J("cansado", "cansada")], aventura: [J("decidido", "decidida"), J("alerta"), J("inquieto", "inquieta")], drama: [J("cansado", "cansada"), J("abatido", "abatida"), J("calado", "calada")], terror: [J("tenso", "tensa"), J("pálido", "pálida"), J("trêmulo", "trêmula")], romance: [J("distraído", "distraída"), J("sorridente"), J("ansioso", "ansiosa")], misterio: [J("desconfiado", "desconfiada"), J("atento", "atenta"), J("pensativo", "pensativa")], comedia: [J("atrapalhado", "atrapalhada"), J("animado", "animada"), J("perdido", "perdida")] },
+    /* advérbios pelo tom */
+    modoDeMover: { classe: "adv", padrao: ["devagar"], aventura: ["depressa", "sem hesitar", "com passos firmes"], drama: ["devagar", "em silêncio", "sem pressa"], terror: ["na ponta dos pés", "com cuidado", "rente à parede"], romance: ["sem pressa", "devagar", "com leveza"], misterio: ["com atenção", "discretamente", "sem fazer barulho"], comedia: ["aos tropeços", "desajeitadamente", "meio sem jeito"] },
+    modoDeFalar: { classe: "adv", padrao: ["em voz baixa"], aventura: ["com firmeza", "sem rodeios", "em voz alta"], drama: ["em voz baixa", "com a voz falhando", "quase num sussurro"], terror: ["num sussurro", "em voz baixa", "quase sem som"], romance: ["com carinho", "em voz baixa", "sorrindo"], misterio: ["com cautela", "medindo as palavras", "em voz baixa"], comedia: ["atropelando as palavras", "aos gritos", "sem parar"] },
+    derepente: { classe: "adv", padrao: ["de repente"], aventura: ["de repente", "num piscar de olhos", "sem aviso"], drama: ["aos poucos", "de repente", "sem que ninguém percebesse"], terror: ["de repente", "sem aviso", "do nada"], romance: ["de repente", "sem perceber", "aos poucos"], misterio: ["de repente", "sem explicação", "num instante"], comedia: ["do nada", "de repente", "no pior momento"] },
+    /* locuções verbais (pretérito, terceira pessoa) pelo tom */
+    fugir: { classe: "loc", padrao: ["saiu às pressas"], aventura: ["saiu às pressas", "disparou dali", "tratou de sumir"], drama: ["saiu sem olhar para trás", "foi embora em silêncio", "saiu às pressas"], terror: ["correu sem olhar para trás", "fugiu às pressas", "disparou dali"], romance: ["saiu às pressas", "foi embora sem se despedir", "escapuliu"], misterio: ["saiu sem ser visto", "escapuliu", "saiu às pressas"], comedia: ["deu no pé", "saiu correndo", "sumiu num piscar de olhos"] },
+    entender: { classe: "loc", padrao: ["entendeu de uma vez"], aventura: ["entendeu de uma vez", "percebeu tudo", "juntou as peças"], drama: ["entendeu de uma vez", "sentiu o peso da verdade", "percebeu tarde demais"], terror: ["percebeu tarde demais", "entendeu de uma vez", "sentiu o sangue gelar"], romance: ["entendeu de uma vez", "se deu conta", "percebeu o que sentia"], misterio: ["juntou as peças", "ligou os pontos", "entendeu de uma vez"], comedia: ["caiu a ficha", "entendeu, enfim", "se tocou"] },
+    hesitar: { classe: "loc", padrao: ["pensou duas vezes"], aventura: ["pensou duas vezes", "hesitou por um instante", "mediu o risco"], drama: ["pensou duas vezes", "ficou em dúvida", "travou por dentro"], terror: ["travou de medo", "hesitou por um instante", "pensou duas vezes"], romance: ["pensou duas vezes", "ficou sem jeito", "hesitou"], misterio: ["pensou duas vezes", "avaliou as opções", "hesitou"], comedia: ["ficou na dúvida", "enrolou um pouco", "pensou duas vezes"] },
+    acalmar: { classe: "loc", padrao: ["respirou fundo"], aventura: ["respirou fundo", "recobrou o fôlego", "firmou os pés"], drama: ["respirou fundo", "engoliu o choro", "se recompôs"], terror: ["prendeu a respiração", "respirou fundo", "tentou se acalmar"], romance: ["respirou fundo", "sorriu para si", "se acalmou"], misterio: ["respirou fundo", "se recompôs", "retomou o controle"], comedia: ["respirou fundo", "contou até dez", "fingiu que estava tudo bem"] }
+  });
+  var CATEGORIAS_LEXICAS = Object.freeze(Object.keys(LEXICO));
+
   // engine/src/procedural/escalas.js
   var ESCALAS = Object.freeze({
     arco: "as viradas da estrutura sobre a escalada de desfechos",
@@ -13239,7 +13279,7 @@ estudar de perto||peq fixo
       "Ao longe, além {L.do}, as montanhas pareciam mais perto do que estavam, como se chamassem alguém pelo nome.",
       "O dia estava quente {L.no}, e o ar tremia sobre as pedras como se o mundo inteiro estivesse esperando.",
       "As bandeiras {L.do} estalavam ao vento, coloridas e gastas pelo tempo.",
-      "Um cheiro de pão quente e de cavalo cansado se misturava no ar {L.do}.",
+      "Um cheiro de {~comida} e de {~montaria} se misturava no ar {L.do}.",
       "O sol se punha atrás {L.do}, tingindo tudo de dourado e de promessa.",
       "Havia mercadores gritando preços, crianças correndo e cães latindo por toda parte {L.no}.",
       "A trilha que saía {L.do} se perdia entre árvores altas e escuras."
@@ -13251,7 +13291,7 @@ estudar de perto||peq fixo
       "O fim de tarde pintava {L.o} de laranja e cinza, a hora em que as saudades costumam aparecer.",
       "Chovia fino {L.no}, uma chuva que não molhava muito, mas também não ia embora.",
       "Havia uma xícara esquecida sobre a mesa, ainda morna, como se alguém tivesse saído às pressas.",
-      "O relógio {L.do} parecia andar mais devagar naquele dia, cada segundo pesando um pouco mais.",
+      "{~marcadorTempo.o} {L.do} parecia andar mais devagar naquele dia, cada segundo pesando um pouco mais.",
       "As cortinas {L.do} estavam fechadas havia dias, e ninguém se lembrava de abri-las.",
       "Um vaso de flores murchas esperava na mesa, como se alguém ainda fosse voltar.",
       "O vento fazia a janela bater de leve, num ritmo cansado e insistente.",
@@ -13280,7 +13320,7 @@ estudar de perto||peq fixo
       "O vento mexia nas cortinas {L.do}, como se quisesse entrar na conversa.",
       "As primeiras estrelas apareciam sobre {L.o}, tímidas, uma de cada vez.",
       "Havia flores na janela, e alguém tinha deixado um bilhete dobrado ao lado delas.",
-      "O café da esquina tinha mesas na calçada e um cheiro bom de bolo saindo do forno.",
+      "{~cafe.o} da esquina tinha mesas {~via.no} e um cheiro bom de bolo saindo do forno.",
       "A praça estava quase vazia, só com os passarinhos e o barulho da fonte.",
       "Luzes pequenas enfeitavam as janelas {L.do}, acesas antes mesmo de escurecer.",
       "A brisa trazia o cheiro do mar, ou de algo parecido com o mar.",
@@ -13291,7 +13331,7 @@ estudar de perto||peq fixo
       "A névoa cobria {L.o} pela metade, deixando ver só o bastante para levantar perguntas.",
       "Havia um detalhe fora do lugar {L.no}, pequeno o bastante para passar despercebido por quase todos.",
       "As janelas {L.do} estavam fechadas, mas uma delas tinha o trinco solto.",
-      "O relógio da parede tinha parado numa hora estranha, e ninguém sabia dizer desde quando.",
+      "{~relogioParede.o} tinha parado numa hora estranha, e ninguém sabia dizer desde quando.",
       "Os papéis espalhados sobre a mesa contavam uma história pela metade.",
       "O lugar tinha aquele silêncio de quem acabou de esconder alguma coisa às pressas.",
       "Havia pegadas na poeira, e elas não iam para lugar nenhum.",
@@ -13672,12 +13712,12 @@ estudar de perto||peq fixo
       "{A} mexeu num fio solto da manga, sem perceber o que fazia.",
       "O silêncio da casa parecia maior do que ela, e {A} sentia isso nos ossos.",
       "{A} segurou o choro por um segundo, depois deixou de tentar.",
-      "Uma fotografia antiga estava virada sobre a mesa, e {A} evitou olhar para ela.",
+      "{~imagemAntiga.um} estava {~@:virado|virada} sobre a mesa, e {A} evitou olhar para {~@:ele|ela}.",
       "{A} sentou na beira da cama e ficou ali, sem forças para levantar.",
       "Os dedos {A.dele} tamborilavam na mesa, num ritmo nervoso e sem música.",
       "{A} fechou os olhos por um instante, como quem pede um pouco de trégua.",
       "Os ombros {A.dele} pesavam, como se carregassem anos em vez de dias.",
-      "{A} encostou a testa no vidro frio da janela.",
+      "{A} encostou a testa {~janela.no} {~@:frio|fria} da janela.",
       "Um suspiro escapou {A.dele} antes que pudesse segurar.",
       "{A} ajeitou a roupa sem necessidade, só para ter o que fazer com as mãos.",
       "{A} abriu a boca para dizer algo e desistiu no meio."
@@ -13715,20 +13755,20 @@ estudar de perto||peq fixo
       "O peito {A.dele} ficou apertado, de um jeito estranho e agradável."
     ],
     misterio: [
-      "{A} anotou mais uma coisa no caderno, sublinhando duas vezes.",
+      "{A} anotou mais uma coisa {~registro.no}, sublinhando duas vezes.",
       "Os olhos {A.dele} passearam pelo lugar, demorando em cada detalhe fora do comum.",
       "{A} passou o dedo sobre a mesa e examinou a poeira com atenção.",
       "Havia uma marca na parede que não estava ali da última vez, e {A} reparou.",
       "{A} franziu a testa, juntando peças que ainda não se encaixavam.",
       "Um papel amassado no chão chamou a atenção {A.dele}, e {A.ele} o guardou no bolso.",
       "{A} ficou em silêncio, ouvindo mais do que falando, como sempre fazia.",
-      "O relógio marcava uma hora que não fazia sentido, e {A} não esqueceu disso.",
+      "{~marcadorTempo.o} marcava uma hora que não fazia sentido, e {A} não esqueceu disso.",
       "{A} cruzou os braços, pensativ{A:o|a}, sem tirar os olhos do que via.",
       "{A} repetiu baixinho o que tinha ouvido, procurando o detalhe que faltava.",
       "{A} tirou do bolso um papel dobrado e conferiu uma anotação antiga.",
       "{A} inclinou a cabeça, como fazia quando algo não batia.",
       "{A} esfregou o queixo, juntando pistas em silêncio.",
-      "{A} olhou para o relógio e anotou a hora exata."
+      "{A} olhou {~marcadorTempo.para} e anotou a hora exata."
     ],
     comedia: [
       "{A} tentou parecer sério, mas uma risada escapou antes que pudesse segurar.",
@@ -13855,7 +13895,7 @@ estudar de perto||peq fixo
       "E, em algum lugar, alguém já se preparava para o próximo passo.",
       "O perigo tinha chegado mais perto, e não ia recuar.",
       "Havia uma tempestade se formando, e todos podiam sentir.",
-      "O relógio corria, e cada minuto contava.",
+      "{~tempoCorrendo.o} corria, e cada minuto contava.",
       "E a calma, se é que existia, não ia durar muito.",
       "O que vinha a seguir ia exigir muito mais.",
       "A sombra daquilo ia acompanhar todos por um bom tempo.",
@@ -13951,7 +13991,7 @@ estudar de perto||peq fixo
       "Se alguém perguntasse a {O}, a história seria outra. {O} tinha visto coisas que {A} não viu, e sabia de outras que {A} nem imaginava."
     ],
     interludio: [
-      "Longe das grandes decisões, a vida seguia em pequenos gestos. Alguém varria a calçada, alguém cantava baixinho, e por um momento ninguém pensava em perigo.",
+      "Longe das grandes decisões, a vida seguia em pequenos gestos. Alguém varria {~via.o}, alguém cantava baixinho, e por um momento ninguém pensava em perigo.",
       "Houve um intervalo, um daqueles momentos em que nada importante acontece. {A} aproveitou para ficar quiet{A:o|a}, só ouvindo o mundo.",
       "Entre um capítulo e outro da vida, há sempre um espaço vazio. Foi nesse espaço que {A} se permitiu, por um instante, não ser ninguém."
     ],
@@ -14156,7 +14196,7 @@ estudar de perto||peq fixo
     ],
     prazo: [
       "Havia um prazo, e ele estava acabando: até a próxima lua cheia, ou tudo estaria perdido. {A} começou a contar os dias como quem conta os próprios batimentos.",
-      "O tempo virou inimigo. Cada hora que passava deixava menos espaço para errar, e {A} sentia o relógio correr mais rápido do que devia.",
+      "O tempo virou inimigo. Cada hora que passava deixava menos espaço para errar, e {A} sentia {~tempoCorrendo.o} correr mais rápido do que devia.",
       "Disseram a {A} que tinha três dias. Três dias para {objetivo}, ou nunca mais haveria outra chance."
     ],
     plano: [
@@ -14241,7 +14281,7 @@ estudar de perto||peq fixo
     ],
     sabotagem: [
       "{A} entrou no lugar onde {B} guardava seus planos e, com cuidado, mudou uma única peça. Era pouco, quase nada, mas ia fazer tudo desmoronar na hora certa.",
-      "Um fio cortado, uma ordem trocada, uma mensagem que nunca chegou: {A} sabotou o plano de {B} sem que ninguém percebesse. Por enquanto.",
+      "Um fio cortado, uma ordem trocada, {~mensagem.um} que nunca chegou: {A} sabotou o plano de {B} sem que ninguém percebesse. Por enquanto.",
       "{A} sabia que não podia vencer {B} de frente, então decidiu atacar por dentro. Passou dias minando cada passo do outro lado, em silêncio."
     ],
     resgate: [
@@ -14600,7 +14640,7 @@ estudar de perto||peq fixo
     investigacao: [
       "{A} passou o dia fazendo perguntas, examinando cantos esquecidos, juntando pedaços de informação. Cada resposta trazia duas perguntas novas. Aos poucos, um padrão começava a aparecer.",
       "Com paciência, {A} revirou cada gaveta, cada papel, cada lembrança dos que estavam ali. Aos poucos, um desenho começava a aparecer.",
-      "{A} decidiu investigar sozinh{A:o|a}, sem contar a ninguém. Visitou lugares, ouviu conversas e anotou tudo num caderno que nunca largava. Aos poucos, um padrão começava a aparecer."
+      "{A} decidiu investigar sozinh{A:o|a}, sem contar a ninguém. Visitou lugares, ouviu conversas e anotou tudo {~registro.num} que nunca largava. Aos poucos, um padrão começava a aparecer."
     ],
     deducao: [
       "{A} espalhou as pistas sobre a mesa e olhou para elas em silêncio. De repente, as peças se encaixaram, e a resposta apareceu, clara e assustadora.",
@@ -14660,7 +14700,7 @@ estudar de perto||peq fixo
     malEntendido: [
       "{A} ouviu só metade da conversa e tirou a conclusão errada. Quando confrontou {O}, já estava convencid{A:o|a} da traição que nunca aconteceu.",
       "{O} disse uma coisa, {A} entendeu outra, e a confusão cresceu como bola de neve. Em pouco tempo, {A&O:nenhum dos dois falava mais com o outro|nenhuma das duas falava mais com a outra}.",
-      "Uma mensagem chegou incompleta, e {A} preencheu os vazios com o pior. A partir dali, cada gesto de {O} parecia confirmar o engano."
+      "{~mensagem.um} chegou {~@:incompleto|incompleta}, e {A} preencheu os vazios com o pior. A partir dali, cada gesto de {O} parecia confirmar o engano."
     ],
     esclarecimento: [
       "Bastou uma conversa franca para tudo se desfazer. {A} e {O} riram, {A&O:aliviados e um pouco envergonhados|aliviadas e um pouco envergonhadas}, de quanto tempo tinham perdido.",
@@ -14833,7 +14873,7 @@ estudar de perto||peq fixo
     ],
     celebracao: [
       "Naquela noite houve festa {L.no}: música, comida, risadas altas. Por algumas horas, todos esqueceram o que tinham passado e só celebraram estar vivos.",
-      "Alguém trouxe uma garrafa guardada para ocasiões especiais, e aquela era uma. {A} brindou com os outros, rindo de coisas que nem eram tão engraçadas.",
+      "Alguém trouxe {~recipiente.um} {~@:guardado|guardada} para ocasiões especiais, e aquela era uma. {A} brindou com os outros, rindo de coisas que nem eram tão engraçadas.",
       "A celebração foi simples, mas sincera. {A} olhou em volta e percebeu que aqueles rostos tinham se tornado sua família."
     ],
     ritual: [
@@ -15649,6 +15689,25 @@ estudar de perto||peq fixo
     ]
   });
 
+  // engine/src/procedural/movimentos-lexicos.js
+  var DETALHE_LEXICO = Object.freeze([
+    "{A} parecia {~estadoDeAnimo/A} naquele dia, e quem {A.o} conhecia notava.",
+    "{A} {~acalmar} antes de dar o próximo passo.",
+    "{A} {~hesitar}, mas acabou seguindo em frente.",
+    "{A} atravessou o lugar {~modoDeMover}, atent{A:o|a} a cada som.",
+    "{A} falou {~modoDeFalar}, e ninguém {A.o} interrompeu.",
+    "{~derepente}, {A} {~entender} o que estava acontecendo.",
+    "Alguém passou {~modoDeMover} lá fora, e {A} só ergueu os olhos depois.",
+    "Ao longe se ouvia {~somDeFundo.um}, e {A} se deixou distrair por um momento.",
+    "{A} sentiu {~cheiro.o} no ar e lembrou, sem querer, de outros tempos.",
+    "{A} ajeitou {~roupa.o} e tentou parecer mais segur{A:o|a} do que estava."
+  ]);
+  var PONTE_LEXICO = Object.freeze({
+    sobe: ["{~derepente}, o lugar inteiro pareceu outro.", "Quem passava por ali {~fugir} ao perceber o clima.", "Ninguém {~entender} de imediato, e isso custou caro."],
+    desce: ["{A} {~acalmar} e olhou para o que vinha pela frente.", "Aos poucos, {L.o} voltou a ficar {~climaDoLugar/L}."],
+    estavel: ["{L.o} estava {~climaDoLugar/L}, como se esperasse alguma coisa.", "{A} {~acalmar} e seguiu com o dia."]
+  });
+
   // engine/src/procedural/montagem.js
   var DESDOBRAMENTO_TODO = { ...DESDOBRAMENTO, ...DESDOBRAMENTO_ENTIDADES };
   var TONS_PROCEDURAIS = Object.freeze(Object.keys(AMBIENTE2));
@@ -15834,6 +15893,129 @@ estudar de perto||peq fixo
   var PROPRIAS_DE_VAGA = /* @__PURE__ */ new Set([5, 6, 11]);
   var SO_NO_ARCO = /* @__PURE__ */ new Set(["abertura", "prologo", "fecho", "epilogo", "chegada", "reencarnacao", "apresentacao", "objetivo", "chamado", "decisao", "reacao", "dilema", "perguntaAberta", "transicao"]);
   var INTERLUDIOS = Object.freeze(CATALOGO_TOTAL.filter((f3) => !PROPRIAS_DE_VAGA.has(f3.familia) && !SO_NO_ARCO.has(f3.id) && !f3.fim).map((f3) => f3.id));
+
+  // engine/src/procedural/ambientacoes.js
+  var AMBIENTACOES = Object.freeze({
+    fantasia: {
+      nome: "fantasia",
+      epoca: "medieval",
+      temPoder: true,
+      nomes: { silabas: ["ar", "el", "ri", "on", "da", "mi", "ka", "lo", "ve", "sa", "ra", "tha", "li", "mor", "en", "is", "al", "dru"], m: ["an", "or", "in", "us", "ric", "el"], f: ["a", "ia", "ella", "ys", "ine", "wen"] },
+      lugares: [
+        { molde: "vila de {N}", papel: "habitado", genero: "f" },
+        { molde: "floresta de {N}", papel: "selvagem", genero: "f" },
+        { molde: "templo de {N}", papel: "sagrado", genero: "m" },
+        { molde: "castelo de {N}", papel: "habitado", genero: "m" },
+        { molde: "desfiladeiro de {N}", papel: "passagem", genero: "m" },
+        { molde: "pântano de {N}", papel: "selvagem", genero: "m" },
+        { molde: "porto de {N}", papel: "passagem", genero: "m" },
+        { molde: "ruínas de {N}", papel: "sagrado", genero: "f", plural: true }
+      ],
+      coisas: {
+        objeto: ["espada antiga", "amuleto de prata", "mapa rasgado", "anel de pedra negra", "cálice dourado", "livro de capa de couro", "chave de ferro"],
+        veiculo: ["Andorinha", "Corvo Cinzento", "Estrela do Norte"],
+        criatura: ["lobo gigante", "dragão jovem", "grifo ferido", "serpente do pântano", "urso de pelo branco"],
+        especie: ["elfos", "anões", "gigantes"],
+        grupo: ["Irmandade de {N}", "Companhia de {N}"],
+        organizacao: ["Guarda Real", "Ordem de {N}", "Conselho dos Magos"],
+        entidade: ["Espírito de {N}", "Deusa do Lago", "Sombra Antiga"],
+        tecnica: ["Chama de {N}", "Lâmina do Vento", "Escudo de Luz"],
+        evento: ["Festival da Colheita", "Torneio de {N}"],
+        titulo: ["cavaleiro da coroa", "capitã da guarda", "guardião do templo"],
+        recurso: ["moedas de ouro", "provisões"]
+      }
+    },
+    moderno: {
+      nome: "moderno",
+      epoca: "atual",
+      temPoder: false,
+      nomes: { proprios: { m: ["Bruno", "Diego", "Felipe", "Igor", "Lucas", "Otávio", "Rafael", "Tiago", "Caio", "Henrique", "Vítor", "André"], f: ["Ana", "Carla", "Elisa", "Helena", "Júlia", "Marina", "Nina", "Paula", "Sofia", "Vera", "Lívia", "Beatriz"] }, silabas: ["vi", "la", "mon", "ter", "san", "bel", "ri", "cam", "por", "al"], m: ["o", "ão"], f: ["a", "ina"] },
+      lugares: [
+        { molde: "bairro {N}", papel: "habitado", genero: "m" },
+        { molde: "parque {N}", papel: "selvagem", genero: "m" },
+        { molde: "capela de {N}", papel: "sagrado", genero: "f" },
+        { molde: "centro de {N}", papel: "habitado", genero: "m" },
+        { molde: "estação {N}", papel: "passagem", genero: "f" },
+        { molde: "escola {N}", papel: "habitado", genero: "f" },
+        { molde: "mata de {N}", papel: "selvagem", genero: "f" }
+      ],
+      coisas: {
+        objeto: ["caderno de capa azul", "chave do arquivo", "pen drive", "foto antiga", "relógio do avô", "carta sem remetente"],
+        veiculo: ["Fusca Azul", "Corcel Velho", "Barco do Seu Zé"],
+        criatura: ["cão de rua", "gato preto"],
+        especie: [],
+        grupo: ["Turma da {N}", "Banda {N}"],
+        organizacao: ["Polícia Civil", "Colégio {N}", "Construtora {N}"],
+        entidade: [],
+        tecnica: [],
+        evento: ["Festa Junina da {N}", "Feira de Ciências"],
+        titulo: ["capitã do time", "gerente da loja", "representante da turma"],
+        recurso: ["economias", "dinheiro do mês"]
+      }
+    },
+    sobrenatural: {
+      nome: "sobrenatural",
+      epoca: "atual",
+      temPoder: true,
+      nomes: { proprios: { m: ["Davi", "Marcos", "Renato", "Samuel", "Túlio", "Gabriel", "Lauro", "Ícaro"], f: ["Alice", "Clara", "Irene", "Laura", "Olívia", "Rita", "Selma", "Teresa"] }, silabas: ["mor", "ce", "ga", "lu", "tre", "vo", "na", "si"], m: ["o", "us"], f: ["a", "ia"] },
+      lugares: [
+        { molde: "cidadezinha de {N}", papel: "habitado", genero: "f" },
+        { molde: "bosque de {N}", papel: "selvagem", genero: "m" },
+        { molde: "igreja velha de {N}", papel: "sagrado", genero: "f" },
+        { molde: "casarão {N}", papel: "habitado", genero: "m" },
+        { molde: "cemitério de {N}", papel: "sagrado", genero: "m" },
+        { molde: "estrada de {N}", papel: "passagem", genero: "f" }
+      ],
+      coisas: {
+        objeto: ["diário manchado", "espelho de mão", "chave enferrujada", "boneca de pano", "fotografia rasgada"],
+        veiculo: ["Caminhonete Velha"],
+        criatura: ["cão sem olhos", "vulto do bosque", "corvo que fala"],
+        especie: [],
+        grupo: ["Clube de {N}", "Família {N}"],
+        organizacao: ["Paróquia de {N}", "Polícia Local"],
+        entidade: ["Coisa do Porão", "Espírito de {N}", "Mulher de Branco"],
+        tecnica: ["oração de proteção", "sal na soleira"],
+        evento: ["Festa da Padroeira", "Noite de Finados"],
+        titulo: ["zeladora da igreja", "delegado da cidade"],
+        recurso: ["velas", "sal grosso"]
+      }
+    },
+    ficcaoCientifica: {
+      nome: "ficção científica",
+      epoca: "futurista",
+      temPoder: true,
+      nomes: { silabas: ["ka", "zo", "ri", "xa", "te", "nu", "vo", "ly", "qu", "sen", "dar", "ix"], m: ["on", "ar", "ex", "us"], f: ["a", "ys", "ia", "elle"] },
+      lugares: [
+        { molde: "estação {N}", papel: "habitado", genero: "f" },
+        { molde: "colônia {N}", papel: "habitado", genero: "f" },
+        { molde: "deserto de {N}", papel: "selvagem", genero: "m" },
+        { molde: "santuário de {N}", papel: "sagrado", genero: "m" },
+        { molde: "cinturão de {N}", papel: "passagem", genero: "m" },
+        { molde: "cúpula {N}", papel: "habitado", genero: "f" }
+      ],
+      coisas: {
+        objeto: ["cristal de dados", "chip de memória", "mapa estelar", "bússola gravitacional", "cápsula selada"],
+        veiculo: ["Nave {N}", "Cargueiro Aurora", "Cápsula Sete"],
+        criatura: ["drone de caça", "besta das areias", "criatura de vidro"],
+        especie: ["androides", "ciborgues", "{N}ianos"],
+        grupo: ["Tripulação da {N}", "Esquadrão {N}"],
+        organizacao: ["Federação de {N}", "Corporação {N}", "Patrulha Orbital"],
+        entidade: ["Inteligência {N}", "Voz do Vazio"],
+        tecnica: ["implante de reflexos", "escudo de plasma", "salto de fase"],
+        evento: ["Eclipse de {N}", "Corrida Orbital"],
+        titulo: ["comandante da frota", "piloto-chefe"],
+        recurso: ["créditos", "combustível"]
+      }
+    }
+  });
+
+  // engine/src/procedural/autopreenchimento.js
+  var PALAVRAS_COMUNS = new Set("cama casa mala sala lama rato gato mato pato vela tela mesa lata data nata cara vara rosa sono ano mano dona lona tona mina sina rima lima cima vida lida ida ela elas ele eles mar dar lar par por cor dor amor ramo remo rumo sapo sopa soma toma tema lado dado nado fada nada cada roda moda lona sala vila lua rua sua tua mia dia tia via ria rio tio fio pio rei lei mel fel sal mal cal tal qual oral moral real areia teia meia dama fama lama gema rede sede vede vale male tale salada lagos".split(" "));
+  var ANACRONISMOS_VA = Object.freeze({
+    medieval: /\b(celular|carro|ônibus|trem|semáforo|e-?mails?|letreiro|poste|motos?|asfalto|relógio de pulso|televisão|computador|plástico|elevador|fotografias?|fotos?|holograma|tablet|pen drive|chip|plasma|nave|androides?|café da esquina|calçada|telefone|garrafa térmica)\b/i,
+    atual: /\b(holograma|plasma|androides?|ciborgues?|teletransporte|nave estelar|salto de fase|implante de reflexos|créditos orbitais)\b/i,
+    futurista: null
+  });
 
   // engine/src/procedural/entidades-narrativas.js
   var TIPOS_ENTIDADE = Object.freeze({

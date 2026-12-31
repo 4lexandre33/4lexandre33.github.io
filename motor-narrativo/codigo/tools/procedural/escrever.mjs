@@ -5,6 +5,8 @@
  * UC-E01, com universo de qualquer franquia da base (canone/franquias/<id>):
  * EN-F01, com entidades (arquivo ou texto, uma por linha: "tipo: nome @ lugar (dono) [situação]"):
  *   node tools/procedural/escrever.mjs --entidades entidades.txt
+ * VA-E02, deixando a aplicação preencher a ficha (elenco, lugares, objeto, entidades):
+ *   node tools/procedural/escrever.mjs --auto [--ambientacao fantasia|moderno|sobrenatural|ficcaoCientifica] [--semente 4]
  *   node tools/procedural/escrever.mjs --franquia one-piece --entrada irmao-de-dadan [--alvo saga-alabasta] [--nome Kaito] [--genero m] [--poder 'a Mera Mera no Mi'] [--origem 'o Brasil de 2026'] [--auditar]
  * Com --memoria, lê a memória entre histórias do arquivo (se existir) e grava a nova no mesmo arquivo.
  */
@@ -13,7 +15,8 @@ import { escreverProcedural, prepararUniverso, auditarCoerencia, lerEntidadesTex
 const a = process.argv.slice(2); const val = (k) => { const i = a.indexOf(k); return i >= 0 ? a[i + 1] : undefined; };
 const FICHA = { personagens: [{ nome: 'Yuki', genero: 'f', papel: 'protagonista' }, { nome: 'Mahito', genero: 'm', papel: 'antagonista' }, { nome: 'Ren', genero: 'm', papel: 'aliado' }, { nome: 'Tsuru', genero: 'f', papel: 'mentor' }], lugares: ['vila', 'floresta', 'templo', 'montanha'], objeto: 'amuleto', destino: 'sucesso', tom: 'aventura', cenas: 5, semente: '1' };
 const arq = a.find((x) => x.endsWith('.json') && x !== val('--memoria'));
-const ficha = arq ? JSON.parse(readFileSync(arq, 'utf8')) : { ...FICHA };
+const ficha = arq ? JSON.parse(readFileSync(arq, 'utf8')) : a.includes('--auto') ? {} : { ...FICHA };
+if (val('--ambientacao')) ficha.ambientacao = val('--ambientacao');
 if (val('--semente')) ficha.semente = val('--semente'); if (val('--tom')) ficha.tom = val('--tom');
 const memArq = val('--memoria'); const memoria = memArq && existsSync(memArq) ? JSON.parse(readFileSync(memArq, 'utf8')) : null;
 let universo = null;
@@ -26,6 +29,7 @@ let entidades; if (val('--entidades')) { const t = existsSync(val('--entidades')
 const r = escreverProcedural(ficha, { entidades, temperatura: val('--temperatura') != null ? Number(val('--temperatura')) : 1, fanfic: a.includes('--fanfic'), memoria, universo });
 if (r.erro) { console.error(r.erro); process.exit(1); }
 if (universo?.avisos?.length) console.error('aviso: ' + universo.avisos.join('; '));
+if (r.gerado) console.error(`preenchido pela aplicação (${r.gerado.campos.join(', ')}) · ambientação ${r.gerado.ambientacao} · elenco: ${r.gerado.ficha.personagens.map((p) => p.nome + ' (' + p.papel + ')').join(', ')} · lugares: ${r.gerado.ficha.lugares.join(' → ')} · objeto: ${r.gerado.ficha.objeto}`);
 if (r.entidades) { const ae = auditarEntidades(r, { informativas: FUNCOES_INFORMATIVAS }); console.error(`entidades: ${r.entidades.length}, auditoria das entidades: ${ae.violacoes.length} violação(ões)${ae.violacoes.length ? '\n' + ae.violacoes.join('\n') : ''}`); }
 if (memArq) writeFileSync(memArq, JSON.stringify(r.memoria));
 if (a.includes('--rastro')) for (const b of r.blocos) console.log(`#${b.ordem}${b.universo ? ' [' + b.universo.lugar + ']' : ''}${b.entidades && Object.keys(b.entidades).length ? ' {' + Object.values(b.entidades).map((e) => e.nome).join(', ') + '}' : ''} ${b.escala} · ${b.nomeFamilia} · ${b.funcao} · ${b.palavras}p · ${b.motivo} · ${b.movimentos.join(' + ')}`);

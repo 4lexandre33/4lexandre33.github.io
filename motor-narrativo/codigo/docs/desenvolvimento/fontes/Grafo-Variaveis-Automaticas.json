@@ -1,0 +1,269 @@
+{
+ "programa": "VA",
+ "titulo": "Variáveis preenchidas pela aplicação, com coerência",
+ "pedido": "Pedido do dono em 2026-12-31: as variáveis dos blocos devem ser preenchidas automaticamente pela própria aplicação, sem precisar do usuário, de forma determinística e coerente (se faz sentido ou não), com um nível de probabilidade mas sempre dentro da coerência; verificar, ajustar, grafo de tarefas completo e aplicar. Complemento (08:41): os blocos e as funções devem ser versáteis para qualquer história, não para um anime específico; as variáveis levam adjetivos, advérbios, substantivos específicos e locuções verbais de acordo com o contexto da história, com ramificações, correlações, relações e combinações.",
+ "data": "2026-12-31",
+ "fases": {
+  "A": {
+   "titulo": "Análise e procedência",
+   "prioridade": "P0",
+   "areas": "docs/desenvolvimento, procedural/planejador.js"
+  },
+  "B": {
+   "titulo": "Ambientação e geração automática",
+   "prioridade": "P0",
+   "areas": "procedural/autopreenchimento.js, procedural/ambientacoes.js"
+  },
+  "C": {
+   "titulo": "Valores coerentes",
+   "prioridade": "P0",
+   "areas": "procedural/autopreenchimento.js, procedural/planejador.js"
+  },
+  "D": {
+   "titulo": "Determinismo e probabilidade",
+   "prioridade": "P0",
+   "areas": "procedural/autopreenchimento.js, procedural/planejador.js"
+  },
+  "E": {
+   "titulo": "Integração na aplicação",
+   "prioridade": "P1",
+   "areas": "index-mn.js, site/index.template.html, tools/procedural"
+  },
+  "F": {
+   "titulo": "Verificação e entrega",
+   "prioridade": "P0",
+   "areas": "tests/va, docs"
+  }
+ },
+ "tarefas": [
+  {
+   "id": "A01",
+   "fase": "A",
+   "prioridade": "P0",
+   "dependencias": [],
+   "tarefa": "Análise: cada variável dos blocos, quem a preenche hoje (usuário, cânone, aplicação), como escolhe e que coerência confere",
+   "aceite": "o documento lista todas as variáveis (pessoas, lugares, entidades e valores) com a fonte e a regra de cada uma no ponto de partida (ficha vazia recusada, entidades só declaradas, valores fixos por tom, objeto padrão fixo) e liga cada lacuna a uma tarefa"
+  },
+  {
+   "id": "A02",
+   "fase": "A",
+   "prioridade": "P0",
+   "dependencias": [
+    "A01"
+   ],
+   "tarefa": "Procedência de cada variável no rastro (ficha, cânone, gerado, estado)",
+   "aceite": "cada bloco registra de onde veio cada pessoa, lugar, entidade e valor que usou, e nenhuma variável fica sem procedência"
+  },
+  {
+   "id": "B01",
+   "fase": "B",
+   "prioridade": "P0",
+   "dependencias": [
+    "A01"
+   ],
+   "tarefa": "Ambientações: fantasia, moderno, sobrenatural e ficção científica, com época, nomes, lugares e coisas de cada uma",
+   "aceite": "cada ambientação tem época, gerador de nomes por gênero, tipos de lugar e listas de objetos, veículos, criaturas, espécies, grupos, organizações, entidades, técnicas, eventos, títulos e recursos escritas com palavras próprias, e a ambientação sai da ficha ou do tom"
+  },
+  {
+   "id": "B02",
+   "fase": "B",
+   "prioridade": "P0",
+   "dependencias": [
+    "B01"
+   ],
+   "tarefa": "Nomes procedurais determinísticos por ambientação, com gênero e sem repetir",
+   "aceite": "a mesma semente dá os mesmos nomes, sementes diferentes dão nomes diferentes, o gênero do nome bate com o pedido e nenhum nome se repete na mesma história"
+  },
+  {
+   "id": "B03",
+   "fase": "B",
+   "prioridade": "P0",
+   "dependencias": [
+    "B02"
+   ],
+   "tarefa": "Elenco, lugares e objeto central automáticos quando a ficha não traz",
+   "aceite": "com a ficha vazia sai protagonista, antagonista, aliado e mentor, três a quatro lugares com papel (habitado, selvagem, sagrado, passagem) e um objeto central com dono ou lugar; o que a ficha traz é mantido"
+  },
+  {
+   "id": "B04",
+   "fase": "B",
+   "prioridade": "P0",
+   "dependencias": [
+    "B03"
+   ],
+   "tarefa": "Entidades automáticas coerentes com a ambientação e com os lugares",
+   "aceite": "as entidades geradas têm tipo permitido pela ambientação, criatura em lugar selvagem, entidade em lugar sagrado, grupo com líder do elenco, técnica com dono, e passam pelo registro sem erro"
+  },
+  {
+   "id": "B05",
+   "fase": "B",
+   "prioridade": "P0",
+   "dependencias": [
+    "B01"
+   ],
+   "tarefa": "Léxico contextual: substantivos, adjetivos, advérbios e locuções verbais por ambientação, tom e registro",
+   "aceite": "cada categoria do léxico tem formas para as quatro ambientações e os seis tons, com gênero e número nos substantivos e nos adjetivos, escritas com palavras próprias, e o léxico não cita nenhuma obra"
+  },
+  {
+   "id": "B06",
+   "fase": "B",
+   "prioridade": "P0",
+   "dependencias": [
+    "B05"
+   ],
+   "tarefa": "Variáveis léxicas na linguagem dos blocos ({~categoria}), com artigo, contração e concordância, escolhidas pela semente e com a contagem exata",
+   "aceite": "os movimentos aceitam {~categoria} com as formas de artigo e contração, a palavra escolhida é a mesma na contagem e na montagem, e o validador recusa categoria desconhecida"
+  },
+  {
+   "id": "B07",
+   "fase": "B",
+   "prioridade": "P0",
+   "dependencias": [
+    "B06"
+   ],
+   "tarefa": "Blocos versáteis: palavras de época e de lugar dos movimentos genéricos passam a ser variáveis léxicas; auditoria de versatilidade",
+   "aceite": "nenhum movimento genérico cita nome de obra, personagem ou lugar de franquia, e as palavras que dependem da época saem do léxico, de modo que o mesmo bloco serve à fantasia, ao moderno, ao sobrenatural e à ficção científica"
+  },
+  {
+   "id": "C01",
+   "fase": "C",
+   "prioridade": "P0",
+   "dependencias": [
+    "B04"
+   ],
+   "tarefa": "Valores derivados do estado da história: objetivo, aposta, perigo, segredo, motivo e decisão",
+   "aceite": "cada valor tem várias formas escolhidas pela semente entre as que o estado permite (objeto com quem está, perdido ou quebrado; criatura hostil por perto; organização caçando; pacto aberto)"
+  },
+  {
+   "id": "C02",
+   "fase": "C",
+   "prioridade": "P0",
+   "dependencias": [
+    "C01"
+   ],
+   "tarefa": "Regras de coerência dos valores e verificador",
+   "aceite": "nenhum valor cita morto como vivo, ausente como presente, objeto perdido como em mãos, criatura domada como ameaça ou entidade selada como desperta, e conferirValores aponta o valor errado"
+  },
+  {
+   "id": "C03",
+   "fase": "C",
+   "prioridade": "P0",
+   "dependencias": [
+    "C01"
+   ],
+   "tarefa": "O objeto das funções antigas ({X}) segue o objeto central da história",
+   "aceite": "com preenchimento automático, {X} em qualquer função é o objeto central, e o objetivo acompanha o estado dele"
+  },
+  {
+   "id": "C04",
+   "fase": "C",
+   "prioridade": "P0",
+   "dependencias": [
+    "B01"
+   ],
+   "tarefa": "Verificador de anacronismo pela época da ambientação",
+   "aceite": "numa história de fantasia nenhum bloco cita coisa de época moderna (celular, carro, televisão...), e o bloco recusado é trocado"
+  },
+  {
+   "id": "C05",
+   "fase": "C",
+   "prioridade": "P0",
+   "dependencias": [
+    "B06",
+    "C04"
+   ],
+   "tarefa": "Coerência do léxico: a palavra escolhida combina com a ambientação, o tom, o lugar e o estado",
+   "aceite": "em cada ambientação, as palavras léxicas dos blocos pertencem a ela (nenhuma tocha na ficção científica, nenhum celular na fantasia), o registro acompanha o tom e o adjetivo concorda com o substantivo"
+  },
+  {
+   "id": "D01",
+   "fase": "D",
+   "prioridade": "P0",
+   "dependencias": [
+    "B03",
+    "C01"
+   ],
+   "tarefa": "Tudo pela semente: geração e escolha; sorteio só entre opções coerentes",
+   "aceite": "a mesma semente dá a mesma ficha gerada e o mesmo texto, temperatura 0 escolhe sempre a opção mais provável, e todo sorteio acontece depois do filtro de coerência"
+  },
+  {
+   "id": "D02",
+   "fase": "D",
+   "prioridade": "P0",
+   "dependencias": [
+    "D01"
+   ],
+   "tarefa": "Variedade entre sementes",
+   "aceite": "em 100 sementes com a ficha vazia, os elencos, os lugares e as entidades variam (pelo menos 90 elencos distintos)"
+  },
+  {
+   "id": "E01",
+   "fase": "E",
+   "prioridade": "P1",
+   "dependencias": [
+    "D01",
+    "A02",
+    "C02",
+    "C03",
+    "C04",
+    "C05",
+    "B07"
+   ],
+   "tarefa": "escreverProcedural com ficha vazia ou parcial; opção para desligar; a ficha gerada volta ao usuário",
+   "aceite": "escreverProcedural({}) escreve a história inteira, o que foi gerado volta em r.gerado, auto:false reproduz o comportamento anterior e entidades: [] desliga só as entidades"
+  },
+  {
+   "id": "E02",
+   "fase": "E",
+   "prioridade": "P1",
+   "dependencias": [
+    "E01"
+   ],
+   "tarefa": "Site e linha de comando: deixar a aplicação preencher",
+   "aceite": "o site escreve com a ficha vazia e mostra a ficha gerada, a linha de comando aceita --auto e --ambientacao, e o teste do site continua idêntico"
+  },
+  {
+   "id": "F01",
+   "fase": "F",
+   "prioridade": "P0",
+   "dependencias": [
+    "E01"
+   ],
+   "tarefa": "Teste em massa com a ficha vazia nas quatro ambientações",
+   "aceite": "em 300 histórias geradas do zero: nenhum erro, nenhuma variável crua, nenhum bloco fora da faixa, nenhuma violação de entidade, de valor, de anacronismo ou de léxico"
+  },
+  {
+   "id": "F02",
+   "fase": "F",
+   "prioridade": "P0",
+   "dependencias": [
+    "D02",
+    "F01"
+   ],
+   "tarefa": "Determinismo e variedade medidos",
+   "aceite": "o relatório mostra que a mesma semente repete a história e que sementes diferentes mudam elenco, lugares e entidades"
+  },
+  {
+   "id": "F03",
+   "fase": "F",
+   "prioridade": "P0",
+   "dependencias": [
+    "F01"
+   ],
+   "tarefa": "A/B e qualidade: automático contra ficha manual; auto:false igual ao anterior",
+   "aceite": "o relatório compara as réguas da ficha gerada e da ficha manual nas mesmas sementes, e com auto:false os hashes são os da versão anterior"
+  },
+  {
+   "id": "F04",
+   "fase": "F",
+   "prioridade": "P0",
+   "dependencias": [
+    "F02",
+    "F03",
+    "E02"
+   ],
+   "tarefa": "Manual, relatório final e pilotos inalterados",
+   "aceite": "manual e relatório final saem dos dados, os pilotos e o escritor anterior continuam com os mesmos hashes, e as 22 tarefas estão concluídas"
+  }
+ ]
+}

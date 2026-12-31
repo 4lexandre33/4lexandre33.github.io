@@ -27,7 +27,7 @@ export const NUCLEOS_5 = Object.freeze({
   ],
   celebracao: [
     'Naquela noite houve festa {L.no}: música, comida, risadas altas. Por algumas horas, todos esqueceram o que tinham passado e só celebraram estar vivos.',
-    'Alguém trouxe uma garrafa guardada para ocasiões especiais, e aquela era uma. {A} brindou com os outros, rindo de coisas que nem eram tão engraçadas.',
+    'Alguém trouxe {~recipiente.um} {~@:guardado|guardada} para ocasiões especiais, e aquela era uma. {A} brindou com os outros, rindo de coisas que nem eram tão engraçadas.',
     'A celebração foi simples, mas sincera. {A} olhou em volta e percebeu que aqueles rostos tinham se tornado sua família.',
   ],
   ritual: [

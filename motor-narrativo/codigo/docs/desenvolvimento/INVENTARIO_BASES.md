@@ -1,6 +1,6 @@
 # Inventário das bases de conhecimento (KB-A)
 
-Gerado por `tools/desenvolvimento/inventario-bases.mjs` em 2026-12-30. Total: 25.1 MB.
+Gerado por `tools/desenvolvimento/inventario-bases.mjs` em 2026-12-31. Total: 25.1 MB.
 
 | Arquivo | Tamanho | Linhas | Origem | Licença | Função | Usada no motor por |
 |---|---|---|---|---|---|---|

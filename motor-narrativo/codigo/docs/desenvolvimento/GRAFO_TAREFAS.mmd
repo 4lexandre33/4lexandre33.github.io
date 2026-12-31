@@ -1121,6 +1121,28 @@ flowchart TD
   EN_G02["EN-G02<br/>Cobertura: todas as funções novas aparecem"]:::ok
   EN_G03["EN-G03<br/>A/B e qualidade com e sem entidades"]:::ok
   EN_G04["EN-G04<br/>Manual, relatório final e pilotos inalterados"]:::ok
+  VA_A01["VA-A01<br/>Análise: cada variável dos blocos, quem a preenc"]:::ok
+  VA_A02["VA-A02<br/>Procedência de cada variável no rastro (ficha, c"]:::ok
+  VA_B01["VA-B01<br/>Ambientações: fantasia, moderno, sobrenatural e "]:::ok
+  VA_B02["VA-B02<br/>Nomes procedurais determinísticos por ambientaçã"]:::ok
+  VA_B03["VA-B03<br/>Elenco, lugares e objeto central automáticos qua"]:::ok
+  VA_B04["VA-B04<br/>Entidades automáticas coerentes com a ambientaçã"]:::ok
+  VA_B05["VA-B05<br/>Léxico contextual: substantivos, adjetivos, advé"]:::ok
+  VA_B06["VA-B06<br/>Variáveis léxicas na linguagem dos blocos ({~cat"]:::ok
+  VA_B07["VA-B07<br/>Blocos versáteis: palavras de época e de lugar d"]:::ok
+  VA_C01["VA-C01<br/>Valores derivados do estado da história: objetiv"]:::ok
+  VA_C02["VA-C02<br/>Regras de coerência dos valores e verificador"]:::ok
+  VA_C03["VA-C03<br/>O objeto das funções antigas ({X}) segue o objet"]:::ok
+  VA_C04["VA-C04<br/>Verificador de anacronismo pela época da ambient"]:::ok
+  VA_C05["VA-C05<br/>Coerência do léxico: a palavra escolhida combina"]:::ok
+  VA_D01["VA-D01<br/>Tudo pela semente: geração e escolha; sorteio só"]:::ok
+  VA_D02["VA-D02<br/>Variedade entre sementes"]:::ok
+  VA_E01["VA-E01<br/>escreverProcedural com ficha vazia ou parcial; o"]:::ok
+  VA_E02["VA-E02<br/>Site e linha de comando: deixar a aplicação pree"]:::ok
+  VA_F01["VA-F01<br/>Teste em massa com a ficha vazia nas quatro ambi"]:::ok
+  VA_F02["VA-F02<br/>Determinismo e variedade medidos"]:::ok
+  VA_F03["VA-F03<br/>A/B e qualidade: automático contra ficha manual;"]:::ok
+  VA_F04["VA-F04<br/>Manual, relatório final e pilotos inalterados"]:::ok
   P00_A --> P00_B
   P00_A --> P00_C
   P00_C --> P00_D
@@ -4502,3 +4524,35 @@ flowchart TD
   EN_G01 --> EN_G03
   EN_G02 --> EN_G04
   EN_G03 --> EN_G04
+  VA_A01 --> VA_A02
+  VA_A01 --> VA_B01
+  VA_B01 --> VA_B02
+  VA_B02 --> VA_B03
+  VA_B03 --> VA_B04
+  VA_B01 --> VA_B05
+  VA_B05 --> VA_B06
+  VA_B06 --> VA_B07
+  VA_B04 --> VA_C01
+  VA_C01 --> VA_C02
+  VA_C01 --> VA_C03
+  VA_B01 --> VA_C04
+  VA_B06 --> VA_C05
+  VA_C04 --> VA_C05
+  VA_B03 --> VA_D01
+  VA_C01 --> VA_D01
+  VA_D01 --> VA_D02
+  VA_D01 --> VA_E01
+  VA_A02 --> VA_E01
+  VA_C02 --> VA_E01
+  VA_C03 --> VA_E01
+  VA_C04 --> VA_E01
+  VA_C05 --> VA_E01
+  VA_B07 --> VA_E01
+  VA_E01 --> VA_E02
+  VA_E01 --> VA_F01
+  VA_D02 --> VA_F02
+  VA_F01 --> VA_F02
+  VA_F01 --> VA_F03
+  VA_F02 --> VA_F04
+  VA_F03 --> VA_F04
+  VA_E02 --> VA_F04

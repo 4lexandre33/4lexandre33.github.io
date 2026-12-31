@@ -6,9 +6,10 @@ import { CATALOGO, POR_ID, EMOCOES_PROCEDURAIS } from '../../engine/src/procedur
 import { montarBloco, reservasDe, contarBlocos } from '../../engine/src/procedural/montagem.js';
 import { contagemPorFuncao, contextosDeMedida } from '../../tools/procedural/relatorios-bp.mjs';
 import { preencher } from '../../engine/src/blocos/variaveis.js';
+import { resolverLexico } from '../../engine/src/procedural/lexico-contextual.js';
 import { contarPalavrasCorpo } from '../../engine/src/contagem.js';
 const CTX = contextosDeMedida();
-const palavras = (t, c) => contarPalavrasCorpo(preencher(t, c));
+const palavras = (t, c) => contarPalavrasCorpo(preencher(resolverLexico(t, c), c)); /* VA-B06: as variáveis léxicas saem antes (forma padrão sem ctx.lexico) */
 function conferirGrupo(g, familias) {
   const N = GRUPOS_DE_NUCLEOS[g]; const fs = CATALOGO.filter((f) => familias.includes(f.familia));
   expect(Object.keys(N).sort()).toEqual(fs.map((f) => f.id).sort());

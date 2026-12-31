@@ -4,6 +4,10 @@
 
 Às vezes o motor escrevia frases certinhas na gramática e estranhas no sentido: alguém "tateando os telhados", alguém que desistia de um gesto porque "os telhados pingaram", alguém que "pisava no tapete sem que ninguém mandasse". Agora essas frases são barradas antes de entrar no livro, e o motor escreve outra no lugar. A avaliação automática não mudou de forma clara, porque ela mede a forma do texto, e o problema aqui era de sentido.
 
+## 2026-12-31 · v5.102.0 · A aplicação preenche as variáveis
+
+Agora dá para pedir uma história sem preencher nada: a aplicação escolhe elenco, lugares, objeto central e entidades de acordo com a ambientação (fantasia, moderno, sobrenatural ou ficção científica), sempre pela semente, e confere a coerência (ninguém morto citado como vivo, nada fora da época). Os blocos ficaram versáteis: palavras que dependiam da época (relógio, café da esquina, cavalo, fotografia) e adjetivos, advérbios e locuções saem de um léxico pelo contexto da história. Fichas completas continuam com o mesmo texto de antes.
+
 ## 2026-12-30 · v5.101.0 · Entidades narrativas
 
 O motor procedural agora aceita objetos, veículos, criaturas, espécies, grupos, organizações, entidades sobrenaturais, técnicas, eventos, títulos e recursos, além de personagens e lugares. Cada coisa tem estado (dono, situação, membros) e lugar, e 60 funções novas fazem a história acontecer com elas: perder e recuperar um objeto, domar uma criatura, entrar num grupo, ter a cabeça a prêmio, fazer um pacto, aprender uma técnica, um festival, uma promoção. No universo do cânone, as organizações, os poderes e os termos do glossário entram sozinhos.

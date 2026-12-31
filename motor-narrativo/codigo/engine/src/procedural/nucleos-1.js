@@ -51,7 +51,7 @@ export const NUCLEOS_1 = Object.freeze({
     'Se alguém perguntasse a {O}, a história seria outra. {O} tinha visto coisas que {A} não viu, e sabia de outras que {A} nem imaginava.',
   ],
   interludio: [
-    'Longe das grandes decisões, a vida seguia em pequenos gestos. Alguém varria a calçada, alguém cantava baixinho, e por um momento ninguém pensava em perigo.',
+    'Longe das grandes decisões, a vida seguia em pequenos gestos. Alguém varria {~via.o}, alguém cantava baixinho, e por um momento ninguém pensava em perigo.',
     'Houve um intervalo, um daqueles momentos em que nada importante acontece. {A} aproveitou para ficar quiet{A:o|a}, só ouvindo o mundo.',
     'Entre um capítulo e outro da vida, há sempre um espaço vazio. Foi nesse espaço que {A} se permitiu, por um instante, não ser ninguém.',
   ],

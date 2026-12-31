@@ -27,7 +27,7 @@ export const NUCLEOS_2 = Object.freeze({
   ],
   prazo: [
     'Havia um prazo, e ele estava acabando: até a próxima lua cheia, ou tudo estaria perdido. {A} começou a contar os dias como quem conta os próprios batimentos.',
-    'O tempo virou inimigo. Cada hora que passava deixava menos espaço para errar, e {A} sentia o relógio correr mais rápido do que devia.',
+    'O tempo virou inimigo. Cada hora que passava deixava menos espaço para errar, e {A} sentia {~tempoCorrendo.o} correr mais rápido do que devia.',
     'Disseram a {A} que tinha três dias. Três dias para {objetivo}, ou nunca mais haveria outra chance.',
   ],
   plano: [
@@ -112,7 +112,7 @@ export const NUCLEOS_2 = Object.freeze({
   ],
   sabotagem: [
     '{A} entrou no lugar onde {B} guardava seus planos e, com cuidado, mudou uma única peça. Era pouco, quase nada, mas ia fazer tudo desmoronar na hora certa.',
-    'Um fio cortado, uma ordem trocada, uma mensagem que nunca chegou: {A} sabotou o plano de {B} sem que ninguém percebesse. Por enquanto.',
+    'Um fio cortado, uma ordem trocada, {~mensagem.um} que nunca chegou: {A} sabotou o plano de {B} sem que ninguém percebesse. Por enquanto.',
     '{A} sabia que não podia vencer {B} de frente, então decidiu atacar por dentro. Passou dias minando cada passo do outro lado, em silêncio.',
   ],
   resgate: [

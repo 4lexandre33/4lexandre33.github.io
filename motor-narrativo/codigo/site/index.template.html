@@ -333,6 +333,8 @@ button.chip[aria-pressed=true]{background:var(--acc);color:var(--bg)}
         <label>de onde veio <input id="prOrigem" placeholder="o Japão de hoje" style="width:130px"></label>
         <label>para onde foi <input id="prUniverso" placeholder="o mundo de Jujutsu Kaisen" style="width:170px"></label>
         <label><input id="prMemoria" type="checkbox"> lembrar entre histórias</label>
+        <label><input id="prAuto" type="checkbox"> deixar a aplicação preencher (ficha vazia)</label>
+        <label>ambientação <select id="prAmbientacao"><option value="">a do tom</option><option value="fantasia">fantasia</option><option value="moderno">moderno</option><option value="sobrenatural">sobrenatural</option><option value="ficcaoCientifica">ficção científica</option></select></label>
       </div>
       <div class="manip">
         <label>universo do cânone <select id="prCanon"><option value="">nenhum (só a ficha)</option></select></label>
@@ -2003,7 +2005,8 @@ $('blOutra').addEventListener('click', () => { $('escSem').value = String((Numbe
 $('blRastro').addEventListener('change', () => { if ($('blOut').innerHTML) escreverBlocos(); });
 function memoriaProcedural() { try { return JSON.parse(localStorage.getItem('mn-memoria-procedural') || 'null'); } catch { return null; } }
 function escreverProc() {
-  const f = fichaDaTela(); const tom = $('prTom').value; if (tom) f.tom = tom;
+  const f0 = fichaDaTela(); const auto = $('prAuto').checked; /* VA-E02: com a caixa marcada, a aplicação preenche elenco, lugares, objeto e entidades */
+  const f = auto ? { semente: f0.semente, cenas: f0.cenas, destino: f0.destino } : f0; const tom = $('prTom').value; if (tom) f.tom = tom; const amb = $('prAmbientacao').value; if (amb) f.ambientacao = amb;
   const fan = $('prFanfic').checked ? { origem: $('prOrigem').value.trim() || undefined, universo: $('prUniverso').value.trim() || undefined } : false;
   const temp = Number($('prTemp').value); const usarMem = $('prMemoria').checked;
   let universo = null; const canon = $('prCanon').value;
@@ -2014,6 +2017,7 @@ function escreverProc() {
   if (usarMem) { try { localStorage.setItem('mn-memoria-procedural', JSON.stringify(r.memoria)); } catch { /* sem armazenamento */ } }
   const ver = $('prRastro').checked;
   $('prRes').innerHTML = `${r.blocos.length} blocos · ${r.palavras.toLocaleString('pt-BR')} palavras · ${new Set(r.blocos.map((b) => b.funcao)).size} funções diferentes · modo ${esc(r.modo)} · fios fechados: ${r.fios.fechados.length}${r.fios.encerrados.length ? ' · encerrados sem pagamento: ' + r.fios.encerrados.length : ''}${usarMem ? ' · memória: ' + r.memoria.historias + ' história(s)' : ''}${r.erros.length ? ' · <b>avisos: ' + r.erros.map(esc).join(' | ') + '</b>' : ''}`;
+  if (r.gerado) { const g = r.gerado; $('prRes').innerHTML += `<br>preenchido pela aplicação (${esc(g.campos.join(', '))}) · ambientação ${esc(g.ambientacao)} · tom ${esc(g.ficha.tom)} · elenco: ${g.ficha.personagens.map((p) => esc(p.nome) + ' (' + esc(p.papel) + ')').join(', ')} · lugares: ${g.ficha.lugares.map(esc).join(' → ')} · objeto: ${esc(g.ficha.objeto)}${g.ficha.entidades.length ? ' · entidades: ' + g.ficha.entidades.map((e) => esc(e.nome) + ' (' + esc(e.tipo) + ')').join(', ') : ''}`; }
   if (r.entidades) { const ae = M.auditarEntidades(r, { informativas: M.FUNCOES_INFORMATIVAS }); $('prRes').innerHTML += `<br>entidades: ${r.entidades.length} (${[...new Set(r.entidades.map((e) => e.tipo))].map(esc).join(', ')}) · ${r.blocos.filter((b) => b.familia >= 16).length} blocos de entidade · auditoria das entidades: ${ae.violacoes.length} violação(ões)`; }
   if (universo?.avisos?.length) $('prRes').innerHTML += `<br>aviso: ${universo.avisos.map(esc).join('; ')}`;
   if (universo) { const au = M.auditarCoerencia(universo, r); $('prRes').innerHTML += `<br>universo: ${esc(r.universo.mundo)} · ${esc(r.universo.era)} · rota ${r.universo.itinerario.map(esc).join(' → ')} · antagonista ${esc(r.universo.antagonista || 'nenhum')} · marcos mudados: ${r.universo.invalidados.length} · auditoria de coerência: ${au.violacoes.length} violação(ões)`; }

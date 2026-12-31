@@ -696,6 +696,10 @@ entidade
 - Fantasma, robô e dragão existem nos dados e nos testes, mas não aparecem no piloto, que só tem o universo Jujutsu.
 - Fome e sono das pessoas existem como atributos, mas o enredo ainda não os move.
 
+## v5.102.0 · Variáveis automáticas
+
+A aplicação preenche a ficha (elenco, lugares, objeto, entidades e valores) de forma determinística e coerente, e os blocos usam variáveis léxicas (substantivos, adjetivos, advérbios e locuções) pelo contexto. Manual em docs/desenvolvimento/MANUAL_VARIAVEIS.md e relatório em docs/desenvolvimento/RELATORIO_FINAL_VA.md.
+
 ## v5.101.0 · Entidades narrativas
 
 13 tipos de entidade com estado e presença, 60 funções novas em 7 famílias, entrada por texto no site e na linha de comando, entidades do cânone no universo. Manual em docs/desenvolvimento/MANUAL_ENTIDADES.md e relatório em docs/desenvolvimento/RELATORIO_FINAL_EN.md.

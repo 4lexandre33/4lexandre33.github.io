@@ -1161,3 +1161,25 @@ Módulos fora do caminho da geração (usados pela análise de texto do site, pe
 | EN-G02 | Cobertura: todas as funções novas aparecem | undefined | concluida |
 | EN-G03 | A/B e qualidade com e sem entidades | undefined | concluida |
 | EN-G04 | Manual, relatório final e pilotos inalterados | undefined | concluida |
+| VA-A01 | Análise: cada variável dos blocos, quem a preenche hoje (usuário, cânone, aplicação), como escolhe e que coerência confere | undefined | concluida |
+| VA-A02 | Procedência de cada variável no rastro (ficha, cânone, gerado, estado) | undefined | concluida |
+| VA-B01 | Ambientações: fantasia, moderno, sobrenatural e ficção científica, com época, nomes, lugares e coisas de cada uma | undefined | concluida |
+| VA-B02 | Nomes procedurais determinísticos por ambientação, com gênero e sem repetir | undefined | concluida |
+| VA-B03 | Elenco, lugares e objeto central automáticos quando a ficha não traz | undefined | concluida |
+| VA-B04 | Entidades automáticas coerentes com a ambientação e com os lugares | undefined | concluida |
+| VA-B05 | Léxico contextual: substantivos, adjetivos, advérbios e locuções verbais por ambientação, tom e registro | undefined | concluida |
+| VA-B06 | Variáveis léxicas na linguagem dos blocos ({~categoria}), com artigo, contração e concordância, escolhidas pela semente e com a contagem exata | undefined | concluida |
+| VA-B07 | Blocos versáteis: palavras de época e de lugar dos movimentos genéricos passam a ser variáveis léxicas; auditoria de versatilidade | undefined | concluida |
+| VA-C01 | Valores derivados do estado da história: objetivo, aposta, perigo, segredo, motivo e decisão | undefined | concluida |
+| VA-C02 | Regras de coerência dos valores e verificador | undefined | concluida |
+| VA-C03 | O objeto das funções antigas ({X}) segue o objeto central da história | undefined | concluida |
+| VA-C04 | Verificador de anacronismo pela época da ambientação | undefined | concluida |
+| VA-C05 | Coerência do léxico: a palavra escolhida combina com a ambientação, o tom, o lugar e o estado | undefined | concluida |
+| VA-D01 | Tudo pela semente: geração e escolha; sorteio só entre opções coerentes | undefined | concluida |
+| VA-D02 | Variedade entre sementes | undefined | concluida |
+| VA-E01 | escreverProcedural com ficha vazia ou parcial; opção para desligar; a ficha gerada volta ao usuário | undefined | concluida |
+| VA-E02 | Site e linha de comando: deixar a aplicação preencher | undefined | concluida |
+| VA-F01 | Teste em massa com a ficha vazia nas quatro ambientações | undefined | concluida |
+| VA-F02 | Determinismo e variedade medidos | undefined | concluida |
+| VA-F03 | A/B e qualidade: automático contra ficha manual; auto:false igual ao anterior | undefined | concluida |
+| VA-F04 | Manual, relatório final e pilotos inalterados | undefined | concluida |

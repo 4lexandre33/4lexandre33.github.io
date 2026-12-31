@@ -29,6 +29,6 @@ describe('programa BP · fase E', () => {
     const r = escreverProcedural(FICHA_SITE); expect(r.erros).toEqual([]); expect(r.blocos.length).toBeGreaterThan(25); expect(r.texto).toMatch(/Yuki/);
     for (const b of r.blocos) { expect(['arco', 'sequencia', 'bloco']).toContain(b.escala); expect(b.nomeFamilia && b.funcao && b.motivo).toBeTruthy(); expect(b.movimentos.length).toBeGreaterThanOrEqual(4); expect(b.movimentos.some((m) => m.startsWith('nucleo:' + b.funcao + ':'))).toBe(true); }
     expect(r.texto).toBe(r.blocos.map((b) => b.texto).join('\n\n'));
-    expect(escreverProcedural({ personagens: [] }).erro).toMatch(/personagem/);
+    expect(escreverProcedural({ personagens: [] }, { auto: false }).erro).toMatch(/personagem/); /* VA-E01: sem auto: false, a aplicação preenche o elenco */
   });
 });

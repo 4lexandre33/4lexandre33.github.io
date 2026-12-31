@@ -1,0 +1,23 @@
+{
+  "versao": "5.101.0",
+  "medidoEm": "2026-12-31",
+  "fichaVazia": "a ficha precisa de pelo menos um personagem",
+  "fichaSoComUmPersonagem": {
+    "erro": null,
+    "lugares": [
+      "vila",
+      "estrada"
+    ],
+    "objeto": "amuleto",
+    "entidades": null
+  },
+  "entidades": "só as declaradas na ficha, nas opções ou no universo",
+  "valores": "aposta, motivo e perigo fixos por tom (uma frase por tom em valoresDe), objetivo pelo dono do objeto, decisão pelo deliberador",
+  "objetoPadrao": "amuleto",
+  "lugaresPadrao": [
+    "vila",
+    "estrada"
+  ],
+  "palavrasDeEpocaNosMovimentos": 19,
+  "textosGenericos": 1539
+}

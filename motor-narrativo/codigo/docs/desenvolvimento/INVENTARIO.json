@@ -1,9 +1,9 @@
 {
- "gerado": "2026-12-30T20:24:54.044Z",
+ "gerado": "2026-12-31T13:16:31.207Z",
  "totais": {
-  "modulos": 318,
-  "linhas": 39081,
-  "kb": 3908,
+  "modulos": 322,
+  "linhas": 39492,
+  "kb": 3953,
   "obraKB": 10.3,
   "naGeracao": 111,
   "foraDaGeracao": [
@@ -161,13 +161,17 @@
    "preprocessar.js",
    "previa-impacto.js",
    "previsao-transmigrado.js",
+   "procedural/ambientacoes.js",
+   "procedural/autopreenchimento.js",
    "procedural/catalogo-entidades.js",
    "procedural/catalogo.js",
    "procedural/entidades-narrativas.js",
    "procedural/escalas.js",
+   "procedural/lexico-contextual.js",
    "procedural/memoria.js",
    "procedural/montagem.js",
    "procedural/movimentos-entidades.js",
+   "procedural/movimentos-lexicos.js",
    "procedural/movimentos.js",
    "procedural/nucleos-1.js",
    "procedural/nucleos-2.js",
@@ -2756,8 +2760,8 @@
    "exposto": true
   },
   "index-mn.js": {
-   "linhas": 113,
-   "kb": 11.4,
+   "linhas": 118,
+   "kb": 11.9,
    "exportacoes": 0,
    "imports": [
     "contratos-mn.js",
@@ -2868,7 +2872,11 @@
     "dados/universos-procedurais.js",
     "procedural/entidades-narrativas.js",
     "procedural/catalogo-entidades.js",
-    "procedural/catalogo.js"
+    "procedural/catalogo.js",
+    "procedural/ambientacoes.js",
+    "procedural/lexico-contextual.js",
+    "procedural/autopreenchimento.js",
+    "procedural/movimentos-lexicos.js"
    ],
    "importadoPor": [
     "index.js"
@@ -4679,6 +4687,37 @@
    "naGeracao": false,
    "exposto": true
   },
+  "procedural/ambientacoes.js": {
+   "linhas": 77,
+   "kb": 7,
+   "exportacoes": 2,
+   "imports": [],
+   "importadoPor": [
+    "index-mn.js",
+    "procedural/autopreenchimento.js"
+   ],
+   "responsabilidade": "Motor procedural — VA-B01: ambientações. Cada uma diz a época (para o verificador de anacronismo), como se formam",
+   "mencoesTeste": 0,
+   "naGeracao": false,
+   "exposto": true
+  },
+  "procedural/autopreenchimento.js": {
+   "linhas": 173,
+   "kb": 15.7,
+   "exportacoes": 5,
+   "imports": [
+    "procedural/ambientacoes.js",
+    "procedural/criatividade.js"
+   ],
+   "importadoPor": [
+    "index-mn.js",
+    "procedural/planejador.js"
+   ],
+   "responsabilidade": "Motor procedural — VA-C01..C05: autopreenchimento. O que a ficha não diz, a aplicação preenche sozinha, sem IA externa:",
+   "mencoesTeste": 0,
+   "naGeracao": false,
+   "exposto": true
+  },
   "procedural/catalogo-entidades.js": {
    "linhas": 96,
    "kb": 9.6,
@@ -4734,10 +4773,11 @@
    "exposto": true
   },
   "procedural/escalas.js": {
-   "linhas": 89,
-   "kb": 6.5,
+   "linhas": 92,
+   "kb": 6.8,
    "exportacoes": 13,
    "imports": [
+    "procedural/lexico-contextual.js",
     "procedural/blocos/esquema.js"
    ],
    "importadoPor": [
@@ -4748,6 +4788,24 @@
     "procedural/troca.js"
    ],
    "responsabilidade": "Motor procedural — BP-A02 e BP-B01: escalas, camadas e o bloco composto.",
+   "mencoesTeste": 0,
+   "naGeracao": false,
+   "exposto": true
+  },
+  "procedural/lexico-contextual.js": {
+   "linhas": 96,
+   "kb": 15.2,
+   "exportacoes": 5,
+   "imports": [
+    "procedural/morfologia.js"
+   ],
+   "importadoPor": [
+    "index-mn.js",
+    "procedural/escalas.js",
+    "procedural/montagem.js",
+    "procedural/planejador.js"
+   ],
+   "responsabilidade": "Motor procedural — VA-B05 e VA-B06: léxico contextual. Os blocos são genéricos; as palavras que dependem da história",
    "mencoesTeste": 0,
    "naGeracao": false,
    "exposto": true
@@ -4767,8 +4825,8 @@
    "exposto": true
   },
   "procedural/montagem.js": {
-   "linhas": 85,
-   "kb": 5.8,
+   "linhas": 87,
+   "kb": 6.2,
    "exportacoes": 8,
    "imports": [
     "procedural/escalas.js",
@@ -4779,6 +4837,8 @@
     "procedural/morfologia.js",
     "procedural/nucleos-universo.js",
     "procedural/movimentos-entidades.js",
+    "procedural/lexico-contextual.js",
+    "procedural/movimentos-lexicos.js",
     "procedural/contagem.js",
     "procedural/blocos/esquema.js"
    ],
@@ -4801,6 +4861,20 @@
     "procedural/montagem.js"
    ],
    "responsabilidade": "Motor procedural — EN-D01 a EN-D07: desdobramento das famílias 16 a 22 (a camada que focaliza o que o núcleo abriu).",
+   "mencoesTeste": 0,
+   "naGeracao": false,
+   "exposto": true
+  },
+  "procedural/movimentos-lexicos.js": {
+   "linhas": 25,
+   "kb": 1.6,
+   "exportacoes": 2,
+   "imports": [],
+   "importadoPor": [
+    "index-mn.js",
+    "procedural/montagem.js"
+   ],
+   "responsabilidade": "Motor procedural — VA-B07: movimentos com variáveis léxicas. Só entram quando a história tem contexto léxico (a aplicação",
    "mencoesTeste": 0,
    "naGeracao": false,
    "exposto": true
@@ -4960,12 +5034,14 @@
    "exposto": true
   },
   "procedural/planejador.js": {
-   "linhas": 349,
-   "kb": 33.5,
+   "linhas": 379,
+   "kb": 38,
    "exportacoes": 1,
    "imports": [
     "procedural/catalogo.js",
     "procedural/montagem.js",
+    "procedural/lexico-contextual.js",
+    "procedural/autopreenchimento.js",
     "procedural/escalas.js",
     "procedural/relacoes.js",
     "procedural/memoria.js",

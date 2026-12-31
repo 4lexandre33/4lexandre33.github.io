@@ -3874,6 +3874,137 @@
     "EN-G03"
    ],
    "obrigatorio": true
+  },
+  {
+   "id": "REQ-VA-A",
+   "origem": "pedido do dono 2026-12-30 · A",
+   "titulo": "Análise e procedência (P0)",
+   "tarefas": [
+    "VA-A01",
+    "VA-A02"
+   ],
+   "obrigatorio": true
+  },
+  {
+   "id": "REQ-VA-B",
+   "origem": "pedido do dono 2026-12-30 · B",
+   "titulo": "Ambientação e geração automática (P0)",
+   "tarefas": [
+    "VA-B01",
+    "VA-B02",
+    "VA-B03",
+    "VA-B04",
+    "VA-B05",
+    "VA-B06",
+    "VA-B07"
+   ],
+   "obrigatorio": true
+  },
+  {
+   "id": "REQ-VA-C",
+   "origem": "pedido do dono 2026-12-30 · C",
+   "titulo": "Valores coerentes (P0)",
+   "tarefas": [
+    "VA-C01",
+    "VA-C02",
+    "VA-C03",
+    "VA-C04",
+    "VA-C05"
+   ],
+   "obrigatorio": true
+  },
+  {
+   "id": "REQ-VA-D",
+   "origem": "pedido do dono 2026-12-30 · D",
+   "titulo": "Determinismo e probabilidade (P0)",
+   "tarefas": [
+    "VA-D01",
+    "VA-D02"
+   ],
+   "obrigatorio": true
+  },
+  {
+   "id": "REQ-VA-E",
+   "origem": "pedido do dono 2026-12-30 · E",
+   "titulo": "Integração na aplicação (P1)",
+   "tarefas": [
+    "VA-E01",
+    "VA-E02"
+   ],
+   "obrigatorio": true
+  },
+  {
+   "id": "REQ-VA-F",
+   "origem": "pedido do dono 2026-12-30 · F",
+   "titulo": "Verificação e entrega (P0)",
+   "tarefas": [
+    "VA-F01",
+    "VA-F02",
+    "VA-F03",
+    "VA-F04"
+   ],
+   "obrigatorio": true
+  },
+  {
+   "id": "REQ-VA-CR-01",
+   "origem": "pedido do dono 2026-12-30 · critérios",
+   "titulo": "Variáveis preenchidas pela própria aplicação, sem precisar do usuário",
+   "tarefas": [
+    "VA-B01",
+    "VA-B02",
+    "VA-B03",
+    "VA-B04",
+    "VA-E01",
+    "VA-E02"
+   ],
+   "obrigatorio": true
+  },
+  {
+   "id": "REQ-VA-CR-02",
+   "origem": "pedido do dono 2026-12-30 · critérios",
+   "titulo": "Preenchimento coerente: só o que faz sentido no estado da história",
+   "tarefas": [
+    "VA-C01",
+    "VA-C02",
+    "VA-C03",
+    "VA-C04",
+    "VA-F01"
+   ],
+   "obrigatorio": true
+  },
+  {
+   "id": "REQ-VA-CR-03",
+   "origem": "pedido do dono 2026-12-30 · critérios",
+   "titulo": "Determinístico, com probabilidade dentro da coerência",
+   "tarefas": [
+    "VA-D01",
+    "VA-D02",
+    "VA-F02"
+   ],
+   "obrigatorio": true
+  },
+  {
+   "id": "REQ-VA-CR-04",
+   "origem": "pedido do dono 2026-12-30 · critérios",
+   "titulo": "Verificar e ajustar o que existe",
+   "tarefas": [
+    "VA-A01",
+    "VA-A02",
+    "VA-F03"
+   ],
+   "obrigatorio": true
+  },
+  {
+   "id": "REQ-VA-CR-05",
+   "origem": "pedido do dono 2026-12-30 · critérios",
+   "titulo": "Blocos versáteis para qualquer história, com adjetivos, advérbios, substantivos e locuções pelo contexto",
+   "tarefas": [
+    "VA-B05",
+    "VA-B06",
+    "VA-B07",
+    "VA-C05"
+   ],
+   "obrigatorio": true
   }
  ]
 }

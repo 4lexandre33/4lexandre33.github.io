@@ -12605,10 +12605,21 @@
    "EN-A02"
   ],
   "estados": [
-   "pendente",
-   "pendente"
+   "concluida",
+   "concluida"
   ],
-  "evidencias": []
+  "evidencias": [
+   {
+    "tipo": "teste",
+    "ref": "tests/en/analise.test.js › EN-A01 o documento mede a matriz de tipos × capacidades no ponto de partida (só personagens, lugares e um objeto na ficha; organização só como palavra) e liga cada lacuna a uma tarefa",
+    "data": "2026-12-30"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/en/analise.test.js › EN-A02 os 13 tipos têm papel (letra da variável), regra de presença e situações possíveis, e o validador recusa tipo desconhecido",
+    "data": "2026-12-30"
+   }
+  ]
  },
  {
   "requisito": "REQ-EN-B",
@@ -12620,12 +12631,33 @@
    "EN-B04"
   ],
   "estados": [
-   "pendente",
-   "pendente",
-   "pendente",
-   "pendente"
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida"
   ],
-  "evidencias": []
+  "evidencias": [
+   {
+    "tipo": "teste",
+    "ref": "tests/en/registro.test.js › EN-B01 a ficha aceita entidades de todos os tipos, com gênero e plural deduzidos quando faltam, e recusa entidade sem nome, de tipo desconhecido ou com dono que não existe",
+    "data": "2026-12-30"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/en/registro.test.js › EN-B02 lerEntidadesTexto lê \"tipo: nome @ lugar (dono)\" com acentos e sinônimos dos tipos, e aponta a linha que não entendeu",
+    "data": "2026-12-30"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/en/registro.test.js › EN-B03 os efeitos obter, perder, roubar, dar, quebrar, reparar, domar, embarcar, afiliar, sair, manifestar, selar, pacto, aprender, titular, ganhar e gastar mudam o estado sem tocar no recebido, e as condições leem o estado",
+    "data": "2026-12-30"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/en/registro.test.js › EN-B04 um objeto com dono só está onde o dono está, uma criatura domada acompanha o foco, uma organização sem sede está em toda parte e um grupo está onde o líder está",
+    "data": "2026-12-30"
+   }
+  ]
  },
  {
   "requisito": "REQ-EN-C",
@@ -12636,11 +12668,27 @@
    "EN-C03"
   ],
   "estados": [
-   "pendente",
-   "pendente",
-   "pendente"
+   "concluida",
+   "concluida",
+   "concluida"
   ],
-  "evidencias": []
+  "evidencias": [
+   {
+    "tipo": "teste",
+    "ref": "tests/en/canone.test.js › EN-C01 os termos do glossário das 147 franquias são classificados por regras escritas (navio → veículo, agência → organização, técnica → técnica...) com taxa medida, e One Piece tem pelo menos um veículo, um objeto, uma técnica e uma organização",
+    "data": "2026-12-30"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/en/canone.test.js › EN-C02 prepararUniverso devolve organizações (com sede e líderes), espécies do elenco, técnicas dos personagens do elenco, o poder do protagonista e os termos classificados, cada um com regra de presença",
+    "data": "2026-12-30"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/en/canone.test.js › EN-C03 as letras X, V, K, Q, G, R, N, T, E, Y e M resolvem com artigo, contração e plural (\"os Piratas\", \"da Marinha\"), e o validador aceita só as letras dos papéis da função",
+    "data": "2026-12-30"
+   }
+  ]
  },
  {
   "requisito": "REQ-EN-D",
@@ -12656,16 +12704,57 @@
    "EN-D08"
   ],
   "estados": [
-   "pendente",
-   "pendente",
-   "pendente",
-   "pendente",
-   "pendente",
-   "pendente",
-   "pendente",
-   "pendente"
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida"
   ],
-  "evidencias": []
+  "evidencias": [
+   {
+    "tipo": "teste",
+    "ref": "tests/en/funcoes.test.js › EN-D01 as 10 funções da família estão no catálogo com papéis, efeitos e condições, cada uma com pelo menos 3 núcleos, e a família tem desdobramento próprio",
+    "data": "2026-12-30"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/en/funcoes.test.js › EN-D02 as 6 funções da família estão no catálogo com papéis, efeitos e condições, cada uma com pelo menos 3 núcleos, e a família tem desdobramento próprio",
+    "data": "2026-12-30"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/en/funcoes.test.js › EN-D03 as 9 funções da família estão no catálogo com papéis, efeitos e condições, cada uma com pelo menos 3 núcleos, e a família tem desdobramento próprio",
+    "data": "2026-12-30"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/en/funcoes.test.js › EN-D04 as 12 funções da família estão no catálogo com papéis, efeitos e condições, cada uma com pelo menos 3 núcleos, e a família tem desdobramento próprio",
+    "data": "2026-12-30"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/en/funcoes.test.js › EN-D05 as 8 funções da família estão no catálogo com papéis, efeitos e condições, cada uma com pelo menos 3 núcleos, e a família tem desdobramento próprio",
+    "data": "2026-12-30"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/en/funcoes.test.js › EN-D06 as 5 funções da família estão no catálogo com papéis, efeitos e condições, cada uma com pelo menos 3 núcleos, e a família tem desdobramento próprio",
+    "data": "2026-12-30"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/en/funcoes.test.js › EN-D07 as 10 funções da família estão no catálogo com papéis, efeitos e condições, cada uma com pelo menos 3 núcleos, e a família tem desdobramento próprio",
+    "data": "2026-12-30"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/en/funcoes.test.js › EN-D08 as 60 funções novas têm, cada uma, pelo menos 1.000 combinações distintas de 70 a 150 palavras com os elencos e entidades de medida",
+    "data": "2026-12-30"
+   }
+  ]
  },
  {
   "requisito": "REQ-EN-E",
@@ -12676,11 +12765,27 @@
    "EN-E03"
   ],
   "estados": [
-   "pendente",
-   "pendente",
-   "pendente"
+   "concluida",
+   "concluida",
+   "concluida"
   ],
-  "evidencias": []
+  "evidencias": [
+   {
+    "tipo": "teste",
+    "ref": "tests/en/planejador.test.js › EN-E01 toda função nova tem entrada e saída no grafo, as de conflito entram nas vagas de ação e conflito, e os fios perda, pacto e recompensa têm pagamento",
+    "data": "2026-12-30"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/en/planejador.test.js › EN-E02 escreverProcedural com entidades vincula cada letra a uma entidade presente, aplica os efeitos, apresenta as entidades e registra no rastro; sem entidades, os hashes são os de antes",
+    "data": "2026-12-30"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/en/planejador.test.js › EN-E03 nenhum bloco usa objeto perdido ou quebrado como se estivesse inteiro, criatura domada não ataca, entidade selada não age e nenhuma entidade aparece longe de onde está",
+    "data": "2026-12-30"
+   }
+  ]
  },
  {
   "requisito": "REQ-EN-F",
@@ -12689,9 +12794,15 @@
    "EN-F01"
   ],
   "estados": [
-   "pendente"
+   "concluida"
   ],
-  "evidencias": []
+  "evidencias": [
+   {
+    "tipo": "teste",
+    "ref": "tests/en/integracao.test.js › EN-F01 o motor exporta o registro e as funções novas, a linha de comando aceita --entidades, o site tem o editor de entidades, o documento de funções ganha as famílias novas e o teste do site continua idêntico",
+    "data": "2026-12-30"
+   }
+  ]
  },
  {
   "requisito": "REQ-EN-G",
@@ -12703,12 +12814,33 @@
    "EN-G04"
   ],
   "estados": [
-   "pendente",
-   "pendente",
-   "pendente",
-   "pendente"
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida"
   ],
-  "evidencias": []
+  "evidencias": [
+   {
+    "tipo": "teste",
+    "ref": "tests/en/verificacao.test.js › EN-G01 em 300 histórias com entidades de todos os tipos (ficha e One Piece) nenhum erro, nenhum bloco fora da faixa, nenhuma variável crua e nenhuma violação de entidade",
+    "data": "2026-12-30"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/en/verificacao.test.js › EN-G02 em 400 sementes com entidades, cada uma das 60 funções novas aparece pelo menos uma vez",
+    "data": "2026-12-30"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/en/verificacao.test.js › EN-G03 sem entidades o texto do procedural é o mesmo da versão anterior, e o relatório compara as réguas com e sem entidades nas mesmas sementes",
+    "data": "2026-12-30"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/en/verificacao.test.js › EN-G04 manual e relatório final saem dos dados, os pilotos e o escritor anterior continuam com os mesmos hashes, e as 25 tarefas estão concluídas",
+    "data": "2026-12-30"
+   }
+  ]
  },
  {
   "requisito": "REQ-EN-CR-01",
@@ -12720,12 +12852,33 @@
    "EN-C02"
   ],
   "estados": [
-   "pendente",
-   "pendente",
-   "pendente",
-   "pendente"
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida"
   ],
-  "evidencias": []
+  "evidencias": [
+   {
+    "tipo": "teste",
+    "ref": "tests/en/analise.test.js › EN-A02 os 13 tipos têm papel (letra da variável), regra de presença e situações possíveis, e o validador recusa tipo desconhecido",
+    "data": "2026-12-30"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/en/registro.test.js › EN-B01 a ficha aceita entidades de todos os tipos, com gênero e plural deduzidos quando faltam, e recusa entidade sem nome, de tipo desconhecido ou com dono que não existe",
+    "data": "2026-12-30"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/en/registro.test.js › EN-B02 lerEntidadesTexto lê \"tipo: nome @ lugar (dono)\" com acentos e sinônimos dos tipos, e aponta a linha que não entendeu",
+    "data": "2026-12-30"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/en/canone.test.js › EN-C02 prepararUniverso devolve organizações (com sede e líderes), espécies do elenco, técnicas dos personagens do elenco, o poder do protagonista e os termos classificados, cada um com regra de presença",
+    "data": "2026-12-30"
+   }
+  ]
  },
  {
   "requisito": "REQ-EN-CR-02",
@@ -12742,17 +12895,63 @@
    "EN-G02"
   ],
   "estados": [
-   "pendente",
-   "pendente",
-   "pendente",
-   "pendente",
-   "pendente",
-   "pendente",
-   "pendente",
-   "pendente",
-   "pendente"
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida"
   ],
-  "evidencias": []
+  "evidencias": [
+   {
+    "tipo": "teste",
+    "ref": "tests/en/funcoes.test.js › EN-D01 as 10 funções da família estão no catálogo com papéis, efeitos e condições, cada uma com pelo menos 3 núcleos, e a família tem desdobramento próprio",
+    "data": "2026-12-30"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/en/funcoes.test.js › EN-D02 as 6 funções da família estão no catálogo com papéis, efeitos e condições, cada uma com pelo menos 3 núcleos, e a família tem desdobramento próprio",
+    "data": "2026-12-30"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/en/funcoes.test.js › EN-D03 as 9 funções da família estão no catálogo com papéis, efeitos e condições, cada uma com pelo menos 3 núcleos, e a família tem desdobramento próprio",
+    "data": "2026-12-30"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/en/funcoes.test.js › EN-D04 as 12 funções da família estão no catálogo com papéis, efeitos e condições, cada uma com pelo menos 3 núcleos, e a família tem desdobramento próprio",
+    "data": "2026-12-30"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/en/funcoes.test.js › EN-D05 as 8 funções da família estão no catálogo com papéis, efeitos e condições, cada uma com pelo menos 3 núcleos, e a família tem desdobramento próprio",
+    "data": "2026-12-30"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/en/funcoes.test.js › EN-D06 as 5 funções da família estão no catálogo com papéis, efeitos e condições, cada uma com pelo menos 3 núcleos, e a família tem desdobramento próprio",
+    "data": "2026-12-30"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/en/funcoes.test.js › EN-D07 as 10 funções da família estão no catálogo com papéis, efeitos e condições, cada uma com pelo menos 3 núcleos, e a família tem desdobramento próprio",
+    "data": "2026-12-30"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/en/funcoes.test.js › EN-D08 as 60 funções novas têm, cada uma, pelo menos 1.000 combinações distintas de 70 a 150 palavras com os elencos e entidades de medida",
+    "data": "2026-12-30"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/en/verificacao.test.js › EN-G02 em 400 sementes com entidades, cada uma das 60 funções novas aparece pelo menos uma vez",
+    "data": "2026-12-30"
+   }
+  ]
  },
  {
   "requisito": "REQ-EN-CR-03",
@@ -12765,13 +12964,39 @@
    "EN-G01"
   ],
   "estados": [
-   "pendente",
-   "pendente",
-   "pendente",
-   "pendente",
-   "pendente"
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida"
   ],
-  "evidencias": []
+  "evidencias": [
+   {
+    "tipo": "teste",
+    "ref": "tests/en/registro.test.js › EN-B03 os efeitos obter, perder, roubar, dar, quebrar, reparar, domar, embarcar, afiliar, sair, manifestar, selar, pacto, aprender, titular, ganhar e gastar mudam o estado sem tocar no recebido, e as condições leem o estado",
+    "data": "2026-12-30"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/en/registro.test.js › EN-B04 um objeto com dono só está onde o dono está, uma criatura domada acompanha o foco, uma organização sem sede está em toda parte e um grupo está onde o líder está",
+    "data": "2026-12-30"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/en/planejador.test.js › EN-E02 escreverProcedural com entidades vincula cada letra a uma entidade presente, aplica os efeitos, apresenta as entidades e registra no rastro; sem entidades, os hashes são os de antes",
+    "data": "2026-12-30"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/en/planejador.test.js › EN-E03 nenhum bloco usa objeto perdido ou quebrado como se estivesse inteiro, criatura domada não ataca, entidade selada não age e nenhuma entidade aparece longe de onde está",
+    "data": "2026-12-30"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/en/verificacao.test.js › EN-G01 em 300 histórias com entidades de todos os tipos (ficha e One Piece) nenhum erro, nenhum bloco fora da faixa, nenhuma variável crua e nenhuma violação de entidade",
+    "data": "2026-12-30"
+   }
+  ]
  },
  {
   "requisito": "REQ-EN-CR-04",
@@ -12784,7 +13009,218 @@
    "EN-G03"
   ],
   "estados": [
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida",
+   "concluida"
+  ],
+  "evidencias": [
+   {
+    "tipo": "teste",
+    "ref": "tests/en/analise.test.js › EN-A01 o documento mede a matriz de tipos × capacidades no ponto de partida (só personagens, lugares e um objeto na ficha; organização só como palavra) e liga cada lacuna a uma tarefa",
+    "data": "2026-12-30"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/en/canone.test.js › EN-C01 os termos do glossário das 147 franquias são classificados por regras escritas (navio → veículo, agência → organização, técnica → técnica...) com taxa medida, e One Piece tem pelo menos um veículo, um objeto, uma técnica e uma organização",
+    "data": "2026-12-30"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/en/canone.test.js › EN-C03 as letras X, V, K, Q, G, R, N, T, E, Y e M resolvem com artigo, contração e plural (\"os Piratas\", \"da Marinha\"), e o validador aceita só as letras dos papéis da função",
+    "data": "2026-12-30"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/en/planejador.test.js › EN-E01 toda função nova tem entrada e saída no grafo, as de conflito entram nas vagas de ação e conflito, e os fios perda, pacto e recompensa têm pagamento",
+    "data": "2026-12-30"
+   },
+   {
+    "tipo": "teste",
+    "ref": "tests/en/verificacao.test.js › EN-G03 sem entidades o texto do procedural é o mesmo da versão anterior, e o relatório compara as réguas com e sem entidades nas mesmas sementes",
+    "data": "2026-12-30"
+   }
+  ]
+ },
+ {
+  "requisito": "REQ-VA-A",
+  "titulo": "Análise e procedência (P0)",
+  "tarefas": [
+   "VA-A01",
+   "VA-A02"
+  ],
+  "estados": [
    "pendente",
+   "pendente"
+  ],
+  "evidencias": []
+ },
+ {
+  "requisito": "REQ-VA-B",
+  "titulo": "Ambientação e geração automática (P0)",
+  "tarefas": [
+   "VA-B01",
+   "VA-B02",
+   "VA-B03",
+   "VA-B04",
+   "VA-B05",
+   "VA-B06",
+   "VA-B07"
+  ],
+  "estados": [
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente"
+  ],
+  "evidencias": []
+ },
+ {
+  "requisito": "REQ-VA-C",
+  "titulo": "Valores coerentes (P0)",
+  "tarefas": [
+   "VA-C01",
+   "VA-C02",
+   "VA-C03",
+   "VA-C04",
+   "VA-C05"
+  ],
+  "estados": [
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente"
+  ],
+  "evidencias": []
+ },
+ {
+  "requisito": "REQ-VA-D",
+  "titulo": "Determinismo e probabilidade (P0)",
+  "tarefas": [
+   "VA-D01",
+   "VA-D02"
+  ],
+  "estados": [
+   "pendente",
+   "pendente"
+  ],
+  "evidencias": []
+ },
+ {
+  "requisito": "REQ-VA-E",
+  "titulo": "Integração na aplicação (P1)",
+  "tarefas": [
+   "VA-E01",
+   "VA-E02"
+  ],
+  "estados": [
+   "pendente",
+   "pendente"
+  ],
+  "evidencias": []
+ },
+ {
+  "requisito": "REQ-VA-F",
+  "titulo": "Verificação e entrega (P0)",
+  "tarefas": [
+   "VA-F01",
+   "VA-F02",
+   "VA-F03",
+   "VA-F04"
+  ],
+  "estados": [
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente"
+  ],
+  "evidencias": []
+ },
+ {
+  "requisito": "REQ-VA-CR-01",
+  "titulo": "Variáveis preenchidas pela própria aplicação, sem precisar do usuário",
+  "tarefas": [
+   "VA-B01",
+   "VA-B02",
+   "VA-B03",
+   "VA-B04",
+   "VA-E01",
+   "VA-E02"
+  ],
+  "estados": [
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente"
+  ],
+  "evidencias": []
+ },
+ {
+  "requisito": "REQ-VA-CR-02",
+  "titulo": "Preenchimento coerente: só o que faz sentido no estado da história",
+  "tarefas": [
+   "VA-C01",
+   "VA-C02",
+   "VA-C03",
+   "VA-C04",
+   "VA-F01"
+  ],
+  "estados": [
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente",
+   "pendente"
+  ],
+  "evidencias": []
+ },
+ {
+  "requisito": "REQ-VA-CR-03",
+  "titulo": "Determinístico, com probabilidade dentro da coerência",
+  "tarefas": [
+   "VA-D01",
+   "VA-D02",
+   "VA-F02"
+  ],
+  "estados": [
+   "pendente",
+   "pendente",
+   "pendente"
+  ],
+  "evidencias": []
+ },
+ {
+  "requisito": "REQ-VA-CR-04",
+  "titulo": "Verificar e ajustar o que existe",
+  "tarefas": [
+   "VA-A01",
+   "VA-A02",
+   "VA-F03"
+  ],
+  "estados": [
+   "pendente",
+   "pendente",
+   "pendente"
+  ],
+  "evidencias": []
+ },
+ {
+  "requisito": "REQ-VA-CR-05",
+  "titulo": "Blocos versáteis para qualquer história, com adjetivos, advérbios, substantivos e locuções pelo contexto",
+  "tarefas": [
+   "VA-B05",
+   "VA-B06",
+   "VA-B07",
+   "VA-C05"
+  ],
+  "estados": [
    "pendente",
    "pendente",
    "pendente",

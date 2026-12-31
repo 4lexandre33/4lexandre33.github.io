@@ -12,6 +12,7 @@ import { tarefasBL, requisitosBL } from './definicao-bl.mjs';
 import { tarefasBP, requisitosBP } from './definicao-bp.mjs';
 import { tarefasUC, requisitosUC } from './definicao-uc.mjs';
 import { tarefasEN, requisitosEN } from './definicao-en.mjs';
+import { tarefasVA, requisitosVA } from './definicao-va.mjs';
 const D = new URL('../../docs/desenvolvimento/', import.meta.url).pathname;
 const espec = readFileSync(D + 'ESPECIFICACAO_MESTRA.md', 'utf8');
 const titulos = Object.fromEntries([...espec.matchAll(/^## (\d+)\. (.+)$/gm)].map((m) => [+m[1], m[2].trim()]));
@@ -89,6 +90,10 @@ for (const t of tarefas.filter((x) => x.programa === 'UC')) t.requisitos = req.f
 for (const t of tarefasEN()) { const ant0 = ant.get(t.id); tarefas.push({ ...t, invariantes: [], ...(ant0 ? { estado: ant0.estado, evidencias: ant0.evidencias } : {}) }); }
 req.push(...requisitosEN(tarefas.filter((t) => t.programa === 'EN')));
 for (const t of tarefas.filter((x) => x.programa === 'EN')) t.requisitos = req.filter((r) => r.tarefas.includes(t.id)).map((r) => r.id);
+// programa VA (2026-12-31, fontes/Grafo-Variaveis-Automaticas.json): variáveis preenchidas pela aplicação
+for (const t of tarefasVA()) { const ant0 = ant.get(t.id); tarefas.push({ ...t, invariantes: [], ...(ant0 ? { estado: ant0.estado, evidencias: ant0.evidencias } : {}) }); }
+req.push(...requisitosVA(tarefas.filter((t) => t.programa === 'VA')));
+for (const t of tarefas.filter((x) => x.programa === 'VA')) t.requisitos = req.filter((r) => r.tarefas.includes(t.id)).map((r) => r.id);
 // o pai só conclui depois das correções e subtarefas que lhe pertencem (dependência real)
 for (const t of tarefas) if (t.subtarefas?.length) for (const s of t.subtarefas) if (!t.dependencias.includes(s)) t.dependencias = [...t.dependencias, s];
 // seção 6: todos os campos obrigatórios em toda tarefa (macro e correção herdam das partes)
